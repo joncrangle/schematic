@@ -1011,6 +1011,46 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(snapshot.alerts).toEqual([]);
   });
 
+  it.each([200, 204])(
+    "treats a zero-byte GTFS-RT body on HTTP %i as a failed read",
+    async (status) => {
+      const read = (urls: string[]) =>
+        fetchAgencyAlerts({
+          agencyId: "fictional-transit",
+          sources: urls.map((url) => ({ type: "gtfs-rt" as const, url })),
+          fetch: async (input) =>
+            String(input).endsWith("/blank")
+              ? new Response(null, { status })
+              : new Response(new Uint8Array(encodeFeed(NOW / 1_000, [])).buffer),
+          now: () => NOW,
+          timeZone: "UTC",
+          hostingTarget: "self-hosted",
+        });
+
+      const alone = await Effect.runPromise(Effect.flip(read(["https://example.test/blank"])));
+      const beside = await Effect.runPromise(
+        read(["https://example.test/blank", "https://example.test/quiet"]),
+      );
+
+      expect(alone).toBeInstanceOf(AlertFetchError);
+      expect(beside.freshness).toBe("stale");
+    },
+  );
+
+  it("keeps a header-only GTFS-RT feed live and empty", async () => {
+    const snapshot = await Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "fictional-transit",
+        sources: [{ type: "gtfs-rt", url: "https://example.test/quiet" }],
+        fetch: async () => new Response(new Uint8Array(encodeFeed(NOW / 1_000, [])).buffer),
+        now: () => NOW,
+        timeZone: "UTC",
+      }),
+    );
+
+    expect(snapshot).toMatchObject({ freshness: "live", alerts: [] });
+  });
+
   it("retries a failing alert source before recovering", async () => {
     const source: AlertSource = {
       type: "gtfs-rt",

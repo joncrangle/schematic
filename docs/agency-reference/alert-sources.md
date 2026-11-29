@@ -40,6 +40,8 @@ current notices first; a fully read source covering them should omit the flag.
 ## GTFS-RT sources
 
 - `format: "json"` selects GTFS-RT's standard JSON mapping.
+- A zero-byte body, on HTTP 200 or 204, is a failed read. A header-only
+  `FeedMessage` is a complete, empty board.
 - **`emptyIsStale: true`** for an operator that always carries a standing alert.
   Zero alerts then means a stub or failure and reports stale.
 - **`entityOnly: true`** for a source that publishes scope and effects without
