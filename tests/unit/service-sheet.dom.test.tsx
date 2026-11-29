@@ -48,6 +48,9 @@ import { I18nProvider } from "~/i18n/I18nContext";
 import { createMemoryPreferencesStorage } from "~/infrastructure/storage/PreferencesStorage";
 import { DEFAULT_PREFERENCES } from "~/domain/preferences/UserPreferences";
 import type { SheetTab } from "~/lib/shellSession";
+import { toUpcomingClosures } from "~/domain/serviceAlerts";
+import { makeTestNetwork, makeTestProvider } from "../helpers/agency-fixtures";
+import { makeAgencyAlert } from "../helpers/fixtures";
 import {
   firePointerDown,
   observeBodyRemovals,
@@ -90,6 +93,40 @@ describe("BottomPillNav", () => {
       expect(screen.queryByRole("img", { name: label })).toBeNull();
     },
   );
+});
+
+describe("ServiceSheetModal upcoming notices", () => {
+  it("lists the only upcoming notice when the schematic does not draw its route", () => {
+    const { light } = makeTestProvider({}, makeTestNetwork());
+    const closures = toUpcomingClosures(
+      [
+        makeAgencyAlert({
+          lifecycle: "upcoming",
+          kind: "upcoming",
+          affectedRouteIds: ["36"],
+          title: "Holiday reroute",
+        }),
+      ],
+      light,
+      { line: (id) => `Line ${id}` },
+    );
+    render(() => (
+      <UserPreferencesProvider>
+        <BottomPillNav
+          agencyId="sample"
+          activeSheet="upcoming"
+          freshness="live"
+          onToggleSheet={() => {}}
+          upcomingClosures={closures}
+        />
+      </UserPreferencesProvider>
+    ));
+    expect(screen.getByRole("tab", { name: "Upcoming 1" })).toBeDefined();
+    expect(screen.getByRole("heading", { name: "Holiday reroute" })).toBeDefined();
+    expect(screen.getByText("36")).toBeDefined();
+    expect(screen.queryByText("No upcoming closures")).toBeNull();
+    expect(screen.queryByText("Affected section:")).toBeNull();
+  });
 });
 
 describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () => {

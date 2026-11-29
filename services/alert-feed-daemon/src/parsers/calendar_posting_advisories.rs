@@ -1,5 +1,5 @@
 //! Twin of `calendarPostingAdvisoriesParser.ts` for calendar-posting advisory lists.
-use super::strip_html::{collapse_line as collapse, strip_html};
+use super::strip_html::inline_text;
 use crate::agencies::ScrapeOutcome;
 use bytes::Bytes;
 use chrono::{NaiveDate, TimeZone};
@@ -64,37 +64,13 @@ fn entry_id(link: ElementRef<'_>) -> Option<String> {
     Some(ENTRY_ID.captures(href)?[1].to_owned())
 }
 
-fn element_text(element: ElementRef<'_>) -> String {
-    let text = strip_html(&element.html());
-    if matches!(
-        element.value().name(),
-        "br" | "div" | "li" | "ol" | "p" | "ul"
-    ) {
-        format!(" {text} ")
-    } else {
-        text
-    }
-}
-
-/// A child node's text: raw for text nodes, recovered markup for elements, nothing for comments.
-macro_rules! text_of {
-    ($node:expr) => {
-        match $node.value() {
-            Node::Text(text) => text.to_string(),
-            _ => ElementRef::wrap($node)
-                .map(element_text)
-                .unwrap_or_default(),
-        }
-    };
-}
-
 /// Unrecognized route-cell content fails the read rather than widening a notice's scope.
 fn route_links(element: ElementRef<'_>) -> Result<Vec<ElementRef<'_>>, io::Error> {
     let mut links = Vec::new();
     for node in element.children() {
         match (node.value(), ElementRef::wrap(node)) {
             (Node::Comment(_), _) => {}
-            (Node::Text(text), _) if collapse(text).is_empty() => {}
+            (Node::Text(_), _) if inline_text([node]).is_empty() => {}
             (_, Some(child)) => match child.value().name() {
                 "a" => links.push(child),
                 "caption" => {}
@@ -224,7 +200,7 @@ pub fn decode(
             continue;
         }
 
-        let title = collapse(&element_text(entry.title));
+        let title = inline_text([*entry.title]);
         if title.is_empty() {
             return Err(io::Error::other("Untitled posting"));
         }
@@ -239,26 +215,19 @@ pub fn decode(
             .copied()
             .find(|block| block.id() != dated.id() && child_elements(*block, "b").next().is_some());
         let category = labelled
-            .map(|block| collapse(&element_text(block)))
+            .map(|block| inline_text([*block]))
             .unwrap_or_default();
-        let body = collapse(
-            &entry
-                .detail
+        let body = inline_text(entry.detail.children().filter(|node| {
+            node.id() != entry.title.id()
+                && node.id() != dated.id()
+                && labelled.is_none_or(|block| node.id() != block.id())
+        }));
+        let caption = inline_text(
+            dated
                 .children()
-                .filter(|node| {
-                    node.id() != entry.title.id()
-                        && node.id() != dated.id()
-                        && labelled.is_none_or(|block| node.id() != block.id())
-                })
-                .map(|node| text_of!(node))
-                .collect::<String>(),
+                .take_while(|node| !matches!(node.value(), Node::Element(e) if e.name() == "br")),
         );
-        let caption: String = dated
-            .children()
-            .take_while(|node| !matches!(node.value(), Node::Element(e) if e.name() == "br"))
-            .map(|node| text_of!(node))
-            .collect();
-        let window = period(&collapse(&caption), zone);
+        let window = period(&caption, zone);
         partial |= window.is_none();
         let (start, end) = window.unwrap_or((0, None));
         let href = entry.title.value().attr("href").unwrap_or_default();
