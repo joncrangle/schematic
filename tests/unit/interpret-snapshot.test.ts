@@ -450,6 +450,52 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     },
   );
 
+  it.each([
+    ["No Service at Elm Street", "station"],
+    ["Stop notice: no service at this stop", "station"],
+    ["No service at 5th Avenue and Oak", "station"],
+    ["No service at this time", "network"],
+    ["No service at all stops", "network"],
+    ["No service at 5 p.m. Friday", "network"],
+    ["Service suspended, no service at Elm Street", "network"],
+    ["No service December 25th", "network"],
+  ])("scopes the unattributed notice '%s' to the %s", (title, scope) => {
+    const snapshot = interpretSnapshot(
+      feed([{ id: "closure", title, startsAt: NOW - 1_000, updatedAt: NOW }]),
+      { agencyId: "metro", now: NOW },
+    );
+
+    expect(snapshot.alerts[0]).toMatchObject({ scope, kind: "suspension", severity: "severe" });
+  });
+
+  it("caps a route-attributed stop closure at degraded line status, even under an agency rule", () => {
+    const snapshot = interpretSnapshot(
+      feed([
+        {
+          id: "closure",
+          title: "No Service at Elm Street",
+          startsAt: NOW - 1_000,
+          updatedAt: NOW,
+          routeIds: ["blue"],
+        },
+      ]),
+      {
+        agencyId: "metro",
+        now: NOW,
+        lineIds: ["blue"],
+        rules: [
+          {
+            priority: 200,
+            match: { titleIncludes: ["no service"] },
+            result: { kind: "suspension", severity: "severe" },
+          },
+        ],
+      },
+    );
+
+    expect(deriveLineStatuses(snapshot.alerts, ["blue"]).blue?.severity).toBe("degraded");
+  });
+
   it("leaves unstructured operator prose informational and preserves lifecycle", () => {
     const snapshot = interpretSnapshot(
       feed([

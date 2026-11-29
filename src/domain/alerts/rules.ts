@@ -16,6 +16,8 @@ export interface AlertLanguageCatalog {
     readonly between: string;
     readonly separator: string;
   }[];
+  /** Titles that withdraw service at a named stop, not across the network. */
+  readonly stopClosureTitlePatterns?: readonly RegExp[];
   /** Optional operator prose patterns used to infer a directional advisory scope. */
   readonly directionalScopePatterns?: readonly AlertDirectionalScopePattern[];
 }
@@ -124,6 +126,10 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
     },
     equipmentNonIdentifierWords: ["out", "unavailable", "closed", "is", "in", "temporarily"],
     stationSpanConnectors: [{ between: "between", separator: "and" }],
+    stopClosureTitlePatterns: [
+      // Times, quantifiers and wider suspensions keep their usual scope.
+      /^(?!.*\b(?:suspended|suspension|cancell?ed)\b).*\bno service at (?!(?:all|any|every|noon|night|midnight|present|times|holidays|the (?:moment|weekends?)|this time|weekends?)\b|\d{1,2}(?::\d{2}|\s*[ap]\.?m\b))\S/i,
+    ],
     directionalScopePatterns: [
       {
         scope: "both",
@@ -294,6 +300,7 @@ export interface ComposedAlertLanguageData {
     readonly separator: string;
   }[];
   readonly directionalScopePatterns: readonly AlertDirectionalScopePattern[];
+  readonly stopClosureTitlePatterns: readonly RegExp[];
 }
 
 /**
@@ -326,6 +333,7 @@ export function composeAlertLanguageData(): ComposedAlertLanguageData {
     equipmentNonIdentifierWords: [...equipmentNonIdentifierWords],
     stationSpanConnectors: catalogs.flatMap((catalog) => catalog.stationSpanConnectors),
     directionalScopePatterns: catalogs.flatMap((catalog) => catalog.directionalScopePatterns ?? []),
+    stopClosureTitlePatterns: catalogs.flatMap((catalog) => catalog.stopClosureTitlePatterns ?? []),
   };
 }
 

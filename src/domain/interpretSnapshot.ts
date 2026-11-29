@@ -500,6 +500,9 @@ function alertScope(
   if (alert.tripScoped) return "trip";
   if (alert.stopScoped) return "station";
   if (alert.fromStationId && alert.toStationId) return "segment";
+  // A named stop closure stays local even when the feed identifies no stop.
+  if (ALERT_LANGUAGE_DATA.stopClosureTitlePatterns.some((pattern) => pattern.test(alert.title)))
+    return "station";
   if ((alert.affectedStations?.length ?? 0) > 0) return "station";
   if (alert.targets?.some((target) => target.stopId !== undefined)) return "station";
   if ((affectedLineIds?.length ?? 0) > 0) return "line";

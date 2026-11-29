@@ -526,6 +526,12 @@ current cancellations and emergency detours still affect the map.
 
 These run after decoding, for direct and daemon sources alike:
 
+- A title reading `No service at <stop>` is station-scoped even when no stop is
+  identified, whichever rule rates its severity, so it never suspends the
+  network or a whole line. Times such as `at night`, quantifiers such as
+  `at all stops`, and titles that also say suspended or cancelled keep their
+  usual scope.
+
 - **`routeIdNormalization.aliases`** maps raw route tokens to canonical IDs for
   alert route scope and stop targets. `routeLineMap` handles line attribution
   (see [the manifest page](manifest.md#mapping-feed-routes-to-schematic-lines)).
