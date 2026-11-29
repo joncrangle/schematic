@@ -5,11 +5,20 @@
 //! `<br>` and block endings, and normalize whitespace after parsing.
 
 use scraper::{ElementRef, Html, Node};
+use std::ops::Deref;
+
+/// A parsed node of any kind, named without a direct tree-crate dependency.
+type DomNode<'a> = <ElementRef<'a> as Deref>::Target;
 
 const BLOCK_CLOSE_NAMES: [&str; 15] = [
     "p", "div", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "table", "ul", "ol", "section",
     "article",
 ];
+
+fn is_line_edge(tag_name: &str) -> bool {
+    BLOCK_CLOSE_NAMES.contains(&tag_name)
+        || matches!(tag_name, "blockquote" | "br" | "hr" | "td" | "th")
+}
 
 /// JavaScript `\s`, which `String.prototype.trim` also uses.
 fn is_js_space(c: char) -> bool {
@@ -46,11 +55,39 @@ fn append_text(element: ElementRef<'_>, output: &mut String) {
     }
 }
 
-pub(super) fn collapse_line(line: &str) -> String {
+fn collapse_line(line: &str) -> String {
     line.split(is_js_space)
         .filter(|word| !word.is_empty())
         .collect::<Vec<_>>()
         .join(" ")
+}
+
+fn append_inline_text(node: DomNode<'_>, output: &mut String) {
+    match node.value() {
+        Node::Text(text) => output.push_str(text),
+        Node::Element(element) if !matches!(element.name(), "script" | "style") => {
+            let edge = if is_line_edge(element.name()) {
+                " "
+            } else {
+                ""
+            };
+            output.push_str(edge);
+            for child in node.children() {
+                append_inline_text(child, output);
+            }
+            output.push_str(edge);
+        }
+        _ => {}
+    }
+}
+
+/// Joins sibling nodes into one line, so inline markup keeps exactly the spacing it was written with.
+pub(super) fn inline_text<'a>(nodes: impl IntoIterator<Item = DomNode<'a>>) -> String {
+    let mut text = String::new();
+    for node in nodes {
+        append_inline_text(node, &mut text);
+    }
+    collapse_line(&text)
 }
 
 /// Recovers plain text from an HTML fragment. Character references are

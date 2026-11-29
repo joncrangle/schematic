@@ -21,6 +21,7 @@ const BLOCK_CLOSE_TAGS = new Set([
   "section",
   "article",
 ]);
+const LINE_EDGE_TAGS = new Set([...BLOCK_CLOSE_TAGS, "blockquote", "br", "hr", "td", "th"]);
 
 function childNodes(node: HtmlNode): readonly HtmlNode[] {
   return "childNodes" in node ? node.childNodes : [];
@@ -50,6 +51,25 @@ function appendText(node: HtmlNode, parts: string[]): void {
   for (const child of childNodes(node)) appendText(child, parts);
 
   if (isElement(node) && BLOCK_CLOSE_TAGS.has(node.tagName)) parts.push("\n");
+}
+
+function appendInlineText(node: HtmlNode, parts: string[]): void {
+  if (node.nodeName === "#text") {
+    parts.push((node as HtmlText).value);
+    return;
+  }
+  if (!isElement(node) || node.tagName === "script" || node.tagName === "style") return;
+  const edge = LINE_EDGE_TAGS.has(node.tagName) ? " " : "";
+  parts.push(edge);
+  for (const child of node.childNodes) appendInlineText(child, parts);
+  parts.push(edge);
+}
+
+/** Joins sibling nodes into one line, so inline markup keeps exactly the spacing it was written with. */
+export function inlineText(nodes: readonly HtmlNode[]): string {
+  const parts: string[] = [];
+  for (const node of nodes) appendInlineText(node, parts);
+  return parts.join("").replace(/\s+/gu, " ").trim();
 }
 
 function findElement(node: HtmlNode, tagName: string): HtmlElement | undefined {
