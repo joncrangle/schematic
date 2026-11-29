@@ -6,10 +6,7 @@ import { useSettledQueryData } from "~/hooks/useSettledQueryData";
 import { queryClient } from "~/lib/queryClient";
 import { fetchAllRoutesCatalogViaHttp, type RouteMeta } from "~/services/surface/SurfaceClient";
 
-/**
- * Seeded short names for alert chips. The catalog is requested only once a
- * notice names a route without a drawn line; chips never wait for it.
- */
+/** Seeded short names for route-only alert chips, which never wait for the catalog. */
 export function useSeededRouteNames(
   agencyId: Accessor<string | undefined>,
   alerts: Accessor<readonly AgencyAlert[] | undefined>,

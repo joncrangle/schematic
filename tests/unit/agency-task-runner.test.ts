@@ -1,8 +1,26 @@
 import { createCloudflareInvocationIo } from "~/infrastructure/http/InvocationIo";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Effect } from "effect";
+import { Effect, Layer } from "effect";
 import type { AgencyProvider } from "~/agencies/types";
 import { AgencyTaskRunner, type AgencyTaskStack } from "~/services/AgencyTaskRunner";
+import {
+  AlertEvaluatorService,
+  createLiveAlertEvaluatorService,
+} from "~/services/notifications/AlertEvaluatorService";
+import {
+  SubscriptionRepository,
+  createMemorySubscriptionRepository,
+} from "~/infrastructure/storage/SubscriptionRepository";
+import type { PushSubscriptionRecord } from "~/domain/notifications/types";
+import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
+import { makeStationSchematic, makeTestProvider } from "../helpers/agency-fixtures";
+import { makeAgencyAlert } from "../helpers/fixtures";
+
+const resolveBinding = vi.hoisted(() => vi.fn(async () => Promise.reject(new Error("no binding"))));
+vi.mock("~/infrastructure/storage/RuntimeBindings", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("~/infrastructure/storage/RuntimeBindings")>()),
+  resolveRuntimeBinding: resolveBinding,
+}));
 
 function provider(id: string, snapshot = true): AgencyProvider {
   return {
@@ -248,5 +266,79 @@ describe("AgencyTaskRunner public seams", () => {
       { sendOptions: next.sendOptions },
     ]);
     expect(buildStack).toHaveBeenCalledTimes(1);
+  });
+
+  it("pushes a recovery with the drawn line name and no transit database read", async () => {
+    const now = Date.now();
+    const schematic = makeStationSchematic(["Elm", "Oak"], "EX");
+    const agency = makeTestProvider(
+      { id: "sample", alertInterpretation: { routeLineMap: { "90001": "EX" } } },
+      { ...schematic, lines: schematic.lines.map((line) => ({ ...line, name: "Harbour Line" })) },
+    );
+    const titles: string[] = [];
+    const subscription: PushSubscriptionRecord = {
+            id: "sub",
+            endpoint: "https://push.example.com/sub",
+            p256dh: "key",
+            auth: "auth",
+            favouriteLines: [],
+            favouriteStations: [],
+            favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "90001" }],
+            commuteSchedules: [
+              {
+                id: "always",
+                label: "Always",
+                enabled: true,
+                days: [0, 1, 2, 3, 4, 5, 6],
+                start: "00:00",
+                end: "23:59",
+              },
+            ],
+            timezone: "UTC",
+            createdAt: now,
+            updatedAt: now,
+    };
+    const repository = createMemorySubscriptionRepository();
+    const dependencies = Layer.merge(
+      repository,
+      createMockVapidClient(async (_subscription, payload) => {
+        titles.push(payload.title);
+        return { success: true, statusCode: 201, expired: false };
+      }),
+    );
+    const evaluator = await Effect.runPromise(
+      Effect.gen(function* () {
+        yield* (yield* SubscriptionRepository).upsertSubscription(subscription);
+        return yield* AlertEvaluatorService;
+      }).pipe(
+        Effect.provide(
+          Layer.merge(createLiveAlertEvaluatorService(), dependencies).pipe(
+            Layer.provide(dependencies),
+          ),
+        ),
+      ),
+    );
+    const runner = new AgencyTaskRunner({
+      buildStack: async () => ({ evaluator }),
+      vapidConfig: () => ({ publicKey: "public", privateKey: "private", subject: "mailto:test" }),
+    });
+    const snapshot = {
+      agencyId: "sample",
+      generatedAt: now,
+      freshness: "live" as const,
+      alerts: [
+        makeAgencyAlert({
+          severity: "severe",
+          affectedRouteIds: ["90001"],
+          startsAt: now - 1_000,
+        }),
+      ],
+    };
+    await runner.evaluateSnapshot(agency, snapshot);
+    await runner.evaluateSnapshot(agency, { ...snapshot, alerts: [] });
+
+    expect(titles).toHaveLength(2);
+    expect(titles[1]).toContain("Harbour Line");
+    expect(resolveBinding).not.toHaveBeenCalled();
   });
 });

@@ -12,7 +12,12 @@ import {
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
 import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import { alertStationReferences } from "~/domain/stationAlerts";
-import { riderLineName, riderRouteName, type RouteNaming } from "~/domain/riderNames";
+import {
+  canonicalAlertRouteId,
+  riderLineName,
+  riderRouteName,
+  type RouteNaming,
+} from "~/domain/riderNames";
 import type {
   AlertDeliveryRecord,
   PushPayload,
@@ -143,8 +148,8 @@ export interface EvaluationOptions {
   readonly routeIdNormalization?: RouteIdNormalization;
   /** Rider-facing route labels, resolved as the service sheet resolves them. */
   readonly routeNaming?: RouteNaming;
-  /** Seeded short name for a favourite route, read only when a push names it. */
-  readonly getRouteShortName?: (routeId: string) => Effect.Effect<string | undefined, unknown>;
+  /** The map's line names by ID; a drawn name is the whole push target. */
+  readonly drawnLineNames?: ReadonlyMap<string, string>;
 }
 
 export interface AlertEvaluatorServiceApi {
@@ -882,9 +887,10 @@ export function createLiveAlertEvaluatorService(
                 // whitespace-only feed values must never produce a blank notification
                 const alertTitle = (alert.title ?? "").trim();
                 const targetLabel = match.lineId
-                  ? formatLocaleMessage(notificationCopy.active.lineTarget, {
+                  ? (evaluationOptions.drawnLineNames?.get(match.lineId) ??
+                    formatLocaleMessage(notificationCopy.active.lineTarget, {
                       id: riderLineName(match.lineId, evaluationOptions.routeNaming),
-                    })
+                    }))
                   : notificationCopy.active.genericTarget;
                 const alertBody =
                   (alert.description ?? "").trim() ||
@@ -1082,22 +1088,20 @@ export function createLiveAlertEvaluatorService(
                   deliveredAt: now,
                   locale: subscriptionLocale,
                 };
-                const { routeNaming, getRouteShortName } = evaluationOptions;
-                // A failed catalog read still leaves the manifest's own labels.
-                const seededName =
-                  !prevDelivery.lineId && prevDelivery.routeId && getRouteShortName
-                    ? yield* getRouteShortName(prevDelivery.routeId).pipe(
-                        Effect.catch(() => Effect.succeed(undefined)),
-                      )
-                    : undefined;
+                // Manifest naming only: transit reads here would fall outside the query budget.
+                const { routeNaming, drawnLineNames } = evaluationOptions;
                 const targetLabel = prevDelivery.lineId
-                  ? formatLocaleMessage(notificationCopy.recovery.lineTarget, {
+                  ? (drawnLineNames?.get(prevDelivery.lineId) ??
+                    formatLocaleMessage(notificationCopy.recovery.lineTarget, {
                       id: riderLineName(prevDelivery.lineId, routeNaming),
-                    })
+                    }))
                   : prevDelivery.routeId
-                    ? formatLocaleMessage(notificationCopy.recovery.routeTarget, {
-                        id: riderRouteName(prevDelivery.routeId, routeNaming, () => seededName),
-                      })
+                    ? (drawnLineNames?.get(
+                        canonicalAlertRouteId(prevDelivery.routeId, routeNaming),
+                      ) ??
+                      formatLocaleMessage(notificationCopy.recovery.routeTarget, {
+                        id: riderRouteName(prevDelivery.routeId, routeNaming),
+                      }))
                     : notificationCopy.recovery.genericTarget;
 
                 const recoveryPayload: PushPayload = {

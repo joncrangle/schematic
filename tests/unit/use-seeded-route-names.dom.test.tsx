@@ -6,10 +6,11 @@ import { queryClient } from "~/lib/queryClient";
 import type { AgencyAlert } from "~/agencies/types";
 import { makeAgencyAlert } from "../helpers/fixtures";
 
-function mount(alerts: readonly AgencyAlert[]) {
-  const transport = vi.fn(async () =>
-    Response.json([{ id: "55501", shortName: "12", longName: "Harbour", routeType: "bus" }]),
-  );
+const catalog = async () =>
+  Response.json([{ id: "55501", shortName: "12", longName: "Harbour", routeType: "bus" }]);
+
+function mount(alerts: readonly AgencyAlert[], respond: () => Promise<Response> = catalog) {
+  const transport = vi.fn(respond);
   vi.stubGlobal("fetch", transport);
   let names!: ReturnType<typeof useSeededRouteNames>;
   render(() => {
@@ -33,6 +34,17 @@ describe("useSeededRouteNames", () => {
     const hook = mount([makeAgencyAlert({ affectedRouteIds: ["55501"] })]);
 
     await waitFor(() => expect(hook.name()).toBe("12"));
+  });
+
+  it("offers no name when the catalog read fails", async () => {
+    const hook = mount(
+      [makeAgencyAlert({ affectedRouteIds: ["55501"] })],
+      async () => new Response(null, { status: 500 }),
+    );
+
+    await waitFor(() => expect(hook.transport).toHaveBeenCalled());
+
+    expect(hook.name()).toBeUndefined();
   });
 
   it("requests no catalog when no notice needs a route name", async () => {

@@ -193,7 +193,8 @@ function lineDetails(
   const line = schematic?.lines.find((candidate) => candidate.id === drawnId);
   let name = line?.name;
   if (!name && attributedLine) {
-    const shortName = riderLineName(lineId, routeNaming, seededShortName);
+    // Seeded names load for route-only notices, so a line label must not depend on them.
+    const shortName = riderLineName(lineId, routeNaming);
     name = lineLabel?.(shortName) ?? shortName;
   }
   return {

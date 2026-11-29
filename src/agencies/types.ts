@@ -1739,6 +1739,8 @@ export type SchematicStationIndexEntry = Schema.Schema.Type<
 export const AgencyStationReferenceSchema = Schema.Struct({
   stationId: Schema.optional(SchematicStationIdSchema),
   stationName: NonBlankStringSchema,
+  /** The name is a feed stop ID that matched no station: identity, never display text. */
+  unresolvedStopId: Schema.optional(Schema.Literal(true)),
 });
 export type AgencyStationReference = Schema.Schema.Type<typeof AgencyStationReferenceSchema>;
 

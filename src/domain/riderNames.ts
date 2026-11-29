@@ -31,24 +31,19 @@ export function riderRouteName(
   seeded?: SeededShortName,
 ): string {
   const id = normalizeRouteId(routeId, naming?.alertInterpretation?.routeIdNormalization);
+  const published = seeded?.(id);
   // A catalog route keeps its own label even when the map folds it into another line.
   return (
     naming?.routeShortNames?.[id] ??
-    seeded?.(id) ??
+    // A seeded name that only repeats the ID names nothing.
+    (published !== id ? published : undefined) ??
     riderLineName(canonicalAlertRouteId(routeId, naming), naming, seeded)
   );
 }
 
-/** Digits, separators, or no capital or uncased letter: an identifier, not a published name. */
-function looksLikeFeedId(value: string): boolean {
-  return !/\s/u.test(value) && (/[\d_:]/u.test(value) || !/[\p{Lu}\p{Lt}\p{Lo}]/u.test(value));
-}
-
 /** The station's public name, or undefined when all the alert holds is a feed stop ID. */
 export function riderStationName(station: AgencyStationReference | undefined): string | undefined {
-  if (!station) return undefined;
-  if (station.stationId) return station.stationName;
-  return looksLikeFeedId(station.stationName.trim()) ? undefined : station.stationName;
+  return station?.unresolvedStopId ? undefined : station?.stationName;
 }
 
 export function riderStationNames(

@@ -762,6 +762,20 @@ describe("AlertEvaluatorService Evaluation & Deduplication", () => {
       attribution: { affectedRouteIds: ["55501"] },
       titles: [/Closed/, /Route 12\b/],
     },
+    {
+      target: "drawn line",
+      favouriteLines: [{ agencyId: "sample", lineId: "EX" }],
+      favouriteSurfaceRoutes: [],
+      attribution: { affectedLineIds: ["EX"] },
+      titles: [/^\S+ Harbour Line:/u, /^(?!.*(?:Line EX|Line Harbour)).*Harbour Line/u],
+    },
+    {
+      target: "route folded into a drawn line",
+      favouriteLines: [],
+      favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "90001" }],
+      attribution: { affectedRouteIds: ["90001"] },
+      titles: [/Closed/, /^(?!.*Route ).*Harbour Line/u],
+    },
   ])("names a $target push by its rider-facing short name", async (scenario) => {
     const sentPushes: PushPayload[] = [];
     const mockVapidLayer = createMockVapidClient(async (_sub, payload) => {
@@ -793,9 +807,11 @@ describe("AlertEvaluatorService Evaluation & Deduplication", () => {
       ],
     };
     const options = {
-      routeNaming: { routeShortNames: { "07": "7" } },
-      getRouteShortName: (routeId: string) =>
-        Effect.succeed(routeId === "55501" ? "12" : undefined),
+      routeNaming: {
+        routeShortNames: { "07": "7", "55501": "12" },
+        alertInterpretation: { routeLineMap: { "90001": "EX" } },
+      },
+      drawnLineNames: new Map([["EX", "Harbour Line"]]),
     };
 
     const program = Effect.gen(function* () {

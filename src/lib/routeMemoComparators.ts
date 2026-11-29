@@ -30,7 +30,9 @@ function stationRefEqual(
   if (a === b) return true;
   if (!a || !b) return false;
   return (
-    (a.stationId ?? undefined) === (b.stationId ?? undefined) && a.stationName === b.stationName
+    (a.stationId ?? undefined) === (b.stationId ?? undefined) &&
+    a.stationName === b.stationName &&
+    a.unresolvedStopId === b.unresolvedStopId
   );
 }
 
