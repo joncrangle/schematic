@@ -190,7 +190,39 @@ describe("Targeted Route Overlay Layer (Seam 4)", () => {
     expect(shapeD.startsWith("M ")).toBe(true);
   });
 
-  it.each(["bus", "streetcar", "express"] as const)(
+  it.each(["rail", "streetcar"] as const)(
+    "follows the drawn line with the corridor and vehicles of a tracked %s route",
+    (routeType) => {
+      const data: RouteTrackingData = {
+        ...sampleTrackingData,
+        route: { ...sampleTrackingData.route, routeType },
+      };
+      const { container } = render(() => (
+        <TargetedRouteOverlay
+          geometry={geometry}
+          activeLineId={WEBER_LINE_ID}
+          trackingData={data}
+        />
+      ));
+      const path = Array.from(container.querySelectorAll("path")).find(
+        (candidate) => candidate.getAttribute("stroke") === data.route.color,
+      );
+      for (const { x, y } of geometry.drawnLineMapPoints(WEBER_LINE_ID)!) {
+        expect(path?.getAttribute("d")).toContain(`${x},${y}`);
+      }
+      const snapped = geometry.projectGeoToMapPoint(
+        data.vehicles[0]!.latitude,
+        data.vehicles[0]!.longitude,
+        { lineId: WEBER_LINE_ID },
+      );
+      const marker = container.querySelector<SVGGElement>(".vehicle-marker-node");
+      const [x, y] = translatePair(marker!.style.transform);
+      expect(x).toBeCloseTo(snapped.x, 6);
+      expect(y).toBeCloseTo(snapped.y, 6);
+    },
+  );
+
+  it.each(["bus", "express"] as const)(
     "keeps an enlarged %s corridor and its stops in geographic space without vehicles",
     (routeType) => {
       const data: RouteTrackingData = {
