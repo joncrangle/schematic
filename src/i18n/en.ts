@@ -222,6 +222,14 @@ export const en = {
   "No alerts in selected filters": "No alerts in selected filters",
   "Toggle on Slow Zones or Accessibility above to view active advisories and outages.":
     "Toggle on Slow Zones or Accessibility above to view active advisories and outages.",
+  "Notices hidden by filters": {
+    one: "{{count}} notice hidden by filters",
+    other: "{{count}} notices hidden by filters",
+  },
+  "Show hidden notices": {
+    one: "Show hidden notice",
+    other: "Show hidden notices",
+  },
   "No upcoming closures": "No upcoming closures",
   "No upcoming planned closures or scheduled maintenance at this time.":
     "No upcoming planned closures or scheduled maintenance at this time.",
