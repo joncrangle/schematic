@@ -1,6 +1,7 @@
 import { AlertDescription } from "~/components/AlertDescription";
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, createSignal, For, Match, Show, Switch } from "solid-js";
 import { cn } from "~/lib/utils";
+import { AlertIcon } from "./icons/AlertIcon";
 import { CheckCircleIcon } from "./icons/CheckCircleIcon";
 import { ServiceAvailabilityNotice } from "./ServiceAvailabilityNotice";
 import type { FreshnessState } from "~/agencies/types";
@@ -44,7 +45,7 @@ const severityStyles = {
 
 export function AlertsPanel(props: AlertsPanelProps) {
   const userPrefs = useUserPreferences();
-  const { t, formatNumber } = useI18n();
+  const { t, plural, formatNumber } = useI18n();
 
   const [showDelays, setShowDelays] = createSignal(true);
   const [showRsz, setShowRsz] = createSignal(false);
@@ -85,6 +86,15 @@ export function AlertsPanel(props: AlertsPanelProps) {
   });
 
   const keyedAlerts = createMemo(() => keyListById(filteredAlerts(), (a) => a.id));
+
+  // Only meaningful while the list is empty, when every notice sits in a switched-off bucket.
+  const hiddenCount = () => (props.alerts?.length ?? 0) - filteredAlerts().length;
+
+  const showHidden = () => {
+    if (delayAlerts().length > 0) setShowDelays(true);
+    if (rszAlerts().length > 0) setShowRsz(true);
+    if (accessAlerts().length > 0) setShowAccess(true);
+  };
 
   return (
     <div class="flex flex-col h-full">
@@ -147,30 +157,48 @@ export function AlertsPanel(props: AlertsPanelProps) {
       <Show
         when={filteredAlerts().length > 0}
         fallback={
-          <Show
-            when={props.freshness !== "unavailable" && props.freshness !== "stale"}
+          <Switch
             fallback={
+              <div class="flex flex-col items-center justify-center px-6 py-10 text-center">
+                <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-live/20 bg-live/10 text-live">
+                  <CheckCircleIcon size={20} />
+                </div>
+
+                <p class="text-sm font-medium text-foreground">
+                  {t("No alerts in selected filters")}
+                </p>
+                <p class="mt-1 max-w-xs text-xs leading-relaxed text-muted-foreground">
+                  {t(
+                    "Toggle on Slow Zones or Accessibility above to view active advisories and outages.",
+                  )}
+                </p>
+              </div>
+            }
+          >
+            <Match when={props.freshness === "unavailable" || props.freshness === "stale"}>
               <ServiceAvailabilityNotice
                 freshness={props.freshness}
                 agencyName={props.agencyName}
               />
-            }
-          >
-            <div class="flex flex-col items-center justify-center px-6 py-10 text-center">
-              <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-live/20 bg-live/10 text-live">
-                <CheckCircleIcon size={20} />
+            </Match>
+            <Match when={hiddenCount() > 0}>
+              <div class="flex flex-col items-center justify-center px-6 py-10 text-center">
+                <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground">
+                  <AlertIcon size={20} />
+                </div>
+                <p class="text-sm font-medium text-foreground">
+                  {plural("Notices hidden by filters", hiddenCount())}
+                </p>
+                <button
+                  type="button"
+                  onClick={showHidden}
+                  class="mt-3 cursor-pointer rounded-lg border border-border bg-muted px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+                >
+                  {plural("Show hidden notices", hiddenCount())}
+                </button>
               </div>
-
-              <p class="text-sm font-medium text-foreground">
-                {t("No alerts in selected filters")}
-              </p>
-              <p class="mt-1 max-w-xs text-xs leading-relaxed text-muted-foreground">
-                {t(
-                  "Toggle on Slow Zones or Accessibility above to view active advisories and outages.",
-                )}
-              </p>
-            </div>
-          </Show>
+            </Match>
+          </Switch>
         }
       >
         <div class="flex flex-col gap-2 overflow-y-auto">

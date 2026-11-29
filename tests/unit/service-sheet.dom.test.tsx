@@ -49,7 +49,7 @@ import { createMemoryPreferencesStorage } from "~/infrastructure/storage/Prefere
 import { DEFAULT_PREFERENCES } from "~/domain/preferences/UserPreferences";
 import type { SheetTab } from "~/lib/shellSession";
 import type { FreshnessState } from "~/agencies/types";
-import { toUpcomingClosures } from "~/domain/serviceAlerts";
+import { toUpcomingClosures, type ServiceAlert } from "~/domain/serviceAlerts";
 import { makeTestNetwork, makeTestProvider } from "../helpers/agency-fixtures";
 import { makeAgencyAlert } from "../helpers/fixtures";
 import {
@@ -128,6 +128,72 @@ describe("ServiceSheetModal upcoming notices", () => {
     expect(screen.getByText("36")).toBeDefined();
     expect(screen.queryByText("No upcoming closures")).toBeNull();
     expect(screen.queryByText("Affected section:")).toBeNull();
+  });
+});
+
+describe("ServiceSheetModal notices hidden by filters", () => {
+  const hiddenNotice = (id: string, kind: "slow-service" | "accessibility"): ServiceAlert => ({
+    id,
+    scope: "line",
+    lineName: "Line A",
+    title: `Notice ${id}`,
+    description: "",
+    kind,
+    severity: "normal",
+    updatedAt: 1,
+    updatedAtLabel: "Now",
+  });
+
+  function renderAlerts(alerts: () => ServiceAlert[]) {
+    render(() => (
+      <UserPreferencesProvider>
+        <BottomPillNav
+          agencyId="sample"
+          activeSheet="alerts"
+          freshness="live"
+          onToggleSheet={() => {}}
+          alerts={alerts()}
+        />
+      </UserPreferencesProvider>
+    ));
+  }
+
+  it.each([
+    ["slow-service", "Slow Zones 1"],
+    ["accessibility", "Accessibility 1"],
+  ] as const)(
+    "names a hidden %s notice instead of declaring the panel clear",
+    async (kind, toggle) => {
+      renderAlerts(() => [hiddenNotice("one", kind)]);
+
+      expect(screen.getByRole("tab", { name: "Alerts 1" })).toBeDefined();
+      expect(screen.getByText("1 notice hidden by filters")).toBeDefined();
+      expect(screen.queryByText("No alerts in selected filters")).toBeNull();
+
+      await fireEvent.click(screen.getByRole("button", { name: "Show hidden notice" }));
+
+      expect(screen.getByRole("heading", { name: "Notice one" })).toBeDefined();
+      expect(screen.getByRole("button", { name: toggle, pressed: true })).toBeDefined();
+      expect(screen.queryByText("1 notice hidden by filters")).toBeNull();
+    },
+  );
+
+  it("reveals every hidden bucket holding notices and clears only when none remain", async () => {
+    const [alerts, setAlerts] = createSignal([
+      hiddenNotice("slow", "slow-service"),
+      hiddenNotice("lift", "accessibility"),
+    ]);
+    renderAlerts(alerts);
+    expect(screen.getByText("2 notices hidden by filters")).toBeDefined();
+
+    await fireEvent.click(screen.getByRole("button", { name: "Show hidden notices" }));
+    expect(screen.getByRole("heading", { name: "Notice slow" })).toBeDefined();
+    expect(screen.getByRole("heading", { name: "Notice lift" })).toBeDefined();
+
+    setAlerts([]);
+    flush();
+    expect(screen.getByText("No alerts in selected filters")).toBeDefined();
+    expect(screen.queryByRole("button", { name: /Show hidden notice/ })).toBeNull();
   });
 });
 

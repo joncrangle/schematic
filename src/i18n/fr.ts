@@ -228,6 +228,14 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   "No alerts in selected filters": "Aucune alerte selon les filtres sélectionnés",
   "Toggle on Slow Zones or Accessibility above to view active advisories and outages.":
     "Activez Zones lentes ou Accessibilité ci-dessus pour voir les avis et les pannes en cours.",
+  "Notices hidden by filters": {
+    one: "{{count}} avis masqué par les filtres",
+    other: "{{count}} avis masqués par les filtres",
+  },
+  "Show hidden notices": {
+    one: "Afficher l’avis masqué",
+    other: "Afficher les avis masqués",
+  },
   "No upcoming closures": "Aucune fermeture à venir",
   "No upcoming planned closures or scheduled maintenance at this time.":
     "Aucune fermeture ni maintenance planifiée à venir pour le moment.",
