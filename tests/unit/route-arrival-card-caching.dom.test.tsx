@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { createSignal, flush } from "solid-js";
 import { describe, expect, it, afterEach, beforeEach, vi } from "vitest";
 import { render, screen, cleanup, fireEvent, waitFor } from "@solidjs/testing-library";
 import { QueryClientProvider } from "@tanstack/solid-query";
@@ -13,6 +14,7 @@ import { fr } from "~/i18n/fr";
 import { DEFAULT_PREFERENCES } from "~/domain/preferences/UserPreferences";
 import type { PreferencesStorage } from "~/infrastructure/storage/PreferencesStorage";
 import { createMockAgencySession } from "../helpers/mockAgencySession";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
 import type {
   NearbyRouteArrival,
   NearbyStationArrival,
@@ -604,6 +606,75 @@ describe("a merged station card tracks the line it names", () => {
 
     await waitFor(() => expect(screen.getByTitle(NORTHBOUND_STOP)).toBeDefined());
     expect(screen.queryByTitle(SOUTHBOUND_STOP)).toBeNull();
+  });
+});
+
+describe("a station card where only the second line departs", () => {
+  // The first listed line terminates here, so only the second one departs.
+  const ARRIVING_STOP = "Arriving Line Only Stop";
+  const DEPARTING_STOP = "Departing Line Only Stop";
+  const [hub] = makeStationSchematic(["Harbour Loop"], "out").stationIndex!;
+  const departing = {
+    lineId: "out",
+    directionId: 0 as const,
+    label: "Outbound",
+    times: [Date.now() + 180_000],
+  };
+  const terminusStation: NearbyStationArrival = {
+    ...stationFixture("sample"),
+    id: hub!.id,
+    stationName: hub!.name,
+    lineIds: ["in", "out"],
+    arrivals: [departing],
+  };
+
+  function seedBothLines(): void {
+    for (const [routeId, name] of [
+      ["in", ARRIVING_STOP],
+      ["out", DEPARTING_STOP],
+    ] as const) {
+      queryClient.setQueryData(ROUTE_TRACKING_KEY("sample", routeId, 0), {
+        ...mockTrackingDataEastbound,
+        stops: [{ id: routeId, name, lat: 43.5, lon: -79.5, routes: [routeId], wheelchair: 1 }],
+      });
+    }
+  }
+
+  it("tracks the line that departs, not the first line listed", () => {
+    seedBothLines();
+
+    renderStation({ station: terminusStation, allowExpand: true, isExpanded: true });
+
+    expect(screen.getByTitle(DEPARTING_STOP)).toBeDefined();
+    expect(screen.queryByTitle(ARRIVING_STOP)).toBeNull();
+  });
+
+  it("keeps the tracked line while open, then follows the departures once closed", () => {
+    seedBothLines();
+    const [station, setStation] = createSignal(terminusStation);
+    const [expanded, setExpanded] = createSignal(true);
+    render(() => (
+      <UserPreferencesProvider>
+        <StationArrivalCard station={station()} allowExpand isExpanded={expanded()} />
+      </UserPreferencesProvider>
+    ));
+
+    setStation({
+      ...terminusStation,
+      arrivals: [{ ...departing, lineId: "in", label: "Inbound" }, departing],
+    });
+    flush();
+
+    expect(screen.getByTitle(DEPARTING_STOP)).toBeDefined();
+    expect(screen.queryByTitle(ARRIVING_STOP)).toBeNull();
+
+    setExpanded(false);
+    flush();
+    setExpanded(true);
+    flush();
+
+    expect(screen.getByTitle(ARRIVING_STOP)).toBeDefined();
+    expect(screen.queryByTitle(DEPARTING_STOP)).toBeNull();
   });
 });
 

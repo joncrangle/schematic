@@ -43,7 +43,22 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
   const { t, locale } = i18n;
   const userPrefs = useUserPreferences();
   const cardAgencyId = () => props.station?.agencyId ?? "";
-  const lineId = () => props.station?.lineIds?.[0];
+  const isExpanded = () => props.isExpanded === true;
+  // A line that only terminates here has no strip to track, so prefer one that departs.
+  // An open card keeps its line, so a refresh can't swap the strip under the rider.
+  const trackedLine = createMemo<{
+    stationId: string | undefined;
+    expanded: boolean;
+    lineId: string | undefined;
+  }>((previous) => {
+    const stationId = props.station?.id;
+    const expanded = isExpanded();
+    if (expanded && previous?.expanded && previous.stationId === stationId) return previous;
+    const lineIds = props.station?.lineIds ?? [];
+    const departing = lineIds.find((id) => props.station?.arrivals?.some((g) => g.lineId === id));
+    return { stationId, expanded, lineId: departing ?? lineIds[0] };
+  });
+  const lineId = () => trackedLine().lineId;
   const trackingRouteId = () =>
     props.station?.trackingRouteId ?? (props.station?.livePredictionsOnly ? undefined : lineId());
   const stationTitle = () =>
@@ -65,9 +80,8 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
   const fallbackStationId = () => (props.station?.id ?? "").split(":")[0] ?? "";
   const canExpand = () =>
     Boolean(props.station && props.allowExpand === true && trackingRouteId() !== undefined);
-  const isExpanded = () => props.isExpanded === true;
   // The route and the direction of one expanded strip must come from the same
-  // place. The route is `lineIds[0]` while `arrivals` is stored in time order,
+  // place. The route is the tracked line while `arrivals` is stored in time order,
   // so `arrivals[0]` is whichever mode departs soonest, not the mode the route
   // belongs to. Picking each independently put one mode's direction on another
   // mode's train: at a station where ION and route 7 both call, a bus leaving
@@ -100,7 +114,7 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
   const activeDirectionId = createMemo<0 | 1>(() => {
     const line = lineId();
     const chosen = chosenDirection();
-    if (chosen?.lineId === line) return chosen.directionId;
+    if (chosen && chosen.lineId === line) return chosen.directionId;
     return untrack(() => statedDirectionFor(line));
   });
   const trackingTarget = createMemo(() => {
