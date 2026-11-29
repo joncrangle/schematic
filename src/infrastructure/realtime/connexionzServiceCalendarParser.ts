@@ -2,6 +2,7 @@ import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
 import { stripHtml } from "./stripHtml";
 import { parseWallClock } from "./wallClock";
 import {
+  amendmentClauses,
   assertClosedDocument,
   isStopOnlyNotice,
   STOP_NOTICE_CATEGORY,
@@ -28,6 +29,11 @@ const NEW_MARKER = /<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*<\/i>/giu;
 const ALL_ROUTES = /^(?:all|all routes|system ?wide)$/iu;
 /** An exclusion names the routes a notice spares, so it never narrows scope to them. */
 const EXCLUSION = /\b(?:except(?:ing)?|excluding|other than|with the exception of|but not)\b/iu;
+/** In amendment prose, exclusion wording counts only when routes follow it. */
+const ROUTE_EXCLUSION =
+  /\b(?:except(?:ing)?|excluding|other than|with the exception of|but not)\s+(?:(?:for|on|of|the|all|bus)\s+){0,3}(?:routes?\s*[0-9]|[0-9]{1,3}[a-z]{0,2}(?:$|\s*[,&;.)]|\s+and\b))/iu;
+const DISRUPTION =
+  /\bno\s+(?:[a-z0-9&,-]+\s+){0,5}?(?:service|bus(?:es)?|routes?)\b|\b(?:cancell?[a-z]*|clos(?:ed|ures?|ing)|suspen[a-z]+|discontinu[a-z]+|detour[a-z]*|re-?rout[a-z]+|delay[a-z]*|unavailable)\b|\b(?:not|won['’]t)\s+(?:be\s+)?(?:operat|run|serv|stop)[a-z]*/iu;
 const NAMED_ROUTES =
   /\broutes?\s+([0-9]{1,3}[a-z]{0,2}(?:\s*(?:,|&|\/|\band\b)\s*[0-9]{1,3}[a-z]{0,2}\b)*)\b/giu;
 
@@ -116,13 +122,18 @@ function routeIds(
   return [...new Set(ids)].sort();
 }
 
-/** The routes an amendment names; unnamed or exclusionary wording stays systemwide. */
+/** The routes named where an amendment states its disruption; otherwise systemwide. */
 function amendmentRouteIds(
   service: string,
   routeNames: Readonly<Record<string, readonly string[]>>,
 ): string[] {
-  if (EXCLUSION.test(service)) return [];
-  const labels = [...service.matchAll(NAMED_ROUTES)].map((match) => match[1]!);
+  const clauses = amendmentClauses(service);
+  const disrupted = clauses.filter((clause) => DISRUPTION.test(clause));
+  const stated = disrupted.length > 0 ? disrupted : clauses;
+  if (stated.some((clause) => ROUTE_EXCLUSION.test(clause))) return [];
+  const labels = stated.flatMap((clause) =>
+    [...clause.matchAll(NAMED_ROUTES)].map((match) => match[1]!),
+  );
   return labels.length > 0 ? routeIds(labels.join(", "), routeNames) : [];
 }
 

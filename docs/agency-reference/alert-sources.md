@@ -422,10 +422,12 @@ line sets its period. An amendment or alert that only restricts stops is
 `stopScoped` with the category `Stop notice`. An unreadable date keeps the
 notice visible and marks the read partial. `routeNames` maps canonical IDs to
 published labels; other labels keep their published token, and `All routes` is
-systemwide. An amendment is scoped to the routes it names as `Route N`. Wording
-that excludes routes (`except`, `excluding`, `other than`) stays systemwide and
-never scopes a notice to the excluded route. The daemon accepts the same
-`routeNames`, requires `timeZone` and emits `expires_at` for a stated end.
+systemwide. An amendment is scoped to the routes named as `Route N` in the
+clause that states the disruption; a route said to operate normally is left out.
+`except`, `excluding` or `other than` followed by routes keeps an amendment
+systemwide, as does any exclusion in an alert's route cell. The daemon accepts
+the same `routeNames`, requires `timeZone` and emits `expires_at` for a stated
+end.
 
 ### `route-alert-cards`
 

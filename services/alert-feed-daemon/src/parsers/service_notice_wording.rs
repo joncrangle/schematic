@@ -20,6 +20,12 @@ static STOP_WORDING: LazyLock<[Regex; 4]> = LazyLock::new(|| {
 /// Street abbreviations whose period would otherwise end a sentence.
 static ABBREVIATION: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)\b(Ave|Blvd|St|Dr|Rd|Mt|Pl|Ct|Pkwy)\.").unwrap());
+static SENTENCE_BREAK: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"([.!?])\s+([A-Z])|;").unwrap());
+/// A route said to keep running opens its own clause, punctuated or not.
+static UNAFFECTED_ROUTE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\b(routes?\s+[0-9]{1,3}[a-z]{0,2}\s+(?:will\s+)?(?:operates?|runs?)\s+(?:normally|as\s+(?:usual|normal|scheduled)))").unwrap()
+});
 /// Wording that reaches whole routes, even beside a stop restriction.
 static ROUTE_WIDE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)\b(?:detour(?:s|ed|ing)?|re-?rout(?:e|es|ed|ing)|delay(?:s|ed)?|(?:all|any) (?:bus )?stops|routes? [0-9]{1,3}[a-z]{0,2} (?:service )?(?:is |are |will be |has been )?(?:suspended|cancell?ed))\b|(?:^|[.!?;,\n]\s*)(?:all )?(?:bus )?service (?:is |will be )?suspended\b").unwrap()
@@ -31,6 +37,17 @@ static OTHER_DISRUPTION: LazyLock<Regex> = LazyLock::new(|| {
 /// A page cut off in transit lacks its closing tag and must not read as complete.
 pub fn is_closed_document(html: &str) -> bool {
     CLOSED_DOCUMENT.is_match(html)
+}
+
+/// The sentences and unaffected-route asides of a one-line amendment.
+pub fn amendment_clauses(text: &str) -> Vec<String> {
+    let text = ABBREVIATION.replace_all(text, "$1");
+    let text = UNAFFECTED_ROUTE.replace_all(&text, "\n$1");
+    SENTENCE_BREAK
+        .replace_all(&text, "$1\n$2")
+        .split('\n')
+        .map(str::to_owned)
+        .collect()
 }
 
 /// True when every disruption the text states is a restriction on stops.

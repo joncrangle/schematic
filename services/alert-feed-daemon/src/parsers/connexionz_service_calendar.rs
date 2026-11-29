@@ -1,7 +1,7 @@
 //! Reads the amendment and alert tables of a Connexionz `ServiceCalendar.aspx` page.
 //! Twin of `connexionzServiceCalendarParser.ts`.
 use super::service_notice_wording::{
-    STOP_NOTICE_CATEGORY, is_closed_document, is_stop_only_notice,
+    STOP_NOTICE_CATEGORY, amendment_clauses, is_closed_document, is_stop_only_notice,
 };
 use super::strip_html::strip_html;
 use crate::agencies::ScrapeOutcome;
@@ -46,6 +46,15 @@ static ALL_ROUTES: LazyLock<Regex> =
 /// An exclusion names the routes a notice spares, so it never narrows scope to them.
 static EXCLUSION: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)\b(?:except(?:ing)?|excluding|other than|with the exception of|but not)\b")
+        .unwrap()
+});
+/// In amendment prose, exclusion wording counts only when routes follow it.
+static ROUTE_EXCLUSION: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\b(?:except(?:ing)?|excluding|other than|with the exception of|but not)\s+(?:(?:for|on|of|the|all|bus)\s+){0,3}(?:routes?\s*[0-9]|[0-9]{1,3}[a-z]{0,2}(?:$|\s*[,&;.)]|\s+and\b))")
+        .unwrap()
+});
+static DISRUPTION: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\bno\s+(?:[a-z0-9&,-]+\s+){0,5}?(?:service|bus(?:es)?|routes?)\b|\b(?:cancell?[a-z]*|clos(?:ed|ures?|ing)|suspen[a-z]+|discontinu[a-z]+|detour[a-z]*|re-?rout[a-z]+|delay[a-z]*|unavailable)\b|\b(?:not|won['’]t)\s+(?:be\s+)?(?:operat|run|serv|stop)[a-z]*")
         .unwrap()
 });
 static NAMED_ROUTES: LazyLock<Regex> = LazyLock::new(|| {
@@ -177,13 +186,24 @@ fn route_ids(label: &str, route_names: &BTreeMap<String, Vec<String>>) -> Vec<St
     ids.into_iter().collect()
 }
 
-/// The routes an amendment names; unnamed or exclusionary wording stays systemwide.
+/// The routes named where an amendment states its disruption; otherwise systemwide.
 fn amendment_route_ids(service: &str, route_names: &BTreeMap<String, Vec<String>>) -> Vec<String> {
-    if EXCLUSION.is_match(service) {
+    let clauses = amendment_clauses(service);
+    let disrupted: Vec<&String> = clauses
+        .iter()
+        .filter(|clause| DISRUPTION.is_match(clause))
+        .collect();
+    let stated = if disrupted.is_empty() {
+        clauses.iter().collect()
+    } else {
+        disrupted
+    };
+    if stated.iter().any(|clause| ROUTE_EXCLUSION.is_match(clause)) {
         return Vec::new();
     }
-    let labels: Vec<&str> = NAMED_ROUTES
-        .captures_iter(service)
+    let labels: Vec<&str> = stated
+        .iter()
+        .flat_map(|clause| NAMED_ROUTES.captures_iter(clause))
         .filter_map(|found| found.get(1).map(|m| m.as_str()))
         .collect();
     if labels.is_empty() {

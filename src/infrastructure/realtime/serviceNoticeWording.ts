@@ -11,6 +11,10 @@ const STOP_WORDING = [
 ];
 /** Street abbreviations whose period would otherwise end a sentence. */
 const ABBREVIATION = /\b(Ave|Blvd|St|Dr|Rd|Mt|Pl|Ct|Pkwy)\./giu;
+const SENTENCE_BREAK = /([.!?])\s+([A-Z])|;/gu;
+/** A route said to keep running opens its own clause, punctuated or not. */
+const UNAFFECTED_ROUTE =
+  /\b(routes?\s+[0-9]{1,3}[a-z]{0,2}\s+(?:will\s+)?(?:operates?|runs?)\s+(?:normally|as\s+(?:usual|normal|scheduled)))/giu;
 /** Wording that reaches whole routes, even beside a stop restriction. */
 const ROUTE_WIDE =
   /\b(?:detour(?:s|ed|ing)?|re-?rout(?:e|es|ed|ing)|delay(?:s|ed)?|(?:all|any) (?:bus )?stops|routes? [0-9]{1,3}[a-z]{0,2} (?:service )?(?:is |are |will be |has been )?(?:suspended|cancell?ed))\b|(?:^|[.!?;,\n]\s*)(?:all )?(?:bus )?service (?:is |will be )?suspended\b/iu;
@@ -20,6 +24,15 @@ const OTHER_DISRUPTION =
 /** A page cut off in transit lacks its closing tag and must not read as complete. */
 export function assertClosedDocument(html: string): void {
   if (!CLOSED_DOCUMENT.test(html)) throw new Error("Truncated service page");
+}
+
+/** The sentences and unaffected-route asides of a one-line amendment. */
+export function amendmentClauses(text: string): string[] {
+  return text
+    .replace(ABBREVIATION, "$1")
+    .replace(UNAFFECTED_ROUTE, "\n$1")
+    .replace(SENTENCE_BREAK, "$1\n$2")
+    .split("\n");
 }
 
 /** True when every disruption the text states is a restriction on stops. */
