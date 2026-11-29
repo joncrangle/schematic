@@ -25,10 +25,22 @@
         },
         {
           "x": 380,
-          "y": 1000
+          "y": 490
         },
         {
-          "x": 630,
+          "x": 470,
+          "y": 580
+        },
+        {
+          "x": 470,
+          "y": 900
+        },
+        {
+          "x": 470,
+          "y": 1060
+        },
+        {
+          "x": 660,
           "y": 1250
         },
         {
@@ -47,12 +59,24 @@
           "y": 1250
         },
         {
+          "x": 740,
+          "y": 1250
+        },
+        {
           "x": 780,
-          "y": 1170
+          "y": 1210
+        },
+        {
+          "x": 470,
+          "y": 900
+        },
+        {
+          "x": 470,
+          "y": 580
         },
         {
           "x": 560,
-          "y": 950
+          "y": 490
         },
         {
           "x": 560,
@@ -109,12 +133,12 @@
     {
       "id": "cole-hall",
       "name": "Cole & Hall",
-      "x": 470,
-      "y": 370,
+      "x": 520,
+      "y": 320,
       "lines": ["mI"],
       "label": {
-        "x": 446,
-        "y": 362,
+        "x": 496,
+        "y": 312,
         "anchor": "end"
       }
     },
@@ -122,71 +146,71 @@
       "id": "cole-allen",
       "name": "Cole & Allen",
       "x": 380,
-      "y": 460,
+      "y": 480,
       "lines": ["mI"],
       "label": {
         "x": 354,
-        "y": 460,
+        "y": 480,
         "anchor": "end"
       }
     },
     {
-      "id": "mckinney-routh-s",
-      "name": "McKinney & Routh (S)",
-      "x": 380,
-      "y": 640,
-      "lines": ["mI"],
+      "id": "mckinney-routh",
+      "name": "McKinney & Routh",
+      "x": 470,
+      "y": 740,
+      "lines": ["mI", "mO"],
       "label": {
-        "x": 354,
-        "y": 640,
-        "anchor": "end"
+        "x": 496,
+        "y": 740,
+        "anchor": "start"
       }
     },
     {
-      "id": "mckinney-pearl-s",
-      "name": "McKinney & Pearl (S)",
-      "x": 380,
-      "y": 780,
-      "lines": ["mI"],
+      "id": "mckinney-pearl",
+      "name": "McKinney & Pearl",
+      "x": 470,
+      "y": 860,
+      "lines": ["mI", "mO"],
       "label": {
-        "x": 354,
-        "y": 780,
-        "anchor": "end"
+        "x": 496,
+        "y": 860,
+        "anchor": "start"
       }
     },
     {
       "id": "mckinney-harwood-s",
       "name": "McKinney & Harwood (S)",
-      "x": 380,
-      "y": 900,
+      "x": 470,
+      "y": 980,
       "lines": ["mI"],
       "label": {
-        "x": 354,
-        "y": 900,
+        "x": 446,
+        "y": 980,
         "anchor": "end"
       }
     },
     {
       "id": "st-paul-mckinney",
       "name": "St Paul & McKinney",
-      "x": 380,
-      "y": 1000,
+      "x": 470,
+      "y": 1060,
       "lines": ["mI"],
       "label": {
-        "x": 354,
-        "y": 1000,
+        "x": 446,
+        "y": 1068,
         "anchor": "end"
       }
     },
     {
       "id": "st-paul-ross",
       "name": "St Paul & Ross",
-      "x": 490,
-      "y": 1110,
+      "x": 565,
+      "y": 1155,
       "lines": ["mI"],
       "label": {
-        "x": 466,
-        "y": 1122,
+        "x": 541,
+        "y": 1167,
         "anchor": "end"
       }
     },
@@ -205,60 +229,36 @@
     {
       "id": "olive-ross",
       "name": "Olive & Ross",
-      "x": 710,
-      "y": 1100,
+      "x": 665,
+      "y": 1095,
       "lines": ["mO"],
       "label": {
-        "x": 736,
-        "y": 1094,
+        "x": 691,
+        "y": 1089,
         "anchor": "start"
       }
     },
     {
       "id": "kwp-arts-district",
       "name": "KWP/Arts District",
-      "x": 630,
-      "y": 1020,
+      "x": 595,
+      "y": 1025,
       "lines": ["mO"],
       "label": {
-        "x": 656,
-        "y": 1014,
+        "x": 621,
+        "y": 1019,
         "anchor": "start"
       }
     },
     {
       "id": "olive-colby",
       "name": "Olive & Colby",
-      "x": 560,
+      "x": 520,
       "y": 950,
       "lines": ["mO"],
       "label": {
-        "x": 586,
-        "y": 942,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "mckinney-pearl-n",
-      "name": "McKinney & Pearl (N)",
-      "x": 560,
-      "y": 780,
-      "lines": ["mO"],
-      "label": {
-        "x": 586,
-        "y": 780,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "mckinney-routh-n",
-      "name": "McKinney & Routh (N)",
-      "x": 560,
-      "y": 640,
-      "lines": ["mO"],
-      "label": {
-        "x": 586,
-        "y": 640,
+        "x": 546,
+        "y": 944,
         "anchor": "start"
       }
     },
@@ -282,8 +282,8 @@
       "blackburn-west-village",
       "cole-hall",
       "cole-allen",
-      "mckinney-routh-s",
-      "mckinney-pearl-s",
+      "mckinney-routh",
+      "mckinney-pearl",
       "mckinney-harwood-s",
       "st-paul-mckinney",
       "st-paul-ross",
@@ -294,8 +294,8 @@
       "olive-ross",
       "kwp-arts-district",
       "olive-colby",
-      "mckinney-pearl-n",
-      "mckinney-routh-n",
+      "mckinney-pearl",
+      "mckinney-routh",
       "mckinney-hall",
       "cityplace-mckinney",
       "uptown-station"
@@ -305,23 +305,23 @@
     {
       "line": "mI",
       "num": "M",
-      "x": 415,
-      "y": 550,
+      "x": 532,
+      "y": 262,
       "color": "#6F1931",
       "textColor": "#FFFFFF"
     },
     {
       "line": "mO",
       "num": "M",
-      "x": 525,
-      "y": 860,
+      "x": 688,
+      "y": 358,
       "color": "#6F1931",
       "textColor": "#FFFFFF"
     }
   ],
   "viewport": {
     "bounds": {
-      "minX": 120,
+      "minX": 140,
       "maxX": 980,
       "minY": 40,
       "maxY": 1390
@@ -332,12 +332,18 @@
   "geoProjection": {
     "refLonWest": -96.803763,
     "refLonEast": -96.794103,
-    "refXWest": 380,
-    "refXEast": 840,
+    "refXWest": 442,
+    "refXEast": 809,
     "refLatNorth": 32.809209,
     "refLatSouth": 32.784542,
-    "refYNorth": 200,
-    "refYSouth": 1250
+    "refYNorth": 194,
+    "refYSouth": 1248
+  },
+  "stationAliases": {
+    "McKinney & Routh (N)": "mckinney-routh",
+    "McKinney & Routh (S)": "mckinney-routh",
+    "McKinney & Pearl (N)": "mckinney-pearl",
+    "McKinney & Pearl (S)": "mckinney-pearl"
   },
   "stationIndex": [
     {
@@ -418,46 +424,6 @@
       "lon": -96.803605,
       "lines": ["mI"],
       "platformIds": ["s20"],
-      "departureRouteIds": ["mI"]
-    },
-    {
-      "id": "s34",
-      "schematicId": "mckinney-pearl-n",
-      "name": "McKinney & Pearl (N)",
-      "lat": 32.792665,
-      "lon": -96.802862,
-      "lines": ["mO"],
-      "platformIds": ["s34"],
-      "departureRouteIds": ["mO"]
-    },
-    {
-      "id": "s18",
-      "schematicId": "mckinney-pearl-s",
-      "name": "McKinney & Pearl (S)",
-      "lat": 32.793128,
-      "lon": -96.802873,
-      "lines": ["mI"],
-      "platformIds": ["s18"],
-      "departureRouteIds": ["mI"]
-    },
-    {
-      "id": "s37",
-      "schematicId": "mckinney-routh-n",
-      "name": "McKinney & Routh (N)",
-      "lat": 32.796147,
-      "lon": -96.801726,
-      "lines": ["mO"],
-      "platformIds": ["s37"],
-      "departureRouteIds": ["mO"]
-    },
-    {
-      "id": "s15",
-      "schematicId": "mckinney-routh-s",
-      "name": "McKinney & Routh (S)",
-      "lat": 32.796581,
-      "lon": -96.80177,
-      "lines": ["mI"],
-      "platformIds": ["s15"],
       "departureRouteIds": ["mI"]
     },
     {
@@ -724,6 +690,26 @@
       "lon": -96.7960478559635,
       "lines": ["mI", "mO"],
       "platformIds": ["s02"],
+      "departureRouteIds": ["mI", "mO"]
+    },
+    {
+      "id": "mckinney-pearl",
+      "schematicId": "mckinney-pearl",
+      "name": "McKinney & Pearl",
+      "lat": 32.793128,
+      "lon": -96.802873,
+      "lines": ["mI", "mO"],
+      "platformIds": ["s18", "s34"],
+      "departureRouteIds": ["mI", "mO"]
+    },
+    {
+      "id": "mckinney-routh",
+      "schematicId": "mckinney-routh",
+      "name": "McKinney & Routh",
+      "lat": 32.796581,
+      "lon": -96.80177,
+      "lines": ["mI", "mO"],
+      "platformIds": ["s15", "s37"],
       "departureRouteIds": ["mI", "mO"]
     }
   ]
