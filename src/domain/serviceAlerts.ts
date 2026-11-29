@@ -106,10 +106,6 @@ function lineIdForAlert(alert: AgencyAlert): string | undefined {
   return alert.affectedLineIds?.[0] ?? alert.affectedRouteIds?.[0];
 }
 
-function isSubwayScopedAlert(alert: AgencyAlert): boolean {
-  return (alert.affectedLineIds?.length ?? 0) > 0 || (alert.affectedRouteIds?.length ?? 0) === 0;
-}
-
 function cleanAlertTitle(title: string | undefined): string {
   return (title || "")
     .trim()
@@ -158,7 +154,12 @@ function upcomingSegment(alert: AgencyAlert, presentation: ServiceAlertPresentat
   const from = alert.fromStation?.stationName;
   const to = alert.toStation?.stationName;
   if (from && to) return presentation.segment?.(from, to) ?? `${from} to ${to}`;
-  const stations = [...new Set(alert.affectedStations?.map((station) => station.stationName))];
+  const targeted = alert.targets?.flatMap((t) => (t.station ? [t.station] : [])) ?? [];
+  const stations = [
+    ...new Set(
+      [...(alert.affectedStations ?? []), ...targeted].map((station) => station.stationName),
+    ),
+  ];
   const named = from ?? to ?? stations.join(", ");
   if (named) return named;
   if (alert.scope === "station") return presentation.affectedStops ?? "Affected stops";
@@ -186,10 +187,7 @@ export function toServiceAlerts(
   presentation: ServiceAlertPresentation = {},
 ): ServiceAlert[] {
   const activeAlerts = alerts.filter(
-    (alert) =>
-      alert.lifecycle === "active" &&
-      alert.kind !== "upcoming" &&
-      (alert.kind !== "slow-service" || isSubwayScopedAlert(alert)),
+    (alert) => alert.lifecycle === "active" && alert.kind !== "upcoming",
   );
   return uniqueAlerts(activeAlerts).map((alert) => {
     const lineId = lineIdForAlert(alert);
@@ -212,15 +210,14 @@ export function toServiceAlerts(
       ...lineDetails(
         lineId,
         schematic,
-        alert.affectedLineIds?.length
-          ? (presentation.line?.(lineId!) ?? lineId!)
+        lineId && alert.affectedLineIds?.length
+          ? (presentation.line?.(lineId) ?? lineId)
           : alert.kind === "accessibility"
             ? (presentation.accessibility ?? "Accessibility")
-            : alert.affectedRouteIds?.length
-              ? lineId!
-              : alert.scope === "station"
+            : (lineId ??
+              (alert.scope === "station"
                 ? (presentation.affectedStops ?? "Affected stops")
-                : (presentation.systemwide ?? "Systemwide"),
+                : (presentation.systemwide ?? "Systemwide"))),
       ),
       title,
       description,
