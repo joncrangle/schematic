@@ -472,10 +472,10 @@ describe("registry fail-fast registration", () => {
         startsAt: Date.UTC(2026, 7, 31, 11),
         endsAt: Date.UTC(2026, 8, 4, 23),
         affectedStations: [
-          { stationName: "9001" },
-          { stationName: "9002" },
-          { stationName: "9003" },
-          { stationName: "9004" },
+          { stationName: "9001", unresolvedStopId: true },
+          { stationName: "9002", unresolvedStopId: true },
+          { stationName: "9003", unresolvedStopId: true },
+          { stationName: "9004", unresolvedStopId: true },
         ],
       }),
     ]);

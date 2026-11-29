@@ -277,26 +277,26 @@ describe("AgencyTaskRunner public seams", () => {
     );
     const titles: string[] = [];
     const subscription: PushSubscriptionRecord = {
-            id: "sub",
-            endpoint: "https://push.example.com/sub",
-            p256dh: "key",
-            auth: "auth",
-            favouriteLines: [],
-            favouriteStations: [],
-            favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "90001" }],
-            commuteSchedules: [
-              {
-                id: "always",
-                label: "Always",
-                enabled: true,
-                days: [0, 1, 2, 3, 4, 5, 6],
-                start: "00:00",
-                end: "23:59",
-              },
-            ],
-            timezone: "UTC",
-            createdAt: now,
-            updatedAt: now,
+      id: "sub",
+      endpoint: "https://push.example.com/sub",
+      p256dh: "key",
+      auth: "auth",
+      favouriteLines: [],
+      favouriteStations: [],
+      favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "90001" }],
+      commuteSchedules: [
+        {
+          id: "always",
+          label: "Always",
+          enabled: true,
+          days: [0, 1, 2, 3, 4, 5, 6],
+          start: "00:00",
+          end: "23:59",
+        },
+      ],
+      timezone: "UTC",
+      createdAt: now,
+      updatedAt: now,
     };
     const repository = createMemorySubscriptionRepository();
     const dependencies = Layer.merge(
