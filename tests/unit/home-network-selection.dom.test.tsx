@@ -14,6 +14,7 @@ import { queryClient } from "~/lib/queryClient";
 import { fetchRouteTracking } from "~/services/surface/SurfaceClient";
 import type { RouteTrackingData } from "~/domain/surface/types";
 import type { InterchangeFocus } from "~/components/map/interchange-navigation";
+import type { FreshnessState } from "~/agencies/types";
 import type { RouteEnlargeRequest, TargetedRouteTracking } from "~/lib/routeTrackingLifecycle";
 
 vi.mock("@solidjs/meta", () => ({ Title: () => null }));
@@ -27,6 +28,7 @@ vi.mock("~/components/map/NetworkMap", () => ({
     onEnlargeRoute: (request: RouteEnlargeRequest) => void;
     tracking: TargetedRouteTracking;
     onTemporaryAgencyView: (focus: InterchangeFocus) => void;
+    alertsFreshness: FreshnessState | undefined;
   }) => (
     <>
       <div aria-label="Network map">{props.provider.manifest.name}</div>
@@ -49,6 +51,7 @@ vi.mock("~/components/map/NetworkMap", () => ({
       >
         View connecting network
       </button>
+      <output aria-label="Map alert freshness">{props.alertsFreshness}</output>
       <output aria-label="Tracked route">{props.tracking.data()?.route.longName}</output>
     </>
   ),
@@ -145,6 +148,21 @@ it("restores a saved manual network after preference hydration without a locatio
     expect(screen.getByLabelText("Network map").textContent).toBe("Alpha Transit"),
   );
   expect(screen.queryByText("Choose your transit network")).toBeNull();
+  ladder.dispose();
+});
+
+it("passes the snapshot freshness to the network map", async () => {
+  vi.mocked(fetch).mockImplementation(async () =>
+    Response.json({ agencyId: "alpha", generatedAt: Date.now(), freshness: "stale", alerts: [] }),
+  );
+  localStorage.setItem(
+    PREFERENCES_STORAGE_KEY,
+    encodeUserPreferences({ ...DEFAULT_PREFERENCES, agency: "alpha" }),
+  );
+  const ladder = mountHome();
+  await waitFor(() =>
+    expect(screen.getByLabelText("Map alert freshness").textContent).toBe("stale"),
+  );
   ladder.dispose();
 });
 

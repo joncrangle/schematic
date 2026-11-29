@@ -103,6 +103,7 @@ describe("StationPopover accessibility alerts", () => {
     expect(await screen.findByText("Les alertes de service sont peut-être périmées")).toBeDefined();
     expect(screen.queryByText("Service alerts may be out of date")).toBeNull();
   });
+
   it("does not claim normal service from stale informational alerts", () => {
     render(() => (
       <UserPreferencesProvider storage={createMemoryPreferencesStorage()}>
@@ -123,6 +124,7 @@ describe("StationPopover accessibility alerts", () => {
     expect(screen.getAllByText("Service alerts may be out of date")).toHaveLength(1);
     expect(screen.queryByText("Normal Service")).toBeNull();
   });
+
   it("makes a long station-access warning fully readable", () => {
     renderPopover(makeAccessibilityAlert({ title, description }));
 

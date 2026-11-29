@@ -56,6 +56,42 @@ import {
 
 afterEach(cleanup);
 
+describe("BottomPillNav", () => {
+  it.each([
+    ["stale", 0, "Service alerts may be out of date"],
+    ["stale", 2, "Service alerts may be out of date"],
+    ["unavailable", 0, "Live alerts unavailable"],
+    ["unavailable", 2, "Live alerts unavailable"],
+  ] as const)(
+    "labels the Alerts tab indicator when a snapshot is %s with %i alerts",
+    (state, alertCount, label) => {
+      const [freshness, setFreshness] = createSignal<"live" | "stale" | "unavailable">("live");
+      render(() => (
+        <UserPreferencesProvider>
+          <BottomPillNav
+            agencyId="sample"
+            activeSheet={null}
+            freshness={freshness()}
+            onToggleSheet={() => {}}
+            alertCount={alertCount}
+          />
+        </UserPreferencesProvider>
+      ));
+      expect(screen.queryByRole("img", { name: label })).toBeNull();
+
+      setFreshness(state);
+      flush();
+      expect(
+        within(screen.getByRole("button", { name: /Alerts/ })).getByRole("img", { name: label }),
+      ).toBeDefined();
+
+      setFreshness("live");
+      flush();
+      expect(screen.queryByRole("img", { name: label })).toBeNull();
+    },
+  );
+});
+
 describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () => {
   it("keeps cached accessibility alerts reachable after a live-to-stale transition", async () => {
     const [freshness, setFreshness] = createSignal<"live" | "stale">("live");
@@ -87,6 +123,7 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
     await fireEvent.click(screen.getByRole("button", { name: /Accessibility/ }));
     expect(screen.getByText("Central elevator outage")).toBeDefined();
   });
+
   it.each([
     ["alerts", "stale"],
     ["alerts", "unavailable"],
@@ -110,35 +147,6 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
     ).toBeDefined();
     expect(screen.queryByText("No alerts in selected filters")).toBeNull();
     expect(screen.queryByText("No upcoming closures")).toBeNull();
-  });
-  it.each([
-    ["stale", "Service alerts may be out of date"],
-    ["unavailable", "Live alerts unavailable"],
-  ] as const)("labels the Alerts tab indicator when an empty snapshot is %s", (state, label) => {
-    const [freshness, setFreshness] = createSignal<"live" | "stale" | "unavailable">("live");
-    render(() => (
-      <UserPreferencesProvider>
-        <BottomPillNav
-          agencyId="sample"
-          activeSheet={null}
-          freshness={freshness()}
-          onToggleSheet={() => {}}
-          alerts={[]}
-        />
-      </UserPreferencesProvider>
-    ));
-    expect(screen.queryByRole("img", { name: label })).toBeNull();
-
-    setFreshness(state);
-    flush();
-    expect(
-      within(screen.getByRole("button", { name: /Alerts/ })).getByRole("img", { name: label }),
-    ).toBeDefined();
-
-    setFreshness("live");
-    flush();
-    expect(screen.queryByRole("img", { name: label })).toBeNull();
-    expect(screen.getByRole("button", { name: "Alerts" })).toBeDefined();
   });
 
   const dialog = () => screen.queryByRole("dialog", { name: "Service information" });

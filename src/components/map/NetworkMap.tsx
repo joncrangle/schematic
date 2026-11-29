@@ -96,8 +96,8 @@ export interface NetworkMapProps {
   /** Snapshot projection: overlay segments, station severities, accessibility outages. */
   readonly projection: MapProjection;
   readonly alerts?: StationAlerts;
-  /** Freshness of the snapshot behind `projection` and `alerts`. */
-  readonly alertsFreshness?: FreshnessState;
+  /** Freshness of the snapshot behind `projection` and `alerts`; undefined means unavailable. */
+  readonly alertsFreshness: FreshnessState | undefined;
   readonly tracking?: TargetedRouteTracking;
   readonly onClearTargetedRoute?: () => void;
   readonly onEnlargeRoute?: (request: RouteEnlargeRequest) => void;
@@ -327,7 +327,7 @@ function stationMarkerStatus(
   freshness: FreshnessState | undefined,
   severity: StationMarkerStatus | undefined,
 ): StationMarkerStatus {
-  if (freshness === "unavailable") return "unavailable";
+  if (freshness === undefined || freshness === "unavailable") return severity ?? "unavailable";
   return severity ?? (freshness === "stale" ? "stale" : "normal");
 }
 
@@ -605,9 +605,9 @@ function SchematicCanvas(props: SchematicCanvasProps) {
       : undefined;
   });
 
-  const selectedAlertsFreshness = () =>
+  const selectedAlertsFreshness = (): FreshnessState =>
     selectedStation()?.provider.manifest.id === props.provider.manifest.id
-      ? props.alertsFreshness()
+      ? (props.alertsFreshness() ?? "unavailable")
       : peerAlerts.freshness().state;
 
   const activeStatusSegments = () => props.projection().statusOverlaySegments;

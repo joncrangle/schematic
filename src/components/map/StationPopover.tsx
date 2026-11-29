@@ -69,19 +69,22 @@ export function StationPopover(props: StationPopoverProps) {
 
   const groupedAccessibilityOutages = () => getGroupedStationOutages(relevantAlerts());
 
+  const reportedStatus = () =>
+    getStationOverallStatus(uniqueServiceAlerts(), props.station.lines, props.station.id);
+
+  // Stale evidence may report a disruption, never an all-clear.
+  const staleWithoutDisruption = () =>
+    props.alertsAvailable !== false &&
+    props.alertsFreshness === "stale" &&
+    reportedStatus().text === "Normal Service";
+
   const overallStatus = () => {
     if (props.alertsAvailable === false) {
       return { text: "Live alerts unavailable", color: "text-muted-foreground" };
     }
-    const status = getStationOverallStatus(
-      uniqueServiceAlerts(),
-      props.station.lines,
-      props.station.id,
-    );
-    // Stale evidence may report a disruption, never an all-clear.
-    return props.alertsFreshness === "stale" && status.text === "Normal Service"
+    return staleWithoutDisruption()
       ? { text: "Service alerts may be out of date", color: "text-warning-400" }
-      : status;
+      : reportedStatus();
   };
 
   const overallStatusLabel = () => {
@@ -163,12 +166,7 @@ export function StationPopover(props: StationPopoverProps) {
         data-testid="station-popover-content"
         class="min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain touch-pan-y pr-2 flex flex-col gap-2.5"
       >
-        <Show
-          when={
-            props.alertsFreshness === "stale" &&
-            overallStatus().text !== "Service alerts may be out of date"
-          }
-        >
+        <Show when={props.alertsFreshness === "stale" && !staleWithoutDisruption()}>
           <p class="text-[11px] text-warning-400">{t("Service alerts may be out of date")}</p>
         </Show>
         {/* Live departures, one labeled section per serving agency */}

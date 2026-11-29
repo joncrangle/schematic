@@ -20,13 +20,27 @@ export interface BottomPillNavProps {
   agencyName?: string;
 }
 
+const ALERTS_DOT_CLASS = {
+  unavailable: "bg-muted-foreground",
+  stale: "bg-warning-400",
+  alerts: "bg-warning-400",
+  live: "bg-live",
+} as const;
+
 export function BottomPillNav(props: BottomPillNavProps) {
   const { t } = useI18n();
   const alertCount = () => props.alertCount ?? props.alerts?.length ?? 0;
   const upcomingCount = () => props.upcomingCount ?? props.upcomingClosures?.length ?? 0;
+  // Dot colour and label both derive from this, so they cannot disagree.
+  const alertsIndicator = (): keyof typeof ALERTS_DOT_CLASS => {
+    if (props.freshness === "unavailable") return "unavailable";
+    if (props.freshness === "stale") return "stale";
+    return alertCount() > 0 ? "alerts" : "live";
+  };
   const alertsEvidenceNotice = () => {
-    if (props.freshness === "unavailable") return t("Live alerts unavailable");
-    if (props.freshness === "stale") return t("Service alerts may be out of date");
+    const indicator = alertsIndicator();
+    if (indicator === "unavailable") return t("Live alerts unavailable");
+    if (indicator === "stale") return t("Service alerts may be out of date");
     return undefined;
   };
 
@@ -92,11 +106,7 @@ export function BottomPillNav(props: BottomPillNavProps) {
                   class={cn(
                     "h-2 w-2 rounded-full",
                     tab().id === "alerts"
-                      ? props.freshness === "unavailable"
-                        ? "bg-muted-foreground"
-                        : alertCount() > 0 || props.freshness === "stale"
-                          ? "bg-warning-400"
-                          : "bg-live"
+                      ? ALERTS_DOT_CLASS[alertsIndicator()]
                       : "bg-muted-foreground",
                   )}
                 />

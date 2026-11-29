@@ -107,6 +107,7 @@ function renderWalkingMap(onSwitch = vi.fn()) {
               stationAccessibilityOutages: new Set(),
             }}
             interchangeBadgeVisibility={() => "compact"}
+            alertsFreshness="live"
             onTemporaryAgencyView={onSwitch}
           />
         </NearbyCoordinationProvider>
