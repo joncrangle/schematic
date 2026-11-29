@@ -206,6 +206,74 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     ]);
   });
 
+  it.each([
+    { sourceAgencyIds: undefined, format: "protobuf" as const },
+    { sourceAgencyIds: ["operator-a"], format: "protobuf" as const },
+    { sourceAgencyIds: undefined, format: "json" as const },
+  ])(
+    "decodes only included routes from a shared $format alert feed, agencies=$sourceAgencyIds",
+    async ({ sourceAgencyIds, format }) => {
+      const entities: {
+        id: string;
+        effect?: number;
+        selectors: { agencyId?: string; routeId?: string; tripId?: string; stopId?: string }[];
+      }[] = [
+        { id: "ours", selectors: [{ routeId: "A" }] },
+        { id: "ours-trip", selectors: [{ tripId: "a-trip" }] },
+        { id: "our-stop", selectors: [{ stopId: "S" }] },
+        { id: "mixed", effect: 3, selectors: [{ routeId: "Z" }, { routeId: "A" }] },
+        { id: "other-route", selectors: [{ agencyId: "operator-a", routeId: "Z" }] },
+        { id: "other-trip", selectors: [{ tripId: "z-trip" }] },
+        { id: "other-stop", selectors: [{ stopId: "Q" }] },
+      ];
+      const body =
+        format === "protobuf"
+          ? new Uint8Array(
+              encodeFeed(
+                NOW / 1000,
+                entities.map((entity) => encodeAlertEntity({ effect: 1, ...entity })),
+              ),
+            )
+          : JSON.stringify({
+              header: { gtfs_realtime_version: "2.0", timestamp: NOW / 1000 },
+              entity: entities.map(({ id, effect = 1, selectors }) => ({
+                id,
+                alert: {
+                  effect,
+                  informed_entity: selectors.map((selector) => ({
+                    route_id: selector.routeId,
+                    stop_id: selector.stopId,
+                    ...(selector.tripId ? { trip: { trip_id: selector.tripId } } : {}),
+                  })),
+                },
+              })),
+            });
+      const snapshot = await Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources: [{ type: "gtfs-rt", url: `https://sample.test/included.${format}`, format }],
+          includedRouteIds: ["A"],
+          sourceAgencyIds,
+          getSourceAgencyScope: () =>
+            Effect.succeed({ routeIds: new Set(["A"]), stopIds: new Set(["S"]) }),
+          getRoutesForTrips: () =>
+            Effect.succeed(new Map([["a-trip", { routeId: "A", directionId: 0 }]])),
+          fetch: vi.fn(async () => new Response(body)),
+          now: () => NOW,
+          timeZone: "UTC",
+          hostingTarget: "self-hosted",
+        }),
+      );
+      expect(snapshot.alerts.map((alert) => alert.id).sort()).toEqual([
+        "mixed",
+        "our-stop",
+        "ours",
+        "ours-trip",
+      ]);
+      expect(snapshot.alerts.find((alert) => alert.id === "mixed")?.affectedRouteIds).toEqual(["A"]);
+    },
+  );
+
   it("keeps a shared feed stale across 304 revalidation after a failed trip lookup dropped a trip", async () => {
     const fake = createFakeConditionalCache();
     const bytes = encodeFeed(NOW / 1000, [

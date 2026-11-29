@@ -69,6 +69,7 @@ import { allProviders } from "~/agencies/registry";
 import { buildTmixStopAreaIndex } from "~/infrastructure/gtfs/tmixStopAreaIndex";
 import { buildTsimobileGtfsIndex } from "~/infrastructure/gtfs/tsimobileIndex";
 import { buildTrainMapGtfsIndex } from "~/infrastructure/gtfs/trainMapIndex";
+import { gtfsRouteSelection } from "~/infrastructure/gtfs/routeScope";
 import { stationTimetableDirections } from "~/infrastructure/gtfs/stationTimetableArchive";
 import {
   buildFerrySailingLegIndex,
@@ -418,7 +419,11 @@ async function seedAgencyTargets(
     rewriteManifestFeed(manifestPath, "tsimobile", (feed) => ({ ...feed, gtfsIndex }));
   }
   if (provider?.realtime?.feeds.some((feed) => feed.kind === "train_map")) {
-    const gtfsIndex = await buildTrainMapGtfsIndex(zipBuffers, config.sourceAgencyIds);
+    const gtfsIndex = await buildTrainMapGtfsIndex(
+      zipBuffers,
+      config.sourceAgencyIds,
+      config.includedRouteIds,
+    );
     rewriteManifestFeed(manifestPath, "train_map", (feed) => ({ ...feed, gtfsIndex }));
   }
   if (provider?.realtime?.feeds.some((feed) => feed.kind === "station_timetables")) {
@@ -891,6 +896,7 @@ export async function compileStaticStationIndex(
 
   const rows: GtfsStopRow[] = [];
   const feedRouteIds: string[] = [];
+  const selectsRoute = gtfsRouteSelection(config);
   for (const [index, buffer] of zipBuffers.entries()) {
     const archive = readGtfsArchive(buffer, config.feedIdentities?.[index]);
     await processArchiveCsv(
@@ -911,8 +917,7 @@ export async function compileStaticStationIndex(
       },
     );
     await processArchiveCsv(archive, "routes.txt", ["route_id"], (get) => {
-      if (config.sourceAgencyIds && !config.sourceAgencyIds.includes(get("agency_id"))) return;
-      if (config.excludedRouteIds?.includes(get("route_id"))) return;
+      if (!selectsRoute(get)) return;
       const routeId =
         config.routeIdField === "short_name"
           ? get("route_short_name") || get("route_id")
@@ -921,7 +926,8 @@ export async function compileStaticStationIndex(
     });
   }
   // A shared archive's station parents may also own platforms used only by partners.
-  const selectedRows = config.sourceAgencyIds
+  const sharedArchive = config.sourceAgencyIds || config.includedRouteIds;
+  const selectedRows = sharedArchive
     ? (() => {
         const included = new Set((options.topology.stops ?? []).map((stop) => String(stop.id)));
         const byId = new Map(rows.map((row) => [row.stopId, row]));

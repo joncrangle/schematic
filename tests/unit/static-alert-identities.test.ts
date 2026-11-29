@@ -1,3 +1,4 @@
+import { alertIdentityNeeds } from "../../scripts/generate-alert-identities";
 import { expect, it, vi } from "vitest";
 import * as Effect from "effect/Effect";
 import { compileAlertIdentityArtifacts } from "../../scripts/lib/alert-identity-artifacts";
@@ -160,6 +161,14 @@ function concurrentAssets() {
   }
   return { files, catalog: { version: 1, agencies } };
 }
+
+it.each([{ sourceAgencyIds: ["operator-a"] }, { includedRouteIds: ["route-a"] }])(
+  "publishes membership for an agency scoping shared alerts by %o",
+  (scope) => {
+    const provider = makeTestProvider({ staticTopology: { source: "seed", ...scope } });
+    expect(alertIdentityNeeds(provider).scope).toBe(true);
+  },
+);
 
 it("limits asset reads across simultaneous agency lookups", async () => {
   const { files, catalog } = concurrentAssets();

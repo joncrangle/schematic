@@ -118,6 +118,10 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
     throw new Error(`Agency "${manifest.id}": a network document must be the sole realtime feed`);
   }
 
+  // A shared feed may only contribute trips proven to belong to the seeded routes.
+  const restrictToSeededTrips =
+    staticTopology.sourceAgencyIds !== undefined || staticTopology.includedRouteIds !== undefined;
+
   return {
     manifest,
     staticTopology,
@@ -144,6 +148,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
             getSourceAgencyScope: ctx.getSourceAgencyScope,
             identityGeneration: ctx.identityGeneration,
             sourceAgencyIds: staticTopology.sourceAgencyIds,
+            includedRouteIds: staticTopology.includedRouteIds,
             sourceTypes: ctx.alertSourceTypes,
             conditionalCache: ctx.alertConditionalCache,
             hostLimiter: ctx.alertHostLimiter,
@@ -206,7 +211,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
               vehicleOnlyRouteIds: new Set(
                 staticTopology.vehicleOnlyRoutes?.map((route) => route.id),
               ),
-              restrictToSeededTrips: staticTopology.sourceAgencyIds !== undefined,
+              restrictToSeededTrips,
               getRoutesForTrips: ctx.getRoutesForTrips,
               getTripsByBlockStart: ctx.getTripsByBlockStart,
               getScheduledStopTimes: ctx.getScheduledStopTimes,
@@ -236,7 +241,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                   stationServices.map((service) =>
                     createGenericStationsSource({
                       agencyId: manifest.id,
-                      restrictToSeededTrips: staticTopology.sourceAgencyIds !== undefined,
+                      restrictToSeededTrips,
                       getRoutesForTrips: ctx.getRoutesForTrips,
                       getTripsByBlockStart: ctx.getTripsByBlockStart,
                       getScheduledStopTimes: ctx.getScheduledStopTimes,

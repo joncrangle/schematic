@@ -10,6 +10,9 @@ import {
   type GenericAlert,
 } from "./gtfsRealtimeDecoder";
 import { extractStrongTitle, stripHtml } from "./stripHtml";
+import { admitsAlertSelector } from "./alertSelectorScope";
+import { namespaceFeedId } from "~/infrastructure/gtfs/feedIdentity";
+import type { SourceAgencyScope, TripRoute, TripRouteLookup } from "~/domain/surface/boarding";
 import { DEFAULT_UI_LOCALE, type UiLocale } from "~/domain/locale";
 import {
   selectTranslatedText,
@@ -107,6 +110,7 @@ export function decodeGtfsRealtimeJsonAlertFeed(
   agencyLocale: string = DEFAULT_UI_LOCALE,
   sourceLanguage?: string,
   sourceScope = "gtfs-rt-json",
+  shared?: SharedJsonFeed,
 ): Effect.Effect<DecodedFeed, DecodeError | JsonDecodeError> {
   return Effect.try({
     try: () => JSON.parse(new TextDecoder().decode(bytes)) as unknown,
@@ -120,7 +124,8 @@ export function decodeGtfsRealtimeJsonAlertFeed(
         Effect.map((feed) => ({ feed, payload })),
       ),
     ),
-    Effect.map(({ feed, payload }) => {
+    Effect.flatMap(({ feed, payload }) => scopeSharedEntities(feed, payload, shared)),
+    Effect.map(({ feed, payload, incomplete }) => {
       const decoded = decodeValidatedGtfsRealtimeJsonAlerts(
         feed,
         now,
@@ -134,6 +139,7 @@ export function decodeGtfsRealtimeJsonAlertFeed(
       const entities = (raw.entity ?? []).filter((entity) => !entity.is_deleted && entity.alert);
       return {
         ...decoded,
+        ...(incomplete ? { sourceScopeIncomplete: true } : {}),
         alerts: decoded.alerts.map((alert, index) => ({
           ...alert,
           sourceFields: extensionSourceFields(entities[index]?.alert),
@@ -147,6 +153,68 @@ export function decodeGtfsRealtimeJsonAlertFeed(
           new DecodeError({ message: "Invalid normalized GTFS-RT JSON feed", cause }),
       }),
     ),
+  );
+}
+
+export interface SharedJsonFeed {
+  readonly scope: SourceAgencyScope;
+  readonly idNamespace?: string;
+  readonly getRoutesForTrips?: TripRouteLookup;
+}
+
+/** Drops other routes' selectors, and any alert left with none, keeping both views aligned. */
+function scopeSharedEntities(feed: FeedMessage, payload: unknown, shared?: SharedJsonFeed) {
+  if (!shared) return Effect.succeed({ feed, payload, incomplete: false });
+  const id = (value: string | null | undefined) =>
+    namespaceFeedId(value?.trim() ?? "", shared.idNamespace) || undefined;
+  const tripIds = (feed.entity ?? []).flatMap((entity) =>
+    (entity.alert?.informed_entity ?? []).flatMap((selector) => {
+      const tripId = !selector.route_id && !selector.trip?.route_id && id(selector.trip?.trip_id);
+      return tripId ? [tripId] : [];
+    }),
+  );
+  const lookup =
+    tripIds.length && shared.getRoutesForTrips
+      ? shared.getRoutesForTrips([...new Set(tripIds)])
+      : Effect.succeed(new Map<string, TripRoute>());
+  return lookup.pipe(
+    Effect.map((trips) => ({ trips, failed: false })),
+    Effect.orElseSucceed(() => ({ trips: new Map<string, TripRoute>(), failed: true })),
+    Effect.map(({ trips, failed }) => {
+      let incomplete = false;
+      const raw = payload as { entity?: unknown[] };
+      const kept = (feed.entity ?? []).flatMap((entity, index) => {
+        const selectors = entity.alert?.informed_entity;
+        if (!entity.alert || !selectors?.length) return [{ entity, index }];
+        const admitted = selectors.filter((selector) => {
+          const tripId = id(selector.trip?.trip_id);
+          const published = id(selector.route_id) ?? id(selector.trip?.route_id);
+          const resolved = tripId ? trips.get(tripId)?.routeId : undefined;
+          const stopId = id(selector.stop_id);
+          const admits = admitsAlertSelector(shared.scope, {
+            routeId: published ?? resolved,
+            routeFromTrip: !published && resolved !== undefined,
+            tripId,
+            stopId,
+          });
+          if (!admits && failed && tripId && !published && !stopId) incomplete = true;
+          return admits;
+        });
+        return admitted.length
+          ? [
+              {
+                entity: { ...entity, alert: { ...entity.alert, informed_entity: admitted } },
+                index,
+              },
+            ]
+          : [];
+      });
+      return {
+        feed: { ...feed, entity: kept.map(({ entity }) => entity) },
+        payload: { ...raw, entity: kept.map(({ index }) => raw.entity?.[index]) },
+        incomplete,
+      };
+    }),
   );
 }
 

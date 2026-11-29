@@ -30,7 +30,10 @@ export function alertIdentityNeeds(
         (source) => source.type === "gtfs-rt" && source.stopIdAliases === "static-code",
       ) ||
       alerts.some((source) => source.type === "json" && source.parser === "i3-service-status") ||
-      (alerts.length > 0 && !!provider.staticTopology?.sourceAgencyIds),
+      (alerts.length > 0 &&
+        !!(
+          provider.staticTopology?.sourceAgencyIds || provider.staticTopology?.includedRouteIds
+        )),
     trips: alerts.some(
       (source) => source.type === "gtfs-rt" && (source.format ?? "protobuf") === "protobuf",
     ),
