@@ -105,7 +105,16 @@
       {
         "priority": 210,
         "match": {
-          "titleIncludes": ["station closed", "service suspended", "service suspension"]
+          "titleIncludes": [
+            "station closed",
+            "station is closed",
+            "station temporarily closed",
+            "station closure",
+            "service suspended",
+            "service suspension",
+            "no trains",
+            "no train service"
+          ]
         },
         "result": { "kind": "suspension", "severity": "severe" }
       },
