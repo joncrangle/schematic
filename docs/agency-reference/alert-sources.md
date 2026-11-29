@@ -146,7 +146,8 @@ from that document in the browser. Each `collapsible-item` panel becomes a
 notice from its `collapsible-item-title` and `collapsible-item-body`, with the
 body's absolute links appended. Notices stay active while published; prose
 dates and effects are never inferred. `stopNames` maps feed stop IDs to station
-aliases, and a headline naming one keeps that notice at the station. Text or
+aliases, and a headline naming one keeps that notice at the station, unless it
+describes a line range (`between`, `north of`, `south of`, `from … to`). Text or
 images outside the panels (the page's `h1` aside), and a body with nothing
 readable, mark the read partial. There is no verified empty marker, so a page
 without panels fails, as does a panel with a missing title or body or a repeated

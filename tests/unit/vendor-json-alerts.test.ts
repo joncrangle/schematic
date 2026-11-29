@@ -64,6 +64,21 @@ describe("vendor JSON advisory contracts", () => {
     ]);
     expect(alerts).not.toHaveProperty("1.stops");
   });
+  it.each([
+    "Service Suspended Between Central Station and North Station",
+    "Shuttle Buses South of Central Station",
+    "No Trains North Of Central Station",
+    "Service Suspended From Central Station to North Station",
+  ])("leaves a line range unscoped to stations: %s", (title) => {
+    const { alerts } = normalizeVendorJsonAlerts(
+      {
+        content: `<div class="collapsible-item"><h4 class="collapsible-item-title">${title}</h4><div class="collapsible-item-body"><p>Plan ahead.</p></div></div>`,
+      },
+      "cms-collapsible-notices",
+      { C: ["Central Station"], N: ["North Station"] },
+    );
+    expect(alerts).toEqual([{ id: `cms-notice:${title}`, title, description: "Plan ahead." }]);
+  });
   it("accepts station aliases only on the parser that reads them", () => {
     const source = {
       type: "json",

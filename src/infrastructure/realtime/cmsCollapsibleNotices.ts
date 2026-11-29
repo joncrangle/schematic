@@ -16,6 +16,7 @@ const hasClass = (element: Element, name: string): boolean =>
   attribute(element, "class").split(/\s+/u).includes(name);
 const collapse = (text: string): string => text.replace(/\s+/gu, " ").trim();
 const textOf = (element: Element): string => stripHtml(serializeOuter(element));
+const LINE_RANGE = /\bbetween\b|\b(?:north|south)\s+of\b|\bfrom\b.+\bto\b/iu;
 
 function descendants(node: Node, match: (element: Element) => boolean): Element[] {
   return children(node).flatMap((child) => [
@@ -86,10 +87,13 @@ export function normalizeCmsCollapsibleNotices(
     if (!text && !links.length) partial = true;
     const description = [text, ...links].filter(Boolean).join("\n");
     // Only a headline names the affected station; body copy also lists alternatives.
-    const stops = Object.entries(stopNames)
-      .filter(([, names]) => names.some((name) => hasWholeToken(title, name)))
-      .map(([stopId]) => stopId)
-      .sort();
+    // A range's endpoints would narrow a line disruption to those two stations.
+    const stops = LINE_RANGE.test(title)
+      ? []
+      : Object.entries(stopNames)
+          .filter(([, names]) => names.some((name) => hasWholeToken(title, name)))
+          .map(([stopId]) => stopId)
+          .sort();
     return {
       id,
       title,
