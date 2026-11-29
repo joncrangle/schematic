@@ -28,15 +28,24 @@ export function trackedTripIds(
   );
 }
 
+export interface TrackedTripsRead {
+  readonly tripIds: ReadonlySet<string>;
+  /** A vehicle feed could not be read, so tracked trips may be missing. */
+  readonly failed: boolean;
+}
+
 /**
  * Reads the tracked trips for a source that otherwise needs no vehicles. An
  * unreadable feed tracks nothing, so its trips cannot pass the timetable off as live.
  */
 export function fetchTrackedTripIds(
   feeds: readonly Extract<RealtimeFeedConfig, { kind: "vehicle_positions" }>[],
-  options: FetchDecodedFeedsOptions & { readonly getRoutesForTrips?: TripRouteLookup },
+  options: FetchDecodedFeedsOptions & {
+    readonly getRoutesForTrips?: TripRouteLookup;
+    readonly restrictToSeededTrips?: boolean;
+  },
   now: () => number,
-): Effect.Effect<ReadonlySet<string>, never> {
+): Effect.Effect<TrackedTripsRead, never> {
   return fetchDecodedFeeds(
     feeds.map((feed) => ({
       url: feed.url,
@@ -48,7 +57,7 @@ export function fetchTrackedTripIds(
         resolveTripRoutes(
           bytes,
           options.getRoutesForTrips,
-          feed.tripDirectionSource,
+          options.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
           feed.idNamespace,
         ).pipe(
           Effect.flatMap((tripRoutes) =>
@@ -70,7 +79,10 @@ export function fetchTrackedTripIds(
           source: feeds.map((feed) => redactFeedUrl(feed.url)),
         });
       }
-      return trackedTripIds(usable.flat(), now());
+      return {
+        tripIds: trackedTripIds(usable.flat(), now()),
+        failed: firstError !== undefined,
+      };
     }),
   );
 }

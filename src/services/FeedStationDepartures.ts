@@ -59,6 +59,9 @@ export function fetchFeedStationDepartures(
     const { createGenericStationsSource } = yield* Effect.tryPromise(
       () => import("~/infrastructure/realtime/genericStationsSource"),
     );
+    const { dropsScheduleOnlyPredictions } = yield* Effect.tryPromise(
+      () => import("~/infrastructure/realtime/trackedTrips"),
+    );
     const routeTypes = [...new Set(routes.map((route) => route.routeType))];
     const cards = yield* Effect.all(
       routeTypes.map((routeType) => {
@@ -102,9 +105,7 @@ export function fetchFeedStationDepartures(
           staticRouteIdField: provider.staticTopology.routeIdField,
           ...tripLookups,
           // Only echo filtering reads the timetable here; delay-only feeds are not joined.
-          ...(provider.realtime?.feeds.some(
-            (feed) => feed.kind === "trip_updates" && feed.scheduleOnlyPredictions === "drop",
-          )
+          ...(provider.realtime?.feeds.some(dropsScheduleOnlyPredictions)
             ? { getScheduledStopTimes: dependencies.getScheduledStopTimes }
             : {}),
         });

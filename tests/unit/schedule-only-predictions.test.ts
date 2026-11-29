@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import * as Effect from "effect/Effect";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import {
@@ -7,7 +7,10 @@ import {
   type ScheduledStopRequest,
 } from "~/domain/surface/scheduledStopTimes";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
-import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
+import {
+  createGenericStationsSource,
+  STATION_FEED_CACHE_TTL_MS,
+} from "~/infrastructure/realtime/genericStationsSource";
 import { buildDataStoreService } from "~/infrastructure/storage/memorySurfaceDataStore";
 import { fetchFeedStationDepartures } from "~/services/FeedStationDepartures";
 import { makeStationSchematic, makeTestProvider } from "../helpers/agency-fixtures";
@@ -35,6 +38,8 @@ interface Call {
   readonly delay?: number;
   /** `StopTimeEvent.scheduled_time`, seconds from now. */
   readonly published?: number;
+  /** An arrival event published alongside the departure. */
+  readonly arrival?: Pick<Call, "predicted" | "delay" | "published">;
 }
 
 const CALLS: readonly Call[] = [
@@ -51,20 +56,33 @@ const ALL = CALLS.map((call) => call.trip);
 const LIVE = ["early", "late", "moved", "tracked", "unlisted"];
 const UNTRACKED_LIVE = ["early", "late", "moved", "unlisted"];
 
+function stopTimeEvent({
+  predicted,
+  delay,
+  published,
+}: Pick<Call, "predicted" | "delay" | "published">): Uint8Array {
+  return concatBuffers(
+    ...(delay === undefined ? [] : [encodeSignedVarintField(1, delay)]),
+    ...(predicted === undefined ? [] : [encodeVarintField(2, NOW_SEC + predicted)]),
+    ...(published === undefined ? [] : [encodeVarintField(4, NOW_SEC + published)]),
+  );
+}
+
 function tripFeed(calls: readonly Call[]): Uint8Array {
   return encodeFeed(
     NOW_SEC,
-    calls.map(({ trip, predicted, delay, published }) => {
-      const event = concatBuffers(
-        ...(delay === undefined ? [] : [encodeSignedVarintField(1, delay)]),
-        ...(predicted === undefined ? [] : [encodeVarintField(2, NOW_SEC + predicted)]),
-        ...(published === undefined ? [] : [encodeVarintField(4, NOW_SEC + published)]),
-      );
+    calls.map((call) => {
+      const { trip, arrival } = call;
       const update = concatBuffers(
         encodeMessage(1, concatBuffers(encodeString(1, trip), encodeString(5, trip))),
         encodeMessage(
           2,
-          concatBuffers(encodeVarintField(1, 1), encodeMessage(3, event), encodeString(4, STOP)),
+          concatBuffers(
+            encodeVarintField(1, 1),
+            ...(arrival ? [encodeMessage(2, stopTimeEvent(arrival))] : []),
+            encodeMessage(3, stopTimeEvent(call)),
+            encodeString(4, STOP),
+          ),
         ),
       );
       return encodeMessage(2, concatBuffers(encodeString(1, trip), encodeMessage(3, update)));
@@ -106,7 +124,7 @@ function timetable(calls: readonly Call[]): ScheduledStopLookup {
 interface Scenario {
   readonly calls?: readonly Call[];
   readonly optIn?: boolean;
-  readonly vehicles?: "fresh" | "stale" | "unavailable";
+  readonly vehicles?: "fresh" | "stale" | "unavailable" | "flaky";
   readonly lookup?: ScheduledStopLookup | "absent";
   readonly staticWithDelay?: true;
 }
@@ -127,7 +145,9 @@ function setup(scenario: Scenario) {
   const fetch = (async (url: string) => {
     requested.push(url);
     if (url.endsWith("/trips")) return new Response(new Uint8Array(tripFeed(calls)));
-    if (scenario.vehicles === "unavailable") return new Response("down", { status: 503 });
+    const firstVehicleRead = requested.filter((seen) => seen === url).length === 1;
+    if (scenario.vehicles === "unavailable" || (scenario.vehicles === "flaky" && firstVehicleRead))
+      return new Response("down", { status: 503 });
     return new Response(
       new Uint8Array(vehicleFeed("tracked", scenario.vehicles === "stale" ? 600 : 20)),
     );
@@ -146,18 +166,23 @@ function setup(scenario: Scenario) {
   };
 }
 
+function stationSource(options: ReturnType<typeof setup>["options"]) {
+  const [station] = makeStationSchematic(["Hub"]).stationIndex!;
+  return createGenericStationsSource({
+    ...options,
+    stations: [{ ...station!, lines: ALL }],
+    splitByLine: true,
+  });
+}
+
 const paths = {
   "station departures": async (scenario: Scenario) => {
     const { options, requested } = setup(scenario);
-    const [station] = makeStationSchematic(["Hub"]).stationIndex!;
-    const source = createGenericStationsSource({
-      ...options,
-      stations: [{ ...station!, lines: ALL }],
-      splitByLine: true,
-    });
+    const source = stationSource(options);
     const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
     const trips = cards.filter((card) => card.arrivals.length > 0).flatMap((card) => card.lineIds);
-    return { trips: trips.sort(), requested };
+    const stale = cards.some((card) => card.arrivalsStale === true);
+    return { trips: trips.sort(), stale, requested };
   },
   "interchange departures": async (scenario: Scenario) => {
     const { options, requested } = setup(scenario);
@@ -188,7 +213,8 @@ const paths = {
       ),
     );
     const trips = cards.filter((card) => card.arrivals.length > 0).flatMap((card) => card.lineIds);
-    return { trips: trips.sort(), requested };
+    const stale = cards.some((card) => card.arrivalsStale === true);
+    return { trips: trips.sort(), stale, requested };
   },
   "nearby route departures": async (scenario: Scenario) => {
     const { options, requested } = setup(scenario);
@@ -199,21 +225,61 @@ const paths = {
         { stopIds: new Set([STOP]), routeIds: new Set(ALL) },
       ),
     );
-    return { trips: snapshot.arrivals.map((arrival) => arrival.tripId).sort(), requested };
+    const trips = snapshot.arrivals.map((arrival) => arrival.tripId).sort();
+    return { trips, stale: snapshot.partial === true, requested };
   },
 };
 
-describe.each(Object.entries(paths))("schedule-only predictions in %s", (_path, departures) => {
+describe.each(Object.entries(paths))("schedule-only predictions in %s", (path, departures) => {
   it("drops delay-free timetable repeats only on trips no vehicle is tracking", async () => {
     expect((await departures({})).trips).toEqual(LIVE);
   });
 
-  it.each(["unavailable", "stale"] as const)(
-    "treats every trip as untracked when the vehicle feed is %s",
-    async (vehicles) => {
-      expect((await departures({ vehicles })).trips).toEqual(UNTRACKED_LIVE);
+  it.each([
+    { vehicles: "unavailable", marked: true },
+    { vehicles: "stale", marked: false },
+  ] as const)(
+    "treats every trip as untracked when the vehicle feed is $vehicles",
+    async ({ vehicles, marked }) => {
+      const result = await departures({ vehicles });
+      expect(result.trips).toEqual(UNTRACKED_LIVE);
+      expect(result.stale).toBe(marked);
     },
   );
+
+  it.each([
+    {
+      evidence: "states an arrival delay",
+      arrival: { predicted: 240, delay: 90 },
+    },
+    {
+      evidence: "arrives off its published scheduled time",
+      arrival: { predicted: 240, published: 40 },
+    },
+  ])("keeps an on-time departure that $evidence", async ({ arrival }) => {
+    const calls: readonly Call[] = [
+      { trip: "echo", predicted: 360, scheduled: 360, delay: 0 },
+      { trip: "late", predicted: 300, scheduled: 300, delay: 0, arrival },
+    ];
+    expect((await departures({ calls })).trips).toEqual(["late"]);
+  });
+
+  it.each([
+    { fault: "resolver is missing", lookup: "absent" },
+    { fault: "asset is unreadable", lookup: () => Effect.fail(new Error("unreadable asset")) },
+  ] as const)("fails the trip feed when the schedule $fault", async ({ lookup }) => {
+    // No trip feed survives, so each path reports its own failure instead of unchecked rows.
+    const outcome = await departures({ lookup }).then(
+      ({ trips, stale }) => ({ trips, stale }),
+      (error: unknown) => String(error),
+    );
+    const tripFeedError: unknown = expect.stringMatching(
+      /schedule resolver unavailable|unreadable asset/,
+    );
+    expect(outcome).toEqual(
+      path === "nearby route departures" ? tripFeedError : { trips: [], stale: true },
+    );
+  });
 
   it("keeps every prediction on a feed that has not opted in", async () => {
     expect((await departures({ optIn: false })).trips).toEqual([...ALL].sort());
@@ -234,5 +300,51 @@ describe.each(Object.entries(paths))("schedule-only predictions in %s", (_path, 
       { trip: "late", scheduled: 600, delay: 90 },
     ];
     expect((await departures({ calls, staticWithDelay: true })).trips).toEqual(["late", "tracked"]);
+  });
+});
+
+describe("a failed vehicle read on station boards", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it.each(["station departures", "interchange departures"] as const)(
+    "is retried before %s treat trips as untracked",
+    async (path) => {
+      const result = await paths[path]({ vehicles: "flaky" });
+      expect(result.trips).toEqual(LIVE);
+      expect(result.stale).toBe(false);
+    },
+  );
+
+  it.each([
+    { vehicles: "unavailable", writes: 0 },
+    { vehicles: "stale", writes: 1 },
+  ] as const)(
+    "writes the edge cache $writes times when the vehicle feed is $vehicles",
+    async ({ vehicles, writes }) => {
+      const put = vi.fn(async () => undefined);
+      vi.stubGlobal("caches", { default: { match: async () => undefined, put } });
+      await paths["station departures"]({ vehicles });
+      expect(put).toHaveBeenCalledTimes(writes);
+    },
+  );
+
+  it("keeps the last good tracked departure", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: NOW });
+    const scenario: { vehicles: "fresh" | "unavailable" } = { vehicles: "fresh" };
+    const source = stationSource(setup(scenario).options);
+    const read = () => Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+    await read();
+
+    scenario.vehicles = "unavailable";
+    vi.setSystemTime(NOW + STATION_FEED_CACHE_TTL_MS + 1);
+    const cards = await read();
+
+    expect(cards.flatMap((card) => (card.arrivals.length ? card.lineIds : []))).toContain(
+      "tracked",
+    );
+    expect(cards.every((card) => card.arrivalsStale)).toBe(true);
   });
 });

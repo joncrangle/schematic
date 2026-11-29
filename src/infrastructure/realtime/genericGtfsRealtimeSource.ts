@@ -522,10 +522,14 @@ export function createGenericGtfsRealtimeSource(
           );
         }
 
+        // Echo filtering needs vehicles even when the caller asked only for arrivals.
+        const vehicleReadFailed =
+          vehicleError !== undefined &&
+          (needsVehicles || (needsArrivals && tripFeeds.some(dropsScheduleOnlyPredictions)));
         const snapshot: RealtimeSnapshot = {
           agencyId,
           updatedAt: now(),
-          ...((needsVehicles && vehicleError !== undefined) ||
+          ...(vehicleReadFailed ||
           (needsArrivals && tripError !== undefined) ||
           nextBusExit?._tag === "Failure" ||
           tmixExit?._tag === "Failure" ||
@@ -544,7 +548,7 @@ export function createGenericGtfsRealtimeSource(
         if (snapshot.partial) {
           logger.warn(`${agencyId} realtime snapshot is partial`, {
             agencyId,
-            vehicleFeedsFailed: needsVehicles && vehicleError !== undefined,
+            vehicleFeedsFailed: vehicleReadFailed,
             tripFeedsFailed: needsArrivals && tripError !== undefined,
             nextBusFailed: nextBusExit?._tag === "Failure",
             tmixFailed: tmixExit?._tag === "Failure",

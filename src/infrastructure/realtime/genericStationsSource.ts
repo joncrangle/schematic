@@ -656,12 +656,16 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           getSecret: opts.getSecret,
           devProxyOrigin: opts.devProxyOrigin,
           getRoutesForTrips: opts.getRoutesForTrips,
+          restrictToSeededTrips: opts.restrictToSeededTrips,
+          // A lost vehicle read hides tracked departures, so it retries like the trip read.
+          attempts: STATION_FEED_FETCH_ATTEMPTS,
+          retryDelayMs: STATION_FEED_RETRY_DELAY_MS,
           timeoutMs: 8_000,
         },
         now,
       ),
     );
-    const [{ usable, firstError }, cancelledTripIds] = yield* Effect.all(
+    const [{ usable, firstError }, cancelledTripIds, vehicleRead] = yield* Effect.all(
       [
         fetchDecodedFeeds(
           tripFeeds
@@ -684,7 +688,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                   Effect.bindTo("tripRoutes"),
                   Effect.bind("trackedTripIds", () =>
                     dropsScheduleOnlyPredictions(tripFeed)
-                      ? trackedTrips
+                      ? trackedTrips.pipe(Effect.map((read) => read.tripIds))
                       : Effect.succeed(undefined),
                   ),
                   Effect.flatMap(({ tripRoutes, trackedTripIds }) =>
@@ -752,7 +756,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           opts.now ?? (() => Date.now()),
         ),
         // Started here so the vehicle read overlaps the trip read that waits on it.
-        tripFeeds.some(dropsScheduleOnlyPredictions) ? trackedTrips : Effect.void,
+        tripFeeds.some(dropsScheduleOnlyPredictions) ? trackedTrips : Effect.succeed(undefined),
       ],
       { concurrency: 3 },
     );
@@ -774,7 +778,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         byStop.set(prediction.stopId, values);
       }
     }
-    if (firstError === undefined && !usesStaticPredictions) {
+    const vehiclesFailed = vehicleRead?.failed === true;
+    const partial = firstError !== undefined || vehiclesFailed;
+    if (!partial && !usesStaticPredictions) {
       yield* Effect.promise(() =>
         writeEdgeCachedArrivals(opts.agencyId, tripFeeds, byStop).catch(() => undefined),
       );
@@ -784,10 +790,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         hasUsableFeed: true,
       });
     }
-    return {
-      byStop: byStop as StationArrivals,
-      stale: firstError !== undefined,
-    } satisfies StationArrivalsResult;
+    return { byStop: byStop as StationArrivals, stale: partial } satisfies StationArrivalsResult;
   });
 
   let arrivalsCache!: ReturnType<typeof createSwrFeedCache<StationArrivalsState>>;

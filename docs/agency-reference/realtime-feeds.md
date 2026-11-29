@@ -77,7 +77,7 @@ A timetable repeat is not a live departure. Core drops a stop-time prediction
 only when all of these hold:
 
 - No vehicle position in the same read names its trip.
-- Neither its arrival nor its departure states a nonzero delay.
+- Neither its arrival nor its departure shows a delay.
 - Its time is within 30 seconds of the scheduled time.
 
 Every prediction on a tracked trip stays, as does any prediction with a delay on
@@ -88,11 +88,17 @@ A trip is tracked only by a positioned `vehicle_positions` fix that names its
 `trip_id` and is at most five minutes old. The vehicle needs a route, from the
 feed or from `tripDirectionSource: "static"`. When the vehicle feed is
 unavailable, stale, or undeclared, its trips count as untracked: timetable
-repeats drop and delayed predictions stay. The board is not marked stale for
-this, since the remaining predictions are current.
+repeats drop and delayed predictions stay.
 
-The scheduled time comes from `StopTimeEvent.scheduled_time` when published.
-Otherwise Core reads the published
+A vehicle read that fails may have hidden tracked trips, so the result is
+partial. Station and interchange boards retry it like the trip read, show as
+stale, keep their last good departures, and skip the edge cache. Nearby route
+departures are marked partial and don't replace the last complete snapshot. Old
+fixes and an undeclared vehicle feed are not failures, so they mark nothing.
+
+A delay counts when either event states a nonzero `delay`, or its time is more
+than 30 seconds from its own `scheduled_time`. The timetable comparison uses
+`StopTimeEvent.scheduled_time` when published. Otherwise Core reads the published
 [static schedules](topology.md#static-schedule-assets), which this setting
 requires. A missing resolver or unreadable asset fails the trip feed. A call the
 timetable cannot match (an added trip, an unknown stop sequence, or a trip from a

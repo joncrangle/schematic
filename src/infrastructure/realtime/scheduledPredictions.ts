@@ -68,7 +68,15 @@ function absoluteEvent(stop: ReturnType<typeof readLiveStopUpdate>) {
       ? stop.arrival
       : undefined;
 }
-/** Neither a vehicle nor a stated delay shows that this call is live. */
+/** A time off the feed's own scheduled time shows a delay as surely as the delay field. */
+function missesPublishedSchedule(event: ReturnType<typeof readLiveStopUpdate>["arrival"]) {
+  return (
+    event?.predictedTime !== undefined &&
+    event.scheduledTime !== undefined &&
+    Math.abs(event.predictedTime - event.scheduledTime) > SCHEDULE_ECHO_TOLERANCE_MS
+  );
+}
+/** Neither a vehicle nor either event's delay shows that this call is live. */
 function lacksLiveEvidence(
   stop: ReturnType<typeof readLiveStopUpdate>,
   tripId: string | undefined,
@@ -78,7 +86,9 @@ function lacksLiveEvidence(
     options.trackedTripIds !== undefined &&
     !(tripId && options.trackedTripIds.has(tripId)) &&
     !stop.arrival?.statedDelaySeconds &&
-    !stop.departure?.statedDelaySeconds
+    !stop.departure?.statedDelaySeconds &&
+    !missesPublishedSchedule(stop.arrival) &&
+    !missesPublishedSchedule(stop.departure)
   );
 }
 function repeatsTimetable(
