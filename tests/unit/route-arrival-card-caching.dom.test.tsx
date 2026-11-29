@@ -913,6 +913,66 @@ describe("a station card's direction", () => {
     expect(screen.queryByTitle("Second Route Direction 0 Stop")).toBeNull();
   });
 
+  it("takes the tracked line's own direction over an earlier unlabelled departure", () => {
+    for (const directionId of [0, 1] as const) seedDirection(directionId, {});
+
+    renderStation({
+      station: {
+        ...stationFixture("sample"),
+        lineIds: ["loop"],
+        arrivals: [departureIn(0), departureIn(1, "loop")],
+      },
+      allowExpand: true,
+      isExpanded: true,
+    });
+
+    expect(screen.getByTitle("Direction 1 Only Stop")).toBeDefined();
+    expect(screen.queryByTitle("Direction 0 Only Stop")).toBeNull();
+  });
+
+  it("doesn't apply a direction picked on one route to another route on the same line", () => {
+    const directionLabels = {
+      0: { label: "Outbound", destination: "" },
+      1: { label: "Inbound", destination: "" },
+    };
+    for (const routeId of ["r1", "r2"]) {
+      for (const directionId of [0, 1] as const) {
+        const name = `${routeId} Direction ${directionId} Stop`;
+        queryClient.setQueryData(ROUTE_TRACKING_KEY("sample", routeId, directionId), {
+          ...mockTrackingDataEastbound,
+          route: { ...mockTrackingDataEastbound.route, id: routeId },
+          shape: { ...mockTrackingDataEastbound.shape, directionId },
+          directionLabels,
+          stops: [{ id: name, name, lat: 43.5, lon: -79.5, routes: [routeId], wheelchair: 1 }],
+        });
+      }
+    }
+    const base: NearbyStationArrival = {
+      ...stationFixture("sample"),
+      lineIds: ["loop"],
+      arrivals: [departureIn(0, "loop")],
+    };
+    const [station, setStation] = createSignal({ ...base, trackingRouteId: "r1" });
+    const [expanded, setExpanded] = createSignal(true);
+    render(() => (
+      <UserPreferencesProvider>
+        <StationArrivalCard station={station()} allowExpand isExpanded={expanded()} />
+      </UserPreferencesProvider>
+    ));
+    fireEvent.click(screen.getByRole("button", { name: /Inbound/ }));
+    flush();
+    expect(screen.getByTitle("r1 Direction 1 Stop")).toBeDefined();
+
+    setExpanded(false);
+    flush();
+    setStation({ ...base, trackingRouteId: "r2" });
+    setExpanded(true);
+    flush();
+
+    expect(screen.getByTitle("r2 Direction 0 Stop")).toBeDefined();
+    expect(screen.queryByTitle("r2 Direction 1 Stop")).toBeNull();
+  });
+
   it("starts tracking once a live-only card mounted open receives its route", () => {
     queryClient.setQueryData(ROUTE_TRACKING_KEY("sample", "late-route", 0), {
       ...mockTrackingDataEastbound,

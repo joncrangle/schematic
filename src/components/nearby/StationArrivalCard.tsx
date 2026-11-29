@@ -50,10 +50,10 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
     const lineIds = props.station?.lineIds ?? [];
     const groups = props.station?.arrivals ?? [];
     const line = lineIds.find((id) => groups.some((g) => g.lineId === id)) ?? lineIds[0];
-    // The direction must be the tracked line's own; a group with no line id belongs to it.
-    const own = groups.find(
-      (g) => line === undefined || g.lineId === line || g.lineId === undefined,
-    );
+    // The direction must be the tracked line's own; an unlabelled group only stands in without one.
+    const own =
+      groups.find((g) => line !== undefined && g.lineId === line) ??
+      groups.find((g) => line === undefined || g.lineId === undefined);
     return {
       stationId: station,
       expanded,
@@ -88,15 +88,17 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
   const fallbackStationId = () => (props.station?.id ?? "").split(":")[0] ?? "";
   const canExpand = () =>
     Boolean(props.station && props.allowExpand === true && trackingRouteId() !== undefined);
-  // The rider's own pick is remembered against the line it was made on, so it
-  // survives a data refresh yet never carries across to a different line.
+  // A pick survives refresh and collapse, but directions don't carry to another line or route.
   const [chosenDirection, setChosenDirection] = createSignal<{
     lineId: string | undefined;
+    routeId: string | undefined;
     directionId: 0 | 1;
   }>();
   const activeDirectionId = createMemo<0 | 1>(() => {
     const chosen = chosenDirection();
-    return chosen && chosen.lineId === lineId() ? chosen.directionId : tracked().directionId;
+    return chosen && chosen.lineId === lineId() && chosen.routeId === trackingRouteId()
+      ? chosen.directionId
+      : tracked().directionId;
   });
   const trackingTarget = createMemo(() => {
     const route = trackingRouteId();
@@ -109,8 +111,9 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
     const published = data?.availableDirectionIds;
     if (!data || !published || published.includes(data.shape.directionId)) return;
     const directionId = published.find((id) => id === 0 || id === 1);
-    if (directionId === undefined || data.route.id !== untrack(trackingRouteId)) return;
-    setChosenDirection({ lineId: untrack(lineId), directionId });
+    const routeId = untrack(trackingRouteId);
+    if (directionId === undefined || data.route.id !== routeId) return;
+    setChosenDirection({ lineId: untrack(lineId), routeId, directionId });
   });
   const trackingData = () => {
     const live = trackingHandle()?.data();
@@ -337,7 +340,11 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
             agencyId={cardAgencyId()}
             selectedDirectionId={activeDirectionId()}
             onSelectDirection={(directionId) =>
-              setChosenDirection({ lineId: lineId(), directionId: directionId === 0 ? 0 : 1 })
+              setChosenDirection({
+                lineId: lineId(),
+                routeId: trackingRouteId(),
+                directionId: directionId === 0 ? 0 : 1,
+              })
             }
             prefersReducedMotion={userPrefs.isEffectiveReducedMotion()}
             vehicleStopIndices={vehicleStopIndices()}
