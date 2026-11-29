@@ -2087,6 +2087,8 @@ export const GenericAlertTargetSchema = Schema.Struct({
   directionId: Schema.optional(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))),
   routeId: Schema.optional(NonBlankStringSchema),
   stopId: Schema.optional(NonBlankStringSchema),
+  /** The stop ID slot holds an authored stop label, which is safe to display. */
+  publishedStopLabel: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((target) =>
     target.routeId !== undefined || target.stopId !== undefined

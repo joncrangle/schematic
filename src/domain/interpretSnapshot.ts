@@ -572,10 +572,10 @@ function toAgencyAlert(
   const kind = lifecycle === "upcoming" ? "upcoming" : interpretation.kind;
   const severity = kind === "upcoming" ? "normal" : interpretation.severity;
   const stationResolution = stationResolutionOptions(options);
-  // Stop codes mark adapters that put a published label in the stop ID slot.
+  // Stop codes and label flags mark adapters that put a published label in the stop ID slot.
   const feedStopIds = new Set(
     normalizedAlert.targets?.flatMap((target) =>
-      target.stopId && !target.stopCode ? [target.stopId.trim()] : [],
+      target.stopId && !target.stopCode && !target.publishedStopLabel ? [target.stopId.trim()] : [],
     ),
   );
   const resolveStation = (station: string): AgencyStationReference | undefined => {

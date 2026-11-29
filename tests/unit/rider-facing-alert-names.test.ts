@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { makeTestManifest } from "../helpers/agency-fixtures";
 import { makeAgencyAlert } from "../helpers/fixtures";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
+import type { GenericAlertTarget } from "~/agencies/types";
 import { toServiceAlerts, toUpcomingClosures } from "~/domain/serviceAlerts";
 
 const routeNaming = makeTestManifest({
@@ -78,7 +79,7 @@ describe("rider-facing stop names", () => {
     from?: string;
     to?: string;
     affected?: string[];
-    targets?: string[];
+    targets?: GenericAlertTarget[];
     title?: string;
   }) =>
     interpretSnapshot(
@@ -96,7 +97,7 @@ describe("rider-facing stop names", () => {
             fromStationId: stops.from,
             toStationId: stops.to,
             affectedStations: stops.affected,
-            targets: stops.targets?.map((stopId) => ({ stopId })),
+            targets: stops.targets,
           },
         ],
       },
@@ -111,7 +112,10 @@ describe("rider-facing stop names", () => {
     ).alerts;
   const upcomingSegment = (stops: Parameters<typeof interpret>[0]) =>
     toUpcomingClosures(interpret(stops), undefined, presentation)[0]?.segment;
-  const informed = (...ids: string[]) => ({ affected: ids, targets: ids });
+  const informed = (...ids: string[]) => ({
+    affected: ids,
+    targets: ids.map((stopId) => ({ stopId })),
+  });
 
   it.each([
     ["a span of unmapped numbers", { from: "9001", to: "9002" }, "Affected stops"],
@@ -122,6 +126,16 @@ describe("rider-facing stop names", () => {
     ["an all-capitals published name", { affected: ["RIVERSIDE"] }, "RIVERSIDE"],
   ])("describes %s", (_label, stops, expected) => {
     expect(upcomingSegment(stops)).toBe(expected);
+  });
+
+  it.each([
+    ["keeps a labelled stop's name", "Pine Junction Station", true, "Pine Junction Station"],
+    ["hides an unflagged feed stop ID", "PINEJCT", undefined, "Affected stops"],
+    ["hides an unmapped number even when flagged", "90210", true, "Affected stops"],
+  ] as const)("%s", (_label, stopId, publishedStopLabel, expected) => {
+    expect(upcomingSegment({ affected: [stopId], targets: [{ stopId, publishedStopLabel }] })).toBe(
+      expected,
+    );
   });
 
   it("keeps the feed stop ID as station identity", () => {
