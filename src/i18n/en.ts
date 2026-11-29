@@ -278,6 +278,7 @@ export const en = {
   "New York": "New York",
   "New Jersey": "New Jersey",
   Florida: "Florida",
+  Texas: "Texas",
   "Service information": "Service information",
   "Close service information": "Close service information",
   "Transit networks": "Transit networks",
