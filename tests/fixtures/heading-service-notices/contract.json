@@ -829,6 +829,31 @@
       ]
     },
     {
+      "name": "fails a truncated update-card page",
+      "now": 1793059200000,
+      "timeZone": "UTC",
+      "publicationReference": {
+        "publicationYear": 2026,
+        "validFrom": "2026-09-30",
+        "validThrough": "2026-11-30"
+      },
+      "routeNames": {
+        "8": [
+          "Route 8"
+        ]
+      },
+      "stopNames": {
+        "east": [
+          "East Stop"
+        ],
+        "west": [
+          "West Stop"
+        ]
+      },
+      "html": "<main><div class=\"service-update\"><h4>October 19 3:51pm</h4><p>East Stop is closed today until further notice.</p></div><div class=\"service-update\"><h4>October 18 1:26pm</h4><p>Route 8: West Stop is closed for today.</p></div>",
+      "error": true
+    },
+    {
       "name": "uncertain archive bounded cards do not persist or erase independent closure",
       "now": 1824595200000,
       "error": true,

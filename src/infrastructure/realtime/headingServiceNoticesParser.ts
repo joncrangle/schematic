@@ -188,6 +188,9 @@ export function decodeHeadingServiceNoticeBody(
       alerts: [],
     };
   const markup = disclosure ?? accordionNotices(html) ?? componentNotices(html) ?? html;
+  // Every decoder reads the main region, so a page cut before its end is incomplete.
+  if (!/<main[\s>]/iu.test(markup) || !MAIN_END.test(markup))
+    throw new Error("Missing main service content");
   const document = parse(markup);
   const archive = decodeUpdateCards(
     document,
