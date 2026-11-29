@@ -224,7 +224,8 @@
           "startsAt": 1791936000000,
           "targets": [
             {
-              "stopId": "stop-1"
+              "stopId": "stop-1",
+              "publishedStopLabel": true
             }
           ]
         }
@@ -269,7 +270,8 @@
           ],
           "targets": [
             {
-              "stopId": "central"
+              "stopId": "central",
+              "publishedStopLabel": true
             }
           ]
         },
@@ -433,7 +435,8 @@
           ],
           "targets": [
             {
-              "stopId": "East"
+              "stopId": "East",
+              "publishedStopLabel": true
             }
           ]
         },
@@ -445,7 +448,8 @@
           ],
           "targets": [
             {
-              "stopId": "East"
+              "stopId": "East",
+              "publishedStopLabel": true
             }
           ]
         },
@@ -457,7 +461,8 @@
           ],
           "targets": [
             {
-              "stopId": "West"
+              "stopId": "West",
+              "publishedStopLabel": true
             }
           ]
         }
@@ -493,13 +498,16 @@
           ],
           "targets": [
             {
-              "stopId": "Central"
+              "stopId": "Central",
+              "publishedStopLabel": true
             },
             {
-              "stopId": "East"
+              "stopId": "East",
+              "publishedStopLabel": true
             },
             {
-              "stopId": "West"
+              "stopId": "West",
+              "publishedStopLabel": true
             }
           ]
         }
@@ -526,10 +534,12 @@
           ],
           "targets": [
             {
-              "stopId": "East"
+              "stopId": "East",
+              "publishedStopLabel": true
             },
             {
-              "stopId": "West"
+              "stopId": "West",
+              "publishedStopLabel": true
             }
           ]
         }
@@ -574,7 +584,8 @@
           ],
           "targets": [
             {
-              "stopId": "East"
+              "stopId": "East",
+              "publishedStopLabel": true
             }
           ]
         }
@@ -803,7 +814,8 @@
           ],
           "targets": [
             {
-              "stopId": "east"
+              "stopId": "east",
+              "publishedStopLabel": true
             }
           ]
         },
@@ -819,7 +831,8 @@
           "targets": [
             {
               "stopId": "west",
-              "routeId": "8"
+              "routeId": "8",
+              "publishedStopLabel": true
             }
           ],
           "routeIds": [
@@ -880,7 +893,8 @@
           ],
           "targets": [
             {
-              "stopId": "east"
+              "stopId": "east",
+              "publishedStopLabel": true
             }
           ]
         }
@@ -2018,7 +2032,8 @@
           "targets": [
             {
               "stopId": "s",
-              "routeId": "7"
+              "routeId": "7",
+              "publishedStopLabel": true
             }
           ]
         }
@@ -2086,6 +2101,20 @@
       "name": "fails the board when a labelled announcement card has no readable body",
       "html": "<main><h2>Road closure</h2><p>Use Main.</p><h2>Service Announcement - Poster</h2><img src=\"/poster.jpg\"></main>",
       "error": true
+    },
+    {
+      "name": "flags a configured stop key as a published label",
+      "stopNames": { "Pine Junction Station": ["Pine Junction"] },
+      "html": "<main><p>October 14, 2026</p><h4>Pine Junction station hours</h4><p>The ticket office closes at six.</p></main>",
+      "notices": [
+        {
+          "title": "Pine Junction station hours",
+          "description": "The ticket office closes at six.",
+          "startsAt": 1791936000000,
+          "affectedStations": ["Pine Junction Station"],
+          "targets": [{ "stopId": "Pine Junction Station", "publishedStopLabel": true }]
+        }
+      ]
     }
   ]
 }

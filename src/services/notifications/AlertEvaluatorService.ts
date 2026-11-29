@@ -12,6 +12,12 @@ import {
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
 import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import { alertStationReferences } from "~/domain/stationAlerts";
+import {
+  canonicalAlertRouteId,
+  riderLineName,
+  riderRouteName,
+  type RouteNaming,
+} from "~/domain/riderNames";
 import type {
   AlertDeliveryRecord,
   PushPayload,
@@ -140,6 +146,10 @@ export interface EvaluationOptions {
   readonly repository?: SubscriptionRepositoryService;
   /** Route matching uses the same declared policy as alert interpretation. */
   readonly routeIdNormalization?: RouteIdNormalization;
+  /** Rider-facing route labels, resolved as the service sheet resolves them. */
+  readonly routeNaming?: RouteNaming;
+  /** The map's line names by ID; a drawn name is the whole push target. */
+  readonly drawnLineNames?: ReadonlyMap<string, string>;
 }
 
 export interface AlertEvaluatorServiceApi {
@@ -877,7 +887,10 @@ export function createLiveAlertEvaluatorService(
                 // whitespace-only feed values must never produce a blank notification
                 const alertTitle = (alert.title ?? "").trim();
                 const targetLabel = match.lineId
-                  ? formatLocaleMessage(notificationCopy.active.lineTarget, { id: match.lineId })
+                  ? (evaluationOptions.drawnLineNames?.get(match.lineId) ??
+                    formatLocaleMessage(notificationCopy.active.lineTarget, {
+                      id: riderLineName(match.lineId, evaluationOptions.routeNaming),
+                    }))
                   : notificationCopy.active.genericTarget;
                 const alertBody =
                   (alert.description ?? "").trim() ||
@@ -1075,14 +1088,20 @@ export function createLiveAlertEvaluatorService(
                   deliveredAt: now,
                   locale: subscriptionLocale,
                 };
+                // Manifest naming only: transit reads here would fall outside the query budget.
+                const { routeNaming, drawnLineNames } = evaluationOptions;
                 const targetLabel = prevDelivery.lineId
-                  ? formatLocaleMessage(notificationCopy.recovery.lineTarget, {
-                      id: prevDelivery.lineId,
-                    })
+                  ? (drawnLineNames?.get(prevDelivery.lineId) ??
+                    formatLocaleMessage(notificationCopy.recovery.lineTarget, {
+                      id: riderLineName(prevDelivery.lineId, routeNaming),
+                    }))
                   : prevDelivery.routeId
-                    ? formatLocaleMessage(notificationCopy.recovery.routeTarget, {
-                        id: prevDelivery.routeId,
-                      })
+                    ? (drawnLineNames?.get(
+                        canonicalAlertRouteId(prevDelivery.routeId, routeNaming),
+                      ) ??
+                      formatLocaleMessage(notificationCopy.recovery.routeTarget, {
+                        id: riderRouteName(prevDelivery.routeId, routeNaming),
+                      }))
                     : notificationCopy.recovery.genericTarget;
 
                 const recoveryPayload: PushPayload = {
