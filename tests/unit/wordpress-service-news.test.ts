@@ -12,6 +12,7 @@ interface Case {
   readonly partial?: boolean;
   readonly notices?: readonly Partial<GenericAlert>[];
   readonly pageUrls?: readonly string[];
+  readonly archiveUrl?: string;
   readonly error?: boolean;
 }
 
@@ -29,7 +30,10 @@ const contract = JSON.parse(
   readonly cases: readonly Case[];
 };
 const decode = (entry: Case) =>
-  decodeWordpressServiceNews(entry.html, entry.url, contract.now, contract);
+  decodeWordpressServiceNews(entry.html, entry.url, contract.now, {
+    ...contract,
+    archiveUrl: entry.archiveUrl ?? contract.archiveUrl,
+  });
 
 describe("WordPress service news", () => {
   it.each(contract.cases.filter((entry) => !entry.error))("$name", (entry) => {
@@ -37,7 +41,11 @@ describe("WordPress service news", () => {
 
     expect({ partial: feed.partial ?? false, alerts: feed.alerts, pageUrls }).toEqual({
       partial: entry.partial,
-      alerts: entry.notices!.map((notice) => ({ ...notice, updatedAt: contract.now })),
+      alerts: entry.notices!.map((notice) => ({
+        ...notice,
+        ...(notice.category ? { sourceFields: { category: notice.category } } : {}),
+        updatedAt: contract.now,
+      })),
       pageUrls: entry.pageUrls,
     });
   });
@@ -46,14 +54,30 @@ describe("WordPress service news", () => {
     expect(() => decode(entry)).toThrow();
   });
 
+  const post = (heading: string) =>
+    `<article class="type-post hentry">${heading}<time class="entry-date" datetime="2026-11-10T09:00:00-08:00"></time><div class="entry-content"><p>Route 9 will detour on November 20.</p></div></article>`;
+  const page = (heading: string) => `<html><body>${post(heading)}</body></html>`;
+  const article = page('<h1 class="entry-title">Route 9 Detour</h1>');
+
   it.each([
-    { article: 200, freshness: "live", titles: ["Route 9 Detour"] },
-    { article: 503, freshness: "stale", titles: [] },
+    {
+      name: "a complete article",
+      status: 200,
+      body: article,
+      freshness: "live",
+      titles: ["Route 9 Detour"],
+    },
+    { name: "an unavailable article", status: 503, body: article, freshness: "stale", titles: [] },
+    {
+      name: "a truncated article",
+      status: 200,
+      body: article.slice(0, article.indexOf("on November")),
+      freshness: "stale",
+      titles: [],
+    },
   ])(
-    "reports $freshness when the linked article answers $article",
-    async ({ article, freshness, titles }) => {
-      const post = (heading: string) =>
-        `<article class="type-post hentry">${heading}<time class="entry-date" datetime="2026-11-10T09:00:00-08:00"></time><div class="entry-content"><p>Route 9 will detour on November 20.</p></div></article>`;
+    "reports $freshness for $name",
+    async ({ status, body, freshness, titles }) => {
       const snapshot = await Effect.runPromise(
         fetchAgencyAlerts({
           agencyId: "sample",
@@ -64,11 +88,9 @@ describe("WordPress service news", () => {
           ],
           fetch: (async (input) =>
             String(input).endsWith("/detour/")
-              ? new Response(post('<h1 class="entry-title">Route 9 Detour</h1>'), {
-                  status: article,
-                })
+              ? new Response(body, { status })
               : new Response(
-                  post('<h2 class="entry-title"><a href="detour/">Route 9 Detour</a></h2>'),
+                  page('<h2 class="entry-title"><a href="detour/">Route 9 Detour</a></h2>'),
                 )) as typeof fetch,
         }),
       );

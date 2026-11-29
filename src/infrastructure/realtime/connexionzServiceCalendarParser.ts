@@ -1,6 +1,11 @@
 import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
 import { stripHtml } from "./stripHtml";
 import { parseWallClock } from "./wallClock";
+import {
+  assertClosedDocument,
+  isStopOnlyNotice,
+  STOP_NOTICE_CATEGORY,
+} from "./serviceNoticeWording";
 import type { DecodedFeed, GenericAlert } from "./gtfsRealtimeDecoder";
 
 type Node = DefaultTreeAdapterTypes.Node;
@@ -15,7 +20,7 @@ const AMENDMENT_DATES = new RegExp(
   "iu",
 );
 const EFFECTIVE = new RegExp(
-  `^effective\\s+(?:(immediately|until further notice)|(?:until|through|to)\\s+${DATE}|(?:from\\s+)?${DATE}(?:${RANGE_JOIN}${DATE})?)\\s*(?:[:.].*)?$`,
+  `^effective\\s+(?:(immediately|until further notice)|(?:until|through|to)\\s+${DATE}|(?:from\\s+)?${DATE}(?:\\s+until further notice|${RANGE_JOIN}${DATE})?)\\s*(?:[:.].*)?$`,
   "iu",
 );
 /** The page script's "new" marker wraps an icon inside italics; it is not notice wording. */
@@ -114,6 +119,9 @@ export function decodeConnexionzServiceCalendar(
   timeZone: string,
   routeNames: Readonly<Record<string, readonly string[]>> = {},
 ): DecodedFeed {
+  assertClosedDocument(html);
+  if (html.match(/<table\b/giu)?.length !== html.match(/<\/table\s*>/giu)?.length)
+    throw new Error("Truncated service calendar table");
   const tables = elements(parse(html), "table");
   const amendments = tableRows(
     tables,
@@ -182,11 +190,19 @@ export function decodeConnexionzServiceCalendar(
     }
     if (!window) partial = true;
     const published = label.replace(/\s+/gu, " ");
+    const stopOnly = isStopOnlyNotice(`${title}\n${description}`);
     add(`alert:${published}:${title}`, {
       title,
       ...(description ? { description } : {}),
       routeIds: ALL_ROUTES.test(published) ? [] : routeIds(label, routeNames),
       ...(window ?? { startsAt: 0 }),
+      ...(stopOnly
+        ? {
+            category: STOP_NOTICE_CATEGORY,
+            sourceFields: { category: STOP_NOTICE_CATEGORY },
+            stopScoped: true as const,
+          }
+        : {}),
     });
   }
 

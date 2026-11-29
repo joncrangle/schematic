@@ -603,7 +603,7 @@ export const AlertSourceSchema = Schema.Union([
     clearStatementNames: Schema.optional(NonEmptyStringArraySchema),
     /** Bounded override for complete boards that fit the agency's Workers subrequest budget. */
     cloudflareMaxCrawlPages: Schema.optional(
-      Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })),
+      Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 13 })),
     ),
     /**
      * Caps how long a posting stays live when the page states no end date.
@@ -612,6 +612,11 @@ export const AlertSourceSchema = Schema.Union([
     maxAgeMinutes: Schema.optional(RssMaxAgeMinutesSchema),
   }).check(
     Schema.makeFilter((source) => {
+      if ((source.cloudflareMaxCrawlPages ?? 0) > 10 && source.parser !== "wordpress-service-news")
+        return {
+          path: ["cloudflareMaxCrawlPages"],
+          issue: "above 10 requires wordpress-service-news",
+        };
       if (source.stopNames !== undefined && source.parser !== "heading-service-notices")
         return { path: ["stopNames"], issue: "requires heading-service-notices" };
       if (source.publicationReference !== undefined && source.parser !== "heading-service-notices")

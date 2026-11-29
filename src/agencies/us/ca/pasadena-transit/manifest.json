@@ -115,11 +115,55 @@
     "lineIds": ["10", "20cw", "20cc", "31", "32", "33", "40", "51"],
     "rules": [
       {
-        "priority": 100,
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Stop notice"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 400,
         "match": {
           "sourceField": "category",
           "sourceValue": "Service amendment",
-          "textIncludes": ["no service"]
+          "textIncludes": [
+            "no service",
+            "no bus service",
+            "no weekday service",
+            "no pasadena transit service",
+            "cancelled",
+            "canceled",
+            "closed"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "textIncludes": [
+            "no service",
+            "no bus service",
+            "no weekday service",
+            "no weekend service",
+            "no pasadena transit service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "routes cancelled",
+            "route canceled",
+            "routes canceled",
+            "will not run",
+            "will not operate",
+            "not operating"
+          ]
         },
         "result": {
           "kind": "suspension",
@@ -129,12 +173,35 @@
       {
         "priority": 50,
         "match": {
-          "textIncludes": ["detour"]
+          "textIncludes": ["detour", "detours", "detouring", "detoured"]
         },
         "result": {
           "kind": "delay",
           "severity": "degraded",
           "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "textIncludes": [
+            "delay",
+            "delays",
+            "delayed",
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "closed",
+            "closure",
+            "closures",
+            "will not stop",
+            "will not serve"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
         }
       }
     ]
@@ -167,7 +234,7 @@
     },
     {
       "type": "web",
-      "url": "https://www.cityofpasadena.net/pasadena-transit/news/",
+      "url": "https://www.cityofpasadena.net/pasadena-transit/news/?orderby=modified",
       "parser": "wordpress-service-news",
       "routeNames": {
         "10": ["10"],
@@ -184,7 +251,7 @@
         "60": ["60"]
       },
       "maxAgeMinutes": 86400,
-      "cloudflareMaxCrawlPages": 8,
+      "cloudflareMaxCrawlPages": 13,
       "requestTimeoutMs": 8000
     }
   ]

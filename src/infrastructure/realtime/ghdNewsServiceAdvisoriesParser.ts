@@ -222,10 +222,11 @@ export const CLOUDFLARE_MAX_CRAWL_PAGES = 3;
 export function resolveMaxCrawlPages(
   hostingTarget?: HostingTarget,
   cloudflareMaxCrawlPages?: number,
+  ceiling: number = MAX_CRAWL_PAGES,
 ): number {
   return hostingTarget === "cloudflare"
-    ? Math.min(MAX_CRAWL_PAGES, Math.max(1, cloudflareMaxCrawlPages ?? CLOUDFLARE_MAX_CRAWL_PAGES))
-    : MAX_CRAWL_PAGES;
+    ? Math.min(ceiling, Math.max(1, cloudflareMaxCrawlPages ?? CLOUDFLARE_MAX_CRAWL_PAGES))
+    : ceiling;
 }
 
 function decodeGhdExtractedAdvisories(

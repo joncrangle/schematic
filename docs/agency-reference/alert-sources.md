@@ -387,25 +387,44 @@ link. The daemon accepts the same `routeNames` and requires `timeZone`.
 Reads a Connexionz `ServiceCalendar.aspx` page: the amendments table (`Date`,
 `Service`) and the alerts table (`Routes`, `Detail`). Each table needs rows or
 its own "No service … at present" footer, so a missing table, unknown footer or
-incomplete row fails the source. Dates are month first. An amendment covers its
+incomplete row fails the source, as does a page missing a closing `</table>` or
+`</html>` tag. Dates are month first. An amendment covers its
 stated days and carries the category `Service amendment`. An alert's title is
 its bold headline, and an `Effective until`, `Effective from` or dated range
-line sets its period. An unreadable date keeps the notice visible and marks the
+line sets its period. An alert that only restricts stops is `stopScoped` with
+the category `Stop notice`. An unreadable date keeps the notice visible and marks the
 read partial. `routeNames` maps canonical IDs to published labels; other labels
 keep their published token, and `All routes` is systemwide.
 
 ### `wordpress-service-news`
 
-Reads a WordPress post archive (`article.hentry`) and follows each
-service-affecting post (detour, closure, suspension, cancellation, delay or a
-service or schedule change) to its article, which supplies the notice. Other
-posts are ignored. Dates named in the article set the period, through the last
-stated day. An undated notice, or one stating only a start, ends
-`maxAgeMinutes` after publication. The same age bounds which posts are followed
-and whether the next archive page is read. `Route N` phrases set scope through
-`routeNames`. A page without posts, a static page, an archive and article swapped by a
-redirect, an incomplete post or a foreign link fails
-the read; an unread article or a truncated crawl leaves it partial.
+Reads a WordPress post archive (`article.hentry`) and follows each post whose
+title or excerpt names a route or a service disruption (detour, closure, moved
+stop, suspension, cancellation, no service, delay or a service or schedule
+change). The full article is then classified and supplies the notice; other
+articles are ignored, and a followed page naming neither is a partial read.
+`Route N` phrases set scope through `routeNames`. A notice with an `except
+Route N` clause stays systemwide. A notice whose only disruption restricts stops
+is `stopScoped` with the category `Stop notice`.
+
+Dates are month first. Month names (capitalized or upper case) and
+`MM.DD.YYYY` or `MM/DD/YYYY` set the period through the last stated day;
+`through <Month>` runs to the end of that month. A date that restores service is
+not covered. An undated notice, a start without an end, wording such as `until
+further notice` or `for the remainder of the project`, and an unreadable date
+leave the end open and the read partial.
+
+`maxAgeMinutes` counts from a post's `updated` time and bounds which posts are
+followed, unless a stated date is still current. Declare the archive with
+`?orderby=modified` so the walk can stop at the first expired update. Without
+it, or when a page is not in update order, stopping before the last archive page
+leaves the read partial. One read requests at most 13 pages;
+`cloudflareMaxCrawlPages` may be declared up to that ceiling.
+
+A page without its closing `</html>`, a page without posts, a static page, an
+archive and article swapped by a redirect, an incomplete post or a foreign link
+fails that page. A failed archive first page fails the source; an unread article
+or a truncated crawl leaves it partial.
 
 The daemon runs both under the same names. Each requires `timeZone` and accepts
 `routeNames`; the news parser also accepts `maxAgeMinutes`.

@@ -45,7 +45,7 @@ import { decodeRouteNoticeIndex } from "./routeNoticeIndexParser";
 import { decodeRouteStatusTable } from "./routeStatusTableParser";
 import { decodeRouteStationAdvisories } from "./routeStationAdvisoriesParser";
 import { decodeConnexionzServiceCalendar } from "./connexionzServiceCalendarParser";
-import { decodeWordpressServiceNews } from "./wordpressServiceNewsParser";
+import { decodeWordpressServiceNews, NEWS_MAX_CRAWL_PAGES } from "./wordpressServiceNewsParser";
 import { parseTmixStopResponse, type TmixStopResponse } from "./tmix/tmixCallsDecoder";
 import { buildTmixMessageFeed } from "./tmix/tmixMessageAlerts";
 import {
@@ -1034,6 +1034,9 @@ const webAdapter = (
     const maxCrawlPages = resolveMaxCrawlPages(
       ctx.hostingTarget,
       source.type === "web" ? source.cloudflareMaxCrawlPages : undefined,
+      source.type === "web" && source.parser === "wordpress-service-news"
+        ? NEWS_MAX_CRAWL_PAGES
+        : undefined,
     );
     const feeds: DecodedFeed[] = [firstPageResult.feed];
     const visited = new Set<string>([canonicalCrawlPageUrl(url)]);

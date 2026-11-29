@@ -62,7 +62,9 @@
             "9"
           ],
           "startsAt": 0,
-          "endsAt": 1796457600000
+          "endsAt": 1796457600000,
+          "category": "Stop notice",
+          "stopScoped": true
         },
         {
           "id": "https://example.test/calendar#alert:All Routes:Terminal bay changes",
@@ -135,6 +137,37 @@
     {
       "name": "error page",
       "html": "<html><body><h1>Server Error</h1></body></html>",
+      "error": true
+    },
+    {
+      "name": "open range wording",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td><td><span><b>Bay change</b></span><br /><span>Effective from 12/1/2026 until further notice</span></td></tr></table></div></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert:9:Bay change",
+          "title": "Bay change",
+          "description": "Effective from 12/1/2026 until further notice",
+          "routeIds": [
+            "9"
+          ],
+          "startsAt": 1796112000000
+        }
+      ]
+    },
+    {
+      "name": "empty marker with two periods",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present..</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "cut after one row",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>7 &amp; 9</td><td><span><b>Example Street stop closed</b></span><br /><span>Effective until 12/4/2026:</span><br /><span>Use Sample Avenue instead.</span></td></tr>",
+      "error": true
+    },
+    {
+      "name": "unclosed table",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></div></body></html>",
       "error": true
     }
   ]

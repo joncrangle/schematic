@@ -1,5 +1,8 @@
 //! Reads the amendment and alert tables of a Connexionz `ServiceCalendar.aspx` page.
 //! Twin of `connexionzServiceCalendarParser.ts`.
+use super::service_notice_wording::{
+    STOP_NOTICE_CATEGORY, is_closed_document, is_stop_only_notice,
+};
 use super::strip_html::strip_html;
 use crate::agencies::ScrapeOutcome;
 use bytes::Bytes;
@@ -28,11 +31,13 @@ static AMENDMENT_DATES: LazyLock<Regex> = LazyLock::new(|| {
 });
 static EFFECTIVE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(&format!(
-        r"(?i)^effective\s+(?:(immediately|until further notice)|(?:until|through|to)\s+{DATE}|(?:from\s+)?{DATE}(?:{RANGE_JOIN}{DATE})?)\s*(?:[:.].*)?$"
+        r"(?i)^effective\s+(?:(immediately|until further notice)|(?:until|through|to)\s+{DATE}|(?:from\s+)?{DATE}(?:\s+until further notice|{RANGE_JOIN}{DATE})?)\s*(?:[:.].*)?$"
     ))
     .unwrap()
 });
 static EFFECTIVE_LINE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^effective\b").unwrap());
+static TABLE_OPEN: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)<table\b").unwrap());
+static TABLE_CLOSE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)</table\s*>").unwrap());
 /// The page script's "new" marker wraps an icon inside italics; it is not notice wording.
 static NEW_MARKER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*</i>").unwrap());
@@ -95,7 +100,8 @@ fn table_rows<'a>(
     let footer = footers.into_iter().map(plain).collect::<Vec<_>>().join(" ");
     let footer = footer.trim();
     let accounted = if rows.is_empty() {
-        footer.to_lowercase().trim_end_matches('.') == empty_marker
+        let footer = footer.to_lowercase();
+        footer.strip_suffix('.').unwrap_or(&footer) == empty_marker
     } else {
         footer.is_empty()
     };
@@ -172,6 +178,11 @@ pub fn decode(
     zone: Tz,
     route_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<(Value, bool), io::Error> {
+    if !is_closed_document(html)
+        || TABLE_OPEN.find_iter(html).count() != TABLE_CLOSE.find_iter(html).count()
+    {
+        return Err(failure("Truncated service calendar"));
+    }
     let document = Html::parse_document(html);
     let amendments = table_rows(
         &document,
@@ -283,6 +294,10 @@ pub fn decode(
         if !description.is_empty() {
             alert["description"] = json!(description);
         }
+        if is_stop_only_notice(&format!("{title}\n{description}")) {
+            alert["category"] = json!(STOP_NOTICE_CATEGORY);
+            alert["stopScoped"] = json!(true);
+        }
         add(
             format!("alert:{published}:{title}"),
             window.unwrap_or((0, None)),
@@ -328,7 +343,7 @@ pub(super) mod tests {
                 "routes": notice["routeIds"],
                 "start_time": time(&notice["startsAt"]),
             });
-            for key in ["description", "category"] {
+            for key in ["description", "category", "stopScoped"] {
                 if let Some(value) = notice.get(key) {
                     alert[key] = value.clone();
                 }
