@@ -1,0 +1,203 @@
+{
+  "id": "psta",
+  "name": "Pinellas Suncoast Transit Authority",
+  "shortName": "PSTA",
+  "serviceArea": "St. Petersburg, Clearwater and Pinellas County",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 27.7,
+      "maxLat": 28.165,
+      "minLon": -82.855,
+      "maxLon": -82.615
+    },
+    {
+      "minLat": 27.996,
+      "maxLat": 28.031,
+      "minLon": -82.615,
+      "maxLon": -82.581
+    },
+    {
+      "minLat": 27.958,
+      "maxLat": 27.966,
+      "minLon": -82.541,
+      "maxLon": -82.531
+    },
+    {
+      "minLat": 27.944,
+      "maxLat": 27.9553,
+      "minLon": -82.463,
+      "maxLon": -82.451
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Pinellas Suncoast Transit Authority (PSTA)",
+    "url": "https://psta.net/",
+    "license": "No explicit reuse terms were found for PSTA's static GTFS, rider predictions, or detour notices.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "PSTA GTFS",
+        "url": "https://psta.net/latest/google_transit.zip",
+        "cacheFileName": "psta-gtfs.zip"
+      }
+    ],
+    "excludedRouteIds": ["99999"],
+    "defaultColor": "#0072CE",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "bustime",
+        "format": "json",
+        "url": "https://psta.net/wp-json/psta/v1/bustime",
+        "methodParameter": "action",
+        "timeZone": "America/New_York",
+        "stopsPerRequest": 10,
+        "routesPerRequest": 10,
+        "tripJoin": "block-start",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["SUN", "SPK", "4", "52", "60", "SBT", "CAT", "727"],
+  "cityPresets": [
+    {
+      "name": "GRAND CENTRAL STATION - I",
+      "lat": 27.7705,
+      "lon": -82.677177
+    },
+    {
+      "name": "PARK ST TERMINAL - PLATFORM - C",
+      "lat": 27.96436,
+      "lon": -82.798929
+    },
+    {
+      "name": "2ND AVE NE + BEACH DRIVE",
+      "lat": 27.773047,
+      "lon": -82.631831
+    },
+    {
+      "name": "PSTA 34TH ST COMPLEX - SHELTER - C",
+      "lat": 27.887497,
+      "lon": -82.679512
+    },
+    {
+      "name": "CLEARWATER MALL",
+      "lat": 27.959732,
+      "lon": -82.724805
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["SUN", "SBT", "CAT", "SPK", "727", "4", "59", "60"],
+    "rules": [
+      {
+        "priority": 110,
+        "match": {
+          "titleIncludes": ["will be blocked", "will be closed", "detour", "road closure"],
+          "textIncludes": [
+            "will not run on",
+            "will not operate on",
+            "no service on",
+            "no bus service"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
+      },
+      {
+        "priority": 80,
+        "match": {
+          "textIncludes": [
+            "detour remains",
+            "remains in effect",
+            "detour continues",
+            "continue to detour",
+            "remains closed"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": [
+            "suspended",
+            "suspension",
+            "no service on",
+            "no bus service",
+            "no trolley service",
+            "will not operate",
+            "will not run"
+          ]
+        },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
+        "priority": 75,
+        "match": {
+          "titleIncludes": [
+            "detour ended",
+            "detour has ended",
+            "stop has reopened",
+            "stops have reopened",
+            "road has reopened",
+            "road reopened"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": [
+            "will be blocked",
+            "will be closed",
+            "road closure",
+            "is closed",
+            "detour",
+            "will no longer turn"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "url": "https://psta.net/detours/",
+      "parser": "route-alert-cards",
+      "requestTimeoutMs": 8000,
+      "routeNames": {
+        "CAT": ["Central Avenue Trolley"],
+        "727": ["727 Airport Express"],
+        "SUN": ["SunRunner"],
+        "SBT": ["Suncoast Beach Trolley"],
+        "SPK": ["Spark"],
+        "LPR": ["Looper"],
+        "JTC": ["Jolley Trolley Coastal", "Jolley Trolley Coastal Route"],
+        "JTN": ["Jolley Trolley North Beach"],
+        "JTS": ["Jolley Trolley South Beach"]
+      }
+    }
+  ]
+}

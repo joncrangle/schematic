@@ -12,35 +12,16 @@ import {
   scheduleAssetPath,
   scheduleBucket,
   gtfsSeconds,
-  type ServiceCalendar,
+  dateId,
+  serviceDate,
+  serviceRunsOn,
   type ScheduleVariant,
 } from "./artifacts";
 import type { VersionedAssetCache } from "../../staticAssets/versionedAssetCache";
 
-function dateId(date: Date): string {
-  return date.toISOString().slice(0, 10).replaceAll("-", "");
-}
-function dateValue(id: string): Date | undefined {
-  if (!/^\d{8}$/.test(id)) return undefined;
-  const date = new Date(`${id.slice(0, 4)}-${id.slice(4, 6)}-${id.slice(6, 8)}T12:00:00Z`);
-  return Number.isFinite(date.getTime()) && dateId(date) === id ? date : undefined;
-}
-function active(calendar: ServiceCalendar, id: string): boolean {
-  const date = dateValue(id);
-  if (!date) return false;
-  const exception = calendar.exceptions[id];
-  if (exception) return exception === 1;
-  return (
-    !!calendar.start &&
-    !!calendar.end &&
-    id >= calendar.start &&
-    id <= calendar.end &&
-    calendar.days[(date.getUTCDay() + 6) % 7] === "1"
-  );
-}
 /** GTFS service-day seconds use local noon minus twelve hours, including DST days. */
 function serviceEpoch(id: string, timezone: string): number {
-  const utc = dateValue(id);
+  const utc = serviceDate(id);
   if (!utc) throw new Error("Invalid service date");
   const formatter = new Intl.DateTimeFormat("en-CA", {
     timeZone: timezone,
@@ -99,7 +80,7 @@ export function createStaticScheduleResolver(options: {
       })
         .format(now())
         .replaceAll("-", "");
-      const day = dateValue(today)!;
+      const day = serviceDate(today)!;
       day.setUTCDate(day.getUTCDate() - 1);
       const defaults = [today, dateId(day)];
       const result = new Map<string, ScheduledStopTime>();
@@ -161,7 +142,7 @@ export function createStaticScheduleResolver(options: {
                 for (const date of request.startDate ? [request.startDate] : defaults) {
                   if (
                     !data.services[variant.service] ||
-                    !active(data.services[variant.service], date)
+                    !serviceRunsOn(data.services[variant.service], date)
                   )
                     continue;
                   const epoch = serviceEpoch(date, timezone);

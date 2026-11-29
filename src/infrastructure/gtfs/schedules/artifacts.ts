@@ -53,6 +53,27 @@ export function scheduleAssetPath(agencyId: string, hash: string): string {
     throw new Error("Invalid schedule asset identity");
   return `/generated/gtfs-schedules/${agencyId}/${hash}.json`;
 }
+export function serviceDate(id: string): Date | undefined {
+  if (!/^\d{8}$/.test(id)) return undefined;
+  const date = new Date(`${id.slice(0, 4)}-${id.slice(4, 6)}-${id.slice(6, 8)}T12:00:00Z`);
+  return Number.isFinite(date.getTime()) && dateId(date) === id ? date : undefined;
+}
+export function dateId(date: Date): string {
+  return date.toISOString().slice(0, 10).replaceAll("-", "");
+}
+export function serviceRunsOn(calendar: ServiceCalendar, id: string): boolean {
+  const date = serviceDate(id);
+  if (!date) return false;
+  const exception = calendar.exceptions[id];
+  if (exception) return exception === 1;
+  return (
+    !!calendar.start &&
+    !!calendar.end &&
+    id >= calendar.start &&
+    id <= calendar.end &&
+    calendar.days[(date.getUTCDay() + 6) % 7] === "1"
+  );
+}
 export function gtfsSeconds(value: string): number | undefined {
   if (!/^\d{1,3}:[0-5]\d:[0-5]\d$/.test(value)) return undefined;
   const [h, m, s] = value.split(":").map(Number);

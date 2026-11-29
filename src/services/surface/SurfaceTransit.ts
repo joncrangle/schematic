@@ -101,6 +101,7 @@ export function makeLiveSurfaceTransitLayer(
     Effect.gen(function* () {
       const store = yield* SurfaceDataStore;
       const identities = getAlertIdentityLookups(manifest.id);
+      const tripLookups = selectStationTripLookups(manifest.id, identities, Effect.succeed(store));
       const realtimeMap =
         opts?.realtimeByAgencyId ??
         new Map<string, RealtimeSource>([
@@ -110,10 +111,10 @@ export function makeLiveSurfaceTransitLayer(
               fetch: ((...args: Parameters<typeof fetch>) =>
                 globalThis.fetch(...args)) as typeof fetch,
               // Static trips avoid D1's agency-wide trip expansion when the deployment carries them.
+              getTripsByBlockStart: tripLookups.getTripsByBlockStart,
               getRoutesForTrips:
                 identities.hasTripIdentities || store.getRoutesForTrips
-                  ? selectStationTripLookups(manifest.id, identities, Effect.succeed(store))
-                      .getRoutesForTrips
+                  ? tripLookups.getRoutesForTrips
                   : undefined,
             }).getRealtimeSource(),
           ],

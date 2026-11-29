@@ -7,6 +7,44 @@ import {
   type ServiceCalendar,
 } from "./artifacts";
 
+/** Weekly calendars and their dated exceptions, keyed by the caller's service identity. */
+export async function readServiceCalendars(
+  archive: ReturnType<typeof readGtfsArchive>,
+  serviceKey: (serviceId: string) => string,
+): Promise<Record<string, ServiceCalendar>> {
+  const services: Record<string, ServiceCalendar> = Object.create(null);
+  if (archive.has("calendar.txt"))
+    await processArchiveCsv(
+      archive,
+      "calendar.txt",
+      ["service_id", "start_date", "end_date"],
+      (get) => {
+        services[serviceKey(get("service_id"))] = {
+          start: get("start_date"),
+          end: get("end_date"),
+          days: ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+            .map((d) => (get(d) === "1" ? "1" : "0"))
+            .join(""),
+          exceptions: {},
+        };
+      },
+    );
+  if (archive.has("calendar_dates.txt"))
+    await processArchiveCsv(
+      archive,
+      "calendar_dates.txt",
+      ["service_id", "date", "exception_type"],
+      (get) => {
+        const key = serviceKey(get("service_id")),
+          type = Number(get("exception_type"));
+        if (type !== 1 && type !== 2) throw new Error("Invalid calendar exception");
+        const old = services[key] ?? { days: "0000000", exceptions: {} };
+        services[key] = { ...old, exceptions: { ...old.exceptions, [get("date")]: type } };
+      },
+    );
+  return services;
+}
+
 /** Compiles calendar variants without putting stop_times in a database. */
 export async function compileGtfsSchedules(
   bytes: readonly Uint8Array[],
@@ -18,37 +56,8 @@ export async function compileGtfsSchedules(
   >();
   for (const [source, buffer] of bytes.entries()) {
     const archive = readGtfsArchive(buffer, identities?.[source]);
-    const services: Record<string, ServiceCalendar> = Object.create(null);
     const serviceKey = (id: string) => `${source}:${id}`;
-    if (archive.has("calendar.txt"))
-      await processArchiveCsv(
-        archive,
-        "calendar.txt",
-        ["service_id", "start_date", "end_date"],
-        (get) => {
-          services[serviceKey(get("service_id"))] = {
-            start: get("start_date"),
-            end: get("end_date"),
-            days: ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
-              .map((d) => (get(d) === "1" ? "1" : "0"))
-              .join(""),
-            exceptions: {},
-          };
-        },
-      );
-    if (archive.has("calendar_dates.txt"))
-      await processArchiveCsv(
-        archive,
-        "calendar_dates.txt",
-        ["service_id", "date", "exception_type"],
-        (get) => {
-          const key = serviceKey(get("service_id")),
-            type = Number(get("exception_type"));
-          if (type !== 1 && type !== 2) throw new Error("Invalid calendar exception");
-          const old = services[key] ?? { days: "0000000", exceptions: {} };
-          services[key] = { ...old, exceptions: { ...old.exceptions, [get("date")]: type } };
-        },
-      );
+    const services = await readServiceCalendars(archive, serviceKey);
     const trips = new Map<
       string,
       {

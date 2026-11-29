@@ -59,6 +59,10 @@ export const SEED_TABLES = {
     keys: ["route_id", "headsign", "part"],
     columns: ["route_id", "headsign", "part", "trip_ids"],
   },
+  route_trip_blocks: {
+    keys: ["route_id", "service_id", "part"],
+    columns: ["route_id", "service_id", "part", "calendar", "trips"],
+  },
   stop_routes: { keys: ["route_id", "stop_id"], columns: ["route_id", "stop_id"] },
   feed_metadata: { keys: ["key"], columns: ["key", "value"] },
 } as const;
@@ -235,6 +239,7 @@ export async function reconcileSeedTopology(input: {
     ...topology.stop_routes,
     ...(topology.route_trip_terminals ?? []),
     ...(topology.route_trip_headsigns ?? []),
+    ...(topology.route_trip_blocks ?? []),
   ]) {
     if (!routeIds.has(row.route_id))
       throw new Error(`Invalid topology route reference ${row.route_id}`);

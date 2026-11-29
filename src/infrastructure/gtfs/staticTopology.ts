@@ -1,4 +1,7 @@
 import type { GtfsProjectionConfig } from "./config";
+import { contrastTextColorForLine } from "~/domain/lineColors";
+import { gtfsSeconds } from "./schedules/artifacts";
+import { readServiceCalendars } from "./schedules/compile";
 export { modesToGtfsRouteTypes, type GtfsProjectionConfig } from "./config";
 import { normalizeWheelchairBoarding } from "~/domain/surface/accessibility";
 import {
@@ -21,6 +24,8 @@ import { logger } from "~/infrastructure/logging/logger";
  * this is spread over several rows rather than failing to seed.
  */
 export const TRIP_IDS_PER_PART = 2_000;
+/** Block entries are about three times a bare trip id, and D1 caps one statement near 100KB. */
+const TRIP_BLOCKS_PER_PART = 800;
 
 export type GtfsRow = Record<string, string | number | null>;
 export type GtfsTopology = Readonly<Record<string, readonly GtfsRow[]>>;
@@ -70,6 +75,7 @@ export async function hashGtfsArchives(
         defaultColor: config.defaultColor,
         defaultTextColor: config.defaultTextColor,
         ...(config.ignoreFeedRouteColors ? { ignoreFeedRouteColors: true } : {}),
+        ...(config.tripBlocks ? { tripBlocks: true } : {}),
         ...(config.excludedRouteIds?.length
           ? { excludedRouteIds: [...new Set(config.excludedRouteIds)].sort() }
           : {}),
@@ -172,6 +178,80 @@ async function opposingUndirectedTrips(
   return opposing;
 }
 
+/** A label painted in its own background colour is unreadable, so contrast replaces it. */
+function routeTextColor(color: string, textColor: string, fallback: string): string {
+  if (!textColor) return fallback;
+  return textColor.toLowerCase() === color.toLowerCase()
+    ? contrastTextColorForLine(color)
+    : `#${textColor}`;
+}
+
+/** Trips by route and service, each filed under its block and first scheduled departure. */
+async function projectTripBlocks(
+  sources: readonly ReturnType<typeof readGtfsArchive>[],
+  config: GtfsProjectionConfig,
+  trips: ReadonlyMap<string, string>,
+  groupFor: (tripKey: string) => { readonly directionId: number } | undefined,
+): Promise<GtfsRow[]> {
+  const groups = new Map<
+    string,
+    { routeId: string; serviceId: string; calendar: string; trips: [string, string, number][] }
+  >();
+  for (const [source, archive] of sources.entries()) {
+    const scoped = (id: string) => JSON.stringify([source, id]);
+    const serviceKey = (id: string) => `${source}:${id}`;
+    const calendars = await readServiceCalendars(archive, serviceKey);
+    const starts = new Map<string, { sequence: number; seconds: number | undefined }>();
+    await processArchiveCsv(
+      archive,
+      "stop_times.txt",
+      ["trip_id", "stop_sequence", "departure_time"],
+      (get) => {
+        const tripKey = scoped(get("trip_id"));
+        if (!trips.has(tripKey)) return;
+        const sequence = Number.parseInt(get("stop_sequence"), 10);
+        const first = starts.get(tripKey);
+        if (!first || sequence < first.sequence)
+          starts.set(tripKey, { sequence, seconds: gtfsSeconds(get("departure_time")) });
+      },
+    );
+    await processArchiveCsv(archive, "trips.txt", ["trip_id", "service_id"], (get) => {
+      const tripId = get("trip_id"),
+        tripKey = scoped(tripId),
+        routeId = trips.get(tripKey),
+        group = groupFor(tripKey),
+        blockId = get("block_id"),
+        start = starts.get(tripKey)?.seconds,
+        serviceId = serviceKey(get("service_id")),
+        calendar = calendars[serviceId];
+      if (!routeId || !group || !blockId || start === undefined || !calendar) return;
+      const key = JSON.stringify([routeId, serviceId]);
+      const row = groups.get(key) ?? {
+        routeId,
+        serviceId,
+        calendar: JSON.stringify(calendar),
+        trips: [],
+      };
+      row.trips.push([`${blockId}|${start}`, tripId, group.directionId]);
+      groups.set(key, row);
+    });
+  }
+  const rows: GtfsRow[] = [];
+  for (const group of groups.values()) {
+    const entries = group.trips.sort(([, a], [, b]) => a.localeCompare(b));
+    for (let offset = 0, part = 0; offset < entries.length; offset += TRIP_BLOCKS_PER_PART, part++)
+      rows.push({
+        agency_id: config.id,
+        route_id: group.routeId,
+        service_id: group.serviceId,
+        part,
+        calendar: group.calendar,
+        trips: JSON.stringify(entries.slice(offset, offset + TRIP_BLOCKS_PER_PART)),
+      });
+  }
+  return rows;
+}
+
 /** The CLI and background refresh share this projection and its duplicate-key precedence. */
 export async function projectGtfsTopology(
   archives: readonly Uint8Array[],
@@ -206,10 +286,9 @@ export async function projectGtfsTopology(
             get("route_color") && !config.ignoreFeedRouteColors
               ? `#${get("route_color")}`
               : config.defaultColor,
-          text_color:
-            get("route_text_color") && !config.ignoreFeedRouteColors
-              ? `#${get("route_text_color")}`
-              : config.defaultTextColor,
+          text_color: config.ignoreFeedRouteColors
+            ? config.defaultTextColor
+            : routeTextColor(get("route_color"), get("route_text_color"), config.defaultTextColor),
         });
     });
   }
@@ -537,6 +616,11 @@ export async function projectGtfsTopology(
       });
     }
   }
+  const tripBlocks = config.tripBlocks
+    ? await projectTripBlocks(sources, config, trips, (tripKey) =>
+        resolved.get(tripGroupKeyByTrip.get(tripKey) ?? ""),
+      )
+    : undefined;
   const points = new Map<string, Array<{ lat: number; lon: number; seq: number }>>();
   for (const [source, archive] of sources.entries()) {
     if (!canonical.some((shape) => shape.source === source)) continue;
@@ -654,6 +738,7 @@ export async function projectGtfsTopology(
     route_direction_trips: directionTrips,
     route_trip_terminals: tripTerminals,
     route_trip_headsigns: tripHeadsigns,
+    ...(tripBlocks ? { route_trip_blocks: tripBlocks } : {}),
     stop_routes: stopRoutes,
   };
 }
