@@ -4,6 +4,7 @@ import {
   normalizeComponentNotices,
 } from "./incidentMessageBoards";
 import { normalizeHubupAlerts } from "./hubup/hubupAlerts";
+import { normalizeCmsCollapsibleNotices } from "./cmsCollapsibleNotices";
 import {
   normalizeBucketedTransitAlerts,
   normalizeJsonApiTransitNotices,
@@ -114,10 +115,13 @@ export function advisoryWallTime(
 export function normalizeVendorJsonAlerts(
   payload: unknown,
   parser: JsonAlertParser,
+  stopNames?: Readonly<Record<string, readonly string[]>>,
 ): {
   alerts: unknown;
   partial: boolean;
 } {
+  if (parser === "cms-collapsible-notices")
+    return normalizeCmsCollapsibleNotices(payload, stopNames);
   if (parser === "content-fragment-notices") return normalizeContentFragments(payload);
   if (parser === "everbridge-messages") return normalizeIncidentMessages(payload);
   if (parser === "component-service-notices") return normalizeComponentNotices(payload);

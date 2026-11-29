@@ -114,6 +114,7 @@ enum ParserKind {
     GenericAlertFeed,
     I3ServiceStatus,
     TranslocMessages,
+    CmsCollapsibleNotices,
     HubupServiceAlerts,
     MapstratBroadcast,
     RenderedAdvisoryBoard,
@@ -428,6 +429,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::RenderedAdvisoryBoard
             | ParserKind::HubupServiceAlerts
             | ParserKind::TranslocMessages
+            | ParserKind::CmsCollapsibleNotices
             | ParserKind::MapstratBroadcast
             | ParserKind::EumSearchAdvisories => {
                 for (field_name, value) in [
@@ -679,6 +681,10 @@ pub fn parse_registry_config_with_secrets(
                         },
                         ParserKind::HubupServiceAlerts => ConfiguredParser::VendorJson {
                             parser: "hubup-service-alerts".into(),
+                            body: None,
+                        },
+                        ParserKind::CmsCollapsibleNotices => ConfiguredParser::VendorJson {
+                            parser: "cms-collapsible-notices".into(),
                             body: None,
                         },
                         ParserKind::TranslocMessages => ConfiguredParser::VendorJson {

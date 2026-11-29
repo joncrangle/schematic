@@ -138,6 +138,20 @@ station names in the copy resolve through `stopNames`. Responsive copies of the
 same paragraph are deduplicated. Unmapped notices and unrecognized empty boards
 fail the source. Equipment outages remain station-scoped.
 
+## CMS collapsible notices
+
+The `cms-collapsible-notices` JSON parser reads a CMS page document whose
+`content` string holds the rider page's HTML, for pages that fill themselves
+from that document in the browser. Each `collapsible-item` panel becomes a
+notice from its `collapsible-item-title` and `collapsible-item-body`, with the
+body's absolute links appended. Notices stay active while published; prose
+dates and effects are never inferred. `stopNames` maps feed stop IDs to station
+aliases, and a headline naming one keeps that notice at the station. Text or
+images outside the panels (the page's `h1` aside), and a body with nothing
+readable, mark the read partial. There is no verified empty marker, so a page
+without panels fails, as does a panel with a missing title or body or a repeated
+identity. The daemon validates and forwards the original document.
+
 ## RSS sources
 
 RSS entries expire by publication age and must declare `maxAgeMinutes`. A

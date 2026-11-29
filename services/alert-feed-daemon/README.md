@@ -98,6 +98,12 @@ empty broadcast is a quiet board. Core sources retain the matching JSON parser; 
 manifest supplies timezone and route interpretation. Shared normalization cases
 live in `tests/fixtures/vendor-json/contract.json` and run in both languages.
 
+CMS page documents with collapsible notice panels use
+`parser: "cms-collapsible-notices"`. The daemon validates the panels and
+forwards the original JSON, setting the stale warning when content sits outside
+them or a notice has no readable body. A page with no panels serves nothing.
+Station aliases stay in the Core source's `stopNames`.
+
 Consat AnyRide service messages use `parser: "anyride-messages"`. `upstreamUrl` is
 the tenant's AnyRide API base; the entry also needs `operatorPrefix`, an optional
 `profile` (`data`, `display`) and `stops` (1 to 40 of `{ stopId, routeIds }`).

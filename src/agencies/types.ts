@@ -343,6 +343,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("generic-alert-feed"),
   Schema.Literal("everbridge-messages"),
   Schema.Literal("component-service-notices"),
+  Schema.Literal("cms-collapsible-notices"),
   Schema.Literal("content-fragment-notices"),
   Schema.Literal("normalized-alert-feed"),
   Schema.Literal("tripspark-advisories"),
@@ -499,6 +500,8 @@ export const AlertSourceSchema = Schema.Union([
     type: Schema.Literal("json"),
     url: HttpUrlSchema,
     parser: JsonAlertParserSchema,
+    /** Station aliases read from notice headlines, keyed by feed stop ID. */
+    stopNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
     sessionTokenArgument: Schema.optional(
       Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 8 })),
     ),
@@ -528,6 +531,9 @@ export const AlertSourceSchema = Schema.Union([
         source.parser !== "i3-service-status"
       ) {
         return { path: ["excludedDescriptionPrefixes"], issue: "requires i3-service-status" };
+      }
+      if (source.stopNames !== undefined && source.parser !== "cms-collapsible-notices") {
+        return { path: ["stopNames"], issue: "requires cms-collapsible-notices" };
       }
       if (source.body !== undefined && source.method !== "POST") {
         return { path: ["body"], issue: "requires method POST" };
