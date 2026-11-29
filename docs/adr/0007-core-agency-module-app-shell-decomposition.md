@@ -132,7 +132,7 @@ Until an agency's first snapshot arrives its live status is unavailable; another
 agency's cached snapshot is not live evidence. A failed refresh keeps and ages
 the last successful snapshot.
 
-Nearby and saved station cards show rail and subway services only; surface
+Nearby and saved station cards show rail, streetcar and subway services only; surface
 departures appear in nearby route cards. Map station lookup merges all services.
 
 ### National rail
