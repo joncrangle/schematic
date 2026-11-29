@@ -50,7 +50,7 @@ struct WallMessages {
 fn invalid() -> io::Error {
     io::Error::other("Invalid Zenbus message board")
 }
-fn date(value: Option<i64>, zone: &chrono_tz::Tz) -> Result<Option<i64>, io::Error> {
+fn date(value: Option<i64>, zone: &crate::util::zone::Zone) -> Result<Option<i64>, io::Error> {
     use chrono::TimeZone;
     let Some(value) = value.filter(|v| *v != 0) else {
         return Ok(None);
@@ -72,7 +72,7 @@ fn date(value: Option<i64>, zone: &chrono_tz::Tz) -> Result<Option<i64>, io::Err
 pub fn decode(
     bytes: &[u8],
     now: i64,
-    zone: &chrono_tz::Tz,
+    zone: &crate::util::zone::Zone,
     stop_codes: &std::collections::BTreeMap<String, String>,
 ) -> Result<Value, io::Error> {
     let board = WallMessages::decode(bytes).map_err(|_| invalid())?;
@@ -184,7 +184,7 @@ pub fn decode(
 pub async fn scrape(
     client: &crate::upstream::Client,
     url: &str,
-    zone: &chrono_tz::Tz,
+    zone: &crate::util::zone::Zone,
     stop_codes: &std::collections::BTreeMap<String, String>,
 ) -> Result<crate::agencies::ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let bytes = client

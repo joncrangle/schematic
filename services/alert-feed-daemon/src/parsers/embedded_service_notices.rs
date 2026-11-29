@@ -1,6 +1,6 @@
 use super::{heading_notices::PublicationReference, strip_html::strip_html};
+use crate::util::zone::Zone;
 use chrono::{NaiveDate, TimeZone};
-use chrono_tz::Tz;
 use scraper::{ElementRef, Html, Selector};
 use serde_json::{Value, json};
 use std::{collections::BTreeMap, io};
@@ -13,7 +13,7 @@ fn plain(node: ElementRef<'_>) -> String {
 fn rx(pattern: &str) -> regex::Regex {
     regex::Regex::new(pattern).unwrap()
 }
-fn instant(date: NaiveDate, hour: u32, minute: u32, zone: &Tz) -> Result<i64, io::Error> {
+fn instant(date: NaiveDate, hour: u32, minute: u32, zone: &Zone) -> Result<i64, io::Error> {
     let local = date
         .and_hms_opt(hour, minute, 0)
         .ok_or_else(|| io::Error::other("Invalid notice time"))?;
@@ -31,7 +31,7 @@ pub fn decode(
     html: &str,
     source: &str,
     routes: &BTreeMap<String, Vec<String>>,
-    zone: &Tz,
+    zone: &Zone,
     now: i64,
     reference: Option<&PublicationReference>,
 ) -> Result<Option<Value>, io::Error> {

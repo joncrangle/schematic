@@ -114,6 +114,38 @@
       ]
     },
     {
+      "name": "reads Edmonton clocks after November 2026 at UTC-6",
+      "html": "<table><tr><th>Disruption Details</th></tr><tr><td>Route 9 Cancellation. Start Date: 15 Jan, 2027 Time: 11:20 am End Date: 16 Jan, 2027 Time: 1:00 pm</td></tr></table>",
+      "routeNames": {
+        "r9": [
+          "Route 9"
+        ]
+      },
+      "notices": [
+        {
+          "title": "Route 9 Cancellation. Start Date: 15 Jan, 2027 Time: 11:20 am End Date: 16 Jan, 2027 Time: 1:00 pm",
+          "startsAt": 1800033600000,
+          "endsAt": 1800126000000,
+          "routeIds": [
+            "r9"
+          ],
+          "stationIds": []
+        }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/status#Route 9 Cancellation. Start Date: 15 Jan, 2027 Time: 11:20 am End Date: 16 Jan, 2027 Time: 1:00 pm",
+          "title": "Route 9 Cancellation. Start Date: 15 Jan, 2027 Time: 11:20 am End Date: 16 Jan, 2027 Time: 1:00 pm",
+          "routes": [
+            "r9"
+          ],
+          "stops": [],
+          "start_time": "2027-01-15T17:20:00Z",
+          "expires_at": "2027-01-16T19:00:00Z"
+        }
+      ]
+    },
+    {
       "name": "rejects invalid dates",
       "html": "<table><tr><th>Disruption Details</th></tr><tr><td>Route 9 Closure Start Date: 31 Feb, 2026 Time: 11:20 am Unknown end time</td></tr></table>",
       "error": true

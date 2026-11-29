@@ -14,6 +14,20 @@ Translates upstream web advisories into standard GTFS-Realtime Protobuf (`FeedMe
 
 The bundled registry serves YRT, GRT, DRT, Milton, Thunder Bay, and OC Transpo by default. YRT needs off-Workers egress because its upstream blocks Cloudflare; the other supported GHD boards move large HTML parsing off Workers. The registry also supports the generic `heading-service-notices`, `service-announcement-board`, `route-notice-index`, `route-status-table`, `route-station-advisories`, `route-alert-cards`, and `connexionz-service-calendar` parsers; the last three also require `timeZone` for their local dates, as does `news-flash-notices`, which takes no `routeNames`. Configure optional `routeNames` only when aliases are explicit in the source prose. For `heading-service-notices`, `clearStatementNames` lists the service names an explicit no-changes paragraph may use to clear the board; any other qualifier stays unconfirmed. These parsers do not map stop names to GTFS stop IDs or infer route suspensions from closures or schedule changes. The direct HTML sources remain available to self-hosted callers. The GHD parser accepts compatible board templates by configuration without Rust changes or rebuilding the image. For RSS/Atom, use `parser: "rss"` with `id` and `upstreamUrl`. Omit GHD-only `routeParser`, `timeZone`, and `maxAgeMinutes`; Core's RSS source still owns interpretation and expiry. `pollIntervalSecs` and `maxStalenessSecs` can be set at the registry default or per feed. Per-feed values override the environment defaults. Poll intervals must be positive and representable by the runtime timer. Staleness thresholds may be zero, which makes a cached feed stale as soon as its recorded age becomes positive. An empty `feeds` array starts no pollers while keeping `/health` available.
 
+## Time zones
+
+Parsers convert operator clocks through `Zone` in `src/util/zone.rs`, which
+plugs [`jiff`](https://docs.rs/jiff) time zone rules into `chrono`. The rules
+come from the IANA data that `jiff-tzdb` compiles into the binary. System
+zoneinfo is not read: the container images install none, and a native binary
+would otherwise follow whatever its host last updated. Changing `TZ`, `TZDIR`
+or host packages has no effect.
+
+Core reads the same zones from its JavaScript runtime's ICU data, so stale
+tzdata here shifts notice periods away from Core's. After a government changes a
+zone, run `cargo update -p jiff-tzdb`, add the affected instant to a shared
+parity contract, and deploy a rebuilt binary or image.
+
 ## Usage
 
 ```bash

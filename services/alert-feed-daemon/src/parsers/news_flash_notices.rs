@@ -1,9 +1,9 @@
 //! Twin of `newsFlashNoticesParser.ts` for CivicPlus News Flash widgets.
 use super::strip_html::{collapse_line, strip_html};
 use crate::agencies::ScrapeOutcome;
+use crate::util::zone::Zone;
 use bytes::Bytes;
 use chrono::{NaiveDate, TimeZone};
-use chrono_tz::Tz;
 use regex::Regex;
 use reqwest::Url;
 use scraper::{ElementRef, Html, Selector};
@@ -44,7 +44,7 @@ fn is_complete(html: &str) -> bool {
 }
 
 /// `Some(Err(()))` is an impossible date; `None` leaves the notice open.
-fn stated_end(text: &str, zone: Tz) -> Option<Result<i64, ()>> {
+fn stated_end(text: &str, zone: Zone) -> Option<Result<i64, ()>> {
     let end_word = Regex::new(r"(?i)(?-u:\b)(?:through|thru|until)(?-u:\b)").unwrap();
     let end_date = Regex::new(
         r"(?i)^(?:through|thru)\s+(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+([0-9]{1,2})(?:st|nd|rd|th)?,?\s+([0-9]{4})(?-u:\b)",
@@ -89,7 +89,7 @@ struct Notice {
 }
 
 /// Returns the notices and whether any had an impossible end date.
-pub fn decode(html: &str, source: &str, zone: Tz) -> Result<(Value, bool), io::Error> {
+pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io::Error> {
     if !is_complete(html) {
         return Err(io::Error::other("Truncated news page"));
     }
@@ -184,7 +184,7 @@ pub fn decode(html: &str, source: &str, zone: Tz) -> Result<(Value, bool), io::E
 pub async fn scrape(
     client: &crate::upstream::Client,
     url: &str,
-    zone: Tz,
+    zone: Zone,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let html = String::from_utf8(client.download(url, 8 * 1024 * 1024).await?.to_vec())?;
     let (alerts, partial) =
@@ -206,7 +206,7 @@ mod tests {
             "../../../../tests/fixtures/news-flash-notices/contract.json"
         ))
         .unwrap();
-        let zone: chrono_tz::Tz = contract["timeZone"].as_str().unwrap().parse().unwrap();
+        let zone: crate::util::zone::Zone = contract["timeZone"].as_str().unwrap().parse().unwrap();
         for entry in contract["cases"].as_array().unwrap() {
             let result = super::decode(
                 entry["html"].as_str().unwrap(),

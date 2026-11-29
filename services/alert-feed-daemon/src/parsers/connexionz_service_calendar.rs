@@ -4,10 +4,9 @@ use super::service_notice_wording::{
     STOP_NOTICE_CATEGORY, amendment_clauses, is_closed_document, is_stop_only_notice,
 };
 use super::strip_html::strip_html;
-use crate::agencies::ScrapeOutcome;
+use crate::{agencies::ScrapeOutcome, util::zone::Zone};
 use bytes::Bytes;
 use chrono::{DateTime, Duration, NaiveDate, SecondsFormat, TimeZone};
-use chrono_tz::Tz;
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use serde_json::{Value, json};
@@ -133,7 +132,7 @@ fn table_rows<'a>(
 }
 
 /// Local midnight opening the stated day, or closing it when `after` is set.
-fn day(value: &str, zone: Tz, after: bool) -> Option<i64> {
+fn day(value: &str, zone: Zone, after: bool) -> Option<i64> {
     let mut parts = value.split('/').map(|part| part.parse::<u32>().ok());
     let (month, date, year) = (parts.next()??, parts.next()??, parts.next()??);
     let mut parsed = NaiveDate::from_ymd_opt(i32::try_from(year).ok()?, month, date)?;
@@ -147,7 +146,7 @@ fn day(value: &str, zone: Tz, after: bool) -> Option<i64> {
 
 type Window = (i64, Option<i64>);
 
-fn period(start: Option<&str>, end: Option<&str>, zone: Tz) -> Option<Window> {
+fn period(start: Option<&str>, end: Option<&str>, zone: Zone) -> Option<Window> {
     let starts_at = match start {
         Some(value) => day(value, zone, false)?,
         None => 0,
@@ -228,7 +227,7 @@ fn rfc3339(millis: i64) -> Result<String, io::Error> {
 pub fn decode(
     html: &str,
     source: &str,
-    zone: Tz,
+    zone: Zone,
     route_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<(Value, bool), io::Error> {
     if !is_closed_document(html)
@@ -365,7 +364,7 @@ pub fn decode(
 pub async fn scrape(
     client: &crate::upstream::Client,
     url: &str,
-    zone: Tz,
+    zone: Zone,
     route_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let html = client

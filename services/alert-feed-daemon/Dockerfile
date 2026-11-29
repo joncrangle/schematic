@@ -22,7 +22,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
       export AWS_LC_SYS_CFLAGS="$CFLAGS"; \
       export RUSTFLAGS="-C target-cpu=x86-64"; \
     fi; \
-    cargo build --release -p alert-feed-daemon && \
+    cargo build --release --locked -p alert-feed-daemon && \
     cp /app/target/release/alert-feed-daemon /usr/local/bin/alert-feed-daemon
 
 # Minimal runtime image
