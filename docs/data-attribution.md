@@ -40,6 +40,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Fraser Valley | [BC Transit Fraser Valley](<https://www.bctransit.com/central-fraser-valley/>) | BC Transit Open Data Terms of Use |
 | Fredericton Transit | [Fredericton Transit / Consat Telematics AB](<https://www.fredericton.ca/resident-services/fredericton-transit>) | No explicit data reuse licence was found. Schedules and live data are attributed to the operator and its data publisher. |
 | GO Transit | [Metrolinx Open Data](<https://www.metrolinx.com/en/about-us/open-data>) | Open Government Licence – Ontario |
+| GoApex | [GoApex service data published by GoCary](<https://www.apexnc.org/201/GoApex-and-Regional-Transit>) | No explicit data reuse licence or terms were found for these public feeds. |
 | GOVA Transit | [GOVA Transit / City of Greater Sudbury open data](<https://www.greatersudbury.ca/city-hall/open-government/open-data/licence/>) | Contains information licensed under the Open Data Licence – City of Greater Sudbury. |
 | Grande Prairie Transit | [City of Grande Prairie / Grande Prairie Transit / Strategic Mapping Inc.](<https://cityofgp.com/roads-transportation/public-transit>) | No explicit terms were found for the Grande Prairie Transit vendor-hosted GTFS or realtime data. |
 | Grand River Transit | [Grand River Transit / The Regional Municipality of Waterloo open data](<https://www.grt.ca/about-grt/open-data>) | Contains information provided by the Regional Municipality of Waterloo under licence |

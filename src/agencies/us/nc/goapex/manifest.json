@@ -1,0 +1,154 @@
+{
+  "id": "goapex",
+  "name": "GoApex",
+  "shortName": "GoApex",
+  "serviceArea": "Apex",
+  "brandColor": "#337E9D",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 35.71,
+      "maxLat": 35.751,
+      "minLon": -78.9,
+      "maxLon": -78.839
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Apex Town Hall",
+      "lat": 35.732839,
+      "lon": -78.845471
+    },
+    {
+      "name": "Apex Park and Ride",
+      "lat": 35.72651,
+      "lon": -78.851219
+    },
+    {
+      "name": "Publix Pointe",
+      "lat": 35.738028,
+      "lon": -78.895671
+    }
+  ],
+  "popularSurfaceRoutes": ["GA1"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "GoApex service data published by GoCary",
+    "url": "https://www.apexnc.org/201/GoApex-and-Regional-Transit",
+    "license": "No explicit data reuse licence or terms were found for these public feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["9d9c5821-0c65-4ad9-ad6c-5a1fa388ac87"],
+    "excludedRouteIds": ["1", "2", "3", "4", "5", "6", "7", "9"],
+    "feeds": [
+      {
+        "name": "GoCary GTFS, GoApex Route 1",
+        "url": "http://gocary.org/wp-content/uploads/gocarygtfs.zip",
+        "cacheFileName": "gocary-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#337E9D",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www.gocarylive.org/gtfs/Realtime/GTFS_VehiclePositions.pb",
+        "format": "protobuf",
+        "accept": "application/octet-stream",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://www.gocarylive.org/gtfs/Realtime/GTFS_TripUpdates.pb",
+        "format": "protobuf",
+        "accept": "application/octet-stream",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "url": "https://www.apexnc.org/1702/",
+      "parser": "news-flash-notices",
+      "language": "en",
+      "coverage": "partial",
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["GA1"],
+    "routeNames": {
+      "GA1": ["GoApex Route 1"]
+    },
+    "rules": [
+      {
+        "priority": 400,
+        "match": {
+          "titleIncludes": ["service suspended", "service suspension"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 150,
+        "match": {
+          "titleIncludes": ["delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "titleIncludes": ["holiday closure", "feedback survey"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "titleIncludes": ["suspended", "suspension", "no service"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour", "detoured", "reroute", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

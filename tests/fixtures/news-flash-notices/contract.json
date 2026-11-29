@@ -1,0 +1,185 @@
+{
+  "timeZone": "America/New_York",
+  "source": "https://example.test/news/12/updates",
+  "cases": [
+    {
+      "name": "keeps listed notices open when they state no full end date",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">Harbour detour</a></h2><div class=\"widgetDesc\">Now through early spring 2027, Route 7 will detour through Old Town. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=2\">Pier work</a></h2><div class=\"widgetDesc\">Beginning January 5, 2027, the pier stop is closed. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=2\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=3\">Holiday service</a></h2><div class=\"widgetDesc\">Buses will not run on Thursday, November 26th, 2026. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=3\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=4\">Rider survey</a></h2><div class=\"widgetDesc\">Tell us about your trip. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=4\">Read on...</a></div></li></ol></div></section></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/Alerts.aspx?AID=1",
+          "title": "Harbour detour",
+          "description": "Now through early spring 2027, Route 7 will detour through Old Town.\n[Notice](https://example.test/Alerts.aspx?AID=1)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=2",
+          "title": "Pier work",
+          "description": "Beginning January 5, 2027, the pier stop is closed.\n[Notice](https://example.test/Alerts.aspx?AID=2)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=3",
+          "title": "Holiday service",
+          "description": "Buses will not run on Thursday, November 26th, 2026.\n[Notice](https://example.test/Alerts.aspx?AID=3)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=4",
+          "title": "Rider survey",
+          "description": "Tell us about your trip.\n[Notice](https://example.test/Alerts.aspx?AID=4)",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "ends a notice after the full date it says it runs through",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">Elm Street detour</a></h2><div class=\"widgetDesc\">Route 7 detours through Friday, January 8, 2027. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=2\">Oak Street closure</a></h2><div class=\"widgetDesc\">The Oak stop is closed thru Dec. 31st, 2026. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=2\">Read on...</a></div></li></ol></div></section></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/Alerts.aspx?AID=1",
+          "title": "Elm Street detour",
+          "description": "Route 7 detours through Friday, January 8, 2027.\n[Notice](https://example.test/Alerts.aspx?AID=1)",
+          "startsAt": 0,
+          "routeIds": [],
+          "endsAt": 1799470800000
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=2",
+          "title": "Oak Street closure",
+          "description": "The Oak stop is closed thru Dec. 31st, 2026.\n[Notice](https://example.test/Alerts.aspx?AID=2)",
+          "startsAt": 0,
+          "routeIds": [],
+          "endsAt": 1798779600000
+        }
+      ]
+    },
+    {
+      "name": "leaves a notice open when any end wording is vague or disagrees",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">Two dates</a></h2><div class=\"widgetDesc\">Closed through December 1, 2026 and detoured through January 8, 2027. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=2\">Extended</a></h2><div class=\"widgetDesc\">First planned through December 1, 2026, now closed until further notice. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=2\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=3\">Weekday range</a></h2><div class=\"widgetDesc\">Shuttles run Monday through Friday, January 8, 2027. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=3\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=4\">Missing year</a></h2><div class=\"widgetDesc\">Closed through December 1. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=4\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=5\">Until</a></h2><div class=\"widgetDesc\">The detour will not begin until January 8, 2027. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=5\">Read on...</a></div></li></ol></div></section></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/Alerts.aspx?AID=1",
+          "title": "Two dates",
+          "description": "Closed through December 1, 2026 and detoured through January 8, 2027.\n[Notice](https://example.test/Alerts.aspx?AID=1)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=2",
+          "title": "Extended",
+          "description": "First planned through December 1, 2026, now closed until further notice.\n[Notice](https://example.test/Alerts.aspx?AID=2)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=3",
+          "title": "Weekday range",
+          "description": "Shuttles run Monday through Friday, January 8, 2027.\n[Notice](https://example.test/Alerts.aspx?AID=3)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=4",
+          "title": "Missing year",
+          "description": "Closed through December 1.\n[Notice](https://example.test/Alerts.aspx?AID=4)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=5",
+          "title": "Until",
+          "description": "The detour will not begin until January 8, 2027.\n[Notice](https://example.test/Alerts.aspx?AID=5)",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "marks an impossible end date partial and keeps the notice",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">Bad date</a></h2><div class=\"widgetDesc\">Closed through February 30, 2027. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/Alerts.aspx?AID=1",
+          "title": "Bad date",
+          "description": "Closed through February 30, 2027.\n[Notice](https://example.test/Alerts.aspx?AID=1)",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ],
+      "partial": true
+    },
+    {
+      "name": "lists a notice repeated across widgets once",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=4\">Shared notice</a></h2><div class=\"widgetDesc\">Both lists carry this. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=4\">Read on...</a></div></li></ol></div></section><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=4\">Shared notice</a></h2><div class=\"widgetDesc\">Both lists carry this. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=4\">Read on...</a></div></li></ol></div></section><!-- cached --></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/Alerts.aspx?AID=4",
+          "title": "Shared notice",
+          "description": "Both lists carry this.\n[Notice](https://example.test/Alerts.aspx?AID=4)",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "rejects a truncated page",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">Harbour detour</a></h2><div class=\"widgetDesc\">Route 7 detours. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section></div>",
+      "error": true
+    },
+    {
+      "name": "rejects a page cut off after a quoted closing tag",
+      "html": "<!doctype html><html><body><script>var a=\"</html>\";</script><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">A</a></h2><div class=\"widgetDesc\">B <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section>",
+      "error": true
+    },
+    {
+      "name": "rejects a page without a news widget",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><p>Welcome</p></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "rejects an empty news widget",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol></ol></div></section></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "rejects an empty widget beside a filled one",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">A</a></h2><div class=\"widgetDesc\">B <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol></ol></div></section></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "ignores widgets inside templates",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><template><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">A</a></h2><div class=\"widgetDesc\">B <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section></template></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "rejects an item without a summary",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/a\">A</a></h2></li></ol></div></section></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "rejects an item whose summary is only its link",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">A</a></h2><div class=\"widgetDesc\"> <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "rejects an item without a link",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\">A</h2><div class=\"widgetDesc\">B</div></li></ol></div></section></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "rejects a script link",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"javascript:void(0)\">A</a></h2><div class=\"widgetDesc\">B</div></li></ol></div></section></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "rejects different notices sharing a link",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">A</a></h2><div class=\"widgetDesc\">B <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">C</a></h2><div class=\"widgetDesc\">D <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section></div></body></html>",
+      "error": true
+    }
+  ]
+}

@@ -282,6 +282,7 @@ export const en = {
   Texas: "Texas",
   Georgia: "Georgia",
   Minnesota: "Minnesota",
+  "North Carolina": "North Carolina",
   "Service information": "Service information",
   "Close service information": "Close service information",
   "Transit networks": "Transit networks",

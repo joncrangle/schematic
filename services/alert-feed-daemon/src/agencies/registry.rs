@@ -134,6 +134,7 @@ enum ParserKind {
     CalendarPostingAdvisories,
     ConnexionzServiceCalendar,
     RouteAlertCards,
+    NewsFlashNotices,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -222,6 +223,9 @@ pub enum ConfiguredParser {
     RouteAlertCards {
         time_zone: Tz,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
+    },
+    NewsFlashNotices {
+        time_zone: Tz,
     },
     VendorJson {
         parser: String,
@@ -435,6 +439,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::CalendarPostingAdvisories
             | ParserKind::ConnexionzServiceCalendar
             | ParserKind::RouteAlertCards
+            | ParserKind::NewsFlashNotices
             | ParserKind::AnyrideMessages
             | ParserKind::KeyedServiceNotices
             | ParserKind::BucketedTransitAlerts
@@ -459,6 +464,7 @@ pub fn parse_registry_config_with_secrets(
                                     | ParserKind::ZenbusMessages
                                     | ParserKind::RouteStationAdvisories
                                     | ParserKind::RouteAlertCards
+                                    | ParserKind::NewsFlashNotices
                                     | ParserKind::StopClosureTable
                                     | ParserKind::DisruptionDetailsTable
                                     | ParserKind::CalendarPostingAdvisories
@@ -681,6 +687,16 @@ pub fn parse_registry_config_with_secrets(
                                     }
                                 }
                                 _ => ConfiguredParser::ServiceAnnouncementBoard { route_names },
+                            }
+                        }
+                        ParserKind::NewsFlashNotices => {
+                            let zone = decode_required_option::<String>(
+                                feed.time_zone.0.as_ref(),
+                                "timeZone",
+                                &feed.id,
+                            )?;
+                            ConfiguredParser::NewsFlashNotices {
+                                time_zone: Tz::from_str(&zone).map_err(|_| "invalid timeZone")?,
                             }
                         }
                         ParserKind::ZenbusMessages => ConfiguredParser::ZenbusMessages {

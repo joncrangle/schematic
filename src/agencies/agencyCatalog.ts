@@ -304,6 +304,8 @@ import triRailManifestRaw from "./us/fl/tri-rail/manifest.json";
 import triRailSchematicRaw from "./us/fl/tri-rail/schematic.json";
 import cobblincManifestRaw from "./us/ga/cobblinc/manifest.json";
 import cobblincSchematicRaw from "./us/ga/cobblinc/schematic.json";
+import goapexManifestRaw from "./us/nc/goapex/manifest.json";
+import goapexSchematicRaw from "./us/nc/goapex/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -731,4 +733,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
     manifest: decodeManifest(pasadenaTransitManifestRaw),
     schematic: decodeSchematic(pasadenaTransitSchematicRaw),
   },
+  { manifest: decodeManifest(goapexManifestRaw), schematic: decodeSchematic(goapexSchematicRaw) },
 ];

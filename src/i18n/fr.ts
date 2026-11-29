@@ -286,6 +286,7 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   Texas: "Texas",
   Georgia: "Géorgie",
   Minnesota: "Minnesota",
+  "North Carolina": "Caroline du Nord",
   "Service information": "Information sur le service",
   "Close service information": "Fermer l’information sur le service",
   "Transit networks": "Réseaux de transport",
