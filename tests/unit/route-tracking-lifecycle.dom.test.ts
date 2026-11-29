@@ -190,6 +190,23 @@ describe("routeTrackingLifecycle", () => {
     expect(arrival).not.toHaveBeenCalled();
   });
 
+  it("delivers the first arrival once when a renewal succeeds after a failed prime", async () => {
+    fetchRouteTrackingMock.mockRejectedValue(new Error("RPC down"));
+    const arrival = vi.fn();
+    const handle = acquireRouteTracking(
+      { agencyId: "alpha", routeId: "R1", directionId: 0 },
+      arrival,
+    );
+    await vi.advanceTimersByTimeAsync(ROUTE_TRACKING_RENEWAL_MS / 2);
+    const first = makeTransitionData("First route");
+    fetchRouteTrackingMock.mockResolvedValue(first);
+    await vi.advanceTimersByTimeAsync(ROUTE_TRACKING_RENEWAL_MS);
+    fetchRouteTrackingMock.mockResolvedValue(makeTransitionData("Later route"));
+    await vi.advanceTimersByTimeAsync(ROUTE_TRACKING_RENEWAL_MS);
+    expect(arrival).toHaveBeenCalledExactlyOnceWith(first);
+    handle.release();
+  });
+
   it("never holds another agency's identically numbered route while retargeting", async () => {
     const alpha = makeTransitionData("Alpha route");
     queryClient.setQueryData(ROUTE_TRACKING_KEY("alpha", "R1", 0), alpha);

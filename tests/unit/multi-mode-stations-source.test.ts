@@ -1,7 +1,7 @@
 import { Effect } from "effect";
 import { describe, expect, it, vi } from "vitest";
 import { createAgencyProvider } from "../../src/agencies/createAgencyProvider";
-import { makeTestManifest } from "../helpers/agency-fixtures";
+import { makeStationSchematic, makeTestManifest } from "../helpers/agency-fixtures";
 import {
   concatBuffers,
   encodeFeedHeader,
@@ -179,6 +179,44 @@ describe("multi-mode stationService", () => {
       expect(bus === undefined).toBe(view !== "map");
       expect(bus?.routeType).toBe(view === "map" ? "bus" : undefined);
       expect(bus?.arrivals[0]?.label).toBe(view === "map" ? "Eastbound" : undefined);
+    },
+  );
+
+  it.each(["nearby", "saved"] as const)(
+    "lists streetcar departures in %s station cards",
+    async (view) => {
+      const streetcarSchematic = makeStationSchematic(["Market", "Harbour"], "S");
+      const market = streetcarSchematic.stationIndex![0]!;
+      const bytes = concatBuffers(
+        encodeFeedHeader(1_700_000_000),
+        encodeSubwayTripUpdateEntity({
+          entityId: "car-1",
+          tripId: "car-1",
+          routeId: "S",
+          stopId: market.platformIds[0]!,
+          stopSequence: 1,
+          arrivalTimeSec: 1_700_000_300,
+        }),
+      );
+      const source = createAgencyProvider({
+        manifest: makeTestManifest({
+          modes: ["streetcar"],
+          stationService: { routeType: "streetcar" },
+        }),
+        schematic: streetcarSchematic,
+      }).createStationsSource!({
+        fetch: (async () => new Response(new Uint8Array(bytes))) as unknown as typeof fetch,
+        now: () => 1_700_000_000_000,
+      });
+      const cards = await Effect.runPromise(
+        view === "nearby"
+          ? source.fetchNearby({ lat: market.lat, lon: market.lon, radiusMeters: 100 })
+          : source.fetchSaved({ stationNames: ["Market"] }),
+      );
+      expect(cards).toEqual([
+        expect.objectContaining({ stationName: "Market", routeType: "streetcar" }),
+      ]);
+      expect(cards[0]!.arrivals.flatMap((group) => group.times)).toEqual([1_700_000_300_000]);
     },
   );
 

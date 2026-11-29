@@ -1,7 +1,8 @@
 import { createMemo, createSignal, For, Show, untrack } from "solid-js";
 import { cn } from "~/lib/utils";
 import type { NearbyStationArrival } from "~/domain/surface/types";
-import { formatDistance, agencyBadgeStyle } from "./nearbyHelpers";
+import { formatDistance } from "./nearbyHelpers";
+import { AgencyBadge } from "./AgencyBadge";
 import { LineBadgeCircle } from "./LineBadgeCircle";
 import { DirectionArrivalsRow } from "./DirectionArrivalsRow";
 import { StationDeparturesSection } from "./StationDeparturesSection";
@@ -24,28 +25,50 @@ export interface StationArrivalCardProps {
   onRegisterFirstActionable?: (element: HTMLElement) => void;
 }
 
-function AgencyBadge(props: { agencyId: string }) {
-  const label = () => props.agencyId.toUpperCase();
-  const style = () => agencyBadgeStyle(props.agencyId);
-  return (
-    <span
-      data-testid="agency-badge"
-      class="inline-flex shrink-0 items-center rounded-md border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide shadow-xs"
-      style={style()}
-    >
-      {label()}
-    </span>
-  );
-}
-
 export function StationArrivalCard(props: StationArrivalCardProps) {
   const i18n = useI18n();
   const { t, locale } = i18n;
   const userPrefs = useUserPreferences();
   const cardAgencyId = () => props.station?.agencyId ?? "";
-  const lineId = () => props.station?.lineIds?.[0];
+  const isExpanded = () => props.isExpanded === true;
+  const stationId = createMemo(() => props.station?.id);
+  // Prefer a departing line, and hold route, line and direction while open so a refresh can't swap the strip.
+  const tracked = createMemo<{
+    stationId: string | undefined;
+    expanded: boolean;
+    stated: boolean;
+    lineId: string | undefined;
+    routeId: string | undefined;
+    directionId: 0 | 1;
+  }>((previous) => {
+    const station = stationId();
+    const expanded = isExpanded();
+    // A fallback choice isn't held: the first departures may differ.
+    if (expanded && previous?.expanded && previous.stated && previous.stationId === station) {
+      return previous;
+    }
+    const lineIds = props.station?.lineIds ?? [];
+    const groups = props.station?.arrivals ?? [];
+    const line = lineIds.find((id) => groups.some((g) => g.lineId === id)) ?? lineIds[0];
+    // The direction must be the tracked line's own; a group with no line id belongs to it.
+    const own = groups.find(
+      (g) => line === undefined || g.lineId === line || g.lineId === undefined,
+    );
+    return {
+      stationId: station,
+      expanded,
+      // A live-only card with no canonical route yet has nothing to hold.
+      stated:
+        own !== undefined &&
+        !(props.station?.livePredictionsOnly && props.station.trackingRouteId === undefined),
+      lineId: line,
+      routeId: props.station?.trackingRouteId,
+      directionId: own?.directionId ?? 0,
+    };
+  });
+  const lineId = createMemo(() => tracked().lineId);
   const trackingRouteId = () =>
-    props.station?.trackingRouteId ?? (props.station?.livePredictionsOnly ? undefined : lineId());
+    tracked().routeId ?? (props.station?.livePredictionsOnly ? undefined : lineId());
   const stationTitle = () =>
     props.station
       ? props.station.routeType === "rail"
@@ -65,43 +88,15 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
   const fallbackStationId = () => (props.station?.id ?? "").split(":")[0] ?? "";
   const canExpand = () =>
     Boolean(props.station && props.allowExpand === true && trackingRouteId() !== undefined);
-  const isExpanded = () => props.isExpanded === true;
-  // The route and the direction of one expanded strip must come from the same
-  // place. The route is `lineIds[0]` while `arrivals` is stored in time order,
-  // so `arrivals[0]` is whichever mode departs soonest, not the mode the route
-  // belongs to. Picking each independently put one mode's direction on another
-  // mode's train: at a station where ION and route 7 both call, a bus leaving
-  // first seeded direction 0 onto the ION strip. Every mode numbers its
-  // directions from 0, so nothing detected the swap. Resolving the direction
-  // from the groups that belong to the tracked line is the fix.
-  const statedDirectionFor = (line: string | undefined): 0 | 1 => {
-    const groups = props.station?.arrivals ?? [];
-    // A group with no line id belongs to whichever line the card tracks.
-    const own =
-      line === undefined
-        ? groups
-        : groups.filter((g) => g.lineId === line || g.lineId === undefined);
-    // No group states this line's direction. Another line's direction is the
-    // mistake being fixed here, so the type's default stands rather than a
-    // direction that is stated to belong to something else.
-    return own[0]?.directionId ?? 0;
-  };
   // The rider's own pick is remembered against the line it was made on, so it
   // survives a data refresh yet never carries across to a different line.
   const [chosenDirection, setChosenDirection] = createSignal<{
     lineId: string | undefined;
     directionId: 0 | 1;
   }>();
-  // Keyed on the line alone. Re-deriving when the card switches station is
-  // wanted; re-deriving when the feed refreshes is not, because a sooner
-  // departure in the other direction would swap the strip out from under a
-  // rider who has it open. Reading arrivals untracked keeps the refresh out of
-  // the dependency set.
   const activeDirectionId = createMemo<0 | 1>(() => {
-    const line = lineId();
     const chosen = chosenDirection();
-    if (chosen?.lineId === line) return chosen.directionId;
-    return untrack(() => statedDirectionFor(line));
+    return chosen && chosen.lineId === lineId() ? chosen.directionId : tracked().directionId;
   });
   const trackingTarget = createMemo(() => {
     const route = trackingRouteId();
@@ -109,7 +104,14 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
       ? { agencyId: cardAgencyId(), routeId: route, directionId: activeDirectionId() }
       : null;
   });
-  const trackingHandle = useRouteTrackingHandle(trackingTarget);
+  // A line with no departures defaults to direction 0, which its route may not publish.
+  const trackingHandle = useRouteTrackingHandle(trackingTarget, (data) => {
+    const published = data?.availableDirectionIds;
+    if (!data || !published || published.includes(data.shape.directionId)) return;
+    const directionId = published.find((id) => id === 0 || id === 1);
+    if (directionId === undefined || data.route.id !== untrack(trackingRouteId)) return;
+    setChosenDirection({ lineId: untrack(lineId), directionId });
+  });
   const trackingData = () => {
     const live = trackingHandle()?.data();
     if (live) return live;

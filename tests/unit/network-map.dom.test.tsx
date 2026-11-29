@@ -229,6 +229,7 @@ function makeTargetedTrackingData(directionId: number): RouteTrackingData {
 }
 
 function mountTargetedMap(props: {
+  provider?: typeof sampleProvider;
   tracking?: TargetedRouteTracking;
   onClearTargetedRoute?: () => void;
 }) {
@@ -237,7 +238,7 @@ function mountTargetedMap(props: {
       <AgencySessionProvider session={createMockAgencySession({ agencyId: "sample" })}>
         <NearbyCoordinationProvider value={makeCoordination()}>
           <NetworkMap
-            provider={sampleProvider}
+            provider={props.provider ?? sampleProvider}
             projection={projection}
             alertsFreshness="live"
             interchangeBadgeVisibility={fullInterchangeBadgeVisibility}
@@ -876,6 +877,70 @@ describe("NetworkMap targeted tracking framing", () => {
       expect(container.querySelector(".targeted-route-layer path")).not.toBeNull();
     });
   });
+});
+
+describe("NetworkMap tracked streetcar routes", () => {
+  it.each([
+    { routeType: "streetcar" as const, follows: true },
+    { routeType: "rail" as const, follows: false },
+  ])(
+    "snaps to the drawn line only with streetcar station service ($routeType)",
+    async ({ routeType, follows }) => {
+      stubElementRect();
+      // Displaced feed anchors make drawn-line and geographic positions differ.
+      const schematic = {
+        ...sampleSchematic,
+        stationIndex: sampleSchematic.stationIndex!.map((entry) => ({
+          ...entry,
+          lon: entry.lon - 0.08,
+        })),
+      };
+      const provider = makeTestProvider(
+        { modes: ["rail", "streetcar"], stationService: { routeType } },
+        schematic,
+      );
+      const vehicle = { latitude: 43.6, longitude: -79.78 };
+      const base = makeTargetedTrackingData(0);
+      const data: RouteTrackingData = {
+        ...base,
+        route: { ...base.route, id: "1" },
+        shape: {
+          ...base.shape,
+          polyline: encodePolyline([
+            [43.65, -79.8],
+            [vehicle.latitude, vehicle.longitude],
+          ]),
+        },
+        vehicles: [
+          { vehicleId: "tram", routeId: "1", directionId: 0, timestamp: Date.now(), ...vehicle },
+        ],
+      };
+      const tracking: TargetedRouteTracking = {
+        data: () => data,
+        isStaleForDirection: () => false,
+        nearestStopId: () => undefined,
+        onDataArrival: () => () => {},
+        selectDirection: () => {},
+        selectedDirectionId: () => 0,
+        selectedRouteId: () => "1",
+      };
+      const { geometry } = buildMapModel(schematic);
+      const drawn = geometry.projectGeoToMapPoint(vehicle.latitude, vehicle.longitude, {
+        lineId: "1",
+      });
+      const geographic = geometry.projectGeoToMapPoint(vehicle.latitude, vehicle.longitude);
+      expect(drawn).not.toEqual(geographic);
+
+      const { container } = mountTargetedMap({ provider, tracking });
+
+      const expected = follows ? drawn : geographic;
+      await vi.waitFor(() =>
+        expect(
+          container.querySelector<SVGGElement>(".vehicle-marker-node")?.style.transform,
+        ).toContain(`${expected.x}px, ${expected.y}px`),
+      );
+    },
+  );
 });
 
 describe("renderableSegments", () => {

@@ -56,6 +56,14 @@ describe("agency contract schemas", () => {
     ["bus", { ...busManifestConfig, stationService: { routeType: "bus" as const } }],
     ["subway", { ...subwayManifestConfig, stationService: { routeType: "subway" as const } }],
     ["rail", { ...railManifestConfig, stationService: { routeType: "rail" as const } }],
+    [
+      "streetcar",
+      {
+        ...railManifestConfig,
+        modes: ["streetcar" as const],
+        stationService: { routeType: "streetcar" as const },
+      },
+    ],
   ] as const)("decodes manifest stationService with matching mode %s", (routeType, json) => {
     const decoded = Schema.decodeUnknownSync(AgencyManifestConfigSchema)(json);
     expect(normalizeStationServices(decoded.stationService)).toEqual([

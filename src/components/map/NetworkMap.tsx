@@ -17,9 +17,13 @@ import { allProviders, interchanges } from "~/agencies/browserRegistry";
 import { peekSchematic } from "~/services/schematic/SchematicLoader";
 import { useAgencySchematic } from "~/hooks/useAgencySchematic";
 import { isDevServer } from "~/lib/devFlags";
-import { DEFAULT_SURFACE_ROUTE_COLOR } from "~/domain/surface/types";
+import { DEFAULT_SURFACE_ROUTE_COLOR, followsDrawnLine } from "~/domain/surface/types";
 
-import type { BrowserAgency, FreshnessState } from "~/agencies/types";
+import {
+  normalizeStationServices,
+  type BrowserAgency,
+  type FreshnessState,
+} from "~/agencies/types";
 import { translateRawRouteId } from "~/domain/surface/routeIds";
 
 import { LineBadgeMarker } from "./LineBadgeMarker";
@@ -442,9 +446,15 @@ function SchematicCanvas(props: SchematicCanvasProps) {
 
   const [containerElement, setContainerElement] = createSignal<HTMLDivElement>();
 
+  // GTFS tram routes parse as streetcar even for rail agencies, whose drawings may omit stops.
+  const drawsStreetcars = () =>
+    normalizeStationServices(props.provider.manifest.stationService).some(
+      (service) => service.routeType === "streetcar",
+    );
+
   /**
-   * Drawn line for a tracked rail route. Surface routes retain their detailed
-   * geographic corridor for both framing and foreground nodes.
+   * Drawn line for a tracked track-bound route. Other routes retain their
+   * detailed geographic corridor for both framing and foreground nodes.
    *
    * Agencies that fold a branch id onto one drawn line declare the fold in
    * their manifest, and it is folded here through the same translation the
@@ -455,7 +465,8 @@ function SchematicCanvas(props: SchematicCanvasProps) {
    */
   const activeLineId = createMemo<string | undefined>(() => {
     const route = props.tracking()?.data()?.route;
-    if (!route || (route.routeType !== "rail" && route.routeType !== "subway")) return undefined;
+    if (!route || !followsDrawnLine(route.routeType)) return undefined;
+    if (route.routeType === "streetcar" && !drawsStreetcars()) return undefined;
     const routeId = route.id;
     const { routeLineMap } = props.provider.manifest.alertInterpretation ?? {};
     const folded = translateRawRouteId(routeId, routeLineMap);

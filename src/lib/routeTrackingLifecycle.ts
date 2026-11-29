@@ -199,11 +199,6 @@ export function acquireRouteTracking(
         staleTime: ROUTE_TRACKING_RENEWAL_MS,
         revalidateIfStale: true,
       })
-      .then((fresh) => {
-        if (!released && fresh && onArrival) {
-          onArrival(fresh);
-        }
-      })
       .catch(() => {
         // Keep-last: nothing to do if the priming fetch fails.
       });
@@ -215,15 +210,12 @@ export function acquireRouteTracking(
         staleTime: ROUTE_TRACKING_RENEWAL_MS,
         revalidateIfStale: true,
       })
-      .then((fresh) => {
-        if (!released && fresh && onArrival) {
-          onArrival(fresh);
-        }
-      })
       .catch(() => {});
   }
   entry.refCount += 1;
 
+  // The first snapshot may come from a renewal when priming failed.
+  let arrived = initialData !== null;
   const unsubscribe = queryClient.getQueryCache().subscribe((event) => {
     if (
       event.type !== "updated" ||
@@ -234,6 +226,10 @@ export function acquireRouteTracking(
     if (!matchesKey(event.query.queryKey, key)) return;
     const next = (event.query.state.data as RouteTrackingData | null | undefined) ?? null;
     if (next !== data()) setData(next);
+    if (!arrived && next) {
+      arrived = true;
+      onArrival?.(next);
+    }
   });
 
   return {

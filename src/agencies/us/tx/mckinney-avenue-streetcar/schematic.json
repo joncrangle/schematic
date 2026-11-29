@@ -1,0 +1,708 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 1400,
+  "lines": [
+    {
+      "id": "mI",
+      "name": "M-Line (Inbound)",
+      "color": "#6F1931",
+      "points": [
+        {
+          "x": 840,
+          "y": 400
+        },
+        {
+          "x": 720,
+          "y": 280
+        },
+        {
+          "x": 640,
+          "y": 200
+        },
+        {
+          "x": 380,
+          "y": 460
+        },
+        {
+          "x": 380,
+          "y": 490
+        },
+        {
+          "x": 470,
+          "y": 580
+        },
+        {
+          "x": 470,
+          "y": 900
+        },
+        {
+          "x": 470,
+          "y": 1060
+        },
+        {
+          "x": 660,
+          "y": 1250
+        },
+        {
+          "x": 700,
+          "y": 1250
+        }
+      ]
+    },
+    {
+      "id": "mO",
+      "name": "M-Line (Outbound)",
+      "color": "#6F1931",
+      "points": [
+        {
+          "x": 700,
+          "y": 1250
+        },
+        {
+          "x": 740,
+          "y": 1250
+        },
+        {
+          "x": 780,
+          "y": 1210
+        },
+        {
+          "x": 470,
+          "y": 900
+        },
+        {
+          "x": 470,
+          "y": 530
+        },
+        {
+          "x": 720,
+          "y": 280
+        },
+        {
+          "x": 840,
+          "y": 400
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "uptown-station",
+      "name": "Uptown Station",
+      "x": 840,
+      "y": 400,
+      "lines": ["mI", "mO"],
+      "label": {
+        "x": 840,
+        "y": 432,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cityplace-mckinney",
+      "name": "CityPlace & McKinney",
+      "x": 720,
+      "y": 280,
+      "lines": ["mI", "mO"],
+      "label": {
+        "x": 746,
+        "y": 276,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "blackburn-west-village",
+      "name": "Blackburn & West Village",
+      "x": 640,
+      "y": 200,
+      "lines": ["mI"],
+      "label": {
+        "x": 640,
+        "y": 168,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cole-hall",
+      "name": "Cole & Hall",
+      "x": 520,
+      "y": 320,
+      "lines": ["mI"],
+      "label": {
+        "x": 496,
+        "y": 312,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cole-allen",
+      "name": "Cole & Allen",
+      "x": 380,
+      "y": 480,
+      "lines": ["mI"],
+      "label": {
+        "x": 354,
+        "y": 480,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mckinney-routh",
+      "name": "McKinney & Routh",
+      "x": 470,
+      "y": 740,
+      "lines": ["mI", "mO"],
+      "label": {
+        "x": 496,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mckinney-pearl",
+      "name": "McKinney & Pearl",
+      "x": 470,
+      "y": 860,
+      "lines": ["mI", "mO"],
+      "label": {
+        "x": 496,
+        "y": 860,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mckinney-harwood-s",
+      "name": "McKinney & Harwood (S)",
+      "x": 470,
+      "y": 980,
+      "lines": ["mI"],
+      "label": {
+        "x": 446,
+        "y": 980,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-paul-mckinney",
+      "name": "St Paul & McKinney",
+      "x": 470,
+      "y": 1060,
+      "lines": ["mI"],
+      "label": {
+        "x": 446,
+        "y": 1068,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-paul-ross",
+      "name": "St Paul & Ross",
+      "x": 565,
+      "y": 1155,
+      "lines": ["mI"],
+      "label": {
+        "x": 541,
+        "y": 1167,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "federal-harwood",
+      "name": "Federal & Harwood",
+      "x": 700,
+      "y": 1250,
+      "lines": ["mI", "mO"],
+      "label": {
+        "x": 680,
+        "y": 1286,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "olive-ross",
+      "name": "Olive & Ross",
+      "x": 665,
+      "y": 1095,
+      "lines": ["mO"],
+      "label": {
+        "x": 691,
+        "y": 1089,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kwp-arts-district",
+      "name": "KWP/Arts District",
+      "x": 595,
+      "y": 1025,
+      "lines": ["mO"],
+      "label": {
+        "x": 621,
+        "y": 1019,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "olive-colby",
+      "name": "Olive & Colby",
+      "x": 520,
+      "y": 950,
+      "lines": ["mO"],
+      "label": {
+        "x": 546,
+        "y": 944,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mckinney-hall",
+      "name": "McKinney & Hall",
+      "x": 610,
+      "y": 390,
+      "lines": ["mO"],
+      "label": {
+        "x": 636,
+        "y": 402,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "mI": [
+      "uptown-station",
+      "cityplace-mckinney",
+      "blackburn-west-village",
+      "cole-hall",
+      "cole-allen",
+      "mckinney-routh",
+      "mckinney-pearl",
+      "mckinney-harwood-s",
+      "st-paul-mckinney",
+      "st-paul-ross",
+      "federal-harwood"
+    ],
+    "mO": [
+      "federal-harwood",
+      "olive-ross",
+      "kwp-arts-district",
+      "olive-colby",
+      "mckinney-pearl",
+      "mckinney-routh",
+      "mckinney-hall",
+      "cityplace-mckinney",
+      "uptown-station"
+    ]
+  },
+  "badges": [
+    {
+      "line": "mI",
+      "num": "IB",
+      "x": 532,
+      "y": 262,
+      "color": "#6F1931",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "mO",
+      "num": "OB",
+      "x": 688,
+      "y": 358,
+      "color": "#6F1931",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 140,
+      "maxX": 980,
+      "minY": 40,
+      "maxY": 1390
+    },
+    "minZoom": 0.4,
+    "maxZoom": 20
+  },
+  "geoProjection": {
+    "refLonWest": -96.803763,
+    "refLonEast": -96.794103,
+    "refXWest": 442,
+    "refXEast": 809,
+    "refLatNorth": 32.809209,
+    "refLatSouth": 32.784542,
+    "refYNorth": 194,
+    "refYSouth": 1248
+  },
+  "stationAliases": {
+    "McKinney & Routh (N)": "mckinney-routh",
+    "McKinney & Routh (S)": "mckinney-routh",
+    "McKinney & Pearl (N)": "mckinney-pearl",
+    "McKinney & Pearl (S)": "mckinney-pearl"
+  },
+  "stationIndex": [
+    {
+      "id": "s05",
+      "schematicId": "blackburn-west-village",
+      "name": "Blackburn & West Village",
+      "lat": 32.8092091792764,
+      "lon": -96.7965255889549,
+      "lines": ["mI"],
+      "platformIds": ["s05"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s03",
+      "schematicId": "cityplace-mckinney",
+      "name": "CityPlace & McKinney",
+      "lat": 32.807744,
+      "lon": -96.796652,
+      "lines": ["mI", "mO"],
+      "platformIds": ["s03"],
+      "departureRouteIds": ["mI", "mO"]
+    },
+    {
+      "id": "s11",
+      "schematicId": "cole-allen",
+      "name": "Cole & Allen",
+      "lat": 32.802016,
+      "lon": -96.802407,
+      "lines": ["mI"],
+      "platformIds": ["s11"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s09",
+      "schematicId": "cole-hall",
+      "name": "Cole & Hall",
+      "lat": 32.8051907662814,
+      "lon": -96.8003277709635,
+      "lines": ["mI"],
+      "platformIds": ["s09"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s26",
+      "schematicId": "federal-harwood",
+      "name": "Federal & Harwood",
+      "lat": 32.784979,
+      "lon": -96.797142,
+      "lines": ["mI", "mO"],
+      "platformIds": ["s26"],
+      "departureRouteIds": ["mI", "mO"]
+    },
+    {
+      "id": "s31",
+      "schematicId": "kwp-arts-district",
+      "name": "KWP/Arts District",
+      "lat": 32.789262,
+      "lon": -96.800891,
+      "lines": ["mO"],
+      "platformIds": ["s31"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s42",
+      "schematicId": "mckinney-hall",
+      "name": "McKinney & Hall",
+      "lat": 32.803601,
+      "lon": -96.799738,
+      "lines": ["mO"],
+      "platformIds": ["s42"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s20",
+      "schematicId": "mckinney-harwood-s",
+      "name": "McKinney & Harwood (S)",
+      "lat": 32.790901,
+      "lon": -96.803605,
+      "lines": ["mI"],
+      "platformIds": ["s20"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s33",
+      "schematicId": "olive-colby",
+      "name": "Olive & Colby",
+      "lat": 32.791114,
+      "lon": -96.802907,
+      "lines": ["mO"],
+      "platformIds": ["s33"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s29",
+      "schematicId": "olive-ross",
+      "name": "Olive & Ross",
+      "lat": 32.787878,
+      "lon": -96.798752,
+      "lines": ["mO"],
+      "platformIds": ["s29"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s21",
+      "schematicId": "st-paul-mckinney",
+      "name": "St Paul & McKinney",
+      "lat": 32.789029,
+      "lon": -96.803763,
+      "lines": ["mI"],
+      "platformIds": ["s21"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s23",
+      "schematicId": "st-paul-ross",
+      "name": "St Paul & Ross",
+      "lat": 32.786422,
+      "lon": -96.800676,
+      "lines": ["mI"],
+      "platformIds": ["s23"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s01",
+      "schematicId": "uptown-station",
+      "name": "Uptown Station",
+      "lat": 32.805559,
+      "lon": -96.794103,
+      "lines": ["mI", "mO"],
+      "platformIds": ["s01"],
+      "departureRouteIds": ["mI", "mO"]
+    },
+    {
+      "id": "s43",
+      "name": "McKinney & Lemmon",
+      "lat": 32.805712,
+      "lon": -96.798407,
+      "lines": ["mO"],
+      "platformIds": ["s43"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s41",
+      "name": "McKinney & Bowen",
+      "lat": 32.8025631843003,
+      "lon": -96.8004716213049,
+      "lines": ["mO"],
+      "platformIds": ["s41"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s40",
+      "name": "McKinney & Allen (N)",
+      "lat": 32.799516,
+      "lon": -96.800851,
+      "lines": ["mO"],
+      "platformIds": ["s40"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s39",
+      "name": "McKinney & Worthington (N)",
+      "lat": 32.798297,
+      "lon": -96.801133,
+      "lines": ["mO"],
+      "platformIds": ["s39"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s36",
+      "name": "McKinney & Fairmount (N)",
+      "lat": 32.795031,
+      "lon": -96.802075,
+      "lines": ["mO"],
+      "platformIds": ["s36"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s35",
+      "name": "McKinney & Maple (N)",
+      "lat": 32.793803,
+      "lon": -96.802467,
+      "lines": ["mO"],
+      "platformIds": ["s35"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s32",
+      "name": "KWP/Uptown",
+      "lat": 32.7902132648695,
+      "lon": -96.8019551485026,
+      "lines": ["mO"],
+      "platformIds": ["s32"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s30",
+      "name": "Olive & Flora",
+      "lat": 32.788471,
+      "lon": -96.799886,
+      "lines": ["mO"],
+      "platformIds": ["s30"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s28",
+      "name": "Olive & San Jacinto",
+      "lat": 32.786675,
+      "lon": -96.797223,
+      "lines": ["mO"],
+      "platformIds": ["s28"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s27",
+      "name": "Federal & Olive",
+      "lat": 32.785734,
+      "lon": -96.796279,
+      "lines": ["mO"],
+      "platformIds": ["s27"],
+      "departureRouteIds": ["mO"]
+    },
+    {
+      "id": "s25",
+      "name": "St Paul & Federal",
+      "lat": 32.784542,
+      "lon": -96.798473,
+      "lines": ["mI"],
+      "platformIds": ["s25"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s24",
+      "name": "St Paul & San Jacinto",
+      "lat": 32.785659,
+      "lon": -96.799773,
+      "lines": ["mI"],
+      "platformIds": ["s24"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s22",
+      "name": "St Paul & Woodall Rodgers",
+      "lat": 32.787794,
+      "lon": -96.802291,
+      "lines": ["mI"],
+      "platformIds": ["s22"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s19",
+      "name": "McKinney & Olive (S)",
+      "lat": 32.791805,
+      "lon": -96.803306,
+      "lines": ["mI"],
+      "platformIds": ["s19"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s17",
+      "name": "McKinney & Maple (S)",
+      "lat": 32.794169,
+      "lon": -96.802532,
+      "lines": ["mI"],
+      "platformIds": ["s17"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s16",
+      "name": "McKinney & Fairmount (S)",
+      "lat": 32.795322,
+      "lon": -96.802148,
+      "lines": ["mI"],
+      "platformIds": ["s16"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s14",
+      "name": "McKinney & Boll (S)",
+      "lat": 32.797788,
+      "lon": -96.801437,
+      "lines": ["mI"],
+      "platformIds": ["s14"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s12",
+      "name": "McKinney & Allen (S)",
+      "lat": 32.799595,
+      "lon": -96.801,
+      "lines": ["mI"],
+      "platformIds": ["s12"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s10",
+      "name": "Cole & Bowen",
+      "lat": 32.803641,
+      "lon": -96.801354,
+      "lines": ["mI"],
+      "platformIds": ["s10"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s08",
+      "name": "Cole & Lemmon (Far)",
+      "lat": 32.806402254413,
+      "lon": -96.799547953373,
+      "lines": ["mI"],
+      "platformIds": ["s08"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s07",
+      "name": "Cole & Lemmon (Near)",
+      "lat": 32.8072472451853,
+      "lon": -96.7996300349703,
+      "lines": ["mI"],
+      "platformIds": ["s07"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s06",
+      "name": "Cole & West Village",
+      "lat": 32.808314,
+      "lon": -96.798294,
+      "lines": ["mI"],
+      "platformIds": ["s06"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s04",
+      "name": "McKinney & Blackburn",
+      "lat": 32.808528,
+      "lon": -96.796045,
+      "lines": ["mI"],
+      "platformIds": ["s04"],
+      "departureRouteIds": ["mI"]
+    },
+    {
+      "id": "s02",
+      "name": "CityPlace & Noble",
+      "lat": 32.8072317105911,
+      "lon": -96.7960478559635,
+      "lines": ["mI", "mO"],
+      "platformIds": ["s02"],
+      "departureRouteIds": ["mI", "mO"]
+    },
+    {
+      "id": "mckinney-pearl",
+      "schematicId": "mckinney-pearl",
+      "name": "McKinney & Pearl",
+      "lat": 32.793128,
+      "lon": -96.802873,
+      "lines": ["mI", "mO"],
+      "platformIds": ["s18", "s34"],
+      "departureRouteIds": ["mI", "mO"]
+    },
+    {
+      "id": "mckinney-routh",
+      "schematicId": "mckinney-routh",
+      "name": "McKinney & Routh",
+      "lat": 32.796581,
+      "lon": -96.80177,
+      "lines": ["mI", "mO"],
+      "platformIds": ["s15", "s37"],
+      "departureRouteIds": ["mI", "mO"]
+    }
+  ]
+}

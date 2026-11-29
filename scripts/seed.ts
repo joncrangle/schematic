@@ -989,10 +989,10 @@ export async function compileStaticStationIndex(
   if (
     !networkFeed &&
     normalizeStationServices(provider.manifest.stationService).every(
-      (service) => service.routeType === "rail",
+      (service) => service.routeType === "rail" || service.routeType === "streetcar",
     )
   ) {
-    // The small drawing does not limit rail departure or advisory identities.
+    // The small drawing does not limit rail or streetcar departure or advisory identities.
     // Keep undrawn stations geographic, without inventing map navigation targets.
     const drawnPlatforms = new Set(generatedStations.flatMap((station) => station.platformIds));
     const drawnLineIds = new Set(schematic.lines.map((line) => line.id));
