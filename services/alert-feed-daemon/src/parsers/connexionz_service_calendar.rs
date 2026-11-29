@@ -1,7 +1,8 @@
 //! Reads the amendment and alert tables of a Connexionz `ServiceCalendar.aspx` page.
 //! Twin of `connexionzServiceCalendarParser.ts`.
 use super::service_notice_wording::{
-    STOP_NOTICE_CATEGORY, amendment_clauses, is_closed_document, is_stop_only_notice,
+    STOP_NOTICE_CATEGORY, is_closed_document, is_stop_only_notice, named_route_labels,
+    spares_service,
 };
 use super::strip_html::strip_html;
 use crate::{agencies::ScrapeOutcome, util::zone::Zone};
@@ -17,7 +18,8 @@ use std::{
     sync::LazyLock,
 };
 
-const AMENDMENT_CATEGORY: &str = "Service amendment";
+/// Marks every calendar row so interpretation rules can address this source alone.
+const CALENDAR_CATEGORY: &str = "Service calendar";
 /// Dates are month first, as the published United States boards write them.
 const DATE: &str = "([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})";
 const RANGE_JOIN: &str = r"\s*(?:-|–|to|until|through)\s*";
@@ -42,24 +44,6 @@ static NEW_MARKER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*</i>").unwrap());
 static ALL_ROUTES: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)^(?:all|all routes|system ?wide)$").unwrap());
-/// An exclusion names the routes a notice spares, so it never narrows scope to them.
-static EXCLUSION: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)\b(?:except(?:ing)?|excluding|other than|with the exception of|but not)\b")
-        .unwrap()
-});
-/// In amendment prose, exclusion wording counts only when routes follow it.
-static ROUTE_EXCLUSION: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)\b(?:except(?:ing)?|excluding|other than|with the exception of|but not)\s+(?:(?:for|on|of|the|all|bus)\s+){0,3}(?:routes?\s*[0-9]|[0-9]{1,3}[a-z]{0,2}(?:$|\s*[,&;.)]|\s+and\b))")
-        .unwrap()
-});
-static DISRUPTION: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)\bno\s+(?:[a-z0-9&,-]+\s+){0,5}?(?:service|bus(?:es)?|routes?)\b|\b(?:cancell?[a-z]*|clos(?:ed|ures?|ing)|suspen[a-z]+|discontinu[a-z]+|detour[a-z]*|re-?rout[a-z]+|delay[a-z]*|unavailable)\b|\b(?:not|won['’]t)\s+(?:be\s+)?(?:operat|run|serv|stop)[a-z]*")
-        .unwrap()
-});
-static NAMED_ROUTES: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)\broutes?\s+([0-9]{1,3}[a-z]{0,2}(?:\s*(?:,|&|/|\band\b)\s*[0-9]{1,3}[a-z]{0,2}\b)*)\b")
-        .unwrap()
-});
 static ROUTE_SPLIT: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)\s*(?:,|&|/|\n|\band\b)\s*").unwrap());
 static ROUTE_PREFIX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^routes?\s+").unwrap());
@@ -159,7 +143,7 @@ fn period(start: Option<&str>, end: Option<&str>, zone: Zone) -> Option<Window> 
 }
 
 fn route_ids(label: &str, route_names: &BTreeMap<String, Vec<String>>) -> Vec<String> {
-    if ALL_ROUTES.is_match(&collapse(label)) || EXCLUSION.is_match(label) {
+    if ALL_ROUTES.is_match(&collapse(label)) {
         return Vec::new();
     }
     let mut ids = BTreeSet::new();
@@ -185,36 +169,13 @@ fn route_ids(label: &str, route_names: &BTreeMap<String, Vec<String>>) -> Vec<St
     ids.into_iter().collect()
 }
 
-/// The routes named where an amendment states its disruption; otherwise systemwide.
-fn amendment_route_ids(service: &str, route_names: &BTreeMap<String, Vec<String>>) -> Vec<String> {
-    let clauses = amendment_clauses(service);
-    let disrupted: Vec<&String> = clauses
-        .iter()
-        .filter(|clause| DISRUPTION.is_match(clause))
-        .collect();
-    let stated = if disrupted.is_empty() {
-        clauses.iter().collect()
+fn mark_notice(alert: &mut Value, stop_only: bool) {
+    if stop_only {
+        alert["category"] = json!(STOP_NOTICE_CATEGORY);
+        alert["stopScoped"] = json!(true);
     } else {
-        disrupted
-    };
-    if stated.iter().any(|clause| ROUTE_EXCLUSION.is_match(clause)) {
-        return Vec::new();
+        alert["category"] = json!(CALENDAR_CATEGORY);
     }
-    let labels: Vec<&str> = stated
-        .iter()
-        .flat_map(|clause| NAMED_ROUTES.captures_iter(clause))
-        .filter_map(|found| found.get(1).map(|m| m.as_str()))
-        .collect();
-    if labels.is_empty() {
-        Vec::new()
-    } else {
-        route_ids(&labels.join(", "), route_names)
-    }
-}
-
-fn mark_stop_notice(alert: &mut Value) {
-    alert["category"] = json!(STOP_NOTICE_CATEGORY);
-    alert["stopScoped"] = json!(true);
 }
 
 fn rfc3339(millis: i64) -> Result<String, io::Error> {
@@ -282,13 +243,10 @@ pub fn decode(
         partial |= window.is_none();
         let mut alert = json!({
             "title": format!("{service} ({date})"),
-            "description": format!("{AMENDMENT_CATEGORY} for {date}: {service}"),
-            "category": AMENDMENT_CATEGORY,
-            "routes": amendment_route_ids(&service, route_names),
+            "description": format!("Service amendment for {date}: {service}"),
+            "routes": route_ids(&named_route_labels(&service).join(", "), route_names),
         });
-        if is_stop_only_notice(&service) {
-            mark_stop_notice(&mut alert);
-        }
+        mark_notice(&mut alert, is_stop_only_notice(&service));
         add(
             format!("amendment:{date}:{service}"),
             window.unwrap_or((0, None)),
@@ -329,7 +287,7 @@ pub fn decode(
             .map(|(_, line)| (*line).to_owned())
             .collect();
         // The spared routes appear only in the route cell, so keep that wording visible.
-        if EXCLUSION.is_match(&published) {
+        if spares_service(&published) {
             body.insert(0, format!("Routes: {published}"));
         }
         let description = body.join("\n");
@@ -345,13 +303,19 @@ pub fn decode(
             }),
         };
         partial |= window.is_none();
-        let mut alert = json!({"title": title, "routes": route_ids(&label, route_names)});
+        let routes = if spares_service(&format!("{published}\n{}", lines.join("\n"))) {
+            Vec::new()
+        } else {
+            route_ids(&label, route_names)
+        };
+        let mut alert = json!({"title": title, "routes": routes});
         if !description.is_empty() {
             alert["description"] = json!(description);
         }
-        if is_stop_only_notice(&format!("{title}\n{description}")) {
-            mark_stop_notice(&mut alert);
-        }
+        mark_notice(
+            &mut alert,
+            is_stop_only_notice(&format!("{title}\n{description}")),
+        );
         add(
             format!("alert:{published}:{title}"),
             window.unwrap_or((0, None)),

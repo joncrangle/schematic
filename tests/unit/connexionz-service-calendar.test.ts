@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import type { AlertInterpretationRule } from "~/agencies/types";
+import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import { decodeConnexionzServiceCalendar } from "~/infrastructure/realtime/connexionzServiceCalendarParser";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 
@@ -8,6 +10,7 @@ interface Case {
   readonly html: string;
   readonly partial?: boolean;
   readonly notices?: readonly Partial<GenericAlert>[];
+  readonly severities?: readonly string[];
   readonly error?: boolean;
 }
 
@@ -21,6 +24,7 @@ const contract = JSON.parse(
   readonly timeZone: string;
   readonly now: number;
   readonly routeNames: Readonly<Record<string, readonly string[]>>;
+  readonly rules: readonly AlertInterpretationRule[];
   readonly cases: readonly Case[];
 };
 const decode = (html: string) =>
@@ -44,6 +48,20 @@ describe("Connexionz service calendar", () => {
         updatedAt: contract.now,
       })),
     });
+  });
+
+  it.each(contract.cases.filter((entry) => entry.severities))("rates: $name", (entry) => {
+    const feed = decode(entry.html);
+    // One notice at a time, so snapshot deduplication cannot hide a rating.
+    const rated = feed.alerts.map(
+      (alert) =>
+        interpretSnapshot(
+          { ...feed, alerts: [alert] },
+          { agencyId: "fictional", now: alert.startsAt, rules: contract.rules },
+        ).alerts[0]?.severity,
+    );
+
+    expect(rated).toEqual(entry.severities);
   });
 
   it.each(contract.cases.filter((entry) => entry.error))("rejects: $name", (entry) => {

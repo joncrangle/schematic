@@ -118,25 +118,32 @@
     "rules": [
       {
         "priority": 500,
-        "match": {
-          "sourceField": "category",
-          "sourceValue": "Stop notice"
-        },
-        "result": {
-          "kind": "delay",
-          "severity": "degraded"
-        }
+        "match": { "sourceField": "category", "sourceValue": "Stop notice" },
+        "result": { "kind": "delay", "severity": "degraded" }
       },
       {
         "priority": 450,
         "match": {
           "sourceField": "category",
-          "sourceValue": "Service amendment",
+          "sourceValue": "Service calendar",
           "textIncludes": [
             "no service",
             "no bus service",
             "no weekday service",
+            "no weekend service",
+            "no saturday service",
+            "no sunday service",
+            "no holiday service",
+            "no fixed route service",
+            "no fixed-route service",
+            "no transit service",
             "no pasadena transit service",
+            "no route",
+            "no routes",
+            "no buses",
+            "suspended",
+            "suspension",
+            "discontinued",
             "cancelled",
             "canceled",
             "bus service closed",
@@ -144,140 +151,42 @@
             "transit system closed",
             "transit closed",
             "system closed",
-            "routes closed",
             "route closed",
+            "routes closed",
             "buses closed",
-            "no routes",
-            "no transit service",
-            "no buses",
-            "no buses will run",
-            "no sunday service",
-            "no saturday service",
-            "no holiday service",
-            "no fixed route service",
-            "no fixed-route service",
-            "no route",
-            "suspended",
-            "discontinued",
+            "not operating",
             "will not run",
             "will not operate",
-            "not operating",
-            "won't run",
-            "won’t run",
-            "won't operate",
-            "won’t operate"
-          ]
-        },
-        "result": {
-          "kind": "suspension",
-          "severity": "severe"
-        }
-      },
-      {
-        "priority": 420,
-        "match": {
-          "sourceField": "category",
-          "sourceValue": "Service amendment",
-          "textIncludes": [
-            "office closed",
-            "offices closed",
-            "office is closed",
-            "offices are closed",
-            "office will be closed",
-            "offices will be closed",
-            "customer service closed",
-            "customer service is closed",
-            "customer service will be closed",
-            "customer service center closed",
-            "customer service center will be closed"
-          ]
-        },
-        "result": {
-          "kind": "information",
-          "severity": "normal"
-        }
-      },
-      {
-        "priority": 400,
-        "match": {
-          "textIncludes": [
-            "no service",
-            "no bus service",
-            "no weekday service",
-            "no weekend service",
-            "no pasadena transit service",
-            "suspended",
-            "suspension",
-            "route cancelled",
-            "routes cancelled",
-            "route canceled",
-            "routes canceled",
-            "will not run",
-            "will not operate",
-            "not operating",
-            "no sunday service",
-            "no saturday service",
-            "no holiday service",
-            "no fixed route service",
-            "no fixed-route service",
-            "discontinued",
+            "will not be running",
+            "will not be operating",
+            "will not be servicing",
             "won't run",
             "won’t run",
             "won't operate",
             "won’t operate",
-            "no route 10 service",
-            "no route 20 service",
-            "no route 20cw service",
-            "no route 20cc service",
-            "no route 31 service",
-            "no route 32 service",
-            "no route 33 service",
-            "no route 40 service",
-            "no route 51 service",
-            "no route 51s service",
-            "no route 52 service",
-            "no route 53 service",
-            "no route 60 service"
+            "won't be running",
+            "won’t be running",
+            "won't be operating",
+            "won’t be operating",
+            "won't be servicing",
+            "won’t be servicing"
           ]
         },
-        "result": {
-          "kind": "suspension",
-          "severity": "severe"
-        }
+        "result": { "kind": "suspension", "severity": "severe" }
       },
       {
         "priority": 50,
         "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
           "textIncludes": ["detour", "detours", "detouring", "detoured"]
         },
-        "result": {
-          "kind": "delay",
-          "severity": "degraded",
-          "serviceChange": "detour"
-        }
+        "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
       },
       {
-        "priority": 40,
-        "match": {
-          "textIncludes": [
-            "delay",
-            "delays",
-            "delayed",
-            "cancelled",
-            "canceled",
-            "cancellation",
-            "cancellations",
-            "closed",
-            "closure",
-            "closures",
-            "will not stop",
-            "will not serve"
-          ]
-        },
-        "result": {
-          "kind": "delay",
-          "severity": "degraded"
-        }
+        "priority": 10,
+        "match": { "sourceField": "category", "sourceValue": "Service calendar" },
+        "result": { "kind": "delay", "severity": "degraded" }
       }
     ]
   },

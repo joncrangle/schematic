@@ -416,18 +416,24 @@ Reads a Connexionz `ServiceCalendar.aspx` page: the amendments table (`Date`,
 its own "No service … at present" footer, so a missing table, unknown footer or
 incomplete row fails the source, as does a page missing a closing `</table>` or
 `</html>` tag. Dates are month first. An amendment covers its
-stated days and carries the category `Service amendment`. An alert's title is
-its bold headline, and an `Effective until`, `Effective from` or dated range
-line sets its period. An amendment or alert that only restricts stops is
-`stopScoped` with the category `Stop notice`. An unreadable date keeps the
-notice visible and marks the read partial. `routeNames` maps canonical IDs to
-published labels; other labels keep their published token, and `All routes` is
-systemwide. An amendment is scoped to the routes named as `Route N` in the
-clause that states the disruption; a route said to operate normally is left out.
-`except`, `excluding` or `other than` followed by routes keeps an amendment
-systemwide, as does any exclusion in an alert's route cell. The daemon accepts
-the same `routeNames`, requires `timeZone` and emits `expires_at` for a stated
-end.
+stated days. An alert's title is its bold headline, and an `Effective until`,
+`Effective from` or dated range line sets its period. A row that only restricts
+stops is `stopScoped` with the category `Stop notice`; every other row carries
+the category `Service calendar`, so interpretation rules can give the whole
+source a severity floor. An unreadable date keeps the notice visible and marks
+the read partial.
+
+`routeNames` maps canonical IDs to published labels; other labels keep their
+published token, and `All routes` is systemwide. Scope is deliberately
+conservative. An amendment is scoped only by `No Route N service`,
+`Route N detour`, `Route N will not stop at` or `Routes N and M`, and any other
+route mention leaves it systemwide. A row of either table is systemwide when it
+says `except`, `but`, `other than`, `excluding`, `with the exception of`,
+`normally`, `as usual`, `as normal`, `as scheduled`, `regular service`,
+`unaffected` or `not affected`.
+This can over-alert in exchange for not narrowing a disruption. The daemon
+accepts the same `routeNames`, requires `timeZone` and emits `expires_at` for a
+stated end.
 
 ### `route-alert-cards`
 

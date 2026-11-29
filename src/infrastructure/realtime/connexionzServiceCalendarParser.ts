@@ -2,9 +2,10 @@ import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
 import { stripHtml } from "./stripHtml";
 import { parseWallClock } from "./wallClock";
 import {
-  amendmentClauses,
   assertClosedDocument,
   isStopOnlyNotice,
+  namedRouteLabels,
+  sparesService,
   STOP_NOTICE_CATEGORY,
 } from "./serviceNoticeWording";
 import type { DecodedFeed, GenericAlert } from "./gtfsRealtimeDecoder";
@@ -12,7 +13,8 @@ import type { DecodedFeed, GenericAlert } from "./gtfsRealtimeDecoder";
 type Node = DefaultTreeAdapterTypes.Node;
 type Element = DefaultTreeAdapterTypes.Element;
 
-const AMENDMENT_CATEGORY = "Service amendment";
+/** Marks every calendar row so interpretation rules can address this source alone. */
+const CALENDAR_CATEGORY = "Service calendar";
 /** Dates are month first, as the published United States boards write them. */
 const DATE = "(\\d{1,2}/\\d{1,2}/\\d{4})";
 const RANGE_JOIN = "\\s*(?:-|–|to|until|through)\\s*";
@@ -27,15 +29,6 @@ const EFFECTIVE = new RegExp(
 /** The page script's "new" marker wraps an icon inside italics; it is not notice wording. */
 const NEW_MARKER = /<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*<\/i>/giu;
 const ALL_ROUTES = /^(?:all|all routes|system ?wide)$/iu;
-/** An exclusion names the routes a notice spares, so it never narrows scope to them. */
-const EXCLUSION = /\b(?:except(?:ing)?|excluding|other than|with the exception of|but not)\b/iu;
-/** In amendment prose, exclusion wording counts only when routes follow it. */
-const ROUTE_EXCLUSION =
-  /\b(?:except(?:ing)?|excluding|other than|with the exception of|but not)\s+(?:(?:for|on|of|the|all|bus)\s+){0,3}(?:routes?\s*[0-9]|[0-9]{1,3}[a-z]{0,2}(?:$|\s*[,&;.)]|\s+and\b))/iu;
-const DISRUPTION =
-  /\bno\s+(?:[a-z0-9&,-]+\s+){0,5}?(?:service|bus(?:es)?|routes?)\b|\b(?:cancell?[a-z]*|clos(?:ed|ures?|ing)|suspen[a-z]+|discontinu[a-z]+|detour[a-z]*|re-?rout[a-z]+|delay[a-z]*|unavailable)\b|\b(?:not|won['’]t)\s+(?:be\s+)?(?:operat|run|serv|stop)[a-z]*/iu;
-const NAMED_ROUTES =
-  /\broutes?\s+([0-9]{1,3}[a-z]{0,2}(?:\s*(?:,|&|\/|\band\b)\s*[0-9]{1,3}[a-z]{0,2}\b)*)\b/giu;
 
 function elements(node: Node, tagName: string, found: Element[] = []): Element[] {
   if ("tagName" in node && node.tagName === tagName) found.push(node);
@@ -106,7 +99,7 @@ function routeIds(
   label: string,
   routeNames: Readonly<Record<string, readonly string[]>>,
 ): string[] {
-  if (ALL_ROUTES.test(label.replace(/\s+/gu, " ")) || EXCLUSION.test(label)) return [];
+  if (ALL_ROUTES.test(label.replace(/\s+/gu, " "))) return [];
   const ids = label
     .split(/\s*(?:,|&|\/|\n|\band\b)\s*/iu)
     .map((token) => token.replace(/^routes?\s+/iu, "").trim())
@@ -122,26 +115,12 @@ function routeIds(
   return [...new Set(ids)].sort();
 }
 
-/** The routes named where an amendment states its disruption; otherwise systemwide. */
-function amendmentRouteIds(
-  service: string,
-  routeNames: Readonly<Record<string, readonly string[]>>,
-): string[] {
-  const clauses = amendmentClauses(service);
-  const disrupted = clauses.filter((clause) => DISRUPTION.test(clause));
-  const stated = disrupted.length > 0 ? disrupted : clauses;
-  if (stated.some((clause) => ROUTE_EXCLUSION.test(clause))) return [];
-  const labels = stated.flatMap((clause) =>
-    [...clause.matchAll(NAMED_ROUTES)].map((match) => match[1]!),
-  );
-  return labels.length > 0 ? routeIds(labels.join(", "), routeNames) : [];
-}
+const categoryFields = (category: string) => ({ category, sourceFields: { category } });
 
-const stopNoticeFields = () => ({
-  category: STOP_NOTICE_CATEGORY,
-  sourceFields: { category: STOP_NOTICE_CATEGORY },
-  stopScoped: true as const,
-});
+const noticeFields = (stopOnly: boolean) =>
+  stopOnly
+    ? { ...categoryFields(STOP_NOTICE_CATEGORY), stopScoped: true as const }
+    : categoryFields(CALENDAR_CATEGORY);
 
 /** Reads the amendment and alert tables of a Connexionz `ServiceCalendar.aspx` page. */
 export function decodeConnexionzServiceCalendar(
@@ -186,11 +165,9 @@ export function decodeConnexionzServiceCalendar(
     if (!window) partial = true;
     add(`amendment:${date}:${service}`, {
       title: `${service} (${date})`,
-      description: `${AMENDMENT_CATEGORY} for ${date}: ${service}`,
-      ...(isStopOnlyNotice(service)
-        ? stopNoticeFields()
-        : { category: AMENDMENT_CATEGORY, sourceFields: { category: AMENDMENT_CATEGORY } }),
-      routeIds: amendmentRouteIds(service, routeNames),
+      description: `Service amendment for ${date}: ${service}`,
+      ...noticeFields(isStopOnlyNotice(service)),
+      routeIds: routeIds(namedRouteLabels(service).join(", "), routeNames),
       ...(window ?? { startsAt: 0 }),
     });
   }
@@ -213,7 +190,7 @@ export function decodeConnexionzServiceCalendar(
     const published = label.replace(/\s+/gu, " ");
     const body = lines.filter((_, index) => index !== titleLine);
     // The spared routes appear only in the route cell, so keep that wording visible.
-    if (EXCLUSION.test(published)) body.unshift(`Routes: ${published}`);
+    if (sparesService(published)) body.unshift(`Routes: ${published}`);
     const description = body.join("\n");
     const effective = lines.find((line) => /^effective\b/iu.test(line));
     let window: { startsAt: number; endsAt?: number } | undefined = { startsAt: 0 };
@@ -230,9 +207,9 @@ export function decodeConnexionzServiceCalendar(
     add(`alert:${published}:${title}`, {
       title,
       ...(description ? { description } : {}),
-      routeIds: routeIds(label, routeNames),
+      routeIds: sparesService([published, ...lines].join("\n")) ? [] : routeIds(label, routeNames),
       ...(window ?? { startsAt: 0 }),
-      ...(stopOnly ? stopNoticeFields() : {}),
+      ...noticeFields(stopOnly),
     });
   }
 
