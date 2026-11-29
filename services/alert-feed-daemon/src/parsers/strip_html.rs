@@ -47,7 +47,7 @@ fn is_line_edge(tag_name: &str) -> bool {
 }
 
 /// JavaScript `\s`, which `String.prototype.trim` also uses.
-fn is_js_space(c: char) -> bool {
+pub(super) fn is_js_space(c: char) -> bool {
     matches!(
         c,
         '\t' | '\n' | '\u{0B}' | '\u{0C}' | '\r' | ' ' | '\u{A0}' | '\u{1680}' | '\u{2000}'
