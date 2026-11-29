@@ -105,6 +105,9 @@ map invalidates the stored archive hash.
 replaces a placeholder `route_color` (such as `000000`) on every route.
 `defaultColor` is also the agency brand colour, so use one the operator uses.
 
+A feed whose `route_text_color` repeats its `route_color` keeps the route
+colour and takes a contrasting label colour instead; no setting is needed.
+
 **`sourceAgencyIds`** selects raw `routes.txt` `agency_id` values from a shared
 multi-operator archive. Selection happens before ID folding and limits the
 seeded routes, trips, stops, and shapes. Realtime vehicles and departures then

@@ -382,6 +382,21 @@ map. An unreadable period keeps the posting and marks the read partial. The
 category feeds interpretation rules, and each description ends with the detail
 link. The daemon accepts the same `routeNames` and requires `timeZone`.
 
+### `route-alert-cards`
+
+Reads `.route-alert` cards, each with a `.title` route label, a `.description`,
+a labelled `.start-date`, an optional `.end-date` and an optional
+`.route-variant`. Dates read as `Nov 23, 2026 8:00am` in the agency time zone. A
+card with no end stamp, or `Until further notice`, stays active while listed.
+`Route <number>` labels are their own route IDs; `routeNames` maps canonical IDs
+to other published labels. Cards repeating one notice and period under several
+routes become one alert. No effect is inferred, so declare interpretation rules.
+A card with an unmapped label is withheld, and an unreadable or reversed period
+keeps the notice active; both mark the read partial. A page without cards, one
+without its closing tag, or a card missing its label, description or start fails,
+so an empty page never reads as no service impact. The daemon accepts the same
+`routeNames` and requires `timeZone`.
+
 ## Keyed service notice boards
 
 The `keyed-service-notices` JSON parser reads `serviceAdvisories` and

@@ -1,10 +1,13 @@
 import * as Effect from "effect/Effect";
-import type {
-  TripDirectionLookup,
-  TripRoute,
-  TripRouteLookup,
-  TripTerminal,
-  TripTerminalLookup,
+import {
+  blockTripKey,
+  type BlockTrip,
+  type BlockTripLookup,
+  type TripDirectionLookup,
+  type TripRoute,
+  type TripRouteLookup,
+  type TripTerminal,
+  type TripTerminalLookup,
 } from "~/domain/surface/boarding";
 import type { AlertIdentityLookups } from "~/infrastructure/alerts/staticAlertIdentities";
 import { logger } from "~/infrastructure/logging/logger";
@@ -15,7 +18,11 @@ import type {
 
 type StationTripStore = Pick<
   SurfaceDataStoreService,
-  "getRoutesForTrips" | "getDirectionsForTrips" | "getTripTerminals" | "getTripFactsForRoutes"
+  | "getRoutesForTrips"
+  | "getDirectionsForTrips"
+  | "getTripTerminals"
+  | "getTripFactsForRoutes"
+  | "getTripsByBlockStart"
 >;
 
 const MEMO_TTL_MS = 60 * 60 * 1000;
@@ -56,6 +63,7 @@ class TripMemo<V> {
 const routeMemo = new TripMemo<TripRoute>();
 const directionMemo = new TripMemo<number>();
 const terminalMemo = new TripMemo<TripTerminal>();
+const blockMemo = new TripMemo<BlockTrip>();
 
 // Repeat polls query D1 only for trip ids it has not answered within the TTL.
 function memoizedLookup<V>(
@@ -103,6 +111,7 @@ export function selectStationTripLookups(
   getStore: Effect.Effect<StationTripStore, unknown, never>,
 ): {
   readonly getRoutesForTrips: TripRouteLookup;
+  readonly getTripsByBlockStart: BlockTripLookup;
   readonly getDirectionsForTrips: TripDirectionLookup;
   readonly getTripTerminals: TripTerminalLookup;
   readonly getTripFactsForRoutes: (
@@ -213,7 +222,21 @@ export function selectStationTripLookups(
       return facts;
     });
 
+  const getTripsByBlockStart: BlockTripLookup = (requests) => {
+    const byKey = new Map(requests.map((request) => [blockTripKey(request), request]));
+    return memoizedLookup(blockMemo, agencyId, [...byKey.keys()], (uncached) =>
+      getStore.pipe(
+        Effect.flatMap((db) =>
+          db.getTripsByBlockStart
+            ? db.getTripsByBlockStart(uncached.map((key) => byKey.get(key)!))
+            : Effect.succeed(new Map<string, BlockTrip>()),
+        ),
+      ),
+    );
+  };
+
   return {
+    getTripsByBlockStart,
     getTripFactsForRoutes,
     getRoutesForTrips: (tripIds) => resolveTrips(tripIds, (trip) => trip, databaseRoutes),
     getDirectionsForTrips: (routeId, tripIds) => {

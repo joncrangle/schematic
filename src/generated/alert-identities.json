@@ -5757,6 +5757,14 @@
         }
       }
     },
+    "psta": {
+      "sourceHash": "6d5ba8ad2cc55bfaf32a08c960d474508c948382a4c2e418f510e4eb87cf81bd",
+      "generation": "96edae118203985fc7728ce9c0a736bdaeab71a40bec7f1db194a335d42054ad",
+      "scope": {
+        "hash": "731ccb88ddaef364793fa36ba14866e9f5fa5fa4bed9bc4a2d6555d2fb45abe6",
+        "bytes": 61740
+      }
+    },
     "quesnel": {
       "sourceHash": "48a928cc4272a02baccc9ebde2fc15a6e49b3faec033cf8b0abb31ac2ad064bf",
       "generation": "12fbe563d65ad808bed6c0bcc2e3c65126bff3a09a4eb675e080e75cfb20288a",
