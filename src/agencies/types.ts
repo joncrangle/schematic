@@ -1742,6 +1742,8 @@ export type SchematicStationIndexEntry = Schema.Schema.Type<
 export const AgencyStationReferenceSchema = Schema.Struct({
   stationId: Schema.optional(SchematicStationIdSchema),
   stationName: NonBlankStringSchema,
+  /** The name is a feed stop ID that matched no station: identity, never display text. */
+  unresolvedStopId: Schema.optional(Schema.Literal(true)),
 });
 export type AgencyStationReference = Schema.Schema.Type<typeof AgencyStationReferenceSchema>;
 
@@ -2087,6 +2089,8 @@ export const GenericAlertTargetSchema = Schema.Struct({
   directionId: Schema.optional(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))),
   routeId: Schema.optional(NonBlankStringSchema),
   stopId: Schema.optional(NonBlankStringSchema),
+  /** The stop ID slot holds an authored stop label, which is safe to display. */
+  publishedStopLabel: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((target) =>
     target.routeId !== undefined || target.stopId !== undefined

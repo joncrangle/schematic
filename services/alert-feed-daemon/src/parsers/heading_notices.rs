@@ -416,7 +416,47 @@ fn decode_at(
         declarations,
     )
 }
+/// A configured stop key is an authored label, so interpretation must not hide it as a feed ID.
+fn flag_published_stop_labels(
+    notices: &mut Value,
+    stop_names: &std::collections::BTreeMap<String, Vec<String>>,
+) {
+    for notice in notices.as_array_mut().into_iter().flatten() {
+        let targets = notice.get_mut("targets").and_then(Value::as_array_mut);
+        for target in targets.into_iter().flatten() {
+            if target["stopId"]
+                .as_str()
+                .is_some_and(|id| stop_names.contains_key(id))
+            {
+                target["publishedStopLabel"] = json!(true);
+            }
+        }
+    }
+}
+
 fn decode_body_at(
+    html: &str,
+    source: &str,
+    route_names: &std::collections::BTreeMap<String, Vec<String>>,
+    stop_names: &std::collections::BTreeMap<String, Vec<String>>,
+    time_zone: &chrono_tz::Tz,
+    now_ms: i64,
+    declarations: SourceDeclarations<'_>,
+) -> Result<Value, io::Error> {
+    let mut notices = decode_notice_board(
+        html,
+        source,
+        route_names,
+        stop_names,
+        time_zone,
+        now_ms,
+        declarations,
+    )?;
+    flag_published_stop_labels(&mut notices, stop_names);
+    Ok(notices)
+}
+
+fn decode_notice_board(
     html: &str,
     source: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
@@ -1740,6 +1780,8 @@ pub async fn scrape(
                 _ => partial = true,
             }
         }
+        let mut notices = Value::Array(notices);
+        flag_published_stop_labels(&mut notices, stop_names);
         return Ok(ScrapeOutcome {
             bytes: Bytes::from(serde_json::to_vec(&notices)?),
             partial,

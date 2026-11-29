@@ -747,6 +747,108 @@ describe("AlertEvaluatorService Evaluation & Deduplication", () => {
     await Effect.runPromise(program);
   });
 
+  it.each([
+    {
+      target: "line",
+      favouriteLines: [{ agencyId: "sample", lineId: "07" }],
+      favouriteSurfaceRoutes: [],
+      attribution: { affectedLineIds: ["07"] },
+      titles: [/Line 7\b/, /Line 7\b/],
+    },
+    {
+      target: "surface route",
+      favouriteLines: [],
+      favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "55501" }],
+      attribution: { affectedRouteIds: ["55501"] },
+      titles: [/Closed/, /Route 12\b/],
+    },
+    {
+      target: "drawn line",
+      favouriteLines: [{ agencyId: "sample", lineId: "EX" }],
+      favouriteSurfaceRoutes: [],
+      attribution: { affectedLineIds: ["EX"] },
+      titles: [/^\S+ Harbour Line:/u, /^(?!.*(?:Line EX|Line Harbour)).*Harbour Line/u],
+    },
+    {
+      target: "route folded into a drawn line",
+      favouriteLines: [],
+      favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "90001" }],
+      attribution: { affectedRouteIds: ["90001"] },
+      titles: [/Closed/, /^(?!.*Route ).*Harbour Line/u],
+    },
+  ])("names a $target push by its rider-facing short name", async (scenario) => {
+    const sentPushes: PushPayload[] = [];
+    const mockVapidLayer = createMockVapidClient(async (_sub, payload) => {
+      sentPushes.push(payload);
+      return { success: true, statusCode: 201, expired: false };
+    });
+    const memorySubLayer = memoryRepository();
+    const dependencies = Layer.merge(memorySubLayer, mockVapidLayer);
+    const layer = Layer.merge(createLiveAlertEvaluatorService(), dependencies).pipe(
+      Layer.provide(dependencies),
+    );
+    const fixedNow = new Date("2026-08-19T12:00:00Z").getTime();
+    const snapshot: AgencySnapshot = {
+      agencyId: "sample",
+      generatedAt: fixedNow,
+      freshness: "live",
+      alerts: [
+        {
+          id: "closed",
+          kind: "suspension",
+          scope: "route",
+          title: "Closed",
+          severity: "severe",
+          lifecycle: "active",
+          startsAt: fixedNow,
+          updatedAt: fixedNow,
+          ...scenario.attribution,
+        },
+      ],
+    };
+    const options = {
+      routeNaming: {
+        routeShortNames: { "07": "7", "55501": "12" },
+        alertInterpretation: { routeLineMap: { "90001": "EX" } },
+      },
+      drawnLineNames: new Map([["EX", "Harbour Line"]]),
+    };
+
+    const program = Effect.gen(function* () {
+      const subRepo = yield* SubscriptionRepository;
+      const evaluator = yield* AlertEvaluatorService;
+      yield* subRepo.upsertSubscription({
+        id: "sub_names",
+        endpoint: "https://push.example.com/names",
+        p256dh: "key_p256dh",
+        auth: "key_auth",
+        favouriteLines: scenario.favouriteLines,
+        favouriteStations: [],
+        favouriteSurfaceRoutes: scenario.favouriteSurfaceRoutes,
+        commuteSchedules: [
+          {
+            id: "morn",
+            label: "Morning",
+            enabled: true,
+            days: [1, 2, 3, 4, 5],
+            start: "07:30",
+            end: "09:30",
+          },
+        ],
+        timezone: "America/Toronto",
+        createdAt: fixedNow,
+        updatedAt: fixedNow,
+      });
+      yield* evaluator.evaluateAndDispatch(snapshot, fixedNow, options);
+      yield* evaluator.evaluateAndDispatch({ ...snapshot, alerts: [] }, fixedNow, options);
+    }).pipe(Effect.provide(layer));
+    await Effect.runPromise(program);
+
+    expect(sentPushes.map((push) => push.title)).toEqual(
+      scenario.titles.map((title) => expect.stringMatching(title)),
+    );
+  });
+
   it("does not send expired severe alerts and recovers a previously active alert", async () => {
     const sentPushes: PushPayload[] = [];
 

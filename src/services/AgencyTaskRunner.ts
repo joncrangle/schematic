@@ -247,6 +247,8 @@ export class AgencyTaskRunner {
           routeIdNormalization:
             options?.routeIdNormalization ??
             provider.manifest.alertInterpretation?.routeIdNormalization,
+          routeNaming: provider.manifest,
+          drawnLineNames: new Map(provider.schematic?.lines.map((line) => [line.id, line.name])),
         }),
       ),
     );

@@ -43,6 +43,7 @@ import {
   type StationReferenceResolutionOptions,
 } from "~/domain/stationAlerts";
 import { normalizeRouteIdList } from "~/domain/routeId";
+import { riderStationName } from "~/domain/riderNames";
 import { createPatternCache } from "~/domain/surface/surfaceAlerts";
 
 export interface InterpretSnapshotOptions {
@@ -571,8 +572,23 @@ function toAgencyAlert(
   const kind = lifecycle === "upcoming" ? "upcoming" : interpretation.kind;
   const severity = kind === "upcoming" ? "normal" : interpretation.severity;
   const stationResolution = stationResolutionOptions(options);
-  const resolveStation = (station: string) =>
-    resolveAgencyStationReference(station, stationResolution);
+  // Stop codes and label flags mark adapters that put a published label in the stop ID slot.
+  const feedStopIds = new Set(
+    normalizedAlert.targets?.flatMap((target) =>
+      target.stopId && !target.stopCode && !target.publishedStopLabel ? [target.stopId.trim()] : [],
+    ),
+  );
+  const resolveStation = (station: string): AgencyStationReference | undefined => {
+    const reference = resolveAgencyStationReference(station, stationResolution);
+    const raw = station.trim();
+    if (!reference || reference.stationId || reference.stationName !== raw) return reference;
+    // A bare number is never a published name, even from sources that send no stop target.
+    const isStopId =
+      /^\d+$/u.test(raw) ||
+      (feedStopIds.has(raw) &&
+        !stationCandidates.some((candidate) => candidate.key === alertStationKey(raw)));
+    return isStopId ? { ...reference, unresolvedStopId: true } : reference;
+  };
   const affectedStations = normalizedAlert.affectedStations?.flatMap((station) => {
     const resolved = resolveStation(station);
     return resolved ? [resolved] : [];
@@ -616,11 +632,11 @@ function toAgencyAlert(
       `${normalizedAlert.title} ${normalizedAlert.description ?? ""}`,
       normalizedAlert.id,
       config.equipmentKeywords ?? ALERT_LANGUAGE_DATA.equipmentKeywords,
-    )?.map((outage) =>
-      affectedStations?.length === 1
-        ? { ...outage, location: affectedStations[0]!.stationName }
-        : outage,
-    ),
+    )?.map((outage) => {
+      const location =
+        affectedStations?.length === 1 ? riderStationName(affectedStations[0]) : undefined;
+      return location ? { ...outage, location } : outage;
+    }),
     title: readableAlertTitle(normalizedAlert),
     description: normalizedAlert.description,
     startsAt: normalizedAlert.startsAt,

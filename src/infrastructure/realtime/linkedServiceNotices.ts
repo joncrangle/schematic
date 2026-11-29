@@ -1,4 +1,7 @@
-import { decodeHeadingServiceNoticeBody } from "./headingServiceNoticesParser";
+import {
+  decodeHeadingServiceNoticeBody,
+  flagPublishedStopLabels,
+} from "./headingServiceNoticesParser";
 import { publishedAdvisoryTimestamp } from "./ghdNewsServiceAdvisoriesParser";
 import { decodeMunicipalNews } from "./municipalNews";
 import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
@@ -133,21 +136,24 @@ export function decodeLinkedServiceNotices(
       })),
     );
     return {
-      feed: {
-        ...feed,
-        alerts: [
-          {
-            id: source,
-            title: plain(title),
-            description,
-            startsAt,
-            endsAt,
-            routeIds,
-            ...(affectedStations.length ? { stopScoped: true, affectedStations, targets } : {}),
-            updatedAt: now,
-          },
-        ],
-      },
+      feed: flagPublishedStopLabels(
+        {
+          ...feed,
+          alerts: [
+            {
+              id: source,
+              title: plain(title),
+              description,
+              startsAt,
+              endsAt,
+              routeIds,
+              ...(affectedStations.length ? { stopScoped: true, affectedStations, targets } : {}),
+              updatedAt: now,
+            },
+          ],
+        },
+        stopNames,
+      ),
       pageUrls: [],
     };
   }

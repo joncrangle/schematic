@@ -44,6 +44,7 @@ import { areMapProjectionsEqual, deriveMapProjection } from "~/core/map";
 import { useAgencySchematic } from "~/hooks/useAgencySchematic";
 import { createTopologyCache, MAX_WARMED_SCHEMATICS } from "~/services/schematic/TopologyCache";
 import { useAgencySnapshot } from "~/hooks/useAgencySnapshot";
+import { useSeededRouteNames } from "~/hooks/useSeededRouteNames";
 import { useMobileViewport } from "~/hooks/useMobileViewport";
 import { getLocationLadder, useGeolocation } from "~/hooks/useGeolocation";
 import type { InterchangeFocus } from "~/components/map/interchange-navigation";
@@ -187,7 +188,11 @@ function HomeContent(props: HomeProps) {
 
   const nearbyCoordination = createNearbyCoordination(shellSession, nearbyFocus);
 
+  const seededRouteNames = useSeededRouteNames(() => resolvedAgency()?.manifest.id, snapshotAlerts);
+
   const servicePresentation = () => ({
+    routeNaming: resolvedAgency()?.manifest,
+    seededShortName: seededRouteNames(),
     formatDate: i18n.formatDate,
     formatTime: i18n.formatTime,
     line: (lineId: string) => t("Line {{name}}", { name: lineId }),

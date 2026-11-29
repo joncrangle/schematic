@@ -298,7 +298,9 @@ so link lists and booking steps don't become notices.
   empty board fails.
 - **`stopNames`** maps station aliases to station names or feed stop IDs.
   Titles match whole aliases; body matches need an explicit Station or Terminal
-  name. These stay station scope even off the schematic.
+  name. These stay station scope even off the schematic. Targets carrying a
+  configured key set `publishedStopLabel`, so an unmatched key still displays;
+  bare numbers never do.
 - **Govstack news articles** use the meta section and the text component right
   after it as the body. These permanent articles need an explicit
   `from <date> to <date>` period or a `service on <date>` day; an article with

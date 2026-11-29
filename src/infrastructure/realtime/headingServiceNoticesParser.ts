@@ -127,6 +127,28 @@ export function decodeHeadingServiceNotices(
   );
 }
 
+/** A configured stop key is an authored label, so interpretation must not hide it as a feed ID. */
+export function flagPublishedStopLabels(
+  feed: DecodedFeed,
+  stopNames: Readonly<Record<string, readonly string[]>>,
+): DecodedFeed {
+  return {
+    ...feed,
+    alerts: feed.alerts.map((alert) =>
+      alert.targets
+        ? {
+            ...alert,
+            targets: alert.targets.map((target) =>
+              target.stopId && Object.hasOwn(stopNames, target.stopId)
+                ? { ...target, publishedStopLabel: true as const }
+                : target,
+            ),
+          }
+        : alert,
+    ),
+  };
+}
+
 /** Heading-led advisory sections on a mixed schedules/advisories page.
  * Sections stay active while published. Dates in prose are never invented.
  * A missing board or unrecognized empty page fails rather than proving recovery.
@@ -140,6 +162,31 @@ export function decodeHeadingServiceNoticeBody(
   timeZone = "UTC",
   publicationReference?: PublicationReference,
   clearStatementNames: readonly string[] = [],
+): DecodedFeed {
+  return flagPublishedStopLabels(
+    decodeNoticeBoard(
+      html,
+      source,
+      now,
+      routeNames,
+      stopNames,
+      timeZone,
+      publicationReference,
+      clearStatementNames,
+    ),
+    stopNames,
+  );
+}
+
+function decodeNoticeBoard(
+  html: string,
+  source: string,
+  now: number,
+  routeNames: Readonly<Record<string, readonly string[]>>,
+  stopNames: Readonly<Record<string, readonly string[]>>,
+  timeZone: string,
+  publicationReference: PublicationReference | undefined,
+  clearStatementNames: readonly string[],
 ): DecodedFeed {
   const embedded = embeddedServiceNotices(
     html,
