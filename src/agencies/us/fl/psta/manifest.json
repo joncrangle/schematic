@@ -107,6 +107,32 @@
     "lineIds": ["SUN", "SBT", "CAT", "SPK", "727", "4", "59", "60"],
     "rules": [
       {
+        "priority": 110,
+        "match": {
+          "titleIncludes": ["will be blocked", "will be closed", "detour", "road closure"],
+          "textIncludes": [
+            "will not run on",
+            "will not operate on",
+            "no service on",
+            "no bus service"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
+      },
+      {
+        "priority": 80,
+        "match": {
+          "textIncludes": [
+            "detour remains",
+            "remains in effect",
+            "detour continues",
+            "continue to detour",
+            "remains closed"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
+      },
+      {
         "priority": 100,
         "match": {
           "textIncludes": [

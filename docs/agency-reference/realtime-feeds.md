@@ -407,8 +407,8 @@ one URL declares `methodParameter` instead, giving `<url>?<name>=getpredictions&
 sends at most 40 requests, four at a time, shared by vehicles and predictions.
 
 Predictions are keyed by public stop code. A call needs an assigned vehicle, and
-cancelled, expressed, discharge-only and five-minute-old rows are excluded.
-Delayed rows (`dly`, or a `DLY` countdown) are excluded and mark the read
+cancelled, expressed and discharge-only rows are excluded. Delayed rows (`dly`,
+or a `DLY` countdown) and five-minute-old rows are excluded and mark the read
 partial. A repeated fall-back local time reads as the instant nearest the
 response.
 `No arrival times` and `No service scheduled` are quiet stops; any other stop
