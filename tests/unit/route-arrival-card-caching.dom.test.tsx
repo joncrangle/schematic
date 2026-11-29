@@ -712,7 +712,7 @@ describe("a station card where only the second line departs", () => {
   });
 });
 
-describe("a station card's direction buttons", () => {
+describe("a station card's direction", () => {
   const unlabelled = { label: "", destination: "" };
 
   function seedDirection(directionId: 0 | 1, data: Partial<RouteTrackingData>): void {
@@ -787,6 +787,65 @@ describe("a station card's direction buttons", () => {
     renderLoopCard(0);
 
     await waitFor(() => expect(screen.getByTitle("Direction 1 Only Stop")).toBeDefined());
+    expect(screen.queryByTitle("Direction 0 Only Stop")).toBeNull();
+  });
+
+  const departureIn = (directionId: 0 | 1, lineId?: string) => ({
+    lineId,
+    directionId,
+    label: "",
+    times: [Date.now() + 180_000],
+  });
+
+  it.each([
+    {
+      when: "first departures arrive on an open single-line card",
+      lineIds: ["loop"],
+      before: [],
+      after: [departureIn(1)],
+      openDuringRefresh: true,
+    },
+    {
+      when: "first departures arrive on a closed single-line card",
+      lineIds: ["loop"],
+      before: [],
+      after: [departureIn(1)],
+      openDuringRefresh: false,
+    },
+    {
+      when: "the soonest direction changes on a closed single-line card",
+      lineIds: ["loop"],
+      before: [departureIn(0)],
+      after: [departureIn(1), departureIn(0)],
+      openDuringRefresh: false,
+    },
+    {
+      when: "the tracked line's direction changes on a closed multi-line card",
+      lineIds: ["loop", "spur"],
+      before: [departureIn(0, "loop"), departureIn(0, "spur")],
+      after: [departureIn(1, "loop"), departureIn(0, "spur")],
+      openDuringRefresh: false,
+    },
+  ])("follows the departures when $when", ({ lineIds, before, after, openDuringRefresh }) => {
+    for (const directionId of [0, 1] as const) seedDirection(directionId, {});
+    const base = { ...stationFixture("sample"), lineIds };
+    queryClient.setQueryData(["station-departures", "sample", base.id, "en-CA"], []);
+    const [station, setStation] = createSignal<NearbyStationArrival>({ ...base, arrivals: before });
+    const [expanded, setExpanded] = createSignal(openDuringRefresh);
+    render(() => (
+      <QueryClientProvider client={queryClient}>
+        <UserPreferencesProvider>
+          <StationArrivalCard station={station()} allowExpand isExpanded={expanded()} />
+        </UserPreferencesProvider>
+      </QueryClientProvider>
+    ));
+
+    setStation({ ...base, arrivals: after });
+    flush();
+    setExpanded(true);
+    flush();
+
+    expect(screen.getByTitle("Direction 1 Only Stop")).toBeDefined();
     expect(screen.queryByTitle("Direction 0 Only Stop")).toBeNull();
   });
 });
