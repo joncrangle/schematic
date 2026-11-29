@@ -1,5 +1,6 @@
 import { readGtfsArchive, processArchiveCsv } from "../archive";
 import type { FeedIdentity } from "../feedIdentity";
+import { gtfsRouteScope, type GtfsRouteScope } from "../routeScope";
 import {
   gtfsSeconds,
   type ScheduleArtifact,
@@ -49,7 +50,9 @@ export async function readServiceCalendars(
 export async function compileGtfsSchedules(
   bytes: readonly Uint8Array[],
   identities?: readonly FeedIdentity[],
+  scope?: GtfsRouteScope,
 ): Promise<ReadonlyMap<string, ScheduleArtifact>> {
+  const inScope = scope && gtfsRouteScope(scope);
   const routes = new Map<
     string,
     { services: Record<string, ServiceCalendar>; trips: Record<string, ScheduleVariant[]> }
@@ -58,6 +61,11 @@ export async function compileGtfsSchedules(
     const archive = readGtfsArchive(buffer, identities?.[source]);
     const serviceKey = (id: string) => `${source}:${id}`;
     const services = await readServiceCalendars(archive, serviceKey);
+    const scoped = new Set<string>();
+    if (inScope)
+      await processArchiveCsv(archive, "routes.txt", ["route_id", "route_type"], (get) => {
+        if (inScope(get)) scoped.add(get("route_id"));
+      });
     const trips = new Map<
       string,
       {
@@ -73,6 +81,7 @@ export async function compileGtfsSchedules(
       const id = get("trip_id"),
         route = get("route_id"),
         service = serviceKey(get("service_id"));
+      if (inScope && !scoped.has(route)) return;
       if (trips.has(id)) throw new Error("Duplicate trip identity within static board");
       if (!services[service]) return;
       trips.set(id, { route, variant: { service, calls: [], frequencies: [] } });

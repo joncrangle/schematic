@@ -458,6 +458,7 @@ async function seedAgencyTargets(
         sourceHash,
         archives: zipBuffers,
         identities: config.feedIdentities,
+        scope: config,
         catalogFile: resolve("src/generated/gtfs-schedules.json"),
         publicDir: resolve("public"),
         eligible: (id) =>
