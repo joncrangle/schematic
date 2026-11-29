@@ -325,6 +325,25 @@
       "pageUrls": []
     },
     {
+      "name": "resumed disruption stays covered",
+      "url": "https://example.test/news/resume/",
+      "html": "<html><body><main><article class=\"type-post hentry\"><header><h1 class=\"entry-title\">Route 9 Detour</h1><time class=\"entry-date published updated\" datetime=\"2026-11-10T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Route 9 will detour on November 21. The detour will resume on November 23.</p></div></article></main></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/news/resume/",
+          "title": "Route 9 Detour",
+          "description": "Route 9 will detour on November 21. The detour will resume on November 23.",
+          "routeIds": [
+            "9"
+          ],
+          "startsAt": 1795248000000,
+          "endsAt": 1795507200000
+        }
+      ],
+      "pageUrls": []
+    },
+    {
       "name": "restoration date closes an open start",
       "url": "https://example.test/news/resume-open/",
       "html": "<html><body><main><article class=\"type-post hentry\"><header><h1 class=\"entry-title\">Route 9 Detour</h1><time class=\"entry-date published updated\" datetime=\"2026-11-10T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Beginning November 21, Route 9 will detour. Regular service resumes November 25.</p></div></article></main></body></html>",

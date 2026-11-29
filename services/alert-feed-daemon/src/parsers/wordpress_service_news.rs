@@ -70,6 +70,11 @@ static RESUMES: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)(?:\bresum[a-z]*|\breturn[a-z]*\s+to\s+(?:regular|normal))[^.!?\n0-9]{0,40}$")
         .unwrap()
 });
+/// Resumed disruption, which restores nothing.
+static DISRUPTION_RESUMES: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\b(?:detours?|closures?|construction|work)\s+(?:will\s+)?resum[a-z]*[^.!?\n0-9]{0,40}$")
+        .unwrap()
+});
 static OPEN_START: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
         r"(?i)\b(?:until further notice|beginning|begins?|starting|starts?|effective|as of)\b",
@@ -220,7 +225,8 @@ impl StatedDates {
         while !text.is_char_boundary(from) {
             from -= 1;
         }
-        if RESUMES.is_match(&text[from..index]) {
+        let lead = &text[from..index];
+        if RESUMES.is_match(lead) && !DISRUPTION_RESUMES.is_match(lead) {
             self.resumes.push(date);
         } else {
             self.days.push(date);

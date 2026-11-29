@@ -65,6 +65,9 @@ const YEARLESS_NUMERIC =
   /\b(?:on|from|through|thru|until|beginning|starting|effective|[a-z]+day,?)\s+(?:1[0-2]|0?[1-9])\/(?:3[01]|[12]\d|0?[1-9])(?![\d/])/iu;
 /** The lead-in of a date that restores service, which the notice does not cover. */
 const RESUMES = /(?:\bresum[a-z]*|\breturn[a-z]*\s+to\s+(?:regular|normal))[^.!?\n\d]{0,40}$/iu;
+/** Resumed disruption, which restores nothing. */
+const DISRUPTION_RESUMES =
+  /\b(?:detours?|closures?|construction|work)\s+(?:will\s+)?resum[a-z]*[^.!?\n\d]{0,40}$/iu;
 const OPEN_START =
   /\b(?:until further notice|beginning|begins?|starting|starts?|effective|as of)\b/iu;
 const OPEN_END =
@@ -148,7 +151,8 @@ function statedDates(text: string, published: number, timeZone: string): StatedD
       return;
     }
     const lead = text.slice(Math.max(0, index - 80), index);
-    (RESUMES.test(lead) ? resumes : days).push(date.getTime());
+    const restores = RESUMES.test(lead) && !DISRUPTION_RESUMES.test(lead);
+    (restores ? resumes : days).push(date.getTime());
   };
 
   for (const match of text.matchAll(MONTH_DAY)) {
