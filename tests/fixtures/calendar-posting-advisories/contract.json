@@ -43,6 +43,37 @@
           "routeIds": [],
           "startsAt": 1780936200000
         }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/alerts#11",
+          "title": "Harbour Fair & Parade",
+          "description": "Planned Reroute\nFair on Elm Street.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=11",
+          "category": "Planned Reroute",
+          "routes": [
+            "north"
+          ],
+          "start_time": "2026-12-05T07:00:00Z",
+          "expires_at": "2026-12-05T19:00:00Z"
+        },
+        {
+          "id": "https://example.test/alerts#12",
+          "title": "Mill Road Stop",
+          "description": "Stop Removal\nRoadworks.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=12",
+          "category": "Stop Removal",
+          "routes": [
+            "mill"
+          ],
+          "start_time": "2026-08-12T04:00:00Z"
+        },
+        {
+          "id": "https://example.test/alerts#13",
+          "title": "Holiday Schedule",
+          "description": "Notice\nAll lines run late.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=13",
+          "category": "Notice",
+          "routes": [],
+          "start_time": "2026-06-08T16:30:00Z"
+        }
       ]
     },
     {
@@ -65,6 +96,18 @@
           ],
           "startsAt": 1780894800000
         }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/alerts#22",
+          "title": "Shared",
+          "description": "Notice\nDetail.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=22",
+          "category": "Notice",
+          "routes": [
+            "mill"
+          ],
+          "start_time": "2026-06-08T05:00:00Z"
+        }
       ]
     },
     {
@@ -86,6 +129,42 @@
             "mill"
           ],
           "startsAt": 0
+        }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/alerts#31",
+          "title": "Odd Date",
+          "description": "Notice\nDetail.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=31",
+          "category": "Notice",
+          "routes": [
+            "mill"
+          ],
+          "start_time": "1970-01-01T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "collapses the same whitespace in both languages",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td>\ufeff<!-- no routes --></td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=41\">Byte\ufeffOrder\u0085Mark</a><br><div><b>Notice</b><br></div>Detail.<div>\n  Starting: Mon, June 8 1:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=41\">More Information &gt;</a></div></td></tr></table><hr><!-- 41, --></div></main>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#41",
+          "title": "Byte Order\u0085Mark",
+          "description": "Notice\nDetail.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=41",
+          "category": "Notice",
+          "routeIds": [],
+          "startsAt": 1780894800000
+        }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/alerts#41",
+          "title": "Byte Order\u0085Mark",
+          "description": "Notice\nDetail.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=41",
+          "category": "Notice",
+          "routes": [],
+          "start_time": "2026-06-08T05:00:00Z"
         }
       ]
     },
@@ -135,6 +214,26 @@
     {
       "name": "rejects route text that is no longer linked",
       "html": "<main><div><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td>Line 4</td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=13\">Holiday Schedule</a><br><div><b>Notice</b><br></div>All lines run late.<div>\n  Starting: Mon, June 8 12:30 PM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=13\">More Information &gt;</a></div></td></tr></table><hr><!-- 13, --></div></main>",
+      "error": true
+    },
+    {
+      "name": "rejects a route shown only as an image",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td><img src=\"/route.png\" alt=\"Route 9\"></td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=51\">Pictured Line</a><br><div><b>Notice</b><br></div>Detail.<div>\n  Starting: Mon, June 8 1:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=51\">More Information &gt;</a></div></td></tr></table><hr><!-- 51, --></div></main>",
+      "routeNames": {
+        "mill": [
+          "9"
+        ]
+      },
+      "error": true
+    },
+    {
+      "name": "rejects unrecognized content beside a route link",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td><a href=\"/route.stml?route=9\">#9 Fictional Line</a><img src=\"/route.png\" alt=\"Route 4\"></td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=52\">Mixed Cell</a><br><div><b>Notice</b><br></div>Detail.<div>\n  Starting: Mon, June 8 1:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=52\">More Information &gt;</a></div></td></tr></table><hr><!-- 52, --></div></main>",
+      "routeNames": {
+        "mill": [
+          "9"
+        ]
+      },
       "error": true
     }
   ]

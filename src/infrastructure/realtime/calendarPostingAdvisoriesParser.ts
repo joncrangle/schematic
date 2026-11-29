@@ -24,6 +24,7 @@ const ENTRY_ID = /[?&]calendar_entry_id=(\d+)(?:&|$)/u;
 const ROUTE = /[?&]route=([^&#]+)/u;
 const MANIFEST = /^\s*(?:\d+\s*,\s*)+$/u;
 const BLOCKS = new Set(["br", "div", "li", "ol", "p", "ul"]);
+const ROUTE_LAYOUT = new Set(["table", "tbody", "td", "tr"]);
 const STAMP = /^[A-Za-z]{3}, ([A-Za-z]+) (\d{1,2}) (\d{1,2}):(\d{2}) ([AP])M (\d{4})$/u;
 
 const isElement = (node: Node): node is Element => "tagName" in node;
@@ -47,10 +48,17 @@ function textOf(node: Node): string {
   return BLOCKS.has(node.tagName) ? ` ${text} ` : text;
 }
 
-function textWithoutCaptions(node: Node): string {
-  if (isElement(node) && node.tagName === "caption") return "";
-  if (node.nodeName === "#text") return (node as DefaultTreeAdapterTypes.TextNode).value;
-  return children(node).map(textWithoutCaptions).join("");
+/** Unrecognized route-cell content fails the read rather than widening a notice's scope. */
+function routeLinks(node: Node): Element[] {
+  return children(node).flatMap((child) => {
+    if (child.nodeName === "#comment") return [];
+    if (isElement(child)) {
+      if (child.tagName === "a") return [child];
+      if (child.tagName === "caption") return [];
+      if (ROUTE_LAYOUT.has(child.tagName)) return routeLinks(child);
+    } else if (!collapse(textOf(child))) return [];
+    throw new Error("Unreadable posting route list");
+  });
 }
 
 function manifests(node: Node, found: string[] = []): string[] {
@@ -130,13 +138,11 @@ export function decodeCalendarPostingAdvisories(
   let partial = false;
   const alerts: GenericAlert[] = [];
   for (const { entryId, routes, detail, title } of postings) {
-    const tokens = elements(routes, "a").map((link) => {
+    const tokens = routeLinks(routes).map((link) => {
       const token = ROUTE.exec(attribute(link, "href"))?.[1];
       if (!token) throw new Error("Unreadable posting route");
       return token.toLowerCase();
     });
-    if (!tokens.length && collapse(textWithoutCaptions(routes)))
-      throw new Error("Unreadable posting route list");
     const mapped = tokens.map((token) =>
       Object.entries(routeNames)
         .filter(([, aliases]) => aliases.some((alias) => alias.toLowerCase() === token))

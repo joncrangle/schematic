@@ -46,7 +46,7 @@ fn append_text(element: ElementRef<'_>, output: &mut String) {
     }
 }
 
-fn collapse_line(line: &str) -> String {
+pub(super) fn collapse_line(line: &str) -> String {
     line.split(is_js_space)
         .filter(|word| !word.is_empty())
         .collect::<Vec<_>>()

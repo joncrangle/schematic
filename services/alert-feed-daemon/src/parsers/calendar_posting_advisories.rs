@@ -1,5 +1,5 @@
 //! Twin of `calendarPostingAdvisoriesParser.ts` for calendar-posting advisory lists.
-use super::strip_html::strip_html;
+use super::strip_html::{collapse_line as collapse, strip_html};
 use crate::agencies::ScrapeOutcome;
 use bytes::Bytes;
 use chrono::{NaiveDate, TimeZone};
@@ -64,10 +64,6 @@ fn entry_id(link: ElementRef<'_>) -> Option<String> {
     Some(ENTRY_ID.captures(href)?[1].to_owned())
 }
 
-fn collapse(text: &str) -> String {
-    text.split_whitespace().collect::<Vec<_>>().join(" ")
-}
-
 fn element_text(element: ElementRef<'_>) -> String {
     let text = strip_html(&element.html());
     if matches!(
@@ -92,17 +88,23 @@ macro_rules! text_of {
     };
 }
 
-fn text_without_captions(element: ElementRef<'_>) -> String {
-    element
-        .children()
-        .map(|child| match child.value() {
-            Node::Text(text) => text.to_string(),
-            _ => ElementRef::wrap(child)
-                .filter(|child| child.value().name() != "caption")
-                .map(text_without_captions)
-                .unwrap_or_default(),
-        })
-        .collect()
+/// Unrecognized route-cell content fails the read rather than widening a notice's scope.
+fn route_links(element: ElementRef<'_>) -> Result<Vec<ElementRef<'_>>, io::Error> {
+    let mut links = Vec::new();
+    for node in element.children() {
+        match (node.value(), ElementRef::wrap(node)) {
+            (Node::Comment(_), _) => {}
+            (Node::Text(text), _) if collapse(text).is_empty() => {}
+            (_, Some(child)) => match child.value().name() {
+                "a" => links.push(child),
+                "caption" => {}
+                "table" | "tbody" | "td" | "tr" => links.extend(route_links(child)?),
+                _ => return Err(io::Error::other("Unreadable posting route list")),
+            },
+            _ => return Err(io::Error::other("Unreadable posting route list")),
+        }
+    }
+    Ok(links)
 }
 
 fn posting(table: ElementRef<'_>) -> Option<Posting<'_>> {
@@ -196,9 +198,8 @@ pub fn decode(
     let mut partial = false;
     let mut alerts = Vec::new();
     for entry in &postings {
-        let tokens = entry
-            .routes
-            .select(&anchors)
+        let tokens = route_links(entry.routes)?
+            .into_iter()
             .map(|link| {
                 link.value()
                     .attr("href")
@@ -207,9 +208,6 @@ pub fn decode(
                     .ok_or_else(|| io::Error::other("Unreadable posting route"))
             })
             .collect::<Result<Vec<_>, _>>()?;
-        if tokens.is_empty() && !collapse(&text_without_captions(entry.routes)).is_empty() {
-            return Err(io::Error::other("Unreadable posting route list"));
-        }
         let mut routes = BTreeSet::new();
         for token in &tokens {
             let mut mapped = false;
@@ -279,7 +277,7 @@ pub fn decode(
             "start_time": rfc3339(start).ok_or_else(|| io::Error::other("Invalid posting start"))?,
         });
         if let Some(end) = end.and_then(rfc3339) {
-            alert["end_time"] = json!(end);
+            alert["expires_at"] = json!(end);
         }
         if !category.is_empty() {
             alert["category"] = json!(category);
@@ -331,26 +329,7 @@ mod tests {
                 continue;
             }
             let (alerts, partial) = result.unwrap();
-            let expected: Vec<_> = entry["notices"]
-                .as_array()
-                .unwrap()
-                .iter()
-                .map(|notice| {
-                    let mut wire = json!({
-                        "id": notice["id"],
-                        "title": notice["title"],
-                        "description": notice["description"],
-                        "category": notice["category"],
-                        "routes": notice["routeIds"],
-                        "start_time": super::rfc3339(notice["startsAt"].as_i64().unwrap()).unwrap()
-                    });
-                    if let Some(end) = notice["endsAt"].as_i64() {
-                        wire["end_time"] = json!(super::rfc3339(end).unwrap());
-                    }
-                    wire
-                })
-                .collect();
-            assert_eq!(alerts, json!(expected), "{}", entry["name"]);
+            assert_eq!(alerts, entry["wire"], "{}", entry["name"]);
             assert_eq!(partial, entry["partial"] == true, "{}", entry["name"]);
         }
     }
