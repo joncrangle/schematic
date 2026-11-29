@@ -371,6 +371,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("route-station-advisories"),
   Schema.Literal("calendar-posting-advisories"),
   Schema.Literal("route-alert-cards"),
+  Schema.Literal("news-flash-notices"),
 ]);
 export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 

@@ -1,0 +1,327 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "GA1",
+      "name": "GoApex Route 1",
+      "color": "#337E9D",
+      "points": [
+        {
+          "x": 300,
+          "y": 360
+        },
+        {
+          "x": 180,
+          "y": 360
+        },
+        {
+          "x": 160,
+          "y": 340
+        },
+        {
+          "x": 160,
+          "y": 240
+        },
+        {
+          "x": 220,
+          "y": 180
+        },
+        {
+          "x": 460,
+          "y": 180
+        },
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 860,
+          "y": 580
+        },
+        {
+          "x": 860,
+          "y": 660
+        },
+        {
+          "x": 820,
+          "y": 700
+        },
+        {
+          "x": 680,
+          "y": 700
+        },
+        {
+          "x": 660,
+          "y": 680
+        },
+        {
+          "x": 660,
+          "y": 640
+        },
+        {
+          "x": 880,
+          "y": 420
+        },
+        {
+          "x": 880,
+          "y": 260
+        },
+        {
+          "x": 840,
+          "y": 220
+        },
+        {
+          "x": 800,
+          "y": 220
+        },
+        {
+          "x": 680,
+          "y": 340
+        },
+        {
+          "x": 620,
+          "y": 340
+        },
+        {
+          "x": 460,
+          "y": 180
+        },
+        {
+          "x": 220,
+          "y": 180
+        },
+        {
+          "x": 160,
+          "y": 240
+        },
+        {
+          "x": 160,
+          "y": 340
+        },
+        {
+          "x": 180,
+          "y": 360
+        },
+        {
+          "x": 300,
+          "y": 360
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "chapel-ridge",
+      "name": "Chapel Ridge Rd",
+      "x": 300,
+      "y": 360,
+      "lines": ["GA1"],
+      "label": {
+        "x": 300,
+        "y": 392,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "publix-pointe",
+      "name": "Publix Pointe",
+      "x": 160,
+      "y": 280,
+      "lines": ["GA1"],
+      "label": {
+        "x": 136,
+        "y": 280,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beaver-creek",
+      "name": "Beaver Creek Commons",
+      "x": 360,
+      "y": 180,
+      "lines": ["GA1"],
+      "label": {
+        "x": 360,
+        "y": 150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "haddon-hall",
+      "name": "W Williams & Haddon Hall",
+      "x": 520,
+      "y": 240,
+      "lines": ["GA1"],
+      "label": {
+        "x": 544,
+        "y": 226,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "apex-park-ride",
+      "name": "Apex Park & Ride",
+      "x": 790,
+      "y": 510,
+      "lines": ["GA1"],
+      "label": {
+        "x": 830,
+        "y": 510,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "norris-park",
+      "name": "Apex Peakway & Norris Park",
+      "x": 760,
+      "y": 700,
+      "lines": ["GA1"],
+      "label": {
+        "x": 760,
+        "y": 732,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "apex-town-hall",
+      "name": "Apex Town Hall",
+      "x": 880,
+      "y": 360,
+      "lines": ["GA1"],
+      "label": {
+        "x": 904,
+        "y": 360,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "GA1": [
+      "chapel-ridge",
+      "publix-pointe",
+      "beaver-creek",
+      "haddon-hall",
+      "apex-park-ride",
+      "norris-park",
+      "apex-town-hall"
+    ]
+  },
+  "stationAliases": {
+    "code:16031": "chapel-ridge",
+    "code:16035": "publix-pointe",
+    "code:16029": "publix-pointe",
+    "code:16045": "beaver-creek",
+    "code:16021": "beaver-creek",
+    "code:1731": "haddon-hall",
+    "code:1725": "haddon-hall",
+    "code:1450": "apex-park-ride",
+    "code:16061": "apex-park-ride",
+    "code:16071": "norris-park",
+    "code:1452": "apex-town-hall"
+  },
+  "badges": [
+    {
+      "line": "GA1",
+      "num": "GA1",
+      "x": 290,
+      "y": 214,
+      "color": "#337E9D",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1120,
+      "minY": 100,
+      "maxY": 780
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -78.896151,
+    "refLonEast": -78.842433,
+    "refXWest": 160,
+    "refXEast": 880,
+    "refLatNorth": 35.747255,
+    "refLatSouth": 35.714045,
+    "refYNorth": 180,
+    "refYSouth": 700
+  },
+  "stationIndex": [
+    {
+      "id": "apex-park-ride",
+      "schematicId": "apex-park-ride",
+      "name": "Apex Park & Ride",
+      "lat": 35.72651,
+      "lon": -78.851219,
+      "lines": ["GA1"],
+      "platformIds": ["1450", "16061"],
+      "departureRouteIds": ["GA1"]
+    },
+    {
+      "id": "16071",
+      "schematicId": "norris-park",
+      "name": "Apex Peakway & Norris Park",
+      "lat": 35.714045,
+      "lon": -78.850733,
+      "lines": ["GA1"],
+      "platformIds": ["16071"],
+      "departureRouteIds": ["GA1"]
+    },
+    {
+      "id": "1452",
+      "schematicId": "apex-town-hall",
+      "name": "Apex Town Hall",
+      "lat": 35.732839,
+      "lon": -78.845471,
+      "lines": ["GA1"],
+      "platformIds": ["1452"],
+      "departureRouteIds": ["GA1"]
+    },
+    {
+      "id": "beaver-creek",
+      "schematicId": "beaver-creek",
+      "name": "Beaver Creek Commons",
+      "lat": 35.745855,
+      "lon": -78.874754,
+      "lines": ["GA1"],
+      "platformIds": ["16021", "16045"],
+      "departureRouteIds": ["GA1"]
+    },
+    {
+      "id": "16031",
+      "schematicId": "chapel-ridge",
+      "name": "Chapel Ridge Rd",
+      "lat": 35.737313,
+      "lon": -78.888764,
+      "lines": ["GA1"],
+      "platformIds": ["16031"],
+      "departureRouteIds": ["GA1"]
+    },
+    {
+      "id": "publix-pointe",
+      "schematicId": "publix-pointe",
+      "name": "Publix Pointe",
+      "lat": 35.736275,
+      "lon": -78.896151,
+      "lines": ["GA1"],
+      "platformIds": ["16029", "16035"],
+      "departureRouteIds": ["GA1"]
+    },
+    {
+      "id": "haddon-hall",
+      "schematicId": "haddon-hall",
+      "name": "W Williams & Haddon Hall",
+      "lat": 35.743772,
+      "lon": -78.870595,
+      "lines": ["GA1"],
+      "platformIds": ["1725", "1731"],
+      "departureRouteIds": ["GA1"]
+    }
+  ]
+}

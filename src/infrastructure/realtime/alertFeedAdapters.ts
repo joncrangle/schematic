@@ -4,6 +4,7 @@ import { fetchTripSparkAdvisories } from "./tripspark/tripsparkAdvisories";
 import { decodeStopClosureTable } from "./stopClosureTableParser";
 import { decodeCalendarPostingAdvisories } from "./calendarPostingAdvisoriesParser";
 import { decodeRouteAlertCards } from "./routeAlertCardsParser";
+import { decodeNewsFlashNotices } from "./newsFlashNoticesParser";
 import { decodeDisruptionDetailsTable } from "./disruptionDetailsTableParser";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
 import { applyAlertFeedIdentity } from "./alertFeedIdentity";
@@ -938,6 +939,15 @@ const webAdapter = (
             }),
             catch: (cause) =>
               alertError(ctx, url, "Route advisory cards could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "news-flash-notices") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeNewsFlashNotices(decodeAlertText(bytes), url, ctx.now(), ctx.timeZone),
+              pageUrls: [],
+            }),
+            catch: (cause) => alertError(ctx, url, "News notices could not be decoded", cause),
           });
         }
         if (source.type === "web" && source.parser === "stop-closure-table") {
