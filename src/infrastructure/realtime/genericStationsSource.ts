@@ -54,6 +54,7 @@ import { createStationTimetablesStationsSource } from "./stationTimetables/stati
 import { createFerrySailingStationsSource } from "./ferrySailings/ferrySailingSource";
 import { decodeStationTripUpdates } from "./stationTripDecoder";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
+import { dropsScheduleOnlyPredictions, fetchTrackedTripIds } from "./trackedTrips";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 import { fetchTmixStationArrivals, inferTmixCallDirection } from "./tmix/tmixRealtimeSource";
 import { logger } from "~/infrastructure/logging/logger";
@@ -645,6 +646,21 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     if (edgeCached) {
       return { byStop: edgeCached, stale: false } satisfies StationArrivalsResult;
     }
+    const trackedTrips = yield* Effect.cached(
+      fetchTrackedTripIds(
+        opts.feeds
+          .filter((feed) => feed.kind === "vehicle_positions")
+          .filter((feed) => feedMatchesScope(feed, { stopIds: relevantStopIds })),
+        {
+          fetch: opts.fetch,
+          getSecret: opts.getSecret,
+          devProxyOrigin: opts.devProxyOrigin,
+          getRoutesForTrips: opts.getRoutesForTrips,
+          timeoutMs: 8_000,
+        },
+        now,
+      ),
+    );
     const [{ usable, firstError }, cancelledTripIds] = yield* Effect.all(
       [
         fetchDecodedFeeds(
@@ -665,9 +681,16 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                 ).pipe(
                   // A feed with no decodable entities throws; keep that a typed
                   // feed failure rather than a defect that aborts every feed.
-                  Effect.flatMap((tripRoutes) =>
+                  Effect.bindTo("tripRoutes"),
+                  Effect.bind("trackedTripIds", () =>
+                    dropsScheduleOnlyPredictions(tripFeed)
+                      ? trackedTrips
+                      : Effect.succeed(undefined),
+                  ),
+                  Effect.flatMap(({ tripRoutes, trackedTripIds }) =>
                     prepareScheduledPredictions(bytes, {
                       ...tripFeed,
+                      trackedTripIds,
                       stopLocations: tripFeed.completeTripUpdates
                         ? new Map(
                             opts.stations.flatMap((station) =>
@@ -728,8 +751,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           { fetch: opts.fetch, getSecret: opts.getSecret, devProxyOrigin: opts.devProxyOrigin },
           opts.now ?? (() => Date.now()),
         ),
+        // Started here so the vehicle read overlaps the trip read that waits on it.
+        tripFeeds.some(dropsScheduleOnlyPredictions) ? trackedTrips : Effect.void,
       ],
-      { concurrency: 2 },
+      { concurrency: 3 },
     );
     if (usable.length === 0) {
       return yield* Effect.fail(

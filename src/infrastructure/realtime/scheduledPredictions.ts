@@ -6,6 +6,7 @@ import {
   type ScheduledStopTime,
   type ScheduledStopRequest,
 } from "~/domain/surface/scheduledStopTimes";
+import { routeIdsMatch } from "~/domain/surface/routeIds";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
 import { ProtobufReader } from "./ProtobufReader";
 import { walkFeedMessage } from "./feedMessageWalk";
@@ -23,7 +24,11 @@ export interface PredictionIdentityOptions {
   readonly idNamespace?: string;
   readonly stopAliases?: ReadonlyMap<string, string>;
   readonly scheduledStops?: ReadonlyMap<string, ScheduledStopTime>;
+  /** Present only for a feed that drops timetable repeats on trips absent from this set. */
+  readonly trackedTripIds?: ReadonlySet<string>;
 }
+/** Producers round an echoed timetable time, so exact equality would miss some. */
+const SCHEDULE_ECHO_TOLERANCE_MS = 30_000;
 export function canonicalFeedStopId(value: string, options: PredictionIdentityOptions): string {
   const id = namespaceFeedId(value, options.idNamespace);
   return options.stopAliases?.get(id) ?? id;
@@ -55,6 +60,54 @@ export function readLiveStopUpdate(reader: ProtobufReader, options: PredictionId
   }
   return { stopSequence, hasStopSequence, stopId, relationship, headsign, arrival, departure };
 }
+/** Absolute times always win; departure wins over arrival regardless of field order. */
+function absoluteEvent(stop: ReturnType<typeof readLiveStopUpdate>) {
+  return stop.departure?.predictedTime !== undefined
+    ? stop.departure
+    : stop.arrival?.predictedTime !== undefined
+      ? stop.arrival
+      : undefined;
+}
+/** Neither a vehicle nor a stated delay shows that this call is live. */
+function lacksLiveEvidence(
+  stop: ReturnType<typeof readLiveStopUpdate>,
+  tripId: string | undefined,
+  options: PredictionIdentityOptions,
+): boolean {
+  return (
+    options.trackedTripIds !== undefined &&
+    !(tripId && options.trackedTripIds.has(tripId)) &&
+    !stop.arrival?.statedDelaySeconds &&
+    !stop.departure?.statedDelaySeconds
+  );
+}
+function repeatsTimetable(
+  stop: ReturnType<typeof readLiveStopUpdate>,
+  event: NonNullable<ReturnType<typeof absoluteEvent>>,
+  trip: ReturnType<typeof decodeTripDescriptor>,
+  options: PredictionIdentityOptions,
+): boolean {
+  let scheduledTime = event.scheduledTime;
+  if (scheduledTime === undefined && trip.tripId && trip.routeId) {
+    const scheduled = options.scheduledStops?.get(
+      scheduledStopKey({
+        ...trip,
+        tripId: trip.tripId,
+        routeId: trip.routeId,
+        stopSequence: stop.stopSequence,
+        stopId: stop.stopId,
+      }),
+    );
+    scheduledTime =
+      event === stop.departure
+        ? (scheduled?.departureTime ?? scheduled?.arrivalTime)
+        : (scheduled?.arrivalTime ?? scheduled?.departureTime);
+  }
+  return (
+    scheduledTime !== undefined &&
+    Math.abs(event.predictedTime! - scheduledTime) <= SCHEDULE_ECHO_TOLERANCE_MS
+  );
+}
 export function liveStopPrediction(
   stop: ReturnType<typeof readLiveStopUpdate>,
   trip: ReturnType<typeof decodeTripDescriptor>,
@@ -65,21 +118,22 @@ export function liveStopPrediction(
     options.stopSequenceZero === "published" && stop.hasStopSequence && stop.stopSequence === 0
       ? { statedZeroSequence: true as const }
       : {};
-  // Absolute times always win; departure wins over arrival regardless of field order.
-  const absolute =
-    stop.departure?.predictedTime !== undefined
-      ? stop.departure
-      : stop.arrival?.predictedTime !== undefined
-        ? stop.arrival
-        : undefined;
-  if (absolute)
+  const absolute = absoluteEvent(stop);
+  if (absolute) {
+    if (
+      lacksLiveEvidence(stop, trip.tripId, options) &&
+      repeatsTimetable(stop, absolute, trip, options)
+    )
+      return undefined;
     return {
       predictedTime: absolute.predictedTime!,
       delaySeconds: absolute.delaySeconds,
       stopId: stop.stopId,
       ...origin,
     };
-  if (!trip.tripId || !trip.routeId) return undefined;
+  }
+  if (!trip.tripId || !trip.routeId || lacksLiveEvidence(stop, trip.tripId, options))
+    return undefined;
   const scheduled = options.scheduledStops?.get(
     scheduledStopKey({
       ...trip,
@@ -117,7 +171,7 @@ export interface SchedulePreparationOptions extends PredictionIdentityOptions {
   readonly stopIds?: ReadonlySet<string>;
   readonly routeIds?: ReadonlySet<string>;
 }
-/** Resolve only explicitly delayed calls at requested stops, before materializing arrivals. */
+/** Look up only the calls at requested stops that need the timetable to be judged. */
 export function prepareScheduledPredictions(
   bytes: Uint8Array,
   options: SchedulePreparationOptions,
@@ -165,9 +219,11 @@ export function prepareScheduledPredictions(
       idNamespace: options.idNamespace,
       stopAliases,
       tripDirectionExtension: options.tripDirectionExtension,
+      trackedTripIds: options.trackedTripIds,
     };
-    if (options.predictionTimeSource !== "static-with-delay") return identity;
-    if (!options.getScheduledStopTimes)
+    const delayOnly = options.predictionTimeSource === "static-with-delay";
+    if (!delayOnly && !options.trackedTripIds) return identity;
+    if (delayOnly && !options.getScheduledStopTimes)
       return yield* Effect.fail(new Error("Static schedule resolver unavailable"));
     const requests = yield* Effect.try(() => {
       const found = new Map<string, ScheduledStopRequest>();
@@ -197,21 +253,26 @@ export function prepareScheduledPredictions(
                 stops.push(readLiveStopUpdate(update.readSubReader(), identity));
               else update.skip(field[1]);
             }
+            if (!trip?.tripId || !trip.routeId || trip.canceled) continue;
+            const routeId = trip.routeId;
+            // Echo checks match routes as loosely as the decoders, so no admitted call skips one.
             if (
-              !trip?.tripId ||
-              !trip.routeId ||
-              trip.canceled ||
-              (options.routeIds && !options.routeIds.has(trip.routeId))
+              options.routeIds &&
+              !options.routeIds.has(routeId) &&
+              !(
+                options.trackedTripIds &&
+                [...options.routeIds].some((wanted) => routeIdsMatch(wanted, routeId))
+              )
             )
               continue;
             for (const stop of stops) {
-              if (
-                stop.relationship !== "SCHEDULED" ||
-                (!stop.arrival?.hasDelay && !stop.departure?.hasDelay) ||
-                stop.arrival?.predictedTime !== undefined ||
-                stop.departure?.predictedTime !== undefined
-              )
-                continue;
+              if (stop.relationship !== "SCHEDULED") continue;
+              const absolute = absoluteEvent(stop);
+              const needsTimetable = absolute
+                ? absolute.scheduledTime === undefined &&
+                  lacksLiveEvidence(stop, trip.tripId, identity)
+                : delayOnly && (stop.arrival?.hasDelay || stop.departure?.hasDelay);
+              if (!needsTimetable) continue;
               if (options.stopIds && stop.stopId && !options.stopIds.has(stop.stopId)) continue;
               pending.push({
                 ...trip,
@@ -227,9 +288,9 @@ export function prepareScheduledPredictions(
       });
       return [...found.values()];
     });
-    const scheduledStops = requests.length
-      ? yield* options.getScheduledStopTimes(requests)
-      : new Map<string, ScheduledStopTime>();
-    return { ...identity, scheduledStops };
+    if (!requests.length) return { ...identity, scheduledStops: new Map() };
+    if (!options.getScheduledStopTimes)
+      return yield* Effect.fail(new Error("Static schedule resolver unavailable"));
+    return { ...identity, scheduledStops: yield* options.getScheduledStopTimes(requests) };
   });
 }

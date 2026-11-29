@@ -71,6 +71,39 @@ the lowest vehicle ID, compared numerically when both are integers. It never
 merges by vehicle ID or position. Fixes without a trip stay as published. The
 collapse runs per feed, so duplicates across two feeds survive.
 
+**`scheduleOnlyPredictions: "drop"`** on the `trip_updates` feed, for a feed
+that predicts every scheduled trip, tracked or not, by repeating the timetable.
+A timetable repeat is not a live departure. Core drops a stop-time prediction
+only when all of these hold:
+
+- No vehicle position in the same read names its trip.
+- Neither its arrival nor its departure states a nonzero delay.
+- Its time is within 30 seconds of the scheduled time.
+
+Every prediction on a tracked trip stays, as does any prediction with a delay on
+either event. That keeps a layover departure whose arrival carries the incoming
+bus's delay.
+
+A trip is tracked only by a positioned `vehicle_positions` fix that names its
+`trip_id` and is at most five minutes old. The vehicle needs a route, from the
+feed or from `tripDirectionSource: "static"`. When the vehicle feed is
+unavailable, stale, or undeclared, its trips count as untracked: timetable
+repeats drop and delayed predictions stay. The board is not marked stale for
+this, since the remaining predictions are current.
+
+The scheduled time comes from `StopTimeEvent.scheduled_time` when published.
+Otherwise Core reads the published
+[static schedules](topology.md#static-schedule-assets), which this setting
+requires. A missing resolver or unreadable asset fails the trip feed. A call the
+timetable cannot match (an added trip, an unknown stop sequence, or a trip from a
+newer board than the published assets) stays, so reseed when the operator
+publishes a new board.
+
+To check, count delay-free predictions on trips without a fix and compare their
+times with `stop_times.txt`. On 2026-11-29 CobbLinc repeated the timetable on
+1,797 of 2,387 rows, and Core kept the other 590, including all 543 on tracked
+trips.
+
 **`cancelledTripsFrom`** on the `trip_updates` feed, set to the GTFS-RT alerts
 URL, for a trip feed that still predicts trips its alerts cancelled. To check,
 take the trips in active `NO_SERVICE` alerts and look for them across a few
