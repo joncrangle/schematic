@@ -70,19 +70,6 @@ describe("toServiceAlerts", () => {
     expect(alerts).toEqual([]);
   });
 
-  it("does not put surface-route alerts into the subway upcoming-work panel", () => {
-    const alerts = formatClosures([
-      makeAgencyAlert({
-        id: "future-streetcar",
-        kind: "upcoming",
-        lifecycle: "upcoming",
-        affectedRouteIds: ["506"],
-      }),
-    ]);
-
-    expect(alerts).toEqual([]);
-  });
-
   it("does not bucket a surface reduced-service alert as a subway slow zone", () => {
     const alerts = formatAlerts([
       makeAgencyAlert({

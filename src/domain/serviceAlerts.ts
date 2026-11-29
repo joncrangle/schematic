@@ -234,11 +234,11 @@ export function toUpcomingClosures(
   schematic?: LightLines,
   presentation: ServiceAlertPresentation = {},
 ): UpcomingClosure[] {
+  // Alerts lists only active notices, so a notice filtered out here would appear nowhere.
   const upcomingAlerts = alerts.filter(
     (alert) =>
       alert.lifecycle !== "expired" &&
-      (alert.lifecycle === "upcoming" || alert.kind === "upcoming") &&
-      isSubwayScopedAlert(alert),
+      (alert.lifecycle === "upcoming" || alert.kind === "upcoming"),
   );
   return uniqueAlerts(upcomingAlerts, (alert) => {
     const lineId = lineIdForAlert(alert);
@@ -267,9 +267,9 @@ export function toUpcomingClosures(
         ...lineDetails(
           lineId,
           schematic,
-          lineId
-            ? (presentation.line?.(lineId) ?? lineId)
-            : (presentation.plannedWork ?? "Planned Work"),
+          alert.affectedLineIds?.length
+            ? (presentation.line?.(lineId!) ?? lineId!)
+            : (lineId ?? presentation.plannedWork ?? "Planned Work"),
         ),
         dateRange: formatUpcomingDateRange(alert.startsAt, alert.endsAt, presentation),
         startsAt: alert.startsAt,
