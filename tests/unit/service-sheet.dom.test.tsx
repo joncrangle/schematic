@@ -111,6 +111,36 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
     expect(screen.queryByText("No alerts in selected filters")).toBeNull();
     expect(screen.queryByText("No upcoming closures")).toBeNull();
   });
+  it.each([
+    ["stale", "Service alerts may be out of date"],
+    ["unavailable", "Live alerts unavailable"],
+  ] as const)("labels the Alerts tab indicator when an empty snapshot is %s", (state, label) => {
+    const [freshness, setFreshness] = createSignal<"live" | "stale" | "unavailable">("live");
+    render(() => (
+      <UserPreferencesProvider>
+        <BottomPillNav
+          agencyId="sample"
+          activeSheet={null}
+          freshness={freshness()}
+          onToggleSheet={() => {}}
+          alerts={[]}
+        />
+      </UserPreferencesProvider>
+    ));
+    expect(screen.queryByRole("img", { name: label })).toBeNull();
+
+    setFreshness(state);
+    flush();
+    expect(
+      within(screen.getByRole("button", { name: /Alerts/ })).getByRole("img", { name: label }),
+    ).toBeDefined();
+
+    setFreshness("live");
+    flush();
+    expect(screen.queryByRole("img", { name: label })).toBeNull();
+    expect(screen.getByRole("button", { name: "Alerts" })).toBeDefined();
+  });
+
   const dialog = () => screen.queryByRole("dialog", { name: "Service information" });
 
   /**

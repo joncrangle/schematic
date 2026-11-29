@@ -19,7 +19,7 @@ import { useAgencySchematic } from "~/hooks/useAgencySchematic";
 import { isDevServer } from "~/lib/devFlags";
 import { DEFAULT_SURFACE_ROUTE_COLOR } from "~/domain/surface/types";
 
-import type { BrowserAgency } from "~/agencies/types";
+import type { BrowserAgency, FreshnessState } from "~/agencies/types";
 import { translateRawRouteId } from "~/domain/surface/routeIds";
 
 import { LineBadgeMarker } from "./LineBadgeMarker";
@@ -34,6 +34,7 @@ import { LinePath } from "./LinePath";
 import { MapControls } from "./MapControls";
 
 import { StationMarker } from "./StationMarker";
+import type { StationMarkerStatus } from "./tooltips";
 
 import { StationPopover, type StationPopoverProps } from "./StationPopover";
 
@@ -95,6 +96,8 @@ export interface NetworkMapProps {
   /** Snapshot projection: overlay segments, station severities, accessibility outages. */
   readonly projection: MapProjection;
   readonly alerts?: StationAlerts;
+  /** Freshness of the snapshot behind `projection` and `alerts`. */
+  readonly alertsFreshness?: FreshnessState;
   readonly tracking?: TargetedRouteTracking;
   readonly onClearTargetedRoute?: () => void;
   readonly onEnlargeRoute?: (request: RouteEnlargeRequest) => void;
@@ -273,6 +276,7 @@ export function NetworkMap(props: NetworkMapProps) {
                   topologyCache={rendererCache}
                   projection={() => (isActive() ? props.projection : EMPTY_MAP_PROJECTION)}
                   alerts={() => (isActive() ? props.alerts : undefined)}
+                  alertsFreshness={() => (isActive() ? props.alertsFreshness : undefined)}
                   tracking={() => (isActive() ? props.tracking : undefined)}
                   onClearTargetedRoute={props.onClearTargetedRoute}
                   onEnlargeRoute={props.onEnlargeRoute}
@@ -297,12 +301,13 @@ export function NetworkMap(props: NetworkMapProps) {
 
 interface SchematicCanvasProps extends Omit<
   NetworkMapProps,
-  "topology" | "projection" | "alerts" | "tracking"
+  "topology" | "projection" | "alerts" | "alertsFreshness" | "tracking"
 > {
   readonly topology: MapModel;
   readonly topologyCache: TopologyCache;
   readonly projection: () => MapProjection;
   readonly alerts: () => StationAlerts | undefined;
+  readonly alertsFreshness: () => FreshnessState | undefined;
   readonly tracking: () => TargetedRouteTracking | undefined;
   readonly interchangeBadgeVisibility: () => InterchangeBadgeVisibility;
   readonly active: () => boolean;
@@ -316,6 +321,15 @@ const EMPTY_MAP_PROJECTION: MapProjection = {
   stationSeverities: new Map(),
   stationAccessibilityOutages: new Set(),
 };
+
+/** Only fresh evidence may read as normal; known disruptions survive staleness. */
+function stationMarkerStatus(
+  freshness: FreshnessState | undefined,
+  severity: StationMarkerStatus | undefined,
+): StationMarkerStatus {
+  if (freshness === "unavailable") return "unavailable";
+  return severity ?? (freshness === "stale" ? "stale" : "normal");
+}
 
 function TargetedRouteControls(props: {
   readonly tracking: TargetedRouteTracking;
@@ -591,6 +605,11 @@ function SchematicCanvas(props: SchematicCanvasProps) {
       : undefined;
   });
 
+  const selectedAlertsFreshness = () =>
+    selectedStation()?.provider.manifest.id === props.provider.manifest.id
+      ? props.alertsFreshness()
+      : peerAlerts.freshness().state;
+
   const activeStatusSegments = () => props.projection().statusOverlaySegments;
 
   const sortedStatusSegments = createMemo(() =>
@@ -855,10 +874,11 @@ function SchematicCanvas(props: SchematicCanvasProps) {
                   }
                   onSelect={() => toggleStation(peer.selectionId)}
                   status={() =>
-                    peerAlerts.snapshot()?.agencyId === peer.provider.manifest.id &&
-                    peerAlerts.freshness().state !== "unavailable"
-                      ? (peerProjection()?.stationSeverities.get(peer.station.id) ??
-                        (peerAlerts.freshness().state === "stale" ? "unavailable" : "normal"))
+                    peerAlerts.snapshot()?.agencyId === peer.provider.manifest.id
+                      ? stationMarkerStatus(
+                          peerAlerts.freshness().state,
+                          peerProjection()?.stationSeverities.get(peer.station.id),
+                        )
                       : "unavailable"
                   }
                   accessibilityOutage={() =>
@@ -875,7 +895,12 @@ function SchematicCanvas(props: SchematicCanvasProps) {
                 <g>
                   <StationMarker
                     station={station}
-                    status={() => props.projection().stationSeverities?.get(station.id) || "normal"}
+                    status={() =>
+                      stationMarkerStatus(
+                        props.alertsFreshness(),
+                        props.projection().stationSeverities?.get(station.id),
+                      )
+                    }
                     accessibilityOutage={() =>
                       props.projection().stationAccessibilityOutages?.has(station.id) || false
                     }
@@ -1042,16 +1067,9 @@ function SchematicCanvas(props: SchematicCanvasProps) {
                     : peerAlerts.snapshot()?.alerts
                 }
                 alertsAvailable={
-                  selected.provider.manifest.id === props.provider.manifest.id
-                    ? props.provider.hasLiveAlerts
-                    : selected.provider.hasLiveAlerts &&
-                      peerAlerts.freshness().state !== "unavailable"
+                  selected.provider.hasLiveAlerts && selectedAlertsFreshness() !== "unavailable"
                 }
-                alertsFreshness={
-                  selected.provider.manifest.id === props.provider.manifest.id
-                    ? undefined
-                    : peerAlerts.freshness().state
-                }
+                alertsFreshness={selectedAlertsFreshness()}
                 hoveredLineId={
                   selected.provider.manifest.id === props.provider.manifest.id
                     ? hoveredLineId

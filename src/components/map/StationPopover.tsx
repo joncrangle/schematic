@@ -37,7 +37,7 @@ export interface StationPopoverProps {
   alerts?: readonly AgencyAlert[];
   /** False when live alert evidence is unavailable or the operator has no source. */
   alertsAvailable?: boolean;
-  /** Optional freshness evidence for a separately loaded peer agency. */
+  /** Freshness of the snapshot behind `alerts`. */
   alertsFreshness?: FreshnessState;
   /** The schematic's line table, for line-name/color lookups. */
   linesById: ReadonlyMap<string, LineInfo>;
@@ -69,12 +69,20 @@ export function StationPopover(props: StationPopoverProps) {
 
   const groupedAccessibilityOutages = () => getGroupedStationOutages(relevantAlerts());
 
-  const overallStatus = () =>
-    props.alertsAvailable === false
-      ? { text: "Live alerts unavailable", color: "text-muted-foreground" }
-      : props.alertsFreshness === "stale" && uniqueServiceAlerts().length === 0
-        ? { text: "Service alerts may be out of date", color: "text-warning-400" }
-        : getStationOverallStatus(uniqueServiceAlerts(), props.station.lines, props.station.id);
+  const overallStatus = () => {
+    if (props.alertsAvailable === false) {
+      return { text: "Live alerts unavailable", color: "text-muted-foreground" };
+    }
+    const status = getStationOverallStatus(
+      uniqueServiceAlerts(),
+      props.station.lines,
+      props.station.id,
+    );
+    // Stale evidence may report a disruption, never an all-clear.
+    return props.alertsFreshness === "stale" && status.text === "Normal Service"
+      ? { text: "Service alerts may be out of date", color: "text-warning-400" }
+      : status;
+  };
 
   const overallStatusLabel = () => {
     const status = overallStatus().text;
@@ -155,7 +163,12 @@ export function StationPopover(props: StationPopoverProps) {
         data-testid="station-popover-content"
         class="min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain touch-pan-y pr-2 flex flex-col gap-2.5"
       >
-        <Show when={props.alertsFreshness === "stale" && uniqueServiceAlerts().length > 0}>
+        <Show
+          when={
+            props.alertsFreshness === "stale" &&
+            overallStatus().text !== "Service alerts may be out of date"
+          }
+        >
           <p class="text-[11px] text-warning-400">{t("Service alerts may be out of date")}</p>
         </Show>
         {/* Live departures, one labeled section per serving agency */}

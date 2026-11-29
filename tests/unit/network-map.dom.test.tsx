@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
-import { render, cleanup, fireEvent as baseFireEvent } from "@solidjs/testing-library";
+import { render, cleanup, fireEvent as baseFireEvent, within } from "@solidjs/testing-library";
 import { createSignal, flush } from "solid-js";
 import type { RouteEnlargeRequest } from "~/lib/routeTrackingLifecycle";
 
@@ -247,6 +247,47 @@ function mountTargetedMap(props: {
     </UserPreferencesProvider>
   ));
 }
+
+describe("NetworkMap station status evidence", () => {
+  it.each([
+    ["live", "Normal service", "Normal Service"],
+    ["stale", "Service alerts may be out of date", "Service alerts may be out of date"],
+    ["unavailable", "Live alerts unavailable", "Live alerts unavailable"],
+  ] as const)(
+    "describes a station from an empty %s snapshot",
+    async (state, tooltipStatus, cardStatus) => {
+      stubElementRect();
+      const [freshness, setFreshness] = createSignal<"live" | "stale" | "unavailable">("live");
+      const ui = render(() => (
+        <UserPreferencesProvider>
+          <AgencySessionProvider session={createMockAgencySession({ agencyId: "sample" })}>
+            <NearbyCoordinationProvider value={makeCoordination()}>
+              <NetworkMap
+                provider={{ ...sampleProvider, hasLiveAlerts: true }}
+                projection={deriveMapProjection(null, sampleTopology)}
+                alerts={[]}
+                alertsFreshness={freshness()}
+                interchangeBadgeVisibility={fullInterchangeBadgeVisibility}
+                onTemporaryAgencyView={() => {}}
+              />
+            </NearbyCoordinationProvider>
+          </AgencySessionProvider>
+        </UserPreferencesProvider>
+      ));
+      const marker = ui.getByRole("button", { name: /^West station,/ });
+
+      setFreshness(state);
+      flush();
+      expect(marker.textContent).toContain(tooltipStatus);
+      expect(marker.textContent?.includes("Normal service")).toBe(state === "live");
+
+      fireEvent.click(marker);
+      const card = await ui.findByRole("dialog", { name: "West station details" });
+      expect(within(card).getByText(cardStatus)).toBeDefined();
+      expect(within(card).queryByText("Normal Service") !== null).toBe(state === "live");
+    },
+  );
+});
 
 describe("Subway Map Geometry & Component Logic", () => {
   it("should compute dynamic fitTransform that fits the entire map width and height", () => {
