@@ -1,5 +1,7 @@
 import mckinneyAvenueStreetcarManifestRaw from "./us/tx/mckinney-avenue-streetcar/manifest.json";
 import mckinneyAvenueStreetcarSchematicRaw from "./us/tx/mckinney-avenue-streetcar/schematic.json";
+import southwestTransitManifestRaw from "./us/mn/southwest-transit/manifest.json";
+import southwestTransitSchematicRaw from "./us/mn/southwest-transit/schematic.json";
 import pathManifestRaw from "./us/nj/path/manifest.json";
 import pathSchematicRaw from "./us/nj/path/schematic.json";
 import metroNorthManifestRaw from "./us/ny/metro-north/manifest.json";
@@ -703,5 +705,9 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   {
     manifest: decodeManifest(mckinneyAvenueStreetcarManifestRaw),
     schematic: decodeSchematic(mckinneyAvenueStreetcarSchematicRaw),
+  },
+  {
+    manifest: decodeManifest(southwestTransitManifestRaw),
+    schematic: decodeSchematic(southwestTransitSchematicRaw),
   },
 ];
