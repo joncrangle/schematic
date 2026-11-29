@@ -67,6 +67,7 @@
         "kind": "trip_updates",
         "url": "https://cobb.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
         "format": "protobuf",
+        "stopSequenceZero": "published",
         "pollIntervalSeconds": 30
       }
     ]
@@ -111,12 +112,13 @@
         "16": "BLU"
       }
     },
-    "stopIdPattern": "bus stop #(\\d{6}) has been (?:moved|relocated|removed)",
+    "stopIdPattern": "(?<=\\bstops? (?:#\\d{6}[ ,&]+(?:and )?)*)#(\\d{6})(?=(?:[ ,&]+(?:and )?#\\d{6})* (?:(?:has been|have been|is|are|will be) )?(?:temporarily )?(?:moved|relocated|removed|closed)\\b)",
     "rules": [
       {
         "priority": 500,
         "match": {
-          "textIncludes": ["cease operations by 6 p.m. on Jan. 24"]
+          "titleIncludes": ["winter weather"],
+          "textIncludes": ["Jan. 24"]
         },
         "result": {
           "kind": "information",
@@ -124,20 +126,20 @@
         }
       },
       {
-        "priority": 500,
+        "priority": 450,
         "match": {
-          "textIncludes": ["Factory Shoals Road and then continue on Hartman Road"]
+          "titleIncludes": ["detour", "detours"]
         },
         "result": {
-          "kind": "information",
-          "severity": "normal",
+          "kind": "delay",
+          "severity": "degraded",
           "serviceChange": "detour"
         }
       },
       {
         "priority": 400,
         "match": {
-          "textIncludes": ["suspended", "no service"]
+          "titleIncludes": ["suspended", "suspension", "no service"]
         },
         "result": {
           "kind": "suspension",
@@ -174,7 +176,7 @@
         "40": ["Route 40", "Routes 40"],
         "45": ["Route 45", "Routes 45"],
         "50": ["Route 50", "Routes 50"],
-        "BLU": ["Blue Circulator"]
+        "BLU": ["Blue Circulator", "Cumberland Circulator"]
       }
     },
     {

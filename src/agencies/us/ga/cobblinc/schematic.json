@@ -149,15 +149,11 @@
         },
         {
           "x": 340,
+          "y": 1060
+        },
+        {
+          "x": 380,
           "y": 1100
-        },
-        {
-          "x": 420,
-          "y": 1180
-        },
-        {
-          "x": 500,
-          "y": 1180
         },
         {
           "x": 580,
@@ -499,6 +495,8 @@
     "Mable House Park And Ride": "mable-house-park-and-ride",
     "Floyd Rd at Mableton Park & Ride - Ob": "mable-house-park-and-ride",
     "Mableton Pkwy at Factory Shoals Rd": "mableton-factory-shoals",
+    "Factory Shoals Rd at Mableton Pkwy": "mableton-factory-shoals",
+    "Mableton Pkwy SW at Factory Schoals Rd S": "mableton-factory-shoals",
     "Marta Holmes Station": "he-holmes"
   },
   "badges": [
@@ -652,10 +650,10 @@
       "id": "920294",
       "schematicId": "mableton-factory-shoals",
       "name": "Mableton–Factory Shoals",
-      "lat": 33.802546,
-      "lon": -84.567832,
+      "lat": 33.801063,
+      "lon": -84.567652,
       "lines": ["25", "30"],
-      "platformIds": ["920294"],
+      "platformIds": ["920215", "920294", "920969"],
       "departureRouteIds": ["25", "30"]
     },
     {
