@@ -21,7 +21,33 @@ const BLOCK_CLOSE_TAGS = new Set([
   "section",
   "article",
 ]);
-const LINE_EDGE_TAGS = new Set([...BLOCK_CLOSE_TAGS, "blockquote", "br", "hr", "td", "th"]);
+const LINE_EDGE_TAGS = new Set([
+  ...BLOCK_CLOSE_TAGS,
+  "address",
+  "aside",
+  "blockquote",
+  "br",
+  "caption",
+  "center",
+  "dd",
+  "details",
+  "dl",
+  "dt",
+  "fieldset",
+  "figcaption",
+  "figure",
+  "footer",
+  "form",
+  "header",
+  "hr",
+  "legend",
+  "menu",
+  "nav",
+  "pre",
+  "summary",
+  "td",
+  "th",
+]);
 
 function childNodes(node: HtmlNode): readonly HtmlNode[] {
   return "childNodes" in node ? node.childNodes : [];

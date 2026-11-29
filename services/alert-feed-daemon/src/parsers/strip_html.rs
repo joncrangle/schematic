@@ -17,7 +17,33 @@ const BLOCK_CLOSE_NAMES: [&str; 15] = [
 
 fn is_line_edge(tag_name: &str) -> bool {
     BLOCK_CLOSE_NAMES.contains(&tag_name)
-        || matches!(tag_name, "blockquote" | "br" | "hr" | "td" | "th")
+        || matches!(
+            tag_name,
+            "address"
+                | "aside"
+                | "blockquote"
+                | "br"
+                | "caption"
+                | "center"
+                | "dd"
+                | "details"
+                | "dl"
+                | "dt"
+                | "fieldset"
+                | "figcaption"
+                | "figure"
+                | "footer"
+                | "form"
+                | "header"
+                | "hr"
+                | "legend"
+                | "menu"
+                | "nav"
+                | "pre"
+                | "summary"
+                | "td"
+                | "th"
+        )
 }
 
 /// JavaScript `\s`, which `String.prototype.trim` also uses.

@@ -242,12 +242,12 @@
     },
     {
       "name": "separates text runs around block elements",
-      "html": "<main><div><table><caption>Posting routes</caption><tr><td></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=64\">Plain Stop</a><br><div><b>Notice</b><br></div>Buses skip Elm.<p>Use Oak.</p><span>Resume<div>on</div>Monday.</span> Then<br>check<table><tr><td>posted</td><td>times</td></tr></table>daily.<div>\n  Starting: Mon, June 8 1:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=64\">More Information &gt;</a></div></td></tr></table><hr><!-- 64, --></div></main>",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=64\">Plain Stop</a><br><div><b>Notice</b><br></div>Buses skip Elm.<p>Use Oak.</p><span>Resume<div>on</div>Monday.</span> Then<br>check<table><tr><th>All</th><th>day</th><td>posted</td><td>times</td></tr></table>daily.<blockquote>one</blockquote>two<hr>three<dl><dt>Stop</dt><dd>Dock</dd></dl>now.<div>\n  Starting: Mon, June 8 1:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=64\">More Information &gt;</a></div></td></tr></table><hr><!-- 64, --></div></main>",
       "notices": [
         {
           "id": "https://example.test/alerts#64",
           "title": "Plain Stop",
-          "description": "Notice\nBuses skip Elm. Use Oak. Resume on Monday. Then check posted times daily.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=64",
+          "description": "Notice\nBuses skip Elm. Use Oak. Resume on Monday. Then check All day posted times daily. one two three Stop Dock now.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=64",
           "category": "Notice",
           "routeIds": [],
           "startsAt": 1780894800000
@@ -257,7 +257,7 @@
         {
           "id": "https://example.test/alerts#64",
           "title": "Plain Stop",
-          "description": "Notice\nBuses skip Elm. Use Oak. Resume on Monday. Then check posted times daily.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=64",
+          "description": "Notice\nBuses skip Elm. Use Oak. Resume on Monday. Then check All day posted times daily. one two three Stop Dock now.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=64",
           "category": "Notice",
           "routes": [],
           "start_time": "2026-06-08T05:00:00Z"
