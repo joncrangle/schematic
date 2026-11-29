@@ -643,7 +643,12 @@ const jsonAdapter = (
     onNotModified: reuseJsonResponse,
     decode: (bytes) =>
       Effect.try({
-        try: () => normalizeVendorJsonAlerts(JSON.parse(decodeAlertText(bytes)), source.parser),
+        try: () =>
+          normalizeVendorJsonAlerts(
+            JSON.parse(decodeAlertText(bytes)),
+            source.parser,
+            source.stopNames,
+          ),
         catch: (cause) =>
           alertError(
             ctx,
