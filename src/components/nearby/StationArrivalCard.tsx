@@ -1,7 +1,8 @@
 import { createMemo, createSignal, For, Show, untrack } from "solid-js";
 import { cn } from "~/lib/utils";
 import type { NearbyStationArrival } from "~/domain/surface/types";
-import { formatDistance, agencyBadgeStyle } from "./nearbyHelpers";
+import { formatDistance } from "./nearbyHelpers";
+import { AgencyBadge } from "./AgencyBadge";
 import { LineBadgeCircle } from "./LineBadgeCircle";
 import { DirectionArrivalsRow } from "./DirectionArrivalsRow";
 import { StationDeparturesSection } from "./StationDeparturesSection";
@@ -24,40 +25,37 @@ export interface StationArrivalCardProps {
   onRegisterFirstActionable?: (element: HTMLElement) => void;
 }
 
-function AgencyBadge(props: { agencyId: string }) {
-  const label = () => props.agencyId.toUpperCase();
-  const style = () => agencyBadgeStyle(props.agencyId);
-  return (
-    <span
-      data-testid="agency-badge"
-      class="inline-flex shrink-0 items-center rounded-md border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide shadow-xs"
-      style={style()}
-    >
-      {label()}
-    </span>
-  );
-}
-
 export function StationArrivalCard(props: StationArrivalCardProps) {
   const i18n = useI18n();
   const { t, locale } = i18n;
   const userPrefs = useUserPreferences();
   const cardAgencyId = () => props.station?.agencyId ?? "";
   const isExpanded = () => props.isExpanded === true;
+  const stationId = createMemo(() => props.station?.id);
   // Prefer a departing line, and hold it while open so a refresh can't swap the strip.
   const trackedLine = createMemo<{
     stationId: string | undefined;
     expanded: boolean;
+    departing: boolean;
     lineId: string | undefined;
   }>((previous) => {
-    const stationId = props.station?.id;
+    const station = stationId();
     const expanded = isExpanded();
-    if (expanded && previous?.expanded && previous.stationId === stationId) return previous;
+    // A fallback choice isn't held: the first departures may be on another line.
+    if (expanded && previous?.expanded && previous.departing && previous.stationId === station) {
+      return previous;
+    }
     const lineIds = props.station?.lineIds ?? [];
-    const departing = lineIds.find((id) => props.station?.arrivals?.some((g) => g.lineId === id));
-    return { stationId, expanded, lineId: departing ?? lineIds[0] };
+    const departingId = lineIds.find((id) => props.station?.arrivals?.some((g) => g.lineId === id));
+    return {
+      stationId: station,
+      expanded,
+      departing: departingId !== undefined,
+      lineId: departingId ?? lineIds[0],
+    };
   });
-  const lineId = () => trackedLine().lineId;
+  const lineId = createMemo(() => trackedLine().lineId);
+  const departing = createMemo(() => trackedLine().departing);
   const trackingRouteId = () =>
     props.station?.trackingRouteId ?? (props.station?.livePredictionsOnly ? undefined : lineId());
   const stationTitle = () =>
@@ -105,12 +103,13 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
     lineId: string | undefined;
     directionId: 0 | 1;
   }>();
-  // Keyed on the line alone. Re-deriving when the card switches station is
-  // wanted; re-deriving when the feed refreshes is not, because a sooner
-  // departure in the other direction would swap the strip out from under a
-  // rider who has it open. Reading arrivals untracked keeps the refresh out of
-  // the dependency set.
+  // Keyed on the station, the line, and its first departures. Re-deriving on
+  // later feed refreshes is not wanted, because a sooner departure in the other
+  // direction would swap the strip out from under a rider who has it open.
+  // Reading arrivals untracked keeps the refresh out of the dependency set.
   const activeDirectionId = createMemo<0 | 1>(() => {
+    stationId();
+    departing();
     const line = lineId();
     const chosen = chosenDirection();
     if (chosen && chosen.lineId === line) return chosen.directionId;
@@ -122,7 +121,14 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
       ? { agencyId: cardAgencyId(), routeId: route, directionId: activeDirectionId() }
       : null;
   });
-  const trackingHandle = useRouteTrackingHandle(trackingTarget);
+  // A line with no departures defaults to direction 0, which its route may not publish.
+  const trackingHandle = useRouteTrackingHandle(trackingTarget, (data) => {
+    const published = data?.availableDirectionIds;
+    if (!data || !published || published.includes(data.shape.directionId)) return;
+    const directionId = published.find((id) => id === 0 || id === 1);
+    if (directionId === undefined || data.route.id !== untrack(trackingRouteId)) return;
+    setChosenDirection({ lineId: untrack(lineId), directionId });
+  });
   const trackingData = () => {
     const live = trackingHandle()?.data();
     if (live) return live;
