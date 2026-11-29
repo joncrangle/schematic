@@ -148,6 +148,7 @@ export const StationRouteTypeSchema = Schema.Union([
   Schema.Literal("subway"),
   Schema.Literal("ferry"),
   Schema.Literal("rail"),
+  Schema.Literal("streetcar"),
   Schema.Literal("bus"),
 ]);
 export type StationRouteType = Schema.Schema.Type<typeof StationRouteTypeSchema>;

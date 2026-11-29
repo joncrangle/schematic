@@ -29,7 +29,8 @@ import { getSurfaceModeMeta } from "~/components/route/routeTrackingHelpers";
 import { StarIcon } from "~/components/icons/StarIcon";
 import { useUserPreferences } from "~/context/UserPreferencesContext";
 import { handleActionKey } from "~/lib/keyboard";
-import { agencyBadgeStyle, routeBadgeStyle } from "./nearbyHelpers";
+import { routeBadgeStyle } from "./nearbyHelpers";
+import { AgencyBadge } from "./AgencyBadge";
 import { isFavouriteSurfaceRoute } from "~/domain/preferences/UserPreferences";
 import { useI18n } from "~/i18n/I18nContext";
 import { presentDirectionLabel } from "~/components/route/directionPresentation";
@@ -63,20 +64,6 @@ export interface RouteArrivalCardProps {
   onCaptureTargetedInvoker?: (element: HTMLElement) => void;
   onRegisterFirstActionable?: (element: HTMLElement) => void;
   showAgencyBadge?: boolean;
-}
-
-function AgencyBadge(props: { agencyId: string }) {
-  const label = () => props.agencyId.toUpperCase();
-  const style = () => agencyBadgeStyle(props.agencyId);
-  return (
-    <span
-      data-testid="agency-badge"
-      class="inline-flex shrink-0 items-center rounded-md border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide shadow-xs"
-      style={style()}
-    >
-      {label()}
-    </span>
-  );
 }
 
 /**

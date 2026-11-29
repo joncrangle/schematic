@@ -4,6 +4,7 @@ import {
   normalizeStationServices,
   SchematicSchema,
   type AgencyProvider,
+  type StationRouteType,
   type StationsSourceContext,
   type TopologySourceContext,
 } from "./types";
@@ -44,6 +45,9 @@ export function createLazySource<T>(load: () => Promise<T>): () => Promise<T> {
     return sourcePromise;
   };
 }
+
+/** Services whose stations list in Nearby and Saved; other modes rely on route cards there. */
+const STATION_CARD_ROUTE_TYPES: readonly StationRouteType[] = ["rail", "streetcar", "subway"];
 
 /**
  * Instantiates an agency from its declarative files.
@@ -334,7 +338,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                     Effect.all(
                       sources
                         .filter((_, index) =>
-                          ["rail", "subway"].includes(stationServices[index]!.routeType),
+                          STATION_CARD_ROUTE_TYPES.includes(stationServices[index]!.routeType),
                         )
                         .map((source) => source.fetchNearby(query)),
                     ).pipe(Effect.map(mergeCards)),
@@ -346,7 +350,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                     Effect.all(
                       sources
                         .filter((_, index) =>
-                          ["rail", "subway"].includes(stationServices[index]!.routeType),
+                          STATION_CARD_ROUTE_TYPES.includes(stationServices[index]!.routeType),
                         )
                         .map((source) => source.fetchSaved(query)),
                     ).pipe(Effect.map(mergeCards)),

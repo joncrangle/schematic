@@ -82,25 +82,27 @@ export function LinearStopStrip(props: LinearStopStripProps) {
   const stops = () => props.tracking?.stops ?? [];
   const vehicles = () => props.tracking?.vehicles ?? [];
 
-  const directions = createMemo(
-    () =>
-      props.directionOptions ??
-      (props.tracking
-        ? buildDirectionOptions({
-            base: getRouteDirectionsForRoute(
-              props.tracking.route.routeType,
-              props.tracking.route.id,
-              props.agencyId
-                ? getAgencyById(props.agencyId)?.manifest.routeInterpretation
-                : undefined,
-            ),
-            directionLabels: props.tracking.directionLabels,
-            headsign: props.tracking.shape.headsign,
-            activeDirectionId: activeDirectionId(),
-            inferOppositeDirection: true,
-          })
-        : []),
-  );
+  const directions = createMemo(() => {
+    if (props.directionOptions) return props.directionOptions;
+    if (!props.tracking) return [];
+    const options = buildDirectionOptions({
+      base: getRouteDirectionsForRoute(
+        props.tracking.route.routeType,
+        props.tracking.route.id,
+        props.agencyId ? getAgencyById(props.agencyId)?.manifest.routeInterpretation : undefined,
+      ),
+      directionLabels: props.tracking.directionLabels,
+      headsign: props.tracking.shape.headsign,
+      activeDirectionId: activeDirectionId(),
+      inferOppositeDirection: true,
+    });
+    const published = props.tracking.availableDirectionIds;
+    return options.filter((option) =>
+      published
+        ? published.includes(option.directionId)
+        : option.label.trim() || option.destination.trim(),
+    );
+  });
 
   const vehicleStopIndices = createMemo(
     () =>
@@ -180,10 +182,10 @@ export function LinearStopStrip(props: LinearStopStripProps) {
     <div class="mt-3 rounded-xl border border-border bg-background p-3 text-left">
       {/* Direction switching is useful for live surface routes. Subway cards
           already arrive scoped to one station direction and use a static map. */}
-      <Show when={showsVehicles()}>
+      <Show when={showsVehicles() && directions().length > 0}>
         <div class="mb-3 flex min-w-0 w-full gap-1 rounded-xl border border-border bg-card p-1">
           <For each={directions()}>
-            {(dir) => {
+            {(dir, index) => {
               const isSelected = () => activeDirectionId() === dir.directionId;
               return (
                 <button
@@ -206,7 +208,11 @@ export function LinearStopStrip(props: LinearStopStripProps) {
                   <Show
                     when={dir.label.trim()}
                     fallback={
-                      <div class="truncate text-[11.5px] font-semibold">→ {dir.destination}</div>
+                      <div class="truncate text-[11.5px] font-semibold">
+                        {dir.destination.trim()
+                          ? `→ ${dir.destination}`
+                          : t("Direction {{number}}", { number: index() + 1 })}
+                      </div>
                     }
                   >
                     <div class="truncate text-[11.5px] font-semibold">
