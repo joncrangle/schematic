@@ -6,7 +6,11 @@ import {
   handleFetchStationDepartures,
   handleFetchFeedStationDepartures,
 } from "~/services/StationsServer";
-import { interchangeDepartureHubIds, type InterchangeDataset } from "~/domain/map/Interchange";
+import {
+  interchangeDepartureHubIds,
+  interchangeDepartureId,
+  type InterchangeDataset,
+} from "~/domain/map/Interchange";
 import {
   endpointErrorMessage,
   headFromGet,
@@ -89,7 +93,8 @@ export function createStationDeparturesGetter(
       if (endpoints.length === 0 || endpoints.some((endpoint) => !endpoint)) return [];
       const cards = await getFeedStations({
         agencyId,
-        stationId,
+        // Canonical id keeps equivalent hub requests on one cache entry.
+        stationId: interchangeDepartureId(hubIds),
         stationName: endpoints[0]!.stationName,
         stopIds: [...new Set(endpoints.flatMap((endpoint) => endpoint!.feedStopIds!))],
       });
