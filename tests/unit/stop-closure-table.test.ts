@@ -1,17 +1,23 @@
 import { readFileSync } from "node:fs";
+import * as Effect from "effect/Effect";
 import { describe, expect, it } from "vitest";
 import { decodeStopClosureTable } from "~/infrastructure/realtime/stopClosureTableParser";
+import { decodeGenericJsonAlertFeed } from "~/infrastructure/realtime/genericJsonAlertDecoder";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 type Case = {
   name: string;
   html: string;
   routeNames?: Record<string, string[]>;
   notices?: Omit<GenericAlert, "updatedAt">[];
+  /** The daemon's JSON output for the same page. */
+  wire?: unknown[];
   error?: boolean;
 };
 const contract: { cases: Case[] } = JSON.parse(
   readFileSync(new URL("../fixtures/stop-closure-table/contract.json", import.meta.url), "utf8"),
 );
+const expectedAlerts = (notices: NonNullable<Case["notices"]>) =>
+  notices.map((notice) => ({ ...notice, updatedAt: 1234 }));
 describe("stop closure table", () => {
   it.each(contract.cases.filter((entry) => !entry.error))("$name", (entry) => {
     expect(
@@ -22,8 +28,31 @@ describe("stop closure table", () => {
         "America/Regina",
         entry.routeNames,
       ).alerts,
-    ).toEqual(entry.notices!.map((notice) => ({ ...notice, updatedAt: 1234 })));
+    ).toEqual(expectedAlerts(entry.notices!));
   });
+  it.each(contract.cases.filter((entry) => !entry.error))(
+    "keeps scope and periods through the daemon wire shape: $name",
+    async (entry) => {
+      const feed = await Effect.runPromise(decodeGenericJsonAlertFeed(entry.wire, 1234));
+
+      expect(
+        feed.alerts.map(({ id, routeIds, startsAt, endsAt }) => ({
+          id,
+          routeIds,
+          startsAt,
+          endsAt,
+        })),
+      ).toEqual(
+        entry.notices!.map(({ id, routeIds, startsAt, endsAt }) => ({
+          id,
+          routeIds,
+          startsAt,
+          endsAt,
+        })),
+      );
+      expect(feed.alerts).toMatchObject(expectedAlerts(entry.notices!));
+    },
+  );
   it.each(contract.cases.filter((entry) => entry.error))("$name", (entry) => {
     expect(() =>
       decodeStopClosureTable(

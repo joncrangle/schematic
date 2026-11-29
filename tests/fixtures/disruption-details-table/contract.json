@@ -3,7 +3,8 @@
     {
       "name": "recognizes the published empty board",
       "html": "<h2>Transit Alerts</h2><table><thead><tr><th>Disruption Details</th></tr></thead><tbody><tr><td>There are no active transit disruptions.</td></tr></tbody></table>",
-      "notices": []
+      "notices": [],
+      "wire": []
     },
     {
       "name": "rejects a missing board",
@@ -35,6 +36,28 @@
             "73011"
           ]
         }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/status#Route 9 Bus stop closure. Stops affected are 73010 and 73011. Start Date: 21 Aug, 2026 Time: 11:20 am Unknown end time",
+          "title": "Route 9 Bus stop closure. Stops affected are 73010 and 73011. Start Date: 21 Aug, 2026 Time: 11:20 am Unknown end time",
+          "routes": [
+            "r9"
+          ],
+          "stops": [
+            "73010",
+            "73011"
+          ],
+          "start_time": "2026-08-21T17:20:00Z",
+          "targets": [
+            {
+              "stopId": "73010"
+            },
+            {
+              "stopId": "73011"
+            }
+          ]
+        }
       ]
     },
     {
@@ -46,6 +69,47 @@
           "startsAt": 1792862400000,
           "routeIds": [],
           "stationIds": []
+        }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/status#Route 77 Cancellation. Start Date: 24 Oct, 2026 Time: 11:20 am Unknown end time",
+          "title": "Route 77 Cancellation. Start Date: 24 Oct, 2026 Time: 11:20 am Unknown end time",
+          "routes": [],
+          "stops": [],
+          "start_time": "2026-10-24T17:20:00Z"
+        }
+      ]
+    },
+    {
+      "name": "keeps a bounded period",
+      "html": "<table><tr><th>Disruption Details</th></tr><tr><td>Route 9 Cancellation. Start Date: 24 Oct, 2026 Time: 11:20 am End Date: 25 Oct, 2026 Time: 1:00 pm</td></tr></table>",
+      "routeNames": {
+        "r9": [
+          "Route 9"
+        ]
+      },
+      "notices": [
+        {
+          "title": "Route 9 Cancellation. Start Date: 24 Oct, 2026 Time: 11:20 am End Date: 25 Oct, 2026 Time: 1:00 pm",
+          "startsAt": 1792862400000,
+          "endsAt": 1792954800000,
+          "routeIds": [
+            "r9"
+          ],
+          "stationIds": []
+        }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/status#Route 9 Cancellation. Start Date: 24 Oct, 2026 Time: 11:20 am End Date: 25 Oct, 2026 Time: 1:00 pm",
+          "title": "Route 9 Cancellation. Start Date: 24 Oct, 2026 Time: 11:20 am End Date: 25 Oct, 2026 Time: 1:00 pm",
+          "routes": [
+            "r9"
+          ],
+          "stops": [],
+          "start_time": "2026-10-24T17:20:00Z",
+          "expires_at": "2026-10-25T19:00:00Z"
         }
       ]
     },

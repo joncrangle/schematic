@@ -24,6 +24,25 @@
           "stopScoped": true,
           "effect": "NO_SERVICE"
         }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/status#7-42",
+          "title": "Stop 42 closed",
+          "description": "Closed stop: Stop 42 - Oak Avenue\nAlternate stop: Stop 43 - Elm Avenue",
+          "start_time": "2027-01-10T06:00:00Z",
+          "routes": ["R7"],
+          "stops": ["Stop 42"],
+          "targets": [
+            {
+              "routeId": "R7",
+              "stopId": "Stop 42",
+              "stopCode": "42"
+            }
+          ],
+          "stopScoped": true,
+          "effect": "NO_SERVICE"
+        }
       ]
     },
     {
@@ -65,6 +84,26 @@
           "stopScoped": true,
           "effect": "NO_SERVICE",
           "endsAt": 1799733600000
+        }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/status#7-42",
+          "title": "Stop 42 closed",
+          "description": "Closed stop: Stop 42 - Oak Avenue\nAlternate stop: Stop 43 - Elm Avenue",
+          "start_time": "2027-01-10T06:00:00Z",
+          "routes": ["R7"],
+          "stops": ["Stop 42"],
+          "targets": [
+            {
+              "routeId": "R7",
+              "stopId": "Stop 42",
+              "stopCode": "42"
+            }
+          ],
+          "stopScoped": true,
+          "effect": "NO_SERVICE",
+          "expires_at": "2027-01-12T06:00:00Z"
         }
       ]
     },
