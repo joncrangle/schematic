@@ -209,6 +209,8 @@ export interface ArrivalPrediction {
   readonly directionId: number;
   readonly vehicleId?: string;
   readonly stopSequence: number;
+  /** A declared feed published sequence 0 for this call, so it is a real origin. */
+  readonly statedZeroSequence?: boolean;
   readonly stopId?: string;
   readonly predictedTime: number; // Epoch ms
   readonly delaySeconds: number;

@@ -1,0 +1,214 @@
+{
+  "id": "cobblinc",
+  "name": "CobbLinc",
+  "shortName": "CobbLinc",
+  "serviceArea": "Marietta and Cobb County",
+  "brandColor": "#114C97",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ga"
+  },
+  "bounds": [
+    {
+      "minLat": 33.8,
+      "maxLat": 34.044,
+      "minLon": -84.622,
+      "maxLon": -84.445
+    },
+    {
+      "minLat": 33.75,
+      "maxLat": 33.8,
+      "minLon": -84.596,
+      "maxLon": -84.467
+    },
+    {
+      "minLat": 33.788,
+      "maxLat": 33.792,
+      "minLon": -84.404,
+      "maxLon": -84.386
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "CobbLinc (Cobb County, GA)",
+    "url": "https://www.cobbcounty.gov/transportation/cobblinc",
+    "license": "Published by CobbLinc (Cobb County, GA). No explicit open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "CobbLinc GTFS",
+        "url": "https://cobb.rideralerts.com/InfoPoint/GTFS-Zip.ashx",
+        "cacheFileName": "cobblinc-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#114C97",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://cobb.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://cobb.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["30", "R10", "10", "50", "20", "15"],
+  "cityPresets": [
+    {
+      "name": "Marietta Transfer Center",
+      "lat": 33.941707,
+      "lon": -84.5297
+    },
+    {
+      "name": "Cumberland Transfer Center",
+      "lat": 33.878093,
+      "lon": -84.469153
+    },
+    {
+      "name": "KSU Kennesaw Campus",
+      "lat": 34.040827,
+      "lon": -84.580265
+    },
+    {
+      "name": "MARTA H.E. Holmes Station",
+      "lat": 33.754288,
+      "lon": -84.470384
+    },
+    {
+      "name": "MARTA Arts Center Station",
+      "lat": 33.789418,
+      "lon": -84.387119
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["R10", "10", "15", "20", "25", "30", "40", "50"],
+    "routeLineMap": {
+      "11": "R10",
+      "16": "BLU"
+    },
+    "routeIdNormalization": {
+      "aliases": {
+        "11": "R10",
+        "16": "BLU"
+      }
+    },
+    "stopIdPattern": "(?<=\\bstops? (?:#\\d{6}[ ,&]+(?:and )?)*)#(\\d{6})(?=(?:[ ,&]+(?:and )?#\\d{6})* (?:(?:has been|have been|was|were|has|have|is|are|will be) )?(?:(?:temporarily|permanently) )?(?:moved|relocated|removed|closed)\\b)",
+    "rules": [
+      {
+        "priority": 500,
+        "match": {
+          "titleIncludes": ["winter weather"],
+          "textIncludes": ["Jan. 24"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 460,
+        "match": {
+          "titleIncludes": ["detour ended", "detours ended", "detour has ended"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "titleIncludes": ["detour", "detours"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "titleIncludes": ["suspended", "suspension", "no service"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "textIncludes": [
+            "no service at stop",
+            "no service at bus stop",
+            "suspended at stop",
+            "suspended at bus stop"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "url": "https://www.cobbcounty.gov/transportation/cobb-transit-service-cobblinc/cobblinc-service-announcements",
+      "parser": "heading-service-notices",
+      "language": "en",
+      "requestTimeoutMs": 8000,
+      "routeNames": {
+        "10": ["Route 10", "Routes 10"],
+        "R10": ["Rapid 10", "Route R10"],
+        "15": ["Route 15", "Routes 15"],
+        "20": ["Route 20", "Routes 20"],
+        "25": ["Route 25", "Routes 25"],
+        "30": ["Route 30", "Routes 30"],
+        "40": ["Route 40", "Routes 40"],
+        "45": ["Route 45", "Routes 45"],
+        "50": ["Route 50", "Routes 50"],
+        "BLU": ["Blue Circulator", "Cumberland Circulator"]
+      }
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://cobb.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
+      "format": "protobuf",
+      "language": "en"
+    }
+  ]
+}

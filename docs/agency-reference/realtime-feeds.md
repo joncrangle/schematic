@@ -47,6 +47,11 @@ manifest's direction policy, names the actual destination, and excludes only
 the final call from boarding. Direction and destination are resolved before
 stop filtering. Do not enable this for truncated or rolling prediction windows.
 
+**`stopSequenceZero: "published"`** for a verified `trip_updates` feed that
+writes `stop_sequence` 0 on a trip's first call. Core otherwise reads 0 as no
+sequence, which hides the departure when a loop trip starts and ends at the same
+stop. Only a field present in the message counts; an omitted one stays unknown.
+
 **`vehicleTripSource: "entity-trip-update"`** for a combined entity whose vehicle
 omits its route and uses a different trip identifier. Core joins it only to the
 single trip update in that entity, keeping the physical vehicle ID and timestamp.

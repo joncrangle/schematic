@@ -13,6 +13,7 @@ import { decodeTripDescriptor, decodeStopTimeEvent } from "./gtfsTripDescriptor"
 
 export interface PredictionIdentityOptions {
   readonly completeTripUpdates?: true;
+  readonly stopSequenceZero?: "published";
   readonly stopLocations?: ReadonlyMap<
     string,
     { readonly name: string; readonly lat: number; readonly lon: number }
@@ -29,6 +30,7 @@ export function canonicalFeedStopId(value: string, options: PredictionIdentityOp
 }
 export function readLiveStopUpdate(reader: ProtobufReader, options: PredictionIdentityOptions) {
   let stopSequence = 0,
+    hasStopSequence = false,
     stopId: string | undefined,
     relationship: "SCHEDULED" | "SKIPPED" | "NO_DATA" = "SCHEDULED",
     headsign: string | undefined;
@@ -37,8 +39,10 @@ export function readLiveStopUpdate(reader: ProtobufReader, options: PredictionId
     const tag = reader.readTag();
     if (!tag) break;
     const [field, wire] = tag;
-    if (field === 1 && wire === 0) stopSequence = reader.readVarint();
-    else if (field === 4 && wire === 2)
+    if (field === 1 && wire === 0) {
+      stopSequence = reader.readVarint();
+      hasStopSequence = true;
+    } else if (field === 4 && wire === 2)
       stopId = canonicalFeedStopId(reader.readString(), options) || undefined;
     else if (field === 2 && wire === 2) arrival = decodeStopTimeEvent(reader.readSubReader());
     else if (field === 3 && wire === 2) departure = decodeStopTimeEvent(reader.readSubReader());
@@ -49,7 +53,7 @@ export function readLiveStopUpdate(reader: ProtobufReader, options: PredictionId
     } else if (field === 7 && wire === 2) headsign = reader.readString().trim() || undefined;
     else reader.skip(wire);
   }
-  return { stopSequence, stopId, relationship, headsign, arrival, departure };
+  return { stopSequence, hasStopSequence, stopId, relationship, headsign, arrival, departure };
 }
 export function liveStopPrediction(
   stop: ReturnType<typeof readLiveStopUpdate>,
@@ -57,6 +61,10 @@ export function liveStopPrediction(
   options: PredictionIdentityOptions,
 ) {
   if (stop.relationship !== "SCHEDULED") return undefined;
+  const origin =
+    options.stopSequenceZero === "published" && stop.hasStopSequence && stop.stopSequence === 0
+      ? { statedZeroSequence: true as const }
+      : {};
   // Absolute times always win; departure wins over arrival regardless of field order.
   const absolute =
     stop.departure?.predictedTime !== undefined
@@ -69,6 +77,7 @@ export function liveStopPrediction(
       predictedTime: absolute.predictedTime!,
       delaySeconds: absolute.delaySeconds,
       stopId: stop.stopId,
+      ...origin,
     };
   if (!trip.tripId || !trip.routeId) return undefined;
   const scheduled = options.scheduledStops?.get(
@@ -92,6 +101,7 @@ export function liveStopPrediction(
         predictedTime: event.time + event.live.delaySeconds * 1000,
         delaySeconds: event.live.delaySeconds,
         stopId: scheduled.stopId,
+        ...origin,
       }
     : undefined;
 }
@@ -149,6 +159,7 @@ export function prepareScheduledPredictions(
     }
     const identity = {
       completeTripUpdates: options.completeTripUpdates,
+      stopSequenceZero: options.stopSequenceZero,
       stopLocations: options.stopLocations,
       routeInterpretation: options.routeInterpretation,
       idNamespace: options.idNamespace,

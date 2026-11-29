@@ -14,6 +14,31 @@ import type { DecodedFeed } from "./gtfsRealtimeDecoder";
 
 type Node = DefaultTreeAdapterTypes.Node;
 type StopTarget = { stopId: string; routeId?: string };
+/** A heading that labels itself an announcement is a notice, whatever its wording. */
+const ANNOUNCEMENT_LABEL = /^service (?:announcements?|advisory)(?: update)?\s*[-–—:]\s*/iu;
+/** A closing tag proves a response was not cut off inside the content. */
+const MAIN_END = /<\/main[\s/>]/iu;
+const ROUTE_LIST_START = /\broutes\s+(\d{1,3}[a-z]?)\b/giu;
+const ROUTE_LIST_NEXT = /^(?:\s*,\s*(?:(?:and\b|&)\s*)?|\s+and\s+|\s*&\s*)(\d{1,3}[a-z]?)\b/iu;
+/** A number that counts time rather than naming a route ends the list. */
+const ROUTE_LIST_UNIT =
+  /^(?::|\.\d|%|[\s-]*(?:(?:minutes?|mins?|hours?|days?|weeks?)\b|[ap]\.?m\b))/iu;
+
+/** Spells out each member of "Routes 1, 2 and 3" so declared route names can match it. */
+function withRouteLists(text: string): string {
+  const listed: string[] = [];
+  for (const start of text.matchAll(ROUTE_LIST_START)) {
+    let rest = text.slice(start.index + start[0].length);
+    if (!ROUTE_LIST_NEXT.test(rest)) continue;
+    listed.push(`Route ${start[1]}`);
+    for (let next = ROUTE_LIST_NEXT.exec(rest); next; next = ROUTE_LIST_NEXT.exec(rest)) {
+      rest = rest.slice(next[0].length);
+      if (ROUTE_LIST_UNIT.test(rest)) break;
+      listed.push(`Routes ${next[1]}; Route ${next[1]}`);
+    }
+  }
+  return listed.length ? `${text}; ${listed.join("; ")}` : text;
+}
 const CLEAR_STATEMENT =
   /^there are no (.+?) service changes planned at this time(?:[.!](?:\s|$)|$)/iu;
 /** Only a declared whole-service name clears, so scoped claims never read as all-clear. */
@@ -162,7 +187,11 @@ export function decodeHeadingServiceNoticeBody(
       vehiclePositions: [],
       alerts: [],
     };
-  const document = parse(disclosure ?? accordionNotices(html) ?? componentNotices(html) ?? html);
+  const markup = disclosure ?? accordionNotices(html) ?? componentNotices(html) ?? html;
+  // Every decoder reads the main region, so a page cut before its end is incomplete.
+  if (!/<main[\s>]/iu.test(markup) || !MAIN_END.test(markup))
+    throw new Error("Missing main service content");
+  const document = parse(markup);
   const archive = decodeUpdateCards(
     document,
     source,
@@ -216,7 +245,7 @@ export function decodeHeadingServiceNoticeBody(
     if ("childNodes" in node) for (const child of node.childNodes) walk(child, inside);
   }
   walk(document, false);
-  if (!foundMain) throw new Error("Missing main service content");
+  if (!foundMain || !MAIN_END.test(markup)) throw new Error("Missing main service content");
   const sections: {
     title: string;
     dated: boolean;
@@ -285,20 +314,24 @@ export function decodeHeadingServiceNoticeBody(
     }
   >();
   for (const section of sections) {
+    const label = ANNOUNCEMENT_LABEL.exec(section.title)?.[0];
     const noticeStart =
-      section.dated || section.listed || hasNoticeText(section.title)
+      label || section.dated || section.listed || hasNoticeText(section.title)
         ? 0
         : section.body.findIndex((block) => hasNoticeText(block.plain));
     if (noticeStart < 0) continue;
     const body = section.body.slice(noticeStart).map((block) => block.text);
     const description = body.join("\n");
     if (!description) throw new Error("Service notice has no body");
-    const key =
-      section.postedAt === undefined ? section.title : `${section.postedAt}-${section.title}`;
+    // The label names the board, so a card with a blank subject takes its opening sentence.
+    const title = label
+      ? section.title.slice(label.length) || section.body[0]!.plain.split(/(?<=[.!?])\s/u)[0]!
+      : section.title;
+    const key = section.postedAt === undefined ? title : `${section.postedAt}-${title}`;
     const prior = notices.get(key);
     const paragraphs = [...new Set([...(prior?.description.split("\n") ?? []), ...body])];
     notices.set(key, {
-      title: section.title,
+      title,
       description: paragraphs.join("\n"),
       postedAt: section.postedAt,
       targets: [
@@ -359,7 +392,7 @@ export function decodeHeadingServiceNoticeBody(
         routeIds: Object.entries(routeNames)
           .filter(([, names]) =>
             names.some((name) =>
-              hasWholeToken(routeCaption ? routeCaption : `${title} ${description}`, name),
+              hasWholeToken(withRouteLists(routeCaption ?? `${title}\n${description}`), name),
             ),
           )
           .map(([id]) => id)
@@ -1252,7 +1285,7 @@ function closedStopTargets(
   }
   if (!stopId) return [];
   const routes = Object.entries(routeNames)
-    .filter(([, names]) => names.some((name) => hasWholeToken(text, name)))
+    .filter(([, names]) => names.some((name) => hasWholeToken(withRouteLists(text), name)))
     .map(([id]) => id)
     .sort();
   return routes.length ? routes.map((routeId) => ({ stopId, routeId })) : [{ stopId }];

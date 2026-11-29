@@ -22,6 +22,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Calgary Transit | [Calgary Transit / The City of Calgary](<https://data.calgary.ca/Transportation-Transit/Calgary-Transit-Scheduling-Data/npk7-z3bj>) | Contains information licensed under the Open Government Licence – City of Calgary. |
 | BC Transit Campbell River | [BC Transit Campbell River](<https://www.bctransit.com/campbell-river/>) | BC Transit Open Data Terms of Use |
 | BC Transit Clearwater | [BC Transit Clearwater](<https://www.bctransit.com/clearwater/>) | BC Transit Open Data Terms of Use |
+| CobbLinc | [CobbLinc (Cobb County, GA)](<https://www.cobbcounty.gov/transportation/cobblinc>) | Published by CobbLinc (Cobb County, GA). No explicit open-data licence was found. |
 | Codiac Transpo | [Codiac Transpo / City of Moncton](<https://www.codiactranspo.ca/>) | Official City transit data and TripSpark MyRide. No explicit reuse licence was found for the live API; attribution is provided on a best-effort basis. |
 | BC Transit Comox Valley | [BC Transit Comox Valley](<https://www.bctransit.com/comox-valley/>) | BC Transit Open Data Terms of Use |
 | Cornwall Transit | [Cornwall Transit / City of Cornwall](<https://www.cornwall.ca/en/government-council/opendata/>) | Contains information licensed under the Open Government Licence – City of Cornwall. |
