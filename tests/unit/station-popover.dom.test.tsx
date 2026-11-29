@@ -125,6 +125,27 @@ describe("StationPopover accessibility alerts", () => {
     expect(screen.queryByText("Normal Service")).toBeNull();
   });
 
+  it("keeps a known delay and warns once that stale alerts may be out of date", () => {
+    render(() => (
+      <UserPreferencesProvider storage={createMemoryPreferencesStorage()}>
+        <StationPopover
+          agencyId="intercity"
+          station={station}
+          coords={{ x: 100, y: 100 }}
+          containerSize={{ width: 320, height: 640 }}
+          onClose={() => {}}
+          setRef={() => {}}
+          alerts={[{ ...makeAccessibilityAlert({ title }), kind: "delay", severity: "degraded" }]}
+          alertsFreshness="stale"
+          linesById={railMap.linesById}
+        />
+      </UserPreferencesProvider>
+    ));
+
+    expect(screen.getByText("Service Delay")).toBeDefined();
+    expect(screen.getAllByText("Service alerts may be out of date")).toHaveLength(1);
+  });
+
   it("makes a long station-access warning fully readable", () => {
     renderPopover(makeAccessibilityAlert({ title, description }));
 

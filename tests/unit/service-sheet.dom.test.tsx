@@ -48,6 +48,7 @@ import { I18nProvider } from "~/i18n/I18nContext";
 import { createMemoryPreferencesStorage } from "~/infrastructure/storage/PreferencesStorage";
 import { DEFAULT_PREFERENCES } from "~/domain/preferences/UserPreferences";
 import type { SheetTab } from "~/lib/shellSession";
+import type { FreshnessState } from "~/agencies/types";
 import { toUpcomingClosures } from "~/domain/serviceAlerts";
 import { makeTestNetwork, makeTestProvider } from "../helpers/agency-fixtures";
 import { makeAgencyAlert } from "../helpers/fixtures";
@@ -65,10 +66,11 @@ describe("BottomPillNav", () => {
     ["stale", 2, "Service alerts may be out of date"],
     ["unavailable", 0, "Live alerts unavailable"],
     ["unavailable", 2, "Live alerts unavailable"],
+    [undefined, 0, "Live alerts unavailable"],
   ] as const)(
     "labels the Alerts tab indicator when a snapshot is %s with %i alerts",
     (state, alertCount, label) => {
-      const [freshness, setFreshness] = createSignal<"live" | "stale" | "unavailable">("live");
+      const [freshness, setFreshness] = createSignal<FreshnessState | undefined>("live");
       render(() => (
         <UserPreferencesProvider>
           <BottomPillNav
@@ -166,6 +168,8 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
     ["alerts", "unavailable"],
     ["upcoming", "stale"],
     ["upcoming", "unavailable"],
+    ["alerts", undefined],
+    ["upcoming", undefined],
   ] as const)("warns instead of declaring an empty %s panel clear when %s", (tab, freshness) => {
     render(() => (
       <UserPreferencesProvider>
@@ -207,6 +211,7 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
             <BottomPillNav
               agencyId="sample"
               activeSheet={activeSheet()}
+              freshness="live"
               onToggleSheet={(tab) => {
                 toggleCalls.push(tab);
                 setActiveSheet(tab);
@@ -241,6 +246,7 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
         <BottomPillNav
           agencyId="sample"
           activeSheet="alerts"
+          freshness="live"
           onToggleSheet={() => {}}
           alertCount={count()}
         />
@@ -282,6 +288,7 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
       <BottomPillNav
         agencyId="sample"
         activeSheet={shellSession.activeSheet()}
+        freshness="live"
         onToggleSheet={(tab) => {
           if (tab === null) {
             shellSession.closeSheet();
@@ -441,7 +448,12 @@ describe("OpenDataAttribution", () => {
             <button onClick={() => setAgencyId(agencyId() === "regional" ? "sample" : "regional")}>
               Switch agency
             </button>
-            <BottomPillNav agencyId={agencyId()} activeSheet={tab} onToggleSheet={() => {}} />
+            <BottomPillNav
+              freshness="live"
+              agencyId={agencyId()}
+              activeSheet={tab}
+              onToggleSheet={() => {}}
+            />
           </>
         );
       };

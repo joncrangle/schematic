@@ -16,7 +16,7 @@ export interface BottomPillNavProps {
   upcomingCount?: number;
   alerts?: ServiceAlert[];
   upcomingClosures?: UpcomingClosure[];
-  freshness?: FreshnessState;
+  freshness: FreshnessState | undefined;
   agencyName?: string;
 }
 
@@ -31,10 +31,12 @@ export function BottomPillNav(props: BottomPillNavProps) {
   const { t } = useI18n();
   const alertCount = () => props.alertCount ?? props.alerts?.length ?? 0;
   const upcomingCount = () => props.upcomingCount ?? props.upcomingClosures?.length ?? 0;
+  // Missing evidence must never read as an all-clear.
+  const freshness = (): FreshnessState => props.freshness ?? "unavailable";
   // Dot colour and label both derive from this, so they cannot disagree.
   const alertsIndicator = (): keyof typeof ALERTS_DOT_CLASS => {
-    if (props.freshness === "unavailable") return "unavailable";
-    if (props.freshness === "stale") return "stale";
+    const state = freshness();
+    if (state === "unavailable" || state === "stale") return state;
     return alertCount() > 0 ? "alerts" : "live";
   };
   const alertsEvidenceNotice = () => {
@@ -75,7 +77,7 @@ export function BottomPillNav(props: BottomPillNavProps) {
         tabs={tabs()}
         alerts={props.alerts}
         upcomingClosures={props.upcomingClosures}
-        freshness={props.freshness}
+        freshness={freshness()}
         agencyName={props.agencyName}
         navContainer={() => navRef}
       />

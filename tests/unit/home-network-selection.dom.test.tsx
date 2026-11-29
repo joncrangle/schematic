@@ -58,7 +58,11 @@ vi.mock("~/components/map/NetworkMap", () => ({
 }));
 vi.mock("~/services/surface/SurfaceClient", () => ({ fetchRouteTracking: vi.fn() }));
 vi.mock("~/components/BottomPillNav", () => ({
-  BottomPillNav: () => <nav aria-label="Network panels" />,
+  BottomPillNav: (props: { freshness: FreshnessState | undefined }) => (
+    <nav aria-label="Network panels">
+      <output aria-label="Panel alert freshness">{props.freshness}</output>
+    </nav>
+  ),
 }));
 vi.mock("~/hooks/useGeolocation", () => ({
   useGeolocation: () => ({ coords: () => null }),
@@ -151,7 +155,10 @@ it("restores a saved manual network after preference hydration without a locatio
   ladder.dispose();
 });
 
-it("passes the snapshot freshness to the network map", async () => {
+it.each([
+  ["network map", "Map alert freshness"],
+  ["service panels", "Panel alert freshness"],
+])("passes the snapshot freshness to the %s", async (_surface, label) => {
   vi.mocked(fetch).mockImplementation(async () =>
     Response.json({ agencyId: "alpha", generatedAt: Date.now(), freshness: "stale", alerts: [] }),
   );
@@ -160,9 +167,7 @@ it("passes the snapshot freshness to the network map", async () => {
     encodeUserPreferences({ ...DEFAULT_PREFERENCES, agency: "alpha" }),
   );
   const ladder = mountHome();
-  await waitFor(() =>
-    expect(screen.getByLabelText("Map alert freshness").textContent).toBe("stale"),
-  );
+  await waitFor(() => expect(screen.getByLabelText(label).textContent).toBe("stale"));
   ladder.dispose();
 });
 

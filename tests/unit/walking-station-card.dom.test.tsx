@@ -184,7 +184,10 @@ it("loads alerts only for the selected peer and keeps pending evidence unavailab
   expect(queryByText("Regional station disruption")).toBeNull();
 });
 
-it.each(["stale", "failed"])("does not claim a peer all-clear from %s evidence", async (state) => {
+it.each([
+  ["stale", "Service alerts may be out of date"],
+  ["failed", "Live alerts unavailable"],
+])("does not claim a peer all-clear from %s evidence", async (state, notice) => {
   vi.stubGlobal(
     "fetch",
     vi.fn(async () =>
@@ -206,12 +209,9 @@ it.each(["stale", "failed"])("does not claim a peer all-clear from %s evidence",
       state === "failed",
     ),
   );
-  await vi.waitFor(() =>
-    expect(
-      getByText(
-        state === "failed" ? "Live alerts unavailable" : "Service alerts may be out of date",
-      ),
-    ).toBeTruthy(),
-  );
+  await vi.waitFor(() => expect(getByText(notice)).toBeTruthy());
+  const marker = getByRole("button", { name: /^Regional North, North station,/ });
+  expect(marker.textContent).toContain(notice);
+  expect(marker.textContent).not.toContain("Normal service");
   expect(queryByText("Normal Service")).toBeNull();
 });

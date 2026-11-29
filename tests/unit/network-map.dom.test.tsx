@@ -277,6 +277,7 @@ function mountEvidenceMap(
 describe("NetworkMap station status evidence", () => {
   it.each([
     ["live", "Normal service", "Normal Service"],
+    ["recent", "Normal service", "Normal Service"],
     ["stale", "Service alerts may be out of date", "Service alerts may be out of date"],
     ["unavailable", "Live alerts unavailable", "Live alerts unavailable"],
     [undefined, "Live alerts unavailable", "Live alerts unavailable"],
@@ -290,12 +291,13 @@ describe("NetworkMap station status evidence", () => {
       setFreshness(state);
       flush();
       expect(marker.textContent).toContain(tooltipStatus);
-      expect(marker.textContent?.includes("Normal service")).toBe(state === "live");
+      const clear = state === "live" || state === "recent";
+      expect(marker.textContent?.includes("Normal service")).toBe(clear);
 
       fireEvent.click(marker);
       const card = await ui.findByRole("dialog", { name: "West station details" });
       expect(within(card).getByText(cardStatus)).toBeDefined();
-      expect(within(card).queryByText("Normal Service") !== null).toBe(state === "live");
+      expect(within(card).queryByText("Normal Service") !== null).toBe(clear);
     },
   );
 
