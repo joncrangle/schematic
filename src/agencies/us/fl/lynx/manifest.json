@@ -174,7 +174,43 @@
       {
         "priority": 100,
         "match": {
-          "titleIncludes": ["events street closure", "soccer games", "disney fireworks"]
+          "sourceField": "category",
+          "sourceValue": "Planned Reroute"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Planned Work w/ Reroute"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Bus Stop Removal"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Bus Stop Change(s)"
         },
         "result": {
           "kind": "information",
@@ -195,11 +231,11 @@
       {
         "priority": 40,
         "match": {
-          "textIncludes": ["bus stop change", "bus stop removal", "stop closure"]
+          "textIncludes": ["stop removal", "stop closure", "stop closures"]
         },
         "result": {
           "kind": "information",
-          "severity": "normal"
+          "severity": "degraded"
         }
       }
     ]
