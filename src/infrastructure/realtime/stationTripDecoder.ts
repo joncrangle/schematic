@@ -40,13 +40,52 @@ export function decodeStationTripUpdates(
   return arrivals.filter((arrival) => !cancelled.has(arrival.tripId));
 }
 
-function decodeEntity(
-  reader: ProtobufReader,
-  arrivals: ArrivalPrediction[],
-  relevantStopIds: ReadonlySet<string> | undefined,
+/** Whether a trip feed's current read still stands behind a call kept from an earlier one. */
+export function readStationCallStatus(
+  bytes: Uint8Array,
   tripRoutes?: ReadonlyMap<string, TripRoute>,
   options: PredictionIdentityOptions = {},
-): void {
+) {
+  const listed = new Set<string>();
+  const cancelled = cancelledTripIds(bytes, options.idNamespace);
+  const deleted = new Set<string>();
+  const skipped: { tripId: string; stopId: string | undefined; stopSequence?: number }[] = [];
+  walkFeedMessage(bytes, {
+    onEntity: (entity) => {
+      const { entityId, updates } = readEntity(entity, options);
+      for (const update of updates) {
+        const trip = readTripUpdate(update, entityId, tripRoutes, options);
+        const tripId = trip.tripId.trim();
+        listed.add(tripId);
+        if (trip.descriptor?.deleted) deleted.add(tripId);
+        for (const stop of trip.stopUpdates) {
+          if (stop.relationship !== "SKIPPED") continue;
+          skipped.push({
+            tripId,
+            stopId: stop.stopId,
+            ...(stop.hasStopSequence ? { stopSequence: stop.stopSequence } : {}),
+          });
+        }
+      }
+    },
+  });
+  return {
+    lists: (call: ArrivalPrediction) => listed.has(call.tripId),
+    withdraws: (call: ArrivalPrediction) =>
+      cancelled.has(call.tripId) ||
+      deleted.has(call.tripId) ||
+      skipped.some(
+        (skip) =>
+          skip.tripId === call.tripId &&
+          // The sequence tells apart two visits of a loop trip to one stop.
+          (skip.stopSequence !== undefined && call.stopSequence > 0
+            ? skip.stopSequence === call.stopSequence
+            : skip.stopId === call.stopId),
+      ),
+  };
+}
+
+function readEntity(reader: ProtobufReader, options: PredictionIdentityOptions) {
   let entityId = "";
   const updates: ProtobufReader[] = [];
   while (reader.hasMore()) {
@@ -58,18 +97,27 @@ function decodeEntity(
     else if (field === 3 && wire === 2) updates.push(reader.readSubReader());
     else reader.skip(wire);
   }
-  for (const update of updates)
-    decodeTripUpdate(update, entityId, arrivals, relevantStopIds, tripRoutes, options);
+  return { entityId, updates };
 }
 
-function decodeTripUpdate(
+function decodeEntity(
   reader: ProtobufReader,
-  entityId: string,
   arrivals: ArrivalPrediction[],
   relevantStopIds: ReadonlySet<string> | undefined,
   tripRoutes?: ReadonlyMap<string, TripRoute>,
   options: PredictionIdentityOptions = {},
 ): void {
+  const { entityId, updates } = readEntity(reader, options);
+  for (const update of updates)
+    decodeTripUpdate(update, entityId, arrivals, relevantStopIds, tripRoutes, options);
+}
+
+function readTripUpdate(
+  reader: ProtobufReader,
+  entityId: string,
+  tripRoutes: ReadonlyMap<string, TripRoute> | undefined,
+  options: PredictionIdentityOptions,
+) {
   let tripId = entityId;
   let routeId = "";
   let directionId: number | undefined;
@@ -100,6 +148,23 @@ function decodeTripUpdate(
       reader.skip(wireType);
     }
   }
+  return { tripId, routeId, directionId, canceled, stopUpdates, descriptor };
+}
+
+function decodeTripUpdate(
+  reader: ProtobufReader,
+  entityId: string,
+  arrivals: ArrivalPrediction[],
+  relevantStopIds: ReadonlySet<string> | undefined,
+  tripRoutes?: ReadonlyMap<string, TripRoute>,
+  options: PredictionIdentityOptions = {},
+): void {
+  const { tripId, routeId, directionId, canceled, stopUpdates, descriptor } = readTripUpdate(
+    reader,
+    entityId,
+    tripRoutes,
+    options,
+  );
 
   const normalizedTripId = tripId.trim();
   const normalizedRouteId = routeId.trim();

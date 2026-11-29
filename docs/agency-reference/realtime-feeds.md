@@ -94,7 +94,10 @@ A vehicle read that fails may have hidden tracked trips, so the result is
 partial. Station and interchange boards retry it like the trip read, show as
 stale, and skip the edge cache. Only station boards keep their last good
 departures, from an earlier read in the same isolate; an interchange board is
-built per request, so it shows only what the current read kept. Nearby route
+built per request, so it shows only what the current read kept. A kept
+departure is dropped once the current read cancels or deletes its trip, skips
+its call, or names the trip in an active cancellation alert. It is also dropped
+when every trip feed was read and none still lists the trip. Nearby route
 departures are marked partial and don't replace the last complete snapshot. Old
 fixes and an undeclared vehicle feed are not failures, so they mark nothing.
 
@@ -138,6 +141,17 @@ ordinary `trip_id` is absent, and fills a missing `route_id` from seeded trip
 membership. Keep static topology current, since unknown trips can't be assigned
 a route. When an event has both `time` and `scheduled_time`, their difference is
 the delay even if the publisher sends `delay: 0`.
+
+## Station edge cache
+
+Station boards share a complete trip-feed read through the Workers edge cache for
+about 12 seconds. The key covers the agency, the trip feeds, and a hash of the
+sorted stop IDs the source decodes, because the cached value holds only those
+stops. Full-network station boards request the same set, so they still share one
+entry. An interchange board gets its own entry and never answers for another
+board. Entries aren't split per stop, which would cost one cache call per
+platform. Partial reads and feeds that need the static timetable or stop-code
+aliases skip the cache.
 
 ## JSON departure boards
 

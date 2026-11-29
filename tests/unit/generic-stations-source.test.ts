@@ -728,6 +728,58 @@ describe("generic stations source", () => {
     }
   });
 
+  it.each([
+    { reader: "another stop set", platformIds: ["east-platform"], reads: 2 },
+    { reader: "the same stops in another order", platformIds: ["b", "west-platform"], reads: 1 },
+  ])("reads the feed $reads time(s) in total for $reader", async ({ platformIds, reads }) => {
+    const responses = new Map<string, Response>();
+    vi.stubGlobal("caches", {
+      default: {
+        match: async (request: Request) => responses.get(request.url)?.clone(),
+        put: async (request: Request, response: Response) => {
+          responses.set(request.url, response.clone());
+        },
+      },
+    });
+    try {
+      const now = 1_700_000_000_000;
+      const bytes = encodeFeed(
+        now / 1_000,
+        ["west-platform", "east-platform"].map((stopId) =>
+          encodeSubwayTripUpdateEntity({
+            entityId: `${stopId}-trip`,
+            routeId: "R1",
+            stopId,
+            arrivalTimeSec: now / 1_000 + 300,
+          }),
+        ),
+      );
+      const fetch = vi.fn(async () => new Response(new Uint8Array(bytes)));
+      const read = (ids: readonly string[]) =>
+        Effect.runPromise(
+          createGenericStationsSource({
+            agencyId: "sample",
+            stations: [
+              { id: "hub", name: "Hub", lat: 43.7, lon: -79.4, lines: ["R1"], platformIds: ids },
+            ],
+            feeds: [
+              { kind: "trip_updates", url: "https://example.test/trips", format: "protobuf" },
+            ],
+            fetch: fetch as unknown as typeof globalThis.fetch,
+            now: () => now,
+          }).fetchByIds({ stationIds: ["hub"] }),
+        );
+
+      await read(["west-platform", "b"]);
+      const [card] = await read(platformIds);
+
+      expect(fetch).toHaveBeenCalledTimes(reads);
+      expect(card?.arrivals.flatMap((arrival) => arrival.times)).toEqual([now + 300_000]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("returns decoded arrivals when the edge cache write fails", async () => {
     vi.stubGlobal("caches", {
       default: {

@@ -16,6 +16,7 @@ import { fetchFeedStationDepartures } from "~/services/FeedStationDepartures";
 import { makeStationSchematic, makeTestProvider } from "../helpers/agency-fixtures";
 import {
   concatBuffers,
+  encodeAlertEntity,
   encodeFeed,
   encodeFloat,
   encodeMessage,
@@ -38,6 +39,10 @@ interface Call {
   readonly delay?: number;
   /** `StopTimeEvent.scheduled_time`, seconds from now. */
   readonly published?: number;
+  /** `TripDescriptor.schedule_relationship` for the whole trip. */
+  readonly withdrawn?: "canceled" | "deleted";
+  /** Publishes the stop call as `SKIPPED`. */
+  readonly skipped?: true;
   /** An arrival event published alongside the departure. */
   readonly arrival?: Pick<Call, "predicted" | "delay" | "published">;
 }
@@ -73,8 +78,16 @@ function tripFeed(calls: readonly Call[]): Uint8Array {
     NOW_SEC,
     calls.map((call) => {
       const { trip, arrival } = call;
+      const withdrawn = call.withdrawn && { canceled: 3, deleted: 7 }[call.withdrawn];
       const update = concatBuffers(
-        encodeMessage(1, concatBuffers(encodeString(1, trip), encodeString(5, trip))),
+        encodeMessage(
+          1,
+          concatBuffers(
+            encodeString(1, trip),
+            encodeString(5, trip),
+            ...(withdrawn ? [encodeVarintField(4, withdrawn)] : []),
+          ),
+        ),
         encodeMessage(
           2,
           concatBuffers(
@@ -82,6 +95,7 @@ function tripFeed(calls: readonly Call[]): Uint8Array {
             ...(arrival ? [encodeMessage(2, stopTimeEvent(arrival))] : []),
             encodeMessage(3, stopTimeEvent(call)),
             encodeString(4, STOP),
+            ...(call.skipped ? [encodeVarintField(5, 1)] : []),
           ),
         ),
       );
@@ -127,10 +141,15 @@ interface Scenario {
   readonly vehicles?: "fresh" | "stale" | "unavailable" | "flaky";
   readonly lookup?: ScheduledStopLookup | "absent";
   readonly staticWithDelay?: true;
+  /** Trips a current `NO_SERVICE` alert names. */
+  readonly alertCancelled?: readonly string[];
+  /** A second trip feed that answers or fails. */
+  readonly otherTrips?: "unavailable";
 }
 
 function setup(scenario: Scenario) {
-  const calls = scenario.calls ?? CALLS;
+  // Read per request, so a test can change what the feed says between reads.
+  const calls = () => scenario.calls ?? CALLS;
   const requested: string[] = [];
   const feeds: readonly RealtimeFeedConfig[] = [
     { kind: "vehicle_positions", url: "https://example.test/vehicles", format: "protobuf" },
@@ -140,11 +159,28 @@ function setup(scenario: Scenario) {
       format: "protobuf",
       ...(scenario.optIn === false ? {} : { scheduleOnlyPredictions: "drop" as const }),
       ...(scenario.staticWithDelay ? { predictionTimeSource: "static-with-delay" as const } : {}),
+      cancelledTripsFrom: "https://example.test/alerts",
     },
+    ...(scenario.otherTrips
+      ? [
+          {
+            kind: "trip_updates" as const,
+            url: "https://example.test/other-trips",
+            format: "protobuf" as const,
+          },
+        ]
+      : []),
   ];
   const fetch = (async (url: string) => {
     requested.push(url);
-    if (url.endsWith("/trips")) return new Response(new Uint8Array(tripFeed(calls)));
+    if (url.endsWith("/trips")) return new Response(new Uint8Array(tripFeed(calls())));
+    if (url.endsWith("/other-trips")) return new Response("down", { status: 503 });
+    if (url.endsWith("/alerts")) {
+      const alerts = (scenario.alertCancelled ?? []).map((tripId) =>
+        encodeAlertEntity({ id: tripId, selectors: [{ tripId }], effect: 1 }),
+      );
+      return new Response(new Uint8Array(encodeFeed(NOW_SEC, alerts)));
+    }
     const firstVehicleRead = requested.filter((seen) => seen === url).length === 1;
     if (scenario.vehicles === "unavailable" || (scenario.vehicles === "flaky" && firstVehicleRead))
       return new Response("down", { status: 503 });
@@ -161,7 +197,7 @@ function setup(scenario: Scenario) {
       now: () => NOW,
       ...(scenario.lookup === "absent"
         ? {}
-        : { getScheduledStopTimes: scenario.lookup ?? timetable(calls) }),
+        : { getScheduledStopTimes: scenario.lookup ?? timetable(calls()) }),
     },
   };
 }
@@ -331,20 +367,63 @@ describe("a failed vehicle read on station boards", () => {
     },
   );
 
-  it("keeps the last good tracked departure", async () => {
+  /** One healthy read, then a read without vehicles against whatever `outage` changes. */
+  async function readThroughOutage(outage: Scenario, healthy: Scenario = {}) {
     vi.useFakeTimers({ toFake: ["Date"], now: NOW });
-    const scenario: { vehicles: "fresh" | "unavailable" } = { vehicles: "fresh" };
+    const scenario: Scenario = { vehicles: "fresh", ...healthy };
     const source = stationSource(setup(scenario).options);
     const read = () => Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
     await read();
 
-    scenario.vehicles = "unavailable";
+    Object.assign(scenario, { vehicles: "unavailable" }, outage);
     vi.setSystemTime(NOW + STATION_FEED_CACHE_TTL_MS + 1);
     const cards = await read();
+    return {
+      trips: cards.flatMap((card) => (card.arrivals.length ? card.lineIds : [])),
+      stale: cards.every((card) => card.arrivalsStale),
+    };
+  }
 
-    expect(cards.flatMap((card) => (card.arrivals.length ? card.lineIds : []))).toContain(
-      "tracked",
-    );
-    expect(cards.every((card) => card.arrivalsStale)).toBe(true);
+  const changeTracked = (change: Partial<Call>) =>
+    CALLS.map((call) => (call.trip === "tracked" ? { ...call, ...change } : call));
+
+  it("keeps the last good tracked departure", async () => {
+    const result = await readThroughOutage({});
+    expect(result.trips).toContain("tracked");
+    expect(result.stale).toBe(true);
   });
+
+  it.each([
+    { change: "cancels the trip", outage: { calls: changeTracked({ withdrawn: "canceled" }) } },
+    { change: "deletes the trip", outage: { calls: changeTracked({ withdrawn: "deleted" }) } },
+    { change: "skips the call", outage: { calls: changeTracked({ skipped: true }) } },
+    { change: "no longer lists the trip", outage: { calls: CALLS.slice(1) } },
+    { change: "has an alert cancelling the trip", outage: { alertCancelled: ["tracked"] } },
+  ] satisfies readonly { change: string; outage: Scenario }[])(
+    "does not restore a departure once the current read $change",
+    async ({ outage }) => {
+      const result = await readThroughOutage(outage);
+      expect(result.trips).not.toContain("tracked");
+      expect(result.trips).toContain("late");
+    },
+  );
+
+  it.each([
+    { change: "is not listed by the readable trip feed", calls: CALLS.slice(1), kept: true },
+    {
+      change: "is cancelled by the readable trip feed",
+      calls: changeTracked({ withdrawn: "canceled" }),
+      kept: false,
+    },
+  ])(
+    "keeps a retained departure ($kept) while another trip feed is down and it $change",
+    async ({ calls, kept }) => {
+      const result = await readThroughOutage(
+        { calls, otherTrips: "unavailable" },
+        // Declared from the start; the trip may belong to the feed that cannot be read.
+        { otherTrips: "unavailable" },
+      );
+      expect(result.trips.includes("tracked")).toBe(kept);
+    },
+  );
 });
