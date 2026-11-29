@@ -727,6 +727,8 @@ export type TripDirectionExtension = Schema.Schema.Type<typeof TripDirectionExte
 
 const gtfsRtFeedFields = {
   completeTripUpdates: Schema.optional(Schema.Literal(true)),
+  /** A published `stop_sequence` of 0 is the trip's first call, not a missing value. */
+  stopSequenceZero: Schema.optional(Schema.Literal("published")),
   vehicleTripSource: Schema.optional(Schema.Literal("entity-trip-update")),
   tripDirectionExtension: Schema.optional(TripDirectionExtensionSchema),
   emptyTripUpdates: Schema.optional(Schema.Literal("error")),
@@ -1967,6 +1969,7 @@ export const GenericArrivalPredictionSchema = Schema.Struct({
   directionId: FiniteNumberSchema,
   vehicleId: Schema.optional(NonBlankStringSchema),
   stopSequence: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
+  statedZeroSequence: Schema.optional(Schema.Boolean),
   stopId: Schema.optional(NonBlankStringSchema),
   predictedTime: NonNegativeFiniteNumberSchema,
   delaySeconds: FiniteNumberSchema,

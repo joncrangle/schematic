@@ -1422,7 +1422,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
 
       const terminus = getTerminusConfigForRoute(normalizedRouteId ?? prediction.routeId);
       const furthestStopSequence = tripFurthestSequence?.get(prediction.tripId);
-      const hasSequenceEvidence = prediction.stopSequence > 0 || furthestStopSequence !== undefined;
+      const hasSequenceEvidence =
+        prediction.stopSequence > 0 ||
+        prediction.statedZeroSequence === true ||
+        furthestStopSequence !== undefined;
       const tripEndsAtStation =
         furthestStopSequence !== undefined && furthestStopSequence <= prediction.stopSequence;
       const isAmbiguousTerminusDeparture =

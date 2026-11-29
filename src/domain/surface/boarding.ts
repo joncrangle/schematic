@@ -73,7 +73,8 @@ export function isTerminatingPrediction(
   if (!terminal || terminal.stopId !== prediction.stopId) return false;
   // A loop may call at its terminal before its final lap. Feeds without
   // sequences still identify the terminal call by stop id.
-  return prediction.stopSequence <= 0 || prediction.stopSequence >= terminal.stopSequence;
+  const hasNoSequence = prediction.stopSequence <= 0 && prediction.statedZeroSequence !== true;
+  return hasNoSequence || prediction.stopSequence >= terminal.stopSequence;
 }
 
 /** Seeded membership used to scope shared upstream alert selectors. */

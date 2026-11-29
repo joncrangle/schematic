@@ -386,6 +386,26 @@ describe("NearbyTransit grouping (ported from the former arrival-assembly servic
     expect(results[0]?.directions?.[0]?.arrivals).toEqual([turnaroundDeparture.predictedTime]);
   });
 
+  it("offers a stated zero-sequence departure from a stop where the trip also ends", async () => {
+    const hub = makeStop("hub", 43.6709, ["97"]);
+    const adjacent = makeStop("adjacent", 43.6719, ["97"]);
+    const origin = {
+      ...makePrediction(hub.id, 0, NOW + 60_000, "lap", undefined, "97", 0),
+      statedZeroSequence: true,
+    };
+
+    const results = await getNearby([item(hub, 100)], {
+      details: new Map([["97:0", Option.some(makeDetails(0, [hub, adjacent, hub]))]]),
+      tripTerminals: new Map([[origin.tripId, { stopId: hub.id, stopSequence: 12 }]]),
+      arrivals: new Map([[hub.id, [origin]]]),
+      feedArrivals: [origin],
+    });
+
+    expect(results[0]?.directions?.flatMap((direction) => direction.arrivals)).toEqual([
+      origin.predictedTime,
+    ]);
+  });
+
   it("keeps a direction whose rider is at the end of some trips but not others", async () => {
     const outer = makeStop("outer", 43.463, ["BR"], "Outer Terminal");
     const midLine = makeStop("mid", 43.403, ["BR"], "Mid Line");
