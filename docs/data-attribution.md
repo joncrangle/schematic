@@ -56,6 +56,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Simcoe County LINX | [County of Simcoe – LINX Transit](<https://simcoe.ca/residents/linx-transit/>) | No explicit terms were found for the LINX GTFS or AnyRide data. The nearest published terms are the Simcoe County Open Government Licence (https://maps.simcoe.ca/openlicense.html): "Contains information licensed under the Open Government Licence – Simcoe County". |
 | Long Island Rail Road | [Metropolitan Transportation Authority](<https://www.mta.info/developers>) | MTA Developer Data Terms and Conditions |
 | London Transit Commission | [London Transit Commission open data, adapted into this application](<https://www.londontransit.ca/open-data/ltcs-open-data-terms-of-use/>) | LTC Open Data Terms of Use |
+| LYNX | [LYNX (Central Florida Regional Transit Authority)](<http://www.golynx.com>) | LYNX publishes its GTFS data as is, with a warranty disclaimer. No explicit open-data licence was found. |
 | Medicine Hat Transit | [Medicine Hat Transit / City of Medicine Hat](<https://www.medicinehat.ca/roads-parking-transportation/transit/>) | No explicit data reuse licence was found. Schedules and live data are attributed to the operator and its data publisher. |
 | BC Transit Merritt | [BC Transit Merritt](<https://www.bctransit.com/merritt/>) | BC Transit Open Data Terms of Use |
 | Metro-North Railroad | [Metropolitan Transportation Authority](<https://www.mta.info/developers>) | MTA Developer Data Terms and Conditions |

@@ -1,0 +1,730 @@
+{
+  "viewBoxWidth": 1420,
+  "viewBoxHeight": 1360,
+  "lines": [
+    {
+      "id": "441",
+      "name": "FastLink 441 / Orange Blossom Trail",
+      "color": "#C99700",
+      "points": [
+        {
+          "x": 640,
+          "y": 560
+        },
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 520,
+          "y": 1260
+        }
+      ]
+    },
+    {
+      "id": "407",
+      "name": "FastLink 407 / Kissimmee, Airport and Lake Nona",
+      "color": "#C99700",
+      "points": [
+        {
+          "x": 520,
+          "y": 1260
+        },
+        {
+          "x": 800,
+          "y": 1260
+        },
+        {
+          "x": 920,
+          "y": 1140
+        },
+        {
+          "x": 920,
+          "y": 920
+        },
+        {
+          "x": 1080,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "418",
+      "name": "FastLink 418 / Florida Mall and Lake Nona",
+      "color": "#C99700",
+      "points": [
+        {
+          "x": 520,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 1080
+        },
+        {
+          "x": 1080,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "name": "West Oak Ridge Road / International Drive",
+      "color": "#8E2C8A",
+      "points": [
+        {
+          "x": 640,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 360,
+          "y": 640
+        },
+        {
+          "x": 360,
+          "y": 820
+        },
+        {
+          "x": 280,
+          "y": 900
+        },
+        {
+          "x": 280,
+          "y": 1060
+        },
+        {
+          "x": 180,
+          "y": 1160
+        }
+      ]
+    },
+    {
+      "id": "104",
+      "name": "East Colonial Drive / UCF",
+      "color": "#8E2C8A",
+      "points": [
+        {
+          "x": 640,
+          "y": 560
+        },
+        {
+          "x": 1100,
+          "y": 560
+        },
+        {
+          "x": 1240,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "106",
+      "name": "North Orange Blossom Trail / Apopka",
+      "color": "#8E2C8A",
+      "points": [
+        {
+          "x": 640,
+          "y": 560
+        },
+        {
+          "x": 200,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "436S",
+      "name": "State Road 436 / Airport",
+      "color": "#8E2C8A",
+      "points": [
+        {
+          "x": 760,
+          "y": 170
+        },
+        {
+          "x": 920,
+          "y": 330
+        },
+        {
+          "x": 920,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Americana Boulevard / Universal Orlando",
+      "color": "#8E2C8A",
+      "points": [
+        {
+          "x": 640,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 240,
+          "y": 760
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "lynx-central-station",
+      "name": "LYNX Central Station",
+      "x": 640,
+      "y": 560,
+      "lines": ["08", "104", "106", "40", "441"],
+      "label": {
+        "x": 668,
+        "y": 525,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "apopka-superstop",
+      "name": "Apopka SuperStop",
+      "x": 200,
+      "y": 120,
+      "lines": ["106"],
+      "label": {
+        "x": 228,
+        "y": 120,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rosemont-superstop",
+      "name": "Rosemont SuperStop",
+      "x": 420,
+      "y": 340,
+      "lines": ["106"],
+      "label": {
+        "x": 448,
+        "y": 340,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "altamonte-sunrail",
+      "name": "Altamonte SunRail",
+      "x": 760,
+      "y": 170,
+      "lines": ["436S"],
+      "label": {
+        "x": 732,
+        "y": 170,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "semoran-colonial",
+      "name": "Semoran / Colonial",
+      "x": 920,
+      "y": 560,
+      "lines": ["104", "436S"],
+      "label": {
+        "x": 945,
+        "y": 592,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colonial-plaza",
+      "name": "Colonial Plaza",
+      "x": 780,
+      "y": 560,
+      "lines": ["104"],
+      "label": {
+        "x": 780,
+        "y": 592,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "valencia-east",
+      "name": "Valencia College East",
+      "x": 1060,
+      "y": 560,
+      "lines": ["104"],
+      "label": {
+        "x": 1085,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ucf-superstop",
+      "name": "UCF SuperStop",
+      "x": 1240,
+      "y": 420,
+      "lines": ["104"],
+      "label": {
+        "x": 1240,
+        "y": 385,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "orlando-amtrak",
+      "name": "Orlando Health / Amtrak",
+      "x": 640,
+      "y": 670,
+      "lines": ["40"],
+      "label": {
+        "x": 668,
+        "y": 675,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "universal-orlando",
+      "name": "Universal Orlando",
+      "x": 240,
+      "y": 760,
+      "lines": ["40"],
+      "label": {
+        "x": 240,
+        "y": 725,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "international-drive",
+      "name": "I-Drive / Sand Lake",
+      "x": 280,
+      "y": 980,
+      "lines": ["08"],
+      "label": {
+        "x": 252,
+        "y": 980,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "vineland-regency",
+      "name": "Vineland / Regency Village",
+      "x": 180,
+      "y": 1160,
+      "lines": ["08"],
+      "label": {
+        "x": 180,
+        "y": 1195,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "florida-mall",
+      "name": "Florida Mall",
+      "x": 520,
+      "y": 900,
+      "lines": ["441", "418"],
+      "label": {
+        "x": 492,
+        "y": 900,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kissimmee",
+      "name": "Kissimmee Intermodal",
+      "x": 520,
+      "y": 1260,
+      "lines": ["441", "407"],
+      "label": {
+        "x": 492,
+        "y": 1260,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meadow-woods-sunrail",
+      "name": "Meadow Woods SunRail",
+      "x": 720,
+      "y": 1080,
+      "lines": ["418"],
+      "label": {
+        "x": 720,
+        "y": 1112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "orlando-airport",
+      "name": "Orlando International Airport",
+      "x": 920,
+      "y": 920,
+      "lines": ["407", "436S"],
+      "label": {
+        "x": 945,
+        "y": 905,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lake-nona-nemours",
+      "name": "Nemours Children's Hospital",
+      "x": 1080,
+      "y": 1080,
+      "lines": ["407", "418"],
+      "label": {
+        "x": 1080,
+        "y": 1115,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "441": ["lynx-central-station", "florida-mall", "kissimmee"],
+    "407": ["kissimmee", "orlando-airport", "lake-nona-nemours"],
+    "418": ["florida-mall", "meadow-woods-sunrail", "lake-nona-nemours"],
+    "08": ["lynx-central-station", "international-drive", "vineland-regency"],
+    "104": [
+      "lynx-central-station",
+      "colonial-plaza",
+      "semoran-colonial",
+      "valencia-east",
+      "ucf-superstop"
+    ],
+    "106": ["lynx-central-station", "rosemont-superstop", "apopka-superstop"],
+    "436S": ["altamonte-sunrail", "semoran-colonial", "orlando-airport"],
+    "40": ["lynx-central-station", "orlando-amtrak", "universal-orlando"]
+  },
+  "stationAliases": {
+    "N GARLAND AVE & W AMELIA ST": "lynx-central-station",
+    "APOPKA SUPERSTOP BAY-A": "apopka-superstop",
+    "APOPKA SUPERSTOP BAY-B": "apopka-superstop",
+    "APOPKA SUPERSTOP BAY-C": "apopka-superstop",
+    "APOPKA SUPERSTOP BAY-D": "apopka-superstop",
+    "APOPKA SUPERSTOP BAY-E": "apopka-superstop",
+    "APOPKA SUPERSTOP BAY-F": "apopka-superstop",
+    "ROSEMONT SUPERSTOP": "rosemont-superstop",
+    "ALTAMONTE  SUNRAIL": "altamonte-sunrail",
+    "E COLONIAL DR & N SEMORAN BLVD": "semoran-colonial",
+    "N SEMORAN BLVD & E COLONIAL DR": "semoran-colonial",
+    "COLONIAL PLAZA SUPERSTOP BAY-E": "colonial-plaza",
+    "COLONIAL PLAZA SUPERSTOP BAY - A": "colonial-plaza",
+    "COLONIAL PLAZA SUPERSTOP BAY- F": "colonial-plaza",
+    "VALENCIA COMMUNITY COLLEGE EAST": "valencia-east",
+    "UCF SUPERSTOP": "ucf-superstop",
+    "SLIGH BLVD & W COPELAND DR": "orlando-amtrak",
+    "BACKLOT DR & UNIVERSAL STUDIOS PLZ": "universal-orlando",
+    "INTERNATIONAL DR & W SAND LAKE RD": "international-drive",
+    "REGENCY VILLAGE DR & VINELAND AVE": "vineland-regency",
+    "FLORIDA MALL": "florida-mall",
+    "PLEASANT ST & NEPTUNE RD": "kissimmee",
+    "MEADOW WOODS SUNRAIL": "meadow-woods-sunrail",
+    "ORLANDO INTERNATIONAL AIRPORT": "orlando-airport",
+    "NEMOURS CHILDREN HOSPITAL": "lake-nona-nemours"
+  },
+  "badges": [
+    {
+      "line": "441",
+      "num": "441",
+      "x": 488,
+      "y": 1080,
+      "color": "#C99700",
+      "textColor": "#000000"
+    },
+    {
+      "line": "407",
+      "num": "407",
+      "x": 700,
+      "y": 1228,
+      "color": "#C99700",
+      "textColor": "#000000"
+    },
+    {
+      "line": "418",
+      "num": "418",
+      "x": 820,
+      "y": 1112,
+      "color": "#C99700",
+      "textColor": "#000000"
+    },
+    {
+      "line": "08",
+      "num": "8",
+      "x": 248,
+      "y": 1040,
+      "color": "#8E2C8A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "104",
+      "num": "104",
+      "x": 990,
+      "y": 528,
+      "color": "#8E2C8A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "106",
+      "num": "106",
+      "x": 285,
+      "y": 260,
+      "color": "#8E2C8A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "436S",
+      "num": "436S",
+      "x": 952,
+      "y": 740,
+      "color": "#8E2C8A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 420,
+      "y": 728,
+      "color": "#8E2C8A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1380,
+      "minY": 50,
+      "maxY": 1330
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -81.471941,
+    "refLonEast": -81.252664,
+    "refXWest": 240,
+    "refXEast": 1060,
+    "refLatNorth": 28.54796,
+    "refLatSouth": 28.294435,
+    "refYNorth": 560,
+    "refYSouth": 1260
+  },
+  "stationIndex": [
+    {
+      "id": "6926",
+      "schematicId": "altamonte-sunrail",
+      "name": "Altamonte SunRail",
+      "lat": 28.663972,
+      "lon": -81.356701,
+      "lines": ["436S"],
+      "platformIds": ["6926"],
+      "departureRouteIds": ["102", "436N", "436S"]
+    },
+    {
+      "id": "apopka-superstop",
+      "schematicId": "apopka-superstop",
+      "name": "Apopka SuperStop",
+      "lat": 28.670231,
+      "lon": -81.511056,
+      "lines": ["106"],
+      "platformIds": ["10118", "10119", "10120", "10121", "10122", "5764"],
+      "departureRouteIds": ["106", "405", "436N", "44"]
+    },
+    {
+      "id": "colonial-plaza",
+      "schematicId": "colonial-plaza",
+      "name": "Colonial Plaza",
+      "lat": 28.548855,
+      "lon": -81.348324,
+      "lines": ["104"],
+      "platformIds": ["10129", "10133", "3984"],
+      "departureRouteIds": ["06", "104", "13", "51"]
+    },
+    {
+      "id": "2366",
+      "schematicId": "florida-mall",
+      "name": "Florida Mall",
+      "lat": 28.445714,
+      "lon": -81.400335,
+      "lines": ["418", "441"],
+      "platformIds": ["2366"],
+      "departureRouteIds": ["07", "107", "108", "311", "37", "418", "42", "441"]
+    },
+    {
+      "id": "international-drive",
+      "schematicId": "international-drive",
+      "name": "I-Drive / Sand Lake",
+      "lat": 28.448547,
+      "lon": -81.470749,
+      "lines": ["08"],
+      "platformIds": ["2332", "2333", "2412", "2413"],
+      "departureRouteIds": ["08", "38", "42"]
+    },
+    {
+      "id": "6934",
+      "schematicId": "kissimmee",
+      "name": "Kissimmee Intermodal",
+      "lat": 28.294435,
+      "lon": -81.403965,
+      "lines": ["407", "441"],
+      "platformIds": ["6934"],
+      "departureRouteIds": ["10", "108", "18", "26", "407", "441", "55", "56", "57", "607"]
+    },
+    {
+      "id": "lynx-central-station",
+      "schematicId": "lynx-central-station",
+      "name": "LYNX Central Station",
+      "lat": 28.548485,
+      "lon": -81.381258,
+      "lines": ["08", "104", "106", "40", "441"],
+      "platformIds": ["4830", "4854", "6849", "6850"],
+      "departureRouteIds": [
+        "03",
+        "07",
+        "08",
+        "102",
+        "104",
+        "105",
+        "106",
+        "107",
+        "11",
+        "125",
+        "13",
+        "15",
+        "18",
+        "19",
+        "20",
+        "21",
+        "25",
+        "28",
+        "29",
+        "300",
+        "350",
+        "36",
+        "38",
+        "40",
+        "441",
+        "48",
+        "49",
+        "51",
+        "54",
+        "60"
+      ]
+    },
+    {
+      "id": "2201",
+      "schematicId": "meadow-woods-sunrail",
+      "name": "Meadow Woods SunRail",
+      "lat": 28.386276,
+      "lon": -81.373122,
+      "lines": ["418"],
+      "platformIds": ["2201"],
+      "departureRouteIds": ["18", "418", "607"]
+    },
+    {
+      "id": "7024",
+      "schematicId": "lake-nona-nemours",
+      "name": "Nemours Children's Hospital",
+      "lat": 28.375842,
+      "lon": -81.272651,
+      "lines": ["407", "418"],
+      "platformIds": ["7024"],
+      "departureRouteIds": ["407", "418", "607"]
+    },
+    {
+      "id": "orlando-amtrak",
+      "schematicId": "orlando-amtrak",
+      "name": "Orlando Health / Amtrak",
+      "lat": 28.525705,
+      "lon": -81.381446,
+      "lines": ["40"],
+      "platformIds": ["4284", "5967"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "5566",
+      "schematicId": "orlando-airport",
+      "name": "Orlando International Airport",
+      "lat": 28.432306,
+      "lon": -81.306479,
+      "lines": ["407", "436S"],
+      "platformIds": ["5566"],
+      "departureRouteIds": ["11", "311", "407", "42", "436S", "51", "607"]
+    },
+    {
+      "id": "rosemont-superstop",
+      "schematicId": "rosemont-superstop",
+      "name": "Rosemont SuperStop",
+      "lat": 28.608554,
+      "lon": -81.428267,
+      "lines": ["106"],
+      "platformIds": ["175", "3320"],
+      "departureRouteIds": ["09", "106", "23", "43", "49"]
+    },
+    {
+      "id": "semoran-colonial",
+      "schematicId": "semoran-colonial",
+      "name": "Semoran / Colonial",
+      "lat": 28.558465,
+      "lon": -81.309353,
+      "lines": ["104", "436S"],
+      "platformIds": ["3528", "3529", "3539", "6435", "6518", "6519"],
+      "departureRouteIds": ["104", "28", "29", "436S"]
+    },
+    {
+      "id": "3486",
+      "schematicId": "ucf-superstop",
+      "name": "UCF SuperStop",
+      "lat": 28.600661,
+      "lon": -81.205343,
+      "lines": ["104"],
+      "platformIds": ["3486"],
+      "departureRouteIds": ["104", "13"]
+    },
+    {
+      "id": "5024",
+      "schematicId": "universal-orlando",
+      "name": "Universal Orlando",
+      "lat": 28.478694,
+      "lon": -81.471941,
+      "lines": ["40"],
+      "platformIds": ["5024"],
+      "departureRouteIds": ["21", "40"]
+    },
+    {
+      "id": "3459",
+      "schematicId": "valencia-east",
+      "name": "Valencia College East",
+      "lat": 28.551622,
+      "lon": -81.252664,
+      "lines": ["104"],
+      "platformIds": ["3459"],
+      "departureRouteIds": ["104", "15"]
+    },
+    {
+      "id": "9827",
+      "schematicId": "vineland-regency",
+      "name": "Vineland / Regency Village",
+      "lat": 28.389803,
+      "lon": -81.488467,
+      "lines": ["08"],
+      "platformIds": ["9827"],
+      "departureRouteIds": ["08"]
+    }
+  ]
+}
