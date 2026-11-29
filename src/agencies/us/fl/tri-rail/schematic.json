@@ -1,0 +1,567 @@
+{
+  "viewBoxWidth": 900,
+  "viewBoxHeight": 1750,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Tri-Rail Mainline",
+      "color": "#009BDB",
+      "points": [
+        {
+          "x": 400,
+          "y": 120
+        },
+        {
+          "x": 400,
+          "y": 1650
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Downtown Miami Link",
+      "color": "#F3BE17",
+      "points": [
+        {
+          "x": 400,
+          "y": 1470
+        },
+        {
+          "x": 520,
+          "y": 1470
+        },
+        {
+          "x": 580,
+          "y": 1530
+        },
+        {
+          "x": 580,
+          "y": 1560
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mangonia-park",
+      "name": "Mangonia Park",
+      "x": 400,
+      "y": 120,
+      "lines": ["1"],
+      "terminal": true,
+      "label": {
+        "x": 370,
+        "y": 120,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-palm-beach",
+      "name": "West Palm Beach",
+      "x": 400,
+      "y": 210,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 210,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lake-worth-beach",
+      "name": "Lake Worth Beach",
+      "x": 400,
+      "y": 300,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "boynton-beach",
+      "name": "Boynton Beach",
+      "x": 400,
+      "y": 390,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 390,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "delray-beach",
+      "name": "Delray Beach",
+      "x": 400,
+      "y": 480,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 480,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "boca-raton",
+      "name": "Boca Raton",
+      "x": 400,
+      "y": 570,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 570,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "deerfield-beach",
+      "name": "Deerfield Beach",
+      "x": 400,
+      "y": 660,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 660,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pompano-beach",
+      "name": "Pompano Beach",
+      "x": 400,
+      "y": 750,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 750,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cypress-creek",
+      "name": "Cypress Creek",
+      "x": 400,
+      "y": 840,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 840,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fort-lauderdale",
+      "name": "Fort Lauderdale",
+      "x": 400,
+      "y": 930,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 930,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fort-lauderdale-airport",
+      "name": "Fort Lauderdale Airport",
+      "x": 400,
+      "y": 1020,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 1020,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sheridan-street",
+      "name": "Sheridan Street",
+      "x": 400,
+      "y": 1110,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 1110,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hollywood",
+      "name": "Hollywood",
+      "x": 400,
+      "y": 1200,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 1200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "golden-glades",
+      "name": "Golden Glades",
+      "x": 400,
+      "y": 1290,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 1290,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "opa-locka",
+      "name": "Opa-locka",
+      "x": 400,
+      "y": 1380,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 1380,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "metrorail-transfer",
+      "name": "Metrorail Transfer",
+      "x": 400,
+      "y": 1470,
+      "lines": ["1", "2"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 1470,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hialeah-market",
+      "name": "Hialeah Market",
+      "x": 400,
+      "y": 1560,
+      "lines": ["1"],
+      "terminal": false,
+      "label": {
+        "x": 370,
+        "y": 1560,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "miami-airport",
+      "name": "Miami Airport",
+      "x": 400,
+      "y": 1650,
+      "lines": ["1"],
+      "terminal": true,
+      "label": {
+        "x": 370,
+        "y": 1650,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "miami-central",
+      "name": "MiamiCentral",
+      "x": 580,
+      "y": 1560,
+      "lines": ["2"],
+      "terminal": true,
+      "label": {
+        "x": 580,
+        "y": 1592,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "mangonia-park",
+      "west-palm-beach",
+      "lake-worth-beach",
+      "boynton-beach",
+      "delray-beach",
+      "boca-raton",
+      "deerfield-beach",
+      "pompano-beach",
+      "cypress-creek",
+      "fort-lauderdale",
+      "fort-lauderdale-airport",
+      "sheridan-street",
+      "hollywood",
+      "golden-glades",
+      "opa-locka",
+      "metrorail-transfer",
+      "hialeah-market",
+      "miami-airport"
+    ],
+    "2": ["metrorail-transfer", "miami-central"]
+  },
+  "stationAliases": {
+    "Mangonia Park Station": "mangonia-park",
+    "West Palm Beach Station": "west-palm-beach",
+    "Lake Worth Beach Station": "lake-worth-beach",
+    "Boynton Beach Station": "boynton-beach",
+    "Delray Beach Station": "delray-beach",
+    "Boca Raton Station": "boca-raton",
+    "Deerfield Beach Station": "deerfield-beach",
+    "Pompano Beach Station": "pompano-beach",
+    "Cypress Creek Station": "cypress-creek",
+    "Fort Lauderdale Station": "fort-lauderdale",
+    "Fort Lauderdale Airport Station": "fort-lauderdale-airport",
+    "Sheridan Street Station": "sheridan-street",
+    "Hollywood Station": "hollywood",
+    "Golden Glades Station": "golden-glades",
+    "Opa-Locka Station": "opa-locka",
+    "Metrorail Transfer Station": "metrorail-transfer",
+    "Hialeah Market Station": "hialeah-market",
+    "Miami Airport Station": "miami-airport",
+    "MiamiCentral Station": "miami-central"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "TR",
+      "x": 434,
+      "y": 525,
+      "color": "#009BDB",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "DL",
+      "x": 490,
+      "y": 1436,
+      "color": "#F3BE17",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 850,
+      "minY": 60,
+      "maxY": 1710
+    },
+    "minZoom": 0.25,
+    "maxZoom": 30
+  },
+  "geoProjection": {
+    "refLonWest": -80.25962,
+    "refLonEast": -80.06254,
+    "refXWest": 300,
+    "refXEast": 500,
+    "refLatNorth": 26.75874,
+    "refLatSouth": 25.79594,
+    "refYNorth": 120,
+    "refYSouth": 1650
+  },
+  "stationIndex": [
+    {
+      "id": "6",
+      "schematicId": "boca-raton",
+      "name": "Boca Raton",
+      "lat": 26.3927002,
+      "lon": -80.09902954,
+      "lines": ["1"],
+      "platformIds": ["6"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "4",
+      "schematicId": "boynton-beach",
+      "name": "Boynton Beach",
+      "lat": 26.55378342,
+      "lon": -80.07059479,
+      "lines": ["1"],
+      "platformIds": ["4"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "9",
+      "schematicId": "cypress-creek",
+      "name": "Cypress Creek",
+      "lat": 26.20119476,
+      "lon": -80.15036774,
+      "lines": ["1"],
+      "platformIds": ["9"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "7",
+      "schematicId": "deerfield-beach",
+      "name": "Deerfield Beach",
+      "lat": 26.31686211,
+      "lon": -80.12255096,
+      "lines": ["1"],
+      "platformIds": ["7"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "5",
+      "schematicId": "delray-beach",
+      "name": "Delray Beach",
+      "lat": 26.45424271,
+      "lon": -80.09096527,
+      "lines": ["1"],
+      "platformIds": ["5"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "10",
+      "schematicId": "fort-lauderdale",
+      "name": "Fort Lauderdale",
+      "lat": 26.11994171,
+      "lon": -80.16980743,
+      "lines": ["1"],
+      "platformIds": ["10"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "11",
+      "schematicId": "fort-lauderdale-airport",
+      "name": "Fort Lauderdale Airport",
+      "lat": 26.06165314,
+      "lon": -80.16567993,
+      "lines": ["1"],
+      "platformIds": ["11"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "14",
+      "schematicId": "golden-glades",
+      "name": "Golden Glades",
+      "lat": 25.92155075,
+      "lon": -80.21691895,
+      "lines": ["1"],
+      "platformIds": ["14"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "17",
+      "schematicId": "hialeah-market",
+      "name": "Hialeah Market",
+      "lat": 25.81123924,
+      "lon": -80.25870514,
+      "lines": ["1"],
+      "platformIds": ["17"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "13",
+      "schematicId": "hollywood",
+      "name": "Hollywood",
+      "lat": 26.01241112,
+      "lon": -80.16765594,
+      "lines": ["1"],
+      "platformIds": ["13"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "3",
+      "schematicId": "lake-worth-beach",
+      "name": "Lake Worth Beach",
+      "lat": 26.61614227,
+      "lon": -80.06912994,
+      "lines": ["1"],
+      "platformIds": ["3"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "1",
+      "schematicId": "mangonia-park",
+      "name": "Mangonia Park",
+      "lat": 26.75874329,
+      "lon": -80.07693481,
+      "lines": ["1"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "16",
+      "schematicId": "metrorail-transfer",
+      "name": "Metrorail Transfer",
+      "lat": 25.84639359,
+      "lon": -80.25962067,
+      "lines": ["1", "2"],
+      "platformIds": ["16"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "18",
+      "schematicId": "miami-airport",
+      "name": "Miami Airport",
+      "lat": 25.7959404,
+      "lon": -80.2583313,
+      "lines": ["1"],
+      "platformIds": ["18"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "19",
+      "schematicId": "miami-central",
+      "name": "MiamiCentral",
+      "lat": 25.78096962,
+      "lon": -80.1960144,
+      "lines": ["2"],
+      "platformIds": ["19"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "15",
+      "schematicId": "opa-locka",
+      "name": "Opa-locka",
+      "lat": 25.90003586,
+      "lon": -80.25269318,
+      "lines": ["1"],
+      "platformIds": ["15"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "8",
+      "schematicId": "pompano-beach",
+      "name": "Pompano Beach",
+      "lat": 26.27228546,
+      "lon": -80.1348114,
+      "lines": ["1"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "12",
+      "schematicId": "sheridan-street",
+      "name": "Sheridan Street",
+      "lat": 26.03221703,
+      "lon": -80.16808319,
+      "lines": ["1"],
+      "platformIds": ["12"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "2",
+      "schematicId": "west-palm-beach",
+      "name": "West Palm Beach",
+      "lat": 26.7132988,
+      "lon": -80.06253815,
+      "lines": ["1"],
+      "platformIds": ["2"],
+      "departureRouteIds": ["1"]
+    }
+  ]
+}

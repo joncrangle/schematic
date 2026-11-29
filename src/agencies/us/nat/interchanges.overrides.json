@@ -155,9 +155,49 @@
           "layout": "vertical"
         }
       }
+    },
+    {
+      "id": "amtrak-flixbus-us-tri-rail-westpalmbeach",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "West Palm Beach Amtrak Station",
+          "feedStopIds": ["WPB"]
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "West Palm Beach Bus Station",
+          "feedStopIds": ["6544fd09-230a-43f4-b8ca-4a5cca7b53f6"]
+        },
+        {
+          "agencyId": "tri-rail",
+          "stationId": "west-palm-beach",
+          "stationName": "West Palm Beach"
+        }
+      ]
     }
   ],
   "exclusions": [
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Miami Amtrak Station"
+      },
+      "right": {
+        "agencyId": "tri-rail",
+        "stationName": "Metrorail Transfer"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Ft Lauderdale Broward Park & Ride"
+      },
+      "right": {
+        "agencyId": "tri-rail",
+        "stationName": "Fort Lauderdale"
+      }
+    },
     {
       "left": {
         "agencyId": "amtrak",

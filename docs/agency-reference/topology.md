@@ -209,7 +209,8 @@ under `public/generated/gtfs-schedules/`. Commit and deploy both together.
 `bun run deploy:check` verifies completeness, hashes, byte limits, and scope.
 
 Core joins an explicitly delayed live event to its trip, stop sequence, and
-service calendar. Calendar exceptions and overlapping board generations remain
+service calendar. The join needs the trip's route, so a feed that omits
+`route_id` also declares `tripDirectionSource: "static"`. Calendar exceptions and overlapping board generations remain
 separate. GTFS times after midnight stay on their service day. Absolute live
 times take priority; a trip's `start_time` never becomes a prediction by itself.
 Missing trips, unknown stops, ambiguous calendars, and events without an explicit

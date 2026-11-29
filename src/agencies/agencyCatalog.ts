@@ -294,6 +294,8 @@ import owenSoundSchematicRaw from "./ca/on/owen-sound/schematic.json";
 
 import lynxManifestRaw from "./us/fl/lynx/manifest.json";
 import lynxSchematicRaw from "./us/fl/lynx/schematic.json";
+import triRailManifestRaw from "./us/fl/tri-rail/manifest.json";
+import triRailSchematicRaw from "./us/fl/tri-rail/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -703,5 +705,9 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   {
     manifest: decodeManifest(mckinneyAvenueStreetcarManifestRaw),
     schematic: decodeSchematic(mckinneyAvenueStreetcarSchematicRaw),
+  },
+  {
+    manifest: decodeManifest(triRailManifestRaw),
+    schematic: decodeSchematic(triRailSchematicRaw),
   },
 ];
