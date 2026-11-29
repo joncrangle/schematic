@@ -333,7 +333,7 @@ function withResolvedUrl(
               ? "alert-source-heading-v7"
               : source.type === "rss" || source.type === "web"
                 ? "alert-source-v7"
-                : "alert-source-v8",
+                : "alert-source-v9",
             ctx.agencyId,
             ctx.identityGeneration ?? null,
             ctx.timeZone,
@@ -384,67 +384,70 @@ const gtfsRtAdapter = (
     },
     accept: source.accept,
     decode: (bytes) =>
-      (source.format === "json"
-        ? decodeGtfsRealtimeJsonAlertFeed(
-            bytes,
-            ctx.now(),
-            source.descriptionField,
-            ctx.locale ?? DEFAULT_UI_LOCALE,
-            ctx.agencyLocale ?? DEFAULT_UI_LOCALE,
-            source.language,
-            source.url,
-          )
-        : Effect.gen(function* (): Effect.fn.Return<SourceAgencyScope | undefined, unknown> {
-            if (ctx.sourceAgencyScope) return ctx.sourceAgencyScope;
-            if (!ctx.sourceAgencyIds) return undefined;
-            if (!ctx.getSourceAgencyScope)
-              return yield* Effect.fail(
-                new Error("Shared alerts require static source membership"),
-              );
-            const scope = yield* ctx.getSourceAgencyScope();
-            return { ...scope, agencyIds: new Set(ctx.sourceAgencyIds) };
-          }).pipe(
-            Effect.flatMap((scope) =>
-              resolveAlertTripRoutes(bytes, ctx.getRoutesForTrips, source.idNamespace).pipe(
-                // Preserve partial-source recovery when trip enrichment fails.
-                Effect.map((tripRoutes) => ({
-                  tripRoutes,
-                  tripLookupFailed: false,
-                })),
-                Effect.catch((cause) =>
-                  Effect.sync(() => {
-                    logger.warn(`${ctx.agencyId} alert trip routes unavailable`, {
-                      cause: cause instanceof Error ? cause.message : String(cause),
-                    });
-                    return { tripRoutes: undefined, tripLookupFailed: true };
-                  }),
-                ),
-                Effect.flatMap(({ tripRoutes, tripLookupFailed }) =>
-                  decodeGtfsRealtimeFeed(bytes, {
-                    alertDescriptionField: source.descriptionField,
-                    locale: ctx.locale ?? DEFAULT_UI_LOCALE,
-                    agencyLocale: ctx.agencyLocale ?? DEFAULT_UI_LOCALE,
-                    sourceLanguage: source.language,
-                    sourceScope: source.url,
-                    idNamespace: source.idNamespace,
+      // Even a quiet feed carries a header, so no bytes means the read failed.
+      (bytes.byteLength === 0
+        ? Effect.fail(new Error("Empty GTFS-RT alert feed body"))
+        : source.format === "json"
+          ? decodeGtfsRealtimeJsonAlertFeed(
+              bytes,
+              ctx.now(),
+              source.descriptionField,
+              ctx.locale ?? DEFAULT_UI_LOCALE,
+              ctx.agencyLocale ?? DEFAULT_UI_LOCALE,
+              source.language,
+              source.url,
+            )
+          : Effect.gen(function* (): Effect.fn.Return<SourceAgencyScope | undefined, unknown> {
+              if (ctx.sourceAgencyScope) return ctx.sourceAgencyScope;
+              if (!ctx.sourceAgencyIds) return undefined;
+              if (!ctx.getSourceAgencyScope)
+                return yield* Effect.fail(
+                  new Error("Shared alerts require static source membership"),
+                );
+              const scope = yield* ctx.getSourceAgencyScope();
+              return { ...scope, agencyIds: new Set(ctx.sourceAgencyIds) };
+            }).pipe(
+              Effect.flatMap((scope) =>
+                resolveAlertTripRoutes(bytes, ctx.getRoutesForTrips, source.idNamespace).pipe(
+                  // Preserve partial-source recovery when trip enrichment fails.
+                  Effect.map((tripRoutes) => ({
                     tripRoutes,
-                    tripLookupFailed,
-                    sourceAgencyScope: scope,
-                  }),
+                    tripLookupFailed: false,
+                  })),
+                  Effect.catch((cause) =>
+                    Effect.sync(() => {
+                      logger.warn(`${ctx.agencyId} alert trip routes unavailable`, {
+                        cause: cause instanceof Error ? cause.message : String(cause),
+                      });
+                      return { tripRoutes: undefined, tripLookupFailed: true };
+                    }),
+                  ),
+                  Effect.flatMap(({ tripRoutes, tripLookupFailed }) =>
+                    decodeGtfsRealtimeFeed(bytes, {
+                      alertDescriptionField: source.descriptionField,
+                      locale: ctx.locale ?? DEFAULT_UI_LOCALE,
+                      agencyLocale: ctx.agencyLocale ?? DEFAULT_UI_LOCALE,
+                      sourceLanguage: source.language,
+                      sourceScope: source.url,
+                      idNamespace: source.idNamespace,
+                      tripRoutes,
+                      tripLookupFailed,
+                      sourceAgencyScope: scope,
+                    }),
+                  ),
                 ),
               ),
-            ),
-            Effect.tap((feed) =>
-              Effect.sync(() => {
-                if (feed.droppedEntities !== undefined) {
-                  logger.warn(
-                    `${ctx.agencyId} alert feed skipped ${feed.droppedEntities} malformed entities`,
-                    { source: redactFeedUrl(url) },
-                  );
-                }
-              }),
-            ),
-          )
+              Effect.tap((feed) =>
+                Effect.sync(() => {
+                  if (feed.droppedEntities !== undefined) {
+                    logger.warn(
+                      `${ctx.agencyId} alert feed skipped ${feed.droppedEntities} malformed entities`,
+                      { source: redactFeedUrl(url) },
+                    );
+                  }
+                }),
+              ),
+            )
       ).pipe(
         Effect.flatMap((feed) =>
           prepareScheduledPredictions(bytes, {
