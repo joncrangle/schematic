@@ -1,0 +1,191 @@
+{
+  "id": "pasadena-transit",
+  "name": "Pasadena Transit",
+  "serviceArea": "Pasadena",
+  "shortName": "Pasadena",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.127,
+      "maxLat": 34.186,
+      "minLon": -118.1755,
+      "maxLon": -118.068
+    },
+    {
+      "minLat": 34.14,
+      "maxLat": 34.1755,
+      "minLon": -118.187,
+      "maxLon": -118.175
+    },
+    {
+      "minLat": 34.1755,
+      "maxLat": 34.199,
+      "minLon": -118.186,
+      "maxLon": -118.1745
+    },
+    {
+      "minLat": 34.121,
+      "maxLat": 34.14,
+      "minLon": -118.1815,
+      "maxLon": -118.175
+    },
+    {
+      "minLat": 34.109,
+      "maxLat": 34.121,
+      "minLon": -118.194,
+      "maxLon": -118.178
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Pasadena, Pasadena Transit",
+    "url": "https://www.cityofpasadena.net/pasadena-transit/",
+    "license": "Data provided by the City of Pasadena, Pasadena Transit. No explicit reuse terms were found for the published GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Pasadena Transit GTFS",
+        "url": "https://rt.pasadenatransit.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "pasadena-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#002855",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://rt.pasadenatransit.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://rt.pasadenatransit.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["10", "20cw", "20cc", "33", "40", "31", "32", "51"],
+  "cityPresets": [
+    {
+      "name": "Sierra Madre Villa Station",
+      "lat": 34.148656,
+      "lon": -118.081509
+    },
+    {
+      "name": "Raymond Ave & Holly St",
+      "lat": 34.147754,
+      "lon": -118.149024
+    },
+    {
+      "name": "Lake Ave & Colorado Blvd",
+      "lat": 34.145339,
+      "lon": -118.132519
+    },
+    {
+      "name": "Fair Oaks Ave & Woodbury Rd",
+      "lat": 34.182796,
+      "lon": -118.150935
+    },
+    {
+      "name": "JPL",
+      "lat": 34.197933,
+      "lon": -118.175194
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["10", "20cw", "20cc", "31", "32", "33", "40", "51"],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service amendment",
+          "textIncludes": ["no service"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://rt.pasadenatransit.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf"
+    },
+    {
+      "type": "web",
+      "url": "https://rt.pasadenatransit.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "10": ["10"],
+        "20cc": ["20", "20cc"],
+        "20cw": ["20", "20cw"],
+        "31": ["31"],
+        "32": ["32"],
+        "33": ["33"],
+        "40": ["40"],
+        "51": ["51"],
+        "51s": ["51", "51s"],
+        "52": ["52"],
+        "53": ["53"],
+        "60": ["60"]
+      },
+      "cloudflareMaxCrawlPages": 1
+    },
+    {
+      "type": "web",
+      "url": "https://www.cityofpasadena.net/pasadena-transit/news/",
+      "parser": "wordpress-service-news",
+      "routeNames": {
+        "10": ["10"],
+        "20cc": ["20", "20cc"],
+        "20cw": ["20", "20cw"],
+        "31": ["31"],
+        "32": ["32"],
+        "33": ["33"],
+        "40": ["40"],
+        "51": ["51"],
+        "51s": ["51", "51s"],
+        "52": ["52"],
+        "53": ["53"],
+        "60": ["60"]
+      },
+      "maxAgeMinutes": 86400,
+      "cloudflareMaxCrawlPages": 8,
+      "requestTimeoutMs": 8000
+    }
+  ]
+}

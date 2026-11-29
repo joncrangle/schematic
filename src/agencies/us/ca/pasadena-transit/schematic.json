@@ -1,0 +1,871 @@
+{
+  "viewBoxWidth": 1720,
+  "viewBoxHeight": 1250,
+  "lines": [
+    {
+      "id": "10",
+      "name": "Old Pasadena - PCC - Allen Station",
+      "color": "#C5003E",
+      "points": [
+        {
+          "x": 380,
+          "y": 730
+        },
+        {
+          "x": 990,
+          "y": 730
+        },
+        {
+          "x": 990,
+          "y": 850
+        },
+        {
+          "x": 1100,
+          "y": 850
+        },
+        {
+          "x": 1100,
+          "y": 590
+        }
+      ]
+    },
+    {
+      "id": "20cw",
+      "name": "Clockwise Lake - Fair Oaks",
+      "color": "#4259A8",
+      "points": [
+        {
+          "x": 644,
+          "y": 210
+        },
+        {
+          "x": 974,
+          "y": 210
+        },
+        {
+          "x": 974,
+          "y": 970
+        },
+        {
+          "x": 644,
+          "y": 970
+        },
+        {
+          "x": 644,
+          "y": 210
+        }
+      ]
+    },
+    {
+      "id": "20cc",
+      "name": "Counterclockwise Fair Oaks - Lake",
+      "color": "#4259A8",
+      "points": [
+        {
+          "x": 656,
+          "y": 222
+        },
+        {
+          "x": 656,
+          "y": 958
+        },
+        {
+          "x": 962,
+          "y": 958
+        },
+        {
+          "x": 962,
+          "y": 222
+        },
+        {
+          "x": 656,
+          "y": 222
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "NW Pasadena - Foothill Blvd - SMV Station",
+      "color": "#215732",
+      "points": [
+        {
+          "x": 632,
+          "y": 217
+        },
+        {
+          "x": 620,
+          "y": 229
+        },
+        {
+          "x": 620,
+          "y": 378
+        },
+        {
+          "x": 1188,
+          "y": 378
+        },
+        {
+          "x": 1188,
+          "y": 690
+        },
+        {
+          "x": 1466,
+          "y": 690
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "NW Pasadena - New York - SMV Station",
+      "color": "#009639",
+      "points": [
+        {
+          "x": 632,
+          "y": 217
+        },
+        {
+          "x": 632,
+          "y": 390
+        },
+        {
+          "x": 1200,
+          "y": 390
+        },
+        {
+          "x": 1200,
+          "y": 270
+        },
+        {
+          "x": 1260,
+          "y": 270
+        },
+        {
+          "x": 1480,
+          "y": 490
+        },
+        {
+          "x": 1480,
+          "y": 690
+        },
+        {
+          "x": 1466,
+          "y": 690
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "name": "Highland Park - SMV Station",
+      "color": "#6B6F2A",
+      "points": [
+        {
+          "x": 260,
+          "y": 1110
+        },
+        {
+          "x": 280,
+          "y": 1110
+        },
+        {
+          "x": 360,
+          "y": 1030
+        },
+        {
+          "x": 360,
+          "y": 824
+        },
+        {
+          "x": 440,
+          "y": 744
+        },
+        {
+          "x": 680,
+          "y": 744
+        },
+        {
+          "x": 680,
+          "y": 490
+        },
+        {
+          "x": 520,
+          "y": 490
+        },
+        {
+          "x": 520,
+          "y": 402
+        },
+        {
+          "x": 1212,
+          "y": 402
+        },
+        {
+          "x": 1212,
+          "y": 504
+        },
+        {
+          "x": 1420,
+          "y": 504
+        },
+        {
+          "x": 1466,
+          "y": 550
+        },
+        {
+          "x": 1466,
+          "y": 690
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Old Pasadena - SMV Station",
+      "color": "#DC4405",
+      "points": [
+        {
+          "x": 692,
+          "y": 790
+        },
+        {
+          "x": 692,
+          "y": 590
+        },
+        {
+          "x": 1100,
+          "y": 590
+        },
+        {
+          "x": 1100,
+          "y": 518
+        },
+        {
+          "x": 1406,
+          "y": 518
+        },
+        {
+          "x": 1452,
+          "y": 564
+        },
+        {
+          "x": 1452,
+          "y": 690
+        },
+        {
+          "x": 1466,
+          "y": 690
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "name": "So. Raymond - Linda Vista - Art Center",
+      "color": "#005EB8",
+      "points": [
+        {
+          "x": 260,
+          "y": 330
+        },
+        {
+          "x": 360,
+          "y": 330
+        },
+        {
+          "x": 360,
+          "y": 450
+        },
+        {
+          "x": 440,
+          "y": 530
+        },
+        {
+          "x": 668,
+          "y": 530
+        },
+        {
+          "x": 668,
+          "y": 964
+        },
+        {
+          "x": 656,
+          "y": 964
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "art-center",
+      "name": "Art Center College of Design",
+      "x": 260,
+      "y": 330,
+      "lines": ["51"],
+      "label": {
+        "x": 300,
+        "y": 292,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodbury-fair-oaks",
+      "name": "Fair Oaks & Woodbury",
+      "x": 642,
+      "y": 217,
+      "lines": ["20cw", "20cc", "31", "32"],
+      "label": {
+        "x": 642,
+        "y": 180,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "washington-fair-oaks",
+      "name": "Washington & Fair Oaks",
+      "x": 650,
+      "y": 390,
+      "lines": ["20cw", "20cc", "31", "32", "33"],
+      "label": {
+        "x": 590,
+        "y": 352,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-lake",
+      "name": "Washington & Lake",
+      "x": 968,
+      "y": 390,
+      "lines": ["20cw", "20cc", "31", "32", "33"],
+      "label": {
+        "x": 935,
+        "y": 352,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-altadena",
+      "name": "Washington & Altadena",
+      "x": 1200,
+      "y": 390,
+      "lines": ["31", "32", "33"],
+      "label": {
+        "x": 1172,
+        "y": 432,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "villa-lake",
+      "name": "Villa & Lake",
+      "x": 968,
+      "y": 590,
+      "lines": ["20cw", "20cc", "40"],
+      "label": {
+        "x": 935,
+        "y": 560,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "allen",
+      "name": "Allen Station",
+      "x": 1100,
+      "y": 590,
+      "lines": ["10", "40"],
+      "label": {
+        "x": 1076,
+        "y": 630,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "memorial-park",
+      "name": "Memorial Park Station",
+      "x": 668,
+      "y": 630,
+      "lines": ["20cw", "20cc", "33", "40", "51"],
+      "label": {
+        "x": 612,
+        "y": 630,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "colorado-fair-oaks",
+      "name": "Colorado & Fair Oaks",
+      "x": 560,
+      "y": 737,
+      "lines": ["10", "33"],
+      "label": {
+        "x": 612,
+        "y": 708,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "green-terrace",
+      "name": "Green & Terrace",
+      "x": 380,
+      "y": 730,
+      "lines": ["10"],
+      "label": {
+        "x": 380,
+        "y": 704,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "green-arroyo",
+      "name": "Green & Arroyo Pkwy",
+      "x": 692,
+      "y": 790,
+      "lines": ["40"],
+      "label": {
+        "x": 718,
+        "y": 794,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lake-colorado",
+      "name": "Lake & Colorado",
+      "x": 968,
+      "y": 730,
+      "lines": ["10", "20cw", "20cc"],
+      "label": {
+        "x": 944,
+        "y": 708,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "del-mar-hill",
+      "name": "Del Mar & Hill",
+      "x": 1040,
+      "y": 850,
+      "lines": ["10"],
+      "label": {
+        "x": 1048,
+        "y": 882,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "del-mar",
+      "name": "Del Mar Station",
+      "x": 656,
+      "y": 870,
+      "lines": ["20cw", "20cc", "51"],
+      "label": {
+        "x": 612,
+        "y": 870,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "glenarm",
+      "name": "Raymond & Glenarm",
+      "x": 656,
+      "y": 964,
+      "lines": ["20cw", "20cc", "51"],
+      "label": {
+        "x": 656,
+        "y": 1004,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "york-avenue-64",
+      "name": "York & Avenue 64",
+      "x": 360,
+      "y": 970,
+      "lines": ["33"],
+      "label": {
+        "x": 386,
+        "y": 974,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "highland-park",
+      "name": "Highland Park",
+      "x": 260,
+      "y": 1110,
+      "lines": ["33"],
+      "label": {
+        "x": 260,
+        "y": 1146,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sierra-madre-villa",
+      "name": "Sierra Madre Villa Station",
+      "x": 1466,
+      "y": 690,
+      "lines": ["31", "32", "33", "40"],
+      "label": {
+        "x": 1466,
+        "y": 734,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "10": ["green-terrace", "colorado-fair-oaks", "lake-colorado", "del-mar-hill", "allen"],
+    "20cw": [
+      "woodbury-fair-oaks",
+      "washington-lake",
+      "villa-lake",
+      "lake-colorado",
+      "glenarm",
+      "del-mar",
+      "memorial-park",
+      "washington-fair-oaks"
+    ],
+    "20cc": [
+      "woodbury-fair-oaks",
+      "washington-fair-oaks",
+      "memorial-park",
+      "del-mar",
+      "glenarm",
+      "lake-colorado",
+      "villa-lake",
+      "washington-lake"
+    ],
+    "31": [
+      "woodbury-fair-oaks",
+      "washington-fair-oaks",
+      "washington-lake",
+      "washington-altadena",
+      "sierra-madre-villa"
+    ],
+    "32": [
+      "woodbury-fair-oaks",
+      "washington-fair-oaks",
+      "washington-lake",
+      "washington-altadena",
+      "sierra-madre-villa"
+    ],
+    "33": [
+      "highland-park",
+      "york-avenue-64",
+      "colorado-fair-oaks",
+      "memorial-park",
+      "washington-fair-oaks",
+      "washington-lake",
+      "washington-altadena",
+      "sierra-madre-villa"
+    ],
+    "40": ["green-arroyo", "memorial-park", "villa-lake", "allen", "sierra-madre-villa"],
+    "51": ["art-center", "memorial-park", "del-mar", "glenarm"]
+  },
+  "stationAliases": {
+    "Art Center Parking Lot": "art-center",
+    "Art Center Main Building": "art-center",
+    "Fair Oaks Ave & Woodbury Rd": "woodbury-fair-oaks",
+    "Washington Blvd & Fair Oaks Ave": "washington-fair-oaks",
+    "Fair Oaks Ave & Washington Blvd": "washington-fair-oaks",
+    "Washington Blvd & Lake Ave": "washington-lake",
+    "Lake Ave & Washington Blvd": "washington-lake",
+    "Washington Blvd & Altadena Dr": "washington-altadena",
+    "Altadena Dr & Washington Blvd": "washington-altadena",
+    "Villa St & Lake Ave": "villa-lake",
+    "Lake Ave & Villa St": "villa-lake",
+    "Allen Ave & Corson St": "allen",
+    "Corson St & Sierra Bonita Ave": "allen",
+    "Maple St & Allen Ave": "allen",
+    "Allen Ave & Maple St": "allen",
+    "Raymond Ave & Holly St": "memorial-park",
+    "Colorado Blvd & Fair Oaks Ave": "colorado-fair-oaks",
+    "Green St & Terrace Dr": "green-terrace",
+    "Green St & Arroyo Pkwy": "green-arroyo",
+    "Lake Ave & Colorado Blvd": "lake-colorado",
+    "Colorado Blvd & Lake Ave": "lake-colorado",
+    "Del Mar Blvd & Hill Ave": "del-mar-hill",
+    "Raymond Ave & Del Mar Blvd": "del-mar",
+    "Fair Oaks Ave & Del Mar Blvd": "del-mar",
+    "Raymond Ave & Glenarm St": "glenarm",
+    "Glenarm St & Fair Oaks Ave": "glenarm",
+    "Arroyo Pkwy & Glenarm St": "glenarm",
+    "York Blvd & Avenue 64": "york-avenue-64",
+    "Avenue 64 & York Blvd": "york-avenue-64",
+    "Avenue 57 & Marmion Way": "highland-park",
+    "Sierra Madre Villa Station": "sierra-madre-villa",
+    "Sierra Madre Villa Station layover": "sierra-madre-villa"
+  },
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1134,
+      "y": 770,
+      "color": "#C5003E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20cw",
+      "num": "20cw",
+      "x": 1008,
+      "y": 470,
+      "color": "#4259A8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20cc",
+      "num": "20cc",
+      "x": 928,
+      "y": 470,
+      "color": "#4259A8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 1330,
+      "y": 724,
+      "color": "#215732",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 1396,
+      "y": 356,
+      "color": "#009639",
+      "textColor": "#000000"
+    },
+    {
+      "line": "33",
+      "num": "33",
+      "x": 326,
+      "y": 900,
+      "color": "#6B6F2A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 1300,
+      "y": 552,
+      "color": "#DC4405",
+      "textColor": "#000000"
+    },
+    {
+      "line": "51",
+      "num": "51",
+      "x": 326,
+      "y": 400,
+      "color": "#005EB8",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 120,
+      "maxX": 1620,
+      "minY": 50,
+      "maxY": 1200
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.19336,
+    "refLonEast": -118.081509,
+    "refXWest": 260,
+    "refXEast": 1466,
+    "refLatNorth": 34.182896,
+    "refLatSouth": 34.110411,
+    "refYNorth": 217,
+    "refYSouth": 1110
+  },
+  "stationIndex": [
+    {
+      "id": "allen",
+      "schematicId": "allen",
+      "name": "Allen Station",
+      "lat": 34.15335,
+      "lon": -118.113,
+      "lines": ["10", "40"],
+      "platformIds": ["582", "584", "637", "644"],
+      "departureRouteIds": ["10", "40"]
+    },
+    {
+      "id": "art-center",
+      "schematicId": "art-center",
+      "name": "Art Center College of Design",
+      "lat": 34.168803,
+      "lon": -118.185589,
+      "lines": ["51"],
+      "platformIds": ["428", "429"],
+      "departureRouteIds": ["51", "52"]
+    },
+    {
+      "id": "colorado-fair-oaks",
+      "schematicId": "colorado-fair-oaks",
+      "name": "Colorado & Fair Oaks",
+      "lat": 34.145688,
+      "lon": -118.149901,
+      "lines": ["10", "33"],
+      "platformIds": ["39", "48"],
+      "departureRouteIds": ["10", "33"]
+    },
+    {
+      "id": "del-mar-hill",
+      "schematicId": "del-mar-hill",
+      "name": "Del Mar & Hill",
+      "lat": 34.141823,
+      "lon": -118.121735,
+      "lines": ["10"],
+      "platformIds": ["109", "111"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "del-mar",
+      "schematicId": "del-mar",
+      "name": "Del Mar Station",
+      "lat": 34.141434,
+      "lon": -118.148956,
+      "lines": ["20cc", "20cw", "51"],
+      "platformIds": ["579", "580", "607"],
+      "departureRouteIds": ["20cc", "20cw", "51", "52", "53"]
+    },
+    {
+      "id": "woodbury-fair-oaks",
+      "schematicId": "woodbury-fair-oaks",
+      "name": "Fair Oaks & Woodbury",
+      "lat": 34.182796,
+      "lon": -118.150935,
+      "lines": ["20cc", "20cw", "31", "32"],
+      "platformIds": ["147", "148"],
+      "departureRouteIds": ["20cc", "20cw", "31", "32"]
+    },
+    {
+      "id": "524",
+      "schematicId": "green-arroyo",
+      "name": "Green & Arroyo Pkwy",
+      "lat": 34.144441,
+      "lon": -118.14787,
+      "lines": ["40"],
+      "platformIds": ["524"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "521",
+      "schematicId": "green-terrace",
+      "name": "Green & Terrace",
+      "lat": 34.144646,
+      "lon": -118.15728,
+      "lines": ["10"],
+      "platformIds": ["521"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "748",
+      "schematicId": "highland-park",
+      "name": "Highland Park",
+      "lat": 34.110364,
+      "lon": -118.19336,
+      "lines": ["33"],
+      "platformIds": ["748"],
+      "departureRouteIds": ["33"]
+    },
+    {
+      "id": "lake-colorado",
+      "schematicId": "lake-colorado",
+      "name": "Lake & Colorado",
+      "lat": 34.145339,
+      "lon": -118.132519,
+      "lines": ["10", "20cc", "20cw"],
+      "platformIds": ["27", "58", "636"],
+      "departureRouteIds": ["10", "20cc", "20cw"]
+    },
+    {
+      "id": "memorial-park",
+      "schematicId": "memorial-park",
+      "name": "Memorial Park Station",
+      "lat": 34.147754,
+      "lon": -118.149024,
+      "lines": ["20cc", "20cw", "33", "40", "51"],
+      "platformIds": ["570", "689"],
+      "departureRouteIds": ["20cc", "20cw", "33", "40", "51", "51s", "52", "53"]
+    },
+    {
+      "id": "glenarm",
+      "schematicId": "glenarm",
+      "name": "Raymond & Glenarm",
+      "lat": 34.127674,
+      "lon": -118.147432,
+      "lines": ["20cc", "20cw", "51"],
+      "platformIds": ["534", "535", "536", "633"],
+      "departureRouteIds": ["20cc", "20cw", "51", "52"]
+    },
+    {
+      "id": "sierra-madre-villa",
+      "schematicId": "sierra-madre-villa",
+      "name": "Sierra Madre Villa Station",
+      "lat": 34.148866,
+      "lon": -118.07973,
+      "lines": ["31", "32", "33", "40"],
+      "platformIds": ["759", "80"],
+      "departureRouteIds": ["31", "32", "33", "40", "60"]
+    },
+    {
+      "id": "villa-lake",
+      "schematicId": "villa-lake",
+      "name": "Villa & Lake",
+      "lat": 34.154334,
+      "lon": -118.13343,
+      "lines": ["20cc", "20cw", "40"],
+      "platformIds": ["213", "214", "220", "221", "222"],
+      "departureRouteIds": ["20cc", "20cw", "40"]
+    },
+    {
+      "id": "washington-altadena",
+      "schematicId": "washington-altadena",
+      "name": "Washington & Altadena",
+      "lat": 34.169703,
+      "lon": -118.098211,
+      "lines": ["31", "32", "33"],
+      "platformIds": ["281", "282", "635"],
+      "departureRouteIds": ["31", "32", "33"]
+    },
+    {
+      "id": "washington-fair-oaks",
+      "schematicId": "washington-fair-oaks",
+      "name": "Washington & Fair Oaks",
+      "lat": 34.169172,
+      "lon": -118.1506,
+      "lines": ["20cc", "20cw", "31", "32", "33"],
+      "platformIds": ["157", "158", "162", "163"],
+      "departureRouteIds": ["20cc", "20cw", "31", "32", "33"]
+    },
+    {
+      "id": "washington-lake",
+      "schematicId": "washington-lake",
+      "name": "Washington & Lake",
+      "lat": 34.169318,
+      "lon": -118.132107,
+      "lines": ["20cc", "20cw", "31", "32", "33"],
+      "platformIds": ["199", "200", "201", "202"],
+      "departureRouteIds": ["20cc", "20cw", "31", "32", "33"]
+    },
+    {
+      "id": "york-avenue-64",
+      "schematicId": "york-avenue-64",
+      "name": "York & Avenue 64",
+      "lat": 34.114777,
+      "lon": -118.181187,
+      "lines": ["33"],
+      "platformIds": ["740", "741"],
+      "departureRouteIds": ["33"]
+    }
+  ]
+}
