@@ -1,6 +1,6 @@
 use crate::gtfs::TimeRange;
-use chrono::{Datelike, NaiveDate};
-use chrono_tz::Tz;
+use crate::util::zone::Zone;
+use chrono::NaiveDate;
 
 pub struct ParsedTime {
     pub hour: u32,
@@ -41,7 +41,7 @@ const TWO_WORD_TERMINAL_PREPOSITION: [&str; 2] = ["up", "to"];
 /// reason, leaving the posting date as the honest opening.
 pub fn parse_period_lexical(
     when: Option<&str>,
-    time_zone: &Tz,
+    time_zone: &Zone,
     default_year: i32,
 ) -> Vec<TimeRange> {
     let text = match when {
@@ -264,7 +264,7 @@ pub fn make_zoned_timestamp(
     date: NaiveDate,
     time: Option<&ParsedTime>,
     end_of_day: bool,
-    time_zone: &Tz,
+    time_zone: &Zone,
 ) -> u64 {
     let (hour, minute) = match time {
         Some(t) => t.to_24_hour(),
@@ -274,14 +274,12 @@ pub fn make_zoned_timestamp(
         ),
     };
 
-    let (name, data) = jiff_tzdb::get(time_zone.name()).expect("timezone exists in bundled tzdb");
-    let zone = jiff::tz::TimeZone::tzif(name, data).expect("valid bundled tzdb");
-    let date = jiff::civil::date(date.year() as i16, date.month() as i8, date.day() as i8);
-    let wall = date.at(hour as i8, minute as i8, if end_of_day { 59 } else { 0 }, 0);
-    zone.to_ambiguous_timestamp(wall)
-        .compatible()
-        .expect("valid local time")
-        .as_second() as u64
+    let wall = date
+        .and_hms_opt(hour, minute, if end_of_day { 59 } else { 0 })
+        .expect("valid wall clock");
+    time_zone
+        .compatible_timestamp(wall)
+        .expect("valid local time") as u64
 }
 
 #[cfg(test)]
@@ -290,7 +288,7 @@ mod tests {
 
     #[test]
     fn resolves_daylight_saving_gaps_and_overlaps() {
-        let zone = chrono_tz::America::Toronto;
+        let zone = Zone::TORONTO;
         let spring = NaiveDate::from_ymd_opt(2026, 3, 8).unwrap();
         let autumn = NaiveDate::from_ymd_opt(2026, 11, 1).unwrap();
         let clock = |hour| ParsedTime {
@@ -311,7 +309,7 @@ mod tests {
     #[test]
     fn test_parse_period_lexical() {
         let text = "Monday, March 16th to Friday, March 20th, 2026 6:00 p.m.";
-        let ranges = parse_period_lexical(Some(text), &chrono_tz::America::Toronto, 2026);
+        let ranges = parse_period_lexical(Some(text), &Zone::TORONTO, 2026);
         assert_eq!(ranges.len(), 1);
 
         let range = &ranges[0];

@@ -1,6 +1,6 @@
 use super::strip_html::strip_html;
+use crate::util::zone::Zone;
 use chrono::{NaiveDate, TimeZone};
-use chrono_tz::Tz;
 use scraper::{ElementRef, Html, Selector};
 use serde_json::{Value, json};
 use std::io;
@@ -45,7 +45,7 @@ pub fn index_urls(html: &str, source: &str) -> Result<Option<Vec<String>>, io::E
     }
     Ok(Some(urls))
 }
-fn service_time(text: &str, year: i32, zone: &Tz) -> Result<Option<i64>, io::Error> {
+fn service_time(text: &str, year: i32, zone: &Zone) -> Result<Option<i64>, io::Error> {
     if rx("(?i)indéterminée?|nouvel ordre").is_match(text) {
         return Ok(None);
     }
@@ -97,7 +97,7 @@ fn iso(n: i64) -> String {
 pub fn decode_detail(
     html: &str,
     source: &str,
-    zone: &Tz,
+    zone: &Zone,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
     stop_names: &std::collections::BTreeMap<String, Vec<String>>,
 ) -> Result<Option<Value>, io::Error> {

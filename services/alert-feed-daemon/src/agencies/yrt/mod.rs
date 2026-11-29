@@ -16,7 +16,7 @@ pub async fn scrape_feed(
             route_extractor: parse_yrt_routes,
             // Postings state their own period, so nothing needs ageing out.
             max_age_minutes: None,
-            time_zone: &chrono_tz::America::Toronto,
+            time_zone: &crate::util::zone::Zone::TORONTO,
         },
     )
     .await

@@ -21,7 +21,7 @@ pub async fn scrape_feed(
             advisories_url: ADVISORIES_URL,
             route_extractor: parse_standard_route_tokens,
             max_age_minutes: Some(MILTON_MAX_AGE_MINUTES),
-            time_zone: &chrono_tz::America::Toronto,
+            time_zone: &crate::util::zone::Zone::TORONTO,
         },
     )
     .await

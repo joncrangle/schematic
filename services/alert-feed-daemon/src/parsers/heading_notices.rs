@@ -280,7 +280,7 @@ pub fn decode(
     source: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
     stop_names: &std::collections::BTreeMap<String, Vec<String>>,
-    time_zone: &chrono_tz::Tz,
+    time_zone: &crate::util::zone::Zone,
 ) -> Result<Value, io::Error> {
     decode_with_reference(
         html,
@@ -297,7 +297,7 @@ pub fn decode_with_reference(
     source: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
     stop_names: &std::collections::BTreeMap<String, Vec<String>>,
-    time_zone: &chrono_tz::Tz,
+    time_zone: &crate::util::zone::Zone,
     declarations: SourceDeclarations<'_>,
 ) -> Result<Value, io::Error> {
     decode_at(
@@ -362,7 +362,7 @@ fn featured_body(
     source: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
     stop_names: &std::collections::BTreeMap<String, Vec<String>>,
-    time_zone: &chrono_tz::Tz,
+    time_zone: &crate::util::zone::Zone,
     now_ms: i64,
     declarations: SourceDeclarations<'_>,
 ) -> Result<Value, io::Error> {
@@ -388,7 +388,7 @@ fn decode_at(
     source: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
     stop_names: &std::collections::BTreeMap<String, Vec<String>>,
-    time_zone: &chrono_tz::Tz,
+    time_zone: &crate::util::zone::Zone,
     now_ms: i64,
     declarations: SourceDeclarations<'_>,
 ) -> Result<Value, io::Error> {
@@ -439,7 +439,7 @@ fn decode_body_at(
     source: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
     stop_names: &std::collections::BTreeMap<String, Vec<String>>,
-    time_zone: &chrono_tz::Tz,
+    time_zone: &crate::util::zone::Zone,
     now_ms: i64,
     declarations: SourceDeclarations<'_>,
 ) -> Result<Value, io::Error> {
@@ -461,7 +461,7 @@ fn decode_notice_board(
     source: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
     stop_names: &std::collections::BTreeMap<String, Vec<String>>,
-    time_zone: &chrono_tz::Tz,
+    time_zone: &crate::util::zone::Zone,
     now_ms: i64,
     declarations: SourceDeclarations<'_>,
 ) -> Result<Value, io::Error> {
@@ -916,7 +916,7 @@ fn transit_notice_board(
     html: &str,
     source: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
-    time_zone: &chrono_tz::Tz,
+    time_zone: &crate::util::zone::Zone,
 ) -> Result<Option<Value>, io::Error> {
     let document = Html::parse_document(html);
     let selector = Selector::parse(".paragraph--type--transit-service-notice").unwrap();
@@ -1091,7 +1091,7 @@ fn transit_notice_board(
 
 fn labelled_notice_period(
     description: &str,
-    time_zone: &chrono_tz::Tz,
+    time_zone: &crate::util::zone::Zone,
 ) -> Result<Option<(i64, Option<i64>)>, io::Error> {
     use crate::util::time::{extract_dates, extract_times, make_zoned_timestamp};
     if !description
@@ -1253,7 +1253,7 @@ fn decode_update_cards(
     source: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
     stop_names: &std::collections::BTreeMap<String, Vec<String>>,
-    time_zone: &chrono_tz::Tz,
+    time_zone: &crate::util::zone::Zone,
     now_ms: i64,
     publication_reference: Option<&PublicationReference>,
 ) -> Result<Option<Value>, io::Error> {
@@ -1497,7 +1497,7 @@ fn decode_route_list_article(
     main: ElementRef<'_>,
     source: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
-    time_zone: &chrono_tz::Tz,
+    time_zone: &crate::util::zone::Zone,
 ) -> Result<Option<Value>, io::Error> {
     use chrono::Datelike;
     let sel = |s: &str| Selector::parse(s).unwrap();
@@ -1596,7 +1596,7 @@ fn decode_published_article(
     source: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
     stop_names: &std::collections::BTreeMap<String, Vec<String>>,
-    time_zone: &chrono_tz::Tz,
+    time_zone: &crate::util::zone::Zone,
 ) -> Result<Option<Value>, io::Error> {
     use chrono::Datelike;
     let meta_sel = Selector::parse(".gs-news-details-meta").unwrap();
@@ -1717,7 +1717,7 @@ pub async fn scrape(
     url: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
     stop_names: &std::collections::BTreeMap<String, Vec<String>>,
-    time_zone: &chrono_tz::Tz,
+    time_zone: &crate::util::zone::Zone,
     declarations: SourceDeclarations<'_>,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let html = client
