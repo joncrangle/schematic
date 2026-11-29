@@ -15,15 +15,51 @@
   "bounds": [
     {
       "minLat": 44.8125,
-      "maxLat": 44.978,
+      "maxLat": 44.89,
       "minLon": -93.6045,
+      "maxLon": -93.398
+    },
+    {
+      "minLat": 44.8795,
+      "maxLat": 44.885,
+      "minLon": -93.327,
+      "maxLon": -93.317
+    },
+    {
+      "minLat": 44.8535,
+      "maxLat": 44.866,
+      "minLon": -93.362,
+      "maxLon": -93.236
+    },
+    {
+      "minLat": 44.872,
+      "maxLat": 44.882,
+      "minLon": -93.229,
       "maxLon": -93.2035
     },
     {
+      "minLat": 44.946,
+      "maxLat": 44.951,
+      "minLon": -93.277,
+      "maxLon": -93.272
+    },
+    {
+      "minLat": 44.971,
+      "maxLat": 44.978,
+      "minLon": -93.2815,
+      "maxLon": -93.2565
+    },
+    {
       "minLat": 44.978,
-      "maxLat": 44.9835,
-      "minLon": -93.2735,
-      "maxLon": -93.2035
+      "maxLat": 44.983,
+      "minLon": -93.2705,
+      "maxLon": -93.2575
+    },
+    {
+      "minLat": 44.971,
+      "maxLat": 44.975,
+      "minLon": -93.245,
+      "maxLon": -93.2255
     }
   ],
   "cityPresets": [
