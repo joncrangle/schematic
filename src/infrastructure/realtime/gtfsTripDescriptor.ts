@@ -20,6 +20,7 @@ export function decodeTripDescriptor(
   let directionId: number | undefined;
   let extensionDirection: 0 | 1 | undefined;
   let canceled = false;
+  let deleted = false;
   let startDate: string | undefined, startTime: string | undefined;
   while (reader.hasMore()) {
     const tag = reader.readTag();
@@ -30,8 +31,11 @@ export function decodeTripDescriptor(
     else if (field === 3 && wire === 2) startDate = reader.readString().trim() || undefined;
     else if (field === 5 && wire === 2) routeId = reader.readString().trim() || undefined;
     else if (field === 6 && wire === 0) directionId = reader.readVarint();
-    else if (field === 4 && wire === 0) canceled = reader.readVarint() === 3;
-    else if (field === directionExtension?.fieldNumber && wire === 2) {
+    else if (field === 4 && wire === 0) {
+      const relationship = reader.readVarint();
+      canceled = relationship === 3;
+      deleted = relationship === 7;
+    } else if (field === directionExtension?.fieldNumber && wire === 2) {
       const extension = reader.readSubReader();
       while (extension.hasMore()) {
         const nested = extension.readTag();
@@ -61,6 +65,7 @@ export function decodeTripDescriptor(
     routeId: routeId ?? joined?.routeId,
     directionId: joined?.directionId ?? directionId ?? extensionDirection,
     canceled,
+    deleted,
     affectedTripId,
     startDate,
     startTime,
