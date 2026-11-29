@@ -138,6 +138,21 @@ station names in the copy resolve through `stopNames`. Responsive copies of the
 same paragraph are deduplicated. Unmapped notices and unrecognized empty boards
 fail the source. Equipment outages remain station-scoped.
 
+## CMS collapsible notices
+
+The `cms-collapsible-notices` JSON parser reads a CMS page document whose
+`content` string holds the rider page's HTML, for pages that fill themselves
+from that document in the browser. Each `collapsible-item` panel becomes a
+notice from its `collapsible-item-title` and `collapsible-item-body`, with the
+body's absolute links appended. Notices stay active while published; prose
+dates and effects are never inferred. `stopNames` maps feed stop IDs to station
+aliases, and a headline naming one keeps that notice at the station, unless it
+describes a line range (`between`, `north of`, `south of`, `from … to`). Text or
+images outside the panels (the page's `h1` aside), and a body with nothing
+readable, mark the read partial. There is no verified empty marker, so a page
+without panels fails, as does a panel with a missing title or body or a repeated
+identity. The daemon validates and forwards the original document.
+
 ## RSS sources
 
 RSS entries expire by publication age and must declare `maxAgeMinutes`. A
@@ -385,6 +400,21 @@ an unmapped value marks the read partial and is withheld if none of its values
 map. An unreadable period keeps the posting and marks the read partial. The
 category feeds interpretation rules, and each description ends with the detail
 link. The daemon accepts the same `routeNames` and requires `timeZone`.
+
+### `route-alert-cards`
+
+Reads `.route-alert` cards, each with a `.title` route label, a `.description`,
+a labelled `.start-date`, an optional `.end-date` and an optional
+`.route-variant`. Dates read as `Nov 23, 2026 8:00am` in the agency time zone. A
+card with no end stamp, or `Until further notice`, stays active while listed.
+`Route <number>` labels are their own route IDs; `routeNames` maps canonical IDs
+to other published labels. Cards repeating one notice and period under several
+routes become one alert. No effect is inferred, so declare interpretation rules.
+A card with an unmapped label is withheld, and an unreadable or reversed period
+keeps the notice active; both mark the read partial. A page without cards, one
+without its closing tag, or a card missing its label, description or start fails,
+so an empty page never reads as no service impact. The daemon accepts the same
+`routeNames` and requires `timeZone`.
 
 ## Keyed service notice boards
 

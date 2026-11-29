@@ -1,0 +1,810 @@
+{
+  "viewBoxWidth": 1760,
+  "viewBoxHeight": 2000,
+  "lines": [
+    {
+      "id": "SUN",
+      "name": "SunRunner",
+      "color": "#F4814D",
+      "points": [
+        {
+          "x": 1360,
+          "y": 1440
+        },
+        {
+          "x": 960,
+          "y": 1440
+        },
+        {
+          "x": 900,
+          "y": 1500
+        },
+        {
+          "x": 650,
+          "y": 1500
+        },
+        {
+          "x": 520,
+          "y": 1630
+        },
+        {
+          "x": 520,
+          "y": 1670
+        },
+        {
+          "x": 600,
+          "y": 1750
+        }
+      ]
+    },
+    {
+      "id": "SBT",
+      "name": "Suncoast Beach Trolley",
+      "color": "#88171A",
+      "points": [
+        {
+          "x": 320,
+          "y": 200
+        },
+        {
+          "x": 240,
+          "y": 200
+        },
+        {
+          "x": 180,
+          "y": 260
+        },
+        {
+          "x": 180,
+          "y": 1290
+        },
+        {
+          "x": 520,
+          "y": 1630
+        }
+      ]
+    },
+    {
+      "id": "CAT",
+      "name": "Central Avenue Trolley",
+      "color": "#88171A",
+      "points": [
+        {
+          "x": 900,
+          "y": 1500
+        },
+        {
+          "x": 1380,
+          "y": 1500
+        },
+        {
+          "x": 1440,
+          "y": 1440
+        }
+      ]
+    },
+    {
+      "id": "SPK",
+      "name": "Spark",
+      "color": "#F4814D",
+      "points": [
+        {
+          "x": 900,
+          "y": 1500
+        },
+        {
+          "x": 900,
+          "y": 1750
+        },
+        {
+          "x": 820,
+          "y": 1830
+        }
+      ]
+    },
+    {
+      "id": "727",
+      "name": "727 Airport Express",
+      "color": "#9063CD",
+      "points": [
+        {
+          "x": 1440,
+          "y": 1440
+        },
+        {
+          "x": 1360,
+          "y": 1440
+        },
+        {
+          "x": 1560,
+          "y": 1240
+        },
+        {
+          "x": 1560,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#E7519D",
+      "points": [
+        {
+          "x": 950,
+          "y": 800
+        },
+        {
+          "x": 1150,
+          "y": 1000
+        },
+        {
+          "x": 1150,
+          "y": 1750
+        },
+        {
+          "x": 900,
+          "y": 1750
+        }
+      ]
+    },
+    {
+      "id": "59",
+      "name": "Route 59",
+      "color": "#0072CE",
+      "points": [
+        {
+          "x": 180,
+          "y": 800
+        },
+        {
+          "x": 950,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "Route 60",
+      "color": "#E7519D",
+      "points": [
+        {
+          "x": 320,
+          "y": 200
+        },
+        {
+          "x": 760,
+          "y": 200
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "park-street-terminal",
+      "name": "Park Street Terminal",
+      "x": 320,
+      "y": 200,
+      "lines": ["SBT", "60"],
+      "label": {
+        "x": 320,
+        "y": 165,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clearwater-mall",
+      "name": "Clearwater Mall",
+      "x": 760,
+      "y": 200,
+      "lines": ["60"],
+      "label": {
+        "x": 785,
+        "y": 200,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sand-key",
+      "name": "Sand Key",
+      "x": 180,
+      "y": 420,
+      "lines": ["SBT"],
+      "label": {
+        "x": 205,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "indian-rocks-beach",
+      "name": "Indian Rocks Beach",
+      "x": 180,
+      "y": 800,
+      "lines": ["SBT", "59"],
+      "label": {
+        "x": 205,
+        "y": 838,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "largo-mall",
+      "name": "Largo Mall",
+      "x": 560,
+      "y": 800,
+      "lines": ["59"],
+      "label": {
+        "x": 560,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "psta-complex",
+      "name": "PSTA 34th Street Complex",
+      "x": 950,
+      "y": 800,
+      "lines": ["59", "4"],
+      "label": {
+        "x": 950,
+        "y": 765,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gateway-mall",
+      "name": "Gateway Mall",
+      "x": 1070,
+      "y": 920,
+      "lines": ["4"],
+      "label": {
+        "x": 1095,
+        "y": 910,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "madeira-beach",
+      "name": "Madeira Beach",
+      "x": 300,
+      "y": 1410,
+      "lines": ["SBT"],
+      "label": {
+        "x": 325,
+        "y": 1398,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gulf-boulevard-75th-avenue",
+      "name": "Gulf Blvd & 75th Ave",
+      "x": 520,
+      "y": 1630,
+      "lines": ["SBT", "SUN"],
+      "label": {
+        "x": 488,
+        "y": 1648,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gulf-boulevard-47th-avenue",
+      "name": "4700 Gulf Blvd",
+      "x": 600,
+      "y": 1750,
+      "lines": ["SUN"],
+      "label": {
+        "x": 600,
+        "y": 1782,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "central-66th-street",
+      "name": "Central Ave & 66th St",
+      "x": 680,
+      "y": 1500,
+      "lines": ["SUN"],
+      "label": {
+        "x": 668,
+        "y": 1536,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grand-central",
+      "name": "Grand Central",
+      "x": 900,
+      "y": 1500,
+      "lines": ["SUN", "CAT", "SPK"],
+      "label": {
+        "x": 872,
+        "y": 1462,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fourth-street-central",
+      "name": "4th St & Central Ave",
+      "x": 1150,
+      "y": 1500,
+      "lines": ["CAT", "4"],
+      "label": {
+        "x": 1178,
+        "y": 1535,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "first-avenue-north",
+      "name": "1st Ave N & 1st St",
+      "x": 1360,
+      "y": 1440,
+      "lines": ["SUN", "727"],
+      "label": {
+        "x": 1338,
+        "y": 1405,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "beach-drive",
+      "name": "Beach Dr & 2nd Ave NE",
+      "x": 1440,
+      "y": 1440,
+      "lines": ["CAT", "727"],
+      "label": {
+        "x": 1465,
+        "y": 1440,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tampa-airport",
+      "name": "Tampa Airport (TPA)",
+      "x": 1560,
+      "y": 300,
+      "lines": ["727"],
+      "label": {
+        "x": 1535,
+        "y": 300,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "thirty-fourth-street-22nd-avenue",
+      "name": "34th St & 22nd Ave S",
+      "x": 900,
+      "y": 1620,
+      "lines": ["SPK"],
+      "label": {
+        "x": 875,
+        "y": 1620,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bay-pointe-plaza",
+      "name": "Bay Pointe Plaza",
+      "x": 900,
+      "y": 1750,
+      "lines": ["4", "SPK"],
+      "label": {
+        "x": 870,
+        "y": 1722,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "eckerd-college",
+      "name": "Eckerd College",
+      "x": 820,
+      "y": 1830,
+      "lines": ["SPK"],
+      "label": {
+        "x": 795,
+        "y": 1835,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "SUN": [
+      "first-avenue-north",
+      "grand-central",
+      "central-66th-street",
+      "gulf-boulevard-75th-avenue",
+      "gulf-boulevard-47th-avenue"
+    ],
+    "SBT": [
+      "park-street-terminal",
+      "sand-key",
+      "indian-rocks-beach",
+      "madeira-beach",
+      "gulf-boulevard-75th-avenue"
+    ],
+    "CAT": ["grand-central", "fourth-street-central", "beach-drive"],
+    "SPK": [
+      "grand-central",
+      "thirty-fourth-street-22nd-avenue",
+      "bay-pointe-plaza",
+      "eckerd-college"
+    ],
+    "727": ["beach-drive", "first-avenue-north", "tampa-airport"],
+    "4": ["psta-complex", "gateway-mall", "fourth-street-central", "bay-pointe-plaza"],
+    "59": ["indian-rocks-beach", "largo-mall", "psta-complex"],
+    "60": ["park-street-terminal", "clearwater-mall"]
+  },
+  "stationAliases": {
+    "code:8044": "park-street-terminal",
+    "code:6254": "park-street-terminal",
+    "code:6252": "park-street-terminal",
+    "code:6253": "park-street-terminal",
+    "code:6255": "park-street-terminal",
+    "code:6256": "park-street-terminal",
+    "code:6257": "park-street-terminal",
+    "code:6258": "park-street-terminal",
+    "code:6259": "park-street-terminal",
+    "code:6278": "clearwater-mall",
+    "code:6480": "sand-key",
+    "code:6087": "sand-key",
+    "code:3532": "indian-rocks-beach",
+    "code:3534": "indian-rocks-beach",
+    "code:3599": "indian-rocks-beach",
+    "code:3651": "largo-mall",
+    "code:6533": "psta-complex",
+    "code:6570": "psta-complex",
+    "code:6571": "psta-complex",
+    "code:6532": "psta-complex",
+    "code:6245": "gateway-mall",
+    "code:1849": "madeira-beach",
+    "code:1836": "madeira-beach",
+    "code:6499": "gulf-boulevard-75th-avenue",
+    "code:7617": "gulf-boulevard-75th-avenue",
+    "code:8003": "gulf-boulevard-75th-avenue",
+    "code:2403": "gulf-boulevard-75th-avenue",
+    "code:7609": "gulf-boulevard-47th-avenue",
+    "code:1875": "central-66th-street",
+    "code:2446": "central-66th-street",
+    "code:1094": "grand-central",
+    "code:8358": "grand-central",
+    "code:1005": "grand-central",
+    "code:1009": "grand-central",
+    "code:1001": "grand-central",
+    "code:1003": "grand-central",
+    "code:1004": "grand-central",
+    "code:1007": "grand-central",
+    "code:1008": "grand-central",
+    "code:6655": "fourth-street-central",
+    "code:8022": "fourth-street-central",
+    "code:8337": "fourth-street-central",
+    "code:8375": "fourth-street-central",
+    "code:8359": "first-avenue-north",
+    "code:8376": "first-avenue-north",
+    "code:8384": "first-avenue-north",
+    "code:8365": "beach-drive",
+    "code:8433": "tampa-airport",
+    "code:7801": "thirty-fourth-street-22nd-avenue",
+    "code:7802": "thirty-fourth-street-22nd-avenue",
+    "code:7371": "bay-pointe-plaza",
+    "code:7156": "bay-pointe-plaza",
+    "code:7781": "bay-pointe-plaza",
+    "code:7676": "bay-pointe-plaza",
+    "code:6220": "eckerd-college"
+  },
+  "stationIndex": [
+    {
+      "id": "first-avenue-north",
+      "schematicId": "first-avenue-north",
+      "name": "1st Ave N & 1st St",
+      "lat": 27.772132,
+      "lon": -82.634795,
+      "lines": ["727", "SUN"],
+      "platformIds": ["10119", "10124", "10256"],
+      "departureRouteIds": ["727", "LPR", "SUN"]
+    },
+    {
+      "id": "thirty-fourth-street-22nd-avenue",
+      "schematicId": "thirty-fourth-street-22nd-avenue",
+      "name": "34th St & 22nd Ave S",
+      "lat": 27.748707,
+      "lon": -82.67922,
+      "lines": ["SPK"],
+      "platformIds": ["2614", "2845"],
+      "departureRouteIds": ["SPK"]
+    },
+    {
+      "id": "5049",
+      "schematicId": "gulf-boulevard-47th-avenue",
+      "name": "4700 Gulf Blvd",
+      "lat": 27.722135,
+      "lon": -82.740723,
+      "lines": ["SUN"],
+      "platformIds": ["5049"],
+      "departureRouteIds": ["SUN"]
+    },
+    {
+      "id": "fourth-street-central",
+      "schematicId": "fourth-street-central",
+      "name": "4th St & Central Ave",
+      "lat": 27.772862,
+      "lon": -82.63702,
+      "lines": ["4", "CAT"],
+      "platformIds": ["10122", "1142", "5181", "9930"],
+      "departureRouteIds": ["16", "20", "22", "24", "29", "38", "4", "49", "5", "727", "CAT"]
+    },
+    {
+      "id": "bay-pointe-plaza",
+      "schematicId": "bay-pointe-plaza",
+      "name": "Bay Pointe Plaza",
+      "lat": 27.719246,
+      "lon": -82.680941,
+      "lines": ["4", "SPK"],
+      "platformIds": ["2857", "2859", "4224", "4357"],
+      "departureRouteIds": ["11", "20", "4", "SPK"]
+    },
+    {
+      "id": "10110",
+      "schematicId": "beach-drive",
+      "name": "Beach Dr & 2nd Ave NE",
+      "lat": 27.773047,
+      "lon": -82.631831,
+      "lines": ["727", "CAT"],
+      "platformIds": ["10110"],
+      "departureRouteIds": ["727", "CAT"]
+    },
+    {
+      "id": "central-66th-street",
+      "schematicId": "central-66th-street",
+      "name": "Central Ave & 66th St",
+      "lat": 27.770016,
+      "lon": -82.729429,
+      "lines": ["SUN"],
+      "platformIds": ["10426", "1159"],
+      "departureRouteIds": ["SUN"]
+    },
+    {
+      "id": "178",
+      "schematicId": "clearwater-mall",
+      "name": "Clearwater Mall",
+      "lat": 27.959732,
+      "lon": -82.724805,
+      "lines": ["60"],
+      "platformIds": ["178"],
+      "departureRouteIds": ["19", "60", "70"]
+    },
+    {
+      "id": "2858",
+      "schematicId": "eckerd-college",
+      "name": "Eckerd College",
+      "lat": 27.717577,
+      "lon": -82.688362,
+      "lines": ["SPK"],
+      "platformIds": ["2858"],
+      "departureRouteIds": ["SPK"]
+    },
+    {
+      "id": "10324",
+      "schematicId": "gateway-mall",
+      "name": "Gateway Mall",
+      "lat": 27.843062,
+      "lon": -82.644263,
+      "lines": ["4"],
+      "platformIds": ["10324"],
+      "departureRouteIds": ["16", "4", "74", "9"]
+    },
+    {
+      "id": "grand-central",
+      "schematicId": "grand-central",
+      "name": "Grand Central",
+      "lat": 27.770837,
+      "lon": -82.676818,
+      "lines": ["CAT", "SPK", "SUN"],
+      "platformIds": [
+        "1015",
+        "10429",
+        "1094",
+        "3305",
+        "3517",
+        "3519",
+        "3754",
+        "4101",
+        "5104",
+        "5167"
+      ],
+      "departureRouteIds": ["11", "18", "34", "5", "66", "9", "CAT", "SPK", "SUN"]
+    },
+    {
+      "id": "gulf-boulevard-75th-avenue",
+      "schematicId": "gulf-boulevard-75th-avenue",
+      "name": "Gulf Blvd & 75th Ave",
+      "lat": 27.743311,
+      "lon": -82.749326,
+      "lines": ["SBT", "SUN"],
+      "platformIds": ["10424", "10439", "4996", "5453"],
+      "departureRouteIds": ["SBT", "SUN"]
+    },
+    {
+      "id": "indian-rocks-beach",
+      "schematicId": "indian-rocks-beach",
+      "name": "Indian Rocks Beach",
+      "lat": 27.882383,
+      "lon": -82.849593,
+      "lines": ["59", "SBT"],
+      "platformIds": ["4370", "4854", "4922"],
+      "departureRouteIds": ["59", "SBT"]
+    },
+    {
+      "id": "3584",
+      "schematicId": "largo-mall",
+      "name": "Largo Mall",
+      "lat": 27.892158,
+      "lon": -82.784855,
+      "lines": ["59"],
+      "platformIds": ["3584"],
+      "departureRouteIds": ["18", "59"]
+    },
+    {
+      "id": "madeira-beach",
+      "schematicId": "madeira-beach",
+      "name": "Madeira Beach",
+      "lat": 27.79469,
+      "lon": -82.793168,
+      "lines": ["SBT"],
+      "platformIds": ["1787", "1836"],
+      "departureRouteIds": ["SBT"]
+    },
+    {
+      "id": "park-street-terminal",
+      "schematicId": "park-street-terminal",
+      "name": "Park Street Terminal",
+      "lat": 27.964612,
+      "lon": -82.798759,
+      "lines": ["60", "SBT"],
+      "platformIds": ["10384", "1317", "147", "2271", "289", "3608", "393", "5161", "5193"],
+      "departureRouteIds": [
+        "18",
+        "52",
+        "60",
+        "61",
+        "65",
+        "70",
+        "73",
+        "78",
+        "91",
+        "JTC",
+        "JTS",
+        "SBT"
+      ]
+    },
+    {
+      "id": "psta-complex",
+      "schematicId": "psta-complex",
+      "name": "PSTA 34th Street Complex",
+      "lat": 27.887544,
+      "lon": -82.679453,
+      "lines": ["4", "59"],
+      "platformIds": ["3889", "4117", "4403", "4582"],
+      "departureRouteIds": ["11", "300", "4", "52", "58", "59"]
+    },
+    {
+      "id": "sand-key",
+      "schematicId": "sand-key",
+      "name": "Sand Key",
+      "lat": 27.955277,
+      "lon": -82.827087,
+      "lines": ["SBT"],
+      "platformIds": ["4874", "4905"],
+      "departureRouteIds": ["JTS", "SBT"]
+    },
+    {
+      "id": "10340",
+      "schematicId": "tampa-airport",
+      "name": "Tampa Airport (TPA)",
+      "lat": 27.96215,
+      "lon": -82.535908,
+      "lines": ["727"],
+      "platformIds": ["10340"],
+      "departureRouteIds": ["300", "727"]
+    }
+  ],
+  "badges": [
+    {
+      "line": "SUN",
+      "num": "SUN",
+      "x": 1050,
+      "y": 1408,
+      "color": "#F4814D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SBT",
+      "num": "SBT",
+      "x": 213,
+      "y": 1050,
+      "color": "#88171A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "CAT",
+      "num": "CAT",
+      "x": 1030,
+      "y": 1533,
+      "color": "#88171A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SPK",
+      "num": "SPK",
+      "x": 933,
+      "y": 1690,
+      "color": "#F4814D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "727",
+      "num": "727",
+      "x": 1593,
+      "y": 800,
+      "color": "#9063CD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1183,
+      "y": 1250,
+      "color": "#E7519D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "59",
+      "num": "59",
+      "x": 760,
+      "y": 833,
+      "color": "#0072CE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 540,
+      "y": 233,
+      "color": "#E7519D",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1700,
+      "minY": 90,
+      "maxY": 1990
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -82.8496,
+    "refLonEast": -82.5359,
+    "refXWest": 180,
+    "refXEast": 1560,
+    "refLatNorth": 27.9645,
+    "refLatSouth": 27.7176,
+    "refYNorth": 200,
+    "refYSouth": 1830
+  }
+}

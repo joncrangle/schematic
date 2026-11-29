@@ -5053,6 +5053,29 @@
           }
         ]
       }
+    },
+    "tri-rail": {
+      "sourceHash": "bb4c84498eb8dd525982d0939939db39c5f21fbd373f7bb3ac48675e1b3e8559",
+      "routes": {
+        "1": [
+          {
+            "hash": "de04fafee678dd2258b527ea2a40678abb4492236dc23fb9e22b85b6faff60e2",
+            "bytes": 43075
+          }
+        ],
+        "2": [
+          {
+            "hash": "ae8d87a091b660fd3063f170741fdf2e40b060dbb63c03f0065e472292b7c8a5",
+            "bytes": 5854
+          }
+        ],
+        "4": [
+          {
+            "hash": "4173e923c574ef5c8eb6ca7d5e79f1e5fbfc00c9fcfd7a9f4fb8d93560787305",
+            "bytes": 24133
+          }
+        ]
+      }
     }
   }
 }

@@ -1,7 +1,7 @@
 const WALL_CLOCK = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/;
 
 /** Resolves an offset-free local `YYYY-MM-DD HH:MM:SS` in an IANA zone, including DST. */
-export function parseWallClock(value: string, timeZone: string): number {
+export function parseWallClock(value: string, timeZone: string, near?: number): number {
   const match = WALL_CLOCK.exec(value);
   if (!match) throw new Error(`Invalid local time: ${value}`);
   const [year, month, day, hour, minute, second] = match.slice(1).map(Number);
@@ -30,7 +30,14 @@ export function parseWallClock(value: string, timeZone: string): number {
     if (next === candidate) break;
     candidate = next;
   }
-  // Skipped spring-forward times don't exist; repeated ones resolve to their first instant.
+  // Skipped spring-forward times don't exist.
   if (asUtc(candidate) !== target) throw new Error(`Nonexistent local time: ${value}`);
-  return candidate;
+  // Repeated fall-back times resolve to their first instant, or the one nearest `near`.
+  if (near === undefined) return candidate;
+  return [candidate - 3_600_000, candidate + 3_600_000]
+    .filter((other) => asUtc(other) === target)
+    .reduce(
+      (best, other) => (Math.abs(other - near) < Math.abs(best - near) ? other : best),
+      candidate,
+    );
 }

@@ -2,7 +2,6 @@ import { inferVehicleDirectionFromTopology } from "~/domain/surface/topologyDire
 import * as Effect from "effect/Effect";
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import type { RealtimeFeedConfig } from "~/agencies/types";
-import type { SourceAgencyScopeLookup } from "~/domain/surface/boarding";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import {
   RealtimeError,
@@ -10,18 +9,11 @@ import {
   type RealtimeFetchOptions,
 } from "~/domain/surface/realtimeSource";
 import type { RouteTopology } from "~/domain/surface/topologySource";
-import { createFeedPollingFetch } from "../feedPolling";
-import { fetchDecodedFeeds } from "../fetchDecodedFeeds";
+import { fetchBusTimeJsonArrivals, fetchBusTimeJsonVehicles } from "./bustimeJson";
+import { pollBusTime, type BusTimeOptions } from "./bustimePoll";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "bustime" }>;
-interface Options {
-  readonly agencyId: string;
-  readonly fetch: typeof fetch;
-  readonly now?: () => number;
-  readonly getSecret?: (name: string) => string | undefined;
-  readonly devProxyOrigin?: string;
-  readonly getSourceAgencyScope?: SourceAgencyScopeLookup;
-}
+type XmlFeed = Extract<Feed, { format: "xml" }>;
 type RecordValue = Record<string, unknown>;
 const parser = new XMLParser({
   parseTagValue: false,
@@ -42,55 +34,8 @@ function xml(bytes: Uint8Array): RecordValue {
     throw new Error("Invalid BusTime XML");
   return record(parser.parse(source));
 }
-async function poll(feed: Feed, path: string, options: Options) {
-  const url = `${feed.url.replace(/\/+$/u, "")}/${path}`;
-  const now = options.now ?? Date.now;
-  let observedAt = now();
-  const pollingFetch = createFeedPollingFetch(
-    [{ ...feed, url, pollIntervalSeconds: feed.pollIntervalSeconds ?? 30 }],
-    {
-      now,
-      devProxyOrigin: options.devProxyOrigin,
-      fetch: (async (input, init) => {
-        const response = await options.fetch(input, init);
-        if (Number.isFinite(Date.parse(response.headers.get("Date") ?? ""))) return response;
-        const headers = new Headers(response.headers);
-        headers.set("Date", new Date(now()).toUTCString());
-        return new Response(response.body, {
-          status: response.status,
-          statusText: response.statusText,
-          headers,
-        });
-      }) as typeof fetch,
-    },
-  );
-  const result = await Effect.runPromise(
-    fetchDecodedFeeds(
-      [
-        {
-          url,
-          auth: feed.auth,
-          format: "xml",
-          devProxyPrefix: feed.devProxyPrefix,
-          decode: (bytes) => Effect.try(() => ({ document: xml(bytes), observedAt })),
-          mapError: (cause) => cause,
-        },
-      ],
-      {
-        fetch: (async (input, init) => {
-          const response = await pollingFetch(input, init);
-          observedAt = Date.parse(response.headers.get("Date")!);
-          return response;
-        }) as typeof fetch,
-        getSecret: options.getSecret,
-        devProxyOrigin: options.devProxyOrigin,
-        attempts: 1,
-        timeoutMs: 8000,
-      },
-    ),
-  );
-  if (!result.usable.length) throw result.firstError ?? new Error("BusTime poll failed");
-  return result.usable[0];
+function poll(feed: XmlFeed, path: string, options: BusTimeOptions) {
+  return pollBusTime(feed, `${feed.url.replace(/\/+$/u, "")}/${path}`, options, xml);
 }
 const COMPASS = [
   "N",
@@ -111,8 +56,8 @@ const COMPASS = [
   "NNW",
 ];
 async function vehicles(
-  feed: Feed,
-  options: Options,
+  feed: XmlFeed,
+  options: BusTimeOptions,
   routes: readonly RouteTopology[],
   allowed: ReadonlySet<string>,
 ): Promise<LiveVehiclePosition[]> {
@@ -154,9 +99,12 @@ async function vehicles(
   }
   return [...new Map(result.map((vehicle) => [vehicle.vehicleId, vehicle])).values()];
 }
+function requestBudget(maxSubrequests: number | undefined): number {
+  return Math.max(0, Math.min(40, Math.floor(maxSubrequests ?? 40)));
+}
 export async function fetchBusTimeArrivals(
   feed: Feed,
-  options: Options & RealtimeFetchOptions,
+  options: BusTimeOptions & RealtimeFetchOptions,
   routes: readonly RouteTopology[] = [],
 ): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
   const requested =
@@ -189,10 +137,9 @@ export async function fetchBusTimeArrivals(
       return { stopId, code, routeIds };
     })
     .filter((job) => job.routeIds.length);
-  const selected = jobs.slice(
-    0,
-    Math.max(0, Math.min(40, Math.floor(options.maxSubrequests ?? 40))),
-  );
+  const budget = requestBudget(options.maxSubrequests);
+  if (feed.format === "json") return fetchBusTimeJsonArrivals(feed, options, routes, jobs, budget);
+  const selected = jobs.slice(0, budget);
   const arrivals: ArrivalPrediction[] = [];
   let failed = 0;
   for (let i = 0; i < selected.length; i += 4) {
@@ -256,7 +203,7 @@ export async function fetchBusTimeArrivals(
   return { arrivals, partial: failed > 0 || selected.length < jobs.length };
 }
 export function createBusTimeRealtimeSource(
-  options: Options & { readonly feed: Feed },
+  options: BusTimeOptions & { readonly feed: Feed },
 ): RealtimeSource {
   return {
     fetchRealtime: (topology, filter) =>
@@ -268,16 +215,33 @@ export function createBusTimeRealtimeSource(
           const allowed = new Set(
             [...scope.routeIds].filter((id) => !filter?.routeIds?.size || filter.routeIds.has(id)),
           );
-          const budget = Math.max(0, Math.min(40, Math.floor(filter?.maxSubrequests ?? 40)));
+          const feed = options.feed,
+            budget = requestBudget(filter?.maxSubrequests),
+            // The JSON API batches routes; the XML board serves the whole network at once.
+            vehicleRequests =
+              feed.format === "json"
+                ? Math.min(budget, Math.ceil(allowed.size / (feed.routesPerRequest ?? 1)))
+                : Math.min(budget, 1);
           const results = await Promise.allSettled([
-            budget > 0
-              ? vehicles(options.feed, options, topology.routes, allowed)
-              : Promise.reject(new Error("BusTime vehicle budget exhausted")),
+            feed.format === "json"
+              ? fetchBusTimeJsonVehicles(
+                  feed,
+                  options,
+                  topology.routes,
+                  [...allowed],
+                  vehicleRequests,
+                )
+              : budget > 0
+                ? vehicles(feed, options, topology.routes, allowed).then((found) => ({
+                    vehicles: found,
+                    partial: false,
+                  }))
+                : Promise.reject(new Error("BusTime vehicle budget exhausted")),
             filter?.vehiclesOnly
               ? Promise.resolve({ arrivals: [], partial: false })
               : fetchBusTimeArrivals(
-                  options.feed,
-                  { ...options, ...filter, maxSubrequests: Math.max(0, budget - 1) },
+                  feed,
+                  { ...options, ...filter, maxSubrequests: budget - vehicleRequests },
                   topology.routes,
                 ),
           ]);
@@ -286,12 +250,13 @@ export function createBusTimeRealtimeSource(
           return {
             agencyId: options.agencyId,
             updatedAt: (options.now ?? Date.now)(),
-            vehicles: fixes.status === "fulfilled" ? fixes.value : [],
+            vehicles: fixes.status === "fulfilled" ? fixes.value.vehicles : [],
             arrivals: calls.status === "fulfilled" ? calls.value.arrivals : [],
             partial:
               fixes.status === "rejected" ||
               calls.status === "rejected" ||
-              (calls.status === "fulfilled" && calls.value.partial),
+              fixes.value.partial ||
+              calls.value.partial,
           };
         },
         catch: (cause) =>

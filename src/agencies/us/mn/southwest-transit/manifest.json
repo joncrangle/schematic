@@ -1,0 +1,145 @@
+{
+  "id": "southwest-transit",
+  "name": "SouthWest Transit",
+  "shortName": "SouthWest",
+  "serviceArea": "Eden Prairie, Chanhassen, Chaska and Minneapolis",
+  "brandColor": "#007864",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mn"
+  },
+  "bounds": [
+    {
+      "minLat": 44.8125,
+      "maxLat": 44.89,
+      "minLon": -93.6045,
+      "maxLon": -93.398
+    },
+    {
+      "minLat": 44.8795,
+      "maxLat": 44.885,
+      "minLon": -93.327,
+      "maxLon": -93.317
+    },
+    {
+      "minLat": 44.8535,
+      "maxLat": 44.866,
+      "minLon": -93.362,
+      "maxLon": -93.236
+    },
+    {
+      "minLat": 44.872,
+      "maxLat": 44.882,
+      "minLon": -93.229,
+      "maxLon": -93.2035
+    },
+    {
+      "minLat": 44.946,
+      "maxLat": 44.951,
+      "minLon": -93.277,
+      "maxLon": -93.272
+    },
+    {
+      "minLat": 44.971,
+      "maxLat": 44.978,
+      "minLon": -93.2815,
+      "maxLon": -93.2565
+    },
+    {
+      "minLat": 44.978,
+      "maxLat": 44.983,
+      "minLon": -93.2705,
+      "maxLon": -93.2575
+    },
+    {
+      "minLat": 44.971,
+      "maxLat": 44.975,
+      "minLon": -93.245,
+      "maxLon": -93.2255
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "SouthWest Station",
+      "lat": 44.86003,
+      "lon": -93.444527
+    },
+    {
+      "name": "East Creek Station",
+      "lat": 44.813535,
+      "lon": -93.603398
+    }
+  ],
+  "popularSurfaceRoutes": ["686", "698", "695", "600"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Metro Transit / Metropolitan Council (SouthWest Transit service data)",
+    "url": "https://www.metrotransit.org/data",
+    "license": "No explicit data reuse licence or terms were confirmed for these public feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["6"],
+    "feeds": [
+      {
+        "name": "Metro Transit regional GTFS, SouthWest Transit operator",
+        "url": "https://svc.metrotransit.org/mtgtfs/gtfs.zip",
+        "cacheFileName": "metro-transit-regional-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#007864",
+    "defaultTextColor": "#FFFFFF",
+    "ignoreFeedRouteColors": true
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://svc.metrotransit.org/mtgtfs/vehiclepositions.pb",
+        "format": "protobuf",
+        "accept": "*/*",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://svc.metrotransit.org/mtgtfs/tripupdates.pb",
+        "format": "protobuf",
+        "accept": "*/*",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://svc.metrotransit.org/mtgtfs/alerts.pb",
+      "language": "en",
+      "accept": "*/*",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["600", "686", "695", "698"],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

@@ -105,6 +105,9 @@ map invalidates the stored archive hash.
 replaces a placeholder `route_color` (such as `000000`) on every route.
 `defaultColor` is also the agency brand colour, so use one the operator uses.
 
+A feed whose `route_text_color` repeats its `route_color` keeps the route
+colour and takes a contrasting label colour instead; no setting is needed.
+
 **`sourceAgencyIds`** selects raw `routes.txt` `agency_id` values from a shared
 multi-operator archive. Selection happens before ID folding and limits the
 seeded routes, trips, stops, and shapes. Realtime vehicles and departures then
@@ -184,6 +187,15 @@ For first-time production topology, run
 and its static feed has been checked. It uses the configured `DB_TRANSIT`
 binding; credentials and remote setup are in the deployment guide.
 
+Budget D1 writes from Cloudflare's count, not the seed's. The seed reports
+logical row mutations, but D1 bills about three written rows for each: index
+entries on `stops`, `route_stops` and `route_shapes`, plus reconciliation
+deletes and updates. Before a remote seed, estimate three times the agency's
+local mutation count, and compare it with `rows_written_24h` from
+`npx wrangler d1 info transit-status-db` against the plan's daily limit. Remote
+seeds run through `wrangler d1 execute --file`, so they don't appear in
+`wrangler d1 insights`.
+
 ## Multiple feeds and versioned identifiers
 
 Use a static feed's `idNamespace` when its IDs can collide with another feed
@@ -209,7 +221,8 @@ under `public/generated/gtfs-schedules/`. Commit and deploy both together.
 `bun run deploy:check` verifies completeness, hashes, byte limits, and scope.
 
 Core joins an explicitly delayed live event to its trip, stop sequence, and
-service calendar. Calendar exceptions and overlapping board generations remain
+service calendar. The join needs the trip's route, so a feed that omits
+`route_id` also declares `tripDirectionSource: "static"`. Calendar exceptions and overlapping board generations remain
 separate. GTFS times after midnight stay on their service day. Absolute live
 times take priority; a trip's `start_time` never becomes a prediction by itself.
 Missing trips, unknown stops, ambiguous calendars, and events without an explicit

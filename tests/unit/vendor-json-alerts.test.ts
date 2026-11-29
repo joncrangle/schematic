@@ -46,6 +46,49 @@ describe("vendor JSON advisory contracts", () => {
       }),
     ).toThrow();
   });
+  it("keeps a CMS notice at the station its headline names, not one only its body mentions", () => {
+    const panel = (id: string, title: string, body: string) =>
+      `<div class="collapsible-item" id="${id}"><h4 class="collapsible-item-title">${title}</h4><div class="collapsible-item-body">${body}</div></div>`;
+    const { alerts } = normalizeVendorJsonAlerts(
+      {
+        content:
+          panel("a", "Central Station Elevator Work", "<p>Use North Station.</p>") +
+          panel("b", "Fare Reminder", "<p>Central Station kiosks accept cards.</p>"),
+      },
+      "cms-collapsible-notices",
+      { C: ["Central Station"], N: ["North Station"] },
+    );
+    expect(alerts).toMatchObject([
+      { stops: ["C"], targets: [{ stopId: "C" }] },
+      { id: "cms-notice:b" },
+    ]);
+    expect(alerts).not.toHaveProperty("1.stops");
+  });
+  it.each([
+    "Service Suspended Between Central Station and North Station",
+    "Shuttle Buses South of Central Station",
+    "No Trains North Of Central Station",
+    "Service Suspended From Central Station to North Station",
+  ])("leaves a line range unscoped to stations: %s", (title) => {
+    const { alerts } = normalizeVendorJsonAlerts(
+      {
+        content: `<div class="collapsible-item"><h4 class="collapsible-item-title">${title}</h4><div class="collapsible-item-body"><p>Plan ahead.</p></div></div>`,
+      },
+      "cms-collapsible-notices",
+      { C: ["Central Station"], N: ["North Station"] },
+    );
+    expect(alerts).toEqual([{ id: `cms-notice:${title}`, title, description: "Plan ahead." }]);
+  });
+  it("accepts station aliases only on the parser that reads them", () => {
+    const source = {
+      type: "json",
+      url: "https://sample.test/alerts",
+      stopNames: { C: ["Central Station"] },
+    };
+    const decode = Schema.decodeUnknownSync(AlertSourceSchema);
+    expect(() => decode({ ...source, parser: "cms-collapsible-notices" })).not.toThrow();
+    expect(() => decode({ ...source, parser: "generic-alert-feed" })).toThrow();
+  });
   it("keeps distinct zero-ID route detours and restricts a stop notice to its stop", async () => {
     const { alerts } = normalizeVendorJsonAlerts(
       [

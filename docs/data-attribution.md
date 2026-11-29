@@ -88,6 +88,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Prince Albert Transit | [City of Prince Albert / TransitLive](<https://www.citypa.ca/parking-streets-and-transportation/transit/routes-schedules/>) | Prince Albert publishes GTFS for profit and non-profit applications. No explicit terms were found for the live TransitLive data. |
 | BC Transit Prince George | [BC Transit Prince George](<https://www.bctransit.com/prince-george/>) | BC Transit Open Data Terms of Use |
 | BC Transit Prince Rupert | [BC Transit Prince Rupert](<https://www.bctransit.com/prince-rupert/>) | BC Transit Open Data Terms of Use |
+| Pinellas Suncoast Transit Authority | [Pinellas Suncoast Transit Authority (PSTA)](<https://psta.net/>) | No explicit reuse terms were found for PSTA's static GTFS, rider predictions, or detour notices. |
 | BC Transit Quesnel | [BC Transit Quesnel](<https://www.bctransit.com/quesnel/>) | BC Transit Open Data Terms of Use |
 | Red Deer Transit | [City of Red Deer Transit / MyBus](<https://data.reddeer.ca/datasets/gtfsdatafeed/>) | Contains information licensed under the Open Government Licence - The City of Red Deer. No explicit reuse licence was found for the MyBus realtime API. |
 | Regina Transit | [Regina Transit / City of Regina](<https://opengis.regina.ca/reginagtfs/google_transit.zip>) | No explicit data reuse licence was found. Schedules are attributed to the City of Regina; live data is published for Regina Transit by TransitLive. |
@@ -108,6 +109,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Société de transport de Sherbrooke | [Société de transport de Sherbrooke](<https://www.donneesquebec.ca/recherche/dataset/transport-sts>) | Creative Commons Attribution 4.0 International (CC BY 4.0) |
 | BC Transit Smithers | [BC Transit Smithers](<https://www.bctransit.com/smithers/>) | BC Transit Open Data Terms of Use |
 | BC Transit South Okanagan-Similkameen | [BC Transit South Okanagan-Similkameen](<https://www.bctransit.com/south-okanagan-similkameen/>) | BC Transit Open Data Terms of Use |
+| SouthWest Transit | [Metro Transit / Metropolitan Council (SouthWest Transit service data)](<https://www.metrotransit.org/data>) | No explicit data reuse licence or terms were confirmed for these public feeds. |
 | Spruce Grove Transit | [Spruce Grove Transit / City of Edmonton open data](<https://data.edmonton.ca/Transit/ETS-GTFS-Feed-Trip-Schedule/4fvt-p2se>) | City of Edmonton Open Data Terms of Use v2.1: https://www.edmonton.ca/transportation/Web-version2.1-OpenDataAgreement.pdf |
 | BC Transit Squamish | [BC Transit Squamish](<https://www.bctransit.com/squamish/>) | BC Transit Open Data Terms of Use |
 | St. Albert Transit | [St. Albert Transit / City of Edmonton open data](<https://data.edmonton.ca/Transit/ETS-GTFS-Feed-Trip-Schedule/4fvt-p2se>) | City of Edmonton Open Data Terms of Use v2.1: https://www.edmonton.ca/transportation/Web-version2.1-OpenDataAgreement.pdf |
@@ -128,6 +130,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Timmins Transit | [Timmins Transit / City of Timmins; Consat Tmix](<https://www.timmins.ca/our_services/timmins_transit>) | No explicit terms were found for the Timmins Transit GTFS or AnyRide data. |
 | Transit Windsor | [Transit Windsor / City of Windsor](<https://opendata.citywindsor.ca/Details/218>) | No explicit data licence terms were found for these feeds. Attribution is best effort. |
 | TransLink | [TransLink](<https://www.translink.ca/about-us/doing-business-with-translink/app-developer-resources>) | Route and arrival data used in this product or service is provided by permission of TransLink. TransLink assumes no responsibility for the accuracy or currency of the Data used in this product or service. Some of the data used in this product or service is provided by permission of TransLink. TransLink assumes no responsibility for the accuracy or currency of the Data used in this product or service. |
+| Tri-Rail | [South Florida Regional Transportation Authority (Tri-Rail)](<https://www.tri-rail.com/>) | Schedule and realtime data: South Florida Regional Transportation Authority (Tri-Rail). No explicit data licence was found. |
 | TTC | [City of Toronto Open Data](<https://open.toronto.ca/dataset/ttc-routes-and-schedules/>) | OGL-Toronto |
 | VIA Rail | [VIA Rail Canada](<https://www.viarail.ca/en/developer-resources>) | Open Government Licence – Canada 2.0, static GTFS. Realtime tracking has no published data licence. |
 | BC Transit Victoria | [BC Transit Victoria](<https://www.bctransit.com/victoria/>) | BC Transit Open Data Terms of Use |

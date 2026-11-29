@@ -1,5 +1,7 @@
 import mckinneyAvenueStreetcarManifestRaw from "./us/tx/mckinney-avenue-streetcar/manifest.json";
 import mckinneyAvenueStreetcarSchematicRaw from "./us/tx/mckinney-avenue-streetcar/schematic.json";
+import southwestTransitManifestRaw from "./us/mn/southwest-transit/manifest.json";
+import southwestTransitSchematicRaw from "./us/mn/southwest-transit/schematic.json";
 import pathManifestRaw from "./us/nj/path/manifest.json";
 import pathSchematicRaw from "./us/nj/path/schematic.json";
 import metroNorthManifestRaw from "./us/ny/metro-north/manifest.json";
@@ -10,6 +12,8 @@ import mtaSubwayManifestRaw from "./us/ny/mta-subway/manifest.json";
 import mtaSubwaySchematicRaw from "./us/ny/mta-subway/schematic.json";
 import mtaBusManifestRaw from "./us/ny/mta-bus/manifest.json";
 import mtaBusSchematicRaw from "./us/ny/mta-bus/schematic.json";
+import pstaManifestRaw from "./us/fl/psta/manifest.json";
+import pstaSchematicRaw from "./us/fl/psta/schematic.json";
 import kasperManifestRaw from "./ca/nat/kasper/manifest.json";
 import kasperSchematicRaw from "./ca/nat/kasper/schematic.json";
 import hautSaintLaurentSchematicRaw from "./ca/qc/haut-saint-laurent/schematic.json";
@@ -294,6 +298,8 @@ import owenSoundSchematicRaw from "./ca/on/owen-sound/schematic.json";
 
 import lynxManifestRaw from "./us/fl/lynx/manifest.json";
 import lynxSchematicRaw from "./us/fl/lynx/schematic.json";
+import triRailManifestRaw from "./us/fl/tri-rail/manifest.json";
+import triRailSchematicRaw from "./us/fl/tri-rail/schematic.json";
 import cobblincManifestRaw from "./us/ga/cobblinc/manifest.json";
 import cobblincSchematicRaw from "./us/ga/cobblinc/schematic.json";
 
@@ -705,6 +711,15 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   {
     manifest: decodeManifest(mckinneyAvenueStreetcarManifestRaw),
     schematic: decodeSchematic(mckinneyAvenueStreetcarSchematicRaw),
+  },
+  { manifest: decodeManifest(pstaManifestRaw), schematic: decodeSchematic(pstaSchematicRaw) },
+  {
+    manifest: decodeManifest(southwestTransitManifestRaw),
+    schematic: decodeSchematic(southwestTransitSchematicRaw),
+  },
+  {
+    manifest: decodeManifest(triRailManifestRaw),
+    schematic: decodeSchematic(triRailSchematicRaw),
   },
   {
     manifest: decodeManifest(cobblincManifestRaw),

@@ -280,6 +280,7 @@ export const en = {
   Florida: "Florida",
   Texas: "Texas",
   Georgia: "Georgia",
+  Minnesota: "Minnesota",
   "Service information": "Service information",
   "Close service information": "Close service information",
   "Transit networks": "Transit networks",

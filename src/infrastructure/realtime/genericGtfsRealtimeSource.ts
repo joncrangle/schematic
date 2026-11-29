@@ -46,6 +46,7 @@ export interface GenericGtfsRealtimeSourceOptions {
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly restrictToSeededTrips?: boolean;
   readonly getRoutesForTrips?: TripRouteLookup;
+  readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly agencyId: string;
   readonly feeds: readonly RealtimeFeedConfig[];
   readonly fetch: typeof fetch;

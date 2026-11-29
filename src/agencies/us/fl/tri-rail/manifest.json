@@ -1,0 +1,183 @@
+{
+  "id": "tri-rail",
+  "name": "Tri-Rail",
+  "shortName": "Tri-Rail",
+  "serviceArea": "Palm Beach, Broward and Miami-Dade counties",
+  "brandColor": "#009BDB",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 25.77,
+      "maxLat": 26.77,
+      "minLon": -80.27,
+      "maxLon": -80.05
+    }
+  ],
+  "modes": ["rail"],
+  "stationService": {
+    "routeType": "rail"
+  },
+  "attribution": {
+    "name": "South Florida Regional Transportation Authority (Tri-Rail)",
+    "url": "https://www.tri-rail.com/",
+    "license": "Schedule and realtime data: South Florida Regional Transportation Authority (Tri-Rail). No explicit data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "excludedRouteIds": ["4"],
+    "feeds": [
+      {
+        "name": "Tri-Rail GTFS",
+        "url": "https://gtfs.tri-rail.com/gtfs.zip",
+        "cacheFileName": "tri-rail-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#009BDB",
+    "defaultTextColor": "#000000"
+  },
+  "routeShortNames": {
+    "1": "TRIRAIL",
+    "2": "TRDML"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "trip_updates",
+        "url": "http://gtfsr.tri-rail.com/download.aspx?file=trip_updates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "predictionTimeSource": "static-with-delay",
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "vehicle_positions",
+        "url": "http://gtfsr.tri-rail.com/download.aspx?file=position_updates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["1", "2"],
+  "cityPresets": [
+    {
+      "name": "West Palm Beach Station",
+      "lat": 26.713299,
+      "lon": -80.062538
+    },
+    {
+      "name": "Boca Raton Station",
+      "lat": 26.3927,
+      "lon": -80.09903
+    },
+    {
+      "name": "Fort Lauderdale Station",
+      "lat": 26.119942,
+      "lon": -80.169807
+    },
+    {
+      "name": "Metrorail Transfer Station",
+      "lat": 25.846394,
+      "lon": -80.259621
+    },
+    {
+      "name": "Miami Airport Station",
+      "lat": 25.79594,
+      "lon": -80.258331
+    },
+    {
+      "name": "MiamiCentral Station",
+      "lat": 25.78097,
+      "lon": -80.196014
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2"],
+    "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "titleIncludes": [
+            "station closed",
+            "station is closed",
+            "station temporarily closed",
+            "station closure",
+            "service suspended",
+            "service suspension",
+            "no trains",
+            "no train service"
+          ]
+        },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
+        "priority": 150,
+        "match": {
+          "titleIncludes": [
+            "delay",
+            "delays",
+            "delayed",
+            "minutes late",
+            "running late",
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "bus bridge"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
+        "priority": 100,
+        "match": { "textIncludes": ["revocation of parking validation privileges"] },
+        "result": { "kind": "information", "severity": "normal" }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://gtfsr.tri-rail.com/download.aspx?file=alerts.pb",
+      "format": "protobuf",
+      "language": "en"
+    },
+    {
+      "type": "json",
+      "parser": "cms-collapsible-notices",
+      "url": "https://api.tri-rail.com/api/pages/get-page/commuter-bulletins",
+      "language": "en",
+      "stopNames": {
+        "1": ["Mangonia Park Station"],
+        "2": ["West Palm Beach Station"],
+        "3": ["Lake Worth Beach Station"],
+        "4": ["Boynton Beach Station"],
+        "5": ["Delray Beach Station"],
+        "6": ["Boca Raton Station"],
+        "7": ["Deerfield Beach Station"],
+        "8": ["Pompano Beach Station"],
+        "9": ["Cypress Creek Station"],
+        "10": ["Fort Lauderdale Station"],
+        "11": [
+          "Fort Lauderdale Airport Station",
+          "Fort Lauderdale/Hollywood International Airport"
+        ],
+        "12": ["Sheridan Street Station"],
+        "13": ["Hollywood Station"],
+        "14": ["Golden Glades Station"],
+        "15": ["Opa-Locka Station"],
+        "16": ["Metrorail Transfer Station"],
+        "17": ["Hialeah Market Station"],
+        "18": ["Miami Airport Station"],
+        "19": ["MiamiCentral Station", "Miami Central Station"]
+      }
+    }
+  ]
+}

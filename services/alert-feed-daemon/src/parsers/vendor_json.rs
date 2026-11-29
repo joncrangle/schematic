@@ -310,6 +310,9 @@ pub fn normalize(payload: Value, parser: &str) -> Result<Value, io::Error> {
     if parser == "rendered-advisory-board" {
         return super::rendered_advisory_board::normalize(payload);
     }
+    if parser == "cms-collapsible-notices" {
+        return super::cms_collapsible_notices::normalize(&payload);
+    }
     if parser == "content-fragment-notices" {
         return super::incident_boards::fragments(payload);
     }
