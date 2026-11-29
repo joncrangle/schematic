@@ -68,6 +68,7 @@
         "url": "https://cobb.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
         "format": "protobuf",
         "stopSequenceZero": "published",
+        "scheduleOnlyPredictions": "drop",
         "pollIntervalSeconds": 30
       }
     ]

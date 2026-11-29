@@ -20,6 +20,7 @@ import { logRpcFailure, runRpc } from "~/services/runRpc";
 import { getFeedSecret } from "~/infrastructure/env/ServerEnv";
 import { getDevRequestOrigin } from "~/services/devRequestOrigin";
 import { createServerAgencyRuntime } from "~/services/AgencyRuntimeServer";
+import { getScheduledStopTimes } from "~/services/ScheduleServer";
 import { getAlertIdentityLookups } from "~/services/AlertIdentityServer";
 import { selectStationTripLookups } from "~/services/stationTripLookups";
 import type { ParsedSavedStationsInput } from "./StationsClient";
@@ -223,6 +224,11 @@ export async function handleFetchFeedStationDepartures(
         now: () => Date.now(),
         getSecret: getFeedSecret,
         devProxyOrigin: getDevRequestOrigin(),
+        getScheduledStopTimes: getScheduledStopTimes(
+          input.agencyId,
+          provider.manifest.timezone ?? "UTC",
+          Date.now,
+        ),
       }),
     );
   } catch (error) {
