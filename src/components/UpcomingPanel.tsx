@@ -95,9 +95,12 @@ export function UpcomingPanel(props: UpcomingPanelProps) {
                     </div>
 
                     <h3 class="text-sm font-semibold text-white mb-1">{item().title}</h3>
-                    <p class="text-xs font-medium text-muted-foreground mb-2">
-                      {t("Affected section:")} <span class="text-foreground">{item().segment}</span>
-                    </p>
+                    <Show when={item().segment}>
+                      <p class="text-xs font-medium text-muted-foreground mb-2">
+                        {t("Affected section:")}{" "}
+                        <span class="text-foreground">{item().segment}</span>
+                      </p>
+                    </Show>
                     <Show when={item().reason}>
                       <p class="text-xs text-muted-foreground leading-relaxed bg-muted p-2.5 rounded-lg border border-border">
                         {item().reason}

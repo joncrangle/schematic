@@ -59,6 +59,40 @@ import {
 
 afterEach(cleanup);
 
+describe("ServiceSheetModal upcoming notices", () => {
+  it("lists the only upcoming notice when the schematic does not draw its route", () => {
+    const { light } = makeTestProvider({}, makeTestNetwork());
+    const closures = toUpcomingClosures(
+      [
+        makeAgencyAlert({
+          lifecycle: "upcoming",
+          kind: "upcoming",
+          affectedRouteIds: ["36"],
+          title: "Holiday reroute",
+        }),
+      ],
+      light,
+      { line: (id) => `Line ${id}` },
+    );
+    render(() => (
+      <UserPreferencesProvider>
+        <BottomPillNav
+          agencyId="sample"
+          activeSheet="upcoming"
+          freshness="live"
+          onToggleSheet={() => {}}
+          upcomingClosures={closures}
+        />
+      </UserPreferencesProvider>
+    ));
+    expect(screen.getByRole("tab", { name: "Upcoming 1" })).toBeDefined();
+    expect(screen.getByRole("heading", { name: "Holiday reroute" })).toBeDefined();
+    expect(screen.getByText("36")).toBeDefined();
+    expect(screen.queryByText("No upcoming closures")).toBeNull();
+    expect(screen.queryByText("Affected section:")).toBeNull();
+  });
+});
+
 describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () => {
   it("keeps cached accessibility alerts reachable after a live-to-stale transition", async () => {
     const [freshness, setFreshness] = createSignal<"live" | "stale">("live");
@@ -112,36 +146,6 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
       ),
     ).toBeDefined();
     expect(screen.queryByText("No alerts in selected filters")).toBeNull();
-    expect(screen.queryByText("No upcoming closures")).toBeNull();
-  });
-  it("lists the only upcoming notice when the schematic does not draw its route", () => {
-    const { light } = makeTestProvider({}, makeTestNetwork());
-    const closures = toUpcomingClosures(
-      [
-        makeAgencyAlert({
-          lifecycle: "upcoming",
-          kind: "upcoming",
-          affectedRouteIds: ["36"],
-          title: "Holiday reroute",
-        }),
-      ],
-      light,
-      { line: (id) => `Line ${id}` },
-    );
-    render(() => (
-      <UserPreferencesProvider>
-        <BottomPillNav
-          agencyId="sample"
-          activeSheet="upcoming"
-          freshness="live"
-          onToggleSheet={() => {}}
-          upcomingClosures={closures}
-        />
-      </UserPreferencesProvider>
-    ));
-    expect(screen.getByRole("tab", { name: "Upcoming 1" })).toBeDefined();
-    expect(screen.getByRole("heading", { name: "Holiday reroute" })).toBeDefined();
-    expect(screen.getByText("36")).toBeDefined();
     expect(screen.queryByText("No upcoming closures")).toBeNull();
   });
   const dialog = () => screen.queryByRole("dialog", { name: "Service information" });
