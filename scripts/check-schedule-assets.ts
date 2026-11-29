@@ -10,17 +10,14 @@ import {
   scheduleAssetPath,
   scheduleBucket,
   MAX_SCHEDULE_ASSET_BYTES,
+  readsStaticSchedules,
 } from "~/infrastructure/gtfs/schedules/artifacts";
 const catalog = Schema.decodeUnknownSync(ScheduleCatalogSchema)(
   JSON.parse(readFileSync("src/generated/gtfs-schedules.json", "utf8")),
 );
 const eligible = new Set(
   allProviders()
-    .filter((provider) =>
-      provider.realtime?.feeds.some(
-        (feed) => feed.kind === "trip_updates" && feed.predictionTimeSource === "static-with-delay",
-      ),
-    )
+    .filter((provider) => provider.realtime?.feeds.some(readsStaticSchedules))
     .map((provider) => provider.manifest.id),
 );
 for (const id of eligible)

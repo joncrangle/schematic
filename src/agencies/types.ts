@@ -1115,6 +1115,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
     kind: Schema.Literal("trip_updates"),
+    /** Drop timetable repeats on trips that no vehicle position tracks. */
+    scheduleOnlyPredictions: Schema.optional(Schema.Literal("drop")),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

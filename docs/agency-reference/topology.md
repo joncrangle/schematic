@@ -212,13 +212,24 @@ for raw routes when the static feed has direction-specific routes but omits
 `direction_id` from trips. `additionalRouteTypes` admits published extended GTFS
 route types alongside the agency's declared modes.
 
+## Static schedule assets
+
+A trip feed that declares `predictionTimeSource: "static-with-delay"` or
+[`scheduleOnlyPredictions: "drop"`](realtime-feeds.md#gtfs-rt-quirks) reads the
+timetable at request time. Manual SQLite seeding then publishes
+`src/generated/gtfs-schedules.json` and immutable assets under
+`public/generated/gtfs-schedules/`. Commit and deploy both together.
+`bun run deploy:check` verifies completeness, hashes, byte limits, and scope.
+These assets use the same bounded cache and read permits as alert identity assets
+and never query D1.
+
+Automatic topology refresh does not publish these assets. Reseed and deploy to
+admit new static trip IDs or the next timetable board.
+
 ## Delay-only live predictions
 
 A GTFS-RT feed may publish live delays without absolute event times. Opt into
-`predictionTimeSource: "static-with-delay"` on that trip feed. Manual SQLite
-seeding then publishes `src/generated/gtfs-schedules.json` and immutable assets
-under `public/generated/gtfs-schedules/`. Commit and deploy both together.
-`bun run deploy:check` verifies completeness, hashes, byte limits, and scope.
+`predictionTimeSource: "static-with-delay"` on that trip feed.
 
 Core joins an explicitly delayed live event to its trip, stop sequence, and
 service calendar. The join needs the trip's route, so a feed that omits
@@ -226,17 +237,13 @@ service calendar. The join needs the trip's route, so a feed that omits
 separate. GTFS times after midnight stay on their service day. Absolute live
 times take priority; a trip's `start_time` never becomes a prediction by itself.
 Missing trips, unknown stops, ambiguous calendars, and events without an explicit
-live delay produce no invented departure. These assets use the same bounded
-cache and read permits as alert identity assets and never query D1.
+live delay produce no invented departure.
 
 For feeds that sometimes put a public stop code in `stop_id`, declare
 `stopIdAliases: "static-code"` on the affected realtime or alert source. Core
 prefers an exact static stop ID, then an unambiguous public code. Unknown and
 ambiguous codes keep their published identity. Resolve aliases before filtering
 requested stops. A manual seed also publishes the necessary static scope index.
-
-Automatic topology refresh does not publish these assets. Reseed and deploy to
-admit new static trip IDs or the next timetable board.
 
 ## Vehicle-only services
 

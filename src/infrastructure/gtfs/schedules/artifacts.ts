@@ -1,4 +1,5 @@
 import * as Schema from "effect/Schema";
+import type { RealtimeFeedConfig } from "~/agencies/types";
 import { VersionedAssetReferenceSchema } from "../../staticAssets/versionedAssetReference";
 export const MAX_SCHEDULE_ASSET_BYTES = 128 * 1024;
 const Id = Schema.String.check(Schema.isMinLength(1));
@@ -39,6 +40,13 @@ export const ScheduleCatalogSchema = Schema.Struct({
     }),
   ),
 });
+/** The trip feeds whose predictions are read against published static schedules. */
+export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
+  return (
+    feed.kind === "trip_updates" &&
+    (feed.predictionTimeSource === "static-with-delay" || feed.scheduleOnlyPredictions === "drop")
+  );
+}
 export type ScheduleArtifact = Schema.Schema.Type<typeof ScheduleArtifactSchema>;
 export type ScheduleCatalog = Schema.Schema.Type<typeof ScheduleCatalogSchema>;
 export type ScheduleVariant = Schema.Schema.Type<typeof ScheduleVariantSchema>;
