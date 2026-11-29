@@ -2,9 +2,9 @@
 //! Twin of `routeStationAdvisoriesParser.ts`.
 use super::strip_html::strip_html;
 use crate::agencies::ScrapeOutcome;
+use crate::util::zone::Zone;
 use bytes::Bytes;
 use chrono::{NaiveDate, TimeZone};
-use chrono_tz::Tz;
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use serde_json::{Value, json};
@@ -82,7 +82,13 @@ fn month(name: &str) -> Result<u32, io::Error> {
 }
 
 /// Local midnight of a calendar day; `day_after` turns a last day into an exclusive end.
-fn midnight(year: i32, month: u32, day: u32, zone: Tz, day_after: bool) -> Result<i64, io::Error> {
+fn midnight(
+    year: i32,
+    month: u32,
+    day: u32,
+    zone: Zone,
+    day_after: bool,
+) -> Result<i64, io::Error> {
     let stated = NaiveDate::from_ymd_opt(year, month, day)
         .ok_or_else(|| io::Error::other("Invalid advisory date"))?;
     let date = if day_after {
@@ -102,7 +108,7 @@ fn midnight(year: i32, month: u32, day: u32, zone: Tz, day_after: bool) -> Resul
 /// Reads an "Effective …" caption. A range includes its last day; earlier
 /// segments that omit the year share the last segment's. "Immediately" or no
 /// caption means active while published. Anything else is an error.
-fn advisory_windows(caption: &str, zone: Tz) -> Result<Vec<Window>, io::Error> {
+fn advisory_windows(caption: &str, zone: Zone) -> Result<Vec<Window>, io::Error> {
     let collapsed = caption.split_whitespace().collect::<Vec<_>>().join(" ");
     let text = EFFECTIVE.replace(&collapsed, "").into_owned();
     if text.is_empty() || IMMEDIATELY.is_match(&text) {
@@ -178,7 +184,7 @@ fn rfc3339(millis: i64) -> String {
 pub fn decode(
     html: &str,
     source: &str,
-    zone: Tz,
+    zone: Zone,
     route_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<(Value, bool), io::Error> {
     let document = Html::parse_document(html);
@@ -345,7 +351,7 @@ pub fn decode(
 pub async fn scrape(
     client: &crate::upstream::Client,
     url: &str,
-    zone: Tz,
+    zone: Zone,
     route_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let html = client
@@ -374,7 +380,7 @@ mod tests {
             "../../../../tests/fixtures/route-station-advisories/contract.json"
         ))
         .unwrap();
-        let zone: chrono_tz::Tz = contract["timeZone"].as_str().unwrap().parse().unwrap();
+        let zone: crate::util::zone::Zone = contract["timeZone"].as_str().unwrap().parse().unwrap();
         for entry in contract["cases"].as_array().unwrap() {
             let route_names =
                 serde_json::from_value(entry.get("routeNames").cloned().unwrap_or(json!({})))

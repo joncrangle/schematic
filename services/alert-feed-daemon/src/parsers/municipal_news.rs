@@ -1,5 +1,5 @@
+use crate::util::zone::Zone;
 use chrono::{Datelike, NaiveDate, TimeZone};
-use chrono_tz::Tz;
 use scraper::{ElementRef, Html, Selector};
 use serde_json::{Value, json};
 use std::{collections::VecDeque, error::Error, io};
@@ -18,7 +18,7 @@ fn plain(node: ElementRef<'_>) -> String {
 fn invalid() -> io::Error {
     io::Error::other("Incomplete municipal news")
 }
-fn date_of(text: &str, zone: &Tz) -> Result<i64, io::Error> {
+fn date_of(text: &str, zone: &Zone) -> Result<i64, io::Error> {
     let iso = rx(r"(?:^|/)(20\d\d-\d\d-\d\d)(?:/|$)");
     let date = if let Some(c) = iso.captures(text) {
         NaiveDate::parse_from_str(&c[1], "%Y-%m-%d").map_err(|_| invalid())?
@@ -55,7 +55,7 @@ fn date_of(text: &str, zone: &Tz) -> Result<i64, io::Error> {
         .map(|d| d.timestamp_millis())
         .ok_or_else(invalid)
 }
-fn published_end(title: &str, published: i64, zone: &Tz) -> Result<Option<i64>, io::Error> {
+fn published_end(title: &str, published: i64, zone: &Zone) -> Result<Option<i64>, io::Error> {
     let months = [
         "janvier",
         "février",
@@ -106,7 +106,7 @@ pub struct Page {
     pub alerts: Vec<Value>,
     pub urls: Vec<String>,
 }
-pub fn decode(html: &str, source: &str, now: i64, zone: &Tz) -> Result<Option<Page>, io::Error> {
+pub fn decode(html: &str, source: &str, now: i64, zone: &Zone) -> Result<Option<Page>, io::Error> {
     let doc = Html::parse_document(html);
     let mut page = Page {
         alerts: Vec::new(),
@@ -249,7 +249,7 @@ pub async fn scrape(
     html: &str,
     source: &str,
     now: i64,
-    zone: &Tz,
+    zone: &Zone,
 ) -> Result<crate::agencies::ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let first = decode(html, source, now, zone)?.ok_or_else(invalid)?;
     let mut alerts = first.alerts;

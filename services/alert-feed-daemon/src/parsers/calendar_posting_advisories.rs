@@ -1,9 +1,9 @@
 //! Twin of `calendarPostingAdvisoriesParser.ts` for calendar-posting advisory lists.
 use super::strip_html::inline_text;
 use crate::agencies::ScrapeOutcome;
+use crate::util::zone::Zone;
 use bytes::Bytes;
 use chrono::{NaiveDate, TimeZone};
-use chrono_tz::Tz;
 use regex::Regex;
 use scraper::{ElementRef, Html, Node, Selector};
 use serde_json::{Value, json};
@@ -105,7 +105,7 @@ fn posting(table: ElementRef<'_>) -> Option<Posting<'_>> {
     })
 }
 
-fn stamp(text: &str, zone: Tz) -> Option<i64> {
+fn stamp(text: &str, zone: Zone) -> Option<i64> {
     let m = STAMP.captures(text)?;
     let word = m[1].to_lowercase();
     let month = MONTHS.iter().position(|name| *name == word)? as u32 + 1;
@@ -122,7 +122,7 @@ fn stamp(text: &str, zone: Tz) -> Option<i64> {
 }
 
 /// `Starting: <date>` stays open while listed; `<date> to <date>` is a bounded window.
-fn period(text: &str, zone: Tz) -> Option<(i64, Option<i64>)> {
+fn period(text: &str, zone: Zone) -> Option<(i64, Option<i64>)> {
     if let Some(start) = text.strip_prefix("Starting: ") {
         return Some((stamp(start, zone)?, None));
     }
@@ -143,7 +143,7 @@ fn rfc3339(millis: i64) -> Option<String> {
 pub fn decode(
     html: &str,
     source: &str,
-    zone: Tz,
+    zone: Zone,
     route_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<(Value, bool), io::Error> {
     let document = Html::parse_document(html);
@@ -259,7 +259,7 @@ pub fn decode(
 pub async fn scrape(
     client: &crate::upstream::Client,
     url: &str,
-    zone: Tz,
+    zone: Zone,
     route_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let html = String::from_utf8(client.download(url, 8 * 1024 * 1024).await?.to_vec())?;

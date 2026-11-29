@@ -2,9 +2,9 @@
 //! Twin of `disruptionDetailsTableParser.ts`.
 use super::strip_html::strip_html;
 use crate::agencies::ScrapeOutcome;
+use crate::util::zone::Zone;
 use bytes::Bytes;
 use chrono::{NaiveDate, TimeZone};
-use chrono_tz::Tz;
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use serde_json::{Value, json};
@@ -16,7 +16,7 @@ fn plain(element: ElementRef<'_>) -> String {
         .collect::<Vec<_>>()
         .join(" ")
 }
-fn timestamp(text: &str, field: &str, zone: Tz) -> Result<i64, io::Error> {
+fn timestamp(text: &str, field: &str, zone: Zone) -> Result<i64, io::Error> {
     let pattern = Regex::new(&format!(r"(?i){field} Date:\s*([0-9]{{1,2}}) ([A-Za-z]{{3}}), ([0-9]{{4}})(?:\s+Time:\s*([0-9]{{1,2}}):([0-9]{{2}}) ([ap]m))?")).unwrap();
     let captures = pattern
         .captures(text)
@@ -71,7 +71,7 @@ fn timestamp(text: &str, field: &str, zone: Tz) -> Result<i64, io::Error> {
 pub fn decode(
     html: &str,
     source: &str,
-    zone: Tz,
+    zone: Zone,
     route_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<Value, io::Error> {
     let document = Html::parse_document(html);
@@ -171,7 +171,7 @@ pub fn decode(
 pub async fn scrape(
     client: &crate::upstream::Client,
     url: &str,
-    zone: Tz,
+    zone: Zone,
     route_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let html = client
@@ -210,7 +210,7 @@ mod tests {
             let result = super::decode(
                 entry["html"].as_str().unwrap(),
                 "https://example.test/status",
-                chrono_tz::America::Edmonton,
+                "America/Edmonton".parse().unwrap(),
                 &names,
             );
             if entry["error"] == true {

@@ -3,8 +3,8 @@ use crate::parsers::anyride_messages::{
     AnyRideMessagesConfig, AnyRideProfile, MAX_POLLED_STOPS, MessageStop,
 };
 use crate::parsers::ghd_news::RouteExtractor;
+use crate::util::zone::Zone;
 use chrono::Datelike;
-use chrono_tz::Tz;
 use serde::Deserialize;
 use std::{str::FromStr, time::Duration};
 
@@ -171,7 +171,7 @@ pub enum ConfiguredParser {
         excluded_news_ids: Vec<String>,
     },
     ZenbusMessages {
-        time_zone: Tz,
+        time_zone: Zone,
         stop_code_map: std::collections::BTreeMap<String, String>,
     },
     GtfsRtProtobuf,
@@ -179,12 +179,12 @@ pub enum ConfiguredParser {
     GhdNewsServiceAdvisories {
         route_extractor: RouteExtractor,
         max_age_minutes: Option<u64>,
-        time_zone: Tz,
+        time_zone: Zone,
     },
     Rss,
     GenericAlertFeed,
     HeadingServiceNotices {
-        time_zone: Tz,
+        time_zone: Zone,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
         stop_names: std::collections::BTreeMap<String, Vec<String>>,
         publication_reference: Option<crate::parsers::heading_notices::PublicationReference>,
@@ -200,27 +200,27 @@ pub enum ConfiguredParser {
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     CalendarPostingAdvisories {
-        time_zone: Tz,
+        time_zone: Zone,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     StopClosureTable {
-        time_zone: Tz,
+        time_zone: Zone,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     DisruptionDetailsTable {
-        time_zone: Tz,
+        time_zone: Zone,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     RouteStationAdvisories {
-        time_zone: Tz,
+        time_zone: Zone,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     RouteAlertCards {
-        time_zone: Tz,
+        time_zone: Zone,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     NewsFlashNotices {
-        time_zone: Tz,
+        time_zone: Zone,
     },
     VendorJson {
         parser: String,
@@ -389,7 +389,7 @@ pub fn parse_registry_config_with_secrets(
                     "timeZone",
                     &feed.id,
                 )?;
-                let time_zone = Tz::from_str(&time_zone_name)
+                let time_zone = Zone::from_str(&time_zone_name)
                     .map_err(|_| format!("feed {:?}: invalid timeZone", feed.id))?;
                 let max_age_minutes = match feed.max_age_minutes.0.as_ref() {
                     None | Some(serde_json::Value::Null) => None,
@@ -520,9 +520,9 @@ pub fn parse_registry_config_with_secrets(
                                 let time_zone = match feed.time_zone.0.as_ref() {
                                     Some(value) => serde_json::from_value::<String>(value.clone())
                                         .map_err(|e| e.to_string())?
-                                        .parse::<Tz>()
+                                        .parse::<Zone>()
                                         .map_err(|e| e.to_string())?,
-                                    None => chrono_tz::UTC,
+                                    None => crate::util::zone::Zone::UTC,
                                 };
                                 let publication_reference = match feed
                                     .publication_reference
@@ -610,7 +610,7 @@ pub fn parse_registry_config_with_secrets(
                                         &feed.id,
                                     )?;
                                     ConfiguredParser::CalendarPostingAdvisories {
-                                        time_zone: Tz::from_str(&zone)
+                                        time_zone: Zone::from_str(&zone)
                                             .map_err(|_| "invalid timeZone")?,
                                         route_names,
                                     }
@@ -622,7 +622,7 @@ pub fn parse_registry_config_with_secrets(
                                         &feed.id,
                                     )?;
                                     ConfiguredParser::RouteAlertCards {
-                                        time_zone: Tz::from_str(&zone)
+                                        time_zone: Zone::from_str(&zone)
                                             .map_err(|_| "invalid timeZone")?,
                                         route_names,
                                     }
@@ -634,7 +634,7 @@ pub fn parse_registry_config_with_secrets(
                                         &feed.id,
                                     )?;
                                     ConfiguredParser::StopClosureTable {
-                                        time_zone: Tz::from_str(&zone)
+                                        time_zone: Zone::from_str(&zone)
                                             .map_err(|_| "invalid timeZone")?,
                                         route_names,
                                     }
@@ -646,7 +646,7 @@ pub fn parse_registry_config_with_secrets(
                                         &feed.id,
                                     )?;
                                     ConfiguredParser::DisruptionDetailsTable {
-                                        time_zone: Tz::from_str(&zone)
+                                        time_zone: Zone::from_str(&zone)
                                             .map_err(|_| "invalid timeZone")?,
                                         route_names,
                                     }
@@ -659,9 +659,9 @@ pub fn parse_registry_config_with_secrets(
                                         &feed.id,
                                     )?;
                                     ConfiguredParser::RouteStationAdvisories {
-                                        time_zone: Tz::from_str(&time_zone_name).map_err(|_| {
-                                            format!("feed {:?}: invalid timeZone", feed.id)
-                                        })?,
+                                        time_zone: Zone::from_str(&time_zone_name).map_err(
+                                            |_| format!("feed {:?}: invalid timeZone", feed.id),
+                                        )?,
                                         route_names,
                                     }
                                 }
@@ -675,7 +675,7 @@ pub fn parse_registry_config_with_secrets(
                                 &feed.id,
                             )?;
                             ConfiguredParser::NewsFlashNotices {
-                                time_zone: Tz::from_str(&zone).map_err(|_| "invalid timeZone")?,
+                                time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
                             }
                         }
                         ParserKind::ZenbusMessages => ConfiguredParser::ZenbusMessages {
@@ -1166,7 +1166,7 @@ mod tests {
         assert!(matches!(
             &registry.feeds[0].parser,
             ConfiguredParser::RouteStationAdvisories { time_zone, route_names }
-                if *time_zone == chrono_tz::America::New_York && route_names.contains_key("coastal")
+                if *time_zone == "America/New_York".parse().unwrap() && route_names.contains_key("coastal")
         ));
         for invalid in [
             valid.replace(r#""timeZone":"America/New_York","#, ""),

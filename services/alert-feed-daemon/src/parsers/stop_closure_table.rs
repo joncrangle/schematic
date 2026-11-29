@@ -1,9 +1,9 @@
 //! Twin of `stopClosureTableParser.ts` for dated, stop-scoped closure tables.
 use super::strip_html::strip_html;
 use crate::agencies::ScrapeOutcome;
+use crate::util::zone::Zone;
 use bytes::Bytes;
 use chrono::{Duration, NaiveDate, TimeZone};
-use chrono_tz::Tz;
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use serde_json::{Value, json};
@@ -14,7 +14,7 @@ fn plain(element: ElementRef<'_>) -> String {
         .collect::<Vec<_>>()
         .join(" ")
 }
-fn day(value: &str, zone: Tz, after: bool) -> Result<i64, io::Error> {
+fn day(value: &str, zone: Zone, after: bool) -> Result<i64, io::Error> {
     let pattern = Regex::new(r"^([A-Za-z]{3,9})\s+([0-9]{1,2}),\s*([0-9]{4})$").unwrap();
     let m = pattern
         .captures(value)
@@ -58,7 +58,7 @@ fn day(value: &str, zone: Tz, after: bool) -> Result<i64, io::Error> {
 pub fn decode(
     html: &str,
     source: &str,
-    zone: Tz,
+    zone: Zone,
     route_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<Value, io::Error> {
     let document = Html::parse_document(html);
@@ -147,7 +147,7 @@ pub fn decode(
 pub async fn scrape(
     client: &crate::upstream::Client,
     url: &str,
-    zone: Tz,
+    zone: Zone,
     names: &BTreeMap<String, Vec<String>>,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let html = String::from_utf8(client.download(url, 8 * 1024 * 1024).await?.to_vec())?;
@@ -179,7 +179,7 @@ mod tests {
             let result = super::decode(
                 entry["html"].as_str().unwrap(),
                 "https://example.test/status",
-                chrono_tz::America::Regina,
+                "America/Regina".parse().unwrap(),
                 &names,
             );
             if entry["error"] == true {

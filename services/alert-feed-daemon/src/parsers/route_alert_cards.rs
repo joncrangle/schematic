@@ -1,9 +1,9 @@
 //! Twin of `routeAlertCardsParser.ts` for route advisory cards with labelled stamps.
 use super::strip_html::{collapse_line, strip_html};
 use crate::agencies::ScrapeOutcome;
+use crate::util::zone::Zone;
 use bytes::Bytes;
 use chrono::{NaiveDate, TimeZone};
-use chrono_tz::Tz;
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use serde_json::{Value, json};
@@ -31,7 +31,7 @@ fn field(card: ElementRef<'_>, name: &str) -> Result<String, io::Error> {
     Ok(first.map(plain).unwrap_or_default())
 }
 
-fn instant(value: &str, zone: Tz) -> Option<i64> {
+fn instant(value: &str, zone: Zone) -> Option<i64> {
     let stamp = Regex::new(
         r"(?i)^([a-z]{3})[a-z]*\.?\s+([0-9]{1,2}),\s*([0-9]{4})\s+([0-9]{1,2}):([0-9]{2})\s*([ap])m$",
     )
@@ -81,7 +81,7 @@ struct Notice {
 pub fn decode(
     html: &str,
     source: &str,
-    zone: Tz,
+    zone: Zone,
     route_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<(Value, bool), io::Error> {
     if !Regex::new(r"(?i)</html\s*>").unwrap().is_match(html) {
@@ -194,7 +194,7 @@ pub fn decode(
 pub async fn scrape(
     client: &crate::upstream::Client,
     url: &str,
-    zone: Tz,
+    zone: Zone,
     names: &BTreeMap<String, Vec<String>>,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let html = String::from_utf8(client.download(url, 8 * 1024 * 1024).await?.to_vec())?;
@@ -217,7 +217,7 @@ mod tests {
             "../../../../tests/fixtures/route-alert-cards/contract.json"
         ))
         .unwrap();
-        let zone: chrono_tz::Tz = contract["timeZone"].as_str().unwrap().parse().unwrap();
+        let zone: crate::util::zone::Zone = contract["timeZone"].as_str().unwrap().parse().unwrap();
         for entry in contract["cases"].as_array().unwrap() {
             let names =
                 serde_json::from_value(entry.get("routeNames").cloned().unwrap_or(json!({})))

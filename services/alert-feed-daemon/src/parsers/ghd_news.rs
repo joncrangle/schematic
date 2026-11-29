@@ -1,3 +1,4 @@
+use crate::util::zone::Zone;
 use crate::{
     agencies::ScrapeOutcome,
     gtfs::{
@@ -14,7 +15,6 @@ use crate::{
 use bytes::Bytes;
 use chrono::Utc;
 use chrono::{Datelike, TimeZone};
-use chrono_tz::Tz;
 use prost::Message;
 use scraper::{ElementRef, Html, Selector};
 // Re-exported by reqwest, which is already a dependency: a real URL parser, not a
@@ -176,7 +176,7 @@ pub struct GhdScrapeConfig<'a> {
     /// Unset means postings are never aged out.
     pub max_age_minutes: Option<u64>,
     /// Zone the published dates are written in. They carry no UTC offset.
-    pub time_zone: &'a Tz,
+    pub time_zone: &'a Zone,
 }
 
 /// Where the cross-language parity fixtures live, so an agency module's test can
@@ -920,7 +920,7 @@ fn posted_on_line(text: &str) -> Option<&str> {
 /// period, so it is resolved in the operator's zone: the published value is a
 /// wall clock, and reading it as UTC would shift every period by that offset.
 /// `default_year` covers a template that abbreviates the year away.
-pub fn parse_posted_at(date_text: &str, time_zone: &Tz, default_year: i32) -> Option<i64> {
+pub fn parse_posted_at(date_text: &str, time_zone: &Zone, default_year: i32) -> Option<i64> {
     if date_text.is_empty() {
         return None;
     }
@@ -1087,7 +1087,7 @@ pub fn build_gtfs_entity(
     index: usize,
     extract_routes: RouteExtractor,
     max_age_minutes: Option<u64>,
-    time_zone: &Tz,
+    time_zone: &Zone,
 ) -> FeedEntity {
     build_gtfs_entity_at(
         item,
@@ -1107,7 +1107,7 @@ pub fn build_gtfs_entity_at(
     index: usize,
     extract_routes: RouteExtractor,
     max_age_minutes: Option<u64>,
-    time_zone: &Tz,
+    time_zone: &Zone,
     now: i64,
 ) -> FeedEntity {
     let id = item
@@ -1282,7 +1282,7 @@ pub fn build_gtfs_entity_at(
 fn accordion_routes_and_period(
     item: &GhdBlogItem,
     extract_routes: RouteExtractor,
-    time_zone: &Tz,
+    time_zone: &Zone,
     now: i64,
     is_resolved: bool,
 ) -> (Vec<String>, Vec<TimeRange>) {
@@ -1316,7 +1316,7 @@ const NEAREST_YEAR_PROBE: i32 = 2000;
 /// years whose date matches a stated weekday when the prose supplies one. The
 /// source has no posting date or year, so a date with neither weekday nor year
 /// remains ambiguous. The TypeScript `startYearFor` reads the same rule.
-fn start_year_for(line: &str, now: i64, time_zone: &Tz) -> i32 {
+fn start_year_for(line: &str, now: i64, time_zone: &Zone) -> i32 {
     let current = year_in_zone(now, time_zone);
     let Some(first) = extract_dates(line, NEAREST_YEAR_PROBE).first().copied() else {
         return current;
@@ -1384,7 +1384,7 @@ fn weekday_before_first_date(line: &str, first: chrono::NaiveDate) -> Option<chr
 
 /// A period read with the start's year, whose yearless end is the first
 /// occurrence on or after the start: "December 28 to January 4" ends next year.
-fn accordion_period(line: &str, time_zone: &Tz, now: i64) -> Vec<TimeRange> {
+fn accordion_period(line: &str, time_zone: &Zone, now: i64) -> Vec<TimeRange> {
     let year = start_year_for(line, now, time_zone);
     let mut period = parse_period_lexical(Some(line), time_zone, year);
     let range = &mut period[0];
@@ -1498,7 +1498,7 @@ fn title_route_tokens(title: &str, body: &str, extract_routes: RouteExtractor) -
 }
 
 /// The calendar year a timestamp falls on in the operator's zone.
-fn year_in_zone(timestamp: i64, time_zone: &Tz) -> i32 {
+fn year_in_zone(timestamp: i64, time_zone: &Zone) -> i32 {
     match Utc.timestamp_opt(timestamp, 0) {
         chrono::LocalResult::Single(dt) => dt.with_timezone(time_zone).year(),
         _ => Utc::now().with_timezone(time_zone).year(),
@@ -1622,7 +1622,6 @@ mod tests {
     use super::*;
     use crate::util::text::parse_standard_route_tokens;
     use chrono::DateTime;
-    use chrono_tz::America::Toronto;
     use serde::Deserialize;
 
     pub const FIXTURE_HTML: &str = r##"
@@ -1662,7 +1661,7 @@ mod tests {
 
     /// Renders a timestamp back into the operator's zone, so assertions name the
     /// wall clock the page published rather than a magic epoch.
-    fn local_wall_clock(ts: i64, tz: &Tz) -> String {
+    fn local_wall_clock(ts: i64, tz: &Zone) -> String {
         DateTime::from_timestamp(ts, 0)
             .expect("timestamp")
             .with_timezone(tz)
@@ -1709,7 +1708,7 @@ mod tests {
             0,
             parse_standard_route_tokens,
             max_age_minutes,
-            &Toronto,
+            &Zone::TORONTO,
         )
         .alert
         .expect("alert")
@@ -1748,7 +1747,7 @@ mod tests {
             0,
             parse_standard_route_tokens,
             Some(10_080),
-            &Toronto,
+            &Zone::TORONTO,
         );
         let alert = entity.alert.expect("Alert should be present");
 
@@ -1772,47 +1771,60 @@ mod tests {
     fn test_posted_at_reads_both_cms_date_shapes() {
         // A published wall clock must survive as that wall clock in the zone, not
         // shift by it. Reading it as UTC would move 03:00 PM back four hours.
-        let afternoon =
-            parse_posted_at("Tuesday, August 25, 2026 03:00 PM", &Toronto, 2026).expect("parsed");
-        assert_eq!(local_wall_clock(afternoon, &Toronto), "2026-08-25 15:00");
+        let afternoon = parse_posted_at("Tuesday, August 25, 2026 03:00 PM", &Zone::TORONTO, 2026)
+            .expect("parsed");
+        assert_eq!(
+            local_wall_clock(afternoon, &Zone::TORONTO),
+            "2026-08-25 15:00"
+        );
 
-        let morning =
-            parse_posted_at("Monday, March 16, 2026 7:00 a.m.", &Toronto, 2026).expect("parsed");
-        assert_eq!(local_wall_clock(morning, &Toronto), "2026-03-16 07:00");
+        let morning = parse_posted_at("Monday, March 16, 2026 7:00 a.m.", &Zone::TORONTO, 2026)
+            .expect("parsed");
+        assert_eq!(
+            local_wall_clock(morning, &Zone::TORONTO),
+            "2026-03-16 07:00"
+        );
 
         // Date with no time resolves to local midnight.
-        let dateless = parse_posted_at("March 15, 2026", &Toronto, 2026).expect("parsed");
-        assert_eq!(local_wall_clock(dateless, &Toronto), "2026-03-15 00:00");
+        let dateless = parse_posted_at("March 15, 2026", &Zone::TORONTO, 2026).expect("parsed");
+        assert_eq!(
+            local_wall_clock(dateless, &Zone::TORONTO),
+            "2026-03-15 00:00"
+        );
 
         // Weekday with a date but no time.
         assert!(
-            parse_posted_at("Tuesday, August 25, 2026", &Toronto, 2026).is_some(),
+            parse_posted_at("Tuesday, August 25, 2026", &Zone::TORONTO, 2026).is_some(),
             "weekday without a time should still parse"
         );
         assert_eq!(
-            parse_posted_at("no posting date here", &Toronto, 2026),
+            parse_posted_at("no posting date here", &Zone::TORONTO, 2026),
             None
         );
 
         // The feed-list templates abbreviate the month and drop the `Posted on`
         // prefix. Reading that date is what keeps an old DRT posting from being
         // anchored to the current time and rendered as a live detour today.
-        let bare = parse_posted_at("Sep 28, 2026", &Toronto, 2026).expect("parsed");
-        assert_eq!(local_wall_clock(bare, &Toronto), "2026-09-28 00:00");
+        let bare = parse_posted_at("Sep 28, 2026", &Zone::TORONTO, 2026).expect("parsed");
+        assert_eq!(local_wall_clock(bare, &Zone::TORONTO), "2026-09-28 00:00");
     }
 
     /// The zone is a parameter, so a different operator's dates resolve in their
     /// own zone rather than the host's.
     #[test]
     fn test_posted_at_resolves_in_the_declared_zone() {
-        let ts = parse_posted_at("March 15, 2026", &chrono_tz::America::Vancouver, 2026)
-            .expect("parsed");
+        let ts = parse_posted_at(
+            "March 15, 2026",
+            &"America/Vancouver".parse().unwrap(),
+            2026,
+        )
+        .expect("parsed");
         assert_eq!(
-            local_wall_clock(ts, &chrono_tz::America::Vancouver),
+            local_wall_clock(ts, &"America/Vancouver".parse().unwrap()),
             "2026-03-15 00:00"
         );
         // Same instant, a different wall clock in Toronto.
-        assert_eq!(local_wall_clock(ts, &Toronto), "2026-03-15 03:00");
+        assert_eq!(local_wall_clock(ts, &Zone::TORONTO), "2026-03-15 03:00");
     }
 
     /// A page that states no period must still retire its postings, measured from
@@ -1828,14 +1840,14 @@ mod tests {
                 </div>
             </div>
         "##;
-        let posted = parse_posted_at("March 15, 2026", &Toronto, 2026).expect("posted date");
+        let posted = parse_posted_at("March 15, 2026", &Zone::TORONTO, 2026).expect("posted date");
 
         let bounded = build_gtfs_entity(
             first_alert(html),
             0,
             parse_standard_route_tokens,
             Some(60),
-            &Toronto,
+            &Zone::TORONTO,
         )
         .alert
         .expect("alert");
@@ -1850,7 +1862,7 @@ mod tests {
             0,
             parse_standard_route_tokens,
             None,
-            &Toronto,
+            &Zone::TORONTO,
         )
         .alert
         .expect("alert");
@@ -1878,7 +1890,7 @@ mod tests {
             0,
             parse_standard_route_tokens,
             Some(60),
-            &Toronto,
+            &Zone::TORONTO,
         )
         .alert
         .expect("alert");
@@ -1893,7 +1905,7 @@ mod tests {
         // posted, so the posting date is its start and the named date is its end:
         // the max age never applies, and a 60-minute fallback would have retired
         // this advisory five months before the end it names.
-        let posted = parse_posted_at("Aug 06, 2025", &Toronto, 2025).expect("posted date");
+        let posted = parse_posted_at("Aug 06, 2025", &Zone::TORONTO, 2025).expect("posted date");
         for when in [
             // The live card, verbatim.
             "Extended until Thursday, December 31, 2026",
@@ -1904,7 +1916,7 @@ mod tests {
             let period = stated_period(when, "Aug 06, 2025", Some(60));
             assert_eq!(period.start, Some(posted as u64), "{when}");
             assert_eq!(
-                local_wall_clock(period.end.expect("a stated end") as i64, &Toronto),
+                local_wall_clock(period.end.expect("a stated end") as i64, &Zone::TORONTO),
                 "2026-12-31 23:59",
                 "{when}"
             );
@@ -1918,10 +1930,13 @@ mod tests {
             Some(20_160),
         );
         assert_eq!(
-            local_wall_clock(open_ended.start.expect("a stated start") as i64, &Toronto),
+            local_wall_clock(
+                open_ended.start.expect("a stated start") as i64,
+                &Zone::TORONTO
+            ),
             "2026-09-22 00:00"
         );
-        let posted = parse_posted_at("Sep 22, 2026", &Toronto, 2026).expect("posted date");
+        let posted = parse_posted_at("Sep 22, 2026", &Zone::TORONTO, 2026).expect("posted date");
         assert_eq!(
             open_ended.end,
             Some((posted + 20_160 * 60) as u64),
@@ -1949,7 +1964,7 @@ mod tests {
             0,
             parse_standard_route_tokens,
             Some(20_160),
-            &Toronto,
+            &Zone::TORONTO,
         )
         .alert
         .expect("alert");
@@ -1957,11 +1972,16 @@ mod tests {
         let start = DateTime::from_timestamp(period.start.unwrap() as i64, 0).expect("start");
         let end = DateTime::from_timestamp(period.end.unwrap() as i64, 0).expect("end");
         assert_eq!(
-            start.with_timezone(&Toronto).format("%Y-%m-%d").to_string(),
+            start
+                .with_timezone(&Zone::TORONTO)
+                .format("%Y-%m-%d")
+                .to_string(),
             "2026-09-09"
         );
         assert_eq!(
-            end.with_timezone(&Toronto).format("%Y-%m-%d").to_string(),
+            end.with_timezone(&Zone::TORONTO)
+                .format("%Y-%m-%d")
+                .to_string(),
             "2026-12-01"
         );
     }
@@ -1972,15 +1992,15 @@ mod tests {
             .expect("fixed instant")
             .timestamp();
         assert_eq!(
-            start_year_for("Beginning Monday, October 5", now, &Toronto),
+            start_year_for("Beginning Monday, October 5", now, &Zone::TORONTO),
             2026
         );
         assert_eq!(
-            start_year_for("Beginning Tuesday, November 3", now, &Toronto),
+            start_year_for("Beginning Tuesday, November 3", now, &Zone::TORONTO),
             2026
         );
         assert_eq!(
-            start_year_for("Beginning November 3", now, &Toronto),
+            start_year_for("Beginning November 3", now, &Zone::TORONTO),
             2027,
             "without a year or weekday, the nearest occurrence is the only available heuristic"
         );
@@ -2131,7 +2151,7 @@ mod tests {
             0,
             parse_standard_route_tokens,
             Some(20_160),
-            &Toronto,
+            &Zone::TORONTO,
         );
         let alert = entity.alert.expect("alert exists");
         let period = alert.communication_period.first().expect("period exists");
@@ -2161,8 +2181,13 @@ mod tests {
         let item = items.into_iter().next().unwrap();
         assert_eq!(item.title, "Route 101 and 77A detour");
 
-        let entity =
-            build_gtfs_entity(item, 0, parse_standard_route_tokens, Some(10_080), &Toronto);
+        let entity = build_gtfs_entity(
+            item,
+            0,
+            parse_standard_route_tokens,
+            Some(10_080),
+            &Zone::TORONTO,
+        );
         let alert = entity.alert.expect("Alert should be present");
         assert_eq!(alert.effect, Some(Effect::Detour as i32));
         assert_eq!(alert.cause, Some(Cause::Construction as i32));
@@ -2195,7 +2220,14 @@ mod tests {
             .next()
             .expect("one item");
         resolve_item_identity(&mut item, "https://example.test/alerts/");
-        build_gtfs_entity_at(item, 0, parse_standard_route_tokens, None, &Toronto, now)
+        build_gtfs_entity_at(
+            item,
+            0,
+            parse_standard_route_tokens,
+            None,
+            &Zone::TORONTO,
+            now,
+        )
     }
 
     #[test]
@@ -2387,7 +2419,7 @@ mod tests {
         html: &str,
         page_url: Option<&str>,
         max_age_minutes: Option<u64>,
-        time_zone: &Tz,
+        time_zone: &Zone,
         now_ms: i64,
         label: &str,
     ) -> Vec<ParityAlert> {
@@ -2460,7 +2492,7 @@ mod tests {
         let contract: ParityContract =
             serde_json::from_str(&std::fs::read_to_string(contract_path).unwrap())
                 .expect("parse the shared parity contract");
-        let time_zone: Tz = contract.time_zone.parse().expect("a known time zone");
+        let time_zone: Zone = contract.time_zone.parse().expect("a known time zone");
 
         assert!(
             contract.variants.len() >= 3,
@@ -2571,7 +2603,7 @@ mod tests {
                     advisories_url: &url,
                     route_extractor: parse_standard_route_tokens,
                     max_age_minutes: Some(1440),
-                    time_zone: &Toronto,
+                    time_zone: &Zone::TORONTO,
                 },
             )
             .await
@@ -2620,7 +2652,7 @@ mod tests {
                 advisories_url: &advisories_url,
                 route_extractor: parse_standard_route_tokens,
                 max_age_minutes: Some(20_160),
-                time_zone: &Toronto,
+                time_zone: &Zone::TORONTO,
             },
         )
         .await;
@@ -2670,7 +2702,7 @@ mod tests {
                 advisories_url: &advisories_url,
                 route_extractor: parse_standard_route_tokens,
                 max_age_minutes: Some(20_160),
-                time_zone: &Toronto,
+                time_zone: &Zone::TORONTO,
             },
         )
         .await
@@ -2746,7 +2778,7 @@ mod tests {
                 advisories_url: &advisories_url,
                 route_extractor: parse_standard_route_tokens,
                 max_age_minutes: Some(20_160),
-                time_zone: &Toronto,
+                time_zone: &Zone::TORONTO,
             },
         )
         .await
@@ -2801,7 +2833,7 @@ mod tests {
                 advisories_url: &advisories_url,
                 route_extractor: parse_standard_route_tokens,
                 max_age_minutes: None,
-                time_zone: &Toronto,
+                time_zone: &Zone::TORONTO,
             },
         )
         .await
@@ -2856,7 +2888,7 @@ mod tests {
                 advisories_url: &advisories_url,
                 route_extractor: parse_standard_route_tokens,
                 max_age_minutes: None,
-                time_zone: &Toronto,
+                time_zone: &Zone::TORONTO,
             },
         )
         .await
