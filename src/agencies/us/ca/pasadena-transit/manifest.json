@@ -188,7 +188,20 @@
             "won't run",
             "won’t run",
             "won't operate",
-            "won’t operate"
+            "won’t operate",
+            "no route 10 service",
+            "no route 20 service",
+            "no route 20cw service",
+            "no route 20cc service",
+            "no route 31 service",
+            "no route 32 service",
+            "no route 33 service",
+            "no route 40 service",
+            "no route 51 service",
+            "no route 51s service",
+            "no route 52 service",
+            "no route 53 service",
+            "no route 60 service"
           ]
         },
         "result": {
