@@ -108,6 +108,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Société de transport de Sherbrooke | [Société de transport de Sherbrooke](<https://www.donneesquebec.ca/recherche/dataset/transport-sts>) | Creative Commons Attribution 4.0 International (CC BY 4.0) |
 | BC Transit Smithers | [BC Transit Smithers](<https://www.bctransit.com/smithers/>) | BC Transit Open Data Terms of Use |
 | BC Transit South Okanagan-Similkameen | [BC Transit South Okanagan-Similkameen](<https://www.bctransit.com/south-okanagan-similkameen/>) | BC Transit Open Data Terms of Use |
+| SouthWest Transit | [Metro Transit / Metropolitan Council (SouthWest Transit service data)](<https://www.metrotransit.org/data>) | No explicit data reuse licence or terms were confirmed for these public feeds. |
 | Spruce Grove Transit | [Spruce Grove Transit / City of Edmonton open data](<https://data.edmonton.ca/Transit/ETS-GTFS-Feed-Trip-Schedule/4fvt-p2se>) | City of Edmonton Open Data Terms of Use v2.1: https://www.edmonton.ca/transportation/Web-version2.1-OpenDataAgreement.pdf |
 | BC Transit Squamish | [BC Transit Squamish](<https://www.bctransit.com/squamish/>) | BC Transit Open Data Terms of Use |
 | St. Albert Transit | [St. Albert Transit / City of Edmonton open data](<https://data.edmonton.ca/Transit/ETS-GTFS-Feed-Trip-Schedule/4fvt-p2se>) | City of Edmonton Open Data Terms of Use v2.1: https://www.edmonton.ca/transportation/Web-version2.1-OpenDataAgreement.pdf |
