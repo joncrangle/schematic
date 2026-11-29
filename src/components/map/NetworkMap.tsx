@@ -429,8 +429,8 @@ function SchematicCanvas(props: SchematicCanvasProps) {
   const [containerElement, setContainerElement] = createSignal<HTMLDivElement>();
 
   /**
-   * Drawn line for a tracked track-bound route. Other routes retain their detailed
-   * geographic corridor for both framing and foreground nodes.
+   * Drawn line for a tracked track-bound route. Other routes retain their
+   * detailed geographic corridor for both framing and foreground nodes.
    *
    * Agencies that fold a branch id onto one drawn line declare the fold in
    * their manifest, and it is folded here through the same translation the

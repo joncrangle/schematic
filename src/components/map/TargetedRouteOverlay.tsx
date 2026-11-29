@@ -76,8 +76,8 @@ export function TargetedRouteOverlay(props: TargetedRouteOverlayProps) {
     return lineId ? { lineId } : undefined;
   });
 
-  // Track-bound modes follow the schematic's drawn line. Other routes use the detailed
-  // feed corridor so every stop and vehicle shares the line's geographic space.
+  // Track-bound modes follow the drawn line. Other routes use the detailed feed
+  // corridor so every stop and vehicle shares the line's geographic space.
   const routePoints = createMemo<Point[]>(() => {
     const lineId = drawnLineId();
     const drawnPoints = lineId ? props.geometry.drawnLineMapPoints(lineId) : undefined;

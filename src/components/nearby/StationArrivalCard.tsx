@@ -44,8 +44,7 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
   const userPrefs = useUserPreferences();
   const cardAgencyId = () => props.station?.agencyId ?? "";
   const isExpanded = () => props.isExpanded === true;
-  // A line that only terminates here has no strip to track, so prefer one that departs.
-  // An open card keeps its line, so a refresh can't swap the strip under the rider.
+  // Prefer a departing line, and hold it while open so a refresh can't swap the strip.
   const trackedLine = createMemo<{
     stationId: string | undefined;
     expanded: boolean;
