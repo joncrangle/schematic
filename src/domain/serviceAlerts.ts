@@ -4,6 +4,16 @@ import type { Severity } from "~/domain/severity";
 import type { FavouriteLineRef } from "~/domain/preferences/UserPreferences";
 import { PLACEHOLDER_ALERT_TITLE } from "./alerts/placeholderTitle";
 import { lineColorFor } from "./lineColors";
+import {
+  canonicalAlertRouteId,
+  riderLineName,
+  riderRouteName,
+  riderStationName,
+  riderStationNames,
+  type RouteNaming,
+  type SeededShortName,
+} from "./riderNames";
+import { alertStationReferences } from "./stationAlerts";
 
 /** The only schematic slice alert presentation reads: line names and colours. */
 interface LightLines {
@@ -71,6 +81,8 @@ export function formatUpcomingDateRange(
 
 export interface ServiceAlertPresentation {
   readonly locale?: string;
+  readonly routeNaming?: RouteNaming;
+  readonly seededShortName?: SeededShortName;
   readonly formatDate?: (value: Date | number, options?: Intl.DateTimeFormatOptions) => string;
   readonly formatTime?: (value: Date | number, options?: Intl.DateTimeFormatOptions) => string;
   readonly line?: (lineId: string) => string;
@@ -151,35 +163,44 @@ function uniqueAlerts(alerts: readonly AgencyAlert[]): readonly AgencyAlert[] {
 }
 
 function upcomingSegment(alert: AgencyAlert, presentation: ServiceAlertPresentation): string {
-  const from = alert.fromStation?.stationName;
-  const to = alert.toStation?.stationName;
+  const from = riderStationName(alert.fromStation);
+  const to = riderStationName(alert.toStation);
   if (from && to) return presentation.segment?.(from, to) ?? `${from} to ${to}`;
   const targeted = alert.targets?.flatMap((t) => (t.station ? [t.station] : [])) ?? [];
-  const stations = [
-    ...new Set(
-      [...(alert.affectedStations ?? []), ...targeted].map((station) => station.stationName),
-    ),
-  ];
+  const stations = riderStationNames([...(alert.affectedStations ?? []), ...targeted]);
   const named = from ?? to ?? stations.join(", ");
   if (named) return named;
-  if (alert.scope === "station") return presentation.affectedStops ?? "Affected stops";
+  if (alert.scope === "station" || alertStationReferences(alert).length > 0) {
+    return presentation.affectedStops ?? "Affected stops";
+  }
   // A route or line notice is not network-wide, so its chip stands alone.
   const attributed =
     alert.affectedLineIds?.length || alert.affectedRouteIds?.length || alert.targets?.length;
   return attributed ? "" : (presentation.network ?? "Transit Network");
 }
 
-const lineDetails = (
+/** Name and colour for an alert's chip; `fallbackName` covers a notice with no line or route. */
+function lineDetails(
+  alert: AgencyAlert,
   lineId: string | undefined,
   schematic: LightLines | undefined,
   fallbackName: string,
-) => {
-  const line = lineId ? schematic?.lines.find((candidate) => candidate.id === lineId) : undefined;
+  { line: lineLabel, routeNaming, seededShortName }: ServiceAlertPresentation,
+) {
+  if (!lineId) return { lineName: fallbackName, lineColor: undefined };
+  const attributedLine = Boolean(alert.affectedLineIds?.length);
+  const drawnId = attributedLine ? lineId : canonicalAlertRouteId(lineId, routeNaming);
+  const line = schematic?.lines.find((candidate) => candidate.id === drawnId);
+  let name = line?.name;
+  if (!name && attributedLine) {
+    const shortName = riderLineName(lineId, routeNaming, seededShortName);
+    name = lineLabel?.(shortName) ?? shortName;
+  }
   return {
-    lineName: line?.name ?? fallbackName,
-    lineColor: line?.color ?? (lineId ? lineColorFor(lineId, schematic?.lines) : undefined),
+    lineName: name ?? riderRouteName(lineId, routeNaming, seededShortName),
+    lineColor: line?.color ?? lineColorFor(drawnId, schematic?.lines),
   };
-};
+}
 
 export function toServiceAlerts(
   alerts: readonly AgencyAlert[],
@@ -200,24 +221,21 @@ export function toServiceAlerts(
       : cleanAlertTitle(alert.title);
     const description =
       (alert.description || (placeholder ? "" : alert.title) || "").trim() ||
-      (alert.scope === "station"
-        ? (alert.affectedStations ?? []).map((station) => station.stationName).join(", ")
-        : "");
+      (alert.scope === "station" ? riderStationNames(alert.affectedStations).join(", ") : "");
     return {
       id: alert.id,
       lineId,
       scope: lineId ? "line" : alert.scope === "station" ? "station" : "systemwide",
       ...lineDetails(
+        alert,
         lineId,
         schematic,
-        lineId && alert.affectedLineIds?.length
-          ? (presentation.line?.(lineId) ?? lineId)
-          : alert.kind === "accessibility"
-            ? (presentation.accessibility ?? "Accessibility")
-            : (lineId ??
-              (alert.scope === "station"
-                ? (presentation.affectedStops ?? "Affected stops")
-                : (presentation.systemwide ?? "Systemwide"))),
+        alert.kind === "accessibility"
+          ? (presentation.accessibility ?? "Accessibility")
+          : alert.scope === "station"
+            ? (presentation.affectedStops ?? "Affected stops")
+            : (presentation.systemwide ?? "Systemwide"),
+        presentation,
       ),
       title,
       description,
@@ -255,11 +273,11 @@ export function toUpcomingClosures(
         id: alert.id,
         lineId,
         ...lineDetails(
+          alert,
           lineId,
           schematic,
-          lineId && alert.affectedLineIds?.length
-            ? (presentation.line?.(lineId) ?? lineId)
-            : (lineId ?? presentation.plannedWork ?? "Planned Work"),
+          presentation.plannedWork ?? "Planned Work",
+          presentation,
         ),
         dateRange: formatUpcomingDateRange(alert.startsAt, alert.endsAt, presentation),
         startsAt: alert.startsAt,

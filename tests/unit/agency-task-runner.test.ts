@@ -243,7 +243,10 @@ describe("AgencyTaskRunner public seams", () => {
     const snapshot = { agencyId: "alpha", generatedAt: 0, freshness: "live" as const, alerts: [] };
     await runner.evaluateSnapshot(agency, snapshot, { sendOptions: first.sendOptions });
     await runner.evaluateSnapshot(agency, snapshot, { sendOptions: next.sendOptions });
-    expect(seen).toEqual([{ sendOptions: first.sendOptions }, { sendOptions: next.sendOptions }]);
+    expect(seen).toMatchObject([
+      { sendOptions: first.sendOptions },
+      { sendOptions: next.sendOptions },
+    ]);
     expect(buildStack).toHaveBeenCalledTimes(1);
   });
 });

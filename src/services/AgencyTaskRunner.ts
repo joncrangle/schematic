@@ -3,6 +3,7 @@ import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import { allProviders } from "~/agencies";
 import type { AgencyProvider, AgencySnapshot } from "~/agencies";
 import { getVapidConfig } from "~/infrastructure/env/ServerEnv";
@@ -16,6 +17,17 @@ import {
 import { createLiveNotificationsRepositoryLayer } from "~/infrastructure/storage/SubscriptionRepository";
 import { createVapidClientLayer } from "~/infrastructure/notifications/VapidClient";
 import { logger } from "~/infrastructure/logging/logger";
+import { lazyAgencySurfaceStore } from "~/services/surface/agencyStore";
+
+/** The store is elected only when a push has a route to name. */
+function seededRouteShortName(agencyId: string) {
+  const getStore = lazyAgencySurfaceStore(agencyId);
+  return (routeId: string) =>
+    getStore.pipe(
+      Effect.flatMap((store) => store.getRoute(routeId)),
+      Effect.map((route) => Option.getOrUndefined(route)?.shortName),
+    );
+}
 
 /** The services needed by an agency's background alert task. */
 export interface AgencyTaskStack {
@@ -240,6 +252,7 @@ export class AgencyTaskRunner {
       );
     }
 
+    const agencyId = provider.manifest.id;
     return this.getEvaluationStackEffect(provider).pipe(
       Effect.flatMap(({ evaluator }) =>
         evaluator.evaluateAndDispatch(snapshot, undefined, {
@@ -247,6 +260,8 @@ export class AgencyTaskRunner {
           routeIdNormalization:
             options?.routeIdNormalization ??
             provider.manifest.alertInterpretation?.routeIdNormalization,
+          routeNaming: provider.manifest,
+          getRouteShortName: seededRouteShortName(agencyId),
         }),
       ),
     );
