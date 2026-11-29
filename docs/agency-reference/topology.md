@@ -220,6 +220,8 @@ timetable at request time. Manual SQLite seeding then publishes
 `src/generated/gtfs-schedules.json` and immutable assets under
 `public/generated/gtfs-schedules/`. Commit and deploy both together.
 `bun run deploy:check` verifies completeness, hashes, byte limits, and scope.
+Publication covers the same routes as topology seeding, so routes outside the
+agency's `modes`, `sourceAgencyIds`, or `excludedRouteIds` get no shard.
 These assets use the same bounded cache and read permits as alert identity assets
 and never query D1.
 
