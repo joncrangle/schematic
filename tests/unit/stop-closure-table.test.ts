@@ -16,6 +16,8 @@ type Case = {
 const contract: { cases: Case[] } = JSON.parse(
   readFileSync(new URL("../fixtures/stop-closure-table/contract.json", import.meta.url), "utf8"),
 );
+const expectedAlerts = (notices: NonNullable<Case["notices"]>) =>
+  notices.map((notice) => ({ ...notice, updatedAt: 1234 }));
 describe("stop closure table", () => {
   it.each(contract.cases.filter((entry) => !entry.error))("$name", (entry) => {
     expect(
@@ -26,7 +28,7 @@ describe("stop closure table", () => {
         "America/Regina",
         entry.routeNames,
       ).alerts,
-    ).toEqual(entry.notices!.map((notice) => ({ ...notice, updatedAt: 1234 })));
+    ).toEqual(expectedAlerts(entry.notices!));
   });
   it.each(contract.cases.filter((entry) => !entry.error))(
     "keeps scope and periods through the daemon wire shape: $name",
@@ -48,6 +50,7 @@ describe("stop closure table", () => {
           endsAt,
         })),
       );
+      expect(feed.alerts).toMatchObject(expectedAlerts(entry.notices!));
     },
   );
   it.each(contract.cases.filter((entry) => entry.error))("$name", (entry) => {

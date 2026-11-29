@@ -25,6 +25,18 @@ const contract: { cases: Case[] } = JSON.parse(
     "utf8",
   ),
 );
+const expectedAlerts = (notices: NonNullable<Case["notices"]>) =>
+  notices.map(({ stationIds, ...notice }) => ({
+    ...notice,
+    // Explicit so that matching also rejects scope the page never published.
+    description: undefined,
+    stopScoped: undefined,
+    effect: undefined,
+    affectedStations: stationIds.length ? stationIds : undefined,
+    targets: stationIds.length ? stationIds.map((stopId) => ({ stopId })) : undefined,
+    id: `https://example.test/status#${notice.title}`,
+    updatedAt: 1234,
+  }));
 describe("disruption details table", () => {
   it.each(contract.cases.filter((entry) => !entry.error))("$name", (entry) => {
     const feed = decodeDisruptionDetailsTable(
@@ -34,22 +46,7 @@ describe("disruption details table", () => {
       "America/Edmonton",
       entry.routeNames,
     );
-    expect(feed.alerts).toEqual(
-      entry.notices!.map((notice) => ({
-        title: notice.title,
-        startsAt: notice.startsAt,
-        ...(notice.endsAt === undefined ? {} : { endsAt: notice.endsAt }),
-        routeIds: notice.routeIds,
-        ...(notice.stationIds.length
-          ? {
-              affectedStations: notice.stationIds,
-              targets: notice.stationIds.map((stopId) => ({ stopId })),
-            }
-          : {}),
-        id: `https://example.test/status#${notice.title}`,
-        updatedAt: 1234,
-      })),
-    );
+    expect(feed.alerts).toEqual(expectedAlerts(entry.notices!));
   });
   it.each(contract.cases.filter((entry) => !entry.error))(
     "keeps scope and periods through the daemon wire shape: $name",
@@ -71,6 +68,7 @@ describe("disruption details table", () => {
           endsAt,
         })),
       );
+      expect(feed.alerts).toMatchObject(expectedAlerts(entry.notices!));
     },
   );
   it.each(contract.cases.filter((entry) => entry.error))("$name", (entry) => {
