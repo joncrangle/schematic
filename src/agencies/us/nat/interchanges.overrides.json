@@ -241,7 +241,6 @@
     }
   ],
   "isolated": [
-    { "agencyId": "amtrak", "stationName": "Kissimmee Amtrak Station" },
     { "agencyId": "flixbus-us", "stationName": "Orlando (The Florida Mall)" },
     { "agencyId": "flixbus-us", "stationName": "Orlando", "stationId": "orlando" },
     {

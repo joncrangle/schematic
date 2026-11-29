@@ -762,6 +762,26 @@
     ]
   },
   {
+    "id": "amtrak-lynx-kissimmeeamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Kissimmee Amtrak Station",
+        "feedStopIds": [
+          "KIS"
+        ]
+      },
+      {
+        "agencyId": "lynx",
+        "stationName": "Kissimmee Intermodal",
+        "stationId": "kissimmee",
+        "feedStopIds": [
+          "6934"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-lynx-orlando",
     "endpoints": [
       {
