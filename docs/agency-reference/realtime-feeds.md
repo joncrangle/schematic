@@ -17,7 +17,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `tmix_anyride`         | Consat/Tmix AnyRide; see [Tmix AnyRide](#tmix-anyride)                                  |
 | `fleet_integrations`   | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)      |
 | `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                      |
-| `bustime`              | Clever Devices XML tracking; see [BusTime](#clever-devices-bustime)                     |
+| `bustime`              | Clever Devices XML or JSON tracking; see [BusTime](#clever-devices-bustime)             |
 | `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                     |
 | `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                         |
 | `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                           |
@@ -396,6 +396,26 @@ countdown. `DUE` stays imminent for one 30-second poll interval after that
 observation, then expires. Vehicle positions use the document observation time because this
 public format has no GPS fix timestamp. Native block IDs are not GTFS trip IDs;
 Core uses synthetic vehicle/route identities and topology-based directions.
+
+### BusTime JSON
+
+Declare `format: "json"` for the BusTime developer API's `bustime-response`
+documents, with `timeZone` for their offset-free local stamps. `url` is the API
+base, queried as `<url>/getpredictions?format=json&stpid=…`; a proxy that serves
+one URL declares `methodParameter` instead, giving `<url>?<name>=getpredictions&stpid=…`.
+`stopsPerRequest` and `routesPerRequest` batch up to ten identifiers. A read
+sends at most 40 requests, four at a time, shared by vehicles and predictions.
+
+Predictions are keyed by public stop code. A call needs an assigned vehicle, and
+cancelled, expressed, discharge-only and five-minute-old rows are excluded.
+`No arrival times` and `No service scheduled` are quiet stops; any other stop
+error, or a stop the response omits, marks the read partial.
+
+`tripJoin: "block-start"` joins `tablockid` and `stst` to the static `block_id`
+and first departure on service date `stsd`, for feeds whose `tatripid` isn't the
+GTFS trip ID. The seed and weekly refresh then fill `route_trip_blocks`. Only a
+single trip in service that day joins; other calls keep a vendor identity.
+Verify the join against a live capture before declaring it.
 
 ## Countdown boards and signed queries
 

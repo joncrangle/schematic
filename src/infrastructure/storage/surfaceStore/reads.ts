@@ -1,4 +1,11 @@
-import type { TripTerminal, TripRoute } from "~/domain/surface/boarding";
+import {
+  blockTripKey,
+  type BlockTrip,
+  type BlockTripRequest,
+  type TripTerminal,
+  type TripRoute,
+} from "~/domain/surface/boarding";
+import { serviceRunsOn, type ServiceCalendar } from "../../gtfs/schedules/artifacts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import type { D1DatabaseBinding } from "../RuntimeBindings";
@@ -228,6 +235,47 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
       for (const row of result.results ?? [])
         routes.set(row.trip_id, { routeId: row.route_id, directionId: Number(row.direction_id) });
       return routes;
+    });
+
+  const readTripsByBlockStart = (requests: readonly BlockTripRequest[]) =>
+    Effect.tryPromise(async () => {
+      const trips = new Map<string, BlockTrip>();
+      if (requests.length === 0) return trips;
+      await ensureSurfaceSchema(db);
+      const blockStart = (request: BlockTripRequest) =>
+        `${request.blockId}|${request.startSeconds}`;
+      const result = await db
+        .prepare(`SELECT r.route_id, r.calendar, json_extract(j.value, '$[0]') AS block_start,
+          json_extract(j.value, '$[1]') AS trip_id, json_extract(j.value, '$[2]') AS direction_id
+        FROM route_trip_blocks r, json_each(r.trips) j
+        WHERE r.agency_id = ? AND r.route_id IN (SELECT value FROM json_each(?))
+          AND json_extract(j.value, '$[0]') IN (SELECT value FROM json_each(?))`)
+        .bind(
+          agencyId,
+          JSON.stringify([...new Set(requests.map((request) => request.routeId))]),
+          JSON.stringify([...new Set(requests.map(blockStart))]),
+        )
+        .all<{
+          route_id: string;
+          calendar: string;
+          block_start: string;
+          trip_id: string;
+          direction_id: number | string;
+        }>();
+      for (const request of requests) {
+        const matches = (result.results ?? []).filter(
+          (row) =>
+            row.route_id === request.routeId &&
+            row.block_start === blockStart(request) &&
+            serviceRunsOn(JSON.parse(row.calendar) as ServiceCalendar, request.serviceDate),
+        );
+        if (matches.length === 1)
+          trips.set(blockTripKey(request), {
+            tripId: matches[0].trip_id,
+            directionId: Number(matches[0].direction_id),
+          });
+      }
+      return trips;
     });
 
   const readTripTerminals = (routeId: string, tripIds: readonly string[]) =>
@@ -549,6 +597,7 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
   return {
     readNearbyCandidates,
     readRouteDirectionIds,
+    readTripsByBlockStart,
     readTripTerminals,
     readDirectionsForTrips,
     readRoutesForTrips,

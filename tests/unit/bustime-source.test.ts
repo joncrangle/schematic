@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import * as Effect from "effect/Effect";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
 import type { StaticSnapshot } from "~/domain/surface/topologySource";
+import { blockTripKey } from "~/domain/surface/boarding";
 const now = Date.parse("2027-01-01T12:00:00Z");
 const topology: StaticSnapshot = { agencyId: "sample", generatedAt: now, routes: [] };
 let serial = 0;
@@ -113,4 +114,175 @@ it.each([
   const [station] = await Effect.runPromise(stations.fetchByIds({ stationIds: ["hub"] }));
   expect(station.arrivals).toEqual([expect.objectContaining({ times: [now + offset] })]);
   expect(station.arrivalsStale ?? false).toBe(false);
+});
+
+describe("BusTime JSON", () => {
+  const observed = Date.parse("2027-01-01T17:00:00Z"); // 12:00 in New York
+  const call = (overrides: Record<string, unknown>) => ({
+    tmstmp: "20270101 11:59",
+    typ: "A",
+    stpid: "0042",
+    vid: "BUS",
+    rt: "R7",
+    des: "Downtown",
+    prdtm: "20270101 12:07",
+    prdctdn: "7",
+    tablockid: "B1",
+    stst: 43_200,
+    stsd: "2027-01-01",
+    dyn: 0,
+    ...overrides,
+  });
+  const jsonSource = (reply: (url: URL) => unknown, requested: URL[] = []) =>
+    createGenericGtfsRealtimeSource({
+      agencyId: "sample",
+      feeds: [
+        {
+          kind: "bustime",
+          format: "json",
+          url: `https://sample.test/proxy/${++serial}`,
+          methodParameter: "action",
+          timeZone: "America/New_York",
+          stopsPerRequest: 2,
+          routesPerRequest: 2,
+          tripJoin: "block-start",
+        },
+      ],
+      now: () => observed,
+      getSourceAgencyScope: () =>
+        Effect.succeed({
+          routeIds: new Set(["R7", "R8", "R9"]),
+          stopIds: new Set(["P", "Q", "S"]),
+          stopsByCode: new Map([
+            ["0042", ["P"]],
+            ["0043", ["Q"]],
+            ["0044", ["S"]],
+          ]),
+        }),
+      getTripsByBlockStart: (requests) =>
+        Effect.succeed(
+          new Map(
+            requests
+              .filter((wanted) => wanted.blockId === "B1" && wanted.serviceDate === "20270101")
+              .map((wanted) => [blockTripKey(wanted), { tripId: "static-1", directionId: 1 }]),
+          ),
+        ),
+      fetch: (async (input) => {
+        const url = new URL(String(input));
+        requested.push(url);
+        return Response.json(
+          { "bustime-response": reply(url) },
+          { headers: { Date: new Date(observed).toUTCString() } },
+        );
+      }) as typeof fetch,
+    });
+  const filter = { stopIds: new Set(["P", "Q", "S"]), routeIds: new Set(["R7"]) };
+
+  it("batches stop codes and joins only vehicle-linked calls the bus still serves", async () => {
+    const requested: URL[] = [];
+    const result = await Effect.runPromise(
+      jsonSource((url) => {
+        if (url.searchParams.get("action") === "getvehicles")
+          return { error: [{ rt: "R7", msg: "No data found for parameter" }] };
+        return url.searchParams.get("stpid") === "0042,0043"
+          ? {
+              prd: [
+                call({}),
+                call({ vid: "", prdtm: "20270101 12:20" }),
+                call({ dyn: 1 }),
+                call({ flagstop: 2 }),
+                call({ tablockid: "B9", typ: "D", prdctdn: "DUE", prdtm: "20270101 11:59" }),
+              ],
+              error: [{ stpid: "0043", msg: "No service scheduled" }],
+            }
+          : { error: [{ stpid: "0044", msg: "No arrival times" }] };
+      }, requested).fetchRealtime(topology, filter),
+    );
+    expect(requested.map((url) => url.search).sort()).toEqual([
+      "?action=getpredictions&stpid=0042,0043",
+      "?action=getpredictions&stpid=0044",
+      "?action=getvehicles&rt=R7",
+    ]);
+    expect(result.partial).toBe(false);
+    expect(result.arrivals).toEqual([
+      expect.objectContaining({
+        tripId: "static-1",
+        directionId: 1,
+        stopId: "P",
+        vehicleId: "BUS",
+        predictedTime: observed + 420_000,
+        isRealtime: true,
+      }),
+      expect.objectContaining({
+        tripId: "bustime:R7:B9:43200",
+        departureConfirmed: true,
+        predictedTime: observed + 30_000,
+      }),
+    ]);
+  });
+
+  it.each([
+    ["an unknown stop code", { stpid: "0043", msg: "No data found for parameter" }],
+    ["a stop the reply omits", undefined],
+  ])("keeps a read with %s partial", async (_name, error) => {
+    const result = await Effect.runPromise(
+      jsonSource(() => ({ prd: [call({})], ...(error ? { error: [error] } : {}) })).fetchRealtime(
+        topology,
+        { stopIds: new Set(["P", "Q"]), routeIds: new Set(["R7"]) },
+      ),
+    );
+    expect(result.partial).toBe(true);
+    expect(result.arrivals).toHaveLength(1);
+  });
+
+  it("rejects a read whose every request reports an API error", async () => {
+    await expect(
+      Effect.runPromise(
+        jsonSource(() => ({ error: [{ msg: "Maximum number exceeded" }] })).fetchRealtime(
+          topology,
+          filter,
+        ),
+      ),
+    ).rejects.toThrow();
+  });
+
+  it("batches vehicle routes and drops fixes older than five minutes", async () => {
+    const requested: URL[] = [];
+    const fix = { vid: "BUS", rt: "R7", lat: "28.0", lon: "-82.0", hdg: "90" };
+    const result = await Effect.runPromise(
+      jsonSource(
+        (url) =>
+          url.searchParams.get("rt") === "R7,R8"
+            ? {
+                vehicle: [
+                  {
+                    ...fix,
+                    tmstmp: "20270101 11:59",
+                    tablockid: "B1",
+                    stst: 43_200,
+                    stsd: "2027-01-01",
+                  },
+                  { ...fix, vid: "OLD", tmstmp: "20270101 11:40" },
+                ],
+                error: [{ rt: "R8", msg: "No data found for parameter" }],
+              }
+            : { error: [{ rt: "R9", msg: "No data found for parameter" }] },
+        requested,
+      ).fetchRealtime(topology, { vehiclesOnly: true }),
+    );
+    expect(requested).toHaveLength(2);
+    expect(result).toMatchObject({
+      partial: false,
+      vehicles: [
+        {
+          vehicleId: "BUS",
+          tripId: "static-1",
+          directionId: 1,
+          bearing: 90,
+          timestamp: observed - 60_000,
+        },
+      ],
+    });
+    expect(result.vehicles).toHaveLength(1);
+  });
 });

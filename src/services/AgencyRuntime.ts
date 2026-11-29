@@ -25,6 +25,7 @@ export interface AgencyRuntimeContext {
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly identityGeneration?: string;
   readonly getTripTerminals?: TripTerminalLookup;
+  readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getDirectionsForTrips?: TripDirectionLookup;
   readonly alertConditionalCache?: Cache;
   readonly alertHostLimiter?: import("~/infrastructure/http/hostConcurrency").HostConcurrencyLimiter;
@@ -150,6 +151,7 @@ export function createAgencyRuntime(
       throw missingCapability(provider, "realtime", "does not provide a realtime capability");
     }
     realtime = provider.createRealtimeSource!({
+      getTripsByBlockStart: context.getTripsByBlockStart,
       getScheduledStopTimes: context.getScheduledStopTimes,
       getSourceAgencyScope: context.getSourceAgencyScope,
       getRoutesForTrips: context.getRoutesForTrips,
@@ -167,6 +169,7 @@ export function createAgencyRuntime(
       throw missingCapability(provider, "stations", "does not provide a stations capability");
     }
     stations = provider.createStationsSource!({
+      getTripsByBlockStart: context.getTripsByBlockStart,
       getScheduledStopTimes: context.getScheduledStopTimes,
       getSourceAgencyScope: context.getSourceAgencyScope,
       getRoutesForTrips: context.getRoutesForTrips,
