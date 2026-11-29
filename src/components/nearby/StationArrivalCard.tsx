@@ -32,12 +32,13 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
   const cardAgencyId = () => props.station?.agencyId ?? "";
   const isExpanded = () => props.isExpanded === true;
   const stationId = createMemo(() => props.station?.id);
-  // Prefer a departing line, and hold line and direction while open so a refresh can't swap the strip.
+  // Prefer a departing line, and hold route, line and direction while open so a refresh can't swap the strip.
   const tracked = createMemo<{
     stationId: string | undefined;
     expanded: boolean;
     stated: boolean;
     lineId: string | undefined;
+    routeId: string | undefined;
     directionId: 0 | 1;
   }>((previous) => {
     const station = stationId();
@@ -58,12 +59,13 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
       expanded,
       stated: own !== undefined,
       lineId: line,
+      routeId: props.station?.trackingRouteId,
       directionId: own?.directionId ?? 0,
     };
   });
   const lineId = createMemo(() => tracked().lineId);
   const trackingRouteId = () =>
-    props.station?.trackingRouteId ?? (props.station?.livePredictionsOnly ? undefined : lineId());
+    tracked().routeId ?? (props.station?.livePredictionsOnly ? undefined : lineId());
   const stationTitle = () =>
     props.station
       ? props.station.routeType === "rail"

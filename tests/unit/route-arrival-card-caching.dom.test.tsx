@@ -848,6 +848,64 @@ describe("a station card's direction", () => {
     expect(screen.getByTitle("Direction 1 Only Stop")).toBeDefined();
     expect(screen.queryByTitle("Direction 0 Only Stop")).toBeNull();
   });
+
+  it("holds the direction on an open single-line card when a refresh adds another direction", () => {
+    for (const directionId of [0, 1] as const) seedDirection(directionId, {});
+    const base = { ...stationFixture("sample"), lineIds: ["loop"] };
+    queryClient.setQueryData(["station-departures", "sample", base.id, "en-CA"], []);
+    const [station, setStation] = createSignal<NearbyStationArrival>({
+      ...base,
+      arrivals: [departureIn(0)],
+    });
+    render(() => (
+      <QueryClientProvider client={queryClient}>
+        <UserPreferencesProvider>
+          <StationArrivalCard station={station()} allowExpand isExpanded />
+        </UserPreferencesProvider>
+      </QueryClientProvider>
+    ));
+
+    setStation({ ...base, arrivals: [departureIn(1), departureIn(0)] });
+    flush();
+
+    expect(screen.getByTitle("Direction 0 Only Stop")).toBeDefined();
+    expect(screen.queryByTitle("Direction 1 Only Stop")).toBeNull();
+  });
+
+  it("holds the tracked route together with its direction on an open card", () => {
+    for (const [routeId, directionId, name] of [
+      ["first-route", 0, "First Route Stop"],
+      ["second-route", 0, "Second Route Direction 0 Stop"],
+      ["second-route", 1, "Second Route Direction 1 Stop"],
+    ] as const) {
+      queryClient.setQueryData(ROUTE_TRACKING_KEY("sample", routeId, directionId), {
+        ...mockTrackingDataEastbound,
+        route: { ...mockTrackingDataEastbound.route, id: routeId },
+        shape: { ...mockTrackingDataEastbound.shape, directionId },
+        stops: [{ id: name, name, lat: 43.5, lon: -79.5, routes: [routeId], wheelchair: 1 }],
+      });
+    }
+    const base = { ...stationFixture("sample"), lineIds: ["loop"] };
+    queryClient.setQueryData(["station-departures", "sample", base.id, "en-CA"], []);
+    const [station, setStation] = createSignal<NearbyStationArrival>({
+      ...base,
+      trackingRouteId: "first-route",
+      arrivals: [departureIn(0)],
+    });
+    render(() => (
+      <QueryClientProvider client={queryClient}>
+        <UserPreferencesProvider>
+          <StationArrivalCard station={station()} allowExpand isExpanded />
+        </UserPreferencesProvider>
+      </QueryClientProvider>
+    ));
+
+    setStation({ ...base, trackingRouteId: "second-route", arrivals: [departureIn(1)] });
+    flush();
+
+    expect(screen.getByTitle("First Route Stop")).toBeDefined();
+    expect(screen.queryByTitle("Second Route Direction 0 Stop")).toBeNull();
+  });
 });
 
 describe("Last known chip", () => {
