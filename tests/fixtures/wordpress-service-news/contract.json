@@ -1,0 +1,188 @@
+{
+  "timeZone": "America/Los_Angeles",
+  "archiveUrl": "https://example.test/news/",
+  "now": 1795176000000,
+  "routeNames": {
+    "9": [
+      "9"
+    ],
+    "7a": [
+      "7",
+      "7a"
+    ],
+    "7b": [
+      "7",
+      "7b"
+    ]
+  },
+  "maxAgeMinutes": 86400,
+  "cases": [
+    {
+      "name": "archive follows only recent service-affecting posts",
+      "url": "https://example.test/news/",
+      "html": "<main><article class=\"type-post hentry\"><header><h2 class=\"entry-title\"><a href=\"https://example.test/news/shopping/\">Holiday shopping</a></h2><time class=\"entry-date published\" datetime=\"2026-11-18T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Free rides on November 27.</p></div></article><article class=\"type-post hentry\"><header><h2 class=\"entry-title\"><a href=\"https://example.test/news/detour/\">Route 9 Detour</a></h2><time class=\"entry-date published\" datetime=\"2026-11-10T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Buses will detour...</p></div></article><article class=\"type-post hentry\"><header><h2 class=\"entry-title\"><a href=\"https://example.test/news/old/\">Old closure</a></h2><time class=\"entry-date published\" datetime=\"2026-03-01T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Stop closed on March 3.</p></div></article><article class=\"type-post hentry\"><header><h2 class=\"entry-title\"><a href=\"https://example.test/news/long/\">Long closure</a></h2><time class=\"entry-date published\" datetime=\"2026-03-01T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Stop closed through December 30...</p></div></article><nav><a class=\"next page-numbers\" href=\"https://example.test/news/page/2/\">Next</a></nav></main>",
+      "partial": false,
+      "notices": [],
+      "pageUrls": [
+        "https://example.test/news/detour/",
+        "https://example.test/news/long/"
+      ]
+    },
+    {
+      "name": "archive walks on while its oldest post is recent",
+      "url": "https://example.test/news/",
+      "html": "<main><article class=\"type-post hentry\"><header><h2 class=\"entry-title\"><a href=\"https://example.test/news/shopping/\">Holiday shopping</a></h2><time class=\"entry-date published\" datetime=\"2026-11-18T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Free rides.</p></div></article><nav><a class=\"next page-numbers\" href=\"https://example.test/news/page/2/\">Next</a></nav></main>",
+      "partial": false,
+      "notices": [],
+      "pageUrls": [
+        "https://example.test/news/page/2/"
+      ]
+    },
+    {
+      "name": "dated detour",
+      "url": "https://example.test/news/detour/",
+      "html": "<main><article class=\"type-post hentry\"><header><h1 class=\"entry-title\">Route 7 Detour</h1><time class=\"entry-date published\" datetime=\"2026-11-10T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p><strong>Friday, November 20 &amp; Monday, November 23, 2026</strong></p><p>Routes 7, 9 and 12x will detour from 6:00 AM.</p><ul><li>Temporary stop on Sample Avenue</li></ul></div></article></main>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/news/detour/",
+          "title": "Route 7 Detour",
+          "description": "Friday, November 20 & Monday, November 23, 2026\nRoutes 7, 9 and 12x will detour from 6:00 AM.\nTemporary stop on Sample Avenue",
+          "routeIds": [
+            "12x",
+            "7a",
+            "7b",
+            "9"
+          ],
+          "startsAt": 1795161600000,
+          "endsAt": 1795507200000
+        }
+      ],
+      "pageUrls": []
+    },
+    {
+      "name": "stated range",
+      "url": "https://example.test/news/range/",
+      "html": "<main><article class=\"type-post hentry\"><header><h1 class=\"entry-title\">Bridge closure</h1><time class=\"entry-date published\" datetime=\"2026-11-10T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Beginning December 1 through January 5, Route 9 will not serve Example Street.</p></div></article></main>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/news/range/",
+          "title": "Bridge closure",
+          "description": "Beginning December 1 through January 5, Route 9 will not serve Example Street.",
+          "routeIds": [
+            "9"
+          ],
+          "startsAt": 1796112000000,
+          "endsAt": 1799222400000
+        }
+      ],
+      "pageUrls": []
+    },
+    {
+      "name": "open start",
+      "url": "https://example.test/news/open/",
+      "html": "<main><article class=\"type-post hentry\"><header><h1 class=\"entry-title\">Stop closure</h1><time class=\"entry-date published\" datetime=\"2026-11-10T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>The stop is closed beginning December 1 until further notice.</p></div></article></main>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/news/open/",
+          "title": "Stop closure",
+          "description": "The stop is closed beginning December 1 until further notice.",
+          "routeIds": [],
+          "startsAt": 1796112000000,
+          "endsAt": 1799514000000
+        }
+      ],
+      "pageUrls": []
+    },
+    {
+      "name": "undated",
+      "url": "https://example.test/news/undated/",
+      "html": "<main><article class=\"type-post hentry\"><header><h1 class=\"entry-title\">Delays expected</h1><time class=\"entry-date published\" datetime=\"2026-11-10T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Route 9 riders should allow extra time.</p></div></article></main>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/news/undated/",
+          "title": "Delays expected",
+          "description": "Route 9 riders should allow extra time.",
+          "routeIds": [
+            "9"
+          ],
+          "startsAt": 1794330000000,
+          "endsAt": 1799514000000
+        }
+      ],
+      "pageUrls": []
+    },
+    {
+      "name": "impossible date",
+      "url": "https://example.test/news/bad/",
+      "html": "<main><article class=\"type-post hentry\"><header><h1 class=\"entry-title\">Route 9 Detour</h1><time class=\"entry-date published\" datetime=\"2026-11-10T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Detour on November 31.</p></div></article></main>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://example.test/news/bad/",
+          "title": "Route 9 Detour",
+          "description": "Detour on November 31.",
+          "routeIds": [
+            "9"
+          ],
+          "startsAt": 1794330000000,
+          "endsAt": 1799514000000
+        }
+      ],
+      "pageUrls": []
+    },
+    {
+      "name": "not an advisory",
+      "url": "https://example.test/news/promo/",
+      "html": "<main><article class=\"type-post hentry\"><header><h1 class=\"entry-title\">Holiday shopping</h1><time class=\"entry-date published\" datetime=\"2026-11-10T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Free rides on November 27.</p></div></article></main>",
+      "partial": false,
+      "notices": [],
+      "pageUrls": []
+    },
+    {
+      "name": "no posts",
+      "url": "https://example.test/news/",
+      "html": "<main><p>Nothing here</p></main>",
+      "error": true
+    },
+    {
+      "name": "post without body",
+      "url": "https://example.test/news/",
+      "html": "<main><article class=\"type-post hentry\"><header><h2 class=\"entry-title\"><a href=\"https://example.test/news/x/\">Detour</a></h2><time class=\"entry-date published\" datetime=\"2026-11-10T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"></div></article></main>",
+      "error": true
+    },
+    {
+      "name": "post without date",
+      "url": "https://example.test/news/",
+      "html": "<main><article class=\"type-post hentry\"><header><h2 class=\"entry-title\"><a href=\"https://example.test/news/x/\">Detour</a></h2><time class=\"entry-date published\" datetime=\"soon\">Posted</time></header><div class=\"entry-content\"><p>Detour</p></div></article></main>",
+      "error": true
+    },
+    {
+      "name": "static page",
+      "url": "https://example.test/news/",
+      "html": "<main><article class=\"type-page hentry\"><h1 class=\"entry-title\">Alerts</h1><div class=\"entry-content\"><p>Calendar</p></div></article></main>",
+      "error": true
+    },
+    {
+      "name": "archive answers with one article",
+      "url": "https://example.test/news/",
+      "html": "<main><article class=\"type-post hentry\"><header><h1 class=\"entry-title\">Route 9 Detour</h1><time class=\"entry-date published\" datetime=\"2026-11-10T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Detour</p></div></article></main>",
+      "error": true
+    },
+    {
+      "name": "article answers with the archive",
+      "url": "https://example.test/news/detour/",
+      "html": "<main><article class=\"type-post hentry\"><header><h2 class=\"entry-title\"><a href=\"https://example.test/news/shopping/\">Holiday shopping</a></h2><time class=\"entry-date published\" datetime=\"2026-11-18T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Free rides.</p></div></article></main>",
+      "error": true
+    },
+    {
+      "name": "foreign article",
+      "url": "https://example.test/news/",
+      "html": "<main><article class=\"type-post hentry\"><header><h2 class=\"entry-title\"><a href=\"https://elsewhere.test/x/\">Detour</a></h2><time class=\"entry-date published\" datetime=\"2026-11-10T09:00:00-08:00\">Posted</time></header><div class=\"entry-content\"><p>Detour</p></div></article></main>",
+      "error": true
+    }
+  ]
+}

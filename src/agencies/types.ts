@@ -368,6 +368,8 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("stop-closure-table"),
   Schema.Literal("route-station-advisories"),
   Schema.Literal("calendar-posting-advisories"),
+  Schema.Literal("connexionz-service-calendar"),
+  Schema.Literal("wordpress-service-news"),
 ]);
 export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 
@@ -627,12 +629,14 @@ export const AlertSourceSchema = Schema.Union([
           "stop-closure-table",
           "route-station-advisories",
           "calendar-posting-advisories",
+          "connexionz-service-calendar",
+          "wordpress-service-news",
         ].includes(source.parser)
       ) {
         return {
           path: ["routeNames"],
           issue:
-            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, and calendar-posting-advisories",
+            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, and wordpress-service-news",
         };
       }
       return undefined;

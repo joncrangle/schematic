@@ -120,6 +120,8 @@ pub fn spawn_pollers(
             | registry::ConfiguredParser::CalendarPostingAdvisories { .. }
             | registry::ConfiguredParser::DisruptionDetailsTable { .. }
             | registry::ConfiguredParser::RouteStatusTable { .. }
+            | registry::ConfiguredParser::ConnexionzServiceCalendar { .. }
+            | registry::ConfiguredParser::WordpressServiceNews { .. }
             | registry::ConfiguredParser::RouteStationAdvisories { .. }
             | registry::ConfiguredParser::VendorJson { .. }
             | registry::ConfiguredParser::AnyRideMessages(_) => EndpointFormat::Json,
@@ -455,6 +457,32 @@ fn scrape_configured_feed(
             registry::ConfiguredParser::RouteStatusTable { route_names } => {
                 crate::parsers::route_status_table::scrape(&client, &feed.upstream_url, route_names)
                     .await
+            }
+            registry::ConfiguredParser::ConnexionzServiceCalendar {
+                time_zone,
+                route_names,
+            } => {
+                crate::parsers::connexionz_service_calendar::scrape(
+                    &client,
+                    &feed.upstream_url,
+                    *time_zone,
+                    route_names,
+                )
+                .await
+            }
+            registry::ConfiguredParser::WordpressServiceNews {
+                time_zone,
+                route_names,
+                max_age_minutes,
+            } => {
+                crate::parsers::wordpress_service_news::scrape(
+                    &client,
+                    &feed.upstream_url,
+                    *time_zone,
+                    route_names,
+                    *max_age_minutes,
+                )
+                .await
             }
             registry::ConfiguredParser::RouteStationAdvisories {
                 time_zone,

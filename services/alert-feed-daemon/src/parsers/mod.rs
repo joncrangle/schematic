@@ -1,5 +1,6 @@
 pub mod anyride_messages;
 pub mod calendar_posting_advisories;
+pub mod connexionz_service_calendar;
 pub mod generic_json;
 pub mod ghd_news;
 pub mod gtfs_relay;
@@ -11,6 +12,7 @@ pub mod rss;
 pub mod service_announcements;
 pub mod strip_html;
 pub mod vendor_json;
+pub mod wordpress_service_news;
 
 pub mod rendered_advisory_board;
 

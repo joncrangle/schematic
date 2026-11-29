@@ -44,6 +44,8 @@ import { decodeServiceAnnouncementBoard } from "./serviceAnnouncementBoardParser
 import { decodeRouteNoticeIndex } from "./routeNoticeIndexParser";
 import { decodeRouteStatusTable } from "./routeStatusTableParser";
 import { decodeRouteStationAdvisories } from "./routeStationAdvisoriesParser";
+import { decodeConnexionzServiceCalendar } from "./connexionzServiceCalendarParser";
+import { decodeWordpressServiceNews } from "./wordpressServiceNewsParser";
 import { parseTmixStopResponse, type TmixStopResponse } from "./tmix/tmixCallsDecoder";
 import { buildTmixMessageFeed } from "./tmix/tmixMessageAlerts";
 import {
@@ -788,6 +790,24 @@ function webAlertHeaders(locale: UiLocale, agencyLocale: string): Readonly<Recor
   };
 }
 
+const decodeNewsPage = (
+  ctx: AlertFeedContext,
+  source: Extract<AlertSource, { type: "web" }>,
+  html: string,
+  url: string,
+  archiveUrl: string,
+) =>
+  Effect.try({
+    try: () =>
+      decodeWordpressServiceNews(html, url, ctx.now(), {
+        timeZone: ctx.timeZone,
+        archiveUrl,
+        routeNames: source.routeNames,
+        maxAgeMinutes: source.maxAgeMinutes,
+      }),
+    catch: (cause) => alertError(ctx, url, "Service news page could not be decoded", cause),
+  });
+
 /**
  * Fetches a paginated advisory board, one page at a time and independently.
  *
@@ -981,6 +1001,24 @@ const webAdapter = (
               alertError(ctx, url, "Route and station advisories could not be decoded", cause),
           });
         }
+        if (source.type === "web" && source.parser === "connexionz-service-calendar") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeConnexionzServiceCalendar(
+                decodeAlertText(bytes),
+                url,
+                ctx.now(),
+                ctx.timeZone,
+                source.routeNames,
+              ),
+              pageUrls: [],
+            }),
+            catch: (cause) => alertError(ctx, url, "Service calendar could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "wordpress-service-news") {
+          return decodeNewsPage(ctx, source, decodeAlertText(bytes), url, url);
+        }
         return decodeGhdPage(ctx, decodeAlertText(bytes), url, maxAgeMinutes);
       },
       source: url,
@@ -1068,7 +1106,9 @@ const webAdapter = (
                     catch: (cause) =>
                       alertError(ctx, pageUrl, "Linked advisory could not be decoded", cause),
                   })
-                : decodeGhdPage(ctx, decodeAlertText(bytes), pageUrl, maxAgeMinutes),
+                : source.type === "web" && source.parser === "wordpress-service-news"
+                  ? decodeNewsPage(ctx, source, decodeAlertText(bytes), pageUrl, url)
+                  : decodeGhdPage(ctx, decodeAlertText(bytes), pageUrl, maxAgeMinutes),
             source: pageUrl,
           }).pipe(
             Effect.catch((error) =>

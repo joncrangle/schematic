@@ -382,6 +382,34 @@ map. An unreadable period keeps the posting and marks the read partial. The
 category feeds interpretation rules, and each description ends with the detail
 link. The daemon accepts the same `routeNames` and requires `timeZone`.
 
+### `connexionz-service-calendar`
+
+Reads a Connexionz `ServiceCalendar.aspx` page: the amendments table (`Date`,
+`Service`) and the alerts table (`Routes`, `Detail`). Each table needs rows or
+its own "No service … at present" footer, so a missing table, unknown footer or
+incomplete row fails the source. Dates are month first. An amendment covers its
+stated days and carries the category `Service amendment`. An alert's title is
+its bold headline, and an `Effective until`, `Effective from` or dated range
+line sets its period. An unreadable date keeps the notice visible and marks the
+read partial. `routeNames` maps canonical IDs to published labels; other labels
+keep their published token, and `All routes` is systemwide.
+
+### `wordpress-service-news`
+
+Reads a WordPress post archive (`article.hentry`) and follows each
+service-affecting post (detour, closure, suspension, cancellation, delay or a
+service or schedule change) to its article, which supplies the notice. Other
+posts are ignored. Dates named in the article set the period, through the last
+stated day. An undated notice, or one stating only a start, ends
+`maxAgeMinutes` after publication. The same age bounds which posts are followed
+and whether the next archive page is read. `Route N` phrases set scope through
+`routeNames`. A page without posts, a static page, an archive and article swapped by a
+redirect, an incomplete post or a foreign link fails
+the read; an unread article or a truncated crawl leaves it partial.
+
+The daemon runs both under the same names. Each requires `timeZone` and accepts
+`routeNames`; the news parser also accepts `maxAgeMinutes`.
+
 ## Keyed service notice boards
 
 The `keyed-service-notices` JSON parser reads `serviceAdvisories` and

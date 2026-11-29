@@ -1,0 +1,141 @@
+{
+  "source": "https://example.test/calendar",
+  "timeZone": "America/Los_Angeles",
+  "now": 1795176000000,
+  "routeNames": {
+    "9": [
+      "9"
+    ],
+    "7a": [
+      "7",
+      "7a"
+    ],
+    "7b": [
+      "7",
+      "7b"
+    ]
+  },
+  "cases": [
+    {
+      "name": "empty board",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "partial": false,
+      "notices": []
+    },
+    {
+      "name": "amendments",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>No Service</td></tr><tr><td>12/31/2026 - 1/1/2027</td><td>Weekend Timetable</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No Service",
+          "title": "No Service (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No Service",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service amendment"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/31/2026 - 1/1/2027:Weekend Timetable",
+          "title": "Weekend Timetable (12/31/2026 - 1/1/2027)",
+          "description": "Service amendment for 12/31/2026 - 1/1/2027: Weekend Timetable",
+          "routeIds": [],
+          "startsAt": 1798704000000,
+          "endsAt": 1798876800000,
+          "category": "Service amendment"
+        }
+      ]
+    },
+    {
+      "name": "alerts keep periods and route scope",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>7 &amp; 9</td><td><span><b>Example Street stop closed</b></span><br /><span>Effective until 12/4/2026:</span><br /><span>Use Sample Avenue instead.</span></td></tr><tr><td>All Routes</td><td><span><b>Effective 12/1/2026 - 12/3/2026</b><i>New<img src=\"new.png\" /></i></span><br /><span>Terminal bay changes</span></td></tr><tr><td>X1</td><td><span><b>Shelter works</b></span><br /><span>Effective immediately</span></td></tr></table></div></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert:7 & 9:Example Street stop closed",
+          "title": "Example Street stop closed",
+          "description": "Effective until 12/4/2026:\nUse Sample Avenue instead.",
+          "routeIds": [
+            "7a",
+            "7b",
+            "9"
+          ],
+          "startsAt": 0,
+          "endsAt": 1796457600000
+        },
+        {
+          "id": "https://example.test/calendar#alert:All Routes:Terminal bay changes",
+          "title": "Terminal bay changes",
+          "description": "Effective 12/1/2026 - 12/3/2026",
+          "routeIds": [],
+          "startsAt": 1796112000000,
+          "endsAt": 1796371200000
+        },
+        {
+          "id": "https://example.test/calendar#alert:X1:Shelter works",
+          "title": "Shelter works",
+          "description": "Effective immediately",
+          "routeIds": [
+            "X1"
+          ],
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "unreadable period stays visible and partial",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>Boxing week</td><td>Weekend Timetable</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td><td><span><b>Late running</b></span><br /><span>Effective until further review</span></td></tr></table></div></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#amendment:Boxing week:Weekend Timetable",
+          "title": "Weekend Timetable (Boxing week)",
+          "description": "Service amendment for Boxing week: Weekend Timetable",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service amendment"
+        },
+        {
+          "id": "https://example.test/calendar#alert:9:Late running",
+          "title": "Late running",
+          "description": "Effective until further review",
+          "routeIds": [
+            "9"
+          ],
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "missing table",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table></body></html>",
+      "error": true
+    },
+    {
+      "name": "empty table without marker",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "unknown empty wording",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">Alerts are unavailable.</td></tr></tfoot></table></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "marker beside rows",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td><td><b>Detour</b></td></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "incomplete row",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td></tr></table></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "error page",
+      "html": "<html><body><h1>Server Error</h1></body></html>",
+      "error": true
+    }
+  ]
+}
