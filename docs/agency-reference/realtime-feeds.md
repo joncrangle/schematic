@@ -92,7 +92,9 @@ repeats drop and delayed predictions stay.
 
 A vehicle read that fails may have hidden tracked trips, so the result is
 partial. Station and interchange boards retry it like the trip read, show as
-stale, keep their last good departures, and skip the edge cache. Nearby route
+stale, and skip the edge cache. Only station boards keep their last good
+departures, from an earlier read in the same isolate; an interchange board is
+built per request, so it shows only what the current read kept. Nearby route
 departures are marked partial and don't replace the last complete snapshot. Old
 fixes and an undeclared vehicle feed are not failures, so they mark nothing.
 
