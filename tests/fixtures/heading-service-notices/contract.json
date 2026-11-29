@@ -1998,6 +1998,25 @@
           ]
         }
       ]
+    },
+    {
+      "name": "keeps every labelled announcement card whatever its wording and names a blank heading from its body",
+      "html": "<main><h2>Rider tools</h2><p>Track a bus.</p><h2>Service Announcement - Stop 12 Has Moved</h2><div><p> </p><p>Board at the new shelter.</p></div><h2>Service Announcement Update - </h2><div><img src=\"/storm.jpg\"><p>Buses end early Friday. Check the app.</p></div><h2>Archive</h2><p>Older items.</p></main>",
+      "notices": [
+        {
+          "title": "Stop 12 Has Moved",
+          "description": "Board at the new shelter."
+        },
+        {
+          "title": "Buses end early Friday.",
+          "description": "Buses end early Friday. Check the app."
+        }
+      ]
+    },
+    {
+      "name": "fails the board when a labelled announcement card has no readable body",
+      "html": "<main><h2>Road closure</h2><p>Use Main.</p><h2>Service Announcement - Poster</h2><img src=\"/poster.jpg\"></main>",
+      "error": true
     }
   ]
 }

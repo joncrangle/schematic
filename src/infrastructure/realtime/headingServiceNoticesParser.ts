@@ -14,6 +14,8 @@ import type { DecodedFeed } from "./gtfsRealtimeDecoder";
 
 type Node = DefaultTreeAdapterTypes.Node;
 type StopTarget = { stopId: string; routeId?: string };
+/** A heading that labels itself an announcement is a notice, whatever its wording. */
+const ANNOUNCEMENT_LABEL = /^service announcement(?: update)?\s*[-–—:]\s*/iu;
 const CLEAR_STATEMENT =
   /^there are no (.+?) service changes planned at this time(?:[.!](?:\s|$)|$)/iu;
 /** Only a declared whole-service name clears, so scoped claims never read as all-clear. */
@@ -285,20 +287,24 @@ export function decodeHeadingServiceNoticeBody(
     }
   >();
   for (const section of sections) {
+    const label = ANNOUNCEMENT_LABEL.exec(section.title)?.[0];
     const noticeStart =
-      section.dated || section.listed || hasNoticeText(section.title)
+      label || section.dated || section.listed || hasNoticeText(section.title)
         ? 0
         : section.body.findIndex((block) => hasNoticeText(block.plain));
     if (noticeStart < 0) continue;
     const body = section.body.slice(noticeStart).map((block) => block.text);
     const description = body.join("\n");
     if (!description) throw new Error("Service notice has no body");
-    const key =
-      section.postedAt === undefined ? section.title : `${section.postedAt}-${section.title}`;
+    // The label names the board, so a card with a blank subject takes its opening sentence.
+    const title = label
+      ? section.title.slice(label.length) || section.body[0]!.plain.split(/(?<=[.!?])\s/u)[0]!
+      : section.title;
+    const key = section.postedAt === undefined ? title : `${section.postedAt}-${title}`;
     const prior = notices.get(key);
     const paragraphs = [...new Set([...(prior?.description.split("\n") ?? []), ...body])];
     notices.set(key, {
-      title: section.title,
+      title,
       description: paragraphs.join("\n"),
       postedAt: section.postedAt,
       targets: [

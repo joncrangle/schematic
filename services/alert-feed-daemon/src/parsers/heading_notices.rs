@@ -130,6 +130,25 @@ fn route_heading_articles(
     })
 }
 
+/// Byte length of the label on a heading that calls itself a service announcement.
+fn announcement_label(title: &str) -> Option<usize> {
+    let lower = title.to_ascii_lowercase();
+    let rest = lower.strip_prefix("service announcement")?;
+    let rest = rest.strip_prefix(" update").unwrap_or(rest);
+    let subject = rest
+        .trim_start()
+        .strip_prefix(['-', '–', '—', ':'])?
+        .trim_start();
+    Some(title.len() - subject.len())
+}
+
+fn opening_sentence(text: &str) -> &str {
+    text.char_indices()
+        .zip(text.chars().skip(1))
+        .find(|((_, end), next)| matches!(end, '.' | '!' | '?') && next.is_whitespace())
+        .map_or(text, |((at, _), _)| &text[..=at])
+}
+
 fn has_notice_text(text: &str) -> bool {
     let text = text.to_lowercase();
     let words: Vec<_> = text
@@ -575,11 +594,13 @@ fn decode_body_at(
         body,
     } in sections
     {
-        let notice_start = if posted_at.is_some() || listed || has_notice_text(&title) {
-            Some(0)
-        } else {
-            body.iter().position(|(plain, _, _)| has_notice_text(plain))
-        };
+        let label = announcement_label(&title);
+        let notice_start =
+            if label.is_some() || posted_at.is_some() || listed || has_notice_text(&title) {
+                Some(0)
+            } else {
+                body.iter().position(|(plain, _, _)| has_notice_text(plain))
+            };
         let Some(notice_start) = notice_start else {
             continue;
         };
@@ -588,6 +609,10 @@ fn decode_body_at(
             .skip(notice_start)
             .flat_map(|(_, _, targets)| targets.clone())
             .collect();
+        // The label names the board, so a card with a blank subject takes its opening sentence.
+        let opening = body
+            .get(notice_start)
+            .map(|(plain, _, _)| opening_sentence(plain).to_string());
         let body: Vec<_> = body
             .into_iter()
             .skip(notice_start)
@@ -596,6 +621,11 @@ fn decode_body_at(
         if body.is_empty() {
             return Err(io::Error::other("Service notice has no body"));
         }
+        let title = match label {
+            Some(length) if title.len() > length => title[length..].to_string(),
+            Some(_) => opening.unwrap_or_default(),
+            None => title,
+        };
         let mut paragraphs: Vec<String> = Vec::new();
         let identity = format!(
             "{source}#{}{title}",
