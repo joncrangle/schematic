@@ -158,7 +158,7 @@ pub fn decode(
             );
         }
         if let Some(end) = ends_at {
-            alert["end_time"] = json!(
+            alert["expires_at"] = json!(
                 chrono::DateTime::from_timestamp_millis(end)
                     .unwrap()
                     .to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
@@ -212,14 +212,7 @@ mod tests {
                 assert!(result.is_err(), "{}", entry["name"]);
                 continue;
             }
-            let mut expected: Vec<_> = entry["notices"].as_array().unwrap().iter().map(|notice| json!({"id":format!("https://example.test/status#{}",notice["title"].as_str().unwrap()),"title":notice["title"],"routes":notice["routeIds"],"stops":notice["stationIds"],"start_time":chrono::DateTime::from_timestamp_millis(notice["startsAt"].as_i64().unwrap()).unwrap().to_rfc3339_opts(chrono::SecondsFormat::Secs,true)})).collect();
-            for alert in &mut expected {
-                if let Some(stops) = alert["stops"].as_array().filter(|stops| !stops.is_empty()) {
-                    let targets: Vec<_> = stops.iter().map(|stop| json!({"stopId":stop})).collect();
-                    alert["targets"] = json!(targets);
-                }
-            }
-            assert_eq!(result.unwrap(), json!(expected), "{}", entry["name"]);
+            assert_eq!(result.unwrap(), entry["wire"], "{}", entry["name"]);
         }
     }
 }

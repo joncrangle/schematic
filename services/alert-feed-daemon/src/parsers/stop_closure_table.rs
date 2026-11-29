@@ -134,7 +134,7 @@ pub fn decode(
         };
         let mut alert = json!({"id":format!("{source}#{}-{code}",row[0]),"title":format!("{stop} closed"),"description":format!("Closed stop: {}\nAlternate stop: {}",row[1],row[2]),"start_time":chrono::DateTime::from_timestamp_millis(start).unwrap().to_rfc3339_opts(chrono::SecondsFormat::Secs,true),"routes":routes,"stops":[stop],"targets":targets,"stopScoped":true,"effect":"NO_SERVICE"});
         if let Some(end) = end {
-            alert["end_time"] = json!(
+            alert["expires_at"] = json!(
                 chrono::DateTime::from_timestamp_millis(end)
                     .unwrap()
                     .to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
@@ -181,22 +181,7 @@ mod tests {
                 assert!(result.is_err(), "{}", entry["name"]);
                 continue;
             }
-            let expected:Vec<_>=entry["notices"].as_array().unwrap().iter().map(|notice|json!({"id":notice["id"],"title":notice["title"],"description":notice["description"],"start_time":chrono::DateTime::from_timestamp_millis(notice["startsAt"].as_i64().unwrap()).unwrap().to_rfc3339_opts(chrono::SecondsFormat::Secs,true),"routes":notice["routeIds"],"stops":notice["affectedStations"],"targets":notice["targets"],"stopScoped":true,"effect":"NO_SERVICE"})).collect();
-            let expected: Vec<_> = expected
-                .into_iter()
-                .zip(entry["notices"].as_array().unwrap())
-                .map(|(mut wire, notice)| {
-                    if let Some(end) = notice["endsAt"].as_i64() {
-                        wire["end_time"] = json!(
-                            chrono::DateTime::from_timestamp_millis(end)
-                                .unwrap()
-                                .to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
-                        );
-                    }
-                    wire
-                })
-                .collect();
-            assert_eq!(result.unwrap(), json!(expected), "{}", entry["name"]);
+            assert_eq!(result.unwrap(), entry["wire"], "{}", entry["name"]);
         }
     }
 }
