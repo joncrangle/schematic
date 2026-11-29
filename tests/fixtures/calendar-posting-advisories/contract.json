@@ -169,6 +169,126 @@
       ]
     },
     {
+      "name": "keeps spaces written inside inline markup",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=61\">Mill<span> Road </span>Stop</a><br><div><b>Stop </b>Removal<br></div><b>Note: </b>Buses detour.<span> Allow extra time.</span> Use the stop on<strong> Main Street </strong>instead.<div>\n  Starting:<span> Mon, June 8 </span>1:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=61\">More Information &gt;</a></div></td></tr></table><hr><!-- 61, --></div></main>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#61",
+          "title": "Mill Road Stop",
+          "description": "Stop Removal\nNote: Buses detour. Allow extra time. Use the stop on Main Street instead.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=61",
+          "category": "Stop Removal",
+          "routeIds": [],
+          "startsAt": 1780894800000
+        }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/alerts#61",
+          "title": "Mill Road Stop",
+          "description": "Stop Removal\nNote: Buses detour. Allow extra time. Use the stop on Main Street instead.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=61",
+          "category": "Stop Removal",
+          "routes": [],
+          "start_time": "2026-06-08T05:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "adds no space around inline markup written without one",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=62\">Plain Stop</a><br><div><b>Notice</b><br></div>Stop re<em>open</em>s at <b>Dock</b><i>side</i>.<div>\n  Starting: Mon, June 8 1:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=62\">More Information &gt;</a></div></td></tr></table><hr><!-- 62, --></div></main>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#62",
+          "title": "Plain Stop",
+          "description": "Notice\nStop reopens at Dockside.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=62",
+          "category": "Notice",
+          "routeIds": [],
+          "startsAt": 1780894800000
+        }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/alerts#62",
+          "title": "Plain Stop",
+          "description": "Notice\nStop reopens at Dockside.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=62",
+          "category": "Notice",
+          "routes": [],
+          "start_time": "2026-06-08T05:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "reads nested inline markup",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=63\">Plain Stop</a><br><div><b>Notice</b><br></div>Board at<span> <strong><em>Dock </em>Road</strong> </span>today.<div>\n  Starting: Mon, June 8 1:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=63\">More Information &gt;</a></div></td></tr></table><hr><!-- 63, --></div></main>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#63",
+          "title": "Plain Stop",
+          "description": "Notice\nBoard at Dock Road today.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=63",
+          "category": "Notice",
+          "routeIds": [],
+          "startsAt": 1780894800000
+        }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/alerts#63",
+          "title": "Plain Stop",
+          "description": "Notice\nBoard at Dock Road today.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=63",
+          "category": "Notice",
+          "routes": [],
+          "start_time": "2026-06-08T05:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "separates text runs around block elements",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=64\">Plain Stop</a><br><div><b>Notice</b><br></div>Buses skip Elm.<p>Use Oak.</p><span>Resume<div>on</div>Monday.</span> Then<br>check<table><tr><td>posted</td><td>times</td></tr></table>daily.<div>\n  Starting: Mon, June 8 1:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=64\">More Information &gt;</a></div></td></tr></table><hr><!-- 64, --></div></main>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#64",
+          "title": "Plain Stop",
+          "description": "Notice\nBuses skip Elm. Use Oak. Resume on Monday. Then check posted times daily.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=64",
+          "category": "Notice",
+          "routeIds": [],
+          "startsAt": 1780894800000
+        }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/alerts#64",
+          "title": "Plain Stop",
+          "description": "Notice\nBuses skip Elm. Use Oak. Resume on Monday. Then check posted times daily.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=64",
+          "category": "Notice",
+          "routes": [],
+          "start_time": "2026-06-08T05:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "leaves comments, scripts and styles out of the text",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=65\">Plain Stop</a><br><div><b>Notice</b><br></div><span>Shel<!-- draft -->ter <script>track()</script><style>p{}</style>open.</span><div>\n  Starting: Mon, June 8 1:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=65\">More Information &gt;</a></div></td></tr></table><hr><!-- 65, --></div></main>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#65",
+          "title": "Plain Stop",
+          "description": "Notice\nShelter open.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=65",
+          "category": "Notice",
+          "routeIds": [],
+          "startsAt": 1780894800000
+        }
+      ],
+      "wire": [
+        {
+          "id": "https://example.test/alerts#65",
+          "title": "Plain Stop",
+          "description": "Notice\nShelter open.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=65",
+          "category": "Notice",
+          "routes": [],
+          "start_time": "2026-06-08T05:00:00Z"
+        }
+      ]
+    },
+    {
       "name": "rejects an empty list",
       "html": "<main><div><!--  --></div></main>",
       "error": true

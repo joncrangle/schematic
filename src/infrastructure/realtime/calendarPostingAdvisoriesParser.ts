@@ -1,5 +1,5 @@
-import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
-import { stripHtml } from "./stripHtml";
+import { parse, type DefaultTreeAdapterTypes } from "parse5";
+import { inlineText } from "./stripHtml";
 import { parseWallClock } from "./wallClock";
 import type { DecodedFeed, GenericAlert } from "./gtfsRealtimeDecoder";
 
@@ -23,7 +23,6 @@ const MONTHS = [
 const ENTRY_ID = /[?&]calendar_entry_id=(\d+)(?:&|$)/u;
 const ROUTE = /[?&]route=([^&#]+)/u;
 const MANIFEST = /^\s*(?:\d+\s*,\s*)+$/u;
-const BLOCKS = new Set(["br", "div", "li", "ol", "p", "ul"]);
 const ROUTE_LAYOUT = new Set(["table", "tbody", "td", "tr"]);
 const STAMP = /^[A-Za-z]{3}, ([A-Za-z]+) (\d{1,2}) (\d{1,2}):(\d{2}) ([AP])M (\d{4})$/u;
 
@@ -33,19 +32,11 @@ const childElements = (node: Node, tag: string): Element[] =>
   children(node).filter((child): child is Element => isElement(child) && child.tagName === tag);
 const attribute = (element: Element, name: string): string =>
   element.attrs.find((attr) => attr.name === name)?.value ?? "";
-const collapse = (text: string): string => text.replace(/\s+/gu, " ").trim();
 
 function elements(node: Node, tag: string, found: Element[] = []): Element[] {
   if (isElement(node) && node.tagName === tag) found.push(node);
   for (const child of children(node)) elements(child, tag, found);
   return found;
-}
-
-function textOf(node: Node): string {
-  if (node.nodeName === "#text") return (node as DefaultTreeAdapterTypes.TextNode).value;
-  if (!isElement(node)) return "";
-  const text = stripHtml(serializeOuter(node));
-  return BLOCKS.has(node.tagName) ? ` ${text} ` : text;
 }
 
 /** Unrecognized route-cell content fails the read rather than widening a notice's scope. */
@@ -56,7 +47,7 @@ function routeLinks(node: Node): Element[] {
       if (child.tagName === "a") return [child];
       if (child.tagName === "caption") return [];
       if (ROUTE_LAYOUT.has(child.tagName)) return routeLinks(child);
-    } else if (!collapse(textOf(child))) return [];
+    } else if (!inlineText([child])) return [];
     throw new Error("Unreadable posting route list");
   });
 }
@@ -153,7 +144,7 @@ export function decodeCalendarPostingAdvisories(
     // An unread route list must never widen a notice to the whole network.
     if (tokens.length && !routeIds.length) continue;
 
-    const heading = collapse(textOf(title));
+    const heading = inlineText([title]);
     if (!heading) throw new Error("Untitled posting");
     const blocks = childElements(detail, "div");
     const dated = blocks.find((block) =>
@@ -161,19 +152,16 @@ export function decodeCalendarPostingAdvisories(
     );
     if (!dated) throw new Error("Missing posting date block");
     const labelled = blocks.find((block) => block !== dated && childElements(block, "b").length);
-    const category = labelled ? collapse(textOf(labelled)) : "";
-    const body = collapse(
-      children(detail)
-        .filter((node) => node !== title && node !== dated && node !== labelled)
-        .map(textOf)
-        .join(""),
+    const category = labelled ? inlineText([labelled]) : "";
+    const body = inlineText(
+      children(detail).filter((node) => node !== title && node !== dated && node !== labelled),
     );
     const dateNodes = children(dated);
     const firstBreak = dateNodes.findIndex((node) => isElement(node) && node.tagName === "br");
     let window: { startsAt: number; endsAt?: number } = { startsAt: 0 };
     try {
       const caption = firstBreak < 0 ? dateNodes : dateNodes.slice(0, firstBreak);
-      window = period(collapse(caption.map(textOf).join("")), timeZone);
+      window = period(inlineText(caption), timeZone);
     } catch {
       partial = true;
     }
