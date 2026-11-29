@@ -10,6 +10,8 @@ import mtaSubwayManifestRaw from "./us/ny/mta-subway/manifest.json";
 import mtaSubwaySchematicRaw from "./us/ny/mta-subway/schematic.json";
 import mtaBusManifestRaw from "./us/ny/mta-bus/manifest.json";
 import mtaBusSchematicRaw from "./us/ny/mta-bus/schematic.json";
+import pstaManifestRaw from "./us/fl/psta/manifest.json";
+import pstaSchematicRaw from "./us/fl/psta/schematic.json";
 import kasperManifestRaw from "./ca/nat/kasper/manifest.json";
 import kasperSchematicRaw from "./ca/nat/kasper/schematic.json";
 import hautSaintLaurentSchematicRaw from "./ca/qc/haut-saint-laurent/schematic.json";
@@ -706,6 +708,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
     manifest: decodeManifest(mckinneyAvenueStreetcarManifestRaw),
     schematic: decodeSchematic(mckinneyAvenueStreetcarSchematicRaw),
   },
+  { manifest: decodeManifest(pstaManifestRaw), schematic: decodeSchematic(pstaSchematicRaw) },
   {
     manifest: decodeManifest(triRailManifestRaw),
     schematic: decodeSchematic(triRailSchematicRaw),

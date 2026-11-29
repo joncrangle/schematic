@@ -370,6 +370,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("stop-closure-table"),
   Schema.Literal("route-station-advisories"),
   Schema.Literal("calendar-posting-advisories"),
+  Schema.Literal("route-alert-cards"),
 ]);
 export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 
@@ -634,12 +635,13 @@ export const AlertSourceSchema = Schema.Union([
           "stop-closure-table",
           "route-station-advisories",
           "calendar-posting-advisories",
+          "route-alert-cards",
         ].includes(source.parser)
       ) {
         return {
           path: ["routeNames"],
           issue:
-            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, and calendar-posting-advisories",
+            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, and route-alert-cards",
         };
       }
       return undefined;
@@ -1023,6 +1025,26 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...unsupportedAcceptField,
     kind: Schema.Literal("bustime"),
     format: Schema.Literal("xml"),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("bustime"),
+    format: Schema.Literal("json"),
+    /** Zone of the offset-free `tmstmp` and `prdtm` stamps. */
+    timeZone: TimeZoneSchema,
+    /** Query parameter naming the API method, for proxies that expose a single URL. */
+    methodParameter: Schema.optional(NonBlankStringSchema),
+    /** Stop codes sent in one prediction request; the API accepts at most ten. */
+    stopsPerRequest: Schema.optional(
+      Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })),
+    ),
+    /** Routes sent in one vehicle request; the API accepts at most ten. */
+    routesPerRequest: Schema.optional(
+      Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })),
+    ),
+    /** Joins `tablockid` and `stst` to the static block and first departure when `tatripid` differs. */
+    tripJoin: Schema.optional(Schema.Literal("block-start")),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
@@ -2322,6 +2344,7 @@ export interface TopologySourceContext {
 }
 
 export interface RealtimeSourceContext {
+  readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly getRoutesForTrips?: TripRouteLookup;
@@ -2336,6 +2359,7 @@ export interface RealtimeSourceContext {
  * independently so station and nearby boards share the same boarding facts.
  */
 export interface StationsSourceContext {
+  readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly getRoutesForTrips?: TripRouteLookup;

@@ -132,6 +132,7 @@ enum ParserKind {
     StopClosureTable,
     RouteStationAdvisories,
     CalendarPostingAdvisories,
+    RouteAlertCards,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -210,6 +211,10 @@ pub enum ConfiguredParser {
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     RouteStationAdvisories {
+        time_zone: Tz,
+        route_names: std::collections::BTreeMap<String, Vec<String>>,
+    },
+    RouteAlertCards {
         time_zone: Tz,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
@@ -318,10 +323,11 @@ pub fn parse_registry_config_with_secrets(
                     | ParserKind::RouteStatusTable
                     | ParserKind::RouteStationAdvisories
                     | ParserKind::CalendarPostingAdvisories
+                    | ParserKind::RouteAlertCards
             )
         {
             return Err(
-                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, and calendar-posting-advisories"
+                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, and route-alert-cards"
                     .into(),
             );
         }
@@ -421,6 +427,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::RouteStatusTable
             | ParserKind::RouteStationAdvisories
             | ParserKind::CalendarPostingAdvisories
+            | ParserKind::RouteAlertCards
             | ParserKind::AnyrideMessages
             | ParserKind::KeyedServiceNotices
             | ParserKind::BucketedTransitAlerts
@@ -444,6 +451,7 @@ pub fn parse_registry_config_with_secrets(
                                 ParserKind::HeadingServiceNotices
                                     | ParserKind::ZenbusMessages
                                     | ParserKind::RouteStationAdvisories
+                                    | ParserKind::RouteAlertCards
                                     | ParserKind::StopClosureTable
                                     | ParserKind::DisruptionDetailsTable
                                     | ParserKind::CalendarPostingAdvisories
@@ -565,7 +573,8 @@ pub fn parse_registry_config_with_secrets(
                         | ParserKind::DisruptionDetailsTable
                         | ParserKind::RouteStatusTable
                         | ParserKind::RouteStationAdvisories
-                        | ParserKind::CalendarPostingAdvisories => {
+                        | ParserKind::CalendarPostingAdvisories
+                        | ParserKind::RouteAlertCards => {
                             let route_names: std::collections::BTreeMap<String, Vec<String>> =
                                 match feed.route_names.0.as_ref() {
                                     Some(value) => serde_json::from_value(value.clone())
@@ -595,6 +604,18 @@ pub fn parse_registry_config_with_secrets(
                                         &feed.id,
                                     )?;
                                     ConfiguredParser::CalendarPostingAdvisories {
+                                        time_zone: Tz::from_str(&zone)
+                                            .map_err(|_| "invalid timeZone")?,
+                                        route_names,
+                                    }
+                                }
+                                ParserKind::RouteAlertCards => {
+                                    let zone = decode_required_option::<String>(
+                                        feed.time_zone.0.as_ref(),
+                                        "timeZone",
+                                        &feed.id,
+                                    )?;
+                                    ConfiguredParser::RouteAlertCards {
                                         time_zone: Tz::from_str(&zone)
                                             .map_err(|_| "invalid timeZone")?,
                                         route_names,

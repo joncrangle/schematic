@@ -1,4 +1,4 @@
-import type { TripTerminal, TripRouteLookup } from "~/domain/surface/boarding";
+import type { TripTerminal, TripRouteLookup, BlockTripLookup } from "~/domain/surface/boarding";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -33,6 +33,8 @@ export interface RouteTripFacts {
 export interface SurfaceDataStoreService {
   /** Resolve static route and direction membership for realtime trip identities. */
   readonly getRoutesForTrips?: TripRouteLookup;
+  /** Resolve trips that a realtime feed names only by block and first departure. */
+  readonly getTripsByBlockStart?: BlockTripLookup;
   /** Warms per-route reads with set-based queries so requests stay within their budget. */
   readonly preloadRoutes?: (routeIds: readonly string[]) => Effect.Effect<void, unknown>;
   /** Set-based equivalent of `getTripTerminals` and `getDirectionsForTrips`. */

@@ -66,6 +66,7 @@ export interface GenericStationsSourceOptions {
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly restrictToSeededTrips?: boolean;
   readonly getRoutesForTrips?: TripRouteLookup;
+  readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getTripTerminals?: TripTerminalLookup;
   readonly getDirectionsForTrips?: TripDirectionLookup;
   readonly agencyId: string;
