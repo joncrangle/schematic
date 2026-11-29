@@ -762,6 +762,74 @@
     ]
   },
   {
+    "id": "amtrak-lynx-kissimmeeamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Kissimmee Amtrak Station",
+        "feedStopIds": [
+          "KIS"
+        ]
+      },
+      {
+        "agencyId": "lynx",
+        "stationName": "Kissimmee Intermodal",
+        "stationId": "kissimmee",
+        "feedStopIds": [
+          "6934"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-lynx-orlando",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Orlando",
+        "stationId": "orlando"
+      },
+      {
+        "agencyId": "lynx",
+        "stationName": "Orlando Health / Amtrak",
+        "stationId": "orlando-amtrak",
+        "feedStopIds": [
+          "4284",
+          "5967"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": -53.5,
+        "dy": 0
+      },
+      "lynx": {
+        "dx": 61.2,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "amtrak-lynx-winterparkamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Winter Park Amtrak Station",
+        "feedStopIds": [
+          "WPK"
+        ]
+      },
+      {
+        "agencyId": "lynx",
+        "stationName": "NEW YORK AVE & WELBOURNE AVE",
+        "feedStopIds": [
+          "7039"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-metro-north-bridgeportamtrak",
     "endpoints": [
       {

@@ -290,6 +290,9 @@ import orangevilleSchematicRaw from "./ca/on/orangeville/schematic.json";
 import owenSoundManifestRaw from "./ca/on/owen-sound/manifest.json";
 import owenSoundSchematicRaw from "./ca/on/owen-sound/schematic.json";
 
+import lynxManifestRaw from "./us/fl/lynx/manifest.json";
+import lynxSchematicRaw from "./us/fl/lynx/schematic.json";
+
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
   /** Omit this file for a mapless agency. */
@@ -694,4 +697,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
     schematic: decodeSchematic(mtaSubwaySchematicRaw),
   },
   { manifest: decodeManifest(mtaBusManifestRaw), schematic: decodeSchematic(mtaBusSchematicRaw) },
+  { manifest: decodeManifest(lynxManifestRaw), schematic: decodeSchematic(lynxSchematicRaw) },
 ];

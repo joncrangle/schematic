@@ -198,6 +198,12 @@ parser and remains available at `/red-deer.json`. Its TypeScript equivalent
 parses the official page directly on both app runtimes; Cloudflare egress was
 verified reachable, so the agency does not require the daemon proxy.
 
+## Calendar posting advisories
+
+`calendar-posting-advisories` reads a calendar-module advisory list and emits a
+JSON alert array. Configure `timeZone` and `routeNames`. An empty, truncated or
+unrecognized list fails the poll, so the feed goes stale instead of clear.
+
 ## Zenbus and municipal notices
 
 `zenbus-messages` reads publicapp protobuf wall messages and emits a normalized

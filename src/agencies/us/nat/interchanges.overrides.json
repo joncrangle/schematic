@@ -1,4 +1,5 @@
 {
+  "boardingIdentityAgencyIds": ["lynx"],
   "hubs": [
     {
       "id": "amtrak-metro-north-newhavenunion",
@@ -240,6 +241,8 @@
     }
   ],
   "isolated": [
+    { "agencyId": "flixbus-us", "stationName": "Orlando (The Florida Mall)" },
+    { "agencyId": "flixbus-us", "stationName": "Orlando", "stationId": "orlando" },
     {
       "agencyId": "flixbus-us",
       "stationName": "Harrisburg",
