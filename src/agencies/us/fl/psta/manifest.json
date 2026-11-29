@@ -107,6 +107,35 @@
     "lineIds": ["SUN", "SBT", "CAT", "SPK", "727", "4", "59", "60"],
     "rules": [
       {
+        "priority": 100,
+        "match": {
+          "textIncludes": [
+            "suspended",
+            "suspension",
+            "no service on",
+            "no bus service",
+            "no trolley service",
+            "will not operate",
+            "will not run"
+          ]
+        },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
+        "priority": 75,
+        "match": {
+          "titleIncludes": [
+            "detour ended",
+            "detour has ended",
+            "stop has reopened",
+            "stops have reopened",
+            "road has reopened",
+            "road reopened"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 50,
         "match": {
           "textIncludes": [
