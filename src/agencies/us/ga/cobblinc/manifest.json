@@ -112,13 +112,23 @@
         "16": "BLU"
       }
     },
-    "stopIdPattern": "(?<=\\bstops? (?:#\\d{6}[ ,&]+(?:and )?)*)#(\\d{6})(?=(?:[ ,&]+(?:and )?#\\d{6})* (?:(?:has been|have been|is|are|will be) )?(?:temporarily )?(?:moved|relocated|removed|closed)\\b)",
+    "stopIdPattern": "(?<=\\bstops? (?:#\\d{6}[ ,&]+(?:and )?)*)#(\\d{6})(?=(?:[ ,&]+(?:and )?#\\d{6})* (?:(?:has been|have been|was|were|has|have|is|are|will be) )?(?:(?:temporarily|permanently) )?(?:moved|relocated|removed|closed)\\b)",
     "rules": [
       {
         "priority": 500,
         "match": {
           "titleIncludes": ["winter weather"],
           "textIncludes": ["Jan. 24"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 460,
+        "match": {
+          "titleIncludes": ["detour ended", "detours ended", "detour has ended"]
         },
         "result": {
           "kind": "information",
@@ -155,6 +165,21 @@
           "kind": "delay",
           "severity": "degraded",
           "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "textIncludes": [
+            "no service at stop",
+            "no service at bus stop",
+            "suspended at stop",
+            "suspended at bus stop"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
         }
       }
     ]
