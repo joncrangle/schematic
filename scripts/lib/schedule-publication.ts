@@ -22,6 +22,7 @@ import {
 } from "~/infrastructure/gtfs/schedules/artifacts";
 
 import type { FeedIdentity } from "~/infrastructure/gtfs/feedIdentity";
+import type { GtfsRouteScope } from "~/infrastructure/gtfs/routeScope";
 
 /** Write immutable shards, atomically publish their catalog, then prune obsolete files. */
 export async function publishSchedules(options: {
@@ -29,11 +30,16 @@ export async function publishSchedules(options: {
   sourceHash: string;
   archives: readonly Uint8Array[];
   identities?: readonly FeedIdentity[];
+  scope: GtfsRouteScope;
   catalogFile: string;
   publicDir: string;
   eligible: (id: string) => boolean;
 }) {
-  const compiled = await compileGtfsSchedules(options.archives, options.identities);
+  const compiled = await compileGtfsSchedules(
+    options.archives,
+    options.identities,
+    options.scope,
+  );
   const routes: Record<string, { hash: string; bytes: number }[]> = Object.create(null);
   for (const [routeId, data] of compiled) {
     let count = 1;

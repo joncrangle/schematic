@@ -2096,74 +2096,6 @@
     "goapex": {
       "sourceHash": "696cf229256d7cfe705cf0344aac43677ae8339d29bcb105923a97312c3ddfca",
       "routes": {
-        "1": [
-          {
-            "hash": "1d3c838609171eb6da86466db4cefcc2b352c50fa7ef85a41d12dead2b604534",
-            "bytes": 76976
-          },
-          {
-            "hash": "57083fb1074c1374ba79bbb8e2523b490d39c16adddf879597c0adef408ada6c",
-            "bytes": 90820
-          }
-        ],
-        "2": [
-          {
-            "hash": "0c69e349cefc43048dda5c0d868e882cb089cd99c916ee7df70f38412bb520d7",
-            "bytes": 77945
-          },
-          {
-            "hash": "9603c2f986a7f898eebe36c71eedcd04a1a5d5c8c76054dac9082458eabde69a",
-            "bytes": 59769
-          }
-        ],
-        "3": [
-          {
-            "hash": "81c2dafb71e907cb231cac1505367088b94f98d7fd7086ea0dfde0bd5840046f",
-            "bytes": 97096
-          }
-        ],
-        "4": [
-          {
-            "hash": "7831119e5985b3163915beea674246763fcd1630bd49894c915d6e1ef113d380",
-            "bytes": 82119
-          },
-          {
-            "hash": "526fd8140ed7a2d8fbec029ebfc48df36d4da6203e5db180bef383026bf668c0",
-            "bytes": 67179
-          }
-        ],
-        "5": [
-          {
-            "hash": "7779e11d1127a11f8cb86f20c591078829942ba1497f4c8816bf655a242bf560",
-            "bytes": 118606
-          }
-        ],
-        "6": [
-          {
-            "hash": "bbec8f5766887b5b646ca88999ad6d626aa41696eed63657cf357b2b85e97489",
-            "bytes": 66844
-          },
-          {
-            "hash": "c33d1b0b66d16a2594aaa01ec565051d1258ba465677b93643a2f0812a3ec1da",
-            "bytes": 68196
-          }
-        ],
-        "7": [
-          {
-            "hash": "6975418238882d124b36289235d3e613be88c656c334fa84336aa8044cf3c23f",
-            "bytes": 95976
-          },
-          {
-            "hash": "e8394b9d5458043a44016bf47afde2a73b1d2b2316ad1c2134421e20b3d9348a",
-            "bytes": 75152
-          }
-        ],
-        "9": [
-          {
-            "hash": "90656a9bdcf41151a14368371e9c3751f128a14feade5712728c9394083734fa",
-            "bytes": 116158
-          }
-        ],
         "GA1": [
           {
             "hash": "1eb87c21b21484b89f40ce6f8b1a9b38f29a761971e096a4e6e769b4da2875a0",
@@ -5075,12 +5007,6 @@
           {
             "hash": "ae8d87a091b660fd3063f170741fdf2e40b060dbb63c03f0065e472292b7c8a5",
             "bytes": 5854
-          }
-        ],
-        "4": [
-          {
-            "hash": "4173e923c574ef5c8eb6ca7d5e79f1e5fbfc00c9fcfd7a9f4fb8d93560787305",
-            "bytes": 24133
           }
         ]
       }
