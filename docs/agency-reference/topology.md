@@ -187,6 +187,15 @@ For first-time production topology, run
 and its static feed has been checked. It uses the configured `DB_TRANSIT`
 binding; credentials and remote setup are in the deployment guide.
 
+Budget D1 writes from Cloudflare's count, not the seed's. The seed reports
+logical row mutations, but D1 bills about three written rows for each: index
+entries on `stops`, `route_stops` and `route_shapes`, plus reconciliation
+deletes and updates. Before a remote seed, estimate three times the agency's
+local mutation count, and compare it with `rows_written_24h` from
+`npx wrangler d1 info transit-status-db` against the plan's daily limit. Remote
+seeds run through `wrangler d1 execute --file`, so they don't appear in
+`wrangler d1 insights`.
+
 ## Multiple feeds and versioned identifiers
 
 Use a static feed's `idNamespace` when its IDs can collide with another feed
