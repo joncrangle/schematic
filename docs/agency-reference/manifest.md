@@ -159,9 +159,9 @@ verbatim with no "Licence" prefix. A translated title can set the flag back to
 ## Station service
 
 Every agency must serve live station departures. Declare
-`stationService.routeType` (`"subway"`, `"rail"`, or `"bus"`) and list the same
-mode in `modes`. The provider wires the shared adapter and takes line names from
-the schematic. If the feed can't supply live arrivals, build the generic Core
+`stationService.routeType` (`"subway"`, `"rail"`, `"streetcar"`, `"ferry"`, or
+`"bus"`) and list the same mode in `modes`. The provider wires the shared adapter
+and takes line names from the schematic. If the feed can't supply live arrivals, build the generic Core
 adapter before registering. A schematic alone doesn't meet this requirement.
 
 - `splitByLine: true` gives a station one card per line (as GO does). The
