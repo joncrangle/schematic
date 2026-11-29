@@ -37,12 +37,15 @@ describe("useSeededRouteNames", () => {
   });
 
   it("offers no name when the catalog read fails", async () => {
+    queryClient.setQueryDefaults(["routes-catalog"], { retryDelay: 0 });
     const hook = mount(
       [makeAgencyAlert({ affectedRouteIds: ["55501"] })],
       async () => new Response(null, { status: 500 }),
     );
 
-    await waitFor(() => expect(hook.transport).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(queryClient.getQueryState(["routes-catalog", "sample"])?.status).toBe("error"),
+    );
 
     expect(hook.name()).toBeUndefined();
   });

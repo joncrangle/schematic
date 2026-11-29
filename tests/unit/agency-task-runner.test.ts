@@ -268,7 +268,11 @@ describe("AgencyTaskRunner public seams", () => {
     expect(buildStack).toHaveBeenCalledTimes(1);
   });
 
-  it("pushes a recovery with the drawn line name and no transit database read", async () => {
+  it.each([
+    ["a drawn line", "90001", "Harbour Line"],
+    ["no drawn line", "90002", "Route 90002"],
+  ])("names a recovery for %s without a transit database read", async (_label, routeId, name) => {
+    resolveBinding.mockClear();
     const now = Date.now();
     const schematic = makeStationSchematic(["Elm", "Oak"], "EX");
     const agency = makeTestProvider(
@@ -283,7 +287,7 @@ describe("AgencyTaskRunner public seams", () => {
       auth: "auth",
       favouriteLines: [],
       favouriteStations: [],
-      favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "90001" }],
+      favouriteSurfaceRoutes: [{ agencyId: "sample", routeId }],
       commuteSchedules: [
         {
           id: "always",
@@ -329,7 +333,7 @@ describe("AgencyTaskRunner public seams", () => {
       alerts: [
         makeAgencyAlert({
           severity: "severe",
-          affectedRouteIds: ["90001"],
+          affectedRouteIds: [routeId],
           startsAt: now - 1_000,
         }),
       ],
@@ -338,7 +342,7 @@ describe("AgencyTaskRunner public seams", () => {
     await runner.evaluateSnapshot(agency, { ...snapshot, alerts: [] });
 
     expect(titles).toHaveLength(2);
-    expect(titles[1]).toContain("Harbour Line");
+    expect(titles[1]).toContain(name);
     expect(resolveBinding).not.toHaveBeenCalled();
   });
 });
