@@ -172,6 +172,16 @@
     },
     "rules": [
       {
+        "priority": 400,
+        "match": {
+          "textIncludes": ["cancelled", "canceled", "no service", "not operating", "suspended"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
         "priority": 100,
         "match": {
           "sourceField": "category",
@@ -220,7 +230,7 @@
       {
         "priority": 50,
         "match": {
-          "textIncludes": ["reroute", "detour"]
+          "textIncludes": ["reroute", "reroutes", "rerouted", "detour", "detours", "detoured"]
         },
         "result": {
           "kind": "delay",
@@ -231,7 +241,14 @@
       {
         "priority": 40,
         "match": {
-          "textIncludes": ["stop removal", "stop closure", "stop closures"]
+          "textIncludes": [
+            "stop removal",
+            "stop removals",
+            "stop closure",
+            "stop closures",
+            "stop closed",
+            "stops closed"
+          ]
         },
         "result": {
           "kind": "information",
