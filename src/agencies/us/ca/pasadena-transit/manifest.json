@@ -114,6 +114,7 @@
   ],
   "alertInterpretation": {
     "lineIds": ["10", "20cw", "20cc", "31", "32", "33", "40", "51"],
+    "routeLineMap": { "51s": "51" },
     "rules": [
       {
         "priority": 500,
@@ -127,7 +128,7 @@
         }
       },
       {
-        "priority": 400,
+        "priority": 450,
         "match": {
           "sourceField": "category",
           "sourceValue": "Service amendment",
@@ -138,7 +139,18 @@
             "no pasadena transit service",
             "cancelled",
             "canceled",
-            "closed",
+            "bus service closed",
+            "transit service closed",
+            "transit system closed",
+            "transit closed",
+            "system closed",
+            "routes closed",
+            "route closed",
+            "buses closed",
+            "no routes",
+            "no transit service",
+            "no buses",
+            "no buses will run",
             "no sunday service",
             "no saturday service",
             "no holiday service",
@@ -159,6 +171,30 @@
         "result": {
           "kind": "suspension",
           "severity": "severe"
+        }
+      },
+      {
+        "priority": 420,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service amendment",
+          "textIncludes": [
+            "office closed",
+            "offices closed",
+            "office is closed",
+            "offices are closed",
+            "office will be closed",
+            "offices will be closed",
+            "customer service closed",
+            "customer service is closed",
+            "customer service will be closed",
+            "customer service center closed",
+            "customer service center will be closed"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
         }
       },
       {
