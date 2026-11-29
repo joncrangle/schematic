@@ -79,7 +79,8 @@
         "url": "https://rt.pasadenatransit.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
         "format": "protobuf",
         "pollIntervalSeconds": 15,
-        "tripDirectionSource": "static"
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop"
       }
     ]
   },
