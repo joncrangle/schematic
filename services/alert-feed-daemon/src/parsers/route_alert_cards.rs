@@ -1,5 +1,5 @@
 //! Twin of `routeAlertCardsParser.ts` for route advisory cards with labelled stamps.
-use super::strip_html::strip_html;
+use super::strip_html::{collapse_line, strip_html};
 use crate::agencies::ScrapeOutcome;
 use bytes::Bytes;
 use chrono::{NaiveDate, TimeZone};
@@ -10,15 +10,20 @@ use serde_json::{Value, json};
 use std::{collections::BTreeMap, error::Error, io};
 
 fn plain(element: ElementRef<'_>) -> String {
-    strip_html(&element.html())
-        .split_whitespace()
-        .collect::<Vec<_>>()
-        .join(" ")
+    collapse_line(&strip_html(&element.html()))
+}
+
+/// Template content never renders, so neither a card nor a field inside one counts.
+fn is_inert(element: &ElementRef<'_>) -> bool {
+    element
+        .ancestors()
+        .filter_map(ElementRef::wrap)
+        .any(|ancestor| ancestor.value().name() == "template")
 }
 
 fn field(card: ElementRef<'_>, name: &str) -> Result<String, io::Error> {
     let selector = Selector::parse(&format!(".{name}")).unwrap();
-    let mut found = card.select(&selector);
+    let mut found = card.select(&selector).filter(|element| !is_inert(element));
     let first = found.next();
     if found.next().is_some() {
         return Err(io::Error::other("Ambiguous advisory card field"));
@@ -84,7 +89,10 @@ pub fn decode(
     }
     let document = Html::parse_document(html);
     let card = Selector::parse(".route-alert").unwrap();
-    let cards: Vec<_> = document.select(&card).collect();
+    let cards: Vec<_> = document
+        .select(&card)
+        .filter(|element| !is_inert(element))
+        .collect();
     if cards.is_empty() {
         return Err(io::Error::other(
             "No advisory cards; recovery is unconfirmed",
@@ -165,8 +173,10 @@ pub fn decode(
         .into_iter()
         .map(|notice| {
             let (starts_at, ends_at, description) = notice.key;
+            let closing = ends_at.map(|end| end.to_string()).unwrap_or_default();
+            let identity = identity_hash(&format!("{starts_at}|{closing}|{description}"));
             let mut alert = json!({
-                "id": format!("{source}#{}", identity_hash(&format!("{starts_at}|{description}"))),
+                "id": format!("{source}#{identity}"),
                 "title": notice.title,
                 "description": description,
                 "routes": notice.routes,

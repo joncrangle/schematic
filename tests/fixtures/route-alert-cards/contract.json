@@ -12,7 +12,7 @@
       },
       "notices": [
         {
-          "id": "https://example.test/alerts#36bb7194",
+          "id": "https://example.test/alerts#de6aad78",
           "title": "Elm St. between 1st Ave and 2nd Ave will be blocked due to construction",
           "description": "Elm St. between 1st Ave and 2nd Ave will be blocked due to construction. Please board on Oak St.",
           "routeIds": [
@@ -23,7 +23,7 @@
           "endsAt": 1795644000000
         },
         {
-          "id": "https://example.test/alerts#a118e70d",
+          "id": "https://example.test/alerts#d3bd2bab",
           "title": "Until further notice, the Pine St stop is closed & moved",
           "description": "Westbound\nUntil further notice, the Pine St stop is closed & moved.",
           "routeIds": [
@@ -39,7 +39,7 @@
       "partial": true,
       "notices": [
         {
-          "id": "https://example.test/alerts#d01ae913",
+          "id": "https://example.test/alerts#eb91b5e5",
           "title": "Pier closed",
           "description": "Pier closed.",
           "routeIds": [
@@ -55,7 +55,7 @@
       "partial": true,
       "notices": [
         {
-          "id": "https://example.test/alerts#ef8341ee",
+          "id": "https://example.test/alerts#64a21394",
           "title": "Detour in effect",
           "description": "Detour in effect.",
           "routeIds": [
@@ -64,7 +64,7 @@
           "startsAt": 0
         },
         {
-          "id": "https://example.test/alerts#2d958c0b",
+          "id": "https://example.test/alerts#bb9b7107",
           "title": "Stop moved",
           "description": "Stop moved.",
           "routeIds": [
@@ -88,6 +88,71 @@
       "name": "a card without a start stamp fails",
       "html": "<!doctype html><html><body><div class=\"wp-block-sample-routealerts\"><div class=\"route-alert\"><div class=\"title\">Route 7</div><p class=\"description\">Pier closed.</p></div></div></body></html>",
       "error": true
+    },
+    {
+      "name": "notices differing only by end keep distinct identities",
+      "html": "<!doctype html><html><body><div class=\"route-alert\"><div class=\"title\">Route 7</div><p class=\"description\">Pier closed.</p><div class=\"date-range\"><p class=\"start-date\"><strong>Start:</strong> Nov 1, 2026 12:30pm</p><p class=\"end-date\"><strong>End:</strong> Nov 25, 2026 5:00pm</p></div></div><div class=\"route-alert\"><div class=\"title\">Route 8</div><p class=\"description\">Pier closed.</p><div class=\"date-range\"><p class=\"start-date\"><strong>Start:</strong> Nov 1, 2026 12:30pm</p><p class=\"end-date\"><strong>End:</strong> Nov 30, 2026 5:00pm</p></div></div><div class=\"route-alert\"><div class=\"title\">Route 9</div><p class=\"description\">Pier closed.</p><div class=\"date-range\"><p class=\"start-date\"><strong>Start:</strong> Nov 1, 2026 12:30pm</p></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#3c1a6e73",
+          "title": "Pier closed",
+          "description": "Pier closed.",
+          "routeIds": [
+            "7"
+          ],
+          "startsAt": 1793554200000,
+          "endsAt": 1795644000000
+        },
+        {
+          "id": "https://example.test/alerts#ef69ff6f",
+          "title": "Pier closed",
+          "description": "Pier closed.",
+          "routeIds": [
+            "8"
+          ],
+          "startsAt": 1793554200000,
+          "endsAt": 1796076000000
+        },
+        {
+          "id": "https://example.test/alerts#eb91b5e5",
+          "title": "Pier closed",
+          "description": "Pier closed.",
+          "routeIds": [
+            "9"
+          ],
+          "startsAt": 1793554200000
+        }
+      ]
+    },
+    {
+      "name": "only JavaScript whitespace collapses",
+      "html": "<!doctype html><html><body><div class=\"route-alert\"><div class=\"title\">Route 7</div><p class=\"description\">Pier\u0085gate \u00a0 closed.</p><div class=\"date-range\"><p class=\"start-date\"><strong>Start:</strong> Nov 1, 2026 12:30pm</p></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#593f8d0f",
+          "title": "Pier\u0085gate closed",
+          "description": "Pier\u0085gate closed.",
+          "routeIds": [
+            "7"
+          ],
+          "startsAt": 1793554200000
+        }
+      ]
+    },
+    {
+      "name": "template content is not a card",
+      "html": "<!doctype html><html><body><template><div class=\"route-alert\"><div class=\"title\">Route 8</div><p class=\"description\">Sample notice.</p><div class=\"date-range\"><p class=\"start-date\"><strong>Start:</strong> Nov 1, 2026 12:30pm</p></div></div></template><div class=\"route-alert\"><div class=\"title\">Route 7</div><template><p class=\"description\">Hidden.</p></template><p class=\"description\">Pier closed.</p><div class=\"date-range\"><p class=\"start-date\"><strong>Start:</strong> Nov 1, 2026 12:30pm</p></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#eb91b5e5",
+          "title": "Pier closed",
+          "description": "Pier closed.",
+          "routeIds": [
+            "7"
+          ],
+          "startsAt": 1793554200000
+        }
+      ]
     }
   ]
 }

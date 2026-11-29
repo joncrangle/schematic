@@ -100,7 +100,7 @@ export function decodeRouteAlertCards(
       continue;
     }
     alerts.set(key, {
-      id: `${source}#${identityHash(`${startsAt}|${description}`)}`,
+      id: `${source}#${identityHash(`${startsAt}|${endsAt ?? ""}|${description}`)}`,
       title: HEADLINE.exec(body)?.[1] ?? body.replace(/\.$/u, ""),
       description,
       startsAt,
