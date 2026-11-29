@@ -408,13 +408,19 @@ sends at most 40 requests, four at a time, shared by vehicles and predictions.
 
 Predictions are keyed by public stop code. A call needs an assigned vehicle, and
 cancelled, expressed, discharge-only and five-minute-old rows are excluded.
+Delayed rows (`dly`, or a `DLY` countdown) are excluded and mark the read
+partial. A repeated fall-back local time reads as the instant nearest the
+response.
 `No arrival times` and `No service scheduled` are quiet stops; any other stop
 error, or a stop the response omits, marks the read partial.
 
 `tripJoin: "block-start"` joins `tablockid` and `stst` to the static `block_id`
 and first departure on service date `stsd`, for feeds whose `tatripid` isn't the
 GTFS trip ID. The seed and weekly refresh then fill `route_trip_blocks`. Only a
-single trip in service that day joins; other calls keep a vendor identity.
+single trip in service that day joins. Other predictions are dropped and mark the
+read partial, so an unseeded database shows none; unmatched vehicles keep a
+vendor identity. If the lookup itself fails, predictions also keep a vendor
+identity and the read is partial, so a storage fault doesn't blank every board.
 Verify the join against a live capture before declaring it.
 
 ## Countdown boards and signed queries

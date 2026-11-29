@@ -36,12 +36,13 @@ function envelope(bytes: Uint8Array, key: "prd" | "vehicle") {
   if (!Array.isArray(rows) || !Array.isArray(errors)) throw new Error("Invalid BusTime array");
   return { rows: rows.map(record), errors: errors.map(record) };
 }
-function localTime(value: unknown, timeZone: string): number {
+function localTime(value: unknown, timeZone: string, observedAt: number): number {
   const match = /^(\d{4})(\d{2})(\d{2}) (\d{2}:\d{2})(:\d{2})?$/u.exec(text(value));
   if (!match) throw new Error("Invalid BusTime timestamp");
   return parseWallClock(
     `${match[1]}-${match[2]}-${match[3]} ${match[4]}${match[5] ?? ":00"}`,
     timeZone,
+    observedAt,
   );
 }
 function requestUrl(feed: BusTimeJsonFeed, method: string, parameter: string, ids: string[]) {
@@ -133,7 +134,7 @@ export async function fetchBusTimeJsonVehicles(
         longitude = Number(text(row.lon) || NaN);
       if (!vehicleId || !(Math.abs(latitude) <= 90) || !(Math.abs(longitude) <= 180))
         throw new Error("Invalid BusTime vehicle fix");
-      const timestamp = localTime(row.tmstmp, feed.timeZone);
+      const timestamp = localTime(row.tmstmp, feed.timeZone, observedAt);
       if (observedAt - timestamp > MAX_AGE_MS) return [];
       const heading = Number(text(row.hdg) || NaN);
       return [
@@ -213,7 +214,7 @@ export async function fetchBusTimeJsonArrivals(
       if (!byCode.has(code)) throw new Error("BusTime prediction error");
       (QUIET_STOP_MESSAGES.has(text(error.msg)) ? answered : rejected).add(code);
     }
-    let stale = false;
+    let incomplete = false;
     const calls = document.rows.flatMap((row) => {
       const job = byCode.get(text(row.stpid));
       if (!job) throw new Error("BusTime prediction for an unrequested stop");
@@ -228,11 +229,13 @@ export async function fetchBusTimeJsonArrivals(
         row.flagstop === DISCHARGE_ONLY_FLAG
       )
         return [];
-      if (observedAt - localTime(row.tmstmp, feed.timeZone) > MAX_AGE_MS) {
-        stale = true;
+      // A delayed call has no usable countdown, as on the XML board.
+      const delayed = text(row.prdctdn) === "DLY" || row.dly === true;
+      if (delayed || observedAt - localTime(row.tmstmp, feed.timeZone, observedAt) > MAX_AGE_MS) {
+        incomplete = true;
         return [];
       }
-      const time = localTime(row.prdtm, feed.timeZone);
+      const time = localTime(row.prdtm, feed.timeZone, observedAt);
       return [
         {
           routeId,
@@ -251,7 +254,7 @@ export async function fetchBusTimeJsonArrivals(
       (job) => rejected.has(job.code) || !answered.has(job.code),
     ).length;
     if (failedStops === batch.length) throw new Error("Invalid BusTime stop board");
-    return { calls, partial: stale || failedStops > 0 };
+    return { calls, partial: incomplete || failedStops > 0 };
   });
   const boards = results.flatMap((result) => (result.status === "fulfilled" ? [result.value] : []));
   if (selected.length && !boards.length) throw new Error("All BusTime stop boards failed");
@@ -261,7 +264,12 @@ export async function fetchBusTimeJsonArrivals(
     options,
     calls.map((call) => call.request),
   );
-  const arrivals = calls.map(({ request, ...call }): ArrivalPrediction => {
+  // An unmatched call has no static trip to check its boarding rules against.
+  const kept =
+    feed.tripJoin && !join.failed
+      ? calls.filter(({ request }) => request && join.trips.has(blockTripKey(request)))
+      : calls;
+  const arrivals = kept.map(({ request, ...call }): ArrivalPrediction => {
     const { trip, tripId } = identity(feed, call.routeId, call.vehicleId, request, join.trips);
     const directions = new Set(
       routes
@@ -286,6 +294,7 @@ export async function fetchBusTimeJsonArrivals(
     arrivals,
     partial:
       join.failed ||
+      kept.length < calls.length ||
       selected.length < batches.length ||
       boards.length < selected.length ||
       boards.some((board) => board.partial),

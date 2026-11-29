@@ -133,7 +133,11 @@ describe("BusTime JSON", () => {
     dyn: 0,
     ...overrides,
   });
-  const jsonSource = (reply: (url: URL) => unknown, requested: URL[] = []) =>
+  const jsonSource = (
+    reply: (url: URL) => unknown,
+    requested: URL[] = [],
+    { clock = observed, lookupFails = false } = {},
+  ) =>
     createGenericGtfsRealtimeSource({
       agencyId: "sample",
       feeds: [
@@ -148,7 +152,7 @@ describe("BusTime JSON", () => {
           tripJoin: "block-start",
         },
       ],
-      now: () => observed,
+      now: () => clock,
       getSourceAgencyScope: () =>
         Effect.succeed({
           routeIds: new Set(["R7", "R8", "R9"]),
@@ -160,19 +164,21 @@ describe("BusTime JSON", () => {
           ]),
         }),
       getTripsByBlockStart: (requests) =>
-        Effect.succeed(
-          new Map(
-            requests
-              .filter((wanted) => wanted.blockId === "B1" && wanted.serviceDate === "20270101")
-              .map((wanted) => [blockTripKey(wanted), { tripId: "static-1", directionId: 1 }]),
-          ),
-        ),
+        lookupFails
+          ? Effect.fail(new Error("storage unavailable"))
+          : Effect.succeed(
+              new Map(
+                requests
+                  .filter((wanted) => wanted.blockId === "B1")
+                  .map((wanted) => [blockTripKey(wanted), { tripId: "static-1", directionId: 1 }]),
+              ),
+            ),
       fetch: (async (input) => {
         const url = new URL(String(input));
         requested.push(url);
         return Response.json(
           { "bustime-response": reply(url) },
-          { headers: { Date: new Date(observed).toUTCString() } },
+          { headers: { Date: new Date(clock).toUTCString() } },
         );
       }) as typeof fetch,
     });
@@ -191,7 +197,7 @@ describe("BusTime JSON", () => {
                 call({ vid: "", prdtm: "20270101 12:20" }),
                 call({ dyn: 1 }),
                 call({ flagstop: 2 }),
-                call({ tablockid: "B9", typ: "D", prdctdn: "DUE", prdtm: "20270101 11:59" }),
+                call({ typ: "D", prdctdn: "DUE", prdtm: "20270101 11:59" }),
               ],
               error: [{ stpid: "0043", msg: "No service scheduled" }],
             }
@@ -214,7 +220,7 @@ describe("BusTime JSON", () => {
         isRealtime: true,
       }),
       expect.objectContaining({
-        tripId: "bustime:R7:B9:43200",
+        tripId: "static-1",
         departureConfirmed: true,
         predictedTime: observed + 30_000,
       }),
@@ -233,6 +239,55 @@ describe("BusTime JSON", () => {
     );
     expect(result.partial).toBe(true);
     expect(result.arrivals).toHaveLength(1);
+  });
+
+  const oneStop = { stopIds: new Set(["P"]), routeIds: new Set(["R7"]) };
+
+  it.each([
+    ["an unmatched block", { tablockid: "B9" }],
+    ["no block fields", { tablockid: "" }],
+    ["a delay flag", { dly: true }],
+    ["a delayed countdown", { prdctdn: "DLY" }],
+  ])("drops a prediction with %s and keeps the read partial", async (_name, overrides) => {
+    const result = await Effect.runPromise(
+      jsonSource(() => ({
+        prd: [call({}), call({ vid: "OTHER", ...overrides })],
+        vehicle: [],
+      })).fetchRealtime(topology, oneStop),
+    );
+    expect(result.partial).toBe(true);
+    expect(result.arrivals.map((arrival) => arrival.vehicleId)).toEqual(["BUS"]);
+  });
+
+  it("keeps predictions under vendor identities when the trip lookup fails", async () => {
+    const result = await Effect.runPromise(
+      jsonSource(() => ({ prd: [call({})], vehicle: [] }), [], { lookupFails: true }).fetchRealtime(
+        topology,
+        oneStop,
+      ),
+    );
+    expect(result.partial).toBe(true);
+    expect(result.arrivals).toEqual([
+      expect.objectContaining({ tripId: "bustime:R7:B1:43200", directionInferred: true }),
+    ]);
+  });
+
+  it.each([
+    ["first", "2027-11-07T05:55:00Z", "2027-11-07T06:05:00Z"],
+    ["second", "2027-11-07T06:02:00Z", "2027-11-07T06:05:00Z"],
+  ])("reads repeated fall-back times seen in the %s hour", async (_name, seen, expected) => {
+    const clock = Date.parse(seen);
+    const tmstmp = clock < Date.parse("2027-11-07T06:00:00Z") ? "20271107 01:54" : "20271107 01:01";
+    const result = await Effect.runPromise(
+      jsonSource(
+        () => ({ prd: [call({ tmstmp, prdtm: "20271107 01:05" })], vehicle: [] }),
+        [],
+        { clock },
+      ).fetchRealtime(topology, oneStop),
+    );
+    expect(result.arrivals.map((arrival) => arrival.predictedTime)).toEqual([
+      Date.parse(expected),
+    ]);
   });
 
   it("rejects a read whose every request reports an API error", async () => {
