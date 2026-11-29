@@ -106,10 +106,6 @@ function lineIdForAlert(alert: AgencyAlert): string | undefined {
   return alert.affectedLineIds?.[0] ?? alert.affectedRouteIds?.[0];
 }
 
-function isSubwayScopedAlert(alert: AgencyAlert): boolean {
-  return (alert.affectedLineIds?.length ?? 0) > 0 || (alert.affectedRouteIds?.length ?? 0) === 0;
-}
-
 function cleanAlertTitle(title: string | undefined): string {
   return (title || "")
     .trim()
@@ -117,19 +113,60 @@ function cleanAlertTitle(title: string | undefined): string {
     .trim();
 }
 
-function uniqueAlerts(
-  alerts: readonly AgencyAlert[],
-  signatureFor: (alert: AgencyAlert) => string,
-): readonly AgencyAlert[] {
+function alertSignature(alert: AgencyAlert): string {
+  const stationKey = (station: AgencyAlert["fromStation"]) =>
+    station?.stationId ?? station?.stationName ?? "";
+  return JSON.stringify([
+    lineIdForAlert(alert),
+    alert.kind,
+    alert.severity,
+    cleanAlertTitle(alert.title).toLowerCase(),
+    (alert.description || alert.title || "").trim().toLowerCase(),
+    alert.scope,
+    [...(alert.affectedLineIds ?? [])].sort(),
+    [...(alert.affectedRouteIds ?? [])].sort(),
+    (alert.affectedStations ?? []).map(stationKey).sort(),
+    (alert.targets ?? [])
+      .map((target) => `${target.routeId ?? ""}:${stationKey(target.station)}`)
+      .sort(),
+    stationKey(alert.fromStation),
+    stationKey(alert.toStation),
+    alert.startsAt,
+    alert.endsAt,
+    alert.activePeriods,
+    alert.impactPeriods,
+  ]);
+}
+
+function uniqueAlerts(alerts: readonly AgencyAlert[]): readonly AgencyAlert[] {
   const seenIds = new Set<string>();
   const seenSignatures = new Set<string>();
   return alerts.filter((alert) => {
-    const signature = signatureFor(alert);
+    const signature = alertSignature(alert);
     if (seenIds.has(alert.id) || seenSignatures.has(signature)) return false;
     seenIds.add(alert.id);
     seenSignatures.add(signature);
     return true;
   });
+}
+
+function upcomingSegment(alert: AgencyAlert, presentation: ServiceAlertPresentation): string {
+  const from = alert.fromStation?.stationName;
+  const to = alert.toStation?.stationName;
+  if (from && to) return presentation.segment?.(from, to) ?? `${from} to ${to}`;
+  const targeted = alert.targets?.flatMap((t) => (t.station ? [t.station] : [])) ?? [];
+  const stations = [
+    ...new Set(
+      [...(alert.affectedStations ?? []), ...targeted].map((station) => station.stationName),
+    ),
+  ];
+  const named = from ?? to ?? stations.join(", ");
+  if (named) return named;
+  if (alert.scope === "station") return presentation.affectedStops ?? "Affected stops";
+  // A route or line notice is not network-wide, so its chip stands alone.
+  const attributed =
+    alert.affectedLineIds?.length || alert.affectedRouteIds?.length || alert.targets?.length;
+  return attributed ? "" : (presentation.network ?? "Transit Network");
 }
 
 const lineDetails = (
@@ -150,38 +187,9 @@ export function toServiceAlerts(
   presentation: ServiceAlertPresentation = {},
 ): ServiceAlert[] {
   const activeAlerts = alerts.filter(
-    (alert) =>
-      alert.lifecycle === "active" &&
-      alert.kind !== "upcoming" &&
-      (alert.kind !== "slow-service" || isSubwayScopedAlert(alert)),
+    (alert) => alert.lifecycle === "active" && alert.kind !== "upcoming",
   );
-  return uniqueAlerts(activeAlerts, (alert) => {
-    const lineId = lineIdForAlert(alert);
-    const title = cleanAlertTitle(alert.title);
-    const description = (alert.description || alert.title || "").trim();
-    const stationKey = (station: AgencyAlert["fromStation"]) =>
-      station?.stationId ?? station?.stationName ?? "";
-    return JSON.stringify([
-      lineId,
-      alert.kind,
-      alert.severity,
-      title.toLowerCase(),
-      description.toLowerCase(),
-      alert.scope,
-      [...(alert.affectedLineIds ?? [])].sort(),
-      [...(alert.affectedRouteIds ?? [])].sort(),
-      (alert.affectedStations ?? []).map(stationKey).sort(),
-      (alert.targets ?? [])
-        .map((target) => `${target.routeId ?? ""}:${stationKey(target.station)}`)
-        .sort(),
-      stationKey(alert.fromStation),
-      stationKey(alert.toStation),
-      alert.startsAt,
-      alert.endsAt,
-      alert.activePeriods,
-      alert.impactPeriods,
-    ]);
-  }).map((alert) => {
+  return uniqueAlerts(activeAlerts).map((alert) => {
     const lineId = lineIdForAlert(alert);
     const placeholder =
       cleanAlertTitle(alert.title).toLowerCase() === PLACEHOLDER_ALERT_TITLE.toLowerCase();
@@ -202,15 +210,14 @@ export function toServiceAlerts(
       ...lineDetails(
         lineId,
         schematic,
-        alert.affectedLineIds?.length
-          ? (presentation.line?.(lineId!) ?? lineId!)
+        lineId && alert.affectedLineIds?.length
+          ? (presentation.line?.(lineId) ?? lineId)
           : alert.kind === "accessibility"
             ? (presentation.accessibility ?? "Accessibility")
-            : alert.affectedRouteIds?.length
-              ? lineId!
-              : alert.scope === "station"
+            : (lineId ??
+              (alert.scope === "station"
                 ? (presentation.affectedStops ?? "Affected stops")
-                : (presentation.systemwide ?? "Systemwide"),
+                : (presentation.systemwide ?? "Systemwide"))),
       ),
       title,
       description,
@@ -234,32 +241,15 @@ export function toUpcomingClosures(
   schematic?: LightLines,
   presentation: ServiceAlertPresentation = {},
 ): UpcomingClosure[] {
+  // Alerts lists only active notices, so a notice filtered out here would appear nowhere.
   const upcomingAlerts = alerts.filter(
     (alert) =>
       alert.lifecycle !== "expired" &&
-      (alert.lifecycle === "upcoming" || alert.kind === "upcoming") &&
-      isSubwayScopedAlert(alert),
+      (alert.lifecycle === "upcoming" || alert.kind === "upcoming"),
   );
-  return uniqueAlerts(upcomingAlerts, (alert) => {
-    const lineId = lineIdForAlert(alert);
-    const from = alert.fromStation?.stationName;
-    const to = alert.toStation?.stationName;
-    const segment =
-      from && to
-        ? (presentation.segment?.(from, to) ?? `${from} to ${to}`)
-        : (from ?? presentation.network ?? "Transit Network");
-    const title = cleanAlertTitle(alert.title);
-    const signature = `${lineId ?? ""}|${title.toLowerCase()}|${segment.toLowerCase()}|${alert.startsAt ?? 0}|${alert.endsAt ?? 0}`;
-    return signature;
-  })
+  return uniqueAlerts(upcomingAlerts)
     .map((alert) => {
       const lineId = lineIdForAlert(alert);
-      const from = alert.fromStation?.stationName;
-      const to = alert.toStation?.stationName;
-      const segment =
-        from && to
-          ? (presentation.segment?.(from, to) ?? `${from} to ${to}`)
-          : (from ?? presentation.network ?? "Transit Network");
       const title = cleanAlertTitle(alert.title);
       return {
         id: alert.id,
@@ -267,15 +257,15 @@ export function toUpcomingClosures(
         ...lineDetails(
           lineId,
           schematic,
-          lineId
+          lineId && alert.affectedLineIds?.length
             ? (presentation.line?.(lineId) ?? lineId)
-            : (presentation.plannedWork ?? "Planned Work"),
+            : (lineId ?? presentation.plannedWork ?? "Planned Work"),
         ),
         dateRange: formatUpcomingDateRange(alert.startsAt, alert.endsAt, presentation),
         startsAt: alert.startsAt,
         endsAt: alert.endsAt,
         title,
-        segment,
+        segment: upcomingSegment(alert, presentation),
         reason:
           alert.description && alert.description.trim().toLowerCase() !== title.toLowerCase()
             ? alert.description.trim()

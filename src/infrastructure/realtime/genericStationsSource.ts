@@ -54,6 +54,7 @@ import { createStationTimetablesStationsSource } from "./stationTimetables/stati
 import { createFerrySailingStationsSource } from "./ferrySailings/ferrySailingSource";
 import { decodeStationTripUpdates } from "./stationTripDecoder";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
+import { dropsScheduleOnlyPredictions, fetchTrackedTripIds } from "./trackedTrips";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 import { fetchTmixStationArrivals, inferTmixCallDirection } from "./tmix/tmixRealtimeSource";
 import { logger } from "~/infrastructure/logging/logger";
@@ -66,6 +67,7 @@ export interface GenericStationsSourceOptions {
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly restrictToSeededTrips?: boolean;
   readonly getRoutesForTrips?: TripRouteLookup;
+  readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getTripTerminals?: TripTerminalLookup;
   readonly getDirectionsForTrips?: TripDirectionLookup;
   readonly agencyId: string;
@@ -644,7 +646,26 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     if (edgeCached) {
       return { byStop: edgeCached, stale: false } satisfies StationArrivalsResult;
     }
-    const [{ usable, firstError }, cancelledTripIds] = yield* Effect.all(
+    const trackedTrips = yield* Effect.cached(
+      fetchTrackedTripIds(
+        opts.feeds
+          .filter((feed) => feed.kind === "vehicle_positions")
+          .filter((feed) => feedMatchesScope(feed, { stopIds: relevantStopIds })),
+        {
+          fetch: opts.fetch,
+          getSecret: opts.getSecret,
+          devProxyOrigin: opts.devProxyOrigin,
+          getRoutesForTrips: opts.getRoutesForTrips,
+          restrictToSeededTrips: opts.restrictToSeededTrips,
+          // A lost vehicle read hides tracked departures, so it retries like the trip read.
+          attempts: STATION_FEED_FETCH_ATTEMPTS,
+          retryDelayMs: STATION_FEED_RETRY_DELAY_MS,
+          timeoutMs: 8_000,
+        },
+        now,
+      ),
+    );
+    const [{ usable, firstError }, cancelledTripIds, vehicleRead] = yield* Effect.all(
       [
         fetchDecodedFeeds(
           tripFeeds
@@ -664,9 +685,16 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                 ).pipe(
                   // A feed with no decodable entities throws; keep that a typed
                   // feed failure rather than a defect that aborts every feed.
-                  Effect.flatMap((tripRoutes) =>
+                  Effect.bindTo("tripRoutes"),
+                  Effect.bind("trackedTripIds", () =>
+                    dropsScheduleOnlyPredictions(tripFeed)
+                      ? trackedTrips.pipe(Effect.map((read) => read.tripIds))
+                      : Effect.succeed(undefined),
+                  ),
+                  Effect.flatMap(({ tripRoutes, trackedTripIds }) =>
                     prepareScheduledPredictions(bytes, {
                       ...tripFeed,
+                      trackedTripIds,
                       stopLocations: tripFeed.completeTripUpdates
                         ? new Map(
                             opts.stations.flatMap((station) =>
@@ -727,8 +755,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           { fetch: opts.fetch, getSecret: opts.getSecret, devProxyOrigin: opts.devProxyOrigin },
           opts.now ?? (() => Date.now()),
         ),
+        // Started here so the vehicle read overlaps the trip read that waits on it.
+        tripFeeds.some(dropsScheduleOnlyPredictions) ? trackedTrips : Effect.succeed(undefined),
       ],
-      { concurrency: 2 },
+      { concurrency: 3 },
     );
     if (usable.length === 0) {
       return yield* Effect.fail(
@@ -748,7 +778,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         byStop.set(prediction.stopId, values);
       }
     }
-    if (firstError === undefined && !usesStaticPredictions) {
+    const vehiclesFailed = vehicleRead?.failed === true;
+    const partial = firstError !== undefined || vehiclesFailed;
+    if (!partial && !usesStaticPredictions) {
       yield* Effect.promise(() =>
         writeEdgeCachedArrivals(opts.agencyId, tripFeeds, byStop).catch(() => undefined),
       );
@@ -758,10 +790,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         hasUsableFeed: true,
       });
     }
-    return {
-      byStop: byStop as StationArrivals,
-      stale: firstError !== undefined,
-    } satisfies StationArrivalsResult;
+    return { byStop: byStop as StationArrivals, stale: partial } satisfies StationArrivalsResult;
   });
 
   let arrivalsCache!: ReturnType<typeof createSwrFeedCache<StationArrivalsState>>;
@@ -1421,7 +1450,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
 
       const terminus = getTerminusConfigForRoute(normalizedRouteId ?? prediction.routeId);
       const furthestStopSequence = tripFurthestSequence?.get(prediction.tripId);
-      const hasSequenceEvidence = prediction.stopSequence > 0 || furthestStopSequence !== undefined;
+      const hasSequenceEvidence =
+        prediction.stopSequence > 0 ||
+        prediction.statedZeroSequence === true ||
+        furthestStopSequence !== undefined;
       const tripEndsAtStation =
         furthestStopSequence !== undefined && furthestStopSequence <= prediction.stopSequence;
       const isAmbiguousTerminusDeparture =

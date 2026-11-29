@@ -137,7 +137,22 @@
             "no pasadena transit service",
             "cancelled",
             "canceled",
-            "closed"
+            "closed",
+            "no sunday service",
+            "no saturday service",
+            "no holiday service",
+            "no fixed route service",
+            "no fixed-route service",
+            "no route",
+            "suspended",
+            "discontinued",
+            "will not run",
+            "will not operate",
+            "not operating",
+            "won't run",
+            "won’t run",
+            "won't operate",
+            "won’t operate"
           ]
         },
         "result": {
@@ -162,7 +177,17 @@
             "routes canceled",
             "will not run",
             "will not operate",
-            "not operating"
+            "not operating",
+            "no sunday service",
+            "no saturday service",
+            "no holiday service",
+            "no fixed route service",
+            "no fixed-route service",
+            "discontinued",
+            "won't run",
+            "won’t run",
+            "won't operate",
+            "won’t operate"
           ]
         },
         "result": {
@@ -210,7 +235,8 @@
     {
       "type": "gtfs-rt",
       "url": "https://rt.pasadenatransit.net/rtt/public/utility/gtfsrealtime.aspx/alert",
-      "format": "protobuf"
+      "format": "protobuf",
+      "coverage": "partial"
     },
     {
       "type": "web",
@@ -230,29 +256,8 @@
         "53": ["53"],
         "60": ["60"]
       },
-      "cloudflareMaxCrawlPages": 1
-    },
-    {
-      "type": "web",
-      "url": "https://www.cityofpasadena.net/pasadena-transit/news/?orderby=modified",
-      "parser": "wordpress-service-news",
-      "routeNames": {
-        "10": ["10"],
-        "20cc": ["20", "20cc"],
-        "20cw": ["20", "20cw"],
-        "31": ["31"],
-        "32": ["32"],
-        "33": ["33"],
-        "40": ["40"],
-        "51": ["51"],
-        "51s": ["51", "51s"],
-        "52": ["52"],
-        "53": ["53"],
-        "60": ["60"]
-      },
-      "maxAgeMinutes": 86400,
-      "cloudflareMaxCrawlPages": 13,
-      "requestTimeoutMs": 8000
+      "cloudflareMaxCrawlPages": 1,
+      "coverage": "partial"
     }
   ]
 }

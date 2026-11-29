@@ -8,14 +8,16 @@ import type { TranslationKey } from "~/i18n/en";
  * semantics at a public seam instead of mirroring component internals.
  */
 
+export type StationMarkerStatus = "normal" | "stale" | "degraded" | "severe" | "unavailable";
+
 export interface StationTooltipInput {
   name: string;
   lines: readonly string[];
-  status?: "normal" | "degraded" | "severe" | "unavailable";
+  status?: StationMarkerStatus;
   accessibilityOutage?: boolean;
 }
 
-/** `${name} (${lines}), ${status}`, where severe > elevator outage > degraded > normal. */
+/** `${name} (${lines}), ${status}`, where severe > elevator outage > degraded > stale or normal. */
 export function formatStationTooltip(
   { name, lines, status = "normal", accessibilityOutage = false }: StationTooltipInput,
   t: Translator = englishTranslator,
@@ -29,7 +31,9 @@ export function formatStationTooltip(
           ? t("Elevator out of service")
           : status === "degraded"
             ? t("Delays reported")
-            : t("Normal service");
+            : status === "stale"
+              ? t("Service alerts may be out of date")
+              : t("Normal service");
   const linesText = t(lines.length > 1 ? "Lines {{lines}}" : "Line {{lines}}", {
     lines: lines.join(", "),
   });

@@ -87,7 +87,7 @@ function isNoticeParagraph(text: string): boolean {
   );
 }
 
-function hasWholeToken(text: string, alias: string): boolean {
+export function hasWholeToken(text: string, alias: string): boolean {
   const normalizedText = text.toLowerCase();
   const normalizedAlias = alias.trim().toLowerCase();
   if (!normalizedAlias) return false;

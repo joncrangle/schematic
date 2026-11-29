@@ -17,6 +17,7 @@ import { resolveTripRoutes } from "./gtfsTripDescriptor";
 import * as Effect from "effect/Effect";
 import { decodeGtfsRealtimeFeed } from "./gtfsRealtimeDecoder";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
+import { dropsScheduleOnlyPredictions, trackedTripIds } from "./trackedTrips";
 import { redactFeedUrl } from "./feedAuth";
 import { fetchDecodedFeeds, TransportFailure } from "./fetchDecodedFeeds";
 import {
@@ -46,6 +47,7 @@ export interface GenericGtfsRealtimeSourceOptions {
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly restrictToSeededTrips?: boolean;
   readonly getRoutesForTrips?: TripRouteLookup;
+  readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly agencyId: string;
   readonly feeds: readonly RealtimeFeedConfig[];
   readonly fetch: typeof fetch;
@@ -240,7 +242,12 @@ export function createGenericGtfsRealtimeSource(
       return new RealtimeError({ agencyId, message, cause });
     };
 
-  const decodeFeed = (feed: GenericGtfsFeed, label: string, options?: RealtimeFetchOptions) => ({
+  const decodeFeed = (
+    feed: GenericGtfsFeed,
+    label: string,
+    options?: RealtimeFetchOptions,
+    trackedTrips?: Effect.Effect<ReadonlySet<string>>,
+  ) => ({
     url: feed.url,
     auth: feed.auth,
     devProxyPrefix: feed.devProxyPrefix,
@@ -253,9 +260,16 @@ export function createGenericGtfsRealtimeSource(
         opts.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
         feed.idNamespace,
       ).pipe(
-        Effect.flatMap((tripRoutes) =>
+        Effect.bindTo("tripRoutes"),
+        Effect.bind("trackedTripIds", () =>
+          trackedTrips && dropsScheduleOnlyPredictions(feed)
+            ? trackedTrips
+            : Effect.succeed(undefined),
+        ),
+        Effect.flatMap(({ tripRoutes, trackedTripIds }) =>
           prepareScheduledPredictions(bytes, {
             ...feed,
+            trackedTripIds,
             stopLocations: opts.stopLocations,
             routeInterpretation: opts.routeInterpretation,
             tripRoutes,
@@ -327,23 +341,36 @@ export function createGenericGtfsRealtimeSource(
           );
         }
 
+        // Cached so trip decoding can judge calls against this same vehicle read.
+        const readVehicles = yield* Effect.cached(
+          fetchDecodedFeeds(
+            vehicleFeeds
+              .filter((feed) =>
+                feedMatchesScope(feed, {
+                  ...options,
+                  routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
+                }),
+              )
+              .map((feed) => decodeFeed(feed, "vehicle", options)),
+            kernelOptions,
+          ),
+        );
+        const trackedTrips = readVehicles.pipe(
+          Effect.map(({ usable }) =>
+            trackedTripIds(
+              usable.flatMap((feed) => feed.vehiclePositions),
+              now(),
+            ),
+          ),
+        );
+
         const [
           { usable: vehicleFeedsDecoded, firstError: vehicleError },
           { usable: tripFeedsDecoded, firstError: tripError },
           cancelledTripIds,
         ] = yield* Effect.all(
           [
-            fetchDecodedFeeds(
-              vehicleFeeds
-                .filter((feed) =>
-                  feedMatchesScope(feed, {
-                    ...options,
-                    routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
-                  }),
-                )
-                .map((feed) => decodeFeed(feed, "vehicle", options)),
-              kernelOptions,
-            ),
+            readVehicles,
             fetchDecodedFeeds(
               tripFeeds
                 .filter(
@@ -354,7 +381,7 @@ export function createGenericGtfsRealtimeSource(
                       routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
                     }),
                 )
-                .map((feed) => decodeFeed(feed, "trip", options)),
+                .map((feed) => decodeFeed(feed, "trip", options, trackedTrips)),
               kernelOptions,
             ),
             // Read alongside the trip feed, so cancellations add no round trip.
@@ -495,10 +522,14 @@ export function createGenericGtfsRealtimeSource(
           );
         }
 
+        // Echo filtering needs vehicles even when the caller asked only for arrivals.
+        const vehicleReadFailed =
+          vehicleError !== undefined &&
+          (needsVehicles || (needsArrivals && tripFeeds.some(dropsScheduleOnlyPredictions)));
         const snapshot: RealtimeSnapshot = {
           agencyId,
           updatedAt: now(),
-          ...((needsVehicles && vehicleError !== undefined) ||
+          ...(vehicleReadFailed ||
           (needsArrivals && tripError !== undefined) ||
           nextBusExit?._tag === "Failure" ||
           tmixExit?._tag === "Failure" ||
@@ -517,7 +548,7 @@ export function createGenericGtfsRealtimeSource(
         if (snapshot.partial) {
           logger.warn(`${agencyId} realtime snapshot is partial`, {
             agencyId,
-            vehicleFeedsFailed: needsVehicles && vehicleError !== undefined,
+            vehicleFeedsFailed: vehicleReadFailed,
             tripFeedsFailed: needsArrivals && tripError !== undefined,
             nextBusFailed: nextBusExit?._tag === "Failure",
             tmixFailed: tmixExit?._tag === "Failure",

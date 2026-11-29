@@ -1,0 +1,77 @@
+{
+  "id": "mckinney-avenue-streetcar",
+  "name": "M-Line Trolley",
+  "shortName": "M-Line",
+  "serviceArea": "Dallas",
+  "brandColor": "#6F1931",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tx"
+  },
+  "bounds": [
+    {
+      "minLat": 32.781,
+      "maxLat": 32.813,
+      "minLon": -96.808,
+      "maxLon": -96.791
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Uptown Station",
+      "lat": 32.805559,
+      "lon": -96.794103
+    },
+    {
+      "name": "Federal & Harwood",
+      "lat": 32.784979,
+      "lon": -96.797142
+    }
+  ],
+  "popularSurfaceRoutes": ["mI", "mO"],
+  "modes": ["streetcar"],
+  "stationService": {
+    "routeType": "streetcar"
+  },
+  "attribution": {
+    "name": "McKinney Avenue Transit Authority (M-Line Trolley), via TripShot GTFS and GTFS-RT",
+    "url": "https://www.mata.org/",
+    "license": "No explicit data reuse licence or terms were found for these public feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "M-Line Trolley",
+        "url": "https://mata.tripshot.com/v1/gtfs.zip",
+        "cacheFileName": "mckinney-avenue-streetcar-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#6F1931",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": { "mI": "IB", "mO": "OB" },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mata.tripshot.com/v1/gtfs/realtime/vehiclePosition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mata.tripshot.com/v1/gtfs/realtime/tripUpdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 15
+      }
+    ]
+  }
+}

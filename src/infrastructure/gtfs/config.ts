@@ -1,5 +1,10 @@
 import type { FeedIdentity } from "./feedIdentity";
-import type { AgencyManifest, StaticTopologySource, TransitMode } from "~/agencies/types";
+import type {
+  AgencyManifest,
+  StaticTopologySource,
+  TransitMode,
+  RealtimeFeedConfig,
+} from "~/agencies/types";
 import { DEFAULT_SURFACE_ROUTE_COLOR } from "~/domain/surface/types";
 
 export interface GtfsProjectionConfig {
@@ -16,6 +21,8 @@ export interface GtfsProjectionConfig {
   readonly routeDirectionIds?: Readonly<Record<string, 0 | 1>>;
   readonly feedIdentities?: readonly FeedIdentity[];
   readonly vehicleOnlyRoutes?: StaticTopologySource["vehicleOnlyRoutes"];
+  /** Index trips by block and first departure for a realtime feed that joins on them. */
+  readonly tripBlocks?: boolean;
 }
 
 /** Shared projection policy for runtime refreshes and manual seeds. */
@@ -34,6 +41,7 @@ export function deriveGtfsProjectionConfig(
     | "additionalRouteTypes"
     | "routeDirectionIds"
   >,
+  realtimeFeeds: readonly RealtimeFeedConfig[] = [],
 ) {
   return {
     id: manifest.id,
@@ -62,6 +70,9 @@ export function deriveGtfsProjectionConfig(
     defaultColor: topology.defaultColor || DEFAULT_SURFACE_ROUTE_COLOR,
     defaultTextColor: topology.defaultTextColor || "#FFFFFF",
     ...(topology.ignoreFeedRouteColors ? { ignoreFeedRouteColors: true } : {}),
+    ...(realtimeFeeds.some((feed) => feed.kind === "bustime" && "tripJoin" in feed)
+      ? { tripBlocks: true }
+      : {}),
   } satisfies GtfsProjectionConfig;
 }
 

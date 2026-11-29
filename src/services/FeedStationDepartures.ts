@@ -26,6 +26,7 @@ export function fetchFeedStationDepartures(
     readonly now?: () => number;
     readonly getSecret?: (name: string) => string | undefined;
     readonly devProxyOrigin?: string;
+    readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   },
 ): Effect.Effect<readonly NearbyStationArrival[], StationsError> {
   const { provider, store } = dependencies;
@@ -57,6 +58,9 @@ export function fetchFeedStationDepartures(
     const routes = routeResults.flatMap((result) => (Option.isSome(result) ? [result.value] : []));
     const { createGenericStationsSource } = yield* Effect.tryPromise(
       () => import("~/infrastructure/realtime/genericStationsSource"),
+    );
+    const { dropsScheduleOnlyPredictions } = yield* Effect.tryPromise(
+      () => import("~/infrastructure/realtime/trackedTrips"),
     );
     const routeTypes = [...new Set(routes.map((route) => route.routeType))];
     const cards = yield* Effect.all(
@@ -100,6 +104,10 @@ export function fetchFeedStationDepartures(
           routeLineMap: provider.manifest.alertInterpretation?.routeLineMap,
           staticRouteIdField: provider.staticTopology.routeIdField,
           ...tripLookups,
+          // Only echo filtering reads the timetable here; delay-only feeds are not joined.
+          ...(provider.realtime?.feeds.some(dropsScheduleOnlyPredictions)
+            ? { getScheduledStopTimes: dependencies.getScheduledStopTimes }
+            : {}),
         });
         return source.fetchByIds({ stationIds: [input.stationId] });
       }),

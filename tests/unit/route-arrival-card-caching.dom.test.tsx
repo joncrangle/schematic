@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { createSignal, flush } from "solid-js";
 import { describe, expect, it, afterEach, beforeEach, vi } from "vitest";
 import { render, screen, cleanup, fireEvent, waitFor } from "@solidjs/testing-library";
 import { QueryClientProvider } from "@tanstack/solid-query";
@@ -13,11 +14,23 @@ import { fr } from "~/i18n/fr";
 import { DEFAULT_PREFERENCES } from "~/domain/preferences/UserPreferences";
 import type { PreferencesStorage } from "~/infrastructure/storage/PreferencesStorage";
 import { createMockAgencySession } from "../helpers/mockAgencySession";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
 import type {
   NearbyRouteArrival,
   NearbyStationArrival,
   RouteTrackingData,
 } from "~/domain/surface/types";
+
+vi.mock("~/agencies/browserRegistry", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("~/agencies/browserRegistry")>();
+  const { makeTestProvider } = await import("../helpers/agency-fixtures");
+  const harbour = makeTestProvider({ id: "harbour-streetcar", shortName: "Harbour" });
+  return {
+    ...actual,
+    getAgencyById: (id: string) =>
+      id === harbour.manifest.id ? harbour : actual.getAgencyById(id),
+  };
+});
 
 const mockArrival: NearbyRouteArrival = {
   id: "504",
@@ -607,6 +620,337 @@ describe("a merged station card tracks the line it names", () => {
   });
 });
 
+describe("a station card where only the second line departs", () => {
+  // The first listed line terminates here, so only the second one departs.
+  const ARRIVING_STOP = "Arriving Line Only Stop";
+  const DEPARTING_STOP = "Departing Line Only Stop";
+  const [hub] = makeStationSchematic(["Harbour Loop"], "out").stationIndex!;
+  const departing = {
+    lineId: "out",
+    directionId: 0 as const,
+    label: "Outbound",
+    times: [Date.now() + 180_000],
+  };
+  const terminusStation: NearbyStationArrival = {
+    ...stationFixture("sample"),
+    id: hub!.id,
+    stationName: hub!.name,
+    lineIds: ["in", "out"],
+    arrivals: [departing],
+  };
+
+  function seedBothLines(): void {
+    for (const [routeId, name] of [
+      ["in", ARRIVING_STOP],
+      ["out", DEPARTING_STOP],
+    ] as const) {
+      queryClient.setQueryData(ROUTE_TRACKING_KEY("sample", routeId, 0), {
+        ...mockTrackingDataEastbound,
+        stops: [{ id: routeId, name, lat: 43.5, lon: -79.5, routes: [routeId], wheelchair: 1 }],
+      });
+    }
+  }
+
+  it("tracks the line that departs, not the first line listed", () => {
+    seedBothLines();
+
+    renderStation({ station: terminusStation, allowExpand: true, isExpanded: true });
+
+    expect(screen.getByTitle(DEPARTING_STOP)).toBeDefined();
+    expect(screen.queryByTitle(ARRIVING_STOP)).toBeNull();
+  });
+
+  it("moves to the departing line when departures first arrive on an open card", () => {
+    seedBothLines();
+    const [station, setStation] = createSignal<NearbyStationArrival>({
+      ...terminusStation,
+      arrivals: [],
+    });
+    queryClient.setQueryData(["station-departures", "sample", hub!.id, "en-CA"], []);
+    render(() => (
+      <QueryClientProvider client={queryClient}>
+        <UserPreferencesProvider>
+          <StationArrivalCard station={station()} allowExpand isExpanded />
+        </UserPreferencesProvider>
+      </QueryClientProvider>
+    ));
+    expect(screen.getByTitle(ARRIVING_STOP)).toBeDefined();
+
+    setStation(terminusStation);
+    flush();
+
+    expect(screen.getByTitle(DEPARTING_STOP)).toBeDefined();
+    expect(screen.queryByTitle(ARRIVING_STOP)).toBeNull();
+  });
+
+  it("keeps the tracked line while open, then follows the departures once closed", () => {
+    seedBothLines();
+    const [station, setStation] = createSignal(terminusStation);
+    const [expanded, setExpanded] = createSignal(true);
+    render(() => (
+      <UserPreferencesProvider>
+        <StationArrivalCard station={station()} allowExpand isExpanded={expanded()} />
+      </UserPreferencesProvider>
+    ));
+
+    setStation({
+      ...terminusStation,
+      arrivals: [{ ...departing, lineId: "in", label: "Inbound" }, departing],
+    });
+    flush();
+
+    expect(screen.getByTitle(DEPARTING_STOP)).toBeDefined();
+    expect(screen.queryByTitle(ARRIVING_STOP)).toBeNull();
+
+    setExpanded(false);
+    flush();
+    setExpanded(true);
+    flush();
+
+    expect(screen.getByTitle(ARRIVING_STOP)).toBeDefined();
+    expect(screen.queryByTitle(DEPARTING_STOP)).toBeNull();
+  });
+});
+
+describe("a station card's direction", () => {
+  const unlabelled = { label: "", destination: "" };
+
+  function seedDirection(directionId: 0 | 1, data: Partial<RouteTrackingData>): void {
+    queryClient.setQueryData(ROUTE_TRACKING_KEY("sample", "loop", directionId), {
+      ...mockTrackingDataEastbound,
+      route: { ...mockTrackingDataEastbound.route, id: "loop" },
+      shape: { ...mockTrackingDataEastbound.shape, directionId },
+      stops: [
+        {
+          id: `stop-${directionId}`,
+          name: `Direction ${directionId} Only Stop`,
+          lat: 43.5,
+          lon: -79.5,
+          routes: ["loop"],
+          wheelchair: 1,
+        },
+      ],
+      ...data,
+    });
+  }
+
+  function renderLoopCard(directionId: 0 | 1): void {
+    renderStation({
+      station: {
+        ...stationFixture("sample"),
+        lineIds: ["loop"],
+        arrivals: [{ lineId: "loop", directionId, label: "", times: [Date.now() + 180_000] }],
+      },
+      allowExpand: true,
+      isExpanded: true,
+    });
+  }
+
+  const directionButtons = () =>
+    screen.queryAllByRole("button", { name: /^(→|Direction \d)/ }).map((b) => b.textContent);
+
+  it.each([
+    {
+      feed: "publishes one direction",
+      availableDirectionIds: [1],
+      directionLabels: { 0: unlabelled, 1: { label: "", destination: "Harbour Loop" } },
+      expected: ["→ Harbour Loop"],
+    },
+    {
+      feed: "publishes two directions without headsigns",
+      availableDirectionIds: [0, 1],
+      directionLabels: { 0: unlabelled, 1: unlabelled },
+      expected: ["Direction 1", "Direction 2"],
+    },
+    {
+      feed: "states no direction list",
+      availableDirectionIds: undefined,
+      directionLabels: { 0: unlabelled, 1: { label: "", destination: "Harbour Loop" } },
+      expected: ["→ Harbour Loop"],
+    },
+  ])(
+    "offers $expected when the route $feed",
+    ({ availableDirectionIds, directionLabels, expected }) => {
+      seedDirection(1, { availableDirectionIds, directionLabels });
+
+      renderLoopCard(1);
+
+      expect(directionButtons()).toEqual(expected);
+    },
+  );
+
+  it("moves to the published direction when the default one isn't published", async () => {
+    for (const directionId of [0, 1] as const) {
+      seedDirection(directionId, { availableDirectionIds: [1] });
+    }
+
+    renderLoopCard(0);
+
+    await waitFor(() => expect(screen.getByTitle("Direction 1 Only Stop")).toBeDefined());
+    expect(screen.queryByTitle("Direction 0 Only Stop")).toBeNull();
+  });
+
+  const departureIn = (directionId: 0 | 1, lineId?: string) => ({
+    lineId,
+    directionId,
+    label: "",
+    times: [Date.now() + 180_000],
+  });
+
+  it.each([
+    {
+      when: "first departures arrive on an open single-line card",
+      lineIds: ["loop"],
+      before: [],
+      after: [departureIn(1)],
+      openDuringRefresh: true,
+    },
+    {
+      when: "first departures arrive on a closed single-line card",
+      lineIds: ["loop"],
+      before: [],
+      after: [departureIn(1)],
+      openDuringRefresh: false,
+    },
+    {
+      when: "the soonest direction changes on a closed single-line card",
+      lineIds: ["loop"],
+      before: [departureIn(0)],
+      after: [departureIn(1), departureIn(0)],
+      openDuringRefresh: false,
+    },
+    {
+      when: "the tracked line's direction changes on a closed multi-line card",
+      lineIds: ["loop", "spur"],
+      before: [departureIn(0, "loop"), departureIn(0, "spur")],
+      after: [departureIn(1, "loop"), departureIn(0, "spur")],
+      openDuringRefresh: false,
+    },
+  ])("follows the departures when $when", ({ lineIds, before, after, openDuringRefresh }) => {
+    for (const directionId of [0, 1] as const) seedDirection(directionId, {});
+    const base = { ...stationFixture("sample"), lineIds };
+    queryClient.setQueryData(["station-departures", "sample", base.id, "en-CA"], []);
+    const [station, setStation] = createSignal<NearbyStationArrival>({ ...base, arrivals: before });
+    const [expanded, setExpanded] = createSignal(openDuringRefresh);
+    render(() => (
+      <QueryClientProvider client={queryClient}>
+        <UserPreferencesProvider>
+          <StationArrivalCard station={station()} allowExpand isExpanded={expanded()} />
+        </UserPreferencesProvider>
+      </QueryClientProvider>
+    ));
+
+    setStation({ ...base, arrivals: after });
+    flush();
+    setExpanded(true);
+    flush();
+
+    expect(screen.getByTitle("Direction 1 Only Stop")).toBeDefined();
+    expect(screen.queryByTitle("Direction 0 Only Stop")).toBeNull();
+  });
+
+  it("holds the direction on an open single-line card when a refresh adds another direction", () => {
+    for (const directionId of [0, 1] as const) seedDirection(directionId, {});
+    const base = { ...stationFixture("sample"), lineIds: ["loop"] };
+    queryClient.setQueryData(["station-departures", "sample", base.id, "en-CA"], []);
+    const [station, setStation] = createSignal<NearbyStationArrival>({
+      ...base,
+      arrivals: [departureIn(0)],
+    });
+    render(() => (
+      <QueryClientProvider client={queryClient}>
+        <UserPreferencesProvider>
+          <StationArrivalCard station={station()} allowExpand isExpanded />
+        </UserPreferencesProvider>
+      </QueryClientProvider>
+    ));
+
+    setStation({ ...base, arrivals: [departureIn(1), departureIn(0)] });
+    flush();
+
+    expect(screen.getByTitle("Direction 0 Only Stop")).toBeDefined();
+    expect(screen.queryByTitle("Direction 1 Only Stop")).toBeNull();
+  });
+
+  it("holds the tracked route together with its direction on an open card", () => {
+    for (const [routeId, directionId, name] of [
+      ["first-route", 0, "First Route Stop"],
+      ["second-route", 0, "Second Route Direction 0 Stop"],
+      ["second-route", 1, "Second Route Direction 1 Stop"],
+    ] as const) {
+      queryClient.setQueryData(ROUTE_TRACKING_KEY("sample", routeId, directionId), {
+        ...mockTrackingDataEastbound,
+        route: { ...mockTrackingDataEastbound.route, id: routeId },
+        shape: { ...mockTrackingDataEastbound.shape, directionId },
+        stops: [{ id: name, name, lat: 43.5, lon: -79.5, routes: [routeId], wheelchair: 1 }],
+      });
+    }
+    const base = { ...stationFixture("sample"), lineIds: ["loop"] };
+    queryClient.setQueryData(["station-departures", "sample", base.id, "en-CA"], []);
+    const [station, setStation] = createSignal<NearbyStationArrival>({
+      ...base,
+      livePredictionsOnly: true,
+      trackingRouteId: "first-route",
+      arrivals: [departureIn(0)],
+    });
+    render(() => (
+      <QueryClientProvider client={queryClient}>
+        <UserPreferencesProvider>
+          <StationArrivalCard station={station()} allowExpand isExpanded />
+        </UserPreferencesProvider>
+      </QueryClientProvider>
+    ));
+
+    setStation({
+      ...base,
+      livePredictionsOnly: true,
+      trackingRouteId: "second-route",
+      arrivals: [departureIn(1)],
+    });
+    flush();
+
+    expect(screen.getByTitle("First Route Stop")).toBeDefined();
+    expect(screen.queryByTitle("Second Route Direction 0 Stop")).toBeNull();
+  });
+
+  it("starts tracking once a live-only card mounted open receives its route", () => {
+    queryClient.setQueryData(ROUTE_TRACKING_KEY("sample", "late-route", 0), {
+      ...mockTrackingDataEastbound,
+      route: { ...mockTrackingDataEastbound.route, id: "late-route" },
+      shape: { ...mockTrackingDataEastbound.shape, directionId: 0 },
+      stops: [
+        {
+          id: "late",
+          name: "Late Route Stop",
+          lat: 43.5,
+          lon: -79.5,
+          routes: ["late-route"],
+          wheelchair: 1,
+        },
+      ],
+    });
+    const base = { ...stationFixture("sample"), lineIds: ["loop"], livePredictionsOnly: true };
+    queryClient.setQueryData(["station-departures", "sample", base.id, "en-CA"], []);
+    const [station, setStation] = createSignal<NearbyStationArrival>({
+      ...base,
+      arrivals: [departureIn(0)],
+    });
+    render(() => (
+      <QueryClientProvider client={queryClient}>
+        <UserPreferencesProvider>
+          <StationArrivalCard station={station()} allowExpand isExpanded />
+        </UserPreferencesProvider>
+      </QueryClientProvider>
+    ));
+    expect(screen.queryByTitle("Late Route Stop")).toBeNull();
+
+    setStation({ ...base, trackingRouteId: "late-route", arrivals: [departureIn(0)] });
+    flush();
+
+    expect(screen.getByTitle("Late Route Stop")).toBeDefined();
+  });
+});
+
 describe("Last known chip", () => {
   it("renders the Last known chip while the arrivals feed is degraded", () => {
     renderCard({
@@ -773,13 +1117,12 @@ describe("card name row", () => {
 
 describe("agency pill / badge", () => {
   it.each([
-    { kind: "route" as const, agencyId: "ttc", expectedLabel: "TTC" },
-    { kind: "route" as const, agencyId: "go", expectedLabel: "GO" },
-    { kind: "station" as const, agencyId: "ttc", expectedLabel: "TTC" },
-    { kind: "station" as const, agencyId: "go", expectedLabel: "GO" },
-    { kind: "route" as const, agencyId: "yrt", expectedLabel: "YRT" },
+    { kind: "route" as const, agencyId: "harbour-streetcar", expectedLabel: "Harbour" },
+    { kind: "station" as const, agencyId: "harbour-streetcar", expectedLabel: "Harbour" },
+    { kind: "route" as const, agencyId: "unregistered", expectedLabel: "UNREGISTERED" },
+    { kind: "station" as const, agencyId: "unregistered", expectedLabel: "UNREGISTERED" },
   ])(
-    "$kind cards expose the requested $agencyId agency identity",
+    "$kind cards label the $agencyId agency as $expectedLabel",
     ({ kind, agencyId, expectedLabel }) => {
       if (kind === "route") {
         renderCard({

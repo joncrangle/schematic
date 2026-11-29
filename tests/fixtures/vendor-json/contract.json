@@ -1922,6 +1922,62 @@
         ],
         "partial": false
       }
+    },
+    {
+      "name": "collapsible CMS notices with links",
+      "parser": "cms-collapsible-notices",
+      "payload": {
+        "id": 1,
+        "content": "<h1>Rider Bulletins</h1>\r\n<hr /><div class=\"collapsible-item panel\" id=\"Panel1\"><div class=\"collapsible-item-heading\"><h4 class=\"collapsible-item-title\"><a href=\"#c\"><span class=\"icon\">&nbsp;</span></a> <a href=\"#c\">Central Station - Elevator Work</a></h4></div><div class=\"collapsible-item-collapse\"><div class=\"collapsible-item-body\"><p>The east elevator is closed&nbsp;until further notice.</p><p><a href=\"https://example.test/map(2)\">View the [map]</a> and <a href=\"/relative\">more</a>.</p></div></div></div>\r\n<p>&nbsp;</p><div class=\"collapsible-item panel\"><div class=\"collapsible-item-heading\"><h4 class=\"collapsible-item-title\"><a href=\"#c\"><span class=\"icon\">&nbsp;</span></a> <a href=\"#c\">Fare Reminder</a></h4></div><div class=\"collapsible-item-collapse\"><div class=\"collapsible-item-body\"><ul><li>Buy before boarding.</li></ul></div></div></div>"
+      },
+      "expected": {
+        "partial": false,
+        "alerts": [
+          {
+            "id": "cms-notice:Panel1",
+            "title": "Central Station - Elevator Work",
+            "description": "The east elevator is closed until further notice.\nView the [map] and more.\n[View the map](https://example.test/map%282%29)"
+          },
+          {
+            "id": "cms-notice:Fare Reminder",
+            "title": "Fare Reminder",
+            "description": "Buy before boarding."
+          }
+        ]
+      }
+    },
+    {
+      "name": "a collapsible board with prose outside its panels",
+      "parser": "cms-collapsible-notices",
+      "payload": {
+        "content": "<p>Trains are delayed today.</p><div class=\"collapsible-item panel\" id=\"Panel2\"><div class=\"collapsible-item-heading\"><h4 class=\"collapsible-item-title\"><a href=\"#c\"><span class=\"icon\">&nbsp;</span></a> <a href=\"#c\">Parking Update</a></h4></div><div class=\"collapsible-item-collapse\"><div class=\"collapsible-item-body\"><p>Permits are required.</p></div></div></div>"
+      },
+      "expected": {
+        "partial": true,
+        "alerts": [
+          {
+            "id": "cms-notice:Panel2",
+            "title": "Parking Update",
+            "description": "Permits are required."
+          }
+        ]
+      }
+    },
+    {
+      "name": "a collapsible notice with an image-only body",
+      "parser": "cms-collapsible-notices",
+      "payload": {
+        "content": "<div class=\"collapsible-item panel\" id=\"Panel3\"><div class=\"collapsible-item-heading\"><h4 class=\"collapsible-item-title\"><a href=\"#c\"><span class=\"icon\">&nbsp;</span></a> <a href=\"#c\">Detour Poster</a></h4></div><div class=\"collapsible-item-collapse\"><div class=\"collapsible-item-body\"><p><img src=\"https://example.test/poster.jpg\"></p></div></div></div>"
+      },
+      "expected": {
+        "partial": true,
+        "alerts": [
+          {
+            "id": "cms-notice:Panel3",
+            "title": "Detour Poster"
+          }
+        ]
+      }
     }
   ],
   "invalid": [
@@ -2635,6 +2691,48 @@
             "offset": 0
           }
         }
+      }
+    },
+    {
+      "name": "a collapsible board with no panels",
+      "parser": "cms-collapsible-notices",
+      "payload": {
+        "content": "<h1>Rider Bulletins</h1><p>&nbsp;</p>"
+      }
+    },
+    {
+      "name": "an empty collapsible page document",
+      "parser": "cms-collapsible-notices",
+      "payload": {
+        "content": ""
+      }
+    },
+    {
+      "name": "a CMS document without page content",
+      "parser": "cms-collapsible-notices",
+      "payload": {
+        "id": 1
+      }
+    },
+    {
+      "name": "a collapsible panel without a title",
+      "parser": "cms-collapsible-notices",
+      "payload": {
+        "content": "<div class=\"collapsible-item panel\" id=\"P\"><div class=\"collapsible-item-heading\"><h4 class=\"collapsible-item-title\"><a href=\"#c\"><span class=\"icon\">&nbsp;</span></a> <a href=\"#c\"> </a></h4></div><div class=\"collapsible-item-collapse\"><div class=\"collapsible-item-body\"><p>Text</p></div></div></div>"
+      }
+    },
+    {
+      "name": "a collapsible panel without a body",
+      "parser": "cms-collapsible-notices",
+      "payload": {
+        "content": "<div class=\"collapsible-item\"><h4 class=\"collapsible-item-title\">Title</h4></div>"
+      }
+    },
+    {
+      "name": "repeated collapsible panel identities",
+      "parser": "cms-collapsible-notices",
+      "payload": {
+        "content": "<div class=\"collapsible-item panel\" id=\"Same\"><div class=\"collapsible-item-heading\"><h4 class=\"collapsible-item-title\"><a href=\"#c\"><span class=\"icon\">&nbsp;</span></a> <a href=\"#c\">One</a></h4></div><div class=\"collapsible-item-collapse\"><div class=\"collapsible-item-body\"><p>1</p></div></div></div><div class=\"collapsible-item panel\" id=\"Same\"><div class=\"collapsible-item-heading\"><h4 class=\"collapsible-item-title\"><a href=\"#c\"><span class=\"icon\">&nbsp;</span></a> <a href=\"#c\">Two</a></h4></div><div class=\"collapsible-item-collapse\"><div class=\"collapsible-item-body\"><p>2</p></div></div></div>"
       }
     }
   ]

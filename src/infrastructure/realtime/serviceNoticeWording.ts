@@ -1,4 +1,4 @@
-/** Completeness and stop-scope checks shared by the service page parsers. */
+/** Completeness and stop-scope checks for service page notices. */
 
 const CLOSED_DOCUMENT = /<\/html\s*>(?:\s|<!--[\s\S]*?-->)*$/iu;
 /** The category that marks a notice restricting stops while routes keep running. */
@@ -6,7 +6,7 @@ export const STOP_NOTICE_CATEGORY = "Stop notice";
 const STOP_WORDING = [
   /\bstops?\b[^.!?;:\n]{0,160}?\b(?:closed|closures?|moved|moving|relocated|relocations?|suspended|unavailable|out of service|not (?:be )?(?:served|serviced|in service))\b/giu,
   /\b(?:closed|closure of|temporary|moved|relocated)\b[^.!?;:\n]{0,40}?\bstops?\b/giu,
-  /\bno (?:bus )?service (?:at|to)\b[^.!?;:\n]{0,80}?\bstops?\b/giu,
+  /\bno (?:bus )?service (?:at|to)\b[^.!?;:\n]{0,80}?\b(?:stops?|(?:this|these) locations?)\b/giu,
   /\b(?:will not|won't) (?:be )?(?:stop(?:ping)? at|serv(?:e|ing|icing))\b[^.!?;:\n]{0,80}/giu,
 ];
 /** Street abbreviations whose period would otherwise end a sentence. */

@@ -1,6 +1,7 @@
 import { createMemo, type Accessor } from "solid-js";
 import { walkingLinkLabel } from "~/core/map/interchange-geometry";
 import { StationMarker } from "./StationMarker";
+import type { StationMarkerStatus } from "./tooltips";
 import type { StationInfo, PositionedWalkingInterchangeMarker } from "~/core/map";
 import { useI18n } from "~/i18n/I18nContext";
 
@@ -10,7 +11,7 @@ interface WalkingInterchangeMarkerProps {
   readonly isSelected: Accessor<boolean>;
   readonly registerElement: (stationId: string, element: SVGGElement) => void;
   readonly onSelect: (marker: PositionedWalkingInterchangeMarker) => void;
-  readonly status?: Accessor<"normal" | "degraded" | "severe" | "unavailable">;
+  readonly status?: Accessor<StationMarkerStatus>;
   readonly accessibilityOutage?: Accessor<boolean>;
 }
 

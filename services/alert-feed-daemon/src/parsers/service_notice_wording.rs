@@ -1,4 +1,4 @@
-//! Completeness and stop-scope checks shared by the service page parsers.
+//! Completeness and stop-scope checks for service page notices.
 //! Twin of `serviceNoticeWording.ts`.
 use regex::Regex;
 use std::sync::LazyLock;
@@ -12,7 +12,7 @@ static STOP_WORDING: LazyLock<[Regex; 4]> = LazyLock::new(|| {
     [
         r"(?i)\bstops?\b[^.!?;:\n]{0,160}?\b(?:closed|closures?|moved|moving|relocated|relocations?|suspended|unavailable|out of service|not (?:be )?(?:served|serviced|in service))\b",
         r"(?i)\b(?:closed|closure of|temporary|moved|relocated)\b[^.!?;:\n]{0,40}?\bstops?\b",
-        r"(?i)\bno (?:bus )?service (?:at|to)\b[^.!?;:\n]{0,80}?\bstops?\b",
+        r"(?i)\bno (?:bus )?service (?:at|to)\b[^.!?;:\n]{0,80}?\b(?:stops?|(?:this|these) locations?)\b",
         r"(?i)\b(?:will not|won't) (?:be )?(?:stop(?:ping)? at|serv(?:e|ing|icing))\b[^.!?;:\n]{0,80}",
     ]
     .map(|pattern| Regex::new(pattern).unwrap())

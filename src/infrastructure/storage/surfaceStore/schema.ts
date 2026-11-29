@@ -37,6 +37,8 @@ export const SURFACE_SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS route_trip_terminals (agency_id TEXT NOT NULL, route_id TEXT NOT NULL, direction_id INTEGER NOT NULL, terminal_stop_id TEXT NOT NULL, terminal_stop_sequence INTEGER NOT NULL, part INTEGER NOT NULL DEFAULT 0, trip_ids TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, direction_id, terminal_stop_id, terminal_stop_sequence, part), FOREIGN KEY (agency_id, route_id) REFERENCES routes(agency_id, id))`,
   // Additive upgrade, like trip terminals: one row per route and headsign.
   `CREATE TABLE IF NOT EXISTS route_trip_headsigns (agency_id TEXT NOT NULL, route_id TEXT NOT NULL, headsign TEXT NOT NULL, part INTEGER NOT NULL DEFAULT 0, trip_ids TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, headsign, part), FOREIGN KEY (agency_id, route_id) REFERENCES routes(agency_id, id))`,
+  // Additive and opt-in: trips grouped by service so a feed naming only block and start can join them.
+  `CREATE TABLE IF NOT EXISTS route_trip_blocks (agency_id TEXT NOT NULL, route_id TEXT NOT NULL, service_id TEXT NOT NULL, part INTEGER NOT NULL DEFAULT 0, calendar TEXT NOT NULL, trips TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, service_id, part), FOREIGN KEY (agency_id, route_id) REFERENCES routes(agency_id, id))`,
   `CREATE TABLE IF NOT EXISTS stop_routes (agency_id TEXT NOT NULL, stop_id TEXT NOT NULL, route_id TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, stop_id))`,
   `CREATE TABLE IF NOT EXISTS topology_meta (agency_id TEXT PRIMARY KEY, last_sync INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS seed_topology_meta (agency_id TEXT PRIMARY KEY, feed_hash TEXT NOT NULL, table_hashes_json TEXT NOT NULL)`,

@@ -48,6 +48,10 @@ import { I18nProvider } from "~/i18n/I18nContext";
 import { createMemoryPreferencesStorage } from "~/infrastructure/storage/PreferencesStorage";
 import { DEFAULT_PREFERENCES } from "~/domain/preferences/UserPreferences";
 import type { SheetTab } from "~/lib/shellSession";
+import type { FreshnessState } from "~/agencies/types";
+import { toUpcomingClosures } from "~/domain/serviceAlerts";
+import { makeTestNetwork, makeTestProvider } from "../helpers/agency-fixtures";
+import { makeAgencyAlert } from "../helpers/fixtures";
 import {
   firePointerDown,
   observeBodyRemovals,
@@ -55,6 +59,77 @@ import {
 } from "../helpers/dom-lifecycle-harness";
 
 afterEach(cleanup);
+
+describe("BottomPillNav", () => {
+  it.each([
+    ["stale", 0, "Service alerts may be out of date"],
+    ["stale", 2, "Service alerts may be out of date"],
+    ["unavailable", 0, "Live alerts unavailable"],
+    ["unavailable", 2, "Live alerts unavailable"],
+    [undefined, 0, "Live alerts unavailable"],
+  ] as const)(
+    "labels the Alerts tab indicator when a snapshot is %s with %i alerts",
+    (state, alertCount, label) => {
+      const [freshness, setFreshness] = createSignal<FreshnessState | undefined>("live");
+      render(() => (
+        <UserPreferencesProvider>
+          <BottomPillNav
+            agencyId="sample"
+            activeSheet={null}
+            freshness={freshness()}
+            onToggleSheet={() => {}}
+            alertCount={alertCount}
+          />
+        </UserPreferencesProvider>
+      ));
+      expect(screen.queryByRole("img", { name: label })).toBeNull();
+
+      setFreshness(state);
+      flush();
+      expect(
+        within(screen.getByRole("button", { name: /Alerts/ })).getByRole("img", { name: label }),
+      ).toBeDefined();
+
+      setFreshness("live");
+      flush();
+      expect(screen.queryByRole("img", { name: label })).toBeNull();
+    },
+  );
+});
+
+describe("ServiceSheetModal upcoming notices", () => {
+  it("lists the only upcoming notice when the schematic does not draw its route", () => {
+    const { light } = makeTestProvider({}, makeTestNetwork());
+    const closures = toUpcomingClosures(
+      [
+        makeAgencyAlert({
+          lifecycle: "upcoming",
+          kind: "upcoming",
+          affectedRouteIds: ["36"],
+          title: "Holiday reroute",
+        }),
+      ],
+      light,
+      { line: (id) => `Line ${id}` },
+    );
+    render(() => (
+      <UserPreferencesProvider>
+        <BottomPillNav
+          agencyId="sample"
+          activeSheet="upcoming"
+          freshness="live"
+          onToggleSheet={() => {}}
+          upcomingClosures={closures}
+        />
+      </UserPreferencesProvider>
+    ));
+    expect(screen.getByRole("tab", { name: "Upcoming 1" })).toBeDefined();
+    expect(screen.getByRole("heading", { name: "Holiday reroute" })).toBeDefined();
+    expect(screen.getByText("36")).toBeDefined();
+    expect(screen.queryByText("No upcoming closures")).toBeNull();
+    expect(screen.queryByText("Affected section:")).toBeNull();
+  });
+});
 
 describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () => {
   it("keeps cached accessibility alerts reachable after a live-to-stale transition", async () => {
@@ -87,11 +162,14 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
     await fireEvent.click(screen.getByRole("button", { name: /Accessibility/ }));
     expect(screen.getByText("Central elevator outage")).toBeDefined();
   });
+
   it.each([
     ["alerts", "stale"],
     ["alerts", "unavailable"],
     ["upcoming", "stale"],
     ["upcoming", "unavailable"],
+    ["alerts", undefined],
+    ["upcoming", undefined],
   ] as const)("warns instead of declaring an empty %s panel clear when %s", (tab, freshness) => {
     render(() => (
       <UserPreferencesProvider>
@@ -111,6 +189,7 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
     expect(screen.queryByText("No alerts in selected filters")).toBeNull();
     expect(screen.queryByText("No upcoming closures")).toBeNull();
   });
+
   const dialog = () => screen.queryByRole("dialog", { name: "Service information" });
 
   /**
@@ -132,6 +211,7 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
             <BottomPillNav
               agencyId="sample"
               activeSheet={activeSheet()}
+              freshness="live"
               onToggleSheet={(tab) => {
                 toggleCalls.push(tab);
                 setActiveSheet(tab);
@@ -166,6 +246,7 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
         <BottomPillNav
           agencyId="sample"
           activeSheet="alerts"
+          freshness="live"
           onToggleSheet={() => {}}
           alertCount={count()}
         />
@@ -207,6 +288,7 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
       <BottomPillNav
         agencyId="sample"
         activeSheet={shellSession.activeSheet()}
+        freshness="live"
         onToggleSheet={(tab) => {
           if (tab === null) {
             shellSession.closeSheet();
@@ -366,7 +448,12 @@ describe("OpenDataAttribution", () => {
             <button onClick={() => setAgencyId(agencyId() === "regional" ? "sample" : "regional")}>
               Switch agency
             </button>
-            <BottomPillNav agencyId={agencyId()} activeSheet={tab} onToggleSheet={() => {}} />
+            <BottomPillNav
+              freshness="live"
+              agencyId={agencyId()}
+              activeSheet={tab}
+              onToggleSheet={() => {}}
+            />
           </>
         );
       };

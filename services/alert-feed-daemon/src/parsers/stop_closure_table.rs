@@ -134,7 +134,7 @@ pub fn decode(
         };
         let mut alert = json!({"id":format!("{source}#{}-{code}",row[0]),"title":format!("{stop} closed"),"description":format!("Closed stop: {}\nAlternate stop: {}",row[1],row[2]),"start_time":chrono::DateTime::from_timestamp_millis(start).unwrap().to_rfc3339_opts(chrono::SecondsFormat::Secs,true),"routes":routes,"stops":[stop],"targets":targets,"stopScoped":true,"effect":"NO_SERVICE"});
         if let Some(end) = end {
-            alert["end_time"] = json!(
+            alert["expires_at"] = json!(
                 chrono::DateTime::from_timestamp_millis(end)
                     .unwrap()
                     .to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
@@ -161,6 +161,11 @@ pub async fn scrape(
 #[cfg(test)]
 mod tests {
     use serde_json::{Value, json};
+    fn rfc3339(millis: &Value) -> String {
+        chrono::DateTime::from_timestamp_millis(millis.as_i64().unwrap())
+            .unwrap()
+            .to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
+    }
     #[test]
     fn test_matches_the_shared_stop_closure_contract() {
         let contract: Value = serde_json::from_str(include_str!(
@@ -181,22 +186,18 @@ mod tests {
                 assert!(result.is_err(), "{}", entry["name"]);
                 continue;
             }
-            let expected:Vec<_>=entry["notices"].as_array().unwrap().iter().map(|notice|json!({"id":notice["id"],"title":notice["title"],"description":notice["description"],"start_time":chrono::DateTime::from_timestamp_millis(notice["startsAt"].as_i64().unwrap()).unwrap().to_rfc3339_opts(chrono::SecondsFormat::Secs,true),"routes":notice["routeIds"],"stops":notice["affectedStations"],"targets":notice["targets"],"stopScoped":true,"effect":"NO_SERVICE"})).collect();
-            let expected: Vec<_> = expected
-                .into_iter()
+            let mut expected: Vec<_> = entry["notices"].as_array().unwrap().iter().map(|notice|json!({"id":notice["id"],"title":notice["title"],"description":notice["description"],"start_time":rfc3339(&notice["startsAt"]),"routes":notice["routeIds"],"stops":notice["affectedStations"],"targets":notice["targets"],"stopScoped":notice["stopScoped"],"effect":notice["effect"]})).collect();
+            for (alert, notice) in expected
+                .iter_mut()
                 .zip(entry["notices"].as_array().unwrap())
-                .map(|(mut wire, notice)| {
-                    if let Some(end) = notice["endsAt"].as_i64() {
-                        wire["end_time"] = json!(
-                            chrono::DateTime::from_timestamp_millis(end)
-                                .unwrap()
-                                .to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
-                        );
-                    }
-                    wire
-                })
-                .collect();
-            assert_eq!(result.unwrap(), json!(expected), "{}", entry["name"]);
+            {
+                if notice.get("endsAt").is_some() {
+                    alert["expires_at"] = json!(rfc3339(&notice["endsAt"]));
+                }
+            }
+            let result = result.unwrap();
+            assert_eq!(result, json!(expected), "{}", entry["name"]);
+            assert_eq!(result, entry["wire"], "{}", entry["name"]);
         }
     }
 }

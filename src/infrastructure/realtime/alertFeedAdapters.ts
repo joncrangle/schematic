@@ -3,6 +3,7 @@ import { decodeLinkedServiceNotices } from "./linkedServiceNotices";
 import { fetchTripSparkAdvisories } from "./tripspark/tripsparkAdvisories";
 import { decodeStopClosureTable } from "./stopClosureTableParser";
 import { decodeCalendarPostingAdvisories } from "./calendarPostingAdvisoriesParser";
+import { decodeRouteAlertCards } from "./routeAlertCardsParser";
 import { decodeDisruptionDetailsTable } from "./disruptionDetailsTableParser";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
 import { applyAlertFeedIdentity } from "./alertFeedIdentity";
@@ -45,7 +46,6 @@ import { decodeRouteNoticeIndex } from "./routeNoticeIndexParser";
 import { decodeRouteStatusTable } from "./routeStatusTableParser";
 import { decodeRouteStationAdvisories } from "./routeStationAdvisoriesParser";
 import { decodeConnexionzServiceCalendar } from "./connexionzServiceCalendarParser";
-import { decodeWordpressServiceNews, NEWS_MAX_CRAWL_PAGES } from "./wordpressServiceNewsParser";
 import { parseTmixStopResponse, type TmixStopResponse } from "./tmix/tmixCallsDecoder";
 import { buildTmixMessageFeed } from "./tmix/tmixMessageAlerts";
 import {
@@ -644,7 +644,12 @@ const jsonAdapter = (
     onNotModified: reuseJsonResponse,
     decode: (bytes) =>
       Effect.try({
-        try: () => normalizeVendorJsonAlerts(JSON.parse(decodeAlertText(bytes)), source.parser),
+        try: () =>
+          normalizeVendorJsonAlerts(
+            JSON.parse(decodeAlertText(bytes)),
+            source.parser,
+            source.stopNames,
+          ),
         catch: (cause) =>
           alertError(
             ctx,
@@ -790,24 +795,6 @@ function webAlertHeaders(locale: UiLocale, agencyLocale: string): Readonly<Recor
   };
 }
 
-const decodeNewsPage = (
-  ctx: AlertFeedContext,
-  source: Extract<AlertSource, { type: "web" }>,
-  html: string,
-  url: string,
-  archiveUrl: string,
-) =>
-  Effect.try({
-    try: () =>
-      decodeWordpressServiceNews(html, url, ctx.now(), {
-        timeZone: ctx.timeZone,
-        archiveUrl,
-        routeNames: source.routeNames,
-        maxAgeMinutes: source.maxAgeMinutes,
-      }),
-    catch: (cause) => alertError(ctx, url, "Service news page could not be decoded", cause),
-  });
-
 /**
  * Fetches a paginated advisory board, one page at a time and independently.
  *
@@ -938,6 +925,22 @@ const webAdapter = (
               alertError(ctx, url, "Calendar posting list could not be decoded", cause),
           });
         }
+        if (source.type === "web" && source.parser === "route-alert-cards") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeRouteAlertCards(
+                decodeAlertText(bytes),
+                url,
+                ctx.now(),
+                ctx.timeZone,
+                source.routeNames,
+              ),
+              pageUrls: [],
+            }),
+            catch: (cause) =>
+              alertError(ctx, url, "Route advisory cards could not be decoded", cause),
+          });
+        }
         if (source.type === "web" && source.parser === "stop-closure-table") {
           return Effect.try({
             try: () => ({
@@ -1016,9 +1019,6 @@ const webAdapter = (
             catch: (cause) => alertError(ctx, url, "Service calendar could not be decoded", cause),
           });
         }
-        if (source.type === "web" && source.parser === "wordpress-service-news") {
-          return decodeNewsPage(ctx, source, decodeAlertText(bytes), url, url);
-        }
         return decodeGhdPage(ctx, decodeAlertText(bytes), url, maxAgeMinutes);
       },
       source: url,
@@ -1034,9 +1034,6 @@ const webAdapter = (
     const maxCrawlPages = resolveMaxCrawlPages(
       ctx.hostingTarget,
       source.type === "web" ? source.cloudflareMaxCrawlPages : undefined,
-      source.type === "web" && source.parser === "wordpress-service-news"
-        ? NEWS_MAX_CRAWL_PAGES
-        : undefined,
     );
     const feeds: DecodedFeed[] = [firstPageResult.feed];
     const visited = new Set<string>([canonicalCrawlPageUrl(url)]);
@@ -1109,9 +1106,7 @@ const webAdapter = (
                     catch: (cause) =>
                       alertError(ctx, pageUrl, "Linked advisory could not be decoded", cause),
                   })
-                : source.type === "web" && source.parser === "wordpress-service-news"
-                  ? decodeNewsPage(ctx, source, decodeAlertText(bytes), pageUrl, url)
-                  : decodeGhdPage(ctx, decodeAlertText(bytes), pageUrl, maxAgeMinutes),
+                : decodeGhdPage(ctx, decodeAlertText(bytes), pageUrl, maxAgeMinutes),
             source: pageUrl,
           }).pipe(
             Effect.catch((error) =>

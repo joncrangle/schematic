@@ -142,7 +142,7 @@ export function deriveAgencySeedConfig(provider: AgencyProvider): AgencySeedConf
   };
 
   return {
-    ...deriveGtfsProjectionConfig(manifest, topology),
+    ...deriveGtfsProjectionConfig(manifest, topology, provider.realtime?.feeds),
     name: manifest.name,
     defaultUrl: primary.url,
     cacheFileName: primary.cacheFileName,

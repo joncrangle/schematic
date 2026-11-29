@@ -148,6 +148,7 @@ export const StationRouteTypeSchema = Schema.Union([
   Schema.Literal("subway"),
   Schema.Literal("ferry"),
   Schema.Literal("rail"),
+  Schema.Literal("streetcar"),
   Schema.Literal("bus"),
 ]);
 export type StationRouteType = Schema.Schema.Type<typeof StationRouteTypeSchema>;
@@ -342,6 +343,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("generic-alert-feed"),
   Schema.Literal("everbridge-messages"),
   Schema.Literal("component-service-notices"),
+  Schema.Literal("cms-collapsible-notices"),
   Schema.Literal("content-fragment-notices"),
   Schema.Literal("normalized-alert-feed"),
   Schema.Literal("tripspark-advisories"),
@@ -369,7 +371,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("route-station-advisories"),
   Schema.Literal("calendar-posting-advisories"),
   Schema.Literal("connexionz-service-calendar"),
-  Schema.Literal("wordpress-service-news"),
+  Schema.Literal("route-alert-cards"),
 ]);
 export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 
@@ -500,6 +502,8 @@ export const AlertSourceSchema = Schema.Union([
     type: Schema.Literal("json"),
     url: HttpUrlSchema,
     parser: JsonAlertParserSchema,
+    /** Station aliases read from notice headlines, keyed by feed stop ID. */
+    stopNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
     sessionTokenArgument: Schema.optional(
       Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 8 })),
     ),
@@ -529,6 +533,9 @@ export const AlertSourceSchema = Schema.Union([
         source.parser !== "i3-service-status"
       ) {
         return { path: ["excludedDescriptionPrefixes"], issue: "requires i3-service-status" };
+      }
+      if (source.stopNames !== undefined && source.parser !== "cms-collapsible-notices") {
+        return { path: ["stopNames"], issue: "requires cms-collapsible-notices" };
       }
       if (source.body !== undefined && source.method !== "POST") {
         return { path: ["body"], issue: "requires method POST" };
@@ -603,7 +610,7 @@ export const AlertSourceSchema = Schema.Union([
     clearStatementNames: Schema.optional(NonEmptyStringArraySchema),
     /** Bounded override for complete boards that fit the agency's Workers subrequest budget. */
     cloudflareMaxCrawlPages: Schema.optional(
-      Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 13 })),
+      Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })),
     ),
     /**
      * Caps how long a posting stays live when the page states no end date.
@@ -612,11 +619,6 @@ export const AlertSourceSchema = Schema.Union([
     maxAgeMinutes: Schema.optional(RssMaxAgeMinutesSchema),
   }).check(
     Schema.makeFilter((source) => {
-      if ((source.cloudflareMaxCrawlPages ?? 0) > 10 && source.parser !== "wordpress-service-news")
-        return {
-          path: ["cloudflareMaxCrawlPages"],
-          issue: "above 10 requires wordpress-service-news",
-        };
       if (source.stopNames !== undefined && source.parser !== "heading-service-notices")
         return { path: ["stopNames"], issue: "requires heading-service-notices" };
       if (source.publicationReference !== undefined && source.parser !== "heading-service-notices")
@@ -635,13 +637,13 @@ export const AlertSourceSchema = Schema.Union([
           "route-station-advisories",
           "calendar-posting-advisories",
           "connexionz-service-calendar",
-          "wordpress-service-news",
+          "route-alert-cards",
         ].includes(source.parser)
       ) {
         return {
           path: ["routeNames"],
           issue:
-            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, and wordpress-service-news",
+            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, route-alert-cards, and connexionz-service-calendar",
         };
       }
       return undefined;
@@ -727,6 +729,8 @@ export type TripDirectionExtension = Schema.Schema.Type<typeof TripDirectionExte
 
 const gtfsRtFeedFields = {
   completeTripUpdates: Schema.optional(Schema.Literal(true)),
+  /** A published `stop_sequence` of 0 is the trip's first call, not a missing value. */
+  stopSequenceZero: Schema.optional(Schema.Literal("published")),
   vehicleTripSource: Schema.optional(Schema.Literal("entity-trip-update")),
   tripDirectionExtension: Schema.optional(TripDirectionExtensionSchema),
   emptyTripUpdates: Schema.optional(Schema.Literal("error")),
@@ -1029,6 +1033,26 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    kind: Schema.Literal("bustime"),
+    format: Schema.Literal("json"),
+    /** Zone of the offset-free `tmstmp` and `prdtm` stamps. */
+    timeZone: TimeZoneSchema,
+    /** Query parameter naming the API method, for proxies that expose a single URL. */
+    methodParameter: Schema.optional(NonBlankStringSchema),
+    /** Stop codes sent in one prediction request; the API accepts at most ten. */
+    stopsPerRequest: Schema.optional(
+      Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })),
+    ),
+    /** Routes sent in one vehicle request; the API accepts at most ten. */
+    routesPerRequest: Schema.optional(
+      Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })),
+    ),
+    /** Joins `tablockid` and `stst` to the static block and first departure when `tatripid` differs. */
+    tripJoin: Schema.optional(Schema.Literal("block-start")),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
     kind: Schema.Literal("transloc"),
     emptyArrivals: Schema.optional(Schema.Literal("error")),
     stopIdField: Schema.optional(Schema.Literals(["StopId", "RouteStopId"])),
@@ -1092,6 +1116,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
     kind: Schema.Literal("trip_updates"),
+    /** Drop timetable repeats on trips that no vehicle position tracks. */
+    scheduleOnlyPredictions: Schema.optional(Schema.Literal("drop")),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
@@ -1947,6 +1973,7 @@ export const GenericArrivalPredictionSchema = Schema.Struct({
   directionId: FiniteNumberSchema,
   vehicleId: Schema.optional(NonBlankStringSchema),
   stopSequence: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
+  statedZeroSequence: Schema.optional(Schema.Boolean),
   stopId: Schema.optional(NonBlankStringSchema),
   predictedTime: NonNegativeFiniteNumberSchema,
   delaySeconds: FiniteNumberSchema,
@@ -2324,6 +2351,7 @@ export interface TopologySourceContext {
 }
 
 export interface RealtimeSourceContext {
+  readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly getRoutesForTrips?: TripRouteLookup;
@@ -2338,6 +2366,7 @@ export interface RealtimeSourceContext {
  * independently so station and nearby boards share the same boarding facts.
  */
 export interface StationsSourceContext {
+  readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly getRoutesForTrips?: TripRouteLookup;

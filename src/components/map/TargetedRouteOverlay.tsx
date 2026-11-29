@@ -1,6 +1,10 @@
 import { createMemo, For, Show } from "solid-js";
 import type { LiveVehiclePosition, RouteTrackingData, SurfaceStop } from "~/domain/surface/types";
-import { DEFAULT_SURFACE_ROUTE_COLOR, SURFACE_MODE_COLORS } from "~/domain/surface/types";
+import {
+  DEFAULT_SURFACE_ROUTE_COLOR,
+  followsDrawnLine,
+  SURFACE_MODE_COLORS,
+} from "~/domain/surface/types";
 import { buildRouteSvgPathD, type GeometryPort, type SnapAttribution } from "~/core/map";
 import { keyListById } from "~/lib/keyedList";
 import type { Point, StationInfo } from "~/core/map";
@@ -18,8 +22,8 @@ import type { TargetedRouteTracking } from "~/lib/routeTrackingLifecycle";
 export interface TargetedRouteOverlayProps {
   readonly geometry: GeometryPort;
   /**
-   * Rail line resolved from the feed route ID through the manifest's branch
-   * mapping. Rail nodes follow its schematic corridor; surface nodes and lines
+   * Drawn line resolved from the feed route ID through the manifest's branch
+   * mapping. Track-bound routes follow its schematic corridor; other routes
    * retain the detailed feed geometry even when this ID is supplied.
    */
   readonly activeLineId?: string;
@@ -65,16 +69,15 @@ export function TargetedRouteOverlay(props: TargetedRouteOverlayProps) {
   const routeType = () => data()?.route?.routeType ?? "bus";
   const vehicleModeMeta = createMemo(() => getSurfaceModeMeta(routeType()));
 
-  // Share rail attribution between the corridor, stops, and vehicles.
-  const drawnLineId = () =>
-    routeType() === "rail" || routeType() === "subway" ? props.activeLineId : undefined;
+  // Share line attribution between the corridor, stops, and vehicles.
+  const drawnLineId = () => (followsDrawnLine(routeType()) ? props.activeLineId : undefined);
   const attribution = createMemo<SnapAttribution | undefined>(() => {
     const lineId = drawnLineId();
     return lineId ? { lineId } : undefined;
   });
 
-  // Rail follows the schematic's drawn line. Surface routes use the detailed
-  // feed corridor so every stop and vehicle shares the line's geographic space.
+  // Track-bound modes follow the drawn line. Other routes use the detailed feed
+  // corridor so every stop and vehicle shares the line's geographic space.
   const routePoints = createMemo<Point[]>(() => {
     const lineId = drawnLineId();
     const drawnPoints = lineId ? props.geometry.drawnLineMapPoints(lineId) : undefined;

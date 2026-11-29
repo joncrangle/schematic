@@ -52,10 +52,10 @@ repository, so never copy GTFS parent or platform IDs into them.
   display text and may stand alone on a mapless or feed-only endpoint;
   actionable map endpoints need `stationId`.
 
-Rail-only agencies retain undrawn served stations in the generated geographic
-index, with their own feed platform IDs and boarding routes. These entries
-resolve departure destinations and advisory station names but have no
-`schematicId`, so they do not become map navigation targets.
+Agencies serving only rail or streetcar stations retain undrawn served stations
+in the generated geographic index, with their own feed platform IDs and boarding
+routes. These entries resolve departure destinations and advisory station names
+but have no `schematicId`, so they do not become map navigation targets.
 
 When drawing from a PDF, review every ID by hand, especially punctuation,
 directional suffixes, parentheses, ampersands, and duplicate names.
@@ -104,6 +104,9 @@ map invalidates the stored archive hash.
 **`ignoreFeedRouteColors: true`** with `defaultColor` and `defaultTextColor`
 replaces a placeholder `route_color` (such as `000000`) on every route.
 `defaultColor` is also the agency brand colour, so use one the operator uses.
+
+A feed whose `route_text_color` repeats its `route_color` keeps the route
+colour and takes a contrasting label colour instead; no setting is needed.
 
 **`sourceAgencyIds`** selects raw `routes.txt` `agency_id` values from a shared
 multi-operator archive. Selection happens before ID folding and limits the
@@ -184,6 +187,15 @@ For first-time production topology, run
 and its static feed has been checked. It uses the configured `DB_TRANSIT`
 binding; credentials and remote setup are in the deployment guide.
 
+Budget D1 writes from Cloudflare's count, not the seed's. The seed reports
+logical row mutations, but D1 bills about three written rows for each: index
+entries on `stops`, `route_stops` and `route_shapes`, plus reconciliation
+deletes and updates. Before a remote seed, estimate three times the agency's
+local mutation count, and compare it with `rows_written_24h` from
+`npx wrangler d1 info transit-status-db` against the plan's daily limit. Remote
+seeds run through `wrangler d1 execute --file`, so they don't appear in
+`wrangler d1 insights`.
+
 ## Multiple feeds and versioned identifiers
 
 Use a static feed's `idNamespace` when its IDs can collide with another feed
@@ -200,30 +212,38 @@ for raw routes when the static feed has direction-specific routes but omits
 `direction_id` from trips. `additionalRouteTypes` admits published extended GTFS
 route types alongside the agency's declared modes.
 
+## Static schedule assets
+
+A trip feed that declares `predictionTimeSource: "static-with-delay"` or
+[`scheduleOnlyPredictions: "drop"`](realtime-feeds.md#gtfs-rt-quirks) reads the
+timetable at request time. Manual SQLite seeding then publishes
+`src/generated/gtfs-schedules.json` and immutable assets under
+`public/generated/gtfs-schedules/`. Commit and deploy both together.
+`bun run deploy:check` verifies completeness, hashes, byte limits, and scope.
+These assets use the same bounded cache and read permits as alert identity assets
+and never query D1.
+
+Automatic topology refresh does not publish these assets. Reseed and deploy to
+admit new static trip IDs or the next timetable board.
+
 ## Delay-only live predictions
 
 A GTFS-RT feed may publish live delays without absolute event times. Opt into
-`predictionTimeSource: "static-with-delay"` on that trip feed. Manual SQLite
-seeding then publishes `src/generated/gtfs-schedules.json` and immutable assets
-under `public/generated/gtfs-schedules/`. Commit and deploy both together.
-`bun run deploy:check` verifies completeness, hashes, byte limits, and scope.
+`predictionTimeSource: "static-with-delay"` on that trip feed.
 
 Core joins an explicitly delayed live event to its trip, stop sequence, and
-service calendar. Calendar exceptions and overlapping board generations remain
+service calendar. The join needs the trip's route, so a feed that omits
+`route_id` also declares `tripDirectionSource: "static"`. Calendar exceptions and overlapping board generations remain
 separate. GTFS times after midnight stay on their service day. Absolute live
 times take priority; a trip's `start_time` never becomes a prediction by itself.
 Missing trips, unknown stops, ambiguous calendars, and events without an explicit
-live delay produce no invented departure. These assets use the same bounded
-cache and read permits as alert identity assets and never query D1.
+live delay produce no invented departure.
 
 For feeds that sometimes put a public stop code in `stop_id`, declare
 `stopIdAliases: "static-code"` on the affected realtime or alert source. Core
 prefers an exact static stop ID, then an unambiguous public code. Unknown and
 ambiguous codes keep their published identity. Resolve aliases before filtering
 requested stops. A manual seed also publishes the necessary static scope index.
-
-Automatic topology refresh does not publish these assets. Reseed and deploy to
-admit new static trip IDs or the next timetable board.
 
 ## Vehicle-only services
 

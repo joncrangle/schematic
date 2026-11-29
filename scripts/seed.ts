@@ -75,6 +75,7 @@ import {
   terminalDisplayName,
 } from "~/infrastructure/gtfs/ferrySailingLegIndex";
 import { projectGtfsTopology, type GtfsTopology } from "~/infrastructure/gtfs/staticTopology";
+import { readsStaticSchedules } from "~/infrastructure/gtfs/schedules/artifacts";
 import {
   EmptyGtfsEntryError,
   processArchiveCsv,
@@ -451,11 +452,7 @@ async function seedAgencyTargets(
     const sourceHash = readSeedFeedHash(sqlitePath, config.id);
     if (!sourceHash) throw new Error("Seeded GTFS hash missing");
     generateAgencyAlertIdentities(config.id, topology, sourceHash);
-    if (
-      provider?.realtime?.feeds.some(
-        (feed) => feed.kind === "trip_updates" && feed.predictionTimeSource === "static-with-delay",
-      )
-    )
+    if (provider?.realtime?.feeds.some(readsStaticSchedules))
       await publishSchedules({
         agencyId: config.id,
         sourceHash,
@@ -466,10 +463,7 @@ async function seedAgencyTargets(
         eligible: (id) =>
           allProviders()
             .find((provider) => provider.manifest.id === id)
-            ?.realtime?.feeds.some(
-              (feed) =>
-                feed.kind === "trip_updates" && feed.predictionTimeSource === "static-with-delay",
-            ) ?? false,
+            ?.realtime?.feeds.some(readsStaticSchedules) ?? false,
       });
   }
 
@@ -989,10 +983,10 @@ export async function compileStaticStationIndex(
   if (
     !networkFeed &&
     normalizeStationServices(provider.manifest.stationService).every(
-      (service) => service.routeType === "rail",
+      (service) => service.routeType === "rail" || service.routeType === "streetcar",
     )
   ) {
-    // The small drawing does not limit rail departure or advisory identities.
+    // The small drawing does not limit rail or streetcar departure or advisory identities.
     // Keep undrawn stations geographic, without inventing map navigation targets.
     const drawnPlatforms = new Set(generatedStations.flatMap((station) => station.platformIds));
     const drawnLineIds = new Set(schematic.lines.map((line) => line.id));

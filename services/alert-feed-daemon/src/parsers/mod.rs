@@ -1,10 +1,12 @@
 pub mod anyride_messages;
 pub mod calendar_posting_advisories;
+pub mod cms_collapsible_notices;
 pub mod connexionz_service_calendar;
 pub mod generic_json;
 pub mod ghd_news;
 pub mod gtfs_relay;
 pub mod heading_notices;
+pub mod route_alert_cards;
 pub mod route_notices;
 pub mod route_station_advisories;
 pub mod route_status_table;
@@ -13,7 +15,6 @@ pub mod service_announcements;
 pub mod service_notice_wording;
 pub mod strip_html;
 pub mod vendor_json;
-pub mod wordpress_service_news;
 
 pub mod rendered_advisory_board;
 

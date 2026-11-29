@@ -17,9 +17,13 @@ import { allProviders, interchanges } from "~/agencies/browserRegistry";
 import { peekSchematic } from "~/services/schematic/SchematicLoader";
 import { useAgencySchematic } from "~/hooks/useAgencySchematic";
 import { isDevServer } from "~/lib/devFlags";
-import { DEFAULT_SURFACE_ROUTE_COLOR } from "~/domain/surface/types";
+import { DEFAULT_SURFACE_ROUTE_COLOR, followsDrawnLine } from "~/domain/surface/types";
 
-import type { BrowserAgency } from "~/agencies/types";
+import {
+  normalizeStationServices,
+  type BrowserAgency,
+  type FreshnessState,
+} from "~/agencies/types";
 import { translateRawRouteId } from "~/domain/surface/routeIds";
 
 import { LineBadgeMarker } from "./LineBadgeMarker";
@@ -34,6 +38,7 @@ import { LinePath } from "./LinePath";
 import { MapControls } from "./MapControls";
 
 import { StationMarker } from "./StationMarker";
+import type { StationMarkerStatus } from "./tooltips";
 
 import { StationPopover, type StationPopoverProps } from "./StationPopover";
 
@@ -95,6 +100,8 @@ export interface NetworkMapProps {
   /** Snapshot projection: overlay segments, station severities, accessibility outages. */
   readonly projection: MapProjection;
   readonly alerts?: StationAlerts;
+  /** Freshness of the snapshot behind `projection` and `alerts`; undefined means unavailable. */
+  readonly alertsFreshness: FreshnessState | undefined;
   readonly tracking?: TargetedRouteTracking;
   readonly onClearTargetedRoute?: () => void;
   readonly onEnlargeRoute?: (request: RouteEnlargeRequest) => void;
@@ -273,6 +280,7 @@ export function NetworkMap(props: NetworkMapProps) {
                   topologyCache={rendererCache}
                   projection={() => (isActive() ? props.projection : EMPTY_MAP_PROJECTION)}
                   alerts={() => (isActive() ? props.alerts : undefined)}
+                  alertsFreshness={() => (isActive() ? props.alertsFreshness : undefined)}
                   tracking={() => (isActive() ? props.tracking : undefined)}
                   onClearTargetedRoute={props.onClearTargetedRoute}
                   onEnlargeRoute={props.onEnlargeRoute}
@@ -297,12 +305,13 @@ export function NetworkMap(props: NetworkMapProps) {
 
 interface SchematicCanvasProps extends Omit<
   NetworkMapProps,
-  "topology" | "projection" | "alerts" | "tracking"
+  "topology" | "projection" | "alerts" | "alertsFreshness" | "tracking"
 > {
   readonly topology: MapModel;
   readonly topologyCache: TopologyCache;
   readonly projection: () => MapProjection;
   readonly alerts: () => StationAlerts | undefined;
+  readonly alertsFreshness: () => FreshnessState | undefined;
   readonly tracking: () => TargetedRouteTracking | undefined;
   readonly interchangeBadgeVisibility: () => InterchangeBadgeVisibility;
   readonly active: () => boolean;
@@ -316,6 +325,15 @@ const EMPTY_MAP_PROJECTION: MapProjection = {
   stationSeverities: new Map(),
   stationAccessibilityOutages: new Set(),
 };
+
+/** Only fresh evidence may read as normal; known disruptions survive staleness. */
+function stationMarkerStatus(
+  freshness: FreshnessState | undefined,
+  severity: StationMarkerStatus | undefined,
+): StationMarkerStatus {
+  if (freshness === undefined || freshness === "unavailable") return severity ?? "unavailable";
+  return severity ?? (freshness === "stale" ? "stale" : "normal");
+}
 
 function TargetedRouteControls(props: {
   readonly tracking: TargetedRouteTracking;
@@ -428,9 +446,15 @@ function SchematicCanvas(props: SchematicCanvasProps) {
 
   const [containerElement, setContainerElement] = createSignal<HTMLDivElement>();
 
+  // GTFS tram routes parse as streetcar even for rail agencies, whose drawings may omit stops.
+  const drawsStreetcars = () =>
+    normalizeStationServices(props.provider.manifest.stationService).some(
+      (service) => service.routeType === "streetcar",
+    );
+
   /**
-   * Drawn line for a tracked rail route. Surface routes retain their detailed
-   * geographic corridor for both framing and foreground nodes.
+   * Drawn line for a tracked track-bound route. Other routes retain their
+   * detailed geographic corridor for both framing and foreground nodes.
    *
    * Agencies that fold a branch id onto one drawn line declare the fold in
    * their manifest, and it is folded here through the same translation the
@@ -441,7 +465,8 @@ function SchematicCanvas(props: SchematicCanvasProps) {
    */
   const activeLineId = createMemo<string | undefined>(() => {
     const route = props.tracking()?.data()?.route;
-    if (!route || (route.routeType !== "rail" && route.routeType !== "subway")) return undefined;
+    if (!route || !followsDrawnLine(route.routeType)) return undefined;
+    if (route.routeType === "streetcar" && !drawsStreetcars()) return undefined;
     const routeId = route.id;
     const { routeLineMap } = props.provider.manifest.alertInterpretation ?? {};
     const folded = translateRawRouteId(routeId, routeLineMap);
@@ -590,6 +615,11 @@ function SchematicCanvas(props: SchematicCanvasProps) {
       ? deriveMapProjection(snapshot, props.topologyCache.topologyFor(selected.provider))
       : undefined;
   });
+
+  const selectedAlertsFreshness = (): FreshnessState =>
+    selectedStation()?.provider.manifest.id === props.provider.manifest.id
+      ? (props.alertsFreshness() ?? "unavailable")
+      : peerAlerts.freshness().state;
 
   const activeStatusSegments = () => props.projection().statusOverlaySegments;
 
@@ -855,10 +885,11 @@ function SchematicCanvas(props: SchematicCanvasProps) {
                   }
                   onSelect={() => toggleStation(peer.selectionId)}
                   status={() =>
-                    peerAlerts.snapshot()?.agencyId === peer.provider.manifest.id &&
-                    peerAlerts.freshness().state !== "unavailable"
-                      ? (peerProjection()?.stationSeverities.get(peer.station.id) ??
-                        (peerAlerts.freshness().state === "stale" ? "unavailable" : "normal"))
+                    peerAlerts.snapshot()?.agencyId === peer.provider.manifest.id
+                      ? stationMarkerStatus(
+                          peerAlerts.freshness().state,
+                          peerProjection()?.stationSeverities.get(peer.station.id),
+                        )
                       : "unavailable"
                   }
                   accessibilityOutage={() =>
@@ -875,7 +906,12 @@ function SchematicCanvas(props: SchematicCanvasProps) {
                 <g>
                   <StationMarker
                     station={station}
-                    status={() => props.projection().stationSeverities?.get(station.id) || "normal"}
+                    status={() =>
+                      stationMarkerStatus(
+                        props.alertsFreshness(),
+                        props.projection().stationSeverities?.get(station.id),
+                      )
+                    }
                     accessibilityOutage={() =>
                       props.projection().stationAccessibilityOutages?.has(station.id) || false
                     }
@@ -1042,16 +1078,9 @@ function SchematicCanvas(props: SchematicCanvasProps) {
                     : peerAlerts.snapshot()?.alerts
                 }
                 alertsAvailable={
-                  selected.provider.manifest.id === props.provider.manifest.id
-                    ? props.provider.hasLiveAlerts
-                    : selected.provider.hasLiveAlerts &&
-                      peerAlerts.freshness().state !== "unavailable"
+                  selected.provider.hasLiveAlerts && selectedAlertsFreshness() !== "unavailable"
                 }
-                alertsFreshness={
-                  selected.provider.manifest.id === props.provider.manifest.id
-                    ? undefined
-                    : peerAlerts.freshness().state
-                }
+                alertsFreshness={selectedAlertsFreshness()}
                 hoveredLineId={
                   selected.provider.manifest.id === props.provider.manifest.id
                     ? hoveredLineId

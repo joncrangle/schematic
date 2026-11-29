@@ -30,6 +30,32 @@ export type TripRouteLookup = (
   tripIds: readonly string[],
 ) => Effect.Effect<ReadonlyMap<string, TripRoute>, unknown>;
 
+/** A vendor call that names its trip only by vehicle block and first scheduled departure. */
+export interface BlockTripRequest {
+  readonly routeId: string;
+  readonly blockId: string;
+  /** Seconds after the service day's start, as `stop_times.txt` counts them. */
+  readonly startSeconds: number;
+  /** Service date as `yyyyMMdd`. */
+  readonly serviceDate: string;
+}
+export interface BlockTrip {
+  readonly tripId: string;
+  readonly directionId: number;
+}
+/** Answers only calls matching exactly one trip in service that day, keyed by `blockTripKey`. */
+export type BlockTripLookup = (
+  requests: readonly BlockTripRequest[],
+) => Effect.Effect<ReadonlyMap<string, BlockTrip>, unknown>;
+export function blockTripKey(request: BlockTripRequest): string {
+  return JSON.stringify([
+    request.routeId,
+    request.blockId,
+    request.startSeconds,
+    request.serviceDate,
+  ]);
+}
+
 /**
  * Unknown trips stay visible. A canonical route shape cannot prove their end.
  *
@@ -47,7 +73,8 @@ export function isTerminatingPrediction(
   if (!terminal || terminal.stopId !== prediction.stopId) return false;
   // A loop may call at its terminal before its final lap. Feeds without
   // sequences still identify the terminal call by stop id.
-  return prediction.stopSequence <= 0 || prediction.stopSequence >= terminal.stopSequence;
+  const hasNoSequence = prediction.stopSequence <= 0 && prediction.statedZeroSequence !== true;
+  return hasNoSequence || prediction.stopSequence >= terminal.stopSequence;
 }
 
 /** Seeded membership used to scope shared upstream alert selectors. */

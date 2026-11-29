@@ -262,6 +262,8 @@ export function decodeStopTimeEvent(reader: ProtobufReader) {
   }
   return {
     hasDelay,
+    statedDelaySeconds: delay,
+    scheduledTime: scheduledTime === undefined ? undefined : scheduledTime * 1000,
     predictedTime: time === undefined ? undefined : time * 1000,
     delaySeconds: time !== undefined && scheduledTime !== undefined ? time - scheduledTime : delay,
   };

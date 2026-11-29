@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { makeTestNetwork, makeTestProvider } from "../helpers/agency-fixtures";
 import { makeAgencyAlert } from "../helpers/fixtures";
 import {
   bucketForKind,
@@ -70,29 +71,31 @@ describe("toServiceAlerts", () => {
     expect(alerts).toEqual([]);
   });
 
-  it("does not put surface-route alerts into the subway upcoming-work panel", () => {
-    const alerts = formatClosures([
-      makeAgencyAlert({
-        id: "future-streetcar",
-        kind: "upcoming",
-        lifecycle: "upcoming",
-        affectedRouteIds: ["506"],
-      }),
-    ]);
+  it("lists the only notice when it is a route-only slow-service alert", () => {
+    const { light } = makeTestProvider({}, makeTestNetwork());
+    const notice = makeAgencyAlert({
+      id: "route-slow",
+      kind: "slow-service",
+      scope: "route",
+      affectedRouteIds: ["36"],
+    });
 
-    expect(alerts).toEqual([]);
+    expect(toServiceAlerts([notice], light)).toMatchObject([
+      { id: "route-slow", lineId: "36", scope: "line", lineName: "36", kind: "slow-service" },
+    ]);
+    expect(toUpcomingClosures([notice], light)).toEqual([]);
   });
 
-  it("does not bucket a surface reduced-service alert as a subway slow zone", () => {
-    const alerts = formatAlerts([
-      makeAgencyAlert({
-        id: "surface-reduced-service",
-        kind: "slow-service",
-        affectedRouteIds: ["506"],
-      }),
-    ]);
+  it("de-duplicates route-only slow-service notices by content and route set", () => {
+    const alerts = formatAlerts(
+      [
+        { id: "first", affectedRouteIds: ["36", "40"] },
+        { id: "republished", affectedRouteIds: ["36", "40"] },
+        { id: "other-routes", affectedRouteIds: ["36", "50"] },
+      ].map((overrides) => makeAgencyAlert({ kind: "slow-service", ...overrides })),
+    );
 
-    expect(alerts).toEqual([]);
+    expect(alerts.map((alert) => alert.id)).toEqual(["first", "other-routes"]);
   });
 
   it("carries domain severity and kind through untouched (no invented vocabulary)", () => {
@@ -129,6 +132,11 @@ describe("toServiceAlerts", () => {
         affectedRouteIds: ["1,2,19,97,300,320"],
         kind: "accessibility",
       },
+      "Accessibility",
+    ],
+    [
+      "line-attributed accessibility",
+      { affectedLineIds: ["2"], kind: "accessibility" },
       "Accessibility",
     ],
     ["unattributed systemwide", { affectedLineIds: undefined, kind: "delay" }, "Systemwide"],
@@ -373,6 +381,81 @@ describe("toUpcomingClosures", () => {
     );
     expect(closure?.lineName).toBe("Lakeshore West");
     expect(closure?.lineColor).toBe("#8D0134");
+  });
+
+  it.each([
+    [
+      "affected stop",
+      { affectedRouteIds: ["36"], affectedStations: [{ stationName: "Elm" }] },
+      { affectedRouteIds: ["36"], affectedStations: [{ stationName: "Oak" }] },
+    ],
+    [
+      "part of their route set",
+      { affectedRouteIds: ["36", "40"] },
+      { affectedRouteIds: ["36", "50"] },
+    ],
+  ] as const)("keeps notices that differ only by %s", (_label, first, second) => {
+    const closures = formatClosures([
+      makeAgencyAlert({ id: "first", lifecycle: "upcoming", ...first }),
+      makeAgencyAlert({ id: "second", lifecycle: "upcoming", ...second }),
+    ]);
+
+    expect(closures.map((closure) => closure.id)).toEqual(["first", "second"]);
+  });
+
+  it("collapses identical notices published under two ids", () => {
+    const closures = formatClosures(
+      ["first", "republished"].map((id) =>
+        makeAgencyAlert({ id, lifecycle: "upcoming", affectedRouteIds: ["36", "40"] }),
+      ),
+    );
+
+    expect(closures.map((closure) => closure.id)).toEqual(["first"]);
+  });
+
+  it.each([
+    ["one affected stop", { affectedStations: [{ stationName: "Elm" }] }, "Elm"],
+    [
+      "three affected stops",
+      { affectedStations: ["Elm", "Oak", "Ash"].map((stationName) => ({ stationName })) },
+      "Elm, Oak, Ash",
+    ],
+    ["an unnamed stop", { scope: "station" }, "Affected stops"],
+    [
+      "stops named only by its targets",
+      {
+        scope: "station",
+        affectedStations: [],
+        targets: ["Elm", "Oak", "Elm"].map((stationName) => ({ station: { stationName } })),
+      },
+      "Elm, Oak",
+    ],
+    ["only a route", { scope: "route" }, ""],
+  ] as const)("describes the section of a notice with %s", (_label, overrides, expected) => {
+    const [closure] = formatClosures([
+      makeAgencyAlert({ lifecycle: "upcoming", affectedRouteIds: ["36"], ...overrides }),
+    ]);
+
+    expect(closure?.segment).toBe(expected);
+  });
+
+  it("gives a route-only notice the drawn line's name and colour when the IDs match", () => {
+    const [closure] = formatClosures([
+      makeAgencyAlert({ lifecycle: "upcoming", affectedRouteIds: ["2"] }),
+    ]);
+
+    expect(closure?.lineName).toBe("Bravo Line");
+    expect(closure?.lineColor).toBe("#bb1111");
+  });
+
+  it("labels a line-attributed accessibility notice as planned work", () => {
+    const [closure] = toUpcomingClosures(
+      [makeAgencyAlert({ lifecycle: "upcoming", kind: "accessibility", affectedLineIds: ["2"] })],
+      defaultSchematic,
+      { line: (id) => `Line ${id}` },
+    );
+
+    expect(closure?.lineName).toBe("Planned Work");
   });
 });
 

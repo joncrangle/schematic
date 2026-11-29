@@ -2,7 +2,6 @@ import type { AlertSource } from "~/agencies/types";
 import type { HostingTarget } from "~/infrastructure/env/hostingTarget";
 import { isAlertSourceActive } from "~/infrastructure/realtime/alertSourceActivity";
 import { resolveMaxCrawlPages } from "~/infrastructure/realtime/ghdNewsServiceAdvisoriesParser";
-import { NEWS_MAX_CRAWL_PAGES } from "~/infrastructure/realtime/wordpressServiceNewsParser";
 import { TMIX_MAX_SUBREQUESTS } from "~/infrastructure/realtime/tmix/tmixRealtimeSource";
 
 export type AlertSourceType = AlertSource["type"];
@@ -53,11 +52,7 @@ export function coldPollingSubrequestsForSources(
     }
     const pages =
       source.type === "web"
-        ? resolveMaxCrawlPages(
-            "cloudflare",
-            source.cloudflareMaxCrawlPages,
-            source.parser === "wordpress-service-news" ? NEWS_MAX_CRAWL_PAGES : undefined,
-          )
+        ? resolveMaxCrawlPages("cloudflare", source.cloudflareMaxCrawlPages)
         : 1;
     return total + pages * 3;
   }, 0);

@@ -169,6 +169,103 @@
       "name": "unclosed table",
       "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></div></body></html>",
       "error": true
+    },
+    {
+      "name": "amendments scope named routes and stops but never excluded routes",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>No Route 9 Service</td></tr><tr><td>12/25/2026</td><td>No service on Routes 7 and 9</td></tr><tr><td>12/25/2026</td><td>No service except Route 9</td></tr><tr><td>12/25/2026</td><td>No Weekday Service, excluding Route 9</td></tr><tr><td>12/25/2026</td><td>Sample Street stop closed</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No Route 9 Service",
+          "title": "No Route 9 Service (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No Route 9 Service",
+          "routeIds": [
+            "9"
+          ],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service amendment"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service on Routes 7 and 9",
+          "title": "No service on Routes 7 and 9 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service on Routes 7 and 9",
+          "routeIds": [
+            "7a",
+            "7b",
+            "9"
+          ],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service amendment"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service except Route 9",
+          "title": "No service except Route 9 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service except Route 9",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service amendment"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No Weekday Service, excluding Route 9",
+          "title": "No Weekday Service, excluding Route 9 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No Weekday Service, excluding Route 9",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service amendment"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Sample Street stop closed",
+          "title": "Sample Street stop closed (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Sample Street stop closed",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Stop notice",
+          "stopScoped": true
+        }
+      ]
+    },
+    {
+      "name": "excluded routes keep an alert systemwide",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>All routes except 9</td><td><b>Holiday timetable</b></td></tr><tr><td>All other than Route 9</td><td><b>Late running</b></td></tr></table></div></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert:All routes except 9:Holiday timetable",
+          "title": "Holiday timetable",
+          "description": "Routes: All routes except 9",
+          "routeIds": [],
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/calendar#alert:All other than Route 9:Late running",
+          "title": "Late running",
+          "description": "Routes: All other than Route 9",
+          "routeIds": [],
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "location wording stays stop scoped",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td><td><b>No service at this location</b></td></tr></table></div></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert:9:No service at this location",
+          "title": "No service at this location",
+          "routeIds": [
+            "9"
+          ],
+          "startsAt": 0,
+          "category": "Stop notice",
+          "stopScoped": true
+        }
+      ]
     }
   ]
 }

@@ -17,7 +17,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `tmix_anyride`         | Consat/Tmix AnyRide; see [Tmix AnyRide](#tmix-anyride)                                  |
 | `fleet_integrations`   | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)      |
 | `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                      |
-| `bustime`              | Clever Devices XML tracking; see [BusTime](#clever-devices-bustime)                     |
+| `bustime`              | Clever Devices XML or JSON tracking; see [BusTime](#clever-devices-bustime)             |
 | `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                     |
 | `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                         |
 | `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                           |
@@ -47,6 +47,11 @@ manifest's direction policy, names the actual destination, and excludes only
 the final call from boarding. Direction and destination are resolved before
 stop filtering. Do not enable this for truncated or rolling prediction windows.
 
+**`stopSequenceZero: "published"`** for a verified `trip_updates` feed that
+writes `stop_sequence` 0 on a trip's first call. Core otherwise reads 0 as no
+sequence, which hides the departure when a loop trip starts and ends at the same
+stop. Only a field present in the message counts; an omitted one stays unknown.
+
 **`vehicleTripSource: "entity-trip-update"`** for a combined entity whose vehicle
 omits its route and uses a different trip identifier. Core joins it only to the
 single trip update in that entity, keeping the physical vehicle ID and timestamp.
@@ -65,6 +70,47 @@ preferring the freshest (its own timestamp beats an inherited header one), then
 the lowest vehicle ID, compared numerically when both are integers. It never
 merges by vehicle ID or position. Fixes without a trip stay as published. The
 collapse runs per feed, so duplicates across two feeds survive.
+
+**`scheduleOnlyPredictions: "drop"`** on the `trip_updates` feed, for a feed
+that predicts every scheduled trip, tracked or not, by repeating the timetable.
+A timetable repeat is not a live departure. Core drops a stop-time prediction
+only when all of these hold:
+
+- No vehicle position in the same read names its trip.
+- Neither its arrival nor its departure shows a delay.
+- Its time is within 30 seconds of the scheduled time.
+
+Every prediction on a tracked trip stays, as does any prediction with a delay on
+either event. That keeps a layover departure whose arrival carries the incoming
+bus's delay.
+
+A trip is tracked only by a positioned `vehicle_positions` fix that names its
+`trip_id` and is at most five minutes old. The vehicle needs a route, from the
+feed or from `tripDirectionSource: "static"`. When the vehicle feed is
+unavailable, stale, or undeclared, its trips count as untracked: timetable
+repeats drop and delayed predictions stay.
+
+A vehicle read that fails may have hidden tracked trips, so the result is
+partial. Station and interchange boards retry it like the trip read, show as
+stale, and skip the edge cache. Only station boards keep their last good
+departures, from an earlier read in the same isolate; an interchange board is
+built per request, so it shows only what the current read kept. Nearby route
+departures are marked partial and don't replace the last complete snapshot. Old
+fixes and an undeclared vehicle feed are not failures, so they mark nothing.
+
+A delay counts when either event states a nonzero `delay`, or its time is more
+than 30 seconds from its own `scheduled_time`. The timetable comparison uses
+`StopTimeEvent.scheduled_time` when published. Otherwise Core reads the published
+[static schedules](topology.md#static-schedule-assets), which this setting
+requires. A missing resolver or unreadable asset fails the trip feed. A call the
+timetable cannot match (an added trip, an unknown stop sequence, or a trip from a
+newer board than the published assets) stays, so reseed when the operator
+publishes a new board.
+
+To check, count delay-free predictions on trips without a fix and compare their
+times with `stop_times.txt`. On 2026-11-29 CobbLinc repeated the timetable on
+1,797 of 2,387 rows, and Core kept the other 590, including all 543 on tracked
+trips.
 
 **`cancelledTripsFrom`** on the `trip_updates` feed, set to the GTFS-RT alerts
 URL, for a trip feed that still predicts trips its alerts cancelled. To check,
@@ -396,6 +442,32 @@ countdown. `DUE` stays imminent for one 30-second poll interval after that
 observation, then expires. Vehicle positions use the document observation time because this
 public format has no GPS fix timestamp. Native block IDs are not GTFS trip IDs;
 Core uses synthetic vehicle/route identities and topology-based directions.
+
+### BusTime JSON
+
+Declare `format: "json"` for the BusTime developer API's `bustime-response`
+documents, with `timeZone` for their offset-free local stamps. `url` is the API
+base, queried as `<url>/getpredictions?format=json&stpid=…`; a proxy that serves
+one URL declares `methodParameter` instead, giving `<url>?<name>=getpredictions&stpid=…`.
+`stopsPerRequest` and `routesPerRequest` batch up to ten identifiers. A read
+sends at most 40 requests, four at a time, shared by vehicles and predictions.
+
+Predictions are keyed by public stop code. A call needs an assigned vehicle, and
+cancelled, expressed and discharge-only rows are excluded. Delayed rows (`dly`,
+or a `DLY` countdown) and five-minute-old rows are excluded and mark the read
+partial. A repeated fall-back local time reads as the instant nearest the
+response.
+`No arrival times` and `No service scheduled` are quiet stops; any other stop
+error, or a stop the response omits, marks the read partial.
+
+`tripJoin: "block-start"` joins `tablockid` and `stst` to the static `block_id`
+and first departure on service date `stsd`, for feeds whose `tatripid` isn't the
+GTFS trip ID. The seed and weekly refresh then fill `route_trip_blocks`. Only a
+single trip in service that day joins. Other predictions are dropped and mark the
+read partial, so an unseeded database shows none; unmatched vehicles keep a
+vendor identity. If the lookup itself fails, predictions also keep a vendor
+identity and the read is partial, so a storage fault doesn't blank every board.
+Verify the join against a live capture before declaring it.
 
 ## Countdown boards and signed queries
 

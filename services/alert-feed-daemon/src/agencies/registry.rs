@@ -114,6 +114,7 @@ enum ParserKind {
     GenericAlertFeed,
     I3ServiceStatus,
     TranslocMessages,
+    CmsCollapsibleNotices,
     HubupServiceAlerts,
     MapstratBroadcast,
     RenderedAdvisoryBoard,
@@ -132,7 +133,7 @@ enum ParserKind {
     RouteStationAdvisories,
     CalendarPostingAdvisories,
     ConnexionzServiceCalendar,
-    WordpressServiceNews,
+    RouteAlertCards,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -218,10 +219,9 @@ pub enum ConfiguredParser {
         time_zone: Tz,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
-    WordpressServiceNews {
+    RouteAlertCards {
         time_zone: Tz,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
-        max_age_minutes: Option<u64>,
     },
     VendorJson {
         parser: String,
@@ -329,11 +329,11 @@ pub fn parse_registry_config_with_secrets(
                     | ParserKind::RouteStationAdvisories
                     | ParserKind::CalendarPostingAdvisories
                     | ParserKind::ConnexionzServiceCalendar
-                    | ParserKind::WordpressServiceNews
+                    | ParserKind::RouteAlertCards
             )
         {
             return Err(
-                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, and wordpress-service-news"
+                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, route-alert-cards, and connexionz-service-calendar"
                     .into(),
             );
         }
@@ -434,7 +434,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::RouteStationAdvisories
             | ParserKind::CalendarPostingAdvisories
             | ParserKind::ConnexionzServiceCalendar
-            | ParserKind::WordpressServiceNews
+            | ParserKind::RouteAlertCards
             | ParserKind::AnyrideMessages
             | ParserKind::KeyedServiceNotices
             | ParserKind::BucketedTransitAlerts
@@ -443,6 +443,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::RenderedAdvisoryBoard
             | ParserKind::HubupServiceAlerts
             | ParserKind::TranslocMessages
+            | ParserKind::CmsCollapsibleNotices
             | ParserKind::MapstratBroadcast
             | ParserKind::EumSearchAdvisories => {
                 for (field_name, value) in [
@@ -457,14 +458,12 @@ pub fn parse_registry_config_with_secrets(
                                 ParserKind::HeadingServiceNotices
                                     | ParserKind::ZenbusMessages
                                     | ParserKind::RouteStationAdvisories
+                                    | ParserKind::RouteAlertCards
                                     | ParserKind::StopClosureTable
                                     | ParserKind::DisruptionDetailsTable
                                     | ParserKind::CalendarPostingAdvisories
                                     | ParserKind::ConnexionzServiceCalendar
-                                    | ParserKind::WordpressServiceNews
                             ))
-                        && !(field_name == "maxAgeMinutes"
-                            && matches!(feed.parser, ParserKind::WordpressServiceNews))
                     {
                         return Err(format!(
                             "feed {:?}: {field_name} is only valid for ghd-news-service-advisories",
@@ -583,8 +582,8 @@ pub fn parse_registry_config_with_secrets(
                         | ParserKind::RouteStatusTable
                         | ParserKind::RouteStationAdvisories
                         | ParserKind::CalendarPostingAdvisories
-                        | ParserKind::ConnexionzServiceCalendar
-                        | ParserKind::WordpressServiceNews => {
+                        | ParserKind::RouteAlertCards
+                        | ParserKind::ConnexionzServiceCalendar => {
                             let route_names: std::collections::BTreeMap<String, Vec<String>> =
                                 match feed.route_names.0.as_ref() {
                                     Some(value) => serde_json::from_value(value.clone())
@@ -614,6 +613,18 @@ pub fn parse_registry_config_with_secrets(
                                         &feed.id,
                                     )?;
                                     ConfiguredParser::CalendarPostingAdvisories {
+                                        time_zone: Tz::from_str(&zone)
+                                            .map_err(|_| "invalid timeZone")?,
+                                        route_names,
+                                    }
+                                }
+                                ParserKind::RouteAlertCards => {
+                                    let zone = decode_required_option::<String>(
+                                        feed.time_zone.0.as_ref(),
+                                        "timeZone",
+                                        &feed.id,
+                                    )?;
+                                    ConfiguredParser::RouteAlertCards {
                                         time_zone: Tz::from_str(&zone)
                                             .map_err(|_| "invalid timeZone")?,
                                         route_names,
@@ -657,35 +668,16 @@ pub fn parse_registry_config_with_secrets(
                                         route_names,
                                     }
                                 }
-                                ParserKind::ConnexionzServiceCalendar
-                                | ParserKind::WordpressServiceNews => {
+                                ParserKind::ConnexionzServiceCalendar => {
                                     let zone = decode_required_option::<String>(
                                         feed.time_zone.0.as_ref(),
                                         "timeZone",
                                         &feed.id,
                                     )?;
-                                    let time_zone =
-                                        Tz::from_str(&zone).map_err(|_| "invalid timeZone")?;
-                                    if matches!(feed.parser, ParserKind::WordpressServiceNews) {
-                                        let max_age_minutes = match feed.max_age_minutes.0.as_ref()
-                                        {
-                                            None | Some(serde_json::Value::Null) => None,
-                                            Some(value) => Some(
-                                                serde_json::from_value::<u32>(value.clone())
-                                                    .map_err(|_| "invalid maxAgeMinutes")?
-                                                    .into(),
-                                            ),
-                                        };
-                                        ConfiguredParser::WordpressServiceNews {
-                                            time_zone,
-                                            route_names,
-                                            max_age_minutes,
-                                        }
-                                    } else {
-                                        ConfiguredParser::ConnexionzServiceCalendar {
-                                            time_zone,
-                                            route_names,
-                                        }
+                                    ConfiguredParser::ConnexionzServiceCalendar {
+                                        time_zone: Tz::from_str(&zone)
+                                            .map_err(|_| "invalid timeZone")?,
+                                        route_names,
                                     }
                                 }
                                 _ => ConfiguredParser::ServiceAnnouncementBoard { route_names },
@@ -731,6 +723,10 @@ pub fn parse_registry_config_with_secrets(
                         },
                         ParserKind::HubupServiceAlerts => ConfiguredParser::VendorJson {
                             parser: "hubup-service-alerts".into(),
+                            body: None,
+                        },
+                        ParserKind::CmsCollapsibleNotices => ConfiguredParser::VendorJson {
+                            parser: "cms-collapsible-notices".into(),
                             body: None,
                         },
                         ParserKind::TranslocMessages => ConfiguredParser::VendorJson {

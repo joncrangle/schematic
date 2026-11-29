@@ -43,6 +43,15 @@ static NEW_MARKER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*</i>").unwrap());
 static ALL_ROUTES: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)^(?:all|all routes|system ?wide)$").unwrap());
+/// An exclusion names the routes a notice spares, so it never narrows scope to them.
+static EXCLUSION: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\b(?:except(?:ing)?|excluding|other than|with the exception of|but not)\b")
+        .unwrap()
+});
+static NAMED_ROUTES: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\broutes?\s+([0-9]{1,3}[a-z]{0,2}(?:\s*(?:,|&|/|\band\b)\s*[0-9]{1,3}[a-z]{0,2}\b)*)\b")
+        .unwrap()
+});
 static ROUTE_SPLIT: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)\s*(?:,|&|/|\n|\band\b)\s*").unwrap());
 static ROUTE_PREFIX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^routes?\s+").unwrap());
@@ -142,6 +151,9 @@ fn period(start: Option<&str>, end: Option<&str>, zone: Tz) -> Option<Window> {
 }
 
 fn route_ids(label: &str, route_names: &BTreeMap<String, Vec<String>>) -> Vec<String> {
+    if ALL_ROUTES.is_match(&collapse(label)) || EXCLUSION.is_match(label) {
+        return Vec::new();
+    }
     let mut ids = BTreeSet::new();
     for token in ROUTE_SPLIT.split(label) {
         let token = ROUTE_PREFIX.replace(token, "");
@@ -165,7 +177,28 @@ fn route_ids(label: &str, route_names: &BTreeMap<String, Vec<String>>) -> Vec<St
     ids.into_iter().collect()
 }
 
-pub(super) fn rfc3339(millis: i64) -> Result<String, io::Error> {
+/// The routes an amendment names; unnamed or exclusionary wording stays systemwide.
+fn amendment_route_ids(service: &str, route_names: &BTreeMap<String, Vec<String>>) -> Vec<String> {
+    if EXCLUSION.is_match(service) {
+        return Vec::new();
+    }
+    let labels: Vec<&str> = NAMED_ROUTES
+        .captures_iter(service)
+        .filter_map(|found| found.get(1).map(|m| m.as_str()))
+        .collect();
+    if labels.is_empty() {
+        Vec::new()
+    } else {
+        route_ids(&labels.join(", "), route_names)
+    }
+}
+
+fn mark_stop_notice(alert: &mut Value) {
+    alert["category"] = json!(STOP_NOTICE_CATEGORY);
+    alert["stopScoped"] = json!(true);
+}
+
+fn rfc3339(millis: i64) -> Result<String, io::Error> {
     DateTime::from_timestamp_millis(millis)
         .map(|date| date.to_rfc3339_opts(SecondsFormat::Secs, true))
         .ok_or_else(|| failure("Unrepresentable notice time"))
@@ -228,15 +261,19 @@ pub fn decode(
             period(start, end, zone)
         });
         partial |= window.is_none();
+        let mut alert = json!({
+            "title": format!("{service} ({date})"),
+            "description": format!("{AMENDMENT_CATEGORY} for {date}: {service}"),
+            "category": AMENDMENT_CATEGORY,
+            "routes": amendment_route_ids(&service, route_names),
+        });
+        if is_stop_only_notice(&service) {
+            mark_stop_notice(&mut alert);
+        }
         add(
             format!("amendment:{date}:{service}"),
             window.unwrap_or((0, None)),
-            json!({
-                "title": format!("{service} ({date})"),
-                "description": format!("{AMENDMENT_CATEGORY} for {date}: {service}"),
-                "category": AMENDMENT_CATEGORY,
-                "routes": [],
-            }),
+            alert,
         )?;
     }
 
@@ -265,13 +302,18 @@ pub fn decode(
                 .ok_or_else(|| failure("Incomplete service alert row"))?
         };
         let title_line = lines.iter().position(|line| *line == title);
-        let description = lines
+        let published = collapse(&label);
+        let mut body: Vec<String> = lines
             .iter()
             .enumerate()
             .filter(|(index, _)| Some(*index) != title_line)
-            .map(|(_, line)| *line)
-            .collect::<Vec<_>>()
-            .join("\n");
+            .map(|(_, line)| (*line).to_owned())
+            .collect();
+        // The spared routes appear only in the route cell, so keep that wording visible.
+        if EXCLUSION.is_match(&published) {
+            body.insert(0, format!("Routes: {published}"));
+        }
+        let description = body.join("\n");
         let window = match lines.iter().find(|line| EFFECTIVE_LINE.is_match(line)) {
             None => Some((0, None)),
             Some(line) => EFFECTIVE.captures(line).and_then(|found| {
@@ -284,19 +326,12 @@ pub fn decode(
             }),
         };
         partial |= window.is_none();
-        let published = collapse(&label);
-        let routes = if ALL_ROUTES.is_match(&published) {
-            Vec::new()
-        } else {
-            route_ids(&label, route_names)
-        };
-        let mut alert = json!({"title": title, "routes": routes});
+        let mut alert = json!({"title": title, "routes": route_ids(&label, route_names)});
         if !description.is_empty() {
             alert["description"] = json!(description);
         }
         if is_stop_only_notice(&format!("{title}\n{description}")) {
-            alert["category"] = json!(STOP_NOTICE_CATEGORY);
-            alert["stopScoped"] = json!(true);
+            mark_stop_notice(&mut alert);
         }
         add(
             format!("alert:{published}:{title}"),
@@ -330,11 +365,11 @@ pub async fn scrape(
 }
 
 #[cfg(test)]
-pub(super) mod tests {
+mod tests {
     use serde_json::{Value, json};
 
-    /// The wire form of a Core notice, shared by the service page parsers.
-    pub(in crate::parsers) fn wire(notices: &Value) -> Value {
+    /// The wire form of a Core notice.
+    fn wire(notices: &Value) -> Value {
         let alerts = notices.as_array().unwrap().iter().map(|notice| {
             let time = |value: &Value| super::rfc3339(value.as_i64().unwrap()).unwrap();
             let mut alert = json!({

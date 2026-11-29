@@ -17,7 +17,7 @@ export interface GroupedStationOutages {
 }
 
 export interface StationStatusDisplay {
-  readonly text: string;
+  readonly text: "Normal Service" | "No Service" | "Service Delay" | "Reduced Speed Zone";
   readonly color: string;
 }
 

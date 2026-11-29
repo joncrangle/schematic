@@ -9,6 +9,11 @@ import type { GeneratedDirectionLabel } from "./direction/types";
  */
 export type SurfaceRouteType = "bus" | "streetcar" | "express" | "rail" | "subway" | "ferry";
 
+/** Track-bound modes map onto a schematic's drawn line; road and water routes keep feed geography. */
+export function followsDrawnLine(routeType: SurfaceRouteType): boolean {
+  return routeType === "rail" || routeType === "streetcar" || routeType === "subway";
+}
+
 export const DEFAULT_SURFACE_ROUTE_COLOR = "#64748B";
 
 /**
@@ -204,6 +209,8 @@ export interface ArrivalPrediction {
   readonly directionId: number;
   readonly vehicleId?: string;
   readonly stopSequence: number;
+  /** A declared feed published sequence 0 for this call, so it is a real origin. */
+  readonly statedZeroSequence?: boolean;
   readonly stopId?: string;
   readonly predictedTime: number; // Epoch ms
   readonly delaySeconds: number;

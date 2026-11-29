@@ -33,7 +33,15 @@ export const REGION_KEYS: Readonly<Record<string, Readonly<Record<string, PlainT
       sk: "Saskatchewan",
       pe: "Prince Edward Island",
     },
-    us: { ny: "New York", nj: "New Jersey", fl: "Florida", ca: "California" },
+    us: {
+      ny: "New York",
+      nj: "New Jersey",
+      fl: "Florida",
+      ca: "California",
+      tx: "Texas",
+      ga: "Georgia",
+      mn: "Minnesota",
+    },
   };
 
 interface CountryNamer {

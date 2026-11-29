@@ -298,6 +298,7 @@ function HomeContent(props: HomeProps) {
                   projection={mapProjection()}
                   interchangeBadgeVisibility={interchangeBadgeVisibility}
                   alerts={stableAlerts()}
+                  alertsFreshness={freshness().state}
                   tracking={tracking}
                   onClearTargetedRoute={() => {
                     shellSession.exitTargetedRoute();

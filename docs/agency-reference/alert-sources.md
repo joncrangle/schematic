@@ -138,6 +138,21 @@ station names in the copy resolve through `stopNames`. Responsive copies of the
 same paragraph are deduplicated. Unmapped notices and unrecognized empty boards
 fail the source. Equipment outages remain station-scoped.
 
+## CMS collapsible notices
+
+The `cms-collapsible-notices` JSON parser reads a CMS page document whose
+`content` string holds the rider page's HTML, for pages that fill themselves
+from that document in the browser. Each `collapsible-item` panel becomes a
+notice from its `collapsible-item-title` and `collapsible-item-body`, with the
+body's absolute links appended. Notices stay active while published; prose
+dates and effects are never inferred. `stopNames` maps feed stop IDs to station
+aliases, and a headline naming one keeps that notice at the station, unless it
+describes a line range (`between`, `north of`, `south of`, `from … to`). Text or
+images outside the panels (the page's `h1` aside), and a body with nothing
+readable, mark the read partial. There is no verified empty marker, so a page
+without panels fails, as does a panel with a missing title or body or a repeated
+identity. The daemon validates and forwards the original document.
+
 ## RSS sources
 
 RSS entries expire by publication age and must declare `maxAgeMinutes`. A
@@ -237,6 +252,16 @@ adjustment, a route-status board, an explicit "not in service", or a route
 combination, including linked schedules. It reads only headings and paragraphs,
 so link lists and booking steps don't become notices.
 
+- A heading labelled `Service Announcement - …`,
+  `Service Announcements - …` or `Service Advisory - …`, each optionally followed
+  by `Update` before the dash, is a notice whatever its wording. The label is
+  dropped from the title, and a card with nothing after it takes the first
+  sentence of its body. A labelled card without readable text fails the read.
+- A plural list such as `Routes 1, 2 and 3` names every member, matched against
+  the declared `Route N` or `Routes N` names. A number followed by a time unit
+  ends the list.
+- Section pages need an explicit `</main>` end tag. A response cut off before it
+  fails the read.
 - Route-headed articles with a single `Ligne # 7` or `Route # 7` heading
   use an exact declared route name for scope. Alternatives mentioned in the
   body do not become affected routes. Nested articles have one owner. An
@@ -391,43 +416,29 @@ incomplete row fails the source, as does a page missing a closing `</table>` or
 `</html>` tag. Dates are month first. An amendment covers its
 stated days and carries the category `Service amendment`. An alert's title is
 its bold headline, and an `Effective until`, `Effective from` or dated range
-line sets its period. An alert that only restricts stops is `stopScoped` with
-the category `Stop notice`. An unreadable date keeps the notice visible and marks the
-read partial. `routeNames` maps canonical IDs to published labels; other labels
-keep their published token, and `All routes` is systemwide.
+line sets its period. An amendment or alert that only restricts stops is
+`stopScoped` with the category `Stop notice`. An unreadable date keeps the
+notice visible and marks the read partial. `routeNames` maps canonical IDs to
+published labels; other labels keep their published token, and `All routes` is
+systemwide. An amendment is scoped to the routes it names as `Route N`. Wording
+that excludes routes (`except`, `excluding`, `other than`) stays systemwide and
+never scopes a notice to the excluded route. The daemon accepts the same
+`routeNames`, requires `timeZone` and emits `expires_at` for a stated end.
 
-### `wordpress-service-news`
+### `route-alert-cards`
 
-Reads a WordPress post archive (`article.hentry`) and follows each post whose
-title or excerpt names a route or a service disruption (detour, closure, moved
-stop, suspension, cancellation, no service, delay or a service or schedule
-change). The full article is then classified and supplies the notice; other
-articles are ignored, and a followed page naming neither is a partial read.
-`Route N` phrases set scope through `routeNames`. A notice with an `except
-Route N` clause stays systemwide. A notice whose only disruption restricts stops
-is `stopScoped` with the category `Stop notice`.
-
-Dates are month first. Month names (capitalized or upper case) and
-`MM.DD.YYYY` or `MM/DD/YYYY` set the period through the last stated day;
-`through <Month>` runs to the end of that month. A date that restores service is
-not covered. An undated notice, a start without an end, wording such as `until
-further notice` or `for the remainder of the project`, and an unreadable date
-leave the end open and the read partial.
-
-`maxAgeMinutes` counts from a post's `updated` time and bounds which posts are
-followed, unless a stated date is still current. Declare the archive with
-`?orderby=modified` so the walk can stop at the first expired update. Without
-it, or when a page is not in update order, stopping before the last archive page
-leaves the read partial. One read requests at most 13 pages;
-`cloudflareMaxCrawlPages` may be declared up to that ceiling.
-
-A page without its closing `</html>`, a page without posts, a static page, an
-archive and article swapped by a redirect, an incomplete post or a foreign link
-fails that page. A failed archive first page fails the source; an unread article
-or a truncated crawl leaves it partial.
-
-The daemon runs both under the same names. Each requires `timeZone` and accepts
-`routeNames`; the news parser also accepts `maxAgeMinutes`.
+Reads `.route-alert` cards, each with a `.title` route label, a `.description`,
+a labelled `.start-date`, an optional `.end-date` and an optional
+`.route-variant`. Dates read as `Nov 23, 2026 8:00am` in the agency time zone. A
+card with no end stamp, or `Until further notice`, stays active while listed.
+`Route <number>` labels are their own route IDs; `routeNames` maps canonical IDs
+to other published labels. Cards repeating one notice and period under several
+routes become one alert. No effect is inferred, so declare interpretation rules.
+A card with an unmapped label is withheld, and an unreadable or reversed period
+keeps the notice active; both mark the read partial. A page without cards, one
+without its closing tag, or a card missing its label, description or start fails,
+so an empty page never reads as no service impact. The daemon accepts the same
+`routeNames` and requires `timeZone`.
 
 ## Keyed service notice boards
 

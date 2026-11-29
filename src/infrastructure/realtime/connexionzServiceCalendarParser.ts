@@ -26,6 +26,10 @@ const EFFECTIVE = new RegExp(
 /** The page script's "new" marker wraps an icon inside italics; it is not notice wording. */
 const NEW_MARKER = /<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*<\/i>/giu;
 const ALL_ROUTES = /^(?:all|all routes|system ?wide)$/iu;
+/** An exclusion names the routes a notice spares, so it never narrows scope to them. */
+const EXCLUSION = /\b(?:except(?:ing)?|excluding|other than|with the exception of|but not)\b/iu;
+const NAMED_ROUTES =
+  /\broutes?\s+([0-9]{1,3}[a-z]{0,2}(?:\s*(?:,|&|\/|\band\b)\s*[0-9]{1,3}[a-z]{0,2}\b)*)\b/giu;
 
 function elements(node: Node, tagName: string, found: Element[] = []): Element[] {
   if ("tagName" in node && node.tagName === tagName) found.push(node);
@@ -96,6 +100,7 @@ function routeIds(
   label: string,
   routeNames: Readonly<Record<string, readonly string[]>>,
 ): string[] {
+  if (ALL_ROUTES.test(label.replace(/\s+/gu, " ")) || EXCLUSION.test(label)) return [];
   const ids = label
     .split(/\s*(?:,|&|\/|\n|\band\b)\s*/iu)
     .map((token) => token.replace(/^routes?\s+/iu, "").trim())
@@ -110,6 +115,22 @@ function routeIds(
     });
   return [...new Set(ids)].sort();
 }
+
+/** The routes an amendment names; unnamed or exclusionary wording stays systemwide. */
+function amendmentRouteIds(
+  service: string,
+  routeNames: Readonly<Record<string, readonly string[]>>,
+): string[] {
+  if (EXCLUSION.test(service)) return [];
+  const labels = [...service.matchAll(NAMED_ROUTES)].map((match) => match[1]!);
+  return labels.length > 0 ? routeIds(labels.join(", "), routeNames) : [];
+}
+
+const stopNoticeFields = () => ({
+  category: STOP_NOTICE_CATEGORY,
+  sourceFields: { category: STOP_NOTICE_CATEGORY },
+  stopScoped: true as const,
+});
 
 /** Reads the amendment and alert tables of a Connexionz `ServiceCalendar.aspx` page. */
 export function decodeConnexionzServiceCalendar(
@@ -155,9 +176,10 @@ export function decodeConnexionzServiceCalendar(
     add(`amendment:${date}:${service}`, {
       title: `${service} (${date})`,
       description: `${AMENDMENT_CATEGORY} for ${date}: ${service}`,
-      category: AMENDMENT_CATEGORY,
-      sourceFields: { category: AMENDMENT_CATEGORY },
-      routeIds: [],
+      ...(isStopOnlyNotice(service)
+        ? stopNoticeFields()
+        : { category: AMENDMENT_CATEGORY, sourceFields: { category: AMENDMENT_CATEGORY } }),
+      routeIds: amendmentRouteIds(service, routeNames),
       ...(window ?? { startsAt: 0 }),
     });
   }
@@ -177,7 +199,11 @@ export function decodeConnexionzServiceCalendar(
         : (lines.find((line) => !/^effective\b/iu.test(line)) ?? lines[0]);
     if (!title) throw new Error("Incomplete service alert row");
     const titleLine = lines.indexOf(title);
-    const description = lines.filter((_, index) => index !== titleLine).join("\n");
+    const published = label.replace(/\s+/gu, " ");
+    const body = lines.filter((_, index) => index !== titleLine);
+    // The spared routes appear only in the route cell, so keep that wording visible.
+    if (EXCLUSION.test(published)) body.unshift(`Routes: ${published}`);
+    const description = body.join("\n");
     const effective = lines.find((line) => /^effective\b/iu.test(line));
     let window: { startsAt: number; endsAt?: number } | undefined = { startsAt: 0 };
     if (effective) {
@@ -189,20 +215,13 @@ export function decodeConnexionzServiceCalendar(
           : period(match[3], match[2] ?? match[4], timeZone);
     }
     if (!window) partial = true;
-    const published = label.replace(/\s+/gu, " ");
     const stopOnly = isStopOnlyNotice(`${title}\n${description}`);
     add(`alert:${published}:${title}`, {
       title,
       ...(description ? { description } : {}),
-      routeIds: ALL_ROUTES.test(published) ? [] : routeIds(label, routeNames),
+      routeIds: routeIds(label, routeNames),
       ...(window ?? { startsAt: 0 }),
-      ...(stopOnly
-        ? {
-            category: STOP_NOTICE_CATEGORY,
-            sourceFields: { category: STOP_NOTICE_CATEGORY },
-            stopScoped: true as const,
-          }
-        : {}),
+      ...(stopOnly ? stopNoticeFields() : {}),
     });
   }
 

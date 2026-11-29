@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
-import { render, cleanup, fireEvent as baseFireEvent } from "@solidjs/testing-library";
+import { render, cleanup, fireEvent as baseFireEvent, within } from "@solidjs/testing-library";
 import { createSignal, flush } from "solid-js";
 import type { RouteEnlargeRequest } from "~/lib/routeTrackingLifecycle";
+import type { FreshnessState } from "~/agencies/types";
 
 const fireEvent = new Proxy(baseFireEvent, {
   get(target, prop, receiver) {
@@ -188,6 +189,7 @@ function mountMap(provider = sampleProvider) {
           <NetworkMap
             provider={provider}
             projection={projection}
+            alertsFreshness="live"
             interchangeBadgeVisibility={fullInterchangeBadgeVisibility}
             onTemporaryAgencyView={() => {}}
           />
@@ -227,6 +229,7 @@ function makeTargetedTrackingData(directionId: number): RouteTrackingData {
 }
 
 function mountTargetedMap(props: {
+  provider?: typeof sampleProvider;
   tracking?: TargetedRouteTracking;
   onClearTargetedRoute?: () => void;
 }) {
@@ -235,8 +238,9 @@ function mountTargetedMap(props: {
       <AgencySessionProvider session={createMockAgencySession({ agencyId: "sample" })}>
         <NearbyCoordinationProvider value={makeCoordination()}>
           <NetworkMap
-            provider={sampleProvider}
+            provider={props.provider ?? sampleProvider}
             projection={projection}
+            alertsFreshness="live"
             interchangeBadgeVisibility={fullInterchangeBadgeVisibility}
             tracking={props.tracking}
             onClearTargetedRoute={props.onClearTargetedRoute}
@@ -247,6 +251,80 @@ function mountTargetedMap(props: {
     </UserPreferencesProvider>
   ));
 }
+
+function mountEvidenceMap(
+  projection: MapProjection,
+  alertsFreshness: () => FreshnessState | undefined,
+) {
+  stubElementRect();
+  return render(() => (
+    <UserPreferencesProvider>
+      <AgencySessionProvider session={createMockAgencySession({ agencyId: "sample" })}>
+        <NearbyCoordinationProvider value={makeCoordination()}>
+          <NetworkMap
+            provider={{ ...sampleProvider, hasLiveAlerts: true }}
+            projection={projection}
+            alerts={[]}
+            alertsFreshness={alertsFreshness()}
+            interchangeBadgeVisibility={fullInterchangeBadgeVisibility}
+            onTemporaryAgencyView={() => {}}
+          />
+        </NearbyCoordinationProvider>
+      </AgencySessionProvider>
+    </UserPreferencesProvider>
+  ));
+}
+
+describe("NetworkMap station status evidence", () => {
+  it.each([
+    ["live", "Normal service", "Normal Service"],
+    ["recent", "Normal service", "Normal Service"],
+    ["stale", "Service alerts may be out of date", "Service alerts may be out of date"],
+    ["unavailable", "Live alerts unavailable", "Live alerts unavailable"],
+    [undefined, "Live alerts unavailable", "Live alerts unavailable"],
+  ] as const)(
+    "describes a station from an empty %s snapshot",
+    async (state, tooltipStatus, cardStatus) => {
+      const [freshness, setFreshness] = createSignal<FreshnessState | undefined>("live");
+      const ui = mountEvidenceMap(deriveMapProjection(null, sampleTopology), freshness);
+      const marker = ui.getByRole("button", { name: /^West station,/ });
+
+      setFreshness(state);
+      flush();
+      expect(marker.textContent).toContain(tooltipStatus);
+      const clear = state === "live" || state === "recent";
+      expect(marker.textContent?.includes("Normal service")).toBe(clear);
+
+      fireEvent.click(marker);
+      const card = await ui.findByRole("dialog", { name: "West station details" });
+      expect(within(card).getByText(cardStatus)).toBeDefined();
+      expect(within(card).queryByText("Normal Service") !== null).toBe(clear);
+    },
+  );
+
+  it.each([
+    ["stale", "degraded", "Delays reported"],
+    ["stale", "severe", "Severe disruption"],
+    ["unavailable", "severe", "Severe disruption"],
+    [undefined, "severe", "Severe disruption"],
+  ] as const)(
+    "keeps a known disruption on a %s snapshot with a %s station",
+    (state, severity, disruption) => {
+      const ui = mountEvidenceMap(
+        {
+          ...deriveMapProjection(null, sampleTopology),
+          stationSeverities: new Map([["west", severity]]),
+        },
+        () => state,
+      );
+      const marker = ui.getByRole("button", { name: /^West station,/ });
+
+      expect(marker.textContent).toContain(disruption);
+      expect(marker.textContent).not.toContain("may be out of date");
+      expect(marker.textContent).not.toContain("Live alerts unavailable");
+    },
+  );
+});
 
 describe("Subway Map Geometry & Component Logic", () => {
   it("should compute dynamic fitTransform that fits the entire map width and height", () => {
@@ -390,6 +468,7 @@ describe("NetworkMap selected-line dimming end-to-end", () => {
             <NetworkMap
               provider={sampleProvider}
               projection={projection}
+              alertsFreshness="live"
               interchangeBadgeVisibility={fullInterchangeBadgeVisibility}
               onTemporaryAgencyView={() => {}}
             />
@@ -476,6 +555,7 @@ describe("NetworkMap alert animation layers", () => {
             <NetworkMap
               provider={sampleProvider}
               projection={pulsingAlertProjection}
+              alertsFreshness="live"
               interchangeBadgeVisibility={fullInterchangeBadgeVisibility}
               onTemporaryAgencyView={() => {}}
             />
@@ -527,6 +607,7 @@ describe("NetworkMap user preferences", () => {
           <NetworkMap
             provider={sampleProvider}
             projection={projection}
+            alertsFreshness="live"
             interchangeBadgeVisibility={fullInterchangeBadgeVisibility}
             onTemporaryAgencyView={() => {}}
           />
@@ -545,6 +626,7 @@ describe("NetworkMap user preferences", () => {
             <NetworkMap
               provider={sampleProvider}
               projection={projection}
+              alertsFreshness="live"
               interchangeBadgeVisibility={() => "hidden"}
               onTemporaryAgencyView={() => {}}
             />
@@ -579,6 +661,7 @@ describe("NetworkMap nearby coordination", () => {
         <NetworkMap
           provider={sampleProvider}
           projection={projection}
+          alertsFreshness="live"
           interchangeBadgeVisibility={fullInterchangeBadgeVisibility}
           onTemporaryAgencyView={() => {}}
         />
@@ -794,6 +877,70 @@ describe("NetworkMap targeted tracking framing", () => {
       expect(container.querySelector(".targeted-route-layer path")).not.toBeNull();
     });
   });
+});
+
+describe("NetworkMap tracked streetcar routes", () => {
+  it.each([
+    { routeType: "streetcar" as const, follows: true },
+    { routeType: "rail" as const, follows: false },
+  ])(
+    "snaps to the drawn line only with streetcar station service ($routeType)",
+    async ({ routeType, follows }) => {
+      stubElementRect();
+      // Displaced feed anchors make drawn-line and geographic positions differ.
+      const schematic = {
+        ...sampleSchematic,
+        stationIndex: sampleSchematic.stationIndex!.map((entry) => ({
+          ...entry,
+          lon: entry.lon - 0.08,
+        })),
+      };
+      const provider = makeTestProvider(
+        { modes: ["rail", "streetcar"], stationService: { routeType } },
+        schematic,
+      );
+      const vehicle = { latitude: 43.6, longitude: -79.78 };
+      const base = makeTargetedTrackingData(0);
+      const data: RouteTrackingData = {
+        ...base,
+        route: { ...base.route, id: "1" },
+        shape: {
+          ...base.shape,
+          polyline: encodePolyline([
+            [43.65, -79.8],
+            [vehicle.latitude, vehicle.longitude],
+          ]),
+        },
+        vehicles: [
+          { vehicleId: "tram", routeId: "1", directionId: 0, timestamp: Date.now(), ...vehicle },
+        ],
+      };
+      const tracking: TargetedRouteTracking = {
+        data: () => data,
+        isStaleForDirection: () => false,
+        nearestStopId: () => undefined,
+        onDataArrival: () => () => {},
+        selectDirection: () => {},
+        selectedDirectionId: () => 0,
+        selectedRouteId: () => "1",
+      };
+      const { geometry } = buildMapModel(schematic);
+      const drawn = geometry.projectGeoToMapPoint(vehicle.latitude, vehicle.longitude, {
+        lineId: "1",
+      });
+      const geographic = geometry.projectGeoToMapPoint(vehicle.latitude, vehicle.longitude);
+      expect(drawn).not.toEqual(geographic);
+
+      const { container } = mountTargetedMap({ provider, tracking });
+
+      const expected = follows ? drawn : geographic;
+      await vi.waitFor(() =>
+        expect(
+          container.querySelector<SVGGElement>(".vehicle-marker-node")?.style.transform,
+        ).toContain(`${expected.x}px, ${expected.y}px`),
+      );
+    },
+  );
 });
 
 describe("renderableSegments", () => {
