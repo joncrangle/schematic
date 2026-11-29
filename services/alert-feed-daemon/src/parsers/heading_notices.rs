@@ -133,13 +133,53 @@ fn route_heading_articles(
 /// Byte length of the label on a heading that calls itself a service announcement.
 fn announcement_label(title: &str) -> Option<usize> {
     let lower = title.to_ascii_lowercase();
-    let rest = lower.strip_prefix("service announcement")?;
+    let rest = lower.strip_prefix("service ")?;
+    let rest = ["announcements", "announcement", "advisory"]
+        .iter()
+        .find_map(|label| rest.strip_prefix(label))?;
     let rest = rest.strip_prefix(" update").unwrap_or(rest);
     let subject = rest
         .trim_start()
         .strip_prefix(['-', '–', '—', ':'])?
         .trim_start();
     Some(title.len() - subject.len())
+}
+
+/// A closing tag proves a response was not cut off inside the content.
+static MAIN_END: LazyLock<regex::Regex> =
+    LazyLock::new(|| regex::Regex::new(r"(?i)</main[\s/>]").unwrap());
+static ROUTE_LIST_START: LazyLock<regex::Regex> =
+    LazyLock::new(|| regex::Regex::new(r"(?i)\broutes\s+(\d{1,3}[a-z]?)\b").unwrap());
+static ROUTE_LIST_NEXT: LazyLock<regex::Regex> = LazyLock::new(|| {
+    regex::Regex::new(r"(?i)^(?:\s*,\s*(?:(?:and\b|&)\s*)?|\s+and\s+|\s*&\s*)(\d{1,3}[a-z]?)\b")
+        .unwrap()
+});
+/// A number that counts time rather than naming a route ends the list.
+static ROUTE_LIST_UNIT: LazyLock<regex::Regex> = LazyLock::new(|| {
+    regex::Regex::new(
+        r"(?i)^(?::|\.\d|%|[\s-]*(?:(?:minutes?|mins?|hours?|days?|weeks?)\b|[ap]\.?m\b))",
+    )
+    .unwrap()
+});
+
+/// Spells out each member of "Routes 1, 2 and 3" so declared route names can match it.
+fn with_route_lists(text: &str) -> String {
+    let mut expanded = text.to_string();
+    for start in ROUTE_LIST_START.captures_iter(text) {
+        let mut rest = &text[start.get(0).map_or(0, |matched| matched.end())..];
+        if !ROUTE_LIST_NEXT.is_match(rest) {
+            continue;
+        }
+        expanded.push_str(&format!("; Route {}", &start[1]));
+        while let Some(next) = ROUTE_LIST_NEXT.captures(rest) {
+            rest = &rest[next[0].len()..];
+            if ROUTE_LIST_UNIT.is_match(rest) {
+                break;
+            }
+            expanded.push_str(&format!("; Routes {0}; Route {0}", &next[1]));
+        }
+    }
+    expanded
 }
 
 fn opening_sentence(text: &str) -> &str {
@@ -442,6 +482,7 @@ fn decode_body_at(
     let main = document
         .select(&main_selector)
         .next()
+        .filter(|_| MAIN_END.is_match(normalized.as_deref().unwrap_or(html)))
         .ok_or_else(|| io::Error::other("Missing main service content"))?;
     if let Some(cards) = decode_update_cards(
         main,
@@ -658,11 +699,9 @@ fn decode_body_at(
                 || line.starts_with("routes:")
                 || line.starts_with("route:")
         });
-        let text = if caption.is_some() {
-            caption.unwrap_or(&description).to_lowercase()
-        } else {
-            format!("{title} {description}").to_lowercase()
-        };
+        let text = with_route_lists(
+            &caption.map_or_else(|| format!("{title}\n{description}"), str::to_string),
+        );
         let routes: Vec<_> = route_names
             .iter()
             .filter(|(_, names)| names.iter().any(|name| has_whole_token(&text, name)))
@@ -2256,9 +2295,10 @@ fn stop_targets(
     text: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
 ) -> Vec<Value> {
+    let text = with_route_lists(text);
     let routes: Vec<_> = route_names
         .iter()
-        .filter(|(_, names)| names.iter().any(|name| has_whole_token(text, name)))
+        .filter(|(_, names)| names.iter().any(|name| has_whole_token(&text, name)))
         .map(|(id, _)| id)
         .collect();
     if routes.is_empty() {

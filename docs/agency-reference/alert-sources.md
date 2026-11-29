@@ -252,10 +252,16 @@ adjustment, a route-status board, an explicit "not in service", or a route
 combination, including linked schedules. It reads only headings and paragraphs,
 so link lists and booking steps don't become notices.
 
-- A heading labelled `Service Announcement - …` or
-  `Service Announcement Update - …` is a notice whatever its wording. The label
-  is dropped from the title, and a card with nothing after it takes the first
+- A heading labelled `Service Announcement - …`,
+  `Service Announcements - …` or `Service Advisory - …`, each optionally followed
+  by `Update` before the dash, is a notice whatever its wording. The label is
+  dropped from the title, and a card with nothing after it takes the first
   sentence of its body. A labelled card without readable text fails the read.
+- A plural list such as `Routes 1, 2 and 3` names every member, matched against
+  the declared `Route N` or `Routes N` names. A number followed by a time unit
+  ends the list.
+- Section pages need an explicit `</main>` end tag. A response cut off before it
+  fails the read.
 - Route-headed articles with a single `Ligne # 7` or `Route # 7` heading
   use an exact declared route name for scope. Alternatives mentioned in the
   body do not become affected routes. Nested articles have one owner. An

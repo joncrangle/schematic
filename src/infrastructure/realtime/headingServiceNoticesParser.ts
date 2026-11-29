@@ -15,7 +15,30 @@ import type { DecodedFeed } from "./gtfsRealtimeDecoder";
 type Node = DefaultTreeAdapterTypes.Node;
 type StopTarget = { stopId: string; routeId?: string };
 /** A heading that labels itself an announcement is a notice, whatever its wording. */
-const ANNOUNCEMENT_LABEL = /^service announcement(?: update)?\s*[-–—:]\s*/iu;
+const ANNOUNCEMENT_LABEL = /^service (?:announcements?|advisory)(?: update)?\s*[-–—:]\s*/iu;
+/** A closing tag proves a response was not cut off inside the content. */
+const MAIN_END = /<\/main[\s/>]/iu;
+const ROUTE_LIST_START = /\broutes\s+(\d{1,3}[a-z]?)\b/giu;
+const ROUTE_LIST_NEXT = /^(?:\s*,\s*(?:(?:and\b|&)\s*)?|\s+and\s+|\s*&\s*)(\d{1,3}[a-z]?)\b/iu;
+/** A number that counts time rather than naming a route ends the list. */
+const ROUTE_LIST_UNIT =
+  /^(?::|\.\d|%|[\s-]*(?:(?:minutes?|mins?|hours?|days?|weeks?)\b|[ap]\.?m\b))/iu;
+
+/** Spells out each member of "Routes 1, 2 and 3" so declared route names can match it. */
+function withRouteLists(text: string): string {
+  const listed: string[] = [];
+  for (const start of text.matchAll(ROUTE_LIST_START)) {
+    let rest = text.slice(start.index + start[0].length);
+    if (!ROUTE_LIST_NEXT.test(rest)) continue;
+    listed.push(`Route ${start[1]}`);
+    for (let next = ROUTE_LIST_NEXT.exec(rest); next; next = ROUTE_LIST_NEXT.exec(rest)) {
+      rest = rest.slice(next[0].length);
+      if (ROUTE_LIST_UNIT.test(rest)) break;
+      listed.push(`Routes ${next[1]}; Route ${next[1]}`);
+    }
+  }
+  return listed.length ? `${text}; ${listed.join("; ")}` : text;
+}
 const CLEAR_STATEMENT =
   /^there are no (.+?) service changes planned at this time(?:[.!](?:\s|$)|$)/iu;
 /** Only a declared whole-service name clears, so scoped claims never read as all-clear. */
@@ -164,7 +187,8 @@ export function decodeHeadingServiceNoticeBody(
       vehiclePositions: [],
       alerts: [],
     };
-  const document = parse(disclosure ?? accordionNotices(html) ?? componentNotices(html) ?? html);
+  const markup = disclosure ?? accordionNotices(html) ?? componentNotices(html) ?? html;
+  const document = parse(markup);
   const archive = decodeUpdateCards(
     document,
     source,
@@ -218,7 +242,7 @@ export function decodeHeadingServiceNoticeBody(
     if ("childNodes" in node) for (const child of node.childNodes) walk(child, inside);
   }
   walk(document, false);
-  if (!foundMain) throw new Error("Missing main service content");
+  if (!foundMain || !MAIN_END.test(markup)) throw new Error("Missing main service content");
   const sections: {
     title: string;
     dated: boolean;
@@ -365,7 +389,7 @@ export function decodeHeadingServiceNoticeBody(
         routeIds: Object.entries(routeNames)
           .filter(([, names]) =>
             names.some((name) =>
-              hasWholeToken(routeCaption ? routeCaption : `${title} ${description}`, name),
+              hasWholeToken(withRouteLists(routeCaption ?? `${title}\n${description}`), name),
             ),
           )
           .map(([id]) => id)
@@ -1258,7 +1282,7 @@ function closedStopTargets(
   }
   if (!stopId) return [];
   const routes = Object.entries(routeNames)
-    .filter(([, names]) => names.some((name) => hasWholeToken(text, name)))
+    .filter(([, names]) => names.some((name) => hasWholeToken(withRouteLists(text), name)))
     .map(([id]) => id)
     .sort();
   return routes.length ? routes.map((routeId) => ({ stopId, routeId })) : [{ stopId }];
