@@ -56,6 +56,13 @@
         "pollIntervalSeconds": 30,
         "predictionTimeSource": "static-with-delay",
         "tripDirectionSource": "static"
+      },
+      {
+        "kind": "vehicle_positions",
+        "url": "http://gtfsr.tri-rail.com/download.aspx?file=position_updates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
       }
     ]
   },
@@ -96,8 +103,32 @@
     "lineIds": ["1", "2"],
     "rules": [
       {
+        "priority": 210,
+        "match": {
+          "titleIncludes": ["station closed", "service suspended", "service suspension"]
+        },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
+        "priority": 150,
+        "match": {
+          "titleIncludes": [
+            "delay",
+            "delays",
+            "delayed",
+            "minutes late",
+            "running late",
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "bus bridge"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 100,
-        "match": { "titleIncludes": ["parking"] },
+        "match": { "textIncludes": ["revocation of parking validation privileges"] },
         "result": { "kind": "information", "severity": "normal" }
       }
     ]
@@ -125,7 +156,10 @@
         "8": ["Pompano Beach Station"],
         "9": ["Cypress Creek Station"],
         "10": ["Fort Lauderdale Station"],
-        "11": ["Fort Lauderdale Airport Station"],
+        "11": [
+          "Fort Lauderdale Airport Station",
+          "Fort Lauderdale/Hollywood International Airport"
+        ],
         "12": ["Sheridan Street Station"],
         "13": ["Hollywood Station"],
         "14": ["Golden Glades Station"],
