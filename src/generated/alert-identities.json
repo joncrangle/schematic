@@ -2345,6 +2345,14 @@
         }
       }
     },
+    "goapex": {
+      "sourceHash": "696cf229256d7cfe705cf0344aac43677ae8339d29bcb105923a97312c3ddfca",
+      "generation": "2c5be41b65b32ac4d0cb1cc14fd760450d3e4599f65c122f1279484e85fb6615",
+      "scope": {
+        "hash": "61499fda3be18b79de2114cbb28159124e20e73d122a77868346d95e6ec66463",
+        "bytes": 983
+      }
+    },
     "gova": {
       "sourceHash": "3738eb5db916b752223b66ced65c6788804ab4b3a734f3d29972654026f8d1f5",
       "generation": "0e7fd983d384cce7a31341458bfa37d4a7e2e1a5c5063f60a433a03c8a9137fb",

@@ -422,6 +422,22 @@ without its closing tag, or a card missing its label, description or start fails
 so an empty page never reads as no service impact. The daemon accepts the same
 `routeNames` and requires `timeZone`.
 
+### `news-flash-notices`
+
+Reads CivicPlus News Flash widgets (`widgetNewsFlash`) on a municipal page. Each
+item becomes one notice from its title, its summary without the "Read on" link,
+and the title's detail link, which is also its identity. Only the listing page is
+read. A notice stays active while listed. An end is set only when every
+`through`, `thru` or `until` phrase in it is `through` or `thru` followed by one
+full date, month, day and year; that day is included. Vague, yearless,
+disagreeing or `until` wording stays open, and an impossible date also marks the
+read partial. No route, start or effect is inferred, so declare
+`alertInterpretation.routeNames` and rules. A page without a widget, an empty
+widget, an item missing its title, summary or link, or a page without its closing
+tag fails. The widget can show a subset of notices, so declare
+`coverage: "partial"` unless the list is verified complete. The daemon requires
+`timeZone`.
+
 ## Keyed service notice boards
 
 The `keyed-service-notices` JSON parser reads `serviceAdvisories` and
