@@ -2,6 +2,7 @@ import { decodeZenbusAlerts } from "./zenbus/zenbusAlerts";
 import { decodeLinkedServiceNotices } from "./linkedServiceNotices";
 import { fetchTripSparkAdvisories } from "./tripspark/tripsparkAdvisories";
 import { decodeStopClosureTable } from "./stopClosureTableParser";
+import { decodeCalendarPostingAdvisories } from "./calendarPostingAdvisoriesParser";
 import { decodeDisruptionDetailsTable } from "./disruptionDetailsTableParser";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
 import { applyAlertFeedIdentity } from "./alertFeedIdentity";
@@ -899,6 +900,22 @@ const webAdapter = (
             }),
             catch: (cause) =>
               alertError(ctx, url, "Service notice index could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "calendar-posting-advisories") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeCalendarPostingAdvisories(
+                decodeAlertText(bytes),
+                url,
+                ctx.now(),
+                ctx.timeZone,
+                source.routeNames,
+              ),
+              pageUrls: [],
+            }),
+            catch: (cause) =>
+              alertError(ctx, url, "Calendar posting list could not be decoded", cause),
           });
         }
         if (source.type === "web" && source.parser === "stop-closure-table") {

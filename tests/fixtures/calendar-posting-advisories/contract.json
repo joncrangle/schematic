@@ -1,0 +1,141 @@
+{
+  "timeZone": "America/New_York",
+  "cases": [
+    {
+      "name": "reads bounded, open and unrouted postings",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td><a href=\"/route.stml?route=4\">#4 Fictional Line</a><a href=\"/route.stml?route=4A\">#4A Fictional Line</a></td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=11\">Harbour Fair & Parade</a><br><div><b>Planned Reroute</b><br></div>Fair on <em>Elm Street</em>.<div>\n  Sat, December 5 2:00 AM 2026 to Sat, December 5 2:00 PM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=11\">More Information &gt;</a></div></td></tr></table><hr><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td><a href=\"/route.stml?route=9\">#9 Fictional Line</a></td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=12\">Mill Road Stop</a><br><div><b>Stop Removal</b><br></div>Roadworks.<div>\n  Starting: Wed, August 12 12:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=12\">More Information &gt;</a></div></td></tr></table><hr><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td></td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=13\">Holiday Schedule</a><br><div><b>Notice</b><br></div>All lines run late.<div>\n  Starting: Mon, June 8 12:30 PM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=13\">More Information &gt;</a></div></td></tr></table><hr><!-- 11,12,13, --></div></main>",
+      "routeNames": {
+        "north": [
+          "4",
+          "4A"
+        ],
+        "mill": [
+          "9"
+        ]
+      },
+      "notices": [
+        {
+          "id": "https://example.test/alerts#11",
+          "title": "Harbour Fair & Parade",
+          "description": "Planned Reroute\nFair on Elm Street.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=11",
+          "category": "Planned Reroute",
+          "routeIds": [
+            "north"
+          ],
+          "startsAt": 1796454000000,
+          "endsAt": 1796497200000
+        },
+        {
+          "id": "https://example.test/alerts#12",
+          "title": "Mill Road Stop",
+          "description": "Stop Removal\nRoadworks.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=12",
+          "category": "Stop Removal",
+          "routeIds": [
+            "mill"
+          ],
+          "startsAt": 1786507200000
+        },
+        {
+          "id": "https://example.test/alerts#13",
+          "title": "Holiday Schedule",
+          "description": "Notice\nAll lines run late.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=13",
+          "category": "Notice",
+          "routeIds": [],
+          "startsAt": 1780936200000
+        }
+      ]
+    },
+    {
+      "name": "withholds a wholly unmapped posting and keeps mapped routes",
+      "partial": true,
+      "routeNames": {
+        "mill": [
+          "9"
+        ]
+      },
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td><a href=\"/route.stml?route=77\">#77 Fictional Line</a></td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=21\">Unknown Line</a><br><div><b>Notice</b><br></div>Detail.<div>\n  Starting: Mon, June 8 1:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=21\">More Information &gt;</a></div></td></tr></table><hr><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td><a href=\"/route.stml?route=9\">#9 Fictional Line</a><a href=\"/route.stml?route=77\">#77 Fictional Line</a></td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=22\">Shared</a><br><div><b>Notice</b><br></div>Detail.<div>\n  Starting: Mon, June 8 1:00 AM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=22\">More Information &gt;</a></div></td></tr></table><hr><!-- 21,22, --></div></main>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#22",
+          "title": "Shared",
+          "description": "Notice\nDetail.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=22",
+          "category": "Notice",
+          "routeIds": [
+            "mill"
+          ],
+          "startsAt": 1780894800000
+        }
+      ]
+    },
+    {
+      "name": "keeps a posting with an unreadable period and marks the read partial",
+      "partial": true,
+      "routeNames": {
+        "mill": [
+          "9"
+        ]
+      },
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td><a href=\"/route.stml?route=9\">#9 Fictional Line</a></td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=31\">Odd Date</a><br><div><b>Notice</b><br></div>Detail.<div>\n  Until further notice\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=31\">More Information &gt;</a></div></td></tr></table><hr><!-- 31, --></div></main>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#31",
+          "title": "Odd Date",
+          "description": "Notice\nDetail.\nMore information: https://example.test/detail.stml?view=posting&calendar_entry_id=31",
+          "category": "Notice",
+          "routeIds": [
+            "mill"
+          ],
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "rejects an empty list",
+      "html": "<main><div><!--  --></div></main>",
+      "error": true
+    },
+    {
+      "name": "rejects a page without the list",
+      "html": "<main><h2>Service Alerts</h2><div id=\"app\"></div></main>",
+      "error": true
+    },
+    {
+      "name": "rejects a truncated list",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td><a href=\"/route.stml?route=4\">#4 Fictional Line</a><a href=\"/route.stml?route=4A\">#4A Fictional Line</a></td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=11\">Harbour Fair & Parade</a><br><div><b>Planned Reroute</b><br></div>Fair on <em>Elm Street</em>.<div>\n  Sat, December 5 2:00 AM 2026 to Sat, December 5 2:00 PM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=11\">More Information &gt;</a></div></td></tr></table><hr>",
+      "error": true
+    },
+    {
+      "name": "rejects a posting the layout no longer matches",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td><a href=\"/route.stml?route=4\">#4 Fictional Line</a><a href=\"/route.stml?route=4A\">#4A Fictional Line</a></td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=11\">Harbour Fair & Parade</a><br><div><b>Planned Reroute</b><br></div>Fair on <em>Elm Street</em>.<div>\n  Sat, December 5 2:00 AM 2026 to Sat, December 5 2:00 PM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=11\">More Information &gt;</a></div></td></tr></table><hr><div><a href=\"/detail.stml?calendar_entry_id=12\">Moved</a></div><!-- 11,12, --></div></main>",
+      "routeNames": {
+        "north": [
+          "4",
+          "4A"
+        ],
+        "mill": [
+          "9"
+        ]
+      },
+      "error": true
+    },
+    {
+      "name": "rejects a route link without a route",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td><a href=\"/route.stml?route=4\">#4 Fictional Line</a><a href=\"/route.stml?line=4A\">#4A Fictional Line</a></td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=11\">Harbour Fair & Parade</a><br><div><b>Planned Reroute</b><br></div>Fair on <em>Elm Street</em>.<div>\n  Sat, December 5 2:00 AM 2026 to Sat, December 5 2:00 PM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=11\">More Information &gt;</a></div></td></tr></table><hr><!-- 11, --></div></main>",
+      "routeNames": {
+        "north": [
+          "4",
+          "4A"
+        ],
+        "mill": [
+          "9"
+        ]
+      },
+      "error": true
+    },
+    {
+      "name": "rejects route text that is no longer linked",
+      "html": "<main><div><table><caption>Posting routes</caption><tr><td><table><caption>Posting routes</caption><tbody><tr><td>Line 4</td></tr></tbody></table></td><td><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=13\">Holiday Schedule</a><br><div><b>Notice</b><br></div>All lines run late.<div>\n  Starting: Mon, June 8 12:30 PM 2026\n <br><a href=\"/detail.stml?view=posting&amp;calendar_entry_id=13\">More Information &gt;</a></div></td></tr></table><hr><!-- 13, --></div></main>",
+      "error": true
+    }
+  ]
+}

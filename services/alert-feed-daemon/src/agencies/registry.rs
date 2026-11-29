@@ -130,6 +130,7 @@ enum ParserKind {
     DisruptionDetailsTable,
     StopClosureTable,
     RouteStationAdvisories,
+    CalendarPostingAdvisories,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -193,6 +194,10 @@ pub enum ConfiguredParser {
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     RouteStatusTable {
+        route_names: std::collections::BTreeMap<String, Vec<String>>,
+    },
+    CalendarPostingAdvisories {
+        time_zone: Tz,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     StopClosureTable {
@@ -311,10 +316,11 @@ pub fn parse_registry_config_with_secrets(
                     | ParserKind::DisruptionDetailsTable
                     | ParserKind::RouteStatusTable
                     | ParserKind::RouteStationAdvisories
+                    | ParserKind::CalendarPostingAdvisories
             )
         {
             return Err(
-                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, and route-station-advisories"
+                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, and calendar-posting-advisories"
                     .into(),
             );
         }
@@ -413,6 +419,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::DisruptionDetailsTable
             | ParserKind::RouteStatusTable
             | ParserKind::RouteStationAdvisories
+            | ParserKind::CalendarPostingAdvisories
             | ParserKind::AnyrideMessages
             | ParserKind::KeyedServiceNotices
             | ParserKind::BucketedTransitAlerts
@@ -437,6 +444,7 @@ pub fn parse_registry_config_with_secrets(
                                     | ParserKind::RouteStationAdvisories
                                     | ParserKind::StopClosureTable
                                     | ParserKind::DisruptionDetailsTable
+                                    | ParserKind::CalendarPostingAdvisories
                             ))
                     {
                         return Err(format!(
@@ -554,7 +562,8 @@ pub fn parse_registry_config_with_secrets(
                         | ParserKind::StopClosureTable
                         | ParserKind::DisruptionDetailsTable
                         | ParserKind::RouteStatusTable
-                        | ParserKind::RouteStationAdvisories => {
+                        | ParserKind::RouteStationAdvisories
+                        | ParserKind::CalendarPostingAdvisories => {
                             let route_names: std::collections::BTreeMap<String, Vec<String>> =
                                 match feed.route_names.0.as_ref() {
                                     Some(value) => serde_json::from_value(value.clone())
@@ -576,6 +585,18 @@ pub fn parse_registry_config_with_secrets(
                                 }
                                 ParserKind::RouteStatusTable => {
                                     ConfiguredParser::RouteStatusTable { route_names }
+                                }
+                                ParserKind::CalendarPostingAdvisories => {
+                                    let zone = decode_required_option::<String>(
+                                        feed.time_zone.0.as_ref(),
+                                        "timeZone",
+                                        &feed.id,
+                                    )?;
+                                    ConfiguredParser::CalendarPostingAdvisories {
+                                        time_zone: Tz::from_str(&zone)
+                                            .map_err(|_| "invalid timeZone")?,
+                                        route_names,
+                                    }
                                 }
                                 ParserKind::StopClosureTable => {
                                     let zone = decode_required_option::<String>(

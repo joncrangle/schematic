@@ -367,6 +367,20 @@ is withheld and marks the read partial. A page with no recognizable advisory, or
 an item missing its route, station code, or linked title, fails. The daemon
 accepts the same `routeNames` and requires `timeZone`.
 
+### `calendar-posting-advisories`
+
+Reads a calendar-module advisory list: one table per posting, with route links
+carrying a `route` query value, a title link carrying `calendar_entry_id`, a
+bold category, summary text, and a `Starting: <date>` or `<date> to <date>`
+caption in the agency time zone. The list's trailing comment must name exactly
+the postings read, so a truncated or changed page fails. No verified empty marker
+exists, so an empty list fails too. A posting without route links is systemwide.
+`routeNames` maps canonical route IDs to the linked route values; a posting with
+an unmapped value marks the read partial and is withheld if none of its values
+map. An unreadable period keeps the posting and marks the read partial. The
+category feeds interpretation rules, and each description ends with the detail
+link. The daemon accepts the same `routeNames` and requires `timeZone`.
+
 ## Keyed service notice boards
 
 The `keyed-service-notices` JSON parser reads `serviceAdvisories` and
