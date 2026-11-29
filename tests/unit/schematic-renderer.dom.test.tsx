@@ -368,6 +368,7 @@ function PreferenceResolvedNetworkMap(props: {
     <NetworkMap
       provider={props.provider}
       projection={props.projection}
+      alertsFreshness="live"
       interchangeBadgeVisibility={interchangeBadgeVisibility}
       onTemporaryAgencyView={props.onTemporaryAgencyView}
     />
@@ -403,6 +404,7 @@ function mountSwitchableProvider(initialProvider: AgencyProvider) {
           <NetworkMap
             provider={provider()}
             projection={emptyProjection}
+            alertsFreshness="live"
             interchangeBadgeVisibility={fullInterchangeBadgeVisibility}
             onTemporaryAgencyView={() => {}}
           />
@@ -536,6 +538,7 @@ describe("NetworkMap — agency-agnostic rendering", () => {
             <NetworkMap
               provider={provider()}
               projection={emptyProjection}
+              alertsFreshness="live"
               interchangeBadgeVisibility={fullInterchangeBadgeVisibility}
               onTemporaryAgencyView={() => {}}
             />

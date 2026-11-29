@@ -9,7 +9,7 @@ import {
   STATION_DOT_RADIUS,
   stationPillShape,
 } from "~/core/map/station-marker-shape";
-import { formatStationTooltip } from "./tooltips";
+import { formatStationTooltip, type StationMarkerStatus } from "./tooltips";
 import { handleActionKey } from "~/lib/keyboard";
 import { formatStationAriaLabel } from "./tooltips";
 import { useI18n } from "~/i18n/I18nContext";
@@ -20,7 +20,7 @@ interface StationMarkerProps {
   onToggle: (stationId: string) => void;
   registerElement: (stationId: string, element: SVGGElement) => void;
   onHoverStation?: (stationId: string) => void;
-  status?: Accessor<"normal" | "degraded" | "severe" | "unavailable">;
+  status?: Accessor<StationMarkerStatus>;
   accessibilityOutage?: Accessor<boolean>;
   /** Optional short map label; the station's canonical name still informs aria copy. */
   displayName?: string;

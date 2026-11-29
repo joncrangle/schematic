@@ -16,14 +16,35 @@ export interface BottomPillNavProps {
   upcomingCount?: number;
   alerts?: ServiceAlert[];
   upcomingClosures?: UpcomingClosure[];
-  freshness?: FreshnessState;
+  freshness: FreshnessState | undefined;
   agencyName?: string;
 }
+
+const ALERTS_DOT_CLASS = {
+  unavailable: "bg-muted-foreground",
+  stale: "bg-warning-400",
+  alerts: "bg-warning-400",
+  live: "bg-live",
+} as const;
 
 export function BottomPillNav(props: BottomPillNavProps) {
   const { t } = useI18n();
   const alertCount = () => props.alertCount ?? props.alerts?.length ?? 0;
   const upcomingCount = () => props.upcomingCount ?? props.upcomingClosures?.length ?? 0;
+  // Missing evidence must never read as an all-clear.
+  const freshness = (): FreshnessState => props.freshness ?? "unavailable";
+  // Dot colour and label both derive from this, so they cannot disagree.
+  const alertsIndicator = (): keyof typeof ALERTS_DOT_CLASS => {
+    const state = freshness();
+    if (state === "unavailable" || state === "stale") return state;
+    return alertCount() > 0 ? "alerts" : "live";
+  };
+  const alertsEvidenceNotice = () => {
+    const indicator = alertsIndicator();
+    if (indicator === "unavailable") return t("Live alerts unavailable");
+    if (indicator === "stale") return t("Service alerts may be out of date");
+    return undefined;
+  };
 
   // Trigger container handed to ServiceSheetModal so its outside-pointerdown
   // close can exclude presses on these tab buttons (their onClick owns the
@@ -56,7 +77,7 @@ export function BottomPillNav(props: BottomPillNavProps) {
         tabs={tabs()}
         alerts={props.alerts}
         upcomingClosures={props.upcomingClosures}
-        freshness={props.freshness}
+        freshness={freshness()}
         agencyName={props.agencyName}
         navContainer={() => navRef}
       />
@@ -67,44 +88,45 @@ export function BottomPillNav(props: BottomPillNavProps) {
         class="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom,0.875rem))] left-1/2 z-40 flex -translate-x-1/2 gap-1 whitespace-nowrap rounded-full border border-border bg-card p-1 shadow-xl"
       >
         <For each={tabs()} keyed={(tab) => tab.id}>
-          {(tab) => (
-            <button
-              type="button"
-              onClick={() => toggleTab(tab().id)}
-              aria-expanded={props.activeSheet === tab().id ? "true" : "false"}
-              aria-controls={SERVICE_PANEL_ID}
-              class={cn(
-                "flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-foreground transition-colors",
-                props.activeSheet === tab().id ? "bg-accent" : "bg-transparent hover:bg-accent",
-              )}
-            >
-              <span
-                aria-hidden="true"
+          {(tab) => {
+            const notice = () => (tab().id === "alerts" ? alertsEvidenceNotice() : undefined);
+            return (
+              <button
+                type="button"
+                onClick={() => toggleTab(tab().id)}
+                aria-expanded={props.activeSheet === tab().id ? "true" : "false"}
+                aria-controls={SERVICE_PANEL_ID}
                 class={cn(
-                  "h-2 w-2 rounded-full",
-                  tab().id === "alerts"
-                    ? props.freshness === "unavailable"
-                      ? "bg-muted-foreground"
-                      : alertCount() > 0
-                        ? "bg-warning-400"
-                        : "bg-live"
-                    : "bg-muted-foreground",
+                  "flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-foreground transition-colors",
+                  props.activeSheet === tab().id ? "bg-accent" : "bg-transparent hover:bg-accent",
                 )}
-              />
-              <span>{tab().label}</span>
-
-              <Show when={(tab().count ?? 0) > 0}>
+              >
                 <span
+                  role={notice() ? "img" : undefined}
+                  aria-label={notice()}
+                  aria-hidden={notice() ? undefined : "true"}
                   class={cn(
-                    "min-w-4 rounded-full px-1 text-center text-[9px] font-bold leading-4",
-                    tab().id === "alerts" ? "bg-warning text-black" : "bg-accent text-foreground",
+                    "h-2 w-2 rounded-full",
+                    tab().id === "alerts"
+                      ? ALERTS_DOT_CLASS[alertsIndicator()]
+                      : "bg-muted-foreground",
                   )}
-                >
-                  {tab().count}
-                </span>
-              </Show>
-            </button>
-          )}
+                />
+                <span>{tab().label}</span>
+
+                <Show when={(tab().count ?? 0) > 0}>
+                  <span
+                    class={cn(
+                      "min-w-4 rounded-full px-1 text-center text-[9px] font-bold leading-4",
+                      tab().id === "alerts" ? "bg-warning text-black" : "bg-accent text-foreground",
+                    )}
+                  >
+                    {tab().count}
+                  </span>
+                </Show>
+              </button>
+            );
+          }}
         </For>
       </nav>
     </>
