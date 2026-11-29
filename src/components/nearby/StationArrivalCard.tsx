@@ -57,7 +57,10 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
     return {
       stationId: station,
       expanded,
-      stated: own !== undefined,
+      // A live-only card with no canonical route yet has nothing to hold.
+      stated:
+        own !== undefined &&
+        !(props.station?.livePredictionsOnly && props.station.trackingRouteId === undefined),
       lineId: line,
       routeId: props.station?.trackingRouteId,
       directionId: own?.directionId ?? 0,

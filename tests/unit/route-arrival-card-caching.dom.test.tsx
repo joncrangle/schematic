@@ -889,6 +889,7 @@ describe("a station card's direction", () => {
     queryClient.setQueryData(["station-departures", "sample", base.id, "en-CA"], []);
     const [station, setStation] = createSignal<NearbyStationArrival>({
       ...base,
+      livePredictionsOnly: true,
       trackingRouteId: "first-route",
       arrivals: [departureIn(0)],
     });
@@ -900,11 +901,53 @@ describe("a station card's direction", () => {
       </QueryClientProvider>
     ));
 
-    setStation({ ...base, trackingRouteId: "second-route", arrivals: [departureIn(1)] });
+    setStation({
+      ...base,
+      livePredictionsOnly: true,
+      trackingRouteId: "second-route",
+      arrivals: [departureIn(1)],
+    });
     flush();
 
     expect(screen.getByTitle("First Route Stop")).toBeDefined();
     expect(screen.queryByTitle("Second Route Direction 0 Stop")).toBeNull();
+  });
+
+  it("starts tracking once a live-only card mounted open receives its route", () => {
+    queryClient.setQueryData(ROUTE_TRACKING_KEY("sample", "late-route", 0), {
+      ...mockTrackingDataEastbound,
+      route: { ...mockTrackingDataEastbound.route, id: "late-route" },
+      shape: { ...mockTrackingDataEastbound.shape, directionId: 0 },
+      stops: [
+        {
+          id: "late",
+          name: "Late Route Stop",
+          lat: 43.5,
+          lon: -79.5,
+          routes: ["late-route"],
+          wheelchair: 1,
+        },
+      ],
+    });
+    const base = { ...stationFixture("sample"), lineIds: ["loop"], livePredictionsOnly: true };
+    queryClient.setQueryData(["station-departures", "sample", base.id, "en-CA"], []);
+    const [station, setStation] = createSignal<NearbyStationArrival>({
+      ...base,
+      arrivals: [departureIn(0)],
+    });
+    render(() => (
+      <QueryClientProvider client={queryClient}>
+        <UserPreferencesProvider>
+          <StationArrivalCard station={station()} allowExpand isExpanded />
+        </UserPreferencesProvider>
+      </QueryClientProvider>
+    ));
+    expect(screen.queryByTitle("Late Route Stop")).toBeNull();
+
+    setStation({ ...base, trackingRouteId: "late-route", arrivals: [departureIn(0)] });
+    flush();
+
+    expect(screen.getByTitle("Late Route Stop")).toBeDefined();
   });
 });
 
