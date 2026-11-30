@@ -662,6 +662,7 @@ function toAgencyAlert(
     widerThanStops ? { ...source, affectedStations: undefined, targets: undefined } : source;
   const evidence = scopeEvidence(alert);
   const inferredStationSpan =
+    evidence.stopScoped !== false &&
     !evidence.fromStationId &&
     !evidence.toStationId &&
     (!evidence.affectedStations || evidence.affectedStations.length === 0)
