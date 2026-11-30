@@ -244,19 +244,20 @@ pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io:
         selector(".number-alerts"),
         selector(".alert-item"),
     );
-    let route_pattern = Regex::new(r"^[0-9A-Z]{1,5}$").unwrap();
+    let route_pattern = Regex::new(r"^[0-9]{1,3}[A-Za-z]?$").unwrap();
     let count_pattern = Regex::new(r"(?i-u)^([0-9]+) Alerts?$").unwrap();
     let mut grouped = 0;
     let mut notices: Vec<Notice> = Vec::new();
     for group in &groups {
         let numbers = within(*group, &number_selector);
         let label = match numbers.as_slice() {
-            [number] => plain(*number).to_uppercase(),
+            [number] => plain(*number),
             _ => String::new(),
         };
-        // A label without a digit may name the whole network, so it must not narrow its notices.
-        let route = (route_pattern.is_match(&label) && label.bytes().any(|b| b.is_ascii_digit()))
-            .then_some(label);
+        // Only a plain route number narrows its notices; any other label may name the whole network.
+        let route = route_pattern
+            .is_match(&label)
+            .then(|| label.to_ascii_uppercase());
         let items = within(*group, &item_selector);
         grouped += items.len();
         let counts = within(*group, &count_selector);

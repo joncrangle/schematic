@@ -12,9 +12,8 @@ const COMPLETE_PAGE = /<\/html\s*>(?:\s|<!--(?:(?!-->)[\s\S])*-->)*$/i;
 const STAMP =
   "(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\\.?,?\\s+)?([a-z]{3})[a-z]*\\.?\\s+([0-9]{1,2}),?\\s+([0-9]{4})\\s+([0-9]{1,2}):([0-9]{2})\\s*([ap])m";
 const PERIOD = new RegExp(`^${STAMP}\\s*-\\s*(?:until further notice|${STAMP})$`, "i");
-const ROUTE = /^[0-9A-Z]{1,5}$/i;
+const ROUTE = /^[0-9]{1,3}[A-Za-z]?$/;
 const COUNT = /^([0-9]+) Alerts?$/i;
-const DIGIT = /[0-9]/;
 /** A section title that names advisories without stating one. */
 const SECTION_TITLE = /\balerts (?:&|and) detours\b/gi;
 const ADVISORY =
@@ -127,9 +126,9 @@ export function decodeRouteAccordionAlerts(
   const alerts = new Map<string, GenericAlert & { routeIds: string[] }>();
   for (const group of groups) {
     const numbers = byClass(group, "route-number");
-    const label = numbers.length === 1 ? plain(numbers[0]).toUpperCase() : "";
-    // A label without a digit may name the whole network, so it must not narrow its notices.
-    const route = ROUTE.test(label) && DIGIT.test(label) ? label : undefined;
+    const label = numbers.length === 1 ? plain(numbers[0]) : "";
+    // Only a plain route number narrows its notices; any other label may name the whole network.
+    const route = ROUTE.test(label) ? label.toUpperCase() : undefined;
     const items = byClass(group, "alert-item");
     grouped += items.length;
     const counts = byClass(group, "number-alerts");

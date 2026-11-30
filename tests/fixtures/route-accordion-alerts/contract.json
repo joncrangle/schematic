@@ -276,6 +276,62 @@
       ]
     },
     {
+      "name": "reads the route label \"24HR\" as network scope",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\">24HR</span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nRoute 7 buses follow a sample detour<br />Buses use Sample Road &amp; Pine.</li></ul></div></div>&nbsp;</div></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#ccf9a903",
+          "title": "Route 7 buses follow a sample detour",
+          "description": "Route 7 buses follow a sample detour\nBuses use Sample Road & Pine.",
+          "startsAt": 1772463600000,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "reads the route label \"ALL24\" as network scope",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\">ALL24</span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nRoute 7 buses follow a sample detour<br />Buses use Sample Road &amp; Pine.</li></ul></div></div>&nbsp;</div></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#ccf9a903",
+          "title": "Route 7 buses follow a sample detour",
+          "description": "Route 7 buses follow a sample detour\nBuses use Sample Road & Pine.",
+          "startsAt": 1772463600000,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "reads the route label \"2026\" as network scope",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\">2026</span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nRoute 7 buses follow a sample detour<br />Buses use Sample Road &amp; Pine.</li></ul></div></div>&nbsp;</div></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#ccf9a903",
+          "title": "Route 7 buses follow a sample detour",
+          "description": "Route 7 buses follow a sample detour\nBuses use Sample Road & Pine.",
+          "startsAt": 1772463600000,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "reads the route label \"ſ7\" as network scope",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\">ſ7</span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nRoute 7 buses follow a sample detour<br />Buses use Sample Road &amp; Pine.</li></ul></div></div>&nbsp;</div></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#ccf9a903",
+          "title": "Route 7 buses follow a sample detour",
+          "description": "Route 7 buses follow a sample detour\nBuses use Sample Road & Pine.",
+          "startsAt": 1772463600000,
+          "routeIds": []
+        }
+      ]
+    },
+    {
       "name": "never narrows a network notice listed after a routed copy",
       "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\">8</span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nRoute 7 buses follow a sample detour<br />Buses use Sample Road &amp; Pine.</li></ul></div></div><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\">All</span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nRoute 7 buses follow a sample detour<br />Buses use Sample Road &amp; Pine.</li></ul></div></div>&nbsp;</div></main></body></html>",
       "partial": true,
