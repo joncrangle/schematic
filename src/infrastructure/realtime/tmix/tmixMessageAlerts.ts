@@ -26,8 +26,8 @@ import type { TmixStopResponse } from "./tmixCallsDecoder";
  *   unreliable for direction, so it is never read for one.
  * - **Completeness.** A stop that failed, answered with no content, or was left
  *   unpolled by the budget makes the whole read incomplete. An incomplete read
- *   is never an all-clear: the feed is marked `partial`, which surfaces as a
- *   stale source.
+ *   is never an all-clear: the feed is marked `partial` and `stale`, which
+ *   surfaces as a stale source that pushes nothing.
  */
 
 /** One representative stop and the routes the manifest declares it serves. */
@@ -155,6 +155,7 @@ export function buildTmixMessageFeed(
       startsAt: 0,
       updatedAt: options.now,
     })),
-    ...(complete ? {} : { partial: true }),
+    // An unread stop is a failed read, even from a source that only ever covers part.
+    ...(complete ? {} : { partial: true, stale: true }),
   };
 }

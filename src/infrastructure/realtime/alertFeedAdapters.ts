@@ -1256,7 +1256,7 @@ const anyRideMessagesAdapter = (
       // The proxy marks an incomplete or unreachable upstream via Warning.
       onResponse: (feed, response) => {
         const { stale } = applyResponseFreshness(feed, response);
-        return { ...feed, partial: feed.partial || stale, stale };
+        return { ...feed, partial: feed.partial || stale, stale: feed.stale || stale };
       },
       decode: (bytes) =>
         Effect.try({

@@ -547,7 +547,8 @@
           }
         }
       ],
-      "partial": true
+      "partial": true,
+      "stale": true
     }
   },
   {
@@ -584,7 +585,8 @@
       "tripUpdates": [],
       "vehiclePositions": [],
       "alerts": [],
-      "partial": true
+      "partial": true,
+      "stale": true
     }
   },
   {
@@ -657,7 +659,8 @@
           }
         }
       ],
-      "partial": true
+      "partial": true,
+      "stale": true
     }
   },
   {
