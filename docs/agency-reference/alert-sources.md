@@ -564,10 +564,10 @@ advisories. Every card is current unless its toggle caption starts with
 opening with a wholly bold line separate the notices in a card body: the first
 line is the title. A bold line ending in a colon or a bold paragraph directly
 after a title does not start a notice, and a bare repeat of the previous title is
-ignored. A section holding only media becomes a notice titled with the board
-heading. Text or media the board holds outside a card body, including in a
-current card header beside its toggle button, becomes a notice too. The board
-heading and archived cards are left out.
+ignored, as is all `noscript` content. A section holding only media becomes a
+notice titled with the board heading. Text or media the board holds outside a
+card body, including in a current card header beside its toggle button, becomes a
+notice too. The board heading and archived cards are left out.
 
 No wording is read for route scope, stop scope, dates or impact. Every notice
 carries no routes, sends `stopScoped: false`, has no start or end, carries
@@ -697,6 +697,12 @@ These run after decoding, for direct and daemon sources alike:
 - **`stopScoped: false`** from a source forbids station scope, whether it would
   come from wording or from stop selectors, and segment scope inferred from
   station names in prose. A denial wins when copies merge.
+- **Partial-bay selections.** An alert whose effect is `NO_SERVICE` or one Core
+  does not map (unstated, `UNKNOWN_EFFECT`, `OTHER_EFFECT`) reads degraded,
+  whatever its wording or rules say, when it selects only indexed stops and only
+  some bays of each matched station. If it lists routes, they must cover every
+  route at those stations. With `stopScoped: false` it can still read severe from
+  its rules, effect or wording, and never reads below degraded.
 - **Equipment notices** stay station-scoped unless other wording reaches
   further, when the source leaves `stopScoped` unset. A `between A and B` clause
   naming neither of the outage's own stations adds the stations it names, and

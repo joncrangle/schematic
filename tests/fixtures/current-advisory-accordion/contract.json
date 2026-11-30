@@ -173,6 +173,17 @@
       ]
     },
     {
+      "name": "reads nothing from noscript fallbacks",
+      "html": "<!doctype html><html><body><div class=\"accordion\"><h2 class=\"widget-title\">Sample Transit Advisories</h2><noscript><p>Turn on scripts</p></noscript><div class=\"card\"><div class=\"card-header\"><h2><button type=\"button\"> </button></h2></div><div class=\"card-body\"><h3>Quay detour</h3><p>Buses use Mill Street.<noscript><b>Enable scripts</b> &amp; reload</noscript></p><noscript><img src=\"/pixel.png\"><h3>Script fallback</h3></noscript><ul><li>Use the temporary stop.<noscript><p>Hidden</p></noscript></li></ul><p><noscript><strong>Hidden title</strong></noscript></p></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#quay-detour",
+          "title": "Quay detour",
+          "description": "Buses use Mill Street.\nUse the temporary stop.\n[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
       "name": "fails a page without an advisory board",
       "html": "<!doctype html><html><body><p>Moved</p></body></html>",
       "error": true

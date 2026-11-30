@@ -1,8 +1,10 @@
 import { Effect } from "effect";
 import { describe, expect, it } from "vitest";
+import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import { decodeCurrentAdvisoryAccordion } from "~/infrastructure/realtime/currentAdvisoryAccordionParser";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import contract from "../fixtures/current-advisory-accordion/contract.json";
+import { makeTestProvider } from "../helpers/agency-fixtures";
 
 const { now, source, notice: shared } = contract;
 const decode = (html: string) => decodeCurrentAdvisoryAccordion(html, source, now);
@@ -38,4 +40,29 @@ it("never reports the board as a live read", async () => {
       }),
     ),
   ).resolves.toMatchObject({ freshness: "stale" });
+});
+
+const rated = makeTestProvider({
+  alertInterpretation: {
+    lineIds: ["5"],
+    rules: [
+      {
+        match: { sourceField: "category", sourceValue: shared.category },
+        result: { kind: "suspension", severity: "severe" },
+      },
+    ],
+  },
+}).manifest;
+
+it.each([
+  "Route 5 stop temporarily relocated",
+  "Jan. 10, 2020 detour has ended",
+  "Effective May 3, 2031: Pier Street notice",
+])("rates a notice severe, systemwide and active under a category rule: %s", (title) => {
+  const html = `<html><body><div class="accordion"><h2 class="widget-title">Sample Advisories</h2><div class="card"><div class="card-header"><button> </button></div><div class="card-body"><h3>${title}</h3></div></div></div></body></html>`;
+  const snapshot = interpretSnapshot(decode(html), { agencyId: "sample", manifest: rated, now });
+
+  expect(snapshot.alerts).toMatchObject([
+    { scope: "network", severity: "severe", lifecycle: "active" },
+  ]);
 });

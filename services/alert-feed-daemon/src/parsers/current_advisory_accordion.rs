@@ -238,12 +238,32 @@ fn add(notices: &mut Vec<Notice>, sections: Vec<Section>, heading: &str, source:
     }
 }
 
+/// `<noscript>` never renders for a scripted rider, and each twin serializes it differently.
+fn drop_noscript(document: &mut Html) {
+    let ids: Vec<_> = document
+        .tree
+        .nodes()
+        .filter(|node| {
+            node.value()
+                .as_element()
+                .is_some_and(|element| element.name() == "noscript")
+        })
+        .map(|node| node.id())
+        .collect();
+    for id in ids {
+        if let Some(mut node) = document.tree.get_mut(id) {
+            node.detach();
+        }
+    }
+}
+
 /// Returns every current notice as systemwide, with no stated period.
 pub fn decode(html: &str, source: &str) -> Result<Value, io::Error> {
     if !is_complete(html) {
         return Err(io::Error::other("Truncated advisory page"));
     }
-    let document = Html::parse_document(html);
+    let mut document = Html::parse_document(html);
+    drop_noscript(&mut document);
     let selector = |name: &str| Selector::parse(name).unwrap();
     let (board_title, card_selector, header_selector, button, body_selector, media) = (
         selector(".widget-title"),

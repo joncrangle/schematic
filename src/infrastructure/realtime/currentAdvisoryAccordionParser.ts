@@ -42,6 +42,12 @@ const byClass = (node: Node, name: string) =>
   );
 const plain = (node: Element) => stripHtml(serializeOuter(node)).replace(/\s+/gu, " ").trim();
 
+/** `<noscript>` never renders for a scripted rider, and the daemon serializes it differently. */
+function dropNoscript(node: Element | DefaultTreeAdapterTypes.Document): void {
+  node.childNodes = node.childNodes.filter((child) => child.nodeName !== "noscript");
+  for (const child of node.childNodes) if ("childNodes" in child) dropNoscript(child);
+}
+
 /** Whether a paragraph's first line is wholly bold, which editors use as a notice title. */
 function opensBold(paragraph: Element): boolean {
   let seen = false;
@@ -129,7 +135,9 @@ export function decodeCurrentAdvisoryAccordion(
   now: number,
 ): DecodedFeed {
   if (!COMPLETE_PAGE.test(html)) throw new Error("Truncated advisory page");
-  const boards = byClass(parse(html), "accordion").flatMap((board) => {
+  const document = parse(html);
+  dropNoscript(document);
+  const boards = byClass(document, "accordion").flatMap((board) => {
     const title = byClass(board, "widget-title").find((element) =>
       ADVISORY_TITLE.test(plain(element)),
     );

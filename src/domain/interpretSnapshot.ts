@@ -233,19 +233,29 @@ function classifyAlert(
   // When an alert only closes a subset of platforms at multi-platform stations
   // (and other platforms remain open), it is a platform relocation or partial closure.
   // A published non-suspension effect already states the alert's meaning.
-  // A source that denies stop scope means more than the platforms another copy selects.
-  if (
-    alert.stopScoped !== false &&
+  const partialClosure =
     (!structured || structured.kind === "suspension") &&
     isPartialPlatformClosure(
       alert.affectedStations,
       [...(alert.routeIds ?? []), ...(alert.lineId ? [alert.lineId] : [])],
       options.stationIndex,
-    )
-  ) {
-    return { kind: "delay", severity: "degraded" };
-  }
+    );
+  const partialImpact: AlertClassification = { kind: "delay", severity: "degraded" };
+  if (partialClosure && alert.stopScoped !== false) return partialImpact;
 
+  const stated = classifyStatement(alert, options, baselineRules, structured);
+  // A source that denies stop scope means more than the platforms another copy
+  // selects, so it may read worse than a partial closure but never better.
+  return partialClosure && stated.severity !== "severe" ? partialImpact : stated;
+}
+
+/** What an alert's rules, effect and wording state, apart from the platforms it selects. */
+function classifyStatement(
+  alert: GenericAlert,
+  options: InterpretSnapshotOptions,
+  baselineRules: readonly AlertInterpretationRule[],
+  structured: AlertClassification | undefined,
+): AlertClassification {
   const matchingRule = interpretationRules(options)
     .map((rule, index) => ({ rule, index }))
     .filter(({ rule }) => ruleMatches(alert, rule))
