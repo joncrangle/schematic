@@ -1,3 +1,5 @@
+import { spawnSync } from "node:child_process";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   classifySurfaceAlert,
@@ -285,7 +287,13 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     ["a plural shuttle label glued to a prefixed id", "ShuttlesN7 detour", "N7", true],
     ["a word ending in a connector", "BrandM1 buses detoured", "M1", false],
     ["a prefixed id after a glued connector", "M2andSIM1 detoured", "M1", false],
-    ["a singular bay pair", "Board at Bay 5 & 6", "6", false],
+    ["an id glued after a multi-letter branch", "Q4XYZandQ20 detoured", "Q20", true],
+    ["a route after a single bay and a connector", "Board at Bay 3 and 12 detour", "12", true],
+    ["a number after a single bay and an ampersand", "Board at Bay 5 & 6", "6", true],
+    ["a route after a bay pair and a comma", "From Bays 5 and 6, and 7 is detoured", "7", true],
+    ["a route after a second connector", "From Bays 5 and 6 and 12 detour", "12", true],
+    ["a route ending an unclosed bay list", "Terminal Bays 1, 2, 3, 504 detour", "504", true],
+    ["a route after one bay and a serial comma", "From Bays 5, and 7 detoured", "7", true],
     ["the middle of a bay list", "Buses leave from Bays 5, 6 and 7", "6", false],
     ["the end of a bay list", "Buses leave from Bays 5, 6 and 7", "7", false],
     ["the end of a serial-comma bay list", "Buses leave from Bays 5, 6, and 7", "7", false],
@@ -297,6 +305,30 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     const alerts = [makeAlert({ title: text, description })];
     const matched = matchAlertsForRoute(routeId, alerts);
     expect(matched.length > 0).toBe(shouldMatch);
+  });
+
+  // The self-hosted server runs on Bun, whose regex engine gives up where Node's does not.
+  it("reads a route after a very long bay list under Bun", () => {
+    const script = `
+      import { matchAlertsForRoute } from "./src/domain/surface/surfaceAlerts.ts";
+      import { makeAgencyAlert } from "./tests/helpers/fixtures.ts";
+      const lists = [
+        "at bays " + "1, ".repeat(2000),
+        "at bays " + "1 and ".repeat(2000),
+        ("at bays " + "1, ".repeat(20) + "and 1 ").repeat(500),
+      ];
+      const found = lists.map((list) => {
+        const title = list + "x route 1";
+        return matchAlertsForRoute("1", [makeAgencyAlert({ title })]).length;
+      });
+      console.log(JSON.stringify(found));
+    `;
+    const result = spawnSync("bun", ["-e", script], {
+      cwd: resolve(import.meta.dirname, "../.."),
+      encoding: "utf8",
+    });
+    expect(result.stderr).toBe("");
+    expect(JSON.parse(result.stdout)).toEqual([1, 1, 1]);
   });
 
   it("excludes alerts with kind accessibility even if route number matches", () => {

@@ -185,24 +185,43 @@ export function createPatternCache(
   };
 }
 
-const BAY_NUMBER = "[ \\t:#-]*\\d+[ \\t]*";
 // A bay is a platform label only where one can start; "North Bay 3" names a place.
 const BAY_LABEL =
-  "(?:^|[-:]|\\b(?:at|from|to|stn\\.?|station|terminal|transit cent(?:er|re)|platform|gate))" +
-  // A comma after a list's "and" ends it, so a route written next is kept.
-  `[ \\t]*\\bbay(?:s(?:${BAY_NUMBER},)*)?(?:${BAY_NUMBER}(?:,[ \\t]*)?(?:and|&))*[ \\t:#-]*`;
+  /(?:^|[-:]|\b(?:at|from|to|stn\.?|station|terminal|transit cent(?:er|re)|platform|gate))[ \t]*\bbay(s?)[ \t:#-]*(?=\d)/gimu;
+// Each reads one number and its separator, ending where the next number starts.
+const BAY_COMMA = /\d+[ \t]*,[ \t:#-]*(?=\d)/y;
+const BAY_CLOSE = /\d+[ \t]*(,[ \t]*)?(?:and|&)[ \t:#-]*(?=\d)/iy;
+
+// Read list by list: Bun reports no match when one pattern backtracks through long lists.
+function bayNumberStarts(text: string): ReadonlySet<number> {
+  const starts = new Set<number>();
+  for (const label of text.matchAll(BAY_LABEL)) {
+    let next = label.index + label[0].length;
+    const list = [next];
+    const plural = label[1] !== "";
+    BAY_COMMA.lastIndex = next;
+    while (plural && BAY_COMMA.test(text)) list.push((next = BAY_COMMA.lastIndex));
+    BAY_CLOSE.lastIndex = next;
+    const close = plural ? BAY_CLOSE.exec(text) : null;
+    // Only a plural list closed by one "and" is all bays; any other number may be a route.
+    if (close && (list.length > 1 || !close[1])) list.push(BAY_CLOSE.lastIndex);
+    else list.length = 1;
+    for (const start of list) starts.add(start);
+  }
+  return starts;
+}
 
 // Whole route tokens: never part of a longer number ("9" in "95"), a street
-// ordinal, a bay label, or another prefixed route ("M1" in "SIM1"). Letters may
-// otherwise touch the token, as operators glue branches and words onto ids.
+// ordinal, or another prefixed route ("M1" in "SIM1"). Letters may otherwise
+// touch the token, as operators glue branches and words onto ids.
 // Route ids are a small finite set, so hot loops never recompile.
 const routeTokenPattern = createPatternCache((key) => {
   const start = /^\d/.test(key)
-    ? // A clock hour after "bay" ("Thunder Bay 2:30") is not a route either.
-      `(?<!\\d|${BAY_LABEL})(?!(?<=\\bbays?[ \\t]+)${key}:[0-5]\\d)`
+    ? // A clock hour after "bay" ("Thunder Bay 2:30") is not a route.
+      `(?<!\\d)(?!(?<=\\bbays?[ \\t]+)${key}:[0-5]\\d)`
     : /^\p{L}.*\d/u.test(key)
       ? // A label or a list's "and" may be glued on ("M2andM3"); "BrandM1" is neither.
-        "(?:(?<![\\p{L}\\d])|(?<=routes?|rtes?|rts?|bus|buses|shuttles?|(?:(?<![\\p{L}\\d])|\\d\\p{L}?)and))"
+        "(?:(?<![\\p{L}\\d])|(?<=routes?|rtes?|rts?|bus|buses|shuttles?|(?:(?<![\\p{L}\\d])|\\d\\p{L}{0,3})and))"
       : "(?<!\\d)";
   // Only the number's own ordinal suffix excludes it ("21st", "8TH"), so
   // "5St. Clair" is route 5 glued to a street name. A route label before the
@@ -213,7 +232,7 @@ const routeTokenPattern = createPatternCache((key) => {
   const end = /\d$/.test(key)
     ? `(?!\\d)(?:(?<=\\b(?:routes?|rtes?|rts?|bus|buses)[ \\t#-]*${key})|(?!${suffix}(?!\\p{L})))`
     : "(?!\\d)";
-  return new RegExp(`${start}${key}${end}`, "imu");
+  return new RegExp(`${start}${key}${end}`, "gimu");
 });
 
 /**
@@ -332,7 +351,8 @@ function matchRouteAlerts(
       continue;
     }
 
-    if (routeToken.test(text)) {
+    const bays = bayNumberStarts(text);
+    if (Array.from(text.matchAll(routeToken)).some((match) => !bays.has(match.index))) {
       matching.push(alert);
     }
   }
