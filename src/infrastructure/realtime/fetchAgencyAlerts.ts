@@ -39,6 +39,7 @@ export { AlertFetchError, alertError };
 export interface FetchAgencyAlertsOptions {
   readonly sourceAgencyIds?: readonly string[];
   readonly includedRouteIds?: readonly string[];
+  readonly excludedRouteIds?: readonly string[];
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly identityGeneration?: string;
   readonly agencyId: string;
@@ -344,6 +345,7 @@ function alertFeedContext(
     identityGeneration: options.identityGeneration,
     sourceAgencyIds: options.sourceAgencyIds,
     includedRouteIds: options.includedRouteIds,
+    excludedRouteIds: options.excludedRouteIds,
     hostingTarget,
     sourceTypes: options.sourceTypes,
     requestCache: options.requestCache,

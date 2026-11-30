@@ -210,6 +210,7 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     { sourceAgencyIds: undefined, format: "protobuf" as const },
     { sourceAgencyIds: ["operator-a"], format: "protobuf" as const },
     { sourceAgencyIds: undefined, format: "json" as const },
+    { sourceAgencyIds: ["operator-a"], format: "json" as const },
   ])(
     "decodes only included routes from a shared $format alert feed, agencies=$sourceAgencyIds",
     async ({ sourceAgencyIds, format }) => {
@@ -225,6 +226,8 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
         { id: "other-route", selectors: [{ agencyId: "operator-a", routeId: "Z" }] },
         { id: "other-trip", selectors: [{ tripId: "z-trip" }] },
         { id: "other-stop", selectors: [{ stopId: "Q" }] },
+        // A listed route that is also excluded stays out.
+        { id: "excluded-route", selectors: [{ routeId: "X" }] },
       ];
       const body =
         format === "protobuf"
@@ -241,6 +244,7 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
                 alert: {
                   effect,
                   informed_entity: selectors.map((selector) => ({
+                    agency_id: selector.agencyId,
                     route_id: selector.routeId,
                     stop_id: selector.stopId,
                     ...(selector.tripId ? { trip: { trip_id: selector.tripId } } : {}),
@@ -252,7 +256,8 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
         fetchAgencyAlerts({
           agencyId: "sample",
           sources: [{ type: "gtfs-rt", url: `https://sample.test/included.${format}`, format }],
-          includedRouteIds: ["A"],
+          includedRouteIds: ["A", "X"],
+          excludedRouteIds: ["X"],
           sourceAgencyIds,
           getSourceAgencyScope: () =>
             Effect.succeed({ routeIds: new Set(["A"]), stopIds: new Set(["S"]) }),
@@ -271,6 +276,34 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
         "ours-trip",
       ]);
       expect(snapshot.alerts.find((alert) => alert.id === "mixed")?.affectedRouteIds).toEqual(["A"]);
+    },
+  );
+
+  it.each([{ includedRouteIds: undefined }, { includedRouteIds: ["A"] }])(
+    "rejects another operator's selector from a shared JSON alert feed, include=$includedRouteIds",
+    async ({ includedRouteIds }) => {
+      const body = JSON.stringify({
+        header: { gtfs_realtime_version: "2.0", timestamp: NOW / 1000 },
+        entity: ["operator-a", "operator-b"].map((agencyId) => ({
+          id: agencyId,
+          alert: { effect: 1, informed_entity: [{ agency_id: agencyId, route_id: "A" }] },
+        })),
+      });
+      const snapshot = await Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources: [{ type: "gtfs-rt", url: "https://sample.test/shared.json", format: "json" }],
+          sourceAgencyIds: ["operator-a"],
+          includedRouteIds,
+          getSourceAgencyScope: () =>
+            Effect.succeed({ routeIds: new Set(["A"]), stopIds: new Set<string>() }),
+          fetch: vi.fn(async () => new Response(body)),
+          now: () => NOW,
+          timeZone: "UTC",
+          hostingTarget: "self-hosted",
+        }),
+      );
+      expect(snapshot.alerts.map((alert) => alert.id)).toEqual(["operator-a"]);
     },
   );
 

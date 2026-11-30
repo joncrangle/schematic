@@ -52,6 +52,7 @@ const TripSelectorSchema = Schema.Struct({
 });
 
 const EntitySelectorSchema = Schema.Struct({
+  agency_id: Schema.optional(Schema.NullOr(Schema.String)),
   trip: Schema.optional(Schema.NullOr(TripSelectorSchema)),
   direction_text: Schema.optional(Schema.String),
   direction_id: Schema.optional(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))),
@@ -192,6 +193,7 @@ function scopeSharedEntities(feed: FeedMessage, payload: unknown, shared?: Share
           const resolved = tripId ? trips.get(tripId)?.routeId : undefined;
           const stopId = id(selector.stop_id);
           const admits = admitsAlertSelector(shared.scope, {
+            agencyId: selector.agency_id?.trim() || undefined,
             routeId: published ?? resolved,
             routeFromTrip: !published && resolved !== undefined,
             tripId,

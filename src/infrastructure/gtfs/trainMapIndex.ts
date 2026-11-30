@@ -1,16 +1,15 @@
 import type { TrainMapGtfsIndex } from "~/agencies/types";
 import { processArchiveCsv, readGtfsArchive } from "./archive";
-import { gtfsRouteSelection } from "./routeScope";
+import { gtfsRouteSelection, type GtfsRouteScope } from "./routeScope";
 
 /** Trains keep only route and direction because one number can end at several terminals. */
 export async function buildTrainMapGtfsIndex(
   archives: readonly Uint8Array[],
-  sourceAgencyIds?: readonly string[],
-  includedRouteIds?: readonly string[],
+  scope: Omit<GtfsRouteScope, "routeTypes"> = {},
 ): Promise<TrainMapGtfsIndex> {
   const stops: Record<string, TrainMapGtfsIndex["stops"][string]> = {};
   const trains: Record<string, TrainMapGtfsIndex["trains"][string]> = {};
-  const selectsRoute = gtfsRouteSelection({ sourceAgencyIds, includedRouteIds });
+  const selectsRoute = gtfsRouteSelection(scope);
   for (const bytes of archives) {
     const archive = readGtfsArchive(bytes);
     let agencyTimeZone = "";

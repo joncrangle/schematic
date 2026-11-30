@@ -170,6 +170,22 @@ it.each([{ sourceAgencyIds: ["operator-a"] }, { includedRouteIds: ["route-a"] }]
   },
 );
 
+it.each([
+  ["json", { includedRouteIds: ["route-a"] }, true],
+  ["json", { sourceAgencyIds: ["operator-a"] }, true],
+  ["json", {}, false],
+  ["protobuf", {}, true],
+] as const)(
+  "publishes trip membership for a %s alert feed scoped by %o: %s",
+  (format, scope, trips) => {
+    const provider = makeTestProvider({
+      staticTopology: { source: "seed", ...scope },
+      alerts: [{ type: "gtfs-rt", url: "https://sample.test/alerts", format }],
+    });
+    expect(alertIdentityNeeds(provider).trips).toBe(trips);
+  },
+);
+
 it("limits asset reads across simultaneous agency lookups", async () => {
   const { files, catalog } = concurrentAssets();
   const finish: (() => void)[] = [];

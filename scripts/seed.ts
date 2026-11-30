@@ -419,11 +419,7 @@ async function seedAgencyTargets(
     rewriteManifestFeed(manifestPath, "tsimobile", (feed) => ({ ...feed, gtfsIndex }));
   }
   if (provider?.realtime?.feeds.some((feed) => feed.kind === "train_map")) {
-    const gtfsIndex = await buildTrainMapGtfsIndex(
-      zipBuffers,
-      config.sourceAgencyIds,
-      config.includedRouteIds,
-    );
+    const gtfsIndex = await buildTrainMapGtfsIndex(zipBuffers, config);
     rewriteManifestFeed(manifestPath, "train_map", (feed) => ({ ...feed, gtfsIndex }));
   }
   if (provider?.realtime?.feeds.some((feed) => feed.kind === "station_timetables")) {

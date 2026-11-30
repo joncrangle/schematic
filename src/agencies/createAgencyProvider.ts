@@ -149,6 +149,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
             identityGeneration: ctx.identityGeneration,
             sourceAgencyIds: staticTopology.sourceAgencyIds,
             includedRouteIds: staticTopology.includedRouteIds,
+            excludedRouteIds: staticTopology.excludedRouteIds,
             sourceTypes: ctx.alertSourceTypes,
             conditionalCache: ctx.alertConditionalCache,
             hostLimiter: ctx.alertHostLimiter,

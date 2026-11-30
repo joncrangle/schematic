@@ -111,6 +111,7 @@ export interface AlertFeedContext {
   readonly hostLimiter?: import("../http/hostConcurrency").HostConcurrencyLimiter;
   readonly sourceAgencyIds?: readonly string[];
   readonly includedRouteIds?: readonly string[];
+  readonly excludedRouteIds?: readonly string[];
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly identityGeneration?: string;
   readonly sourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScope;
@@ -370,9 +371,12 @@ const sharedFeedScope = (ctx: AlertFeedContext) =>
         ...(ctx.sourceAgencyIds ? { agencyIds: new Set(ctx.sourceAgencyIds) } : {}),
       };
     }
-    return ctx.includedRouteIds
-      ? { ...scope, includedRouteIds: new Set(ctx.includedRouteIds) }
-      : scope;
+    if (!ctx.includedRouteIds) return scope;
+    return {
+      ...scope,
+      includedRouteIds: new Set(ctx.includedRouteIds),
+      excludedRouteIds: new Set(ctx.excludedRouteIds),
+    };
   });
 
 const gtfsRtAdapter = (
@@ -408,8 +412,7 @@ const gtfsRtAdapter = (
         ? Effect.fail(new Error("Empty GTFS-RT alert feed body"))
         : source.format === "json"
           ? Effect.gen(function* () {
-              // The JSON mapping carries no operator ids, so only an include list scopes it.
-              const scope = ctx.includedRouteIds ? yield* sharedFeedScope(ctx) : undefined;
+              const scope = yield* sharedFeedScope(ctx);
               return yield* decodeGtfsRealtimeJsonAlertFeed(
                 bytes,
                 ctx.now(),
