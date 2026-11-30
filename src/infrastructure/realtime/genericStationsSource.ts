@@ -52,7 +52,7 @@ import { createTsimobileStationsSource } from "./tsimobile/tsimobileSource";
 import { createTrainMapStationsSource } from "./trainMap/trainMapSource";
 import { createStationTimetablesStationsSource } from "./stationTimetables/stationTimetablesSource";
 import { createFerrySailingStationsSource } from "./ferrySailings/ferrySailingSource";
-import { decodeStationTripUpdates } from "./stationTripDecoder";
+import { decodeStationTripUpdates, readStationCallStatus } from "./stationTripDecoder";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
 import { dropsScheduleOnlyPredictions, fetchTrackedTripIds } from "./trackedTrips";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
@@ -113,6 +113,13 @@ const STATION_EDGE_CACHE_TTL_SECONDS = Math.ceil(STATION_FEED_CACHE_TTL_MS / 1_0
 
 type StationArrivals = ReadonlyMap<string, readonly ArrivalPrediction[]>;
 
+function filterStationArrivals(
+  arrivals: StationArrivals,
+  keep: (prediction: ArrivalPrediction) => boolean,
+): StationArrivals {
+  return new Map([...arrivals].map(([stopId, predictions]) => [stopId, predictions.filter(keep)]));
+}
+
 /** Retain last-good trips absent from an incomplete read; current estimates win by identity. */
 function mergeStationArrivals(
   previous: StationArrivals,
@@ -123,7 +130,8 @@ function mergeStationArrivals(
     for (const [stopId, predictions] of source) {
       const byIdentity = byStop.get(stopId) ?? new Map<string, ArrivalPrediction>();
       for (const prediction of predictions) {
-        const identity = `${prediction.tripId}\u0000${prediction.routeId}\u0000${prediction.directionId}`;
+        // The sequence keeps a loop trip's visits to one stop apart.
+        const identity = `${prediction.tripId}\u0000${prediction.routeId}\u0000${prediction.directionId}\u0000${prediction.stopSequence}`;
         byIdentity.set(identity, prediction);
       }
       byStop.set(stopId, byIdentity);
@@ -326,20 +334,34 @@ function getEdgeCache(): EdgeCache | undefined {
   return cacheStorage?.default;
 }
 
-function edgeCacheKey(agencyId: string, feeds: readonly RealtimeFeedConfig[]): Request {
+/** A cached read holds only its own stops; hashed because a full network outgrows a URL. */
+async function edgeCacheKey(
+  agencyId: string,
+  feeds: readonly RealtimeFeedConfig[],
+  stopIds: ReadonlySet<string>,
+): Promise<Request> {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(JSON.stringify([...stopIds].sort())),
+  );
   const url = new URL("https://schematic-edge-cache.invalid/station-trip-updates");
   url.searchParams.set("agency", agencyId);
   url.searchParams.set("feeds", JSON.stringify(feeds));
+  url.searchParams.set(
+    "stops",
+    Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join(""),
+  );
   return new Request(url);
 }
 
 async function readEdgeCachedArrivals(
   agencyId: string,
   feeds: readonly RealtimeFeedConfig[],
+  stopIds: ReadonlySet<string>,
 ): Promise<StationArrivals | undefined> {
   const cache = getEdgeCache();
   if (!cache) return undefined;
-  const response = await cache.match(edgeCacheKey(agencyId, feeds));
+  const response = await cache.match(await edgeCacheKey(agencyId, feeds, stopIds));
   if (!response) return undefined;
   const entries = (await response.json()) as readonly [string, readonly ArrivalPrediction[]][];
   if (!Array.isArray(entries)) return undefined;
@@ -349,12 +371,13 @@ async function readEdgeCachedArrivals(
 async function writeEdgeCachedArrivals(
   agencyId: string,
   feeds: readonly RealtimeFeedConfig[],
+  stopIds: ReadonlySet<string>,
   arrivals: StationArrivals,
 ): Promise<void> {
   const cache = getEdgeCache();
   if (!cache) return;
   await cache.put(
-    edgeCacheKey(agencyId, feeds),
+    await edgeCacheKey(agencyId, feeds, stopIds),
     new Response(JSON.stringify([...arrivals.entries()]), {
       headers: {
         "Cache-Control": `public, max-age=${STATION_EDGE_CACHE_TTL_SECONDS}`,
@@ -595,7 +618,12 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   );
   const relevantStopIds = declaredPlatformIds.size > 0 ? declaredPlatformIds : undefined;
 
-  type StationArrivalsResult = { readonly byStop: StationArrivals; readonly stale: boolean };
+  type StationArrivalsResult = {
+    readonly byStop: StationArrivals;
+    readonly stale: boolean;
+    /** Whether a partial read allows an earlier read's call to stay. */
+    readonly retains?: (prediction: ArrivalPrediction) => boolean;
+  };
   type StationArrivalsState = {
     readonly byStop: StationArrivals;
     readonly generatedAt: number;
@@ -641,7 +669,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const edgeCached = usesStaticPredictions
       ? undefined
       : yield* Effect.promise(() =>
-          readEdgeCachedArrivals(opts.agencyId, tripFeeds).catch(() => undefined),
+          readEdgeCachedArrivals(opts.agencyId, tripFeeds, declaredPlatformIds).catch(
+            () => undefined,
+          ),
         );
     if (edgeCached) {
       return { byStop: edgeCached, stale: false } satisfies StationArrivalsResult;
@@ -716,9 +746,14 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                             tripRoutes,
                             predictionOptions,
                           );
-                          return opts.restrictToSeededTrips
-                            ? selectSeededTrips(arrivals, tripRoutes)
-                            : arrivals;
+                          return {
+                            arrivals: opts.restrictToSeededTrips
+                              ? selectSeededTrips(arrivals, tripRoutes)
+                              : arrivals,
+                            // Deferred: only a partial read needs a second walk of the feed.
+                            callStatus: () =>
+                              readStationCallStatus(bytes, tripRoutes, predictionOptions),
+                          };
                         }),
                       ),
                     ),
@@ -771,7 +806,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     }
     const byStop = new Map<string, ArrivalPrediction[]>();
     for (const feed of usable) {
-      for (const prediction of dropCancelledTrips(feed, cancelledTripIds)) {
+      for (const prediction of dropCancelledTrips(feed.arrivals, cancelledTripIds)) {
         if (!prediction.stopId) continue;
         const values = byStop.get(prediction.stopId) ?? [];
         values.push(prediction);
@@ -780,9 +815,25 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     }
     const vehiclesFailed = vehicleRead?.failed === true;
     const partial = firstError !== undefined || vehiclesFailed;
+    let retains: StationArrivalsResult["retains"];
+    if (partial) {
+      let statuses: ReturnType<typeof readStationCallStatus>[] | undefined;
+      retains = (call) => {
+        if (cancelledTripIds.has(call.tripId)) return false;
+        // Built on the first check, so a cold isolate with no retained rows skips the walk.
+        statuses ??= usable.map((feed) => feed.callStatus());
+        return (
+          !statuses.some((status) => status.withdraws(call)) &&
+          // An unlisted trip is gone only when no unread trip feed could still list it.
+          (firstError !== undefined || statuses.some((status) => status.lists(call)))
+        );
+      };
+    }
     if (!partial && !usesStaticPredictions) {
       yield* Effect.promise(() =>
-        writeEdgeCachedArrivals(opts.agencyId, tripFeeds, byStop).catch(() => undefined),
+        writeEdgeCachedArrivals(opts.agencyId, tripFeeds, declaredPlatformIds, byStop).catch(
+          () => undefined,
+        ),
       );
     } else if (firstError !== undefined) {
       logger.warn(`${opts.agencyId} station trip feeds are partial`, {
@@ -790,7 +841,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         hasUsableFeed: true,
       });
     }
-    return { byStop: byStop as StationArrivals, stale: partial } satisfies StationArrivalsResult;
+    return {
+      byStop: byStop as StationArrivals,
+      stale: partial,
+      retains,
+    } satisfies StationArrivalsResult;
   });
 
   let arrivalsCache!: ReturnType<typeof createSwrFeedCache<StationArrivalsState>>;
@@ -804,10 +859,13 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     refresh: async () => {
       const refreshed = await Effect.runPromise(refreshArrivals);
       const previous = arrivalsCache.peek().byStop;
+      const retained = refreshed.retains
+        ? filterStationArrivals(previous, refreshed.retains)
+        : previous;
       return {
         // Partial results are useful now, but a missing feed must not erase its last-good trips.
         byStop: refreshed.stale
-          ? mergeStationArrivals(previous, refreshed.byStop)
+          ? mergeStationArrivals(retained, refreshed.byStop)
           : refreshed.byStop,
         generatedAt: Date.now(),
         stale: refreshed.stale,

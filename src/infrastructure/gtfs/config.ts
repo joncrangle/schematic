@@ -16,6 +16,7 @@ export interface GtfsProjectionConfig {
   /** Use the defaults above even when the feed publishes route colours. */
   readonly ignoreFeedRouteColors?: boolean;
   readonly sourceAgencyIds?: readonly string[];
+  readonly includedRouteIds?: readonly string[];
   readonly excludedRouteIds?: readonly string[];
   readonly routeShortNames?: Readonly<Record<string, string>>;
   readonly routeDirectionIds?: Readonly<Record<string, 0 | 1>>;
@@ -35,6 +36,7 @@ export function deriveGtfsProjectionConfig(
     | "defaultColor"
     | "defaultTextColor"
     | "ignoreFeedRouteColors"
+    | "includedRouteIds"
     | "excludedRouteIds"
     | "sourceAgencyIds"
     | "feeds"
@@ -50,6 +52,7 @@ export function deriveGtfsProjectionConfig(
       : {}),
     ...(topology.routeDirectionIds ? { routeDirectionIds: topology.routeDirectionIds } : {}),
     ...(topology.sourceAgencyIds ? { sourceAgencyIds: topology.sourceAgencyIds } : {}),
+    ...(topology.includedRouteIds ? { includedRouteIds: topology.includedRouteIds } : {}),
     ...(topology.excludedRouteIds?.length ? { excludedRouteIds: topology.excludedRouteIds } : {}),
     ...(manifest.routeShortNames ? { routeShortNames: manifest.routeShortNames } : {}),
     ...(topology.feeds?.some((feed) => feed.idNamespace || feed.stripIdPrefixPattern)

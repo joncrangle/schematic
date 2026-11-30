@@ -189,6 +189,7 @@ it("publishes deterministic schedules and retires obsolete assets without removi
         agencyId,
         sourceHash: "same-board",
         archives: [gtfsZip(files)],
+        scope: { routeTypes: new Set([3]) },
         catalogFile,
         publicDir,
         eligible: (id) => eligible.has(id),
@@ -207,6 +208,47 @@ it("publishes deterministic schedules and retires obsolete assets without removi
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+it.each([
+  ["excluded from the agency", "excluded,3,mine", { excludedRouteIds: ["excluded"] }],
+  ["owned by another source agency", "excluded,3,partner", { sourceAgencyIds: ["mine"] }],
+  ["of a mode the agency does not run", "excluded,2,mine", {}],
+  ["outside the agency include list", "excluded,3,mine", { includedRouteIds: ["R"] }],
+])("publishes no shard or index entry for a route %s", async (_reason, outside, scope) => {
+  const root = mkdtempSync(join(tmpdir(), "schedule-publication-"));
+  try {
+    const catalogFile = join(root, "catalog.json"),
+      publicDir = join(root, "public");
+    await publishSchedules({
+      agencyId: "north",
+      sourceHash: "board",
+      archives: [
+        gtfsZip({
+          ...files,
+          "routes.txt": `route_id,route_type,agency_id\nR,3,mine\n${outside}\n`,
+          "trips.txt": files["trips.txt"] + "excluded,S,X\n",
+          "stop_times.txt": files["stop_times.txt"] + "X,P,1,08:00:00,08:00:00\n",
+        }),
+      ],
+      scope: { routeTypes: new Set([3]), ...scope },
+      catalogFile,
+      publicDir,
+      eligible: () => true,
+    });
+    const catalog = JSON.parse(readFileSync(catalogFile, "utf8"));
+    expect(Object.keys(catalog.agencies.north.routes)).toEqual(["R"]);
+    const shards = readdirSync(join(publicDir, "generated/gtfs-schedules/north"));
+    expect(shards).toEqual([`${catalog.agencies.north.routes.R[0].hash}.json`]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+it("scopes routes by their identity within a namespaced feed", async () => {
+  const compiled = await compileGtfsSchedules([gtfsZip(files)], [{ idNamespace: "north" }], {
+    routeTypes: new Set([3]),
+    excludedRouteIds: ["north:R"],
+  });
+  expect([...compiled.keys()]).toEqual([]);
 });
 it.each(["constructor", "__proto__"])(
   "keeps the literal trip identity %s in the published schedule model",

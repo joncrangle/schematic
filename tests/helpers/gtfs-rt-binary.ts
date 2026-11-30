@@ -222,7 +222,7 @@ export function encodeFeed(timestampSec: number, entities: Uint8Array[]): Uint8A
  */
 export function encodeAlertEntity(options: {
   id: string;
-  selectors: readonly { routeId?: string; tripId?: string; stopId?: string }[];
+  selectors: readonly { agencyId?: string; routeId?: string; tripId?: string; stopId?: string }[];
   effect: number;
   startSec?: number;
   endSec?: number;
@@ -236,6 +236,7 @@ export function encodeAlertEntity(options: {
   }
   for (const selector of options.selectors) {
     const entity: Uint8Array[] = [];
+    if (selector.agencyId !== undefined) entity.push(encodeString(1, selector.agencyId));
     if (selector.routeId !== undefined) entity.push(encodeString(2, selector.routeId));
     if (selector.tripId !== undefined) {
       entity.push(encodeMessage(4, encodeString(1, selector.tripId)));

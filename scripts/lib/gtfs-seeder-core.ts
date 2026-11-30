@@ -92,6 +92,7 @@ export interface AgencySeedConfig {
   readonly defaultTextColor: string;
   readonly routeIdField: "id" | "short_name";
   readonly sourceAgencyIds?: readonly string[];
+  readonly includedRouteIds?: readonly string[];
   readonly excludedRouteIds?: readonly string[];
   readonly routeShortNames?: Readonly<Record<string, string>>;
   /** Canonical database filename within `scopePath`. */

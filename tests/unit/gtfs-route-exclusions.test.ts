@@ -36,6 +36,28 @@ describe("GTFS route exclusions", () => {
   });
 });
 
+describe("GTFS route include list", () => {
+  const included = deriveGtfsProjectionConfig(
+    { id: "fictional", modes: ["bus"] },
+    { routeIdField: "short_name", includedRouteIds: ["public"] },
+  );
+
+  it("seeds only the listed raw route IDs from a shared archive", async () => {
+    const topology = await projectGtfsTopology([archive], included);
+    expect(topology.routes.map((r) => r.id)).toEqual(["1"]);
+    expect(topology.stops.map((s) => s.id)).toEqual(["shared"]);
+    expect(
+      topology.route_direction_trips.flatMap((row) => JSON.parse(String(row.trip_ids))),
+    ).toEqual(["p"]);
+  });
+
+  it("invalidates the archive gate when the include list changes", async () => {
+    expect(await hashGtfsArchives([archive], included)).not.toEqual(
+      await hashGtfsArchives([archive], config()),
+    );
+  });
+});
+
 describe("GTFS route label colours", () => {
   it.each([
     ["a light route", "73d700", "73D700", "#000000"],

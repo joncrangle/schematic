@@ -1,3 +1,4 @@
+import { alertIdentityNeeds } from "../../scripts/generate-alert-identities";
 import { expect, it, vi } from "vitest";
 import * as Effect from "effect/Effect";
 import { compileAlertIdentityArtifacts } from "../../scripts/lib/alert-identity-artifacts";
@@ -160,6 +161,30 @@ function concurrentAssets() {
   }
   return { files, catalog: { version: 1, agencies } };
 }
+
+it.each([{ sourceAgencyIds: ["operator-a"] }, { includedRouteIds: ["route-a"] }])(
+  "publishes membership for an agency scoping shared alerts by %o",
+  (scope) => {
+    const provider = makeTestProvider({ staticTopology: { source: "seed", ...scope } });
+    expect(alertIdentityNeeds(provider).scope).toBe(true);
+  },
+);
+
+it.each([
+  ["json", { includedRouteIds: ["route-a"] }, true],
+  ["json", { sourceAgencyIds: ["operator-a"] }, true],
+  ["json", {}, false],
+  ["protobuf", {}, true],
+] as const)(
+  "publishes trip membership for a %s alert feed scoped by %o: %s",
+  (format, scope, trips) => {
+    const provider = makeTestProvider({
+      staticTopology: { source: "seed", ...scope },
+      alerts: [{ type: "gtfs-rt", url: "https://sample.test/alerts", format }],
+    });
+    expect(alertIdentityNeeds(provider).trips).toBe(trips);
+  },
+);
 
 it("limits asset reads across simultaneous agency lookups", async () => {
   const { files, catalog } = concurrentAssets();

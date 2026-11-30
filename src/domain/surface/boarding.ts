@@ -79,7 +79,11 @@ export function isTerminatingPrediction(
 
 /** Seeded membership used to scope shared upstream alert selectors. */
 export interface SourceAgencyScope {
-  readonly agencyIds: ReadonlySet<string>;
+  /** Absent when the manifest selects no source operator. */
+  readonly agencyIds?: ReadonlySet<string>;
+  /** Raw route IDs; when present, no other route's selector survives. */
+  readonly includedRouteIds?: ReadonlySet<string>;
+  readonly excludedRouteIds?: ReadonlySet<string>;
   readonly directionsByRoute?: ReadonlyMap<string, number>;
   readonly routesByShortName?: ReadonlyMap<string, readonly string[]>;
   readonly stopsByCode?: ReadonlyMap<string, readonly string[]>;
@@ -87,6 +91,6 @@ export interface SourceAgencyScope {
   readonly stopIds: ReadonlySet<string>;
 }
 export type SourceAgencyScopeLookup = () => Effect.Effect<
-  Omit<SourceAgencyScope, "agencyIds">,
+  Omit<SourceAgencyScope, "agencyIds" | "includedRouteIds" | "excludedRouteIds">,
   unknown
 >;

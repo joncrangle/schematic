@@ -7,16 +7,20 @@ type Node = DefaultTreeAdapterTypes.Node;
 type Element = DefaultTreeAdapterTypes.Element;
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-const COMPLETE_PAGE = /<\/html\s*>(?:\s|<!--(?:(?!-->)[\s\S])*-->)*$/iu;
-const END_WORD = /\b(?:through|thru|until)\b/giu;
+// No `u` flag: word boundaries and case folding stay ASCII, matching the daemon.
+const COMPLETE_PAGE = /<\/html\s*>(?:\s|<!--(?:(?!-->)[\s\S])*-->)*$/i;
+const OPEN_WORD = /\b(?:extended|originally|ongoing|indefinitely)\b/i;
+const END_WORD = /\b(?:through|thru|until)\b/gi;
 const END_DATE =
-  /^(?:through|thru)\s+(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+([0-9]{1,2})(?:st|nd|rd|th)?,?\s+([0-9]{4})\b/iu;
-const WEEKDAY_RANGE = /\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\s+$/iu;
+  /^(?:through|thru)\s+(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+([0-9]{1,2})(?:st|nd|rd|th)?,?\s+([2-9][0-9]{3})\b/i;
+const WEEKDAY_RANGE = /\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\s+$/i;
+/** HTML splits class lists on ASCII whitespace only. */
+const CLASS_SPACE = /[\t\n\f\r ]+/;
 
 function byClass(node: Node, name: string, found: Element[] = []): Element[] {
   if (
     "tagName" in node &&
-    node.attrs.some((attr) => attr.name === "class" && attr.value.split(/\s+/u).includes(name))
+    node.attrs.some((attr) => attr.name === "class" && attr.value.split(CLASS_SPACE).includes(name))
   )
     found.push(node);
   if ("childNodes" in node) for (const child of node.childNodes) byClass(child, name, found);
@@ -38,9 +42,11 @@ const plain = (node: Element) => stripHtml(serializeOuter(node)).replace(/\s+/gu
 
 /**
  * The instant a notice says it ends, or `null` for an impossible date. Only wording
- * whose every end phrase names the same full date counts; anything else stays open.
+ * whose every end phrase names the same full date counts; anything else, or text
+ * saying the end moved or is unknown, stays open.
  */
 function statedEnd(text: string, timeZone: string): number | null | undefined {
+  if (OPEN_WORD.test(text)) return undefined;
   const days = new Set<string>();
   for (const word of text.matchAll(END_WORD)) {
     const match = END_DATE.exec(text.slice(word.index));

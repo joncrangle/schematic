@@ -13,6 +13,7 @@ import { encodePolyline } from "~/domain/map/MapGeometry";
 import { simplifyRdp, type CoordPair } from "./geometry";
 import { assertGtfsArchiveSize, processArchiveCsv, readGtfsArchive } from "./archive";
 import { logger } from "~/infrastructure/logging/logger";
+import { gtfsRouteScope } from "./routeScope";
 
 /**
  * The most trip ids one route_direction_trips row may carry.
@@ -70,6 +71,9 @@ export async function hashGtfsArchives(
           : {}),
         ...(config.sourceAgencyIds
           ? { sourceAgencyIds: [...new Set(config.sourceAgencyIds)].sort() }
+          : {}),
+        ...(config.includedRouteIds
+          ? { includedRouteIds: [...new Set(config.includedRouteIds)].sort() }
           : {}),
         ...(config.routeShortNames ? { routeShortNames: config.routeShortNames } : {}),
         defaultColor: config.defaultColor,
@@ -262,16 +266,14 @@ export async function projectGtfsTopology(
     readGtfsArchive(bytes, config.feedIdentities?.[index]),
   );
   const routes = new Map<string, GtfsRow>();
-  const excludedRouteIds = new Set(config.excludedRouteIds);
+  const inScope = gtfsRouteScope(config);
   const rawRoutes = new Map<string, string>();
   const scopedKey = (source: number, id: string) => JSON.stringify([source, id]);
   for (const [source, archive] of sources.entries()) {
     await processArchiveCsv(archive, "routes.txt", ["route_id", "route_type"], (get) => {
-      if (config.sourceAgencyIds && !config.sourceAgencyIds.includes(get("agency_id"))) return;
+      if (!inScope(get)) return;
       const type = Number.parseInt(get("route_type"), 10);
-      if (!config.routeTypes.has(type)) return;
       const rawId = get("route_id");
-      if (excludedRouteIds.has(rawId)) return;
       const id = config.routeIdField === "short_name" ? get("route_short_name") || rawId : rawId;
       if (!rawId || !id) throw new Error("Empty GTFS route id");
       rawRoutes.set(scopedKey(source, rawId), id);

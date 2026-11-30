@@ -28,9 +28,13 @@ function sailing(overrides: Record<string, unknown> = {}) {
     ...overrides,
   };
 }
-function wire(sailings: readonly object[], cams: object | null = { route07: {} }) {
+function wire(
+  sailings: readonly object[],
+  cams: object | null = { route07: {} },
+  boardId = "route07",
+) {
   return new TextEncoder().encode(
-    JSON.stringify({ arrivalDepartures: sailings.length ? { route07: sailings } : {}, cams }),
+    JSON.stringify({ arrivalDepartures: sailings.length ? { [boardId]: sailings } : {}, cams }),
   );
 }
 
@@ -130,6 +134,29 @@ describe("ferry sailing stations source", () => {
       },
     ]);
     expect(card.arrivalsStale).toBeUndefined();
+  });
+
+  it("tracks the first listed line with sailings, even when a later line sails sooner", async () => {
+    const shuttle = { terminal: "NTH", board: "route08", routeId: "shuttle" };
+    const twoLines = createFerrySailingStationsSource({
+      agencyId: "fixture-two-lines",
+      feed: { ...feed, boards: [board, shuttle] },
+      fetch: async (input) =>
+        new Response(
+          String(input).endsWith("route08")
+            ? wire(
+                [sailing({ dest: "EST", scheduledDeparture: "2026-07-01 08:00:00" })],
+                null,
+                "route08",
+              )
+            : wire([sailing()]),
+        ),
+      now: () => now,
+      stations: [{ ...station, lines: ["idle-line", "south-line", "east-line"] }],
+      routeLineMap: { crossing: "south-line", shuttle: "east-line" },
+    });
+    const [card] = await Effect.runPromise(twoLines.fetchByIds({ stationIds: ["north"] }));
+    expect(card.trackingRouteId).toBe("crossing");
   });
 
   it("re-serves the last good board as stale after a failed read", async () => {

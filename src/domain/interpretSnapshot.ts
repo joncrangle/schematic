@@ -36,6 +36,7 @@ import {
   composeAlertLanguageData,
   alertEffectName as effectName,
   STRUCTURED_ALERT_EFFECTS,
+  type AlertStopClosurePattern,
 } from "~/domain/alerts/rules";
 import {
   alertStationKey,
@@ -492,14 +493,81 @@ function affectedLines(
   return result.length > 0 ? result : undefined;
 }
 
+const indexedStationNames = new WeakMap<
+  readonly SchematicStationIndexEntry[],
+  ReadonlySet<string>
+>();
+function isKnownStationName(
+  name: string,
+  candidates: readonly StationTextCandidate[],
+  stationIndex: readonly SchematicStationIndexEntry[] = [],
+  allowNumber = false,
+): boolean {
+  const key = alertStationKey(name);
+  // A bare number reads as a time or a date as easily as a station.
+  if (!allowNumber && !/\D/u.test(key)) return false;
+  let indexed = indexedStationNames.get(stationIndex);
+  if (!indexed) {
+    indexed = new Set(stationIndex.map((station) => alertStationKey(station.name)));
+    indexedStationNames.set(stationIndex, indexed);
+  }
+  return indexed.has(key) || candidates.some((candidate) => candidate.key === key);
+}
+
+type StationNameTest = (name: string, allowNumber?: boolean) => boolean;
+
+function continuesToMoreStops(
+  rest: string,
+  pattern: AlertStopClosurePattern,
+  isStation: StationNameTest,
+): boolean {
+  if (pattern.range.test(rest)) return true;
+  const separator = pattern.listSeparator.exec(rest)?.[0];
+  if (separator === undefined) return false;
+  const words = rest.slice(separator.length).split(/\s+/u);
+  return words.some((_, index) => {
+    const next = words.slice(0, index + 1).join(" ");
+    // A numeric stop name only widens the scope here, so it counts.
+    return isStation(next, true) || isStation(next.replace(/^the\s+/iu, ""), true);
+  });
+}
+
+/** Only positive stop evidence narrows a closure, so unclear wording keeps its wider scope. */
+function closesIdentifiedStop(title: string, isStation: StationNameTest): boolean {
+  return ALERT_LANGUAGE_DATA.stopClosurePatterns.some((pattern) => {
+    const closed = pattern.title.exec(title)?.[1]?.trim();
+    if (!closed) return false;
+    if (pattern.stop.test(closed)) return true;
+    const name = closed.replace(/^the\s+/iu, "");
+    // Punctuation inside a name also ends a candidate, so only the longest name is judged.
+    const longest = [...name.matchAll(pattern.nameEnd), { index: name.length }]
+      .filter(({ index }) => {
+        const matched = name.slice(0, index);
+        // A trailing joiner means the name is only the start of a range or list.
+        if (/[-–—&/+]\s*$/u.test(matched) || !isStation(matched)) return false;
+        return (
+          !pattern.genericName.test(alertStationKey(matched)) ||
+          pattern.stopNoun.test(name.slice(index))
+        );
+      })
+      .at(-1);
+    return (
+      longest !== undefined && !continuesToMoreStops(name.slice(longest.index), pattern, isStation)
+    );
+  });
+}
+
 function alertScope(
   alert: GenericAlert,
   affectedLineIds: readonly string[] | undefined,
+  isStation: StationNameTest,
 ): AlertScope {
   // Stops qualify a trip restriction; they never broaden it to station service.
   if (alert.tripScoped) return "trip";
   if (alert.stopScoped) return "station";
   if (alert.fromStationId && alert.toStationId) return "segment";
+  // A stop closure stays local even when the feed carries no stop selector.
+  if (closesIdentifiedStop(alert.title, isStation)) return "station";
   if ((alert.affectedStations?.length ?? 0) > 0) return "station";
   if (alert.targets?.some((target) => target.stopId !== undefined)) return "station";
   if ((affectedLineIds?.length ?? 0) > 0) return "line";
@@ -565,7 +633,9 @@ function toAgencyAlert(
     routeIds,
   };
   const affectedLineIds = affectedLines(normalizedAlert, config);
-  const scope = alertScope(normalizedAlert, affectedLineIds);
+  const scope = alertScope(normalizedAlert, affectedLineIds, (name, allowNumber) =>
+    isKnownStationName(name, stationCandidates, options.stationIndex, allowNumber),
+  );
   const classified = classifyAlert(normalizedAlert, options, ALERT_LANGUAGE_DATA.baselineRules);
   const interpretation = scope === "trip" ? capTripScope(classified) : classified;
   const lifecycle = lifecycleFor(normalizedAlert, now);

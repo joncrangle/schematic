@@ -1207,6 +1207,11 @@ export const StaticTopologySourceSchema = Schema.Struct({
   ),
   /** Source operators selected from a shared GTFS archive. Realtime is restricted to seeded trips. */
   sourceAgencyIds: Schema.optional(NonEmptyStringArraySchema),
+  /**
+   * The only raw GTFS route IDs taken from a shared static and GTFS-RT feed, so routes the
+   * publisher adds later stay out. Realtime is restricted to seeded trips.
+   */
+  includedRouteIds: Schema.optional(NonEmptyStringArraySchema),
   /** Raw GTFS route IDs omitted from rider-facing topology, before ID folding. */
   excludedRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   feeds: Schema.optional(Schema.Array(StaticGtfsFeedSchema)),

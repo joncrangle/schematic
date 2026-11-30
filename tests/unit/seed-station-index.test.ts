@@ -113,6 +113,40 @@ describe("station-index seed steps", () => {
     }
   });
 
+  it("keeps platforms used only by routes outside the include list out of the index", async () => {
+    const config = {
+      ...getAgencySeedConfig("sample")!,
+      routeIdField: "id" as const,
+      includedRouteIds: ["route"],
+    };
+    const provider = allProviders().find((candidate) => candidate.manifest.id === "sample")!;
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubGlobal("Bun", { spawnSync: vi.fn(() => ({ exitCode: 0 })) });
+    const archive = gtfsZip({
+      "routes.txt": "route_id,route_short_name,route_type\nroute,1,3\npartner,9,3\n",
+      "trips.txt": "route_id,service_id,trip_id,direction_id\nroute,s,ours,0\npartner,s,theirs,0\n",
+      "stop_times.txt":
+        "trip_id,stop_id,stop_sequence\nours,hub-platform,1\ntheirs,partner-platform,1\n",
+      "stops.txt":
+        "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station\nhub-parent,Hub,43.65,-79.38,1,\nhub-platform,Hub Platform,43.651,-79.381,0,hub-parent\npartner-platform,Hub Partner Platform,43.652,-79.382,0,hub-parent\n",
+    });
+    // An unfiltered topology build would index the partner platform.
+    const topology = await staticTopology.projectGtfsTopology([archive], config);
+    const tempRoot = mkdtempSync(join(tmpdir(), "station-index-include-"));
+    try {
+      const schematicPath = join(tempRoot, "schematic.json");
+      writeFileSync(schematicPath, `${JSON.stringify(provider.schematic, null, 2)}\n`);
+      await compileStaticStationIndex(config, [Buffer.from(archive)], { topology, schematicPath });
+
+      const { stationIndex } = JSON.parse(readFileSync(schematicPath, "utf8"));
+      expect(
+        stationIndex.flatMap((station: { platformIds: string[] }) => station.platformIds),
+      ).toEqual(["hub-platform"]);
+    } finally {
+      rmSync(tempRoot, { recursive: true, force: true });
+    }
+  });
+
   it("rejects a station-index input whose stops CRC does not match", async () => {
     const config = getAgencySeedConfig("sample");
     const validArchive = stationIndexArchive();

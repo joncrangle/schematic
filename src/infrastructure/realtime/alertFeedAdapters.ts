@@ -111,6 +111,8 @@ export interface AlertFeedContext {
   readonly fetch?: typeof fetch;
   readonly hostLimiter?: import("../http/hostConcurrency").HostConcurrencyLimiter;
   readonly sourceAgencyIds?: readonly string[];
+  readonly includedRouteIds?: readonly string[];
+  readonly excludedRouteIds?: readonly string[];
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly identityGeneration?: string;
   readonly sourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScope;
@@ -357,6 +359,27 @@ function withResolvedUrl(
   };
 }
 
+/** Seeded membership for a feed shared with routes this agency does not take. */
+const sharedFeedScope = (ctx: AlertFeedContext) =>
+  Effect.gen(function* (): Effect.fn.Return<SourceAgencyScope | undefined, unknown> {
+    if (!ctx.sourceAgencyScope && !ctx.sourceAgencyIds && !ctx.includedRouteIds) return undefined;
+    let scope = ctx.sourceAgencyScope;
+    if (!scope) {
+      if (!ctx.getSourceAgencyScope)
+        return yield* Effect.fail(new Error("Shared alerts require static source membership"));
+      scope = {
+        ...(yield* ctx.getSourceAgencyScope()),
+        ...(ctx.sourceAgencyIds ? { agencyIds: new Set(ctx.sourceAgencyIds) } : {}),
+      };
+    }
+    if (!ctx.includedRouteIds) return scope;
+    return {
+      ...scope,
+      includedRouteIds: new Set(ctx.includedRouteIds),
+      excludedRouteIds: new Set(ctx.excludedRouteIds),
+    };
+  });
+
 const gtfsRtAdapter = (
   source: AlertSource,
   ctx: AlertFeedContext,
@@ -389,25 +412,24 @@ const gtfsRtAdapter = (
       (bytes.byteLength === 0
         ? Effect.fail(new Error("Empty GTFS-RT alert feed body"))
         : source.format === "json"
-          ? decodeGtfsRealtimeJsonAlertFeed(
-              bytes,
-              ctx.now(),
-              source.descriptionField,
-              ctx.locale ?? DEFAULT_UI_LOCALE,
-              ctx.agencyLocale ?? DEFAULT_UI_LOCALE,
-              source.language,
-              source.url,
-            )
-          : Effect.gen(function* (): Effect.fn.Return<SourceAgencyScope | undefined, unknown> {
-              if (ctx.sourceAgencyScope) return ctx.sourceAgencyScope;
-              if (!ctx.sourceAgencyIds) return undefined;
-              if (!ctx.getSourceAgencyScope)
-                return yield* Effect.fail(
-                  new Error("Shared alerts require static source membership"),
-                );
-              const scope = yield* ctx.getSourceAgencyScope();
-              return { ...scope, agencyIds: new Set(ctx.sourceAgencyIds) };
-            }).pipe(
+          ? Effect.gen(function* () {
+              const scope = yield* sharedFeedScope(ctx);
+              return yield* decodeGtfsRealtimeJsonAlertFeed(
+                bytes,
+                ctx.now(),
+                source.descriptionField,
+                ctx.locale ?? DEFAULT_UI_LOCALE,
+                ctx.agencyLocale ?? DEFAULT_UI_LOCALE,
+                source.language,
+                source.url,
+                scope && {
+                  scope,
+                  idNamespace: source.idNamespace,
+                  getRoutesForTrips: ctx.getRoutesForTrips,
+                },
+              );
+            })
+          : sharedFeedScope(ctx).pipe(
               Effect.flatMap((scope) =>
                 resolveAlertTripRoutes(bytes, ctx.getRoutesForTrips, source.idNamespace).pipe(
                   // Preserve partial-source recovery when trip enrichment fails.

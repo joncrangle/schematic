@@ -123,6 +123,21 @@ before verifying these paths.
 boards instead of downloading a GTFS; see
 [station timetables](realtime-feeds.md#station-timetables).
 
+**`includedRouteIds`** takes only the listed raw `routes.txt` route IDs from a
+shared static and GTFS-RT feed, so a route the publisher adds later stays out
+until the manifest lists it. Prefer it to a deny list when the agency runs a few
+of the feed's routes. Seeding and published schedules keep only those routes and
+their trips, stops and shapes, narrowed further by `modes`, `sourceAgencyIds`
+and `excludedRouteIds`. The station index keeps only seeded stops and their
+parents. The train-map index applies the three route lists to rail routes
+(`route_type` 2) rather than `modes`, and still lists every coded stop. Realtime
+vehicles and departures join only seeded trips. GTFS-RT alerts, protobuf or
+JSON, drop selectors for excluded and unlisted routes, other trips and other
+stops, and drop an alert with none left; a selector naming a listed route
+survives before the seed admits it. Alerts with no selectors stay. Without
+`sourceAgencyIds`, operator-wide selectors also stay. Seed before verifying
+these paths. Other alert parsers are not route-filtered.
+
 **`excludedRouteIds`** drops raw route IDs, with their trips and exclusive
 stops, before folding. Use it for booking-only or non-service routes, and record
 the rider-tool evidence for each one.
@@ -220,6 +235,9 @@ timetable at request time. Manual SQLite seeding then publishes
 `src/generated/gtfs-schedules.json` and immutable assets under
 `public/generated/gtfs-schedules/`. Commit and deploy both together.
 `bun run deploy:check` verifies completeness, hashes, byte limits, and scope.
+Publication covers the same routes as topology seeding, so routes outside the
+agency's `modes`, `sourceAgencyIds`, `includedRouteIds`, or `excludedRouteIds`
+get no shard.
 These assets use the same bounded cache and read permits as alert identity assets
 and never query D1.
 

@@ -180,6 +180,135 @@
       "name": "rejects different notices sharing a link",
       "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">A</a></h2><div class=\"widgetDesc\">B <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">C</a></h2><div class=\"widgetDesc\">D <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section></div></body></html>",
       "error": true
+    },
+    {
+      "name": "leaves a notice open when it says its end moved or has none",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">Moved end</a></h2><div class=\"widgetDesc\">Closed through January 8, 2027, since Extended. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=2\">Old end</a></h2><div class=\"widgetDesc\">Originally through January 8, 2027, now closed. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=2\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=3\">Ongoing</a></h2><div class=\"widgetDesc\">Ongoing work. The survey runs through January 8, 2027. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=3\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=4\">Closed indefinitely</a></h2><div class=\"widgetDesc\">The stop was closed through January 8, 2027. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=4\">Read on...</a></div></li></ol></div></section></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/Alerts.aspx?AID=1",
+          "title": "Moved end",
+          "description": "Closed through January 8, 2027, since Extended.\n[Notice](https://example.test/Alerts.aspx?AID=1)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=2",
+          "title": "Old end",
+          "description": "Originally through January 8, 2027, now closed.\n[Notice](https://example.test/Alerts.aspx?AID=2)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=3",
+          "title": "Ongoing",
+          "description": "Ongoing work. The survey runs through January 8, 2027.\n[Notice](https://example.test/Alerts.aspx?AID=3)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=4",
+          "title": "Closed indefinitely",
+          "description": "The stop was closed through January 8, 2027.\n[Notice](https://example.test/Alerts.aspx?AID=4)",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "leaves years before 2000 open",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">Short year</a></h2><div class=\"widgetDesc\">Closed through January 8, 0026. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=2\">Old year</a></h2><div class=\"widgetDesc\">Closed through January 8, 1999. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=2\">Read on...</a></div></li></ol></div></section></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/Alerts.aspx?AID=1",
+          "title": "Short year",
+          "description": "Closed through January 8, 0026.\n[Notice](https://example.test/Alerts.aspx?AID=1)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=2",
+          "title": "Old year",
+          "description": "Closed through January 8, 1999.\n[Notice](https://example.test/Alerts.aspx?AID=2)",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "reads a long s as neither a date letter nor part of a word",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">Long s month</a></h2><div class=\"widgetDesc\">Closed through Augu\u017ft 8, 2027. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=2\">Long s neighbour</a></h2><div class=\"widgetDesc\">Closed through January 8, 2027\u017f. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=2\">Read on...</a></div></li></ol></div></section></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/Alerts.aspx?AID=1",
+          "title": "Long s month",
+          "description": "Closed through Augu\u017ft 8, 2027.\n[Notice](https://example.test/Alerts.aspx?AID=1)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/Alerts.aspx?AID=2",
+          "title": "Long s neighbour",
+          "description": "Closed through January 8, 2027\u017f.\n[Notice](https://example.test/Alerts.aspx?AID=2)",
+          "startsAt": 0,
+          "routeIds": [],
+          "endsAt": 1799470800000
+        }
+      ]
+    },
+    {
+      "name": "does not read a next line character as a space in date wording",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">Odd space</a></h2><div class=\"widgetDesc\">Closed through\u0085January 8, 2027. <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/Alerts.aspx?AID=1",
+          "title": "Odd space",
+          "description": "Closed through\u0085January 8, 2027.\n[Notice](https://example.test/Alerts.aspx?AID=1)",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "accepts a comment opener nested in a trailing comment",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">A</a></h2><div class=\"widgetDesc\">B <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section></div></body></html>\n<!-- a <!-- b -->\n",
+      "notices": [
+        {
+          "id": "https://example.test/Alerts.aspx?AID=1",
+          "title": "A",
+          "description": "B\n[Notice](https://example.test/Alerts.aspx?AID=1)",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "accepts a byte order mark after the closing tag",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">A</a></h2><div class=\"widgetDesc\">B <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section></div></body></html>\ufeff\n",
+      "notices": [
+        {
+          "id": "https://example.test/Alerts.aspx?AID=1",
+          "title": "A",
+          "description": "B\n[Notice](https://example.test/Alerts.aspx?AID=1)",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "rejects a next line character after the closing tag",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">A</a></h2><div class=\"widgetDesc\">B <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section></div></body></html>\u0085",
+      "error": true
+    },
+    {
+      "name": "rejects text after a trailing comment",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">A</a></h2><div class=\"widgetDesc\">B <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section></div></body></html><!-- a --> b -->",
+      "error": true
+    },
+    {
+      "name": "does not split a class list at a non-breaking space",
+      "html": "<!doctype html><html><body><div class=\"moduleContent\"><section class=\"widget\u00a0widgetNewsFlash wide\"><div class=\"widgetBody\"><ol><li class=\"widgetItem\"><h2 class=\"widgetTitle\"><a href=\"/Alerts.aspx?AID=1\">A</a></h2><div class=\"widgetDesc\">B <a class=\"readOn sameLine\" href=\"/Alerts.aspx?AID=1\">Read on...</a></div></li></ol></div></section></div></body></html>",
+      "error": true
     }
   ]
 }

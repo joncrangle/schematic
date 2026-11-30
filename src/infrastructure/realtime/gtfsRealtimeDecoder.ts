@@ -1,3 +1,4 @@
+import { admitsAlertSelector } from "./alertSelectorScope";
 import {
   readLiveStopUpdate,
   liveStopPrediction,
@@ -660,23 +661,22 @@ function decodeAlert(
       }
       const scope = options.sourceAgencyScope;
       const selectedRoute = routeId ?? tripRouteId;
-      if (scope) {
-        if (sourceAgencyId) {
-          // An explicit agency is authoritative; it may name routes newer than the deployed membership.
-          if (!scope.agencyIds.has(sourceAgencyId)) continue;
-        } else if (
-          (selectedRoute && !scope.routeIds.has(selectedRoute)) ||
-          (tripId && !selectedRoute && !stopId) ||
-          (!selectedRoute && stopId && !scope.stopIds.has(stopId))
-        ) {
-          // Shared feeds mostly omit agency_id, so ids outside this membership are another
-          // operator's, including a trip-only selector the index lacks. A trip whose route
-          // resolves in membership, or that names an in-membership stop, survives. When the
-          // lookup itself failed, the dropped trip may be ours: report the feed incomplete.
-          if (tripId && !selectedRoute && !stopId && options.tripLookupFailed)
-            scopeState.incomplete = true;
-          continue;
-        }
+      if (
+        scope &&
+        !admitsAlertSelector(scope, {
+          agencyId: sourceAgencyId,
+          routeId: selectedRoute,
+          routeFromTrip: !routeId && !!tripId && options.tripRoutes?.has(tripId),
+          tripId,
+          stopId,
+        })
+      ) {
+        // Shared feeds mostly omit agency_id, so ids outside this membership are another
+        // operator's, including a trip-only selector the index lacks. When the lookup itself
+        // failed, the dropped trip may be ours: report the feed incomplete.
+        if (tripId && !selectedRoute && !stopId && options.tripLookupFailed)
+          scopeState.incomplete = true;
+        continue;
       }
       selectorCount += 1;
       // A stop qualifies the affected portion of a trip, never broadens its scope.
