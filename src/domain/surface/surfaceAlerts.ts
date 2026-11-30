@@ -201,9 +201,14 @@ const routeTokenPattern = createPatternCache((key) => {
     : /^\p{L}.*\d/u.test(key)
       ? "(?:(?<![\\p{L}\\d])|(?<=routes?|rtes?|rts?|bus|buses))"
       : "(?<!\\d)";
-  // "Route 5St. Clair" is the route glued to a street name, not an ordinal.
+  // Only the number's own ordinal suffix excludes it ("21st", "8TH"), so
+  // "5St. Clair" is route 5 glued to a street name. A route label before the
+  // id ("Routes 1St. Clair") always wins.
+  const suffix = /1[123]$/.test(key)
+    ? "th"
+    : (({ 1: "st", 2: "nd", 3: "rd" } as Record<string, string>)[key.slice(-1)] ?? "th");
   const end = /\d$/.test(key)
-    ? `(?!\\d)(?:(?<=\\broute ${key})|(?!(?:st|nd|rd|th)(?!\\p{L})))`
+    ? `(?!\\d)(?:(?<=\\b(?:routes?|rtes?|rts?|bus|buses)[ \\t#-]*${key})|(?!${suffix}(?!\\p{L})))`
     : "(?!\\d)";
   return new RegExp(`${start}${key}${end}`, "imu");
 });
