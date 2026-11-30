@@ -191,6 +191,8 @@ const BAY_LABEL =
 // Each reads one number and its separator, ending where the next number starts.
 const BAY_COMMA = /\d+[ \t]*,[ \t:#-]*(?=\d)/y;
 const BAY_CLOSE = /\d+[ \t]*(,[ \t]*)?(?:and|&)[ \t:#-]*(?=\d)/iy;
+// Real bays are small bare numbers, so a longer or lettered item may be a route.
+const BAY_NUMBER = /\d{1,2}(?!\d|(?!and(?!\p{L}))\p{L})/iuy;
 
 // Read list by list: Bun reports no match when one pattern backtracks through long lists.
 function bayNumberStarts(text: string): ReadonlySet<number> {
@@ -203,10 +205,14 @@ function bayNumberStarts(text: string): ReadonlySet<number> {
     while (plural && BAY_COMMA.test(text)) list.push((next = BAY_COMMA.lastIndex));
     BAY_CLOSE.lastIndex = next;
     const close = plural ? BAY_CLOSE.exec(text) : null;
-    // Only a plural list closed by one "and" is all bays; any other number may be a route.
+    // Only a plural list with one closing "and" or "&" is all bays; others may name routes.
     if (close && (list.length > 1 || !close[1])) list.push(BAY_CLOSE.lastIndex);
     else list.length = 1;
-    for (const start of list) starts.add(start);
+    const isBay = (start: number) => {
+      BAY_NUMBER.lastIndex = start;
+      return BAY_NUMBER.test(text);
+    };
+    if (!plural || list.every(isBay)) for (const start of list) starts.add(start);
   }
   return starts;
 }

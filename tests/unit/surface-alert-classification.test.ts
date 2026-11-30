@@ -294,6 +294,13 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     ["a route after a second connector", "From Bays 5 and 6 and 12 detour", "12", true],
     ["a route ending an unclosed bay list", "Terminal Bays 1, 2, 3, 504 detour", "504", true],
     ["a route after one bay and a serial comma", "From Bays 5, and 7 detoured", "7", true],
+    ["a lettered route closing a bay-like list", "From Bays 1, 2 and 99B", "99B", true],
+    ["a short lettered route closing a bay-like list", "From Bays 1, 2 and 7A", "7A", true],
+    ["a long number inside a bay-like list", "From Bays 1, 504 and 505", "504", true],
+    ["a long number after another long number", "From Bays 1, 504 and 505", "505", true],
+    ["a long number closing a bay-like list", "From Bays 5, 6 and 504", "504", true],
+    ["a bay pair joined without spaces", "Buses leave from Bays 5and6", "6", false],
+    ["a two-digit bay", "Buses leave from Bays 11, 12 and 14", "14", false],
     ["the middle of a bay list", "Buses leave from Bays 5, 6 and 7", "6", false],
     ["the end of a bay list", "Buses leave from Bays 5, 6 and 7", "7", false],
     ["the end of a serial-comma bay list", "Buses leave from Bays 5, 6, and 7", "7", false],
@@ -326,8 +333,10 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     const result = spawnSync("bun", ["-e", script], {
       cwd: resolve(import.meta.dirname, "../.."),
       encoding: "utf8",
+      timeout: 10_000,
     });
-    expect(result.stderr).toBe("");
+    expect(result.error, "this test needs `bun` on PATH").toBeUndefined();
+    expect(result.status, result.stderr).toBe(0);
     expect(JSON.parse(result.stdout)).toEqual([1, 1, 1]);
   });
 
