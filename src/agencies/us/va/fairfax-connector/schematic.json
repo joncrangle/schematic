@@ -94,7 +94,7 @@
     {
       "id": "306",
       "name": "GMU - Pentagon",
-      "color": "#0DB14B",
+      "color": "#368D38",
       "points": [
         {
           "x": 400,
@@ -218,7 +218,7 @@
     {
       "id": "901",
       "name": "Herndon Metro - Centreville",
-      "color": "#EF404A",
+      "color": "#59C8D8",
       "points": [
         {
           "x": 240,
@@ -659,8 +659,8 @@
       "num": "901",
       "x": 86,
       "y": 520,
-      "color": "#EF404A",
-      "textColor": "#FFFFFF"
+      "color": "#59C8D8",
+      "textColor": "#000000"
     },
     {
       "line": "401",
@@ -683,7 +683,7 @@
       "num": "306",
       "x": 660,
       "y": 608,
-      "color": "#0DB14B",
+      "color": "#368D38",
       "textColor": "#FFFFFF"
     },
     {
