@@ -1,0 +1,1016 @@
+{
+  "viewBoxWidth": 1760,
+  "viewBoxHeight": 1240,
+  "lines": [
+    {
+      "id": "101",
+      "name": "Fort Hunt - Mount Vernon",
+      "color": "#0071BB",
+      "points": [
+        {
+          "x": 1360,
+          "y": 800
+        },
+        {
+          "x": 1440,
+          "y": 880
+        },
+        {
+          "x": 1440,
+          "y": 1040
+        },
+        {
+          "x": 1360,
+          "y": 1120
+        },
+        {
+          "x": 1200,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "151",
+      "name": "Engleside - Mt Vernon",
+      "color": "#F7C82B",
+      "points": [
+        {
+          "x": 1365,
+          "y": 805
+        },
+        {
+          "x": 1245,
+          "y": 925
+        },
+        {
+          "x": 1165,
+          "y": 1005
+        },
+        {
+          "x": 1085,
+          "y": 1085
+        },
+        {
+          "x": 1120,
+          "y": 1120
+        },
+        {
+          "x": 1200,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "171",
+      "name": "Richmond Hwy",
+      "color": "#EB6E2A",
+      "points": [
+        {
+          "x": 1355,
+          "y": 795
+        },
+        {
+          "x": 1235,
+          "y": 915
+        },
+        {
+          "x": 1155,
+          "y": 995
+        },
+        {
+          "x": 1075,
+          "y": 1075
+        },
+        {
+          "x": 960,
+          "y": 1080
+        },
+        {
+          "x": 760,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "306",
+      "name": "GMU - Pentagon",
+      "color": "#0DB14B",
+      "points": [
+        {
+          "x": 400,
+          "y": 560
+        },
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 880,
+          "y": 640
+        },
+        {
+          "x": 1320,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "401",
+      "name": "Backlick - Gallows Rd Northbound",
+      "color": "#0071B3",
+      "points": [
+        {
+          "x": 960,
+          "y": 880
+        },
+        {
+          "x": 880,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "402",
+      "name": "Backlick - Gallows Rd Southbound",
+      "color": "#0071B3",
+      "points": [
+        {
+          "x": 960,
+          "y": 880
+        },
+        {
+          "x": 880,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "322",
+      "name": "Springfield Clockwise",
+      "color": "#9B2D84",
+      "points": [
+        {
+          "x": 1200,
+          "y": 720
+        },
+        {
+          "x": 1200,
+          "y": 800
+        },
+        {
+          "x": 1120,
+          "y": 880
+        },
+        {
+          "x": 960,
+          "y": 880
+        },
+        {
+          "x": 880,
+          "y": 880
+        },
+        {
+          "x": 880,
+          "y": 800
+        },
+        {
+          "x": 960,
+          "y": 720
+        },
+        {
+          "x": 1200,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "901",
+      "name": "Herndon Metro - Centreville",
+      "color": "#EF404A",
+      "points": [
+        {
+          "x": 240,
+          "y": 160
+        },
+        {
+          "x": 120,
+          "y": 280
+        },
+        {
+          "x": 120,
+          "y": 600
+        },
+        {
+          "x": 240,
+          "y": 720
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "herndon",
+      "name": "Herndon Metro",
+      "x": 240,
+      "y": 160,
+      "lines": ["901"],
+      "label": {
+        "x": 265,
+        "y": 160,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sully-government-center",
+      "name": "Sully Government Center",
+      "x": 120,
+      "y": 440,
+      "lines": ["901"],
+      "label": {
+        "x": 145,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "centreville-park-and-ride",
+      "name": "Centreville Park & Ride",
+      "x": 120,
+      "y": 600,
+      "lines": ["901"],
+      "label": {
+        "x": 145,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "centreville-umc",
+      "name": "Centreville United Methodist Church",
+      "x": 240,
+      "y": 720,
+      "lines": ["901"],
+      "label": {
+        "x": 240,
+        "y": 756,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tysons-westpark",
+      "name": "Tysons Westpark",
+      "x": 720,
+      "y": 120,
+      "lines": ["401", "402"],
+      "label": {
+        "x": 745,
+        "y": 120,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tysons-corner",
+      "name": "Tysons Corner Metro",
+      "x": 720,
+      "y": 240,
+      "lines": ["401", "402"],
+      "label": {
+        "x": 745,
+        "y": 240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dunn-loring",
+      "name": "Dunn Loring Metro",
+      "x": 720,
+      "y": 360,
+      "lines": ["401", "402"],
+      "label": {
+        "x": 745,
+        "y": 360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "inova-fairfax-hospital",
+      "name": "Inova Fairfax Hospital",
+      "x": 720,
+      "y": 480,
+      "lines": ["401", "402"],
+      "label": {
+        "x": 695,
+        "y": 480,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "annandale",
+      "name": "Annandale Center",
+      "x": 800,
+      "y": 560,
+      "lines": ["401", "402"],
+      "label": {
+        "x": 825,
+        "y": 552,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "springfield-town-center",
+      "name": "Springfield Town Center",
+      "x": 880,
+      "y": 800,
+      "lines": ["401", "402", "322"],
+      "label": {
+        "x": 850,
+        "y": 790,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "franconia-springfield",
+      "name": "Franconia-Springfield Metro",
+      "x": 960,
+      "y": 880,
+      "lines": ["401", "402", "322"],
+      "label": {
+        "x": 960,
+        "y": 924,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "george-mason-university",
+      "name": "George Mason University",
+      "x": 400,
+      "y": 560,
+      "lines": ["306"],
+      "label": {
+        "x": 400,
+        "y": 526,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kings-park",
+      "name": "Braddock Rd & Kings Park Dr",
+      "x": 560,
+      "y": 640,
+      "lines": ["306"],
+      "label": {
+        "x": 560,
+        "y": 674,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bradlick",
+      "name": "Bradlick Center",
+      "x": 880,
+      "y": 640,
+      "lines": ["306"],
+      "label": {
+        "x": 905,
+        "y": 655,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pentagon",
+      "name": "Pentagon Metro",
+      "x": 1320,
+      "y": 200,
+      "lines": ["306"],
+      "label": {
+        "x": 1295,
+        "y": 200,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "van-dorn",
+      "name": "Van Dorn Metro",
+      "x": 1200,
+      "y": 720,
+      "lines": ["322"],
+      "label": {
+        "x": 1200,
+        "y": 688,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kingstowne",
+      "name": "Kingstowne Center",
+      "x": 1120,
+      "y": 880,
+      "lines": ["322"],
+      "label": {
+        "x": 1120,
+        "y": 850,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "huntington",
+      "name": "Huntington Metro",
+      "x": 1360,
+      "y": 800,
+      "lines": ["101", "151", "171"],
+      "label": {
+        "x": 1385,
+        "y": 790,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lockheed-boulevard",
+      "name": "Lockheed Blvd",
+      "x": 1240,
+      "y": 920,
+      "lines": ["151", "171"],
+      "label": {
+        "x": 1268,
+        "y": 932,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sherwood-hall-lane",
+      "name": "Sherwood Hall Ln",
+      "x": 1160,
+      "y": 1000,
+      "lines": ["151", "171"],
+      "label": {
+        "x": 1188,
+        "y": 1012,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mount-vernon-memorial-highway",
+      "name": "Mount Vernon Memorial Hwy",
+      "x": 1080,
+      "y": 1080,
+      "lines": ["151", "171"],
+      "label": {
+        "x": 1052,
+        "y": 1046,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fort-belvoir",
+      "name": "Belvoir Rd",
+      "x": 960,
+      "y": 1080,
+      "lines": ["171"],
+      "label": {
+        "x": 960,
+        "y": 1114,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lorton-vre",
+      "name": "Lorton VRE",
+      "x": 760,
+      "y": 1080,
+      "lines": ["171"],
+      "label": {
+        "x": 735,
+        "y": 1080,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fort-hunt-sherwood-hall",
+      "name": "Fort Hunt Rd",
+      "x": 1440,
+      "y": 960,
+      "lines": ["101"],
+      "label": {
+        "x": 1465,
+        "y": 960,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mount-vernon",
+      "name": "Mount Vernon",
+      "x": 1200,
+      "y": 1120,
+      "lines": ["101", "151"],
+      "label": {
+        "x": 1200,
+        "y": 1156,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "101": ["huntington", "fort-hunt-sherwood-hall", "mount-vernon"],
+    "151": [
+      "huntington",
+      "lockheed-boulevard",
+      "sherwood-hall-lane",
+      "mount-vernon-memorial-highway",
+      "mount-vernon"
+    ],
+    "171": [
+      "huntington",
+      "lockheed-boulevard",
+      "sherwood-hall-lane",
+      "mount-vernon-memorial-highway",
+      "fort-belvoir",
+      "lorton-vre"
+    ],
+    "306": ["george-mason-university", "kings-park", "bradlick", "pentagon"],
+    "401": [
+      "franconia-springfield",
+      "springfield-town-center",
+      "annandale",
+      "inova-fairfax-hospital",
+      "dunn-loring",
+      "tysons-corner",
+      "tysons-westpark"
+    ],
+    "402": [
+      "tysons-westpark",
+      "tysons-corner",
+      "dunn-loring",
+      "inova-fairfax-hospital",
+      "annandale",
+      "springfield-town-center",
+      "franconia-springfield"
+    ],
+    "322": ["van-dorn", "kingstowne", "franconia-springfield", "springfield-town-center"],
+    "901": ["herndon", "sully-government-center", "centreville-park-and-ride", "centreville-umc"]
+  },
+  "stationAliases": {
+    "code:5020": "sully-government-center",
+    "code:7390": "centreville-park-and-ride",
+    "code:4049": "centreville-umc",
+    "code:3666": "tysons-westpark",
+    "code:4041": "inova-fairfax-hospital",
+    "code:4780": "annandale",
+    "code:3961": "springfield-town-center",
+    "code:3696": "george-mason-university",
+    "code:1450": "kings-park",
+    "code:1410": "bradlick",
+    "code:1146": "kingstowne",
+    "code:1009": "lockheed-boulevard",
+    "code:974": "lockheed-boulevard",
+    "code:3187": "sherwood-hall-lane",
+    "code:3176": "mount-vernon-memorial-highway",
+    "code:6331": "fort-belvoir",
+    "code:6332": "fort-belvoir",
+    "code:943": "fort-hunt-sherwood-hall",
+    "code:934": "mount-vernon",
+    "code:2833": "mount-vernon",
+    "code:2834": "mount-vernon",
+    "code:1172": "huntington",
+    "code:1173": "huntington",
+    "code:1191": "huntington",
+    "code:1194": "huntington",
+    "code:1195": "huntington",
+    "code:6457": "huntington",
+    "code:1193": "huntington",
+    "code:1183": "franconia-springfield",
+    "code:1184": "franconia-springfield",
+    "code:1185": "franconia-springfield",
+    "code:1186": "franconia-springfield",
+    "code:6338": "franconia-springfield",
+    "code:6340": "franconia-springfield",
+    "code:6341": "franconia-springfield",
+    "code:1181": "franconia-springfield",
+    "code:1182": "franconia-springfield",
+    "code:1108": "van-dorn",
+    "code:1200": "van-dorn",
+    "code:1199": "van-dorn",
+    "code:1107": "pentagon",
+    "code:2816": "pentagon",
+    "code:6548": "pentagon",
+    "code:3935": "herndon",
+    "code:3938": "herndon",
+    "code:3940": "herndon",
+    "code:4319": "herndon",
+    "code:3936": "herndon",
+    "code:3939": "herndon",
+    "code:4321": "herndon",
+    "code:3902": "dunn-loring",
+    "code:6345": "dunn-loring",
+    "code:6347": "dunn-loring",
+    "code:6522": "dunn-loring",
+    "code:5401": "tysons-corner",
+    "code:6215": "tysons-corner",
+    "code:6307": "tysons-corner",
+    "code:6489": "tysons-corner",
+    "code:6487": "tysons-corner",
+    "code:1189": "lorton-vre",
+    "code:5960": "lorton-vre",
+    "code:5961": "lorton-vre"
+  },
+  "badges": [
+    {
+      "line": "901",
+      "num": "901",
+      "x": 86,
+      "y": 520,
+      "color": "#EF404A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "401",
+      "num": "401",
+      "x": 686,
+      "y": 300,
+      "color": "#0071B3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "402",
+      "num": "402",
+      "x": 642,
+      "y": 300,
+      "color": "#0071B3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "306",
+      "num": "306",
+      "x": 660,
+      "y": 608,
+      "color": "#0DB14B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "322",
+      "num": "322",
+      "x": 1040,
+      "y": 688,
+      "color": "#9B2D84",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "101",
+      "num": "101",
+      "x": 1474,
+      "y": 1010,
+      "color": "#0071BB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "151",
+      "num": "151",
+      "x": 1096,
+      "y": 1146,
+      "color": "#F7C82B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "171",
+      "num": "171",
+      "x": 860,
+      "y": 1114,
+      "color": "#EB6E2A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1740,
+      "minY": 60,
+      "maxY": 1200
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.455216,
+    "refLonEast": -77.07501,
+    "refXWest": 120,
+    "refXEast": 1360,
+    "refLatNorth": 38.951666,
+    "refLatSouth": 38.71125,
+    "refYNorth": 160,
+    "refYSouth": 1120
+  },
+  "stationIndex": [
+    {
+      "id": "2112",
+      "schematicId": "annandale",
+      "name": "Annandale Center",
+      "lat": 38.831853,
+      "lon": -77.192827,
+      "lines": ["401", "402"],
+      "platformIds": ["2112"],
+      "departureRouteIds": ["401", "402"]
+    },
+    {
+      "id": "fort-belvoir",
+      "schematicId": "fort-belvoir",
+      "name": "Belvoir Rd",
+      "lat": 38.71195,
+      "lon": -77.143546,
+      "lines": ["171"],
+      "platformIds": ["2935", "2936"],
+      "departureRouteIds": ["171"]
+    },
+    {
+      "id": "234",
+      "schematicId": "kings-park",
+      "name": "Braddock Rd & Kings Park Dr",
+      "lat": 38.81043,
+      "lon": -77.2483,
+      "lines": ["306"],
+      "platformIds": ["234"],
+      "departureRouteIds": ["306", "495"]
+    },
+    {
+      "id": "201",
+      "schematicId": "bradlick",
+      "name": "Bradlick Center",
+      "lat": 38.81201,
+      "lon": -77.18449,
+      "lines": ["306"],
+      "platformIds": ["201"],
+      "departureRouteIds": ["306"]
+    },
+    {
+      "id": "3881",
+      "schematicId": "centreville-park-and-ride",
+      "name": "Centreville Park & Ride",
+      "lat": 38.836057,
+      "lon": -77.455216,
+      "lines": ["901"],
+      "platformIds": ["3881"],
+      "departureRouteIds": ["630", "642", "901"]
+    },
+    {
+      "id": "1882",
+      "schematicId": "centreville-umc",
+      "name": "Centreville United Methodist Church",
+      "lat": 38.825681,
+      "lon": -77.438629,
+      "lines": ["901"],
+      "platformIds": ["1882"],
+      "departureRouteIds": ["630", "901"]
+    },
+    {
+      "id": "dunn-loring",
+      "schematicId": "dunn-loring",
+      "name": "Dunn Loring Metro",
+      "lat": 38.882206,
+      "lon": -77.229257,
+      "lines": ["401", "402"],
+      "platformIds": ["1825", "3202", "3203", "3209"],
+      "departureRouteIds": ["401", "402", "462", "467", "671", "672"]
+    },
+    {
+      "id": "2482",
+      "schematicId": "fort-hunt-sherwood-hall",
+      "name": "Fort Hunt Rd",
+      "lat": 38.75167,
+      "lon": -77.05737,
+      "lines": ["101"],
+      "platformIds": ["2482"],
+      "departureRouteIds": ["101"]
+    },
+    {
+      "id": "franconia-springfield",
+      "schematicId": "franconia-springfield",
+      "name": "Franconia-Springfield Metro",
+      "lat": 38.766975,
+      "lon": -77.167846,
+      "lines": ["322", "401", "402"],
+      "platformIds": ["2955", "2956", "2957", "3295", "3296", "63", "64", "65", "66"],
+      "departureRouteIds": [
+        "231",
+        "232",
+        "301",
+        "305",
+        "308",
+        "310",
+        "321",
+        "322",
+        "334",
+        "335",
+        "340",
+        "341",
+        "350",
+        "351",
+        "352",
+        "353",
+        "371",
+        "401",
+        "402",
+        "494",
+        "670"
+      ]
+    },
+    {
+      "id": "1706",
+      "schematicId": "george-mason-university",
+      "name": "George Mason University",
+      "lat": 38.835306,
+      "lon": -77.309434,
+      "lines": ["306"],
+      "platformIds": ["1706"],
+      "departureRouteIds": ["306", "610"]
+    },
+    {
+      "id": "herndon",
+      "schematicId": "herndon",
+      "name": "Herndon Metro",
+      "lat": 38.951641,
+      "lon": -77.383238,
+      "lines": ["901"],
+      "platformIds": ["1834", "1835", "1836", "2104", "3148", "3149", "3152"],
+      "departureRouteIds": ["553", "901", "924", "937", "950", "951", "954", "RIBS2"]
+    },
+    {
+      "id": "huntington",
+      "schematicId": "huntington",
+      "name": "Huntington Metro",
+      "lat": 38.792131,
+      "lon": -77.076067,
+      "lines": ["101", "151", "171"],
+      "platformIds": ["2304", "3277", "55", "56", "71", "72", "73"],
+      "departureRouteIds": ["101", "109", "151", "152", "159", "161", "162", "171", "301", "310"]
+    },
+    {
+      "id": "1878",
+      "schematicId": "inova-fairfax-hospital",
+      "name": "Inova Fairfax Hospital",
+      "lat": 38.856108,
+      "lon": -77.22806,
+      "lines": ["401", "402"],
+      "platformIds": ["1878"],
+      "departureRouteIds": ["401", "402", "671"]
+    },
+    {
+      "id": "50",
+      "schematicId": "kingstowne",
+      "name": "Kingstowne Center",
+      "lat": 38.77222,
+      "lon": -77.13469,
+      "lines": ["322"],
+      "platformIds": ["50"],
+      "departureRouteIds": ["322"]
+    },
+    {
+      "id": "lockheed-boulevard",
+      "schematicId": "lockheed-boulevard",
+      "name": "Lockheed Blvd",
+      "lat": 38.75881,
+      "lon": -77.08367,
+      "lines": ["151", "171"],
+      "platformIds": ["2504", "6"],
+      "departureRouteIds": ["151", "159", "171"]
+    },
+    {
+      "id": "lorton-vre",
+      "schematicId": "lorton-vre",
+      "name": "Lorton VRE",
+      "lat": 38.714773,
+      "lon": -77.214484,
+      "lines": ["171"],
+      "platformIds": ["2993", "2994", "69"],
+      "departureRouteIds": ["171", "305", "371"]
+    },
+    {
+      "id": "mount-vernon",
+      "schematicId": "mount-vernon",
+      "name": "Mount Vernon",
+      "lat": 38.71225,
+      "lon": -77.08884,
+      "lines": ["101", "151"],
+      "platformIds": ["1117", "1118", "2476"],
+      "departureRouteIds": ["101", "151", "152"]
+    },
+    {
+      "id": "1343",
+      "schematicId": "mount-vernon-memorial-highway",
+      "name": "Mount Vernon Memorial Hwy",
+      "lat": 38.71766,
+      "lon": -77.13089,
+      "lines": ["151", "171"],
+      "platformIds": ["1343"],
+      "departureRouteIds": ["151", "171", "308"]
+    },
+    {
+      "id": "pentagon",
+      "schematicId": "pentagon",
+      "name": "Pentagon Metro",
+      "lat": 38.868288,
+      "lon": -77.05513,
+      "lines": ["306"],
+      "platformIds": ["2781", "3234", "36"],
+      "departureRouteIds": ["306", "393", "394", "395", "396", "598", "698", "834", "835"]
+    },
+    {
+      "id": "1351",
+      "schematicId": "sherwood-hall-lane",
+      "name": "Sherwood Hall Ln",
+      "lat": 38.742763,
+      "lon": -77.085404,
+      "lines": ["151", "171"],
+      "platformIds": ["1351"],
+      "departureRouteIds": ["151", "171"]
+    },
+    {
+      "id": "1848",
+      "schematicId": "springfield-town-center",
+      "name": "Springfield Town Center",
+      "lat": 38.77184,
+      "lon": -77.17519,
+      "lines": ["322", "401", "402"],
+      "platformIds": ["1848"],
+      "departureRouteIds": ["350", "352", "401", "402"]
+    },
+    {
+      "id": "2124",
+      "schematicId": "sully-government-center",
+      "name": "Sully Government Center",
+      "lat": 38.87128,
+      "lon": -77.450978,
+      "lines": ["901"],
+      "platformIds": ["2124"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "tysons-corner",
+      "schematicId": "tysons-corner",
+      "name": "Tysons Corner Metro",
+      "lat": 38.919876,
+      "lon": -77.223064,
+      "lines": ["401", "402"],
+      "platformIds": ["2148", "2373", "2832", "3075", "3957"],
+      "departureRouteIds": ["401", "402", "423", "462", "463", "467", "494", "495", "660", "798"]
+    },
+    {
+      "id": "tysons-westpark",
+      "schematicId": "tysons-westpark",
+      "name": "Tysons Westpark",
+      "lat": 38.932579,
+      "lon": -77.231998,
+      "lines": ["401", "402"],
+      "platformIds": ["1694", "3195", "3297"],
+      "departureRouteIds": ["401", "402", "574", "798"]
+    },
+    {
+      "id": "van-dorn",
+      "schematicId": "van-dorn",
+      "name": "Van Dorn Metro",
+      "lat": 38.799549,
+      "lon": -77.128365,
+      "lines": ["322"],
+      "platformIds": ["2963", "37", "74"],
+      "departureRouteIds": ["109", "231", "232", "321", "322"]
+    }
+  ]
+}

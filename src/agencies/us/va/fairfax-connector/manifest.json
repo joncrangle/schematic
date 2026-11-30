@@ -1,0 +1,323 @@
+{
+  "id": "fairfax-connector",
+  "name": "Fairfax Connector",
+  "shortName": "Connector",
+  "serviceArea": "Fairfax County, Virginia",
+  "brandColor": "#0071BB",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 38.74,
+      "maxLat": 38.99,
+      "minLon": -77.47,
+      "maxLon": -77.185
+    },
+    {
+      "minLat": 38.685,
+      "maxLat": 38.74,
+      "minLon": -77.25,
+      "maxLon": -77.185
+    },
+    {
+      "minLat": 38.685,
+      "maxLat": 38.799,
+      "minLon": -77.185,
+      "maxLon": -77.045
+    },
+    {
+      "minLat": 38.795,
+      "maxLat": 38.842,
+      "minLon": -77.185,
+      "maxLon": -77.125
+    },
+    {
+      "minLat": 38.842,
+      "maxLat": 38.975,
+      "minLon": -77.185,
+      "maxLon": -77.14
+    },
+    {
+      "minLat": 38.795,
+      "maxLat": 38.802,
+      "minLon": -77.085,
+      "maxLon": -77.065
+    },
+    {
+      "minLat": 38.985,
+      "maxLat": 39.03,
+      "minLon": -77.42,
+      "maxLon": -77.35
+    },
+    {
+      "minLat": 38.827,
+      "maxLat": 38.84,
+      "minLon": -77.125,
+      "maxLon": -77.108
+    },
+    {
+      "minLat": 38.852,
+      "maxLat": 38.875,
+      "minLon": -77.068,
+      "maxLon": -77.044
+    },
+    {
+      "minLat": 38.882,
+      "maxLat": 38.906,
+      "minLon": -77.056,
+      "maxLon": -77.015
+    },
+    {
+      "minLat": 38.975,
+      "maxLat": 39.001,
+      "minLon": -77.102,
+      "maxLon": -77.088
+    },
+    {
+      "minLat": 39.018,
+      "maxLat": 39.03,
+      "minLon": -77.152,
+      "maxLon": -77.132
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Franconia-Springfield Metro",
+      "lat": 38.766773,
+      "lon": -77.168673
+    },
+    {
+      "name": "Reston Town Center",
+      "lat": 38.956972,
+      "lon": -77.359115
+    },
+    {
+      "name": "Tysons Corner Metro",
+      "lat": 38.919905,
+      "lon": -77.222906
+    }
+  ],
+  "popularSurfaceRoutes": ["401", "402", "950", "310", "171", "151", "322", "101"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Fairfax Connector, Fairfax County Department of Transportation",
+    "url": "https://www.fairfaxcounty.gov/connector/bustracker/data",
+    "license": "No explicit licence or reuse terms were found for these keyless feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Fairfax Connector GTFS",
+        "url": "https://www.fairfaxcounty.gov/connector/sites/connector/files/Assets/connector_gtfs.zip",
+        "cacheFileName": "fairfax-connector-gtfs.zip"
+      }
+    ],
+    "excludedRouteIds": ["9999A", "9999B", "9999C", "STRGW"],
+    "defaultColor": "#0071BB",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www.fairfaxcounty.gov/gtfsrt/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://www.fairfaxcounty.gov/gtfsrt/trips",
+        "format": "protobuf",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www.fairfaxcounty.gov/gtfsrt/alerts",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.fairfaxcounty.gov/connector/advisories",
+      "parser": "current-advisory-accordion",
+      "maxAgeMinutes": 525600,
+      "language": "en",
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["101", "151", "171", "306", "401", "402", "322", "901"],
+    "rules": [
+      {
+        "priority": 400,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "textIncludes": [
+            "suspend",
+            "suspends",
+            "suspended",
+            "suspending",
+            "suspension",
+            "suspensions",
+            "cancel",
+            "cancels",
+            "cancelled",
+            "canceled",
+            "cancelling",
+            "canceling",
+            "cancellation",
+            "cancellations",
+            "no service",
+            "no bus service",
+            "no weekday service",
+            "no weekend service",
+            "no saturday service",
+            "no sunday service",
+            "no holiday service",
+            "no connector service",
+            "no fairfax connector service",
+            "no scheduled service",
+            "no regular service",
+            "no route service",
+            "no morning service",
+            "no midday service",
+            "no evening service",
+            "no night service",
+            "no peak service",
+            "no express service",
+            "no shuttle service",
+            "no am service",
+            "no pm service",
+            "no daily service",
+            "no buses",
+            "no trips",
+            "will be no",
+            "will not run",
+            "won't run",
+            "won’t run",
+            "not run",
+            "will not operate",
+            "won't operate",
+            "won’t operate",
+            "not operate",
+            "will not serve",
+            "won't serve",
+            "won’t serve",
+            "not serve",
+            "not running",
+            "not operating",
+            "not serving",
+            "not be running",
+            "not be operating",
+            "not be serving",
+            "not be served",
+            "not being served",
+            "not in service",
+            "not be in service",
+            "out of service",
+            "discontinued",
+            "closed",
+            "stop closure",
+            "stop closures",
+            "missed"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "titleIncludes": ["no"],
+          "textIncludes": ["service"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "textIncludes": [
+            "detour",
+            "detours",
+            "detoured",
+            "detouring",
+            "reroute",
+            "reroutes",
+            "rerouted",
+            "rerouting",
+            "bypass",
+            "bypassed",
+            "divert",
+            "diverted"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "DETOUR",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "STOP_MOVED",
+            "ADDITIONAL_SERVICE",
+            "ACCESSIBILITY_ISSUE"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
