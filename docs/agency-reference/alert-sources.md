@@ -556,12 +556,16 @@ These run after decoding, for direct and daemon sources alike:
 
 - A title reading `No service at` followed by `this stop`, `this station`,
   `stop 12` or `stop #12`, a platform, or a published station name or alias is
-  station-scoped even when the feed carries no stop selector. Severity still
-  comes from the matching rule. Other wording, and titles that also say
-  suspended, cancelled, closed or shut down, keep their usual scope. So do a
-  name followed by range or list wording (`-`, `to`, `through`, `until`, `all
-  stops`, or another station) and a generic area name such as `downtown` or
-  `airport` without a following `station` or `stop`.
+  station-scoped even when the feed carries no stop selector, but only when
+  that is the whole impact. The title may open with `Stop notice:` and close
+  with a recognised cause (`due to construction`, `because of weather`) or
+  `Use stop #34 instead`; the description must be empty, hold only those
+  endings, or repeat such a closure. Anything else keeps the usual scope,
+  including a second sentence, a range or list, a time, weekday or holiday, and
+  a generic area name such as `downtown` or `airport` without a following
+  `station` or `stop`. Severity still comes from the matching rule.
+- **`stopScoped: false`** from a source forbids station scope, whether it would
+  come from wording or from stop selectors.
 
 - **`routeIdNormalization.aliases`** maps raw route tokens to canonical IDs for
   alert route scope and stop targets. `routeLineMap` handles line attribution

@@ -536,6 +536,10 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     "No service at Elm Street and The Pines",
     "No service at Elm Street and 41",
     "No service at North Station station to Oak Park",
+    "No service at Elm Street -",
+    "No service at Elm Street, buses stop nearby",
+    "No service at stop 1234 today",
+    "No buses today, no service at stop #1234",
   ])("keeps the wider scope and severity of '%s'", (title) => {
     const alert = { id: "closure", title, startsAt: NOW - 1_000, updatedAt: NOW };
     const interpret = (routeIds?: string[]) =>
@@ -554,12 +558,12 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     "No service at this stop",
     "Stop notice: no service at this station",
     "No service at stop #1234",
-    "No service at stop 1234 today",
+    "No service at this stop.",
+    "No service at stop #1234. Please use stop #5678 instead.",
     "No service at the northbound platform",
     "No service at platform 2",
     "No Service at Elm Street",
     "No service at the Elm Street station due to repairs",
-    "No service at Elm Street, buses stop nearby",
     "No service at downtown station",
     "No service at the airport stop due to weather",
     "No service at Airport Station",
@@ -572,6 +576,110 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     );
 
     expect(snapshot.alerts[0]).toMatchObject({ scope: "station", severity: "severe" });
+  });
+
+  const interpretClosure = (alert: Partial<GenericAlert>) => {
+    const snapshot = interpretSnapshot(
+      feed([{ id: "closure", title: "", startsAt: NOW - 1_000, updatedAt: NOW, ...alert }]),
+      { agencyId: "metro", now: NOW, lineIds: ["blue"], ...closureStations },
+    );
+    return {
+      scope: snapshot.alerts[0]?.scope,
+      severity: snapshot.alerts[0]?.severity,
+      line: deriveLineStatuses(snapshot.alerts, ["blue"]).blue?.severity,
+    };
+  };
+
+  it.each([
+    ["No service at this stop. No buses on any route today", ""],
+    ["No service at this stop. All buses stop running", ""],
+    ["No service at this stop or any other", ""],
+    ["No service at this stop", "All routes suspended"],
+    ["No service at this stop", "No buses on any route today"],
+    ["No service at stop #12", "All buses stop running"],
+    ["No service at this stop", "Use stop #5678 instead. All buses stop running"],
+    ["No service at this stop", "No service at this stop or any other"],
+    ["No service at stop #12 and all points north", ""],
+    ["No service at stop #12 and every stop after it", ""],
+    ["No service at stop #12 and other stops", ""],
+    ["No service at stop #12 north of Elm Street", ""],
+    ["No service at stop #12 and beyond", ""],
+    ["No service at this stop at 5pm", ""],
+    ["No service at this stop on Thanksgiving", ""],
+    ["No service at this stop Sunday", ""],
+    ["No service at this stop due to a strike on all routes", ""],
+    ["No service at Elm Street", "Buses are not running"],
+  ])("keeps '%s' / '%s' network or line wide with severe line status", (title, description) => {
+    expect(interpretClosure({ title, description })).toEqual({
+      scope: "network",
+      severity: "severe",
+      line: "normal",
+    });
+    expect(interpretClosure({ title, description, routeIds: ["blue"] })).toEqual({
+      scope: "line",
+      severity: "severe",
+      line: "severe",
+    });
+  });
+
+  it.each([
+    ["No service at this stop", ""],
+    ["No service at stop #1234", ""],
+    ["No service at stop #1234", "Use stop #5678 instead."],
+    ["No service at this stop", "No service at this stop.\nPlease use stop #5678 instead."],
+    ["No service at this stop due to construction", "Due to construction."],
+  ])("keeps the stop-only notice '%s' / '%s' at the station", (title, description) => {
+    expect(interpretClosure({ title, description, routeIds: ["blue"] })).toEqual({
+      scope: "station",
+      severity: "severe",
+      line: "degraded",
+    });
+  });
+
+  it.each<[string, Partial<GenericAlert>]>([
+    ["stop-only wording", {}],
+    ["listed stations", { affectedStations: ["Elm Street"] }],
+    ["stop targets", { targets: [{ stopId: "1700" }] }],
+  ])("never narrows %s that the source marks as not stop scoped", (_, evidence) => {
+    const alert = { title: "No service at this stop", stopScoped: false, ...evidence };
+
+    expect(interpretClosure(alert)).toMatchObject({ scope: "network", severity: "severe" });
+    expect(interpretClosure({ ...alert, routeIds: ["blue"] })).toEqual({
+      scope: "line",
+      severity: "severe",
+      line: "severe",
+    });
+  });
+
+  it("keeps an explicit unrestricted mark when parallel copies merge", () => {
+    const alert = { id: "closure", title: "No service at this stop", startsAt: NOW - 1_000 };
+    const snapshot = interpretSnapshot(
+      feed([
+        { ...alert, updatedAt: NOW },
+        { ...alert, updatedAt: NOW, stopScoped: false },
+      ]),
+      { agencyId: "metro", now: NOW },
+    );
+
+    expect(snapshot.alerts.map((merged) => merged.scope)).toEqual(["network"]);
+  });
+
+  it("infers no stop ID from a notice the source marks as not stop scoped", () => {
+    const snapshot = interpretSnapshot(
+      feed([
+        {
+          id: "closure",
+          title: "Stop #12 closed",
+          startsAt: NOW - 1_000,
+          updatedAt: NOW,
+          stopScoped: false,
+        },
+      ]),
+      { agencyId: "metro", now: NOW, interpretation: { stopIdPattern: "Stop #(\\d+)" } },
+    );
+
+    expect(snapshot.alerts[0]).toMatchObject({ scope: "network" });
+    expect(snapshot.alerts[0]?.affectedStations).toBeUndefined();
   });
 
   it("caps a route-attributed stop closure at degraded line status, even under an agency rule", () => {

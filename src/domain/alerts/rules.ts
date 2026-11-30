@@ -8,19 +8,16 @@ export interface AlertDirectionalScopePattern {
 }
 
 export interface AlertStopClosurePattern {
-  /** Captures what a title says has no service; wider withdrawals never match. */
-  readonly title: RegExp;
+  /** Captures what a whole notice says has no service. */
+  readonly closure: RegExp;
   /** Captured text that identifies a stop without a station lookup. */
   readonly stop: RegExp;
-  /** Where a station name opening the captured text may end. */
-  readonly nameEnd: RegExp;
+  /** Closing text that adds no further loss of service. */
+  readonly harmlessEnding: RegExp;
+  /** Noun that may follow a station name. */
+  readonly stopNoun: RegExp;
   /** Station keys that are also area words, so need `stopNoun` after them. */
   readonly genericName: RegExp;
-  readonly stopNoun: RegExp;
-  /** Text after a station name that widens the closure to a range of stops. */
-  readonly range: RegExp;
-  /** Leads to another entry, which widens the closure when it is also a station. */
-  readonly listSeparator: RegExp;
 }
 
 export interface AlertLanguageCatalog {
@@ -32,7 +29,7 @@ export interface AlertLanguageCatalog {
     readonly between: string;
     readonly separator: string;
   }[];
-  /** Titles that withdraw service at an identified stop, not across the network. */
+  /** Wording that withdraws service at an identified stop and nowhere else. */
   readonly stopClosurePatterns?: readonly AlertStopClosurePattern[];
   /** Optional operator prose patterns used to infer a directional advisory scope. */
   readonly directionalScopePatterns?: readonly AlertDirectionalScopePattern[];
@@ -142,19 +139,16 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
     },
     equipmentNonIdentifierWords: ["out", "unavailable", "closed", "is", "in", "temporarily"],
     stationSpanConnectors: [{ between: "between", separator: "and" }],
+    // Allowlisted wording only: anything unrecognised may state a wider loss.
     stopClosurePatterns: [
       {
-        title:
-          /^(?!.*(?:\b(?:suspended|suspension|cancell?ed|closed)\b|\bshut(?:s|ting)?[\s-]*down\b)).*?\bno service at\s+(.+)/is,
-        stop: /^(?:this (?:bus )?(?:stop|station)\b|(?:the )?(?:bus )?stops?\s*(?:#\s*)?\d|(?:(?:this|the) )?(?:(?:(?:north|south|east|west)[\s-]*bound|upper|lower) )?platform\b|(?:the )?platforms\s*#?\s*\d)/i,
-        nameEnd:
-          /[.,;:!?([]|\s+(?:[-–—&/+]|(?:stop|station|platforms?|due|until|from|for|on|today|tonight|this|because|during|and|or|to|through|thru)\b)/gi,
+        closure: /^(?:stop notice:\s*)?no service at\s+(.+)$/is,
+        stop: /^(?:this (?:bus )?(?:stop|station)|(?:the )?(?:bus )?stop\s*#?\s*\d+[a-z]?|(?:(?:this|the) )?(?:(?:(?:north|south|east|west)[\s-]*bound|upper|lower) )?platform(?:\s*#?\s*\d+[a-z]?)?|(?:the )?platforms\s*#?\s*\d+)$/i,
+        harmlessEnding:
+          /(?:(?:^|[.!;,\n]|\s[-–—])\s*(?:please\s+)?use\s+(?:the\s+)?(?:bus\s+)?stop\s*#?\s*\d+[a-z]?\s+instead|(?:^|\s+)(?:due to|because of)\s+(?:(?:road|utility|sidewalk|water ?main)\s+)?(?:construction|repairs?|maintenance|road ?works?|work|weather)|[.!])$/i,
+        stopNoun: /\s+(?:station|stop)$/i,
         genericName:
           /^(?:(?:down|mid|up)town|(?:city )?cent(?:re|er)|(?:the )?mall|airport|campus|college|hospital|terminal|university)$/,
-        stopNoun: /^\s+(?:station|stop)\b/i,
-        range:
-          /\b(?:and all|all stops)\b|^(?:\s+(?:station|stop)s?\b)*\s*,?\s*(?:[-–—]|(?:to|through|thru|until)\b)/i,
-        listSeparator: /^(?:\s+(?:station|stop)s?\b)*(?:\s*[,;&/+]|\s+(?:and|or)\b)+\s*/i,
       },
     ],
     directionalScopePatterns: [
