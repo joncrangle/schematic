@@ -134,6 +134,7 @@ enum ParserKind {
     CalendarPostingAdvisories,
     RouteAlertCards,
     NewsFlashNotices,
+    RouteAccordionAlerts,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -220,6 +221,9 @@ pub enum ConfiguredParser {
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     NewsFlashNotices {
+        time_zone: Zone,
+    },
+    RouteAccordionAlerts {
         time_zone: Zone,
     },
     VendorJson {
@@ -433,6 +437,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::CalendarPostingAdvisories
             | ParserKind::RouteAlertCards
             | ParserKind::NewsFlashNotices
+            | ParserKind::RouteAccordionAlerts
             | ParserKind::AnyrideMessages
             | ParserKind::KeyedServiceNotices
             | ParserKind::BucketedTransitAlerts
@@ -458,6 +463,7 @@ pub fn parse_registry_config_with_secrets(
                                     | ParserKind::RouteStationAdvisories
                                     | ParserKind::RouteAlertCards
                                     | ParserKind::NewsFlashNotices
+                                    | ParserKind::RouteAccordionAlerts
                                     | ParserKind::StopClosureTable
                                     | ParserKind::DisruptionDetailsTable
                                     | ParserKind::CalendarPostingAdvisories
@@ -675,6 +681,16 @@ pub fn parse_registry_config_with_secrets(
                                 &feed.id,
                             )?;
                             ConfiguredParser::NewsFlashNotices {
+                                time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
+                            }
+                        }
+                        ParserKind::RouteAccordionAlerts => {
+                            let zone = decode_required_option::<String>(
+                                feed.time_zone.0.as_ref(),
+                                "timeZone",
+                                &feed.id,
+                            )?;
+                            ConfiguredParser::RouteAccordionAlerts {
                                 time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
                             }
                         }

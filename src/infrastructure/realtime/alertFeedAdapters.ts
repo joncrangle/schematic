@@ -5,6 +5,7 @@ import { decodeStopClosureTable } from "./stopClosureTableParser";
 import { decodeCalendarPostingAdvisories } from "./calendarPostingAdvisoriesParser";
 import { decodeRouteAlertCards } from "./routeAlertCardsParser";
 import { decodeNewsFlashNotices } from "./newsFlashNoticesParser";
+import { decodeRouteAccordionAlerts } from "./routeAccordionAlertsParser";
 import { decodeDisruptionDetailsTable } from "./disruptionDetailsTableParser";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
 import { applyAlertFeedIdentity } from "./alertFeedIdentity";
@@ -973,6 +974,21 @@ const webAdapter = (
               pageUrls: [],
             }),
             catch: (cause) => alertError(ctx, url, "News notices could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "route-accordion-alerts") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeRouteAccordionAlerts(
+                decodeAlertText(bytes),
+                url,
+                ctx.now(),
+                ctx.timeZone,
+              ),
+              pageUrls: [],
+            }),
+            catch: (cause) =>
+              alertError(ctx, url, "Route advisory groups could not be decoded", cause),
           });
         }
         if (source.type === "web" && source.parser === "stop-closure-table") {
