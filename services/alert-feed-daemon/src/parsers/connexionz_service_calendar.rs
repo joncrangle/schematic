@@ -21,11 +21,19 @@ static AMENDMENT_DATES: LazyLock<Regex> = LazyLock::new(|| {
     ))
     .unwrap()
 });
+/// Anything but punctuation after the period may revise it, so the whole line must match.
 static EFFECTIVE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(&format!(
-        r"(?i)^effective\s+(?:(immediately|until further notice)|(?:until|through|to)\s+{DATE}|(?:from\s+)?{DATE}(?:\s+until further notice|{RANGE_JOIN}{DATE})?)\s*(?:[:.].*)?$"
+        r"(?i)^effective\s+(?:(immediately|until further notice)|(?:until|through|to)\s+{DATE}|(?:from\s+)?{DATE}(?:\s+until further notice|{RANGE_JOIN}{DATE})?)[\p{{P}}\s]*$"
     ))
     .unwrap()
+});
+static EFFECTIVE_MENTION: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)(?-u:\b)effective(?-u:\b)").unwrap());
+/// Wording that can outlast a stated end; it only ever holds a notice open.
+static OUTLASTS_END: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)(?-u:\b)(?:exten(?:d|s)|continu)|(?-u:\b)until\s+further\s+notice(?-u:\b)")
+        .unwrap()
 });
 static EFFECTIVE_LINE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^effective\b").unwrap());
 static TABLE_OPEN: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)<table\b").unwrap());
@@ -107,6 +115,9 @@ fn table_rows<'a>(
 fn day(value: &str, zone: Zone, after: bool) -> Option<i64> {
     let mut parts = value.split('/').map(|part| part.parse::<u32>().ok());
     let (month, date, year) = (parts.next()??, parts.next()??, parts.next()??);
+    if year < 2000 {
+        return None;
+    }
     let mut parsed = NaiveDate::from_ymd_opt(i32::try_from(year).ok()?, month, date)?;
     if after {
         parsed = parsed.checked_add_signed(Duration::days(1))?;
@@ -171,6 +182,7 @@ pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io:
         };
         alert["id"] = json!(format!("{source}#{key}{suffix}"));
         alert["routes"] = json!([]);
+        alert["stopScoped"] = json!(false);
         alert["category"] = json!(CALENDAR_CATEGORY);
         alert["start_time"] = json!(rfc3339(window.0)?);
         if let Some(end) = window.1 {
@@ -186,11 +198,14 @@ pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io:
         if date.is_empty() || service.is_empty() {
             return Err(failure("Incomplete service amendment row"));
         }
-        let window = AMENDMENT_DATES.captures(&date).and_then(|dates| {
-            let start = dates.get(1).map(|m| m.as_str());
-            let end = dates.get(2).map(|m| m.as_str()).or(start);
-            period(start, end, zone)
-        });
+        let window = AMENDMENT_DATES
+            .captures(&date)
+            .and_then(|dates| {
+                let start = dates.get(1).map(|m| m.as_str());
+                let end = dates.get(2).map(|m| m.as_str()).or(start);
+                period(start, end, zone)
+            })
+            .filter(|_| !OUTLASTS_END.is_match(&service));
         partial |= window.is_none();
         let alert = json!({
             "title": format!("{service} ({date})"),
@@ -242,14 +257,22 @@ pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io:
         let description = body.join("\n");
         let window = match lines.iter().find(|line| EFFECTIVE_LINE.is_match(line)) {
             None => Some((0, None)),
-            Some(line) => EFFECTIVE.captures(line).and_then(|found| {
-                let group = |index: usize| found.get(index).map(|m| m.as_str());
-                if group(1).is_some() {
-                    Some((0, None))
-                } else {
-                    period(group(3), group(2).or_else(|| group(4)), zone)
-                }
-            }),
+            Some(line) => {
+                let wording = lines.join(" ");
+                // A second mention may restate the period, so neither one is trusted.
+                EFFECTIVE
+                    .captures(line)
+                    .filter(|_| EFFECTIVE_MENTION.find_iter(&wording).count() == 1)
+                    .and_then(|found| {
+                        let group = |index: usize| found.get(index).map(|m| m.as_str());
+                        if group(1).is_some() {
+                            Some((0, None))
+                        } else {
+                            period(group(3), group(2).or_else(|| group(4)), zone)
+                        }
+                    })
+                    .filter(|window| window.1.is_none() || !OUTLASTS_END.is_match(&wording))
+            }
         };
         partial |= window.is_none();
         let mut alert = json!({"title": title});
@@ -298,6 +321,7 @@ mod tests {
                 "id": notice["id"],
                 "title": notice["title"],
                 "routes": notice["routeIds"],
+                "stopScoped": notice["stopScoped"],
                 "start_time": time(&notice["startsAt"]),
             });
             for key in ["description", "category"] {

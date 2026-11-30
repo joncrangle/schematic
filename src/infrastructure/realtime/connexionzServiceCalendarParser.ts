@@ -16,10 +16,14 @@ const AMENDMENT_DATES = new RegExp(
   `^(?:[a-z]+,?\\s+)?${DATE}(?:${RANGE_JOIN}(?:[a-z]+,?\\s+)?${DATE})?$`,
   "iu",
 );
+/** Anything but punctuation after the period may revise it, so the whole line must match. */
 const EFFECTIVE = new RegExp(
-  `^effective\\s+(?:(immediately|until further notice)|(?:until|through|to)\\s+${DATE}|(?:from\\s+)?${DATE}(?:\\s+until further notice|${RANGE_JOIN}${DATE})?)\\s*(?:[:.].*)?$`,
+  `^effective\\s+(?:(immediately|until further notice)|(?:until|through|to)\\s+${DATE}|(?:from\\s+)?${DATE}(?:\\s+until further notice|${RANGE_JOIN}${DATE})?)[\\p{P}\\s]*$`,
   "iu",
 );
+const EFFECTIVE_MENTION = /\beffective\b/giu;
+/** Wording that can outlast a stated end; it only ever holds a notice open. */
+const OUTLASTS_END = /\b(?:exten(?:d|s)|continu)|\buntil\s+further\s+notice\b/iu;
 /** The page script's "new" marker wraps an icon inside italics; it is not notice wording. */
 const NEW_MARKER = /<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*<\/i>/giu;
 
@@ -67,7 +71,7 @@ function tableRows(
 function day(value: string, timeZone: string, after = false): number {
   const [month, date, year] = value.split("/").map(Number) as [number, number, number];
   const parsed = new Date(Date.UTC(year, month - 1, date));
-  if (parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== date)
+  if (year < 2000 || parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== date)
     throw new Error("Invalid service calendar date");
   if (after) parsed.setUTCDate(parsed.getUTCDate() + 1);
   return parseWallClock(`${parsed.toISOString().slice(0, 10)} 00:00:00`, timeZone);
@@ -129,6 +133,7 @@ export function decodeConnexionzServiceCalendar(
       ...alert,
       id,
       routeIds: [],
+      stopScoped: false,
       category: CALENDAR_CATEGORY,
       sourceFields: { category: CALENDAR_CATEGORY },
       updatedAt: now,
@@ -140,7 +145,8 @@ export function decodeConnexionzServiceCalendar(
     const service = plain(serviceCell!);
     if (!date || !service) throw new Error("Incomplete service amendment row");
     const dates = AMENDMENT_DATES.exec(date);
-    const window = dates ? period(dates[1], dates[2] ?? dates[1], timeZone) : undefined;
+    let window = dates ? period(dates[1], dates[2] ?? dates[1], timeZone) : undefined;
+    if (OUTLASTS_END.test(service)) window = undefined;
     if (!window) partial = true;
     add(`amendment:${date}:${service}`, {
       title: `${service} (${date})`,
@@ -172,12 +178,16 @@ export function decodeConnexionzServiceCalendar(
     const effective = lines.find((line) => /^effective\b/iu.test(line));
     let window: { startsAt: number; endsAt?: number } | undefined = { startsAt: 0 };
     if (effective) {
-      const match = EFFECTIVE.exec(effective);
+      const wording = lines.join(" ");
+      // A second mention may restate the period, so neither one is trusted.
+      const match =
+        wording.match(EFFECTIVE_MENTION)?.length === 1 ? EFFECTIVE.exec(effective) : null;
       window = !match
         ? undefined
         : match[1]
           ? { startsAt: 0 }
           : period(match[3], match[2] ?? match[4], timeZone);
+      if (window?.endsAt !== undefined && OUTLASTS_END.test(wording)) window = undefined;
     }
     if (!window) partial = true;
     add(`alert:${published}:${title}`, {

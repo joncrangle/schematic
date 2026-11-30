@@ -21,7 +21,8 @@
           "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
-          "category": "Service calendar"
+          "category": "Service calendar",
+          "stopScoped": false
         },
         {
           "id": "https://example.test/calendar#amendment:12/31/2026 - 1/1/2027:Weekend Timetable",
@@ -30,7 +31,8 @@
           "routeIds": [],
           "startsAt": 1798704000000,
           "endsAt": 1798876800000,
-          "category": "Service calendar"
+          "category": "Service calendar",
+          "stopScoped": false
         }
       ]
     },
@@ -46,7 +48,8 @@
           "routeIds": [],
           "startsAt": 0,
           "endsAt": 1796457600000,
-          "category": "Service calendar"
+          "category": "Service calendar",
+          "stopScoped": false
         },
         {
           "id": "https://example.test/calendar#alert:All Routes:Terminal bay changes",
@@ -55,7 +58,8 @@
           "routeIds": [],
           "startsAt": 1796112000000,
           "endsAt": 1796371200000,
-          "category": "Service calendar"
+          "category": "Service calendar",
+          "stopScoped": false
         },
         {
           "id": "https://example.test/calendar#alert:X1:Shelter works",
@@ -63,7 +67,8 @@
           "description": "Routes: X1\nEffective immediately",
           "routeIds": [],
           "startsAt": 0,
-          "category": "Service calendar"
+          "category": "Service calendar",
+          "stopScoped": false
         }
       ]
     },
@@ -78,7 +83,8 @@
           "description": "Service amendment for Boxing week: Weekend Timetable",
           "routeIds": [],
           "startsAt": 0,
-          "category": "Service calendar"
+          "category": "Service calendar",
+          "stopScoped": false
         },
         {
           "id": "https://example.test/calendar#alert:9:Late running",
@@ -86,7 +92,8 @@
           "description": "Routes: 9\nEffective until further review",
           "routeIds": [],
           "startsAt": 0,
-          "category": "Service calendar"
+          "category": "Service calendar",
+          "stopScoped": false
         }
       ]
     },
@@ -131,7 +138,8 @@
           "description": "Routes: 9\nEffective from 12/1/2026 until further notice",
           "routeIds": [],
           "startsAt": 1796112000000,
-          "category": "Service calendar"
+          "category": "Service calendar",
+          "stopScoped": false
         }
       ]
     },
@@ -160,8 +168,187 @@
           "title": "No service at this location",
           "routeIds": [],
           "startsAt": 0,
+          "description": "Routes: 9",
           "category": "Service calendar",
-          "description": "Routes: 9"
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "punctuation after a period keeps its end",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td><td><span><b>Bay change</b></span><br /><span>Effective 12/1/2026 - 12/3/2026.</span></td></tr></table></div></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert:9:Bay change",
+          "title": "Bay change",
+          "description": "Routes: 9\nEffective 12/1/2026 - 12/3/2026.",
+          "routeIds": [],
+          "startsAt": 1796112000000,
+          "endsAt": 1796371200000,
+          "category": "Service calendar",
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "wording after a period holds the notice open",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td><td><span><b>Detour A</b></span><br /><span>Effective 12/1/2026 - 12/3/2026: extended to 12/20/2026</span></td></tr><tr><td>9</td><td><span><b>Detour B</b></span><br /><span>Effective until 12/3/2026, now extended until further notice</span></td></tr><tr><td>9</td><td><span><b>Detour C</b></span><br /><span>Effective 12/1/2026 - 12/3/2026: use Sample Avenue</span></td></tr></table></div></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert:9:Detour A",
+          "title": "Detour A",
+          "description": "Routes: 9\nEffective 12/1/2026 - 12/3/2026: extended to 12/20/2026",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert:9:Detour B",
+          "title": "Detour B",
+          "description": "Routes: 9\nEffective until 12/3/2026, now extended until further notice",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert:9:Detour C",
+          "title": "Detour C",
+          "description": "Routes: 9\nEffective 12/1/2026 - 12/3/2026: use Sample Avenue",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "a later revision holds the notice open",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td><td><span><b>Detour D</b></span><br /><span>Effective 12/1/2026 - 12/3/2026</span><br /><span>Extended to 12/20/2026</span></td></tr><tr><td>9</td><td><span><b>Detour E</b></span><br /><span>Effective until 12/3/2026</span><br /><span>Now extended until further notice</span></td></tr><tr><td>9</td><td><span><b>Detour F</b></span><br /><span>Effective 12/1/2026 - 12/3/2026</span><br /><span>This closure continues</span></td></tr><tr><td>9</td><td><span><b>Detour G extended</b></span><br /><span>Effective 12/1/2026 - 12/3/2026</span></td></tr></table></div></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert:9:Detour D",
+          "title": "Detour D",
+          "description": "Routes: 9\nEffective 12/1/2026 - 12/3/2026\nExtended to 12/20/2026",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert:9:Detour E",
+          "title": "Detour E",
+          "description": "Routes: 9\nEffective until 12/3/2026\nNow extended until further notice",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert:9:Detour F",
+          "title": "Detour F",
+          "description": "Routes: 9\nEffective 12/1/2026 - 12/3/2026\nThis closure continues",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert:9:Detour G extended",
+          "title": "Detour G extended",
+          "description": "Routes: 9\nEffective 12/1/2026 - 12/3/2026",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "two effective lines hold the notice open",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td><td><span><b>Detour H</b></span><br /><span>Effective 11/1/2026 - 11/3/2026</span><br /><span>Effective 12/1/2026 - 12/3/2026</span></td></tr><tr><td>9</td><td><span><b>Detour I</b></span><br /><span>Effective 11/1/2026 - 11/3/2026</span><br /><span>Also effective 12/1/2026</span></td></tr></table></div></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert:9:Detour H",
+          "title": "Detour H",
+          "description": "Routes: 9\nEffective 11/1/2026 - 11/3/2026\nEffective 12/1/2026 - 12/3/2026",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert:9:Detour I",
+          "title": "Detour I",
+          "description": "Routes: 9\nEffective 11/1/2026 - 11/3/2026\nAlso effective 12/1/2026",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "implausible years are unreadable",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td><td><span><b>Detour J</b></span><br /><span>Effective 12/1/2026 - 12/3/0026</span></td></tr><tr><td>9</td><td><span><b>Detour K</b></span><br /><span>Effective until 12/3/1999</span></td></tr><tr><td>9</td><td><span><b>Detour L</b></span><br /><span>Effective 12/1/0202</span></td></tr></table></div></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert:9:Detour J",
+          "title": "Detour J",
+          "description": "Routes: 9\nEffective 12/1/2026 - 12/3/0026",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert:9:Detour K",
+          "title": "Detour K",
+          "description": "Routes: 9\nEffective until 12/3/1999",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert:9:Detour L",
+          "title": "Detour L",
+          "description": "Routes: 9\nEffective 12/1/0202",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "amendments with implausible years or extensions stay open",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/3/1999</td><td>Weekend Timetable</td></tr><tr><td>12/3/2026</td><td>Weekend Timetable extended</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#amendment:12/3/1999:Weekend Timetable",
+          "title": "Weekend Timetable (12/3/1999)",
+          "description": "Service amendment for 12/3/1999: Weekend Timetable",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/3/2026:Weekend Timetable extended",
+          "title": "Weekend Timetable extended (12/3/2026)",
+          "description": "Service amendment for 12/3/2026: Weekend Timetable extended",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
         }
       ]
     }

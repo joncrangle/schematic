@@ -6,6 +6,7 @@ import { toServiceAlerts } from "~/domain/serviceAlerts";
 import { decodeConnexionzServiceCalendar } from "~/infrastructure/realtime/connexionzServiceCalendarParser";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
 
 interface Case {
   readonly name: string;
@@ -52,11 +53,12 @@ const board = (route: string, detail: string) =>
   `<!DOCTYPE html><html><body><table class="tableAmendment"><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan="2">No service amendments at present.</td></tr></tfoot></table><table class="tableAlert"><tr><th>Routes</th><th>Detail</th></tr><tr><td>${route}</td><td><b>${detail}</b></td></tr></table></body></html>`;
 
 describe("service calendar notices rated by category", () => {
-  const interpret = (detail: string) =>
-    interpretSnapshot(decode(board("9", detail)), {
+  const interpret = (detail: string, route = "9") =>
+    interpretSnapshot(decode(board(route, detail)), {
       agencyId: "sample",
       now: contract.now,
       lineIds: ["7", "9"],
+      schematic: makeStationSchematic(["Cedar Park Station", "Elm Street Station"]),
       rules: [
         {
           match: { sourceField: "category", sourceValue: "Service calendar" },
@@ -74,14 +76,14 @@ describe("service calendar notices rated by category", () => {
     },
   );
 
-  it("keeps stop-like wording severe without naming a route, line or stop", () => {
-    const [alert] = interpret("No service at this stop");
-
-    expect(alert!.severity).toBe("severe");
-    expect(alert!.affectedRouteIds).toBeUndefined();
-    expect(alert!.affectedLineIds).toBeUndefined();
-    expect(alert!.affectedStations).toBeUndefined();
-    expect(alert!.targets).toBeUndefined();
+  it.each([
+    "No service between Cedar Park Station and Elm Street Station",
+    "Escalator work at Elm Street Station - all service suspended",
+    "No service at this stop",
+    "No service at stop #12",
+    "No service at Cedar Park Station",
+  ])("keeps '%s' severe and network-wide", (detail) => {
+    expect(interpret(detail, "")).toMatchObject([{ scope: "network", severity: "severe" }]);
   });
 });
 

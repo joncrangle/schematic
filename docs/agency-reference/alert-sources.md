@@ -425,11 +425,15 @@ its own "No service … at present" footer, so a missing table, unknown footer o
 incomplete row fails the source, as does a page missing a closing `</table>` or
 `</html>` tag. Dates are month first. An amendment covers its
 stated days. An alert's title is its bold headline, and an `Effective until`,
-`Effective from` or dated range line sets its period. An unreadable date keeps
-the notice visible and marks the read partial.
+`Effective from` or dated range line sets its period. It sets an end only when
+the notice mentions `Effective` once, with nothing but punctuation after the
+period. Extension or "until further notice" wording also holds a notice open.
+An unreadable period, including a year before 2000, keeps the notice open and
+marks the read partial.
 
 No row is classified by its wording, and no route or stop is read from free
-text. Every notice carries no routes or stops, so it is systemwide, and the
+text. Every notice carries no routes or stops and sends `stopScoped: false`, so
+Core keeps it systemwide whatever stations it names. It also carries the
 category `Service calendar`; an alert row's route cell appears in the
 description. Rate that category as a severe suspension. This accepts
 over-alerting, such as a single stop closure reading as a severe systemwide
