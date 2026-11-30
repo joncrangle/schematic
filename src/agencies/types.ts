@@ -531,8 +531,19 @@ export const AlertSourceSchema = Schema.Union([
     emptyIsStale: Schema.optional(Schema.Boolean),
     /** Effect for an alert that states none GTFS-RT decoding recognises. Opt-in. */
     defaultEffect: Schema.optional(Schema.Literal("UNKNOWN_EFFECT")),
+    /**
+     * The document is a bare list of PascalCase alert entities with no feed header.
+     * Each text and scope is its own incident, because such lists carry untitled notices.
+     */
+    entityList: Schema.optional(Schema.Literal(true)),
     ...advisoryBoardField,
-  }),
+  }).check(
+    Schema.makeFilter((source) =>
+      source.entityList && (source.format !== "json" || !source.jsonKeys)
+        ? { path: ["entityList"], issue: "requires json format with pascal-case keys" }
+        : undefined,
+    ),
+  ),
   Schema.Struct({
     ...alertSourceCommonFields,
     ...unsupportedAcceptField,
@@ -1176,9 +1187,13 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     /**
      * `drop` removes timetable repeats on trips that no vehicle position tracks.
      * `drop-undelayed-trips` removes every trip stating no nonzero delay on any
-     * call, for a feed with no positions or comparable timetable. Opt-in.
+     * call, for a feed with no positions or comparable timetable. `drop-untracked`
+     * removes calls that show no delay on trips without a position, reading no
+     * timetable. Opt-in.
      */
-    scheduleOnlyPredictions: Schema.optional(Schema.Literals(["drop", "drop-undelayed-trips"])),
+    scheduleOnlyPredictions: Schema.optional(
+      Schema.Literals(["drop", "drop-untracked", "drop-undelayed-trips"]),
+    ),
     /**
      * With `drop`, a call outside the published schedule dates needs a tracked vehicle, a
      * stated delay or a feed-published offset. It hides unproven live calls too. Opt-in.

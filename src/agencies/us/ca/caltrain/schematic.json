@@ -1,0 +1,949 @@
+{
+  "viewBoxWidth": 900,
+  "viewBoxHeight": 2910,
+  "lines": [
+    {
+      "id": "local",
+      "name": "Local",
+      "color": "#DCDDDE",
+      "points": [
+        {
+          "x": 388,
+          "y": 150
+        },
+        {
+          "x": 388,
+          "y": 2298
+        },
+        {
+          "x": 400,
+          "y": 2310
+        }
+      ]
+    },
+    {
+      "id": "limited",
+      "name": "Limited",
+      "color": "#99D7DC",
+      "points": [
+        {
+          "x": 400,
+          "y": 150
+        },
+        {
+          "x": 400,
+          "y": 2220
+        }
+      ]
+    },
+    {
+      "id": "express",
+      "name": "Express",
+      "color": "#CE202F",
+      "points": [
+        {
+          "x": 412,
+          "y": 150
+        },
+        {
+          "x": 412,
+          "y": 2220
+        }
+      ]
+    },
+    {
+      "id": "south-county",
+      "name": "South County Connector",
+      "color": "#FAE4A7",
+      "points": [
+        {
+          "x": 412,
+          "y": 2220
+        },
+        {
+          "x": 412,
+          "y": 2298
+        },
+        {
+          "x": 400,
+          "y": 2310
+        },
+        {
+          "x": 400,
+          "y": 2760
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "san-francisco",
+      "name": "San Francisco",
+      "x": 400,
+      "y": 150,
+      "lines": ["local", "limited", "express"],
+      "terminal": true,
+      "label": {
+        "x": 360,
+        "y": 150,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "22nd-street",
+      "name": "22nd Street",
+      "x": 400,
+      "y": 240,
+      "lines": ["local", "limited", "express"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 240,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bayshore",
+      "name": "Bayshore",
+      "x": 388,
+      "y": 330,
+      "lines": ["local"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 330,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-san-francisco",
+      "name": "South San Francisco",
+      "x": 400,
+      "y": 420,
+      "lines": ["local", "limited", "express"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-bruno",
+      "name": "San Bruno",
+      "x": 388,
+      "y": 510,
+      "lines": ["local"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 510,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "millbrae",
+      "name": "Millbrae",
+      "x": 400,
+      "y": 600,
+      "lines": ["local", "limited", "express"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broadway",
+      "name": "Broadway",
+      "x": 388,
+      "y": 690,
+      "lines": ["local"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 690,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "burlingame",
+      "name": "Burlingame",
+      "x": 388,
+      "y": 780,
+      "lines": ["local"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 780,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-mateo",
+      "name": "San Mateo",
+      "x": 400,
+      "y": 870,
+      "lines": ["local", "limited", "express"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 870,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hayward-park",
+      "name": "Hayward Park",
+      "x": 388,
+      "y": 960,
+      "lines": ["local"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 960,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hillsdale",
+      "name": "Hillsdale",
+      "x": 400,
+      "y": 1050,
+      "lines": ["local", "limited", "express"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 1050,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "belmont",
+      "name": "Belmont",
+      "x": 388,
+      "y": 1140,
+      "lines": ["local"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 1140,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-carlos",
+      "name": "San Carlos",
+      "x": 388,
+      "y": 1230,
+      "lines": ["local"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 1230,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "redwood-city",
+      "name": "Redwood City",
+      "x": 400,
+      "y": 1320,
+      "lines": ["local", "limited", "express"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 1320,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "menlo-park",
+      "name": "Menlo Park",
+      "x": 394,
+      "y": 1410,
+      "lines": ["local", "limited"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 1410,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "palo-alto",
+      "name": "Palo Alto",
+      "x": 400,
+      "y": 1500,
+      "lines": ["local", "limited", "express"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 1500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "california-avenue",
+      "name": "California Avenue",
+      "x": 394,
+      "y": 1590,
+      "lines": ["local", "limited"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 1590,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-antonio",
+      "name": "San Antonio",
+      "x": 394,
+      "y": 1680,
+      "lines": ["local", "limited"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 1680,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mountain-view",
+      "name": "Mountain View",
+      "x": 400,
+      "y": 1770,
+      "lines": ["local", "limited", "express"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 1770,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sunnyvale",
+      "name": "Sunnyvale",
+      "x": 400,
+      "y": 1860,
+      "lines": ["local", "limited", "express"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 1860,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lawrence",
+      "name": "Lawrence",
+      "x": 394,
+      "y": 1950,
+      "lines": ["local", "limited"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 1950,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "santa-clara",
+      "name": "Santa Clara",
+      "x": 394,
+      "y": 2040,
+      "lines": ["local", "limited"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 2040,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "college-park",
+      "name": "College Park",
+      "x": 388,
+      "y": 2130,
+      "lines": ["local"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 2130,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-jose-diridon",
+      "name": "San Jose Diridon",
+      "x": 400,
+      "y": 2220,
+      "lines": ["local", "limited", "express", "south-county"],
+      "terminal": true,
+      "label": {
+        "x": 360,
+        "y": 2220,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tamien",
+      "name": "Tamien",
+      "x": 400,
+      "y": 2310,
+      "lines": ["local", "south-county"],
+      "terminal": true,
+      "label": {
+        "x": 360,
+        "y": 2310,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "capitol",
+      "name": "Capitol",
+      "x": 400,
+      "y": 2400,
+      "lines": ["south-county"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 2400,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "blossom-hill",
+      "name": "Blossom Hill",
+      "x": 400,
+      "y": 2490,
+      "lines": ["south-county"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 2490,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "morgan-hill",
+      "name": "Morgan Hill",
+      "x": 400,
+      "y": 2580,
+      "lines": ["south-county"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 2580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-martin",
+      "name": "San Martin",
+      "x": 400,
+      "y": 2670,
+      "lines": ["south-county"],
+      "terminal": false,
+      "label": {
+        "x": 360,
+        "y": 2670,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gilroy",
+      "name": "Gilroy",
+      "x": 400,
+      "y": 2760,
+      "lines": ["south-county"],
+      "terminal": true,
+      "label": {
+        "x": 360,
+        "y": 2760,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "local": [
+      "san-francisco",
+      "22nd-street",
+      "bayshore",
+      "south-san-francisco",
+      "san-bruno",
+      "millbrae",
+      "broadway",
+      "burlingame",
+      "san-mateo",
+      "hayward-park",
+      "hillsdale",
+      "belmont",
+      "san-carlos",
+      "redwood-city",
+      "menlo-park",
+      "palo-alto",
+      "california-avenue",
+      "san-antonio",
+      "mountain-view",
+      "sunnyvale",
+      "lawrence",
+      "santa-clara",
+      "college-park",
+      "san-jose-diridon",
+      "tamien"
+    ],
+    "limited": [
+      "san-francisco",
+      "22nd-street",
+      "south-san-francisco",
+      "millbrae",
+      "san-mateo",
+      "hillsdale",
+      "redwood-city",
+      "menlo-park",
+      "palo-alto",
+      "california-avenue",
+      "san-antonio",
+      "mountain-view",
+      "sunnyvale",
+      "lawrence",
+      "santa-clara",
+      "san-jose-diridon"
+    ],
+    "express": [
+      "san-francisco",
+      "22nd-street",
+      "south-san-francisco",
+      "millbrae",
+      "san-mateo",
+      "hillsdale",
+      "redwood-city",
+      "palo-alto",
+      "mountain-view",
+      "sunnyvale",
+      "san-jose-diridon"
+    ],
+    "south-county": [
+      "san-jose-diridon",
+      "tamien",
+      "capitol",
+      "blossom-hill",
+      "morgan-hill",
+      "san-martin",
+      "gilroy"
+    ]
+  },
+  "stationAliases": {
+    "San Francisco Caltrain Station": "san-francisco",
+    "San Francisco Caltrain": "san-francisco",
+    "22nd Street Caltrain": "22nd-street",
+    "Bayshore Caltrain": "bayshore",
+    "BAY-01-SB": "bayshore",
+    "BAY-02-NB": "bayshore",
+    "South San Francisco Caltrain Station": "south-san-francisco",
+    "south_sf": "south-san-francisco",
+    "South San Francisco Caltrain": "south-san-francisco",
+    "San Bruno Caltrain Station": "san-bruno",
+    "San Bruno Caltrain": "san-bruno",
+    "SBR-01-SB": "san-bruno",
+    "SBR-02-NB": "san-bruno",
+    "place_MLBR": "millbrae",
+    "Millbrae Caltrain": "millbrae",
+    "MIL-02-SB": "millbrae",
+    "MIL-03-NB": "millbrae",
+    "Broadway Caltrain": "broadway",
+    "Burlingame Caltrain": "burlingame",
+    "San Mateo Caltrain": "san-mateo",
+    "SMT-01-NB": "san-mateo",
+    "SMT-02-SB": "san-mateo",
+    "Hayward Park Caltrain": "hayward-park",
+    "Hillsdale Caltrain": "hillsdale",
+    "Belmont Caltrain": "belmont",
+    "BEL-01-CB": "belmont",
+    "San Carlos Caltrain": "san-carlos",
+    "Redwood City Caltrain": "redwood-city",
+    "Menlo Park Caltrain": "menlo-park",
+    "Palo Alto Caltrain": "palo-alto",
+    "california_ave": "california-avenue",
+    "California Avenue Caltrain": "california-avenue",
+    "San Antonio Caltrain": "san-antonio",
+    "Mountain View Caltrain": "mountain-view",
+    "Sunnyvale Caltrain": "sunnyvale",
+    "Lawrence Caltrain": "lawrence",
+    "Santa Clara Caltrain Station": "santa-clara",
+    "Santa Clara Caltrain": "santa-clara",
+    "College Park Caltrain": "college-park",
+    "sj_diridon": "san-jose-diridon",
+    "San Jose Diridon Caltrain": "san-jose-diridon",
+    "SJD-01-STB": "san-jose-diridon",
+    "Tamien Caltrain Station": "tamien",
+    "Tamien Caltrain": "tamien",
+    "TAM-01-CB": "tamien",
+    "Capitol Caltrain Station": "capitol",
+    "Capitol Caltrain": "capitol",
+    "Blossom Hill Caltrain Station": "blossom-hill",
+    "Blossom Hill Caltrain": "blossom-hill",
+    "Morgan Hill Caltrain": "morgan-hill",
+    "San Martin Caltrain": "san-martin",
+    "Gilroy Caltrain": "gilroy"
+  },
+  "badges": [
+    {
+      "line": "local",
+      "num": "LOC",
+      "x": 452,
+      "y": 330,
+      "color": "#DCDDDE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "limited",
+      "num": "LIM",
+      "x": 452,
+      "y": 420,
+      "color": "#99D7DC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "express",
+      "num": "EXP",
+      "x": 452,
+      "y": 510,
+      "color": "#CE202F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "south-county",
+      "num": "SCC",
+      "x": 442,
+      "y": 2535,
+      "color": "#FAE4A7",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 900,
+      "minY": 0,
+      "maxY": 2910
+    },
+    "minZoom": 0.25,
+    "maxZoom": 30
+  },
+  "geoProjection": {
+    "refLonWest": -122.394911,
+    "refLonEast": -121.566727,
+    "refXWest": 300,
+    "refXEast": 500,
+    "refLatNorth": 37.776404,
+    "refLatSouth": 37.004466,
+    "refYNorth": 150,
+    "refYSouth": 2760
+  },
+  "stationIndex": [
+    {
+      "id": "22nd_street",
+      "schematicId": "22nd-street",
+      "name": "22nd Street",
+      "lat": 37.756972,
+      "lon": -122.392492,
+      "lines": ["express", "limited", "local"],
+      "platformIds": ["70021", "70022"],
+      "departureRouteIds": ["Express", "Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "bayshore",
+      "schematicId": "bayshore",
+      "name": "Bayshore",
+      "lat": 37.70766,
+      "lon": -122.401665,
+      "lines": ["local"],
+      "platformIds": ["70031", "70032"],
+      "departureRouteIds": ["Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "belmont",
+      "schematicId": "belmont",
+      "name": "Belmont",
+      "lat": 37.52133,
+      "lon": -122.2763,
+      "lines": ["local"],
+      "platformIds": ["70121", "70122"],
+      "departureRouteIds": ["Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "blossom_hill",
+      "schematicId": "blossom-hill",
+      "name": "Blossom Hill",
+      "lat": 37.252606,
+      "lon": -121.797907,
+      "lines": ["south-county"],
+      "platformIds": ["70291", "70292"],
+      "departureRouteIds": ["South County"]
+    },
+    {
+      "id": "broadway",
+      "schematicId": "broadway",
+      "name": "Broadway",
+      "lat": 37.58726,
+      "lon": -122.362,
+      "lines": ["local"],
+      "platformIds": ["70071", "70072"],
+      "departureRouteIds": ["Local Weekend"]
+    },
+    {
+      "id": "burlingame",
+      "schematicId": "burlingame",
+      "name": "Burlingame",
+      "lat": 37.57985,
+      "lon": -122.34418,
+      "lines": ["local"],
+      "platformIds": ["70081", "70082"],
+      "departureRouteIds": ["Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "california_ave",
+      "schematicId": "california-avenue",
+      "name": "California Avenue",
+      "lat": 37.428834,
+      "lon": -122.14113,
+      "lines": ["limited", "local"],
+      "platformIds": ["70191", "70192"],
+      "departureRouteIds": ["Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "capitol",
+      "schematicId": "capitol",
+      "name": "Capitol",
+      "lat": 37.284016,
+      "lon": -121.841899,
+      "lines": ["south-county"],
+      "platformIds": ["70281", "70282"],
+      "departureRouteIds": ["South County"]
+    },
+    {
+      "id": "college_park",
+      "schematicId": "college-park",
+      "name": "College Park",
+      "lat": 37.34289,
+      "lon": -121.91565,
+      "lines": ["local"],
+      "platformIds": ["70251", "70252"],
+      "departureRouteIds": ["Local Weekday"]
+    },
+    {
+      "id": "gilroy",
+      "schematicId": "gilroy",
+      "name": "Gilroy",
+      "lat": 37.004466,
+      "lon": -121.566727,
+      "lines": ["south-county"],
+      "platformIds": ["70321", "70322"],
+      "departureRouteIds": ["South County"]
+    },
+    {
+      "id": "hayward_park",
+      "schematicId": "hayward-park",
+      "name": "Hayward Park",
+      "lat": 37.553161,
+      "lon": -122.309494,
+      "lines": ["local"],
+      "platformIds": ["70101", "70102"],
+      "departureRouteIds": ["Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "hillsdale",
+      "schematicId": "hillsdale",
+      "name": "Hillsdale",
+      "lat": 37.542392678,
+      "lon": -122.301612061,
+      "lines": ["express", "limited", "local"],
+      "platformIds": ["70111", "70112"],
+      "departureRouteIds": ["Express", "Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "lawrence",
+      "schematicId": "lawrence",
+      "name": "Lawrence",
+      "lat": 37.3707,
+      "lon": -121.9969,
+      "lines": ["limited", "local"],
+      "platformIds": ["70231", "70232"],
+      "departureRouteIds": ["Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "menlo_park",
+      "schematicId": "menlo-park",
+      "name": "Menlo Park",
+      "lat": 37.4548,
+      "lon": -122.18245,
+      "lines": ["limited", "local"],
+      "platformIds": ["70161", "70162"],
+      "departureRouteIds": ["Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "place_MLBR",
+      "schematicId": "millbrae",
+      "name": "Millbrae",
+      "lat": 37.5999,
+      "lon": -122.38675,
+      "lines": ["express", "limited", "local"],
+      "platformIds": ["70061", "70062"],
+      "departureRouteIds": ["Express", "Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "morgan_hill",
+      "schematicId": "morgan-hill",
+      "name": "Morgan Hill",
+      "lat": 37.129644,
+      "lon": -121.650558,
+      "lines": ["south-county"],
+      "platformIds": ["70301", "70302"],
+      "departureRouteIds": ["South County"]
+    },
+    {
+      "id": "mountain_view",
+      "schematicId": "mountain-view",
+      "name": "Mountain View",
+      "lat": 37.395067,
+      "lon": -122.07722,
+      "lines": ["express", "limited", "local"],
+      "platformIds": ["70211", "70212"],
+      "departureRouteIds": ["Express", "Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "palo_alto",
+      "schematicId": "palo-alto",
+      "name": "Palo Alto",
+      "lat": 37.44322,
+      "lon": -122.16429,
+      "lines": ["express", "limited", "local"],
+      "platformIds": ["70171", "70172"],
+      "departureRouteIds": ["Express", "Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "redwood_city",
+      "schematicId": "redwood-city",
+      "name": "Redwood City",
+      "lat": 37.485865,
+      "lon": -122.2315,
+      "lines": ["express", "limited", "local"],
+      "platformIds": ["70141", "70142"],
+      "departureRouteIds": ["Express", "Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "san_antonio",
+      "schematicId": "san-antonio",
+      "name": "San Antonio",
+      "lat": 37.407239431,
+      "lon": -122.107115562,
+      "lines": ["limited", "local"],
+      "platformIds": ["70201", "70202"],
+      "departureRouteIds": ["Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "san_bruno",
+      "schematicId": "san-bruno",
+      "name": "San Bruno",
+      "lat": 37.630460335,
+      "lon": -122.411709042,
+      "lines": ["local"],
+      "platformIds": ["70051", "70052"],
+      "departureRouteIds": ["Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "san_carlos",
+      "schematicId": "san-carlos",
+      "name": "San Carlos",
+      "lat": 37.508033,
+      "lon": -122.2602,
+      "lines": ["local"],
+      "platformIds": ["70131", "70132"],
+      "departureRouteIds": ["Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "san_francisco",
+      "schematicId": "san-francisco",
+      "name": "San Francisco",
+      "lat": 37.776404,
+      "lon": -122.394911,
+      "lines": ["express", "limited", "local"],
+      "platformIds": ["70011", "70012"],
+      "departureRouteIds": ["Express", "Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "sj_diridon",
+      "schematicId": "san-jose-diridon",
+      "name": "San Jose Diridon",
+      "lat": 37.329694,
+      "lon": -121.903208,
+      "lines": ["express", "limited", "local", "south-county"],
+      "platformIds": ["70261", "70262"],
+      "departureRouteIds": ["Express", "Limited", "Local Weekday", "Local Weekend", "South County"]
+    },
+    {
+      "id": "san_martin",
+      "schematicId": "san-martin",
+      "name": "San Martin",
+      "lat": 37.085984,
+      "lon": -121.61048,
+      "lines": ["south-county"],
+      "platformIds": ["70311", "70312"],
+      "departureRouteIds": ["South County"]
+    },
+    {
+      "id": "san_mateo",
+      "schematicId": "san-mateo",
+      "name": "San Mateo",
+      "lat": 37.56824,
+      "lon": -122.3239,
+      "lines": ["express", "limited", "local"],
+      "platformIds": ["70091", "70092"],
+      "departureRouteIds": ["Express", "Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "santa_clara",
+      "schematicId": "santa-clara",
+      "name": "Santa Clara",
+      "lat": 37.353384,
+      "lon": -121.936465,
+      "lines": ["limited", "local"],
+      "platformIds": ["70241", "70242"],
+      "departureRouteIds": ["Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "south_sf",
+      "schematicId": "south-san-francisco",
+      "name": "South San Francisco",
+      "lat": 37.655941416,
+      "lon": -122.404979006,
+      "lines": ["express", "limited", "local"],
+      "platformIds": ["70041", "70042"],
+      "departureRouteIds": ["Express", "Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "sunnyvale",
+      "schematicId": "sunnyvale",
+      "name": "Sunnyvale",
+      "lat": 37.378934,
+      "lon": -122.0315,
+      "lines": ["express", "limited", "local"],
+      "platformIds": ["70221", "70222"],
+      "departureRouteIds": ["Express", "Limited", "Local Weekday", "Local Weekend"]
+    },
+    {
+      "id": "tamien",
+      "schematicId": "tamien",
+      "name": "Tamien",
+      "lat": 37.31269,
+      "lon": -121.8847,
+      "lines": ["local", "south-county"],
+      "platformIds": ["70271", "70272"],
+      "departureRouteIds": ["Local Weekday", "Local Weekend", "South County"]
+    }
+  ]
+}

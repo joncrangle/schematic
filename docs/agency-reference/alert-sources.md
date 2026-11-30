@@ -86,6 +86,17 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
   failure and reports stale, while a feed with alerts still pushes and recovers.
   An empty read sends no all-clear; a notice published again afterwards pushes
   again.
+- **`entityList: true`** for a bare JSON array of PascalCase alert entities with
+  no feed header, declared with `format: "json"` and
+  `jsonKeys: "pascal-case"`. Selectors, periods and effects are read as in any
+  alert feed, and numeric IDs are accepted. A notice naming no stop is never
+  narrowed to a station or segment by its wording. Each combination of
+  text, effect and selectors is its own incident, so notices sharing a header or
+  having none all push and never merge, while a reissue under a new ID neither
+  pushes again nor reads as a recovery.
+  Anything but an array of alert entities fails the source; pair it with
+  `emptyIsStale` when the list should never be empty. The daemon does not relay
+  this form.
 - **`entityOnly: true`** for a source that publishes scope and effects without
   rider wording. Core enriches readable notices with the same stable entity ID.
   Unmatched entities keep their scope and effect with fallback wording saying

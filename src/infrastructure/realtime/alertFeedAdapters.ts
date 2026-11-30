@@ -434,6 +434,7 @@ const gtfsRtAdapter = (
                 },
                 source.jsonKeys,
                 ctx.inclusiveEndTimeZone,
+                source.entityList,
               );
             })
           : sharedFeedScope(ctx).pipe(

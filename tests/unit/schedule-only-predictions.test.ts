@@ -169,9 +169,11 @@ function timetable(calls: readonly Call[]): ScheduledStopLookup {
 interface Scenario {
   readonly calls?: readonly Call[];
   readonly optIn?: boolean;
-  readonly mode?: "drop-undelayed-trips";
+  readonly mode?: "drop-untracked" | "drop-undelayed-trips";
   readonly dropOutsideScheduleDates?: true;
   readonly vehicles?: "fresh" | "stale" | "unavailable" | "flaky";
+  /** Age of the vehicle fix, when a test needs one between the thresholds. */
+  readonly fixAgeSeconds?: number;
   readonly lookup?: ScheduledStopLookup | "absent";
   readonly staticWithDelay?: true;
   /** Trips a current `NO_SERVICE` alert names. */
@@ -221,7 +223,12 @@ function setup(scenario: Scenario) {
     if (scenario.vehicles === "unavailable" || (scenario.vehicles === "flaky" && firstVehicleRead))
       return new Response("down", { status: 503 });
     return new Response(
-      new Uint8Array(vehicleFeed("tracked", scenario.vehicles === "stale" ? 600 : 20)),
+      new Uint8Array(
+        vehicleFeed(
+          "tracked",
+          scenario.fixAgeSeconds ?? (scenario.vehicles === "stale" ? 600 : 20),
+        ),
+      ),
     );
   }) as typeof globalThis.fetch;
   return {
@@ -404,6 +411,42 @@ describe.each(Object.entries(paths))("undelayed trips in %s", (_path, departures
     const result = await departures({ calls, mode: "drop-undelayed-trips", lookup: "absent" });
     expect(result.trips).toEqual(["early", "late", "moved", "near"]);
     expect(result.stale).toBe(false);
+  });
+});
+
+describe.each(Object.entries(paths))("untracked calls in %s", (_path, departures) => {
+  const mode = "drop-untracked" as const;
+
+  it("drops delay-free calls on trips no vehicle tracks, without a timetable", async () => {
+    const result = await departures({ mode, lookup: "absent" });
+    // "moved" is off its timetable, which this mode never reads.
+    expect(result.trips).toEqual(["early", "late", "tracked"]);
+    expect(result.stale).toBe(false);
+  });
+
+  it.each([
+    { vehicles: "unavailable", marked: true },
+    { vehicles: "stale", marked: false },
+  ] as const)("tracks nothing when the vehicle feed is $vehicles", async ({ vehicles, marked }) => {
+    const result = await departures({ mode, vehicles, lookup: "absent" });
+    expect(result.trips).toEqual(["early", "late"]);
+    expect(result.stale).toBe(marked);
+  });
+
+  it.each([
+    { age: 7 * 60, trips: ["early", "late", "tracked"] },
+    { age: 9 * 60, trips: ["early", "late"] },
+  ])("tracks a fix $age seconds old through a slow republish", async ({ age, trips }) => {
+    const result = await departures({ mode, fixAgeSeconds: age, lookup: "absent" });
+    expect(result.trips).toEqual(trips);
+  });
+
+  it("keeps an untracked call off its own published scheduled time", async () => {
+    const calls: readonly Call[] = [
+      { trip: "echo", predicted: 240, published: 240 },
+      { trip: "moved", predicted: 900, published: 840 },
+    ];
+    expect((await departures({ calls, mode, lookup: "absent" })).trips).toEqual(["moved"]);
   });
 });
 

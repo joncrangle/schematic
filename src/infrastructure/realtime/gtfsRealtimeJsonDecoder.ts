@@ -116,11 +116,12 @@ export function decodeGtfsRealtimeJsonAlertFeed(
   shared?: SharedJsonFeed,
   jsonKeys?: "pascal-case",
   inclusiveEndTimeZone?: string,
+  entityList?: true,
 ): Effect.Effect<DecodedFeed, DecodeError | JsonDecodeError> {
   return Effect.try({
     try: () =>
       jsonKeys
-        ? standardAlertPayload(bytes)
+        ? standardAlertPayload(bytes, entityList)
         : (JSON.parse(new TextDecoder().decode(bytes)) as unknown),
     catch: (cause) => new JsonDecodeError({ message: "Invalid GTFS-RT JSON", cause }),
   }).pipe(

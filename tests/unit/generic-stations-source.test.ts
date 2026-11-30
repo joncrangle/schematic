@@ -2900,7 +2900,7 @@ it("includes boarding routes omitted from the simplified schematic", async () =>
 describe("station cards on a feed that drops undelayed trips", () => {
   const schematic = makeStationSchematic(["Served", "Empty"], "A");
   const [served] = schematic.stationIndex!;
-  const card = async (stationId: string, mode?: "drop-undelayed-trips") => {
+  const card = async (stationId: string, mode?: "drop-untracked" | "drop-undelayed-trips") => {
     const trip = concatBuffers(encodeString(1, "t1"), encodeString(5, "A"));
     const departure = concatBuffers(encodeVarintField(1, 60), encodeVarintField(2, 1_700_000_300));
     const update = concatBuffers(
@@ -2945,6 +2945,10 @@ describe("station cards on a feed that drops undelayed trips", () => {
     const served = await card("served", "drop-undelayed-trips");
     expect(served.arrivals).toHaveLength(1);
     expect(served.livePredictionsOnly).toBe(true);
+  });
+
+  it.each(["served", "empty"])("marks the %s card when untracked calls drop", async (id) => {
+    expect((await card(id, "drop-untracked")).livePredictionsOnly).toBe(true);
   });
 
   it.each(["served", "empty"])("leaves the %s card unmarked on any other feed", async (id) => {

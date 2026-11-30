@@ -3453,6 +3453,99 @@ describe("notification recovery regressions", () => {
     },
   );
 
+  /** A bare alert list whose notices share one header and no scope, so only their text differs. */
+  const readAlertList = (notices: readonly (readonly [id: number, text: string])[]) => {
+    const text = (value: string) => ({ Translation: [{ Text: value, Language: "en" }] });
+    return fetchAgencyAlerts({
+      agencyId: "fictional",
+      sources: [
+        {
+          type: "gtfs-rt",
+          url: "https://sample.test/list",
+          format: "json",
+          jsonKeys: "pascal-case",
+          entityList: true,
+          emptyIsStale: true,
+        },
+      ],
+      manifest: {
+        alertInterpretation: {
+          rules: [
+            {
+              match: { effects: ["UNKNOWN_EFFECT"] },
+              result: { kind: "suspension", severity: "severe" },
+            },
+          ],
+        },
+      },
+      fetch: async () =>
+        new Response(
+          JSON.stringify(
+            notices.map(([id, description]) => ({
+              Id: id,
+              Alert: {
+                HeaderText: text("Rider notice"),
+                DescriptionText: text(description),
+              },
+            })),
+          ),
+        ),
+      now: () => now,
+      timeZone: "UTC",
+      hostingTarget: "self-hosted",
+    });
+  };
+
+  it.each(["memory", "SQL"])(
+    "pushes every notice of a bare alert list without a false recovery (%s)",
+    async (store) => {
+      const { sent, layer } = evaluatorHarness(
+        store === "SQL" ? await sqlRepository() : memoryRepository(),
+      );
+      const first = [1, "North entrance closed."] as const;
+      const second = [2, "South entrance closed."] as const;
+      const edited = [2, "Both entrances closed."] as const;
+      const standing = [3, "Platform change."] as const;
+      const reissued = [4, "North entrance closed."] as const;
+
+      const pushes = await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(freshSubscription("rider"));
+          const counts: [active: number, cleared: number][] = [];
+          const reads = [
+            [standing],
+            [standing, first],
+            [standing, first, second],
+            // An edit under a published id pushes again and recovers nothing.
+            [standing, first, edited],
+            [],
+            [standing, first, edited],
+            [standing, reissued, edited],
+          ];
+          for (const [tick, notices] of reads.entries()) {
+            const snapshot = yield* readAlertList(notices);
+            const summary = yield* evaluator.evaluateAndDispatch(snapshot, now + tick * 60_000);
+            counts.push([summary.activePushesSent, summary.clearedPushesSent]);
+          }
+          return counts;
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(pushes).toEqual([
+        [1, 0],
+        [1, 0],
+        [1, 0],
+        [1, 0],
+        [0, 0],
+        [0, 0],
+        [0, 0],
+      ]);
+      expect(sent).toHaveLength(4);
+    },
+  );
+
   /** Every notice shares one header and has no scope, so only its id and text tell them apart. */
   const readAdvisoryBoard = (notices: readonly (readonly [id: string, text: string])[]) =>
     fetchAgencyAlerts({

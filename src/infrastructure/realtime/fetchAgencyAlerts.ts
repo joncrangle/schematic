@@ -356,6 +356,8 @@ function advisoryBoardNotices(
   source: AlertSource,
   now: number,
 ): readonly GenericAlert[] {
+  if (source.type === "gtfs-rt" && source.entityList && !source.advisoryBoard)
+    return alerts.map(asListedNotice);
   if (!("advisoryBoard" in source) || source.advisoryBoard !== true) return alerts;
   if (source.type !== "rss") return alerts.map(asBoardNotice);
   // An RSS date is when an editor published, so a listed item is current whatever it says.
@@ -394,6 +396,29 @@ function mergeSharedIds(alerts: readonly GenericAlert[]): GenericAlert[] {
       sourceTranslations: undefined,
     };
   });
+}
+
+/**
+ * Text, effect and published selectors name a listed notice. Its id is left out, so a
+ * reissue neither pushes again nor announces that the earlier copy recovered.
+ * A notice naming no stop was published wider, so its wording may not narrow it.
+ */
+function asListedNotice(alert: GenericAlert): GenericAlert {
+  return {
+    ...alert,
+    incidentIdentity: {
+      namespace: ADVISORY_BOARD_NAMESPACE,
+      value: JSON.stringify([
+        alert.title,
+        alert.description ?? "",
+        alert.effect ?? "",
+        [...(alert.routeIds ?? [])].sort(),
+        [...(alert.affectedStations ?? [])].sort(),
+        [...(alert.tripIds ?? [])].sort(),
+      ]),
+    },
+    ...(alert.affectedStations?.length ? {} : { stopScoped: false }),
+  };
 }
 
 /** Drops every bound on a notice and forbids inferring one from its wording. */
