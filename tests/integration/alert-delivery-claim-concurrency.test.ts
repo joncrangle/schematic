@@ -167,9 +167,12 @@ describe.skipIf(!DatabaseSync)("atomic delivery claims", () => {
       await Promise.all([first, second]);
 
       expect(transportsBeforeRelease).toBe(1);
-      const deliveries = await Effect.runPromise(
-        setup.repository.getDeliveriesForSubscription("fictional", subscription.id),
-      );
+      // The refused evaluator also queues the push, which the accepted row supersedes.
+      const deliveries = (
+        await Effect.runPromise(
+          setup.repository.getDeliveriesForSubscription("fictional", subscription.id),
+        )
+      ).filter((delivery) => delivery.status !== "push_owed");
       expect(deliveries).toHaveLength(1);
       expect(deliveries[0]).toMatchObject({
         agencyId: "fictional",

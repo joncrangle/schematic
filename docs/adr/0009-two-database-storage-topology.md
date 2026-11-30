@@ -155,6 +155,10 @@ so a row that has left the severe set can stay `active_sent`:
 A held row records `lapsed_since`. It still owes an all-clear, but no longer
 suppresses a push, so the incident notifies again if it turns severe again.
 
+**Owed pushes.** A severe push kept back by backoff, a rejection or a refused
+claim stays in the ledger as `push_owed` until it is sent or its notice leaves,
+so a rider receives it late instead of losing it.
+
 **Subscription write ordering.** Subscription updates and healing deletes carry
 a monotonic browser `policyRevision`, persisted in LocalStorage and advanced
 before dispatch. SQL accepts an update only when its revision exceeds the stored

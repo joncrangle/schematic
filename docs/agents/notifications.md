@@ -128,8 +128,9 @@ returning client recreates its row on its next registration sync.
 
 The outstanding-target query uses a covering partial index on
 `(agency_id, subscription_id)` restricted to `active_sent`, so cleared history
-does not contribute to its scan. A second partial index covers terminal
-delivery timestamps for pruning. Lazy bootstrap adds both indexes and the
+does not contribute to its scan. The delivery-history read uses another on the
+same columns, restricted to `active_sent` and `push_owed`. A further partial
+index covers terminal delivery timestamps for pruning. Lazy bootstrap adds these indexes and the
 `terminal_at` column to existing databases; successful and concurrent bootstrap
 is shared per binding identity, and failed initialization is retried. Building
 the indexes scans existing rows once. Active rows remain indexed for recovery
@@ -266,6 +267,18 @@ that turns severe again notifies again, under the same or a new upstream ID. A
 held row also keeps its all-clear through a closed commute window and through the
 disruptions that silence other rows, and sends it afterwards.
 
+A severe push that backoff, a rejection or a refused claim kept from a recipient
+inside the commute window is recorded as `push_owed`. Its `alert_id` reads
+`owed:<incident key>:<upstream ID>`. A later read sends it, after the current
+severe alerts, while its notice is still published, even if it no longer rates
+severe, using the notice's current wording. Such a late push of an eased notice
+is recorded as held. The row closes as `cleared_silent` once the incident is
+delivered, the rider receives newer wording of that notice, the favourite is
+removed, or the notice leaves a complete read. A notice that leaves before the
+backoff ends is therefore never sent. Owed notices block all-clears like held
+rows. Owed and released rows are saved in one query per agency after dispatch,
+so a run out of query budget may drop them until a later read.
+
 A push rejection, or a recipient still backing off, skips the rest of that
 recipient's recovery. Rows whose incident has already left the severe set are
 recorded as held, so they cannot suppress its return and their all-clear is
@@ -362,6 +375,13 @@ the retry state. Responses 429 and 5xx, plus network errors and 408/425, retry
 with backoff and reset the hard-failure streak. A 413 backs off the request but
 does not count toward subscription pruning because it only proves that this
 payload was too large.
+
+One kind of failure leaves no retry state: a transient rejection (network error,
+408, 425 or 5xx, without `Retry-After`) of a late `push_owed` send, a repeat of
+an incident the recipient already has a row for, or a held all-clear. Those are
+extra sends, and a backoff from one would delay the recipient's next incident, so
+the pass ends and the next read tries again without a growing delay. A first push
+or first all-clear, any hard failure and any 429 back off as above.
 
 404 and 410 are direct evidence that the push endpoint is gone, so the evaluator
 prunes them immediately. Other endpoint-scoped 4xx responses count as hard

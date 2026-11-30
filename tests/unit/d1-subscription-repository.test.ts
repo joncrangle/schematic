@@ -106,7 +106,7 @@ describe("createD1SubscriptionRepository lazy schema bootstrap", () => {
     );
     expect(historyReads).toHaveLength(1);
     expect(historyReads[0]).toContain("json_each");
-    expect(historyReads[0]).toContain("status = 'active_sent'");
+    expect(historyReads[0]).toContain("status IN ('active_sent', 'push_owed')");
   });
 
   it("executes the schema bootstrap before the first operation's user SQL", async () => {
@@ -414,6 +414,57 @@ describe("ENSURE_SUBSCRIPTION_SCHEMA_SQL wire format", () => {
   });
 });
 
+describe("batched delivery writes", () => {
+  it.each(["memory", "sqlite"] as const)(
+    "leaves a row that was written later alone (%s)",
+    async (adapter) => {
+      const { createMemorySubscriptionRepository } =
+        await import("~/infrastructure/storage/SubscriptionRepository");
+      const { createMemoryD1 } = await import("../helpers/memoryD1");
+      const layer =
+        adapter === "memory"
+          ? createMemorySubscriptionRepository()
+          : createD1SubscriptionRepository(await createMemoryD1(), {
+              fallbackTimezone: "America/Toronto",
+            });
+      const row = {
+        id: "newer",
+        agencyId: "fictional",
+        alertId: "notice",
+        incidentKey: "incident",
+        subscriptionId: makeRecord().id,
+        status: "cleared_sent" as const,
+        deliveredAt: 2_000,
+      };
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          yield* repo.upsertSubscription(makeRecord());
+          yield* repo.recordDelivery(row);
+          yield* repo.recordDeliveries(
+            [
+              { ...row, id: "stale", status: "active_sent", deliveredAt: 1_000 },
+              { ...row, id: "other", alertId: "other", status: "push_owed", deliveredAt: 1_000 },
+              // A subscription pruned during the same run.
+              { ...row, id: "gone", subscriptionId: "gone", status: "push_owed" },
+            ],
+            3_000,
+          );
+
+          const stored = yield* repo.getDeliveriesForSubscriptions("fictional", [
+            makeRecord().id,
+            "gone",
+          ]);
+          expect(stored.map(({ alertId, status }) => [alertId, status])).toEqual([
+            ["other", "push_owed"],
+          ]);
+        }).pipe(Effect.provide(layer)),
+      );
+    },
+  );
+});
+
 describe("outstanding notification agency selection", () => {
   it("reads outstanding targets through a covering partial index instead of cleared history", async () => {
     const { createMemoryD1 } = await import("../helpers/memoryD1");
@@ -436,6 +487,30 @@ describe("outstanding notification agency selection", () => {
       "USING COVERING INDEX idx_alert_deliveries_outstanding",
     );
     expect(plan.results?.map((row) => row.detail).join("\n")).not.toContain("USE TEMP B-TREE");
+  });
+
+  it("reads a recipient batch's history through a partial index", async () => {
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const db = await createMemoryD1();
+    const prepare = db.prepare;
+    let historyQuery = "";
+    db.prepare = (query) => {
+      if (query.includes("status IN ('active_sent', 'push_owed') AND subscription_id"))
+        historyQuery = query;
+      return prepare(query);
+    };
+    const repository = makeD1SubscriptionRepositoryService(db, {
+      fallbackTimezone: "America/Toronto",
+    });
+    await Effect.runPromise(repository.getDeliveriesForSubscriptions("fictional", ["rider"]));
+    const plan = await db
+      .prepare(`EXPLAIN QUERY PLAN ${historyQuery}`)
+      .bind("fictional", '["rider"]')
+      .all<{ detail: string }>();
+
+    expect(plan.results?.map((row) => row.detail).join("\n")).toContain(
+      "idx_alert_deliveries_pending",
+    );
   });
 
   it.each(["memory", "sqlite"] as const)(

@@ -29,6 +29,7 @@ const STATEMENTS = [
   `CREATE INDEX IF NOT EXISTS idx_push_subscriptions_updated ON push_subscriptions(updated_at)`,
   `CREATE INDEX IF NOT EXISTS idx_alert_deliveries_alert_sub ON alert_deliveries(alert_id, subscription_id)`,
   `CREATE INDEX IF NOT EXISTS idx_alert_deliveries_outstanding ON alert_deliveries(agency_id, subscription_id) WHERE status = 'active_sent'`,
+  `CREATE INDEX IF NOT EXISTS idx_alert_deliveries_pending ON alert_deliveries(agency_id, subscription_id) WHERE status IN ('active_sent', 'push_owed')`,
   `CREATE INDEX IF NOT EXISTS idx_alert_delivery_claims_expires ON alert_delivery_claims(expires_at)`,
 ];
 

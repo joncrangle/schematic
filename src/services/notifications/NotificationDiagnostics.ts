@@ -41,7 +41,7 @@ const ReplaySchema = Schema.Struct({
         lineId: Schema.optional(Schema.String),
         routeId: Schema.optional(Schema.String),
         locale: Schema.optional(UiLocaleSchema),
-        status: Schema.Literals(["active_sent", "cleared_sent", "cleared_silent"]),
+        status: Schema.Literals(["active_sent", "cleared_sent", "cleared_silent", "push_owed"]),
         deliveredAt: Schema.Number,
         lapsedSince: Schema.optional(Schema.Number),
       }),

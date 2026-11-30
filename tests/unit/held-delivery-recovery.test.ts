@@ -336,6 +336,161 @@ describe.each<Store>(["memory", "SQL"])("a delivered notice still published (%s)
   });
 });
 
+describe.each<Store>(["memory", "SQL"])("a push a rider could not receive yet (%s)", (store) => {
+  const eased = downgraded(closure);
+  /** A first rejection holds the recipient back for two minutes. */
+  const soon = 1;
+
+  it("arrives after the backoff although its notice has eased", async () => {
+    const { pushes } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [eased], minutes: soon },
+        { notices: [eased] },
+        { notices: [eased] },
+        { notices: [] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], [], ["alert closure"], [], ["clear 15"]]);
+  });
+
+  it("arrives when a rejected all-clear caused the backoff", async () => {
+    const { pushes } = await replay(
+      [
+        { notices: [closure] },
+        { notices: [], rejected: true },
+        { notices: [detour], minutes: soon },
+        { notices: [downgraded(detour)] },
+        { notices: [] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], [], ["alert detour"], ["clear 15"]]);
+  });
+
+  it("pushes again when the notice turns severe after arriving late", async () => {
+    const { pushes } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [eased], minutes: soon },
+        { notices: [eased] },
+        { notices: [closure] },
+        { notices: [] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], [], ["alert closure"], ["alert closure"], ["clear 15"]]);
+  });
+
+  it("stays owed through a second rejection", async () => {
+    const { pushes } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [eased], rejected: true },
+        { notices: [eased] },
+        { notices: [eased] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], [], ["alert closure"], []]);
+  });
+
+  it("waits for an open commute window", async () => {
+    const { pushes } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [eased], closed: true },
+        { notices: [eased] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], [], ["alert closure"]]);
+  });
+
+  it("is dropped once its notice leaves", async () => {
+    const { pushes } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [], minutes: soon },
+        { notices: [eased] },
+        { notices: [] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], [], [], []]);
+  });
+
+  it("gives way to the newer wording of its notice", async () => {
+    const reworded = { ...closure, title: "No service at all" };
+
+    const { pushes } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [reworded], minutes: soon },
+        { notices: [reworded] },
+        { notices: [downgraded(closure)] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], [], ["alert closure"], []]);
+  });
+
+  it("blocks another all-clear on its route until it is sent", async () => {
+    const { pushes, statuses } = await replay(
+      [
+        { notices: [closure] },
+        { notices: [closure, detour], refused: "detour" },
+        { notices: [downgraded(detour)], refused: "detour" },
+        { notices: [downgraded(detour)] },
+        { notices: [] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], [], ["alert detour"], ["clear 15"]]);
+    expect(statuses.closure).toBe("cleared_silent");
+  });
+});
+
+describe.each<Store>(["memory", "SQL"])("a rejected extra push (%s)", (store) => {
+  const eased = downgraded(closure);
+
+  it.each([
+    {
+      extra: "late push",
+      reads: [
+        { notices: [closure], rejected: true },
+        { notices: [eased], rejected: true },
+      ],
+      next: ["alert detour", "alert closure"],
+    },
+    {
+      extra: "repeat",
+      reads: [{ notices: [closure] }, { notices: [eased] }, { notices: [closure], rejected: true }],
+      next: ["alert detour", "alert closure"],
+    },
+    {
+      extra: "held all-clear",
+      reads: [{ notices: [closure] }, { notices: [eased] }, { notices: [], rejected: true }],
+      next: ["alert detour"],
+    },
+  ])("after a $extra does not delay the next incident", async ({ reads, next }) => {
+    const { pushes } = await replay([...reads, { notices: [eased, detour], minutes: 1 }], {
+      store,
+    });
+
+    expect(pushes.at(-1)).toEqual(next);
+  });
+});
+
 describe("held notices", () => {
   it("holds a sibling's all-clear while a delivered notice is trip-only", async () => {
     const { pushes } = await replay([

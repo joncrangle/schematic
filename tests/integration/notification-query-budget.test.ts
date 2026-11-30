@@ -159,18 +159,18 @@ describe("notification invocation query budget", () => {
 
   it("counts cold bootstrap and refuses the first query beyond capacity", async () => {
     const f = await fixture([]);
-    // Marker read, 17 schema statements, column inspection, delivery backfill,
+    // Marker read, 18 schema statements, column inspection, delivery backfill,
     // two delivery triggers, terminal index, and version marker; the prune
     // batch is the first query over budget.
-    const bounded = f.bounded(24);
+    const bounded = f.bounded(25);
     expect((await Effect.runPromiseExit(bounded.repository.getActiveSubscriptions()))._tag).toBe(
       "Failure",
     );
-    expect(f.count()).toBe(24);
+    expect(f.count()).toBe(25);
     expect(bounded.queryBudget.remaining).toBe(0);
     const retry = f.bounded(1);
     await Effect.runPromise(retry.repository.getDelivery("fictional", "none", "none"));
-    expect(f.count()).toBe(25);
+    expect(f.count()).toBe(26);
   });
 
   it("reads one marker on a warm database in a cold isolate and skips the bootstrap", async () => {
@@ -300,7 +300,8 @@ describe("notification invocation query budget", () => {
       )._tag,
     ).toBe("Success");
     expect(f.send).toHaveBeenCalledTimes(2);
-    expect(first.queryBudget.remaining).toBe(2);
+    // One query saves both rejected recipients' unsent pushes.
+    expect(first.queryBudget.remaining).toBe(1);
     expect(
       await Effect.runPromise(f.repository.getDelivery("fictional", "incident", "one")),
     ).toBeNull();

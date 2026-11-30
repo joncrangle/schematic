@@ -41,7 +41,12 @@ export interface PushRegistrationPolicy {
   readonly undeliveredRetentionMs: number;
 }
 
-export type AlertDeliveryStatus = "active_sent" | "cleared_sent" | "cleared_silent";
+export type AlertDeliveryStatus =
+  | "active_sent"
+  | "cleared_sent"
+  | "cleared_silent"
+  /** A push that could not go out yet. Its `alertId` also names the incident. */
+  | "push_owed";
 
 export interface AlertDeliveryRecord {
   readonly id: string;
