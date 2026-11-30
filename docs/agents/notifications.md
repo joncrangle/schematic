@@ -263,18 +263,19 @@ entities still pushes its readable severe alerts, and so does a merged alert
 with any copy from a complete source.
 
 A snapshot carries `partialCoverage` when a declared partial source is the only
-gap in an otherwise answered read. An agency with such a source never reads
+gap in an otherwise answered read, or every failed source declares
+`retireWhileFailed`. An agency with a declared partial source never reads
 complete, so it sends no all-clear. Its rows are retired instead: `absent_since`
 marks the first such read in which neither the incident key nor the upstream ID
 appears among active severe alerts, partial-source copies included. A later such
 read at least 24 hours after that marks the row `cleared_silent`, and a
 recurrence pushes again. A sighting or a complete live snapshot resets the
-marker. Stale reads and temporarily partial reads, such as dropped entities,
-change no markers and retire nothing. Only these transitions write. A scheduled
-cycle runs this bookkeeping after every agency has dispatched, with whatever
-query budget remains. A partial read with nothing to push reads subscriptions or
-deliveries only for this bookkeeping. A dropped entity can also change a merged
-alert's content key and send it again.
+marker. Stale reads and temporarily partial reads, such as dropped entities or a
+failed source without that option, change no markers and retire nothing. Only
+these transitions write. A scheduled cycle runs this bookkeeping after every
+agency has dispatched, with whatever query budget remains. A partial read with
+nothing to push reads subscriptions or deliveries only for this bookkeeping. A
+dropped entity can also change a merged alert's content key and send it again.
 
 Any other incomplete read is stale: `snapshot-not-live` means no sends or ledger
 changes. Causes include a failed or unprovisioned source or advisory page

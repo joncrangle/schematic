@@ -877,6 +877,9 @@ const webAdapter = (
           }
         : context;
     const maxAgeMinutes = source.type === "web" ? source.maxAgeMinutes : undefined;
+    // Retrying a hung supplement would only delay the other sources' pushes.
+    const attempts =
+      source.type === "web" && source.partialOnFailure ? 1 : slowFeedAttempts(ctx.hostingTarget);
     const runtimeUserAgent = source.type === "web" && source.runtimeUserAgent === true;
     const firstPageResult = yield* fetchOneAlertFeed<{
       readonly feed: DecodedFeed;
@@ -892,7 +895,7 @@ const webAdapter = (
       ),
       runtimeUserAgent,
       validateCached: isDecodedPage,
-      attempts: slowFeedAttempts(ctx.hostingTarget),
+      attempts,
       onNotModified: (cached, reusedAt) => ({
         feed: refreshReusedFeed(cached.feed, reusedAt),
         pageUrls: cached.pageUrls,
@@ -1182,7 +1185,7 @@ const webAdapter = (
             ),
             runtimeUserAgent,
             validateCached: isDecodedPage,
-            attempts: slowFeedAttempts(ctx.hostingTarget),
+            attempts,
             onNotModified: (cached, reusedAt) => ({
               feed: refreshReusedFeed(cached.feed, reusedAt),
               pageUrls: cached.pageUrls,

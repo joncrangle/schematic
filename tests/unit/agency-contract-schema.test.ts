@@ -233,6 +233,33 @@ describe("agency contract schemas", () => {
     expect(() => Schema.decodeUnknownSync(AlertSourceSchema)(source)).toThrow();
   });
 
+  const supplementaryPage = {
+    type: "web" as const,
+    parser: "current-advisory-accordion" as const,
+    url: "https://sample.test/advisories",
+    coverage: "partial" as const,
+    partialOnFailure: true as const,
+    retireWhileFailed: true as const,
+  };
+
+  it("keeps a web source's supplement options through decoding", () => {
+    expect(Schema.decodeUnknownSync(AlertSourceSchema)(supplementaryPage)).toEqual(
+      supplementaryPage,
+    );
+  });
+
+  it.each([
+    { option: "partialOnFailure without partial coverage", change: { coverage: undefined } },
+    {
+      option: "retireWhileFailed without partialOnFailure",
+      change: { partialOnFailure: undefined },
+    },
+  ])("rejects a web source declaring $option", ({ change }) => {
+    expect(() =>
+      Schema.decodeUnknownSync(AlertSourceSchema)({ ...supplementaryPage, ...change }),
+    ).toThrow();
+  });
+
   it.each([
     ["vehicle_positions", "application/octet-stream"],
     ["vehicle_positions", "text/plain"],

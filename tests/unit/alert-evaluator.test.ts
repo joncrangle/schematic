@@ -2713,6 +2713,14 @@ describe("notification recovery regressions", () => {
   const advisoryCard = (caption: string) =>
     `<div class="card"><div class="card-header"><button>${caption}</button></div><div class="card-body"><h3>Pier detour</h3></div></div>`;
   const currentPage = advisoryPage(advisoryCard(" "));
+  const supplementaryPage: AlertSource = {
+    type: "web",
+    parser: "current-advisory-accordion",
+    url: "https://sample.test/advisories",
+    coverage: "partial",
+    partialOnFailure: true,
+    retireWhileFailed: true,
+  };
 
   it.each<{ failure: string; page: () => Response }>([
     {
@@ -2735,13 +2743,7 @@ describe("notification recovery regressions", () => {
       const { sent, layer } = evaluatorHarness();
       const sources: AlertSource[] = [
         { type: "json", parser: "generic-alert-feed", url: "https://sample.test/feed" },
-        {
-          type: "web",
-          parser: "current-advisory-accordion",
-          url: "https://sample.test/advisories",
-          coverage: "partial",
-          partialOnFailure: true,
-        },
+        supplementaryPage,
       ];
       const read = (alerts: unknown[]) =>
         fetchAgencyAlerts({
@@ -2951,6 +2953,84 @@ describe("notification recovery regressions", () => {
 
     expect(sent).toHaveLength(1);
   });
+
+  it.each(
+    ["memory", "SQL"].flatMap((store) => [
+      {
+        store,
+        failure: "holds only archived cards",
+        page: () => new Response(advisoryPage(advisoryCard("Completed Advisories"))),
+      },
+      { store, failure: "answers 403", page: () => new Response(null, { status: 403 }) },
+    ]),
+  )(
+    "pushes a repeated feed headline after the first left, while the page $failure ($store)",
+    async ({ store, page }) => {
+      const { sent, layer } = evaluatorHarness(
+        store === "SQL" ? await sqlRepository() : memoryRepository(),
+      );
+      const read = (ids: string[], respond: () => Response) =>
+        fetchAgencyAlerts({
+          agencyId: "fictional",
+          sources: [
+            { type: "gtfs-rt", url: "https://sample.test/feed", format: "json" },
+            supplementaryPage,
+          ],
+          fetch: async (input) =>
+            String(input).endsWith("/feed")
+              ? new Response(
+                  JSON.stringify({
+                    header: { gtfs_realtime_version: "2.0", timestamp: now / 1000 },
+                    entity: ids.map((id) => ({
+                      id,
+                      alert: {
+                        effect: "NO_SERVICE",
+                        informed_entity: [{ route_id: "A" }],
+                        header_text: { translation: [{ text: "Route A missed trip" }] },
+                      },
+                    })),
+                  }),
+                )
+              : respond(),
+          now: () => now,
+          timeZone: "UTC",
+          manifest: { alertInterpretation: { routeLineMap: { A: "A" } } },
+          hostingTarget: "cloudflare",
+        });
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(freshSubscription("rider"));
+          let cleared = 0;
+          const tick = (ids: string[], at: number, respond = page) =>
+            Effect.gen(function* () {
+              const snapshot = yield* read(ids, respond);
+              const summary = yield* evaluator.evaluateAndDispatch(snapshot, now + at);
+              cleared += summary.clearedPushesSent;
+            });
+          const status = (alertId: string) =>
+            Effect.map(repo.getDelivery("fictional", alertId, "rider"), (row) => row?.status);
+
+          yield* tick(["morning"], 0);
+          yield* tick([], 60_000);
+          yield* tick([], 60_000 + day);
+          expect(yield* status("morning")).toBe("cleared_silent");
+          yield* tick(["evening"], 3 * day);
+
+          const restored = () => new Response(currentPage);
+          yield* tick([], 3 * day + 60_000, restored);
+          expect(yield* status("evening")).toBe("active_sent");
+          yield* tick([], 4 * day + 60_000, restored);
+          expect(yield* status("evening")).toBe("cleared_silent");
+          expect(cleared).toBe(0);
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent.map((payload) => payload.data?.alertId)).toEqual(["morning", "evening"]);
+    },
+  );
 
   /** Every notice shares one header and has no scope, so only its id and text tell them apart. */
   const readAdvisoryBoard = (notices: readonly (readonly [id: string, text: string])[]) =>

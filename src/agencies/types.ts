@@ -658,10 +658,17 @@ export const AlertSourceSchema = Schema.Union([
      */
     maxAgeMinutes: Schema.optional(RssMaxAgeMinutesSchema),
     ...partialOnFailureField,
+    /**
+     * While this source is failed, absent notices from the others still retire
+     * silently, so a repeat pushes again. Opt-in.
+     */
+    retireWhileFailed: Schema.optional(Schema.Literal(true)),
   }).check(
     Schema.makeFilter((source) => {
       const partialOnFailure = partialOnFailureIssue(source);
       if (partialOnFailure) return partialOnFailure;
+      if (source.retireWhileFailed && !source.partialOnFailure)
+        return { path: ["retireWhileFailed"], issue: "requires partialOnFailure" };
       if (source.stopNames !== undefined && source.parser !== "heading-service-notices")
         return { path: ["stopNames"], issue: "requires heading-service-notices" };
       if (source.publicationReference !== undefined && source.parser !== "heading-service-notices")

@@ -42,7 +42,13 @@ A failed source normally fails the whole read, so nothing pushes. Add
 `partialOnFailure: true` to a partial `rss` or `web` source that only
 supplements the others: its failure then leaves the read stale and partial. The
 other sources' notices still push, no all-clear is sent, and no delivery retires
-until it reads again.
+until it reads again. A `web` source with this option is requested once per
+read.
+
+A long failure would then keep suppressing a repeated headline. A `web` source
+that never carries a push itself can also declare `retireWhileFailed: true`:
+while it is failed, a notice that leaves the other sources retires silently after
+a day's absence, and a repeat pushes again. No all-clear is sent.
 
 ## Advisory boards
 
@@ -579,9 +585,9 @@ detour reading as a severe systemwide notice.
 Every read is partial, so declare `coverage: "partial"`. A page without such a
 board, a board with neither a current card nor another notice, a card missing its
 toggle or body, or a page without its closing tag fails. Beside a machine feed,
-also declare [`partialOnFailure`](#agency-level-coverage), so that archiving the
-last current card doesn't stop the feed's pushes. The daemon takes no parser
-options.
+also declare [`partialOnFailure` and `retireWhileFailed`](#agency-level-coverage),
+so that archiving the last current card doesn't stop the feed's pushes or its
+repeats. The daemon takes no parser options.
 
 ### `drupal-alert-list`
 
