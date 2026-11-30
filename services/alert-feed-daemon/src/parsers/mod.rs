@@ -26,6 +26,7 @@ pub mod i3_service_status;
 pub mod component_service_status;
 
 pub mod disruption_details_table;
+pub mod drupal_alert_list;
 
 pub mod stop_closure_table;
 

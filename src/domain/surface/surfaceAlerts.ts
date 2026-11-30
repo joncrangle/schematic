@@ -185,11 +185,62 @@ export function createPatternCache(
   };
 }
 
-// Compiled non-digit-boundary matchers for route-number tokens: "25" never
-// matches inside "125 Don Mills Rd", "6" never inside "506/106", while a
-// route number at end-of-string ("...on the 25") still matches. Route ids
-// are a small finite set, so hot loops (alert evaluation) never recompile.
-const routeTokenPattern = createPatternCache((key) => new RegExp(`(^|\\D)${key}(\\D|$)`, "i"));
+// A bay is a platform label only where one can start; "North Bay 3" names a place.
+const BAY_LABEL =
+  /(?:^|[-:]|\b(?:at|from|to|stn\.?|station|terminal|transit cent(?:er|re)|platform|gate))[ \t]*\bbay(s?)[ \t:#-]*(?=\d)/gimu;
+// Each reads one item, suffix included, and its separator, ending at the next number.
+const BAY_COMMA = /\d+(?:(?!and(?!\p{L}))\p{L})*[ \t]*,[ \t:#-]*(?=\d)/iuy;
+const BAY_CLOSE = /\d+(?:(?!and(?!\p{L}))\p{L})*[ \t]*(,[ \t]*)?(?:and|&)[ \t:#-]*(?=\d)/iuy;
+// Real bays are small bare numbers, so a longer or lettered item may be a route.
+const BAY_NUMBER = /\d{1,2}(?!\d|(?!and(?!\p{L}))\p{L})/iuy;
+
+// Read list by list: Bun reports no match when one pattern backtracks through long lists.
+function bayNumberStarts(text: string): ReadonlySet<number> {
+  const starts = new Set<number>();
+  for (const label of text.matchAll(BAY_LABEL)) {
+    let next = label.index + label[0].length;
+    const list = [next];
+    const plural = label[1] !== "";
+    BAY_COMMA.lastIndex = next;
+    while (plural && BAY_COMMA.test(text)) list.push((next = BAY_COMMA.lastIndex));
+    BAY_CLOSE.lastIndex = next;
+    const close = plural ? BAY_CLOSE.exec(text) : null;
+    if (close) list.push(BAY_CLOSE.lastIndex);
+    const isBay = (start: number) => {
+      BAY_NUMBER.lastIndex = start;
+      return BAY_NUMBER.test(text);
+    };
+    if (plural && !list.every(isBay)) continue;
+    // Only a plural list with one closing "and" or "&" is all bays; others may name routes.
+    if (!close || (list.length === 2 && close[1])) list.length = 1;
+    for (const start of list) starts.add(start);
+  }
+  return starts;
+}
+
+// Whole route tokens: never part of a longer number ("9" in "95"), a street
+// ordinal, or another prefixed route ("M1" in "SIM1"). Letters may otherwise
+// touch the token, as operators glue branches and words onto ids.
+// Route ids are a small finite set, so hot loops never recompile.
+const routeTokenPattern = createPatternCache((key) => {
+  const start = /^\d/.test(key)
+    ? // A clock hour after "bay" ("Thunder Bay 2:30") is not a route.
+      `(?<!\\d)(?!(?<=\\bbays?[ \\t]+)${key}:[0-5]\\d)`
+    : /^\p{L}.*\d/u.test(key)
+      ? // A label or a list's "and" may be glued on ("M2andM3"); "BrandM1" is neither.
+        "(?:(?<![\\p{L}\\d])|(?<=routes?|rtes?|rts?|bus|buses|shuttles?|(?:(?<![\\p{L}\\d])|\\d\\p{L}{0,3})and))"
+      : "(?<!\\d)";
+  // Only the number's own ordinal suffix excludes it ("21st", "8TH"), so
+  // "5St. Clair" is route 5 glued to a street name. A route label before the
+  // id ("Routes 1St. Clair") always wins.
+  const suffix = /1[123]$/.test(key)
+    ? "th"
+    : (({ 1: "st", 2: "nd", 3: "rd" } as Record<string, string>)[key.slice(-1)] ?? "th");
+  const end = /\d$/.test(key)
+    ? `(?!\\d)(?:(?<=\\b(?:routes?|rtes?|rts?|bus|buses)[ \\t#-]*${key})|(?!${suffix}(?!\\p{L})))`
+    : "(?!\\d)";
+  return new RegExp(`${start}${key}${end}`, "gimu");
+});
 
 /**
  * Text-pattern matcher linking alerts to a surface route for ROUTE CHIPS and
@@ -200,12 +251,11 @@ const routeTokenPattern = createPatternCache((key) => new RegExp(`(^|\\D)${key}(
  * route chip. Stored tokens are compared exactly: ingest owns their
  * normalization (normalizeRouteIdList at every ingest point), while this
  * matcher normalizes only its own routeId argument. Unattributed alerts fall
- * back to the text heuristic: the route number (prefixed, "route N", or with
- * a mode suffix) matched against title/description. Accessibility and station
- * equipment outage alerts (elevators, escalators) are excluded either way so
- * Surface Transit cards only display direct SurfaceAlert disruptions (see
- * GLOSSARY.md "SurfaceAlert" taxonomy). A network disruption matches every
- * route.
+ * back to the text heuristic: the route id matched as a whole token against
+ * title/description. Accessibility and station equipment outage alerts
+ * (elevators, escalators) are excluded either way so Surface Transit cards only
+ * display direct SurfaceAlert disruptions (see GLOSSARY.md "SurfaceAlert"
+ * taxonomy). A network disruption matches every route.
  *
  * For favourite/notification matching use matchAlertsForSubscribedRoute,
  * which trades some of this precision for recall.
@@ -255,8 +305,7 @@ function matchRouteAlerts(
   const routeNum = normalizeRouteId(routeId, routeIdNormalization);
   if (!routeNum) return matching;
 
-  const bareToken = routeTokenPattern(routeNum);
-  const labeled = `route ${routeNum.toLowerCase()}`;
+  const routeToken = routeTokenPattern(routeNum);
 
   for (const alert of alerts) {
     if (alert.lifecycle !== "active" || alert.kind === "upcoming") {
@@ -297,7 +346,8 @@ function matchRouteAlerts(
       }
     }
 
-    const text = `${alert.title} ${alert.description || ""}`.toLowerCase();
+    // A line break keeps a title's last word from labelling the description's first number.
+    const text = `${alert.title}\n${alert.description || ""}`.toLowerCase();
 
     // Secondary text safety check for elevator/escalator outages
     if (
@@ -308,7 +358,8 @@ function matchRouteAlerts(
       continue;
     }
 
-    if (bareToken.test(text) || text.includes(labeled)) {
+    const bays = bayNumberStarts(text);
+    if (Array.from(text.matchAll(routeToken)).some((match) => !bays.has(match.index))) {
       matching.push(alert);
     }
   }

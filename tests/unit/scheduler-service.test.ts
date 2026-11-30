@@ -291,6 +291,45 @@ describe("evaluation cycle agency concurrency", () => {
   });
 });
 
+describe("ProductionScheduler absence bookkeeping", () => {
+  afterEach(() => {
+    dangerouslyResetProviders();
+  });
+
+  it("runs every deferred observation only after all agencies have dispatched", async () => {
+    stubEligibleLocaleSubscriptions();
+    clearServerEnvChannels(vapidVarNames);
+    setGlobalEnvChannel({ VAPID_PUBLIC_KEY: "pk-absence", VAPID_PRIVATE_KEY: "sk-absence" });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(null, { status: 404 })),
+    );
+    const agencyIds = ["absence-first", "absence-second"];
+    const baseline = makeTestProvider();
+    for (const id of agencyIds)
+      dangerouslyRegisterProvider({
+        ...baseline,
+        manifest: { ...baseline.manifest, id },
+        snapshot: {
+          get: async () => ({ agencyId: id, generatedAt: 0, freshness: "live", alerts: [] }),
+        },
+      } as AgencyProvider);
+    const events: string[] = [];
+    vi.spyOn(agencyTaskRunner, "evaluateSnapshot").mockImplementation(
+      async (provider, _snapshot, options) => {
+        if (!agencyIds.includes(provider.manifest.id)) return undefined as never;
+        options?.deferAbsenceObservation?.(Effect.sync(() => void events.push("observe")));
+        events.push("dispatch");
+        return undefined as never;
+      },
+    );
+
+    await runEvaluationCycle().catch(() => undefined);
+
+    expect(events).toEqual(["dispatch", "dispatch", "observe", "observe"]);
+  });
+});
+
 describe("ProductionScheduler locale failures", () => {
   afterEach(() => dangerouslyResetProviders());
 

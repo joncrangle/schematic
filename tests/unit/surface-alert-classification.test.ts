@@ -1,3 +1,5 @@
+import { spawnSync } from "node:child_process";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   classifySurfaceAlert,
@@ -250,10 +252,96 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     ["multi-route corridor substring", "506/106 Carlton: Signal issue", "6", false],
     ["3-digit prefix overlap", "141 Downview: Buses rerouted", "41", false],
     ["1510 vs 510", "1510 Don Mills: Bus rerouted", "510", false],
-  ])("matches %s correctly: '%s' for route %s -> %s", (_case, text, routeId, shouldMatch) => {
-    const alerts = [makeAlert({ title: text, description: text })];
+    ["a longer labeled route", "Route 95 detour", "9", false],
+    ["a street ordinal", "Stop moved to 8TH AVE", "8", false],
+    ["another street ordinal", "No service on 21st between stops", "21", false],
+    ["a bay label", "Stops on 5th Ave - BAY 5 will not be served", "5", false],
+    ["a numbered bay label", "Board at Bay #12", "12", false],
+    ["a route beside its own ordinal street", "Route 8 detour via 8th Ave", "8", true],
+    ["a destination ending in bay", "57 Crystal Bay\n61 Northside detour", "61", true],
+    ["a branch letter", "14a short turn", "14", true],
+    ["a route label glued to a prefixed id", "RouteN7 detour", "N7", true],
+    ["a longer prefixed id", "SIM1 buses detoured", "M1", false],
+    ["a glued word after a lettered id", "XM3 and M3Cand more detoured", "M3C", true],
+    ["a number opening the description", "Detour at Crystal Bay", "5", true, "5 buses detoured"],
+    ["a plural route label glued to a prefixed id", "RoutesN7 detoured", "N7", true],
+    ["a short route label glued to a prefixed id", "RtN1 detoured", "N1", true],
+    ["a bus label glued to a prefixed id", "BusN1 detoured", "N1", true],
+    ["another longer prefixed id", "BXM1 buses detoured", "M1", false],
+    ["a labelled route glued to a street name", "Route 5St. Clair closed", "5", true],
+    ["a plural label glued to a street name", "Routes 4 and 5St. Clair closed", "5", true],
+    ["an abbreviated label glued to a street name", "Rte 5St. Clair closed", "5", true],
+    ["an unlabelled id with a foreign suffix", "Detour on 5St. Clair", "5", true],
+    ["a place name ending in bay", "North Bay 3 suspended", "3", true],
+    ["a clock time after bay", "Thunder Bay 2:30 trip cancelled", "2", false],
+    ["a bay label opening the description", "Stop change", "2", false, "Bay 2 is closed"],
+    ["a station bay label", "Fictional Station Bay: 6 closed", "6", false],
+    ["a transit centre bay label", "Fictional Transit Centre Bay - 4", "4", false],
+    ["the first of two bays", "Buses leave from Bays 5 and 6", "5", false],
+    ["the second of two bays", "Buses leave from Bays 5 and 6", "6", false],
+    ["an id glued after a route number and a connector", "M2andM3 detour", "M3", true],
+    ["a labelled list joined by a glued connector", "RoutesN1andN2 detoured", "N2", true],
+    ["a branch letter before a glued connector", "N1XandN2 detoured", "N2", true],
+    ["an id glued after a standalone connector", "andN7 detoured", "N7", true],
+    ["a shuttle label glued to a prefixed id", "ShuttleN7 detour", "N7", true],
+    ["a plural shuttle label glued to a prefixed id", "ShuttlesN7 detour", "N7", true],
+    ["a word ending in a connector", "BrandM1 buses detoured", "M1", false],
+    ["a prefixed id after a glued connector", "M2andSIM1 detoured", "M1", false],
+    ["an id glued after a multi-letter branch", "Q4XYZandQ20 detoured", "Q20", true],
+    ["a route after a single bay and a connector", "Board at Bay 3 and 12 detour", "12", true],
+    ["a number after a single bay and an ampersand", "Board at Bay 5 & 6", "6", true],
+    ["a route after a bay pair and a comma", "From Bays 5 and 6, and 7 is detoured", "7", true],
+    ["a route after a second connector", "From Bays 5 and 6 and 12 detour", "12", true],
+    ["a route ending an unclosed bay list", "Terminal Bays 1, 2, 3, 504 detour", "504", true],
+    ["a route after one bay and a serial comma", "From Bays 5, and 7 detoured", "7", true],
+    ["a lettered route closing a bay-like list", "From Bays 1, 2 and 99B", "99B", true],
+    ["a short lettered route closing a bay-like list", "From Bays 1, 2 and 7A", "7A", true],
+    ["a long number inside a bay-like list", "From Bays 1, 504 and 505", "504", true],
+    ["a long number after another long number", "From Bays 1, 504 and 505", "505", true],
+    ["a long number closing a bay-like list", "From Bays 5, 6 and 504", "504", true],
+    ["a number leading a list with a lettered item", "From Bays 5, 7A and 9", "5", true],
+    ["a number leading an unclosed list with a long number", "From Bays 5, 504", "5", true],
+    ["a route after a glued connector and a comma", "From Bays 5and, 7 and 9", "7", true],
+    ["a route closing a list after a glued connector", "From Bays 5and, 7 and 9", "9", true],
+    ["a bay pair joined without spaces", "Buses leave from Bays 5and6", "6", false],
+    ["a two-digit bay", "Buses leave from Bays 11, 12 and 14", "14", false],
+    ["the middle of a bay list", "Buses leave from Bays 5, 6 and 7", "6", false],
+    ["the end of a bay list", "Buses leave from Bays 5, 6 and 7", "7", false],
+    ["the end of a serial-comma bay list", "Buses leave from Bays 5, 6, and 7", "7", false],
+    ["a route after a bay list", "Buses leave from Bays 5 and 6; Route 7 detoured", "7", true],
+    ["a route after a comma following one bay", "Board at Bay 5, 7 detoured", "7", true],
+    ["a route after a comma closing a bay list", "From Bays 5 and 6, 7 detoured", "7", true],
+  ])("matches %s correctly: '%s' for route %s -> %s", (...row) => {
+    const [, text, routeId, shouldMatch, description = text] = row;
+    const alerts = [makeAlert({ title: text, description })];
     const matched = matchAlertsForRoute(routeId, alerts);
     expect(matched.length > 0).toBe(shouldMatch);
+  });
+
+  // The self-hosted server runs on Bun, whose regex engine gives up where Node's does not.
+  it("reads a route after a very long bay list under Bun", { timeout: 15_000 }, () => {
+    const script = `
+      import { matchAlertsForRoute } from "./src/domain/surface/surfaceAlerts.ts";
+      import { makeAgencyAlert } from "./tests/helpers/fixtures.ts";
+      const lists = [
+        "at bays " + "1, ".repeat(2000),
+        "at bays " + "1 and ".repeat(2000),
+        ("at bays " + "1, ".repeat(20) + "and 1 ").repeat(500),
+      ];
+      const found = lists.map((list) => {
+        const title = list + "x route 1";
+        return matchAlertsForRoute("1", [makeAgencyAlert({ title })]).length;
+      });
+      console.log(JSON.stringify(found));
+    `;
+    const result = spawnSync("bun", ["-e", script], {
+      cwd: resolve(import.meta.dirname, "../.."),
+      encoding: "utf8",
+      timeout: 10_000,
+    });
+    expect(result.error, "`bun` did not run to completion (is it on PATH?)").toBeUndefined();
+    expect(result.status, result.stderr).toBe(0);
+    expect(JSON.parse(result.stdout)).toEqual([1, 1, 1]);
   });
 
   it("excludes alerts with kind accessibility even if route number matches", () => {

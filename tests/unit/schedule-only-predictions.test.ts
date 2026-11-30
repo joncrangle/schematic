@@ -47,6 +47,8 @@ interface Call {
   readonly arrival?: Pick<Call, "predicted" | "delay" | "published">;
   /** Predicted departure of a later visit by the same trip to the same stop. */
   readonly revisit?: number;
+  /** Delay the trip states at a later stop that no board asks for. */
+  readonly downlineDelay?: number;
 }
 
 const CALLS: readonly Call[] = [
@@ -79,7 +81,7 @@ function tripFeed(calls: readonly Call[]): Uint8Array {
   return encodeFeed(
     NOW_SEC,
     calls.map((call) => {
-      const { trip, arrival, revisit } = call;
+      const { trip, arrival, revisit, downlineDelay } = call;
       const withdrawn = call.withdrawn && { canceled: 3, deleted: 7 }[call.withdrawn];
       const update = concatBuffers(
         encodeMessage(
@@ -100,6 +102,21 @@ function tripFeed(calls: readonly Call[]): Uint8Array {
             ...(call.skipped ? [encodeVarintField(5, 1)] : []),
           ),
         ),
+        ...(downlineDelay === undefined
+          ? []
+          : [
+              encodeMessage(
+                2,
+                concatBuffers(
+                  encodeVarintField(1, 12),
+                  encodeMessage(
+                    3,
+                    stopTimeEvent({ predicted: call.predicted! + 600, delay: downlineDelay }),
+                  ),
+                  encodeString(4, "platform-downline"),
+                ),
+              ),
+            ]),
         ...(revisit === undefined
           ? []
           : [
@@ -152,6 +169,7 @@ function timetable(calls: readonly Call[]): ScheduledStopLookup {
 interface Scenario {
   readonly calls?: readonly Call[];
   readonly optIn?: boolean;
+  readonly mode?: "drop-undelayed-trips";
   readonly vehicles?: "fresh" | "stale" | "unavailable" | "flaky";
   readonly lookup?: ScheduledStopLookup | "absent";
   readonly staticWithDelay?: true;
@@ -171,7 +189,9 @@ function setup(scenario: Scenario) {
       kind: "trip_updates",
       url: "https://example.test/trips",
       format: "protobuf",
-      ...(scenario.optIn === false ? {} : { scheduleOnlyPredictions: "drop" as const }),
+      ...(scenario.optIn === false
+        ? {}
+        : { scheduleOnlyPredictions: scenario.mode ?? ("drop" as const) }),
       ...(scenario.staticWithDelay ? { predictionTimeSource: "static-with-delay" as const } : {}),
       cancelledTripsFrom: "https://example.test/alerts",
     },
@@ -350,6 +370,25 @@ describe.each(Object.entries(paths))("schedule-only predictions in %s", (path, d
       { trip: "late", scheduled: 600, delay: 90 },
     ];
     expect((await departures({ calls, staticWithDelay: true })).trips).toEqual(["late", "tracked"]);
+  });
+});
+
+describe.each(Object.entries(paths))("undelayed trips in %s", (_path, departures) => {
+  // Each trip doubles as a route the board serves, so the ids are the shared fixture's.
+  const calls: readonly Call[] = [
+    { trip: "echo", predicted: 240, delay: 0 },
+    { trip: "silent", predicted: 360 },
+    { trip: "near", predicted: 480, delay: 0, arrival: { predicted: 470, delay: 45 } },
+    { trip: "early", predicted: 600, delay: -60 },
+    { trip: "late", predicted: 720, delay: 90 },
+    { trip: "moved", predicted: 840, delay: 0, downlineDelay: 30 },
+    { trip: "unlisted", predicted: 960, delay: 0, downlineDelay: 0 },
+  ];
+
+  it("keeps only trips stating a delay on some call, without a timetable", async () => {
+    const result = await departures({ calls, mode: "drop-undelayed-trips", lookup: "absent" });
+    expect(result.trips).toEqual(["early", "late", "moved", "near"]);
+    expect(result.stale).toBe(false);
   });
 });
 

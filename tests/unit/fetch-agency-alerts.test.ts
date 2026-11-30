@@ -13,7 +13,14 @@ import {
 import type { AlertSource } from "~/agencies/types";
 import type { AlertFeedAdapter } from "~/infrastructure/realtime/alertFeedAdapters";
 import type { DecodedFeed } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
-import { encodeFeed, encodeAlertEntity } from "../helpers/gtfs-rt-binary";
+import {
+  concatBuffers,
+  encodeAlertEntity,
+  encodeFeed,
+  encodeMessage,
+  encodeString,
+} from "../helpers/gtfs-rt-binary";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
 
 const { adapterStubs } = vi.hoisted(() => ({
   adapterStubs: new Map<AlertSource["type"], AlertFeedAdapter>(),
@@ -50,6 +57,199 @@ beforeEach(() => {
 });
 
 describe("fetchAgencyAlerts (Core alert-source seam)", () => {
+  const readableAlert = encodeAlertEntity({
+    id: "readable",
+    effect: 1,
+    selectors: [{ routeId: "A" }],
+  });
+  // An alert whose own bytes claim more data than the entity holds.
+  const brokenAlert = encodeMessage(2, new Uint8Array([0x2a, 0x40, 0x0a]));
+
+  it.each([
+    {
+      order: "before the readable one",
+      body: encodeFeed(NOW / 1000, [brokenAlert, readableAlert]),
+    },
+    { order: "after the readable one", body: encodeFeed(NOW / 1000, [readableAlert, brokenAlert]) },
+    {
+      order: "as a truncated tail",
+      body: concatBuffers(
+        encodeFeed(NOW / 1000, [readableAlert]),
+        new Uint8Array([0x12, 0x40, 0x0a]),
+      ),
+    },
+    {
+      order: "with an entity of the wrong wire type",
+      body: concatBuffers(
+        encodeFeed(NOW / 1000, [readableAlert]),
+        new Uint8Array([0x10, 0x01]),
+      ),
+    },
+    {
+      order: "with an alert of the wrong wire type",
+      body: encodeFeed(NOW / 1000, [
+        readableAlert,
+        encodeMessage(2, new Uint8Array([0x28, 0x01])),
+      ]),
+    },
+  ])(
+    "reads a feed with a dropped entity $order as partial until it recovers",
+    async ({ order, body }) => {
+      const fetchFeed = vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(new Response(new Uint8Array(body), { headers: { ETag: '"a"' } }))
+        .mockResolvedValueOnce(new Response(null, { status: 304 }))
+        .mockResolvedValueOnce(
+          new Response(new Uint8Array(encodeFeed(NOW / 1000, [readableAlert]))),
+        );
+      const { cache } = createFakeConditionalCache();
+      const read = () =>
+        Effect.runPromise(
+          fetchAgencyAlerts({
+            agencyId: "sample",
+            sources: [{ type: "gtfs-rt", url: `https://sample.test/dropped/${order}` }],
+            fetch: fetchFeed,
+            conditionalCache: cache,
+            now: () => NOW,
+            timeZone: "UTC",
+            hostingTarget: "self-hosted",
+          }),
+        );
+
+      for (const snapshot of [await read(), await read()]) {
+        expect(snapshot.freshness).toBe("stale");
+        expect(snapshot.partialRead).toBe(true);
+        expect(snapshot.partialCoverage).toBeUndefined();
+        expect(snapshot.alerts.map((alert) => alert.id)).toEqual(["readable"]);
+      }
+      const recovered = await read();
+      expect(recovered.freshness).toBe("live");
+      expect(recovered.partialRead).toBeUndefined();
+    },
+  );
+
+  it("keeps a relayed feed that reports dropped entities partial across 304 revalidation", async () => {
+    const body = JSON.stringify({
+      header: { version: "2.0", timestamp: NOW },
+      tripUpdates: [],
+      vehiclePositions: [],
+      alerts: [],
+      droppedEntities: 1,
+    });
+    const fetchFeed = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(body, { headers: { ETag: '"a"' } }))
+      .mockResolvedValueOnce(new Response(null, { status: 304 }));
+    const { cache } = createFakeConditionalCache();
+    const read = () =>
+      Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources: [
+            { type: "json", parser: "normalized-alert-feed", url: "https://sample.test/relay" },
+          ],
+          fetch: fetchFeed,
+          conditionalCache: cache,
+          now: () => NOW,
+          timeZone: "UTC",
+          hostingTarget: "self-hosted",
+        }),
+      );
+
+    for (const snapshot of [await read(), await read()]) {
+      expect(snapshot).toMatchObject({ freshness: "stale", partialRead: true });
+    }
+    expect(fetchFeed).toHaveBeenCalledTimes(2);
+  });
+
+  const notices = (url: string): AlertSource => ({
+    type: "json",
+    parser: "generic-alert-feed",
+    url,
+    coverage: "partial",
+  });
+
+  it("withholds declared partial coverage from a read that also dropped entities", async () => {
+    const snapshot = await Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "sample",
+        sources: [
+          notices("https://sample.test/declared"),
+          { type: "json", parser: "normalized-alert-feed", url: "https://sample.test/dropping" },
+        ],
+        fetch: vi.fn<typeof fetch>(async (input) =>
+          String(input).endsWith("/declared")
+            ? Response.json([])
+            : Response.json({
+                header: { version: "2.0", timestamp: NOW },
+                tripUpdates: [],
+                vehiclePositions: [],
+                alerts: [],
+                droppedEntities: 1,
+              }),
+        ),
+        now: () => NOW,
+        timeZone: "UTC",
+        hostingTarget: "self-hosted",
+      }),
+    );
+
+    expect(snapshot.partialRead).toBe(true);
+    expect(snapshot.partialCoverage).toBeUndefined();
+  });
+
+  it.each<{ cause: string; sources: AlertSource[] }>([
+    {
+      cause: "a proxy serves its last good copy",
+      sources: [notices("https://sample.test/relayed")],
+    },
+    {
+      cause: "another source fails",
+      sources: [notices("https://sample.test/read"), notices("https://sample.test/down")],
+    },
+    {
+      cause: "a standing-alert feed comes back empty",
+      sources: [
+        notices("https://sample.test/read"),
+        { type: "gtfs-rt", url: "https://sample.test/empty", emptyIsStale: true },
+      ],
+    },
+    {
+      cause: "a required source is not provisioned",
+      sources: [
+        notices("https://sample.test/read"),
+        {
+          ...notices("https://sample.test/secret"),
+          baseUrlSecretName: "MISSING",
+          requiredForCompleteness: true,
+        },
+      ],
+    },
+  ])("does not read a snapshot as merely partial when $cause", async ({ sources }) => {
+    const fetchFeed = vi.fn<typeof fetch>(async (input) => {
+      const url = String(input);
+      if (url.endsWith("/down")) return new Response(null, { status: 500 });
+      if (url.endsWith("/empty")) return new Response(new Uint8Array(encodeFeed(NOW / 1000, [])));
+      return new Response(
+        JSON.stringify([{ id: "known", title: "Route 41 detour", route: "41" }]),
+        url.endsWith("/relayed") ? { headers: { Warning: '110 - "Response is Stale"' } } : {},
+      );
+    });
+    const snapshot = await Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "sample",
+        sources,
+        fetch: fetchFeed,
+        now: () => NOW,
+        timeZone: "UTC",
+        hostingTarget: "cloudflare",
+      }),
+    );
+
+    expect(snapshot.freshness).toBe("stale");
+    expect(snapshot.partialRead).toBeUndefined();
+  });
+
   it.each(["cloudflare", "self-hosted"] as const)(
     "keeps a successfully read empty TransLoc announcements board live on %s",
     async (hostingTarget) => {
@@ -275,7 +475,9 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
         "ours",
         "ours-trip",
       ]);
-      expect(snapshot.alerts.find((alert) => alert.id === "mixed")?.affectedRouteIds).toEqual(["A"]);
+      expect(snapshot.alerts.find((alert) => alert.id === "mixed")?.affectedRouteIds).toEqual([
+        "A",
+      ]);
     },
   );
 
@@ -632,9 +834,46 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
         timeZone: "America/Toronto",
       }),
     );
-    expect(snapshot.freshness).toBe("stale");
+    expect(snapshot).toMatchObject({
+      freshness: "stale",
+      partialRead: true,
+      partialCoverage: true,
+    });
     expect(snapshot.alerts).toHaveLength(1);
     expect(snapshot.alerts[0]?.title).toBe("Route 41 detour");
+  });
+
+  it("takes partial-source marking from the manifest, not the upstream document", async () => {
+    const snapshot = await Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "sample",
+        sources: [
+          { type: "json", parser: "normalized-alert-feed", url: "https://sample.test/relay" },
+        ],
+        fetch: vi.fn<typeof globalThis.fetch>(async () =>
+          Response.json({
+            header: { version: "2.0", timestamp: NOW },
+            tripUpdates: [],
+            vehiclePositions: [],
+            alerts: [
+              {
+                id: "claimed",
+                title: "Route 41 detour",
+                startsAt: NOW,
+                updatedAt: NOW,
+                partialSourceOnly: true,
+              },
+            ],
+          }),
+        ),
+        now: () => NOW,
+        hostingTarget: "self-hosted",
+        timeZone: "UTC",
+      }),
+    );
+
+    expect(snapshot.alerts.map((alert) => alert.id)).toEqual(["claimed"]);
+    expect(snapshot.alerts[0]?.partialSourceOnly).toBeUndefined();
   });
 
   it.each([
@@ -1132,6 +1371,235 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
       freshness: "live",
     });
     expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  const boardText = "No service between North Terminal and Middle stations.";
+  const boardEntity = (id: string, selector: Uint8Array | undefined, text = boardText) =>
+    encodeMessage(
+      2,
+      concatBuffers(
+        encodeString(1, id),
+        encodeMessage(
+          5,
+          concatBuffers(
+            ...(selector ? [encodeMessage(5, selector)] : []),
+            encodeMessage(
+              11,
+              encodeMessage(1, concatBuffers(encodeString(1, text), encodeString(2, "en"))),
+            ),
+          ),
+        ),
+      ),
+    );
+  const rssBoard = (items: string) =>
+    `<?xml version="1.0"?><rss version="2.0"><channel>${items}</channel></rss>`;
+  const readBoard = (sources: AlertSource[], respond: (url: string) => Response) =>
+    Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "fictional-transit",
+        sources,
+        // Station names here are what lets wording narrow a notice to a span.
+        schematic: makeStationSchematic(["North Terminal", "Middle", "South Terminal"], "A"),
+        manifest: {
+          alertInterpretation: {
+            lineIds: ["A"],
+            rules: [
+              {
+                match: { sourceField: "advisoryBoard", sourceValue: true },
+                result: { kind: "suspension", severity: "severe" },
+              },
+            ],
+          },
+        },
+        fetch: async (input) => respond(String(input)),
+        now: () => NOW,
+        timeZone: "UTC",
+        hostingTarget: "self-hosted",
+      }),
+    );
+  const gtfsBoard: AlertSource = {
+    type: "gtfs-rt",
+    url: "https://sample.test/board",
+    advisoryBoard: true,
+  };
+  const rssBoardSource: AlertSource = {
+    type: "rss",
+    url: "https://sample.test/planned",
+    expiryPolicy: "feed-presence",
+    advisoryBoard: true,
+  };
+
+  it.each<{ notice: string; source: AlertSource; body: BodyInit }>([
+    {
+      notice: "GTFS-RT notice naming a route and stop",
+      source: gtfsBoard,
+      body: new Uint8Array(
+        encodeFeed(NOW / 1_000, [
+          boardEntity("n1", concatBuffers(encodeString(2, "A"), encodeString(5, "stop-1"))),
+        ]),
+      ),
+    },
+    {
+      notice: "GTFS-RT notice naming only a trip",
+      source: gtfsBoard,
+      body: new Uint8Array(
+        encodeFeed(NOW / 1_000, [boardEntity("n1", encodeMessage(4, encodeString(1, "trip-1")))]),
+      ),
+    },
+    {
+      notice: "GTFS-RT notice whose wording names a station span",
+      source: gtfsBoard,
+      body: new Uint8Array(encodeFeed(NOW / 1_000, [boardEntity("n1", undefined)])),
+    },
+    ...[
+      {
+        notice: "RSS notice dated ahead",
+        dates: "<pubDate>Sat, 05 Feb 2028 00:00:00 GMT</pubDate>",
+      },
+      {
+        notice: "RSS notice with an end already past",
+        dates: "<endDate>Mon, 05 Jan 2026 00:00:00 GMT</endDate>",
+      },
+    ].map(({ notice, dates }) => ({
+      notice,
+      source: rssBoardSource,
+      body: rssBoard(
+        `<item><title>Weekend work</title><description>${boardText}</description>${dates}</item>`,
+      ),
+    })),
+  ])(
+    "lets one rule rate an advisory-board $notice severe and systemwide now",
+    async ({ source, body }) => {
+      const snapshot = await readBoard([source], () => new Response(body));
+
+      expect(snapshot.alerts).toEqual([
+        expect.objectContaining({ scope: "network", severity: "severe", lifecycle: "active" }),
+      ]);
+      expect(snapshot.alerts[0]?.startsAt).toBeLessThanOrEqual(NOW);
+      expect(snapshot.alerts[0]?.endsAt).toBeUndefined();
+      expect(snapshot.alerts[0]?.affectedRouteIds ?? []).toEqual([]);
+      expect(snapshot.alerts[0]?.affectedStations ?? []).toEqual([]);
+    },
+  );
+
+  it("keeps every text of advisory-board RSS items that share an id", async () => {
+    const item = (body: string) =>
+      `<item><guid>article-1</guid><title>Schedule change</title><description>${body}</description></item>`;
+    const snapshot = await readBoard(
+      [rssBoardSource],
+      () =>
+        new Response(
+          rssBoard(
+            item("Watch the explainer.") +
+              item("Trains stop running at 9 pm.") +
+              item("Watch the explainer."),
+          ),
+        ),
+    );
+
+    expect(snapshot.alerts).toHaveLength(1);
+    expect(snapshot.alerts[0]?.description).toBe(
+      "Watch the explainer.\n\nTrains stop running at 9 pm.",
+    );
+  });
+
+  it("keeps textless advisory-board notices with placeholder titles apart", async () => {
+    // With no header the title is the placeholder, which another notice would otherwise absorb.
+    const textless = (id: string) =>
+      encodeMessage(2, concatBuffers(encodeString(1, id), encodeMessage(5, new Uint8Array())));
+    const snapshot = await readBoard(
+      [gtfsBoard],
+      () =>
+        new Response(
+          new Uint8Array(
+            encodeFeed(NOW / 1_000, [
+              boardEntity("n1", undefined),
+              textless("bare"),
+              textless("other"),
+            ]),
+          ),
+        ),
+    );
+
+    expect(snapshot.alerts.map((alert) => alert.id)).toEqual(["n1", "bare", "other"]);
+  });
+
+  it("keeps both texts, under stable ids, when two RSS boards share an item id", async () => {
+    const board = (body: string) =>
+      new Response(
+        rssBoard(
+          `<item><guid>article-1</guid><title>Advisory</title><description>${body}</description></item>`,
+        ),
+      );
+    const sources: AlertSource[] = [
+      { ...rssBoardSource, coverage: "partial", partialOnFailure: true },
+      {
+        ...rssBoardSource,
+        url: "https://sample.test/escalators",
+        coverage: "partial",
+        partialOnFailure: true,
+      },
+    ];
+    const respond = (url: string) =>
+      board(url.endsWith("/planned") ? "Single tracking." : "Entrance closed.");
+
+    const both = await readBoard(sources, respond);
+    const one = await readBoard(sources, (url) =>
+      url.endsWith("/planned") ? new Response(null, { status: 500 }) : respond(url),
+    );
+
+    expect(both.alerts.map((alert) => alert.description)).toEqual([
+      "Single tracking.",
+      "Entrance closed.",
+    ]);
+    expect(new Set(both.alerts.map((alert) => alert.id)).size).toBe(2);
+    expect(one.alerts.map((alert) => alert.id)).toEqual([both.alerts[1]!.id]);
+  });
+
+  const supplement: AlertSource = {
+    ...rssBoardSource,
+    coverage: "partial",
+    partialOnFailure: true,
+  };
+  const otherSupplement: AlertSource = {
+    ...supplement,
+    url: "https://sample.test/escalators",
+  };
+
+  it.each([
+    { outage: "one supplement fails", down: ["/planned"] },
+    { outage: "every supplement fails", down: ["/planned", "/escalators"] },
+  ])("keeps the other sources current but partial when $outage", async ({ down }) => {
+    const snapshot = await readBoard([gtfsBoard, supplement, otherSupplement], (url) => {
+      if (down.some((path) => url.endsWith(path))) return new Response(null, { status: 500 });
+      return url.endsWith("/board")
+        ? new Response(new Uint8Array(encodeFeed(NOW / 1_000, [boardEntity("n1", undefined)])))
+        : new Response(rssBoard(""));
+    });
+
+    expect(snapshot).toMatchObject({ freshness: "stale", partialRead: true });
+    expect(snapshot.partialCoverage).toBeUndefined();
+    expect(snapshot.alerts).toEqual([expect.objectContaining({ severity: "severe" })]);
+    expect(snapshot.alerts[0]?.partialSourceOnly).toBeUndefined();
+  });
+
+  it.each<{ failure: string; added: AlertSource; down: string }>([
+    { failure: "the source a supplement adds to fails", added: supplement, down: "/board" },
+    {
+      failure: "a partial source that did not opt in fails",
+      added: { ...rssBoardSource, coverage: "partial" },
+      down: "/planned",
+    },
+  ])("reads as failed when $failure", async ({ added, down }) => {
+    const snapshot = await readBoard([gtfsBoard, added], (url) => {
+      if (url.endsWith(down)) return new Response(null, { status: 500 });
+      return url.endsWith("/board")
+        ? new Response(new Uint8Array(encodeFeed(NOW / 1_000, [boardEntity("n1", undefined)])))
+        : new Response(rssBoard(""));
+    });
+
+    expect(snapshot.freshness).toBe("stale");
+    expect(snapshot.partialRead).toBeUndefined();
   });
 
   it("reports a stale board when a source that always has a standing alert returns none", async () => {

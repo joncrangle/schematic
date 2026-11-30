@@ -376,10 +376,13 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("current-advisory-accordion"),
   Schema.Literal("route-accordion-alerts"),
   Schema.Literal("opencities-notices"),
+  Schema.Literal("drupal-alert-list"),
 ]);
 export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 
 const AlertWireFormatSchema = Schema.Union([Schema.Literal("protobuf"), Schema.Literal("json")]);
+
+const JsonKeysSchema = Schema.Literal("pascal-case");
 
 /** Timestamp semantics for non-standard JSON alert feeds. */
 export const JsonAlertTimestampModeSchema = Schema.Union([
@@ -463,12 +466,21 @@ const gtfsRtAlertFields = {
   entityOnly: Schema.optional(Schema.Boolean),
   /** Explicit media type for the GTFS-RT source's Accept request header. */
   accept: Schema.optional(FeedAcceptSchema),
+  /** JSON published with PascalCase keys rather than the standard mapping. */
+  jsonKeys: Schema.optional(JsonKeysSchema),
 };
 
 const unsupportedAcceptField = {
   /** The field is intentionally rejected rather than silently discarded. */
   accept: Schema.optional(Schema.Never),
 };
+
+/**
+ * The source relays rider advisories as prose, so published selectors and wording
+ * never narrow a notice. Every notice is network-wide, is its own incident, and
+ * carries `sourceFields.advisoryBoard` for a manifest rule to classify. Opt-in.
+ */
+const advisoryBoardField = { advisoryBoard: Schema.optional(Schema.Literal(true)) };
 
 /** A provider-selected upstream alert source. Core owns every adapter. */
 const FeedNamespaceSchema = Schema.String.check(Schema.isPattern(/^[a-z][a-z0-9-]*$/));
@@ -501,6 +513,7 @@ export const AlertSourceSchema = Schema.Union([
     emptyIsStale: Schema.optional(Schema.Boolean),
     /** Effect for an alert that states none GTFS-RT decoding recognises. Opt-in. */
     defaultEffect: Schema.optional(Schema.Literal("UNKNOWN_EFFECT")),
+    ...advisoryBoardField,
   }),
   Schema.Struct({
     ...alertSourceCommonFields,
@@ -572,8 +585,17 @@ export const AlertSourceSchema = Schema.Union([
     routeIdsFromTitle: Schema.optional(Schema.Boolean),
     /** One capture group extracts a locale-neutral identity from an RSS GUID or link. */
     incidentIdentityPattern: Schema.optional(IncidentIdentityPatternSchema),
+    ...advisoryBoardField,
+    /**
+     * This source only adds to the others, so its failure leaves the read partial
+     * rather than failed and their current notices still push. Opt-in.
+     */
+    partialOnFailure: Schema.optional(Schema.Literal(true)),
   }).check(
     Schema.makeFilter((source) => {
+      if (source.partialOnFailure && source.coverage !== "partial") {
+        return { path: ["partialOnFailure"], issue: "requires partial coverage" };
+      }
       if (source.incidentIdentityPattern !== undefined && source.languageGroup === undefined) {
         return {
           path: ["incidentIdentityPattern"],
@@ -737,6 +759,8 @@ export const TripDirectionExtensionSchema = Schema.Struct({
 export type TripDirectionExtension = Schema.Schema.Type<typeof TripDirectionExtensionSchema>;
 
 const gtfsRtFeedFields = {
+  /** JSON published with PascalCase keys; declare with `format: "json"`. */
+  jsonKeys: Schema.optional(JsonKeysSchema),
   completeTripUpdates: Schema.optional(Schema.Literal(true)),
   /** A published `stop_sequence` of 0 is the trip's first call, not a missing value. */
   stopSequenceZero: Schema.optional(Schema.Literal("published")),
@@ -1125,8 +1149,12 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
     kind: Schema.Literal("trip_updates"),
-    /** Drop timetable repeats on trips that no vehicle position tracks. */
-    scheduleOnlyPredictions: Schema.optional(Schema.Literal("drop")),
+    /**
+     * `drop` removes timetable repeats on trips that no vehicle position tracks.
+     * `drop-undelayed-trips` removes every trip stating no nonzero delay on any
+     * call, for a feed with no positions or comparable timetable. Opt-in.
+     */
+    scheduleOnlyPredictions: Schema.optional(Schema.Literals(["drop", "drop-undelayed-trips"])),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
@@ -2181,6 +2209,8 @@ export const GenericAlertSchema = Schema.Struct({
   effect: Schema.optional(Schema.Union([NonBlankStringSchema, FiniteNumberSchema])),
   cause: Schema.optional(Schema.Union([NonBlankStringSchema, FiniteNumberSchema])),
   updatedAt: NonNegativeFiniteNumberSchema,
+  /** Set while every copy comes from a source declaring partial coverage; Core owns it. */
+  partialSourceOnly: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((alert) =>
     alert.endsAt === undefined || alert.endsAt >= alert.startsAt
@@ -2209,15 +2239,20 @@ export const GenericDecodedFeedSchema = Schema.Struct({
    */
   partial: Schema.optional(Schema.Boolean),
   /**
+   * The source gave no current answer: a failed page, an old board or a relayed
+   * last good copy. Such a read is never merely partial.
+   */
+  stale: Schema.optional(Schema.Boolean),
+  /**
    * A shared-feed trip-only selector was dropped because the trip lookup failed,
    * so it may have been this agency's. Kept on the feed so 304 revalidation
    * stays stale until a read decodes with a working lookup.
    */
   sourceScopeIncomplete: Schema.optional(Schema.Boolean),
   /**
-   * Count of malformed protobuf entities the decoder skipped. Absent when none
-   * were skipped. The rest of the feed is still usable, so this is for logging
-   * and does not mark the feed partial.
+   * Count of malformed protobuf entities the decoder skipped, or nonzero when an
+   * advisory page held content that could not be read whole. Absent when none.
+   * The rest is still usable, but an alert read with any of these is partial.
    */
   droppedEntities: Schema.optional(NonNegativeFiniteNumberSchema),
 });
@@ -2257,6 +2292,14 @@ export const AgencyAlertTargetSchema = Schema.Struct({
 );
 export type AgencyAlertTarget = Schema.Schema.Type<typeof AgencyAlertTargetSchema>;
 
+/** Station scope a merged copy stated beyond the combined targets; no routes means all of it. */
+const CopyStationScopesSchema = Schema.Array(
+  Schema.Struct({
+    station: AgencyStationReferenceSchema,
+    routeIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+  }),
+);
+
 const AgencyAlertFieldsSchema = Schema.Struct({
   id: NonBlankStringSchema,
   /** Optional canonical source identity shared by explicitly grouped language variants. */
@@ -2272,6 +2315,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   affectedLineIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   affectedRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   targets: Schema.optional(Schema.Array(AgencyAlertTargetSchema)),
+  /** The snapshot wire carries this beside the alerts, never inside one. */
+  copyStationScopes: Schema.optional(CopyStationScopesSchema),
   affectedStations: Schema.optional(Schema.Array(AgencyStationReferenceSchema)),
   fromStation: Schema.optional(AgencyStationReferenceSchema),
   toStation: Schema.optional(AgencyStationReferenceSchema),
@@ -2285,6 +2330,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   activePeriods: Schema.optional(Schema.Array(AlertPeriodSchema)),
   impactPeriods: Schema.optional(Schema.Array(AlertPeriodSchema)),
   updatedAt: NonNegativeFiniteNumberSchema,
+  /** Every copy comes from a partial-coverage source, so a partial read only displays it. */
+  partialSourceOnly: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((alert) =>
     alert.endsAt === undefined || alert.endsAt >= alert.startsAt
@@ -2328,7 +2375,21 @@ export const AgencySnapshotSchema = Schema.Struct({
   sourceUpdatedAt: Schema.optional(NonNegativeFiniteNumberSchema),
   generatedAt: NonNegativeFiniteNumberSchema,
   freshness: FreshnessStateSchema,
+  /**
+   * Set on a stale snapshot whose sources all answered but cover only part of the
+   * agency. Its alerts are current, but a missing one proves nothing.
+   */
+  partialRead: Schema.optional(Schema.Boolean),
+  /**
+   * Set on a partial read whose only gap is a source declaring partial coverage,
+   * so a long absence may retire a delivery.
+   */
+  partialCoverage: Schema.optional(Schema.Boolean),
   alerts: Schema.Array(AgencyAlertSchema),
+  /** Wire form of each alert's copy scopes, in a key that older pages ignore. */
+  copyStationScopes: Schema.optional(
+    Schema.Array(Schema.Struct({ alertId: NonBlankStringSchema, scopes: CopyStationScopesSchema })),
+  ),
 }).check(
   Schema.makeFilter((snapshot) =>
     duplicateIssue(

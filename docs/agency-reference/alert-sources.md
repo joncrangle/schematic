@@ -33,9 +33,40 @@ validates and decodes to nothing. Always [verify the count](#verify-a-source-bef
 
 Set `coverage: "partial"` when declared sources miss known current advisories
 or a source is known to be read incompletely. The snapshot and header then stay
-stale after every refresh, and recovery notifications are blocked. It is not a
-label for web sources or for "the operator might post elsewhere". Reconcile
-current notices first; a fully read source covering them should omit the flag.
+stale after every refresh, and recovery notifications are blocked. The source's
+own notices are displayed but never pushed. It is not a label for web sources or
+for "the operator might post elsewhere". Reconcile current notices first; a
+fully read source covering them should omit the flag.
+
+A failed source normally fails the whole read, so nothing pushes. Add
+`partialOnFailure: true` to a partial `rss` source that only supplements the
+others: its failure then leaves the read stale and partial. The other sources'
+notices still push, no all-clear is sent, and no delivery retires until it reads
+again.
+
+## Advisory boards
+
+Declare `advisoryBoard: true` on a `gtfs-rt` or `rss` source that relays rider
+advisories as prose, where a published selector or phrase could narrow or
+downgrade a wider notice. Core removes route, stop and trip selectors, forbids
+station or segment scope from wording, and adds
+`sourceFields.advisoryBoard: true`, so every notice is network-wide. Each ID and
+text is its own incident, so a new or edited notice pushes even under a shared
+header, and no differing notice is ever merged into another. RSS IDs are scoped
+to their feed. On an `rss` source a listed item is current whatever its dates say: Core
+caps the start at the read time and ignores any end. Items sharing an ID become
+one notice holding every distinct text. Rate them with one rule, which also
+covers a missing effect:
+
+```json
+{
+  "match": { "sourceField": "advisoryBoard", "sourceValue": true },
+  "result": { "kind": "suspension", "severity": "severe" }
+}
+```
+
+It over-alerts by design. Leave it off a feed whose selectors and effects can be
+trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
 
 ## GTFS-RT sources
 
@@ -549,6 +580,25 @@ Every read is partial, so declare `coverage: "partial"`. A page without such a
 board, a board with neither a current card nor another notice, a card missing its
 toggle or body, or a page without its closing tag fails. The daemon takes no
 parser options.
+
+### `drupal-alert-list`
+
+Reads a Drupal alerts page with one `main`: every `ul.alert-list` row, plus any
+banner `article.node--type-alert` the list does not already contain. Other
+content in a `.view-alerts` block outside `main`, its header included, also
+becomes a notice. Every notice is network-wide and open ended, with
+`stopScoped: false`, `UNKNOWN_EFFECT` and the category `drupal-alert-list`; no
+route, date or age is read from its text. Rate the category severe.
+
+Only the exact `No current service alerts` sentence reads as a complete empty
+board. Beside it, `main` may hold only a lone page-title `h1` without media, an
+empty messages slot and inert elements (`script`, `style`, `template`,
+`noscript`). Other text or media becomes a notice and makes the read partial, as
+do a pager, an image notice, a route `.alert-count` above zero, or the empty
+sentence beside a notice. Core reports such a page as a partial read, so severe
+alerts still push and nothing recovers. A page without its closing tag, `main`
+or heading, with an empty list, or with neither notices nor the empty sentence
+fails. The daemon uses the same parser name, and serves a partial read as stale.
 
 ## Keyed service notice boards
 

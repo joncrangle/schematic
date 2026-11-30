@@ -15,6 +15,8 @@ jiff-tzdb = "1.0.0"
 prost = "0.14.4"
 reqwest = { version = "0.13.5", default-features = false, features = ["rustls"] }
 scraper = "0.29.0"
+# Named directly to detach scraper tree nodes; keep in step with scraper.
+ego-tree = "0.11.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 percent-encoding = "2.3"

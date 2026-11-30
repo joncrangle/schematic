@@ -8,6 +8,7 @@ import type {
 } from "~/agencies/types";
 import { isSevereNetworkDisruption } from "~/domain/networkAlerts";
 import { SEVERITY_RANK } from "~/domain/severity";
+import { classifySurfaceAlert } from "~/domain/surface/surfaceAlerts";
 
 export type { EquipmentOutage };
 
@@ -180,8 +181,30 @@ export function alertStationReferences(
   ];
 }
 
+/** References station cards and map dots read, including those only a merged copy states. */
+export function alertDisplayStationReferences(
+  alert: Pick<
+    AgencyAlert,
+    "affectedStations" | "fromStation" | "toStation" | "targets" | "copyStationScopes"
+  >,
+): readonly AgencyStationReference[] {
+  return [
+    ...alertStationReferences(alert),
+    ...(alert.copyStationScopes ?? []).map((scope) => scope.station),
+  ];
+}
+
+function isSameStation(
+  reference: AgencyStationReference,
+  stationId: SchematicStationId,
+  nameKey: string,
+): boolean {
+  if (reference.stationId) return reference.stationId === stationId;
+  return nameKey !== "" && alertStationKey(reference.stationName) === nameKey;
+}
+
 export interface AlertStationRouteImpact {
-  /** Whether structured targets identify this station at all. */
+  /** Whether targets or a merged copy's own scope identify this station at all. */
   readonly matched: boolean;
   /** Routes/lines targeted at this station; empty when the impact is station-wide. */
   readonly routeIds: readonly string[];
@@ -193,19 +216,44 @@ export interface AlertStationRouteImpact {
  * fallback for legacy snapshots that have no structured station targets.
  */
 export function alertStationRouteImpact(
+  alert: Pick<
+    AgencyAlert,
+    "affectedLineIds" | "affectedRouteIds" | "targets" | "copyStationScopes"
+  >,
+  stationId: SchematicStationId,
+  stationName?: string,
+): AlertStationRouteImpact {
+  const nameKey = stationName === undefined ? "" : alertStationKey(stationName);
+  const targeted = targetedRouteImpact(alert, stationId, nameKey);
+  const copies = (alert.copyStationScopes ?? []).filter((scope) =>
+    isSameStation(scope.station, stationId, nameKey),
+  );
+  if (copies.length === 0) return targeted;
+  const routeSets = [
+    ...(targeted.matched ? [targeted.routeIds] : []),
+    ...copies.map((scope) => scope.routeIds ?? []),
+  ];
+  return {
+    matched: true,
+    routeIds: routeSets.some((routes) => routes.length === 0) ? [] : [...new Set(routeSets.flat())],
+  };
+}
+
+function targetedRouteImpact(
   alert: Pick<AgencyAlert, "affectedLineIds" | "affectedRouteIds" | "targets">,
   stationId: SchematicStationId,
+  nameKey: string,
 ): AlertStationRouteImpact {
-  const explicitTargets = (alert.targets ?? []).filter((target) => target.station?.stationId);
-  if (explicitTargets.length === 0) {
-    return { matched: true, routeIds: alertTargetRoutes(alert) };
-  }
-
-  const stationTargets = explicitTargets.filter(
-    (target) => target.station?.stationId === stationId,
+  const targets = alert.targets ?? [];
+  const stationTargets = targets.filter(
+    ({ station }) => station && isSameStation(station, stationId, nameKey),
   );
   // A target without a route covers the whole station, whatever its siblings name.
   const stationWide = stationTargets.some((target) => !target.routeId);
+  // A routed name cannot narrow an alert that identifies no station.
+  if (!stationWide && !targets.some((target) => target.station?.stationId)) {
+    return { matched: true, routeIds: alertTargetRoutes(alert) };
+  }
   return {
     matched: stationTargets.length > 0,
     routeIds: stationWide
@@ -230,7 +278,7 @@ export function isStationInAlertSpan(
   // Degraded network notices stay off station cards: they describe no particular station.
   if (isSevereNetworkDisruption(alert)) return true;
   const key = alertStationKey(stationName);
-  const references = alertStationReferences(alert);
+  const references = alertDisplayStationReferences(alert);
   const stationMatches = references.some((station) =>
     station.stationId
       ? station.stationId === stationId
@@ -242,7 +290,7 @@ export function isStationInAlertSpan(
   // When the station's lines are known, alerts with route/line attribution must touch
   // at least one line serving this station (unless station-scoped accessibility).
   if (stationLines && stationLines.length > 0) {
-    const stationImpact = alertStationRouteImpact(alert, stationId);
+    const stationImpact = alertStationRouteImpact(alert, stationId, stationName);
     if (!stationImpact.matched && alert.kind !== "accessibility") return false;
     const alertRoutes = stationImpact.routeIds;
     if (alertRoutes.length > 0 && alert.kind !== "accessibility") {
@@ -269,10 +317,11 @@ export function getUniqueServiceAlerts(
   stationAlerts: readonly AgencyAlert[],
 ): readonly AgencyAlert[] {
   const seen = new Set<string>();
-  // The worst copy of a repeated notice is the one listed; a suspension renders as severe.
+  // The copy listed for a repeated notice is the one drawn worst.
   return [...stationAlerts]
     .sort(
       (a, b) =>
+        classifySurfaceAlert(b).rank - classifySurfaceAlert(a).rank ||
         SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity] ||
         Number(b.kind === "suspension") - Number(a.kind === "suspension"),
     )
@@ -325,12 +374,12 @@ export function getStationServiceAlertGroups(
       const ordered = [...alerts].sort((a, b) => b.updatedAt - a.updatedAt);
       return { alerts: ordered, representative: ordered[0]! };
     })
-    .sort((a, b) => {
-      const severity =
-        SEVERITY_RANK[b.representative.severity] - SEVERITY_RANK[a.representative.severity];
-      if (severity !== 0) return severity;
-      return b.representative.updatedAt - a.representative.updatedAt;
-    });
+    .sort(
+      (a, b) =>
+        classifySurfaceAlert(b.representative).rank - classifySurfaceAlert(a.representative).rank ||
+        SEVERITY_RANK[b.representative.severity] - SEVERITY_RANK[a.representative.severity] ||
+        b.representative.updatedAt - a.representative.updatedAt,
+    );
 }
 
 export function getGroupedStationOutages(
@@ -367,12 +416,15 @@ export function getStationOverallStatus(
   stationAlerts: readonly AgencyAlert[],
   stationLines?: readonly string[],
   stationId?: SchematicStationId,
+  stationName?: string,
 ): StationStatusDisplay {
   const relevantAlerts = stationAlerts.filter((alert) => {
     if (alert.kind === "accessibility") return false;
     if (!stationId || isSevereNetworkDisruption(alert)) return true;
     const hasExplicitStationTarget = alert.targets?.some((target) => target.station?.stationId);
-    return !hasExplicitStationTarget || alertStationRouteImpact(alert, stationId).matched;
+    return (
+      !hasExplicitStationTarget || alertStationRouteImpact(alert, stationId, stationName).matched
+    );
   });
   if (relevantAlerts.length === 0) return { text: "Normal Service", color: "text-live-400" };
 
@@ -381,7 +433,7 @@ export function getStationOverallStatus(
     if (stationLines && stationLines.length > 1) {
       const routesForStation = (alert: AgencyAlert): readonly string[] =>
         stationId && !isSevereNetworkDisruption(alert)
-          ? alertStationRouteImpact(alert, stationId).routeIds
+          ? alertStationRouteImpact(alert, stationId, stationName).routeIds
           : alertTargetRoutes(alert);
       const hasStationWideSevere = severeAlerts.some(
         (alert) => routesForStation(alert).length === 0,

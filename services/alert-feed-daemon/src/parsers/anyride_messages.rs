@@ -14,8 +14,8 @@
 //!   `affectedCalls`, else the routes the stop is declared to serve;
 //! - an alert is active while its id appears and has no invented window;
 //! - a stop that failed, answered with no content, or fell outside the
-//!   subrequest budget makes the read incomplete (`partial`), never an
-//!   all-clear. Nothing readable at all is a failed source.
+//!   subrequest budget makes the read incomplete (`partial` and `stale`), never
+//!   an all-clear. Nothing readable at all is a failed source.
 use crate::agencies::ScrapeOutcome;
 use bytes::Bytes;
 use serde_json::{Map, Number, Value, json};
@@ -303,6 +303,7 @@ pub fn build_message_feed(
     feed.insert("alerts".into(), Value::Array(alerts));
     if !complete {
         feed.insert("partial".into(), json!(true));
+        feed.insert("stale".into(), json!(true));
     }
     Some(Value::Object(feed))
 }

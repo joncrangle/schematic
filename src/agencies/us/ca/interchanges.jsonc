@@ -4,6 +4,249 @@
 
 [
   {
+    "id": "bart-flixbus-us-elcerritodelnorte",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "El Cerrito del Norte",
+        "stationId": "el-cerrito-del-norte"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "El Cerrito del Norte BART",
+        "feedStopIds": [
+          "9b6af791-3ecb-11ea-8017-02437075395e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bart-flixbus-us-westoakland",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "West Oakland",
+        "stationId": "west-oakland"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Oakland (West Oakland Bart Station)",
+        "feedStopIds": [
+          "cf749715-93fe-4dc0-8762-7ad2a1cf8ff4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bart-samtrans-colma",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Colma",
+        "stationId": "colma"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Colma BART",
+        "stationId": "colma-bart",
+        "feedStopIds": [
+          "332611",
+          "333502",
+          "333503",
+          "333504",
+          "333505",
+          "333506",
+          "333507",
+          "333508",
+          "333510",
+          "333511",
+          "333516"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "samtrans": {
+        "dx": 59.5,
+        "dy": 0
+      },
+      "bart": {
+        "dx": 70.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "bart-samtrans-dalycity",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Daly City",
+        "stationId": "daly-city"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Daly City BART",
+        "stationId": "daly-city-bart",
+        "feedStopIds": [
+          "332014",
+          "332019",
+          "332021",
+          "332022",
+          "332202"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -75,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "samtrans": {
+        "dx": -55.5,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "bart-samtrans-millbrae",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Millbrae",
+        "stationId": "millbrae"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Millbrae Transit Center",
+        "stationId": "millbrae",
+        "feedStopIds": [
+          "336623",
+          "336624",
+          "336627",
+          "336628",
+          "336629",
+          "340125",
+          "340126"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": 0,
+        "dy": 36
+      },
+      "samtrans": {
+        "dx": -55.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "bart-samtrans-sanbruno",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "San Bruno",
+        "stationId": "san-bruno"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "San Bruno BART",
+        "stationId": "san-bruno-bart",
+        "feedStopIds": [
+          "335094",
+          "335401",
+          "335627",
+          "335628",
+          "335629",
+          "335630",
+          "335631",
+          "335632",
+          "335635",
+          "335636"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": 70.9,
+        "dy": -28
+      },
+      "samtrans": {
+        "dx": 53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "bart-samtrans-sanfranciscoairportsfo",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "San Francisco Airport (SFO)",
+        "stationId": "sfo-airport"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "SFO Airport",
+        "stationId": "sfo",
+        "feedStopIds": [
+          "335162",
+          "335503",
+          "335620",
+          "335637"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": 70.9,
+        "dy": -28
+      },
+      "samtrans": {
+        "dx": -53.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "bart-samtrans-southsanfrancisco",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "South San Francisco",
+        "stationId": "south-san-francisco"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "South San Francisco BART",
+        "stationId": "south-sf-bart",
+        "feedStopIds": [
+          "334079",
+          "334087",
+          "334095",
+          "334200",
+          "334410",
+          "334617",
+          "334618",
+          "334620"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "samtrans": {
+        "dx": -56,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "bart": {
+        "dx": 70.9,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "culver-citybus-flixbus-us-sepulvedaexposition",
     "endpoints": [
       {

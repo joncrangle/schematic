@@ -127,6 +127,7 @@ pub fn spawn_pollers(
             | registry::ConfiguredParser::CurrentAdvisoryAccordion
             | registry::ConfiguredParser::OpenCitiesNotices { .. }
             | registry::ConfiguredParser::RouteAccordionAlerts { .. }
+            | registry::ConfiguredParser::DrupalAlertList
             | registry::ConfiguredParser::VendorJson { .. }
             | registry::ConfiguredParser::AnyRideMessages(_) => EndpointFormat::Json,
         };
@@ -481,6 +482,9 @@ fn scrape_configured_feed(
             registry::ConfiguredParser::OpenCitiesNotices { time_zone } => {
                 crate::parsers::opencities_notices::scrape(&client, &feed.upstream_url, *time_zone)
                     .await
+            }
+            registry::ConfiguredParser::DrupalAlertList => {
+                crate::parsers::drupal_alert_list::scrape(&client, &feed.upstream_url).await
             }
             registry::ConfiguredParser::RouteAccordionAlerts { time_zone } => {
                 crate::parsers::route_accordion_alerts::scrape(

@@ -8,7 +8,8 @@ import {
   STATION_DEPARTURES_CONCURRENCY,
 } from "~/infrastructure/realtime/genericStationsSource";
 import { logger } from "~/infrastructure/logging/logger";
-import { makeStationSchematic } from "../helpers/agency-fixtures";
+import { makeStationSchematic, makeTestManifest } from "../helpers/agency-fixtures";
+import { createAgencyProvider } from "~/agencies/createAgencyProvider";
 const railSchematic = makeStationSchematic(["North Terminal", "Middle", "South Terminal"], "rail");
 const middle = railSchematic.stationIndex![1]!;
 const stationIndex = railSchematic.stationIndex!.map((entry) =>
@@ -2894,6 +2895,61 @@ it("includes boarding routes omitted from the simplified schematic", async () =>
   expect(cards.find((card) => card.lineIds.includes("E9"))?.arrivals[0]?.times).toEqual([
     now + 120_000,
   ]);
+});
+
+describe("station cards on a feed that drops undelayed trips", () => {
+  const schematic = makeStationSchematic(["Served", "Empty"], "A");
+  const [served] = schematic.stationIndex!;
+  const card = async (stationId: string, mode?: "drop-undelayed-trips") => {
+    const trip = concatBuffers(encodeString(1, "t1"), encodeString(5, "A"));
+    const departure = concatBuffers(encodeVarintField(1, 60), encodeVarintField(2, 1_700_000_300));
+    const update = concatBuffers(
+      encodeMessage(1, trip),
+      encodeMessage(
+        2,
+        concatBuffers(encodeMessage(3, departure), encodeString(4, served!.platformIds[0]!)),
+      ),
+    );
+    const bytes = encodeFeed(1_700_000_000, [
+      encodeMessage(2, concatBuffers(encodeString(1, "t1"), encodeMessage(3, update))),
+    ]);
+    const source = createAgencyProvider({
+      manifest: makeTestManifest({
+        realtime: {
+          feeds: [
+            {
+              kind: "trip_updates",
+              url: "https://example.test/trips",
+              format: "protobuf",
+              ...(mode ? { scheduleOnlyPredictions: mode } : {}),
+            },
+          ],
+        },
+      }),
+      schematic,
+    }).createStationsSource!({
+      fetch: (async () => new Response(new Uint8Array(bytes))) as unknown as typeof fetch,
+      now: () => 1_700_000_000_000,
+    });
+    return (await Effect.runPromise(source.fetchByIds({ stationIds: [stationId] })))[0]!;
+  };
+
+  it("says an empty card has no live predictions", async () => {
+    expect(await card("empty", "drop-undelayed-trips")).toMatchObject({
+      arrivals: [],
+      livePredictionsOnly: true,
+    });
+  });
+
+  it("says a card with departures shows tracked trips only", async () => {
+    const served = await card("served", "drop-undelayed-trips");
+    expect(served.arrivals).toHaveLength(1);
+    expect(served.livePredictionsOnly).toBe(true);
+  });
+
+  it.each(["served", "empty"])("leaves the %s card unmarked on any other feed", async (id) => {
+    expect((await card(id)).livePredictionsOnly).toBeUndefined();
+  });
 });
 
 describe("nested station departures", () => {

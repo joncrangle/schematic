@@ -15,6 +15,7 @@ import {
   fetchMappedStationDepartures,
 } from "./mappedStationDepartures";
 import { resolveTripRoutes } from "./gtfsTripDescriptor";
+import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import {
   isTerminatingPrediction,
   type TripTerminal,
@@ -706,55 +707,57 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
               devProxyPrefix: tripFeed.devProxyPrefix,
               format: tripFeed.format,
               accept: tripFeed.accept,
-              decode: (bytes: Uint8Array) =>
-                resolveTripRoutes(
-                  bytes,
-                  opts.getRoutesForTrips,
-                  opts.restrictToSeededTrips ? "static" : tripFeed.tripDirectionSource,
-                  tripFeed.idNamespace,
-                ).pipe(
-                  // A feed with no decodable entities throws; keep that a typed
-                  // feed failure rather than a defect that aborts every feed.
-                  Effect.bindTo("tripRoutes"),
-                  Effect.bind("trackedTripIds", () =>
-                    dropsScheduleOnlyPredictions(tripFeed)
-                      ? trackedTrips.pipe(Effect.map((read) => read.tripIds))
-                      : Effect.succeed(undefined),
-                  ),
-                  Effect.flatMap(({ tripRoutes, trackedTripIds }) =>
-                    prepareScheduledPredictions(bytes, {
-                      ...tripFeed,
-                      trackedTripIds,
-                      stopLocations: tripFeed.completeTripUpdates
-                        ? new Map(
-                            opts.stations.flatMap((station) =>
-                              station.platformIds.map((id) => [id, station] as const),
-                            ),
-                          )
-                        : undefined,
-                      routeInterpretation: opts.routeInterpretation,
-                      tripRoutes,
-                      getScheduledStopTimes: opts.getScheduledStopTimes,
-                      getSourceAgencyScope: opts.getSourceAgencyScope,
-                      stopIds: relevantStopIds,
-                    }).pipe(
-                      Effect.flatMap((predictionOptions) =>
-                        Effect.try(() => {
-                          const arrivals = decodeStationTripUpdates(
-                            bytes,
-                            relevantStopIds,
-                            tripRoutes,
-                            predictionOptions,
-                          );
-                          return {
-                            arrivals: opts.restrictToSeededTrips
-                              ? selectSeededTrips(arrivals, tripRoutes)
-                              : arrivals,
-                            // Deferred: only a partial read needs a second walk of the feed.
-                            callStatus: () =>
-                              readStationCallStatus(bytes, tripRoutes, predictionOptions),
-                          };
-                        }),
+              decode: (body: Uint8Array) =>
+                Effect.flatMap(gtfsRealtimeBytes(tripFeed, body), (bytes) =>
+                  resolveTripRoutes(
+                    bytes,
+                    opts.getRoutesForTrips,
+                    opts.restrictToSeededTrips ? "static" : tripFeed.tripDirectionSource,
+                    tripFeed.idNamespace,
+                  ).pipe(
+                    // A feed with no decodable entities throws; keep that a typed
+                    // feed failure rather than a defect that aborts every feed.
+                    Effect.bindTo("tripRoutes"),
+                    Effect.bind("trackedTripIds", () =>
+                      dropsScheduleOnlyPredictions(tripFeed)
+                        ? trackedTrips.pipe(Effect.map((read) => read.tripIds))
+                        : Effect.succeed(undefined),
+                    ),
+                    Effect.flatMap(({ tripRoutes, trackedTripIds }) =>
+                      prepareScheduledPredictions(bytes, {
+                        ...tripFeed,
+                        trackedTripIds,
+                        stopLocations: tripFeed.completeTripUpdates
+                          ? new Map(
+                              opts.stations.flatMap((station) =>
+                                station.platformIds.map((id) => [id, station] as const),
+                              ),
+                            )
+                          : undefined,
+                        routeInterpretation: opts.routeInterpretation,
+                        tripRoutes,
+                        getScheduledStopTimes: opts.getScheduledStopTimes,
+                        getSourceAgencyScope: opts.getSourceAgencyScope,
+                        stopIds: relevantStopIds,
+                      }).pipe(
+                        Effect.flatMap((predictionOptions) =>
+                          Effect.try(() => {
+                            const arrivals = decodeStationTripUpdates(
+                              bytes,
+                              relevantStopIds,
+                              tripRoutes,
+                              predictionOptions,
+                            );
+                            return {
+                              arrivals: opts.restrictToSeededTrips
+                                ? selectSeededTrips(arrivals, tripRoutes)
+                                : arrivals,
+                              // Deferred: only a partial read needs a second walk of the feed.
+                              callStatus: () =>
+                                readStationCallStatus(bytes, tripRoutes, predictionOptions),
+                            };
+                          }),
+                        ),
                       ),
                     ),
                   ),
@@ -1201,6 +1204,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     );
   };
 
+  const dropsUndelayedTrips = opts.feeds.some(
+    (feed) =>
+      feed.kind === "trip_updates" && feed.scheduleOnlyPredictions === "drop-undelayed-trips",
+  );
   const normalizeRouteId = (routeId?: string): string | undefined => {
     if (!routeId) return undefined;
     const stripped = canonicalDepartureRouteIds.has(routeId)
@@ -1751,6 +1758,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       walkingMinutes: calculateWalkingMinutes(distanceMeters),
       arrivals,
       arrivalsStale: arrivalsStale ? true : undefined,
+      // Dropped trips still run, so every card says only tracked departures appear.
+      ...(dropsUndelayedTrips ? { livePredictionsOnly: true as const } : {}),
     };
   };
 

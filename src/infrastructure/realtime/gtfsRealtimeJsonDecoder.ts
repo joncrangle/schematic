@@ -11,6 +11,7 @@ import {
 } from "./gtfsRealtimeDecoder";
 import { extractStrongTitle, stripHtml } from "./stripHtml";
 import { admitsAlertSelector } from "./alertSelectorScope";
+import { standardAlertPayload } from "./gtfsRealtimePascalJson";
 import { namespaceFeedId } from "~/infrastructure/gtfs/feedIdentity";
 import type { SourceAgencyScope, TripRoute, TripRouteLookup } from "~/domain/surface/boarding";
 import { DEFAULT_UI_LOCALE, type UiLocale } from "~/domain/locale";
@@ -112,9 +113,13 @@ export function decodeGtfsRealtimeJsonAlertFeed(
   sourceLanguage?: string,
   sourceScope = "gtfs-rt-json",
   shared?: SharedJsonFeed,
+  jsonKeys?: "pascal-case",
 ): Effect.Effect<DecodedFeed, DecodeError | JsonDecodeError> {
   return Effect.try({
-    try: () => JSON.parse(new TextDecoder().decode(bytes)) as unknown,
+    try: () =>
+      jsonKeys
+        ? standardAlertPayload(bytes)
+        : (JSON.parse(new TextDecoder().decode(bytes)) as unknown),
     catch: (cause) => new JsonDecodeError({ message: "Invalid GTFS-RT JSON", cause }),
   }).pipe(
     Effect.flatMap((payload) =>

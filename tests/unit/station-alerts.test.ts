@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  alertStationRouteImpact,
   filterStationAlerts,
+  getGroupedStationOutages,
   getStationServiceAlertGroups,
   getStationOverallStatus,
   getUniqueServiceAlerts,
@@ -104,6 +106,141 @@ describe("station status display", () => {
     { order: "severe then degraded", alerts: [closed, delayed] },
   ])("lists the most severe copy of a repeated notice, $order", ({ alerts }) => {
     expect(getUniqueServiceAlerts(alerts).map(({ id }) => id)).toEqual(["closed"]);
+  });
+
+  const suspension = { ...delayed, id: "suspension", kind: "suspension" as const };
+
+  it.each([
+    { order: "delay first", alerts: [delayed, { ...suspension, severity: "normal" as const }] },
+    {
+      order: "suspension first",
+      alerts: [{ ...suspension, severity: "normal" as const }, delayed],
+    },
+  ])("lists a suspension over a degraded copy, $order", ({ alerts }) => {
+    expect(getUniqueServiceAlerts(alerts).map(({ id }) => id)).toEqual(["suspension"]);
+  });
+
+  const elevator = {
+    ...delayed,
+    kind: "accessibility" as const,
+    severity: "normal" as const,
+    title: "Accessibility notice",
+  };
+  const north = { ...elevator, id: "north", description: "North entrance is closed." };
+  const south = { ...elevator, id: "south", description: "South entrance is closed." };
+
+  it.each([
+    { order: "north first", alerts: [north, south] },
+    { order: "south first", alerts: [south, north] },
+  ])("keeps notices that share a title but not a description, $order", ({ alerts }) => {
+    expect(getGroupedStationOutages(alerts).others.map(({ id }) => id)).toEqual(
+      alerts.map(({ id }) => id),
+    );
+  });
+
+  const outage = (id: string, equipment: string) => ({
+    ...elevator,
+    id,
+    equipmentOutages: [
+      { id, type: "elevator" as const, equipment, location: "Union", rawText: "Out of service" },
+    ],
+  });
+  const platformLift = outage("platform", "Platform elevator");
+  const streetLift = outage("street", "Street elevator");
+
+  it.each([
+    { order: "platform first", alerts: [platformLift, streetLift] },
+    { order: "street first", alerts: [streetLift, platformLift] },
+  ])("keeps outages that differ only in equipment, $order", ({ alerts }) => {
+    expect(getGroupedStationOutages(alerts).elevators.map(({ id }) => id)).toEqual(
+      alerts.map(({ id }) => id),
+    );
+  });
+
+  const nameOnlyClosure = {
+    ...closed,
+    affectedRouteIds: ["R1"],
+    targets: [
+      { routeId: "R1", station: { stationId: "hub", stationName: "Hub" } },
+      { station: { stationName: "Exchange Station" } },
+    ],
+  };
+
+  it.each([
+    { order: "identified first", targets: nameOnlyClosure.targets },
+    { order: "name-only first", targets: [...nameOnlyClosure.targets].reverse() },
+  ])("covers the whole station a route-less target names, $order", ({ targets }) => {
+    const alerts = filterStationAlerts([{ ...nameOnlyClosure, targets }], "exchange", "Exchange", [
+      "R2",
+      "R3",
+    ]);
+
+    expect(alerts).toHaveLength(1);
+    expect(getStationOverallStatus(alerts, ["R2", "R3"], "exchange", "Exchange").text).toBe(
+      "No Service",
+    );
+  });
+
+  it.each([
+    { order: "higher severity first", ids: ["severe-delay", "degraded-suspension"] },
+    { order: "higher severity last", ids: ["degraded-suspension", "severe-delay"] },
+  ])("lists the higher severity of two copies drawn alike, $order", ({ ids }) => {
+    const copies = {
+      "severe-delay": { ...closed, id: "severe-delay" },
+      "degraded-suspension": { ...suspension, id: "degraded-suspension" },
+    };
+
+    expect(
+      getUniqueServiceAlerts(ids.map((id) => copies[id as keyof typeof copies])).map(
+        ({ id }) => id,
+      ),
+    ).toEqual(["severe-delay"]);
+  });
+
+  const severeSuspension = { ...suspension, severity: "severe" as const };
+
+  it.each([
+    { order: "delay first", alerts: [closed, severeSuspension] },
+    { order: "suspension first", alerts: [severeSuspension, closed] },
+  ])("lists the suspension of two equally severe copies, $order", ({ alerts }) => {
+    expect(getUniqueServiceAlerts(alerts).map(({ id }) => id)).toEqual(["suspension"]);
+  });
+
+  it.each([undefined, "Station"])(
+    "does not match a station without a usable name to a nameless target (%s)",
+    (stationName) => {
+      const targets = [nameOnlyClosure.targets[0]!, { station: { stationName: "Station" } }];
+
+      expect(alertStationRouteImpact({ targets }, "exchange", stationName).matched).toBe(false);
+    },
+  );
+
+  it("keeps a routed name-only target to its own line at a multi-line station", () => {
+    const targets = [
+      nameOnlyClosure.targets[0]!,
+      { routeId: "R2", station: { stationName: "Exchange" } },
+    ];
+
+    expect(
+      getStationOverallStatus(
+        [{ ...nameOnlyClosure, targets }],
+        ["R2", "R3"],
+        "exchange",
+        "Exchange",
+      ).text,
+    ).toBe("Service Delay");
+  });
+
+  it("covers the whole station a route-less target names when no target is identified", () => {
+    const targets = [{ station: { stationName: "Exchange" } }];
+    const alerts = filterStationAlerts([{ ...nameOnlyClosure, targets }], "exchange", "Exchange", [
+      "R2",
+      "R3",
+    ]);
+
+    expect(getStationOverallStatus(alerts, ["R2", "R3"], "exchange", "Exchange").text).toBe(
+      "No Service",
+    );
   });
 
   it("filters a station by its targeted route instead of the alert-wide route union", () => {
@@ -320,6 +457,41 @@ describe("station service alert grouping", () => {
     expect(groups).toHaveLength(1);
     expect(groups[0]?.alerts.map((alert) => alert.id)).toEqual(["north-1", "south-2", "south-1"]);
     expect(groups[0]?.representative.id).toBe("north-1");
+  });
+});
+
+describe("station alert row order", () => {
+  const row = (
+    id: string,
+    kind: "delay" | "suspension",
+    severity: "normal" | "degraded" | "severe",
+    updatedAt: number,
+  ) => ({
+    id,
+    kind,
+    severity,
+    updatedAt,
+    scope: "station" as const,
+    lifecycle: "active" as const,
+    title: id,
+    startsAt: 0,
+  });
+  const red = row("red", "suspension", "normal", 1);
+  const amber = row("amber", "delay", "degraded", 2);
+  const severe = row("severe", "delay", "severe", 1);
+  const newerRed = row("newer-red", "suspension", "normal", 2);
+  const olderDelay = row("older", "delay", "degraded", 1);
+
+  it.each([
+    { rule: "a red row over an amber one", rows: [red, amber] },
+    { rule: "the higher severity of two red rows", rows: [severe, newerRed] },
+    { rule: "the newer of two alike rows", rows: [amber, olderDelay] },
+  ])("puts $rule in either order", ({ rows }) => {
+    const order = (alerts: typeof rows) =>
+      getStationServiceAlertGroups(alerts).map(({ representative }) => representative.id);
+
+    expect(order(rows)).toEqual(rows.map(({ id }) => id));
+    expect(order([...rows].reverse())).toEqual(rows.map(({ id }) => id));
   });
 });
 

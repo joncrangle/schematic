@@ -2,6 +2,7 @@ import { admitsAlertSelector } from "./alertSelectorScope";
 import {
   readLiveStopUpdate,
   liveStopPrediction,
+  statesDelay,
   canonicalFeedStopId,
   type PredictionIdentityOptions,
 } from "./scheduledPredictions";
@@ -267,6 +268,7 @@ function decodeFeedEntity(
   const updates: ProtobufReader[] = [],
     positions: ProtobufReader[] = [],
     notices: ProtobufReader[] = [];
+  let misframedAlert = false;
   while (reader.hasMore()) {
     const tag = reader.readTag();
     if (!tag) break;
@@ -276,8 +278,12 @@ function decodeFeedEntity(
     else if (field === 3 && wire === 2) updates.push(reader.readSubReader());
     else if (field === 4 && wire === 2) positions.push(reader.readSubReader());
     else if (field === 5 && wire === 2) notices.push(reader.readSubReader());
-    else reader.skip(wire);
+    else {
+      misframedAlert ||= field === 5;
+      reader.skip(wire);
+    }
   }
+  if (misframedAlert && notices.length === 0) throw new Error("Unreadable alert field");
   const trips = updates.map((update) => decodeTripUpdate(update, entityId, tripUpdates, options));
   const entityTrip = options.vehicleTripSource && trips.length === 1 ? trips[0] : undefined;
   for (const position of positions) {
@@ -312,6 +318,8 @@ function decodeTripUpdate(
   let canceled = false;
 
   const stopUpdates: ReturnType<typeof readLiveStopUpdate>[] = [];
+  // Judged over every call, including those no caller asked for.
+  let delayed = false;
   let tripDescriptor: ReturnType<typeof decodeTripDescriptor> | undefined;
 
   while (reader.hasMore()) {
@@ -334,6 +342,7 @@ function decodeTripUpdate(
     } else if (fieldNum === 2 && wireType === 2) {
       const sub = reader.readSubReader();
       const stop = readLiveStopUpdate(sub, options);
+      delayed ||= statesDelay(stop);
       if (
         options.completeTripUpdates ||
         !options.stopIds ||
@@ -368,7 +377,8 @@ function decodeTripUpdate(
   const complete = completeTripPattern(stopUpdates, normalizedRouteId, options);
   const resolvedDirectionId = directionId ?? complete?.directionId ?? 0;
 
-  for (const [index, su] of stopUpdates.entries()) {
+  const shown = options.dropUndelayedTrips && !delayed ? [] : stopUpdates;
+  for (const [index, su] of shown.entries()) {
     const prediction = tripDescriptor && liveStopPrediction(su, tripDescriptor, options);
     if (
       prediction &&

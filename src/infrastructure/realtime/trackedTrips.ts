@@ -7,6 +7,7 @@ import { logger } from "~/infrastructure/logging/logger";
 import { redactFeedUrl } from "./feedAuth";
 import { fetchDecodedFeeds, type FetchDecodedFeedsOptions } from "./fetchDecodedFeeds";
 import { decodeGtfsRealtimeFeed } from "./gtfsRealtimeDecoder";
+import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import { resolveTripRoutes } from "./gtfsTripDescriptor";
 
 /** An older fix no longer shows that a vehicle is working the trip. */
@@ -53,21 +54,23 @@ export function fetchTrackedTripIds(
       devProxyPrefix: feed.devProxyPrefix,
       format: feed.format,
       accept: feed.accept,
-      decode: (bytes: Uint8Array) =>
-        resolveTripRoutes(
-          bytes,
-          options.getRoutesForTrips,
-          options.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
-          feed.idNamespace,
-        ).pipe(
-          Effect.flatMap((tripRoutes) =>
-            decodeGtfsRealtimeFeed(bytes, {
-              tripRoutes,
-              idNamespace: feed.idNamespace,
-              vehicleTripSource: feed.vehicleTripSource,
-            }),
+      decode: (body: Uint8Array) =>
+        Effect.flatMap(gtfsRealtimeBytes(feed, body), (bytes) =>
+          resolveTripRoutes(
+            bytes,
+            options.getRoutesForTrips,
+            options.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
+            feed.idNamespace,
+          ).pipe(
+            Effect.flatMap((tripRoutes) =>
+              decodeGtfsRealtimeFeed(bytes, {
+                tripRoutes,
+                idNamespace: feed.idNamespace,
+                vehicleTripSource: feed.vehicleTripSource,
+              }),
+            ),
+            Effect.map((decoded) => decoded.vehiclePositions),
           ),
-          Effect.map((decoded) => decoded.vehiclePositions),
         ),
       mapError: (cause: unknown) => cause,
     })),

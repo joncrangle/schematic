@@ -12,6 +12,7 @@ import type {
   EquipmentOutage,
   RouteIdNormalization,
   Schematic,
+  SchematicStationId,
   SchematicStationIndexEntry,
 } from "~/agencies/types";
 import { reconcilePublishedRestorations } from "~/domain/alerts/publishedRestorations";
@@ -40,6 +41,8 @@ import {
 } from "~/domain/alerts/rules";
 import {
   alertStationKey,
+  alertStationReferences,
+  alertStationRouteImpact,
   resolveAgencyStationReference,
   type StationReferenceResolutionOptions,
 } from "~/domain/stationAlerts";
@@ -571,6 +574,8 @@ type PreparedAlert = GenericAlert & {
   readonly patternStopsOnly?: boolean;
   /** Selectors that inferred stop targets stand in for until output. */
   readonly sourceTargets?: GenericAlert["targets"];
+  /** Merged copies that bound no station, so each one's own station scope survives the merge. */
+  readonly untargetedCopies?: readonly GenericAlert[];
 };
 
 type TextTest = (text: string | undefined, pattern: AlertStopClosurePattern) => boolean;
@@ -839,7 +844,7 @@ function toAgencyAlert(
   const fromStationId = companion?.span?.from ?? normalizedAlert.fromStationId;
   const toStationId = companion?.span?.to ?? normalizedAlert.toStationId;
 
-  return {
+  const interpreted: AgencyAlert = {
     id: normalizedAlert.id,
     incidentIdentity: normalizedAlert.incidentIdentity,
     kind,
@@ -877,7 +882,55 @@ function toAgencyAlert(
     activePeriods: normalizedAlert.activePeriods,
     impactPeriods: normalizedAlert.impactPeriods,
     updatedAt: normalizedAlert.updatedAt,
+    partialSourceOnly: normalizedAlert.partialSourceOnly,
   };
+  const copyStationScopes = unreadCopyScopes(
+    interpreted,
+    alert.untargetedCopies,
+    config,
+    resolveStation,
+  );
+  return copyStationScopes ? { ...interpreted, copyStationScopes } : interpreted;
+}
+
+/** What each merged copy said about its stations that the combined alert would not read there. */
+function unreadCopyScopes(
+  alert: AgencyAlert,
+  copies: readonly GenericAlert[] | undefined,
+  config: AlertInterpretationConfig,
+  resolveStation: (station: string) => AgencyStationReference | undefined,
+): AgencyAlert["copyStationScopes"] {
+  const references = alertStationReferences(alert);
+  const scopes = (copies ?? []).flatMap((copy) => {
+    const named = normalizeRouteIdList(namedRouteIds(copy, config), config.routeIdNormalization);
+    const routeIds = [
+      ...new Set([
+        ...(affectedLines({ ...copy, routeIds: named }, config) ?? []),
+        ...(named ?? []),
+      ]),
+    ];
+    return copyStations(copy).flatMap((value) => {
+      const station = resolveStation(value);
+      if (!station) return [];
+      const { stationId, stationName } = station;
+      const combined = alertStationRouteImpact(
+        alert,
+        stationId ?? ("" as SchematicStationId),
+        stationId ? undefined : stationName,
+      );
+      const alreadyRead =
+        references.some((reference) =>
+          stationId ? reference.stationId === stationId : reference.stationName === stationName,
+        ) &&
+        combined.matched &&
+        (combined.routeIds.length === 0 ||
+          (routeIds.length > 0 && routeIds.every((id) => combined.routeIds.includes(id))));
+      if (alreadyRead) return [];
+      return [{ station, routeIds: routeIds.length > 0 ? routeIds : undefined }];
+    });
+  });
+  const unique = new Map(scopes.map((scope) => [JSON.stringify(scope), scope]));
+  return unique.size > 0 ? [...unique.values()] : undefined;
 }
 
 const stationOptionsCache = new WeakMap<object, StationReferenceResolutionOptions>();
@@ -1245,6 +1298,8 @@ function reconcileUntimedNotices(
       patternStopsOnly: mergedPatternStopsOnly(precise, notice),
       mergedWording: mergedWording(precise, notice),
       sourceTargets: mergedSourceTargets(precise, notice),
+      untargetedCopies: mergedUntargetedCopies(precise, notice, options),
+      partialSourceOnly: mergedPartialSourceOnly(precise, notice),
       title: notice.title,
       description: notice.description,
       sourceTranslations: [
@@ -1335,8 +1390,44 @@ function mergedPatternStopsOnly(first: PreparedAlert, second: PreparedAlert): tr
     : undefined;
 }
 
+/** One complete-source copy is enough for the merged notice to push. */
+function mergedPartialSourceOnly(first: PreparedAlert, second: PreparedAlert): true | undefined {
+  return first.partialSourceOnly && second.partialSourceOnly ? true : undefined;
+}
+
 function mergedSourceTargets(first: PreparedAlert, second: PreparedAlert): GenericAlert["targets"] {
   return mergeAlertTargets(first.sourceTargets, second.sourceTargets);
+}
+
+/** Every station one source record names: listed, targeted or ending its span. */
+function copyStations(alert: GenericAlert): readonly string[] {
+  return [
+    ...(alert.affectedStations ?? []),
+    ...(alert.targets ?? []).map((target) => target.stopId),
+    alert.fromStationId,
+    alert.toStationId,
+  ].filter((station): station is string => Boolean(station?.trim()));
+}
+
+/** Without a station target a copy covers each station it names, on its own routes or all. */
+function untargetedCopiesOf(
+  alert: PreparedAlert,
+  options: StationReferenceResolutionOptions,
+): readonly GenericAlert[] {
+  if (alert.untargetedCopies) return alert.untargetedCopies;
+  const bindsStation = alert.targets?.some(
+    (target) => resolveAgencyStationReference(target.stopId, options)?.stationId,
+  );
+  return !bindsStation && copyStations(alert).length > 0 ? [alert] : [];
+}
+
+function mergedUntargetedCopies(
+  first: PreparedAlert,
+  second: PreparedAlert,
+  options: StationReferenceResolutionOptions,
+): readonly GenericAlert[] | undefined {
+  const copies = [...untargetedCopiesOf(first, options), ...untargetedCopiesOf(second, options)];
+  return copies.length > 0 ? copies : undefined;
 }
 
 function mergedWording(first: PreparedAlert, second: PreparedAlert): readonly AlertWording[] {
@@ -1392,6 +1483,7 @@ function mergeDecodedAlerts(
     lineId: first.lineId ?? second.lineId,
     targets: mergeAlertTargets(first.targets, second.targets),
     sourceTargets: mergedSourceTargets(first, second),
+    untargetedCopies: mergedUntargetedCopies(first, second, options),
     tripIds: mergedTripIds(first.tripIds, second.tripIds),
     tripScoped: first.tripScoped === true && second.tripScoped === true ? true : undefined,
     stopScoped: first.stopScoped ?? second.stopScoped,
@@ -1413,6 +1505,7 @@ function mergeDecodedAlerts(
     activePeriods,
     impactPeriods: impactPeriods.length > 0 ? impactPeriods : undefined,
     updatedAt: Math.max(first.updatedAt, second.updatedAt),
+    partialSourceOnly: mergedPartialSourceOnly(first, second),
   };
 }
 
@@ -1568,6 +1661,19 @@ function spatialVariantsCanMerge(
   return firstNames.some((stationName) => secondNames.has(stationName));
 }
 
+/** Identity namespace of notices from a source that declares `advisoryBoard`. */
+export const ADVISORY_BOARD_NAMESPACE = "advisory-board";
+
+/** Merging two differing board notices would hide one's push, whatever else they share. */
+function differingBoardNotices(first: GenericAlert, second: GenericAlert): boolean {
+  const [one, other] = [first.incidentIdentity, second.incidentIdentity];
+  return (
+    (one?.namespace === ADVISORY_BOARD_NAMESPACE ||
+      other?.namespace === ADVISORY_BOARD_NAMESPACE) &&
+    one?.value !== other?.value
+  );
+}
+
 export function deduplicateDecodedAlerts(
   alerts: readonly GenericAlert[],
   stationIndex?: readonly SchematicStationIndexEntry[],
@@ -1608,6 +1714,7 @@ export function deduplicateDecodedAlerts(
     const existingIndex = seenIds.get(alert.id);
     if (
       existingIndex !== undefined &&
+      !differingBoardNotices(unique[existingIndex]!, alert) &&
       directionScopesCanMerge(unique[existingIndex]!, alert) &&
       alertWindowsCanMerge(unique[existingIndex]!, alert)
     ) {
@@ -1620,7 +1727,11 @@ export function deduplicateDecodedAlerts(
       continue;
     }
     const identicalIndex = seenSignatures.get(signature);
-    if (identicalIndex !== undefined && alertWindowsCanMerge(unique[identicalIndex]!, alert)) {
+    if (
+      identicalIndex !== undefined &&
+      !differingBoardNotices(unique[identicalIndex]!, alert) &&
+      alertWindowsCanMerge(unique[identicalIndex]!, alert)
+    ) {
       unique[identicalIndex] = mergeDecodedAlerts(
         unique[identicalIndex]!,
         alert,
@@ -1634,6 +1745,7 @@ export function deduplicateDecodedAlerts(
     const candidateIndexes = semanticCandidates.get(semanticSignature) ?? [];
     const mergeIndex = candidateIndexes.find(
       (index) =>
+        !differingBoardNotices(unique[index]!, alert) &&
         !haveDistinctText(unique[index]!, alert) &&
         alertWindowsCanMerge(unique[index]!, alert) &&
         spatialVariantsCanMerge(unique[index]!, alert, options),
@@ -1657,6 +1769,10 @@ export function deduplicateDecodedAlerts(
             activePeriods: periodsForAlert(alert),
             title: normalizedAlertTitle(alert.title),
             routeIds: [...(alert.routeIds ?? [])].sort(),
+            // Board notices sharing an id and header differ only in identity.
+            ...(alert.incidentIdentity?.namespace === ADVISORY_BOARD_NAMESPACE
+              ? { incident: alert.incidentIdentity.value }
+              : {}),
           }),
         }
       : alert;
@@ -1716,6 +1832,7 @@ function foldPlaceholderTwins(
     const period = alertPeriodsSignature(periodsForAlert(twin));
     const findText = (scope: GenericAlert): number[] =>
       result.flatMap((candidate, index) =>
+        !differingBoardNotices(candidate, scope) &&
         normalizedAlertText(candidate.description) !== "" &&
         (isGenericEffect(candidate.effect) ||
           isGenericEffect(scope.effect) ||

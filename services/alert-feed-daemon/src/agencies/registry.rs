@@ -138,6 +138,7 @@ enum ParserKind {
     CurrentAdvisoryAccordion,
     RouteAccordionAlerts,
     OpencitiesNotices,
+    DrupalAlertList,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -236,6 +237,7 @@ pub enum ConfiguredParser {
     RouteAccordionAlerts {
         time_zone: Zone,
     },
+    DrupalAlertList,
     VendorJson {
         parser: String,
         body: Option<serde_json::Value>,
@@ -451,6 +453,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::CurrentAdvisoryAccordion
             | ParserKind::RouteAccordionAlerts
             | ParserKind::OpencitiesNotices
+            | ParserKind::DrupalAlertList
             | ParserKind::AnyrideMessages
             | ParserKind::KeyedServiceNotices
             | ParserKind::BucketedTransitAlerts
@@ -722,6 +725,7 @@ pub fn parse_registry_config_with_secrets(
                                 time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
                             }
                         }
+                        ParserKind::DrupalAlertList => ConfiguredParser::DrupalAlertList,
                         ParserKind::RouteAccordionAlerts => {
                             let zone = decode_required_option::<String>(
                                 feed.time_zone.0.as_ref(),

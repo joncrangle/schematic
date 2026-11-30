@@ -312,6 +312,10 @@ import culverCitybusManifestRaw from "./us/ca/culver-citybus/manifest.json";
 import culverCitybusSchematicRaw from "./us/ca/culver-citybus/schematic.json";
 import fairfaxConnectorManifestRaw from "./us/va/fairfax-connector/manifest.json";
 import fairfaxConnectorSchematicRaw from "./us/va/fairfax-connector/schematic.json";
+import bartManifestRaw from "./us/ca/bart/manifest.json";
+import bartSchematicRaw from "./us/ca/bart/schematic.json";
+import samtransManifestRaw from "./us/ca/samtrans/manifest.json";
+import samtransSchematicRaw from "./us/ca/samtrans/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -748,5 +752,13 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   {
     manifest: decodeManifest(fairfaxConnectorManifestRaw),
     schematic: decodeSchematic(fairfaxConnectorSchematicRaw),
+  },
+  {
+    manifest: decodeManifest(samtransManifestRaw),
+    schematic: decodeSchematic(samtransSchematicRaw),
+  },
+  {
+    manifest: decodeManifest(bartManifestRaw),
+    schematic: decodeSchematic(bartSchematicRaw),
   },
 ];

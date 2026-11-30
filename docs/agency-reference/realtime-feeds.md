@@ -35,6 +35,21 @@ station dispatch in `genericGtfsRealtimeSource.ts` and
 `genericStationsSource.ts`, including feed-only interchange callers, before
 registering a kind.
 
+## PascalCase GTFS-RT JSON
+
+Declare `format: "json"` with `jsonKeys: "pascal-case"` for a GTFS-RT feed
+serialized with `Header`, `Entities`, `TripUpdate` and `StopTimeUpdate` keys.
+Core re-encodes trips and vehicles as protobuf, so every GTFS-RT quirk below
+applies. Enum values must be numbers. A missing header or entity list, an
+unrecognized entity, or a mistyped value fails the feed.
+
+The same option on a `gtfs-rt` alert source maps keys to the standard JSON form,
+accepting singular or plural repeated names. An entity without a readable alert
+fails the source. An absent effect reads as `UNKNOWN_EFFECT`, and an effect it
+cannot name fails the source. A period bound of 0 reads as unset, and selector
+directions are dropped, since a serialized default would hide one direction. The
+alert-feed daemon does not relay this form.
+
 ## GTFS-RT quirks
 
 Each of these is opt-in. Declare one only after a live capture shows the
@@ -113,6 +128,20 @@ To check, count delay-free predictions on trips without a fix and compare their
 times with `stop_times.txt`. On 2026-11-29 CobbLinc repeated the timetable on
 1,797 of 2,387 rows, and Core kept the other 590, including all 543 on tracked
 trips.
+
+**`scheduleOnlyPredictions: "drop-undelayed-trips"`** on the `trip_updates`
+feed, for a feed where nothing tells a tracked on-time trip from a timetable
+repeat: no vehicle positions, and no timetable Core can compare, for instance
+because predictions run on a finer timetable than the published one. Core keeps
+a trip only when some call states a nonzero `delay`, judged over every call in
+its update, and keeps all of that trip's calls. It reads no timetable and ignores
+vehicle positions, so declare it only on a feed without them.
+
+This also hides trips that really are on time, and a trip disappears again while
+its delay reads zero. Every station card then says that only tracked departures
+appear, and an empty one says "No live predictions available" instead of "No
+active departures". To check, compare delay-free times across reads and against
+trips that have not started.
 
 **`cancelledTripsFrom`** on the `trip_updates` feed, set to the GTFS-RT alerts
 URL, for a trip feed that still predicts trips its alerts cancelled. To check,
