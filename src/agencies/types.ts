@@ -2283,6 +2283,15 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   affectedLineIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   affectedRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   targets: Schema.optional(Schema.Array(AgencyAlertTargetSchema)),
+  /** Station scope a merged copy stated beyond the combined targets; no routes means all of it. */
+  copyStationScopes: Schema.optional(
+    Schema.Array(
+      Schema.Struct({
+        station: AgencyStationReferenceSchema,
+        routeIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+      }),
+    ),
+  ),
   affectedStations: Schema.optional(Schema.Array(AgencyStationReferenceSchema)),
   fromStation: Schema.optional(AgencyStationReferenceSchema),
   toStation: Schema.optional(AgencyStationReferenceSchema),

@@ -12,6 +12,7 @@ import type {
   EquipmentOutage,
   RouteIdNormalization,
   Schematic,
+  SchematicStationId,
   SchematicStationIndexEntry,
 } from "~/agencies/types";
 import { reconcilePublishedRestorations } from "~/domain/alerts/publishedRestorations";
@@ -40,6 +41,8 @@ import {
 } from "~/domain/alerts/rules";
 import {
   alertStationKey,
+  alertStationReferences,
+  alertStationRouteImpact,
   resolveAgencyStationReference,
   type StationReferenceResolutionOptions,
 } from "~/domain/stationAlerts";
@@ -569,6 +572,8 @@ type PreparedAlert = GenericAlert & {
   readonly patternStopsOnly?: boolean;
   /** Selectors that inferred stop targets stand in for until output. */
   readonly sourceTargets?: GenericAlert["targets"];
+  /** Merged copies that bound no station, so each one's own station scope survives the merge. */
+  readonly untargetedCopies?: readonly GenericAlert[];
 };
 
 type TextTest = (text: string | undefined, pattern: AlertStopClosurePattern) => boolean;
@@ -837,7 +842,7 @@ function toAgencyAlert(
   const fromStationId = companion?.span?.from ?? normalizedAlert.fromStationId;
   const toStationId = companion?.span?.to ?? normalizedAlert.toStationId;
 
-  return {
+  const interpreted: AgencyAlert = {
     id: normalizedAlert.id,
     incidentIdentity: normalizedAlert.incidentIdentity,
     kind,
@@ -877,6 +882,53 @@ function toAgencyAlert(
     updatedAt: normalizedAlert.updatedAt,
     partialSourceOnly: normalizedAlert.partialSourceOnly,
   };
+  const copyStationScopes = unreadCopyScopes(
+    interpreted,
+    alert.untargetedCopies,
+    config,
+    resolveStation,
+  );
+  return copyStationScopes ? { ...interpreted, copyStationScopes } : interpreted;
+}
+
+/** What each merged copy said about its stations that the combined alert would not read there. */
+function unreadCopyScopes(
+  alert: AgencyAlert,
+  copies: readonly GenericAlert[] | undefined,
+  config: AlertInterpretationConfig,
+  resolveStation: (station: string) => AgencyStationReference | undefined,
+): AgencyAlert["copyStationScopes"] {
+  const references = alertStationReferences(alert);
+  const scopes = (copies ?? []).flatMap((copy) => {
+    const named = normalizeRouteIdList(namedRouteIds(copy, config), config.routeIdNormalization);
+    const routeIds = [
+      ...new Set([
+        ...(affectedLines({ ...copy, routeIds: named }, config) ?? []),
+        ...(named ?? []),
+      ]),
+    ];
+    return copyStations(copy).flatMap((value) => {
+      const station = resolveStation(value);
+      if (!station) return [];
+      const { stationId, stationName } = station;
+      const combined = alertStationRouteImpact(
+        alert,
+        stationId ?? ("" as SchematicStationId),
+        stationId ? undefined : stationName,
+      );
+      const alreadyRead =
+        references.some((reference) =>
+          stationId ? reference.stationId === stationId : reference.stationName === stationName,
+        ) &&
+        combined.matched &&
+        (combined.routeIds.length === 0 ||
+          (routeIds.length > 0 && routeIds.every((id) => combined.routeIds.includes(id))));
+      if (alreadyRead) return [];
+      return [{ station, routeIds: routeIds.length > 0 ? routeIds : undefined }];
+    });
+  });
+  const unique = new Map(scopes.map((scope) => [JSON.stringify(scope), scope]));
+  return unique.size > 0 ? [...unique.values()] : undefined;
 }
 
 const stationOptionsCache = new WeakMap<object, StationReferenceResolutionOptions>();
@@ -1244,6 +1296,7 @@ function reconcileUntimedNotices(
       patternStopsOnly: mergedPatternStopsOnly(precise, notice),
       mergedWording: mergedWording(precise, notice),
       sourceTargets: mergedSourceTargets(precise, notice),
+      untargetedCopies: mergedUntargetedCopies(precise, notice, options),
       partialSourceOnly: mergedPartialSourceOnly(precise, notice),
       title: notice.title,
       description: notice.description,
@@ -1344,6 +1397,34 @@ function mergedSourceTargets(first: PreparedAlert, second: PreparedAlert): Gener
   return mergeAlertTargets(first.sourceTargets, second.sourceTargets);
 }
 
+/** Every station one source record names, whatever its targets say. */
+function copyStations(alert: GenericAlert): readonly string[] {
+  return [...(alert.affectedStations ?? []), alert.fromStationId, alert.toStationId].filter(
+    (station): station is string => Boolean(station?.trim()),
+  );
+}
+
+/** Without a station target a copy covers each station it names, on its own routes or all. */
+function untargetedCopiesOf(
+  alert: PreparedAlert,
+  options: StationReferenceResolutionOptions,
+): readonly GenericAlert[] {
+  if (alert.untargetedCopies) return alert.untargetedCopies;
+  const bindsStation = alert.targets?.some(
+    (target) => resolveAgencyStationReference(target.stopId, options)?.stationId,
+  );
+  return !bindsStation && copyStations(alert).length > 0 ? [alert] : [];
+}
+
+function mergedUntargetedCopies(
+  first: PreparedAlert,
+  second: PreparedAlert,
+  options: StationReferenceResolutionOptions,
+): readonly GenericAlert[] | undefined {
+  const copies = [...untargetedCopiesOf(first, options), ...untargetedCopiesOf(second, options)];
+  return copies.length > 0 ? copies : undefined;
+}
+
 function mergedWording(first: PreparedAlert, second: PreparedAlert): readonly AlertWording[] {
   const wording = new Map(
     [...wordingOf(first), ...wordingOf(second)]
@@ -1397,6 +1478,7 @@ function mergeDecodedAlerts(
     lineId: first.lineId ?? second.lineId,
     targets: mergeAlertTargets(first.targets, second.targets),
     sourceTargets: mergedSourceTargets(first, second),
+    untargetedCopies: mergedUntargetedCopies(first, second, options),
     tripIds: mergedTripIds(first.tripIds, second.tripIds),
     tripScoped: first.tripScoped === true && second.tripScoped === true ? true : undefined,
     stopScoped: first.stopScoped ?? second.stopScoped,

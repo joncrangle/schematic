@@ -7,6 +7,7 @@ import {
 } from "~/domain/map/MapGeometry";
 import { createMapCamera } from "~/domain/map/MapCamera";
 import type {
+  AgencyAlert,
   AgencyAlertTarget,
   AgencyStationReference,
   AlertScope,
@@ -20,7 +21,11 @@ import type {
 import type { InterchangeBadgeVisibility } from "~/domain/preferences/UserPreferences";
 import { isNetworkDisruption } from "~/domain/networkAlerts";
 import { SEVERITY_RANK } from "~/domain/severity";
-import { alertStationReferences, alertStationRouteImpact } from "~/domain/stationAlerts";
+import {
+  alertDisplayStationReferences,
+  alertStationKey,
+  alertStationRouteImpact,
+} from "~/domain/stationAlerts";
 
 export {
   anchorKey,
@@ -194,6 +199,7 @@ export interface MapAlert {
   readonly affectedLineIds?: readonly string[];
   readonly affectedRouteIds?: readonly string[];
   readonly targets?: readonly AgencyAlertTarget[];
+  readonly copyStationScopes?: AgencyAlert["copyStationScopes"];
   readonly affectedStations?: readonly AgencyStationReference[];
   readonly fromStation?: AgencyStationReference;
   readonly toStation?: AgencyStationReference;
@@ -874,6 +880,24 @@ function networkOverlaySegments(
     }));
 }
 
+/** Referenced stations with their labels; a name-only one marks every station so named. */
+function referencedStations(
+  alert: MapAlert,
+  topology: MapModel,
+): ReadonlyMap<SchematicStationId, string> {
+  return new Map(
+    alertDisplayStationReferences(alert).flatMap((reference) => {
+      const { stationId, stationName } = reference;
+      if (stationId) return [[stationId, stationName] as const];
+      const key = alertStationKey(stationName);
+      if (!key) return [];
+      return [...topology.stationsById.values()]
+        .filter((station) => alertStationKey(station.name) === key)
+        .map((station) => [station.id, station.name] as const);
+    }),
+  );
+}
+
 export function deriveMapProjection(
   snapshot: MapSnapshot | null,
   topology: MapModel,
@@ -886,22 +910,17 @@ export function deriveMapProjection(
   for (const alert of snapshot.alerts) {
     if (alert.lifecycle === "expired") continue;
     if (alert.kind === "accessibility") {
-      for (const station of alertStationReferences(alert)) {
-        if (station.stationId) stationAccessibilityOutages.add(station.stationId);
+      for (const stationId of referencedStations(alert, topology).keys()) {
+        stationAccessibilityOutages.add(stationId);
       }
       continue;
     }
     if (alert.lifecycle === "upcoming" || alert.kind === "upcoming") continue;
     if (alert.severity !== "normal") {
       const severity = alert.severity;
-      for (const station of alertStationReferences(alert)) {
-        if (!station.stationId) continue;
-        const stationInfo = topology.stationsById.get(station.stationId);
-        const stationImpact = alertStationRouteImpact(
-          alert,
-          station.stationId,
-          stationInfo?.name ?? station.stationName,
-        );
+      for (const [stationId, label] of referencedStations(alert, topology)) {
+        const stationInfo = topology.stationsById.get(stationId);
+        const stationImpact = alertStationRouteImpact(alert, stationId, stationInfo?.name ?? label);
         if (!stationImpact.matched) continue;
         const stationRoutes = stationImpact.routeIds;
         if (
@@ -912,9 +931,9 @@ export function deriveMapProjection(
         ) {
           continue;
         }
-        const existing = stationSeverities.get(station.stationId);
+        const existing = stationSeverities.get(stationId);
         if (!existing || SEVERITY_RANK[severity] > SEVERITY_RANK[existing]) {
-          stationSeverities.set(station.stationId, severity);
+          stationSeverities.set(stationId, severity);
         }
       }
     }
