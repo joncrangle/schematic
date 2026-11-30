@@ -248,13 +248,13 @@ silenced. A delivery with no line or route is also silenced while any network
 disruption, degraded included, is current or any severe alert still matches the
 subscriber. A silenced row gets no later all-clear, and a recurrence pushes again.
 
-Recovery requires a complete live snapshot. A partial read means every source
-answered but coverage is incomplete: a source declares `coverage: "partial"`, a
-feed dropped malformed entities, or a `drupal-alert-list` page held content it
-could not read whole. The app shows it as stale. The snapshot also
-carries `partialRead`, and the evaluator sends and records its active severe
-alerts from complete sources with the normal dedupe. It logs
-`partial-read-no-recovery` and sends no recovery or all-clear.
+Recovery requires a complete live snapshot. A partial read means coverage is
+incomplete: a source declares `coverage: "partial"`, a feed dropped malformed
+entities, a `drupal-alert-list` page held content it could not read whole, or a
+source declaring `partialOnFailure` failed. Every other source answered. The app
+shows it as stale. The snapshot also carries `partialRead`, and the evaluator
+sends and records its active severe alerts from complete sources with the normal
+dedupe. It logs `partial-read-no-recovery` and sends no recovery or all-clear.
 
 Notices from a source declaring `coverage: "partial"` are display-only, because
 such sources may rate every notice severe, news posts included. They carry
@@ -277,11 +277,11 @@ deliveries only for this bookkeeping. A dropped entity can also change a merged
 alert's content key and send it again.
 
 Any other incomplete read is stale: `snapshot-not-live` means no sends or ledger
-changes. Causes include a failed or unprovisioned source, a failed advisory page,
-a proxy's `Warning` for a last good copy, an outdated board, an empty feed that
-should never be empty, and partial output from a source that does not declare
-partial coverage. Check for these when the app has alerts but the evaluator
-suppresses the snapshot.
+changes. Causes include a failed or unprovisioned source or advisory page
+without `partialOnFailure`, a proxy's `Warning` for a last good copy, an
+outdated board, an empty feed that should never be empty, and partial output
+from a source that does not declare partial coverage. Check for these when the
+app has alerts but the evaluator suppresses the snapshot.
 
 An accepted request has a 60-second TTL. If the device is unreachable until after
 that lifetime, the message may expire despite an `active_sent` ledger row. HTTP

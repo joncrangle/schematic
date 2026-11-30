@@ -39,10 +39,10 @@ for "the operator might post elsewhere". Reconcile current notices first; a
 fully read source covering them should omit the flag.
 
 A failed source normally fails the whole read, so nothing pushes. Add
-`partialOnFailure: true` to a partial `rss` source that only supplements the
-others: its failure then leaves the read stale and partial. The other sources'
-notices still push, no all-clear is sent, and no delivery retires until it reads
-again.
+`partialOnFailure: true` to a partial `rss` or `web` source that only
+supplements the others: its failure then leaves the read stale and partial. The
+other sources' notices still push, no all-clear is sent, and no delivery retires
+until it reads again.
 
 ## Advisory boards
 
@@ -578,8 +578,10 @@ detour reading as a severe systemwide notice.
 
 Every read is partial, so declare `coverage: "partial"`. A page without such a
 board, a board with neither a current card nor another notice, a card missing its
-toggle or body, or a page without its closing tag fails. The daemon takes no
-parser options.
+toggle or body, or a page without its closing tag fails. Beside a machine feed,
+also declare [`partialOnFailure`](#agency-level-coverage), so that archiving the
+last current card doesn't stop the feed's pushes. The daemon takes no parser
+options.
 
 ### `drupal-alert-list`
 
@@ -698,11 +700,12 @@ These run after decoding, for direct and daemon sources alike:
   come from wording or from stop selectors, and segment scope inferred from
   station names in prose. A denial wins when copies merge.
 - **Partial-bay selections.** An alert whose effect is `NO_SERVICE` or one Core
-  does not map (unstated, `UNKNOWN_EFFECT`, `OTHER_EFFECT`) reads degraded,
-  whatever its wording or rules say, when it selects only indexed stops and only
-  some bays of each matched station. If it lists routes, they must cover every
-  route at those stations. With `stopScoped: false` it can still read severe from
-  its rules, effect or wording, and never reads below degraded.
+  does not map (unstated, `UNKNOWN_EFFECT`, `OTHER_EFFECT`, `NO_EFFECT`,
+  `STOP_MOVED`) reads degraded, whatever its wording or rules say, when it
+  selects only indexed stops and only some bays of each matched station. If it
+  lists routes, they must cover every route at those stations. With
+  `stopScoped: false` it can still read severe from its rules, effect or
+  wording, and never reads below degraded.
 - **Equipment notices** stay station-scoped unless other wording reaches
   further, when the source leaves `stopScoped` unset. A `between A and B` clause
   naming neither of the outage's own stations adds the stations it names, and

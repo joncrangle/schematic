@@ -2708,6 +2708,80 @@ describe("notification recovery regressions", () => {
     expect(sent).toEqual([]);
   });
 
+  const advisoryPage = (cards: string) =>
+    `<!doctype html><html><body><div class="accordion"><h2 class="widget-title">Sample Advisories</h2>${cards}</div></body></html>`;
+  const advisoryCard = (caption: string) =>
+    `<div class="card"><div class="card-header"><button>${caption}</button></div><div class="card-body"><h3>Pier detour</h3></div></div>`;
+  const currentPage = advisoryPage(advisoryCard(" "));
+
+  it.each<{ failure: string; page: () => Response }>([
+    {
+      failure: "holds only archived cards",
+      page: () => new Response(advisoryPage(advisoryCard("Completed Advisories"))),
+    },
+    { failure: "holds no card", page: () => new Response(advisoryPage("")) },
+    { failure: "answers 403", page: () => new Response(null, { status: 403 }) },
+    { failure: "answers 503", page: () => new Response(null, { status: 503 }) },
+    { failure: "is cut off", page: () => new Response(currentPage.slice(0, -20)) },
+    {
+      failure: "cannot be reached",
+      page: () => {
+        throw new TypeError("fetch failed");
+      },
+    },
+  ])(
+    "pushes the feed alert and clears nothing when a supplementary page $failure",
+    async ({ page }) => {
+      const { sent, layer } = evaluatorHarness();
+      const sources: AlertSource[] = [
+        { type: "json", parser: "generic-alert-feed", url: "https://sample.test/feed" },
+        {
+          type: "web",
+          parser: "current-advisory-accordion",
+          url: "https://sample.test/advisories",
+          coverage: "partial",
+          partialOnFailure: true,
+        },
+      ];
+      const read = (alerts: unknown[]) =>
+        fetchAgencyAlerts({
+          agencyId: "fictional",
+          sources,
+          fetch: async (input) =>
+            String(input).endsWith("/feed") ? new Response(JSON.stringify(alerts)) : page(),
+          now: () => now,
+          timeZone: "UTC",
+          manifest: { alertInterpretation: { routeLineMap: { A: "A" } } },
+          hostingTarget: "cloudflare",
+        });
+      const suspended = await Effect.runPromise(
+        read([{ id: "current-alert", title: "No service", route: "A", effect: "NO_SERVICE" }]),
+      );
+      const empty = await Effect.runPromise(read([]));
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(makeSubscription("rider"));
+          yield* repo.recordDelivery(makeDelivery("rider"));
+
+          const first = yield* evaluator.evaluateAndDispatch(suspended, now);
+          const second = yield* evaluator.evaluateAndDispatch(empty, now + 60_000);
+
+          expect([first.clearedPushesSent, second.clearedPushesSent]).toEqual([0, 0]);
+          for (const alertId of ["ended-alert", "current-alert"]) {
+            expect((yield* repo.getDelivery("fictional", alertId, "rider"))?.status).toBe(
+              "active_sent",
+            );
+          }
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent.map((payload) => payload.data?.alertId)).toEqual(["current-alert"]);
+    },
+  );
+
   it.each([
     { history: "the rider's language", locale: "en-CA", inCommute: true, replacements: [] },
     { history: "an old language", locale: "fr-CA", inCommute: true, replacements: [] },

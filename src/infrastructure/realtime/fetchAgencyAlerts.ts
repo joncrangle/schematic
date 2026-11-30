@@ -276,7 +276,7 @@ export function fetchAgencyAlerts(
     );
     // A source that opted in only leaves a gap, so the others' notices stay current.
     const supplements = unread.filter(
-      ({ source }) => source.type === "rss" && source.partialOnFailure === true,
+      ({ source }) => "partialOnFailure" in source && source.partialOnFailure === true,
     );
     const readFailed =
       missingRequiredSource || stopScopeUnresolved || unread.length > supplements.length;
