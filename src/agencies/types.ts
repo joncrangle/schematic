@@ -2339,6 +2339,11 @@ export const AgencySnapshotSchema = Schema.Struct({
    * agency. Its alerts are current, but a missing one proves nothing.
    */
   partialRead: Schema.optional(Schema.Boolean),
+  /**
+   * Set on a partial read whose only gap is a source declaring partial coverage,
+   * so a long absence may retire a delivery.
+   */
+  partialCoverage: Schema.optional(Schema.Boolean),
   alerts: Schema.Array(AgencyAlertSchema),
 }).check(
   Schema.makeFilter((snapshot) =>

@@ -60,6 +60,8 @@ export interface AlertDeliveryRecord {
   readonly locale?: UiLocale;
   /** Last accepted push time; retained when recovery is observed outside the commute window. */
   readonly deliveredAt: number;
+  /** Start of the current run of partial reads without this incident. */
+  readonly absentSince?: number;
 }
 
 export interface PushPayload {

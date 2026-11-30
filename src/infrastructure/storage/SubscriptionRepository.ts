@@ -64,6 +64,12 @@ export type AlertDeliveryClaimOutcome = Omit<AlertDeliveryRecord, "status"> & {
   readonly status: "active_sent" | "cleared_sent";
 };
 
+export interface DeliveryAbsenceUpdate {
+  /** The row as read; a row changed since then is left alone. */
+  readonly delivery: AlertDeliveryRecord;
+  readonly change: "missing" | "present" | "retire";
+}
+
 export interface PushFailureUpdate {
   readonly attemptedAt: number;
   readonly hardFailure: boolean;
@@ -183,6 +189,12 @@ export interface SubscriptionRepositoryService {
     agencyId: string,
     subscriptionIds: readonly string[],
   ) => Effect.Effect<readonly AlertDeliveryRecord[], SubscriptionStorageError>;
+
+  /** Apply partial-read observations to outstanding rows. */
+  readonly updateDeliveryAbsence: (
+    updates: readonly DeliveryAbsenceUpdate[],
+    observedAt: number,
+  ) => Effect.Effect<void, SubscriptionStorageError>;
 
   readonly getRecipientRotationCursor: (
     cursorId: string,
@@ -329,6 +341,25 @@ export function createMemorySubscriptionRepository(
           return Array.from(targets, ([agencyId, ids]) =>
             Array.from(ids, (subscriptionId) => ({ agencyId, subscriptionId })),
           ).flat();
+        }),
+
+      updateDeliveryAbsence: (updates, observedAt) =>
+        Effect.sync(() => {
+          for (const { delivery, change } of updates) {
+            const key = `${delivery.agencyId}:${delivery.alertId}:${delivery.subscriptionId}`;
+            const row = deliveries.get(key);
+            if (
+              row?.status !== "active_sent" ||
+              row.incidentKey !== delivery.incidentKey ||
+              row.absentSince !== delivery.absentSince
+            )
+              continue;
+            deliveries.set(key, {
+              ...row,
+              status: change === "retire" ? "cleared_silent" : row.status,
+              absentSince: change === "missing" ? observedAt : undefined,
+            });
+          }
         }),
 
       recordDelivery: (delivery) =>
@@ -563,6 +594,7 @@ interface RawDeliveryRow {
   status: AlertDeliveryStatus;
   delivered_at: number;
   locale?: string;
+  absent_since?: number;
 }
 
 const StoredFavouriteLineRefsSchema = Schema.Array(FavouriteLineRefSchema);
@@ -636,6 +668,7 @@ function ensureSubscriptionSchema(binding: D1DatabaseBinding, db = binding): Pro
       ["push_subscriptions", "last_delivered_at", "INTEGER NOT NULL DEFAULT 0"],
       ["alert_deliveries", "locale", "TEXT NOT NULL DEFAULT 'en-CA'"],
       ["alert_deliveries", "terminal_at", "INTEGER NOT NULL DEFAULT 0"],
+      ["alert_deliveries", "absent_since", "INTEGER NOT NULL DEFAULT 0"],
       ["push_subscription_tombstones", "deleted_at", "INTEGER NOT NULL DEFAULT 0"],
     ] as const;
     for (const [table, columnName, definition] of columnsToEnsure) {
@@ -1176,8 +1209,8 @@ function makeSqlSubscriptionRepositoryService(
           const query = `
               INSERT INTO alert_deliveries (
                 id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id,
-                status, delivered_at, locale, terminal_at
-              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                status, delivered_at, locale, terminal_at, absent_since
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
               ON CONFLICT(agency_id, alert_id, subscription_id) DO UPDATE SET
                 incident_key = excluded.incident_key,
                 line_id = excluded.line_id,
@@ -1185,7 +1218,8 @@ function makeSqlSubscriptionRepositoryService(
                 status = excluded.status,
                 delivered_at = excluded.delivered_at,
                 locale = excluded.locale,
-                terminal_at = excluded.terminal_at
+                terminal_at = excluded.terminal_at,
+                absent_since = excluded.absent_since
             `;
           await db
             .prepare(query)
@@ -1201,6 +1235,7 @@ function makeSqlSubscriptionRepositoryService(
               delivery.deliveredAt,
               normalizeLocale(delivery.locale),
               delivery.status === "active_sent" ? 0 : (terminalAt ?? delivery.deliveredAt),
+              delivery.status === "active_sent" ? (delivery.absentSince ?? 0) : 0,
             )
             .run();
         },
@@ -1210,6 +1245,66 @@ function makeSqlSubscriptionRepositoryService(
             cause: err,
           }),
       }),
+
+    updateDeliveryAbsence: (updates, observedAt) =>
+      updates.length === 0
+        ? Effect.void
+        : Effect.tryPromise({
+            try: async () => {
+              await ensureSchema();
+              const apply = async (
+                retire: boolean,
+                assignments: string,
+                values: readonly number[],
+              ) => {
+                const rows = updates
+                  .filter(({ change }) => (change === "retire") === retire)
+                  .map(({ delivery, change }) => [
+                    delivery.agencyId,
+                    delivery.alertId,
+                    delivery.subscriptionId,
+                    delivery.incidentKey,
+                    delivery.absentSince ?? 0,
+                    change === "missing" ? observedAt : 0,
+                  ]);
+                if (rows.length === 0) return;
+                await db
+                  .prepare(`
+                    UPDATE alert_deliveries
+                    SET ${assignments}
+                    FROM (
+                      SELECT json_extract(value, '$[0]') AS agency_id,
+                        json_extract(value, '$[1]') AS alert_id,
+                        json_extract(value, '$[2]') AS subscription_id,
+                        json_extract(value, '$[3]') AS incident_key,
+                        json_extract(value, '$[4]') AS expected_since,
+                        json_extract(value, '$[5]') AS next_since
+                      FROM json_each(?)
+                    ) AS observed
+                    WHERE alert_deliveries.agency_id = observed.agency_id
+                      AND alert_deliveries.alert_id = observed.alert_id
+                      AND alert_deliveries.subscription_id = observed.subscription_id
+                      AND alert_deliveries.incident_key = observed.incident_key
+                      AND alert_deliveries.absent_since = observed.expected_since
+                      AND alert_deliveries.status = 'active_sent'
+                  `)
+                  .bind(...values, JSON.stringify(rows))
+                  .run();
+              };
+              // Naming status in a marking update would fire its trigger and double the row writes.
+              await apply(false, "absent_since = observed.next_since", []);
+              await apply(
+                true,
+                "absent_since = observed.next_since, status = 'cleared_silent', terminal_at = ?",
+                [observedAt],
+              );
+            },
+            catch: (cause) =>
+              new SubscriptionStorageError({
+                message: "Failed to update alert delivery absence",
+                cause,
+              }),
+          }),
 
     claimDelivery: (claim) =>
       Effect.tryPromise({
@@ -1325,7 +1420,8 @@ function makeSqlSubscriptionRepositoryService(
                       status = excluded.status,
                       delivered_at = excluded.delivered_at,
                       locale = excluded.locale,
-                      terminal_at = 0
+                      terminal_at = 0,
+                      absent_since = 0
                     RETURNING id
                   `)
                   .bind(
@@ -1496,7 +1592,7 @@ function makeSqlSubscriptionRepositoryService(
         try: async () => {
           await ensureSchema();
           const query = `
-              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale
+              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since
               FROM alert_deliveries
               WHERE agency_id = ? AND alert_id = ? AND subscription_id = ?
               LIMIT 1
@@ -1519,6 +1615,7 @@ function makeSqlSubscriptionRepositoryService(
             status: row.status,
             deliveredAt: row.delivered_at,
             locale: normalizeLocale(row.locale),
+            absentSince: row.absent_since || undefined,
           };
         },
         catch: (err) =>
@@ -1533,7 +1630,7 @@ function makeSqlSubscriptionRepositoryService(
         try: async () => {
           await ensureSchema();
           const query = `
-              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale
+              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since
               FROM alert_deliveries
               WHERE agency_id = ? AND alert_id = ?
             `;
@@ -1551,6 +1648,7 @@ function makeSqlSubscriptionRepositoryService(
             status: row.status,
             deliveredAt: row.delivered_at,
             locale: normalizeLocale(row.locale),
+            absentSince: row.absent_since || undefined,
           }));
         },
         catch: (err) =>
@@ -1565,7 +1663,7 @@ function makeSqlSubscriptionRepositoryService(
         try: async () => {
           await ensureSchema();
           const query = `
-              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale
+              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since
               FROM alert_deliveries
               WHERE agency_id = ? AND subscription_id = ?
             `;
@@ -1583,6 +1681,7 @@ function makeSqlSubscriptionRepositoryService(
             status: row.status,
             deliveredAt: row.delivered_at,
             locale: normalizeLocale(row.locale),
+            absentSince: row.absent_since || undefined,
           }));
         },
         catch: (err) =>
@@ -1600,7 +1699,7 @@ function makeSqlSubscriptionRepositoryService(
               await ensureSchema();
               const result = await db
                 .prepare(`
-                  SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale
+                  SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since
                   FROM alert_deliveries
                   WHERE agency_id = ? AND status = 'active_sent' AND subscription_id IN (
                     SELECT value FROM json_each(?)
@@ -1619,6 +1718,7 @@ function makeSqlSubscriptionRepositoryService(
                 status: row.status,
                 deliveredAt: row.delivered_at,
                 locale: normalizeLocale(row.locale),
+                absentSince: row.absent_since || undefined,
               }));
             },
             catch: (err) =>

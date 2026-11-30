@@ -275,12 +275,14 @@ export function fetchAgencyAlerts(
           result.value.stale === true ||
           (result.value.partial === true && result.source.coverage !== "partial"),
       );
-    // A dropped entity may be the only notice for a line, so it also bars an all-clear.
-    const readIncomplete = results.some(
-      (result) =>
-        result.status === "fulfilled" &&
-        (result.source.coverage === "partial" || (result.value.droppedEntities ?? 0) > 0),
+    const declaredPartial = results.some(
+      (result) => result.status === "fulfilled" && result.source.coverage === "partial",
     );
+    // A dropped entity may be the only notice for a line, so it also bars an all-clear.
+    const droppedEntities = results.some(
+      (result) => result.status === "fulfilled" && (result.value.droppedEntities ?? 0) > 0,
+    );
+    const readIncomplete = declaredPartial || droppedEntities;
     const snapshot = interpretSnapshot(combined, {
       agencyId: options.agencyId,
       now,
@@ -293,7 +295,13 @@ export function fetchAgencyAlerts(
     });
     return yield* validateAgencySnapshot(
       options,
-      !readFailed && snapshot.freshness === "stale" ? { ...snapshot, partialRead: true } : snapshot,
+      !readFailed && snapshot.freshness === "stale"
+        ? {
+            ...snapshot,
+            partialRead: true,
+            partialCoverage: declaredPartial && !droppedEntities ? true : undefined,
+          }
+        : snapshot,
     );
   });
 }
