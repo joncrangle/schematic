@@ -135,6 +135,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | TTC | [City of Toronto Open Data](<https://open.toronto.ca/dataset/ttc-routes-and-schedules/>) | OGL-Toronto |
 | VIA Rail | [VIA Rail Canada](<https://www.viarail.ca/en/developer-resources>) | Open Government Licence – Canada 2.0, static GTFS. Realtime tracking has no published data licence. |
 | BC Transit Victoria | [BC Transit Victoria](<https://www.bctransit.com/victoria/>) | BC Transit Open Data Terms of Use |
+| WeGo Public Transit | [Data: Nashville MTA / RTA (WeGo Public Transit)](<https://www.wegotransit.com/contact-us/developer-data-requests/>) | WeGo Public Transit's data licence grants a limited, revocable, non-exclusive right to use and redistribute the data. |
 | BC Transit West Coast | [BC Transit West Coast](<https://www.bctransit.com/west-coast/>) | BC Transit Open Data Terms of Use |
 | BC Transit West Kootenay | [BC Transit West Kootenay](<https://www.bctransit.com/west-kootenay/>) | BC Transit Open Data Terms of Use |
 | BC Transit Whistler | [BC Transit Whistler](<https://www.bctransit.com/whistler/>) | BC Transit Open Data Terms of Use |

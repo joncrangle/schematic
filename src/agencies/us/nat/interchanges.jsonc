@@ -1597,5 +1597,23 @@
         "stationId": "sheridan-street"
       }
     ]
+  },
+  {
+    "id": "flixbus-us-wego-nashville",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Nashville",
+        "stationId": "nashville"
+      },
+      {
+        "agencyId": "wego",
+        "stationName": "GREYHOUND STATION - LAFAYETTE ST & 5TH AVE S",
+        "feedStopIds": [
+          "LAF5AEN",
+          "LAF5AWN"
+        ]
+      }
+    ]
   }
 ]

@@ -304,6 +304,8 @@ import cobblincManifestRaw from "./us/ga/cobblinc/manifest.json";
 import cobblincSchematicRaw from "./us/ga/cobblinc/schematic.json";
 import goapexManifestRaw from "./us/nc/goapex/manifest.json";
 import goapexSchematicRaw from "./us/nc/goapex/schematic.json";
+import wegoManifestRaw from "./us/tn/wego/manifest.json";
+import wegoSchematicRaw from "./us/tn/wego/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -728,4 +730,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
     schematic: decodeSchematic(cobblincSchematicRaw),
   },
   { manifest: decodeManifest(goapexManifestRaw), schematic: decodeSchematic(goapexSchematicRaw) },
+  { manifest: decodeManifest(wegoManifestRaw), schematic: decodeSchematic(wegoSchematicRaw) },
 ];

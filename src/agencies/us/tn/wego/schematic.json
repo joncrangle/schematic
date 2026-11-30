@@ -1,0 +1,895 @@
+{
+  "viewBoxWidth": 1440,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "3",
+      "name": "West End",
+      "color": "#F32735",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 860
+        },
+        {
+          "x": 260,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Hillsboro",
+      "color": "#F32735",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 640
+        },
+        {
+          "x": 720,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Bordeaux",
+      "color": "#F32735",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 580,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "Dickerson Pike",
+      "color": "#F32735",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 800,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "Charlotte Pike",
+      "color": "#F32735",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 200,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "name": "Nolensville Pike",
+      "color": "#F32735",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 940,
+          "y": 700
+        },
+        {
+          "x": 940,
+          "y": 1010
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "name": "Murfreesboro Pike",
+      "color": "#F32735",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 1210,
+          "y": 970
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "name": "Gallatin Pike",
+      "color": "#F32735",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 1170,
+          "y": 190
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "central",
+      "name": "Central",
+      "x": 800,
+      "y": 560,
+      "lines": ["3", "7", "22", "23", "50", "52", "55", "56"],
+      "label": {
+        "x": 850,
+        "y": 560,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broadway-12th",
+      "name": "Broadway & 12th",
+      "x": 720,
+      "y": 640,
+      "lines": ["3", "7"],
+      "label": {
+        "x": 695,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-end-31st",
+      "name": "West End & 31st",
+      "x": 620,
+      "y": 740,
+      "lines": ["3"],
+      "label": {
+        "x": 595,
+        "y": 740,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "harding-white-bridge",
+      "name": "Harding & White Bridge",
+      "x": 500,
+      "y": 860,
+      "lines": ["3"],
+      "label": {
+        "x": 476,
+        "y": 830,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "coley-davis",
+      "name": "Coley Davis Park & Ride",
+      "x": 260,
+      "y": 860,
+      "lines": ["3"],
+      "label": {
+        "x": 260,
+        "y": 896,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "21st-medical-center",
+      "name": "21st & Medical Center",
+      "x": 720,
+      "y": 780,
+      "lines": ["7"],
+      "label": {
+        "x": 745,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hillsboro",
+      "name": "Hillsboro Transit Center",
+      "x": 720,
+      "y": 960,
+      "lines": ["7"],
+      "label": {
+        "x": 720,
+        "y": 996,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "8th-jefferson",
+      "name": "8th & Jefferson",
+      "x": 720,
+      "y": 480,
+      "lines": ["22"],
+      "label": {
+        "x": 696,
+        "y": 490,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-nashville",
+      "name": "North Nashville Transit Center",
+      "x": 580,
+      "y": 340,
+      "lines": ["22"],
+      "label": {
+        "x": 556,
+        "y": 340,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dickerson-trinity",
+      "name": "Dickerson & Trinity",
+      "x": 800,
+      "y": 300,
+      "lines": ["23"],
+      "label": {
+        "x": 775,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dickerson-walmart",
+      "name": "Dickerson Rd Walmart",
+      "x": 800,
+      "y": 160,
+      "lines": ["23"],
+      "label": {
+        "x": 825,
+        "y": 160,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "centennial",
+      "name": "23rd Ave / Centennial",
+      "x": 600,
+      "y": 560,
+      "lines": ["50"],
+      "label": {
+        "x": 600,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "white-bridge",
+      "name": "White Bridge Station",
+      "x": 420,
+      "y": 560,
+      "lines": ["50"],
+      "label": {
+        "x": 420,
+        "y": 594,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "charlotte-walmart",
+      "name": "Charlotte Walmart",
+      "x": 200,
+      "y": 560,
+      "lines": ["50"],
+      "label": {
+        "x": 176,
+        "y": 560,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fulton",
+      "name": "Fulton Station",
+      "x": 940,
+      "y": 700,
+      "lines": ["52", "55"],
+      "label": {
+        "x": 966,
+        "y": 694,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fairgrounds",
+      "name": "Fairgrounds",
+      "x": 940,
+      "y": 810,
+      "lines": ["52"],
+      "label": {
+        "x": 916,
+        "y": 810,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nashville-zoo",
+      "name": "Nashville Zoo",
+      "x": 940,
+      "y": 910,
+      "lines": ["52"],
+      "label": {
+        "x": 916,
+        "y": 910,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nolensville-hickoryview",
+      "name": "Nolensville & Hickoryview",
+      "x": 940,
+      "y": 1010,
+      "lines": ["52"],
+      "label": {
+        "x": 940,
+        "y": 1046,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "elm-hill",
+      "name": "Elm Hill",
+      "x": 1030,
+      "y": 790,
+      "lines": ["55"],
+      "label": {
+        "x": 1055,
+        "y": 784,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "donelson-dell",
+      "name": "Donelson / Dell",
+      "x": 1120,
+      "y": 880,
+      "lines": ["55"],
+      "label": {
+        "x": 1145,
+        "y": 874,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hickory-hollow",
+      "name": "Hickory Hollow",
+      "x": 1210,
+      "y": 970,
+      "lines": ["55"],
+      "label": {
+        "x": 1210,
+        "y": 1006,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "five-points",
+      "name": "Five Points",
+      "x": 900,
+      "y": 460,
+      "lines": ["56"],
+      "label": {
+        "x": 926,
+        "y": 470,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "greenfield",
+      "name": "Greenfield",
+      "x": 990,
+      "y": 370,
+      "lines": ["56"],
+      "label": {
+        "x": 1016,
+        "y": 380,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "madison",
+      "name": "Madison",
+      "x": 1080,
+      "y": 280,
+      "lines": ["56"],
+      "label": {
+        "x": 1106,
+        "y": 290,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rivergate",
+      "name": "Rivergate",
+      "x": 1170,
+      "y": 190,
+      "lines": ["56"],
+      "label": {
+        "x": 1196,
+        "y": 190,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "3": ["central", "broadway-12th", "west-end-31st", "harding-white-bridge", "coley-davis"],
+    "7": ["central", "broadway-12th", "21st-medical-center", "hillsboro"],
+    "22": ["central", "8th-jefferson", "north-nashville"],
+    "23": ["central", "dickerson-trinity", "dickerson-walmart"],
+    "50": ["central", "centennial", "white-bridge", "charlotte-walmart"],
+    "52": ["central", "fulton", "fairgrounds", "nashville-zoo", "nolensville-hickoryview"],
+    "55": ["central", "fulton", "elm-hill", "donelson-dell", "hickory-hollow"],
+    "56": ["central", "five-points", "greenfield", "madison", "rivergate"]
+  },
+  "stationAliases": {
+    "code:4597": "central",
+    "code:489": "broadway-12th",
+    "code:4588": "broadway-12th",
+    "code:2018": "west-end-31st",
+    "code:2017": "west-end-31st",
+    "code:1098": "harding-white-bridge",
+    "code:2031": "harding-white-bridge",
+    "code:699": "coley-davis",
+    "code:130": "21st-medical-center",
+    "code:129": "21st-medical-center",
+    "code:2152": "hillsboro",
+    "code:277": "8th-jefferson",
+    "code:280": "8th-jefferson",
+    "code:5843": "north-nashville",
+    "code:762": "dickerson-trinity",
+    "code:4406": "dickerson-trinity",
+    "code:4824": "dickerson-walmart",
+    "code:544": "centennial",
+    "code:4243": "centennial",
+    "code:615": "white-bridge",
+    "code:624": "white-bridge",
+    "code:2164": "charlotte-walmart",
+    "code:5082": "fulton",
+    "code:174": "fulton",
+    "code:1633": "fairgrounds",
+    "code:1665": "fairgrounds",
+    "code:1674": "nashville-zoo",
+    "code:1673": "nashville-zoo",
+    "code:4606": "nolensville-hickoryview",
+    "code:5062": "elm-hill",
+    "code:5079": "elm-hill",
+    "code:5066": "donelson-dell",
+    "code:5075": "donelson-dell",
+    "code:410": "hickory-hollow",
+    "code:4556": "five-points",
+    "code:4557": "five-points",
+    "code:4562": "greenfield",
+    "code:4563": "greenfield",
+    "code:4627": "madison",
+    "code:4628": "madison",
+    "code:4578": "rivergate",
+    "code:4579": "rivergate"
+  },
+  "badges": [
+    {
+      "line": "3",
+      "num": "3",
+      "x": 390,
+      "y": 894,
+      "color": "#F32735",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 686,
+      "y": 870,
+      "color": "#F32735",
+      "textColor": "#000000"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 673,
+      "y": 387,
+      "color": "#F32735",
+      "textColor": "#000000"
+    },
+    {
+      "line": "23",
+      "num": "23",
+      "x": 834,
+      "y": 420,
+      "color": "#F32735",
+      "textColor": "#000000"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 310,
+      "y": 527,
+      "color": "#F32735",
+      "textColor": "#000000"
+    },
+    {
+      "line": "52",
+      "num": "52",
+      "x": 974,
+      "y": 860,
+      "color": "#F32735",
+      "textColor": "#000000"
+    },
+    {
+      "line": "55",
+      "num": "55",
+      "x": 1141,
+      "y": 949,
+      "color": "#F32735",
+      "textColor": "#000000"
+    },
+    {
+      "line": "56",
+      "num": "56",
+      "x": 1012,
+      "y": 302,
+      "color": "#F32735",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1380,
+      "minY": 100,
+      "maxY": 1080
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -86.906837,
+    "refLonEast": -86.694508,
+    "refXWest": 200,
+    "refXEast": 1170,
+    "refLatNorth": 36.300827,
+    "refLatSouth": 36.052658,
+    "refYNorth": 190,
+    "refYSouth": 970
+  },
+  "stationIndex": [
+    {
+      "id": "21st-medical-center",
+      "schematicId": "21st-medical-center",
+      "name": "21st & Medical Center",
+      "lat": 36.142676,
+      "lon": -86.79995,
+      "lines": ["7"],
+      "platformIds": ["21AMEDNN", "21AMEDSF"],
+      "departureRouteIds": ["7", "87", "89", "93", "95"]
+    },
+    {
+      "id": "centennial",
+      "schematicId": "centennial",
+      "name": "23rd Ave / Centennial",
+      "lat": 36.155778,
+      "lon": -86.80925,
+      "lines": ["50"],
+      "platformIds": ["CXICENTE", "CXOCENTE"],
+      "departureRouteIds": ["50"]
+    },
+    {
+      "id": "8th-jefferson",
+      "schematicId": "8th-jefferson",
+      "name": "8th & Jefferson",
+      "lat": 36.173643,
+      "lon": -86.791458,
+      "lines": ["22"],
+      "platformIds": ["8AJEFNF", "8AJEFSN"],
+      "departureRouteIds": ["22", "42"]
+    },
+    {
+      "id": "broadway-12th",
+      "schematicId": "broadway-12th",
+      "name": "Broadway & 12th",
+      "lat": 36.15665,
+      "lon": -86.787086,
+      "lines": ["3", "7"],
+      "platformIds": ["BRO12AEF", "BRO12WN"],
+      "departureRouteIds": ["3", "7", "87", "89", "93", "95"]
+    },
+    {
+      "id": "MTAMCC",
+      "schematicId": "central",
+      "name": "Central",
+      "lat": 36.166527,
+      "lon": -86.781468,
+      "lines": ["22", "23", "3", "50", "52", "55", "56", "7"],
+      "platformIds": [
+        "MCC4_13",
+        "MCC4_14",
+        "MCC4_18",
+        "MCC4_19",
+        "MCC4_20",
+        "MCC4_21",
+        "MCC4_22",
+        "MCC4_23",
+        "MCC4_24",
+        "MCC5_1",
+        "MCC5_10",
+        "MCC5_11",
+        "MCC5_12",
+        "MCC5_2",
+        "MCC5_4",
+        "MCC5_5",
+        "MCC5_6",
+        "MCC5_7",
+        "MCC5_8",
+        "MCC5_9"
+      ],
+      "departureRouteIds": [
+        "14",
+        "17",
+        "18",
+        "19",
+        "22",
+        "23",
+        "28",
+        "29",
+        "3",
+        "34",
+        "4",
+        "41",
+        "42",
+        "50",
+        "52",
+        "55",
+        "56",
+        "6",
+        "7",
+        "8",
+        "84",
+        "86",
+        "87",
+        "88",
+        "89",
+        "9",
+        "94",
+        "95"
+      ]
+    },
+    {
+      "id": "WALMARTC",
+      "schematicId": "charlotte-walmart",
+      "name": "Charlotte Walmart",
+      "lat": 36.132167,
+      "lon": -86.906837,
+      "lines": ["50"],
+      "platformIds": ["WALMARTC"],
+      "departureRouteIds": ["50", "70"]
+    },
+    {
+      "id": "COLDAVPR",
+      "schematicId": "coley-davis",
+      "name": "Coley Davis Park & Ride",
+      "lat": 36.079608,
+      "lon": -86.955657,
+      "lines": ["3"],
+      "platformIds": ["COLDAVPR"],
+      "departureRouteIds": ["3", "70", "88"]
+    },
+    {
+      "id": "dickerson-trinity",
+      "schematicId": "dickerson-trinity",
+      "name": "Dickerson & Trinity",
+      "lat": 36.206868,
+      "lon": -86.768268,
+      "lines": ["23"],
+      "platformIds": ["DICOTRSN", "DICTRINN"],
+      "departureRouteIds": ["23"]
+    },
+    {
+      "id": "DWMRT",
+      "schematicId": "dickerson-walmart",
+      "name": "Dickerson Rd Walmart",
+      "lat": 36.244207,
+      "lon": -86.760509,
+      "lines": ["23"],
+      "platformIds": ["DWMRT"],
+      "departureRouteIds": ["23", "79"]
+    },
+    {
+      "id": "donelson-dell",
+      "schematicId": "donelson-dell",
+      "name": "Donelson / Dell",
+      "lat": 36.106276,
+      "lon": -86.672801,
+      "lines": ["55"],
+      "platformIds": ["MXIDONEL", "MXODONEL"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "elm-hill",
+      "schematicId": "elm-hill",
+      "name": "Elm Hill",
+      "lat": 36.144938,
+      "lon": -86.750456,
+      "lines": ["55"],
+      "platformIds": ["MXIELMHI", "MXOELMHI"],
+      "departureRouteIds": ["18", "55", "84"]
+    },
+    {
+      "id": "fairgrounds",
+      "schematicId": "fairgrounds",
+      "name": "Fairgrounds",
+      "lat": 36.135392,
+      "lon": -86.759737,
+      "lines": ["52"],
+      "platformIds": ["NXIFRGND", "NXOFRGND"],
+      "departureRouteIds": ["52"]
+    },
+    {
+      "id": "five-points",
+      "schematicId": "five-points",
+      "name": "Five Points",
+      "lat": 36.179753,
+      "lon": -86.750216,
+      "lines": ["56"],
+      "platformIds": ["GXIFIVEN", "GXOFIVEF"],
+      "departureRouteIds": ["56"]
+    },
+    {
+      "id": "fulton",
+      "schematicId": "fulton",
+      "name": "Fulton Station",
+      "lat": 36.153527,
+      "lon": -86.769698,
+      "lines": ["52", "55"],
+      "platformIds": ["MXIFULTN", "MXOFULTN"],
+      "departureRouteIds": ["52", "55"]
+    },
+    {
+      "id": "greenfield",
+      "schematicId": "greenfield",
+      "name": "Greenfield",
+      "lat": 36.210362,
+      "lon": -86.733625,
+      "lines": ["56"],
+      "platformIds": ["GXIGREEF", "GXOGREEN"],
+      "departureRouteIds": ["4", "56", "71"]
+    },
+    {
+      "id": "harding-white-bridge",
+      "schematicId": "harding-white-bridge",
+      "name": "Harding & White Bridge",
+      "lat": 36.12324,
+      "lon": -86.850219,
+      "lines": ["3"],
+      "platformIds": ["HARWHBWM", "HARWODEN"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "HICHICNN",
+      "schematicId": "hickory-hollow",
+      "name": "Hickory Hollow",
+      "lat": 36.052658,
+      "lon": -86.654986,
+      "lines": ["55"],
+      "platformIds": ["HICHICNN"],
+      "departureRouteIds": ["55", "84"]
+    },
+    {
+      "id": "HBHS",
+      "schematicId": "hillsboro",
+      "name": "Hillsboro Transit Center",
+      "lat": 36.107575,
+      "lon": -86.812719,
+      "lines": ["7"],
+      "platformIds": ["HBHS"],
+      "departureRouteIds": ["17", "7"]
+    },
+    {
+      "id": "madison",
+      "schematicId": "madison",
+      "name": "Madison",
+      "lat": 36.257412,
+      "lon": -86.714068,
+      "lines": ["56"],
+      "platformIds": ["GXIMADLB", "GXOMADWG"],
+      "departureRouteIds": ["56", "76", "79"]
+    },
+    {
+      "id": "nashville-zoo",
+      "schematicId": "nashville-zoo",
+      "name": "Nashville Zoo",
+      "lat": 36.090045,
+      "lon": -86.733393,
+      "lines": ["52"],
+      "platformIds": ["NXINVZOO", "NXONVZOO"],
+      "departureRouteIds": ["52"]
+    },
+    {
+      "id": "DOLL",
+      "schematicId": "nolensville-hickoryview",
+      "name": "Nolensville & Hickoryview",
+      "lat": 36.048934,
+      "lon": -86.713854,
+      "lines": ["52"],
+      "platformIds": ["DOLL"],
+      "departureRouteIds": ["52"]
+    },
+    {
+      "id": "NNTC",
+      "schematicId": "north-nashville",
+      "name": "North Nashville Transit Center",
+      "lat": 36.185779,
+      "lon": -86.818166,
+      "lines": ["22"],
+      "platformIds": ["NNTC_1", "NNTC_10", "NNTC_2", "NNTC_3", "NNTC_4", "NNTC_9"],
+      "departureRouteIds": ["14", "22", "42", "71", "75", "77", "9"]
+    },
+    {
+      "id": "rivergate",
+      "schematicId": "rivergate",
+      "name": "Rivergate",
+      "lat": 36.30047,
+      "lon": -86.69561,
+      "lines": ["56"],
+      "platformIds": ["GXIRIVEF", "GXORIVEN"],
+      "departureRouteIds": ["56"]
+    },
+    {
+      "id": "west-end-31st",
+      "schematicId": "west-end-31st",
+      "name": "West End & 31st",
+      "lat": 36.143233,
+      "lon": -86.814581,
+      "lines": ["3"],
+      "platformIds": ["WES31AEM", "WES31AWN"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "white-bridge",
+      "schematicId": "white-bridge",
+      "name": "White Bridge Station",
+      "lat": 36.149997,
+      "lon": -86.858261,
+      "lines": ["50"],
+      "platformIds": ["CXIWTBRG", "CXOWTBRG"],
+      "departureRouteIds": ["3", "50"]
+    }
+  ]
+}
