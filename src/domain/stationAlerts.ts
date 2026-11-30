@@ -267,7 +267,7 @@ export function getUniqueServiceAlerts(
   stationAlerts: readonly AgencyAlert[],
 ): readonly AgencyAlert[] {
   const seen = new Set<string>();
-  // The worst copy of a repeated notice sets the card's status.
+  // The worst copy of a repeated notice is the one listed.
   return [...stationAlerts]
     .sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity])
     .filter((alert) => {
@@ -351,18 +351,18 @@ export function getGroupedStationOutages(
   return { escalators, elevators, others };
 }
 
+/** Takes every copy of a notice: repeated text can name different routes. */
 export function getStationOverallStatus(
-  serviceAlerts: readonly AgencyAlert[],
+  stationAlerts: readonly AgencyAlert[],
   stationLines?: readonly string[],
   stationId?: SchematicStationId,
 ): StationStatusDisplay {
-  const relevantAlerts = stationId
-    ? serviceAlerts.filter((alert) => {
-        if (isSevereNetworkDisruption(alert)) return true;
-        const hasExplicitStationTarget = alert.targets?.some((target) => target.station?.stationId);
-        return !hasExplicitStationTarget || alertStationRouteImpact(alert, stationId).matched;
-      })
-    : serviceAlerts;
+  const relevantAlerts = stationAlerts.filter((alert) => {
+    if (alert.kind === "accessibility") return false;
+    if (!stationId || isSevereNetworkDisruption(alert)) return true;
+    const hasExplicitStationTarget = alert.targets?.some((target) => target.station?.stationId);
+    return !hasExplicitStationTarget || alertStationRouteImpact(alert, stationId).matched;
+  });
   if (relevantAlerts.length === 0) return { text: "Normal Service", color: "text-live-400" };
 
   const severeAlerts = relevantAlerts.filter((alert) => alert.severity === "severe");
@@ -387,11 +387,12 @@ export function getStationOverallStatus(
     return { text: "No Service", color: "text-destructive" };
   }
 
+  // A delay outranks a slow zone, so one never hides the other.
+  if (relevantAlerts.some((a) => a.severity === "degraded" && a.kind !== "slow-service")) {
+    return { text: "Service Delay", color: "text-warning-400" };
+  }
   if (relevantAlerts.some((alert) => alert.kind === "slow-service")) {
     return { text: "Reduced Speed Zone", color: "text-warning-400" };
-  }
-  if (relevantAlerts.some((alert) => alert.severity === "degraded")) {
-    return { text: "Service Delay", color: "text-warning-400" };
   }
   return { text: "Normal Service", color: "text-live-400" };
 }
