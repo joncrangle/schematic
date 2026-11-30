@@ -40,17 +40,17 @@ function makeAccessibilityAlert(copy: { title: string; description?: string }): 
   };
 }
 
-function renderPopover(alert: AgencyAlert) {
+function renderPopover(alerts: readonly AgencyAlert[], shown = station) {
   return render(() => (
     <UserPreferencesProvider storage={createMemoryPreferencesStorage()}>
       <StationPopover
         agencyId="sample"
-        station={station}
+        station={shown}
         coords={{ x: 100, y: 100 }}
         containerSize={{ width: 320, height: 640 }}
         onClose={() => {}}
         setRef={() => {}}
-        alerts={[alert]}
+        alerts={alerts}
         linesById={railMap.linesById}
       />
     </UserPreferencesProvider>
@@ -147,16 +147,59 @@ describe("StationPopover accessibility alerts", () => {
   });
 
   it("makes a long station-access warning fully readable", () => {
-    renderPopover(makeAccessibilityAlert({ title, description }));
+    renderPopover([makeAccessibilityAlert({ title, description })]);
 
     expect(screen.getByText(title)).toBeDefined();
     expect(screen.getByText(description)).toBeDefined();
   });
 
   it("does not repeat a description when it matches the title", () => {
-    renderPopover(makeAccessibilityAlert({ title, description: title }));
+    renderPopover([makeAccessibilityAlert({ title, description: title })]);
 
     expect(screen.getAllByText(title)).toHaveLength(1);
+  });
+});
+
+const notice: AgencyAlert = {
+  id: "notice",
+  kind: "suspension",
+  severity: "severe",
+  lifecycle: "active",
+  scope: "station",
+  affectedStations: [{ stationId: "sample-station", stationName: "Sample Station" }],
+  title: "Station closed",
+  startsAt: 0,
+  updatedAt: 0,
+};
+const onR1: AgencyAlert = { ...notice, id: "r1", affectedRouteIds: ["R1"] };
+const onR2: AgencyAlert = { ...notice, id: "r2", affectedRouteIds: ["R2"] };
+const delayed: AgencyAlert = { ...notice, id: "delayed", kind: "delay", severity: "degraded" };
+
+describe.each([
+  { order: "as listed", reversed: false },
+  { order: "reversed", reversed: true },
+])("StationPopover status from repeated notices, feed $order", ({ reversed }) => {
+  it.each([
+    { copies: "on each route", alerts: [onR1, onR2], status: "No Service" },
+    { copies: "on one route and station-wide", alerts: [onR1, notice], status: "No Service" },
+    {
+      copies: "as a delay and a slow zone",
+      alerts: [delayed, { ...delayed, id: "slow", kind: "slow-service" as const }],
+      status: "Service Delay",
+    },
+  ])("reads $status and lists once copies $copies", ({ alerts, status }) => {
+    renderPopover(reversed ? [...alerts].reverse() : alerts, { ...station, lines: ["R1", "R2"] });
+
+    expect(screen.getByText(status)).toBeDefined();
+    expect(screen.getAllByText("Station closed")).toHaveLength(1);
+  });
+});
+
+describe("StationPopover status during accessibility outages", () => {
+  it("leaves service status normal when an outage is severe", () => {
+    renderPopover([{ ...notice, kind: "accessibility" }]);
+
+    expect(screen.getByText("Normal Service")).toBeDefined();
   });
 });
 
