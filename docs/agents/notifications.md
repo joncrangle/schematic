@@ -235,9 +235,16 @@ Inspect only the affected rider's policy projection, then reopen their app to
 sync a validated policy. Database/query failures still fail evaluation.
 
 Only active severe alerts trigger pushes; degraded or upcoming alerts remain
-visible in-app. A complete live snapshot is required: `snapshot-not-live` means
-no sends or ledger changes, including recovery. Check for partial source failures
-when the app has alerts but the evaluator suppresses the snapshot.
+visible in-app. A severe network-scope disruption matches every subscriber with a
+favourite line, station, or route in that agency. Each incident sends one push per
+subscriber whatever the number of favourites or lines, records no line or route,
+and uses the generic target. While it is active, the evaluator holds other
+all-clears: no line or route has resumed. These sends spend the same query budget
+as any other, so a large recipient set drains over successive ticks.
+
+A complete live snapshot is required: `snapshot-not-live` means no sends or ledger
+changes, including recovery. Check for partial source failures when the app has
+alerts but the evaluator suppresses the snapshot.
 
 An accepted request has a 60-second TTL. If the device is unreachable until after
 that lifetime, the message may expire despite an `active_sent` ledger row. HTTP

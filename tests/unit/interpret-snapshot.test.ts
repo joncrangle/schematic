@@ -620,7 +620,7 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     expect(interpretClosure({ title, description })).toEqual({
       scope: "network",
       severity: "severe",
-      line: "normal",
+      line: "severe",
     });
     expect(interpretClosure({ title, description, routeIds: ["blue"] })).toEqual({
       scope: "line",
@@ -711,9 +711,9 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     options?: Partial<InterpretSnapshotOptions>,
     stops?: readonly string[],
   ) => {
-    for (const [routeIds, scope, line] of [
-      [undefined, "network", "normal"],
-      [["blue"], "line", "severe"],
+    for (const [routeIds, scope] of [
+      [undefined, "network"],
+      [["blue"], "line"],
     ] as const) {
       const snapshot = interpretRecords(
         records.map((record) => ({ ...record, routeIds })),
@@ -724,7 +724,7 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
       expect(snapshot.alerts[0]?.affectedStations?.map((station) => station.stationName)).toEqual(
         stops,
       );
-      expect(deriveLineStatuses(snapshot.alerts, ["blue"]).blue?.severity).toBe(line);
+      expect(deriveLineStatuses(snapshot.alerts, ["blue"]).blue?.severity).toBe("severe");
     }
   };
 
@@ -2667,7 +2667,7 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
       kind: "delay",
       severity,
       lifecycle: "active",
-      scope: "network",
+      scope: "line",
       title: id,
       startsAt: 0,
       updatedAt: 0,
@@ -2695,9 +2695,12 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
       expect(statuses["2"].alerts.map((alert) => alert.id)).toEqual(["syswide"]);
     });
 
-    it("never attaches unattributed alerts to any line", () => {
+    it("attaches no line to an alert below network scope that names none", () => {
       const statuses = deriveLineStatuses(
-        [sampleAlert("vague", "severe"), sampleAlert("empty", "severe", [])],
+        [
+          { ...sampleAlert("vague", "severe"), scope: "route" },
+          { ...sampleAlert("empty", "severe", []), scope: "station" },
+        ],
         LINE_IDS,
       );
 

@@ -46,6 +46,7 @@ import {
 import { normalizeRouteIdList } from "~/domain/routeId";
 import { riderStationName } from "~/domain/riderNames";
 import { createPatternCache } from "~/domain/surface/surfaceAlerts";
+import { isNetworkDisruption } from "~/domain/networkAlerts";
 
 export interface InterpretSnapshotOptions {
   readonly agencyId: string;
@@ -1766,8 +1767,8 @@ function foldPlaceholderTwins(
 }
 
 /**
- * Derives schematic line status from the same interpreted alerts. Unattributed
- * alerts remain systemwide and never accidentally attach to a line.
+ * Derives schematic line status from the same interpreted alerts. A disruption
+ * of network scope covers every line; other unattributed notices attach to none.
  */
 export function deriveLineStatuses(
   alerts: readonly AgencyAlert[],
@@ -1776,7 +1777,8 @@ export function deriveLineStatuses(
   const alertsByLine = new Map<string, AgencyAlert[]>(lineIds.map((lineId) => [lineId, []]));
   for (const alert of alerts) {
     if (alert.lifecycle !== "active" || alert.kind === "upcoming") continue;
-    for (const lineId of alert.affectedLineIds ?? []) {
+    const coveredLineIds = isNetworkDisruption(alert) ? lineIds : (alert.affectedLineIds ?? []);
+    for (const lineId of coveredLineIds) {
       const lineAlerts = alertsByLine.get(lineId);
       if (lineAlerts) lineAlerts.push(alert);
     }

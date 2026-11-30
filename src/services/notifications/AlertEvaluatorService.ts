@@ -12,6 +12,7 @@ import {
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
 import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import { alertStationReferences } from "~/domain/stationAlerts";
+import { isSevereNetworkDisruption } from "~/domain/networkAlerts";
 import {
   canonicalAlertRouteId,
   riderLineName,
@@ -381,6 +382,15 @@ export function doesAlertMatchSubscription(
   );
   const firstAffectedLineId = alert.affectedLineIds?.[0];
 
+  // Every favourite here is affected, so no single line or route names the push.
+  if (isSevereNetworkDisruption(alert)) {
+    return {
+      matches: [sub.favouriteLines, sub.favouriteStations, sub.favouriteSurfaceRoutes].some(
+        (favourites) => favourites.some((favourite) => favourite.agencyId === agencyId),
+      ),
+    };
+  }
+
   // 1. Line match
   if (lineId) {
     return { matches: true, lineId };
@@ -452,6 +462,8 @@ function deliveryTargetStillPresent(
     // another alert cannot prove that this particular station incident ended.
     return severeAlerts.length > 0;
   }
+
+  if (severeAlerts.some(isSevereNetworkDisruption)) return true;
 
   for (const alert of severeAlerts) {
     const match = doesAlertMatchSubscription(alert, subscription, agencyId, routeIdNormalization);
@@ -665,6 +677,7 @@ export function createLiveAlertEvaluatorService(
             );
 
             const currentSevereAlertIds = new Set(severeAlerts.map((alert) => alert.id));
+            const isNetworkSuspended = severeAlerts.some(isSevereNetworkDisruption);
             const currentSevereSnapshot: SevereSnapshotEvidence = {
               severeAlerts,
               severeIncidentKeys: currentSevereIncidentKeys,
@@ -1048,7 +1061,8 @@ export function createLiveAlertEvaluatorService(
                 const stillActiveByKey = currentSevereIncidentKeys.has(prevDelivery.incidentKey);
                 const stillActiveById = currentSevereAlertIds.has(prevDelivery.alertId);
                 // If the incident's content hash left the active set, send recovery notification
-                if (stillActiveByKey || stillActiveById) {
+                // No line or route has resumed while the whole network is suspended.
+                if (stillActiveByKey || stillActiveById || isNetworkSuspended) {
                   // Keep prior locale evidence until the active pass records a
                   // successful delivery in this locale. A rejected push must
                   // never turn old-language history into a recovery baseline

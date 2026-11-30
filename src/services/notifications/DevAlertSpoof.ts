@@ -63,7 +63,13 @@ export function buildSpoofSnapshot(
     affectedLineIds,
     affectedRouteIds,
     affectedStations,
-    scope: affectedStations ? "station" : affectedLineIds ? "line" : "network",
+    scope: affectedStations
+      ? "station"
+      : affectedLineIds
+        ? "line"
+        : affectedRouteIds
+          ? "route"
+          : "network",
     title,
     description,
     startsAt: now,

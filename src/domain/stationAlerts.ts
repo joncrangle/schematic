@@ -6,6 +6,7 @@ import type {
   SchematicStationId,
   SchematicStationIndexEntry,
 } from "~/agencies/types";
+import { isSevereNetworkDisruption } from "~/domain/networkAlerts";
 import { SEVERITY_RANK } from "~/domain/severity";
 
 export type { EquipmentOutage };
@@ -224,6 +225,8 @@ export function isStationInAlertSpan(
   ) {
     return false;
   }
+  // Degraded network notices stay off station cards: they describe no particular station.
+  if (isSevereNetworkDisruption(alert)) return true;
   const key = alertStationKey(stationName);
   const references = alertStationReferences(alert);
   const stationMatches = references.some((station) =>
@@ -352,6 +355,7 @@ export function getStationOverallStatus(
 ): StationStatusDisplay {
   const relevantAlerts = stationId
     ? serviceAlerts.filter((alert) => {
+        if (isSevereNetworkDisruption(alert)) return true;
         const hasExplicitStationTarget = alert.targets?.some((target) => target.station?.stationId);
         return !hasExplicitStationTarget || alertStationRouteImpact(alert, stationId).matched;
       })
@@ -362,7 +366,9 @@ export function getStationOverallStatus(
   if (severeAlerts.length > 0) {
     if (stationLines && stationLines.length > 1) {
       const routesForStation = (alert: AgencyAlert): readonly string[] =>
-        stationId ? alertStationRouteImpact(alert, stationId).routeIds : alertTargetRoutes(alert);
+        stationId && !isSevereNetworkDisruption(alert)
+          ? alertStationRouteImpact(alert, stationId).routeIds
+          : alertTargetRoutes(alert);
       const hasStationWideSevere = severeAlerts.some(
         (alert) => routesForStation(alert).length === 0,
       );

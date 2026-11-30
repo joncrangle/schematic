@@ -4,6 +4,7 @@ import {
   type AlertDirectionalScope,
   type AlertDirectionalScopePattern,
 } from "~/domain/alerts/rules";
+import { isNetworkDisruption } from "~/domain/networkAlerts";
 import { normalizeRouteId } from "~/domain/routeId";
 import { SEVERITY_RANK } from "~/domain/severity";
 
@@ -203,7 +204,8 @@ const routeTokenPattern = createPatternCache((key) => new RegExp(`(^|\\D)${key}(
  * a mode suffix) matched against title/description. Accessibility and station
  * equipment outage alerts (elevators, escalators) are excluded either way so
  * Surface Transit cards only display direct SurfaceAlert disruptions (see
- * GLOSSARY.md "SurfaceAlert" taxonomy).
+ * GLOSSARY.md "SurfaceAlert" taxonomy). A network disruption matches every
+ * route.
  *
  * For favourite/notification matching use matchAlertsForSubscribedRoute,
  * which trades some of this precision for recall.
@@ -265,6 +267,11 @@ function matchRouteAlerts(
     // elevators, escalators, by construction of every provider's ingest
     // pipeline) from surface route alerts
     if (alert.kind === "accessibility") {
+      continue;
+    }
+
+    if (isNetworkDisruption(alert)) {
+      matching.push(alert);
       continue;
     }
 

@@ -16,6 +16,16 @@ const SEGMENT_LAYER_ORDER: Record<StatusOverlaySegment["kind"], number> = {
   severe: 4,
 };
 
+/** Network overlays sit beneath line alerts of equal or higher severity. */
+const NETWORK_LAYER_ORDER: Partial<Record<StatusOverlaySegment["kind"], number>> = {
+  delay: 1.5,
+  severe: 3.5,
+};
+
+const layerOrder = (segment: StatusOverlaySegment): number =>
+  (segment.networkWide ? NETWORK_LAYER_ORDER[segment.kind] : undefined) ??
+  SEGMENT_LAYER_ORDER[segment.kind];
+
 /**
  * The segments the map may draw for the current preferences: honours the
  * reduced-speed-zone gate and orders what survives by layer rank
@@ -29,5 +39,5 @@ export function renderableSegments(
     ? projection.statusOverlaySegments
     : excludeReducedSpeedZones(projection).statusOverlaySegments;
 
-  return [...visible].sort((a, b) => SEGMENT_LAYER_ORDER[a.kind] - SEGMENT_LAYER_ORDER[b.kind]);
+  return [...visible].sort((a, b) => layerOrder(a) - layerOrder(b));
 }
