@@ -51,9 +51,10 @@ current notices first; a fully read source covering them should omit the flag.
 - **`descriptionField: "tts_description_text"`** when rider text lives there and
   `description_text` holds CMS markup. It falls back to the ordinary description
   when TTS text is absent. Works for protobuf and JSON.
-- **`defaultEffect: "UNKNOWN_EFFECT"`** gives that effect to an alert stating
-  none the decoder recognises, so effect rules can rate it. Works for protobuf
-  and JSON.
+- **`defaultEffect: "UNKNOWN_EFFECT"`** fills a missing effect so effect rules
+  can rate the alert. Protobuf treats an unrecognised effect value as missing.
+  JSON fills only a missing or null effect, and keeps an unrecognised value as
+  published.
 
 The standard JSON decoder also retains scalar fields from fully qualified
 protobuf extension objects as `sourceFields`, keyed `extension.name.field`.
@@ -533,7 +534,9 @@ opening with a wholly bold line separate the notices in a card body: the first
 line is the title. A bold line ending in a colon or a bold paragraph directly
 after a title does not start a notice, and a bare repeat of the previous title is
 ignored. A section holding only media becomes a notice titled with the board
-heading.
+heading. Text or media the board holds outside a card body, including in a
+current card header beside its toggle button, becomes a notice too. The board
+heading and archived cards are left out.
 
 No wording is read for route scope, stop scope, dates or impact. Every notice
 carries no routes, sends `stopScoped: false`, has no start or end, carries
@@ -543,8 +546,9 @@ notice may report lost service. This accepts over-alerting, such as an old
 detour reading as a severe systemwide notice.
 
 Every read is partial, so declare `coverage: "partial"`. A page without such a
-board or current card, a card missing its toggle or body, or a page without its
-closing tag fails. The daemon takes no parser options.
+board, a board with neither a current card nor another notice, a card missing its
+toggle or body, or a page without its closing tag fails. The daemon takes no
+parser options.
 
 ## Keyed service notice boards
 

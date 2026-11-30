@@ -120,6 +120,47 @@ describe.skipIf(!sources.length)("advisory accordion source rating", () => {
     "The 5 pm bus did not depart",
     "We are discontinuing the 5 pm trip",
     "Notice of trip cancelation",
+    "Buses aren't serving Pier Street",
+    "Buses aren’t serving Pier Street",
+    "Buses aren't stopping Pier Street",
+    "Buses aren’t stopping Pier Street",
+    "The 5 pm bus isn't serving Pier Street",
+    "The 5 pm bus isn’t serving Pier Street",
+    "The 5 pm bus isn't stopping Pier Street",
+    "The 5 pm bus isn’t stopping Pier Street",
+    "Buses do not stop at Pier Street",
+    "The bus does not stop at Pier Street",
+    "The bus doesn't stop at Pier Street",
+    "Buses don't serve Pier Street",
+    "The bus doesn't serve Pier Street",
+    "Buses can't stop at Pier Street",
+    "The 5 pm trip didn't operate",
+    "The 5 pm trip wasn't operated",
+    "The bus doesn’t stop at Pier Street",
+    "Buses don’t serve Pier Street",
+    "The bus doesn’t serve Pier Street",
+    "Buses can’t stop at Pier Street",
+    "The 5 pm trip didn’t operate",
+    "The 5 pm trip wasn’t operated",
+    "No stopping at Pier Street",
+    "Buses cannot stop at Pier Street",
+    "Buses are unable to stop at Pier Street",
+    "We are not able to operate the 5 pm trip",
+    "The 5 pm trip has been removed",
+    "Two trips were removed",
+    "Two trips will be removed",
+    "Two trips are being dropped",
+    "Pier Street stop temporarily removed",
+    "Pier Street stop temporarily eliminated",
+    "Pier Street stop temporarily unavailable",
+    "The line shuts down at 5 pm",
+    "The line is shutting down",
+    "Notice of service shutdown",
+    "Route eliminated",
+    "Buses are no longer running on Pier Street",
+    "Buses cannot be serving Pier Street",
+    "The bus hasn’t stopped at Pier Street",
+    "Buses are unable to run on Pier Street",
   ])("rates feed service loss severe: %s", (title) => {
     const alerts = [
       ...feedAlerts(title, "UNKNOWN_EFFECT"),
@@ -130,6 +171,14 @@ describe.skipIf(!sources.length)("advisory accordion source rating", () => {
     expect(alerts.map((alert) => alert.severity)).toEqual(alerts.map(() => "severe"));
     expect(alerts).toHaveLength(sources.length * 4);
   });
+
+  it.each(["Pier Street bus stop moved", "New shelter at the Pier Street bus stop"])(
+    "does not read a bus stop as lost service: %s",
+    (title) => {
+      const alerts = feedAlerts(title, "UNKNOWN_EFFECT");
+      expect(alerts.map((alert) => alert.severity)).toEqual(sources.map(() => "degraded"));
+    },
+  );
 
   it.each([
     "Route 101 stop temporarily relocated",
