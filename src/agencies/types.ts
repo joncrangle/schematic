@@ -370,6 +370,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("stop-closure-table"),
   Schema.Literal("route-station-advisories"),
   Schema.Literal("calendar-posting-advisories"),
+  Schema.Literal("connexionz-service-calendar"),
   Schema.Literal("route-alert-cards"),
   Schema.Literal("news-flash-notices"),
   Schema.Literal("route-accordion-alerts"),

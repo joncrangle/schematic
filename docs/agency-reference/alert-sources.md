@@ -417,6 +417,29 @@ map. An unreadable period keeps the posting and marks the read partial. The
 category feeds interpretation rules, and each description ends with the detail
 link. The daemon accepts the same `routeNames` and requires `timeZone`.
 
+### `connexionz-service-calendar`
+
+Reads a Connexionz `ServiceCalendar.aspx` page: the amendments table (`Date`,
+`Service`) and the alerts table (`Routes`, `Detail`). Each table needs rows or
+its own "No service … at present" footer, so a missing table, unknown footer or
+incomplete row fails the source, as does a page missing a closing `</table>` or
+`</html>` tag. Dates are month first. An amendment covers its
+stated days. An alert's title is its bold headline, and an `Effective until`,
+`Effective from` or dated range line sets its period. It sets an end only when
+the notice mentions `Effective` once, with nothing but punctuation after the
+period. Extension or "until further notice" wording also holds a notice open.
+An unreadable period, including a year before 2000, keeps the notice open and
+marks the read partial.
+
+No row is classified by its wording, and no route or stop is read from free
+text. Every notice carries no routes or stops and sends `stopScoped: false`, so
+Core keeps it systemwide whatever stations it names. It also carries the
+category `Service calendar`; an alert row's route cell appears in the
+description. Rate that category as a severe suspension. This accepts
+over-alerting, such as a single stop closure reading as a severe systemwide
+notice, in exchange for not narrowing or understating a disruption. The daemon
+requires `timeZone` and emits `expires_at` for a stated end.
+
 ### `route-alert-cards`
 
 Reads `.route-alert` cards, each with a `.title` route label, a `.description`,

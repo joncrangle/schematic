@@ -120,6 +120,7 @@ pub fn spawn_pollers(
             | registry::ConfiguredParser::CalendarPostingAdvisories { .. }
             | registry::ConfiguredParser::DisruptionDetailsTable { .. }
             | registry::ConfiguredParser::RouteStatusTable { .. }
+            | registry::ConfiguredParser::ConnexionzServiceCalendar { .. }
             | registry::ConfiguredParser::RouteStationAdvisories { .. }
             | registry::ConfiguredParser::RouteAlertCards { .. }
             | registry::ConfiguredParser::NewsFlashNotices { .. }
@@ -487,6 +488,14 @@ fn scrape_configured_feed(
             registry::ConfiguredParser::RouteStatusTable { route_names } => {
                 crate::parsers::route_status_table::scrape(&client, &feed.upstream_url, route_names)
                     .await
+            }
+            registry::ConfiguredParser::ConnexionzServiceCalendar { time_zone } => {
+                crate::parsers::connexionz_service_calendar::scrape(
+                    &client,
+                    &feed.upstream_url,
+                    *time_zone,
+                )
+                .await
             }
             registry::ConfiguredParser::RouteStationAdvisories {
                 time_zone,

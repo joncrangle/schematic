@@ -1,6 +1,7 @@
 pub mod anyride_messages;
 pub mod calendar_posting_advisories;
 pub mod cms_collapsible_notices;
+pub mod connexionz_service_calendar;
 pub mod generic_json;
 pub mod ghd_news;
 pub mod gtfs_relay;

@@ -132,6 +132,7 @@ enum ParserKind {
     StopClosureTable,
     RouteStationAdvisories,
     CalendarPostingAdvisories,
+    ConnexionzServiceCalendar,
     RouteAlertCards,
     NewsFlashNotices,
     RouteAccordionAlerts,
@@ -216,6 +217,9 @@ pub enum ConfiguredParser {
     RouteStationAdvisories {
         time_zone: Zone,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
+    },
+    ConnexionzServiceCalendar {
+        time_zone: Zone,
     },
     RouteAlertCards {
         time_zone: Zone,
@@ -439,6 +443,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::RouteStatusTable
             | ParserKind::RouteStationAdvisories
             | ParserKind::CalendarPostingAdvisories
+            | ParserKind::ConnexionzServiceCalendar
             | ParserKind::RouteAlertCards
             | ParserKind::NewsFlashNotices
             | ParserKind::RouteAccordionAlerts
@@ -473,6 +478,7 @@ pub fn parse_registry_config_with_secrets(
                                     | ParserKind::StopClosureTable
                                     | ParserKind::DisruptionDetailsTable
                                     | ParserKind::CalendarPostingAdvisories
+                                    | ParserKind::ConnexionzServiceCalendar
                             ))
                     {
                         return Err(format!(
@@ -687,6 +693,16 @@ pub fn parse_registry_config_with_secrets(
                                 &feed.id,
                             )?;
                             ConfiguredParser::NewsFlashNotices {
+                                time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
+                            }
+                        }
+                        ParserKind::ConnexionzServiceCalendar => {
+                            let zone = decode_required_option::<String>(
+                                feed.time_zone.0.as_ref(),
+                                "timeZone",
+                                &feed.id,
+                            )?;
+                            ConfiguredParser::ConnexionzServiceCalendar {
                                 time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
                             }
                         }

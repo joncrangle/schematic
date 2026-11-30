@@ -48,6 +48,7 @@ import { decodeServiceAnnouncementBoard } from "./serviceAnnouncementBoardParser
 import { decodeRouteNoticeIndex } from "./routeNoticeIndexParser";
 import { decodeRouteStatusTable } from "./routeStatusTableParser";
 import { decodeRouteStationAdvisories } from "./routeStationAdvisoriesParser";
+import { decodeConnexionzServiceCalendar } from "./connexionzServiceCalendarParser";
 import { parseTmixStopResponse, type TmixStopResponse } from "./tmix/tmixCallsDecoder";
 import { buildTmixMessageFeed } from "./tmix/tmixMessageAlerts";
 import {
@@ -1075,6 +1076,20 @@ const webAdapter = (
             }),
             catch: (cause) =>
               alertError(ctx, url, "Route and station advisories could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "connexionz-service-calendar") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeConnexionzServiceCalendar(
+                decodeAlertText(bytes),
+                url,
+                ctx.now(),
+                ctx.timeZone,
+              ),
+              pageUrls: [],
+            }),
+            catch: (cause) => alertError(ctx, url, "Service calendar could not be decoded", cause),
           });
         }
         return decodeGhdPage(ctx, decodeAlertText(bytes), url, maxAgeMinutes);
