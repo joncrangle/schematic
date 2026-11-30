@@ -277,6 +277,21 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     ["a transit centre bay label", "Fictional Transit Centre Bay - 4", "4", false],
     ["the first of two bays", "Buses leave from Bays 5 and 6", "5", false],
     ["the second of two bays", "Buses leave from Bays 5 and 6", "6", false],
+    ["an id glued after a route number and a connector", "M2andM3 detour", "M3", true],
+    ["a labelled list joined by a glued connector", "RoutesN1andN2 detoured", "N2", true],
+    ["a branch letter before a glued connector", "N1XandN2 detoured", "N2", true],
+    ["an id glued after a standalone connector", "andN7 detoured", "N7", true],
+    ["a shuttle label glued to a prefixed id", "ShuttleN7 detour", "N7", true],
+    ["a plural shuttle label glued to a prefixed id", "ShuttlesN7 detour", "N7", true],
+    ["a word ending in a connector", "BrandM1 buses detoured", "M1", false],
+    ["a prefixed id after a glued connector", "M2andSIM1 detoured", "M1", false],
+    ["a singular bay pair", "Board at Bay 5 & 6", "6", false],
+    ["the middle of a bay list", "Buses leave from Bays 5, 6 and 7", "6", false],
+    ["the end of a bay list", "Buses leave from Bays 5, 6 and 7", "7", false],
+    ["the end of a serial-comma bay list", "Buses leave from Bays 5, 6, and 7", "7", false],
+    ["a route after a bay list", "Buses leave from Bays 5 and 6; Route 7 detoured", "7", true],
+    ["a route after a comma following one bay", "Board at Bay 5, 7 detoured", "7", true],
+    ["a route after a comma closing a bay list", "From Bays 5 and 6, 7 detoured", "7", true],
   ])("matches %s correctly: '%s' for route %s -> %s", (...row) => {
     const [, text, routeId, shouldMatch, description = text] = row;
     const alerts = [makeAlert({ title: text, description })];

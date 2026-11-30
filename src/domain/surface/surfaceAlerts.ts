@@ -185,10 +185,12 @@ export function createPatternCache(
   };
 }
 
+const BAY_NUMBER = "[ \\t:#-]*\\d+[ \\t]*";
 // A bay is a platform label only where one can start; "North Bay 3" names a place.
 const BAY_LABEL =
   "(?:^|[-:]|\\b(?:at|from|to|stn\\.?|station|terminal|transit cent(?:er|re)|platform|gate))" +
-  "[ \\t]*\\bbay(?:s(?:[ \\t:#-]*\\d+[ \\t]*(?:and|&))?)?[ \\t:#-]*";
+  // A comma after a list's "and" ends it, so a route written next is kept.
+  `[ \\t]*\\bbay(?:s(?:${BAY_NUMBER},)*)?(?:${BAY_NUMBER}(?:,[ \\t]*)?(?:and|&))*[ \\t:#-]*`;
 
 // Whole route tokens: never part of a longer number ("9" in "95"), a street
 // ordinal, a bay label, or another prefixed route ("M1" in "SIM1"). Letters may
@@ -199,7 +201,8 @@ const routeTokenPattern = createPatternCache((key) => {
     ? // A clock hour after "bay" ("Thunder Bay 2:30") is not a route either.
       `(?<!\\d|${BAY_LABEL})(?!(?<=\\bbays?[ \\t]+)${key}:[0-5]\\d)`
     : /^\p{L}.*\d/u.test(key)
-      ? "(?:(?<![\\p{L}\\d])|(?<=routes?|rtes?|rts?|bus|buses))"
+      ? // A label or a list's "and" may be glued on ("M2andM3"); "BrandM1" is neither.
+        "(?:(?<![\\p{L}\\d])|(?<=routes?|rtes?|rts?|bus|buses|shuttles?|(?:(?<![\\p{L}\\d])|\\d\\p{L}?)and))"
       : "(?<!\\d)";
   // Only the number's own ordinal suffix excludes it ("21st", "8TH"), so
   // "5St. Clair" is route 5 glued to a street name. A route label before the
