@@ -1,6 +1,6 @@
 import { Effect, Schema } from "effect";
 import { describe, expect, it } from "vitest";
-import { AlertSourceSchema } from "~/agencies/types";
+import { AlertInterpretationRuleSchema, AlertSourceSchema } from "~/agencies/types";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import { decodeGtfsRealtimeFeed } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { decodeGtfsRealtimeJsonAlertFeed } from "~/infrastructure/realtime/gtfsRealtimeJsonDecoder";
@@ -210,15 +210,31 @@ describe("a bare PascalCase alert list", () => {
       ],
       manifest: {
         alertInterpretation: {
+          standingNotices: ["Mind the gap."],
           rules: [
             {
+              priority: 3,
               match: { textIncludes: ["closed"] },
+              result: { kind: "suspension", severity: "severe" },
+            },
+            {
+              priority: 2,
+              match: { effects: ["NO_SERVICE"] },
+              result: { kind: "suspension", severity: "severe" },
+            },
+            {
+              priority: 1,
+              match: { textIncludes: ["gap"] },
               result: { kind: "suspension", severity: "severe" },
             },
           ],
         },
       },
-      stationIndex: makeStationSchematic(["Hub", "Pier"]).stationIndex,
+      // Each station has two platforms, so one listed alone is part of its station.
+      stationIndex: makeStationSchematic(["Hub", "Pier"]).stationIndex!.map((station) => ({
+        ...station,
+        platformIds: [...station.platformIds, `${station.schematicId}-north`],
+      })),
       fetch: async () => new Response(JSON.stringify(document)),
       now: () => now,
       timeZone: "UTC",
@@ -296,6 +312,7 @@ describe("a bare PascalCase alert list", () => {
     ["station", [{ StopId: "hub" }], [{ StopId: "pier" }], undefined],
     ["route", [{ RouteId: "R1" }], [{ RouteId: "R2" }], undefined],
     ["effect", [{ StopId: "hub" }], [{ StopId: "hub" }], 1],
+    ["trip", [{ Trip: { TripId: "t1" } }], [{ Trip: { TripId: "t2" } }], undefined],
   ])(
     "separates notices with one text that differ by %s",
     async (_name, selectors, otherSelectors, otherEffect) => {
@@ -312,6 +329,113 @@ describe("a bare PascalCase alert list", () => {
       expect(new Set(snapshot.alerts.map((alert) => alert.id)).size).toBe(2);
     },
   );
+
+  it("drops route scope from every part of an operator-wide notice", async () => {
+    const snapshot = await Effect.runPromise(
+      list([staffNotice(1, "Station closed.", [operator, { ...hub, RouteId: "R1" }])]),
+    );
+
+    expect(snapshot.alerts[0]!.targets).toEqual([
+      { station: expect.objectContaining({ stationId: "hub" }) },
+    ]);
+  });
+
+  it.each([
+    ["a stated loss of service at one platform", 1, "Boarding changes."],
+    ["loss wording at one platform", undefined, "Platform closed."],
+  ])("never reduces %s", async (_name, effect, description) => {
+    const notice = staffNotice(1, description, [{ StopId: "hub-north" }]);
+    const snapshot = await Effect.runPromise(
+      list([{ ...notice, Alert: { ...notice.Alert, Effect: effect } }]),
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ scope: "station", severity: "severe" }]);
+  });
+
+  it.each([
+    [1, "severe", "line"],
+    [3, "degraded", "trip"],
+  ])("reads a trip notice with effect %s as %s", async (effect, severity, scope) => {
+    const notice = staffNotice(1, "Train closed.", [{ RouteId: "R1", Trip: { TripId: "t1" } }]);
+    const snapshot = await Effect.runPromise(
+      list([{ ...notice, Alert: { ...notice.Alert, Effect: effect } }]),
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ severity }]);
+    expect(snapshot.alerts[0]!.scope === "trip").toBe(scope === "trip");
+  });
+
+  it.each([
+    ["the exact reminder", "", "Mind the gap.", undefined, true, "degraded"],
+    ["the reminder with no effect stated", "", "Mind the gap.", 10, true, "degraded"],
+    ["a stated delay", "", "Mind the gap.", 3, undefined, "severe"],
+    [
+      "a reminder title over other text",
+      "Mind the gap.",
+      "Closed.",
+      undefined,
+      undefined,
+      "severe",
+    ],
+  ])("reads %s", async (_name, header, description, effect, standing, severity) => {
+    const notice = staffNotice(1, description, [operator]);
+    const snapshot = await Effect.runPromise(
+      list([{ ...notice, Alert: { ...notice.Alert, HeaderText: text(header), Effect: effect } }]),
+    );
+
+    expect(snapshot.alerts[0]!.standing).toBe(standing);
+    expect(snapshot.alerts[0]!.severity).toBe(severity);
+  });
+
+  it.each([
+    ["standard keys", undefined],
+    ["PascalCase keys", "pascal-case" as const],
+  ])(
+    "keeps another agency's operator selector from widening its stop scope (%s)",
+    async (_name, jsonKeys) => {
+      const selectors = [{ agency_id: "x" }, { agency_id: "x", stop_id: "hub" }];
+      const header = { gtfs_realtime_version: "2.0" };
+      const alert = { informed_entity: selectors, header_text: { translation: [{ text: "Hub" }] } };
+      const document = jsonKeys
+        ? {
+            Header: { GtfsRealtimeVersion: "2.0" },
+            Entities: [
+              {
+                Id: "a",
+                Alert: {
+                  InformedEntity: [{ AgencyId: "x" }, { AgencyId: "x", StopId: "hub" }],
+                  HeaderText: text("Hub"),
+                },
+              },
+            ],
+          }
+        : { header, entity: [{ id: "a", alert }] };
+      const snapshot = await Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "fictional",
+          sources: [{ type: "gtfs-rt", url: "https://sample.test/feed", format: "json", jsonKeys }],
+          stationIndex: makeStationSchematic(["Hub"]).stationIndex,
+          fetch: async () => new Response(JSON.stringify(document)),
+          now: () => now,
+          timeZone: "UTC",
+          hostingTarget: "self-hosted",
+        }),
+      );
+
+      expect(snapshot.alerts).toMatchObject([{ scope: "station" }]);
+    },
+  );
+
+  it("rejects a text pattern that is not a regular expression", () => {
+    const declare = Schema.decodeUnknownSync(AlertInterpretationRuleSchema);
+    const rule = (pattern: string) => ({
+      match: { textPatterns: [pattern] },
+      result: { kind: "delay", severity: "degraded" },
+    });
+
+    expect(() => declare(rule("("))).toThrow();
+    expect(() => declare(rule("closed"))).not.toThrow();
+  });
 
   it.each([
     ["protobuf", { format: "protobuf" as const, jsonKeys: "pascal-case" as const }],

@@ -169,7 +169,14 @@
             "\\b(?:must|should|please|needs? to|ha(?:ve|s) to|will have to|asked to|required to|advised to) (?:[\\p{L}]+ ){0,2}?(?:transfer|board|exit|disembark|deboard|detrain|alight)\\b",
             "\\b(?:detrain\\w*|deboard\\w*)\\b",
             "\\b(?:only|single[ -]?track\\w*|(?:one|1)[ -]track|shar(?:e|es|ed|ing) (?:one|a|the same) track|turn(?:s|ed|ing)?[ -]?(?:back|around)|short[ -]?turn\\w*|truncat\\w*|interrupt\\w*|paus(?:e|es|ed|ing)|postpon\\w*|scrap(?:s|ped|ping)?|shelv\\w*|ground(?:ed|ing)|pulled|called[ -]off|remov\\w*|relocat\\w*|mov(?:e|es|ed|ing))\\b",
-            "\\b(?:struck|strikes?|collisions?|fatalit\\w*|derail\\w*|fires?|evacuat\\w*|emergency|police activity|trespass\\w*)\\b"
+            "\\b(?:struck|strikes?|collisions?|fatalit\\w*|derail\\w*|fires?|evacuat\\w*|emergency|police activity|trespass\\w*)\\b",
+            "\\b(?:down|curtail\\w*|axed?|axing|scrubbed|scrubbing|cncl\\w*|cnl\\w*|cnx\\w*|cxl\\w*|canx\\w*|off today|delet(?:e|es|ed|ing|ion)|retir(?:e|es|ed|ing)|sidelin\\w*)\\b",
+            "\\b(?:standstill|stationary|waiting|standing|parked|walk-?outs?)\\b",
+            "\\b(?:sail(?:s|ed|ing)? past|roll(?:s|ed|ing)? (?:through|thru|past)|leav(?:e|es|ing) out|left out|originat\\w*|revers(?:e|es|ed|ing|al)|turn(?:s|ed|ing)? away)\\b",
+            "\\b(?:locked|prohibit\\w*|off[ -]limits|forbidden|barred|no access)\\b",
+            "\\b(?:coach(?:es)?|vans?|another way|find (?:other|alternate|alternative)|use (?:[\\p{L}\\p{N}]+ ){0,3}?(?:route|light rail|bart|muni|vta|samtrans))\\b",
+            "\\b(?:broken|unusable|out of order|fail(?:s|ed|ing|ure|ures)?)\\b",
+            "\\b(?:dead|frozen|service gaps?|off the (?:line|tracks?)|combin(?:e|es|ed|ing))\\b"
           ]
         },
         "result": {
@@ -178,9 +185,31 @@
         }
       },
       {
-        "priority": 300,
+        "priority": 390,
         "match": {
           "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 350,
+        "match": {
+          "textPatterns": [
+            "\\b(?:delay(?:s|ed|ing)?|(?:running|runs) late|(?:minutes?|mins?) late|behind schedule)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 340,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "NO_EFFECT", "OTHER_EFFECT"]
         },
         "result": {
           "kind": "suspension",
@@ -206,10 +235,7 @@
             "SIGNIFICANT_DELAYS",
             "ADDITIONAL_SERVICE",
             "MODIFIED_SERVICE",
-            "OTHER_EFFECT",
-            "UNKNOWN_EFFECT",
             "STOP_MOVED",
-            "NO_EFFECT",
             "ACCESSIBILITY_ISSUE"
           ]
         },

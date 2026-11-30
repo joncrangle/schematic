@@ -95,10 +95,16 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
     route and trip scope.
   - A notice naming no stop, or covering the operator, is never narrowed to a
     station or segment by its wording.
+  - Listed platforms never reduce a notice to a partial-platform delay, and a
+    `NO_SERVICE` notice naming trips is not capped as a trip restriction.
   - Its normalized text, effect and bounding selectors are its incident, so
     notices sharing a header or having none all push and never merge. A numeric
     ID is a row number that changes between reads, so a hash of that content
     replaces it. A text ID is kept.
+  - An edit therefore looks like one notice leaving. No recovery is sent while a
+    hashed notice still reaches the rider's target: a severe one closes the old
+    delivery silently, and a lesser one holds it until that notice leaves too.
+    The same text under other selectors closes it silently.
   - Anything but an array of alert entities fails the source; pair it with
     `emptyIsStale` when the list should never be empty. The daemon does not relay
     this form.
@@ -711,9 +717,9 @@ such as every negative contraction with or without an apostrophe, or every tense
 of a verb, which a phrase list always leaves gaps in.
 
 `standingNotices` lists the exact texts of permanent rider reminders. A notice
-saying only one of them, and not rated severe, no longer holds back an all-clear
-for a station. It still displays and keeps its severity. Any added or changed
-wording ends the match.
+saying only one of them, with no effect, `NO_EFFECT` or `UNKNOWN_EFFECT`, is
+`degraded` information ahead of every rule and no longer holds back an all-clear
+for a station. Any added or changed wording ends the match.
 
 ```json
 "alertInterpretation": {

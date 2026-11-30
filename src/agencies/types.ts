@@ -1513,8 +1513,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   /** No wording, effect or platform reading rates this agency's notices lower. */
   minimumSeverity: Schema.optional(Schema.Literal("severe")),
   /**
-   * Exact texts of permanent rider reminders. A notice saying only one of them, and not
-   * rated severe, no longer holds back all-clears. Any other wording is unaffected.
+   * Exact texts of permanent rider reminders. A notice saying only one of them, with no
+   * stated effect, is degraded and no longer holds back all-clears.
    */
   standingNotices: Schema.optional(NonEmptyStringArraySchema),
   routeIdNormalization: Schema.optional(RouteIdNormalizationSchema),
@@ -2255,6 +2255,8 @@ export type AlertPeriodValue = Schema.Schema.Type<typeof AlertPeriodSchema>;
 
 export const GenericAlertSchema = Schema.Struct({
   id: NonBlankStringSchema,
+  /** Rated as published: listed platforms don't make it a partial-platform impact. */
+  statedImpact: Schema.optional(Schema.Literal(true)),
   /** Optional canonical source identity shared by explicitly grouped language variants. */
   incidentIdentity: Schema.optional(
     Schema.Struct({

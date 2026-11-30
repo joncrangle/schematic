@@ -13,6 +13,7 @@ import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
+import { listedNoticeId } from "~/domain/alerts/listedNotice";
 import {
   ADVISORY_BOARD_NAMESPACE,
   alertImpact,
@@ -403,25 +404,28 @@ function mergeSharedIds(alerts: readonly GenericAlert[]): GenericAlert[] {
  * Text, effect and published selectors name a listed notice, and its id follows them.
  * A publisher's row number changes between reads, so it must not repeat a push or
  * announce a recovery. A notice naming no stop was published wider, so its wording
- * may not narrow it.
+ * may not narrow it, and listed platforms never reduce what it says.
  */
 function asListedNotice(alert: GenericAlert, sourceUrl: string): GenericAlert {
   // An operator-wide notice's listed stops bound nothing, so a changed list is no new notice.
   const stops = alert.stopScoped === false ? [] : (alert.affectedStations ?? []);
-  const content = JSON.stringify([
-    normalizedNoticeText(alert.title),
-    normalizedNoticeText(alert.description),
+  const text = [normalizedNoticeText(alert.title), normalizedNoticeText(alert.description)];
+  const content = [
+    ...text,
     alert.effect ?? "",
     [...(alert.routeIds ?? [])].sort(),
     [...stops].sort(),
     [...(alert.tripIds ?? [])].sort(),
-  ]);
+  ];
   // A text id is the publisher's own identity, which an edit keeps.
   const rowNumber = /^\d+$/u.test(alert.id);
   return {
     ...alert,
-    id: rowNumber ? stableAlertFallbackId(ADVISORY_BOARD_NAMESPACE, sourceUrl, content) : alert.id,
-    incidentIdentity: { namespace: ADVISORY_BOARD_NAMESPACE, value: content },
+    id: rowNumber ? listedNoticeId(sourceUrl, text, content) : alert.id,
+    incidentIdentity: { namespace: ADVISORY_BOARD_NAMESPACE, value: JSON.stringify(content) },
+    statedImpact: true,
+    // Lost service stays severe even when the notice names only trips.
+    ...(alert.effect === "NO_SERVICE" ? { tripScoped: undefined } : {}),
     ...(alert.affectedStations?.length ? {} : { stopScoped: false }),
   };
 }

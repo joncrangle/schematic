@@ -186,8 +186,13 @@ function textPattern(source: string): RegExp {
   return pattern;
 }
 
-/** Every published text must be the one declared reminder, so added wording ends the match. */
+/**
+ * Every published text must be the one declared reminder, so added wording ends the match,
+ * and so does any effect that states an impact.
+ */
 function isStandingNotice(alert: GenericAlert, notices: readonly string[] | undefined): boolean {
+  const effect = effectName(alert.effect);
+  if (effect && effect !== "NO_EFFECT" && effect !== "UNKNOWN_EFFECT") return false;
   const texts = [alert.title === PLACEHOLDER_ALERT_TITLE ? "" : alert.title, alert.description]
     .map((text) => normalizedNoticeText(text))
     .filter(Boolean);
@@ -276,11 +281,14 @@ function classifyEvidence(
 ): AlertClassification {
   const structured = structuredEffect(alert.effect);
 
+  if (isStandingNotice(alert, interpretationConfig(options).standingNotices)) {
+    return { kind: "information", severity: "degraded" };
+  }
   // When an alert only closes a subset of platforms at multi-platform stations
   // (and other platforms remain open), it is a platform relocation or partial closure.
   // A published non-suspension effect already states the alert's meaning.
   const partialStations =
-    !structured || structured.kind === "suspension"
+    !alert.statedImpact && (!structured || structured.kind === "suspension")
       ? partiallyClosedStations(alert.affectedStations, options.stationIndex)
       : undefined;
   if (!partialStations) return classifyStatement(alert, options, baselineRules, structured);
@@ -1138,7 +1146,7 @@ function toAgencyAlert(
     scope: isSystemwide ? "network" : scope,
     // Absent rather than empty, so an unmerged alert keeps the client contract.
     ...(severeCopies && { severeCopies }),
-    ...(severity !== "severe" && isStandingNotice(normalizedAlert, config.standingNotices)
+    ...(isStandingNotice(normalizedAlert, config.standingNotices)
       ? { standing: true as const }
       : {}),
     serviceChange: interpretation.serviceChange,
