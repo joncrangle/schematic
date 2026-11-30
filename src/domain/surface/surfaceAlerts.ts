@@ -185,18 +185,27 @@ export function createPatternCache(
   };
 }
 
+// A bay is a platform label only where one can start; "North Bay 3" names a place.
+const BAY_LABEL =
+  "(?:^|[-:]|\\b(?:at|from|to|stn\\.?|station|terminal|transit cent(?:er|re)|platform|gate))" +
+  "[ \\t]*\\bbay(?:s(?:[ \\t:#-]*\\d+[ \\t]*(?:and|&))?)?[ \\t:#-]*";
+
 // Whole route tokens: never part of a longer number ("9" in "95"), a street
 // ordinal, a bay label, or another prefixed route ("M1" in "SIM1"). Letters may
 // otherwise touch the token, as operators glue branches and words onto ids.
 // Route ids are a small finite set, so hot loops never recompile.
 const routeTokenPattern = createPatternCache((key) => {
   const start = /^\d/.test(key)
-    ? "(?<!\\d|\\bbays?[ \\t]*#?[ \\t]*)"
+    ? // A clock hour after "bay" ("Thunder Bay 2:30") is not a route either.
+      `(?<!\\d|${BAY_LABEL})(?!(?<=\\bbays?[ \\t]+)${key}:[0-5]\\d)`
     : /^\p{L}.*\d/u.test(key)
-      ? "(?:(?<![\\p{L}\\d])|(?<=route|rte))"
+      ? "(?:(?<![\\p{L}\\d])|(?<=routes?|rtes?|rts?|bus|buses))"
       : "(?<!\\d)";
-  const end = /\d$/.test(key) ? "(?!\\d|(?:st|nd|rd|th)(?!\\p{L}))" : "(?!\\d)";
-  return new RegExp(`${start}${key}${end}`, "iu");
+  // "Route 5St. Clair" is the route glued to a street name, not an ordinal.
+  const end = /\d$/.test(key)
+    ? `(?!\\d)(?:(?<=\\broute ${key})|(?!(?:st|nd|rd|th)(?!\\p{L})))`
+    : "(?!\\d)";
+  return new RegExp(`${start}${key}${end}`, "imu");
 });
 
 /**
@@ -303,7 +312,8 @@ function matchRouteAlerts(
       }
     }
 
-    const text = `${alert.title} ${alert.description || ""}`.toLowerCase();
+    // A line break keeps a title's last word from labelling the description's first number.
+    const text = `${alert.title}\n${alert.description || ""}`.toLowerCase();
 
     // Secondary text safety check for elevator/escalator outages
     if (

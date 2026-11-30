@@ -261,8 +261,22 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     ["a route label glued to a prefixed id", "RouteN7 detour", "N7", true],
     ["a longer prefixed id", "SIM1 buses detoured", "M1", false],
     ["a glued word after a lettered id", "XM3 and M3Cand more detoured", "M3C", true],
-  ])("matches %s correctly: '%s' for route %s -> %s", (_case, text, routeId, shouldMatch) => {
-    const alerts = [makeAlert({ title: text, description: text })];
+    ["a number opening the description", "Detour at Crystal Bay", "5", true, "5 buses detoured"],
+    ["a plural route label glued to a prefixed id", "RoutesN7 detoured", "N7", true],
+    ["a short route label glued to a prefixed id", "RtN1 detoured", "N1", true],
+    ["a bus label glued to a prefixed id", "BusN1 detoured", "N1", true],
+    ["another longer prefixed id", "BXM1 buses detoured", "M1", false],
+    ["a labelled route glued to a street name", "Route 5St. Clair closed", "5", true],
+    ["a place name ending in bay", "North Bay 3 suspended", "3", true],
+    ["a clock time after bay", "Thunder Bay 2:30 trip cancelled", "2", false],
+    ["a bay label opening the description", "Stop change", "2", false, "Bay 2 is closed"],
+    ["a station bay label", "Fictional Station Bay: 6 closed", "6", false],
+    ["a transit centre bay label", "Fictional Transit Centre Bay - 4", "4", false],
+    ["the first of two bays", "Buses leave from Bays 5 and 6", "5", false],
+    ["the second of two bays", "Buses leave from Bays 5 and 6", "6", false],
+  ])("matches %s correctly: '%s' for route %s -> %s", (...row) => {
+    const [, text, routeId, shouldMatch, description = text] = row;
+    const alerts = [makeAlert({ title: text, description })];
     const matched = matchAlertsForRoute(routeId, alerts);
     expect(matched.length > 0).toBe(shouldMatch);
   });
