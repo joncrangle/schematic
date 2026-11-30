@@ -2537,6 +2537,12 @@ describe("notification recovery regressions", () => {
     startsAt: now,
     updatedAt: now,
   };
+  const lineBSuspension: AgencyAlert = {
+    ...lineASuspension,
+    id: "elsewhere-alert",
+    affectedLineIds: ["B"],
+    title: "Line B suspended",
+  };
   const partialSnapshot = (alerts: AgencyAlert[]): AgencySnapshot => ({
     ...emptyLiveSnapshot,
     freshness: "stale",
@@ -2703,18 +2709,18 @@ describe("notification recovery regressions", () => {
   });
 
   it.each([
-    { history: "the rider's language", locale: "en-CA", inCommute: true, alerts: [] },
-    { history: "an old language", locale: "fr-CA", inCommute: true, alerts: [] },
+    { history: "the rider's language", locale: "en-CA", inCommute: true, replacements: [] },
+    { history: "an old language", locale: "fr-CA", inCommute: true, replacements: [] },
     {
       history: "an old language replaced by a new send",
       locale: "fr-CA",
       inCommute: true,
-      alerts: [lineASuspension],
+      replacements: [lineASuspension],
     },
-    { history: "a closed commute window", locale: "en-CA", inCommute: false, alerts: [] },
+    { history: "a closed commute window", locale: "en-CA", inCommute: false, replacements: [] },
   ] as const)(
     "recovers and clears nothing on a partial read with $history",
-    async ({ locale, inCommute, alerts }) => {
+    async ({ locale, inCommute, replacements }) => {
       const { sent, layer } = evaluatorHarness();
 
       await Effect.runPromise(
@@ -2735,7 +2741,11 @@ describe("notification recovery regressions", () => {
             alertId: "other-alert",
           });
 
-          const summary = yield* evaluator.evaluateAndDispatch(partialSnapshot([...alerts]), now);
+          // An eligible alert elsewhere carries the read past the nothing-to-send return.
+          const summary = yield* evaluator.evaluateAndDispatch(
+            partialSnapshot([lineBSuspension, ...replacements]),
+            now,
+          );
 
           expect(summary.clearedPushesSent).toBe(0);
           for (const alertId of ["ended-alert", "other-alert"]) {
@@ -2746,9 +2756,42 @@ describe("notification recovery regressions", () => {
         }).pipe(Effect.provide(layer)),
       );
 
-      expect(sent).toHaveLength(alerts.length);
+      expect(sent).toHaveLength(replacements.length);
     },
   );
+
+  it("sends one all-clear only once a partial read is followed by an empty live read", async () => {
+    const { sent, layer } = evaluatorHarness();
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(makeSubscription("rider"));
+        const reads = [
+          partialSnapshot([lineASuspension]),
+          { ...emptyLiveSnapshot, alerts: [lineASuspension] },
+          emptyLiveSnapshot,
+          emptyLiveSnapshot,
+        ];
+
+        const pushes: [number, number][] = [];
+        for (const [tick, snapshot] of reads.entries()) {
+          const summary = yield* evaluator.evaluateAndDispatch(snapshot, now + tick * 60_000);
+          pushes.push([summary.activePushesSent, summary.clearedPushesSent]);
+        }
+
+        expect(pushes).toEqual([
+          [1, 0],
+          [0, 0],
+          [0, 1],
+          [0, 0],
+        ]);
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(sent).toHaveLength(2);
+  });
 
   it("logs a recipient storage failure and continues with other recipients", async () => {
     let failLegacyCleanup = false;
