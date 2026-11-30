@@ -44,6 +44,12 @@ export interface PushRegistrationPolicy {
 /** How long an owed push, or a held row no commute window can serve, is kept. */
 export const UNSENDABLE_DELIVERY_RETENTION_MS = 8 * 24 * 60 * 60 * 1000;
 
+/** A row with this many merged IDs cannot know them all, so it holds on any ongoing notice. */
+export const MERGED_ALERT_ID_LIMIT = 32;
+
+/** A merged ID is dropped once complete reads have lacked it for this long. */
+export const MERGED_ID_ABSENCE_MS = 5 * 60 * 1000;
+
 export type AlertDeliveryStatus =
   | "active_sent"
   | "cleared_sent"
@@ -77,6 +83,10 @@ export interface AlertDeliveryRecord {
   readonly lapsedSince?: number;
   /** Other upstream IDs merged into this notice; any of them still listed holds the row. */
   readonly mergedAlertIds?: readonly string[];
+  /** When a complete read first lacked each merged ID that has not been seen since. */
+  readonly mergedAbsentSince?: Readonly<Record<string, number>>;
+  /** Writes to the stored row, as read; a batched write based on an older one merges. */
+  readonly revision?: number;
 }
 
 export interface PushPayload {

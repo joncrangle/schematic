@@ -84,7 +84,8 @@ yesterday's eligibility. Each file is limited to 5 MiB; replay accepts at most
 1,000 alerts and 1,000 delivery rows. Omit `--deliveries` for an empty baseline.
 For dedupe/recovery, export only that subscription's rows with `agencyId`,
 `alertId`, `incidentKey`, `status`, `deliveredAt`, and optional `lineId`,
-`routeId`, and `lapsedSince`.
+`routeId`, `lapsedSince`, `mergedAlertIds`, `mergedAbsentSince` and `revision`.
+Omitting the merged IDs can make a replay send an all-clear that production held.
 The command's accepted pushes are hypothetical mock results.
 
 ## Production correlation
@@ -122,7 +123,8 @@ than eight days. SQL-backed repositories run these cleanup statements at most
 once per binding per day in each worker isolate or self-hosted process. The first
 read after that interval spends nine additional queries from the invocation
 budget. A cold adapter also spends one query to create the terminal
-index, plus one `ALTER TABLE` query when an existing delivery table lacks a column.
+index, plus one `ALTER TABLE` query for each column an existing delivery table
+lacks and one to drop a replaced trigger.
 These bootstrap statements are charged to the same invocation budget. A
 returning client recreates its row on its next registration sync.
 
@@ -155,10 +157,10 @@ days outlasts a weekly commute window, and none of these send an all-clear. The 
 rollout may remove a backlog of old terminal rows; those deletions and index
 maintenance count toward D1's billed row writes.
 
-Workers separately bound notification SQL to D1's
-[50 queries per invocation on Free](https://developers.cloudflare.com/d1/platform/limits/).
-The same current-invocation repository accounts for bootstrap, subscription and
-ledger reads, batched active-history reads, cursor advancement, writes, and pruning.
+Workers separately bound notification SQL to D1's [50 queries per invocation on
+Free](https://developers.cloudflare.com/d1/platform/limits/). The same
+current-invocation repository accounts for bootstrap, subscription and ledger
+reads, batched active-history reads, cursor advancement, writes, and pruning.
 Before transport, it reserves five queries: one atomic delivery claim and four
 for the largest outcome. An accepted active/recovery send records the ledger,
 clears retry state, and releases its claim. A rejected send records retry state
@@ -167,8 +169,14 @@ tombstone and deletes the subscription. An expired endpoint uses the tombstone
 and delete pair; its claim expires with the short lease. Rejected, failed, or
 budget-deferred attempts return unused capacity. Exhausted work fails before
 transport; later invocations retry with fresh capacity and rotate recipients.
-This bounds query count, not CPU or daily row quotas. A complete live source
-snapshot remains live when recipient work is deferred.
+Each agency read sends every recipient's current severe alerts first, then their
+late pushes and all-clears. It saves its other ledger changes in one batched
+write, and holds one query for it that any push may borrow and the next unspent
+query replaces. A run that stops early records every push it did not reach as
+`push_owed`. If another consumer takes every query before one can be held, or
+storage fails, a later read records what it can still see. This bounds query
+count, not CPU or daily row quotas. A complete live source snapshot remains live
+when recipient work is deferred.
 
 Claim acquisition checks persisted retry time as well as the delivery ledger,
 so an older subscription snapshot held by another agency cannot bypass backoff.
@@ -197,16 +205,18 @@ the affected subscription ID, obtained from the rider's existing registration:
 bunx wrangler d1 execute DB_NOTIFICATIONS --remote --command \
   "SELECT timezone, favourite_lines_json, favourite_stations_json, favourite_routes_json, commute_schedules_json FROM push_subscriptions WHERE id = '<subscription-id>'"
 bunx wrangler d1 execute DB_NOTIFICATIONS --remote --command \
-  "SELECT agency_id, alert_id, incident_key, line_id, route_id, status, delivered_at, lapsed_since FROM alert_deliveries WHERE subscription_id = '<subscription-id>' AND agency_id = 'ttc' ORDER BY delivered_at DESC LIMIT 100"
+  "SELECT agency_id, alert_id, incident_key, line_id, route_id, status, delivered_at, lapsed_since, merged_alert_ids, merged_absent_since, revision FROM alert_deliveries WHERE subscription_id = '<subscription-id>' AND agency_id = 'ttc' ORDER BY delivered_at DESC LIMIT 100"
 ```
 
-Project these facts into the replay schema locally. Do not select or print
-endpoint/key columns. The ledger records accepted active/recovery sends, not
-failed attempts or device display. `cleared_silent` records a row closed without
-an all-clear, for example outside a commute window; it preserves the last
-accepted push's `delivered_at` and does not mean a recovery notification was
-sent. For accepted sends, `delivered_at` is the evaluator's supplied time; the
-push diagnostic's `observedAt` is the response observation time.
+Project these facts into the replay schema locally: `merged_alert_ids` and
+`merged_absent_since` hold JSON text, empty when unset, and a zero
+`lapsed_since` means unset. Do not select or print endpoint/key columns. The
+ledger records accepted active/recovery sends, not failed attempts or device
+display. `cleared_silent` records a row closed without an all-clear, for example
+outside a commute window; it preserves the last accepted push's `delivered_at`
+and does not mean a recovery notification was sent. For accepted sends,
+`delivered_at` is the evaluator's supplied time; the push diagnostic's
+`observedAt` is the response observation time.
 
 Observe current Worker events with `bunx wrangler tail`. Historical events may
 require separate dashboard access under the Worker's Observability/trigger
@@ -259,12 +269,20 @@ A complete live read holds a delivered row, sending no all-clear and keeping it
   ID, and a copy that later splits off again still holds it while listed and
   active. An upcoming notice also holds the row unless one of its windows ended
   after the push, so a postponed start holds and the gap between published
-  windows recovers. A row sharing an incident key with a held row, or with a row
-  whose upstream ID is still severe, is held with it.
+  windows recovers. A merged upcoming notice always holds, because its windows
+  cannot be told apart. A row sharing an incident key with a held row, or with a
+  row whose upstream ID is still severe, is held with it.
 - A severe or held notice still reaches the row's line or route, and no other
   outstanding row for that target can send the all-clear. A held network-scope
-  notice reaches every target. A row with no line or route waits for every held
-  row.
+  notice reaches every target, and so does a held trip-only notice that names no
+  route or line. A row with no line or route waits for every held row.
+
+A complete read in the row's language records in `merged_absent_since` when it
+first lacks a merged ID. A later complete read at least five minutes after that
+drops the ID, and any read that lists it again clears the mark, so an older
+evaluation that finishes late cannot drop an ID a newer read still lists. A row
+keeps at most 32 merged IDs. A full list cannot say which copies it left out, so
+it is never trimmed and the row holds while any notice in the feed is ongoing.
 
 Normal recovery applies on the first complete read where nothing holds the row.
 A notice the operator edits to say service resumed, but leaves published under
@@ -275,24 +293,30 @@ that turns severe again notifies again, under the same or a new upstream ID. A
 held row also keeps its all-clear through a closed commute window and through the
 disruptions that silence other rows, and sends it afterwards.
 
-A severe push that backoff, a rejection or a refused claim kept from a recipient
-inside the commute window is recorded as `push_owed`. Its `alert_id` reads
-`owed:<incident key>:<upstream ID>`. A later read sends it, after the current
-severe alerts and once any backoff has passed, while its notice is still
-published, even if it no longer rates severe. The text is the notice's current
-wording if that still reaches the recipient's line, route or favourites, and
-otherwise only names the target. Such a late push is recorded as held, and its
-claim is refused if the incident was delivered since it became owed. The row
-closes as `cleared_silent` once the incident is delivered, the rider receives
-newer wording of that notice, the favourite is removed, or the notice leaves a
-complete read. A notice that leaves before the backoff ends is therefore never
-sent. Owed notices block all-clears like held rows.
+A severe push that backoff, a rejection, a refused claim or an exhausted query
+budget kept from a recipient inside the commute window is recorded as
+`push_owed`. Its `alert_id` reads `owed:<incident key>:<upstream ID>`. A later
+read sends it, after every recipient's current severe alerts and once any
+backoff has passed, while its notice is still published, even if it no longer
+rates severe. A partial read sends it too when it lists the notice from a source
+that can push. The text is the notice's current wording if that still reaches
+the recipient's line, route or favourites, and otherwise only names the target.
+Such a late push is recorded as held, and its claim is refused if the incident
+was delivered since it became owed. The row closes as `cleared_silent` once the
+incident is delivered, the rider receives newer wording of that notice, the
+favourite is removed, or the notice leaves a complete read. A recipient with no
+favourite and no `active_sent` row for the agency is not evaluated, so that row
+waits for the eight-day cleanup, and restoring the favourite first can still
+send it. A notice that leaves before the backoff ends is never sent. Owed
+notices block all-clears like held rows.
 
-Owed, released and widened rows are saved in one query per agency after dispatch,
-also when dispatch fails. That query is set aside from the reserved capacity of a
-refused or rejected send, or reserved before dispatch when a recipient is already
-backing off, so a run that exhausts its budget still saves them. If storage itself
-fails, a later read records what it can still see.
+The batched write never reopens a closed row or replaces a newer delivery. Each
+row carries the `revision` it was read at. If the stored row has been written
+since, the batch cannot close it. The row is held instead, so its incident can
+push again, and keeps the merged IDs of both. A row either copy holds stays
+held. An accepted push likewise keeps a hold recorded while it was in flight and
+the IDs already on the row, and an all-clear is claimed only for a row unchanged
+since it was read. A batch too large for one D1 statement is split.
 
 A push rejection, or a recipient still backing off, skips the rest of that
 recipient's recovery. Rows whose incident has already left the severe set are
@@ -336,11 +360,12 @@ marker. Stale reads and temporarily partial reads, such as dropped entities or a
 failed source without that option, change no markers and retire nothing. Only
 these transitions write markers. A scheduled cycle runs this bookkeeping after
 every agency has dispatched, with whatever query budget remains. A partial read
-with nothing to push reads subscriptions or deliveries only for this
-bookkeeping, or because it shows a merged notice. It then records the copies on
-the rows that lack them, in the same deferred step and even when temporarily
-partial, since a later read may show them apart. A dropped entity can also
-change a merged alert's content key and send it again.
+with no severe alert and no ongoing notice from a source that can push reads
+subscriptions or deliveries only for this bookkeeping, or because it shows a
+merged notice. It then records the copies on the rows that lack them, in the
+same deferred step and even when temporarily partial, since a later read may
+show them apart. A dropped entity can also change a merged alert's content key
+and send it again.
 
 Any other incomplete read is stale: `snapshot-not-live` means no sends or ledger
 changes. Causes include a failed or unprovisioned source or advisory page
@@ -381,8 +406,11 @@ After a language change, a row whose upstream ID the new feed still lists moves
 to the new language instead of being retired, and sends its all-clear there. Any
 other row in the previous language closes silently once its incident leaves the
 rider's feed, even if it had closed other rows for the same target, so no
-all-clear may follow. Sending the same notice again under another line or route
-replaces its row, and the earlier target then gets no all-clear.
+all-clear may follow. A previous-language row kept because a severe notice still
+reaches its target is recorded as held once its own incident ends, so it cannot
+suppress that incident when it returns. Sending the same notice again under
+another line or route replaces its row, and the earlier target then gets no
+all-clear.
 
 Push rejection state lives in `push_subscription_retry_state`, separate from
 accepted delivery history. Each subscription has a consecutive retry count, a

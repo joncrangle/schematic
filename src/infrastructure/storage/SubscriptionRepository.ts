@@ -4,6 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import {
+  MERGED_ALERT_ID_LIMIT,
   UNSENDABLE_DELIVERY_RETENTION_MS,
   type AlertDeliveryRecord,
   type AlertDeliveryStatus,
@@ -61,6 +62,8 @@ export interface AlertDeliveryClaim {
   readonly expiresAt: number;
   /** For a late push: a delivery of this incident since then, lapsed or not, refuses it. */
   readonly deliveredSince?: number;
+  /** For an all-clear: a row written since it was read refuses it. */
+  readonly expectedRevision?: number;
 }
 
 export type AlertDeliveryClaimOutcome = Omit<AlertDeliveryRecord, "status"> & {
@@ -159,9 +162,10 @@ export interface SubscriptionRepositoryService {
   ) => Effect.Effect<void, SubscriptionStorageError>;
 
   /**
-   * Record several rows in one query, for bookkeeping that shares a bounded budget.
-   * A row written later than the given one, or closed at the same time, is left
-   * alone, and a row for a subscription that no longer exists is skipped.
+   * Record bookkeeping rows in as few queries as their size allows. A row for a newer
+   * delivery, or one already closed, is left alone, and so is a missing subscription.
+   * A row written since the given one was read keeps its state: it is not closed but
+   * held instead, stays held if either copy is, and keeps the merged IDs of both.
    */
   readonly recordDeliveries: (
     deliveries: readonly AlertDeliveryRecord[],
@@ -266,7 +270,12 @@ export function createMemorySubscriptionRepository(
   // in the row's incidentKey, resolved by the evaluator — never here.
   const storeDelivery = (delivery: AlertDeliveryRecord) => {
     const key = `${delivery.agencyId}:${delivery.alertId}:${delivery.subscriptionId}`;
-    deliveries.set(key, { ...delivery, locale: normalizeLocale(delivery.locale) });
+    const stored = deliveries.get(key);
+    deliveries.set(key, {
+      ...delivery,
+      locale: normalizeLocale(delivery.locale),
+      revision: stored ? (stored.revision ?? 0) + 1 : delivery.revision,
+    });
     if (delivery.status === "active_sent")
       lastDeliveredAt.set(delivery.subscriptionId, delivery.deliveredAt);
   };
@@ -408,15 +417,16 @@ export function createMemorySubscriptionRepository(
 
       recordDelivery: (delivery) => Effect.sync(() => storeDelivery(delivery)),
 
-      recordDeliveries: (rows) =>
+      recordDeliveries: (rows, terminalAt) =>
         Effect.sync(() => {
           const subscriberIds = new Set(Array.from(subscriptions.values(), (sub) => sub.id));
           for (const row of rows) {
             if (!subscriberIds.has(row.subscriptionId)) continue;
             const key = `${row.agencyId}:${row.alertId}:${row.subscriptionId}`;
             const stored = deliveries.get(key);
-            if (stored && !batchMayReplace(row, stored)) continue;
-            storeDelivery(row);
+            if (!stored) storeDelivery(row);
+            else if (batchMayReplace(row, stored))
+              storeDelivery(mergeBatched(row, stored, terminalAt));
           }
         }),
 
@@ -453,7 +463,9 @@ export function createMemorySubscriptionRepository(
             !existing.some(
               (delivery) =>
                 delivery.alertId === claim.alertId &&
-                normalizeLocale(delivery.locale) === claim.locale,
+                normalizeLocale(delivery.locale) === claim.locale &&
+                (claim.expectedRevision === undefined ||
+                  (delivery.revision ?? 0) === claim.expectedRevision),
             )
           ) {
             return false;
@@ -472,7 +484,19 @@ export function createMemorySubscriptionRepository(
           let recorded = false;
           if (delivery.status === "active_sent") {
             const rowKey = `${delivery.agencyId}:${delivery.alertId}:${delivery.subscriptionId}`;
-            deliveries.set(rowKey, { ...delivery, locale: normalizeLocale(delivery.locale) });
+            const stored = deliveries.get(rowKey);
+            const outstanding = stored?.status === "active_sent" ? stored : undefined;
+            deliveries.set(rowKey, {
+              ...delivery,
+              locale: normalizeLocale(delivery.locale),
+              // A newer read may have held or widened the row while this push was in flight.
+              lapsedSince:
+                (outstanding?.lapsedSince ?? 0) > delivery.deliveredAt
+                  ? outstanding!.lapsedSince
+                  : delivery.lapsedSince,
+              mergedAlertIds: unionAlertIds(delivery.mergedAlertIds, outstanding?.mergedAlertIds),
+              revision: stored ? (stored.revision ?? 0) + 1 : undefined,
+            });
             recorded = true;
           } else if (delivery.status === "cleared_sent") {
             for (const [rowKey, currentDelivery] of deliveries) {
@@ -487,6 +511,7 @@ export function createMemorySubscriptionRepository(
                   ...currentDelivery,
                   status: "cleared_sent",
                   deliveredAt: delivery.deliveredAt,
+                  revision: (currentDelivery.revision ?? 0) + 1,
                 });
                 recorded = true;
               }
@@ -592,14 +617,67 @@ export function createMemorySubscriptionRepository(
 const isTerminalStatus = (status: AlertDeliveryStatus) =>
   status === "cleared_sent" || status === "cleared_silent";
 
-/** A batched write never replaces a later row, or reopens one closed at the same time. */
+const isCurrentRead = (row: AlertDeliveryRecord, stored: AlertDeliveryRecord) =>
+  row.deliveredAt > stored.deliveredAt || (row.revision ?? 0) === (stored.revision ?? 0);
+
+/** A batched write never replaces a later delivery or reopens a closed row. */
 function batchMayReplace(row: AlertDeliveryRecord, stored: AlertDeliveryRecord): boolean {
   if (row.deliveredAt !== stored.deliveredAt) return row.deliveredAt > stored.deliveredAt;
   return isTerminalStatus(row.status) || !isTerminalStatus(stored.status);
 }
 
+/**
+ * What a permitted batched write leaves. After another write it keeps the held state of
+ * both, and a close it cannot apply holds the row so the incident can push again.
+ */
+function mergeBatched(
+  row: AlertDeliveryRecord,
+  stored: AlertDeliveryRecord,
+  terminalAt: number,
+): AlertDeliveryRecord {
+  const absentSince = row.deliveredAt > stored.deliveredAt ? row.absentSince : stored.absentSince;
+  if (isCurrentRead(row, stored)) return { ...row, absentSince };
+  return {
+    ...stored,
+    lapsedSince:
+      stored.lapsedSince ??
+      (isTerminalStatus(row.status) && stored.status === "active_sent"
+        ? terminalAt
+        : row.lapsedSince),
+    mergedAlertIds: unionAlertIds(stored.mergedAlertIds, row.mergedAlertIds),
+  };
+}
+
+function unionAlertIds(
+  first: readonly string[] | undefined,
+  second: readonly string[] | undefined,
+): readonly string[] | undefined {
+  const ids = [...new Set([...(first ?? []), ...(second ?? [])])].slice(0, MERGED_ALERT_ID_LIMIT);
+  return ids.length > 0 ? ids : undefined;
+}
+
+/** SQL for the ordered union of two stored ID lists, capped like `unionAlertIds`. */
+const sqlUnionAlertIds = (first: string, second: string) => `
+  (SELECT CASE WHEN COUNT(*) = 0 THEN '' ELSE json_group_array(id) END FROM (
+    SELECT value AS id FROM (
+      SELECT value, key AS position FROM json_each(NULLIF(${first}, ''))
+      UNION ALL
+      SELECT value, ${MERGED_ALERT_ID_LIMIT} + key FROM json_each(NULLIF(${second}, ''))
+    )
+    GROUP BY value ORDER BY MIN(position) LIMIT ${MERGED_ALERT_ID_LIMIT}
+  ))`;
+
 const encodeAlertIds = (ids: readonly string[] | undefined) =>
   ids?.length ? JSON.stringify(ids) : "";
+
+const encodeAbsentSince = (since: AlertDeliveryRecord["mergedAbsentSince"]) =>
+  since && Object.keys(since).length > 0 ? JSON.stringify(since) : "";
+
+function decodeAbsentSince(raw: string | undefined): AlertDeliveryRecord["mergedAbsentSince"] {
+  return raw
+    ? decodeStoredJson(raw, StoredAbsentSinceSchema, {}, "merged_absent_since")
+    : undefined;
+}
 
 function decodeAlertIds(raw: string | undefined): readonly string[] | undefined {
   return raw ? decodeStoredJson(raw, StoredAlertIdsSchema, [], "merged_alert_ids") : undefined;
@@ -613,6 +691,26 @@ function newRegistrationSalt(): string {
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
     byte.toString(16).padStart(2, "0"),
   ).join("");
+}
+
+/** D1 refuses a bound string over 2,000,000 bytes, so a large batch is split well below it. */
+const STATEMENT_PAYLOAD_LIMIT = 500_000;
+
+function statementChunks(rows: readonly (readonly unknown[])[]): string[] {
+  const encoder = new TextEncoder();
+  const chunks: string[][] = [[]];
+  let size = 0;
+  for (const row of rows) {
+    const json = JSON.stringify(row);
+    const bytes = encoder.encode(json).length + 1;
+    if (size + bytes > STATEMENT_PAYLOAD_LIMIT && chunks.at(-1)!.length > 0) {
+      chunks.push([]);
+      size = 0;
+    }
+    chunks.at(-1)!.push(json);
+    size += bytes;
+  }
+  return chunks.map((chunk) => `[${chunk.join(",")}]`);
 }
 
 /** Callers without a parseable IP share the empty-network key, which no real address produces. */
@@ -661,6 +759,8 @@ interface RawDeliveryRow {
   absent_since?: number;
   lapsed_since?: number;
   merged_alert_ids?: string;
+  merged_absent_since?: string;
+  revision?: number;
 }
 
 const StoredFavouriteLineRefsSchema = Schema.Array(FavouriteLineRefSchema);
@@ -668,6 +768,7 @@ const StoredFavouriteStationRefsSchema = Schema.Array(FavouriteStationRefSchema)
 const StoredFavouriteSurfaceRoutesSchema = Schema.Array(FavouriteSurfaceRouteRefSchema);
 const StoredCommuteSchedulesSchema = Schema.Array(CommuteScheduleSchema);
 const StoredAlertIdsSchema = Schema.Array(Schema.String);
+const StoredAbsentSinceSchema = Schema.Record(Schema.String, Schema.Number);
 
 function decodeStoredJson<S extends Schema.ConstraintDecoder<unknown>>(
   raw: string | null | undefined,
@@ -738,6 +839,8 @@ function ensureSubscriptionSchema(binding: D1DatabaseBinding, db = binding): Pro
       ["alert_deliveries", "absent_since", "INTEGER NOT NULL DEFAULT 0"],
       ["alert_deliveries", "lapsed_since", "INTEGER NOT NULL DEFAULT 0"],
       ["alert_deliveries", "merged_alert_ids", "TEXT NOT NULL DEFAULT ''"],
+      ["alert_deliveries", "merged_absent_since", "TEXT NOT NULL DEFAULT ''"],
+      ["alert_deliveries", "revision", "INTEGER NOT NULL DEFAULT 0"],
       ["push_subscription_tombstones", "deleted_at", "INTEGER NOT NULL DEFAULT 0"],
     ] as const;
     for (const [table, columnName, definition] of columnsToEnsure) {
@@ -774,11 +877,17 @@ function ensureSubscriptionSchema(binding: D1DatabaseBinding, db = binding): Pro
         )
         .run();
     }
+    // The earlier update trigger rewrote the subscriber on every row update.
+    if (previousVersion > 0 && previousVersion < 4)
+      await db.prepare("DROP TRIGGER IF EXISTS trg_alert_deliveries_update_delivered").run();
     // A trigger records successful pushes so delivery adds no budgeted query.
-    for (const event of ["INSERT", "UPDATE OF status"] as const) {
+    for (const [name, event] of [
+      ["insert_delivered", "INSERT"],
+      ["update_newer", "UPDATE OF status"],
+    ] as const) {
       await db
         .prepare(
-          `CREATE TRIGGER IF NOT EXISTS trg_alert_deliveries_${event === "INSERT" ? "insert" : "update"}_delivered AFTER ${event} ON alert_deliveries WHEN NEW.status = 'active_sent' BEGIN UPDATE push_subscriptions SET last_delivered_at = MAX(last_delivered_at, NEW.delivered_at) WHERE id = NEW.subscription_id; END`,
+          `CREATE TRIGGER IF NOT EXISTS trg_alert_deliveries_${name} AFTER ${event} ON alert_deliveries WHEN NEW.status = 'active_sent' BEGIN UPDATE push_subscriptions SET last_delivered_at = NEW.delivered_at WHERE id = NEW.subscription_id AND last_delivered_at < NEW.delivered_at; END`,
         )
         .run();
     }
@@ -927,13 +1036,21 @@ function makeSqlSubscriptionRepositoryService(
 
   const deliveryWriteReservation = (
     permit: ReturnType<InvocationBudget["reserve"]>,
-  ): DeliveryWriteReservation => ({
-    recordDeliveries: makeSqlSubscriptionRepositoryService(binding, {
-      fallbackTimezone,
-      beforeQuery: permit.consume,
-    }).recordDeliveries,
-    release: permit.release,
-  });
+  ): DeliveryWriteReservation => {
+    let used = false;
+    return {
+      recordDeliveries: makeSqlSubscriptionRepositoryService(binding, {
+        fallbackTimezone,
+        // A batch too large for one statement spends free queries on the rest.
+        beforeQuery: () => {
+          if (used) return mutationBudget!.consume();
+          used = true;
+          permit.consume();
+        },
+      }).recordDeliveries,
+      release: permit.release,
+    };
+  };
 
   return SubscriptionRepository.of({
     reserveMutation:
@@ -1313,8 +1430,8 @@ function makeSqlSubscriptionRepositoryService(
               INSERT INTO alert_deliveries (
                 id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id,
                 status, delivered_at, locale, terminal_at, absent_since, lapsed_since,
-                merged_alert_ids
-              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                merged_alert_ids, merged_absent_since, revision
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
               ON CONFLICT(agency_id, alert_id, subscription_id) DO UPDATE SET
                 incident_key = excluded.incident_key,
                 line_id = excluded.line_id,
@@ -1325,7 +1442,9 @@ function makeSqlSubscriptionRepositoryService(
                 terminal_at = excluded.terminal_at,
                 absent_since = excluded.absent_since,
                 lapsed_since = excluded.lapsed_since,
-                merged_alert_ids = excluded.merged_alert_ids
+                merged_alert_ids = excluded.merged_alert_ids,
+                merged_absent_since = excluded.merged_absent_since,
+                revision = alert_deliveries.revision + 1
             `;
           await db
             .prepare(query)
@@ -1344,6 +1463,8 @@ function makeSqlSubscriptionRepositoryService(
               delivery.status === "active_sent" ? (delivery.absentSince ?? 0) : 0,
               delivery.status === "active_sent" ? (delivery.lapsedSince ?? 0) : 0,
               encodeAlertIds(delivery.mergedAlertIds),
+              encodeAbsentSince(delivery.mergedAbsentSince),
+              delivery.revision ?? 0,
             )
             .run();
         },
@@ -1375,43 +1496,63 @@ function makeSqlSubscriptionRepositoryService(
                 delivery.status === "active_sent" ? (delivery.absentSince ?? 0) : 0,
                 delivery.status === "active_sent" ? (delivery.lapsedSince ?? 0) : 0,
                 encodeAlertIds(delivery.mergedAlertIds),
+                encodeAbsentSince(delivery.mergedAbsentSince),
+                delivery.revision ?? 0,
               ]);
+              // Whether the row is unchanged since it was read, or a newer delivery.
+              const current = `(excluded.delivered_at > alert_deliveries.delivered_at
+                OR excluded.revision = alert_deliveries.revision)`;
+              const replaced = [
+                "incident_key",
+                "line_id",
+                "route_id",
+                "status",
+                "delivered_at",
+                "locale",
+                "terminal_at",
+                "merged_absent_since",
+              ].map(
+                (column) =>
+                  `${column} = CASE WHEN ${current} THEN excluded.${column} ELSE alert_deliveries.${column} END`,
+              );
               // One missing subscription must not fail the foreign key for the whole batch.
-              await db
-                .prepare(`
-                  INSERT INTO alert_deliveries (
-                    id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id,
-                    status, delivered_at, locale, terminal_at, absent_since, lapsed_since,
-                    merged_alert_ids
-                  )
-                  SELECT ${values[0]!.map((_, index) => `json_extract(value, '$[${index}]')`).join(", ")}
-                  FROM json_each(?)
-                  WHERE EXISTS (
-                    SELECT 1 FROM push_subscriptions
-                    WHERE id = json_extract(value, '$[4]')
-                  )
-                  ON CONFLICT(agency_id, alert_id, subscription_id) DO UPDATE SET
-                    incident_key = excluded.incident_key,
-                    line_id = excluded.line_id,
-                    route_id = excluded.route_id,
-                    status = excluded.status,
-                    delivered_at = excluded.delivered_at,
-                    locale = excluded.locale,
-                    terminal_at = excluded.terminal_at,
-                    absent_since = excluded.absent_since,
-                    lapsed_since = excluded.lapsed_since,
-                    merged_alert_ids = excluded.merged_alert_ids
-                  WHERE excluded.delivered_at > alert_deliveries.delivered_at
-                    OR (
-                      excluded.delivered_at = alert_deliveries.delivered_at
-                      AND (
-                        excluded.status IN ('cleared_sent', 'cleared_silent')
-                        OR alert_deliveries.status NOT IN ('cleared_sent', 'cleared_silent')
-                      )
+              const query = `
+                INSERT INTO alert_deliveries (
+                  id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id,
+                  status, delivered_at, locale, terminal_at, absent_since, lapsed_since,
+                  merged_alert_ids, merged_absent_since, revision
+                )
+                SELECT ${values[0]!.map((_, index) => `json_extract(value, '$[${index}]')`).join(", ")}
+                FROM json_each(?)
+                WHERE EXISTS (
+                  SELECT 1 FROM push_subscriptions
+                  WHERE id = json_extract(value, '$[4]')
+                )
+                ON CONFLICT(agency_id, alert_id, subscription_id) DO UPDATE SET
+                  ${replaced.join(",\n                  ")},
+                  absent_since = CASE
+                    WHEN excluded.delivered_at > alert_deliveries.delivered_at
+                    THEN excluded.absent_since ELSE alert_deliveries.absent_since END,
+                  lapsed_since = CASE
+                    WHEN ${current} THEN excluded.lapsed_since
+                    WHEN alert_deliveries.lapsed_since != 0 THEN alert_deliveries.lapsed_since
+                    WHEN excluded.status IN ('cleared_sent', 'cleared_silent')
+                      AND alert_deliveries.status = 'active_sent' THEN excluded.terminal_at
+                    ELSE excluded.lapsed_since END,
+                  merged_alert_ids = CASE WHEN ${current} THEN excluded.merged_alert_ids
+                    ELSE ${sqlUnionAlertIds("alert_deliveries.merged_alert_ids", "excluded.merged_alert_ids")} END,
+                  revision = alert_deliveries.revision + 1
+                WHERE excluded.delivered_at > alert_deliveries.delivered_at
+                  OR (
+                    excluded.delivered_at = alert_deliveries.delivered_at
+                    AND (
+                      excluded.status IN ('cleared_sent', 'cleared_silent')
+                      OR alert_deliveries.status NOT IN ('cleared_sent', 'cleared_silent')
                     )
-                `)
-                .bind(JSON.stringify(values))
-                .run();
+                  )
+              `;
+              for (const chunk of statementChunks(values))
+                await db.prepare(query).bind(chunk).run();
             },
             catch: (cause) =>
               new SubscriptionStorageError({
@@ -1514,6 +1655,7 @@ function makeSqlSubscriptionRepositoryService(
                   SELECT 1 FROM alert_deliveries
                   WHERE agency_id = ? AND subscription_id = ? AND incident_key = ?
                     AND alert_id = ? AND status = 'active_sent' AND locale = ?
+                    AND (? < 0 OR revision = ?)
                 )`;
           const values =
             claim.phase === "active"
@@ -1549,6 +1691,8 @@ function makeSqlSubscriptionRepositoryService(
                   claim.incidentKey,
                   claim.alertId,
                   claim.locale,
+                  claim.expectedRevision ?? -1,
+                  claim.expectedRevision ?? -1,
                 ];
           const row = await db
             .prepare(`
@@ -1575,6 +1719,7 @@ function makeSqlSubscriptionRepositoryService(
       Effect.tryPromise({
         try: async () => {
           await ensureSchema();
+          // A newer read may have held or widened the row while this push was in flight.
           const result =
             delivery.status === "active_sent"
               ? await db
@@ -1599,8 +1744,15 @@ function makeSqlSubscriptionRepositoryService(
                       locale = excluded.locale,
                       terminal_at = 0,
                       absent_since = 0,
-                      lapsed_since = excluded.lapsed_since,
-                      merged_alert_ids = excluded.merged_alert_ids
+                      lapsed_since = CASE
+                        WHEN alert_deliveries.status = 'active_sent'
+                          AND alert_deliveries.lapsed_since > excluded.delivered_at
+                        THEN alert_deliveries.lapsed_since ELSE excluded.lapsed_since END,
+                      merged_alert_ids = CASE
+                        WHEN alert_deliveries.status = 'active_sent' THEN ${sqlUnionAlertIds("excluded.merged_alert_ids", "alert_deliveries.merged_alert_ids")}
+                        ELSE excluded.merged_alert_ids END,
+                      merged_absent_since = '',
+                      revision = alert_deliveries.revision + 1
                     RETURNING id
                   `)
                   .bind(
@@ -1625,7 +1777,8 @@ function makeSqlSubscriptionRepositoryService(
               : await db
                   .prepare(`
                     UPDATE alert_deliveries
-                    SET status = 'cleared_sent', delivered_at = ?, locale = ?, terminal_at = ?
+                    SET status = 'cleared_sent', delivered_at = ?, locale = ?, terminal_at = ?,
+                      revision = revision + 1
                     WHERE agency_id = ? AND subscription_id = ? AND incident_key = ?
                       AND status = 'active_sent' AND locale = ?
                       AND EXISTS (
@@ -1773,7 +1926,7 @@ function makeSqlSubscriptionRepositoryService(
         try: async () => {
           await ensureSchema();
           const query = `
-              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since, merged_alert_ids
+              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since, merged_alert_ids, merged_absent_since, revision
               FROM alert_deliveries
               WHERE agency_id = ? AND alert_id = ? AND subscription_id = ?
               LIMIT 1
@@ -1799,6 +1952,8 @@ function makeSqlSubscriptionRepositoryService(
             absentSince: row.absent_since || undefined,
             lapsedSince: row.lapsed_since || undefined,
             mergedAlertIds: decodeAlertIds(row.merged_alert_ids),
+            mergedAbsentSince: decodeAbsentSince(row.merged_absent_since),
+            revision: row.revision || undefined,
           };
         },
         catch: (err) =>
@@ -1813,7 +1968,7 @@ function makeSqlSubscriptionRepositoryService(
         try: async () => {
           await ensureSchema();
           const query = `
-              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since, merged_alert_ids
+              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since, merged_alert_ids, merged_absent_since, revision
               FROM alert_deliveries
               WHERE agency_id = ? AND alert_id = ?
             `;
@@ -1834,6 +1989,8 @@ function makeSqlSubscriptionRepositoryService(
             absentSince: row.absent_since || undefined,
             lapsedSince: row.lapsed_since || undefined,
             mergedAlertIds: decodeAlertIds(row.merged_alert_ids),
+            mergedAbsentSince: decodeAbsentSince(row.merged_absent_since),
+            revision: row.revision || undefined,
           }));
         },
         catch: (err) =>
@@ -1848,7 +2005,7 @@ function makeSqlSubscriptionRepositoryService(
         try: async () => {
           await ensureSchema();
           const query = `
-              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since, merged_alert_ids
+              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since, merged_alert_ids, merged_absent_since, revision
               FROM alert_deliveries
               WHERE agency_id = ? AND subscription_id = ?
             `;
@@ -1869,6 +2026,8 @@ function makeSqlSubscriptionRepositoryService(
             absentSince: row.absent_since || undefined,
             lapsedSince: row.lapsed_since || undefined,
             mergedAlertIds: decodeAlertIds(row.merged_alert_ids),
+            mergedAbsentSince: decodeAbsentSince(row.merged_absent_since),
+            revision: row.revision || undefined,
           }));
         },
         catch: (err) =>
@@ -1886,7 +2045,7 @@ function makeSqlSubscriptionRepositoryService(
               await ensureSchema();
               const result = await db
                 .prepare(`
-                  SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since, merged_alert_ids
+                  SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since, merged_alert_ids, merged_absent_since, revision
                   FROM alert_deliveries
                   WHERE agency_id = ? AND status IN ('active_sent', 'push_owed') AND subscription_id IN (
                     SELECT value FROM json_each(?)
@@ -1908,6 +2067,8 @@ function makeSqlSubscriptionRepositoryService(
                 absentSince: row.absent_since || undefined,
                 lapsedSince: row.lapsed_since || undefined,
                 mergedAlertIds: decodeAlertIds(row.merged_alert_ids),
+                mergedAbsentSince: decodeAbsentSince(row.merged_absent_since),
+                revision: row.revision || undefined,
               }));
             },
             catch: (err) =>

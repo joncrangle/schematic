@@ -45,6 +45,8 @@ const ReplaySchema = Schema.Struct({
         deliveredAt: Schema.Number,
         lapsedSince: Schema.optional(Schema.Number),
         mergedAlertIds: Schema.optional(Schema.Array(Schema.String)),
+        mergedAbsentSince: Schema.optional(Schema.Record(Schema.String, Schema.Number)),
+        revision: Schema.optional(Schema.Number),
       }),
     ),
   ),

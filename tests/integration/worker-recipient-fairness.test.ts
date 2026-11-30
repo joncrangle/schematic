@@ -234,7 +234,9 @@ describe.skipIf(!DatabaseSync)("Workers recipient fairness against SQLite", () =
     for (const alerts of attempted.values())
       expect(alerts).toEqual(new Set(["budget-incident-one", "budget-incident-two"]));
     const deliveries = await db
-      .prepare("SELECT subscription_id, alert_id FROM alert_deliveries WHERE agency_id = ?")
+      .prepare(
+        "SELECT subscription_id, alert_id FROM alert_deliveries WHERE agency_id = ? AND status = 'active_sent'",
+      )
       .bind("fairness-target")
       .all<{ subscription_id: string; alert_id: string }>();
     expect(deliveries.results).toHaveLength(90);

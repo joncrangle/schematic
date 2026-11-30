@@ -145,9 +145,9 @@ the ledger. Transport failures leave the delivery unchanged for retry.
 **Held rows.** An all-clear must not announce service that is still disrupted,
 so a row that has left the severe set can stay `active_sent`:
 
-- Its notice is still published under any upstream ID it has had, merged copies
-  included, and has not ended: it now rates below severe, names only trips, or
-  had its start postponed.
+- Its notice is still published under any upstream ID the row records, merged
+  copies included, and has not ended: it now rates below severe, names only
+  trips, or had its start postponed.
 - Another severe notice, or a held one, still reaches its line or route. The row
   is instead closed as `cleared_silent` when another outstanding row for that
   target will send the all-clear.
@@ -155,10 +155,17 @@ so a row that has left the severe set can stay `active_sent`:
 A held row records `lapsed_since`. It still owes an all-clear, but no longer
 suppresses a push, so the incident notifies again if it turns severe again.
 
-**Owed pushes.** A severe push kept back by backoff, a rejection or a refused
-claim stays in the ledger as `push_owed` until it is sent or its notice leaves,
-so a rider receives it late instead of losing it. A late push never quotes
-wording that has moved off the rider's target.
+A row records at most 32 merged IDs and drops one only after complete reads have
+lacked it for five minutes. A full list holds while any notice is ongoing.
+
+**Concurrent writes.** Evaluations can overlap, so each row has a revision. A
+batched write based on an older read holds a row it would have closed, and keeps
+the held state and merged IDs of both copies.
+
+**Owed pushes.** A severe push kept back by backoff, a rejection, a refused
+claim or an exhausted query budget stays in the ledger as `push_owed` until it
+is sent or its notice leaves, so a rider receives it late instead of losing it.
+A late push never quotes wording that has moved off the rider's target.
 
 **Subscription write ordering.** Subscription updates and healing deletes carry
 a monotonic browser `policyRevision`, persisted in LocalStorage and advanced

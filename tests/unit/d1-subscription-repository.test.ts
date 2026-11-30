@@ -5,6 +5,8 @@ import {
   SubscriptionRepository,
   createD1SubscriptionRepository,
   makeD1SubscriptionRepositoryService,
+  type SubscriptionRepositoryService,
+  type SubscriptionStorageError,
 } from "~/infrastructure/storage/SubscriptionRepository";
 import {
   ENSURE_SUBSCRIPTION_SCHEMA_SQL,
@@ -14,7 +16,11 @@ import type {
   D1DatabaseBinding,
   D1PreparedStatement,
 } from "~/infrastructure/storage/RuntimeBindings";
-import type { PushSubscriptionRecord } from "~/domain/notifications/types";
+import {
+  MERGED_ALERT_ID_LIMIT,
+  type AlertDeliveryRecord,
+  type PushSubscriptionRecord,
+} from "~/domain/notifications/types";
 
 /**
  * Phase 1 folded the eager schema-bootstrap resolver step into
@@ -463,6 +469,242 @@ describe("batched delivery writes", () => {
       );
     },
   );
+});
+
+describe.each(["memory", "sqlite"] as const)(
+  "a batched write from an older read (%s)",
+  (adapter) => {
+    const row = {
+      id: "row",
+      agencyId: "fictional",
+      alertId: "notice",
+      incidentKey: "incident",
+      subscriptionId: makeRecord().id,
+      status: "active_sent" as const,
+      deliveredAt: 1_000,
+      locale: "en-CA" as const,
+    };
+
+    async function run(
+      steps: (
+        repo: SubscriptionRepositoryService,
+        read: Effect.Effect<AlertDeliveryRecord | null, SubscriptionStorageError>,
+      ) => Effect.Effect<void, SubscriptionStorageError>,
+    ) {
+      const { createMemorySubscriptionRepository } =
+        await import("~/infrastructure/storage/SubscriptionRepository");
+      const { createMemoryD1 } = await import("../helpers/memoryD1");
+      const layer =
+        adapter === "memory"
+          ? createMemorySubscriptionRepository()
+          : createD1SubscriptionRepository(await createMemoryD1(), {
+              fallbackTimezone: "America/Toronto",
+            });
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          yield* repo.upsertSubscription(makeRecord());
+          yield* repo.recordDelivery(row);
+          yield* steps(repo, repo.getDelivery("fictional", "notice", makeRecord().id));
+        }).pipe(Effect.provide(layer)),
+      );
+    }
+
+    it("keeps the held state and the merged IDs of both, and does not close the row", async () => {
+      await run((repo, read) =>
+        Effect.gen(function* () {
+          const old = (yield* read)!;
+          yield* repo.recordDeliveries(
+            [{ ...old, lapsedSince: 2_000, mergedAlertIds: ["newer"] }],
+            2_000,
+          );
+          yield* repo.recordDeliveries([{ ...old, mergedAlertIds: ["older"] }], 3_000);
+          yield* repo.recordDeliveries([{ ...old, status: "cleared_silent" }], 3_000);
+
+          expect(yield* read).toMatchObject({
+            status: "active_sent",
+            lapsedSince: 2_000,
+            mergedAlertIds: ["newer", "older"],
+          });
+        }),
+      );
+    });
+
+    it("holds a row it may no longer close, so the incident can return", async () => {
+      await run((repo, read) =>
+        Effect.gen(function* () {
+          const old = (yield* read)!;
+          yield* repo.recordDeliveries([{ ...old, mergedAlertIds: ["newer"] }], 2_000);
+          yield* repo.recordDeliveries([{ ...old, status: "cleared_silent" }], 3_000);
+
+          expect(yield* read).toMatchObject({
+            status: "active_sent",
+            lapsedSince: 3_000,
+            mergedAlertIds: ["newer"],
+          });
+        }),
+      );
+    });
+
+    it("does not reopen a row closed since it was read", async () => {
+      await run((repo, read) =>
+        Effect.gen(function* () {
+          const old = (yield* read)!;
+          // Absence retirement closes a row without counting as a rewrite.
+          yield* repo.updateDeliveryAbsence([{ delivery: old, change: "retire" }], 2_000);
+          yield* repo.recordDeliveries([{ ...old, lapsedSince: 3_000 }], 3_000);
+
+          expect((yield* read)?.status).toBe("cleared_silent");
+        }),
+      );
+    });
+
+    it("replaces a row unchanged since it was read", async () => {
+      await run((repo, read) =>
+        Effect.gen(function* () {
+          yield* repo.recordDeliveries(
+            [{ ...(yield* read)!, mergedAlertIds: ["a", "b"], mergedAbsentSince: { b: 1_500 } }],
+            2_000,
+          );
+          const current = (yield* read)!;
+          expect(current.mergedAbsentSince).toEqual({ b: 1_500 });
+
+          yield* repo.recordDeliveries(
+            [{ ...current, mergedAlertIds: ["a"], mergedAbsentSince: undefined }],
+            3_000,
+          );
+
+          expect((yield* read)?.mergedAlertIds).toEqual(["a"]);
+          expect((yield* read)?.mergedAbsentSince).toBeUndefined();
+        }),
+      );
+    });
+
+    it("caps the union of both lists", async () => {
+      const ids = (prefix: string) => Array.from({ length: 20 }, (_, i) => `${prefix}-${i}`);
+      await run((repo, read) =>
+        Effect.gen(function* () {
+          const old = (yield* read)!;
+          yield* repo.recordDeliveries([{ ...old, mergedAlertIds: ids("first") }], 2_000);
+          yield* repo.recordDeliveries([{ ...old, mergedAlertIds: ids("second") }], 3_000);
+
+          expect((yield* read)?.mergedAlertIds).toEqual([
+            ...ids("first"),
+            ...ids("second").slice(0, MERGED_ALERT_ID_LIMIT - 20),
+          ]);
+        }),
+      );
+    });
+
+    it("keeps a hold recorded while a push was in flight", async () => {
+      await run((repo, read) =>
+        Effect.gen(function* () {
+          const claim = {
+            agencyId: "fictional",
+            alertId: "notice",
+            incidentKey: "next",
+            subscriptionId: makeRecord().id,
+            localeScope: "en-CA",
+            locale: "en-CA",
+            phase: "active" as const,
+            ownerToken: "owner",
+            claimedAt: 5_000,
+            expiresAt: Date.now() + 60_000,
+          };
+          expect(yield* repo.claimDelivery(claim)).toBe(true);
+          yield* repo.recordDeliveries(
+            [{ ...(yield* read)!, lapsedSince: 6_000, mergedAlertIds: ["held"] }],
+            6_000,
+          );
+
+          yield* repo.completeDeliveryClaim(claim, {
+            ...row,
+            incidentKey: "next",
+            deliveredAt: 5_000,
+            mergedAlertIds: ["sent"],
+          });
+
+          expect(yield* read).toMatchObject({
+            deliveredAt: 5_000,
+            lapsedSince: 6_000,
+            mergedAlertIds: ["sent", "held"],
+          });
+        }),
+      );
+    });
+
+    it("refuses an all-clear for a row written since it was read", async () => {
+      await run((repo, read) =>
+        Effect.gen(function* () {
+          const old = (yield* read)!;
+          yield* repo.recordDeliveries([{ ...old, mergedAlertIds: ["newer"] }], 2_000);
+          const claim = (expectedRevision: number) => ({
+            agencyId: "fictional",
+            alertId: "notice",
+            incidentKey: "incident",
+            subscriptionId: makeRecord().id,
+            localeScope: "en-CA",
+            locale: "en-CA",
+            phase: "recovery" as const,
+            ownerToken: "owner",
+            claimedAt: 5_000,
+            expiresAt: 65_000,
+            expectedRevision,
+          });
+
+          expect(yield* repo.claimDelivery(claim(old.revision ?? 0))).toBe(false);
+          expect(yield* repo.claimDelivery(claim((yield* read)!.revision ?? 0))).toBe(true);
+        }),
+      );
+    });
+  },
+);
+
+describe("large batched writes", () => {
+  it("splits them into statements far below the D1 string limit", async () => {
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const db = await createMemoryD1();
+    const bound: number[] = [];
+    const prepare = db.prepare;
+    db.prepare = (query) => {
+      const statement = prepare(query);
+      const bind = statement.bind;
+      statement.bind = (...values) => {
+        for (const value of values)
+          if (typeof value === "string") bound.push(new TextEncoder().encode(value).length);
+        return bind(...values);
+      };
+      return statement;
+    };
+    const ids = Array.from({ length: MERGED_ALERT_ID_LIMIT }, (_, i) => `${i}-${"é".repeat(100)}`);
+    const rows = Array.from({ length: 400 }, (_, index) => ({
+      id: `row-${index}`,
+      agencyId: "fictional",
+      alertId: `notice-${index}`,
+      incidentKey: "incident",
+      subscriptionId: makeRecord().id,
+      status: "active_sent" as const,
+      deliveredAt: 1_000,
+      mergedAlertIds: ids,
+    }));
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        yield* repo.upsertSubscription(makeRecord());
+        bound.length = 0;
+        yield* repo.recordDeliveries(rows, 2_000);
+
+        expect(
+          yield* repo.getDeliveriesForSubscriptions("fictional", [makeRecord().id]),
+        ).toHaveLength(rows.length);
+        expect(bound.filter((bytes) => bytes > 100_000).length).toBeGreaterThan(1);
+        expect(Math.max(...bound)).toBeLessThan(600_000);
+      }).pipe(
+        Effect.provide(createD1SubscriptionRepository(db, { fallbackTimezone: "America/Toronto" })),
+      ),
+    );
+  });
 });
 
 describe("owed push retention", () => {
