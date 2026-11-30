@@ -1,8 +1,8 @@
 //! Reads the amendment and alert tables of a Connexionz `ServiceCalendar.aspx` page.
 //! Twin of `connexionzServiceCalendarParser.ts`.
 use super::service_notice_wording::{
-    STOP_NOTICE_CATEGORY, is_closed_document, is_stop_only_notice, named_route_labels,
-    spares_service,
+    SERVICE_LOSS_CATEGORY, STOP_NOTICE_CATEGORY, cell_route_labels, is_closed_document,
+    is_route_number, is_stop_only_notice, route_list, states_service_loss,
 };
 use super::strip_html::strip_html;
 use crate::{agencies::ScrapeOutcome, util::zone::Zone};
@@ -42,10 +42,7 @@ static TABLE_CLOSE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)</table\
 /// The page script's "new" marker wraps an icon inside italics; it is not notice wording.
 static NEW_MARKER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*</i>").unwrap());
-static ALL_ROUTES: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(?:all|all routes|system ?wide)$").unwrap());
-static ROUTE_SPLIT: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\s*(?:,|&|/|\n|\band\b)\s*").unwrap());
+static CELL_BREAK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s*[/\n]\s*").unwrap());
 static ROUTE_PREFIX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^routes?\s+").unwrap());
 
 fn failure(message: &str) -> io::Error {
@@ -142,37 +139,61 @@ fn period(start: Option<&str>, end: Option<&str>, zone: Zone) -> Option<Window> 
     (ends_at > starts_at).then_some((starts_at, Some(ends_at)))
 }
 
-fn route_ids(label: &str, route_names: &BTreeMap<String, Vec<String>>) -> Vec<String> {
-    if ALL_ROUTES.is_match(&collapse(label)) {
-        return Vec::new();
-    }
+type RouteNames = BTreeMap<String, Vec<String>>;
+
+fn declared_routes<'a>(label: &str, route_names: &'a RouteNames) -> Vec<&'a String> {
+    let lower = label.to_lowercase();
+    route_names
+        .iter()
+        .filter(|(_, aliases)| aliases.iter().any(|alias| alias.to_lowercase() == lower))
+        .map(|(id, _)| id)
+        .collect()
+}
+
+fn is_route(label: &str, route_names: &RouteNames) -> bool {
+    is_route_number(label) || !declared_routes(label, route_names).is_empty()
+}
+
+fn route_ids(labels: &[&str], route_names: &RouteNames) -> Vec<String> {
     let mut ids = BTreeSet::new();
-    for token in ROUTE_SPLIT.split(label) {
-        let token = ROUTE_PREFIX.replace(token, "");
-        let token = token.trim();
-        if token.is_empty() {
-            continue;
-        }
-        let lower = token.to_lowercase();
-        let mapped: Vec<_> = route_names
-            .iter()
-            .filter(|(_, aliases)| aliases.iter().any(|alias| alias.to_lowercase() == lower))
-            .map(|(id, _)| id.clone())
-            .collect();
-        // An undeclared label keeps its published scope rather than turning systemwide.
-        if mapped.is_empty() {
-            ids.insert(token.to_owned());
+    for label in labels {
+        let declared = declared_routes(label, route_names);
+        // An undeclared route number keeps its published scope.
+        if declared.is_empty() {
+            ids.insert((*label).to_owned());
         } else {
-            ids.extend(mapped);
+            ids.extend(declared.into_iter().cloned());
         }
     }
     ids.into_iter().collect()
 }
 
-fn mark_notice(alert: &mut Value, stop_only: bool) {
-    if stop_only {
+/// An alert's route cell scopes it only when every item is a route.
+fn route_cell_ids(cell: &str, route_names: &RouteNames) -> Vec<String> {
+    let cell = CELL_BREAK.replace_all(cell, ", ");
+    let labels: Vec<&str> = route_list(&cell)
+        .into_iter()
+        .map(|label| {
+            ROUTE_PREFIX
+                .find(label)
+                .map_or(label, |prefix| &label[prefix.end()..])
+                .trim()
+        })
+        .filter(|label| !label.is_empty())
+        .collect();
+    if labels.iter().all(|label| is_route(label, route_names)) {
+        route_ids(&labels, route_names)
+    } else {
+        Vec::new()
+    }
+}
+
+fn mark_notice(alert: &mut Value, lines: &[&str], stop_names: &[&str], routes: &str) {
+    if is_stop_only_notice(lines, stop_names, routes) {
         alert["category"] = json!(STOP_NOTICE_CATEGORY);
         alert["stopScoped"] = json!(true);
+    } else if states_service_loss(&format!("{routes}\n{}", lines.join("\n"))) {
+        alert["category"] = json!(SERVICE_LOSS_CATEGORY);
     } else {
         alert["category"] = json!(CALENDAR_CATEGORY);
     }
@@ -189,8 +210,10 @@ pub fn decode(
     html: &str,
     source: &str,
     zone: Zone,
-    route_names: &BTreeMap<String, Vec<String>>,
+    route_names: &RouteNames,
+    stop_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<(Value, bool), io::Error> {
+    let known_stops: Vec<&str> = stop_names.values().flatten().map(String::as_str).collect();
     if !is_closed_document(html)
         || TABLE_OPEN.find_iter(html).count() != TABLE_CLOSE.find_iter(html).count()
     {
@@ -244,9 +267,12 @@ pub fn decode(
         let mut alert = json!({
             "title": format!("{service} ({date})"),
             "description": format!("Service amendment for {date}: {service}"),
-            "routes": route_ids(&named_route_labels(&service).join(", "), route_names),
+            "routes": route_ids(
+                &cell_route_labels(&service, |label| is_route(label, route_names)),
+                route_names,
+            ),
         });
-        mark_notice(&mut alert, is_stop_only_notice(&service));
+        mark_notice(&mut alert, &[&service], &known_stops, "");
         add(
             format!("amendment:{date}:{service}"),
             window.unwrap_or((0, None)),
@@ -286,8 +312,9 @@ pub fn decode(
             .filter(|(index, _)| Some(*index) != title_line)
             .map(|(_, line)| (*line).to_owned())
             .collect();
-        // The spared routes appear only in the route cell, so keep that wording visible.
-        if spares_service(&published) {
+        let routes = route_cell_ids(&label, route_names);
+        // A systemwide notice keeps the route cell's wording visible.
+        if routes.is_empty() && !published.is_empty() {
             body.insert(0, format!("Routes: {published}"));
         }
         let description = body.join("\n");
@@ -303,19 +330,14 @@ pub fn decode(
             }),
         };
         partial |= window.is_none();
-        let routes = if spares_service(&format!("{published}\n{}", lines.join("\n"))) {
-            Vec::new()
-        } else {
-            route_ids(&label, route_names)
-        };
         let mut alert = json!({"title": title, "routes": routes});
         if !description.is_empty() {
             alert["description"] = json!(description);
         }
-        mark_notice(
-            &mut alert,
-            is_stop_only_notice(&format!("{title}\n{description}")),
-        );
+        let wording: Vec<&str> = std::iter::once(title.as_str())
+            .chain(lines.iter().copied())
+            .collect();
+        mark_notice(&mut alert, &wording, &known_stops, &published);
         add(
             format!("alert:{published}:{title}"),
             window.unwrap_or((0, None)),
@@ -329,7 +351,8 @@ pub async fn scrape(
     client: &crate::upstream::Client,
     url: &str,
     zone: Zone,
-    route_names: &BTreeMap<String, Vec<String>>,
+    route_names: &RouteNames,
+    stop_names: &BTreeMap<String, Vec<String>>,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let html = client
         .get(url)
@@ -338,8 +361,8 @@ pub async fn scrape(
         .error_for_status()?
         .text()
         .await?;
-    let (document, partial) =
-        decode(&html, url, zone, route_names).map_err(|_| crate::upstream::Failure::Decode)?;
+    let (document, partial) = decode(&html, url, zone, route_names, stop_names)
+        .map_err(|_| crate::upstream::Failure::Decode)?;
     Ok(ScrapeOutcome {
         bytes: Bytes::from(serde_json::to_vec(&document)?),
         partial,
@@ -381,6 +404,7 @@ mod tests {
         ))
         .unwrap();
         let names = serde_json::from_value(contract["routeNames"].clone()).unwrap();
+        let stops = serde_json::from_value(contract["stopNames"].clone()).unwrap();
         let zone = contract["timeZone"].as_str().unwrap().parse().unwrap();
         for entry in contract["cases"].as_array().unwrap() {
             let result = super::decode(
@@ -388,6 +412,7 @@ mod tests {
                 contract["source"].as_str().unwrap(),
                 zone,
                 &names,
+                &stops,
             );
             if entry["error"] == true {
                 assert!(result.is_err(), "{}", entry["name"]);

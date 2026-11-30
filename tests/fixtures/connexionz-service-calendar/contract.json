@@ -26,7 +26,7 @@
           "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
-          "category": "Service calendar"
+          "category": "Service loss"
         },
         {
           "id": "https://example.test/calendar#amendment:12/31/2026 - 1/1/2027:Weekend Timetable",
@@ -51,13 +51,12 @@
           "routeIds": ["7a", "7b", "9"],
           "startsAt": 0,
           "endsAt": 1796457600000,
-          "category": "Stop notice",
-          "stopScoped": true
+          "category": "Service loss"
         },
         {
           "id": "https://example.test/calendar#alert:All Routes:Terminal bay changes",
           "title": "Terminal bay changes",
-          "description": "Effective 12/1/2026 - 12/3/2026",
+          "description": "Routes: All Routes\nEffective 12/1/2026 - 12/3/2026",
           "routeIds": [],
           "startsAt": 1796112000000,
           "endsAt": 1796371200000,
@@ -66,8 +65,8 @@
         {
           "id": "https://example.test/calendar#alert:X1:Shelter works",
           "title": "Shelter works",
-          "description": "Effective immediately",
-          "routeIds": ["X1"],
+          "description": "Routes: X1\nEffective immediately",
+          "routeIds": [],
           "startsAt": 0,
           "category": "Service calendar"
         }
@@ -157,29 +156,6 @@
       "error": true
     },
     {
-      "name": "excluded routes keep an alert systemwide",
-      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>All routes except 9</td><td><b>Holiday timetable</b></td></tr><tr><td>All other than Route 9</td><td><b>Late running</b></td></tr></table></div></body></html>",
-      "partial": false,
-      "notices": [
-        {
-          "id": "https://example.test/calendar#alert:All routes except 9:Holiday timetable",
-          "title": "Holiday timetable",
-          "description": "Routes: All routes except 9",
-          "routeIds": [],
-          "startsAt": 0,
-          "category": "Service calendar"
-        },
-        {
-          "id": "https://example.test/calendar#alert:All other than Route 9:Late running",
-          "title": "Late running",
-          "description": "Routes: All other than Route 9",
-          "routeIds": [],
-          "startsAt": 0,
-          "category": "Service calendar"
-        }
-      ]
-    },
-    {
       "name": "location wording stays stop scoped",
       "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td><td><b>No service at this location</b></td></tr></table></div></body></html>",
       "partial": false,
@@ -195,50 +171,282 @@
       ]
     },
     {
-      "name": "amendments rate at least degraded and stay systemwide without a listed route form",
-      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>Offices Closed - No Weekend Service</td></tr><tr><td>12/25/2026</td><td>Offices Closed</td></tr><tr><td>12/25/2026</td><td>Regular timetable resumed</td></tr><tr><td>12/25/2026</td><td>No service on N. Lake Ave for Route 10</td></tr><tr><td>12/25/2026</td><td>No Route 10 and Route 9 service</td></tr><tr><td>12/25/2026</td><td>Route 10 and Route 9 detour</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "name": "allowlisted service cells scope amendments to their routes",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>No Route 51 service</td></tr><tr><td>12/25/2026</td><td>no route 7 SERVICE.</td></tr><tr><td>12/25/2026</td><td>Route 10 detour</td></tr><tr><td>12/25/2026</td><td>Route 10 detour on Sample Ave</td></tr><tr><td>12/25/2026</td><td>ROUTE 9 DETOUR ON N. Sample Hill Blvd!</td></tr><tr><td>12/25/2026</td><td>No service on Routes 7a and 9</td></tr><tr><td>12/25/2026</td><td>No service on routes 9, 10 &amp; 51.</td></tr><tr><td>12/25/2026</td><td>Routes 9, 10, and 51 delayed</td></tr><tr><td>12/25/2026</td><td>Routes 7 &amp; 9 detour</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
       "partial": false,
       "notices": [
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:Offices Closed - No Weekend Service",
-          "title": "Offices Closed - No Weekend Service (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: Offices Closed - No Weekend Service",
-          "routeIds": [],
+          "id": "https://example.test/calendar#amendment:12/25/2026:No Route 51 service",
+          "title": "No Route 51 service (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No Route 51 service",
+          "routeIds": ["51"],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:no route 7 SERVICE.",
+          "title": "no route 7 SERVICE. (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: no route 7 SERVICE.",
+          "routeIds": ["7a", "7b"],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Route 10 detour",
+          "title": "Route 10 detour (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Route 10 detour",
+          "routeIds": ["10"],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
           "category": "Service calendar"
         },
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:Offices Closed",
-          "title": "Offices Closed (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: Offices Closed",
-          "routeIds": [],
+          "id": "https://example.test/calendar#amendment:12/25/2026:Route 10 detour on Sample Ave",
+          "title": "Route 10 detour on Sample Ave (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Route 10 detour on Sample Ave",
+          "routeIds": ["10"],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
           "category": "Service calendar"
         },
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:Regular timetable resumed",
-          "title": "Regular timetable resumed (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: Regular timetable resumed",
-          "routeIds": [],
+          "id": "https://example.test/calendar#amendment:12/25/2026:ROUTE 9 DETOUR ON N. Sample Hill Blvd!",
+          "title": "ROUTE 9 DETOUR ON N. Sample Hill Blvd! (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: ROUTE 9 DETOUR ON N. Sample Hill Blvd!",
+          "routeIds": ["9"],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
           "category": "Service calendar"
         },
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:No service on N. Lake Ave for Route 10",
-          "title": "No service on N. Lake Ave for Route 10 (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: No service on N. Lake Ave for Route 10",
-          "routeIds": [],
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service on Routes 7a and 9",
+          "title": "No service on Routes 7a and 9 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service on Routes 7a and 9",
+          "routeIds": ["7a", "9"],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service on routes 9, 10 & 51.",
+          "title": "No service on routes 9, 10 & 51. (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service on routes 9, 10 & 51.",
+          "routeIds": ["10", "51", "9"],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Routes 9, 10, and 51 delayed",
+          "title": "Routes 9, 10, and 51 delayed (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Routes 9, 10, and 51 delayed",
+          "routeIds": ["10", "51", "9"],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
           "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Routes 7 & 9 detour",
+          "title": "Routes 7 & 9 detour (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Routes 7 & 9 detour",
+          "routeIds": ["7a", "7b", "9"],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service calendar"
+        }
+      ],
+      "severities": [
+        "severe",
+        "severe",
+        "degraded",
+        "degraded",
+        "degraded",
+        "severe",
+        "severe",
+        "degraded",
+        "degraded"
+      ]
+    },
+    {
+      "name": "service loss outside an allowlisted cell is systemwide and severe",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>No service besides Routes 10 and 20</td></tr><tr><td>12/25/2026</td><td>No service apart from Routes 10 and 20</td></tr><tr><td>12/25/2026</td><td>No service save for Routes 10 and 20</td></tr><tr><td>12/25/2026</td><td>No service on all routes but Route 10</td></tr><tr><td>12/25/2026</td><td>All service suspended except weekend Route 10</td></tr><tr><td>12/25/2026</td><td>All service suspended. No Route 10 service</td></tr><tr><td>12/25/2026</td><td>No Route 10 service. All buses delayed</td></tr><tr><td>12/25/2026</td><td>No Route 51 Service. Route 52 operates normally</td></tr><tr><td>12/25/2026</td><td>No Route 10 and Route 9 service</td></tr><tr><td>12/25/2026</td><td>No Route 9 service excluding mornings</td></tr><tr><td>12/25/2026</td><td>No service on Routes 9 and Express</td></tr><tr><td>12/25/2026</td><td>No service on Routes 31-33</td></tr><tr><td>12/25/2026</td><td>No service on N. Sample Ave for Route 10</td></tr><tr><td>12/25/2026</td><td>Route 9 detour on Sample Ave and no service on Example St</td></tr><tr><td>12/25/2026</td><td>Route 9 detour on Sample Ave. All service suspended</td></tr><tr><td>12/25/2026</td><td>Route 9 detour on suspended Sample St</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service besides Routes 10 and 20",
+          "title": "No service besides Routes 10 and 20 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service besides Routes 10 and 20",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service apart from Routes 10 and 20",
+          "title": "No service apart from Routes 10 and 20 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service apart from Routes 10 and 20",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service save for Routes 10 and 20",
+          "title": "No service save for Routes 10 and 20 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service save for Routes 10 and 20",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service on all routes but Route 10",
+          "title": "No service on all routes but Route 10 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service on all routes but Route 10",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:All service suspended except weekend Route 10",
+          "title": "All service suspended except weekend Route 10 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: All service suspended except weekend Route 10",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:All service suspended. No Route 10 service",
+          "title": "All service suspended. No Route 10 service (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: All service suspended. No Route 10 service",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No Route 10 service. All buses delayed",
+          "title": "No Route 10 service. All buses delayed (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No Route 10 service. All buses delayed",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No Route 51 Service. Route 52 operates normally",
+          "title": "No Route 51 Service. Route 52 operates normally (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No Route 51 Service. Route 52 operates normally",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
         },
         {
           "id": "https://example.test/calendar#amendment:12/25/2026:No Route 10 and Route 9 service",
           "title": "No Route 10 and Route 9 service (12/25/2026)",
           "description": "Service amendment for 12/25/2026: No Route 10 and Route 9 service",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No Route 9 service excluding mornings",
+          "title": "No Route 9 service excluding mornings (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No Route 9 service excluding mornings",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service on Routes 9 and Express",
+          "title": "No service on Routes 9 and Express (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service on Routes 9 and Express",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service on Routes 31-33",
+          "title": "No service on Routes 31-33 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service on Routes 31-33",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service on N. Sample Ave for Route 10",
+          "title": "No service on N. Sample Ave for Route 10 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service on N. Sample Ave for Route 10",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Route 9 detour on Sample Ave and no service on Example St",
+          "title": "Route 9 detour on Sample Ave and no service on Example St (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Route 9 detour on Sample Ave and no service on Example St",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Route 9 detour on Sample Ave. All service suspended",
+          "title": "Route 9 detour on Sample Ave. All service suspended (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Route 9 detour on Sample Ave. All service suspended",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Route 9 detour on suspended Sample St",
+          "title": "Route 9 detour on suspended Sample St (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Route 9 detour on suspended Sample St",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        }
+      ],
+      "severities": [
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe"
+      ]
+    },
+    {
+      "name": "other detours and delays outside an allowlisted cell are systemwide",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>Routes 10, 20cc, and 31-33 detour</td></tr><tr><td>12/25/2026</td><td>Route 10 and Route 9 detour</td></tr><tr><td>12/25/2026</td><td>Route 9 detour, regular service elsewhere</td></tr><tr><td>12/25/2026</td><td>Route 9 detour on Sample Ave and Example St</td></tr><tr><td>12/25/2026</td><td>Route 9 detour on all-day Sample St</td></tr><tr><td>12/25/2026</td><td>Route 9 detour on Sample Ave. Expect crowding</td></tr><tr><td>12/25/2026</td><td>Routes 9 and 10 delayed all week</td></tr><tr><td>12/25/2026</td><td>Route 9 will not stop at Sample Street</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Routes 10, 20cc, and 31-33 detour",
+          "title": "Routes 10, 20cc, and 31-33 detour (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Routes 10, 20cc, and 31-33 detour",
           "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
@@ -248,77 +456,6 @@
           "id": "https://example.test/calendar#amendment:12/25/2026:Route 10 and Route 9 detour",
           "title": "Route 10 and Route 9 detour (12/25/2026)",
           "description": "Service amendment for 12/25/2026: Route 10 and Route 9 detour",
-          "routeIds": [],
-          "startsAt": 1798185600000,
-          "endsAt": 1798272000000,
-          "category": "Service calendar"
-        }
-      ],
-      "severities": ["severe", "degraded", "degraded", "severe", "severe", "degraded"]
-    },
-    {
-      "name": "sparing or normal-operation wording keeps amendments systemwide",
-      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>All service suspended except weekend Route 10</td></tr><tr><td>12/25/2026</td><td>No service on all routes but Route 10</td></tr><tr><td>12/25/2026</td><td>No Route 51 Service. Route 52 operates normally</td></tr><tr><td>12/25/2026</td><td>No Route 9 service, operating normally elsewhere</td></tr><tr><td>12/25/2026</td><td>No Route 9 service other than mornings</td></tr><tr><td>12/25/2026</td><td>No Route 9 service excluding mornings</td></tr><tr><td>12/25/2026</td><td>No Route 9 service with the exception of mornings</td></tr><tr><td>12/25/2026</td><td>Route 9 detour, regular service elsewhere</td></tr><tr><td>12/25/2026</td><td>Route 9 detour, other stops unaffected</td></tr><tr><td>12/25/2026</td><td>No weekend service. Routes 9 and 10 run as usual</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
-      "partial": false,
-      "notices": [
-        {
-          "id": "https://example.test/calendar#amendment:12/25/2026:All service suspended except weekend Route 10",
-          "title": "All service suspended except weekend Route 10 (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: All service suspended except weekend Route 10",
-          "routeIds": [],
-          "startsAt": 1798185600000,
-          "endsAt": 1798272000000,
-          "category": "Service calendar"
-        },
-        {
-          "id": "https://example.test/calendar#amendment:12/25/2026:No service on all routes but Route 10",
-          "title": "No service on all routes but Route 10 (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: No service on all routes but Route 10",
-          "routeIds": [],
-          "startsAt": 1798185600000,
-          "endsAt": 1798272000000,
-          "category": "Service calendar"
-        },
-        {
-          "id": "https://example.test/calendar#amendment:12/25/2026:No Route 51 Service. Route 52 operates normally",
-          "title": "No Route 51 Service. Route 52 operates normally (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: No Route 51 Service. Route 52 operates normally",
-          "routeIds": [],
-          "startsAt": 1798185600000,
-          "endsAt": 1798272000000,
-          "category": "Service calendar"
-        },
-        {
-          "id": "https://example.test/calendar#amendment:12/25/2026:No Route 9 service, operating normally elsewhere",
-          "title": "No Route 9 service, operating normally elsewhere (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: No Route 9 service, operating normally elsewhere",
-          "routeIds": [],
-          "startsAt": 1798185600000,
-          "endsAt": 1798272000000,
-          "category": "Service calendar"
-        },
-        {
-          "id": "https://example.test/calendar#amendment:12/25/2026:No Route 9 service other than mornings",
-          "title": "No Route 9 service other than mornings (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: No Route 9 service other than mornings",
-          "routeIds": [],
-          "startsAt": 1798185600000,
-          "endsAt": 1798272000000,
-          "category": "Service calendar"
-        },
-        {
-          "id": "https://example.test/calendar#amendment:12/25/2026:No Route 9 service excluding mornings",
-          "title": "No Route 9 service excluding mornings (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: No Route 9 service excluding mornings",
-          "routeIds": [],
-          "startsAt": 1798185600000,
-          "endsAt": 1798272000000,
-          "category": "Service calendar"
-        },
-        {
-          "id": "https://example.test/calendar#amendment:12/25/2026:No Route 9 service with the exception of mornings",
-          "title": "No Route 9 service with the exception of mornings (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: No Route 9 service with the exception of mornings",
           "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
@@ -334,22 +471,300 @@
           "category": "Service calendar"
         },
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:Route 9 detour, other stops unaffected",
-          "title": "Route 9 detour, other stops unaffected (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: Route 9 detour, other stops unaffected",
+          "id": "https://example.test/calendar#amendment:12/25/2026:Route 9 detour on Sample Ave and Example St",
+          "title": "Route 9 detour on Sample Ave and Example St (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Route 9 detour on Sample Ave and Example St",
           "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
           "category": "Service calendar"
         },
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:No weekend service. Routes 9 and 10 run as usual",
-          "title": "No weekend service. Routes 9 and 10 run as usual (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: No weekend service. Routes 9 and 10 run as usual",
+          "id": "https://example.test/calendar#amendment:12/25/2026:Route 9 detour on all-day Sample St",
+          "title": "Route 9 detour on all-day Sample St (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Route 9 detour on all-day Sample St",
           "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
           "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Route 9 detour on Sample Ave. Expect crowding",
+          "title": "Route 9 detour on Sample Ave. Expect crowding (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Route 9 detour on Sample Ave. Expect crowding",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Routes 9 and 10 delayed all week",
+          "title": "Routes 9 and 10 delayed all week (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Routes 9 and 10 delayed all week",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Route 9 will not stop at Sample Street",
+          "title": "Route 9 will not stop at Sample Street (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Route 9 will not stop at Sample Street",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service calendar"
+        }
+      ],
+      "severities": [
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded"
+      ]
+    },
+    {
+      "name": "any statement of lost service is severe",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>No Service</td></tr><tr><td>12/25/2026</td><td>No Thanksgiving Day Service</td></tr><tr><td>12/25/2026</td><td>No Weekend Bus Service</td></tr><tr><td>12/25/2026</td><td>No Dr. Sample Day service</td></tr><tr><td>12/25/2026</td><td>No fixed-route service</td></tr><tr><td>12/25/2026</td><td>No buses will run</td></tr><tr><td>12/25/2026</td><td>No trains</td></tr><tr><td>12/25/2026</td><td>Offices Closed - No Weekend Service</td></tr><tr><td>12/25/2026</td><td>Offices Closed</td></tr><tr><td>12/25/2026</td><td>Buses are not running</td></tr><tr><td>12/25/2026</td><td>Transit is not operating today</td></tr><tr><td>12/25/2026</td><td>Transit won't be servicing on this date</td></tr><tr><td>12/25/2026</td><td>Buses won’t operate</td></tr><tr><td>12/25/2026</td><td>Buses will not run</td></tr><tr><td>12/25/2026</td><td>Service will not operate</td></tr><tr><td>12/25/2026</td><td>All service suspended</td></tr><tr><td>12/25/2026</td><td>Service suspension</td></tr><tr><td>12/25/2026</td><td>Trips cancelled</td></tr><tr><td>12/25/2026</td><td>Trips canceled</td></tr><tr><td>12/25/2026</td><td>All buses out of service</td></tr><tr><td>12/25/2026</td><td>Weekend service is discontinued</td></tr><tr><td>12/25/2026</td><td>Cash fare acceptance is suspended</td></tr><tr><td>12/25/2026</td><td>Buses stopped running</td></tr><tr><td>12/25/2026</td><td>Service has ceased</td></tr><tr><td>12/25/2026</td><td>System shutdown</td></tr><tr><td>12/25/2026</td><td>Unable to operate today</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No Service",
+          "title": "No Service (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No Service",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No Thanksgiving Day Service",
+          "title": "No Thanksgiving Day Service (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No Thanksgiving Day Service",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No Weekend Bus Service",
+          "title": "No Weekend Bus Service (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No Weekend Bus Service",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No Dr. Sample Day service",
+          "title": "No Dr. Sample Day service (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No Dr. Sample Day service",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No fixed-route service",
+          "title": "No fixed-route service (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No fixed-route service",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses will run",
+          "title": "No buses will run (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses will run",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No trains",
+          "title": "No trains (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No trains",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Offices Closed - No Weekend Service",
+          "title": "Offices Closed - No Weekend Service (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Offices Closed - No Weekend Service",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Offices Closed",
+          "title": "Offices Closed (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Offices Closed",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Buses are not running",
+          "title": "Buses are not running (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Buses are not running",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Transit is not operating today",
+          "title": "Transit is not operating today (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Transit is not operating today",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Transit won't be servicing on this date",
+          "title": "Transit won't be servicing on this date (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Transit won't be servicing on this date",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Buses won’t operate",
+          "title": "Buses won’t operate (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Buses won’t operate",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Buses will not run",
+          "title": "Buses will not run (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Buses will not run",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Service will not operate",
+          "title": "Service will not operate (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Service will not operate",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:All service suspended",
+          "title": "All service suspended (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: All service suspended",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Service suspension",
+          "title": "Service suspension (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Service suspension",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Trips cancelled",
+          "title": "Trips cancelled (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Trips cancelled",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Trips canceled",
+          "title": "Trips canceled (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Trips canceled",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:All buses out of service",
+          "title": "All buses out of service (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: All buses out of service",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Weekend service is discontinued",
+          "title": "Weekend service is discontinued (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Weekend service is discontinued",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Cash fare acceptance is suspended",
+          "title": "Cash fare acceptance is suspended (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Cash fare acceptance is suspended",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Buses stopped running",
+          "title": "Buses stopped running (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Buses stopped running",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Service has ceased",
+          "title": "Service has ceased (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Service has ceased",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:System shutdown",
+          "title": "System shutdown (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: System shutdown",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Unable to operate today",
+          "title": "Unable to operate today (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Unable to operate today",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
         }
       ],
       "severities": [
@@ -360,74 +775,130 @@
         "severe",
         "severe",
         "severe",
-        "degraded",
-        "degraded",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
         "severe"
       ]
     },
     {
-      "name": "unambiguous forms scope amendments to their routes",
-      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>No Route 51 service</td></tr><tr><td>12/25/2026</td><td>Route 10 detour on Lake Ave</td></tr><tr><td>12/25/2026</td><td>No service on Routes 7 and 9</td></tr><tr><td>12/25/2026</td><td>Routes 9, 10, and 51 delayed</td></tr><tr><td>12/25/2026</td><td>Route 9 will not stop at Sample Street</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "name": "amendments without lost service rate degraded",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>Weekend Timetable</td></tr><tr><td>12/25/2026</td><td>Regular timetable resumed</td></tr><tr><td>12/25/2026</td><td>Holiday schedule</td></tr><tr><td>12/25/2026</td><td>Extra trips added</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
       "partial": false,
       "notices": [
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:No Route 51 service",
-          "title": "No Route 51 service (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: No Route 51 service",
-          "routeIds": ["51"],
+          "id": "https://example.test/calendar#amendment:12/25/2026:Weekend Timetable",
+          "title": "Weekend Timetable (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Weekend Timetable",
+          "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
           "category": "Service calendar"
         },
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:Route 10 detour on Lake Ave",
-          "title": "Route 10 detour on Lake Ave (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: Route 10 detour on Lake Ave",
-          "routeIds": ["10"],
+          "id": "https://example.test/calendar#amendment:12/25/2026:Regular timetable resumed",
+          "title": "Regular timetable resumed (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Regular timetable resumed",
+          "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
           "category": "Service calendar"
         },
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:No service on Routes 7 and 9",
-          "title": "No service on Routes 7 and 9 (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: No service on Routes 7 and 9",
-          "routeIds": ["7a", "7b", "9"],
+          "id": "https://example.test/calendar#amendment:12/25/2026:Holiday schedule",
+          "title": "Holiday schedule (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Holiday schedule",
+          "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
           "category": "Service calendar"
         },
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:Routes 9, 10, and 51 delayed",
-          "title": "Routes 9, 10, and 51 delayed (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: Routes 9, 10, and 51 delayed",
-          "routeIds": ["10", "51", "9"],
+          "id": "https://example.test/calendar#amendment:12/25/2026:Extra trips added",
+          "title": "Extra trips added (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Extra trips added",
+          "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
           "category": "Service calendar"
-        },
-        {
-          "id": "https://example.test/calendar#amendment:12/25/2026:Route 9 will not stop at Sample Street",
-          "title": "Route 9 will not stop at Sample Street (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: Route 9 will not stop at Sample Street",
-          "routeIds": ["9"],
-          "startsAt": 1798185600000,
-          "endsAt": 1798272000000,
-          "category": "Stop notice",
-          "stopScoped": true
         }
       ],
-      "severities": ["severe", "degraded", "severe", "degraded", "degraded"]
+      "severities": ["degraded", "degraded", "degraded", "degraded"]
     },
     {
       "name": "stop wording stays stop scoped",
-      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>No buses at this stop</td></tr><tr><td>12/25/2026</td><td>No buses stop at Sample Plaza</td></tr><tr><td>12/25/2026</td><td>Sample Street stop closed</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>No buses at this stop</td></tr><tr><td>12/25/2026</td><td>No service at this location.</td></tr><tr><td>12/25/2026</td><td>No bus service at stop #12</td></tr><tr><td>12/25/2026</td><td>No buses at this stop until 12/31/2026</td></tr><tr><td>12/25/2026</td><td>Service suspended at this bus stop until further notice</td></tr><tr><td>12/25/2026</td><td>No buses at stop #4. Use stop #5</td></tr><tr><td>12/25/2026</td><td>No buses stop at Sample Plaza</td></tr><tr><td>12/25/2026</td><td>Buses will not stop at the Sample Plaza stop</td></tr><tr><td>12/25/2026</td><td>Route 9 will not stop at Example St. Station</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
       "partial": false,
       "notices": [
         {
           "id": "https://example.test/calendar#amendment:12/25/2026:No buses at this stop",
           "title": "No buses at this stop (12/25/2026)",
           "description": "Service amendment for 12/25/2026: No buses at this stop",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Stop notice",
+          "stopScoped": true
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service at this location.",
+          "title": "No service at this location. (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service at this location.",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Stop notice",
+          "stopScoped": true
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No bus service at stop #12",
+          "title": "No bus service at stop #12 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No bus service at stop #12",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Stop notice",
+          "stopScoped": true
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses at this stop until 12/31/2026",
+          "title": "No buses at this stop until 12/31/2026 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses at this stop until 12/31/2026",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Stop notice",
+          "stopScoped": true
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Service suspended at this bus stop until further notice",
+          "title": "Service suspended at this bus stop until further notice (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Service suspended at this bus stop until further notice",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Stop notice",
+          "stopScoped": true
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses at stop #4. Use stop #5",
+          "title": "No buses at stop #4. Use stop #5 (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses at stop #4. Use stop #5",
           "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
@@ -445,9 +916,19 @@
           "stopScoped": true
         },
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:Sample Street stop closed",
-          "title": "Sample Street stop closed (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: Sample Street stop closed",
+          "id": "https://example.test/calendar#amendment:12/25/2026:Buses will not stop at the Sample Plaza stop",
+          "title": "Buses will not stop at the Sample Plaza stop (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Buses will not stop at the Sample Plaza stop",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Stop notice",
+          "stopScoped": true
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Route 9 will not stop at Example St. Station",
+          "title": "Route 9 will not stop at Example St. Station (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Route 9 will not stop at Example St. Station",
           "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
@@ -455,39 +936,175 @@
           "stopScoped": true
         }
       ],
-      "severities": ["degraded", "degraded", "degraded"]
+      "severities": [
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded"
+      ]
     },
     {
-      "name": "service loss beside or resembling stop wording is not stop scoped",
-      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>Transit won't be servicing on this date</td></tr><tr><td>12/25/2026</td><td>No Route 9 service. Sample Street stop closed</td></tr><tr><td>12/25/2026</td><td>No buses. Sample Street stop closed</td></tr><tr><td>12/25/2026</td><td>No buses stop at all on this date</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
+      "name": "wide, timed, unknown or mixed wording is never stop scoped",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tr><td>12/25/2026</td><td>No buses at any stop</td></tr><tr><td>12/25/2026</td><td>No buses at all stops</td></tr><tr><td>12/25/2026</td><td>No bus service at stops systemwide</td></tr><tr><td>12/25/2026</td><td>No service at this stop citywide</td></tr><tr><td>12/25/2026</td><td>No buses stop at night</td></tr><tr><td>12/25/2026</td><td>No buses at this stop at night</td></tr><tr><td>12/25/2026</td><td>No service at 6 PM</td></tr><tr><td>12/25/2026</td><td>No service at Thanksgiving</td></tr><tr><td>12/25/2026</td><td>No buses at Monday</td></tr><tr><td>12/25/2026</td><td>No buses at stop #4 on Sundays</td></tr><tr><td>12/25/2026</td><td>No buses at Sample Street</td></tr><tr><td>12/25/2026</td><td>No buses at this stop and Sample Avenue</td></tr><tr><td>12/25/2026</td><td>All service suspended and no buses at this stop</td></tr><tr><td>12/25/2026</td><td>All service suspended, including at this stop</td></tr><tr><td>12/25/2026</td><td>No service at this stop. All service suspended</td></tr><tr><td>12/25/2026</td><td>No buses at this stop. Expect crowding</td></tr><tr><td>12/25/2026</td><td>No buses. Sample Plaza stop closed</td></tr><tr><td>12/25/2026</td><td>No buses stop at all on this date</td></tr><tr><td>12/25/2026</td><td>Sample Plaza stop closed</td></tr><tr><td>12/25/2026</td><td>Stops between Elm and Oak are temporarily suspended</td></tr></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tfoot><tr><td colspan=\"2\">No service alerts at present.</td></tr></tfoot></table></div></body></html>",
       "partial": false,
       "notices": [
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:Transit won't be servicing on this date",
-          "title": "Transit won't be servicing on this date (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: Transit won't be servicing on this date",
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses at any stop",
+          "title": "No buses at any stop (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses at any stop",
           "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
-          "category": "Service calendar"
+          "category": "Service loss"
         },
         {
-          "id": "https://example.test/calendar#amendment:12/25/2026:No Route 9 service. Sample Street stop closed",
-          "title": "No Route 9 service. Sample Street stop closed (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: No Route 9 service. Sample Street stop closed",
-          "routeIds": ["9"],
-          "startsAt": 1798185600000,
-          "endsAt": 1798272000000,
-          "category": "Service calendar"
-        },
-        {
-          "id": "https://example.test/calendar#amendment:12/25/2026:No buses. Sample Street stop closed",
-          "title": "No buses. Sample Street stop closed (12/25/2026)",
-          "description": "Service amendment for 12/25/2026: No buses. Sample Street stop closed",
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses at all stops",
+          "title": "No buses at all stops (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses at all stops",
           "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
-          "category": "Service calendar"
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No bus service at stops systemwide",
+          "title": "No bus service at stops systemwide (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No bus service at stops systemwide",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service at this stop citywide",
+          "title": "No service at this stop citywide (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service at this stop citywide",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses stop at night",
+          "title": "No buses stop at night (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses stop at night",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses at this stop at night",
+          "title": "No buses at this stop at night (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses at this stop at night",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service at 6 PM",
+          "title": "No service at 6 PM (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service at 6 PM",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service at Thanksgiving",
+          "title": "No service at Thanksgiving (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service at Thanksgiving",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses at Monday",
+          "title": "No buses at Monday (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses at Monday",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses at stop #4 on Sundays",
+          "title": "No buses at stop #4 on Sundays (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses at stop #4 on Sundays",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses at Sample Street",
+          "title": "No buses at Sample Street (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses at Sample Street",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses at this stop and Sample Avenue",
+          "title": "No buses at this stop and Sample Avenue (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses at this stop and Sample Avenue",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:All service suspended and no buses at this stop",
+          "title": "All service suspended and no buses at this stop (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: All service suspended and no buses at this stop",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:All service suspended, including at this stop",
+          "title": "All service suspended, including at this stop (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: All service suspended, including at this stop",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No service at this stop. All service suspended",
+          "title": "No service at this stop. All service suspended (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No service at this stop. All service suspended",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses at this stop. Expect crowding",
+          "title": "No buses at this stop. Expect crowding (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses at this stop. Expect crowding",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:No buses. Sample Plaza stop closed",
+          "title": "No buses. Sample Plaza stop closed (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: No buses. Sample Plaza stop closed",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
         },
         {
           "id": "https://example.test/calendar#amendment:12/25/2026:No buses stop at all on this date",
@@ -496,10 +1113,220 @@
           "routeIds": [],
           "startsAt": 1798185600000,
           "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Sample Plaza stop closed",
+          "title": "Sample Plaza stop closed (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Sample Plaza stop closed",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#amendment:12/25/2026:Stops between Elm and Oak are temporarily suspended",
+          "title": "Stops between Elm and Oak are temporarily suspended (12/25/2026)",
+          "description": "Service amendment for 12/25/2026: Stops between Elm and Oak are temporarily suspended",
+          "routeIds": [],
+          "startsAt": 1798185600000,
+          "endsAt": 1798272000000,
+          "category": "Service loss"
+        }
+      ],
+      "severities": [
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe",
+        "severe"
+      ]
+    },
+    {
+      "name": "alert route cells scope only routes and are otherwise systemwide",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>Route 9</td><td><b>Bay change</b></td></tr><tr><td>Routes 7, 9 and 10</td><td><b>Late running</b></td></tr><tr><td>7a / 12</td><td><b>Shelter works</b></td></tr><tr><td>All bus routes</td><td><b>Timetable change</b></td></tr><tr><td>System-wide</td><td><b>Service suspended</b></td></tr><tr><td>Entire system</td><td><b>Late departures</b></td></tr><tr><td>All Routes</td><td><b>Terminal works</b></td></tr><tr><td>All routes except 9</td><td><b>Holiday timetable</b></td></tr><tr><td>All other than Route 9</td><td><b>Added trips</b></td></tr><tr><td>9, Express</td><td><b>Boarding change</b></td></tr><tr><td>31-33</td><td><b>Layover change</b></td></tr><tr><td>X1</td><td><b>Shuttle change</b></td></tr></table></div></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert:Route 9:Bay change",
+          "title": "Bay change",
+          "routeIds": ["9"],
+          "startsAt": 0,
+          "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#alert:Routes 7, 9 and 10:Late running",
+          "title": "Late running",
+          "routeIds": ["10", "7a", "7b", "9"],
+          "startsAt": 0,
+          "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#alert:7a / 12:Shelter works",
+          "title": "Shelter works",
+          "routeIds": ["12", "7a"],
+          "startsAt": 0,
+          "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#alert:All bus routes:Timetable change",
+          "title": "Timetable change",
+          "description": "Routes: All bus routes",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#alert:System-wide:Service suspended",
+          "title": "Service suspended",
+          "description": "Routes: System-wide",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#alert:Entire system:Late departures",
+          "title": "Late departures",
+          "description": "Routes: Entire system",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#alert:All Routes:Terminal works",
+          "title": "Terminal works",
+          "description": "Routes: All Routes",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#alert:All routes except 9:Holiday timetable",
+          "title": "Holiday timetable",
+          "description": "Routes: All routes except 9",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#alert:All other than Route 9:Added trips",
+          "title": "Added trips",
+          "description": "Routes: All other than Route 9",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#alert:9, Express:Boarding change",
+          "title": "Boarding change",
+          "description": "Routes: 9, Express",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#alert:31-33:Layover change",
+          "title": "Layover change",
+          "description": "Routes: 31-33",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service calendar"
+        },
+        {
+          "id": "https://example.test/calendar#alert:X1:Shuttle change",
+          "title": "Shuttle change",
+          "description": "Routes: X1",
+          "routeIds": [],
+          "startsAt": 0,
           "category": "Service calendar"
         }
       ],
-      "severities": ["severe", "severe", "severe", "severe"]
+      "severities": [
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "severe",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded",
+        "degraded"
+      ]
+    },
+    {
+      "name": "alert stop wording is stop scoped only when nothing reaches further",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td><td><b>No buses at this stop</b><br />Effective until further notice:<br />Use Sample Avenue instead.</td></tr><tr><td>All Routes</td><td><b>No service at stop #3</b></td></tr><tr><td>All stops</td><td><b>No service at this stop</b></td></tr><tr><td>9</td><td><b>No buses at this location</b><br />All service suspended.</td></tr><tr><td>9</td><td><b>No service at this bus stop</b><br />Buses are delayed.</td></tr><tr><td>9</td><td><b>Sample Street stop closed</b></td></tr></table></div></body></html>",
+      "partial": false,
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert:9:No buses at this stop",
+          "title": "No buses at this stop",
+          "description": "Effective until further notice:\nUse Sample Avenue instead.",
+          "routeIds": ["9"],
+          "startsAt": 0,
+          "category": "Stop notice",
+          "stopScoped": true
+        },
+        {
+          "id": "https://example.test/calendar#alert:All Routes:No service at stop #3",
+          "title": "No service at stop #3",
+          "description": "Routes: All Routes",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Stop notice",
+          "stopScoped": true
+        },
+        {
+          "id": "https://example.test/calendar#alert:All stops:No service at this stop",
+          "title": "No service at this stop",
+          "description": "Routes: All stops",
+          "routeIds": [],
+          "startsAt": 0,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#alert:9:No buses at this location",
+          "title": "No buses at this location",
+          "description": "All service suspended.",
+          "routeIds": ["9"],
+          "startsAt": 0,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#alert:9:No service at this bus stop",
+          "title": "No service at this bus stop",
+          "description": "Buses are delayed.",
+          "routeIds": ["9"],
+          "startsAt": 0,
+          "category": "Service loss"
+        },
+        {
+          "id": "https://example.test/calendar#alert:9:Sample Street stop closed",
+          "title": "Sample Street stop closed",
+          "routeIds": ["9"],
+          "startsAt": 0,
+          "category": "Service loss"
+        }
+      ],
+      "severities": ["degraded", "degraded", "severe", "severe", "severe", "severe"]
     }
   ],
   "rules": [
@@ -518,19 +1345,24 @@
       "priority": 450,
       "match": {
         "sourceField": "category",
-        "sourceValue": "Service calendar",
-        "textIncludes": [
-          "no service",
-          "no weekend service",
-          "no route",
-          "no buses",
-          "suspended",
-          "won't be servicing"
-        ]
+        "sourceValue": "Service loss"
       },
       "result": {
         "kind": "suspension",
         "severity": "severe"
+      }
+    },
+    {
+      "priority": 50,
+      "match": {
+        "sourceField": "category",
+        "sourceValue": "Service calendar",
+        "textIncludes": ["detour"]
+      },
+      "result": {
+        "kind": "delay",
+        "severity": "degraded",
+        "serviceChange": "detour"
       }
     },
     {
@@ -544,5 +1376,9 @@
         "severity": "degraded"
       }
     }
-  ]
+  ],
+  "stopNames": {
+    "S1": ["Sample Plaza"],
+    "S2": ["Example St. Station"]
+  }
 }

@@ -1048,6 +1048,7 @@ const webAdapter = (
                 ctx.now(),
                 ctx.timeZone,
                 source.routeNames,
+                source.stopNames,
               ),
               pageUrls: [],
             }),

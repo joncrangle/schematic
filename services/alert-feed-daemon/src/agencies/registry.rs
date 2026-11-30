@@ -219,6 +219,7 @@ pub enum ConfiguredParser {
     ConnexionzServiceCalendar {
         time_zone: Zone,
         route_names: std::collections::BTreeMap<String, Vec<String>>,
+        stop_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     RouteAlertCards {
         time_zone: Zone,
@@ -307,9 +308,15 @@ pub fn parse_registry_config_with_secrets(
                 feed.id
             ));
         }
-        if feed.stop_names.0.is_some() && !matches!(feed.parser, ParserKind::HeadingServiceNotices)
+        if feed.stop_names.0.is_some()
+            && !matches!(
+                feed.parser,
+                ParserKind::HeadingServiceNotices | ParserKind::ConnexionzServiceCalendar
+            )
         {
-            return Err("stopNames requires heading-service-notices".into());
+            return Err(
+                "stopNames requires heading-service-notices or connexionz-service-calendar".into(),
+            );
         }
         if feed.publication_reference.0.is_some()
             && !matches!(feed.parser, ParserKind::HeadingServiceNotices)
@@ -680,10 +687,32 @@ pub fn parse_registry_config_with_secrets(
                                         "timeZone",
                                         &feed.id,
                                     )?;
+                                    let stop_names: std::collections::BTreeMap<
+                                        String,
+                                        Vec<String>,
+                                    > = feed
+                                        .stop_names
+                                        .0
+                                        .as_ref()
+                                        .map(|value| serde_json::from_value(value.clone()))
+                                        .transpose()
+                                        .map_err(|e| e.to_string())?
+                                        .unwrap_or_default();
+                                    if stop_names.iter().any(|(id, names)| {
+                                        id.trim().is_empty()
+                                            || names.is_empty()
+                                            || names.iter().any(|n| n.trim().is_empty())
+                                    }) {
+                                        return Err(
+                                            "stopNames must contain nonblank stop IDs and names"
+                                                .into(),
+                                        );
+                                    }
                                     ConfiguredParser::ConnexionzServiceCalendar {
                                         time_zone: Zone::from_str(&zone)
                                             .map_err(|_| "invalid timeZone")?,
                                         route_names,
+                                        stop_names,
                                     }
                                 }
                                 _ => ConfiguredParser::ServiceAnnouncementBoard { route_names },

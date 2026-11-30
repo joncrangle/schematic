@@ -419,23 +419,35 @@ its own "No service … at present" footer, so a missing table, unknown footer o
 incomplete row fails the source, as does a page missing a closing `</table>` or
 `</html>` tag. Dates are month first. An amendment covers its
 stated days. An alert's title is its bold headline, and an `Effective until`,
-`Effective from` or dated range line sets its period. A row that only restricts
-stops is `stopScoped` with the category `Stop notice`; every other row carries
-the category `Service calendar`, so interpretation rules can give the whole
-source a severity floor. An unreadable date keeps the notice visible and marks
-the read partial.
+`Effective from` or dated range line sets its period. An unreadable date keeps
+the notice visible and marks the read partial.
 
-`routeNames` maps canonical IDs to published labels; other labels keep their
-published token, and `All routes` is systemwide. Scope is deliberately
-conservative. An amendment is scoped only by `No Route N service`,
-`Route N detour`, `Route N will not stop at` or `Routes N and M`, and any other
-route mention leaves it systemwide. A row of either table is systemwide when it
-says `except`, `but`, `other than`, `excluding`, `with the exception of`,
-`normally`, `as usual`, `as normal`, `as scheduled`, `regular service`,
-`unaffected` or `not affected`.
-This can over-alert in exchange for not narrowing a disruption. The daemon
-accepts the same `routeNames`, requires `timeZone` and emits `expires_at` for a
-stated end.
+Each row gets one category, so interpretation rules can rate the source:
+`Stop notice` (also `stopScoped`), `Service loss` when the text states that
+service is lost, and otherwise `Service calendar`. Give all three at least
+degraded and `Service loss` severe. Loss is a broad pattern, such as `no … service`
+or `no buses`, `not running`, `suspended`, `cancelled`, `closed` or
+`out of service`, not a list of exact phrases.
+
+A row is stop-scoped only when it says nothing beyond a restriction `at this
+stop`, `at this location`, `at stop #N` or at a `stopNames` alias, optionally
+beside an effective line or `Use … instead`. Wording such as `at any stop`, `all
+stops`, `systemwide`, `citywide`, a detour, a delay, or a time, weekday or
+holiday after `at` is never stop-scoped.
+
+An amendment is route-scoped only when its whole service cell, ignoring case and
+trailing punctuation, is `No Route N service`, `Route N detour` (optionally
+`on <street>`, ending in a street suffix), `No service on Routes <list>`,
+`Routes <list> detour` or `Routes <list> delayed`. A list joins route numbers or
+`routeNames` aliases with commas, `and` or `&`. Everything else, including an
+extra sentence, is systemwide. An alert row is scoped by its route cell, and is
+systemwide unless every item is a route number or declared alias; the cell then
+appears in the description.
+
+This accepts over-alerting, such as a stop closure worded another way reading as
+severe, in exchange for not narrowing or understating a disruption. The daemon
+accepts the same `routeNames` and `stopNames`, requires `timeZone` and emits
+`expires_at` for a stated end.
 
 ### `route-alert-cards`
 

@@ -478,12 +478,14 @@ fn scrape_configured_feed(
             registry::ConfiguredParser::ConnexionzServiceCalendar {
                 time_zone,
                 route_names,
+                stop_names,
             } => {
                 crate::parsers::connexionz_service_calendar::scrape(
                     &client,
                     &feed.upstream_url,
                     *time_zone,
                     route_names,
+                    stop_names,
                 )
                 .await
             }

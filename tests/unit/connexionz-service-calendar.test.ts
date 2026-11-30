@@ -24,6 +24,7 @@ const contract = JSON.parse(
   readonly timeZone: string;
   readonly now: number;
   readonly routeNames: Readonly<Record<string, readonly string[]>>;
+  readonly stopNames: Readonly<Record<string, readonly string[]>>;
   readonly rules: readonly AlertInterpretationRule[];
   readonly cases: readonly Case[];
 };
@@ -34,6 +35,7 @@ const decode = (html: string) =>
     contract.now,
     contract.timeZone,
     contract.routeNames,
+    contract.stopNames,
   );
 
 describe("Connexionz service calendar", () => {
