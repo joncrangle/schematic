@@ -67,8 +67,11 @@ interface Section {
   media: boolean;
 }
 
+/** How a board walk treats an element: leave it out, or keep its sections to itself. */
+type Role = "skip" | "apart";
+
 /** Notices are separated by rules, headings, or bold titles, whichever the editor used. */
-function sectionsOf(body: Element): Section[] {
+function sectionsOf(root: Element, roles = new Map<Element, Role>()): Section[] {
   const sections: Section[] = [];
   let current: Section = { lines: [], media: false };
   const flush = () => {
@@ -83,7 +86,15 @@ function sectionsOf(body: Element): Section[] {
         continue;
       }
       if (!("tagName" in child) || INERT.has(child.tagName)) continue;
-      if (CONTAINERS.has(child.tagName)) {
+      const role = roles.get(child);
+      if (role === "skip") continue;
+      if (role === "apart") {
+        flush();
+        walk(child);
+        flush();
+        continue;
+      }
+      if (CONTAINERS.has(child.tagName) || find(child, (element) => roles.has(element)).length) {
         walk(child);
         continue;
       }
@@ -102,7 +113,7 @@ function sectionsOf(body: Element): Section[] {
       if (find(child, (element) => MEDIA.has(element.tagName)).length) current.media = true;
     }
   };
-  walk(body);
+  walk(root);
   flush();
   return sections;
 }
@@ -119,45 +130,59 @@ export function decodeCurrentAdvisoryAccordion(
 ): DecodedFeed {
   if (!COMPLETE_PAGE.test(html)) throw new Error("Truncated advisory page");
   const boards = byClass(parse(html), "accordion").flatMap((board) => {
-    const heading = byClass(board, "widget-title")
-      .map(plain)
-      .find((title) => ADVISORY_TITLE.test(title));
-    return heading ? [{ heading, cards: byClass(board, "card") }] : [];
+    const title = byClass(board, "widget-title").find((element) =>
+      ADVISORY_TITLE.test(plain(element)),
+    );
+    return title ? [{ board, title, cards: byClass(board, "card") }] : [];
   });
   let currentCards = 0;
   const alerts = new Map<string, GenericAlert>();
-  for (const { heading, cards } of boards) {
+  const add = (sections: Section[], heading: string) => {
+    let previousTitle: string | undefined;
+    for (const { lines } of sections) {
+      // Media without text cannot be read, so the board's own heading points to it.
+      const [title = heading, ...rest] = lines;
+      // Editors repeat a title in bold; alone it is not another notice.
+      if (lines.length === 1 && title.toLowerCase() === previousTitle) continue;
+      previousTitle = title.toLowerCase();
+      const body = rest.filter((line) => line.toLowerCase() !== previousTitle);
+      const description = [...body, `[Advisories](${source})`].join("\n");
+      const slug = title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      let id = `${source}#${slug}`;
+      for (let copy = 2; alerts.has(id); copy += 1) {
+        const other = alerts.get(id)!;
+        if (other.title === title && other.description === description) break;
+        id = `${source}#${slug}-${copy}`;
+      }
+      alerts.set(id, { ...NETWORK_NOTICE, id, title, description, updatedAt: now });
+    }
+  };
+  for (const { board, title, cards } of boards) {
+    const roles = new Map<Element, Role>([[title, "skip"]]);
+    const current: Element[] = [];
     for (const card of cards) {
       const header = byClass(card, "card-header")[0];
       const toggle = header && find(header, (element) => element.tagName === "button")[0];
       const bodies = byClass(card, "card-body");
       if (!toggle || bodies.length !== 1) throw new Error("Unrecognized advisory card");
-      if (ARCHIVE_CAPTION.test(plain(toggle))) continue;
-      currentCards += 1;
-      let previousTitle: string | undefined;
-      for (const { lines } of sectionsOf(bodies[0])) {
-        // Media without text cannot be read, so the board's own heading points to it.
-        const [title = heading, ...rest] = lines;
-        // Editors repeat a title in bold; alone it is not another notice.
-        if (lines.length === 1 && title.toLowerCase() === previousTitle) continue;
-        previousTitle = title.toLowerCase();
-        const body = rest.filter((line) => line.toLowerCase() !== previousTitle);
-        const description = [...body, `[Advisories](${source})`].join("\n");
-        const slug = title
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "");
-        let id = `${source}#${slug}`;
-        for (let copy = 2; alerts.has(id); copy += 1) {
-          const other = alerts.get(id)!;
-          if (other.title === title && other.description === description) break;
-          id = `${source}#${slug}-${copy}`;
-        }
-        alerts.set(id, { ...NETWORK_NOTICE, id, title, description, updatedAt: now });
-      }
+      const archived = ARCHIVE_CAPTION.test(plain(toggle));
+      roles.set(card, archived ? "skip" : "apart");
+      if (archived) continue;
+      roles.set(toggle, "skip").set(bodies[0], "skip");
+      current.push(bodies[0]);
     }
+    currentCards += current.length;
+    const heading = plain(title);
+    // Whatever the board holds beside its cards' own parts is a notice too.
+    add(sectionsOf(board, roles), heading);
+    for (const body of current) add(sectionsOf(body), heading);
   }
-  if (!currentCards) throw new Error("No current advisory card; recovery is unconfirmed");
+  if (!currentCards && !alerts.size) {
+    throw new Error("No current advisory card; recovery is unconfirmed");
+  }
   return {
     header: { version: CATEGORY, timestamp: now },
     tripUpdates: [],

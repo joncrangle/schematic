@@ -80,52 +80,104 @@ fn opens_bold(paragraph: ElementRef<'_>) -> bool {
     seen && !plain_text
 }
 
-/// Notices are separated by rules, headings, or bold titles, whichever the editor used.
-fn walk(
-    node: ElementRef<'_>,
-    rule_line: &Regex,
-    media: &Selector,
-    sections: &mut Vec<Section>,
-    current: &mut Section,
-) {
-    for child in node.children() {
-        if let Node::Text(text) = child.value() {
-            let text = collapse_line(text);
-            if !text.is_empty() {
-                current.lines.push(text);
-            }
-            continue;
-        }
-        let Some(element) = ElementRef::wrap(child) else {
-            continue;
-        };
-        let name = element.value().name();
-        match name {
-            "script" | "style" | "template" => continue,
-            "div" | "section" | "article" => {
-                walk(element, rule_line, media, sections, current);
+/// How a board walk treats an element: leave it out, or keep its sections to itself.
+#[derive(Clone, Copy)]
+enum Role {
+    Skip,
+    Apart,
+}
+
+struct Walker<'a> {
+    rule_line: &'a Regex,
+    media: &'a Selector,
+    roles: &'a [(ElementRef<'a>, Role)],
+    sections: Vec<Section>,
+    current: Section,
+}
+
+impl Walker<'_> {
+    fn role(&self, element: ElementRef<'_>) -> Option<Role> {
+        self.roles
+            .iter()
+            .find(|(other, _)| other.id() == element.id())
+            .map(|(_, role)| *role)
+    }
+
+    /// Notices are separated by rules, headings, or bold titles, whichever the editor used.
+    fn walk(&mut self, node: ElementRef<'_>) {
+        for child in node.children() {
+            if let Node::Text(text) = child.value() {
+                let text = collapse_line(text);
+                if !text.is_empty() {
+                    self.current.lines.push(text);
+                }
                 continue;
             }
-            _ => {}
-        }
-        let text = plain(element);
-        if name == "hr" || rule_line.is_match(&text) {
-            flush(sections, current);
-            continue;
-        }
-        let heading = matches!(name, "h1" | "h2" | "h3" | "h4" | "h5" | "h6");
-        let bold_title =
-            name == "p" && current.lines.len() > 1 && !text.ends_with(':') && opens_bold(element);
-        if (heading || bold_title) && !text.is_empty() {
-            flush(sections, current);
-        }
-        if !text.is_empty() {
-            current.lines.push(text);
-        }
-        if media.matches(&element) || element.select(media).next().is_some() {
-            current.media = true;
+            let Some(element) = ElementRef::wrap(child) else {
+                continue;
+            };
+            let name = element.value().name();
+            if matches!(name, "script" | "style" | "template") {
+                continue;
+            }
+            match self.role(element) {
+                Some(Role::Skip) => continue,
+                Some(Role::Apart) => {
+                    flush(&mut self.sections, &mut self.current);
+                    self.walk(element);
+                    flush(&mut self.sections, &mut self.current);
+                    continue;
+                }
+                None => {}
+            }
+            if matches!(name, "div" | "section" | "article")
+                || element
+                    .descendants()
+                    .filter_map(ElementRef::wrap)
+                    .any(|descendant| self.role(descendant).is_some())
+            {
+                self.walk(element);
+                continue;
+            }
+            let text = plain(element);
+            if name == "hr" || self.rule_line.is_match(&text) {
+                flush(&mut self.sections, &mut self.current);
+                continue;
+            }
+            let heading = matches!(name, "h1" | "h2" | "h3" | "h4" | "h5" | "h6");
+            let bold_title = name == "p"
+                && self.current.lines.len() > 1
+                && !text.ends_with(':')
+                && opens_bold(element);
+            if (heading || bold_title) && !text.is_empty() {
+                flush(&mut self.sections, &mut self.current);
+            }
+            if !text.is_empty() {
+                self.current.lines.push(text);
+            }
+            if self.media.matches(&element) || !within(element, self.media).is_empty() {
+                self.current.media = true;
+            }
         }
     }
+}
+
+fn sections_of<'a>(
+    root: ElementRef<'a>,
+    rule_line: &'a Regex,
+    media: &'a Selector,
+    roles: &'a [(ElementRef<'a>, Role)],
+) -> Vec<Section> {
+    let mut walker = Walker {
+        rule_line,
+        media,
+        roles,
+        sections: Vec::new(),
+        current: Section::default(),
+    };
+    walker.walk(root);
+    flush(&mut walker.sections, &mut walker.current);
+    walker.sections
 }
 
 fn slug(title: &str) -> String {
@@ -141,6 +193,49 @@ struct Notice {
     id: String,
     title: String,
     description: String,
+}
+
+fn add(notices: &mut Vec<Notice>, sections: Vec<Section>, heading: &str, source: &str) {
+    let mut previous_title = None;
+    for section in sections {
+        // Media without text cannot be read, so the board's own heading points to it.
+        let title = section.lines.first().map_or(heading, String::as_str);
+        let lowered = title.to_lowercase();
+        // Editors repeat a title in bold; alone it is not another notice.
+        if section.lines.len() == 1 && previous_title.as_ref() == Some(&lowered) {
+            continue;
+        }
+        previous_title = Some(lowered.clone());
+        let advisories = format!("[Advisories]({source})");
+        let description = section
+            .lines
+            .iter()
+            .skip(1)
+            .filter(|line| line.to_lowercase() != lowered)
+            .map(String::as_str)
+            .chain([advisories.as_str()])
+            .collect::<Vec<_>>()
+            .join("\n");
+        let base = format!("{source}#{}", slug(title));
+        let mut id = base.clone();
+        let mut copy = 2;
+        let mut duplicate = false;
+        while let Some(other) = notices.iter().find(|notice| notice.id == id) {
+            if other.title == title && other.description == description {
+                duplicate = true;
+                break;
+            }
+            id = format!("{base}-{copy}");
+            copy += 1;
+        }
+        if !duplicate {
+            notices.push(Notice {
+                id,
+                title: title.to_owned(),
+                description,
+            });
+        }
+    }
 }
 
 /// Returns every current notice as systemwide, with no stated period.
@@ -164,13 +259,14 @@ pub fn decode(html: &str, source: &str) -> Result<Value, io::Error> {
     let mut current_cards = 0;
     let mut notices: Vec<Notice> = Vec::new();
     for board in within(document.root_element(), &selector(".accordion")) {
-        let Some(heading) = within(board, &board_title)
+        let Some(title) = within(board, &board_title)
             .into_iter()
-            .map(plain)
-            .find(|title| advisory.is_match(title))
+            .find(|title| advisory.is_match(&plain(*title)))
         else {
             continue;
         };
+        let mut roles = vec![(title, Role::Skip)];
+        let mut current = Vec::new();
         for card in within(board, &card_selector) {
             let toggle = within(card, &header_selector)
                 .first()
@@ -180,56 +276,27 @@ pub fn decode(html: &str, source: &str) -> Result<Value, io::Error> {
                 return Err(io::Error::other("Unrecognized advisory card"));
             };
             if archive.is_match(&plain(toggle)) {
+                roles.push((card, Role::Skip));
                 continue;
             }
-            current_cards += 1;
-            let mut sections = Vec::new();
-            let mut current = Section::default();
-            walk(body, &rule_line, &media, &mut sections, &mut current);
-            flush(&mut sections, &mut current);
-            let mut previous_title = None;
-            for section in sections {
-                // Media without text cannot be read, so the board's own heading points to it.
-                let title = section.lines.first().unwrap_or(&heading);
-                let lowered = title.to_lowercase();
-                // Editors repeat a title in bold; alone it is not another notice.
-                if section.lines.len() == 1 && previous_title.as_ref() == Some(&lowered) {
-                    continue;
-                }
-                previous_title = Some(lowered.clone());
-                let advisories = format!("[Advisories]({source})");
-                let description = section
-                    .lines
-                    .iter()
-                    .skip(1)
-                    .filter(|line| line.to_lowercase() != lowered)
-                    .map(String::as_str)
-                    .chain([advisories.as_str()])
-                    .collect::<Vec<_>>()
-                    .join("\n");
-                let base = format!("{source}#{}", slug(title));
-                let mut id = base.clone();
-                let mut copy = 2;
-                let mut duplicate = false;
-                while let Some(other) = notices.iter().find(|notice| notice.id == id) {
-                    if other.title == *title && other.description == description {
-                        duplicate = true;
-                        break;
-                    }
-                    id = format!("{base}-{copy}");
-                    copy += 1;
-                }
-                if !duplicate {
-                    notices.push(Notice {
-                        id,
-                        title: title.clone(),
-                        description,
-                    });
-                }
-            }
+            roles.extend([
+                (card, Role::Apart),
+                (toggle, Role::Skip),
+                (body, Role::Skip),
+            ]);
+            current.push(body);
+        }
+        current_cards += current.len();
+        let heading = plain(title);
+        // Whatever the board holds beside its cards' own parts is a notice too.
+        let loose = sections_of(board, &rule_line, &media, &roles);
+        add(&mut notices, loose, &heading, source);
+        for body in current {
+            let sections = sections_of(body, &rule_line, &media, &[]);
+            add(&mut notices, sections, &heading, source);
         }
     }
-    if current_cards == 0 {
+    if current_cards == 0 && notices.is_empty() {
         return Err(io::Error::other(
             "No current advisory card; recovery is unconfirmed",
         ));

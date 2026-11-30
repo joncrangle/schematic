@@ -125,6 +125,54 @@
       ]
     },
     {
+      "name": "ignores media inside template content",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card\"><div class=\"card-header\"><h2><button type=\"button\"> </button></h2></div><div class=\"card-body\"><h3>A</h3><p><template><img></template></p><hr><p><template><img></template></p></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#a",
+          "title": "A",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
+      "name": "reads text and media held outside a card body",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><p>All service suspended</p><div class=\"card\"><div class=\"card-header\"><h2><button type=\"button\"> </button> Pier closed</h2><p>Use the <b>quay</b>.</p></div><div class=\"collapse\"><span>Ferry paused</span><div class=\"card-body\"><h3>Quay road work</h3></div></div></div><div class=\"card\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2><p>Old header note</p></div><div class=\"card-body\"><h3>Old fair detour</h3></div></div><figure><img src=\"/n.png\" alt=\"\"></figure></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#all-service-suspended",
+          "title": "All service suspended",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#pier-closed",
+          "title": "Pier closed",
+          "description": "Use the quay.\nFerry paused\n[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#sample-transit-advisories",
+          "title": "Sample Transit Advisories",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#quay-road-work",
+          "title": "Quay road work",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
+      "name": "reads a board notice beside nothing but the archive",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div><strong>All service suspended</strong></div><div class=\"card\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2><p>Old header note</p></div><div class=\"card-body\"><h3>Old fair detour</h3></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#all-service-suspended",
+          "title": "All service suspended",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
       "name": "fails a page without an advisory board",
       "html": "<!doctype html><html><body><p>Moved</p></body></html>",
       "error": true
