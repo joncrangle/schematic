@@ -313,6 +313,7 @@ function toGenericAlert(
   const targets = (alert.informed_entity ?? []).flatMap((selector) => {
     const routeId = selectedRoute(selector) || undefined;
     const stopId = selector.stop_id?.trim() || undefined;
+    const routeFromTrip = Boolean(routeId && !selector.route_id?.trim());
     return routeId || stopId
       ? [
           {
@@ -320,6 +321,7 @@ function toGenericAlert(
             stopId,
             directionId: selector.direction_id ?? selector.trip?.direction_id,
             directionText: selector.direction_text,
+            ...(routeFromTrip ? { routeFromTrip: true as const } : {}),
           },
         ]
       : [];
@@ -386,6 +388,14 @@ function toGenericAlert(
         ? true
         : undefined,
     unresolvedTrips: tripIds.some((id) => !routedTripIds.has(id)) ? true : undefined,
+    // A trip beside it must not narrow an agency-wide selector to the trip's route.
+    agencyWide:
+      alert.informed_entity?.some((selector) => selector.trip) &&
+      alert.informed_entity.some(
+        (selector) => !selector.trip && !selector.route_id?.trim() && !selector.stop_id?.trim(),
+      )
+        ? true
+        : undefined,
     affectedStations: affectedStations.length > 0 ? affectedStations : undefined,
     sourceFields: undefined,
     effect: alert.effect === null ? undefined : alert.effect,

@@ -248,11 +248,13 @@ function targetedRouteImpact(
   const stationTargets = targets.filter(
     ({ station }) => station && isSameStation(station, stationId, nameKey),
   );
-  // A target without a route covers the whole station, whatever its siblings name.
-  const stationWide = stationTargets.some((target) => !target.routeId);
+  // A target without a route, or with only its trip's, covers the whole station.
+  const stationWide = stationTargets.some((target) => !target.routeId || target.routeFromTrip);
   // A routed name cannot narrow an alert that identifies no station.
   if (!stationWide && !targets.some((target) => target.station?.stationId)) {
-    return { matched: true, routeIds: alertTargetRoutes(alert) };
+    // A trip's route narrows nothing either, so it leaves the alert covering the whole station.
+    const tripRouted = targets.some((target) => target.routeFromTrip);
+    return { matched: true, routeIds: tripRouted ? [] : alertTargetRoutes(alert) };
   }
   return {
     matched: stationTargets.length > 0,
@@ -260,6 +262,24 @@ function targetedRouteImpact(
       ? []
       : [...new Set(stationTargets.flatMap((target) => (target.routeId ? [target.routeId] : [])))],
   };
+}
+
+/**
+ * Whether routes keep an alert off a station: every route read at its stop is undrawn there, and
+ * no selector names a drawn route by itself. A stop named without a route of its own reads no
+ * route, so it always reaches the station.
+ */
+export function isOffStationLines(
+  alert: Pick<AgencyAlert, "targets">,
+  stationLines: readonly string[],
+  stationRoutes: readonly string[],
+): boolean {
+  const drawn = (route: string | undefined) => route !== undefined && stationLines.includes(route);
+  return (
+    stationRoutes.length > 0 &&
+    !stationRoutes.some(drawn) &&
+    !alert.targets?.some((target) => !target.station && drawn(target.routeId))
+  );
 }
 
 export function isStationInAlertSpan(
@@ -286,17 +306,12 @@ export function isStationInAlertSpan(
   );
   if (!stationMatches) return false;
 
-  // Station cards only display alerts directly impacting the station or its routes.
-  // When the station's lines are known, alerts with route/line attribution must touch
-  // at least one of them, unless the alert is accessibility or names trips at this stop.
-  if (stationLines && stationLines.length > 0) {
-    const stationImpact = alertStationRouteImpact(alert, stationId, stationName);
-    if (!stationImpact.matched && alert.kind !== "accessibility") return false;
-    const alertRoutes = stationImpact.routeIds;
-    if (alertRoutes.length > 0 && alert.kind !== "accessibility" && alert.scope !== "trip") {
-      const impactsStationRoute = alertRoutes.some((route) => stationLines.includes(route));
-      if (!impactsStationRoute) return false;
-    }
+  // Station cards only display alerts directly impacting the station or its routes,
+  // unless the alert is accessibility.
+  if (stationLines && stationLines.length > 0 && alert.kind !== "accessibility") {
+    const { matched, routeIds } = alertStationRouteImpact(alert, stationId, stationName);
+    if (!matched) return false;
+    if (isOffStationLines(alert, stationLines, routeIds)) return false;
   }
 
   return true;

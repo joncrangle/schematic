@@ -2156,6 +2156,8 @@ export const GenericAlertTargetSchema = Schema.Struct({
   stopId: Schema.optional(NonBlankStringSchema),
   /** The stop ID slot holds an authored stop label, which is safe to display. */
   publishedStopLabel: Schema.optional(Schema.Literal(true)),
+  /** The route came from the selector's trip, so it never narrows a station to that route. */
+  routeFromTrip: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((target) =>
     target.routeId !== undefined || target.stopId !== undefined
@@ -2217,6 +2219,8 @@ export const GenericAlertSchema = Schema.Struct({
   tripScoped: Schema.optional(Schema.Literal(true)),
   /** Set when some named trip has no known route, so the routes listed may not be all. */
   unresolvedTrips: Schema.optional(Schema.Literal(true)),
+  /** True when a selector naming no route, trip or stop sits beside a trip: the whole agency. */
+  agencyWide: Schema.optional(Schema.Literal(true)),
   /** True for a published stop restriction, even without a stop identity; false forbids stop scope. */
   stopScoped: Schema.optional(Schema.Boolean),
   lineId: Schema.optional(NonBlankStringSchema),
@@ -2313,6 +2317,7 @@ export const AgencyAlertTargetSchema = Schema.Struct({
   directionId: Schema.optional(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))),
   routeId: Schema.optional(NonBlankStringSchema),
   station: Schema.optional(AgencyStationReferenceSchema),
+  routeFromTrip: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((target) =>
     target.routeId !== undefined || target.station !== undefined

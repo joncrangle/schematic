@@ -252,10 +252,15 @@ function classifyAlert(
     [...(alert.routeIds ?? []), ...(alert.lineId ? [alert.lineId] : [])],
     partialStations,
   );
-  const partialImpact: AlertClassification = { kind: "delay", severity: "degraded" };
+  const stated = classifyStatement(alert, options, baselineRules, structured);
+  const partialImpact: AlertClassification = {
+    kind: "delay",
+    severity: "degraded",
+    // A raised detour notice keeps its label.
+    ...(!structured && stated.serviceChange ? { serviceChange: stated.serviceChange } : {}),
+  };
   if (softens && alert.stopScoped !== false) return partialImpact;
 
-  const stated = classifyStatement(alert, options, baselineRules, structured);
   // A source that denies stop scope means more than the platforms another copy
   // selects, so it may read worse than a partial closure but never better.
   if (softens) return stated.severity !== "severe" ? partialImpact : stated;
@@ -712,6 +717,7 @@ function alertScope(
   affectedLineIds: readonly string[] | undefined,
   isStation: StationNameTest,
 ): AlertScope {
+  if (alert.agencyWide) return "network";
   // Stops qualify a trip restriction; they never broaden it to station service.
   if (alert.tripScoped) return "trip";
   if (alert.stopScoped) return "station";
@@ -1044,7 +1050,15 @@ function toAgencyAlert(
       : undefined;
     const station = target.stopId ? resolveStation(target.stopId) : undefined;
     return routeId || station
-      ? [{ routeId, station, directionId: target.directionId, directionText: target.directionText }]
+      ? [
+          {
+            routeId,
+            station,
+            directionId: target.directionId,
+            directionText: target.directionText,
+            ...(target.routeFromTrip ? { routeFromTrip: target.routeFromTrip } : {}),
+          },
+        ]
       : [];
   });
   const resolvedTargets = targets && targets.length > 0 ? targets : undefined;
@@ -1739,7 +1753,11 @@ function mergedStationList(
 
 /** A denial of stop scope from any copy wins. */
 function mergedStopScopeDenial(first: PreparedAlert, second: PreparedAlert): true | undefined {
-  return [first, second].some((copy) => copy.stopScopeDenied || copy.stopScoped === false)
+  const copies = [first, second];
+  // An agency-wide copy naming no stop is wider than any stop another copy selects.
+  const widerThanStops =
+    copies.some((copy) => copy.agencyWide && !namesStops(copy)) && copies.some(namesStops);
+  return widerThanStops || copies.some((copy) => copy.stopScopeDenied || copy.stopScoped === false)
     ? true
     : undefined;
 }
@@ -1876,6 +1894,7 @@ function mergeDecodedAlerts(
     tripScoped: first.tripScoped === true && second.tripScoped === true ? true : undefined,
     // A trip one copy cannot place stays unplaced, whatever another copy resolved.
     unresolvedTrips: first.unresolvedTrips || second.unresolvedTrips,
+    agencyWide: first.agencyWide || second.agencyWide,
     stopScoped: first.stopScoped ?? second.stopScoped,
     stopScopeDenied: mergedStopScopeDenial(first, second),
     mergedWording: mergedWording(first, second),
@@ -1938,13 +1957,12 @@ function mergeAlertTargets(
 ): GenericAlert["targets"] {
   const targets = [...(first ?? []), ...(second ?? [])];
   if (targets.length === 0) return undefined;
-  const seen = new Set<string>();
-  return targets.filter((target) => {
+  const unique = new Map<string, (typeof targets)[number]>();
+  for (const target of targets) {
     const key = `${target.routeId ?? ""}|${target.stopId ?? ""}|${target.directionId ?? target.directionText ?? ""}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+    if (!unique.has(key) || target.routeFromTrip) unique.set(key, target);
+  }
+  return [...unique.values()];
 }
 
 function normalizedAlertText(value: string | undefined): string {
