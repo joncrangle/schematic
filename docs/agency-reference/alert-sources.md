@@ -490,7 +490,7 @@ marks the read partial.
 Any other text or media in the block, apart from the page title, a GovDelivery
 subscribe button and known page furniture, becomes one network notice, so an
 advisory written into the page body is never read as clear. No route or stop
-scope is inferred. A notice saying there is `no … service` carries `NO_SERVICE`;
+scope is inferred, and each notice sets `stopScoped: false`. A notice saying there is `no … service` carries `NO_SERVICE`;
 all others carry `UNKNOWN_EFFECT`, so declare rules that rate both. Only the
 first listing page is read, so declare `coverage: "partial"`. A page without its
 closing tag, content block or title, an empty listing, or an item without a title

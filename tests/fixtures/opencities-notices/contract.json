@@ -14,7 +14,8 @@
           "effect": "UNKNOWN_EFFECT",
           "startsAt": 1772438400000,
           "routeIds": [],
-          "endsAt": 1780214400000
+          "endsAt": 1780214400000,
+          "stopScoped": false
         }
       ]
     },
@@ -29,7 +30,8 @@
           "effect": "UNKNOWN_EFFECT",
           "startsAt": 1772438400000,
           "routeIds": [],
-          "endsAt": 1773039600000
+          "endsAt": 1773039600000,
+          "stopScoped": false
         }
       ]
     },
@@ -43,7 +45,8 @@
           "description": "Detour until further notice.\n[Notice](https://transit.example.test/news/open)",
           "effect": "UNKNOWN_EFFECT",
           "startsAt": 1772438400000,
-          "routeIds": []
+          "routeIds": [],
+          "stopScoped": false
         }
       ]
     },
@@ -58,7 +61,8 @@
           "effect": "NO_SERVICE",
           "startsAt": 1772438400000,
           "routeIds": [],
-          "endsAt": 1780214400000
+          "endsAt": 1780214400000,
+          "stopScoped": false
         }
       ]
     },
@@ -73,7 +77,8 @@
           "description": "Use the next corner.\n[Notice](https://transit.example.test/news/undated)",
           "effect": "UNKNOWN_EFFECT",
           "startsAt": 0,
-          "routeIds": []
+          "routeIds": [],
+          "stopScoped": false
         }
       ]
     },
@@ -89,7 +94,8 @@
           "effect": "UNKNOWN_EFFECT",
           "startsAt": 1772438400000,
           "routeIds": [],
-          "endsAt": 1780214400000
+          "endsAt": 1780214400000,
+          "stopScoped": false
         }
       ]
     },
@@ -108,7 +114,8 @@
           "description": "Route 3 is suspended today.\n[Notice](https://transit.example.test/news)",
           "effect": "UNKNOWN_EFFECT",
           "startsAt": 0,
-          "routeIds": []
+          "routeIds": [],
+          "stopScoped": false
         }
       ]
     },
@@ -122,7 +129,8 @@
           "description": "All service suspended\n[Notice](https://transit.example.test/news)",
           "effect": "UNKNOWN_EFFECT",
           "startsAt": 0,
-          "routeIds": []
+          "routeIds": [],
+          "stopScoped": false
         }
       ]
     },
@@ -137,7 +145,8 @@
           "description": "[Notice](https://transit.example.test/news)",
           "effect": "UNKNOWN_EFFECT",
           "startsAt": 0,
-          "routeIds": []
+          "routeIds": [],
+          "stopScoped": false
         }
       ]
     },

@@ -169,6 +169,7 @@ pub fn decode(
             "description": format!("{body}{separator}[Notice]({link})"),
             "effect": effect_of(&text),
             "routes": [],
+            "stopScoped": false,
             "start_time": rfc3339(published.unwrap_or(0)),
         });
         if let Some(end) = end {
@@ -193,6 +194,7 @@ pub fn decode(
             "description": format!("{rest}{separator}[Notice]({source})"),
             "effect": effect_of(&rest),
             "routes": [],
+            "stopScoped": false,
             "start_time": rfc3339(0),
         }));
     }
@@ -249,6 +251,7 @@ mod tests {
                         "description": notice["description"],
                         "effect": notice["effect"],
                         "routes": notice["routeIds"],
+                        "stopScoped": notice["stopScoped"],
                         "start_time": super::rfc3339(notice["startsAt"].as_i64().unwrap()),
                     });
                     if let Some(end) = notice["endsAt"].as_i64() {

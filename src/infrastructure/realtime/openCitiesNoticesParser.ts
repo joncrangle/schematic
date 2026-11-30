@@ -132,6 +132,7 @@ export function decodeOpenCitiesNotices(
       startsAt: published ?? 0,
       ...(typeof end === "number" ? { endsAt: end } : {}),
       routeIds: [],
+      stopScoped: false,
       updatedAt: now,
     });
   }
@@ -155,6 +156,7 @@ export function decodeOpenCitiesNotices(
       effect: effectOf(rest),
       startsAt: 0,
       routeIds: [],
+      stopScoped: false,
       updatedAt: now,
     });
   }
