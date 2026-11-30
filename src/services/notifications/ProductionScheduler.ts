@@ -140,6 +140,7 @@ function evaluationJob(
     /** The invocation's stable cadence ordinal shared with recipient selection. */
     readonly cadenceOrdinal?: number;
     readonly notificationWork?: NotificationWork;
+    readonly deferAbsenceObservation?: (observation: Effect.Effect<void>) => void;
   } = {},
   generation?: number,
 ): AgencyJobDescriptor {
@@ -318,6 +319,7 @@ function evaluationJob(
                                     );
                                 },
                                 repository: selection.notificationWork?.repository,
+                                deferAbsenceObservation: selection.deferAbsenceObservation,
                               }),
                             catch: (cause) => cause,
                           }),
@@ -522,6 +524,7 @@ function runEvaluationCycleEffect(
       Effect.flatMap((notificationWork) => {
         if (notificationWork !== undefined && notificationWork.subscriptionsByAgency.size === 0)
           return Effect.void;
+        const absenceObservations: Effect.Effect<void>[] = [];
         return Effect.tryPromise({
           try: () =>
             agencyTaskRunner.runJob(
@@ -531,6 +534,7 @@ function runEvaluationCycleEffect(
                   cron: options.cron,
                   cadenceOrdinal,
                   notificationWork,
+                  deferAbsenceObservation: (observation) => absenceObservations.push(observation),
                 },
                 generation,
               ),
@@ -560,6 +564,24 @@ function runEvaluationCycleEffect(
                     ),
                   ),
                 ),
+          ),
+          // Last, so absence bookkeeping only spends queries that no agency's push needed.
+          Effect.ensuring(
+            Effect.suspend(() =>
+              generation !== undefined && generation !== schedulerGeneration
+                ? Effect.void
+                : Effect.forEach(absenceObservations, (observation) => observation, {
+                    discard: true,
+                  }),
+            ).pipe(
+              Effect.catchCause((cause) =>
+                Effect.sync(() =>
+                  logger.warn("ProductionScheduler: delivery absence observation failed", {
+                    cause: String(cause),
+                  }),
+                ),
+              ),
+            ),
           ),
         );
       }),

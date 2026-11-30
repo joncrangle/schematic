@@ -134,6 +134,9 @@ describe("createD1SubscriptionRepository lazy schema bootstrap", () => {
       "exec:ALTER TABLE alert_deliveries ADD COLUMN terminal_at INTEGER NOT NULL DEFAULT 0",
     );
     expect(events).toContain(
+      "exec:ALTER TABLE alert_deliveries ADD COLUMN absent_since INTEGER NOT NULL DEFAULT 0",
+    );
+    expect(events).toContain(
       "exec:CREATE INDEX IF NOT EXISTS idx_alert_deliveries_terminal ON alert_deliveries(terminal_at, delivered_at) WHERE status IN ('cleared_sent', 'cleared_silent')",
     );
   });
