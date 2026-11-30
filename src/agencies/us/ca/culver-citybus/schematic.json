@@ -645,7 +645,7 @@
       "lon": -118.378155,
       "lines": ["6"],
       "platformIds": ["736", "737"],
-      "departureRouteIds": ["6"]
+      "departureRouteIds": ["6", "6R"]
     },
     {
       "id": "sepulveda-expo",
@@ -655,7 +655,7 @@
       "lon": -118.434242,
       "lines": ["6"],
       "platformIds": ["606", "623"],
-      "departureRouteIds": ["6"]
+      "departureRouteIds": ["6", "6R"]
     },
     {
       "id": "615",
@@ -665,7 +665,7 @@
       "lon": -118.444862,
       "lines": ["6"],
       "platformIds": ["615"],
-      "departureRouteIds": ["6"]
+      "departureRouteIds": ["6", "6R"]
     },
     {
       "id": "119",
