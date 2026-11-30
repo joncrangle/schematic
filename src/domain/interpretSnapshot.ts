@@ -1165,6 +1165,7 @@ function prepareAlertEvidence(
     ...alert,
     routeIds,
     targets,
+    ...(inferredStops.length ? { copyTargets: undefined } : {}),
     ...(namedByEquipmentTitle && alert.targets?.length ? { sourceTargets: alert.targets } : {}),
     affectedStations: inferredStops.length ? inferredStops : alert.affectedStations,
     ...(patternStopsOnly ? { patternStopsOnly } : {}),
@@ -1194,7 +1195,7 @@ function reconcileUntimedNotices(
       .join("|");
   const targetScope = (alert: GenericAlert) => {
     const targets =
-      alert.targets ??
+      ownTargets(alert) ??
       (alert.affectedStations ?? []).map((stopId) => ({
         stopId,
         routeId: undefined,
@@ -1625,7 +1626,7 @@ export function deduplicateDecodedAlerts(
       normalizedAlertTitle(alert.title, stripLinePrefixFromTitle),
       (alert.description ?? "").trim().toLowerCase(),
       [...(alert.routeIds ?? [])].sort().join(","),
-      [...(alert.targets ?? [])]
+      [...(ownTargets(alert) ?? [])]
         .map(
           (target) =>
             `${target.routeId ?? ""}:${target.stopId ?? ""}:${target.directionId ?? target.directionText ?? ""}`,
@@ -1719,7 +1720,7 @@ function spatialScopeKey(alert: GenericAlert): string {
   return [
     alert.lineId ?? "",
     [...(alert.routeIds ?? [])].sort().join(","),
-    [...(alert.targets ?? [])]
+    [...(ownTargets(alert) ?? [])]
       .map(
         (target) =>
           `${target.routeId ?? ""}:${target.stopId ?? ""}:${target.directionId ?? target.directionText ?? ""}`,

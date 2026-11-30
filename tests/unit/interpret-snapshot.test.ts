@@ -3548,3 +3548,80 @@ it("still displays an unrecognised stop name that only one merged copy lists", (
     stationName: "Mill Lane",
   });
 });
+
+const reachByStation = (alerts: DecodedFeed["alerts"], names: string[], untimed?: true) => {
+  const schematic = makeStationSchematic(names, "R2");
+  const snapshot = interpretSnapshot(feed(alerts, NOW), {
+    agencyId: "metro",
+    now: NOW,
+    lineIds: ["R2"],
+    stationIndex: schematic.stationIndex,
+    schematic,
+    interpretation: { reconcileUntimedNotices: untimed },
+  });
+  const dots = deriveMapProjection(snapshot, buildMapModel(schematic)).stationSeverities;
+  const stations = schematic.stations.map(({ id, name, lines }) => {
+    const shown = filterStationAlerts(snapshot.alerts, id, name, lines);
+    return {
+      name,
+      status: getStationOverallStatus(shown, lines, id, name).text,
+      dot: dots.get(id),
+      notified: snapshot.alerts.some(
+        (alert) => alert.severity === "severe" && notifiesStation(alert, name),
+      ),
+    };
+  });
+  return { snapshot, stations };
+};
+
+it("folds a placeholder twin into its notice after a merge adds a station-wide target", () => {
+  const scoped = { startsAt: NOW - 1_000, updatedAt: NOW, targets: [{ routeId: "R2" }] };
+  const title = "Elevator closed at North station";
+  const { snapshot, stations } = reachByStation(
+    [
+      { ...scoped, id: "x", title, affectedStations: ["Exchange"] },
+      {
+        id: "x",
+        title,
+        description: "No trains between North and Campus.",
+        startsAt: scoped.startsAt,
+        updatedAt: NOW,
+      },
+      {
+        ...scoped,
+        id: "tw",
+        title: "Transit Alert",
+        effect: "NO_SERVICE",
+        affectedStations: ["Exchange"],
+      },
+    ],
+    ["North", "Campus", "Exchange"],
+  );
+
+  expect(snapshot.alerts.map(({ kind, severity }) => [kind, severity])).toEqual([
+    ["suspension", "severe"],
+  ]);
+  const closed = { status: "No Service", dot: "severe", notified: true };
+  expect(stations.slice(0, 2)).toMatchObject([closed, closed]);
+});
+
+it("keeps a closure's text apart from a narrower untimed notice after a merge adds a station", () => {
+  const notice = { title: "Notice", updatedAt: NOW, affectedStations: ["North", "Hub"] };
+  const web: GenericAlert = {
+    ...notice,
+    id: "w",
+    startsAt: 0,
+    description: "Notice at the stop.\nMore soon.",
+    targets: [{ stopId: "North" }],
+  };
+  const timed: GenericAlert = {
+    ...notice,
+    id: "x",
+    startsAt: NOW - 1_000,
+    endsAt: NOW + 1_000,
+    description: "Notice at the stop.\nNo service.",
+  };
+  const { stations } = reachByStation([timed, web, web], ["North", "Hub"], true);
+
+  expect(stations.map(({ status }) => status)).toEqual(["No Service", "No Service"]);
+});
