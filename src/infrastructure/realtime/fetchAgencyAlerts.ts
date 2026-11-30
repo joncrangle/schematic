@@ -11,7 +11,9 @@ import type {
 } from "~/agencies/types";
 import { AgencySnapshotSchema } from "~/agencies/types";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
+import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
 import {
+  ADVISORY_BOARD_NAMESPACE,
   alertImpact,
   deduplicateDecodedAlerts,
   interpretSnapshot,
@@ -20,7 +22,7 @@ import { omitRepublishedNotices } from "./republishedNotices";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import { isAlertSourceActive } from "./alertSourceActivity";
 import { selectAlertSourcesForLocale } from "./alertSourceSelection";
-import type { DecodedFeed } from "./gtfsRealtimeDecoder";
+import type { GenericAlert, DecodedFeed } from "./gtfsRealtimeDecoder";
 import {
   DEFAULT_FETCH_ATTEMPTS,
   DEFAULT_FETCH_RETRY_DELAY_MS,
@@ -135,7 +137,7 @@ export function fetchAgencyAlerts(
         ).pipe(
           Effect.map((feed) => ({
             status: "fulfilled" as const,
-            value: markSourceCoverage(feed, source),
+            value: markSourceCoverage(feed, source, options.now()),
             source,
           })),
           Effect.catch((reason) =>
@@ -145,7 +147,7 @@ export function fetchAgencyAlerts(
                 sourceType: source.type,
                 ...alertFailureMetadata(reason),
               });
-              return { status: "rejected" as const, reason };
+              return { status: "rejected" as const, reason, source };
             }),
           ),
         ),
@@ -266,15 +268,18 @@ export function fetchAgencyAlerts(
         }),
       };
     }
+    const unread = results.filter(
+      (result) =>
+        result.status === "rejected" ||
+        result.value.stale === true ||
+        (result.value.partial === true && result.source.coverage !== "partial"),
+    );
+    // A source that opted in only leaves a gap, so the others' notices stay current.
+    const supplements = unread.filter(
+      ({ source }) => source.type === "rss" && source.partialOnFailure === true,
+    );
     const readFailed =
-      missingRequiredSource ||
-      stopScopeUnresolved ||
-      results.some(
-        (result) =>
-          result.status === "rejected" ||
-          result.value.stale === true ||
-          (result.value.partial === true && result.source.coverage !== "partial"),
-      );
+      missingRequiredSource || stopScopeUnresolved || unread.length > supplements.length;
     const declaredPartial = results.some(
       (result) => result.status === "fulfilled" && result.source.coverage === "partial",
     );
@@ -282,7 +287,7 @@ export function fetchAgencyAlerts(
     const droppedEntities = results.some(
       (result) => result.status === "fulfilled" && (result.value.droppedEntities ?? 0) > 0,
     );
-    const readIncomplete = declaredPartial || droppedEntities;
+    const readIncomplete = declaredPartial || droppedEntities || supplements.length > 0;
     const snapshot = interpretSnapshot(combined, {
       agencyId: options.agencyId,
       now,
@@ -299,7 +304,9 @@ export function fetchAgencyAlerts(
         ? {
             ...snapshot,
             partialRead: true,
-            partialCoverage: declaredPartial && !droppedEntities ? true : undefined,
+            // An outage proves no absence, so no delivery may retire during one.
+            partialCoverage:
+              declaredPartial && !droppedEntities && supplements.length === 0 ? true : undefined,
           }
         : snapshot,
     );
@@ -307,9 +314,82 @@ export function fetchAgencyAlerts(
 }
 
 /** The manifest alone decides this, whatever the upstream document claims. */
-function markSourceCoverage(feed: DecodedFeed, source: AlertSource): DecodedFeed {
+function markSourceCoverage(feed: DecodedFeed, source: AlertSource, now: number): DecodedFeed {
   const partialSourceOnly = source.coverage === "partial" ? true : undefined;
-  return { ...feed, alerts: feed.alerts.map((alert) => ({ ...alert, partialSourceOnly })) };
+  return {
+    ...feed,
+    alerts: advisoryBoardNotices(feed.alerts, source, now).map((alert) => ({
+      ...alert,
+      partialSourceOnly,
+    })),
+  };
+}
+
+function advisoryBoardNotices(
+  alerts: readonly GenericAlert[],
+  source: AlertSource,
+  now: number,
+): readonly GenericAlert[] {
+  if (!("advisoryBoard" in source) || source.advisoryBoard !== true) return alerts;
+  if (source.type !== "rss") return alerts.map(asBoardNotice);
+  // An RSS date is when an editor published, so a listed item is current whatever it says.
+  return mergeSharedIds(alerts).map((alert) =>
+    asBoardNotice({
+      ...alert,
+      // Two boards may reuse one item id, which is only unique within its feed.
+      id: stableAlertFallbackId(ADVISORY_BOARD_NAMESPACE, source.url, alert.id),
+      startsAt: Math.min(alert.startsAt ?? now, now),
+      endsAt: undefined,
+      activePeriods: undefined,
+      impactPeriods: undefined,
+    }),
+  );
+}
+
+/** A publisher may reuse one id across an article's items, so every distinct text is kept. */
+function mergeSharedIds(alerts: readonly GenericAlert[]): GenericAlert[] {
+  const items = new Map<string, [GenericAlert, ...GenericAlert[]]>();
+  for (const alert of alerts) {
+    const shared = items.get(alert.id);
+    if (shared) shared.push(alert);
+    else items.set(alert.id, [alert]);
+  }
+  return [...items.values()].map((shared) => {
+    const [first] = shared;
+    if (shared.length === 1) return first;
+    const texts = shared.flatMap((item) => [
+      item.title === first.title ? undefined : item.title,
+      item.description,
+    ]);
+    return {
+      ...first,
+      description: [...new Set(texts.filter(Boolean))].join("\n\n") || undefined,
+      // Translation evidence still holds the first item's text alone.
+      sourceTranslations: undefined,
+    };
+  });
+}
+
+/** Drops every bound on a notice and forbids inferring one from its wording. */
+function asBoardNotice(alert: GenericAlert): GenericAlert {
+  return {
+    ...alert,
+    // A board's notices share kind, scope and often a header, so id and text name the incident.
+    incidentIdentity: {
+      namespace: ADVISORY_BOARD_NAMESPACE,
+      value: JSON.stringify([alert.id, alert.title, alert.description ?? ""]),
+    },
+    routeIds: undefined,
+    lineId: undefined,
+    fromStationId: undefined,
+    toStationId: undefined,
+    affectedStations: undefined,
+    targets: undefined,
+    tripIds: undefined,
+    tripScoped: undefined,
+    stopScoped: false,
+    sourceFields: { ...alert.sourceFields, advisoryBoard: true },
+  };
 }
 
 /** Classify failures without exposing upstream URLs, credentials, or raw error text. */

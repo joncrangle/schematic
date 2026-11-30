@@ -129,6 +129,20 @@ times with `stop_times.txt`. On 2026-11-29 CobbLinc repeated the timetable on
 1,797 of 2,387 rows, and Core kept the other 590, including all 543 on tracked
 trips.
 
+**`scheduleOnlyPredictions: "drop-undelayed-trips"`** on the `trip_updates`
+feed, for a feed where nothing tells a tracked on-time trip from a timetable
+repeat: no vehicle positions, and no timetable Core can compare, for instance
+because predictions run on a finer timetable than the published one. Core keeps
+a trip only when some call states a nonzero `delay`, judged over every call in
+its update, and keeps all of that trip's calls. It reads no timetable and ignores
+vehicle positions, so declare it only on a feed without them.
+
+This also hides trips that really are on time, and a trip disappears again while
+its delay reads zero. Every station card then says that only tracked departures
+appear, and an empty one says "No live predictions available" instead of "No
+active departures". To check, compare delay-free times across reads and against
+trips that have not started.
+
 **`cancelledTripsFrom`** on the `trip_updates` feed, set to the GTFS-RT alerts
 URL, for a trip feed that still predicts trips its alerts cancelled. To check,
 take the trips in active `NO_SERVICE` alerts and look for them across a few

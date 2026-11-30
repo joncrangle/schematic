@@ -2,6 +2,7 @@ import { admitsAlertSelector } from "./alertSelectorScope";
 import {
   readLiveStopUpdate,
   liveStopPrediction,
+  statesDelay,
   canonicalFeedStopId,
   type PredictionIdentityOptions,
 } from "./scheduledPredictions";
@@ -317,6 +318,8 @@ function decodeTripUpdate(
   let canceled = false;
 
   const stopUpdates: ReturnType<typeof readLiveStopUpdate>[] = [];
+  // Judged over every call, including those no caller asked for.
+  let delayed = false;
   let tripDescriptor: ReturnType<typeof decodeTripDescriptor> | undefined;
 
   while (reader.hasMore()) {
@@ -339,6 +342,7 @@ function decodeTripUpdate(
     } else if (fieldNum === 2 && wireType === 2) {
       const sub = reader.readSubReader();
       const stop = readLiveStopUpdate(sub, options);
+      delayed ||= statesDelay(stop);
       if (
         options.completeTripUpdates ||
         !options.stopIds ||
@@ -373,7 +377,8 @@ function decodeTripUpdate(
   const complete = completeTripPattern(stopUpdates, normalizedRouteId, options);
   const resolvedDirectionId = directionId ?? complete?.directionId ?? 0;
 
-  for (const [index, su] of stopUpdates.entries()) {
+  const shown = options.dropUndelayedTrips && !delayed ? [] : stopUpdates;
+  for (const [index, su] of shown.entries()) {
     const prediction = tripDescriptor && liveStopPrediction(su, tripDescriptor, options);
     if (
       prediction &&

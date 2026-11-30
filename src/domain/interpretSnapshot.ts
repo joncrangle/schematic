@@ -1659,6 +1659,19 @@ function spatialVariantsCanMerge(
   return firstNames.some((stationName) => secondNames.has(stationName));
 }
 
+/** Identity namespace of notices from a source that declares `advisoryBoard`. */
+export const ADVISORY_BOARD_NAMESPACE = "advisory-board";
+
+/** Merging two differing board notices would hide one's push, whatever else they share. */
+function differingBoardNotices(first: GenericAlert, second: GenericAlert): boolean {
+  const [one, other] = [first.incidentIdentity, second.incidentIdentity];
+  return (
+    (one?.namespace === ADVISORY_BOARD_NAMESPACE ||
+      other?.namespace === ADVISORY_BOARD_NAMESPACE) &&
+    one?.value !== other?.value
+  );
+}
+
 export function deduplicateDecodedAlerts(
   alerts: readonly GenericAlert[],
   stationIndex?: readonly SchematicStationIndexEntry[],
@@ -1699,6 +1712,7 @@ export function deduplicateDecodedAlerts(
     const existingIndex = seenIds.get(alert.id);
     if (
       existingIndex !== undefined &&
+      !differingBoardNotices(unique[existingIndex]!, alert) &&
       directionScopesCanMerge(unique[existingIndex]!, alert) &&
       alertWindowsCanMerge(unique[existingIndex]!, alert)
     ) {
@@ -1711,7 +1725,11 @@ export function deduplicateDecodedAlerts(
       continue;
     }
     const identicalIndex = seenSignatures.get(signature);
-    if (identicalIndex !== undefined && alertWindowsCanMerge(unique[identicalIndex]!, alert)) {
+    if (
+      identicalIndex !== undefined &&
+      !differingBoardNotices(unique[identicalIndex]!, alert) &&
+      alertWindowsCanMerge(unique[identicalIndex]!, alert)
+    ) {
       unique[identicalIndex] = mergeDecodedAlerts(
         unique[identicalIndex]!,
         alert,
@@ -1725,6 +1743,7 @@ export function deduplicateDecodedAlerts(
     const candidateIndexes = semanticCandidates.get(semanticSignature) ?? [];
     const mergeIndex = candidateIndexes.find(
       (index) =>
+        !differingBoardNotices(unique[index]!, alert) &&
         !haveDistinctText(unique[index]!, alert) &&
         alertWindowsCanMerge(unique[index]!, alert) &&
         spatialVariantsCanMerge(unique[index]!, alert, options),
@@ -1748,6 +1767,10 @@ export function deduplicateDecodedAlerts(
             activePeriods: periodsForAlert(alert),
             title: normalizedAlertTitle(alert.title),
             routeIds: [...(alert.routeIds ?? [])].sort(),
+            // Board notices sharing an id and header differ only in identity.
+            ...(alert.incidentIdentity?.namespace === ADVISORY_BOARD_NAMESPACE
+              ? { incident: alert.incidentIdentity.value }
+              : {}),
           }),
         }
       : alert;
@@ -1807,6 +1830,7 @@ function foldPlaceholderTwins(
     const period = alertPeriodsSignature(periodsForAlert(twin));
     const findText = (scope: GenericAlert): number[] =>
       result.flatMap((candidate, index) =>
+        !differingBoardNotices(candidate, scope) &&
         normalizedAlertText(candidate.description) !== "" &&
         (isGenericEffect(candidate.effect) ||
           isGenericEffect(scope.effect) ||

@@ -1,0 +1,16 @@
+{
+  "hubs": [],
+  "exclusions": [],
+  "isolated": [
+    { "agencyId": "bart", "stationName": "Embarcadero", "stationId": "embarcadero" },
+    { "agencyId": "bart", "stationName": "Montgomery Street", "stationId": "montgomery-street" },
+    { "agencyId": "bart", "stationName": "Powell Street", "stationId": "powell-street" },
+    {
+      "agencyId": "bart",
+      "stationName": "Civic Center / UN Plaza",
+      "stationId": "civic-center-un-plaza"
+    },
+    { "agencyId": "bart", "stationName": "Downtown Berkeley", "stationId": "downtown-berkeley" },
+    { "agencyId": "bart", "stationName": "Hayward", "stationId": "hayward" }
+  ]
+}

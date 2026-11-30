@@ -4,6 +4,40 @@
 
 [
   {
+    "id": "amtrak-bart-oaklandcoliseumairportamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Oakland Coliseum/Airport Amtrak",
+        "feedStopIds": [
+          "OAC"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Coliseum",
+        "stationId": "coliseum"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-bart-richmond",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Richmond",
+        "feedStopIds": [
+          "RIC"
+        ]
+      },
+      {
+        "agencyId": "bart",
+        "stationName": "Richmond",
+        "stationId": "richmond"
+      }
+    ]
+  },
+  {
     "id": "amtrak-exo-rtl-via-saintlambert",
     "endpoints": [
       {

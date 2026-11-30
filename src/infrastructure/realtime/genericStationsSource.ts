@@ -1204,6 +1204,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     );
   };
 
+  const dropsUndelayedTrips = opts.feeds.some(
+    (feed) =>
+      feed.kind === "trip_updates" && feed.scheduleOnlyPredictions === "drop-undelayed-trips",
+  );
   const normalizeRouteId = (routeId?: string): string | undefined => {
     if (!routeId) return undefined;
     const stripped = canonicalDepartureRouteIds.has(routeId)
@@ -1754,6 +1758,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       walkingMinutes: calculateWalkingMinutes(distanceMeters),
       arrivals,
       arrivalsStale: arrivalsStale ? true : undefined,
+      // Dropped trips still run, so every card says only tracked departures appear.
+      ...(dropsUndelayedTrips ? { livePredictionsOnly: true as const } : {}),
     };
   };
 
