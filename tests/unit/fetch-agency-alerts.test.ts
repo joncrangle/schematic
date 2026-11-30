@@ -117,6 +117,7 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
       for (const snapshot of [await read(), await read()]) {
         expect(snapshot.freshness).toBe("stale");
         expect(snapshot.partialRead).toBe(true);
+        expect(snapshot.partialCoverage).toBeUndefined();
         expect(snapshot.alerts.map((alert) => alert.id)).toEqual(["readable"]);
       }
       const recovered = await read();
@@ -164,6 +165,35 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     parser: "generic-alert-feed",
     url,
     coverage: "partial",
+  });
+
+  it("withholds declared partial coverage from a read that also dropped entities", async () => {
+    const snapshot = await Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "sample",
+        sources: [
+          notices("https://sample.test/declared"),
+          { type: "json", parser: "normalized-alert-feed", url: "https://sample.test/dropping" },
+        ],
+        fetch: vi.fn<typeof fetch>(async (input) =>
+          String(input).endsWith("/declared")
+            ? Response.json([])
+            : Response.json({
+                header: { version: "2.0", timestamp: NOW },
+                tripUpdates: [],
+                vehiclePositions: [],
+                alerts: [],
+                droppedEntities: 1,
+              }),
+        ),
+        now: () => NOW,
+        timeZone: "UTC",
+        hostingTarget: "self-hosted",
+      }),
+    );
+
+    expect(snapshot.partialRead).toBe(true);
+    expect(snapshot.partialCoverage).toBeUndefined();
   });
 
   it.each<{ cause: string; sources: AlertSource[] }>([
@@ -802,7 +832,11 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
         timeZone: "America/Toronto",
       }),
     );
-    expect(snapshot).toMatchObject({ freshness: "stale", partialRead: true });
+    expect(snapshot).toMatchObject({
+      freshness: "stale",
+      partialRead: true,
+      partialCoverage: true,
+    });
     expect(snapshot.alerts).toHaveLength(1);
     expect(snapshot.alerts[0]?.title).toBe("Route 41 detour");
   });
