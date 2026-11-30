@@ -8,7 +8,8 @@ import {
   AlertEvaluatorService,
   incidentKeyForAlert,
 } from "~/services/notifications/AlertEvaluatorService";
-import type { AgencyAlert, AgencySnapshot } from "~/agencies/types";
+import type { AgencyAlert, AgencySnapshot, AlertSource } from "~/agencies/types";
+import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import type { CommuteSchedule } from "~/domain/preferences/UserPreferences";
 import type {
   AlertDeliveryRecord,
@@ -2577,6 +2578,128 @@ describe("notification recovery regressions", () => {
     );
 
     expect(sent.map((payload) => payload.data?.alertId)).toEqual(["current-alert"]);
+  });
+
+  const partialSourceNotice: AgencyAlert = {
+    ...lineASuspension,
+    id: "page-notice",
+    title: "Line A page notice",
+    partialSourceOnly: true,
+  };
+
+  it("pushes only complete-source severe alerts from a partial read", async () => {
+    const { sent, layer } = evaluatorHarness();
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(makeSubscription("rider"));
+
+        yield* evaluator.evaluateAndDispatch(
+          partialSnapshot([partialSourceNotice, lineASuspension]),
+          now,
+        );
+
+        expect(yield* repo.getDelivery("fictional", "page-notice", "rider")).toBeNull();
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(sent.map((payload) => payload.data?.alertId)).toEqual(["current-alert"]);
+  });
+
+  it("reads no recipient state for a partial read with only partial-source notices", async () => {
+    const { sent, layer } = evaluatorHarness();
+
+    const summary = await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(makeSubscription("rider"));
+        return yield* evaluator.evaluateAndDispatch(
+          partialSnapshot([partialSourceNotice]),
+          now,
+          {
+            repository: {
+              ...repo,
+              getActiveSubscriptions: () => Effect.die("subscriptions read"),
+              getDeliveriesForSubscriptions: () => Effect.die("deliveries read"),
+            },
+          },
+        );
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(summary.activePushesSent).toBe(0);
+    expect(sent).toEqual([]);
+  });
+
+  it.each([
+    { order: "page first", partialFirst: true },
+    { order: "page last", partialFirst: false },
+  ])(
+    "pushes a notice merged from a partial and a complete source, $order",
+    async ({ partialFirst }) => {
+      const { sent, layer } = evaluatorHarness();
+      const source = (url: string, coverage?: "partial"): AlertSource => ({
+        type: "json",
+        parser: "generic-alert-feed",
+        url,
+        coverage,
+      });
+      const page = source("https://sample.test/page", "partial");
+      const feed = source("https://sample.test/feed");
+      const snapshot = await Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "fictional",
+          sources: partialFirst ? [page, feed] : [feed, page],
+          fetch: async () =>
+            new Response(
+              JSON.stringify([
+                { id: "shared", title: "No service", route: "A", effect: "NO_SERVICE" },
+              ]),
+            ),
+          now: () => now,
+          timeZone: "UTC",
+          manifest: { alertInterpretation: { routeLineMap: { A: "A" } } },
+          hostingTarget: "cloudflare",
+        }),
+      );
+      expect(snapshot).toMatchObject({ freshness: "stale", partialRead: true });
+      expect(snapshot.alerts).toHaveLength(1);
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription({
+            ...makeSubscription("rider"),
+            favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: "A" }],
+          });
+          yield* evaluator.evaluateAndDispatch(snapshot, now);
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent).toHaveLength(1);
+    },
+  );
+
+  it("sends nothing from a stale read", async () => {
+    const { sent, layer } = evaluatorHarness();
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(makeSubscription("rider"));
+        yield* evaluator.evaluateAndDispatch(
+          { ...emptyLiveSnapshot, freshness: "stale", alerts: [lineASuspension] },
+          now,
+        );
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(sent).toEqual([]);
   });
 
   it.each([

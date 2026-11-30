@@ -120,7 +120,8 @@ export interface EvaluationDiagnostic {
     | "incident-already-sent"
     | "push-backoff"
     | "snapshot-not-live"
-    | "partial-read-no-recovery";
+    | "partial-read-no-recovery"
+    | "partial-source";
   readonly phase?: "active" | "recovery";
   readonly outcome?: "accepted" | "rejected" | "expired" | "failed";
   readonly statusCode?: number;
@@ -578,8 +579,7 @@ export function createLiveAlertEvaluatorService(
             // A partial read's alerts are current, so they still push. Only a
             // complete live snapshot can prove that an incident ended.
             const isPartialRead = snapshot.freshness === "stale" && snapshot.partialRead === true;
-            if (snapshot.freshness !== "live" && !isPartialRead) {
-              emit({ stage: "skip", reason: "snapshot-not-live" });
+            const completeUnevaluated = () => {
               const summary: EvaluationSummary = {
                 activeAlertsEvaluated: 0,
                 subscriptionsChecked: 0,
@@ -590,8 +590,30 @@ export function createLiveAlertEvaluatorService(
               };
               emit({ stage: "complete", summary, elapsedMs: Date.now() - startedAt });
               return summary;
+            };
+            if (snapshot.freshness !== "live" && !isPartialRead) {
+              emit({ stage: "skip", reason: "snapshot-not-live" });
+              return completeUnevaluated();
             }
             if (isPartialRead) emit({ stage: "skip", reason: "partial-read-no-recovery" });
+            // Filter for active severe alerts only per §38 strict severe-only
+            // rule. Expired severe alerts must not be sent late, and must be
+            // absent from the recovery baseline below.
+            const severeAlerts = snapshot.alerts.filter((a) => {
+              const reason =
+                a.severity !== "severe"
+                  ? "not-severe"
+                  : a.lifecycle !== "active"
+                    ? "not-active"
+                    : // Partial sources rate every notice severe for display.
+                      isPartialRead && a.partialSourceOnly
+                      ? "partial-source"
+                      : undefined;
+              if (reason) emit({ stage: "skip", alertId: a.id, reason });
+              return reason === undefined;
+            });
+            // Nothing to send or write, so spend none of the query budget.
+            if (isPartialRead && severeAlerts.length === 0) return completeUnevaluated();
             const allSubscriptions =
               evaluationOptions.subscriptions ?? (yield* repository.getActiveSubscriptions());
             const outstandingSubscriptionIds =
@@ -660,19 +682,6 @@ export function createLiveAlertEvaluatorService(
               deliveriesBySubscription.set(delivery.subscriptionId, rows);
             }
 
-            // Filter for active severe alerts only per §38 strict severe-only
-            // rule. Expired severe alerts must not be sent late, and must be
-            // absent from the recovery baseline below.
-            const severeAlerts = snapshot.alerts.filter((a) => {
-              const reason =
-                a.severity !== "severe"
-                  ? "not-severe"
-                  : a.lifecycle !== "active"
-                    ? "not-active"
-                    : undefined;
-              if (reason) emit({ stage: "skip", alertId: a.id, reason });
-              return reason === undefined;
-            });
             const currentSevereIncidentKeys = new Set(
               severeAlerts.map((a) => incidentKeyForAlert(snapshot.agencyId, a)),
             );

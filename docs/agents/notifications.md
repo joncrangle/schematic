@@ -251,8 +251,16 @@ Recovery requires a complete live snapshot. A partial read means every source
 answered but coverage is incomplete: a source declares `coverage: "partial"`, or
 a feed dropped malformed entities. The app shows it as stale. The snapshot also
 carries `partialRead`, and the evaluator sends and records its active severe
-alerts with the normal dedupe. It logs `partial-read-no-recovery` and makes no
-recovery, all-clear or silent-clearing writes, so rows stay `active_sent`.
+alerts from complete sources with the normal dedupe. It logs
+`partial-read-no-recovery` and makes no recovery, all-clear or silent-clearing
+writes, so rows stay `active_sent`.
+
+Notices from a source declaring `coverage: "partial"` are display-only, because
+such sources may rate every notice severe, news posts included. They carry
+`partialSourceOnly` and skip as `partial-source`. A source that only dropped
+entities still pushes its readable severe alerts, and so does a merged alert
+with any copy from a complete source. A partial read with nothing to push reads
+no subscriptions or deliveries.
 
 An agency with a source that always declares partial coverage therefore never
 recovers: a recorded incident that recurs under the same incident key does not

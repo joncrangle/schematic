@@ -807,6 +807,39 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(snapshot.alerts[0]?.title).toBe("Route 41 detour");
   });
 
+  it("takes partial-source marking from the manifest, not the upstream document", async () => {
+    const snapshot = await Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "sample",
+        sources: [
+          { type: "json", parser: "normalized-alert-feed", url: "https://sample.test/relay" },
+        ],
+        fetch: vi.fn<typeof globalThis.fetch>(async () =>
+          Response.json({
+            header: { version: "2.0", timestamp: NOW },
+            tripUpdates: [],
+            vehiclePositions: [],
+            alerts: [
+              {
+                id: "claimed",
+                title: "Route 41 detour",
+                startsAt: NOW,
+                updatedAt: NOW,
+                partialSourceOnly: true,
+              },
+            ],
+          }),
+        ),
+        now: () => NOW,
+        hostingTarget: "self-hosted",
+        timeZone: "UTC",
+      }),
+    );
+
+    expect(snapshot.alerts.map((alert) => alert.id)).toEqual(["claimed"]);
+    expect(snapshot.alerts[0]?.partialSourceOnly).toBeUndefined();
+  });
+
   it.each([
     { label: "a malformed record", body: '[{"message":"Malformed"}]', status: 200 },
     { label: "an empty object", body: "{}", status: 200 },

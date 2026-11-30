@@ -2178,6 +2178,8 @@ export const GenericAlertSchema = Schema.Struct({
   effect: Schema.optional(Schema.Union([NonBlankStringSchema, FiniteNumberSchema])),
   cause: Schema.optional(Schema.Union([NonBlankStringSchema, FiniteNumberSchema])),
   updatedAt: NonNegativeFiniteNumberSchema,
+  /** Set while every copy comes from a source declaring partial coverage; Core owns it. */
+  partialSourceOnly: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((alert) =>
     alert.endsAt === undefined || alert.endsAt >= alert.startsAt
@@ -2287,6 +2289,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   activePeriods: Schema.optional(Schema.Array(AlertPeriodSchema)),
   impactPeriods: Schema.optional(Schema.Array(AlertPeriodSchema)),
   updatedAt: NonNegativeFiniteNumberSchema,
+  /** Every copy comes from a partial-coverage source, so a partial read only displays it. */
+  partialSourceOnly: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((alert) =>
     alert.endsAt === undefined || alert.endsAt >= alert.startsAt

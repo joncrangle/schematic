@@ -20,6 +20,7 @@ import { omitRepublishedNotices } from "./republishedNotices";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import { isAlertSourceActive } from "./alertSourceActivity";
 import { selectAlertSourcesForLocale } from "./alertSourceSelection";
+import type { DecodedFeed } from "./gtfsRealtimeDecoder";
 import {
   DEFAULT_FETCH_ATTEMPTS,
   DEFAULT_FETCH_RETRY_DELAY_MS,
@@ -132,7 +133,11 @@ export function fetchAgencyAlerts(
             ? ctx
             : { ...ctx, anyRideStopBudget: anyRideStopBudgets[index] },
         ).pipe(
-          Effect.map((value) => ({ status: "fulfilled" as const, value, source })),
+          Effect.map((feed) => ({
+            status: "fulfilled" as const,
+            value: markSourceCoverage(feed, source),
+            source,
+          })),
           Effect.catch((reason) =>
             Effect.sync(() => {
               logger.warn(`${options.agencyId} alert source failed`, {
@@ -291,6 +296,12 @@ export function fetchAgencyAlerts(
       !readFailed && snapshot.freshness === "stale" ? { ...snapshot, partialRead: true } : snapshot,
     );
   });
+}
+
+/** The manifest alone decides this, whatever the upstream document claims. */
+function markSourceCoverage(feed: DecodedFeed, source: AlertSource): DecodedFeed {
+  const partialSourceOnly = source.coverage === "partial" ? true : undefined;
+  return { ...feed, alerts: feed.alerts.map((alert) => ({ ...alert, partialSourceOnly })) };
 }
 
 /** Classify failures without exposing upstream URLs, credentials, or raw error text. */
