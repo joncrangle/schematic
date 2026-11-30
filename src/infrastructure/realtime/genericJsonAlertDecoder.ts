@@ -17,7 +17,6 @@ const RawAlertSchema = Schema.Struct({
   tripIds: Schema.optional(Schema.Array(Schema.String)),
   tripScoped: Schema.optional(Schema.Boolean),
   stopScoped: Schema.optional(Schema.Boolean),
-  agedNotice: Schema.optional(Schema.Boolean),
   targets: Schema.optional(Schema.NullOr(Schema.Array(GenericAlertTargetSchema))),
   id: Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number]))),
   newsId: Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number]))),
@@ -336,7 +335,6 @@ export function decodeGenericJsonAlertFeed(
           tripIds: raw.tripIds,
           tripScoped: raw.tripScoped === true ? true : undefined,
           stopScoped: raw.stopScoped,
-          agedNotice: raw.agedNotice ? true : undefined,
           title,
           description,
           sourceTranslations: options.language

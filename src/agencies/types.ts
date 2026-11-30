@@ -499,6 +499,8 @@ export const AlertSourceSchema = Schema.Union([
      * source then reports stale instead of a clean board. Opt-in.
      */
     emptyIsStale: Schema.optional(Schema.Boolean),
+    /** Effect for an alert that states none GTFS-RT decoding recognises. Opt-in. */
+    defaultEffect: Schema.optional(Schema.Literal("UNKNOWN_EFFECT")),
   }),
   Schema.Struct({
     ...alertSourceCommonFields,
@@ -645,13 +647,12 @@ export const AlertSourceSchema = Schema.Union([
           "route-station-advisories",
           "calendar-posting-advisories",
           "route-alert-cards",
-          "current-advisory-accordion",
         ].includes(source.parser)
       ) {
         return {
           path: ["routeNames"],
           issue:
-            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, route-alert-cards, and current-advisory-accordion",
+            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, and route-alert-cards",
         };
       }
       return undefined;
@@ -2164,8 +2165,6 @@ export const GenericAlertSchema = Schema.Struct({
   tripScoped: Schema.optional(Schema.Literal(true)),
   /** True for a published stop restriction, even without a stop identity; false forbids stop scope. */
   stopScoped: Schema.optional(Schema.Boolean),
-  /** True for a notice still listed past its source's age limit, which caps it at degraded. */
-  agedNotice: Schema.optional(Schema.Literal(true)),
   lineId: Schema.optional(NonBlankStringSchema),
   fromStationId: Schema.optional(NonBlankStringSchema),
   toStationId: Schema.optional(NonBlankStringSchema),

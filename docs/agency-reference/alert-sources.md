@@ -51,6 +51,9 @@ current notices first; a fully read source covering them should omit the flag.
 - **`descriptionField: "tts_description_text"`** when rider text lives there and
   `description_text` holds CMS markup. It falls back to the ordinary description
   when TTS text is absent. Works for protobuf and JSON.
+- **`defaultEffect: "UNKNOWN_EFFECT"`** gives that effect to an alert stating
+  none the decoder recognises, so effect rules can rate it. Works for protobuf
+  and JSON.
 
 The standard JSON decoder also retains scalar fields from fully qualified
 protobuf extension objects as `sourceFields`, keyed `extension.name.field`.
@@ -527,26 +530,21 @@ Reads an accordion widget (`.accordion`) whose `.widget-title` names
 advisories. Every card is current unless its toggle caption starts with
 `Completed`, `Archived`, `Past` or `Expired`. Rules, headings, and paragraphs
 opening with a wholly bold line separate the notices in a card body: the first
-line is the title. A bold date line, a bold line ending in a colon, or a bold
-paragraph directly after a title does not start a notice, and a bare repeat of the
-previous title is ignored. A full date opening the second line, optionally after
-`Effective` or `For Immediate Release`, is the start in the agency time zone.
+line is the title. A bold line ending in a colon or a bold paragraph directly
+after a title does not start a notice, and a bare repeat of the previous title is
+ignored. A section holding only media becomes a notice titled with the board
+heading.
 
-A notice dated past `maxAgeMinutes`, with no more recent date anywhere in it,
-stays listed as `agedNotice`, which Core caps at degraded. An undated notice is
-never aged. Every notice carries `UNKNOWN_EFFECT` and no end, so declare
-interpretation rules, including one that rates that effect at least degraded.
+No wording is read for route scope, stop scope, dates or impact. Every notice
+carries no routes, sends `stopScoped: false`, has no start or end, carries
+`UNKNOWN_EFFECT` and has the category `current-advisory-accordion`. Rate it with
+a rule matching `sourceField: "category"`; rate it severe, since any listed
+notice may report lost service. This accepts over-alerting, such as an old
+detour reading as a severe systemwide notice.
 
-`routeNames` is the route catalog, mapping each route ID to the names the page
-uses. `Route` and `Routes` phrases set route scope only when every number they
-list is in the catalog. A notice naming any other number, such as a road, a range
-or a list that cannot be read whole, is systemwide, as is a notice naming none.
-
-A board with no notice, an aged notice, an impossible date, or a section holding
-only images is partial, so a neglected board never reads as all clear. A page
-without such a board or current card, a card missing its toggle or body, or a
-page without its closing tag fails. The daemon requires `timeZone` and accepts
-`maxAgeMinutes` and `routeNames`.
+Every read is partial, so declare `coverage: "partial"`. A page without such a
+board or current card, a card missing its toggle or body, or a page without its
+closing tag fails. The daemon takes no parser options.
 
 ## Keyed service notice boards
 

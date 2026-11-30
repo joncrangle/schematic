@@ -484,7 +484,7 @@ const gtfsRtAdapter = (
             Effect.map((identity) => ({
               ...feed,
               alerts: feed.alerts.map((alert) =>
-                applyAlertFeedIdentity(alert, {
+                applyAlertFeedIdentity(withDefaultEffect(alert, source.defaultEffect), {
                   idNamespace: source.format === "json" ? source.idNamespace : undefined,
                   stopAliases: identity.stopAliases,
                   ignoredStopIds: source.ignoredStopIds?.map((id) =>
@@ -767,6 +767,11 @@ function applyEmptyFeedFreshness(feed: DecodedFeed, source: AlertSource): Decode
     : feed;
 }
 
+/** Keeps an alert that states no recognised effect open to the source's effect rules. */
+function withDefaultEffect(alert: GenericAlert, effect: string | undefined): GenericAlert {
+  return effect === undefined || alert.effect !== undefined ? alert : { ...alert, effect };
+}
+
 /** A proxy warning applies to this response, including reused 304 observations. */
 function applyResponseFreshness(feed: DecodedFeed, response: Response): DecodedFeed {
   return {
@@ -1019,14 +1024,7 @@ const webAdapter = (
         if (source.type === "web" && source.parser === "current-advisory-accordion") {
           return Effect.try({
             try: () => ({
-              feed: decodeCurrentAdvisoryAccordion(
-                decodeAlertText(bytes),
-                url,
-                ctx.now(),
-                ctx.timeZone,
-                source.maxAgeMinutes,
-                source.routeNames,
-              ),
+              feed: decodeCurrentAdvisoryAccordion(decodeAlertText(bytes), url, ctx.now()),
               pageUrls: [],
             }),
             catch: (cause) => alertError(ctx, url, "Advisory cards could not be decoded", cause),

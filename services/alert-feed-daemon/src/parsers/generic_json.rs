@@ -61,7 +61,6 @@ fn alert_valid(value: &Value) -> bool {
         })
         && alert.get("tripScoped").is_none_or(Value::is_boolean)
         && alert.get("stopScoped").is_none_or(Value::is_boolean)
-        && alert.get("agedNotice").is_none_or(Value::is_boolean)
         && alert.get("tripIds").is_none_or(|value| {
             value.as_array().is_some_and(|ids| {
                 ids.iter()
@@ -162,7 +161,6 @@ pub(super) fn token(value: &Value) -> String {
 
 const FALLBACK_CONTENT_KEYS: &[&str] = &[
     "stopScoped",
-    "agedNotice",
     "summary",
     "publishDateUtc",
     "posted_at",
@@ -477,9 +475,6 @@ pub fn decode_generic_json_alert_feed_for_source(
             }
             if let Some(stop_scoped) = raw.get("stopScoped") {
                 alert.insert("stopScoped".into(), stop_scoped.clone());
-            }
-            if raw.get("agedNotice") == Some(&Value::Bool(true)) {
-                alert.insert("agedNotice".into(), json!(true));
             }
             if let Some(targets) = raw.get("targets").filter(|v| !v.is_null()) {
                 alert.insert("targets".into(), targets.clone());
