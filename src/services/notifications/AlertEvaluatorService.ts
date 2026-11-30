@@ -119,7 +119,8 @@ export interface EvaluationDiagnostic {
     | "favourites-unmatched"
     | "incident-already-sent"
     | "push-backoff"
-    | "snapshot-not-live";
+    | "snapshot-not-live"
+    | "partial-read-no-recovery";
   readonly phase?: "active" | "recovery";
   readonly outcome?: "accepted" | "rejected" | "expired" | "failed";
   readonly statusCode?: number;
@@ -574,9 +575,10 @@ export function createLiveAlertEvaluatorService(
               freshness: snapshot.freshness,
               alertCount: snapshot.alerts.length,
             });
-            // A failed or partial fetch cannot prove that an incident ended.
-            // Preserve history until a complete live snapshot is available.
-            if (snapshot.freshness !== "live") {
+            // A partial read's alerts are current, so they still push. Only a
+            // complete live snapshot can prove that an incident ended.
+            const isPartialRead = snapshot.freshness === "stale" && snapshot.partialRead === true;
+            if (snapshot.freshness !== "live" && !isPartialRead) {
               emit({ stage: "skip", reason: "snapshot-not-live" });
               const summary: EvaluationSummary = {
                 activeAlertsEvaluated: 0,
@@ -589,6 +591,7 @@ export function createLiveAlertEvaluatorService(
               emit({ stage: "complete", summary, elapsedMs: Date.now() - startedAt });
               return summary;
             }
+            if (isPartialRead) emit({ stage: "skip", reason: "partial-read-no-recovery" });
             const allSubscriptions =
               evaluationOptions.subscriptions ?? (yield* repository.getActiveSubscriptions());
             const outstandingSubscriptionIds =
@@ -727,13 +730,15 @@ export function createLiveAlertEvaluatorService(
               // incident that recurs with identical content is a new
               // inactive→active edge and must push again.
               const previousDeliveries = deliveriesBySubscription.get(sub.id) ?? [];
+              // Rows a partial read may recover or clear: none.
+              const clearableDeliveries = isPartialRead ? [] : previousDeliveries;
               // Reconcile old-language evidence against the complete live
               // state before the commute gate. A localized notification may
               // have been rejected, so delivery success cannot decide whether
               // the old incident is still active. `deliveryTargetStillPresent`
               // uses stable v2 identity when available and a conservative
               // recipient-target match for legacy content keys.
-              for (const delivery of previousDeliveries) {
+              for (const delivery of clearableDeliveries) {
                 if (
                   delivery.status === "active_sent" &&
                   normalizeLocale(delivery.locale) !== subscriptionLocale &&
@@ -758,7 +763,7 @@ export function createLiveAlertEvaluatorService(
                 // an identical incident can stay suppressed for later commutes.
                 // Keep the recorded locale unchanged for incidents that remain
                 // active: no notification in the selected locale was accepted.
-                for (const delivery of previousDeliveries) {
+                for (const delivery of clearableDeliveries) {
                   if (
                     delivery.status === "active_sent" &&
                     normalizeLocale(delivery.locale) === subscriptionLocale &&
@@ -1027,7 +1032,9 @@ export function createLiveAlertEvaluatorService(
               }
 
               // 2. Evaluate Cleared / Recovery Notifications
-              const activeDeliveries = previousDeliveries.filter((d) => d.status === "active_sent");
+              const activeDeliveries = clearableDeliveries.filter(
+                (d) => d.status === "active_sent",
+              );
               // One all-clear per incident: id churn can leave several rows
               // for the same content hash behind (one per upstream id).
               const attemptedRecoveryIncidentKeys = new Set<string>();

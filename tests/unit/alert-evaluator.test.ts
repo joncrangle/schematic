@@ -2525,6 +2525,108 @@ describe("notification recovery regressions", () => {
     alerts: [],
   };
 
+  const lineASuspension: AgencyAlert = {
+    id: "current-alert",
+    kind: "suspension",
+    scope: "line",
+    affectedLineIds: ["A"],
+    title: "Line A suspended",
+    severity: "severe",
+    lifecycle: "active",
+    startsAt: now,
+    updatedAt: now,
+  };
+  const partialSnapshot = (alerts: AgencyAlert[]): AgencySnapshot => ({
+    ...emptyLiveSnapshot,
+    freshness: "stale",
+    partialRead: true,
+    alerts,
+  });
+  const evaluatorHarness = () => {
+    const sent: PushPayload[] = [];
+    const dependencies = Layer.merge(
+      memoryRepository(),
+      createMockVapidClient(async (_subscription, payload) => {
+        sent.push(payload);
+        return { success: true, statusCode: 201, expired: false };
+      }),
+    );
+    const layer = Layer.merge(
+      dependencies,
+      createLiveAlertEvaluatorService().pipe(Layer.provide(dependencies)),
+    );
+    return { sent, layer };
+  };
+
+  it("sends and records a severe alert from a partial read once", async () => {
+    const { sent, layer } = evaluatorHarness();
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(makeSubscription("rider"));
+
+        yield* evaluator.evaluateAndDispatch(partialSnapshot([lineASuspension]), now);
+        yield* evaluator.evaluateAndDispatch(partialSnapshot([lineASuspension]), now + 60_000);
+
+        expect((yield* repo.getDelivery("fictional", "current-alert", "rider"))?.status).toBe(
+          "active_sent",
+        );
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(sent.map((payload) => payload.data?.alertId)).toEqual(["current-alert"]);
+  });
+
+  it.each([
+    { history: "the rider's language", locale: "en-CA", inCommute: true, alerts: [] },
+    { history: "an old language", locale: "fr-CA", inCommute: true, alerts: [] },
+    {
+      history: "an old language replaced by a new send",
+      locale: "fr-CA",
+      inCommute: true,
+      alerts: [lineASuspension],
+    },
+    { history: "a closed commute window", locale: "en-CA", inCommute: false, alerts: [] },
+  ] as const)(
+    "recovers and clears nothing on a partial read with $history",
+    async ({ locale, inCommute, alerts }) => {
+      const { sent, layer } = evaluatorHarness();
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription({
+            ...makeSubscription("rider"),
+            commuteSchedules: inCommute ? [schedule] : [],
+          });
+          yield* repo.recordDelivery({
+            ...makeDelivery("rider", "A", locale),
+            incidentKey: incidentKeyForAlert("fictional", lineASuspension),
+          });
+          yield* repo.recordDelivery({
+            ...makeDelivery("rider", "A", locale),
+            id: "unrelated",
+            alertId: "other-alert",
+          });
+
+          const summary = yield* evaluator.evaluateAndDispatch(partialSnapshot([...alerts]), now);
+
+          expect(summary.clearedPushesSent).toBe(0);
+          for (const alertId of ["ended-alert", "other-alert"]) {
+            expect((yield* repo.getDelivery("fictional", alertId, "rider"))?.status).toBe(
+              "active_sent",
+            );
+          }
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent).toHaveLength(alerts.length);
+    },
+  );
+
   it("logs a recipient storage failure and continues with other recipients", async () => {
     let failLegacyCleanup = false;
     const repository = Layer.effect(
@@ -2757,7 +2859,7 @@ describe("notification recovery regressions", () => {
           yield* repo.recordDelivery(makeDelivery("same-locale"));
 
           yield* evaluator.evaluateAndDispatch(
-            { ...emptyLiveSnapshot, freshness, alerts: [] },
+            { ...emptyLiveSnapshot, freshness, alerts: [lineASuspension] },
             now,
           );
 

@@ -403,8 +403,7 @@ const gtfsRtAdapter = (
       return applyEmptyFeedFreshness(
         {
           ...refreshed,
-          partial:
-            refreshed.partial || feed.sourceScopeIncomplete || droppedAnyEntity(feed) || undefined,
+          partial: refreshed.partial || feed.sourceScopeIncomplete || undefined,
         },
         source,
       );
@@ -550,7 +549,7 @@ const jsonAdapter = (
           const feed = Schema.decodeUnknownSync(DecodedFeedSchema)(
             JSON.parse(decodeAlertText(bytes)),
           );
-          return { feed, incomplete: feed.partial === true || droppedAnyEntity(feed) };
+          return { feed, incomplete: feed.partial === true };
         }),
       source: url,
     }).pipe(Effect.map((document) => document.feed));
@@ -595,13 +594,13 @@ const jsonAdapter = (
       validateCached: isDecodedFeed,
       source: url,
       format: "json",
-      onResponse: (feed, response) => ({
-        ...applyResponseFreshness(feed, response),
-        partial:
-          applyResponseFreshness(feed, response).partial === true ||
+      onResponse: (feed, response) => {
+        const stale =
+          applyResponseFreshness(feed, response).stale === true ||
           ctx.now() - feed.header.timestamp > maxHeaderAgeMs ||
-          feed.header.timestamp > ctx.now() + 60_000,
-      }),
+          feed.header.timestamp > ctx.now() + 60_000;
+        return { ...feed, partial: stale, stale };
+      },
       decode: (bytes) =>
         Effect.try(() => normalizeI3ServiceStatus(JSON.parse(decodeAlertText(bytes)), source)).pipe(
           Effect.flatMap((document) => {
@@ -763,21 +762,14 @@ const rssAdapter = (
  */
 function applyEmptyFeedFreshness(feed: DecodedFeed, source: AlertSource): DecodedFeed {
   return source.type === "gtfs-rt" && source.emptyIsStale === true && feed.alerts.length === 0
-    ? { ...feed, partial: true }
+    ? { ...feed, partial: true, stale: true }
     : feed;
-}
-
-/** A dropped entity may be the only notice for a line, so the read is never an all-clear. */
-function droppedAnyEntity(feed: DecodedFeed): boolean {
-  return (feed.droppedEntities ?? 0) > 0;
 }
 
 /** A proxy warning applies to this response, including reused 304 observations. */
 function applyResponseFreshness(feed: DecodedFeed, response: Response): DecodedFeed {
-  return {
-    ...feed,
-    partial: /(?:^|,)\s*11[01]\b/u.test(response.headers.get("Warning") ?? "") || undefined,
-  };
+  const stale = /(?:^|,)\s*11[01]\b/u.test(response.headers.get("Warning") ?? "") || undefined;
+  return { ...feed, partial: stale, stale };
 }
 
 /**
@@ -1230,6 +1222,8 @@ const webAdapter = (
       // same cards twice. The daemon de-duplicates by entity id, so this does too.
       alerts: dedupeById(feeds.flatMap((feed) => feed.alerts)),
       partial: partial || truncated || feeds.some((feed) => feed.partial) ? true : undefined,
+      // A page that failed to load is a failed fetch, whatever the source covers.
+      stale: partial || undefined,
     };
   });
 
@@ -1260,8 +1254,10 @@ const anyRideMessagesAdapter = (
       devProxyPrefix: source.devProxyPrefix,
       format: "json",
       // The proxy marks an incomplete or unreachable upstream via Warning.
-      onResponse: (feed, response) =>
-        feed.partial === true ? feed : applyResponseFreshness(feed, response),
+      onResponse: (feed, response) => {
+        const { stale } = applyResponseFreshness(feed, response);
+        return { ...feed, partial: feed.partial || stale, stale };
+      },
       decode: (bytes) =>
         Effect.try({
           try: () => JSON.parse(decodeAlertText(bytes)) as unknown,

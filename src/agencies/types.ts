@@ -2206,6 +2206,11 @@ export const GenericDecodedFeedSchema = Schema.Struct({
    */
   partial: Schema.optional(Schema.Boolean),
   /**
+   * The source gave no current answer: a failed page, an old board or a relayed
+   * last good copy. Such a read is never merely partial.
+   */
+  stale: Schema.optional(Schema.Boolean),
+  /**
    * A shared-feed trip-only selector was dropped because the trip lookup failed,
    * so it may have been this agency's. Kept on the feed so 304 revalidation
    * stays stale until a read decodes with a working lookup.
@@ -2325,6 +2330,11 @@ export const AgencySnapshotSchema = Schema.Struct({
   sourceUpdatedAt: Schema.optional(NonNegativeFiniteNumberSchema),
   generatedAt: NonNegativeFiniteNumberSchema,
   freshness: FreshnessStateSchema,
+  /**
+   * Set on a stale snapshot whose sources all answered but cover only part of the
+   * agency. Its alerts are current, but a missing one proves nothing.
+   */
+  partialRead: Schema.optional(Schema.Boolean),
   alerts: Schema.Array(AgencyAlertSchema),
 }).check(
   Schema.makeFilter((snapshot) =>
