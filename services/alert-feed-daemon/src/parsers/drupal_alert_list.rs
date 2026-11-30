@@ -133,9 +133,14 @@ pub fn decode(html: &str, source: &str) -> Result<(Value, bool), io::Error> {
     };
     let headings = within(main, "h1");
     let page_title = headings.first().copied().map(plain).unwrap_or_default();
-    // Only a lone heading is surely the page title; beside another, either may carry a notice.
+    // Only a lone heading styled as the page title is surely that title; any other heading
+    // may carry a notice.
     let title_heading = match headings.as_slice() {
-        &[heading] if !has_media(heading) => Some(heading.id()),
+        &[heading]
+            if heading.value().classes().any(|class| class == "title") && !has_media(heading) =>
+        {
+            Some(heading.id())
+        }
         _ => None,
     };
     if page_title.is_empty() {

@@ -45,9 +45,10 @@ unrecognized entity, or a mistyped value fails the feed.
 
 The same option on a `gtfs-rt` alert source maps keys to the standard JSON form,
 accepting singular or plural repeated names. An entity without a readable alert
-fails the source. An absent or unknown effect reads as `UNKNOWN_EFFECT`, a
-period bound of 0 reads as unset, and selector directions are dropped, since a
-serialized default would hide one direction. The alert-feed daemon does not relay this form.
+fails the source. An absent effect reads as `UNKNOWN_EFFECT`, and an effect it
+cannot name fails the source. A period bound of 0 reads as unset, and selector
+directions are dropped, since a serialized default would hide one direction. The
+alert-feed daemon does not relay this form.
 
 ## GTFS-RT quirks
 

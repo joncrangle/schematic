@@ -140,12 +140,16 @@ describe("PascalCase GTFS-RT alerts", () => {
     expect(feed.alerts.map((alert) => alert.effect)).toEqual([name]);
   });
 
-  it.each([undefined, 0, 99, "SOMETHING_NEW"])(
-    "reads effect %s as the protocol default",
-    async (effect) => {
-      const feed = await alerts(message({ Id: "n", Alert: { Effect: effect } }));
+  it("reads an absent effect as the protocol default", async () => {
+    const feed = await alerts(message({ Id: "n", Alert: {} }));
 
-      expect(feed.alerts.map((alert) => alert.effect)).toEqual(["UNKNOWN_EFFECT"]);
+    expect(feed.alerts.map((alert) => alert.effect)).toEqual(["UNKNOWN_EFFECT"]);
+  });
+
+  it.each([0, 99, "SOMETHING_NEW", "NoService", "1"])(
+    "fails a stated effect it cannot name (%s) rather than guessing",
+    async (effect) => {
+      await expect(alerts(message({ Id: "n", Alert: { Effect: effect } }))).rejects.toThrow();
     },
   );
 

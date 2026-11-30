@@ -65,8 +65,12 @@ export function decodeDrupalAlertList(html: string, source: string, now: number)
   const inMain = elements(main);
   const headings = inMain.filter((e) => e.tagName === "h1");
   const pageTitle = headings[0] ? plain(headings[0]) : "";
-  // Only a lone heading is surely the page title; beside another, either may carry a notice.
-  const titleHeading = headings.length === 1 && !hasMedia(headings[0]!) ? headings[0] : undefined;
+  // Only a lone heading styled as the page title is surely that title; any other heading
+  // may carry a notice.
+  const titleHeading =
+    headings.length === 1 && hasClass(headings[0]!, "title") && !hasMedia(headings[0]!)
+      ? headings[0]
+      : undefined;
   if (!pageTitle) throw new Error("No page title; recovery is unconfirmed");
 
   let partial = inMain.some(isPager);

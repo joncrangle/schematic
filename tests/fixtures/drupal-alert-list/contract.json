@@ -425,6 +425,26 @@
       "name": "fails an empty list",
       "html": "<!doctype html><html><body><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div><ul class=\"alert-list\"></ul>No current service alerts</main></body></html>",
       "error": true
+    },
+    {
+      "name": "keeps an unstyled lone heading beside the empty sentence",
+      "html": "<!doctype html><html><body><header><h1 class=\"title\">Alerts</h1></header><main id=\"main\"><h1>All service suspended.</h1>No current service alerts</main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "drupal-alert-list-fd20306b4bbcd07c",
+          "title": "All service suspended.",
+          "description": "All service suspended.No current service alerts\n[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
     }
   ]
 }

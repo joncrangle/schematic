@@ -226,10 +226,10 @@ function statedBounds(periods: unknown): unknown {
 }
 
 /**
- * The standard JSON mapping of a PascalCase alert feed. An unreadable alert fails the feed,
- * effects are named so rules can match every value, an absent or unknown one reads as the
- * protocol default, and selector directions are dropped because a serialized default of 0
- * would hide the other direction.
+ * The standard JSON mapping of a PascalCase alert feed. An unreadable alert fails the feed.
+ * Effects are named so rules can match every value: an absent one reads as the protocol
+ * default and an unrecognized one fails the feed. Selector directions are dropped because a
+ * serialized default of 0 would hide the other direction.
  */
 export function standardAlertPayload(bytes: Uint8Array): unknown {
   const { header, entities } = readMessage(bytes);
@@ -239,7 +239,13 @@ export function standardAlertPayload(bytes: Uint8Array): unknown {
       if (entity.is_deleted === true) return entity;
       const alert = fields(entity.alert, "Alert");
       const effect =
-        typeof alert.effect === "number" ? EFFECTS[alert.effect - 1] : String(alert.effect);
+        alert.effect === undefined || alert.effect === null
+          ? "UNKNOWN_EFFECT"
+          : typeof alert.effect === "number"
+            ? EFFECTS[alert.effect - 1]
+            : String(alert.effect);
+      // A stated effect this decoder can't name might be a suspension; fail rather than guess.
+      if (!effect || !EFFECTS.includes(effect)) throw new Error("Alert effect is not recognized");
       const selectors =
         alert.informed_entity === undefined
           ? undefined
@@ -253,7 +259,7 @@ export function standardAlertPayload(bytes: Uint8Array): unknown {
         ...entity,
         alert: {
           ...alert,
-          effect: effect && EFFECTS.includes(effect) ? effect : "UNKNOWN_EFFECT",
+          effect,
           informed_entity: selectors,
           active_period: statedBounds(alert.active_period),
           communication_period: statedBounds(alert.communication_period),
