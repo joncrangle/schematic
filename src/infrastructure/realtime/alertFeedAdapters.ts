@@ -403,7 +403,8 @@ const gtfsRtAdapter = (
       return applyEmptyFeedFreshness(
         {
           ...refreshed,
-          partial: refreshed.partial || feed.sourceScopeIncomplete || undefined,
+          partial:
+            refreshed.partial || feed.sourceScopeIncomplete || droppedAnyEntity(feed) || undefined,
         },
         source,
       );
@@ -549,7 +550,7 @@ const jsonAdapter = (
           const feed = Schema.decodeUnknownSync(DecodedFeedSchema)(
             JSON.parse(decodeAlertText(bytes)),
           );
-          return { feed, incomplete: feed.partial === true };
+          return { feed, incomplete: feed.partial === true || droppedAnyEntity(feed) };
         }),
       source: url,
     }).pipe(Effect.map((document) => document.feed));
@@ -764,6 +765,11 @@ function applyEmptyFeedFreshness(feed: DecodedFeed, source: AlertSource): Decode
   return source.type === "gtfs-rt" && source.emptyIsStale === true && feed.alerts.length === 0
     ? { ...feed, partial: true }
     : feed;
+}
+
+/** A dropped entity may be the only notice for a line, so the read is never an all-clear. */
+function droppedAnyEntity(feed: DecodedFeed): boolean {
+  return (feed.droppedEntities ?? 0) > 0;
 }
 
 /** A proxy warning applies to this response, including reused 304 observations. */

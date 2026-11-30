@@ -13,7 +13,12 @@ import {
 import type { AlertSource } from "~/agencies/types";
 import type { AlertFeedAdapter } from "~/infrastructure/realtime/alertFeedAdapters";
 import type { DecodedFeed } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
-import { encodeFeed, encodeAlertEntity } from "../helpers/gtfs-rt-binary";
+import {
+  concatBuffers,
+  encodeAlertEntity,
+  encodeFeed,
+  encodeMessage,
+} from "../helpers/gtfs-rt-binary";
 
 const { adapterStubs } = vi.hoisted(() => ({
   adapterStubs: new Map<AlertSource["type"], AlertFeedAdapter>(),
@@ -50,6 +55,59 @@ beforeEach(() => {
 });
 
 describe("fetchAgencyAlerts (Core alert-source seam)", () => {
+  const readableAlert = encodeAlertEntity({
+    id: "readable",
+    effect: 1,
+    selectors: [{ routeId: "A" }],
+  });
+  // An alert whose own bytes claim more data than the entity holds.
+  const brokenAlert = encodeMessage(2, new Uint8Array([0x2a, 0x40, 0x0a]));
+
+  it.each([
+    {
+      order: "before the readable one",
+      body: encodeFeed(NOW / 1000, [brokenAlert, readableAlert]),
+    },
+    { order: "after the readable one", body: encodeFeed(NOW / 1000, [readableAlert, brokenAlert]) },
+    {
+      order: "as a truncated tail",
+      body: concatBuffers(
+        encodeFeed(NOW / 1000, [readableAlert]),
+        new Uint8Array([0x12, 0x40, 0x0a]),
+      ),
+    },
+  ])(
+    "reads a feed with a dropped entity $order as partial until it recovers",
+    async ({ order, body }) => {
+      const fetchFeed = vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(new Response(new Uint8Array(body), { headers: { ETag: '"a"' } }))
+        .mockResolvedValueOnce(new Response(null, { status: 304 }))
+        .mockResolvedValueOnce(
+          new Response(new Uint8Array(encodeFeed(NOW / 1000, [readableAlert]))),
+        );
+      const { cache } = createFakeConditionalCache();
+      const read = () =>
+        Effect.runPromise(
+          fetchAgencyAlerts({
+            agencyId: "sample",
+            sources: [{ type: "gtfs-rt", url: `https://sample.test/dropped/${order}` }],
+            fetch: fetchFeed,
+            conditionalCache: cache,
+            now: () => NOW,
+            timeZone: "UTC",
+            hostingTarget: "self-hosted",
+          }),
+        );
+
+      for (const snapshot of [await read(), await read()]) {
+        expect(snapshot.freshness).toBe("stale");
+        expect(snapshot.alerts.map((alert) => alert.id)).toEqual(["readable"]);
+      }
+      expect((await read()).freshness).toBe("live");
+    },
+  );
+
   it.each(["cloudflare", "self-hosted"] as const)(
     "keeps a successfully read empty TransLoc announcements board live on %s",
     async (hostingTarget) => {
@@ -275,7 +333,9 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
         "ours",
         "ours-trip",
       ]);
-      expect(snapshot.alerts.find((alert) => alert.id === "mixed")?.affectedRouteIds).toEqual(["A"]);
+      expect(snapshot.alerts.find((alert) => alert.id === "mixed")?.affectedRouteIds).toEqual([
+        "A",
+      ]);
     },
   );
 

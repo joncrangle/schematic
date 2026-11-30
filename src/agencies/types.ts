@@ -2213,8 +2213,8 @@ export const GenericDecodedFeedSchema = Schema.Struct({
   sourceScopeIncomplete: Schema.optional(Schema.Boolean),
   /**
    * Count of malformed protobuf entities the decoder skipped. Absent when none
-   * were skipped. The rest of the feed is still usable, so this is for logging
-   * and does not mark the feed partial.
+   * were skipped. The rest of the feed is still usable, but an alert read with
+   * any skipped entity is partial.
    */
   droppedEntities: Schema.optional(NonNegativeFiniteNumberSchema),
 });
