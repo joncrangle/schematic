@@ -18,6 +18,7 @@ import type {
   WalkingInterchangeMarker,
 } from "~/domain/map/Interchange";
 import type { InterchangeBadgeVisibility } from "~/domain/preferences/UserPreferences";
+import { isNetworkDisruption } from "~/domain/networkAlerts";
 import { SEVERITY_RANK } from "~/domain/severity";
 import { alertStationReferences, alertStationRouteImpact } from "~/domain/stationAlerts";
 
@@ -113,6 +114,8 @@ export interface StatusOverlaySegment {
   readonly note: string;
   readonly pathD: string;
   readonly midpoint: Point;
+  /** Drawn beneath the line's own alerts, which stay visible and selectable. */
+  readonly networkWide?: boolean;
 }
 
 /** Provider-neutral schematic input owned by Core Map. */
@@ -244,6 +247,7 @@ export function areMapProjectionsEqual(
       first.toStation !== second.toStation ||
       first.note !== second.note ||
       first.pathD !== second.pathD ||
+      first.networkWide !== second.networkWide ||
       first.midpoint.x !== second.midpoint.x ||
       first.midpoint.y !== second.midpoint.y
     ) {
@@ -829,6 +833,47 @@ export function groupInterchangeBadges<T extends InterchangeBadgeInfo>(
   return [...groups.values()];
 }
 
+/** A line's middle station, where an overlay of the whole line is anchored. */
+function lineMidpoint(topology: MapModel, sequenceIds: readonly SchematicStationId[]): Point {
+  return (
+    topology.anchorFor(
+      sequenceIds[Math.floor(sequenceIds.length / 2)] ?? ("" as SchematicStationId),
+    ) ??
+    topology.anchorFor(sequenceIds[0] ?? ("" as SchematicStationId)) ?? { x: 0, y: 0 }
+  );
+}
+
+/** One overlay per drawn line for the worst network disruption; the rest stay in the sheet. */
+function networkOverlaySegments(
+  alerts: readonly MapAlert[],
+  topology: MapModel,
+): StatusOverlaySegment[] {
+  const [alert] = alerts
+    .filter(isNetworkDisruption)
+    .sort(
+      (first, second) =>
+        SEVERITY_RANK[second.severity] - SEVERITY_RANK[first.severity] ||
+        (second.updatedAt ?? 0) - (first.updatedAt ?? 0),
+    );
+  if (!alert) return [];
+  return topology.lineList
+    .filter((line) => line.pathD)
+    .map((line) => ({
+      id: `${alert.id}:${line.id}`,
+      // Never a slow zone, which riders can hide from the map.
+      kind: alert.severity === "severe" ? "severe" : "delay",
+      lineId: line.id,
+      lineName: line.name,
+      lineColor: line.color,
+      fromStation: line.name,
+      toStation: line.name,
+      note: alert.description || alert.title,
+      pathD: line.pathD,
+      midpoint: lineMidpoint(topology, topology.sequenceFor(line.id)),
+      networkWide: true,
+    }));
+}
+
 export function deriveMapProjection(
   snapshot: MapSnapshot | null,
   topology: MapModel,
@@ -837,6 +882,7 @@ export function deriveMapProjection(
   const stationAccessibilityOutages = new Set<SchematicStationId>();
   const statusOverlaySegments: StatusOverlaySegment[] = [];
   if (!snapshot) return { statusOverlaySegments, stationSeverities, stationAccessibilityOutages };
+  statusOverlaySegments.push(...networkOverlaySegments(snapshot.alerts, topology));
   for (const alert of snapshot.alerts) {
     if (alert.lifecycle === "expired") continue;
     if (alert.kind === "accessibility") {
@@ -913,12 +959,7 @@ export function deriveMapProjection(
         // A route advisory has no operator-stated station span.
         displayFrom = lineInfo.name;
         displayTo = lineInfo.name;
-        midpoint =
-          topology.anchorFor(
-            sequenceIds[Math.floor(sequenceIds.length / 2)] ?? ("" as SchematicStationId),
-          ) ??
-          topology.anchorFor(sequenceIds[0] ?? ("" as SchematicStationId)) ??
-          midpoint;
+        midpoint = lineMidpoint(topology, sequenceIds);
       }
       const kind: StatusSegmentKind =
         alert.severity === "severe" ? "severe" : alert.kind === "slow-service" ? "rsz" : "delay";

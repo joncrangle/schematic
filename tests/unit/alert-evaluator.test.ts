@@ -417,7 +417,7 @@ describe("Alert Matching to Subscriptions (doesAlertMatchSubscription)", () => {
     const alert: AgencyAlert = {
       id: "alert_surface",
       kind: "delay",
-      scope: "network",
+      scope: "route",
       title: "504 King: Detour via Queen",
       description: "Construction on King St",
       severity: "severe",

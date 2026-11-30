@@ -12,6 +12,7 @@ import {
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
 import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import { alertStationReferences } from "~/domain/stationAlerts";
+import { isNetworkDisruption, isSevereNetworkDisruption } from "~/domain/networkAlerts";
 import {
   canonicalAlertRouteId,
   riderLineName,
@@ -381,6 +382,15 @@ export function doesAlertMatchSubscription(
   );
   const firstAffectedLineId = alert.affectedLineIds?.[0];
 
+  // Every favourite here is affected, so no single line or route names the push.
+  if (isSevereNetworkDisruption(alert)) {
+    return {
+      matches: [sub.favouriteLines, sub.favouriteStations, sub.favouriteSurfaceRoutes].some(
+        (favourites) => favourites.some((favourite) => favourite.agencyId === agencyId),
+      ),
+    };
+  }
+
   // 1. Line match
   if (lineId) {
     return { matches: true, lineId };
@@ -665,6 +675,8 @@ export function createLiveAlertEvaluatorService(
             );
 
             const currentSevereAlertIds = new Set(severeAlerts.map((alert) => alert.id));
+            const isNetworkSuspended = severeAlerts.some(isSevereNetworkDisruption);
+            const isNetworkDisrupted = snapshot.alerts.some(isNetworkDisruption);
             const currentSevereSnapshot: SevereSnapshotEvidence = {
               severeAlerts,
               severeIncidentKeys: currentSevereIncidentKeys,
@@ -1059,9 +1071,24 @@ export function createLiveAlertEvaluatorService(
                 // a new key this same tick (headline rewrite); do not recover a
                 // row already replaced by the active pass.
                 if (acceptedAlertIds.has(prevDelivery.alertId)) continue;
-                if (attemptedRecoveryIncidentKeys.has(prevDelivery.incidentKey)) continue;
-                attemptedRecoveryIncidentKeys.add(prevDelivery.incidentKey);
+                // A row with no target may stand for any of the rider's favourites.
+                const isUntargeted = !prevDelivery.lineId && !prevDelivery.routeId;
+                const isStillDisrupted =
+                  isNetworkSuspended ||
+                  (isUntargeted &&
+                    (isNetworkDisrupted ||
+                      severeAlerts.some(
+                        (alert) =>
+                          doesAlertMatchSubscription(
+                            alert,
+                            sub,
+                            snapshot.agencyId,
+                            evaluationOptions.routeIdNormalization,
+                          ).matches,
+                      )));
+                // Close every silenced row so none can suppress a recurrence.
                 if (
+                  isStillDisrupted ||
                   !subscriptionStillFavouritesDeliveryTarget(prevDelivery, sub, snapshot.agencyId)
                 ) {
                   yield* isolateStorageFailure(
@@ -1076,6 +1103,8 @@ export function createLiveAlertEvaluatorService(
                   if (recipientStorageFailed) break;
                   continue;
                 }
+                if (attemptedRecoveryIncidentKeys.has(prevDelivery.incidentKey)) continue;
+                attemptedRecoveryIncidentKeys.add(prevDelivery.incidentKey);
                 const recoveryRecord: AlertDeliveryClaimOutcome = {
                   id: `del_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
                   agencyId: snapshot.agencyId,

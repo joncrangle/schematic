@@ -196,11 +196,11 @@ bunx wrangler d1 execute DB_NOTIFICATIONS --remote --command \
 
 Project these facts into the replay schema locally. Do not select or print
 endpoint/key columns. The ledger records accepted active/recovery sends, not
-failed attempts or device display. `cleared_silent` records recovery observed
-outside a commute window; it preserves the last accepted push's `delivered_at`
-and does not mean a recovery notification was sent. For accepted sends,
-`delivered_at` is the evaluator's supplied time; the push diagnostic's
-`observedAt` is the response observation time.
+failed attempts or device display. `cleared_silent` records a row closed without
+an all-clear, for example outside a commute window; it preserves the last
+accepted push's `delivered_at` and does not mean a recovery notification was
+sent. For accepted sends, `delivered_at` is the evaluator's supplied time; the
+push diagnostic's `observedAt` is the response observation time.
 
 Observe current Worker events with `bunx wrangler tail`. Historical events may
 require separate dashboard access under the Worker's Observability/trigger
@@ -235,9 +235,21 @@ Inspect only the affected rider's policy projection, then reopen their app to
 sync a validated policy. Database/query failures still fail evaluation.
 
 Only active severe alerts trigger pushes; degraded or upcoming alerts remain
-visible in-app. A complete live snapshot is required: `snapshot-not-live` means
-no sends or ledger changes, including recovery. Check for partial source failures
-when the app has alerts but the evaluator suppresses the snapshot.
+visible in-app. A severe network-scope disruption matches every subscriber with a
+favourite line, station, or route in that agency. Each incident sends one push per
+subscriber whatever the number of favourites or lines, records no line or route,
+and uses the generic target. These sends spend the same query budget as any
+other, so a large recipient set drains over successive ticks.
+
+Some departed incidents are recorded `cleared_silent` inside a commute window.
+Any incident that leaves the feed while a severe network disruption is current is
+silenced. A delivery with no line or route is also silenced while any network
+disruption, degraded included, is current or any severe alert still matches the
+subscriber. A silenced row gets no later all-clear, and a recurrence pushes again.
+
+A complete live snapshot is required: `snapshot-not-live` means no sends or ledger
+changes, including recovery. Check for partial source failures when the app has
+alerts but the evaluator suppresses the snapshot.
 
 An accepted request has a 60-second TTL. If the device is unreachable until after
 that lifetime, the message may expire despite an `active_sent` ledger row. HTTP
@@ -305,4 +317,5 @@ a favourite. Older station-matched deliveries may carry a line ID without the
 station that matched. While any station favourite remains in that agency, those
 line-only rows retain their prior recovery behavior because storage cannot
 identify which station originally matched. Generic rows without a recorded line
-or route remain eligible while any favourite remains in that agency.
+or route remain eligible while any favourite remains in that agency, unless a
+current disruption silences them.
