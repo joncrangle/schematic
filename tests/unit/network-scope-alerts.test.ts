@@ -88,7 +88,7 @@ const stationCard = (alerts: ReturnType<typeof interpret>["alerts"]) => {
   const shown = filterStationAlerts(alerts, station.id, station.name, station.lines);
   return {
     ids: shown.map(({ id }) => id),
-    status: getStationOverallStatus(getUniqueServiceAlerts(shown), station.lines, station.id).text,
+    status: getStationOverallStatus(shown, station.lines, station.id).text,
   };
 };
 

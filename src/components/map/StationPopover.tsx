@@ -66,7 +66,7 @@ export function StationPopover(props: StationPopoverProps) {
   const groupedAccessibilityOutages = () => getGroupedStationOutages(relevantAlerts());
 
   const reportedStatus = () =>
-    getStationOverallStatus(uniqueServiceAlerts(), props.station.lines, props.station.id);
+    getStationOverallStatus(relevantAlerts(), props.station.lines, props.station.id);
 
   // Stale evidence may report a disruption, never an all-clear.
   const staleWithoutDisruption = () =>
