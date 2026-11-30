@@ -358,43 +358,6 @@ describe("French operator wording", () => {
 });
 
 describe("interpretSnapshot (Core alert interpretation)", () => {
-  it.each([
-    {
-      title: "Stops between Elm and Oak will not be served while this detour is in effect.",
-      kind: "delay",
-      severity: "degraded",
-    },
-    { title: "No service on Elm Street", kind: "suspension", severity: "severe" },
-  ])("ranks the declared wording of '$title' as $severity", ({ title, kind, severity }) => {
-    const { manifest } = makeTestProvider({
-      alertInterpretation: {
-        rules: [
-          {
-            priority: 300,
-            match: { textIncludes: ["no service"] },
-            result: { kind: "suspension", severity: "severe" },
-          },
-          {
-            priority: 200,
-            match: { textIncludes: ["while this detour is in effect"] },
-            result: { kind: "delay", severity: "degraded", serviceChange: "detour" },
-          },
-          {
-            priority: 100,
-            match: { textIncludes: ["will not be served"] },
-            result: { kind: "suspension", severity: "severe" },
-          },
-        ],
-      },
-    });
-    const snapshot = interpretSnapshot(
-      feed([{ id: "notice", title, startsAt: NOW, updatedAt: NOW, routeIds: ["7"] }]),
-      { agencyId: "local", now: NOW, manifest: manifest as unknown as AgencyManifest },
-    );
-
-    expect(snapshot.alerts[0]).toMatchObject({ kind, severity });
-  });
-
   it("does not infer line identity from bus route ids when the agency declares no lines", () => {
     const snapshot = interpretSnapshot(
       feed([

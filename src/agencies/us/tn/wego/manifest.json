@@ -260,7 +260,7 @@
             "stops are not currently being served",
             "stop will not be served",
             "stops will not be served",
-            "while this detour is in effect"
+            "stops between"
           ]
         },
         "result": {
