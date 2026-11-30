@@ -291,6 +291,7 @@ export const en = {
   Minnesota: "Minnesota",
   "North Carolina": "North Carolina",
   Tennessee: "Tennessee",
+  California: "California",
   "Service information": "Service information",
   "Close service information": "Close service information",
   "Transit networks": "Transit networks",
