@@ -595,6 +595,12 @@ These run after decoding, for direct and daemon sources alike:
 - **`stopScoped: false`** from a source forbids station scope, whether it would
   come from wording or from stop selectors, and segment scope inferred from
   station names in prose. A denial wins when copies merge.
+- **Equipment notices** stay station-scoped unless other wording reaches
+  further, when the source leaves `stopScoped` unset. A `between A and B` clause
+  naming neither of the outage's own stations adds the stations it names, and
+  segment scope when it names two. Without such a clause, shuttle wording gives
+  line, route or network scope, unless a clause starts or ends at an own station.
+  Stations attached from an equipment title keep the feed's route selectors.
 
 - **`routeIdNormalization.aliases`** maps raw route tokens to canonical IDs for
   alert route scope and stop targets. `routeLineMap` handles line attribution

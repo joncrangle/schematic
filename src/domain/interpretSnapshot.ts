@@ -566,6 +566,8 @@ type PreparedAlert = GenericAlert & {
   readonly stopScopeDenied?: boolean;
   /** A manifest pattern is the only evidence for the attached stops. */
   readonly patternStopsOnly?: boolean;
+  /** Selectors that inferred stop targets stand in for until output. */
+  readonly sourceTargets?: GenericAlert["targets"];
 };
 
 type TextTest = (text: string | undefined, pattern: AlertStopClosurePattern) => boolean;
@@ -625,9 +627,85 @@ function alertScope(
     if ((alert.affectedStations?.length ?? 0) > 0) return "station";
     if (alert.targets?.some((target) => target.stopId !== undefined)) return "station";
   }
+  return routeWideScope(alert, affectedLineIds);
+}
+
+function routeWideScope(
+  alert: GenericAlert,
+  affectedLineIds: readonly string[] | undefined,
+): AlertScope {
   if ((affectedLineIds?.length ?? 0) > 0) return "line";
   if ((alert.routeIds?.length ?? 0) > 0) return "route";
   return "network";
+}
+
+/** Station names read from one "between A and B" clause. */
+interface StationClause {
+  readonly from?: string;
+  readonly to?: string;
+  readonly toAdjacent: boolean;
+}
+
+/** Why an equipment notice reaches past its own station, and where to. */
+interface CompanionImpact {
+  readonly span?: { readonly from: string; readonly to: string };
+  readonly stations: readonly string[];
+}
+
+function companionImpact(
+  alert: PreparedAlert,
+  candidates: readonly StationTextCandidate[],
+  options: StationReferenceResolutionOptions,
+): CompanionImpact | undefined {
+  if (alert.stopScoped !== undefined) return undefined;
+  const key = (station: string) => stationReferenceKey(station, options);
+  const own = new Set(
+    [
+      ...(alert.affectedStations ?? []),
+      ...(alert.targets ?? []).flatMap((target) => target.stopId ?? []),
+    ]
+      .filter((station) => station.trim())
+      .map(key),
+  );
+  if (own.size === 0) return undefined;
+  const isOwn = (station: string | undefined) => station !== undefined && own.has(key(station));
+  const copies = [alert, ...(alert.mergedWording ?? [])];
+  const clauses = copies.flatMap((copy) =>
+    stationClausesFromAlertText(copy, candidates, ALERT_LANGUAGE_DATA.stationSpanConnectors),
+  );
+  // A second name found further on is not the clause's own endpoint.
+  const anchored = ({ from, to, toAdjacent }: StationClause) =>
+    isOwn(from) || (toAdjacent && isOwn(to));
+  const elsewhere = clauses
+    .filter((clause) => !anchored(clause))
+    .map(({ from, to }) => ({
+      from,
+      to,
+      ends: [from, to].flatMap((end) => (end && !isOwn(end) ? end : [])),
+    }))
+    .filter(({ ends }) => ends.length > 0);
+  if (elsewhere.length > 0) {
+    const span =
+      !alert.fromStationId && !alert.toStationId
+        ? elsewhere.find(({ from, to, ends }) => ends.length === 2 && key(from!) !== key(to!))
+        : undefined;
+    return {
+      span: span && { from: span.from!, to: span.to! },
+      stations: [...new Set(elsewhere.flatMap(({ ends }) => ends))],
+    };
+  }
+  if (clauses.some(anchored)) return undefined;
+  const text = normalizeText(
+    [
+      ...copies.flatMap(({ title, description }) => [title, description ?? ""]),
+      ...(alert.sourceTranslations ?? []).map((translation) => translation.text),
+    ].join(" "),
+  );
+  return ALERT_LANGUAGE_DATA.shuttleWords.some((word) =>
+    rulePhrasePattern(normalizeText(word)).test(text),
+  )
+    ? { stations: [] }
+    : undefined;
 }
 
 /**
@@ -696,13 +774,27 @@ function toAgencyAlert(
     routeIds,
   };
   const affectedLineIds = affectedLines(normalizedAlert, config);
-  const scope = alertScope(scopeEvidence(normalizedAlert), affectedLineIds, isStation);
+  const ownScope = alertScope(scopeEvidence(normalizedAlert), affectedLineIds, isStation);
+  const stationResolution = stationResolutionOptions(options);
+  const equipmentOutages = equipmentOutagesForAlert(
+    `${normalizedAlert.title} ${normalizedAlert.description ?? ""}`,
+    normalizedAlert.id,
+    config.equipmentKeywords ?? ALERT_LANGUAGE_DATA.equipmentKeywords,
+  );
+  const companion =
+    ownScope === "station" && equipmentOutages
+      ? companionImpact(normalizedAlert, stationCandidates, stationResolution)
+      : undefined;
+  const scope = !companion
+    ? ownScope
+    : companion.span
+      ? "segment"
+      : routeWideScope(normalizedAlert, affectedLineIds);
   const classified = classifyAlert(normalizedAlert, options, ALERT_LANGUAGE_DATA.baselineRules);
   const interpretation = scope === "trip" ? capTripScope(classified) : classified;
   const lifecycle = lifecycleFor(normalizedAlert, now);
   const kind = lifecycle === "upcoming" ? "upcoming" : interpretation.kind;
   const severity = kind === "upcoming" ? "normal" : interpretation.severity;
-  const stationResolution = stationResolutionOptions(options);
   // Stop codes and label flags mark adapters that put a published label in the stop ID slot.
   const feedStopIds = new Set(
     normalizedAlert.targets?.flatMap((target) =>
@@ -724,7 +816,10 @@ function toAgencyAlert(
     const resolved = resolveStation(station);
     return resolved ? [resolved] : [];
   });
-  const targets = normalizedAlert.targets?.flatMap((target) => {
+  const sourceTargets = alert.sourceTargets
+    ? mergeAlertTargets(alert.sourceTargets, normalizedAlert.targets)
+    : normalizedAlert.targets;
+  const targets = sourceTargets?.flatMap((target) => {
     const routeId = target.routeId
       ? normalizeRouteIdList([target.routeId], config.routeIdNormalization)?.[0]
       : undefined;
@@ -734,6 +829,12 @@ function toAgencyAlert(
       : [];
   });
   const resolvedTargets = targets && targets.length > 0 ? targets : undefined;
+  const companionStations =
+    companion?.stations.flatMap((station) => resolveStation(station) ?? []) ?? [];
+  // Station targets bound dots and cards, so a station added beside them needs its own.
+  const hasStationTargets = resolvedTargets?.some((target) => target.station?.stationId);
+  const fromStationId = companion?.span?.from ?? normalizedAlert.fromStationId;
+  const toStationId = companion?.span?.to ?? normalizedAlert.toStationId;
 
   return {
     id: normalizedAlert.id,
@@ -749,21 +850,19 @@ function toAgencyAlert(
         ? undefined
         : affectedLineIds,
     affectedRouteIds: routeIds,
-    targets: resolvedTargets,
-    affectedStations,
-    fromStation: normalizedAlert.fromStationId
-      ? resolveStation(normalizedAlert.fromStationId)
-      : undefined,
-    toStation: normalizedAlert.toStationId
-      ? resolveStation(normalizedAlert.toStationId)
-      : undefined,
+    targets:
+      hasStationTargets && companionStations.length
+        ? [...resolvedTargets!, ...companionStations.map((station) => ({ station }))]
+        : resolvedTargets,
+    affectedStations:
+      !hasStationTargets && companionStations.length
+        ? [...(affectedStations ?? []), ...companionStations]
+        : affectedStations,
+    fromStation: fromStationId ? resolveStation(fromStationId) : undefined,
+    toStation: toStationId ? resolveStation(toStationId) : undefined,
     scope,
     serviceChange: interpretation.serviceChange,
-    equipmentOutages: equipmentOutagesForAlert(
-      `${normalizedAlert.title} ${normalizedAlert.description ?? ""}`,
-      normalizedAlert.id,
-      config.equipmentKeywords ?? ALERT_LANGUAGE_DATA.equipmentKeywords,
-    )?.map((outage) => {
+    equipmentOutages: equipmentOutages?.map((outage) => {
       const location =
         affectedStations?.length === 1 ? riderStationName(affectedStations[0]) : undefined;
       return location ? { ...outage, location } : outage;
@@ -821,12 +920,12 @@ function stationTextCandidates(
  * eligible, so an incidental pair of words in an alert can never create a
  * station identity by itself.
  */
-function stationSpanFromAlertText(
-  alert: GenericAlert,
+function stationClausesFromAlertText(
+  alert: Pick<GenericAlert, "title" | "description" | "sourceTranslations">,
   candidates: readonly StationTextCandidate[],
   connectors: readonly { readonly between: string; readonly separator: string }[],
-): { readonly from: string; readonly to: string } | undefined {
-  if (candidates.length === 0) return undefined;
+): readonly StationClause[] {
+  if (candidates.length === 0) return [];
 
   const text = alertStationKey(
     [
@@ -861,6 +960,7 @@ function stationSpanFromAlertText(
     return selected?.value;
   };
 
+  const clauses: StationClause[] = [];
   for (const { between, separator } of connectors) {
     for (const betweenMatch of text.matchAll(new RegExp(`\\b${between}\\b`, "g"))) {
       const betweenEnd = betweenMatch.index + betweenMatch[0].length;
@@ -868,9 +968,22 @@ function stationSpanFromAlertText(
       const separatorIndex = text.indexOf(separatorText, betweenEnd);
       if (separatorIndex === -1) continue;
       const from = findCandidate(text.slice(betweenEnd, separatorIndex), "last");
-      const to = findCandidate(text.slice(separatorIndex + separatorText.length), "first");
-      if (from && to) return { from, to };
+      const rest = text.slice(separatorIndex + separatorText.length);
+      const to = findCandidate(rest, "first");
+      const toAdjacent =
+        to !== undefined &&
+        ` ${rest.replace(/^(?:the|la|le) /, "")} `.startsWith(` ${alertStationKey(to)} `);
+      if (from || to) clauses.push({ from, to, toAdjacent });
     }
+  }
+  return clauses;
+}
+
+function stationSpanFromAlertText(
+  ...args: Parameters<typeof stationClausesFromAlertText>
+): { readonly from: string; readonly to: string } | undefined {
+  for (const { from, to } of stationClausesFromAlertText(...args)) {
+    if (from && to) return { from, to };
   }
   return undefined;
 }
@@ -1010,6 +1123,7 @@ function prepareAlertEvidence(
     alert.toStationId;
   let inferredStops: string[] = [];
   let patternStopsOnly = false;
+  let namedByEquipmentTitle = false;
   if (!explicitStops && config.stopIdPattern) {
     inferredStops = [
       ...[title, alert.description ?? ""].join("\n").matchAll(stopIdPattern(config.stopIdPattern)),
@@ -1023,6 +1137,7 @@ function prepareAlertEvidence(
   }
   if (!explicitStops && inferredStops.length === 0) {
     inferredStops = equipmentSubjectStations(title, alert.id, config, candidates, options);
+    namedByEquipmentTitle = inferredStops.length > 0;
   }
   const targets = inferredStops.length
     ? inferredStops.flatMap((stopId) =>
@@ -1046,6 +1161,7 @@ function prepareAlertEvidence(
     ...alert,
     routeIds,
     targets,
+    ...(namedByEquipmentTitle && alert.targets?.length ? { sourceTargets: alert.targets } : {}),
     affectedStations: inferredStops.length ? inferredStops : alert.affectedStations,
     ...(patternStopsOnly ? { patternStopsOnly } : {}),
     ...(config.preserveFeedPeriods &&
@@ -1125,6 +1241,7 @@ function reconcileUntimedNotices(
       stopScopeDenied: mergedStopScopeDenial(precise, notice),
       patternStopsOnly: mergedPatternStopsOnly(precise, notice),
       mergedWording: mergedWording(precise, notice),
+      sourceTargets: mergedSourceTargets(precise, notice),
       title: notice.title,
       description: notice.description,
       sourceTranslations: [
@@ -1215,6 +1332,10 @@ function mergedPatternStopsOnly(first: PreparedAlert, second: PreparedAlert): tr
     : undefined;
 }
 
+function mergedSourceTargets(first: PreparedAlert, second: PreparedAlert): GenericAlert["targets"] {
+  return mergeAlertTargets(first.sourceTargets, second.sourceTargets);
+}
+
 function mergedWording(first: PreparedAlert, second: PreparedAlert): readonly AlertWording[] {
   const wording = new Map(
     [...wordingOf(first), ...wordingOf(second)]
@@ -1267,6 +1388,7 @@ function mergeDecodedAlerts(
     description: first.description ?? second.description,
     lineId: first.lineId ?? second.lineId,
     targets: mergeAlertTargets(first.targets, second.targets),
+    sourceTargets: mergedSourceTargets(first, second),
     tripIds: mergedTripIds(first.tripIds, second.tripIds),
     tripScoped: first.tripScoped === true && second.tripScoped === true ? true : undefined,
     stopScoped: first.stopScoped ?? second.stopScoped,
