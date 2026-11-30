@@ -95,11 +95,11 @@ describe("protobuf stop-moved, no-effect and accessibility effects", () => {
       expected: { severity: "severe", kind: "suspension" },
     },
     {
-      reading: "the accessibility kind when nothing else rates it",
+      reading: "its own kind when nothing rates it",
       title: "Lift notice at Pier Street",
       effect: ACCESSIBILITY_ISSUE,
       rules: [],
-      expected: { severity: "normal", kind: "accessibility" },
+      expected: { severity: "normal", kind: "information" },
     },
     {
       reading: "a disrupted kind beside a worse accessibility rating",
@@ -117,6 +117,21 @@ describe("protobuf stop-moved, no-effect and accessibility effects", () => {
     const alerts = await interpret([{ title, effect }], rules);
 
     expect(alerts).toMatchObject([expected]);
+  });
+
+  it("keeps an accessibility kind the alert has without the effect", async () => {
+    const alerts = await interpret(
+      [{ title: "Lift notice at Pier Street", effect: STOP_MOVED }],
+      [
+        {
+          match: { textIncludes: ["lift"] },
+          result: { kind: "accessibility", severity: "normal" },
+        },
+        rule("STOP_MOVED", "severe", 1),
+      ],
+    );
+
+    expect(alerts).toMatchObject([{ severity: "severe", kind: "accessibility" }]);
   });
 
   it.each([
@@ -148,6 +163,35 @@ describe("protobuf stop-moved, no-effect and accessibility effects", () => {
       rule("NO_EFFECT", "degraded"),
     ]);
 
-    expect(alerts).toMatchObject([{ severity: "severe" }]);
+    expect(alerts).toMatchObject([{ severity: "severe", kind: "delay" }]);
   });
+
+  it.each([
+    { effects: [NO_EFFECT, ACCESSIBILITY_ISSUE] },
+    { effects: [ACCESSIBILITY_ISSUE, NO_EFFECT] },
+  ])("reads merged copies the same with effects ordered $effects", async ({ effects }) => {
+    const alerts = await interpret(
+      effects.map((effect) => ({ id: `${effect}`, title: "Lift notice at Pier Street", effect })),
+    );
+
+    expect(alerts).toMatchObject([{ severity: "normal", kind: "information" }]);
+  });
+
+  it.each([{ effects: [STOP_MOVED, NO_EFFECT] }, { effects: [NO_EFFECT, STOP_MOVED] }])(
+    "settles equally severe effects the same with copies ordered $effects",
+    async ({ effects }) => {
+      const alerts = await interpret(
+        effects.map((effect) => ({ id: `${effect}`, title: "Pier Street notice", effect })),
+        [
+          rule("STOP_MOVED", "severe"),
+          {
+            match: { effects: ["NO_EFFECT"] },
+            result: { kind: "suspension", severity: "severe" },
+          },
+        ],
+      );
+
+      expect(alerts).toMatchObject([{ severity: "severe", kind: "suspension" }]);
+    },
+  );
 });

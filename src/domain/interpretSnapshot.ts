@@ -310,11 +310,10 @@ function classifyReadings(
   return (alert.raisingEffects ?? []).reduce(
     (worst, effect) => {
       const reading = classifyAlert({ ...alert, effect }, options, baselineRules);
-      // A reading that reports nothing gives way to what the effect says it is.
-      if (worst.severity === "normal" && !worst.serviceChange) return reading;
-      if (SEVERITY_RANK[reading.severity] <= SEVERITY_RANK[worst.severity]) return worst;
-      // Line status skips accessibility notices, so that kind never replaces a disruption.
-      const kind = reading.kind === "accessibility" ? worst.kind : reading.kind;
+      const silent = worst.severity === "normal" && !worst.serviceChange;
+      if (!silent && SEVERITY_RANK[reading.severity] <= SEVERITY_RANK[worst.severity]) return worst;
+      // Route rows, station cards and line status sort by this kind, so a reading can't switch it.
+      const kind = [worst.kind, reading.kind].includes("accessibility") ? worst.kind : reading.kind;
       return { ...worst, ...reading, kind };
     },
     classifyAlert(alert, options, baselineRules),
@@ -1576,8 +1575,9 @@ function mergedRaisingEffects(
   first: GenericAlert,
   second: GenericAlert,
 ): GenericAlert["raisingEffects"] {
-  const effects = [...new Set([...(first.raisingEffects ?? []), ...(second.raisingEffects ?? [])])];
-  return effects.length > 0 ? effects : undefined;
+  const effects = new Set([...(first.raisingEffects ?? []), ...(second.raisingEffects ?? [])]);
+  // Sorted, so equally severe readings resolve alike in any feed order.
+  return effects.size > 0 ? [...effects].sort() : undefined;
 }
 
 /** `OTHER_EFFECT` and `UNKNOWN_EFFECT` state nothing the operator committed to. */

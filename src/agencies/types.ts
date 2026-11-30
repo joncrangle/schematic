@@ -661,6 +661,7 @@ export const AlertSourceSchema = Schema.Union([
     /**
      * While this source is failed, absent notices from the others still retire
      * silently, so a repeat pushes again. Opt-in.
+     * Needs `partialOnFailure`, hence partial coverage: complete reads would lose all-clears.
      */
     retireWhileFailed: Schema.optional(Schema.Literal(true)),
   }).check(
