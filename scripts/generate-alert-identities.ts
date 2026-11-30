@@ -17,6 +17,9 @@ export function alertIdentityNeeds(
   provider: Pick<AgencyProvider, "alerts" | "staticTopology" | "realtime">,
 ) {
   const alerts = (provider.alerts ?? []).filter((source) => source.enabled !== false);
+  const shared = !!(
+    provider.staticTopology?.sourceAgencyIds || provider.staticTopology?.includedRouteIds
+  );
   return {
     scope:
       provider.realtime?.feeds.some(
@@ -30,9 +33,11 @@ export function alertIdentityNeeds(
         (source) => source.type === "gtfs-rt" && source.stopIdAliases === "static-code",
       ) ||
       alerts.some((source) => source.type === "json" && source.parser === "i3-service-status") ||
-      (alerts.length > 0 && !!provider.staticTopology?.sourceAgencyIds),
+      (alerts.length > 0 && shared),
+    // The JSON mapping resolves trips only to scope a shared feed.
     trips: alerts.some(
-      (source) => source.type === "gtfs-rt" && (source.format ?? "protobuf") === "protobuf",
+      (source) =>
+        source.type === "gtfs-rt" && (shared || (source.format ?? "protobuf") === "protobuf"),
     ),
   };
 }

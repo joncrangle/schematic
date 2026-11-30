@@ -243,7 +243,7 @@ describe("train map GTFS index", () => {
   });
 
   it("joins the selected operator's rail trains and each station's own zone", async () => {
-    expect(await buildTrainMapGtfsIndex([archive], ["own"])).toEqual({
+    expect(await buildTrainMapGtfsIndex([archive], { sourceAgencyIds: ["own"] })).toEqual({
       stops: {
         // Trips ending here disagree on a headsign, so none is chosen.
         CEN: {
@@ -259,6 +259,15 @@ describe("train map GTFS index", () => {
         },
       },
       trains: { "7": { routeId: "rail", directionId: 1 } },
+    });
+  });
+
+  it.each([
+    ["include list", { includedRouteIds: ["rail"] }],
+    ["exclude list", { excludedRouteIds: ["shared"] }],
+  ])("keeps only the trains an %s selects from a shared archive", async (_name, scope) => {
+    expect((await buildTrainMapGtfsIndex([archive], scope)).trains).toEqual({
+      "7": { routeId: "rail", directionId: 1 },
     });
   });
 

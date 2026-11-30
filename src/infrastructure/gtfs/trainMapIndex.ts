@@ -1,13 +1,15 @@
 import type { TrainMapGtfsIndex } from "~/agencies/types";
 import { processArchiveCsv, readGtfsArchive } from "./archive";
+import { gtfsRouteSelection, type GtfsRouteScope } from "./routeScope";
 
 /** Trains keep only route and direction because one number can end at several terminals. */
 export async function buildTrainMapGtfsIndex(
   archives: readonly Uint8Array[],
-  sourceAgencyIds?: readonly string[],
+  scope: Omit<GtfsRouteScope, "routeTypes"> = {},
 ): Promise<TrainMapGtfsIndex> {
   const stops: Record<string, TrainMapGtfsIndex["stops"][string]> = {};
   const trains: Record<string, TrainMapGtfsIndex["trains"][string]> = {};
+  const selectsRoute = gtfsRouteSelection(scope);
   for (const bytes of archives) {
     const archive = readGtfsArchive(bytes);
     let agencyTimeZone = "";
@@ -17,8 +19,7 @@ export async function buildTrainMapGtfsIndex(
       });
     const railRoutes = new Set<string>();
     await processArchiveCsv(archive, "routes.txt", ["route_id", "route_type"], (get) => {
-      if (sourceAgencyIds && !sourceAgencyIds.includes(get("agency_id"))) return;
-      if (get("route_type") === "2") railRoutes.add(get("route_id"));
+      if (selectsRoute(get) && get("route_type") === "2") railRoutes.add(get("route_id"));
     });
     const codeByStopId = new Map<string, string>();
     await processArchiveCsv(archive, "stops.txt", ["stop_id", "stop_code", "stop_name"], (get) => {

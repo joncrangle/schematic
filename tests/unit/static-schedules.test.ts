@@ -213,6 +213,7 @@ it.each([
   ["excluded from the agency", "excluded,3,mine", { excludedRouteIds: ["excluded"] }],
   ["owned by another source agency", "excluded,3,partner", { sourceAgencyIds: ["mine"] }],
   ["of a mode the agency does not run", "excluded,2,mine", {}],
+  ["outside the agency include list", "excluded,3,mine", { includedRouteIds: ["R"] }],
 ])("publishes no shard or index entry for a route %s", async (_reason, outside, scope) => {
   const root = mkdtempSync(join(tmpdir(), "schedule-publication-"));
   try {

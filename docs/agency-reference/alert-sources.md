@@ -433,9 +433,10 @@ item becomes one notice from its title, its summary without the "Read on" link,
 and the title's detail link, which is also its identity. Only the listing page is
 read. A notice stays active while listed. An end is set only when every
 `through`, `thru` or `until` phrase in it is `through` or `thru` followed by one
-full date, month, day and year; that day is included. Vague, yearless,
-disagreeing or `until` wording stays open, and an impossible date also marks the
-read partial. No route, start or effect is inferred, so declare
+full date, month, day and a year from 2000; that day is included. Vague,
+yearless, disagreeing or `until` wording stays open, as does any notice saying
+`extended`, `originally`, `ongoing` or `indefinitely`. An impossible date also
+marks the read partial. No route, start or effect is inferred, so declare
 `alertInterpretation.routeNames` and rules. A page without a widget, an empty
 widget, an item missing its title, summary or link, or a page without its closing
 tag fails. The widget can show a subset of notices, so declare
@@ -524,6 +525,15 @@ Rules can keep standing advisories in the panel as `information`/`normal` while
 current cancellations and emergency detours still affect the map.
 
 These run after decoding, for direct and daemon sources alike:
+
+- A title reading `No service at` followed by `this stop`, `this station`,
+  `stop 12` or `stop #12`, a platform, or a published station name or alias is
+  station-scoped even when the feed carries no stop selector. Severity still
+  comes from the matching rule. Other wording, and titles that also say
+  suspended, cancelled, closed or shut down, keep their usual scope. So do a
+  name followed by range or list wording (`-`, `to`, `through`, `until`, `all
+  stops`, or another station) and a generic area name such as `downtown` or
+  `airport` without a following `station` or `stop`.
 
 - **`routeIdNormalization.aliases`** maps raw route tokens to canonical IDs for
   alert route scope and stop targets. `routeLineMap` handles line attribution

@@ -450,6 +450,158 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     },
   );
 
+  // The numeric platform id proves a bare number never counts as a station reference.
+  const closureStations = {
+    stationIndex: [
+      ["Elm Street", "1700"],
+      ["Oak Park", "2"],
+      ["9 St.", "17"],
+      ["North Station", "18"],
+      ["The Pines", "19"],
+      ["41", "20"],
+      ["Downtown", "3"],
+      ["City Centre", "4"],
+      ["City Center", "5"],
+      ["Centre", "6"],
+      ["Uptown", "7"],
+      ["Midtown", "8"],
+      ["The Mall", "9"],
+      ["University", "10"],
+      ["College", "11"],
+      ["Campus", "12"],
+      ["Hospital", "13"],
+      ["Airport Station", "14"],
+      ["Terminal", "15"],
+      ["Harbour Terminal", "16"],
+    ].map(([name, platform]) => ({
+      id: name!,
+      name: name!,
+      lat: 0,
+      lon: 0,
+      lines: ["blue"],
+      platformIds: [platform!],
+    })),
+    schematic: { stations: [], stationAliases: {} },
+  };
+
+  it.each([
+    "No service at the present time",
+    "No service at the current time",
+    "No service at that time",
+    "No service at this time",
+    "No service at this moment",
+    "No service at the entire system",
+    "No service at the whole network",
+    "No service at either end of the line",
+    "No service at most stops",
+    "No service at all stops",
+    "No service at any platform",
+    "No service at stations between Foo and Bar",
+    "No service at Christmas",
+    "No service at 1700 today",
+    "No service at 5 p.m. Friday",
+    "No service December 25th",
+    "Service suspended, no service at Elm Street",
+    "Line closed, no service at Elm Street",
+    "No service at this stop while the line is shut down",
+    "No service at downtown due to weather",
+    "No service at uptown",
+    "No service at midtown today",
+    "No service at the city centre",
+    "No service at city center",
+    "No service at the centre",
+    "No service at the mall",
+    "No service at university",
+    "No service at college",
+    "No service at campus",
+    "No service at the hospital",
+    "No service at the airport",
+    "No service at terminal",
+    "No service at Elm Street - Oak Park",
+    "No service at Elm Street-Maple",
+    "No service at Elm Street to Maple",
+    "No service at Elm Street station to Oak Park station",
+    "No service at Elm Street station through Maple",
+    "No service at Elm Street until Maple",
+    "No service at Elm Street - Station Road",
+    "No service at Elm Street, Oak Park and all stops north",
+    "No service at Elm Street, Maple and all stops north",
+    "No service at Elm Street and all stops north",
+    "No service at Elm Street all stops",
+    "No service at Elm Street and Oak Park",
+    "No service at Elm Street station, the Oak Park station",
+    "No service at Elm Street / Oak Park",
+    "No service at 9 St. - Oak Park",
+    "No service at 9 St. to Oak Park",
+    "No service at Elm Street and The Pines",
+    "No service at Elm Street and 41",
+    "No service at North Station station to Oak Park",
+  ])("keeps the wider scope and severity of '%s'", (title) => {
+    const alert = { id: "closure", title, startsAt: NOW - 1_000, updatedAt: NOW };
+    const interpret = (routeIds?: string[]) =>
+      interpretSnapshot(feed([{ ...alert, routeIds }]), {
+        agencyId: "metro",
+        now: NOW,
+        lineIds: ["blue"],
+        ...closureStations,
+      }).alerts[0];
+
+    expect(interpret()).toMatchObject({ scope: "network", severity: "severe" });
+    expect(interpret(["blue"])).toMatchObject({ scope: "line", severity: "severe" });
+  });
+
+  it.each([
+    "No service at this stop",
+    "Stop notice: no service at this station",
+    "No service at stop #1234",
+    "No service at stop 1234 today",
+    "No service at the northbound platform",
+    "No service at platform 2",
+    "No Service at Elm Street",
+    "No service at the Elm Street station due to repairs",
+    "No service at Elm Street, buses stop nearby",
+    "No service at downtown station",
+    "No service at the airport stop due to weather",
+    "No service at Airport Station",
+    "No service at Harbour Terminal",
+    "No service at 9 St. due to repairs",
+  ])("scopes '%s' to the station without lowering its severity", (title) => {
+    const snapshot = interpretSnapshot(
+      feed([{ id: "closure", title, startsAt: NOW - 1_000, updatedAt: NOW }]),
+      { agencyId: "metro", now: NOW, ...closureStations },
+    );
+
+    expect(snapshot.alerts[0]).toMatchObject({ scope: "station", severity: "severe" });
+  });
+
+  it("caps a route-attributed stop closure at degraded line status, even under an agency rule", () => {
+    const snapshot = interpretSnapshot(
+      feed([
+        {
+          id: "closure",
+          title: "No Service at stop #1234",
+          startsAt: NOW - 1_000,
+          updatedAt: NOW,
+          routeIds: ["blue"],
+        },
+      ]),
+      {
+        agencyId: "metro",
+        now: NOW,
+        lineIds: ["blue"],
+        rules: [
+          {
+            priority: 200,
+            match: { titleIncludes: ["no service"] },
+            result: { kind: "suspension", severity: "severe" },
+          },
+        ],
+      },
+    );
+
+    expect(deriveLineStatuses(snapshot.alerts, ["blue"]).blue?.severity).toBe("degraded");
+  });
+
   it("leaves unstructured operator prose informational and preserves lifecycle", () => {
     const snapshot = interpretSnapshot(
       feed([

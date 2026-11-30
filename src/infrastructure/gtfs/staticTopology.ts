@@ -72,6 +72,9 @@ export async function hashGtfsArchives(
         ...(config.sourceAgencyIds
           ? { sourceAgencyIds: [...new Set(config.sourceAgencyIds)].sort() }
           : {}),
+        ...(config.includedRouteIds
+          ? { includedRouteIds: [...new Set(config.includedRouteIds)].sort() }
+          : {}),
         ...(config.routeShortNames ? { routeShortNames: config.routeShortNames } : {}),
         defaultColor: config.defaultColor,
         defaultTextColor: config.defaultTextColor,

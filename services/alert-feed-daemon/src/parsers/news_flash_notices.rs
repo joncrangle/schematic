@@ -1,5 +1,5 @@
 //! Twin of `newsFlashNoticesParser.ts` for CivicPlus News Flash widgets.
-use super::strip_html::{collapse_line, strip_html};
+use super::strip_html::{collapse_line, is_js_space, strip_html};
 use crate::agencies::ScrapeOutcome;
 use crate::util::zone::Zone;
 use bytes::Bytes;
@@ -32,26 +32,42 @@ fn within<'a>(root: ElementRef<'a>, selector: &Selector) -> Vec<ElementRef<'a>> 
         .collect()
 }
 
+/// A pattern with ASCII case folding and boundaries; `~` stands for JavaScript's `\s`.
+fn ascii_regex(pattern: &str) -> Regex {
+    const SPACE: &str = r"(?u:[\t\n\x0B\x0C\r \x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}])";
+    Regex::new(&format!("(?i-u){}", pattern.replace('~', SPACE))).unwrap()
+}
+
+/// Only whitespace and comments may follow the closing tag.
 fn is_complete(html: &str) -> bool {
-    let mut rest = html.trim_end();
-    while let Some(body) = rest.strip_suffix("-->") {
-        match body.rfind("<!--") {
-            Some(start) if !body[start..].contains("-->") => rest = body[..start].trim_end(),
-            _ => return false,
+    ascii_regex(r"</html~*>").find_iter(html).any(|tag| {
+        let mut rest = &html[tag.end()..];
+        loop {
+            rest = rest.trim_start_matches(is_js_space);
+            if rest.is_empty() {
+                return true;
+            }
+            match rest
+                .strip_prefix("<!--")
+                .and_then(|comment| comment.split_once("-->"))
+            {
+                Some((_, after)) => rest = after,
+                None => return false,
+            }
         }
-    }
-    Regex::new(r"(?i)</html\s*>$").unwrap().is_match(rest)
+    })
 }
 
 /// `Some(Err(()))` is an impossible date; `None` leaves the notice open.
 fn stated_end(text: &str, zone: Zone) -> Option<Result<i64, ()>> {
-    let end_word = Regex::new(r"(?i)(?-u:\b)(?:through|thru|until)(?-u:\b)").unwrap();
-    let end_date = Regex::new(
-        r"(?i)^(?:through|thru)\s+(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+([0-9]{1,2})(?:st|nd|rd|th)?,?\s+([0-9]{4})(?-u:\b)",
-    )
-    .unwrap();
-    let weekday_range =
-        Regex::new(r"(?i)(?-u:\b)(?:mon|tues|wednes|thurs|fri|satur|sun)days?\s+$").unwrap();
+    if ascii_regex(r"\b(?:extended|originally|ongoing|indefinitely)\b").is_match(text) {
+        return None;
+    }
+    let end_word = ascii_regex(r"\b(?:through|thru|until)\b");
+    let end_date = ascii_regex(
+        r"^(?:through|thru)~+(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?~+)?(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?~+([0-9]{1,2})(?:st|nd|rd|th)?,?~+([2-9][0-9]{3})\b",
+    );
+    let weekday_range = ascii_regex(r"\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?~+$");
     let mut days: BTreeSet<(i32, u32, u32)> = BTreeSet::new();
     for word in end_word.find_iter(text) {
         let found = end_date.captures(&text[word.start()..])?;
@@ -129,14 +145,14 @@ pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io:
                 .map(plain)
                 .unwrap_or_default();
             let body = match full.strip_suffix(more.as_str()) {
-                Some(body) if !more.is_empty() => body.trim().to_owned(),
+                Some(body) if !more.is_empty() => body.trim_matches(is_js_space).to_owned(),
                 _ => full.clone(),
             };
             let href = std::iter::once(heading)
                 .filter(|element| element.value().name() == "a")
                 .chain(within(heading, &anchor))
                 .filter_map(|element| element.value().attr("href"))
-                .map(str::trim)
+                .map(|href| href.trim_matches(is_js_space))
                 .find(|href| !href.is_empty());
             let Some(href) = href.filter(|_| !title.is_empty() && !body.is_empty()) else {
                 return Err(io::Error::other("Incomplete news item"));

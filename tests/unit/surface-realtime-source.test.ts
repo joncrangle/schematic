@@ -1,3 +1,4 @@
+import { makeTestProvider } from "../helpers/agency-fixtures";
 import { describe, expect, it, vi } from "vitest";
 import { Effect } from "effect";
 import type { StaticSnapshot } from "~/domain/surface/topologySource";
@@ -704,6 +705,32 @@ it.each([true, false])(
     expect(result.arrivals).toHaveLength(restrictToSeededTrips ? 0 : 1);
   },
 );
+
+it.each([
+  { scope: { includedRouteIds: ["ours"] }, expected: 0 },
+  { scope: {}, expected: 1 },
+])("reads a shared realtime feed through a provider scoped by $scope", async (entry) => {
+  const provider = makeTestProvider({
+    staticTopology: { source: "seed", ...entry.scope },
+  });
+  const source = provider.createRealtimeSource!({
+    fetch: vi.fn(
+      async (url) =>
+        new Response(
+          new Uint8Array(
+            String(url).endsWith("vehicles")
+              ? buildVehicleFeedBytes("foreign")
+              : buildTripFeedBytes("foreign"),
+          ),
+        ),
+    ),
+    now: () => Date.now(),
+    getRoutesForTrips: () => Effect.succeed(new Map()),
+  });
+  const result = await Effect.runPromise(source.fetchRealtime(makeStaticSnapshot()));
+  expect(result.vehicles).toHaveLength(entry.expected);
+  expect(result.arrivals).toHaveLength(entry.expected);
+});
 
 it("keeps a selected operator's live vehicle and departures", async () => {
   const source = createGenericGtfsRealtimeSource({

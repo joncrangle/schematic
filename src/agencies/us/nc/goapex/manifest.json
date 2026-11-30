@@ -51,7 +51,7 @@
   "staticTopology": {
     "source": "seed",
     "sourceAgencyIds": ["9d9c5821-0c65-4ad9-ad6c-5a1fa388ac87"],
-    "excludedRouteIds": ["1", "2", "3", "4", "5", "6", "7", "9"],
+    "includedRouteIds": ["GA1"],
     "feeds": [
       {
         "name": "GoCary GTFS, GoApex Route 1",
