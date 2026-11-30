@@ -597,6 +597,7 @@
     "code:4041": "inova-fairfax-hospital",
     "code:4780": "annandale",
     "code:3961": "springfield-town-center",
+    "code:3402": "springfield-town-center",
     "code:3696": "george-mason-university",
     "code:1450": "kings-park",
     "code:1410": "bradlick",
@@ -966,11 +967,11 @@
       "id": "1848",
       "schematicId": "springfield-town-center",
       "name": "Springfield Town Center",
-      "lat": 38.77184,
-      "lon": -77.17519,
+      "lat": 38.77156,
+      "lon": -77.17454,
       "lines": ["322", "401", "402"],
-      "platformIds": ["1848"],
-      "departureRouteIds": ["350", "352", "401", "402"]
+      "platformIds": ["1494", "1848"],
+      "departureRouteIds": ["322", "334", "350", "352", "401", "402"]
     },
     {
       "id": "2124",
