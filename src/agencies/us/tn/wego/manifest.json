@@ -213,8 +213,37 @@
             "route is not being served",
             "route is not currently being served",
             "routes are not being served",
-            "routes are not currently being served"
+            "routes are not currently being served",
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "not currently operating",
+            "not currently running",
+            "no longer run",
+            "not currently run",
+            "won't be running",
+            "won’t be running",
+            "isn't operating",
+            "isn’t operating",
+            "not be operated",
+            "no bus service",
+            "no buses",
+            "not in service",
+            "all stops are not being served",
+            "all stops are not currently being served",
+            "all stops will not be served"
           ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
         },
         "result": {
           "kind": "suspension",
@@ -228,7 +257,9 @@
             "stop is not being served",
             "stop is not currently being served",
             "stops are not being served",
-            "stops are not currently being served"
+            "stops are not currently being served",
+            "stop will not be served",
+            "stops will not be served"
           ]
         },
         "result": {
@@ -238,19 +269,9 @@
         }
       },
       {
-        "priority": 150,
-        "match": {
-          "effects": ["NO_SERVICE"]
-        },
-        "result": {
-          "kind": "suspension",
-          "severity": "severe"
-        }
-      },
-      {
         "priority": 100,
         "match": {
-          "textIncludes": ["not being served", "not currently being served"]
+          "textIncludes": ["not being served", "not currently being served", "will not be served"]
         },
         "result": {
           "kind": "suspension",
@@ -260,7 +281,7 @@
       {
         "priority": 50,
         "match": {
-          "textIncludes": ["detour", "will not be served"]
+          "textIncludes": ["detour"]
         },
         "result": {
           "kind": "delay",
