@@ -3396,3 +3396,57 @@ it.each([
   expect(snapshot.alerts[0]?.targets).toHaveLength(2);
   expect(reach(snapshot)).toMatchObject({ dots: ["elm-street"], notified: ["Elm Street"] });
 });
+
+const pageNotice: GenericAlert = {
+  id: "page-notice",
+  title: "All service suspended",
+  effect: "UNKNOWN_EFFECT",
+  category: "sample-board",
+  sourceFields: { category: "sample-board" },
+  routeIds: [],
+  stopScoped: false,
+  startsAt: 0,
+  updatedAt: NOW,
+};
+const oneBayTwin: GenericAlert = {
+  id: "bay-twin",
+  title: "All service suspended",
+  effect: "UNKNOWN_EFFECT",
+  targets: [{ stopId: "bay-1" }],
+  affectedStations: ["bay-1"],
+  startsAt: 0,
+  updatedAt: NOW,
+};
+
+it.each([
+  ["page first", [pageNotice, oneBayTwin]],
+  ["feed first", [oneBayTwin, pageNotice]],
+])("keeps a stop-denying notice severe beside its one-bay twin, %s", (_order, alerts) => {
+  const snapshot = interpretSnapshot(feed(alerts), {
+    agencyId: "sample",
+    now: NOW,
+    manifest: makeTestProvider({
+      alertInterpretation: {
+        rules: [
+          {
+            match: { sourceField: "category", sourceValue: "sample-board" },
+            result: { kind: "suspension", severity: "severe" },
+          },
+        ],
+      },
+    }).manifest as unknown as AgencyManifest,
+    stationIndex: [
+      {
+        id: "hub",
+        schematicId: "hub",
+        name: "Hub",
+        lat: 0,
+        lon: 0,
+        lines: ["R"],
+        platformIds: ["bay-1", "bay-2"],
+      },
+    ],
+  });
+
+  expect(snapshot.alerts).toMatchObject([{ scope: "network", severity: "severe" }]);
+});

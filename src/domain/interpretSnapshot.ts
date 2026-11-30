@@ -230,7 +230,9 @@ function classifyAlert(
   // When an alert only closes a subset of platforms at multi-platform stations
   // (and other platforms remain open), it is a platform relocation or partial closure.
   // A published non-suspension effect already states the alert's meaning.
+  // A source that denies stop scope means more than the platforms another copy selects.
   if (
+    alert.stopScoped !== false &&
     (!structured || structured.kind === "suspension") &&
     isPartialPlatformClosure(
       alert.affectedStations,
