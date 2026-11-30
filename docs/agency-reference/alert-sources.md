@@ -567,8 +567,13 @@ These run after decoding, for direct and daemon sources alike:
   When copies of a notice merge, every copy's wording must pass.
 - **`stopScoped: false`** from a source forbids station scope, whether it would
   come from wording or from stop selectors. It also blocks stop-ID inference and
-  segment endpoints guessed from listed stations or prose; published endpoints
-  and equipment station attachment still apply. A denial wins when copies merge.
+  segment endpoints guessed from listed stations or prose, while keeping those
+  stations attached; published endpoints and equipment station attachment still
+  apply. A denial wins when copies merge.
+- **Attached stations and reach.** An equipment station sets station scope only
+  when every title and description says nothing beyond the equipment outage or
+  how to get around it. Stations attached to a line or network notice never
+  replace its map line overlay or stop prose matching for notifications.
 
 - **`routeIdNormalization.aliases`** maps raw route tokens to canonical IDs for
   alert route scope and stop targets. `routeLineMap` handles line attribution
@@ -579,11 +584,13 @@ These run after decoding, for direct and daemon sources alike:
 - **`stopIdPattern`** captures a feed stop ID from notices that lack a stop
   selector. Confirm the capture is the GTFS stop ID, not a public stop code, and
   bound it to the closure statement so replacement stops aren't marked closed.
-  Structured selectors win. Core accepts the capture only when every title and
-  description says nothing beyond that closure: `Stop #12 closed`, optionally
-  with a street-shaped place (`at Main Street`, `(West Road)`), `(1234) Stop
-  Closure`, a generic `Stop closure` heading, or the `No service at` forms and
-  endings above. Any other wording keeps the usual scope and attaches no stop.
+  Structured selectors win. Core attaches the captured stop and narrows to
+  station scope only when every title and description says nothing beyond that
+  closure: `Stop #12 closed`, optionally with a street-shaped place (`at Main
+  Street`, `(West Road)`), `(1234) Stop Closure`, a generic `Stop closure`
+  heading, or the `No service at` forms and endings above. Place words are Latin
+  letters or digits, each capitalized or starting with a digit. Any other wording
+  still attaches the stop, but keeps line, route, or network scope.
 - **`titleDateTimezone`** for feeds whose periods describe publication, not
   impact. Core reads a leading dated title, a full date caption after `|` or
   `:`, an explicit weekend title, a holiday's `which occurs on <date>`, or a

@@ -36,6 +36,7 @@ import {
   composeAlertLanguageData,
   alertEffectName as effectName,
   STRUCTURED_ALERT_EFFECTS,
+  ALERT_STATION_MARK,
   type AlertStopClosurePattern,
 } from "~/domain/alerts/rules";
 import {
@@ -604,6 +605,35 @@ function wordingOf({ title, description, mergedWording }: MergedAlert): AlertWor
   return [{ title, description }, ...(mergedWording ?? [])];
 }
 
+/** The same rule for equipment notices: every clause must be about the equipment. */
+function statesOnlyEquipment(
+  alert: MergedAlert,
+  candidates: readonly StationTextCandidate[],
+): boolean {
+  if (candidates.length === 0) return false;
+  // Longest first, so a name inside a longer one never leaves a remainder.
+  const names = candidates
+    .map(({ value }) => value)
+    .sort((first, second) => second.length - first.length)
+    .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const stations = new RegExp(`(?<![\\p{L}\\p{N}])(?:${names.join("|")})(?![\\p{L}\\p{N}])`, "giu");
+  const onlyEquipment = (text = "") =>
+    text
+      // Names are masked before splitting, since they may carry full stops.
+      .replace(stations, ALERT_STATION_MARK)
+      .split(/[.!](?=\s|$)|[;\n]/u)
+      .map((clause) => clause.replace(/\s+/gu, " ").trim())
+      .every(
+        (clause) =>
+          !clause ||
+          ALERT_LANGUAGE_DATA.equipmentOnlyClauses.some((pattern) => pattern.test(clause)),
+      );
+  return wordingOf(alert).every(
+    ({ title, description }) =>
+      (isPlaceholderTitle(title, false) || onlyEquipment(title)) && onlyEquipment(description),
+  );
+}
+
 function alertScope(
   alert: MergedAlert,
   affectedLineIds: readonly string[] | undefined,
@@ -653,7 +683,6 @@ function toAgencyAlert(
   // A source that denies stop scope gets no segment endpoints guessed for it either.
   const promotesEndpoints = alert.stopScoped !== false;
   const inferredStationSpan =
-    promotesEndpoints &&
     !alert.fromStationId &&
     !alert.toStationId &&
     (!alert.affectedStations || alert.affectedStations.length === 0)
@@ -663,6 +692,7 @@ function toAgencyAlert(
           ALERT_LANGUAGE_DATA.stationSpanConnectors,
         )
       : undefined;
+  const promotedSpan = promotesEndpoints ? inferredStationSpan : undefined;
   const endpointStations =
     promotesEndpoints && !alert.targets?.length && alert.affectedStations?.length === 2
       ? alert.affectedStations
@@ -681,8 +711,13 @@ function toAgencyAlert(
         }
       : {}),
     lineId: alert.lineId,
-    fromStationId: alert.fromStationId ?? endpointStations?.[0] ?? inferredStationSpan?.from,
-    toStationId: alert.toStationId ?? endpointStations?.[1] ?? inferredStationSpan?.to,
+    fromStationId: alert.fromStationId ?? endpointStations?.[0] ?? promotedSpan?.from,
+    toStationId: alert.toStationId ?? endpointStations?.[1] ?? promotedSpan?.to,
+    // Unpromoted endpoints stay attached, so riders there still get the notice.
+    affectedStations:
+      !promotesEndpoints && inferredStationSpan
+        ? [inferredStationSpan.from, inferredStationSpan.to]
+        : alert.affectedStations,
     routeIds,
   };
   const affectedLineIds = affectedLines(normalizedAlert, config);
@@ -981,11 +1016,9 @@ function prepareAlertEvidence(
     widerThanStops =
       inferredStops.length > 0 &&
       !closesOnlyPatternStops(alert, stationNameTest(candidates, options));
-    if (widerThanStops) inferredStops = [];
   }
   if (
     !explicitStops &&
-    !widerThanStops &&
     inferredStops.length === 0 &&
     equipmentOutagesForAlert(
       title,
@@ -1014,6 +1047,7 @@ function prepareAlertEvidence(
           }),
       ),
     ];
+    widerThanStops = inferredStops.length > 0 && !statesOnlyEquipment(alert, candidates);
   }
   const targets = inferredStops.length
     ? inferredStops.flatMap((stopId) =>
@@ -1027,7 +1061,6 @@ function prepareAlertEvidence(
     !alert.impactPeriods?.length;
   if (
     !inferredStops.length &&
-    !widerThanStops &&
     !addsImpact &&
     (routeIds === alert.routeIds ||
       (routeIds?.length === alert.routeIds?.length &&
@@ -1039,7 +1072,7 @@ function prepareAlertEvidence(
     routeIds,
     targets,
     affectedStations: inferredStops.length ? inferredStops : alert.affectedStations,
-    // Later station or segment guesses must not narrow a notice already found to be wider.
+    // The stops stay attached for riders there, but must not narrow a wider notice.
     ...(widerThanStops ? { stopScoped: false } : {}),
     ...(config.preserveFeedPeriods &&
     alert.startsAt > 0 &&

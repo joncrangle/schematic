@@ -873,8 +873,11 @@ export function deriveMapProjection(
     const toStation = alert.toStation;
     const fromId = fromStation?.stationId;
     const toId = toStation?.stationId;
+    // Stations attached to a line or network notice never replace its line overlay.
     const hasStationScope =
-      Boolean(fromStation || toStation) || (alert.affectedStations?.length ?? 0) > 0;
+      alert.scope !== "line" &&
+      alert.scope !== "network" &&
+      (Boolean(fromStation || toStation) || (alert.affectedStations?.length ?? 0) > 0);
     const lineIds = alert.affectedLineIds ?? [];
     if (lineIds.length === 0) continue;
     for (const lineId of lineIds) {

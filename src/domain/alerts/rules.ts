@@ -31,26 +31,67 @@ export interface AlertLanguageCatalog {
     readonly between: string;
     readonly separator: string;
   }[];
+  /** A whole clause saying only that equipment is unavailable or how to get around it. */
+  readonly equipmentOnlyClause?: RegExp;
   /** Wording that withdraws service at an identified stop and nowhere else. */
   readonly stopClosurePatterns?: readonly AlertStopClosurePattern[];
   /** Optional operator prose patterns used to infer a directional advisory scope. */
   readonly directionalScopePatterns?: readonly AlertDirectionalScopePattern[];
 }
 
+/** Matches lowercase literals in either case inside an otherwise case-sensitive pattern. */
+const anyCase = (source: string): string =>
+  source.replace(/\\p\{[^}]+\}|\\.|\[(?:\\.|[^\]\\])*\]|[a-z]/g, (token) =>
+    token.length === 1 ? `[${token}${token.toUpperCase()}]` : token,
+  );
+
 // A place is bounded to a street shape, so free prose can't hide a wider loss inside it.
-const PLACE_WORD = String.raw`(?!(?:all|and|bus(?:es)?|cancell?ed|closed|no|not|routes?|service|suspended)\b)(?:(?:st|mt|dr)\.|[\p{L}\p{N}'’-]+)`;
-const STREET = String.raw`(?:${PLACE_WORD}[ \t]+){1,4}?(?:st|street|av|ave|avenue|rd|road|dr|drive|blvd|boulevard|way|lane|ln|crescent|cres|court|ct|place|pl|trail|tr|parkway|pkwy|highway|hwy)\b\.?(?:[ \t]+(?:n|s|e|w|ne|nw|se|sw)\b)?`;
-const PLACE = String.raw`${STREET}(?:\s*(?:@|&|/|\b(?:at|before|after|opposite)\b)\s*${STREET})?`;
-const NUMBERED_STOP = String.raw`(?:the\s+)?(?:bus\s+)?stops?\s*#?\s*\d+[a-z]?(?:(?:\s*[,&]|\s+and\b)\s*(?:and\s+)?(?:stop\s*)?#\s*\d+[a-z]?)*`;
-const STOP_PLACE = String.raw`(?:\s+at\s+${PLACE}|\s*\(\s*${PLACE}\s*\))?`;
-const CLOSED = String.raw`(?:(?:has been|have been|will be|was|were|has|have|is|are)\s+)?(?:(?:temporarily|permanently)\s+)?(?:closed|moved|relocated|removed)`;
+const NON_PLACE_WORD = anyCase(
+  String.raw`all|and|any|between|bus(?:es)?|cancell?ed|closed|each|entire|every|from|midnight|no|noon|not|on|routes?|service|suspended|through|thru|till|to|until|whole|[ap]m|\d{1,2}(?:[ap]m|h(?:\d{2})?)`,
+);
+// Capitals and digits tell a street name from the prose around it.
+const PLACE_WORD = String.raw`(?!(?:${NON_PLACE_WORD})(?![\p{L}\p{N}]))(?:(?:S[tT]|M[tT]|D[rR])\.|(?=[\p{Script=Latin}0-9])[\p{Lu}\p{Lt}0-9][\p{Script=Latin}\p{M}0-9'’-]*)`;
+const STREET = String.raw`(?:${PLACE_WORD}[ \t]+){1,4}?(?:${anyCase("st|street|av|ave|avenue|rd|road|dr|drive|blvd|boulevard|way|lane|ln|crescent|cres|court|ct|place|pl|trail|tr|parkway|pkwy|highway|hwy")})(?![\p{L}\p{N}])\.?(?:[ \t]+(?:${anyCase("n|s|e|w|ne|nw|se|sw")})(?![\p{L}\p{N}]))?`;
+const PLACE = String.raw`${STREET}(?:[ \t]*(?:${anyCase(String.raw`@|&|/|\b(?:at|before|after|opposite)\b`)})[ \t]*${STREET})?`;
+const NUMBERED_STOP = anyCase(
+  String.raw`(?:the\s+)?(?:bus\s+)?stops?\s*#?\s*\d+[a-zA-Z]?(?:(?:\s*[,&]|\s+and\b)\s*(?:and\s+)?(?:stop\s*)?#\s*\d+[a-zA-Z]?)*`,
+);
+const STOP_PLACE = String.raw`(?:${anyCase(String.raw`\s+at\s+`)}${PLACE}|\s*\(\s*${PLACE}\s*\))?`;
+const CLOSED = anyCase(
+  String.raw`(?:(?:has been|have been|will be|was|were|has|have|is|are)\s+)?(?:(?:temporarily|permanently)\s+)?(?:closed|moved|relocated|removed)`,
+);
 const IDENTIFIED_CLOSURE_EN = new RegExp(
-  `^(?:stop notice:\\s*)?(?:${[
+  `^(?:${anyCase("stop notice:")}\\s*)?(?:${[
     `${NUMBERED_STOP}${STOP_PLACE}\\s+${CLOSED}`,
-    `(?:${PLACE}\\s*)?\\(\\s*\\d+\\s*\\)\\s*stop closure`,
-    `no service at\\s+${NUMBERED_STOP}${STOP_PLACE}`,
-    String.raw`(?:temporary\s+)?(?:bus\s+)?stop (?:closures?|closed)`,
+    // A street on an earlier line is separate prose, not this stop's place.
+    `(?:${PLACE}[^\\S\\r\\n\\u2028\\u2029]*)?\\(\\s*\\d+\\s*\\)\\s*${anyCase("stop closure")}`,
+    `${anyCase(String.raw`no service at\s+`)}${NUMBERED_STOP}${STOP_PLACE}`,
+    anyCase(String.raw`(?:temporary\s+)?(?:bus\s+)?stop (?:closures?|closed)`),
   ].join("|")})$`,
+  "u",
+);
+
+// A station name is replaced by this mark before a clause is tested.
+export const ALERT_STATION_MARK = "\u0001";
+const STATION_EN = `${ALERT_STATION_MARK}(?: station)?`;
+const EQUIPMENT_EN = "(?:elevator|escalator)s?";
+const EQUIPMENT_ONLY_EN = new RegExp(
+  `^(?:${[
+    [
+      String.raw`(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d{1,2}(?: ?[-–] ?(?:[a-z]+ )?\d{1,2})?: )?`,
+      `(?:${STATION_EN} ?[:–-] ?)?(?:the )?(?:${STATION_EN}(?: (?:and|&) ${STATION_EN})* )?`,
+      String.raw`${EQUIPMENT_EN}(?: [a-z]?\d+[a-z]?)?(?: (?:at|in) ${STATION_EN})?`,
+      "(?: (?:(?:is|are|will be|has been|have been) )?(?:(?:temporarily|currently) )?(?:closed|unavailable|out of service|out of order|not working|outage))?",
+      "(?: (?:for|due to) (?:maintenance|repairs?|construction))?",
+      `(?: at ${STATION_EN})?`,
+    ].join(""),
+    `(?:please )?(?:use|take) (?:the |a )?(?:(?:functioning|other|adjacent|nearby) )?(?:${EQUIPMENT_EN}|stairs|shuttle(?: bus)?)(?: between ${STATION_EN} and ${STATION_EN}| at ${STATION_EN})?(?: instead)?`,
+  ].join("|")})$`,
+  "iu",
+);
+const STATION_FR = `(?:(?:à|de) )?(?:(?:la )?station )?${ALERT_STATION_MARK}`;
+const EQUIPMENT_ONLY_FR = new RegExp(
+  `^(?:${STATION_FR} ?[:–-] ?)?(?:l['’]|le |la )?(?:ascenseur|élévateur|escalier mécanique)(?: [a-z]?\\d+[a-z]?)?(?: ${STATION_FR})?(?: (?:est )?(?:temporairement )?(?:hors service|fermée?))?(?: ${STATION_FR})?$`,
   "iu",
 );
 
@@ -158,6 +199,7 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
     },
     equipmentNonIdentifierWords: ["out", "unavailable", "closed", "is", "in", "temporarily"],
     stationSpanConnectors: [{ between: "between", separator: "and" }],
+    equipmentOnlyClause: EQUIPMENT_ONLY_EN,
     // Allowlisted wording only: anything unrecognised may state a wider loss.
     stopClosurePatterns: [
       {
@@ -287,6 +329,7 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
       elevator: ["ascenseur", "élévateur"],
     },
     equipmentNonIdentifierWords: ["fermé", "fermée", "fermés", "fermées", "hors", "service"],
+    equipmentOnlyClause: EQUIPMENT_ONLY_FR,
     stationSpanConnectors: [{ between: "entre", separator: "et" }],
     directionalScopePatterns: [
       {
@@ -342,6 +385,7 @@ export interface ComposedAlertLanguageData {
   }[];
   readonly directionalScopePatterns: readonly AlertDirectionalScopePattern[];
   readonly stopClosurePatterns: readonly AlertStopClosurePattern[];
+  readonly equipmentOnlyClauses: readonly RegExp[];
 }
 
 /**
@@ -375,6 +419,7 @@ export function composeAlertLanguageData(): ComposedAlertLanguageData {
     stationSpanConnectors: catalogs.flatMap((catalog) => catalog.stationSpanConnectors),
     directionalScopePatterns: catalogs.flatMap((catalog) => catalog.directionalScopePatterns ?? []),
     stopClosurePatterns: catalogs.flatMap((catalog) => catalog.stopClosurePatterns ?? []),
+    equipmentOnlyClauses: catalogs.flatMap((catalog) => catalog.equipmentOnlyClause ?? []),
   };
 }
 
