@@ -116,6 +116,21 @@ describe("republished page notices", () => {
     );
   });
 
+  it("keeps a severe route notice beside a stop-scoped feed copy", async () => {
+    const copy = feedCopy("a", detour);
+    copy.alert.informed_entity = [{ route_id: "7", stop_id: "sample-stop" } as never];
+    const rules: AlertInterpretationRule[] = [
+      {
+        match: { titleIncludes: [detour!.title, "Feed a"] },
+        result: { kind: "suspension", severity: "severe" },
+      },
+    ];
+    const { alerts } = await snapshot([copy], { rules });
+    expect(alerts.map((alert) => alert.title)).toEqual(
+      expect.arrayContaining(["Feed a", detour!.title]),
+    );
+  });
+
   it.each([
     { name: "keeps both copies when the feed copy is less severe", titled: detour!.title, kept: 2 },
     { name: "folds into a feed copy that is more severe", titled: "Feed a", kept: 1 },

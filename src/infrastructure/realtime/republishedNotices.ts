@@ -12,6 +12,11 @@ const keepsImpact = (copy: Impact, notice: Impact) =>
   SEVERITY_RANK[copy.severity] > SEVERITY_RANK[notice.severity] ||
   (copy.severity === notice.severity && copy.kind === notice.kind);
 
+const isStopScoped = (alert: GenericAlert) =>
+  alert.stopScoped === true ||
+  (alert.affectedStations?.length ?? 0) > 0 ||
+  (alert.targets ?? []).some((target) => target.stopId !== undefined);
+
 const wording = (alert: GenericAlert) =>
   (alert.description ?? "").replace(/\s+/gu, " ").trim().toLowerCase();
 const minute = (time: number | undefined) =>
@@ -31,9 +36,12 @@ export function omitRepublishedNotices(
   return notices.filter((notice) => {
     const text = wording(notice);
     if (!text || notice.startsAt <= 0 || !notice.routeIds?.length) return true;
+    // A stop-scoped copy would cap a severe route notice's line status, so keep the notice.
+    const severe = impactOf(notice).severity === "severe";
     const copies = others.filter(
       (other) =>
         !other.tripScoped &&
+        !(severe && isStopScoped(other)) &&
         wording(other) === text &&
         minute(other.startsAt) === minute(notice.startsAt) &&
         (other.activePeriods?.length ?? 0) <= 1 &&
