@@ -135,6 +135,7 @@ enum ParserKind {
     ConnexionzServiceCalendar,
     RouteAlertCards,
     NewsFlashNotices,
+    CurrentAdvisoryAccordion,
     RouteAccordionAlerts,
     OpencitiesNotices,
     DrupalAlertList,
@@ -229,6 +230,7 @@ pub enum ConfiguredParser {
     NewsFlashNotices {
         time_zone: Zone,
     },
+    CurrentAdvisoryAccordion,
     OpenCitiesNotices {
         time_zone: Zone,
     },
@@ -448,6 +450,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::ConnexionzServiceCalendar
             | ParserKind::RouteAlertCards
             | ParserKind::NewsFlashNotices
+            | ParserKind::CurrentAdvisoryAccordion
             | ParserKind::RouteAccordionAlerts
             | ParserKind::OpencitiesNotices
             | ParserKind::DrupalAlertList
@@ -688,6 +691,9 @@ pub fn parse_registry_config_with_secrets(
                                 }
                                 _ => ConfiguredParser::ServiceAnnouncementBoard { route_names },
                             }
+                        }
+                        ParserKind::CurrentAdvisoryAccordion => {
+                            ConfiguredParser::CurrentAdvisoryAccordion
                         }
                         ParserKind::NewsFlashNotices => {
                             let zone = decode_required_option::<String>(

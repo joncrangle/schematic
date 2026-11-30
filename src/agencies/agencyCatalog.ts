@@ -310,6 +310,8 @@ import wegoManifestRaw from "./us/tn/wego/manifest.json";
 import wegoSchematicRaw from "./us/tn/wego/schematic.json";
 import culverCitybusManifestRaw from "./us/ca/culver-citybus/manifest.json";
 import culverCitybusSchematicRaw from "./us/ca/culver-citybus/schematic.json";
+import fairfaxConnectorManifestRaw from "./us/va/fairfax-connector/manifest.json";
+import fairfaxConnectorSchematicRaw from "./us/va/fairfax-connector/schematic.json";
 import bartManifestRaw from "./us/ca/bart/manifest.json";
 import bartSchematicRaw from "./us/ca/bart/schematic.json";
 import samtransManifestRaw from "./us/ca/samtrans/manifest.json";
@@ -746,6 +748,10 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   {
     manifest: decodeManifest(culverCitybusManifestRaw),
     schematic: decodeSchematic(culverCitybusSchematicRaw),
+  },
+  {
+    manifest: decodeManifest(fairfaxConnectorManifestRaw),
+    schematic: decodeSchematic(fairfaxConnectorSchematicRaw),
   },
   {
     manifest: decodeManifest(samtransManifestRaw),

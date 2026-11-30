@@ -124,6 +124,7 @@ pub fn spawn_pollers(
             | registry::ConfiguredParser::RouteStationAdvisories { .. }
             | registry::ConfiguredParser::RouteAlertCards { .. }
             | registry::ConfiguredParser::NewsFlashNotices { .. }
+            | registry::ConfiguredParser::CurrentAdvisoryAccordion
             | registry::ConfiguredParser::OpenCitiesNotices { .. }
             | registry::ConfiguredParser::RouteAccordionAlerts { .. }
             | registry::ConfiguredParser::DrupalAlertList
@@ -469,6 +470,10 @@ fn scrape_configured_feed(
                     route_names,
                 )
                 .await
+            }
+            registry::ConfiguredParser::CurrentAdvisoryAccordion => {
+                crate::parsers::current_advisory_accordion::scrape(&client, &feed.upstream_url)
+                    .await
             }
             registry::ConfiguredParser::NewsFlashNotices { time_zone } => {
                 crate::parsers::news_flash_notices::scrape(&client, &feed.upstream_url, *time_zone)

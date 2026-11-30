@@ -2854,54 +2854,115 @@ describe("trip-scoped and placeholder-titled alerts", () => {
   });
 
   it("folds a placeholder machine twin into a descriptive headline with identical scope", () => {
-    const targets = [{routeId: "R", stopId: "a"}];
+    const targets = [{ routeId: "R", stopId: "a" }];
     const alerts = run([
-      base({id: "text", title: "Elm Street construction", description: "Stops closed for construction.", routeIds: ["R"], targets, effect: "OTHER_EFFECT"}),
-      base({id: "machine", routeIds: ["R"], targets, effect: "NO_SERVICE"}),
+      base({
+        id: "text",
+        title: "Elm Street construction",
+        description: "Stops closed for construction.",
+        routeIds: ["R"],
+        targets,
+        effect: "OTHER_EFFECT",
+      }),
+      base({ id: "machine", routeIds: ["R"], targets, effect: "NO_SERVICE" }),
     ]);
     expect(alerts).toHaveLength(1);
-    expect(alerts[0]).toMatchObject({title: "Elm Street construction", scope: "station", severity: "severe"});
+    expect(alerts[0]).toMatchObject({
+      title: "Elm Street construction",
+      scope: "station",
+      severity: "severe",
+    });
   });
 
   it("folds split machine twins only when their combined feed scope equals the text notice", () => {
-    const targets = [{routeId: "R", stopId: "a"}, {stopId: "b"}];
-    const alerts = interpretSnapshot(feed([
-      base({id: "text", description: "Elm Street stops closed.", routeIds: ["R"], targets, affectedStations: ["a", "b"], effect: "OTHER_EFFECT"}),
-      base({id: "route-stop", routeIds: ["R"], targets: [targets[0]!], affectedStations: ["a"], effect: "NO_SERVICE"}),
-      base({id: "stop-only", targets: [targets[1]!], affectedStations: ["b"], effect: "NO_SERVICE"}),
-    ]), {agencyId: "sample", now: NOW, stationIndex: [{id: "hub", schematicId: "hub", name: "Hub", platformIds: ["a", "b"], lat: 0, lon: 0, lines: ["R"]}]}).alerts;
+    const targets = [{ routeId: "R", stopId: "a" }, { stopId: "b" }];
+    const alerts = interpretSnapshot(
+      feed([
+        base({
+          id: "text",
+          description: "Elm Street stops closed.",
+          routeIds: ["R"],
+          targets,
+          affectedStations: ["a", "b"],
+          effect: "OTHER_EFFECT",
+        }),
+        base({
+          id: "route-stop",
+          routeIds: ["R"],
+          targets: [targets[0]!],
+          affectedStations: ["a"],
+          effect: "NO_SERVICE",
+        }),
+        base({
+          id: "stop-only",
+          targets: [targets[1]!],
+          affectedStations: ["b"],
+          effect: "NO_SERVICE",
+        }),
+      ]),
+      {
+        agencyId: "sample",
+        now: NOW,
+        stationIndex: [
+          {
+            id: "hub",
+            schematicId: "hub",
+            name: "Hub",
+            platformIds: ["a", "b"],
+            lat: 0,
+            lon: 0,
+            lines: ["R"],
+          },
+        ],
+      },
+    ).alerts;
     expect(alerts).toHaveLength(1);
-    expect(alerts[0]).toMatchObject({id: "text", scope: "station", severity: "severe"});
+    expect(alerts[0]).toMatchObject({ id: "text", scope: "station", severity: "severe" });
     expect(alerts[0]?.targets).toHaveLength(2);
   });
 
   it("keeps machine records separate when several text notices match their scope and period", () => {
-    const targets = [{stopId: "a"}];
+    const targets = [{ stopId: "a" }];
     const alerts = run([
-      base({id: "first", title: "Construction", description: "Road work.", targets}),
-      base({id: "second", title: "Stop relocation", description: "Use adjacent stop.", targets}),
-      base({id: "machine", targets, effect: "NO_SERVICE"}),
+      base({ id: "first", title: "Construction", description: "Road work.", targets }),
+      base({ id: "second", title: "Stop relocation", description: "Use adjacent stop.", targets }),
+      base({ id: "machine", targets, effect: "NO_SERVICE" }),
     ]);
-    expect(alerts.map(alert => alert.id)).toEqual(["first", "second", "machine"]);
+    expect(alerts.map((alert) => alert.id)).toEqual(["first", "second", "machine"]);
   });
 
   it("preserves a severe machine record when the text record has a conflicting specific effect", () => {
-    const targets = [{routeId: "R", stopId: "a"}];
+    const targets = [{ routeId: "R", stopId: "a" }];
     const alerts = run([
-      base({id: "text", title: "Road works", description: "Use detour.", routeIds: ["R"], targets, effect: "DETOUR"}),
-      base({id: "machine", routeIds: ["R"], targets, effect: "NO_SERVICE"}),
+      base({
+        id: "text",
+        title: "Road works",
+        description: "Use detour.",
+        routeIds: ["R"],
+        targets,
+        effect: "DETOUR",
+      }),
+      base({ id: "machine", routeIds: ["R"], targets, effect: "NO_SERVICE" }),
     ]);
     expect(alerts).toHaveLength(2);
-    expect(alerts.find(alert => alert.id === "machine")).toMatchObject({severity: "severe", scope: "station"});
+    expect(alerts.find((alert) => alert.id === "machine")).toMatchObject({
+      severity: "severe",
+      scope: "station",
+    });
   });
 
   it("does not combine split machine records from different declared lines", () => {
     const alerts = run([
-      base({id: "text", lineId: "A", description: "Stops closed.", targets: [{stopId: "a"}, {stopId: "b"}]}),
-      base({id: "first", lineId: "A", targets: [{stopId: "a"}], effect: "NO_SERVICE"}),
-      base({id: "second", lineId: "B", targets: [{stopId: "b"}], effect: "NO_SERVICE"}),
+      base({
+        id: "text",
+        lineId: "A",
+        description: "Stops closed.",
+        targets: [{ stopId: "a" }, { stopId: "b" }],
+      }),
+      base({ id: "first", lineId: "A", targets: [{ stopId: "a" }], effect: "NO_SERVICE" }),
+      base({ id: "second", lineId: "B", targets: [{ stopId: "b" }], effect: "NO_SERVICE" }),
     ]);
-    expect(alerts.map(alert => alert.id)).toEqual(["text", "first", "second"]);
+    expect(alerts.map((alert) => alert.id)).toEqual(["text", "first", "second"]);
   });
 
   it("keeps a twin apart when its stops differ at all", () => {
@@ -2983,18 +3044,42 @@ describe("trip-scoped and placeholder-titled alerts", () => {
   });
 });
 
-
 describe("transport-independent named route scope", () => {
   it("attributes named notices after decoding and preserves explicit published route IDs", () => {
-    const snapshot = interpretSnapshot(feed([
-      { id: "named", title: "Riverside route detour", startsAt: NOW, updatedAt: NOW },
-      { id: "explicit", title: "Route 9 at Riverside Avenue", routeIds: ["9"], startsAt: NOW, updatedAt: NOW },
-      { id: "partial-name", title: "Riversideway service change", startsAt: NOW, updatedAt: NOW },
-      { id: "unresolved-trip", title: "Riverside cancelled departure", tripScoped: true, startsAt: NOW, updatedAt: NOW },
-    ]), { agencyId: "fictional", now: NOW, interpretation: {
-      lineIds: ["2", "9"], routeNames: { "2": ["Riverside"] },
-    } });
-    expect(snapshot.alerts.map((alert) => alert.affectedLineIds)).toEqual([["2"], ["9"], undefined, undefined]);
+    const snapshot = interpretSnapshot(
+      feed([
+        { id: "named", title: "Riverside route detour", startsAt: NOW, updatedAt: NOW },
+        {
+          id: "explicit",
+          title: "Route 9 at Riverside Avenue",
+          routeIds: ["9"],
+          startsAt: NOW,
+          updatedAt: NOW,
+        },
+        { id: "partial-name", title: "Riversideway service change", startsAt: NOW, updatedAt: NOW },
+        {
+          id: "unresolved-trip",
+          title: "Riverside cancelled departure",
+          tripScoped: true,
+          startsAt: NOW,
+          updatedAt: NOW,
+        },
+      ]),
+      {
+        agencyId: "fictional",
+        now: NOW,
+        interpretation: {
+          lineIds: ["2", "9"],
+          routeNames: { "2": ["Riverside"] },
+        },
+      },
+    );
+    expect(snapshot.alerts.map((alert) => alert.affectedLineIds)).toEqual([
+      ["2"],
+      ["9"],
+      undefined,
+      undefined,
+    ]);
     expect(snapshot.alerts[3]?.affectedRouteIds).toBeUndefined();
     expect(snapshot.alerts[3]?.scope).toBe("trip");
   });
@@ -3201,11 +3286,39 @@ it("interprets linked operator words as advisory prose", () => {
 });
 
 it("uses declared stop identity extraction for an unstructured boarding closure", () => {
-  const snapshot = interpretSnapshot(feed([{ id: "closure", title: "Transit Alert", description: "Stop #1234 (West Road) will be temporarily closed.\nUse Stop #5678 instead.", routeIds: ["B7"], targets: [{ routeId: "B7" }], startsAt: NOW - 1000, updatedAt: NOW }]), {
-    agencyId: "sample", now: NOW,
-    interpretation: { stopIdPattern: "Stop #([0-9]+)[^\\n]*?temporarily closed", rules: [{ priority: 100, match: { textIncludes: ["temporarily closed"] }, result: { kind: "suspension", severity: "severe" } }] },
+  const snapshot = interpretSnapshot(
+    feed([
+      {
+        id: "closure",
+        title: "Transit Alert",
+        description: "Stop #1234 (West Road) will be temporarily closed.\nUse Stop #5678 instead.",
+        routeIds: ["B7"],
+        targets: [{ routeId: "B7" }],
+        startsAt: NOW - 1000,
+        updatedAt: NOW,
+      },
+    ]),
+    {
+      agencyId: "sample",
+      now: NOW,
+      interpretation: {
+        stopIdPattern: "Stop #([0-9]+)[^\\n]*?temporarily closed",
+        rules: [
+          {
+            priority: 100,
+            match: { textIncludes: ["temporarily closed"] },
+            result: { kind: "suspension", severity: "severe" },
+          },
+        ],
+      },
+    },
+  );
+  expect(snapshot.alerts[0]).toMatchObject({
+    scope: "station",
+    title: "Stop #1234 (West Road) will be temporarily closed.",
+    affectedStations: [{ stationName: "1234" }],
+    targets: [{ routeId: "B7", station: { stationName: "1234" } }],
   });
-  expect(snapshot.alerts[0]).toMatchObject({ scope: "station", title: "Stop #1234 (West Road) will be temporarily closed.", affectedStations: [{ stationName: "1234" }], targets: [{ routeId: "B7", station: { stationName: "1234" } }] });
 });
 
 it("reconciles an untimed equipment notice with its precise machine incident", () => {
@@ -3214,12 +3327,52 @@ it("reconciles an untimed equipment notice with its precise machine incident", (
   const start = Date.parse("2026-10-19T10:30:00Z");
   const end = Date.parse("2026-11-06T09:00:00Z");
   const now = Date.parse("2026-10-23T12:00:00Z");
-  const snapshot = interpretSnapshot(feed([
-    { id: "wire", title: "Transit Alert", description: `${title}\n${body}\nUse the functioning escalator. Take a shuttle between North and South Station.`, routeIds: ["R1"], targets: [{ routeId: "R1" }], startsAt: start, endsAt: end, updatedAt: now },
-    { id: "web", title, description: `${body}\n[Replacement map](https://example.test/shuttle.pdf)`, routeIds: ["R1"], affectedStations: ["North"], targets: [{ stopId: "North" }], startsAt: 0, updatedAt: now },
-  ], now), { agencyId: "sample", now, schematic: railSchematic, interpretation: { titleDateTimezone: "America/Edmonton", preserveFeedPeriods: true, reconcileUntimedNotices: true } });
+  const snapshot = interpretSnapshot(
+    feed(
+      [
+        {
+          id: "wire",
+          title: "Transit Alert",
+          description: `${title}\n${body}\nUse the functioning escalator. Take a shuttle between North and South Station.`,
+          routeIds: ["R1"],
+          targets: [{ routeId: "R1" }],
+          startsAt: start,
+          endsAt: end,
+          updatedAt: now,
+        },
+        {
+          id: "web",
+          title,
+          description: `${body}\n[Replacement map](https://example.test/shuttle.pdf)`,
+          routeIds: ["R1"],
+          affectedStations: ["North"],
+          targets: [{ stopId: "North" }],
+          startsAt: 0,
+          updatedAt: now,
+        },
+      ],
+      now,
+    ),
+    {
+      agencyId: "sample",
+      now,
+      schematic: railSchematic,
+      interpretation: {
+        titleDateTimezone: "America/Edmonton",
+        preserveFeedPeriods: true,
+        reconcileUntimedNotices: true,
+      },
+    },
+  );
   expect(snapshot.alerts).toHaveLength(1);
-  expect(snapshot.alerts[0]).toMatchObject({ id: "wire", scope: "station", startsAt: start, endsAt: end, affectedStations: [{ stationId: "north", stationName: "North" }], equipmentOutages: [{ type: "elevator", equipment: "elevator", location: "North" }] });
+  expect(snapshot.alerts[0]).toMatchObject({
+    id: "wire",
+    scope: "station",
+    startsAt: start,
+    endsAt: end,
+    affectedStations: [{ stationId: "north", stationName: "North" }],
+    equipmentOutages: [{ type: "elevator", equipment: "elevator", location: "North" }],
+  });
   expect(snapshot.alerts[0].description).toContain("https://example.test/shuttle.pdf");
   expect(snapshot.alerts[0].toStation).toBeUndefined();
 });
@@ -3229,15 +3382,45 @@ it.each([
   ["SIGNIFICANT_DELAYS", "delay", "degraded"],
   ["DETOUR", "information", "normal"],
   ["NO_SERVICE", "suspension", "severe"],
-])("preserves the published %s effect when a station also groups bus bays", (effect, kind, severity) => {
-  const snapshot = interpretSnapshot(feed([{ id: "notice", title: "Station notice", startsAt: NOW - 1000, updatedAt: NOW, routeIds: ["R"], affectedStations: ["rail-a", "rail-b"], effect }]), {
-    agencyId: "sample", now: NOW,
-    manifest: makeTestProvider({ alertInterpretation: { lineIds: ["R"] } }).manifest,
-    stationIndex: [{ id: "hub", schematicId: "hub", name: "Hub", lat: 0, lon: 0, lines: ["R"], platformIds: ["rail-a", "rail-b", "bus-bay"], departureRouteIds: ["R", "BUS"] }],
-  });
-  expect(snapshot.alerts[0]).toMatchObject({ kind, severity });
-  expect(deriveLineStatuses(snapshot.alerts, ["R"])["R"].severity).toBe(severity === "severe" ? "degraded" : severity);
-});
+])(
+  "preserves the published %s effect when a station also groups bus bays",
+  (effect, kind, severity) => {
+    const snapshot = interpretSnapshot(
+      feed([
+        {
+          id: "notice",
+          title: "Station notice",
+          startsAt: NOW - 1000,
+          updatedAt: NOW,
+          routeIds: ["R"],
+          affectedStations: ["rail-a", "rail-b"],
+          effect,
+        },
+      ]),
+      {
+        agencyId: "sample",
+        now: NOW,
+        manifest: makeTestProvider({ alertInterpretation: { lineIds: ["R"] } }).manifest,
+        stationIndex: [
+          {
+            id: "hub",
+            schematicId: "hub",
+            name: "Hub",
+            lat: 0,
+            lon: 0,
+            lines: ["R"],
+            platformIds: ["rail-a", "rail-b", "bus-bay"],
+            departureRouteIds: ["R", "BUS"],
+          },
+        ],
+      },
+    );
+    expect(snapshot.alerts[0]).toMatchObject({ kind, severity });
+    expect(deriveLineStatuses(snapshot.alerts, ["R"])["R"].severity).toBe(
+      severity === "severe" ? "degraded" : severity,
+    );
+  },
+);
 
 it.each([
   ["an unstructured", undefined, "R"],
@@ -3260,7 +3443,15 @@ it.each([
       now: NOW,
       lineIds: ["R"],
       stationIndex: [
-        { id: "hub", schematicId: "hub", name: "Hub", lat: 0, lon: 0, lines: ["R"], platformIds: ["a", "b"] },
+        {
+          id: "hub",
+          schematicId: "hub",
+          name: "Hub",
+          lat: 0,
+          lon: 0,
+          lines: ["R"],
+          platformIds: ["a", "b"],
+        },
       ],
     },
   );
@@ -3292,14 +3483,37 @@ it("removes only the publisher-declared open-ended retirement sentinel", () => {
 });
 
 it("keeps a published stop restriction at station scope without inventing a stop", () => {
-  const snapshot = interpretSnapshot(feed([{id: "closure", title: "Stop closure", startsAt: NOW - 1000, updatedAt: NOW, routeIds: ["R1"], stopScoped: true, effect: "NO_SERVICE"}]), {agencyId: "sample", now: NOW, lineIds: ["R1"]});
-  expect(snapshot.alerts[0]).toMatchObject({scope: "station", affectedRouteIds: ["R1"]});
+  const snapshot = interpretSnapshot(
+    feed([
+      {
+        id: "closure",
+        title: "Stop closure",
+        startsAt: NOW - 1000,
+        updatedAt: NOW,
+        routeIds: ["R1"],
+        stopScoped: true,
+        effect: "NO_SERVICE",
+      },
+    ]),
+    { agencyId: "sample", now: NOW, lineIds: ["R1"] },
+  );
+  expect(snapshot.alerts[0]).toMatchObject({ scope: "station", affectedRouteIds: ["R1"] });
   expect(deriveLineStatuses(snapshot.alerts, ["R1"])["R1"].severity).toBe("normal");
 });
 
 it("does not merge an unidentified stop restriction into an otherwise identical route notice", () => {
-  const alert: GenericAlert = {id: "notice", title: "Construction", startsAt: NOW - 1000, updatedAt: NOW, routeIds: ["R1"]};
-  const snapshot = interpretSnapshot(feed([alert, {...alert, stopScoped: true}]), {agencyId: "sample", now: NOW, lineIds: ["R1"]});
+  const alert: GenericAlert = {
+    id: "notice",
+    title: "Construction",
+    startsAt: NOW - 1000,
+    updatedAt: NOW,
+    routeIds: ["R1"],
+  };
+  const snapshot = interpretSnapshot(feed([alert, { ...alert, stopScoped: true }]), {
+    agencyId: "sample",
+    now: NOW,
+    lineIds: ["R1"],
+  });
   expect(snapshot.alerts.map((alert) => alert.scope)).toEqual(["line", "station"]);
 });
 
@@ -3361,9 +3575,20 @@ const reach = (snapshot: ReturnType<typeof interpretEquipment>) => {
 it.each([
   { description: "Take the shuttle between Oak Park and Pine Road instead." },
   { description: "No trains between Oak Park and Pine Road." },
-  { description: "Use the shuttle between Elm Street and Cedar Hill. No trains between Oak Park and Pine Road." },
-  { description: "Take the shuttle between Oak Park and Pine Road instead.", routeIds: undefined, targets: [{ routeId: "blue" }] },
-  { description: "Take the shuttle between Oak Park and Pine Road instead.", title: "Elevator closed", affectedStations: ["Elm Street"] },
+  {
+    description:
+      "Use the shuttle between Elm Street and Cedar Hill. No trains between Oak Park and Pine Road.",
+  },
+  {
+    description: "Take the shuttle between Oak Park and Pine Road instead.",
+    routeIds: undefined,
+    targets: [{ routeId: "blue" }],
+  },
+  {
+    description: "Take the shuttle between Oak Park and Pine Road instead.",
+    title: "Elevator closed",
+    affectedStations: ["Elm Street"],
+  },
 ])("notifies and draws the other stations a companion clause names: %o", (alert) => {
   const snapshot = interpretEquipment(alert);
 
@@ -3421,13 +3646,98 @@ it("reaches a station a companion clause pairs with an unknown place", () => {
 it.each([
   [["blue"], [{ routeId: "50" }, { routeId: "blue", station: { stationId: "elm-street" } }]],
   [undefined, [{ routeId: "50" }, { station: { stationId: "elm-street" } }]],
-])("keeps route selectors beside the station an equipment title names (%s)", (routeIds, targets) => {
-  const snapshot = interpretEquipment({ routeIds, targets: [{ routeId: "50" }] });
+])(
+  "keeps route selectors beside the station an equipment title names (%s)",
+  (routeIds, targets) => {
+    const snapshot = interpretEquipment({ routeIds, targets: [{ routeId: "50" }] });
 
-  expect(snapshot.alerts[0]?.targets).toMatchObject(targets);
-  expect(snapshot.alerts[0]?.targets).toHaveLength(2);
-  expect(reach(snapshot)).toMatchObject({ dots: ["elm-street"], notified: ["Elm Street"] });
+    expect(snapshot.alerts[0]?.targets).toMatchObject(targets);
+    expect(snapshot.alerts[0]?.targets).toHaveLength(2);
+    expect(reach(snapshot)).toMatchObject({ dots: ["elm-street"], notified: ["Elm Street"] });
+  },
+);
+
+const pageNotice: GenericAlert = {
+  id: "page-notice",
+  title: "All service suspended",
+  effect: "UNKNOWN_EFFECT",
+  category: "sample-board",
+  sourceFields: { category: "sample-board" },
+  routeIds: [],
+  stopScoped: false,
+  startsAt: 0,
+  updatedAt: NOW,
+};
+const oneBayTwin: GenericAlert = {
+  id: "bay-twin",
+  title: "All service suspended",
+  effect: "UNKNOWN_EFFECT",
+  targets: [{ stopId: "bay-1" }],
+  affectedStations: ["bay-1"],
+  startsAt: 0,
+  updatedAt: NOW,
+};
+
+const twoBayHub = {
+  id: "hub",
+  schematicId: "hub",
+  name: "Hub",
+  lat: 0,
+  lon: 0,
+  lines: ["R"],
+  platformIds: ["bay-1", "bay-2"],
+};
+
+it.each([
+  ["page first", [pageNotice, oneBayTwin]],
+  ["feed first", [oneBayTwin, pageNotice]],
+])("keeps a stop-denying notice severe beside its one-bay twin, %s", (_order, alerts) => {
+  const snapshot = interpretSnapshot(feed(alerts), {
+    agencyId: "sample",
+    now: NOW,
+    manifest: makeTestProvider({
+      alertInterpretation: {
+        rules: [
+          {
+            match: { sourceField: "category", sourceValue: "sample-board" },
+            result: { kind: "suspension", severity: "severe" },
+          },
+        ],
+      },
+    }).manifest,
+    stationIndex: [twoBayHub],
+  });
+
+  expect(snapshot.alerts).toMatchObject([{ scope: "network", severity: "severe" }]);
 });
+
+it.each([
+  { title: "Pier notice", severity: "degraded" },
+  { title: "Buses relocated", severity: "degraded" },
+  { title: "No buses today", severity: "severe" },
+])(
+  "floors a stop-denying notice on one bay at degraded: $title reads $severity",
+  ({ title, severity }) => {
+    const snapshot = interpretSnapshot(feed([{ ...oneBayTwin, title, stopScoped: false }]), {
+      agencyId: "sample",
+      now: NOW,
+      manifest: makeTestProvider({
+        alertInterpretation: {
+          rules: [
+            {
+              match: { textIncludes: ["relocated"] },
+              result: { kind: "information", severity: "normal" },
+            },
+            { match: { textIncludes: ["no"] }, result: { kind: "suspension", severity: "severe" } },
+          ],
+        },
+      }).manifest,
+      stationIndex: [twoBayHub],
+    });
+
+    expect(snapshot).toMatchObject({ freshness: "live", alerts: [{ severity }] });
+  },
+);
 
 describe("merged copies keep each copy's station scope", () => {
   const stations = [
@@ -3611,15 +3921,17 @@ describe("merged copies keep each copy's station scope", () => {
     alertInterpretation: { lineIds: ["R1", "R2", "R3"], routeLineMap: { "501": "R1" } },
   }).manifest;
 
-  it.each(bothOrders<GenericAlert>({ ...copy, affectedStations: ["Quarry"], routeIds: ["501"] }, targeted))(
-    "reads a listing's route on the line it maps to, $order",
-    ({ copies }) => {
-      expect(read(interpret(copies, mapped).alerts, "quarry")).toMatchObject({
-        cards: 1,
-        dot: "severe",
-      });
-    },
-  );
+  it.each(
+    bothOrders<GenericAlert>(
+      { ...copy, affectedStations: ["Quarry"], routeIds: ["501"] },
+      targeted,
+    ),
+  )("reads a listing's route on the line it maps to, $order", ({ copies }) => {
+    expect(read(interpret(copies, mapped).alerts, "quarry")).toMatchObject({
+      cards: 1,
+      dot: "severe",
+    });
+  });
 
   const sharedName = {
     ...copy,

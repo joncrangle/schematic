@@ -1583,6 +1583,26 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(snapshot.alerts[0]?.partialSourceOnly).toBeUndefined();
   });
 
+  it("requests a failing supplementary page once on a self-hosted runtime", async () => {
+    const requested: string[] = [];
+    const page: AlertSource = {
+      type: "web",
+      parser: "current-advisory-accordion",
+      url: "https://sample.test/advisories",
+      coverage: "partial",
+      partialOnFailure: true,
+    };
+
+    await readBoard([gtfsBoard, page], (url) => {
+      requested.push(url);
+      return url === page.url
+        ? new Response(null, { status: 503 })
+        : new Response(new Uint8Array(encodeFeed(NOW / 1_000, [boardEntity("n1", undefined)])));
+    });
+
+    expect(requested.filter((url) => url === page.url)).toHaveLength(1);
+  });
+
   it.each<{ failure: string; added: AlertSource; down: string }>([
     { failure: "the source a supplement adds to fails", added: supplement, down: "/board" },
     {

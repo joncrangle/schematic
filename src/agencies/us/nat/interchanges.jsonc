@@ -86,6 +86,25 @@
     }
   },
   {
+    "id": "amtrak-fairfax-connector-burkecentre",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Burke Centre Amtrak",
+        "feedStopIds": [
+          "BCV"
+        ]
+      },
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "BURKE CENTER VRE",
+        "feedStopIds": [
+          "53"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-aberdeenamtrak",
     "endpoints": [
       {
@@ -1443,6 +1462,23 @@
         "feedStopIds": [
           "366"
         ]
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-flixbus-us-springfield",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Springfield Bus Stop",
+        "feedStopIds": [
+          "3f08f48b-22fd-4973-af64-3a0031e0942e"
+        ]
+      },
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "Franconia-Springfield Metro",
+        "stationId": "franconia-springfield"
       }
     ]
   },

@@ -5,6 +5,7 @@ import { decodeStopClosureTable } from "./stopClosureTableParser";
 import { decodeCalendarPostingAdvisories } from "./calendarPostingAdvisoriesParser";
 import { decodeRouteAlertCards } from "./routeAlertCardsParser";
 import { decodeNewsFlashNotices } from "./newsFlashNoticesParser";
+import { decodeCurrentAdvisoryAccordion } from "./currentAdvisoryAccordionParser";
 import { decodeOpenCitiesNotices } from "./openCitiesNoticesParser";
 import { decodeDrupalAlertList } from "./drupalAlertListParser";
 import { decodeRouteAccordionAlerts } from "./routeAccordionAlertsParser";
@@ -485,7 +486,7 @@ const gtfsRtAdapter = (
             Effect.map((identity) => ({
               ...feed,
               alerts: feed.alerts.map((alert) =>
-                applyAlertFeedIdentity(alert, {
+                applyAlertFeedIdentity(withDefaultEffect(alert, source.defaultEffect), {
                   idNamespace: source.format === "json" ? source.idNamespace : undefined,
                   stopAliases: identity.stopAliases,
                   ignoredStopIds: source.ignoredStopIds?.map((id) =>
@@ -768,6 +769,11 @@ function applyEmptyFeedFreshness(feed: DecodedFeed, source: AlertSource): Decode
     : feed;
 }
 
+/** Keeps an alert that states no recognised effect open to the source's effect rules. */
+function withDefaultEffect(alert: GenericAlert, effect: string | undefined): GenericAlert {
+  return effect === undefined || alert.effect !== undefined ? alert : { ...alert, effect };
+}
+
 /** A proxy warning applies to this response, including reused 304 observations. */
 function applyResponseFreshness(feed: DecodedFeed, response: Response): DecodedFeed {
   const stale = /(?:^|,)\s*11[01]\b/u.test(response.headers.get("Warning") ?? "") || undefined;
@@ -871,6 +877,9 @@ const webAdapter = (
           }
         : context;
     const maxAgeMinutes = source.type === "web" ? source.maxAgeMinutes : undefined;
+    // Retrying a hung supplement would only delay the other sources' pushes.
+    const attempts =
+      source.type === "web" && source.partialOnFailure ? 1 : slowFeedAttempts(ctx.hostingTarget);
     const runtimeUserAgent = source.type === "web" && source.runtimeUserAgent === true;
     const firstPageResult = yield* fetchOneAlertFeed<{
       readonly feed: DecodedFeed;
@@ -886,7 +895,7 @@ const webAdapter = (
       ),
       runtimeUserAgent,
       validateCached: isDecodedPage,
-      attempts: slowFeedAttempts(ctx.hostingTarget),
+      attempts,
       onNotModified: (cached, reusedAt) => ({
         feed: refreshReusedFeed(cached.feed, reusedAt),
         pageUrls: cached.pageUrls,
@@ -1022,6 +1031,15 @@ const webAdapter = (
             }),
             catch: (cause) =>
               alertError(ctx, url, "Route advisory groups could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "current-advisory-accordion") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeCurrentAdvisoryAccordion(decodeAlertText(bytes), url, ctx.now()),
+              pageUrls: [],
+            }),
+            catch: (cause) => alertError(ctx, url, "Advisory cards could not be decoded", cause),
           });
         }
         if (source.type === "web" && source.parser === "stop-closure-table") {
@@ -1167,7 +1185,7 @@ const webAdapter = (
             ),
             runtimeUserAgent,
             validateCached: isDecodedPage,
-            attempts: slowFeedAttempts(ctx.hostingTarget),
+            attempts,
             onNotModified: (cached, reusedAt) => ({
               feed: refreshReusedFeed(cached.feed, reusedAt),
               pageUrls: cached.pageUrls,

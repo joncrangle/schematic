@@ -276,7 +276,7 @@ export function fetchAgencyAlerts(
     );
     // A source that opted in only leaves a gap, so the others' notices stay current.
     const supplements = unread.filter(
-      ({ source }) => source.type === "rss" && source.partialOnFailure === true,
+      ({ source }) => "partialOnFailure" in source && source.partialOnFailure === true,
     );
     const readFailed =
       missingRequiredSource || stopScopeUnresolved || unread.length > supplements.length;
@@ -288,6 +288,12 @@ export function fetchAgencyAlerts(
       (result) => result.status === "fulfilled" && (result.value.droppedEntities ?? 0) > 0,
     );
     const readIncomplete = declaredPartial || droppedEntities || supplements.length > 0;
+    // An outage proves no absence unless the failed source says the others still do.
+    const absenceProvable =
+      !droppedEntities &&
+      supplements.every(
+        ({ source }) => "retireWhileFailed" in source && source.retireWhileFailed === true,
+      );
     const snapshot = interpretSnapshot(combined, {
       agencyId: options.agencyId,
       now,
@@ -304,9 +310,7 @@ export function fetchAgencyAlerts(
         ? {
             ...snapshot,
             partialRead: true,
-            // An outage proves no absence, so no delivery may retire during one.
-            partialCoverage:
-              declaredPartial && !droppedEntities && supplements.length === 0 ? true : undefined,
+            partialCoverage: absenceProvable ? true : undefined,
           }
         : snapshot,
     );

@@ -248,13 +248,13 @@ silenced. A delivery with no line or route is also silenced while any network
 disruption, degraded included, is current or any severe alert still matches the
 subscriber. A silenced row gets no later all-clear, and a recurrence pushes again.
 
-Recovery requires a complete live snapshot. A partial read means every source
-answered but coverage is incomplete: a source declares `coverage: "partial"`, a
-feed dropped malformed entities, or a `drupal-alert-list` page held content it
-could not read whole. The app shows it as stale. The snapshot also
-carries `partialRead`, and the evaluator sends and records its active severe
-alerts from complete sources with the normal dedupe. It logs
-`partial-read-no-recovery` and sends no recovery or all-clear.
+Recovery requires a complete live snapshot. A partial read means coverage is
+incomplete: a source declares `coverage: "partial"`, a feed dropped malformed
+entities, a `drupal-alert-list` page held content it could not read whole, or a
+source declaring `partialOnFailure` failed. Every other source answered. The app
+shows it as stale. The snapshot also carries `partialRead`, and the evaluator
+sends and records its active severe alerts from complete sources with the normal
+dedupe. It logs `partial-read-no-recovery` and sends no recovery or all-clear.
 
 Notices from a source declaring `coverage: "partial"` are display-only, because
 such sources may rate every notice severe, news posts included. They carry
@@ -263,25 +263,26 @@ entities still pushes its readable severe alerts, and so does a merged alert
 with any copy from a complete source.
 
 A snapshot carries `partialCoverage` when a declared partial source is the only
-gap in an otherwise answered read. An agency with such a source never reads
+gap in an otherwise answered read, or every failed source declares
+`retireWhileFailed`. An agency with a declared partial source never reads
 complete, so it sends no all-clear. Its rows are retired instead: `absent_since`
 marks the first such read in which neither the incident key nor the upstream ID
 appears among active severe alerts, partial-source copies included. A later such
 read at least 24 hours after that marks the row `cleared_silent`, and a
 recurrence pushes again. A sighting or a complete live snapshot resets the
-marker. Stale reads and temporarily partial reads, such as dropped entities,
-change no markers and retire nothing. Only these transitions write. A scheduled
-cycle runs this bookkeeping after every agency has dispatched, with whatever
-query budget remains. A partial read with nothing to push reads subscriptions or
-deliveries only for this bookkeeping. A dropped entity can also change a merged
-alert's content key and send it again.
+marker. Stale reads and temporarily partial reads, such as dropped entities or a
+failed source without that option, change no markers and retire nothing. Only
+these transitions write. A scheduled cycle runs this bookkeeping after every
+agency has dispatched, with whatever query budget remains. A partial read with
+nothing to push reads subscriptions or deliveries only for this bookkeeping. A
+dropped entity can also change a merged alert's content key and send it again.
 
 Any other incomplete read is stale: `snapshot-not-live` means no sends or ledger
-changes. Causes include a failed or unprovisioned source, a failed advisory page,
-a proxy's `Warning` for a last good copy, an outdated board, an empty feed that
-should never be empty, and partial output from a source that does not declare
-partial coverage. Check for these when the app has alerts but the evaluator
-suppresses the snapshot.
+changes. Causes include a failed or unprovisioned source or advisory page
+without `partialOnFailure`, a proxy's `Warning` for a last good copy, an
+outdated board, an empty feed that should never be empty, and partial output
+from a source that does not declare partial coverage. Check for these when the
+app has alerts but the evaluator suppresses the snapshot.
 
 An accepted request has a 60-second TTL. If the device is unreachable until after
 that lifetime, the message may expire despite an `active_sent` ledger row. HTTP

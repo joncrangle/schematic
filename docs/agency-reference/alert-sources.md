@@ -39,10 +39,16 @@ for "the operator might post elsewhere". Reconcile current notices first; a
 fully read source covering them should omit the flag.
 
 A failed source normally fails the whole read, so nothing pushes. Add
-`partialOnFailure: true` to a partial `rss` source that only supplements the
-others: its failure then leaves the read stale and partial. The other sources'
-notices still push, no all-clear is sent, and no delivery retires until it reads
-again.
+`partialOnFailure: true` to a partial `rss` or `web` source that only
+supplements the others: its failure then leaves the read stale and partial. The
+other sources' notices still push, no all-clear is sent, and no delivery retires
+until it reads again. A `web` source with this option is requested once per
+read.
+
+A long failure would then keep suppressing a repeated headline. A `web` source
+that never carries a push itself can also declare `retireWhileFailed: true`:
+while it is failed, a notice that leaves the other sources retires silently after
+a day's absence, and a repeat pushes again. No all-clear is sent.
 
 ## Advisory boards
 
@@ -82,6 +88,10 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
 - **`descriptionField: "tts_description_text"`** when rider text lives there and
   `description_text` holds CMS markup. It falls back to the ordinary description
   when TTS text is absent. Works for protobuf and JSON.
+- **`defaultEffect: "UNKNOWN_EFFECT"`** fills a missing effect so effect rules
+  can rate the alert. Protobuf treats an unrecognised effect value as missing.
+  JSON fills only a missing or null effect, and keeps an unrecognised value as
+  published.
 
 The standard JSON decoder also retains scalar fields from fully qualified
 protobuf extension objects as `sourceFields`, keyed `extension.name.field`.
@@ -552,6 +562,33 @@ listing page is read, and a listing showing more pages is partial, so declare
 empty listing, or an item without a title or link fails. The daemon requires
 `timeZone`.
 
+### `current-advisory-accordion`
+
+Reads an accordion widget (`.accordion`) whose `.widget-title` names
+advisories. Every card is current unless its toggle caption starts with
+`Completed`, `Archived`, `Past` or `Expired`. Rules, headings, and paragraphs
+opening with a wholly bold line separate the notices in a card body: the first
+line is the title. A bold line ending in a colon or a bold paragraph directly
+after a title does not start a notice, and a bare repeat of the previous title is
+ignored, as is all `noscript` content. A section holding only media becomes a
+notice titled with the board heading. Text or media the board holds outside a
+card body, including in a current card header beside its toggle button, becomes a
+notice too. The board heading and archived cards are left out.
+
+No wording is read for route scope, stop scope, dates or impact. Every notice
+carries no routes, sends `stopScoped: false`, has no start or end, carries
+`UNKNOWN_EFFECT` and has the category `current-advisory-accordion`. Rate it with
+a rule matching `sourceField: "category"`; rate it severe, since any listed
+notice may report lost service. This accepts over-alerting, such as an old
+detour reading as a severe systemwide notice.
+
+Every read is partial, so declare `coverage: "partial"`. A page without such a
+board, a board with neither a current card nor another notice, a card missing its
+toggle or body, or a page without its closing tag fails. Beside a machine feed,
+also declare [`partialOnFailure` and `retireWhileFailed`](#agency-level-coverage),
+so that archiving the last current card doesn't stop the feed's pushes or its
+repeats. The daemon takes no parser options.
+
 ### `drupal-alert-list`
 
 Reads a Drupal alerts page with one `main`: every `ul.alert-list` row, plus any
@@ -668,6 +705,13 @@ These run after decoding, for direct and daemon sources alike:
 - **`stopScoped: false`** from a source forbids station scope, whether it would
   come from wording or from stop selectors, and segment scope inferred from
   station names in prose. A denial wins when copies merge.
+- **Partial-bay selections.** An alert whose effect is `NO_SERVICE` or one Core
+  does not map (unstated, `UNKNOWN_EFFECT`, `OTHER_EFFECT`, `NO_EFFECT`,
+  `STOP_MOVED`) reads degraded, whatever its wording or rules say, when it
+  selects only indexed stops and only some bays of each matched station. If it
+  lists routes, they must cover every route at those stations. With
+  `stopScoped: false` it can still read severe from its rules, effect or
+  wording, and never reads below degraded.
 - **Equipment notices** stay station-scoped unless other wording reaches
   further, when the source leaves `stopScoped` unset. A `between A and B` clause
   naming neither of the outage's own stations adds the stations it names, and

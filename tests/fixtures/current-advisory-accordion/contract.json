@@ -1,0 +1,207 @@
+{
+  "source": "https://example.test/riders/advisories",
+  "now": 1795953600000,
+  "notice": {
+    "effect": "UNKNOWN_EFFECT",
+    "category": "current-advisory-accordion",
+    "routeIds": [],
+    "stopScoped": false,
+    "startsAt": 0
+  },
+  "cases": [
+    {
+      "name": "reads every current notice and skips the archive",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3 class=\"x\">Harbour bridge detour</h3><p><strong>Effective Nov.&nbsp;20, 2026</strong></p><p>Routes 7, 8 and RIB2 will detour.</p><p><img alt=\"map\" src=\"/m.png\"></p><p>__________</p><h3>&nbsp;</h3><h3><strong>Pier stop closed</strong></h3><p>For Immediate Release<br> November 25, 2026</p><p>Stop 4521 is closed.</p><hr><p><o:p></o:p><strong>Mill Street work</strong></p><p>Route 12 will detour around the work.</p><ul><li>Use the temporary stop.</li></ul><p>MILL STREET WORK</p></div></div></div></div><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Old fair detour</h3><p>Nov. 1, 2026</p><p>Route 9 was detoured.</p></div></div></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#harbour-bridge-detour",
+          "title": "Harbour bridge detour",
+          "description": "Effective Nov. 20, 2026\nRoutes 7, 8 and RIB2 will detour.\n[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#pier-stop-closed",
+          "title": "Pier stop closed",
+          "description": "For Immediate Release November 25, 2026\nStop 4521 is closed.\n[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#mill-street-work",
+          "title": "Mill Street work",
+          "description": "Route 12 will detour around the work.\nUse the temporary stop.\n[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
+      "name": "treats old, future and impossible dates alike",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Ferry detour</h3><p>Jan. 10, 2020</p><p>Route 4 will detour until Feb. 1, 2020.</p><h3>Quay road work</h3><p>Effective May 3, 2031</p><h3>Mill work</h3><p>Effective November 31, 2026</p></div></div></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#ferry-detour",
+          "title": "Ferry detour",
+          "description": "Jan. 10, 2020\nRoute 4 will detour until Feb. 1, 2020.\n[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#quay-road-work",
+          "title": "Quay road work",
+          "description": "Effective May 3, 2031\n[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#mill-work",
+          "title": "Mill work",
+          "description": "Effective November 31, 2026\n[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
+      "name": "reads nothing from an empty current card",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><p>&nbsp;</p></div></div></div></div><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Old fair detour</h3><p>Nov. 1, 2026</p><p>Route 9 was detoured.</p></div></div></div></div></div></body></html>",
+      "notices": []
+    },
+    {
+      "name": "lists a section holding only media under the board heading",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Quay road work</h3><p>Use the bay.</p><hr><p><img src=\"/n.png\" alt=\"\"></p><hr><iframe src=\"/v\"></iframe></div></div></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#quay-road-work",
+          "title": "Quay road work",
+          "description": "Use the bay.\n[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#sample-transit-advisories",
+          "title": "Sample Transit Advisories",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
+      "name": "numbers different notices that share an identifier",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Detour</h3><p>First street.</p><h3>Detour</h3><p>Second street.</p><h3>Detour</h3><p>First street.</p><h3>Bay 5/6</h3><hr><h3>Bay 5-6</h3></div></div></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#detour",
+          "title": "Detour",
+          "description": "First street.\n[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#detour-2",
+          "title": "Detour",
+          "description": "Second street.\n[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#bay-5-6",
+          "title": "Bay 5/6",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#bay-5-6-2",
+          "title": "Bay 5-6",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
+      "name": "splits at bold titles and bold date lines",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Ferry detour</h3><p>Jan. 10, 2020</p><p>Route 4 will detour.</p><p><strong>Affected stops:</strong></p><p>Quay stop.</p><p><strong>Pier stop closed</strong></p><p>Stop 4521 is closed.</p><p><strong>Nov. 28, 2026</strong></p><p>No ferry link.</p><hr><p><strong>NOV. 28, 2026</strong></p><hr><p><span><b>Dock stop moved</b></span><br>Use the bay.</p></div></div></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#ferry-detour",
+          "title": "Ferry detour",
+          "description": "Jan. 10, 2020\nRoute 4 will detour.\nAffected stops:\nQuay stop.\n[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#pier-stop-closed",
+          "title": "Pier stop closed",
+          "description": "Stop 4521 is closed.\n[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#nov-28-2026",
+          "title": "Nov. 28, 2026",
+          "description": "No ferry link.\n[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#dock-stop-moved-use-the-bay",
+          "title": "Dock stop moved Use the bay.",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
+      "name": "ignores media inside template content",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card\"><div class=\"card-header\"><h2><button type=\"button\"> </button></h2></div><div class=\"card-body\"><h3>A</h3><p><template><img></template></p><hr><p><template><img></template></p></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#a",
+          "title": "A",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
+      "name": "reads text and media held outside a card body",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><p>All service suspended</p><div class=\"card\"><div class=\"card-header\"><h2><button type=\"button\"> </button> Pier closed</h2><p>Use the <b>quay</b>.</p></div><div class=\"collapse\"><span>Ferry paused</span><div class=\"card-body\"><h3>Quay road work</h3></div></div></div><div class=\"card\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2><p>Old header note</p></div><div class=\"card-body\"><h3>Old fair detour</h3></div></div><figure><img src=\"/n.png\" alt=\"\"></figure></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#all-service-suspended",
+          "title": "All service suspended",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#pier-closed",
+          "title": "Pier closed",
+          "description": "Use the quay.\nFerry paused\n[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#sample-transit-advisories",
+          "title": "Sample Transit Advisories",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        },
+        {
+          "id": "https://example.test/riders/advisories#quay-road-work",
+          "title": "Quay road work",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
+      "name": "reads a board notice beside nothing but the archive",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div><strong>All service suspended</strong></div><div class=\"card\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2><p>Old header note</p></div><div class=\"card-body\"><h3>Old fair detour</h3></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#all-service-suspended",
+          "title": "All service suspended",
+          "description": "[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
+      "name": "reads nothing from noscript fallbacks",
+      "html": "<!doctype html><html><body><div class=\"accordion\"><h2 class=\"widget-title\">Sample Transit Advisories</h2><noscript><p>Turn on scripts</p></noscript><div class=\"card\"><div class=\"card-header\"><h2><button type=\"button\"> </button></h2></div><div class=\"card-body\"><h3>Quay detour</h3><p>Buses use Mill Street.<noscript><b>Enable scripts</b> &amp; reload</noscript></p><noscript><img src=\"/pixel.png\"><h3>Script fallback</h3></noscript><ul><li>Use the temporary stop.<noscript><p>Hidden</p></noscript></li></ul><p><noscript><strong>Hidden title</strong></noscript></p></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#quay-detour",
+          "title": "Quay detour",
+          "description": "Buses use Mill Street.\nUse the temporary stop.\n[Advisories](https://example.test/riders/advisories)"
+        }
+      ]
+    },
+    {
+      "name": "fails a page without an advisory board",
+      "html": "<!doctype html><html><body><p>Moved</p></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a board holding only the archive",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Old fair detour</h3><p>Nov. 1, 2026</p><p>Route 9 was detoured.</p></div></div></div></div></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a card without a body",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card\"><div class=\"card-header\"><button>x</button></div></div></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a cut-off page",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3 class=\"x\">Harbour bridge detour</h3><p><strong>Effective Nov.&nbsp;20, 2026</strong></p><p>Routes 7, 8 and RIB2 will detour.</p><p><img alt=\"map\" src=\"/m.png\"></p><p>__________</p><h3>&nbsp;</h3><h3><strong>Pier stop closed</strong></h3><p>For Immediate Release<br> November 25, 2026</p><p>Stop 4521 is closed.</p><hr><p><o:p></o:p><strong>Mill Street work</strong></p><p>Route 12 will detour around the work.</p><ul><li>Use the temporary stop.</li></ul><p>MILL STREET WORK</p></div></div></div></div><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Old fair detour</h3><p>Nov. 1, 2026</p><p>Route 9 was detoured.</p></div></div></div></div>",
+      "error": true
+    }
+  ]
+}

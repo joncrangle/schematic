@@ -373,6 +373,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("connexionz-service-calendar"),
   Schema.Literal("route-alert-cards"),
   Schema.Literal("news-flash-notices"),
+  Schema.Literal("current-advisory-accordion"),
   Schema.Literal("route-accordion-alerts"),
   Schema.Literal("opencities-notices"),
   Schema.Literal("drupal-alert-list"),
@@ -481,6 +482,19 @@ const unsupportedAcceptField = {
  */
 const advisoryBoardField = { advisoryBoard: Schema.optional(Schema.Literal(true)) };
 
+/**
+ * This source only adds to the others, so its failure leaves the read partial
+ * rather than failed and their current notices still push. Opt-in.
+ */
+const partialOnFailureField = { partialOnFailure: Schema.optional(Schema.Literal(true)) };
+const partialOnFailureIssue = (source: {
+  readonly partialOnFailure?: true;
+  readonly coverage?: string;
+}) =>
+  source.partialOnFailure && source.coverage !== "partial"
+    ? { path: ["partialOnFailure"], issue: "requires partial coverage" }
+    : undefined;
+
 /** A provider-selected upstream alert source. Core owns every adapter. */
 const FeedNamespaceSchema = Schema.String.check(Schema.isPattern(/^[a-z][a-z0-9-]*$/));
 export const AlertSourceSchema = Schema.Union([
@@ -510,6 +524,8 @@ export const AlertSourceSchema = Schema.Union([
      * source then reports stale instead of a clean board. Opt-in.
      */
     emptyIsStale: Schema.optional(Schema.Boolean),
+    /** Effect for an alert that states none GTFS-RT decoding recognises. Opt-in. */
+    defaultEffect: Schema.optional(Schema.Literal("UNKNOWN_EFFECT")),
     ...advisoryBoardField,
   }),
   Schema.Struct({
@@ -583,16 +599,11 @@ export const AlertSourceSchema = Schema.Union([
     /** One capture group extracts a locale-neutral identity from an RSS GUID or link. */
     incidentIdentityPattern: Schema.optional(IncidentIdentityPatternSchema),
     ...advisoryBoardField,
-    /**
-     * This source only adds to the others, so its failure leaves the read partial
-     * rather than failed and their current notices still push. Opt-in.
-     */
-    partialOnFailure: Schema.optional(Schema.Literal(true)),
+    ...partialOnFailureField,
   }).check(
     Schema.makeFilter((source) => {
-      if (source.partialOnFailure && source.coverage !== "partial") {
-        return { path: ["partialOnFailure"], issue: "requires partial coverage" };
-      }
+      const partialOnFailure = partialOnFailureIssue(source);
+      if (partialOnFailure) return partialOnFailure;
       if (source.incidentIdentityPattern !== undefined && source.languageGroup === undefined) {
         return {
           path: ["incidentIdentityPattern"],
@@ -646,8 +657,18 @@ export const AlertSourceSchema = Schema.Union([
      * Unset means postings are never aged out.
      */
     maxAgeMinutes: Schema.optional(RssMaxAgeMinutesSchema),
+    ...partialOnFailureField,
+    /**
+     * While this source is failed, absent notices from the others still retire
+     * silently, so a repeat pushes again. Opt-in.
+     */
+    retireWhileFailed: Schema.optional(Schema.Literal(true)),
   }).check(
     Schema.makeFilter((source) => {
+      const partialOnFailure = partialOnFailureIssue(source);
+      if (partialOnFailure) return partialOnFailure;
+      if (source.retireWhileFailed && !source.partialOnFailure)
+        return { path: ["retireWhileFailed"], issue: "requires partialOnFailure" };
       if (source.stopNames !== undefined && source.parser !== "heading-service-notices")
         return { path: ["stopNames"], issue: "requires heading-service-notices" };
       if (source.publicationReference !== undefined && source.parser !== "heading-service-notices")
