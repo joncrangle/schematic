@@ -53,7 +53,7 @@ export function readStationCallStatus(
   walkFeedMessage(bytes, {
     onEntity: (entity) => {
       const { entityId, updates } = readEntity(entity, options);
-      // Parse every update first, so a malformed entity changes no status.
+      // Parse every update first, so a malformed entity adds nothing to listed, deleted or skipped.
       const trips = updates.map((update) => readTripUpdate(update, entityId, tripRoutes, options));
       for (const trip of trips) {
         const tripId = trip.tripId.trim();

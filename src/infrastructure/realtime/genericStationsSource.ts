@@ -130,7 +130,8 @@ function mergeStationArrivals(
     for (const [stopId, predictions] of source) {
       const byIdentity = byStop.get(stopId) ?? new Map<string, ArrivalPrediction>();
       for (const prediction of predictions) {
-        const identity = `${prediction.tripId}\u0000${prediction.routeId}\u0000${prediction.directionId}`;
+        // The sequence keeps a loop trip's visits to one stop apart.
+        const identity = `${prediction.tripId}\u0000${prediction.routeId}\u0000${prediction.directionId}\u0000${prediction.stopSequence}`;
         byIdentity.set(identity, prediction);
       }
       byStop.set(stopId, byIdentity);
@@ -816,12 +817,17 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const partial = firstError !== undefined || vehiclesFailed;
     let retains: StationArrivalsResult["retains"];
     if (partial) {
-      const statuses = usable.map((feed) => feed.callStatus());
-      retains = (call) =>
-        !cancelledTripIds.has(call.tripId) &&
-        !statuses.some((status) => status.withdraws(call)) &&
-        // An unlisted trip is gone only when no unread trip feed could still list it.
-        (firstError !== undefined || statuses.some((status) => status.lists(call)));
+      let statuses: ReturnType<typeof readStationCallStatus>[] | undefined;
+      retains = (call) => {
+        if (cancelledTripIds.has(call.tripId)) return false;
+        // Built on the first check, so a cold isolate with no retained rows skips the walk.
+        statuses ??= usable.map((feed) => feed.callStatus());
+        return (
+          !statuses.some((status) => status.withdraws(call)) &&
+          // An unlisted trip is gone only when no unread trip feed could still list it.
+          (firstError !== undefined || statuses.some((status) => status.lists(call)))
+        );
+      };
     }
     if (!partial && !usesStaticPredictions) {
       yield* Effect.promise(() =>
