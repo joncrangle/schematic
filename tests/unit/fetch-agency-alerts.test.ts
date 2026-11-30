@@ -279,6 +279,55 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     },
   );
 
+  it.each(["protobuf", "json"] as const)(
+    "judges a trip's canonical route against the seed, not the raw exclude list, in %s",
+    async (format) => {
+      const entities = [
+        { id: "trip", selectors: [{ tripId: "our-trip" }] },
+        { id: "raw", selectors: [{ routeId: "A" }] },
+      ];
+      const body =
+        format === "protobuf"
+          ? new Uint8Array(
+              encodeFeed(
+                NOW / 1000,
+                entities.map((entity) => encodeAlertEntity({ effect: 1, ...entity })),
+              ),
+            )
+          : JSON.stringify({
+              header: { gtfs_realtime_version: "2.0", timestamp: NOW / 1000 },
+              entity: entities.map(({ id, selectors }) => ({
+                id,
+                alert: {
+                  effect: 1,
+                  informed_entity: selectors.map((selector) =>
+                    "tripId" in selector
+                      ? { trip: { trip_id: selector.tripId } }
+                      : { route_id: selector.routeId },
+                  ),
+                },
+              })),
+            });
+      const snapshot = await Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources: [{ type: "gtfs-rt", url: `https://sample.test/canonical.${format}`, format }],
+          includedRouteIds: ["B"],
+          excludedRouteIds: ["A"],
+          getSourceAgencyScope: () =>
+            Effect.succeed({ routeIds: new Set(["A"]), stopIds: new Set<string>() }),
+          getRoutesForTrips: () =>
+            Effect.succeed(new Map([["our-trip", { routeId: "A", directionId: 0 }]])),
+          fetch: vi.fn(async () => new Response(body)),
+          now: () => NOW,
+          timeZone: "UTC",
+          hostingTarget: "self-hosted",
+        }),
+      );
+      expect(snapshot.alerts).toMatchObject([{ id: "trip", affectedRouteIds: ["A"] }]);
+    },
+  );
+
   it.each([{ includedRouteIds: undefined }, { includedRouteIds: ["A"] }])(
     "rejects another operator's selector from a shared JSON alert feed, include=$includedRouteIds",
     async ({ includedRouteIds }) => {

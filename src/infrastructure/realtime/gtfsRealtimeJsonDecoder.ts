@@ -126,7 +126,7 @@ export function decodeGtfsRealtimeJsonAlertFeed(
       ),
     ),
     Effect.flatMap(({ feed, payload }) => scopeSharedEntities(feed, payload, shared)),
-    Effect.map(({ feed, payload, incomplete }) => {
+    Effect.map(({ feed, payload, incomplete, tripRoute }) => {
       const decoded = decodeValidatedGtfsRealtimeJsonAlerts(
         feed,
         now,
@@ -135,6 +135,7 @@ export function decodeGtfsRealtimeJsonAlertFeed(
         agencyLocale,
         sourceLanguage,
         sourceScope,
+        tripRoute,
       );
       const raw = payload as { entity?: { is_deleted?: boolean; alert?: unknown }[] };
       const entities = (raw.entity ?? []).filter((entity) => !entity.is_deleted && entity.alert);
@@ -165,7 +166,10 @@ export interface SharedJsonFeed {
 
 /** Drops other routes' selectors, and any alert left with none, keeping both views aligned. */
 function scopeSharedEntities(feed: FeedMessage, payload: unknown, shared?: SharedJsonFeed) {
-  if (!shared) return Effect.succeed({ feed, payload, incomplete: false });
+  if (!shared) {
+    const tripRoute: TripRouteResolver = () => undefined;
+    return Effect.succeed({ feed, payload, incomplete: false, tripRoute });
+  }
   const id = (value: string | null | undefined) =>
     namespaceFeedId(value?.trim() ?? "", shared.idNamespace) || undefined;
   const tripIds = (feed.entity ?? []).flatMap((entity) =>
@@ -215,10 +219,13 @@ function scopeSharedEntities(feed: FeedMessage, payload: unknown, shared?: Share
         feed: { ...feed, entity: kept.map(({ entity }) => entity) },
         payload: { ...raw, entity: kept.map(({ index }) => raw.entity?.[index]) },
         incomplete,
+        tripRoute: (tripId: string): string | undefined => trips.get(id(tripId) ?? "")?.routeId,
       };
     }),
   );
 }
+
+type TripRouteResolver = (tripId: string) => string | undefined;
 
 export function decodeValidatedGtfsRealtimeJsonAlerts(
   feed: FeedMessage,
@@ -228,6 +235,7 @@ export function decodeValidatedGtfsRealtimeJsonAlerts(
   agencyLocale: string = DEFAULT_UI_LOCALE,
   sourceLanguage?: string,
   sourceScope = "gtfs-rt-json",
+  tripRoute?: TripRouteResolver,
 ): DecodedFeed {
   const timestamp = epochMillis(feed.header.timestamp, now);
   const alerts = (feed.entity ?? []).flatMap((entity) => {
@@ -242,6 +250,7 @@ export function decodeValidatedGtfsRealtimeJsonAlerts(
         agencyLocale,
         sourceLanguage,
         sourceScope,
+        tripRoute,
       ),
     ];
   });
@@ -266,6 +275,7 @@ function toGenericAlert(
   agencyLocale: string = DEFAULT_UI_LOCALE,
   sourceLanguage?: string,
   sourceScope = "gtfs-rt-json",
+  tripRoute?: TripRouteResolver,
 ): GenericAlert {
   const toRanges = (
     periods: readonly Schema.Schema.Type<typeof ActivePeriodSchema>[] | null | undefined,
@@ -286,16 +296,17 @@ function toGenericAlert(
     impact: toRanges(alert.impact_period),
   });
   const timing = summarizeAlertPeriods(selectedPeriods, feedTimestamp);
-  const routeIds = uniqueNonBlank(
-    (alert.informed_entity ?? []).map(
-      (selector) => selector.route_id?.trim() || selector.trip?.route_id,
-    ),
-  );
+  // A route named by the selector itself wins over one resolved from its trip.
+  const selectedRoute = (selector: Schema.Schema.Type<typeof EntitySelectorSchema>) =>
+    selector.route_id?.trim() ||
+    selector.trip?.route_id?.trim() ||
+    tripRoute?.(selector.trip?.trip_id?.trim() ?? "");
+  const routeIds = uniqueNonBlank((alert.informed_entity ?? []).map(selectedRoute));
   const affectedStations = uniqueNonBlank(
     (alert.informed_entity ?? []).map((selector) => selector.stop_id),
   );
   const targets = (alert.informed_entity ?? []).flatMap((selector) => {
-    const routeId = selector.route_id?.trim() || selector.trip?.route_id?.trim() || undefined;
+    const routeId = selectedRoute(selector) || undefined;
     const stopId = selector.stop_id?.trim() || undefined;
     return routeId || stopId
       ? [

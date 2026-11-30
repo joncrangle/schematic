@@ -1031,6 +1031,31 @@ describe("gtfsRealtimeDecoder (Core, D1)", () => {
       expect(decoded.alerts[0]?.endsAt).toBe(1_700_003_600_000);
     });
 
+    it("carries a trip's resolved route into routeIds and targets of a shared JSON alert", async () => {
+      const decoded = await Effect.runPromise(
+        decodeGtfsRealtimeJsonAlertFeed(
+          jsonFeed({ informed_entity: [{ trip: { trip_id: "t1" }, stop_id: "S" }] }),
+          1_700_000_000_000,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          {
+            scope: { routeIds: new Set(["A"]), stopIds: new Set(["S"]) },
+            idNamespace: "north",
+            getRoutesForTrips: () =>
+              Effect.succeed(new Map([["north:t1", { routeId: "A", directionId: 0 }]])),
+          },
+        ),
+      );
+
+      expect(decoded.alerts[0]).toMatchObject({
+        routeIds: ["A"],
+        targets: [{ routeId: "A", stopId: "S" }],
+      });
+    });
+
     it("builds stable source-scoped ids when a JSON alert entity has no id", async () => {
       const payload = jsonFeed(
         { header_text: { translation: [{ text: "Unnumbered service alert" }] } },

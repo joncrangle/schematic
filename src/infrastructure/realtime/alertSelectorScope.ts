@@ -20,7 +20,8 @@ export function admitsAlertSelector(scope: SourceAgencyScope, selector: AlertSel
     if (!included) return true;
   }
   if (routeId) {
-    if (scope.excludedRouteIds?.has(routeId)) return false;
+    // The exclude list holds raw feed ids, so it cannot judge a canonical trip route.
+    if (!selector.routeFromTrip && scope.excludedRouteIds?.has(routeId)) return false;
     if (!included || selector.routeFromTrip) return scope.routeIds.has(routeId);
     return included.has(routeId);
   }
