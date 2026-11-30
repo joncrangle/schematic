@@ -602,7 +602,7 @@ export const AlertSourceSchema = Schema.Union([
     omitRepublishedNotices: Schema.optional(Schema.Boolean),
     /** Operator-published route names used by heading-led and service announcement boards. */
     routeNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
-    /** Published stop aliases for heading and calendar notices, keyed by station name or stop ID. */
+    /** Published title aliases for heading-led notices, keyed by station name or feed stop ID. */
     stopNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
     /** Fixed, externally verified year and validity window for yearless source dates. */
     publicationReference: Schema.optional(PublicationReferenceSchema),
@@ -623,14 +623,8 @@ export const AlertSourceSchema = Schema.Union([
     maxAgeMinutes: Schema.optional(RssMaxAgeMinutesSchema),
   }).check(
     Schema.makeFilter((source) => {
-      if (
-        source.stopNames !== undefined &&
-        !["heading-service-notices", "connexionz-service-calendar"].includes(source.parser)
-      )
-        return {
-          path: ["stopNames"],
-          issue: "requires heading-service-notices or connexionz-service-calendar",
-        };
+      if (source.stopNames !== undefined && source.parser !== "heading-service-notices")
+        return { path: ["stopNames"], issue: "requires heading-service-notices" };
       if (source.publicationReference !== undefined && source.parser !== "heading-service-notices")
         return { path: ["publicationReference"], issue: "requires heading-service-notices" };
       if (source.clearStatementNames !== undefined && source.parser !== "heading-service-notices")
@@ -646,14 +640,13 @@ export const AlertSourceSchema = Schema.Union([
           "stop-closure-table",
           "route-station-advisories",
           "calendar-posting-advisories",
-          "connexionz-service-calendar",
           "route-alert-cards",
         ].includes(source.parser)
       ) {
         return {
           path: ["routeNames"],
           issue:
-            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, route-alert-cards, and connexionz-service-calendar",
+            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, and route-alert-cards",
         };
       }
       return undefined;

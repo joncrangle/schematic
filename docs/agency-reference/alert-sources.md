@@ -422,32 +422,13 @@ stated days. An alert's title is its bold headline, and an `Effective until`,
 `Effective from` or dated range line sets its period. An unreadable date keeps
 the notice visible and marks the read partial.
 
-Each row gets one category, so interpretation rules can rate the source:
-`Stop notice` (also `stopScoped`), `Service loss` when the text states that
-service is lost, and otherwise `Service calendar`. Give all three at least
-degraded and `Service loss` severe. Loss is a broad pattern, such as `no … service`
-or `no buses`, `not running`, `suspended`, `cancelled`, `closed` or
-`out of service`, not a list of exact phrases.
-
-A row is stop-scoped only when it says nothing beyond a restriction `at this
-stop`, `at this location`, `at stop #N` or at a `stopNames` alias, optionally
-beside an effective line or `Use … instead`. Wording such as `at any stop`, `all
-stops`, `systemwide`, `citywide`, a detour, a delay, or a time, weekday or
-holiday after `at` is never stop-scoped.
-
-An amendment is route-scoped only when its whole service cell, ignoring case and
-trailing punctuation, is `No Route N service`, `Route N detour` (optionally
-`on <street>`, ending in a street suffix), `No service on Routes <list>`,
-`Routes <list> detour` or `Routes <list> delayed`. A list joins route numbers or
-`routeNames` aliases with commas, `and` or `&`. Everything else, including an
-extra sentence, is systemwide. An alert row is scoped by its route cell, and is
-systemwide unless every item is a route number or declared alias; the cell then
-appears in the description.
-
-This accepts over-alerting, such as a stop closure worded another way reading as
-severe, in exchange for not narrowing or understating a disruption. The daemon
-accepts the same `routeNames` and `stopNames`, requires `timeZone` and emits
-`expires_at` for a stated end.
+No row is classified by its wording, and no route or stop is read from free
+text. Every notice carries no routes or stops, so it is systemwide, and the
+category `Service calendar`; an alert row's route cell appears in the
+description. Rate that category as a severe suspension. This accepts
+over-alerting, such as a single stop closure reading as a severe systemwide
+notice, in exchange for not narrowing or understating a disruption. The daemon
+requires `timeZone` and emits `expires_at` for a stated end.
 
 ### `route-alert-cards`
 

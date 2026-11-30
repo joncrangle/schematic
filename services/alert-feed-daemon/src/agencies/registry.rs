@@ -219,8 +219,6 @@ pub enum ConfiguredParser {
     },
     ConnexionzServiceCalendar {
         time_zone: Zone,
-        route_names: std::collections::BTreeMap<String, Vec<String>>,
-        stop_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     RouteAlertCards {
         time_zone: Zone,
@@ -312,15 +310,9 @@ pub fn parse_registry_config_with_secrets(
                 feed.id
             ));
         }
-        if feed.stop_names.0.is_some()
-            && !matches!(
-                feed.parser,
-                ParserKind::HeadingServiceNotices | ParserKind::ConnexionzServiceCalendar
-            )
+        if feed.stop_names.0.is_some() && !matches!(feed.parser, ParserKind::HeadingServiceNotices)
         {
-            return Err(
-                "stopNames requires heading-service-notices or connexionz-service-calendar".into(),
-            );
+            return Err("stopNames requires heading-service-notices".into());
         }
         if feed.publication_reference.0.is_some()
             && !matches!(feed.parser, ParserKind::HeadingServiceNotices)
@@ -343,12 +335,11 @@ pub fn parse_registry_config_with_secrets(
                     | ParserKind::RouteStatusTable
                     | ParserKind::RouteStationAdvisories
                     | ParserKind::CalendarPostingAdvisories
-                    | ParserKind::ConnexionzServiceCalendar
                     | ParserKind::RouteAlertCards
             )
         {
             return Err(
-                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, route-alert-cards, and connexionz-service-calendar"
+                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, and route-alert-cards"
                     .into(),
             );
         }
@@ -601,8 +592,7 @@ pub fn parse_registry_config_with_secrets(
                         | ParserKind::RouteStatusTable
                         | ParserKind::RouteStationAdvisories
                         | ParserKind::CalendarPostingAdvisories
-                        | ParserKind::RouteAlertCards
-                        | ParserKind::ConnexionzServiceCalendar => {
+                        | ParserKind::RouteAlertCards => {
                             let route_names: std::collections::BTreeMap<String, Vec<String>> =
                                 match feed.route_names.0.as_ref() {
                                     Some(value) => serde_json::from_value(value.clone())
@@ -687,40 +677,6 @@ pub fn parse_registry_config_with_secrets(
                                         route_names,
                                     }
                                 }
-                                ParserKind::ConnexionzServiceCalendar => {
-                                    let zone = decode_required_option::<String>(
-                                        feed.time_zone.0.as_ref(),
-                                        "timeZone",
-                                        &feed.id,
-                                    )?;
-                                    let stop_names: std::collections::BTreeMap<
-                                        String,
-                                        Vec<String>,
-                                    > = feed
-                                        .stop_names
-                                        .0
-                                        .as_ref()
-                                        .map(|value| serde_json::from_value(value.clone()))
-                                        .transpose()
-                                        .map_err(|e| e.to_string())?
-                                        .unwrap_or_default();
-                                    if stop_names.iter().any(|(id, names)| {
-                                        id.trim().is_empty()
-                                            || names.is_empty()
-                                            || names.iter().any(|n| n.trim().is_empty())
-                                    }) {
-                                        return Err(
-                                            "stopNames must contain nonblank stop IDs and names"
-                                                .into(),
-                                        );
-                                    }
-                                    ConfiguredParser::ConnexionzServiceCalendar {
-                                        time_zone: Zone::from_str(&zone)
-                                            .map_err(|_| "invalid timeZone")?,
-                                        route_names,
-                                        stop_names,
-                                    }
-                                }
                                 _ => ConfiguredParser::ServiceAnnouncementBoard { route_names },
                             }
                         }
@@ -731,6 +687,16 @@ pub fn parse_registry_config_with_secrets(
                                 &feed.id,
                             )?;
                             ConfiguredParser::NewsFlashNotices {
+                                time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
+                            }
+                        }
+                        ParserKind::ConnexionzServiceCalendar => {
+                            let zone = decode_required_option::<String>(
+                                feed.time_zone.0.as_ref(),
+                                "timeZone",
+                                &feed.id,
+                            )?;
+                            ConfiguredParser::ConnexionzServiceCalendar {
                                 time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
                             }
                         }

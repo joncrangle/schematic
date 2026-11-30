@@ -14,7 +14,6 @@ pub mod route_station_advisories;
 pub mod route_status_table;
 pub mod rss;
 pub mod service_announcements;
-pub mod service_notice_wording;
 pub mod strip_html;
 pub mod vendor_json;
 

@@ -484,17 +484,11 @@ fn scrape_configured_feed(
                 crate::parsers::route_status_table::scrape(&client, &feed.upstream_url, route_names)
                     .await
             }
-            registry::ConfiguredParser::ConnexionzServiceCalendar {
-                time_zone,
-                route_names,
-                stop_names,
-            } => {
+            registry::ConfiguredParser::ConnexionzServiceCalendar { time_zone } => {
                 crate::parsers::connexionz_service_calendar::scrape(
                     &client,
                     &feed.upstream_url,
                     *time_zone,
-                    route_names,
-                    stop_names,
                 )
                 .await
             }

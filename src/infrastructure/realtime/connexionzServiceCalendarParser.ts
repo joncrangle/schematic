@@ -1,16 +1,6 @@
 import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
 import { stripHtml } from "./stripHtml";
 import { parseWallClock } from "./wallClock";
-import {
-  assertClosedDocument,
-  cellRouteLabels,
-  isRouteNumber,
-  isStopOnlyNotice,
-  routeList,
-  SERVICE_LOSS_CATEGORY,
-  statesServiceLoss,
-  STOP_NOTICE_CATEGORY,
-} from "./serviceNoticeWording";
 import type { DecodedFeed, GenericAlert } from "./gtfsRealtimeDecoder";
 
 type Node = DefaultTreeAdapterTypes.Node;
@@ -18,6 +8,7 @@ type Element = DefaultTreeAdapterTypes.Element;
 
 /** Marks every calendar row so interpretation rules can address this source alone. */
 const CALENDAR_CATEGORY = "Service calendar";
+const CLOSED_DOCUMENT = /<\/html\s*>(?:\s|<!--[\s\S]*?-->)*$/iu;
 /** Dates are month first, as the published United States boards write them. */
 const DATE = "(\\d{1,2}/\\d{1,2}/\\d{4})";
 const RANGE_JOIN = "\\s*(?:-|–|to|until|through)\\s*";
@@ -97,53 +88,18 @@ function period(
   }
 }
 
-type RouteNames = Readonly<Record<string, readonly string[]>>;
-
-const declaredRoutes = (label: string, routeNames: RouteNames) =>
-  Object.entries(routeNames)
-    .filter(([, aliases]) => aliases.some((alias) => alias.toLowerCase() === label.toLowerCase()))
-    .map(([id]) => id);
-
-const isRoute = (label: string, routeNames: RouteNames) =>
-  isRouteNumber(label) || declaredRoutes(label, routeNames).length > 0;
-
-function routeIds(labels: readonly string[], routeNames: RouteNames): string[] {
-  const ids = labels.flatMap((label) => {
-    const declared = declaredRoutes(label, routeNames);
-    // An undeclared route number keeps its published scope.
-    return declared.length > 0 ? declared : [label];
-  });
-  return [...new Set(ids)].sort();
-}
-
-/** An alert's route cell scopes it only when every item is a route. */
-function routeCellIds(cell: string, routeNames: RouteNames): string[] {
-  const labels = routeList(cell.replace(/\s*[/\n]\s*/gu, ", "))
-    .map((label) => label.replace(/^routes?\s+/iu, "").trim())
-    .filter(Boolean);
-  return labels.every((label) => isRoute(label, routeNames)) ? routeIds(labels, routeNames) : [];
-}
-
-const categoryFields = (category: string) => ({ category, sourceFields: { category } });
-
-function noticeFields(lines: readonly string[], stopNames: readonly string[], routes = "") {
-  if (isStopOnlyNotice(lines, stopNames, routes))
-    return { ...categoryFields(STOP_NOTICE_CATEGORY), stopScoped: true as const };
-  const loss = statesServiceLoss([routes, ...lines].join("\n"));
-  return categoryFields(loss ? SERVICE_LOSS_CATEGORY : CALENDAR_CATEGORY);
-}
-
-/** Reads the amendment and alert tables of a Connexionz `ServiceCalendar.aspx` page. */
+/**
+ * Reads the amendment and alert tables of a Connexionz `ServiceCalendar.aspx` page.
+ * Free text is never read for route or stop scope, so every notice stays systemwide.
+ */
 export function decodeConnexionzServiceCalendar(
   html: string,
   source: string,
   now: number,
   timeZone: string,
-  routeNames: RouteNames = {},
-  stopNames: Readonly<Record<string, readonly string[]>> = {},
 ): DecodedFeed {
-  const knownStops = Object.values(stopNames).flat();
-  assertClosedDocument(html);
+  // A page cut off in transit lacks its closing tag and must not read as complete.
+  if (!CLOSED_DOCUMENT.test(html)) throw new Error("Truncated service page");
   if (html.match(/<table\b/giu)?.length !== html.match(/<\/table\s*>/giu)?.length)
     throw new Error("Truncated service calendar table");
   const tables = elements(parse(html), "table");
@@ -162,11 +118,21 @@ export function decodeConnexionzServiceCalendar(
   const alerts: GenericAlert[] = [];
   const seen = new Map<string, number>();
   let partial = false;
-  const add = (key: string, alert: Omit<GenericAlert, "id" | "updatedAt">) => {
+  const add = (
+    key: string,
+    alert: Pick<GenericAlert, "title" | "description" | "startsAt" | "endsAt">,
+  ) => {
     const count = (seen.get(key) ?? 0) + 1;
     seen.set(key, count);
     const id = `${source}#${key}${count > 1 ? `:${count}` : ""}`;
-    alerts.push({ ...alert, id, updatedAt: now });
+    alerts.push({
+      ...alert,
+      id,
+      routeIds: [],
+      category: CALENDAR_CATEGORY,
+      sourceFields: { category: CALENDAR_CATEGORY },
+      updatedAt: now,
+    });
   };
 
   for (const [dateCell, serviceCell] of amendments) {
@@ -179,11 +145,6 @@ export function decodeConnexionzServiceCalendar(
     add(`amendment:${date}:${service}`, {
       title: `${service} (${date})`,
       description: `Service amendment for ${date}: ${service}`,
-      ...noticeFields([service], knownStops),
-      routeIds: routeIds(
-        cellRouteLabels(service, (label) => isRoute(label, routeNames)),
-        routeNames,
-      ),
       ...(window ?? { startsAt: 0 }),
     });
   }
@@ -205,9 +166,8 @@ export function decodeConnexionzServiceCalendar(
     const titleLine = lines.indexOf(title);
     const published = label.replace(/\s+/gu, " ");
     const body = lines.filter((_, index) => index !== titleLine);
-    const scope = routeCellIds(label, routeNames);
-    // A systemwide notice keeps the route cell's wording visible.
-    if (scope.length === 0 && published) body.unshift(`Routes: ${published}`);
+    // The route cell stays visible as wording, without scoping the notice.
+    if (published) body.unshift(`Routes: ${published}`);
     const description = body.join("\n");
     const effective = lines.find((line) => /^effective\b/iu.test(line));
     let window: { startsAt: number; endsAt?: number } | undefined = { startsAt: 0 };
@@ -223,9 +183,7 @@ export function decodeConnexionzServiceCalendar(
     add(`alert:${published}:${title}`, {
       title,
       ...(description ? { description } : {}),
-      routeIds: scope,
       ...(window ?? { startsAt: 0 }),
-      ...noticeFields([title, ...lines], knownStops, published),
     });
   }
 
