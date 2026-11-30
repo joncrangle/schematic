@@ -10,6 +10,8 @@ export interface AlertDirectionalScopePattern {
 export interface AlertStopClosurePattern {
   /** Captures what a whole notice says has no service. */
   readonly closure: RegExp;
+  /** A whole text saying only that manifest-identified stops are closed or moved. */
+  readonly identifiedClosure: RegExp;
   /** Captured text that identifies a stop without a station lookup. */
   readonly stop: RegExp;
   /** Closing text that adds no further loss of service. */
@@ -34,6 +36,23 @@ export interface AlertLanguageCatalog {
   /** Optional operator prose patterns used to infer a directional advisory scope. */
   readonly directionalScopePatterns?: readonly AlertDirectionalScopePattern[];
 }
+
+// A place is bounded to a street shape, so free prose can't hide a wider loss inside it.
+const PLACE_WORD = String.raw`(?!(?:all|and|bus(?:es)?|cancell?ed|closed|no|not|routes?|service|suspended)\b)(?:(?:st|mt|dr)\.|[\p{L}\p{N}'’-]+)`;
+const STREET = String.raw`(?:${PLACE_WORD}[ \t]+){1,4}?(?:st|street|av|ave|avenue|rd|road|dr|drive|blvd|boulevard|way|lane|ln|crescent|cres|court|ct|place|pl|trail|tr|parkway|pkwy|highway|hwy)\b\.?(?:[ \t]+(?:n|s|e|w|ne|nw|se|sw)\b)?`;
+const PLACE = String.raw`${STREET}(?:\s*(?:@|&|/|\b(?:at|before|after|opposite)\b)\s*${STREET})?`;
+const NUMBERED_STOP = String.raw`(?:the\s+)?(?:bus\s+)?stops?\s*#?\s*\d+[a-z]?(?:(?:\s*[,&]|\s+and\b)\s*(?:and\s+)?(?:stop\s*)?#\s*\d+[a-z]?)*`;
+const STOP_PLACE = String.raw`(?:\s+at\s+${PLACE}|\s*\(\s*${PLACE}\s*\))?`;
+const CLOSED = String.raw`(?:(?:has been|have been|will be|was|were|has|have|is|are)\s+)?(?:(?:temporarily|permanently)\s+)?(?:closed|moved|relocated|removed)`;
+const IDENTIFIED_CLOSURE_EN = new RegExp(
+  `^(?:stop notice:\\s*)?(?:${[
+    `${NUMBERED_STOP}${STOP_PLACE}\\s+${CLOSED}`,
+    `(?:${PLACE}\\s*)?\\(\\s*\\d+\\s*\\)\\s*stop closure`,
+    `no service at\\s+${NUMBERED_STOP}${STOP_PLACE}`,
+    String.raw`(?:temporary\s+)?(?:bus\s+)?stop (?:closures?|closed)`,
+  ].join("|")})$`,
+  "iu",
+);
 
 /** Protocol-level GTFS effect names and their normalized alert semantics. */
 export const STRUCTURED_ALERT_EFFECTS: Readonly<Record<string, AlertInterpretationRule["result"]>> =
@@ -143,6 +162,7 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
     stopClosurePatterns: [
       {
         closure: /^(?:stop notice:\s*)?no service at\s+(.+)$/is,
+        identifiedClosure: IDENTIFIED_CLOSURE_EN,
         stop: /^(?:this (?:bus )?(?:stop|station)|(?:the )?(?:bus )?stop\s*#?\s*\d+[a-z]?|(?:(?:this|the) )?(?:(?:(?:north|south|east|west)[\s-]*bound|upper|lower) )?platform(?:\s*#?\s*\d+[a-z]?)?|(?:the )?platforms\s*#?\s*\d+)$/i,
         harmlessEnding:
           /(?:(?:^|[.!;,\n]|\s[-–—])\s*(?:please\s+)?use\s+(?:the\s+)?(?:bus\s+)?stop\s*#?\s*\d+[a-z]?\s+instead|(?:^|\s+)(?:due to|because of)\s+(?:(?:road|utility|sidewalk|water ?main)\s+)?(?:construction|repairs?|maintenance|road ?works?|work|weather)|[.!])$/i,
