@@ -1,0 +1,711 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1360,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Washington Blvd",
+      "color": "#E2442E",
+      "points": [
+        {
+          "x": 1360,
+          "y": 280
+        },
+        {
+          "x": 1200,
+          "y": 440
+        },
+        {
+          "x": 1120,
+          "y": 520
+        },
+        {
+          "x": 1040,
+          "y": 520
+        },
+        {
+          "x": 680,
+          "y": 880
+        },
+        {
+          "x": 560,
+          "y": 880
+        },
+        {
+          "x": 200,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Inglewood Blvd",
+      "color": "#9D3782",
+      "points": [
+        {
+          "x": 1160,
+          "y": 960
+        },
+        {
+          "x": 1040,
+          "y": 960
+        },
+        {
+          "x": 960,
+          "y": 880
+        },
+        {
+          "x": 560,
+          "y": 880
+        },
+        {
+          "x": 440,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Crosstown",
+      "color": "#1C5183",
+      "points": [
+        {
+          "x": 900,
+          "y": 200
+        },
+        {
+          "x": 780,
+          "y": 320
+        },
+        {
+          "x": 780,
+          "y": 360
+        },
+        {
+          "x": 1160,
+          "y": 740
+        },
+        {
+          "x": 1160,
+          "y": 960
+        },
+        {
+          "x": 1240,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Jefferson Blvd",
+      "color": "#FFF734",
+      "points": [
+        {
+          "x": 1360,
+          "y": 280
+        },
+        {
+          "x": 1360,
+          "y": 600
+        },
+        {
+          "x": 1160,
+          "y": 800
+        },
+        {
+          "x": 1160,
+          "y": 960
+        },
+        {
+          "x": 1040,
+          "y": 1080
+        },
+        {
+          "x": 680,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Sepulveda Blvd",
+      "color": "#F17C35",
+      "points": [
+        {
+          "x": 480,
+          "y": 120
+        },
+        {
+          "x": 480,
+          "y": 280
+        },
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 920,
+          "y": 720
+        },
+        {
+          "x": 1160,
+          "y": 960
+        },
+        {
+          "x": 1160,
+          "y": 1100
+        },
+        {
+          "x": 1300,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Culver Blvd",
+      "color": "#17A8E6",
+      "points": [
+        {
+          "x": 1200,
+          "y": 440
+        },
+        {
+          "x": 1120,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 1000
+        },
+        {
+          "x": 440,
+          "y": 1000
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ucla-gateway",
+      "name": "UCLA Gateway Plaza",
+      "x": 480,
+      "y": 120,
+      "lines": ["6"],
+      "label": {
+        "x": 505,
+        "y": 120,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "century-city",
+      "name": "Century City",
+      "x": 900,
+      "y": 200,
+      "lines": ["3"],
+      "label": {
+        "x": 925,
+        "y": 200,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "westwood-pico",
+      "name": "Westwood & Pico",
+      "x": 780,
+      "y": 320,
+      "lines": ["3"],
+      "label": {
+        "x": 755,
+        "y": 320,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sepulveda-expo",
+      "name": "Sepulveda & Exposition",
+      "x": 600,
+      "y": 400,
+      "lines": ["6"],
+      "label": {
+        "x": 575,
+        "y": 400,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fairfax-washington",
+      "name": "Fairfax & Washington",
+      "x": 1360,
+      "y": 280,
+      "lines": ["1", "4"],
+      "label": {
+        "x": 1360,
+        "y": 248,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "culver-city-station",
+      "name": "Culver City Station",
+      "x": 1200,
+      "y": 440,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 1175,
+        "y": 428,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "downtown-culver-city",
+      "name": "Downtown Culver City",
+      "x": 1120,
+      "y": 520,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 1145,
+        "y": 525,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "culver-sepulveda",
+      "name": "Culver & Sepulveda",
+      "x": 920,
+      "y": 720,
+      "lines": ["6", "7"],
+      "label": {
+        "x": 950,
+        "y": 720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jefferson-overland",
+      "name": "Jefferson & Overland",
+      "x": 1160,
+      "y": 800,
+      "lines": ["3", "4"],
+      "label": {
+        "x": 1185,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "transit-center",
+      "name": "Culver City Transit Center",
+      "x": 1160,
+      "y": 960,
+      "lines": ["2", "3", "4", "6"],
+      "label": {
+        "x": 1190,
+        "y": 955,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "washington-centinela",
+      "name": "Washington & Centinela",
+      "x": 560,
+      "y": 880,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 560,
+        "y": 915,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "venice-high",
+      "name": "Venice High School",
+      "x": 440,
+      "y": 760,
+      "lines": ["2"],
+      "label": {
+        "x": 415,
+        "y": 760,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "windward-main",
+      "name": "Windward & Main",
+      "x": 200,
+      "y": 880,
+      "lines": ["1"],
+      "label": {
+        "x": 200,
+        "y": 915,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fishermans-village",
+      "name": "Fisherman's Village",
+      "x": 440,
+      "y": 1000,
+      "lines": ["7"],
+      "label": {
+        "x": 415,
+        "y": 1000,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jefferson-ea-way",
+      "name": "Jefferson & E.A. Way",
+      "x": 680,
+      "y": 1080,
+      "lines": ["4"],
+      "label": {
+        "x": 655,
+        "y": 1080,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bristol-centinela",
+      "name": "Bristol & Centinela",
+      "x": 1240,
+      "y": 1040,
+      "lines": ["3"],
+      "label": {
+        "x": 1265,
+        "y": 1040,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lax-transit-center",
+      "name": "LAX/Metro Transit Center",
+      "x": 1300,
+      "y": 1240,
+      "lines": ["6"],
+      "label": {
+        "x": 1275,
+        "y": 1240,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "fairfax-washington",
+      "culver-city-station",
+      "downtown-culver-city",
+      "washington-centinela",
+      "windward-main"
+    ],
+    "2": ["transit-center", "washington-centinela", "venice-high"],
+    "3": [
+      "century-city",
+      "westwood-pico",
+      "jefferson-overland",
+      "transit-center",
+      "bristol-centinela"
+    ],
+    "4": ["fairfax-washington", "jefferson-overland", "transit-center", "jefferson-ea-way"],
+    "6": [
+      "ucla-gateway",
+      "sepulveda-expo",
+      "culver-sepulveda",
+      "transit-center",
+      "lax-transit-center"
+    ],
+    "7": ["culver-city-station", "downtown-culver-city", "culver-sepulveda", "fishermans-village"]
+  },
+  "stationAliases": {
+    "code:646": "ucla-gateway",
+    "code:902": "century-city",
+    "code:354": "westwood-pico",
+    "code:336": "westwood-pico",
+    "code:656": "sepulveda-expo",
+    "code:635": "sepulveda-expo",
+    "code:141": "fairfax-washington",
+    "code:140": "fairfax-washington",
+    "code:429": "fairfax-washington",
+    "code:147": "culver-city-station",
+    "code:135": "culver-city-station",
+    "code:724": "culver-city-station",
+    "code:149": "downtown-culver-city",
+    "code:133": "downtown-culver-city",
+    "code:666": "culver-sepulveda",
+    "code:625": "culver-sepulveda",
+    "code:730": "culver-sepulveda",
+    "code:718": "culver-sepulveda",
+    "code:438": "jefferson-overland",
+    "code:418": "jefferson-overland",
+    "code:373": "jefferson-overland",
+    "code:319": "jefferson-overland",
+    "code:620": "transit-center",
+    "code:310": "transit-center",
+    "code:412": "transit-center",
+    "code:671": "transit-center",
+    "code:916": "transit-center",
+    "code:165": "washington-centinela",
+    "code:116": "washington-centinela",
+    "code:201": "venice-high",
+    "code:101": "windward-main",
+    "code:701": "fishermans-village",
+    "code:401": "jefferson-ea-way",
+    "code:213": "bristol-centinela",
+    "code:699": "lax-transit-center",
+    "code:693": "lax-transit-center"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 300,
+      "y": 848,
+      "color": "#E2442E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 860,
+      "y": 912,
+      "color": "#9D3782",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 903,
+      "y": 437,
+      "color": "#1C5183",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1392,
+      "y": 500,
+      "color": "#FFF734",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 448,
+      "y": 200,
+      "color": "#F17C35",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 540,
+      "y": 1032,
+      "color": "#17A8E6",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1560,
+      "minY": 60,
+      "maxY": 1300
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.471525,
+    "refLonEast": -118.377947,
+    "refXWest": 200,
+    "refXEast": 1300,
+    "refLatNorth": 34.068294,
+    "refLatSouth": 33.950849,
+    "refYNorth": 120,
+    "refYSouth": 1240
+  },
+  "stationIndex": [
+    {
+      "id": "132",
+      "schematicId": "bristol-centinela",
+      "name": "Bristol & Centinela",
+      "lat": 33.981815,
+      "lon": -118.391821,
+      "lines": ["3"],
+      "platformIds": ["132"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "705",
+      "schematicId": "century-city",
+      "name": "Century City",
+      "lat": 34.0556,
+      "lon": -118.4181,
+      "lines": ["3"],
+      "platformIds": ["705"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "culver-sepulveda",
+      "schematicId": "culver-sepulveda",
+      "name": "Culver & Sepulveda",
+      "lat": 34.005122,
+      "lon": -118.410417,
+      "lines": ["6", "7"],
+      "platformIds": ["596", "633", "674", "686"],
+      "departureRouteIds": ["6", "7"]
+    },
+    {
+      "id": "culver-city-station",
+      "schematicId": "culver-city-station",
+      "name": "Culver City Station",
+      "lat": 34.027288,
+      "lon": -118.38781,
+      "lines": ["1", "7"],
+      "platformIds": ["41", "53", "680"],
+      "departureRouteIds": ["1", "1C1", "7"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Culver City Transit Center",
+      "lat": 33.988012,
+      "lon": -118.394806,
+      "lines": ["2", "3", "4", "6"],
+      "platformIds": ["240", "346", "591", "638", "743"],
+      "departureRouteIds": ["2", "3", "4", "6"]
+    },
+    {
+      "id": "downtown-culver-city",
+      "schematicId": "downtown-culver-city",
+      "name": "Downtown Culver City",
+      "lat": 34.024569,
+      "lon": -118.393725,
+      "lines": ["1", "7"],
+      "platformIds": ["39", "55"],
+      "departureRouteIds": ["1", "1C1", "7"]
+    },
+    {
+      "id": "fairfax-washington",
+      "schematicId": "fairfax-washington",
+      "name": "Fairfax & Washington",
+      "lat": 34.035591,
+      "lon": -118.369202,
+      "lines": ["1", "4"],
+      "platformIds": ["47", "48", "525"],
+      "departureRouteIds": ["1", "1C1", "4"]
+    },
+    {
+      "id": "657",
+      "schematicId": "fishermans-village",
+      "name": "Fisherman's Village",
+      "lat": 33.972123,
+      "lon": -118.445713,
+      "lines": ["7"],
+      "platformIds": ["657"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "334",
+      "schematicId": "jefferson-ea-way",
+      "name": "Jefferson & E.A. Way",
+      "lat": 33.973584,
+      "lon": -118.428495,
+      "lines": ["4"],
+      "platformIds": ["334"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "jefferson-overland",
+      "schematicId": "jefferson-overland",
+      "name": "Jefferson & Overland",
+      "lat": 34.004761,
+      "lon": -118.393816,
+      "lines": ["3", "4"],
+      "platformIds": ["249", "308", "352", "360"],
+      "departureRouteIds": ["3", "4"]
+    },
+    {
+      "id": "739",
+      "schematicId": "lax-transit-center",
+      "name": "LAX/Metro Transit Center",
+      "lat": 33.951446,
+      "lon": -118.378155,
+      "lines": ["6"],
+      "platformIds": ["736", "737"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "sepulveda-expo",
+      "schematicId": "sepulveda-expo",
+      "name": "Sepulveda & Exposition",
+      "lat": 34.03564,
+      "lon": -118.434242,
+      "lines": ["6"],
+      "platformIds": ["606", "623"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "615",
+      "schematicId": "ucla-gateway",
+      "name": "UCLA Gateway Plaza",
+      "lat": 34.068294,
+      "lon": -118.444862,
+      "lines": ["6"],
+      "platformIds": ["615"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "119",
+      "schematicId": "venice-high",
+      "name": "Venice High School",
+      "lat": 33.998074,
+      "lon": -118.444243,
+      "lines": ["2"],
+      "platformIds": ["119"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "washington-centinela",
+      "schematicId": "washington-centinela",
+      "name": "Washington & Centinela",
+      "lat": 33.996917,
+      "lon": -118.427921,
+      "lines": ["1", "2"],
+      "platformIds": ["20", "79"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "westwood-pico",
+      "schematicId": "westwood-pico",
+      "name": "Westwood & Pico",
+      "lat": 34.040286,
+      "lon": -118.427836,
+      "lines": ["3"],
+      "platformIds": ["268", "287"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "4",
+      "schematicId": "windward-main",
+      "name": "Windward & Main",
+      "lat": 33.987966,
+      "lon": -118.471525,
+      "lines": ["1"],
+      "platformIds": ["4"],
+      "departureRouteIds": ["1"]
+    }
+  ]
+}
