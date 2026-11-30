@@ -45,6 +45,8 @@ interface Call {
   readonly skipped?: true;
   /** An arrival event published alongside the departure. */
   readonly arrival?: Pick<Call, "predicted" | "delay" | "published">;
+  /** Predicted departure of a later visit by the same trip to the same stop. */
+  readonly revisit?: number;
 }
 
 const CALLS: readonly Call[] = [
@@ -77,7 +79,7 @@ function tripFeed(calls: readonly Call[]): Uint8Array {
   return encodeFeed(
     NOW_SEC,
     calls.map((call) => {
-      const { trip, arrival } = call;
+      const { trip, arrival, revisit } = call;
       const withdrawn = call.withdrawn && { canceled: 3, deleted: 7 }[call.withdrawn];
       const update = concatBuffers(
         encodeMessage(
@@ -98,6 +100,18 @@ function tripFeed(calls: readonly Call[]): Uint8Array {
             ...(call.skipped ? [encodeVarintField(5, 1)] : []),
           ),
         ),
+        ...(revisit === undefined
+          ? []
+          : [
+              encodeMessage(
+                2,
+                concatBuffers(
+                  encodeVarintField(1, 9),
+                  encodeMessage(3, stopTimeEvent({ ...call, predicted: revisit })),
+                  encodeString(4, STOP),
+                ),
+              ),
+            ]),
       );
       return encodeMessage(2, concatBuffers(encodeString(1, trip), encodeMessage(3, update)));
     }),
@@ -380,6 +394,7 @@ describe("a failed vehicle read on station boards", () => {
     const cards = await read();
     return {
       trips: cards.flatMap((card) => (card.arrivals.length ? card.lineIds : [])),
+      times: cards.flatMap((card) => card.arrivals.flatMap((arrival) => arrival.times)),
       stale: cards.every((card) => card.arrivalsStale),
     };
   }
@@ -391,6 +406,17 @@ describe("a failed vehicle read on station boards", () => {
     const result = await readThroughOutage({});
     expect(result.trips).toContain("tracked");
     expect(result.stale).toBe(true);
+  });
+
+  it("keeps two visits of one trip to a stop, each at its current estimate", async () => {
+    const visits = (predicted: number, revisit: number): readonly Call[] => [
+      { trip: "tracked", predicted, revisit, delay: 90 },
+    ];
+    const result = await readThroughOutage(
+      { calls: visits(150, 960) },
+      { calls: visits(120, 900) },
+    );
+    expect(result.times).toEqual([NOW + 150_000, NOW + 960_000]);
   });
 
   it.each([
@@ -430,9 +456,14 @@ describe("a failed vehicle read on station boards", () => {
         calls: changeTracked({ skipped: true }),
         kept: false,
       },
-    ])("keeps a retained departure ($kept) when it $change", async ({ calls, kept }) => {
+      {
+        change: "has an alert cancelling it",
+        alertCancelled: ["tracked"],
+        kept: false,
+      },
+    ])("keeps a retained departure ($kept) when it $change", async ({ kept, ...outage }) => {
       const result = await readThroughOutage(
-        { calls, otherTrips: "unavailable" },
+        { ...outage, otherTrips: "unavailable" },
         // Declared from the start; the trip may belong to the feed that cannot be read.
         { optIn, otherTrips: "unavailable" },
       );
