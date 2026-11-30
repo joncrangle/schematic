@@ -16,6 +16,7 @@ import type { TripRouteLookup } from "~/domain/surface/boarding";
 import { resolveTripRoutes } from "./gtfsTripDescriptor";
 import * as Effect from "effect/Effect";
 import { decodeGtfsRealtimeFeed } from "./gtfsRealtimeDecoder";
+import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
 import { dropsScheduleOnlyPredictions, trackedTripIds } from "./trackedTrips";
 import { redactFeedUrl } from "./feedAuth";
@@ -253,67 +254,72 @@ export function createGenericGtfsRealtimeSource(
     devProxyPrefix: feed.devProxyPrefix,
     format: feed.format,
     accept: feed.accept,
-    decode: (bytes: Uint8Array) =>
-      resolveTripRoutes(
-        bytes,
-        opts.getRoutesForTrips,
-        opts.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
-        feed.idNamespace,
-      ).pipe(
-        Effect.bindTo("tripRoutes"),
-        Effect.bind("trackedTripIds", () =>
-          trackedTrips && dropsScheduleOnlyPredictions(feed)
-            ? trackedTrips
-            : Effect.succeed(undefined),
-        ),
-        Effect.flatMap(({ tripRoutes, trackedTripIds }) =>
-          prepareScheduledPredictions(bytes, {
-            ...feed,
-            trackedTripIds,
-            stopLocations: opts.stopLocations,
-            routeInterpretation: opts.routeInterpretation,
-            tripRoutes,
-            getScheduledStopTimes: opts.getScheduledStopTimes,
-            getSourceAgencyScope: opts.getSourceAgencyScope,
-            stopIds: options?.stopIds,
-            routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
-          }).pipe(
-            Effect.flatMap((predictionOptions) =>
-              decodeGtfsRealtimeFeed(bytes, {
-                ...predictionOptions,
-                vehicleTripSource: feed.vehicleTripSource,
-                tripRoutes,
-                idNamespace: feed.idNamespace,
-                routeInterpretation: opts.routeInterpretation,
-                unreliableVehicleFields: feed.unreliableVehicleFields,
-                duplicateVehicleFixes: feed.duplicateVehicleFixes,
-                routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
-                stopIds: options?.stopIds,
-              }).pipe(
-                Effect.flatMap((decoded) =>
-                  Effect.try(() =>
-                    opts.restrictToSeededTrips
-                      ? {
-                          ...decoded,
-                          vehiclePositions: selectSeededTrips(decoded.vehiclePositions, tripRoutes),
-                          tripUpdates: selectSeededTrips(decoded.tripUpdates, tripRoutes),
-                        }
-                      : decoded,
+    decode: (body: Uint8Array) =>
+      Effect.flatMap(gtfsRealtimeBytes(feed, body), (bytes) =>
+        resolveTripRoutes(
+          bytes,
+          opts.getRoutesForTrips,
+          opts.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
+          feed.idNamespace,
+        ).pipe(
+          Effect.bindTo("tripRoutes"),
+          Effect.bind("trackedTripIds", () =>
+            trackedTrips && dropsScheduleOnlyPredictions(feed)
+              ? trackedTrips
+              : Effect.succeed(undefined),
+          ),
+          Effect.flatMap(({ tripRoutes, trackedTripIds }) =>
+            prepareScheduledPredictions(bytes, {
+              ...feed,
+              trackedTripIds,
+              stopLocations: opts.stopLocations,
+              routeInterpretation: opts.routeInterpretation,
+              tripRoutes,
+              getScheduledStopTimes: opts.getScheduledStopTimes,
+              getSourceAgencyScope: opts.getSourceAgencyScope,
+              stopIds: options?.stopIds,
+              routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
+            }).pipe(
+              Effect.flatMap((predictionOptions) =>
+                decodeGtfsRealtimeFeed(bytes, {
+                  ...predictionOptions,
+                  vehicleTripSource: feed.vehicleTripSource,
+                  tripRoutes,
+                  idNamespace: feed.idNamespace,
+                  routeInterpretation: opts.routeInterpretation,
+                  unreliableVehicleFields: feed.unreliableVehicleFields,
+                  duplicateVehicleFixes: feed.duplicateVehicleFixes,
+                  routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
+                  stopIds: options?.stopIds,
+                }).pipe(
+                  Effect.flatMap((decoded) =>
+                    Effect.try(() =>
+                      opts.restrictToSeededTrips
+                        ? {
+                            ...decoded,
+                            vehiclePositions: selectSeededTrips(
+                              decoded.vehiclePositions,
+                              tripRoutes,
+                            ),
+                            tripUpdates: selectSeededTrips(decoded.tripUpdates, tripRoutes),
+                          }
+                        : decoded,
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-        Effect.tap((decoded) =>
-          Effect.sync(() => {
-            if (decoded.droppedEntities !== undefined) {
-              logger.warn(`${agencyId} ${label} feed skipped malformed entities`, {
-                source: redactFeedUrl(feed.url),
-                droppedEntities: decoded.droppedEntities,
-              });
-            }
-          }),
+          Effect.tap((decoded) =>
+            Effect.sync(() => {
+              if (decoded.droppedEntities !== undefined) {
+                logger.warn(`${agencyId} ${label} feed skipped malformed entities`, {
+                  source: redactFeedUrl(feed.url),
+                  droppedEntities: decoded.droppedEntities,
+                });
+              }
+            }),
+          ),
         ),
       ),
     mapError: mapError(feed, label),

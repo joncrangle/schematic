@@ -195,6 +195,22 @@
           "stationName": "Fort Lauderdale"
         }
       ]
+    },
+    {
+      "id": "flixbus-us-samtrans-sanfranciscotransbay",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "San Francisco Bus Station",
+          "feedStopIds": ["31ccda32-5553-48fa-9b82-a000e11f9c17"]
+        },
+        {
+          "agencyId": "samtrans",
+          "stationId": "salesforce-transit-center",
+          "stationName": "Salesforce Transit Center",
+          "feedStopIds": ["331059", "331100", "331601", "331615", "331616"]
+        }
+      ]
     }
   ],
   "exclusions": [

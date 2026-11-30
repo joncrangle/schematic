@@ -249,8 +249,9 @@ disruption, degraded included, is current or any severe alert still matches the
 subscriber. A silenced row gets no later all-clear, and a recurrence pushes again.
 
 Recovery requires a complete live snapshot. A partial read means every source
-answered but coverage is incomplete: a source declares `coverage: "partial"`, or
-a feed dropped malformed entities. The app shows it as stale. The snapshot also
+answered but coverage is incomplete: a source declares `coverage: "partial"`, a
+feed dropped malformed entities, or a `drupal-alert-list` page held content it
+could not read whole. The app shows it as stale. The snapshot also
 carries `partialRead`, and the evaluator sends and records its active severe
 alerts from complete sources with the normal dedupe. It logs
 `partial-read-no-recovery` and sends no recovery or all-clear.

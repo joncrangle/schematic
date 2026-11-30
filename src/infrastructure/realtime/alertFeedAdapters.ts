@@ -6,6 +6,7 @@ import { decodeCalendarPostingAdvisories } from "./calendarPostingAdvisoriesPars
 import { decodeRouteAlertCards } from "./routeAlertCardsParser";
 import { decodeNewsFlashNotices } from "./newsFlashNoticesParser";
 import { decodeOpenCitiesNotices } from "./openCitiesNoticesParser";
+import { decodeDrupalAlertList } from "./drupalAlertListParser";
 import { decodeRouteAccordionAlerts } from "./routeAccordionAlertsParser";
 import { decodeDisruptionDetailsTable } from "./disruptionDetailsTableParser";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
@@ -429,6 +430,7 @@ const gtfsRtAdapter = (
                   idNamespace: source.idNamespace,
                   getRoutesForTrips: ctx.getRoutesForTrips,
                 },
+                source.jsonKeys,
               );
             })
           : sharedFeedScope(ctx).pipe(
@@ -996,6 +998,15 @@ const webAdapter = (
             }),
             catch: (cause) =>
               alertError(ctx, url, "OpenCities notices could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "drupal-alert-list") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeDrupalAlertList(decodeAlertText(bytes), url, ctx.now()),
+              pageUrls: [],
+            }),
+            catch: (cause) => alertError(ctx, url, "Alert list could not be decoded", cause),
           });
         }
         if (source.type === "web" && source.parser === "route-accordion-alerts") {

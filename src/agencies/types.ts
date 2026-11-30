@@ -375,10 +375,13 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("news-flash-notices"),
   Schema.Literal("route-accordion-alerts"),
   Schema.Literal("opencities-notices"),
+  Schema.Literal("drupal-alert-list"),
 ]);
 export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 
 const AlertWireFormatSchema = Schema.Union([Schema.Literal("protobuf"), Schema.Literal("json")]);
+
+const JsonKeysSchema = Schema.Literal("pascal-case");
 
 /** Timestamp semantics for non-standard JSON alert feeds. */
 export const JsonAlertTimestampModeSchema = Schema.Union([
@@ -462,6 +465,8 @@ const gtfsRtAlertFields = {
   entityOnly: Schema.optional(Schema.Boolean),
   /** Explicit media type for the GTFS-RT source's Accept request header. */
   accept: Schema.optional(FeedAcceptSchema),
+  /** JSON published with PascalCase keys rather than the standard mapping. */
+  jsonKeys: Schema.optional(JsonKeysSchema),
 };
 
 const unsupportedAcceptField = {
@@ -734,6 +739,8 @@ export const TripDirectionExtensionSchema = Schema.Struct({
 export type TripDirectionExtension = Schema.Schema.Type<typeof TripDirectionExtensionSchema>;
 
 const gtfsRtFeedFields = {
+  /** JSON published with PascalCase keys; declare with `format: "json"`. */
+  jsonKeys: Schema.optional(JsonKeysSchema),
   completeTripUpdates: Schema.optional(Schema.Literal(true)),
   /** A published `stop_sequence` of 0 is the trip's first call, not a missing value. */
   stopSequenceZero: Schema.optional(Schema.Literal("published")),
@@ -2219,9 +2226,9 @@ export const GenericDecodedFeedSchema = Schema.Struct({
    */
   sourceScopeIncomplete: Schema.optional(Schema.Boolean),
   /**
-   * Count of malformed protobuf entities the decoder skipped. Absent when none
-   * were skipped. The rest of the feed is still usable, but an alert read with
-   * any skipped entity is partial.
+   * Count of malformed protobuf entities the decoder skipped, or nonzero when an
+   * advisory page held content that could not be read whole. Absent when none.
+   * The rest is still usable, but an alert read with any of these is partial.
    */
   droppedEntities: Schema.optional(NonNegativeFiniteNumberSchema),
 });

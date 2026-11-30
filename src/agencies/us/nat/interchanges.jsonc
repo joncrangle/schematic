@@ -1506,6 +1506,30 @@
     }
   },
   {
+    "id": "flixbus-us-samtrans-sanfranciscotransbay",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Francisco Bus Station",
+        "feedStopIds": [
+          "31ccda32-5553-48fa-9b82-a000e11f9c17"
+        ]
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Salesforce Transit Center",
+        "stationId": "salesforce-transit-center",
+        "feedStopIds": [
+          "331059",
+          "331100",
+          "331601",
+          "331615",
+          "331616"
+        ]
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-tri-rail-bocaraton",
     "endpoints": [
       {
