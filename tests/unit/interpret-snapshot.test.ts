@@ -1,10 +1,17 @@
 import { Schema } from "effect";
-import { AgencySnapshotSchema } from "~/agencies/types";
+import { AgencySnapshotSchema, type SchematicStationId } from "~/agencies/types";
 import { makeStationSchematic, makeTestProvider } from "../helpers/agency-fixtures";
 import { describe, expect, it } from "vitest";
-import { deriveLineStatuses, interpretSnapshot } from "~/domain/interpretSnapshot";
+import {
+  deriveLineStatuses,
+  interpretSnapshot,
+  type InterpretSnapshotOptions,
+} from "~/domain/interpretSnapshot";
 import { toServiceAlerts, toUpcomingClosures } from "~/domain/serviceAlerts";
 import { buildMapModel, deriveMapProjection } from "~/core/map";
+import { doesAlertMatchSubscription } from "~/services/notifications/AlertEvaluatorService";
+import { filterStationAlerts } from "~/domain/stationAlerts";
+import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import type { DecodedFeed, GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import type { AgencyAlert, AgencyManifest, Schematic } from "~/agencies/types";
 
@@ -681,6 +688,268 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     expect(snapshot.alerts[0]).toMatchObject({ scope: "network" });
     expect(snapshot.alerts[0]?.affectedStations).toBeUndefined();
   });
+
+  const interpretRecords = (
+    records: readonly Partial<GenericAlert>[],
+    options: Partial<InterpretSnapshotOptions> = {},
+  ) =>
+    interpretSnapshot(
+      feed(
+        records.map((record) => ({
+          id: "closure",
+          title: "",
+          startsAt: NOW - 1_000,
+          updatedAt: NOW,
+          ...record,
+        })),
+      ),
+      { agencyId: "metro", now: NOW, lineIds: ["blue"], ...closureStations, ...options },
+    );
+
+  const expectWide = (
+    records: readonly Partial<GenericAlert>[],
+    options?: Partial<InterpretSnapshotOptions>,
+    stops?: readonly string[],
+  ) => {
+    for (const [routeIds, scope, line] of [
+      [undefined, "network", "normal"],
+      [["blue"], "line", "severe"],
+    ] as const) {
+      const snapshot = interpretRecords(
+        records.map((record) => ({ ...record, routeIds })),
+        options,
+      );
+      expect(snapshot.alerts).toHaveLength(1);
+      expect(snapshot.alerts[0]).toMatchObject({ scope, severity: "severe" });
+      expect(snapshot.alerts[0]?.affectedStations?.map((station) => station.stationName)).toEqual(
+        stops,
+      );
+      expect(deriveLineStatuses(snapshot.alerts, ["blue"]).blue?.severity).toBe(line);
+    }
+  };
+
+  const stopOnly = { title: "No service at this stop" };
+  const replacement = { ...stopOnly, description: "Use stop #5 instead" };
+  const withdrawal = { ...stopOnly, description: "All routes suspended" };
+
+  it.each<[string, Partial<GenericAlert>[]]>([
+    ["a later description", [replacement, withdrawal]],
+    ["an earlier description", [withdrawal, replacement]],
+    ["a third description", [stopOnly, replacement, withdrawal]],
+    ["a later title", [stopOnly, { title: "All routes suspended" }]],
+    ["a placeholder copy", [stopOnly, { title: "Transit Alert", description: "No buses today" }]],
+  ])("keeps merged copies wide when %s withdraws more than the stop", (_, records) => {
+    expectWide(records);
+  });
+
+  it.each<[string, Partial<GenericAlert>[]]>([
+    ["replacement wording", [stopOnly, replacement]],
+    ["an empty placeholder copy", [replacement, { title: "Transit Alert" }]],
+  ])("keeps merged stop-only copies with %s at the station", (_, records) => {
+    const snapshot = interpretRecords(records.map((record) => ({ ...record, routeIds: ["blue"] })));
+
+    expect(snapshot.alerts.map((alert) => alert.scope)).toEqual(["station"]);
+    expect(deriveLineStatuses(snapshot.alerts, ["blue"]).blue?.severity).toBe("degraded");
+  });
+
+  // Feed stop IDs that the shared closure fixtures publish as a station.
+  const stopNames: Readonly<Record<string, string>> = { "12": "Campus" };
+  const identifiedStops: Partial<InterpretSnapshotOptions> = {
+    interpretation: {
+      stopIdPattern:
+        "(?:Stop\\s*#(?=\\d+\\s*(?:at\\b|\\(|has\\b|have\\b|will\\b|temporarily\\b|and\\b))|#(?=\\d{6})|\\((?=\\d+\\) Stop Closure))(\\d+)",
+      rules: [
+        {
+          priority: 300,
+          match: { textIncludes: ["closed", "closure", "relocated", "no service"] },
+          result: { kind: "suspension", severity: "severe" },
+        },
+      ],
+    },
+  };
+
+  it.each<Partial<GenericAlert>>([
+    { title: "Stop #12 at Main Street closed. All routes suspended" },
+    { title: "Stop #1234 temporarily closed. All routes suspended" },
+    { title: "(1234) Stop Closure\nAll routes suspended" },
+    { title: "(1234) Stop Closure", description: "All routes suspended" },
+    { title: "Stop #123456 has been closed and all routes are suspended" },
+    { title: "No service at stop #12 at 5pm" },
+    { title: "Stop #12 at Main Street closed and every other stop" },
+    { title: "Stop #12 at Main Street and all stops north of Oak Road closed" },
+    { title: "Service halted. Main Street (1234) Stop Closure" },
+    { title: "Strike\nMain Street (1234) Stop Closure" },
+    { title: "Transit Alert", description: "Stop #1234 temporarily closed.\nNo buses today" },
+    { title: "System shutdown", description: "Stop #1234 temporarily closed" },
+    { title: "No service at stop #12 at Oak Road to Pine Street" },
+    { title: "No service at stop #12 at Oak Road through Pine Street" },
+    { title: "No service at stop #12 at 5pm on Main Street" },
+    { title: "Stop #12 at every stop on Main Street closed" },
+    { title: "Stop #12 at 全線 Road closed" },
+    { title: "Trains halted on Oak Road (1234) Stop Closure" },
+    { title: "Network shut either way (1234) Stop Closure" },
+    { title: "Everyone must find another way\n(1234) Stop Closure" },
+    { title: "No service at stop #12 at 5 PM Main Street" },
+    { title: "No service at stop #12 at 9AM-5PM Main Street" },
+    { title: "Network Shut Either Way (1234) Stop Closure" },
+    { title: "System Shutdown Oak Road (1234) Stop Closure" },
+    { title: "TRAINS HALTED NEAR OAK ROAD (1234) STOP CLOSURE" },
+  ])("keeps the wider notice %j wide with its stop attached", (alert) => {
+    const text = `${alert.title} ${alert.description ?? ""}`;
+    const stopId = /(?:#|\()(\d+)/.exec(text)![1]!;
+
+    expectWide([alert], identifiedStops, [stopNames[stopId] ?? stopId]);
+  });
+
+  it("keeps merged copies wide when one identified stop notice withdraws more", () => {
+    const title = "Stop #1234 temporarily closed";
+
+    expectWide(
+      [
+        { title, description: "Use stop #5 instead" },
+        { title, description: "All routes suspended" },
+      ],
+      identifiedStops,
+      ["1234"],
+    );
+  });
+
+  const reachSchematic = makeStationSchematic(["Elm Street", "Oak Park"], "blue");
+  const reach: Partial<InterpretSnapshotOptions> = {
+    ...identifiedStops,
+    schematic: reachSchematic,
+    stationIndex: reachSchematic.stationIndex!.map((station) =>
+      station.name === "Elm Street" ? { ...station, platformIds: ["912"] } : station,
+    ),
+  };
+
+  it("keeps the closed stop's card and riders on a wider stop-ID notice", () => {
+    const snapshot = interpretRecords(
+      [{ title: "Stop #912 at Main Street closed. All routes suspended", routeIds: ["blue"] }],
+      reach,
+    );
+    const rider = {
+      favouriteLines: [],
+      favouriteStations: [{ agencyId: "metro", stationName: "Elm Street" }],
+      favouriteSurfaceRoutes: [],
+    } as unknown as PushSubscriptionRecord;
+
+    expect(snapshot.alerts[0]?.scope).toBe("line");
+    expect(snapshot.alerts[0]?.targets?.map((target) => target.station?.stationName)).toEqual([
+      "Elm Street",
+    ]);
+    expect(
+      filterStationAlerts(snapshot.alerts, "elm-street" as SchematicStationId, "Elm Street", [
+        "blue",
+      ]),
+    ).toHaveLength(1);
+    expect(doesAlertMatchSubscription(snapshot.alerts[0]!, rider, "metro").matches).toBe(true);
+  });
+
+  it.each<[string, string, AgencyAlert["scope"]]>([
+    ["a described span", "No buses between Elm Street and Oak Park", "segment"],
+    ["an equipment subject", "Elm Street elevator closed", "station"],
+  ])("bounds a wider stop-ID notice by %s, as without the pattern", (_, evidence, scope) => {
+    const snapshot = interpretRecords(
+      [{ title: `${evidence}. Stop #912 temporarily closed`, routeIds: ["blue"] }],
+      reach,
+    );
+
+    expect(snapshot.alerts[0]).toMatchObject({
+      scope,
+      affectedStations: [{ stationName: "Elm Street" }],
+    });
+  });
+
+  it.each<[Partial<GenericAlert>, string[]]>([
+    [{ title: "Stop #912 at Main Street closed" }, ["912"]],
+    [{ title: "Stop #912 at Main St. closed due to construction." }, ["912"]],
+    [{ title: "No service at stop #912 at Main Street" }, ["912"]],
+    [
+      {
+        title: "Transit Alert",
+        description: "Stop #1234 (West Road) will be temporarily closed.\nUse Stop #5678 instead.",
+      },
+      ["1234"],
+    ],
+    [{ title: "Stop #1234 temporarily closed" }, ["1234"]],
+    [{ title: "(1234) Stop Closure" }, ["1234"]],
+    [{ title: "Oak Road before 9 Ave NW (1234) Stop Closure" }, ["1234"]],
+    [{ title: "Stop closure", description: "(1234) Stop Closure\nUse stop #5 instead." }, ["1234"]],
+    [{ title: "Stop #123456 has been closed" }, ["123456"]],
+    [{ title: "Stops #123456 and #123457 have been temporarily relocated" }, ["123456", "123457"]],
+  ])("keeps the identified stop-only notice %j at the station", (alert, stops) => {
+    const snapshot = interpretRecords([{ ...alert, routeIds: ["blue"] }], identifiedStops);
+
+    expect(snapshot.alerts[0]).toMatchObject({
+      scope: "station",
+      severity: "severe",
+      affectedStations: stops.map((stationName) => ({ stationName })),
+    });
+    expect(deriveLineStatuses(snapshot.alerts, ["blue"]).blue?.severity).toBe("degraded");
+  });
+
+  it.each([
+    [undefined, false],
+    [true, false],
+    [false, true],
+    [false, undefined],
+  ])(
+    "lets a not-stop-scoped mark win an untimed notice merge (timed %s, untimed %s)",
+    (timed, untimed) => {
+      const notice = {
+        title: "No service at Elm Street",
+        description: "Crews are on site.",
+        routeIds: ["blue"],
+        affectedStations: ["Elm Street"],
+      };
+      const snapshot = interpretRecords(
+        [
+          { ...notice, id: "timed", endsAt: NOW + 1_000, stopScoped: timed },
+          { ...notice, id: "web", startsAt: 0, stopScoped: untimed },
+        ],
+        { interpretation: { reconcileUntimedNotices: true } },
+      );
+
+      expect(snapshot.alerts.map((alert) => [alert.id, alert.scope])).toEqual([["timed", "line"]]);
+      expect(deriveLineStatuses(snapshot.alerts, ["blue"]).blue?.severity).toBe("severe");
+    },
+  );
+
+  it.each<[boolean, [string, AgencyAlert["scope"]][]]>([
+    [
+      false,
+      [
+        ["text", "segment"],
+        ["elm", "station"],
+        ["oak", "line"],
+      ],
+    ],
+    [true, [["text", "segment"]]],
+  ])(
+    "folds split placeholder copies by their first mark and keeps a denial (text %s)",
+    (stopScoped, expected) => {
+      const copy = (id: string, station: string, marked: boolean) => ({
+        id,
+        title: "Transit Alert",
+        routeIds: ["blue"],
+        affectedStations: [station],
+        stopScoped: marked,
+      });
+      const snapshot = interpretRecords([
+        {
+          ...copy("text", "Elm Street", stopScoped),
+          title: "Service notice",
+          description: "On site.",
+          affectedStations: ["Elm Street", "Oak Park"],
+        },
+        copy("elm", "Elm Street", true),
+        copy("oak", "Oak Park", false),
+      ]);
+
+      expect(snapshot.alerts.map((alert) => [alert.id, alert.scope])).toEqual(expected);
+    },
+  );
 
   it("caps a route-attributed stop closure at degraded line status, even under an agency rule", () => {
     const snapshot = interpretSnapshot(

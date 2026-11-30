@@ -10,6 +10,8 @@ export interface AlertDirectionalScopePattern {
 export interface AlertStopClosurePattern {
   /** Captures what a whole notice says has no service. */
   readonly closure: RegExp;
+  /** A whole text saying only that manifest-identified stops are closed or moved. */
+  readonly identifiedClosure: RegExp;
   /** Captured text that identifies a stop without a station lookup. */
   readonly stop: RegExp;
   /** Closing text that adds no further loss of service. */
@@ -34,6 +36,38 @@ export interface AlertLanguageCatalog {
   /** Optional operator prose patterns used to infer a directional advisory scope. */
   readonly directionalScopePatterns?: readonly AlertDirectionalScopePattern[];
 }
+
+/** Matches lowercase literals in either case inside an otherwise case-sensitive pattern. */
+const anyCase = (source: string): string =>
+  source.replace(/\\p\{[^}]+\}|\\.|\[(?:\\.|[^\]\\])*\]|[a-z]/g, (token) =>
+    token.length === 1 ? `[${token}${token.toUpperCase()}]` : token,
+  );
+
+// A place is bounded to a street shape, so free prose can't hide a wider loss inside it.
+const NON_PLACE_WORD = anyCase(
+  String.raw`all|and|any|between|bus(?:es)?|cancell?ed|closed|each|entire|every|from|midnight|no|noon|not|on|routes?|service|suspended|through|thru|till|to|until|whole|network|system|subway|trains?|trips?|line|halted|shut|shutdown|down|near|[aApP]m|\d{1,2}(?:[aApP]m|h(?:\d{2})?)`,
+);
+// Capitals and digits tell a street name from the prose around it.
+const PLACE_WORD = String.raw`(?!(?:${NON_PLACE_WORD})(?![\p{L}\p{N}]))(?:(?:S[tT]|M[tT]|D[rR])\.|(?=[\p{Script=Latin}0-9])[\p{Lu}\p{Lt}0-9][\p{Script=Latin}\p{M}0-9'’-]*)`;
+const STREET = String.raw`(?:${PLACE_WORD}[ \t]+){1,4}?(?:${anyCase("st|street|av|ave|avenue|rd|road|dr|drive|blvd|boulevard|way|lane|ln|crescent|cres|court|ct|place|pl|trail|tr|parkway|pkwy|highway|hwy")})(?![\p{L}\p{N}])\.?(?:[ \t]+(?:${anyCase("n|s|e|w|ne|nw|se|sw")})(?![\p{L}\p{N}]))?`;
+const PLACE = String.raw`${STREET}(?:[ \t]*(?:${anyCase(String.raw`@|&|/|\b(?:at|before|after|opposite)\b`)})[ \t]*${STREET})?`;
+const NUMBERED_STOP = anyCase(
+  String.raw`(?:the\s+)?(?:bus\s+)?stops?\s*#?\s*\d+[a-zA-Z]?(?:(?:\s*[,&]|\s+and\b)\s*(?:and\s+)?(?:stop\s*)?#\s*\d+[a-zA-Z]?)*`,
+);
+const STOP_PLACE = String.raw`(?:${anyCase(String.raw`\s+at\s+`)}${PLACE}|\s*\(\s*${PLACE}\s*\))?`;
+const CLOSED = anyCase(
+  String.raw`(?:(?:has been|have been|will be|was|were|has|have|is|are)\s+)?(?:(?:temporarily|permanently)\s+)?(?:closed|moved|relocated|removed)`,
+);
+const IDENTIFIED_CLOSURE_EN = new RegExp(
+  `^(?:${anyCase("stop notice:")}\\s*)?(?:${[
+    `${NUMBERED_STOP}${STOP_PLACE}\\s+${CLOSED}`,
+    // A street on an earlier line is separate prose, not this stop's place.
+    `(?:${PLACE}[^\\S\\r\\n\\u2028\\u2029]*)?\\(\\s*\\d+\\s*\\)\\s*${anyCase("stop closure")}`,
+    `${anyCase(String.raw`no service at\s+`)}${NUMBERED_STOP}${STOP_PLACE}`,
+    anyCase(String.raw`(?:temporary\s+)?(?:bus\s+)?stop (?:closures?|closed)`),
+  ].join("|")})$`,
+  "u",
+);
 
 /** Protocol-level GTFS effect names and their normalized alert semantics. */
 export const STRUCTURED_ALERT_EFFECTS: Readonly<Record<string, AlertInterpretationRule["result"]>> =
@@ -143,6 +177,7 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
     stopClosurePatterns: [
       {
         closure: /^(?:stop notice:\s*)?no service at\s+(.+)$/is,
+        identifiedClosure: IDENTIFIED_CLOSURE_EN,
         stop: /^(?:this (?:bus )?(?:stop|station)|(?:the )?(?:bus )?stop\s*#?\s*\d+[a-z]?|(?:(?:this|the) )?(?:(?:(?:north|south|east|west)[\s-]*bound|upper|lower) )?platform(?:\s*#?\s*\d+[a-z]?)?|(?:the )?platforms\s*#?\s*\d+)$/i,
         harmlessEnding:
           /(?:(?:^|[.!;,\n]|\s[-–—])\s*(?:please\s+)?use\s+(?:the\s+)?(?:bus\s+)?stop\s*#?\s*\d+[a-z]?\s+instead|(?:^|\s+)(?:due to|because of)\s+(?:(?:road|utility|sidewalk|water ?main)\s+)?(?:construction|repairs?|maintenance|road ?works?|work|weather)|[.!])$/i,

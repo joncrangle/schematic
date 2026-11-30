@@ -591,9 +591,10 @@ These run after decoding, for direct and daemon sources alike:
   including a second sentence, a range or list, a time, weekday or holiday, and
   a generic area name such as `downtown` or `airport` without a following
   `station` or `stop`. Severity still comes from the matching rule.
+  When copies of a notice merge, every copy's wording must pass.
 - **`stopScoped: false`** from a source forbids station scope, whether it would
   come from wording or from stop selectors, and segment scope inferred from
-  station names in prose.
+  station names in prose. A denial wins when copies merge.
 
 - **`routeIdNormalization.aliases`** maps raw route tokens to canonical IDs for
   alert route scope and stop targets. `routeLineMap` handles line attribution
@@ -604,7 +605,15 @@ These run after decoding, for direct and daemon sources alike:
 - **`stopIdPattern`** captures a feed stop ID from notices that lack a stop
   selector. Confirm the capture is the GTFS stop ID, not a public stop code, and
   bound it to the closure statement so replacement stops aren't marked closed.
-  Structured selectors win.
+  Structured selectors win. Core attaches the captured stop, but the match alone
+  never sets station scope. It stays local when every title and description says
+  nothing beyond that closure: `Stop #12 closed`, optionally with a
+  street-shaped place (`at Main Street`, `(West Road)`), `(1234) Stop Closure`,
+  a generic `Stop closure` heading, or the `No service at` forms and endings
+  above. Place words are Latin letters or digits, each capitalized or starting
+  with a digit, excluding words that read as a time, range or wider loss. Any
+  other wording is scoped as if there were no pattern, so a described span or an
+  equipment subject can still bound it.
 - **`titleDateTimezone`** for feeds whose periods describe publication, not
   impact. Core reads a leading dated title, a full date caption after `|` or
   `:`, an explicit weekend title, a holiday's `which occurs on <date>`, or a

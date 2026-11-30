@@ -520,6 +520,13 @@ function isKnownStationName(
 
 type StationNameTest = (name: string) => boolean;
 
+function stationNameTest(
+  candidates: readonly StationTextCandidate[],
+  options: InterpretSnapshotOptions,
+): StationNameTest {
+  return (name) => isKnownStationName(name, candidates, options.stationIndex);
+}
+
 function withoutHarmlessEndings(
   text: string | undefined,
   pattern: AlertStopClosurePattern,
@@ -546,18 +553,64 @@ function namesOnlyStop(
   return isStation(name) && !pattern.genericName.test(alertStationKey(name));
 }
 
-/** Narrows only when the stop closure is the whole impact, so unclear wording stays wide. */
-function closesOnlyIdentifiedStop(alert: GenericAlert, isStation: StationNameTest): boolean {
-  return ALERT_LANGUAGE_DATA.stopClosurePatterns.some(
-    (pattern) =>
-      namesOnlyStop(alert.title, pattern, isStation) &&
-      (!withoutHarmlessEndings(alert.description, pattern) ||
-        namesOnlyStop(alert.description, pattern, isStation)),
+/** One source record's text, kept when merging copies drops it. */
+interface AlertWording {
+  readonly title: string;
+  readonly description?: string;
+}
+
+/** Core evidence about a decoded alert that no source publishes. */
+type PreparedAlert = GenericAlert & {
+  readonly mergedWording?: readonly AlertWording[];
+  /** A merged copy forbade stop scope; kept apart so deduplication still reads each source mark. */
+  readonly stopScopeDenied?: boolean;
+  /** A manifest pattern is the only evidence for the attached stops. */
+  readonly patternStopsOnly?: boolean;
+};
+
+type TextTest = (text: string | undefined, pattern: AlertStopClosurePattern) => boolean;
+
+/** Every copy's wording must pass, so text dropped by a merge can't hide a wider loss. */
+function everyWordingPasses(
+  wording: readonly AlertWording[],
+  pattern: AlertStopClosurePattern,
+  passes: TextTest,
+): boolean {
+  return wording.every(
+    ({ title, description }) =>
+      (isPlaceholderTitle(title, false) || passes(title, pattern)) && passes(description, pattern),
   );
 }
 
+/** Narrows only when the stop closure is the whole impact, so unclear wording stays wide. */
+function closesOnlyIdentifiedStop(alert: PreparedAlert, isStation: StationNameTest): boolean {
+  const addsNothing: TextTest = (text, pattern) =>
+    !withoutHarmlessEndings(text, pattern) || namesOnlyStop(text, pattern, isStation);
+  return ALERT_LANGUAGE_DATA.stopClosurePatterns.some(
+    (pattern) =>
+      namesOnlyStop(alert.title, pattern, isStation) &&
+      addsNothing(alert.description, pattern) &&
+      everyWordingPasses(alert.mergedWording ?? [], pattern, addsNothing),
+  );
+}
+
+/** The same whole-impact rule for notices whose stop ID a manifest pattern identifies. */
+function closesOnlyPatternStops(alert: PreparedAlert, isStation: StationNameTest): boolean {
+  const addsNothing: TextTest = (text, pattern) => {
+    const rest = withoutHarmlessEndings(text, pattern);
+    return !rest || pattern.identifiedClosure.test(rest) || namesOnlyStop(rest, pattern, isStation);
+  };
+  return ALERT_LANGUAGE_DATA.stopClosurePatterns.some((pattern) =>
+    everyWordingPasses(wordingOf(alert), pattern, addsNothing),
+  );
+}
+
+function wordingOf({ title, description, mergedWording }: PreparedAlert): AlertWording[] {
+  return [{ title, description }, ...(mergedWording ?? [])];
+}
+
 function alertScope(
-  alert: GenericAlert,
+  alert: PreparedAlert,
   affectedLineIds: readonly string[] | undefined,
   isStation: StationNameTest,
 ): AlertScope {
@@ -592,7 +645,7 @@ function capTripScope(classification: AlertClassification): AlertClassification 
 }
 
 function toAgencyAlert(
-  alert: GenericAlert,
+  alert: PreparedAlert,
   now: number,
   options: InterpretSnapshotOptions,
   stationCandidates: readonly StationTextCandidate[],
@@ -602,25 +655,31 @@ function toAgencyAlert(
   // normalized through the manifest rule. Explicit feed values are retained
   // only when the agency has opted into line attribution below.
   const routeIds = normalizeRouteIdList(namedRouteIds(alert, config), config.routeIdNormalization);
+  const isStation = stationNameTest(stationCandidates, options);
+  const widerThanStops = alert.patternStopsOnly && !closesOnlyPatternStops(alert, isStation);
+  // Pattern stops in a wider notice reach riders there without bounding its scope.
+  const scopeEvidence = (source: PreparedAlert): PreparedAlert =>
+    widerThanStops ? { ...source, affectedStations: undefined, targets: undefined } : source;
+  const evidence = scopeEvidence(alert);
   const inferredStationSpan =
-    alert.stopScoped !== false &&
-    !alert.fromStationId &&
-    !alert.toStationId &&
-    (!alert.affectedStations || alert.affectedStations.length === 0)
+    evidence.stopScoped !== false &&
+    !evidence.fromStationId &&
+    !evidence.toStationId &&
+    (!evidence.affectedStations || evidence.affectedStations.length === 0)
       ? stationSpanFromAlertText(
-          alert,
+          evidence,
           stationCandidates,
           ALERT_LANGUAGE_DATA.stationSpanConnectors,
         )
       : undefined;
   const endpointStations =
-    !alert.targets?.length && alert.affectedStations && alert.affectedStations.length === 2
-      ? alert.affectedStations
+    !evidence.targets?.length && evidence.affectedStations && evidence.affectedStations.length === 2
+      ? evidence.affectedStations
       : undefined;
   const titlePeriod = config.titleDateTimezone
     ? publishedImpactPeriod(alert, config.titleDateTimezone)
     : undefined;
-  const normalizedAlert: GenericAlert = {
+  const normalizedAlert: PreparedAlert = {
     ...alert,
     ...(titlePeriod
       ? {
@@ -631,14 +690,13 @@ function toAgencyAlert(
         }
       : {}),
     lineId: alert.lineId,
+    stopScoped: alert.stopScopeDenied ? false : alert.stopScoped,
     fromStationId: alert.fromStationId ?? endpointStations?.[0] ?? inferredStationSpan?.from,
     toStationId: alert.toStationId ?? endpointStations?.[1] ?? inferredStationSpan?.to,
     routeIds,
   };
   const affectedLineIds = affectedLines(normalizedAlert, config);
-  const scope = alertScope(normalizedAlert, affectedLineIds, (name) =>
-    isKnownStationName(name, stationCandidates, options.stationIndex),
-  );
+  const scope = alertScope(scopeEvidence(normalizedAlert), affectedLineIds, isStation);
   const classified = classifyAlert(normalizedAlert, options, ALERT_LANGUAGE_DATA.baselineRules);
   const interpretation = scope === "trip" ? capTripScope(classified) : classified;
   const lifecycle = lifecycleFor(normalizedAlert, now);
@@ -884,13 +942,46 @@ function readableAlertTitle(alert: GenericAlert): string {
     : alert.title;
 }
 
+/** Stations an equipment title names as its subject. */
+function equipmentSubjectStations(
+  title: string,
+  alertId: string,
+  config: AlertInterpretationConfig,
+  candidates: readonly StationTextCandidate[],
+  options: InterpretSnapshotOptions,
+): string[] {
+  const keywords = config.equipmentKeywords ?? ALERT_LANGUAGE_DATA.equipmentKeywords;
+  if (!equipmentOutagesForAlert(title, alertId, keywords)) return [];
+  const key = ` ${alertStationKey(title)} `;
+  const matched = candidates.filter((candidate) => key.includes(` ${candidate.key} `));
+  return [
+    ...new Set(
+      matched
+        .filter(
+          (candidate) =>
+            !matched.some(
+              (other) =>
+                other.key !== candidate.key && ` ${other.key} `.includes(` ${candidate.key} `),
+            ),
+        )
+        .map((candidate) => {
+          const resolved = resolveAgencyStationReference(
+            candidate.value,
+            stationResolutionOptions(options),
+          );
+          return resolved?.stationName ?? candidate.value;
+        }),
+    ),
+  ];
+}
+
 /** Recover only provider-declared identities or named equipment subjects before deduplication. */
 function prepareAlertEvidence(
   alert: GenericAlert,
   config: AlertInterpretationConfig,
   candidates: readonly StationTextCandidate[],
   options: InterpretSnapshotOptions,
-): GenericAlert {
+): PreparedAlert {
   const sentinel = config.openEndedEndTimestamp;
   if (
     sentinel !== undefined &&
@@ -918,6 +1009,7 @@ function prepareAlertEvidence(
     alert.fromStationId ||
     alert.toStationId;
   let inferredStops: string[] = [];
+  let patternStopsOnly = false;
   if (!explicitStops && config.stopIdPattern) {
     inferredStops = [
       ...[title, alert.description ?? ""].join("\n").matchAll(stopIdPattern(config.stopIdPattern)),
@@ -925,37 +1017,12 @@ function prepareAlertEvidence(
       .map((match) => match[1])
       .filter((value): value is string => Boolean(value));
     inferredStops = [...new Set(inferredStops)];
+    patternStopsOnly =
+      inferredStops.length > 0 &&
+      equipmentSubjectStations(title, alert.id, config, candidates, options).length === 0;
   }
-  if (
-    !explicitStops &&
-    inferredStops.length === 0 &&
-    equipmentOutagesForAlert(
-      title,
-      alert.id,
-      config.equipmentKeywords ?? ALERT_LANGUAGE_DATA.equipmentKeywords,
-    )
-  ) {
-    const key = ` ${alertStationKey(title)} `;
-    const matched = candidates.filter((candidate) => key.includes(` ${candidate.key} `));
-    inferredStops = [
-      ...new Set(
-        matched
-          .filter(
-            (candidate) =>
-              !matched.some(
-                (other) =>
-                  other.key !== candidate.key && ` ${other.key} `.includes(` ${candidate.key} `),
-              ),
-          )
-          .map((candidate) => {
-            const resolved = resolveAgencyStationReference(
-              candidate.value,
-              stationResolutionOptions(options),
-            );
-            return resolved?.stationName ?? candidate.value;
-          }),
-      ),
-    ];
+  if (!explicitStops && inferredStops.length === 0) {
+    inferredStops = equipmentSubjectStations(title, alert.id, config, candidates, options);
   }
   const targets = inferredStops.length
     ? inferredStops.flatMap((stopId) =>
@@ -980,6 +1047,7 @@ function prepareAlertEvidence(
     routeIds,
     targets,
     affectedStations: inferredStops.length ? inferredStops : alert.affectedStations,
+    ...(patternStopsOnly ? { patternStopsOnly } : {}),
     ...(config.preserveFeedPeriods &&
     alert.startsAt > 0 &&
     alert.endsAt !== undefined &&
@@ -994,7 +1062,7 @@ function reconcileUntimedNotices(
   alerts: readonly GenericAlert[],
   options: StationReferenceResolutionOptions,
 ): GenericAlert[] {
-  const replacements = new Map<string, GenericAlert>();
+  const replacements = new Map<string, PreparedAlert>();
   const consumed = new Set<GenericAlert>();
   const body = (alert: GenericAlert) =>
     normalizedAlertText(
@@ -1054,6 +1122,9 @@ function reconcileUntimedNotices(
     replacements.set(precise.id, {
       ...precise,
       stopScoped: precise.stopScoped ?? notice.stopScoped,
+      stopScopeDenied: mergedStopScopeDenial(precise, notice),
+      patternStopsOnly: mergedPatternStopsOnly(precise, notice),
+      mergedWording: mergedWording(precise, notice),
       title: notice.title,
       description: notice.description,
       sourceTranslations: [
@@ -1124,12 +1195,42 @@ function mergedStationList(
   return [...unique.values()].map(({ value }) => value);
 }
 
+/** A denial of stop scope from any copy wins. */
+function mergedStopScopeDenial(first: PreparedAlert, second: PreparedAlert): true | undefined {
+  return [first, second].some((copy) => copy.stopScopeDenied || copy.stopScoped === false)
+    ? true
+    : undefined;
+}
+
+const namesStops = (alert: GenericAlert): boolean =>
+  Boolean(alert.affectedStations?.length) ||
+  (alert.targets ?? []).some((target) => target.stopId !== undefined);
+
+/** Pattern stops stay unproven only while no copy names stops on its own. */
+function mergedPatternStopsOnly(first: PreparedAlert, second: PreparedAlert): true | undefined {
+  const copies = [first, second];
+  return copies.some((copy) => copy.patternStopsOnly) &&
+    copies.every((copy) => copy.patternStopsOnly || !namesStops(copy))
+    ? true
+    : undefined;
+}
+
+function mergedWording(first: PreparedAlert, second: PreparedAlert): readonly AlertWording[] {
+  const wording = new Map(
+    [...wordingOf(first), ...wordingOf(second)]
+      // A text-free machine copy states no impact of its own.
+      .filter(({ title, description }) => description || !isPlaceholderTitle(title, false))
+      .map((entry) => [JSON.stringify([entry.title, entry.description ?? ""]), entry]),
+  );
+  return [...wording.values()];
+}
+
 function mergeDecodedAlerts(
   first: GenericAlert,
   second: GenericAlert,
   options: StationReferenceResolutionOptions,
   stripLinePrefixFromTitle: boolean,
-): GenericAlert {
+): PreparedAlert {
   const mergedPeriods = mergeAlertPeriods(first, second);
   const periodSummary = summarizeAlertPeriods(
     mergedPeriods,
@@ -1169,6 +1270,9 @@ function mergeDecodedAlerts(
     tripIds: mergedTripIds(first.tripIds, second.tripIds),
     tripScoped: first.tripScoped === true && second.tripScoped === true ? true : undefined,
     stopScoped: first.stopScoped ?? second.stopScoped,
+    stopScopeDenied: mergedStopScopeDenial(first, second),
+    mergedWording: mergedWording(first, second),
+    patternStopsOnly: mergedPatternStopsOnly(first, second),
     fromStationId: preferredStationReference(first.fromStationId, second.fromStationId, options),
     toStationId: preferredStationReference(first.toStationId, second.toStationId, options),
     routeIds: routeIds.length > 0 ? routeIds : undefined,
