@@ -1,0 +1,317 @@
+{
+  "id": "samtrans",
+  "name": "SamTrans",
+  "serviceArea": "San Mateo County",
+  "shortName": "SamTrans",
+  "brandColor": "#00457C",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.618,
+      "maxLat": 37.71,
+      "minLon": -122.495,
+      "maxLon": -122.375
+    },
+    {
+      "minLat": 37.558,
+      "maxLat": 37.621,
+      "minLon": -122.518,
+      "maxLon": -122.246
+    },
+    {
+      "minLat": 37.503,
+      "maxLat": 37.562,
+      "minLon": -122.52,
+      "maxLon": -122.233
+    },
+    {
+      "minLat": 37.428,
+      "maxLat": 37.507,
+      "minLon": -122.494,
+      "maxLon": -122.128
+    },
+    {
+      "minLat": 37.366,
+      "maxLat": 37.432,
+      "minLon": -122.272,
+      "maxLon": -122.167
+    },
+    {
+      "minLat": 37.707,
+      "maxLat": 37.73,
+      "minLon": -122.487,
+      "maxLon": -122.451
+    },
+    {
+      "minLat": 37.707,
+      "maxLat": 37.768,
+      "minLon": -122.41,
+      "maxLon": -122.4
+    },
+    {
+      "minLat": 37.772,
+      "maxLat": 37.792,
+      "minLon": -122.42,
+      "maxLon": -122.393
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "SamTrans (San Mateo County Transit District), static via 511 SF Bay",
+    "url": "https://www.samtrans.com/developer",
+    "license": "Real-time and rider data from SamTrans under its Developer License Agreement, provided as is. Schedule data from the 511 SF Bay SamTrans feed (https://511.org/about/terms), mirrored by the Mobility Database.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "511 SF Bay SamTrans GTFS (Mobility Database mirror)",
+        "url": "https://files.mobilitydatabase.org/mdb-2708/latest.zip",
+        "cacheFileName": "samtrans-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00457C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www.samtrans.com/files/rt/vehiclepositions/SM.json",
+        "format": "json",
+        "jsonKeys": "pascal-case",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://www.samtrans.com/files/rt/tripupdates/SM.json",
+        "format": "json",
+        "jsonKeys": "pascal-case",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["ECR", "120", "130", "296", "292", "122", "281", "110"],
+  "cityPresets": [
+    {
+      "name": "Daly City BART",
+      "lat": 37.706117,
+      "lon": -122.468722
+    },
+    {
+      "name": "El Camino Real & Hillsdale Blvd",
+      "lat": 37.536236,
+      "lon": -122.297005
+    },
+    {
+      "name": "Redwood City Transit Center",
+      "lat": 37.485963,
+      "lon": -122.232105
+    },
+    {
+      "name": "Palo Alto Transit Center",
+      "lat": 37.443747,
+      "lon": -122.166052
+    },
+    {
+      "name": "Millbrae Transit Center",
+      "lat": 37.599461,
+      "lon": -122.386605
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["ECR", "120", "122", "130", "292", "296", "281"],
+    "rules": [
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "drupal-alert-list"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "textIncludes": [
+            "no",
+            "not",
+            "cannot",
+            "can't",
+            "can’t",
+            "won't",
+            "won’t",
+            "isn't",
+            "isn’t",
+            "aren't",
+            "aren’t",
+            "doesn't",
+            "doesn’t",
+            "don't",
+            "don’t",
+            "wasn't",
+            "wasn’t",
+            "weren't",
+            "weren’t",
+            "couldn't",
+            "couldn’t",
+            "wont",
+            "cant",
+            "unable to",
+            "suspend",
+            "suspends",
+            "suspended",
+            "suspending",
+            "suspension",
+            "suspensions",
+            "cancel",
+            "cancels",
+            "canceled",
+            "cancelled",
+            "canceling",
+            "cancelling",
+            "cancelation",
+            "cancelations",
+            "cancellation",
+            "cancellations",
+            "close",
+            "closes",
+            "closed",
+            "closing",
+            "closure",
+            "closures",
+            "skip",
+            "skips",
+            "skipped",
+            "skipping",
+            "remove",
+            "removes",
+            "removed",
+            "removing",
+            "removal",
+            "unavailable",
+            "out of service",
+            "shut down",
+            "shuts down",
+            "shutting down",
+            "shutdown",
+            "cease",
+            "ceases",
+            "ceased",
+            "ceasing",
+            "discontinue",
+            "discontinues",
+            "discontinued",
+            "discontinuing",
+            "discontinuation",
+            "eliminate",
+            "eliminated",
+            "halt",
+            "halts",
+            "halted",
+            "stopped",
+            "stops running",
+            "stoppage",
+            "hasn't",
+            "hasn’t",
+            "haven't",
+            "haven’t",
+            "didn't",
+            "didn’t",
+            "wouldn't",
+            "wouldn’t",
+            "shouldn't",
+            "shouldn’t",
+            "never",
+            "without",
+            "shut-down",
+            "shuts-down",
+            "terminate",
+            "terminates",
+            "terminated",
+            "terminating",
+            "withdrawn"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "ADDITIONAL_SERVICE",
+            "MODIFIED_SERVICE",
+            "OTHER_EFFECT",
+            "UNKNOWN_EFFECT",
+            "STOP_MOVED",
+            "NO_EFFECT",
+            "ACCESSIBILITY_ISSUE"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www.samtrans.com/files/rt/servicealerts/SM.json",
+      "format": "json",
+      "jsonKeys": "pascal-case",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.samtrans.com/service-alerts",
+      "parser": "drupal-alert-list",
+      "language": "en",
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 300
+    }
+  ]
+}
