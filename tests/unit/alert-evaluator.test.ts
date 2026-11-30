@@ -8,7 +8,8 @@ import {
   AlertEvaluatorService,
   incidentKeyForAlert,
 } from "~/services/notifications/AlertEvaluatorService";
-import type { AgencyAlert, AgencySnapshot } from "~/agencies/types";
+import type { AgencyAlert, AgencySnapshot, AlertSource } from "~/agencies/types";
+import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import type { CommuteSchedule } from "~/domain/preferences/UserPreferences";
 import type {
   AlertDeliveryRecord,
@@ -2525,6 +2526,273 @@ describe("notification recovery regressions", () => {
     alerts: [],
   };
 
+  const lineASuspension: AgencyAlert = {
+    id: "current-alert",
+    kind: "suspension",
+    scope: "line",
+    affectedLineIds: ["A"],
+    title: "Line A suspended",
+    severity: "severe",
+    lifecycle: "active",
+    startsAt: now,
+    updatedAt: now,
+  };
+  const lineBSuspension: AgencyAlert = {
+    ...lineASuspension,
+    id: "elsewhere-alert",
+    affectedLineIds: ["B"],
+    title: "Line B suspended",
+  };
+  const partialSnapshot = (alerts: AgencyAlert[]): AgencySnapshot => ({
+    ...emptyLiveSnapshot,
+    freshness: "stale",
+    partialRead: true,
+    alerts,
+  });
+  const evaluatorHarness = () => {
+    const sent: PushPayload[] = [];
+    const dependencies = Layer.merge(
+      memoryRepository(),
+      createMockVapidClient(async (_subscription, payload) => {
+        sent.push(payload);
+        return { success: true, statusCode: 201, expired: false };
+      }),
+    );
+    const layer = Layer.merge(
+      dependencies,
+      createLiveAlertEvaluatorService().pipe(Layer.provide(dependencies)),
+    );
+    return { sent, layer };
+  };
+
+  it("sends and records a severe alert from a partial read once", async () => {
+    const { sent, layer } = evaluatorHarness();
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(makeSubscription("rider"));
+
+        yield* evaluator.evaluateAndDispatch(partialSnapshot([lineASuspension]), now);
+        yield* evaluator.evaluateAndDispatch(partialSnapshot([lineASuspension]), now + 60_000);
+
+        expect((yield* repo.getDelivery("fictional", "current-alert", "rider"))?.status).toBe(
+          "active_sent",
+        );
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(sent.map((payload) => payload.data?.alertId)).toEqual(["current-alert"]);
+  });
+
+  const partialSourceNotice: AgencyAlert = {
+    ...lineASuspension,
+    id: "page-notice",
+    title: "Line A page notice",
+    partialSourceOnly: true,
+  };
+
+  it("pushes only complete-source severe alerts from a partial read", async () => {
+    const { sent, layer } = evaluatorHarness();
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(makeSubscription("rider"));
+
+        yield* evaluator.evaluateAndDispatch(
+          partialSnapshot([partialSourceNotice, lineASuspension]),
+          now,
+        );
+
+        expect(yield* repo.getDelivery("fictional", "page-notice", "rider")).toBeNull();
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(sent.map((payload) => payload.data?.alertId)).toEqual(["current-alert"]);
+  });
+
+  it("reads no recipient state for a partial read with only partial-source notices", async () => {
+    const { sent, layer } = evaluatorHarness();
+
+    const summary = await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(makeSubscription("rider"));
+        return yield* evaluator.evaluateAndDispatch(
+          partialSnapshot([partialSourceNotice]),
+          now,
+          {
+            repository: {
+              ...repo,
+              getActiveSubscriptions: () => Effect.die("subscriptions read"),
+              getDeliveriesForSubscriptions: () => Effect.die("deliveries read"),
+            },
+          },
+        );
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(summary.activePushesSent).toBe(0);
+    expect(sent).toEqual([]);
+  });
+
+  it.each([
+    { order: "page first", partialFirst: true },
+    { order: "page last", partialFirst: false },
+  ])(
+    "pushes a notice merged from a partial and a complete source, $order",
+    async ({ partialFirst }) => {
+      const { sent, layer } = evaluatorHarness();
+      const source = (url: string, coverage?: "partial"): AlertSource => ({
+        type: "json",
+        parser: "generic-alert-feed",
+        url,
+        coverage,
+      });
+      const page = source("https://sample.test/page", "partial");
+      const feed = source("https://sample.test/feed");
+      const snapshot = await Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "fictional",
+          sources: partialFirst ? [page, feed] : [feed, page],
+          fetch: async () =>
+            new Response(
+              JSON.stringify([
+                { id: "shared", title: "No service", route: "A", effect: "NO_SERVICE" },
+              ]),
+            ),
+          now: () => now,
+          timeZone: "UTC",
+          manifest: { alertInterpretation: { routeLineMap: { A: "A" } } },
+          hostingTarget: "cloudflare",
+        }),
+      );
+      expect(snapshot).toMatchObject({ freshness: "stale", partialRead: true });
+      expect(snapshot.alerts).toHaveLength(1);
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription({
+            ...makeSubscription("rider"),
+            favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: "A" }],
+          });
+          yield* evaluator.evaluateAndDispatch(snapshot, now);
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent).toHaveLength(1);
+    },
+  );
+
+  it("sends nothing from a stale read", async () => {
+    const { sent, layer } = evaluatorHarness();
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(makeSubscription("rider"));
+        yield* evaluator.evaluateAndDispatch(
+          { ...emptyLiveSnapshot, freshness: "stale", alerts: [lineASuspension] },
+          now,
+        );
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(sent).toEqual([]);
+  });
+
+  it.each([
+    { history: "the rider's language", locale: "en-CA", inCommute: true, replacements: [] },
+    { history: "an old language", locale: "fr-CA", inCommute: true, replacements: [] },
+    {
+      history: "an old language replaced by a new send",
+      locale: "fr-CA",
+      inCommute: true,
+      replacements: [lineASuspension],
+    },
+    { history: "a closed commute window", locale: "en-CA", inCommute: false, replacements: [] },
+  ] as const)(
+    "recovers and clears nothing on a partial read with $history",
+    async ({ locale, inCommute, replacements }) => {
+      const { sent, layer } = evaluatorHarness();
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription({
+            ...makeSubscription("rider"),
+            commuteSchedules: inCommute ? [schedule] : [],
+          });
+          yield* repo.recordDelivery({
+            ...makeDelivery("rider", "A", locale),
+            incidentKey: incidentKeyForAlert("fictional", lineASuspension),
+          });
+          yield* repo.recordDelivery({
+            ...makeDelivery("rider", "A", locale),
+            id: "unrelated",
+            alertId: "other-alert",
+          });
+
+          // An eligible alert elsewhere carries the read past the nothing-to-send return.
+          const summary = yield* evaluator.evaluateAndDispatch(
+            partialSnapshot([lineBSuspension, ...replacements]),
+            now,
+          );
+
+          expect(summary.clearedPushesSent).toBe(0);
+          for (const alertId of ["ended-alert", "other-alert"]) {
+            expect((yield* repo.getDelivery("fictional", alertId, "rider"))?.status).toBe(
+              "active_sent",
+            );
+          }
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent).toHaveLength(replacements.length);
+    },
+  );
+
+  it("sends one all-clear only once a partial read is followed by an empty live read", async () => {
+    const { sent, layer } = evaluatorHarness();
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(makeSubscription("rider"));
+        const reads = [
+          partialSnapshot([lineASuspension]),
+          { ...emptyLiveSnapshot, alerts: [lineASuspension] },
+          emptyLiveSnapshot,
+          emptyLiveSnapshot,
+        ];
+
+        const pushes: [number, number][] = [];
+        for (const [tick, snapshot] of reads.entries()) {
+          const summary = yield* evaluator.evaluateAndDispatch(snapshot, now + tick * 60_000);
+          pushes.push([summary.activePushesSent, summary.clearedPushesSent]);
+        }
+
+        expect(pushes).toEqual([
+          [1, 0],
+          [0, 0],
+          [0, 1],
+          [0, 0],
+        ]);
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(sent).toHaveLength(2);
+  });
+
   it("logs a recipient storage failure and continues with other recipients", async () => {
     let failLegacyCleanup = false;
     const repository = Layer.effect(
@@ -2757,7 +3025,7 @@ describe("notification recovery regressions", () => {
           yield* repo.recordDelivery(makeDelivery("same-locale"));
 
           yield* evaluator.evaluateAndDispatch(
-            { ...emptyLiveSnapshot, freshness, alerts: [] },
+            { ...emptyLiveSnapshot, freshness, alerts: [lineASuspension] },
             now,
           );
 

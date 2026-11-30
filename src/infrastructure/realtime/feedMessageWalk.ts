@@ -54,6 +54,8 @@ export function walkFeedMessage(
         droppedEntities += 1;
       }
     } else {
+      // An entity field framed any other way is unreadable.
+      if (fieldNum === 2) droppedEntities += 1;
       reader.skip(wireType);
     }
   }

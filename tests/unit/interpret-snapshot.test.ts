@@ -916,6 +916,31 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     },
   );
 
+  it.each([
+    [true, undefined, undefined],
+    [undefined, true, undefined],
+    [true, true, true],
+  ] as const)(
+    "marks an untimed notice merge partial-source only when both copies are (timed %s, untimed %s)",
+    (timed, untimed, expected) => {
+      const notice = {
+        title: "No service at Elm Street",
+        description: "Crews are on site.",
+        routeIds: ["blue"],
+        affectedStations: ["Elm Street"],
+      };
+      const snapshot = interpretRecords(
+        [
+          { ...notice, id: "timed", endsAt: NOW + 1_000, partialSourceOnly: timed },
+          { ...notice, id: "web", startsAt: 0, partialSourceOnly: untimed },
+        ],
+        { interpretation: { reconcileUntimedNotices: true } },
+      );
+
+      expect(snapshot.alerts.map((alert) => alert.partialSourceOnly)).toEqual([expected]);
+    },
+  );
+
   it.each<[boolean, [string, AgencyAlert["scope"]][]]>([
     [
       false,
