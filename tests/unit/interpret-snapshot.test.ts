@@ -3440,3 +3440,86 @@ describe("copies of one notice that name a station differently", () => {
     expect(card(alerts, "campus", ["R1"])).toBe("No Service");
   });
 });
+
+const regionalSchematic = makeStationSchematic(["North", "Hub", "Campus"], "R1");
+const interpretRegional = (alerts: DecodedFeed["alerts"]) =>
+  interpretSnapshot(feed(alerts, NOW), {
+    agencyId: "regional",
+    now: NOW,
+    manifest: railManifest as unknown as AgencyManifest,
+    stationIndex: regionalSchematic.stationIndex,
+    schematic: regionalSchematic,
+  });
+const directional = (stopId: string, extra: Partial<GenericAlert>): GenericAlert => ({
+  id: "closure",
+  title: "Notice",
+  startsAt: NOW - 1_000,
+  updatedAt: NOW,
+  routeIds: ["R1"],
+  affectedStations: [stopId],
+  targets: [{ routeId: "R1", stopId, directionId: 0 }],
+  ...extra,
+});
+const northClosure = directional("feed-north", { title: "Service suspended", effect: "NO_SERVICE" });
+const northAndHubClosure = { ...northClosure, affectedStations: ["feed-north", "Hub"] };
+
+it.each([
+  { order: "the wider copy first", copies: [northAndHubClosure, northClosure] },
+  { order: "the narrower copy first", copies: [northClosure, northAndHubClosure] },
+])("still merges a later directional copy after adding a station, $order", ({ copies }) => {
+  const snapshot = interpretRegional([...copies, directional("feed-campus", {})]);
+  const rider: PushSubscriptionRecord = {
+    id: "rider",
+    endpoint: "https://push.example.test/rider",
+    p256dh: "key",
+    auth: "auth",
+    favouriteLines: [],
+    favouriteStations: [{ agencyId: "regional", stationName: "Campus" }],
+    favouriteSurfaceRoutes: [],
+    commuteSchedules: [],
+    timezone: "UTC",
+    createdAt: NOW,
+    updatedAt: NOW,
+  };
+
+  const dots = deriveMapProjection(snapshot, buildMapModel(regionalSchematic)).stationSeverities;
+  expect(dots.get("campus" as SchematicStationId)).toBe("severe");
+  expect(
+    snapshot.alerts
+      .filter((alert) => doesAlertMatchSubscription(alert, rider, "regional").matches)
+      .map((alert) => alert.severity),
+  ).toEqual(["severe"]);
+});
+
+it("keeps a copy that publishes a stop-only target apart from a directional one", () => {
+  const delay = directional("feed-campus", { effect: "SIGNIFICANT_DELAYS" });
+  const closure = {
+    ...northClosure,
+    targets: [{ stopId: "feed-hub" }, ...northClosure.targets!],
+  };
+  const snapshot = interpretRegional([delay, closure]);
+
+  expect(snapshot.alerts.map((alert) => alert.severity).sort()).toEqual(["degraded", "severe"]);
+});
+
+it("adds no station-wide target for a stop its copy already targets by another reference", () => {
+  const routed = directional("feed-north", { affectedStations: ["North"] });
+  const snapshot = interpretRegional([routed, { ...routed, affectedStations: ["feed-north"] }]);
+
+  expect(snapshot.alerts[0]?.targets).toMatchObject([{ routeId: "R1" }]);
+  expect(snapshot.alerts[0]?.targets).toHaveLength(1);
+});
+
+it("still displays an unrecognised stop name that only one merged copy lists", () => {
+  const targeted = directional("feed-north", {
+    targets: [{ routeId: "R1", stopId: "feed-north" }],
+  });
+  const snapshot = interpretRegional([
+    targeted,
+    { ...targeted, targets: undefined, affectedStations: ["Mill Lane"] },
+  ]);
+
+  expect(snapshot.alerts[0]?.targets?.map((target) => target.station)).toContainEqual({
+    stationName: "Mill Lane",
+  });
+});

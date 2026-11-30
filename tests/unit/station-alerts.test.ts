@@ -180,6 +180,34 @@ describe("station status display", () => {
     );
   });
 
+  it("keeps a routed name-only target to its own line at a multi-line station", () => {
+    const targets = [
+      nameOnlyClosure.targets[0]!,
+      { routeId: "R2", station: { stationName: "Exchange" } },
+    ];
+
+    expect(
+      getStationOverallStatus(
+        [{ ...nameOnlyClosure, targets }],
+        ["R2", "R3"],
+        "exchange",
+        "Exchange",
+      ).text,
+    ).toBe("Service Delay");
+  });
+
+  it("covers the whole station a route-less target names when no target is identified", () => {
+    const targets = [{ station: { stationName: "Exchange" } }];
+    const alerts = filterStationAlerts([{ ...nameOnlyClosure, targets }], "exchange", "Exchange", [
+      "R2",
+      "R3",
+    ]);
+
+    expect(getStationOverallStatus(alerts, ["R2", "R3"], "exchange", "Exchange").text).toBe(
+      "No Service",
+    );
+  });
+
   it("filters a station by its targeted route instead of the alert-wide route union", () => {
     const alerts = [
       {
