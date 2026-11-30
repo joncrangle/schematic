@@ -3,6 +3,7 @@ import {
   filterStationAlerts,
   getStationServiceAlertGroups,
   getStationOverallStatus,
+  getUniqueServiceAlerts,
   resolveAgencyStationReference,
   resolveSchematicStationIdFromFeedId,
   resolveStationNameFromId,
@@ -86,6 +87,22 @@ describe("station identity resolution", () => {
 });
 
 describe("station status display", () => {
+  it("keeps the most severe copy of a repeated notice", () => {
+    const delayed = {
+      id: "delayed",
+      scope: "station" as const,
+      kind: "delay" as const,
+      severity: "degraded" as const,
+      lifecycle: "active" as const,
+      title: "Transit Alert",
+      startsAt: 0,
+      updatedAt: 0,
+    };
+    const closed = { ...delayed, id: "closed", severity: "severe" as const };
+
+    expect(getUniqueServiceAlerts([delayed, closed]).map(({ id }) => id)).toEqual(["closed"]);
+  });
+
   it("filters a station by its targeted route instead of the alert-wide route union", () => {
     const alerts = [
       {

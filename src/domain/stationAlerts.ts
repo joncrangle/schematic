@@ -267,13 +267,16 @@ export function getUniqueServiceAlerts(
   stationAlerts: readonly AgencyAlert[],
 ): readonly AgencyAlert[] {
   const seen = new Set<string>();
-  return stationAlerts.filter((alert) => {
-    if (alert.kind === "accessibility") return false;
-    const key = `${alert.title ?? ""}|${alert.description ?? ""}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  // The worst copy of a repeated notice sets the card's status.
+  return [...stationAlerts]
+    .sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity])
+    .filter((alert) => {
+      if (alert.kind === "accessibility") return false;
+      const key = JSON.stringify([alert.scope === "network", alert.title, alert.description]);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
 }
 
 /** Whether an advisory description adds information beyond its title. */

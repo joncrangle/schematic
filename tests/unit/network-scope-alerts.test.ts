@@ -57,6 +57,12 @@ function interpret(...notices: readonly Notice[]) {
       lineIds: LINE_IDS,
       schematic,
       stationIndex: schematic.stationIndex,
+      rules: [
+        {
+          match: { textIncludes: ["all elevators"] },
+          result: { kind: "accessibility", severity: "severe" },
+        },
+      ],
     },
   );
 }
@@ -66,6 +72,12 @@ const delay: Notice = {
   id: "weather",
   title: "Delays across the system",
   effect: "SIGNIFICANT_DELAYS",
+};
+
+const slowdown: Notice = {
+  id: "slowdown",
+  title: "Reduced speed across the system",
+  effect: "REDUCED_SERVICE",
 };
 
 const lineSeverities = (alerts: ReturnType<typeof interpret>["alerts"]) =>
@@ -83,11 +95,8 @@ const stationCard = (alerts: ReturnType<typeof interpret>["alerts"]) => {
 describe("severe network-scope alerts", () => {
   const { alerts } = interpret(suspension);
 
-  it("interprets an unattributed suspension as network scope", () => {
-    expect(alerts[0]).toMatchObject({ scope: "network", severity: "severe" });
-  });
-
   it("marks every line status severe", () => {
+    expect(alerts[0]).toMatchObject({ scope: "network", severity: "severe" });
     expect(lineSeverities(alerts)).toEqual(["severe", "severe"]);
   });
 
@@ -115,6 +124,29 @@ describe("severe network-scope alerts", () => {
     expect(stationCard(denied)).toEqual({ ids: ["storm"], status: "No Service" });
   });
 
+  it.each([
+    { first: "network", reversed: false },
+    { first: "station", reversed: true },
+  ])(
+    "reads No Service beside a station notice with the same text, $first first",
+    ({ reversed }) => {
+      const local: Notice = {
+        id: "stop",
+        effect: "SIGNIFICANT_DELAYS",
+        affectedStations: ["North"],
+      };
+      const notices = reversed ? [local, suspension] : [suspension, local];
+      const both = interpret(...notices).alerts;
+      const station = model.stationList[0]!;
+      const listed = getUniqueServiceAlerts(
+        filterStationAlerts(both, station.id, station.name, station.lines),
+      );
+
+      expect(listed.map(({ id }) => id).sort()).toEqual(["stop", "storm"]);
+      expect(stationCard(both).status).toBe("No Service");
+    },
+  );
+
   it("shows on route cards that its text never names", () => {
     expect(matchAlertsForRoute("42", alerts).map(({ id }) => id)).toEqual(["storm"]);
   });
@@ -128,14 +160,28 @@ describe("degraded network-scope alerts", () => {
     expect(lineSeverities(alerts)).toEqual(["degraded", "degraded"]);
   });
 
-  it("stays on the map when slow zones are hidden, without station marks", () => {
-    const projection = deriveMapProjection({ alerts }, model);
+  it.each([
+    { notice: delay, kind: "delay" },
+    { notice: slowdown, kind: "slow-service" },
+  ])(
+    "keeps a $kind notice on the map when slow zones are hidden, without station marks",
+    ({ notice, kind }) => {
+      const interpreted = interpret(notice).alerts;
+      const projection = deriveMapProjection({ alerts: interpreted }, model);
 
-    expect(
-      renderableSegments(projection, { showReducedSpeedZones: false }).map(({ lineId }) => lineId),
-    ).toEqual(["R1", "R2"]);
-    expect(projection.stationSeverities.size).toBe(0);
-  });
+      expect(interpreted[0]).toMatchObject({ scope: "network", kind });
+      expect(
+        renderableSegments(projection, { showReducedSpeedZones: false }).map((segment) => [
+          segment.lineId,
+          segment.kind,
+        ]),
+      ).toEqual([
+        ["R1", "delay"],
+        ["R2", "delay"],
+      ]);
+      expect(projection.stationSeverities.size).toBe(0);
+    },
+  );
 
   it("shows on route cards but not station cards", () => {
     expect(matchAlertsForRoute("42", alerts).map(({ id }) => id)).toEqual(["weather"]);
@@ -151,6 +197,15 @@ describe("network overlays beside other alerts", () => {
       ["storm:R1", "severe"],
       ["storm:R2", "severe"],
     ]);
+  });
+
+  it("draws the newest of two equally severe network alerts", () => {
+    const older: Notice = { ...delay, id: "older", updatedAt: NOW - 500 };
+    const newer: Notice = { ...slowdown, id: "newer", updatedAt: NOW };
+
+    const projection = deriveMapProjection(interpret(older, newer), model);
+
+    expect(projection.statusOverlaySegments.map(({ id }) => id)).toEqual(["newer:R1", "newer:R2"]);
   });
 
   it.each([
@@ -173,12 +228,15 @@ describe("network alerts that disrupt nothing now", () => {
     { label: "upcoming", notice: { ...suspension, startsAt: NOW + 60_000 } },
     { label: "expired", notice: { ...suspension, endsAt: NOW - 1 } },
     { label: "informational", notice: { id: "info", title: "New fare cards are on sale" } },
-  ])("leaves lines and cards alone while $label", ({ notice }) => {
-    const { alerts } = interpret(notice);
+    { label: "about accessibility", notice: { id: "lifts", title: "All elevators are closed" } },
+  ])("leaves lines, cards and push alone while $label", async ({ notice }) => {
+    const snapshot = interpret(notice);
+    const { alerts } = snapshot;
 
     expect(lineSeverities(alerts)).toEqual(["normal", "normal"]);
     expect(deriveMapProjection({ alerts }, model).statusOverlaySegments).toEqual([]);
     expect(stationCard(alerts).ids).toEqual([]);
+    expect(await evaluate(riders, [snapshot])).toEqual([[]]);
   });
 });
 
@@ -216,6 +274,16 @@ const manyLines = Array.from({ length: 40 }, (_, index) => ({
   lineId: `L${index}`,
 }));
 
+const riders = [
+  subscriber("line", { favouriteLines: [{ agencyId: "sample", lineId: "R2" }] }),
+  subscriber("route", { favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "42" }] }),
+  subscriber("station", {
+    favouriteStations: [{ agencyId: "sample", stationName: "Market" }],
+  }),
+  subscriber("many", { favouriteLines: manyLines }),
+  subscriber("elsewhere", { favouriteLines: [{ agencyId: "other", lineId: "R2" }] }),
+];
+
 /** Evaluates each snapshot in turn and returns the pushes it sent. */
 function evaluate(
   subscribers: readonly PushSubscriptionRecord[],
@@ -248,16 +316,6 @@ function evaluate(
 }
 
 describe("network-scope push delivery", () => {
-  const riders = [
-    subscriber("line", { favouriteLines: [{ agencyId: "sample", lineId: "R2" }] }),
-    subscriber("route", { favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "42" }] }),
-    subscriber("station", {
-      favouriteStations: [{ agencyId: "sample", stationName: "Market" }],
-    }),
-    subscriber("many", { favouriteLines: manyLines }),
-    subscriber("elsewhere", { favouriteLines: [{ agencyId: "other", lineId: "R2" }] }),
-  ];
-
   it("sends each favouriting rider one push per alert", async () => {
     const [first, repeat] = await evaluate(riders, [interpret(suspension), interpret(suspension)]);
 
@@ -285,15 +343,69 @@ describe("network-scope push delivery", () => {
     expect(await evaluate(riders, [interpret(delay)])).toEqual([[]]);
   });
 
-  it("holds a line's all-clear while the whole network is suspended", async () => {
-    const onLine = interpret({ id: "local", routeIds: ["R2"], effect: "NO_SERVICE" });
+  const onLine: Notice = {
+    id: "local",
+    title: "R2 suspended",
+    routeIds: ["R2"],
+    effect: "NO_SERVICE",
+  };
+  const flood: Notice = { id: "flood", title: "Flooding stops all service", effect: "NO_SERVICE" };
 
-    const [, widened, cleared] = await evaluate(
-      [riders[0]!],
-      [onLine, interpret(suspension), interpret()],
+  /** The alert behind every push, tick by tick, for a rider who favourites one line. */
+  const pushedAlerts = async (...snapshots: Parameters<typeof evaluate>[1]) =>
+    (await evaluate([riders[0]!], snapshots)).map((tick) =>
+      tick.map(({ payload }) => payload.data?.alertId),
     );
 
-    expect(widened!.map(({ payload }) => payload.data?.alertId)).toEqual(["storm"]);
-    expect(cleared!.map(({ payload }) => payload.data?.alertId).sort()).toEqual(["local", "storm"]);
+  it("silences a line's all-clear that a network suspension covers", async () => {
+    expect(await pushedAlerts(interpret(onLine), interpret(suspension), interpret())).toEqual([
+      ["local"],
+      ["storm"],
+      ["storm"],
+    ]);
   });
+
+  it("sends no network all-clear while a favourite line is still severe", async () => {
+    expect(
+      await pushedAlerts(
+        interpret(onLine),
+        interpret(onLine, suspension),
+        interpret(onLine),
+        interpret(),
+      ),
+    ).toEqual([["local"], ["storm"], [], ["local"]]);
+  });
+
+  it("sends no all-clear when a network suspension eases to delays", async () => {
+    expect(
+      await pushedAlerts(interpret(suspension), interpret({ ...delay, id: "storm" }), interpret()),
+    ).toEqual([["storm"], [], []]);
+  });
+
+  it.each([
+    {
+      incident: "line",
+      snapshots: [
+        interpret(onLine),
+        interpret(suspension),
+        interpret(suspension, { ...onLine, id: "local-again" }),
+      ],
+      expected: [["local"], ["storm"], ["local-again"]],
+    },
+    {
+      incident: "second network",
+      snapshots: [
+        interpret(suspension),
+        interpret(suspension, flood),
+        interpret(suspension),
+        interpret(suspension, { ...flood, id: "flood-again" }),
+      ],
+      expected: [["storm"], ["flood"], [], ["flood-again"]],
+    },
+  ])(
+    "pushes a $incident incident that recurs under a network suspension",
+    async ({ snapshots, expected }) => {
+      expect(await pushedAlerts(...snapshots)).toEqual(expected);
+    },
+  );
 });

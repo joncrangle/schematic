@@ -10,7 +10,6 @@ import {
 } from "~/domain/stationAlerts";
 import { WheelchairIcon } from "~/components/icons/WheelchairIcon";
 import { AlertIcon } from "~/components/icons/AlertIcon";
-import { SEVERITY_RANK } from "~/domain/severity";
 import { StarIcon } from "~/components/icons/StarIcon";
 import { StationServiceAlertsSummary } from "./StationServiceAlertsSummary";
 import { LineBadgeCircle } from "~/components/nearby/LineBadgeCircle";
@@ -62,10 +61,7 @@ export function StationPopover(props: StationPopoverProps) {
   const relevantAlerts = () =>
     filterStationAlerts(props.alerts, props.station.id, stationName(), props.station.lines);
 
-  const uniqueServiceAlerts = createMemo(() => {
-    const alerts = getUniqueServiceAlerts(relevantAlerts());
-    return [...alerts].sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity]);
-  });
+  const uniqueServiceAlerts = createMemo(() => getUniqueServiceAlerts(relevantAlerts()));
 
   const groupedAccessibilityOutages = () => getGroupedStationOutages(relevantAlerts());
 

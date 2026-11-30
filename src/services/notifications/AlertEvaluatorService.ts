@@ -12,7 +12,7 @@ import {
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
 import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import { alertStationReferences } from "~/domain/stationAlerts";
-import { isSevereNetworkDisruption } from "~/domain/networkAlerts";
+import { isNetworkDisruption, isSevereNetworkDisruption } from "~/domain/networkAlerts";
 import {
   canonicalAlertRouteId,
   riderLineName,
@@ -463,8 +463,6 @@ function deliveryTargetStillPresent(
     return severeAlerts.length > 0;
   }
 
-  if (severeAlerts.some(isSevereNetworkDisruption)) return true;
-
   for (const alert of severeAlerts) {
     const match = doesAlertMatchSubscription(alert, subscription, agencyId, routeIdNormalization);
     if (!match.matches) continue;
@@ -678,6 +676,7 @@ export function createLiveAlertEvaluatorService(
 
             const currentSevereAlertIds = new Set(severeAlerts.map((alert) => alert.id));
             const isNetworkSuspended = severeAlerts.some(isSevereNetworkDisruption);
+            const isNetworkDisrupted = snapshot.alerts.some(isNetworkDisruption);
             const currentSevereSnapshot: SevereSnapshotEvidence = {
               severeAlerts,
               severeIncidentKeys: currentSevereIncidentKeys,
@@ -1061,8 +1060,7 @@ export function createLiveAlertEvaluatorService(
                 const stillActiveByKey = currentSevereIncidentKeys.has(prevDelivery.incidentKey);
                 const stillActiveById = currentSevereAlertIds.has(prevDelivery.alertId);
                 // If the incident's content hash left the active set, send recovery notification
-                // No line or route has resumed while the whole network is suspended.
-                if (stillActiveByKey || stillActiveById || isNetworkSuspended) {
+                if (stillActiveByKey || stillActiveById) {
                   // Keep prior locale evidence until the active pass records a
                   // successful delivery in this locale. A rejected push must
                   // never turn old-language history into a recovery baseline
@@ -1073,9 +1071,24 @@ export function createLiveAlertEvaluatorService(
                 // a new key this same tick (headline rewrite); do not recover a
                 // row already replaced by the active pass.
                 if (acceptedAlertIds.has(prevDelivery.alertId)) continue;
-                if (attemptedRecoveryIncidentKeys.has(prevDelivery.incidentKey)) continue;
-                attemptedRecoveryIncidentKeys.add(prevDelivery.incidentKey);
+                // A row with no target may stand for any of the rider's favourites.
+                const isUntargeted = !prevDelivery.lineId && !prevDelivery.routeId;
+                const isStillDisrupted =
+                  isNetworkSuspended ||
+                  (isUntargeted &&
+                    (isNetworkDisrupted ||
+                      severeAlerts.some(
+                        (alert) =>
+                          doesAlertMatchSubscription(
+                            alert,
+                            sub,
+                            snapshot.agencyId,
+                            evaluationOptions.routeIdNormalization,
+                          ).matches,
+                      )));
+                // Close every silenced row so none can suppress a recurrence.
                 if (
+                  isStillDisrupted ||
                   !subscriptionStillFavouritesDeliveryTarget(prevDelivery, sub, snapshot.agencyId)
                 ) {
                   yield* isolateStorageFailure(
@@ -1090,6 +1103,8 @@ export function createLiveAlertEvaluatorService(
                   if (recipientStorageFailed) break;
                   continue;
                 }
+                if (attemptedRecoveryIncidentKeys.has(prevDelivery.incidentKey)) continue;
+                attemptedRecoveryIncidentKeys.add(prevDelivery.incidentKey);
                 const recoveryRecord: AlertDeliveryClaimOutcome = {
                   id: `del_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
                   agencyId: snapshot.agencyId,
