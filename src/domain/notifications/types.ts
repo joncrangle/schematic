@@ -41,6 +41,9 @@ export interface PushRegistrationPolicy {
   readonly undeliveredRetentionMs: number;
 }
 
+/** How long an owed push, or a held row no commute window can serve, is kept. */
+export const UNSENDABLE_DELIVERY_RETENTION_MS = 8 * 24 * 60 * 60 * 1000;
+
 export type AlertDeliveryStatus =
   | "active_sent"
   | "cleared_sent"
@@ -72,6 +75,8 @@ export interface AlertDeliveryRecord {
    * all-clear. Such a row no longer suppresses a push of the same incident.
    */
   readonly lapsedSince?: number;
+  /** Other upstream IDs merged into this notice; any of them still listed holds the row. */
+  readonly mergedAlertIds?: readonly string[];
 }
 
 export interface PushPayload {

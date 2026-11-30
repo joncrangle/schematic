@@ -145,9 +145,9 @@ the ledger. Transport failures leave the delivery unchanged for retry.
 **Held rows.** An all-clear must not announce service that is still disrupted,
 so a row that has left the severe set can stay `active_sent`:
 
-- Its notice is still published under the same upstream ID, or merged into
-  another notice, and has not ended: it now rates below severe, names only
-  trips, or had its start postponed.
+- Its notice is still published under any upstream ID it has had, merged copies
+  included, and has not ended: it now rates below severe, names only trips, or
+  had its start postponed.
 - Another severe notice, or a held one, still reaches its line or route. The row
   is instead closed as `cleared_silent` when another outstanding row for that
   target will send the all-clear.
@@ -157,7 +157,8 @@ suppresses a push, so the incident notifies again if it turns severe again.
 
 **Owed pushes.** A severe push kept back by backoff, a rejection or a refused
 claim stays in the ledger as `push_owed` until it is sent or its notice leaves,
-so a rider receives it late instead of losing it.
+so a rider receives it late instead of losing it. A late push never quotes
+wording that has moved off the rider's target.
 
 **Subscription write ordering.** Subscription updates and healing deletes carry
 a monotonic browser `policyRevision`, persisted in LocalStorage and advanced
@@ -192,8 +193,10 @@ D1 cannot share a transaction, so delivery is at-least-once: a worker that exits
 after Web Push accepts a message but before recording it can resend after the
 lease expires.
 
-**History retention.** The evaluator reads only `active_sent` rows. Active rows
-have no age limit. `cleared_sent` and `cleared_silent` rows record `terminal_at`
+**History retention.** The evaluator reads only `active_sent` and `push_owed`
+rows. Active rows have no age limit, except a held row for a rider whose
+schedules can never open, which closes silently after eight days. Owed rows close
+silently after eight days. `cleared_sent` and `cleared_silent` rows record `terminal_at`
 and are pruned 30 days later by the daily cleanup, using a partial index on
 terminal rows.
 

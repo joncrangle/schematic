@@ -465,6 +465,49 @@ describe("batched delivery writes", () => {
   );
 });
 
+describe("owed push retention", () => {
+  it.each(["memory", "sqlite"] as const)(
+    "closes an owed push nobody could receive, but keeps a recent one (%s)",
+    async (adapter) => {
+      const { createMemorySubscriptionRepository } =
+        await import("~/infrastructure/storage/SubscriptionRepository");
+      const { createMemoryD1 } = await import("../helpers/memoryD1");
+      const layer =
+        adapter === "memory"
+          ? createMemorySubscriptionRepository()
+          : createD1SubscriptionRepository(await createMemoryD1(), {
+              fallbackTimezone: "America/Toronto",
+            });
+      const day = 24 * 60 * 60 * 1000;
+      const owed = (alertId: string, age: number) => ({
+        id: alertId,
+        agencyId: "fictional",
+        alertId,
+        incidentKey: "incident",
+        subscriptionId: makeRecord().id,
+        status: "push_owed" as const,
+        deliveredAt: Date.now() - age,
+      });
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          yield* repo.upsertSubscription({
+            ...makeRecord(),
+            createdAt: Date.now(),
+            updatedAt: Date.now(),
+          });
+          yield* repo.recordDeliveries([owed("old", 9 * day), owed("recent", 7 * day)], 0);
+          yield* repo.getActiveSubscriptions();
+
+          const kept = yield* repo.getDeliveriesForSubscriptions("fictional", [makeRecord().id]);
+          expect(kept.map((row) => row.alertId)).toEqual(["recent"]);
+        }).pipe(Effect.provide(layer)),
+      );
+    },
+  );
+});
+
 describe("outstanding notification agency selection", () => {
   it("reads outstanding targets through a covering partial index instead of cleared history", async () => {
     const { createMemoryD1 } = await import("../helpers/memoryD1");

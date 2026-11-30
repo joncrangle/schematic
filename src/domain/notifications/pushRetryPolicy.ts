@@ -1,7 +1,7 @@
 /**
  * Push-service retry policy. The first retry waits two minutes, then each
- * consecutive rejection doubles the delay up to one hour. 429 Retry-After
- * values are honored up to one day so a provider cannot create an unbounded
+ * consecutive rejection doubles the delay up to one hour. Retry-After values
+ * are honored up to one day so a provider cannot create an unbounded
  * suspension.
  */
 export const PUSH_RETRY_BASE_DELAY_MS = 60_000;

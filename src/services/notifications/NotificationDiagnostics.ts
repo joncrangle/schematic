@@ -44,6 +44,7 @@ const ReplaySchema = Schema.Struct({
         status: Schema.Literals(["active_sent", "cleared_sent", "cleared_silent", "push_owed"]),
         deliveredAt: Schema.Number,
         lapsedSince: Schema.optional(Schema.Number),
+        mergedAlertIds: Schema.optional(Schema.Array(Schema.String)),
       }),
     ),
   ),

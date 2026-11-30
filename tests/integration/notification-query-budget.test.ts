@@ -196,25 +196,25 @@ describe("notification invocation query budget", () => {
     await Effect.runPromise(f.repository.getDelivery("fictional", "none", "none"));
     f.reset();
 
-    // Seven deletes plus the prune marker are refused as a unit.
-    const refused = f.bounded(7);
+    // Seven deletes, one expiry and the prune marker are refused as a unit.
+    const refused = f.bounded(8);
     expect((await Effect.runPromiseExit(refused.repository.getActiveSubscriptions()))._tag).toBe(
       "Failure",
     );
     expect(f.count()).toBe(0);
 
-    const cleanup = f.bounded(8);
+    const cleanup = f.bounded(9);
     expect((await Effect.runPromiseExit(cleanup.repository.getActiveSubscriptions()))._tag).toBe(
       "Failure",
     );
-    expect(f.count()).toBe(8);
+    expect(f.count()).toBe(9);
     expect(cleanup.queryBudget.remaining).toBe(0);
 
     const nextRead = f.bounded(1);
     expect((await Effect.runPromiseExit(nextRead.repository.getActiveSubscriptions()))._tag).toBe(
       "Success",
     );
-    expect(f.count()).toBe(9);
+    expect(f.count()).toBe(10);
     expect(nextRead.queryBudget.remaining).toBe(0);
   });
 
@@ -283,12 +283,95 @@ describe("notification invocation query budget", () => {
     expect(await Effect.runPromise(f.repository.getActiveSubscriptions())).toEqual([]);
   });
 
+  it.each([12, 14, 16, 20])(
+    "saves an earlier rejection's owed push when a later recipient exhausts %i queries",
+    async (limit) => {
+      const ids = ["one", "two", "three", "four", "five"];
+      const send = vi.fn<() => Promise<SendPushResult>>(async () => ({
+        success: true,
+        expired: false,
+        statusCode: 201,
+      }));
+      const f = await fixture(ids, send);
+      f.reset();
+      const bounded = f.bounded(limit);
+      send.mockResolvedValueOnce({ success: false, expired: false, statusCode: 503 });
+      const result = await Effect.runPromiseExit(
+        f.evaluator.evaluateAndDispatch(snapshot, now, {
+          subscriptions: f.subscriptions,
+          repository: bounded.repository,
+        }),
+      );
+
+      expect(result._tag).toBe("Failure");
+      expect(f.count()).toBeLessThanOrEqual(limit);
+      const rows = await Effect.runPromise(
+        f.repository.getDeliveriesForSubscriptions("fictional", ids),
+      );
+      expect(rows.filter((row) => row.status === "push_owed")).toEqual([
+        expect.objectContaining({ subscriptionId: "one" }),
+      ]);
+    },
+  );
+
+  it("saves an owed push when no free query is left at all", async () => {
+    const send = vi.fn(async () => ({ success: false, expired: false, statusCode: 503 }));
+    const f = await fixture(["one", "two"], send);
+    f.reset();
+    const bounded = f.bounded(20);
+    const reserve = bounded.repository.reserveMutation!;
+    let reservations = 0;
+
+    const result = await Effect.runPromiseExit(
+      f.evaluator.evaluateAndDispatch(snapshot, now, {
+        subscriptions: f.subscriptions,
+        repository: {
+          ...bounded.repository,
+          // Another agency takes every free query before the second recipient's send.
+          reserveMutation: () =>
+            Effect.suspend(() => {
+              if (++reservations === 2)
+                while (bounded.queryBudget.remaining > 0) bounded.queryBudget.consume();
+              return reserve();
+            }),
+        },
+      }),
+    );
+
+    expect(result._tag).toBe("Failure");
+    expect(bounded.queryBudget.remaining).toBe(0);
+    const rows = await Effect.runPromise(
+      f.repository.getDeliveriesForSubscriptions("fictional", ["one", "two"]),
+    );
+    expect(rows).toEqual([expect.objectContaining({ subscriptionId: "one", status: "push_owed" })]);
+  });
+
+  it("saves a backing-off recipient's owed push when dispatch fails before reaching them", async () => {
+    const f = await fixture(["one", "two"]);
+    await Effect.runPromise(f.repository.upsertSubscription({ ...f.subscriptions[1]!, id: "two" }));
+    f.reset();
+    const bounded = f.bounded(5);
+
+    const result = await Effect.runPromiseExit(
+      f.evaluator.evaluateAndDispatch(snapshot, now, {
+        subscriptions: [f.subscriptions[0]!, { ...f.subscriptions[1]!, pushRetryAt: now + 60_000 }],
+        repository: bounded.repository,
+      }),
+    );
+
+    expect(result._tag).toBe("Failure");
+    const rows = await Effect.runPromise(
+      f.repository.getDeliveriesForSubscriptions("fictional", ["one", "two"]),
+    );
+    expect(rows).toEqual([expect.objectContaining({ subscriptionId: "two", status: "push_owed" })]);
+  });
+
   it("releases failed attempt reservations and retries with a fresh rotated invocation", async () => {
     const f = await fixture(
       ["one", "two"],
       vi.fn(async () => ({ success: false, expired: false, statusCode: 503 })),
     );
-    const first = f.bounded(10);
+    const first = f.bounded(11);
     expect(
       (
         await Effect.runPromiseExit(
@@ -300,8 +383,8 @@ describe("notification invocation query budget", () => {
       )._tag,
     ).toBe("Success");
     expect(f.send).toHaveBeenCalledTimes(2);
-    // One query saves both rejected recipients' unsent pushes.
-    expect(first.queryBudget.remaining).toBe(1);
+    // The first rejection keeps one query, which saves both recipients' unsent pushes.
+    expect(first.queryBudget.remaining).toBe(2);
     expect(
       await Effect.runPromise(f.repository.getDelivery("fictional", "incident", "one")),
     ).toBeNull();

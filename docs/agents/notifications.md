@@ -117,11 +117,11 @@ after recovery.
 
 `getActiveSubscriptions` prunes registrations whose `updated_at` is older than
 365 days, tombstones whose `deleted_at` is older than 365 days, expired claims,
-and terminal delivery rows older than 30 days. SQL-backed repositories run the
-registration, tombstone, claim, and terminal-delivery cleanup statements at
-most once per binding per day in each worker isolate or self-hosted process.
-The first read after that interval spends four additional queries from the
-invocation budget. A cold adapter also spends one query to create the terminal
+and terminal delivery rows older than 30 days, and closes `push_owed` rows older
+than eight days. SQL-backed repositories run these cleanup statements at most
+once per binding per day in each worker isolate or self-hosted process. The first
+read after that interval spends nine additional queries from the invocation
+budget. A cold adapter also spends one query to create the terminal
 index, plus one `ALTER TABLE` query when an existing delivery table lacks a column.
 These bootstrap statements are charged to the same invocation budget. A
 returning client recreates its row on its next registration sync.
@@ -147,8 +147,11 @@ push time for `cleared_silent`. Existing terminal rows without `terminal_at`
 use `delivered_at` as their best available age. The 30-day window supports recent
 incident review and replay while bounding cleared-row storage. Active incidents
 have no age limit because they still suppress duplicate pushes, or owe a held
-all-clear, and may need a silent recovery after the next complete snapshot; only
-a sustained absence from partial reads retires one. The first cleanup after
+all-clear, and may need a silent recovery after the next complete snapshot. Two
+things retire one: a sustained absence from partial reads, and eight days as a
+held row for a rider whose schedules can never open. A `push_owed` row is closed
+eight days after it was recorded, by the daily cleanup or an evaluation. Eight
+days outlasts a weekly commute window, and none of these send an all-clear. The first cleanup after
 rollout may remove a backlog of old terminal rows; those deletions and index
 maintenance count toward D1's billed row writes.
 
@@ -247,12 +250,17 @@ other, so a large recipient set drains over successive ticks.
 A complete live read holds a delivered row, sending no all-clear and keeping it
 `active_sent`, while either of these applies:
 
-- Its upstream ID is still listed, directly or merged into another notice, and
-  the notice is active: rated below severe, trip-only, or merged. An upcoming
-  notice also holds the row unless one of its windows ended after the push, so a
-  postponed start holds and the gap between published windows recovers. A row
-  sharing an incident key with a held row, or with a row whose upstream ID is
-  still severe, is held with it.
+- Any upstream ID of its notice is still listed and the notice is active: rated
+  below severe, trip-only, or merged. A row keeps every ID merged into its
+  notice when it was sent, and adds those that join it later, in
+  `merged_alert_ids`: the notice that absorbs it, its merged copies, and, in the
+  recipient's language, severe notices with the same incident key. A merged copy
+  that eases keeps the row held even while the notice stays severe under its own
+  ID, and a copy that later splits off again still holds it while listed and
+  active. An upcoming notice also holds the row unless one of its windows ended
+  after the push, so a postponed start holds and the gap between published
+  windows recovers. A row sharing an incident key with a held row, or with a row
+  whose upstream ID is still severe, is held with it.
 - A severe or held notice still reaches the row's line or route, and no other
   outstanding row for that target can send the all-clear. A held network-scope
   notice reaches every target. A row with no line or route waits for every held
@@ -270,14 +278,21 @@ disruptions that silence other rows, and sends it afterwards.
 A severe push that backoff, a rejection or a refused claim kept from a recipient
 inside the commute window is recorded as `push_owed`. Its `alert_id` reads
 `owed:<incident key>:<upstream ID>`. A later read sends it, after the current
-severe alerts, while its notice is still published, even if it no longer rates
-severe, using the notice's current wording. Such a late push of an eased notice
-is recorded as held. The row closes as `cleared_silent` once the incident is
-delivered, the rider receives newer wording of that notice, the favourite is
-removed, or the notice leaves a complete read. A notice that leaves before the
-backoff ends is therefore never sent. Owed notices block all-clears like held
-rows. Owed and released rows are saved in one query per agency after dispatch,
-so a run out of query budget may drop them until a later read.
+severe alerts and once any backoff has passed, while its notice is still
+published, even if it no longer rates severe. The text is the notice's current
+wording if that still reaches the recipient's line, route or favourites, and
+otherwise only names the target. Such a late push is recorded as held, and its
+claim is refused if the incident was delivered since it became owed. The row
+closes as `cleared_silent` once the incident is delivered, the rider receives
+newer wording of that notice, the favourite is removed, or the notice leaves a
+complete read. A notice that leaves before the backoff ends is therefore never
+sent. Owed notices block all-clears like held rows.
+
+Owed, released and widened rows are saved in one query per agency after dispatch,
+also when dispatch fails. That query is set aside from the reserved capacity of a
+refused or rejected send, or reserved before dispatch when a recipient is already
+backing off, so a run that exhausts its budget still saves them. If storage itself
+fails, a later read records what it can still see.
 
 A push rejection, or a recipient still backing off, skips the rest of that
 recipient's recovery. Rows whose incident has already left the severe set are
@@ -319,10 +334,13 @@ read at least an hour after that marks the row `cleared_silent`, and a
 recurrence pushes again. A sighting or a complete live snapshot resets the
 marker. Stale reads and temporarily partial reads, such as dropped entities or a
 failed source without that option, change no markers and retire nothing. Only
-these transitions write. A scheduled cycle runs this bookkeeping after every
-agency has dispatched, with whatever query budget remains. A partial read with
-nothing to push reads subscriptions or deliveries only for this bookkeeping. A
-dropped entity can also change a merged alert's content key and send it again.
+these transitions write markers. A scheduled cycle runs this bookkeeping after
+every agency has dispatched, with whatever query budget remains. A partial read
+with nothing to push reads subscriptions or deliveries only for this
+bookkeeping, or because it shows a merged notice. It then records the copies on
+the rows that lack them, in the same deferred step and even when temporarily
+partial, since a later read may show them apart. A dropped entity can also
+change a merged alert's content key and send it again.
 
 Any other incomplete read is stale: `snapshot-not-live` means no sends or ledger
 changes. Causes include a failed or unprovisioned source or advisory page
@@ -368,20 +386,23 @@ replaces its row, and the earlier target then gets no all-clear.
 
 Push rejection state lives in `push_subscription_retry_state`, separate from
 accepted delivery history. Each subscription has a consecutive retry count, a
-consecutive hard-failure count, and a `retry_at` time. The first retry waits two
-minutes; later failures double the delay to a one-hour cap. A 429 response's
-`Retry-After` value can extend that wait up to 24 hours. An accepted push clears
-the retry state. Responses 429 and 5xx, plus network errors and 408/425, retry
-with backoff and reset the hard-failure streak. A 413 backs off the request but
-does not count toward subscription pruning because it only proves that this
-payload was too large.
+consecutive hard-failure count, and a `retry_at` time. Every rejected send adds to
+the retry count and, with one exception below, waits: two minutes after the first
+failure, doubling to a one-hour cap. A `Retry-After` header on any rejected
+status, 503 included, can only lengthen that wait, up to 24 hours. An accepted
+push clears the retry state. Responses 429 and 5xx, plus network errors and
+408/425, retry with backoff and reset the hard-failure streak. A 413 backs off the
+request but does not count toward subscription pruning because it only proves that
+this payload was too large.
 
-One kind of failure leaves no retry state: a transient rejection (network error,
-408, 425 or 5xx, without `Retry-After`) of a late `push_owed` send, a repeat of
-an incident the recipient already has a row for, or a held all-clear. Those are
-extra sends, and a backoff from one would delay the recipient's next incident, so
-the pass ends and the next read tries again without a growing delay. A first push
-or first all-clear, any hard failure and any 429 back off as above.
+The exception applies to a late `push_owed` send, a repeat of an incident the
+recipient already has a row for, and a held all-clear. When one of those is the
+first consecutive failure, is transient (network error, 408, 425 or 5xx, never 429) and names no `Retry-After`, the next read may try again at once, so it does
+not delay the recipient's next incident. It still counts, so a second consecutive
+failure of any kind waits four minutes and later ones keep doubling. A first push
+or a first all-clear waits from its first failure, including the retries of an
+all-clear that was rejected. One failed send per recipient per agency read is the
+most the evaluator makes; backoff usually makes it fewer.
 
 404 and 410 are direct evidence that the push endpoint is gone, so the evaluator
 prunes them immediately. Other endpoint-scoped 4xx responses count as hard

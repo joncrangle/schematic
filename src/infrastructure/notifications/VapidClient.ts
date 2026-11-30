@@ -484,10 +484,10 @@ export function createVapidClientLayer(
                 statusCode,
                 expired,
                 error: `Push service rejected with status ${statusCode}`,
-                retryAfterAt:
-                  statusCode === 429
-                    ? parsePushRetryAfterAt(response.headers.get("Retry-After"), Date.now())
-                    : undefined,
+                retryAfterAt: parsePushRetryAfterAt(
+                  response.headers.get("Retry-After"),
+                  Date.now(),
+                ),
                 credentialFailure,
               };
             }

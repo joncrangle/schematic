@@ -420,6 +420,27 @@ describe("sendNotification signed-send contract", () => {
     }
   });
 
+  it.each([429, 503, 413])("reads the wait a %s rejection names in Retry-After", async (status) => {
+    const keys = await makeTestVapidKeys();
+    const clientKeys = await makeClientSubscriptionKeys();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(null, { status, headers: { "Retry-After": "1800" } })),
+    );
+    try {
+      const before = Date.now();
+      const result = await Effect.runPromise(
+        Effect.flatMap(VapidClient, (client) =>
+          client.sendNotification(makeSubscription(clientKeys), pushPayload),
+        ).pipe(Effect.provide(createVapidClientLayer(keys))),
+      );
+      expect(result.retryAfterAt).toBeGreaterThanOrEqual(before + 1_800_000);
+      expect(result.retryAfterAt).toBeLessThanOrEqual(Date.now() + 1_800_000);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it.each([201, 503])(
     "releases the %s response body without retaining upstream secrets",
     async (status) => {
