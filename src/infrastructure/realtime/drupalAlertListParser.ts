@@ -7,13 +7,14 @@ import type { DecodedFeed, GenericAlert } from "./gtfsRealtimeDecoder";
 
 type Node = DefaultTreeAdapterTypes.Node;
 type Element = DefaultTreeAdapterTypes.Element;
+type Parent = DefaultTreeAdapterTypes.ParentNode;
 
 const CATEGORY = "drupal-alert-list";
 /** The only wording that reads as an empty board. */
 const EMPTY = /^No current service alerts\.?$/i;
 /** HTML splits class lists on ASCII whitespace only. */
 const CLASS_SPACE = /[\t\n\f\r ]+/;
-const MEDIA = new Set(["img", "iframe", "video", "object", "embed", "svg", "canvas"]);
+const MEDIA = new Set(["img", "iframe", "video", "audio", "object", "embed", "svg", "canvas"]);
 const INERT = new Set(["script", "style", "template", "noscript"]);
 
 const attr = (node: Element, name: string) => node.attrs.find((a) => a.name === name)?.value;
@@ -22,7 +23,7 @@ const hasClass = (node: Element, name: string) =>
 function elements(node: Node, found: Element[] = []): Element[] {
   if (!("childNodes" in node)) return found;
   for (const child of node.childNodes)
-    if ("tagName" in child && !INERT.has(child.tagName)) {
+    if ("tagName" in child) {
       found.push(child);
       elements(child, found);
     }
@@ -30,10 +31,8 @@ function elements(node: Node, found: Element[] = []): Element[] {
 }
 const plain = (node: Element) => stripHtml(serializeOuter(node)).replace(/\s+/gu, " ").trim();
 const hasMedia = (node: Element) => elements(node).some((e) => MEDIA.has(e.tagName));
-function prune(node: Element, drop: (element: Element) => boolean): void {
-  node.childNodes = node.childNodes.filter(
-    (child) => !("tagName" in child) || !(INERT.has(child.tagName) || drop(child)),
-  );
+function prune(node: Parent, drop: (element: Element) => boolean): void {
+  node.childNodes = node.childNodes.filter((child) => !("tagName" in child) || !drop(child));
   for (const child of node.childNodes) if ("tagName" in child) prune(child, drop);
 }
 const isAlertList = (node: Element) => node.tagName === "ul" && hasClass(node, "alert-list");
@@ -45,10 +44,9 @@ const isListRow = (node: Element) =>
 const isBannerAlert = (node: Element) =>
   node.tagName === "article" && hasClass(node, "node--type-alert");
 const isPager = (node: Element) => hasClass(node, "pager") || hasClass(node, "pagination");
-const isFurniture = (node: Element) =>
-  node.tagName === "h1" ||
-  isPager(node) ||
-  attr(node, "data-drupal-messages-fallback") !== undefined;
+/** Drupal's message slot is furniture only while nothing is written into it. */
+const isEmptyMessageSlot = (node: Element) =>
+  attr(node, "data-drupal-messages-fallback") !== undefined && !plain(node) && !hasMedia(node);
 
 /**
  * Reads a Drupal alerts page: the `ul.alert-list` in `main`, plus banner content it omits.
@@ -57,13 +55,18 @@ const isFurniture = (node: Element) =>
  */
 export function decodeDrupalAlertList(html: string, source: string, now: number): DecodedFeed {
   if (!COMPLETE_PAGE.test(html)) throw new Error("Truncated advisory page");
-  const page = elements(parse(html));
+  const document = parse(html);
+  // Inert content is never shown, so it is neither a notice nor part of one.
+  prune(document, (e) => INERT.has(e.tagName));
+  const page = elements(document);
   const mains = page.filter((e) => e.tagName === "main");
   if (mains.length !== 1) throw new Error("No main content; recovery is unconfirmed");
   const [main] = mains;
   const inMain = elements(main);
-  const [heading] = inMain.filter((e) => e.tagName === "h1");
-  const pageTitle = heading ? plain(heading) : "";
+  const headings = inMain.filter((e) => e.tagName === "h1");
+  const pageTitle = headings[0] ? plain(headings[0]) : "";
+  // Only a lone heading is surely the page title; beside another, either may carry a notice.
+  const titleHeading = headings.length === 1 && !hasMedia(headings[0]!) ? headings[0] : undefined;
   if (!pageTitle) throw new Error("No page title; recovery is unconfirmed");
 
   let partial = inMain.some(isPager);
@@ -114,18 +117,23 @@ export function decodeDrupalAlertList(html: string, source: string, now: number)
   for (const banner of page.filter(isBannerAlert)) {
     const text = plain(banner);
     if (!text || !listed.some((entry) => entry.includes(text))) read(banner);
+    else if (hasMedia(banner)) partial = true;
   }
 
   // Alert blocks outside `main` can carry markup the banner article rule does not know.
   for (const block of page.filter((e) => hasClass(e, "view-alerts") && !inMain.includes(e))) {
-    prune(block, (e) => hasClass(e, "view-header") || isBannerAlert(e));
+    prune(block, isBannerAlert);
     if (plain(block) || hasMedia(block)) {
       partial = true;
       read(block);
     }
   }
 
-  prune(main, (e) => isFurniture(e) || isListRow(e) || isBannerAlert(e));
+  prune(
+    main,
+    (e) =>
+      e === titleHeading || isPager(e) || isEmptyMessageSlot(e) || isListRow(e) || isBannerAlert(e),
+  );
   const rest = plain(main);
   const media = hasMedia(main);
   if (EMPTY.test(rest) && !media) {
@@ -142,6 +150,7 @@ export function decodeDrupalAlertList(html: string, source: string, now: number)
     tripUpdates: [],
     vehiclePositions: [],
     alerts,
-    ...(partial ? { partial: true } : {}),
+    // The page answered, so unread content makes a partial read that still pushes, never a failed one.
+    ...(partial ? { droppedEntities: 1 } : {}),
   };
 }

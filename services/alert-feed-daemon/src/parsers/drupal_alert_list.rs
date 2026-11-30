@@ -3,62 +3,64 @@ use super::news_flash_notices::{ascii_regex, is_complete, rfc3339};
 use super::strip_html::{collapse_line, strip_html};
 use crate::agencies::ScrapeOutcome;
 use bytes::Bytes;
+use ego_tree::NodeId;
 use scraper::{ElementRef, Html, Node, Selector};
 use serde_json::{Value, json};
 use std::{error::Error, io};
 
 const CATEGORY: &str = "drupal-alert-list";
 const INERT: &str = "script, style, template, noscript";
-const MEDIA: &str = "img, iframe, video, object, embed, svg, canvas";
+const MEDIA: &str = "img, iframe, video, audio, object, embed, svg, canvas";
 const ALERT_LIST: &str = "ul.alert-list";
 const LIST_ROW: &str = "ul.alert-list > li";
 const BANNER: &str = "article.node--type-alert";
-const FURNITURE: &str = "h1, .pager, .pagination, [data-drupal-messages-fallback]";
+const PAGER: &str = ".pager, .pagination";
+const MESSAGE_SLOT: &str = "[data-drupal-messages-fallback]";
 
 fn selector(pattern: &str) -> Selector {
     Selector::parse(pattern).unwrap()
 }
 
-fn is_inert(element: &ElementRef<'_>) -> bool {
-    let inert = selector(INERT);
-    element
-        .ancestors()
-        .filter_map(ElementRef::wrap)
-        .chain(std::iter::once(*element))
-        .any(|node| inert.matches(&node))
-}
-
 fn within<'a>(root: ElementRef<'a>, pattern: &str) -> Vec<ElementRef<'a>> {
-    root.select(&selector(pattern))
-        .filter(|element| !is_inert(element))
-        .collect()
+    root.select(&selector(pattern)).collect()
 }
 
-/// The element's markup without inert content and the dropped descendants.
-fn pruned(root: ElementRef<'_>, drop: Option<&Selector>) -> String {
-    let inert = selector(INERT);
-    let mut html = root.html();
-    for element in root.descendants().skip(1).filter_map(ElementRef::wrap) {
-        if inert.matches(&element) || drop.is_some_and(|drop| drop.matches(&element)) {
-            html = html.replace(&element.html(), "");
+fn element_at(document: &Html, id: NodeId) -> ElementRef<'_> {
+    document
+        .tree
+        .get(id)
+        .and_then(ElementRef::wrap)
+        .expect("node ids come from this document")
+}
+
+/// Detaches every descendant element of `root` that `drop` names, judged on the intact tree.
+fn prune(document: &mut Html, root: NodeId, drop: impl Fn(ElementRef<'_>) -> bool) {
+    let dropped: Vec<_> = element_at(document, root)
+        .descendants()
+        .skip(1)
+        .filter_map(ElementRef::wrap)
+        .filter(|element| drop(*element))
+        .map(|element| element.id())
+        .collect();
+    for id in dropped {
+        if let Some(mut node) = document.tree.get_mut(id) {
+            node.detach();
         }
     }
-    html
-}
-
-fn plain_html(html: &str) -> String {
-    collapse_line(&strip_html(html))
 }
 
 fn plain(element: ElementRef<'_>) -> String {
-    plain_html(&pruned(element, None))
+    collapse_line(&strip_html(&element.html()))
+}
+
+fn has_media(element: ElementRef<'_>) -> bool {
+    !within(element, MEDIA).is_empty()
 }
 
 /// Keeps safe source links readable without treating page HTML as trusted.
-fn formatted(element: ElementRef<'_>, source: &str, drop: Option<&Selector>) -> String {
+fn formatted(element: ElementRef<'_>, source: &str) -> String {
     match element.value().name() {
-        "script" | "style" | "br" => return " ".into(),
-        "template" | "noscript" => return String::new(),
+        "br" => return " ".into(),
         "a" => {
             let label = strip_html(&element.html()).replace(['[', ']'], "");
             if let Some(url) = element
@@ -80,9 +82,7 @@ fn formatted(element: ElementRef<'_>, source: &str, drop: Option<&Selector>) -> 
     let mut text = String::new();
     for child in element.children() {
         if let Some(child) = ElementRef::wrap(child) {
-            if !drop.is_some_and(|drop| drop.matches(&child)) {
-                text.push_str(&formatted(child, source, drop));
-            }
+            text.push_str(&formatted(child, source));
         } else if let Node::Text(value) = child.value() {
             text.push_str(value);
         }
@@ -121,27 +121,34 @@ pub fn decode(html: &str, source: &str) -> Result<(Value, bool), io::Error> {
     if !is_complete(html) {
         return Err(io::Error::other("Truncated advisory page"));
     }
-    let document = Html::parse_document(html);
+    let mut document = Html::parse_document(html);
+    // Inert content is never shown, so it is neither a notice nor part of one.
+    let inert = selector(INERT);
+    let root = document.root_element().id();
+    prune(&mut document, root, |element| inert.matches(&element));
     let page = document.root_element();
     let mains = within(page, "main");
     let &[main] = mains.as_slice() else {
         return Err(io::Error::other("No main content; recovery is unconfirmed"));
     };
-    let page_title = within(main, "h1")
-        .first()
-        .copied()
-        .map(plain)
-        .unwrap_or_default();
+    let headings = within(main, "h1");
+    let page_title = headings.first().copied().map(plain).unwrap_or_default();
+    // Only a lone heading is surely the page title; beside another, either may carry a notice.
+    let title_heading = match headings.as_slice() {
+        &[heading] if !has_media(heading) => Some(heading.id()),
+        _ => None,
+    };
     if page_title.is_empty() {
         return Err(io::Error::other("No page title; recovery is unconfirmed"));
     }
-    let mut partial = !within(main, ".pager, .pagination").is_empty();
+    let mut partial = !within(main, PAGER).is_empty();
     // A route counting alerts that the list may not carry cannot confirm a complete board.
     partial |= within(page, ".alert-count")
         .iter()
         .any(|count| count.value().attr("data-count").map(str::trim) != Some("0"));
 
-    let mut stray = false;
+    // Kept apart from `partial`, which `read` borrows until its last call.
+    let mut unread = false;
     let mut alerts: Vec<Value> = Vec::new();
     let mut listed: Vec<String> = Vec::new();
     let mut read = |element: ElementRef<'_>,
@@ -149,7 +156,7 @@ pub fn decode(html: &str, source: &str) -> Result<(Value, bool), io::Error> {
                     listed: &mut Vec<String>|
      -> Result<(), io::Error> {
         let text = plain(element);
-        let media = !within(element, MEDIA).is_empty();
+        let media = has_media(element);
         if text.is_empty() && !media {
             return Err(io::Error::other("Empty advisory entry"));
         }
@@ -168,7 +175,7 @@ pub fn decode(html: &str, source: &str) -> Result<(Value, bool), io::Error> {
         alerts.push(notice(
             source,
             title,
-            &collapse_line(&formatted(element, source, None)),
+            &collapse_line(&formatted(element, source)),
         ));
         listed.push(text);
         Ok(())
@@ -193,30 +200,40 @@ pub fn decode(html: &str, source: &str) -> Result<(Value, bool), io::Error> {
         let text = plain(banner);
         if text.is_empty() || !listed.iter().any(|entry| entry.contains(&text)) {
             read(banner, &mut alerts, &mut listed)?;
+        } else if has_media(banner) {
+            unread = true;
         }
     }
 
     // Alert blocks outside `main` can carry markup the banner article rule does not know.
-    let known = selector(&format!(".view-header, {BANNER}"));
-    for block in within(page, ".view-alerts") {
-        if block.ancestors().any(|node| node.id() == main.id()) {
-            continue;
-        }
-        let html = pruned(block, Some(&known));
-        let fragment = Html::parse_fragment(&html);
-        let root = fragment.root_element();
-        if !plain_html(&html).is_empty() || !within(root, MEDIA).is_empty() {
-            stray = true;
-            if let Some(element) = root.children().find_map(ElementRef::wrap) {
-                read(element, &mut alerts, &mut listed)?;
-            }
+    let main = main.id();
+    let blocks: Vec<_> = within(page, ".view-alerts")
+        .into_iter()
+        .filter(|block| !block.ancestors().any(|node| node.id() == main))
+        .map(|block| block.id())
+        .collect();
+    let banner = selector(BANNER);
+    for id in blocks {
+        prune(&mut document, id, |element| banner.matches(&element));
+        let block = element_at(&document, id);
+        if !plain(block).is_empty() || has_media(block) {
+            unread = true;
+            read(block, &mut alerts, &mut listed)?;
         }
     }
 
-    let dropped = selector(&format!("{FURNITURE}, {LIST_ROW}, {BANNER}"));
-    let rest_html = pruned(main, Some(&dropped));
-    let rest = plain_html(&rest_html);
-    let media = !within(Html::parse_fragment(&rest_html).root_element(), MEDIA).is_empty();
+    let pager = selector(PAGER);
+    let message_slot = selector(MESSAGE_SLOT);
+    let rows = selector(&format!("{LIST_ROW}, {BANNER}"));
+    prune(&mut document, main, |element| {
+        Some(element.id()) == title_heading
+            || pager.matches(&element)
+            || (message_slot.matches(&element) && plain(element).is_empty() && !has_media(element))
+            || rows.matches(&element)
+    });
+    let main = element_at(&document, main);
+    let rest = plain(main);
+    let media = has_media(main);
     if ascii_regex(r"^No current service alerts\.?$").is_match(&rest) && !media {
         // The empty sentence beside a notice is a contradiction.
         partial |= !alerts.is_empty();
@@ -225,14 +242,14 @@ pub fn decode(html: &str, source: &str) -> Result<(Value, bool), io::Error> {
         alerts.push(notice(
             source,
             &page_title,
-            &collapse_line(&formatted(main, source, Some(&dropped))),
+            &collapse_line(&formatted(main, source)),
         ));
     } else if alerts.is_empty() {
         return Err(io::Error::other(
             "No advisory list or empty state; recovery is unconfirmed",
         ));
     }
-    Ok((json!(alerts), partial || stray))
+    Ok((json!(alerts), partial || unread))
 }
 
 pub async fn scrape(

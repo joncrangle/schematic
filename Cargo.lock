@@ -20,6 +20,7 @@ dependencies = [
  "base64 0.23.1",
  "bytes",
  "chrono",
+ "ego-tree",
  "http-body-util",
  "jiff",
  "jiff-tzdb",
