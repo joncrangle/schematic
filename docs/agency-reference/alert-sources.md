@@ -522,6 +522,23 @@ listing page is read, and a listing showing more pages is partial, so declare
 empty listing, or an item without a title or link fails. The daemon requires
 `timeZone`.
 
+### `drupal-alert-list`
+
+Reads a Drupal alerts page with one `main`: every `ul.alert-list` row, plus any
+banner `article.node--type-alert` the list does not already contain. Other
+content in a `.view-alerts` block outside `main`, apart from its header, also
+becomes a notice and marks the read partial. Every
+notice is network-wide and open ended, with `stopScoped: false`,
+`UNKNOWN_EFFECT` and the category `drupal-alert-list`; no route, date or age is
+read from its text. Rate the category severe.
+
+Only the exact `No current service alerts` sentence, with nothing else in
+`main`, reads as a complete empty board. Other text or media becomes a notice
+and marks the read partial, as do a pager, an image notice, a route
+`.alert-count` above zero, or the empty sentence beside a notice. A page without
+its closing tag, `main` or heading, with an empty list, or with neither notices
+nor the empty sentence fails. The daemon uses the same parser name.
+
 ## Keyed service notice boards
 
 The `keyed-service-notices` JSON parser reads `serviceAdvisories` and

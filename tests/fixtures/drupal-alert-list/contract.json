@@ -1,0 +1,253 @@
+{
+  "source": "https://transit.example.test/alerts",
+  "cases": [
+    {
+      "name": "reads the stated empty sentence as a complete clear board",
+      "html": "<!doctype html><html><body><span class=\"alert-count\" data-count=\"0\">0</span><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div>\n  No current service alerts\n</main></body></html>",
+      "notices": []
+    },
+    {
+      "name": "keeps every listed notice open and network-wide whatever its wording",
+      "html": "<!doctype html><html><body><div class=\"view-alerts\"><article class=\"node node--type-alert\"><div><div class=\"field__item\"><strong>Route 3 Detour</strong> - Closed through March 1, 2020. <a href=\"/node/1\">More (info)</a>.</div></div></article></div><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div><div class=\"item-list\"><ul class=\"alert-list\"><li><strong>Route 3 Detour</strong> - Closed through March 1, 2020. <a href=\"/node/1\">More (info)</a>.</li><li>Riders &amp; drivers: “no stop” at Oak.<br>Until noon.</li></ul></div></main></body></html>",
+      "notices": [
+        {
+          "id": "drupal-alert-list-2b93b94a76684d86",
+          "title": "Route 3 Detour",
+          "description": "Route 3 Detour - Closed through March 1, 2020. [More (info)](https://transit.example.test/node/1).\n[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "drupal-alert-list-11ac2143baa3ac1d",
+          "title": "Alerts",
+          "description": "Riders & drivers: “no stop” at Oak. Until noon.\n[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "adds a banner alert the list omits",
+      "html": "<!doctype html><html><body><div class=\"view-alerts\"><article class=\"node node--type-alert\"><div><div class=\"field__item\">Banner only closure.</div></div></article></div><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div><div class=\"item-list\"><ul class=\"alert-list\"><li>Listed work.</li></ul></div></main></body></html>",
+      "notices": [
+        {
+          "id": "drupal-alert-list-0c4a63f090dd5f5f",
+          "title": "Alerts",
+          "description": "Listed work.\n[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "drupal-alert-list-cc4e9571e491666c",
+          "title": "Alerts",
+          "description": "Banner only closure.\n[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "keeps a banner alert beside the empty sentence and marks the read partial",
+      "html": "<!doctype html><html><body><div class=\"view-alerts\"><article class=\"node node--type-alert\"><div><div class=\"field__item\">Banner only closure.</div></div></article></div><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div>No current service alerts</main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "drupal-alert-list-cc4e9571e491666c",
+          "title": "Alerts",
+          "description": "Banner only closure.\n[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "keeps unrecognized main content as a notice",
+      "html": "<!doctype html><html><body><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div><p>Service alerts moved.</p></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "drupal-alert-list-9149aa1e9808d562",
+          "title": "Alerts",
+          "description": "Service alerts moved.\n[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "keeps a changed empty sentence as a notice",
+      "html": "<!doctype html><html><body><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div>No current service alerts for rail</main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "drupal-alert-list-7a5ab191fc0d3960",
+          "title": "Alerts",
+          "description": "No current service alerts for rail\n[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "marks a paginated list partial",
+      "html": "<!doctype html><html><body><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div><div class=\"item-list\"><ul class=\"alert-list\"><li>Listed work.</li></ul></div><nav class=\"pager\"><a href=\"?page=1\">Next</a></nav></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "drupal-alert-list-0c4a63f090dd5f5f",
+          "title": "Alerts",
+          "description": "Listed work.\n[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "marks a route alert count partial",
+      "html": "<!doctype html><html><body><span class=\"alert-count\" data-count=\"2\">2</span><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div>No current service alerts</main></body></html>",
+      "partial": true,
+      "notices": []
+    },
+    {
+      "name": "marks an image notice partial",
+      "html": "<!doctype html><html><body><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div><div class=\"item-list\"><ul class=\"alert-list\"><li><img src=\"/map.png\" alt=\"\"></li></ul></div></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "drupal-alert-list-8076b2624a1b8fca",
+          "title": "Alerts",
+          "description": "[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "keeps text written in the list outside its rows",
+      "html": "<!doctype html><html><body><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div><ul class=\"alert-list\">Loose closure.<li>Listed work.</li></ul></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "drupal-alert-list-0c4a63f090dd5f5f",
+          "title": "Alerts",
+          "description": "Listed work.\n[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "drupal-alert-list-8200b9fe689fe6a2",
+          "title": "Alerts",
+          "description": "Loose closure.\n[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "keeps unrecognized banner block content beside the empty sentence",
+      "html": "<!doctype html><html><body><div class=\"view view-alerts\"><div class=\"view-header\"><span>Alerts</span></div><p>Unmarked banner.</p></div><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div>No current service alerts</main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "drupal-alert-list-89cd80bb08e97e12",
+          "title": "Alerts",
+          "description": "Unmarked banner.\n[Notice](https://transit.example.test/alerts)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "drupal-alert-list",
+          "sourceFields": {
+            "category": "drupal-alert-list"
+          },
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "fails a truncated page",
+      "html": "<!doctype html><html><body><main><h1>Alerts</h1>No current service alerts",
+      "error": true
+    },
+    {
+      "name": "fails without main content",
+      "html": "<!doctype html><html><body><p>No current service alerts</p></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails with neither list nor empty sentence",
+      "html": "<!doctype html><html><body><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails an empty list",
+      "html": "<!doctype html><html><body><main id=\"main\"><h1 class=\"title\">Alerts</h1><div data-drupal-messages-fallback class=\"hidden\"></div><ul class=\"alert-list\"></ul>No current service alerts</main></body></html>",
+      "error": true
+    }
+  ]
+}

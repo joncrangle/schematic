@@ -35,6 +35,20 @@ station dispatch in `genericGtfsRealtimeSource.ts` and
 `genericStationsSource.ts`, including feed-only interchange callers, before
 registering a kind.
 
+## PascalCase GTFS-RT JSON
+
+Declare `format: "json"` with `jsonKeys: "pascal-case"` for a GTFS-RT feed
+serialized with `Header`, `Entities`, `TripUpdate` and `StopTimeUpdate` keys.
+Core re-encodes trips and vehicles as protobuf, so every GTFS-RT quirk below
+applies. Enum values must be numbers. A missing header or entity list, an
+unrecognized entity, or a mistyped value fails the feed.
+
+The same option on a `gtfs-rt` alert source maps keys to the standard JSON form,
+accepting singular or plural repeated names. An entity without a readable alert
+fails the source. An absent or unknown effect reads as `UNKNOWN_EFFECT`, a
+period bound of 0 reads as unset, and selector directions are dropped, since a
+serialized default would hide one direction. The alert-feed daemon does not relay this form.
+
 ## GTFS-RT quirks
 
 Each of these is opt-in. Declare one only after a live capture shows the
