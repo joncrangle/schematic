@@ -815,7 +815,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const vehiclesFailed = vehicleRead?.failed === true;
     const partial = firstError !== undefined || vehiclesFailed;
     let retains: StationArrivalsResult["retains"];
-    if (partial && tripFeeds.some(dropsScheduleOnlyPredictions)) {
+    if (partial) {
       const statuses = usable.map((feed) => feed.callStatus());
       retains = (call) =>
         !cancelledTripIds.has(call.tripId) &&
