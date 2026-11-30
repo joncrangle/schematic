@@ -3267,3 +3267,129 @@ it("does not merge an unidentified stop restriction into an otherwise identical 
   const snapshot = interpretSnapshot(feed([alert, {...alert, stopScoped: true}]), {agencyId: "sample", now: NOW, lineIds: ["R1"]});
   expect(snapshot.alerts.map((alert) => alert.scope)).toEqual(["line", "station"]);
 });
+
+const equipmentSchematic = makeStationSchematic(
+  ["Elm Street", "Oak Park", "Pine Road", "Cedar Hill"],
+  "blue",
+);
+
+function interpretEquipment(alert: Partial<GenericAlert>) {
+  return interpretSnapshot(
+    feed([
+      {
+        id: "outage",
+        title: "Elm Street elevator closed",
+        effect: "NO_SERVICE",
+        routeIds: ["blue"],
+        startsAt: NOW - 1_000,
+        updatedAt: NOW,
+        ...alert,
+      },
+    ]),
+    { agencyId: "metro", now: NOW, lineIds: ["blue"], schematic: equipmentSchematic },
+  );
+}
+
+const notifiesStation = (alert: AgencyAlert, stationName: string) =>
+  doesAlertMatchSubscription(
+    alert,
+    {
+      id: "rider",
+      endpoint: "https://push.example.test/rider",
+      p256dh: "key",
+      auth: "auth",
+      favouriteLines: [],
+      favouriteStations: [{ agencyId: "metro", stationName }],
+      favouriteSurfaceRoutes: [],
+      commuteSchedules: [],
+      timezone: "UTC",
+      createdAt: NOW,
+      updatedAt: NOW,
+    },
+    "metro",
+  ).matches;
+
+const reach = (snapshot: ReturnType<typeof interpretEquipment>) => {
+  const projection = deriveMapProjection(snapshot, buildMapModel(equipmentSchematic));
+  return {
+    dots: [...projection.stationSeverities.keys()].sort(),
+    segments: projection.statusOverlaySegments.map(({ fromStation, toStation }) => [
+      fromStation,
+      toStation,
+    ]),
+    notified: equipmentSchematic.stations
+      .filter(({ name }) => notifiesStation(snapshot.alerts[0]!, name))
+      .map(({ name }) => name),
+  };
+};
+
+it.each([
+  { description: "Take the shuttle between Oak Park and Pine Road instead." },
+  { description: "No trains between Oak Park and Pine Road." },
+  { description: "Use the shuttle between Elm Street and Cedar Hill. No trains between Oak Park and Pine Road." },
+  { description: "Take the shuttle between Oak Park and Pine Road instead.", routeIds: undefined, targets: [{ routeId: "blue" }] },
+  { description: "Take the shuttle between Oak Park and Pine Road instead.", title: "Elevator closed", affectedStations: ["Elm Street"] },
+])("notifies and draws the other stations a companion clause names: %o", (alert) => {
+  const snapshot = interpretEquipment(alert);
+
+  expect(snapshot.alerts[0]).toMatchObject({
+    scope: "segment",
+    severity: "severe",
+    fromStation: { stationId: "oak-park" },
+    toStation: { stationId: "pine-road" },
+  });
+  const { dots, segments, notified } = reach(snapshot);
+  expect(dots).toEqual(expect.arrayContaining(["elm-street", "oak-park", "pine-road"]));
+  expect(notified).toEqual(expect.arrayContaining(["Elm Street", "Oak Park", "Pine Road"]));
+  expect(segments).toEqual(alert.targets ? [] : [["Oak Park", "Pine Road"]]);
+});
+
+it.each([
+  "Take the shuttle between Elm Street and Oak Park instead.",
+  "Take the shuttle between Oak Park and Elm Street instead.",
+  "Use the other entrance.",
+  "The elevator between the street and the platform is closed.",
+])("keeps an outage at its own station: %s", (description) => {
+  expect(interpretEquipment({ description }).alerts[0]).toMatchObject({ scope: "station" });
+});
+
+it.each([
+  { description: "Use the shuttle bus." },
+  { description: "Shuttles replace trains." },
+  { description: "Prenez la navette." },
+  { description: "Take the shuttle between Mill Lane and Fox Court instead." },
+  { description: "Take the shuttle between Mill Lane and Fox Court. Wait at Elm Street." },
+])("keeps a shuttle notice wide while still reaching its station: %o", (alert) => {
+  const snapshot = interpretEquipment(alert);
+
+  expect(snapshot.alerts[0]).toMatchObject({ scope: "line", severity: "severe" });
+  expect(deriveLineStatuses(snapshot.alerts, ["blue"]).blue?.severity).toBe("severe");
+  expect(reach(snapshot)).toEqual({
+    dots: ["elm-street"],
+    segments: [],
+    notified: ["Elm Street"],
+  });
+});
+
+it("reaches a station a companion clause pairs with an unknown place", () => {
+  const snapshot = interpretEquipment({
+    description: "No trains between Oak Park and Mill Lane.",
+  });
+
+  expect(snapshot.alerts[0]).toMatchObject({ scope: "line" });
+  expect(reach(snapshot)).toMatchObject({
+    dots: ["elm-street", "oak-park"],
+    notified: ["Elm Street", "Oak Park"],
+  });
+});
+
+it.each([
+  [["blue"], [{ routeId: "50" }, { routeId: "blue", station: { stationId: "elm-street" } }]],
+  [undefined, [{ routeId: "50" }, { station: { stationId: "elm-street" } }]],
+])("keeps route selectors beside the station an equipment title names (%s)", (routeIds, targets) => {
+  const snapshot = interpretEquipment({ routeIds, targets: [{ routeId: "50" }] });
+
+  expect(snapshot.alerts[0]?.targets).toMatchObject(targets);
+  expect(snapshot.alerts[0]?.targets).toHaveLength(2);
+  expect(reach(snapshot)).toMatchObject({ dots: ["elm-street"], notified: ["Elm Street"] });
+});

@@ -31,6 +31,8 @@ export interface AlertLanguageCatalog {
     readonly between: string;
     readonly separator: string;
   }[];
+  /** Words for substitute service, which may reach beyond a notice's own station. */
+  readonly shuttleWords?: readonly string[];
   /** Wording that withdraws service at an identified stop and nowhere else. */
   readonly stopClosurePatterns?: readonly AlertStopClosurePattern[];
   /** Optional operator prose patterns used to infer a directional advisory scope. */
@@ -173,6 +175,7 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
     },
     equipmentNonIdentifierWords: ["out", "unavailable", "closed", "is", "in", "temporarily"],
     stationSpanConnectors: [{ between: "between", separator: "and" }],
+    shuttleWords: ["shuttle", "shuttles"],
     // Allowlisted wording only: anything unrecognised may state a wider loss.
     stopClosurePatterns: [
       {
@@ -303,6 +306,7 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
     },
     equipmentNonIdentifierWords: ["fermé", "fermée", "fermés", "fermées", "hors", "service"],
     stationSpanConnectors: [{ between: "entre", separator: "et" }],
+    shuttleWords: ["navette", "navettes"],
     directionalScopePatterns: [
       {
         scope: "both",
@@ -357,6 +361,7 @@ export interface ComposedAlertLanguageData {
   }[];
   readonly directionalScopePatterns: readonly AlertDirectionalScopePattern[];
   readonly stopClosurePatterns: readonly AlertStopClosurePattern[];
+  readonly shuttleWords: readonly string[];
 }
 
 /**
@@ -390,6 +395,7 @@ export function composeAlertLanguageData(): ComposedAlertLanguageData {
     stationSpanConnectors: catalogs.flatMap((catalog) => catalog.stationSpanConnectors),
     directionalScopePatterns: catalogs.flatMap((catalog) => catalog.directionalScopePatterns ?? []),
     stopClosurePatterns: catalogs.flatMap((catalog) => catalog.stopClosurePatterns ?? []),
+    shuttleWords: catalogs.flatMap((catalog) => catalog.shuttleWords ?? []),
   };
 }
 
