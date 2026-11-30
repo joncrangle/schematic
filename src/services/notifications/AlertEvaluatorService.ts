@@ -149,6 +149,8 @@ export interface EvaluationOptions {
   readonly onRecipientProcessed?: (agencyId: string, subscriptionId: string) => void;
   /** Current invocation's repository and query budget; cached stacks retain neither. */
   readonly repository?: SubscriptionRepositoryService;
+  /** Take over the absence bookkeeping, to run once every agency has dispatched. */
+  readonly deferAbsenceObservation?: (observation: Effect.Effect<void>) => void;
   /** Route matching uses the same declared policy as alert interpretation. */
   readonly routeIdNormalization?: RouteIdNormalization;
   /** Rider-facing route labels, resolved as the service sheet resolves them. */
@@ -497,7 +499,8 @@ function deliveryTargetStillPresent(
 /**
  * A source that never reads complete cannot prove an incident ended, so a long
  * absence retires its row without an all-clear and a recurrence pushes again.
- * A complete read ends the run of partial reads.
+ * A complete read ends the run of partial reads; a temporarily partial read
+ * changes nothing.
  */
 function deliveryAbsenceUpdates(
   deliveries: readonly AlertDeliveryRecord[],
@@ -505,6 +508,7 @@ function deliveryAbsenceUpdates(
   isPartialRead: boolean,
   now: number,
 ): readonly DeliveryAbsenceUpdate[] {
+  if (isPartialRead && !snapshot.partialCoverage) return [];
   // Partial-source copies count: they cannot push, but show the incident remains.
   const current = snapshot.alerts.filter(
     (alert) => alert.severity === "severe" && alert.lifecycle === "active",
@@ -643,20 +647,25 @@ export function createLiveAlertEvaluatorService(
             });
             // Best effort: a later read repeats any observation that fails to save.
             const observeAbsence = (deliveries: readonly AlertDeliveryRecord[]) =>
-              repository
-                .updateDeliveryAbsence(
+              Effect.suspend(() =>
+                repository.updateDeliveryAbsence(
                   deliveryAbsenceUpdates(deliveries, snapshot, isPartialRead, now),
                   now,
-                )
-                .pipe(
-                  Effect.catchTag("SubscriptionStorageError", () =>
-                    Effect.sync(() =>
-                      logger.warn("AlertEvaluator: delivery absence not saved", {
-                        agencyId: snapshot.agencyId,
-                      }),
-                    ),
+                ),
+              ).pipe(
+                Effect.catchTag("SubscriptionStorageError", () =>
+                  Effect.sync(() =>
+                    logger.warn("AlertEvaluator: delivery absence not saved", {
+                      agencyId: snapshot.agencyId,
+                    }),
                   ),
-                );
+                ),
+              );
+            // A caller sharing one query budget runs this after every agency has pushed.
+            const settleAbsence = (observation: Effect.Effect<void>) => {
+              const defer = evaluationOptions.deferAbsenceObservation;
+              return defer ? Effect.sync(() => defer(observation)) : observation;
+            };
             const findOutstandingIds = Effect.suspend(() =>
               evaluationOptions.outstandingSubscriptionIds === undefined
                 ? repository
@@ -677,9 +686,9 @@ export function createLiveAlertEvaluatorService(
             const inSelectedLocale = (subscription: PushSubscriptionRecord) =>
               selectedLocale === undefined ||
               normalizeLocale(subscription.locale) === selectedLocale;
-            // With nothing to send, only outstanding rows still need this read.
+            // With nothing to send, only rows that may retire still need this read.
             if (isPartialRead && severeAlerts.length === 0) {
-              yield* Effect.gen(function* () {
+              const observeOutstanding = Effect.gen(function* () {
                 const outstanding = yield* findOutstandingIds;
                 if (outstanding.size === 0) return;
                 const recipients = (
@@ -700,6 +709,7 @@ export function createLiveAlertEvaluatorService(
                   ),
                 ),
               );
+              if (snapshot.partialCoverage) yield* settleAbsence(observeOutstanding);
               return completeUnevaluated();
             }
             const allSubscriptions =
@@ -1327,8 +1337,8 @@ export function createLiveAlertEvaluatorService(
               markRecipientProcessed(sub);
             }
 
-            // After every push, so this write never takes a push's query budget.
-            yield* observeAbsence(deliveryRows);
+            // After this agency's pushes; a deferring caller also waits for every other agency's.
+            yield* settleAbsence(observeAbsence(deliveryRows));
 
             const summary = {
               activeAlertsEvaluated: severeAlerts.length,

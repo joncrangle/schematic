@@ -190,7 +190,7 @@ export interface SubscriptionRepositoryService {
     subscriptionIds: readonly string[],
   ) => Effect.Effect<readonly AlertDeliveryRecord[], SubscriptionStorageError>;
 
-  /** Apply partial-read observations to outstanding rows in one statement. */
+  /** Apply partial-read observations to outstanding rows. */
   readonly updateDeliveryAbsence: (
     updates: readonly DeliveryAbsenceUpdate[],
     observedAt: number,
@@ -1252,40 +1252,52 @@ function makeSqlSubscriptionRepositoryService(
         : Effect.tryPromise({
             try: async () => {
               await ensureSchema();
-              const rows = updates.map(({ delivery, change }) => [
-                delivery.agencyId,
-                delivery.alertId,
-                delivery.subscriptionId,
-                delivery.incidentKey,
-                delivery.absentSince ?? 0,
-                change === "missing" ? observedAt : 0,
-                change === "retire" ? 1 : 0,
-              ]);
-              await db
-                .prepare(`
-                  UPDATE alert_deliveries
-                  SET absent_since = observed.next_since,
-                    status = CASE WHEN observed.retire = 1 THEN 'cleared_silent' ELSE status END,
-                    terminal_at = CASE WHEN observed.retire = 1 THEN ? ELSE terminal_at END
-                  FROM (
-                    SELECT json_extract(value, '$[0]') AS agency_id,
-                      json_extract(value, '$[1]') AS alert_id,
-                      json_extract(value, '$[2]') AS subscription_id,
-                      json_extract(value, '$[3]') AS incident_key,
-                      json_extract(value, '$[4]') AS expected_since,
-                      json_extract(value, '$[5]') AS next_since,
-                      json_extract(value, '$[6]') AS retire
-                    FROM json_each(?)
-                  ) AS observed
-                  WHERE alert_deliveries.agency_id = observed.agency_id
-                    AND alert_deliveries.alert_id = observed.alert_id
-                    AND alert_deliveries.subscription_id = observed.subscription_id
-                    AND alert_deliveries.incident_key = observed.incident_key
-                    AND alert_deliveries.absent_since = observed.expected_since
-                    AND alert_deliveries.status = 'active_sent'
-                `)
-                .bind(observedAt, JSON.stringify(rows))
-                .run();
+              const apply = async (
+                retire: boolean,
+                assignments: string,
+                values: readonly number[],
+              ) => {
+                const rows = updates
+                  .filter(({ change }) => (change === "retire") === retire)
+                  .map(({ delivery, change }) => [
+                    delivery.agencyId,
+                    delivery.alertId,
+                    delivery.subscriptionId,
+                    delivery.incidentKey,
+                    delivery.absentSince ?? 0,
+                    change === "missing" ? observedAt : 0,
+                  ]);
+                if (rows.length === 0) return;
+                await db
+                  .prepare(`
+                    UPDATE alert_deliveries
+                    SET ${assignments}
+                    FROM (
+                      SELECT json_extract(value, '$[0]') AS agency_id,
+                        json_extract(value, '$[1]') AS alert_id,
+                        json_extract(value, '$[2]') AS subscription_id,
+                        json_extract(value, '$[3]') AS incident_key,
+                        json_extract(value, '$[4]') AS expected_since,
+                        json_extract(value, '$[5]') AS next_since
+                      FROM json_each(?)
+                    ) AS observed
+                    WHERE alert_deliveries.agency_id = observed.agency_id
+                      AND alert_deliveries.alert_id = observed.alert_id
+                      AND alert_deliveries.subscription_id = observed.subscription_id
+                      AND alert_deliveries.incident_key = observed.incident_key
+                      AND alert_deliveries.absent_since = observed.expected_since
+                      AND alert_deliveries.status = 'active_sent'
+                  `)
+                  .bind(...values, JSON.stringify(rows))
+                  .run();
+              };
+              // Naming status in a marking update would fire its trigger and double the row writes.
+              await apply(false, "absent_since = observed.next_since", []);
+              await apply(
+                true,
+                "absent_since = observed.next_since, status = 'cleared_silent', terminal_at = ?",
+                [observedAt],
+              );
             },
             catch: (cause) =>
               new SubscriptionStorageError({

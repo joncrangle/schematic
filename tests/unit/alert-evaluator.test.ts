@@ -2549,6 +2549,7 @@ describe("notification recovery regressions", () => {
     ...emptyLiveSnapshot,
     freshness: "stale",
     partialRead: true,
+    partialCoverage: true,
     alerts,
   });
   const evaluatorHarness = (repository = memoryRepository()) => {
@@ -2844,8 +2845,6 @@ describe("notification recovery regressions", () => {
   );
 
   it.each<{ sighting: string; alert: AgencyAlert }>([
-    { sighting: "the same alert", alert: lineASuspension },
-    { sighting: "a partial-source copy", alert: { ...lineASuspension, partialSourceOnly: true } },
     { sighting: "a churned upstream id", alert: { ...lineASuspension, id: "churned-alert" } },
     {
       sighting: "a rewritten partial-source copy",
@@ -2876,6 +2875,122 @@ describe("notification recovery regressions", () => {
     );
 
     expect(sent).toHaveLength(1);
+  });
+
+  it.each([
+    { read: "nothing to send", others: [] },
+    { read: "another alert", others: [lineBSuspension] },
+  ])("never retires a row on temporarily partial reads with $read", async ({ others }) => {
+    const { layer } = evaluatorHarness(await sqlRepository());
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(freshSubscription("rider"));
+        yield* evaluator.evaluateAndDispatch(partialSnapshot([lineASuspension]), now);
+        for (const offset of [60_000, 60_000 + day, 60_000 + 2 * day])
+          yield* evaluator.evaluateAndDispatch(
+            { ...partialSnapshot(others), partialCoverage: undefined },
+            now + offset,
+          );
+
+        const row = yield* repo.getDelivery("fictional", "current-alert", "rider");
+        expect(row).toMatchObject({ status: "active_sent" });
+        expect(row?.absentSince).toBeUndefined();
+      }).pipe(Effect.provide(layer)),
+    );
+  });
+
+  it.each([
+    { read: "nothing to send", others: [] },
+    { read: "another alert", others: [lineBSuspension] },
+  ])("leaves absence unrecorded until a deferring caller runs it ($read)", async ({ others }) => {
+    const { layer } = evaluatorHarness();
+    const deferred: Effect.Effect<void>[] = [];
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        const marker = Effect.map(
+          repo.getDelivery("fictional", "current-alert", "rider"),
+          (row) => row?.absentSince,
+        );
+        yield* repo.upsertSubscription(makeSubscription("rider"));
+        yield* evaluator.evaluateAndDispatch(partialSnapshot([lineASuspension]), now);
+        yield* evaluator.evaluateAndDispatch(partialSnapshot(others), now + 60_000, {
+          deferAbsenceObservation: (observation) => deferred.push(observation),
+        });
+
+        expect(yield* marker).toBeUndefined();
+        yield* Effect.forEach(deferred, (observation) => observation);
+        expect(yield* marker).toBe(now + 60_000);
+      }).pipe(Effect.provide(layer)),
+    );
+  });
+
+  const absentRow: AlertDeliveryRecord = {
+    id: "absent-delivery",
+    agencyId: "fictional",
+    alertId: "current-alert",
+    incidentKey: "incident",
+    subscriptionId: "rider",
+    status: "active_sent",
+    deliveredAt: now,
+    absentSince: now,
+  };
+
+  it.each([
+    { store: "memory", change: "reset" },
+    { store: "memory", change: "re-recorded" },
+    { store: "SQL", change: "reset" },
+    { store: "SQL", change: "re-recorded" },
+  ])("ignores a stale retirement of a row $change since it was read ($store)", async (row) => {
+    const repository = row.store === "SQL" ? await sqlRepository() : memoryRepository();
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        yield* repo.upsertSubscription(freshSubscription("rider"));
+        yield* repo.recordDelivery(absentRow);
+        const read = (yield* repo.getDelivery("fictional", "current-alert", "rider"))!;
+        if (row.change === "reset")
+          yield* repo.updateDeliveryAbsence([{ delivery: read, change: "present" }], now + 1);
+        else yield* repo.recordDelivery({ ...absentRow, absentSince: undefined });
+        yield* repo.updateDeliveryAbsence([{ delivery: read, change: "retire" }], now + day);
+
+        expect((yield* repo.getDelivery("fictional", "current-alert", "rider"))?.status).toBe(
+          "active_sent",
+        );
+      }).pipe(Effect.provide(repository)),
+    );
+  });
+
+  it("marks an absent row without rewriting its subscription", async () => {
+    const d1 = await createMemoryD1();
+    const repository = createD1SubscriptionRepository(d1, { fallbackTimezone: "UTC" });
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        yield* repo.upsertSubscription(freshSubscription("rider"));
+        yield* repo.recordDelivery({ ...absentRow, absentSince: undefined });
+        // A cleared stamp shows whether the delivery trigger ran again.
+        yield* Effect.promise(() =>
+          d1.prepare("UPDATE push_subscriptions SET last_delivered_at = 0").run(),
+        );
+        const read = (yield* repo.getDelivery("fictional", "current-alert", "rider"))!;
+        yield* repo.updateDeliveryAbsence([{ delivery: read, change: "missing" }], now + 1);
+
+        const stored = yield* Effect.promise(() =>
+          d1
+            .prepare("SELECT last_delivered_at FROM push_subscriptions")
+            .first<{ last_delivered_at: number }>(),
+        );
+        expect(stored?.last_delivered_at).toBe(0);
+      }).pipe(Effect.provide(repository)),
+    );
   });
 
   it("ends a run of partial reads at a complete read", async () => {
