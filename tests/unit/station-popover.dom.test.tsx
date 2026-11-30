@@ -383,3 +383,34 @@ describe("BaseMapPopover Keyboard Behavior", () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 });
+
+describe("StationPopover name-only targets", () => {
+  const closure: AgencyAlert = {
+    id: "closure",
+    kind: "suspension",
+    severity: "severe",
+    lifecycle: "active",
+    scope: "station",
+    title: "Service suspended",
+    affectedStations: [{ stationId: "sample-station", stationName: "Sample Station" }],
+    affectedRouteIds: ["R1"],
+    targets: [
+      { routeId: "R1", station: { stationId: "terminus", stationName: "Terminus" } },
+      { station: { stationName: "Sample Station" } },
+    ],
+    startsAt: 0,
+    updatedAt: 0,
+  };
+
+  it("reports a station its target only names", () => {
+    renderPopover([closure]);
+
+    expect(screen.getByText("No Service")).toBeDefined();
+  });
+
+  it("dots a station its target only names", () => {
+    const projection = deriveMapProjection({ alerts: [closure] }, railMap);
+
+    expect(projection.stationSeverities.get(station.id)).toBe("severe");
+  });
+});

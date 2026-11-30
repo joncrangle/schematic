@@ -8,6 +8,7 @@ import type {
 } from "~/agencies/types";
 import { isSevereNetworkDisruption } from "~/domain/networkAlerts";
 import { SEVERITY_RANK } from "~/domain/severity";
+import { classifySurfaceAlert } from "~/domain/surface/surfaceAlerts";
 
 export type { EquipmentOutage };
 
@@ -195,17 +196,21 @@ export interface AlertStationRouteImpact {
 export function alertStationRouteImpact(
   alert: Pick<AgencyAlert, "affectedLineIds" | "affectedRouteIds" | "targets">,
   stationId: SchematicStationId,
+  stationName?: string,
 ): AlertStationRouteImpact {
-  const explicitTargets = (alert.targets ?? []).filter((target) => target.station?.stationId);
-  if (explicitTargets.length === 0) {
-    return { matched: true, routeIds: alertTargetRoutes(alert) };
-  }
-
-  const stationTargets = explicitTargets.filter(
-    (target) => target.station?.stationId === stationId,
-  );
+  const targets = alert.targets ?? [];
+  const nameKey = stationName === undefined ? "" : alertStationKey(stationName);
+  const stationTargets = targets.filter(({ station }) => {
+    if (!station) return false;
+    if (station.stationId) return station.stationId === stationId;
+    return nameKey !== "" && alertStationKey(station.stationName) === nameKey;
+  });
   // A target without a route covers the whole station, whatever its siblings name.
   const stationWide = stationTargets.some((target) => !target.routeId);
+  // A routed name cannot narrow an alert that identifies no station.
+  if (!stationWide && !targets.some((target) => target.station?.stationId)) {
+    return { matched: true, routeIds: alertTargetRoutes(alert) };
+  }
   return {
     matched: stationTargets.length > 0,
     routeIds: stationWide
@@ -242,7 +247,7 @@ export function isStationInAlertSpan(
   // When the station's lines are known, alerts with route/line attribution must touch
   // at least one line serving this station (unless station-scoped accessibility).
   if (stationLines && stationLines.length > 0) {
-    const stationImpact = alertStationRouteImpact(alert, stationId);
+    const stationImpact = alertStationRouteImpact(alert, stationId, stationName);
     if (!stationImpact.matched && alert.kind !== "accessibility") return false;
     const alertRoutes = stationImpact.routeIds;
     if (alertRoutes.length > 0 && alert.kind !== "accessibility") {
@@ -269,10 +274,11 @@ export function getUniqueServiceAlerts(
   stationAlerts: readonly AgencyAlert[],
 ): readonly AgencyAlert[] {
   const seen = new Set<string>();
-  // The worst copy of a repeated notice is the one listed; a suspension renders as severe.
+  // The copy listed for a repeated notice is the one drawn worst.
   return [...stationAlerts]
     .sort(
       (a, b) =>
+        classifySurfaceAlert(b).rank - classifySurfaceAlert(a).rank ||
         SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity] ||
         Number(b.kind === "suspension") - Number(a.kind === "suspension"),
     )
@@ -367,12 +373,15 @@ export function getStationOverallStatus(
   stationAlerts: readonly AgencyAlert[],
   stationLines?: readonly string[],
   stationId?: SchematicStationId,
+  stationName?: string,
 ): StationStatusDisplay {
   const relevantAlerts = stationAlerts.filter((alert) => {
     if (alert.kind === "accessibility") return false;
     if (!stationId || isSevereNetworkDisruption(alert)) return true;
     const hasExplicitStationTarget = alert.targets?.some((target) => target.station?.stationId);
-    return !hasExplicitStationTarget || alertStationRouteImpact(alert, stationId).matched;
+    return (
+      !hasExplicitStationTarget || alertStationRouteImpact(alert, stationId, stationName).matched
+    );
   });
   if (relevantAlerts.length === 0) return { text: "Normal Service", color: "text-live-400" };
 
@@ -381,7 +390,7 @@ export function getStationOverallStatus(
     if (stationLines && stationLines.length > 1) {
       const routesForStation = (alert: AgencyAlert): readonly string[] =>
         stationId && !isSevereNetworkDisruption(alert)
-          ? alertStationRouteImpact(alert, stationId).routeIds
+          ? alertStationRouteImpact(alert, stationId, stationName).routeIds
           : alertTargetRoutes(alert);
       const hasStationWideSevere = severeAlerts.some(
         (alert) => routesForStation(alert).length === 0,
