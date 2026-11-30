@@ -979,3 +979,63 @@ describe("interchange planning with server providers", () => {
     expect(requests.map(request => request.targetAgencyId)).toEqual(["regional"]);
   });
 });
+
+describe("station dots from name-only references", () => {
+  const topology = buildMapModel(makeStationSchematic(["North", "Centre", "South"], "R"));
+  const alert: AgencyAlert = {
+    id: "closure",
+    title: "Closure",
+    kind: "suspension",
+    severity: "severe",
+    lifecycle: "active",
+    scope: "station",
+    startsAt: 0,
+    updatedAt: 0,
+  };
+  const dots = (overrides: Partial<AgencyAlert>) => [
+    ...deriveMapProjection({ alerts: [{ ...alert, ...overrides }] }, topology).stationSeverities,
+  ];
+
+  it.each([
+    { source: "listed station", scope: { affectedStations: [{ stationName: "Centre Station" }] } },
+    { source: "target", scope: { targets: [{ station: { stationName: "centre" } }] } },
+    { source: "span end", scope: { fromStation: { stationName: "Centre" } } },
+  ])("marks the station a name-only $source names", ({ scope }) => {
+    expect(dots(scope)).toEqual([["centre", "severe"]]);
+  });
+
+  it("marks an accessibility outage at a name-only station", () => {
+    const projection = deriveMapProjection(
+      {
+        alerts: [
+          { ...alert, kind: "accessibility", affectedStations: [{ stationName: "Centre" }] },
+        ],
+      },
+      topology,
+    );
+
+    expect([...projection.stationAccessibilityOutages]).toEqual(["centre"]);
+  });
+
+  it("does not match two names that normalise to nothing", () => {
+    const unnamed = buildMapModel(makeStationSchematic(["North", "Station"], "R"));
+    const projection = deriveMapProjection(
+      { alerts: [{ ...alert, affectedStations: [{ stationName: "\u6e2f\u53e3" }] }] },
+      unnamed,
+    );
+
+    expect([...projection.stationSeverities]).toEqual([]);
+  });
+
+  it("matches targets against the drawn station name over a reference's own label", () => {
+    expect(
+      dots({
+        affectedStations: [{ stationId: "centre", stationName: "Old Label" }],
+        targets: [
+          { station: { stationId: "north", stationName: "North" } },
+          { station: { stationName: "Old Label" } },
+        ],
+      }),
+    ).toEqual([["north", "severe"]]);
+  });
+});

@@ -56,6 +56,19 @@ function targetListEqual(
   return areArraysEqual(a, b, targetEqual);
 }
 
+function copyScopeListEqual(
+  a: NonNullable<AgencyAlert["copyStationScopes"]>,
+  b: NonNullable<AgencyAlert["copyStationScopes"]>,
+): boolean {
+  return areArraysEqual(
+    a,
+    b,
+    (first, second) =>
+      stationRefEqual(first.station, second.station) &&
+      stringListEqual(first.routeIds ?? [], second.routeIds ?? []),
+  );
+}
+
 function outageEqual(a: EquipmentOutage, b: EquipmentOutage): boolean {
   return (
     a.id === b.id &&
@@ -96,6 +109,7 @@ export function isAgencyAlertContentEqual(a: AgencyAlert, b: AgencyAlert): boole
   if (!stationRefEqual(a.fromStation, b.fromStation)) return false;
   if (!stationRefEqual(a.toStation, b.toStation)) return false;
   if (!targetListEqual(a.targets ?? [], b.targets ?? [])) return false;
+  if (!copyScopeListEqual(a.copyStationScopes ?? [], b.copyStationScopes ?? [])) return false;
   if (!outageListEqual(a.equipmentOutages ?? [], b.equipmentOutages ?? [])) return false;
   return true;
 }

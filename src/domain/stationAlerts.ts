@@ -181,8 +181,30 @@ export function alertStationReferences(
   ];
 }
 
+/** References station cards and map dots read, including those only a merged copy states. */
+export function alertDisplayStationReferences(
+  alert: Pick<
+    AgencyAlert,
+    "affectedStations" | "fromStation" | "toStation" | "targets" | "copyStationScopes"
+  >,
+): readonly AgencyStationReference[] {
+  return [
+    ...alertStationReferences(alert),
+    ...(alert.copyStationScopes ?? []).map((scope) => scope.station),
+  ];
+}
+
+function isSameStation(
+  reference: AgencyStationReference,
+  stationId: SchematicStationId,
+  nameKey: string,
+): boolean {
+  if (reference.stationId) return reference.stationId === stationId;
+  return nameKey !== "" && alertStationKey(reference.stationName) === nameKey;
+}
+
 export interface AlertStationRouteImpact {
-  /** Whether structured targets identify this station at all. */
+  /** Whether targets or a merged copy's own scope identify this station at all. */
   readonly matched: boolean;
   /** Routes/lines targeted at this station; empty when the impact is station-wide. */
   readonly routeIds: readonly string[];
@@ -194,17 +216,38 @@ export interface AlertStationRouteImpact {
  * fallback for legacy snapshots that have no structured station targets.
  */
 export function alertStationRouteImpact(
-  alert: Pick<AgencyAlert, "affectedLineIds" | "affectedRouteIds" | "targets">,
+  alert: Pick<
+    AgencyAlert,
+    "affectedLineIds" | "affectedRouteIds" | "targets" | "copyStationScopes"
+  >,
   stationId: SchematicStationId,
   stationName?: string,
 ): AlertStationRouteImpact {
-  const targets = alert.targets ?? [];
   const nameKey = stationName === undefined ? "" : alertStationKey(stationName);
-  const stationTargets = targets.filter(({ station }) => {
-    if (!station) return false;
-    if (station.stationId) return station.stationId === stationId;
-    return nameKey !== "" && alertStationKey(station.stationName) === nameKey;
-  });
+  const targeted = targetedRouteImpact(alert, stationId, nameKey);
+  const copies = (alert.copyStationScopes ?? []).filter((scope) =>
+    isSameStation(scope.station, stationId, nameKey),
+  );
+  if (copies.length === 0) return targeted;
+  const routeSets = [
+    ...(targeted.matched ? [targeted.routeIds] : []),
+    ...copies.map((scope) => scope.routeIds ?? []),
+  ];
+  return {
+    matched: true,
+    routeIds: routeSets.some((routes) => routes.length === 0) ? [] : [...new Set(routeSets.flat())],
+  };
+}
+
+function targetedRouteImpact(
+  alert: Pick<AgencyAlert, "affectedLineIds" | "affectedRouteIds" | "targets">,
+  stationId: SchematicStationId,
+  nameKey: string,
+): AlertStationRouteImpact {
+  const targets = alert.targets ?? [];
+  const stationTargets = targets.filter(
+    ({ station }) => station && isSameStation(station, stationId, nameKey),
+  );
   // A target without a route covers the whole station, whatever its siblings name.
   const stationWide = stationTargets.some((target) => !target.routeId);
   // A routed name cannot narrow an alert that identifies no station.
@@ -235,7 +278,7 @@ export function isStationInAlertSpan(
   // Degraded network notices stay off station cards: they describe no particular station.
   if (isSevereNetworkDisruption(alert)) return true;
   const key = alertStationKey(stationName);
-  const references = alertStationReferences(alert);
+  const references = alertDisplayStationReferences(alert);
   const stationMatches = references.some((station) =>
     station.stationId
       ? station.stationId === stationId
@@ -331,12 +374,12 @@ export function getStationServiceAlertGroups(
       const ordered = [...alerts].sort((a, b) => b.updatedAt - a.updatedAt);
       return { alerts: ordered, representative: ordered[0]! };
     })
-    .sort((a, b) => {
-      const severity =
-        SEVERITY_RANK[b.representative.severity] - SEVERITY_RANK[a.representative.severity];
-      if (severity !== 0) return severity;
-      return b.representative.updatedAt - a.representative.updatedAt;
-    });
+    .sort(
+      (a, b) =>
+        classifySurfaceAlert(b.representative).rank - classifySurfaceAlert(a.representative).rank ||
+        SEVERITY_RANK[b.representative.severity] - SEVERITY_RANK[a.representative.severity] ||
+        b.representative.updatedAt - a.representative.updatedAt,
+    );
 }
 
 export function getGroupedStationOutages(

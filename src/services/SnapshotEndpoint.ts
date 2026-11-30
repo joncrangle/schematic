@@ -1,4 +1,5 @@
 import type { AgencySnapshot } from "~/agencies/types";
+import { toWireSnapshot } from "~/domain/snapshotWire";
 import {
   getCachedSnapshot,
   UnknownAgencyError,
@@ -70,7 +71,7 @@ export async function handleSnapshotGet(
 
   try {
     const result = await getCachedSnapshot(agencyId, getSnapshot, locale);
-    const body: AgencySnapshot = result.value;
+    const body: AgencySnapshot = toWireSnapshot(result.value);
     return Response.json(body, {
       status: 200,
       headers: {

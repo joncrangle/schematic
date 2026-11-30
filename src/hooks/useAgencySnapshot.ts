@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/solid-query";
 import * as Schema from "effect/Schema";
 import type { AgencySnapshot } from "~/agencies/types";
 import { AgencySnapshotSchema } from "~/agencies/types";
+import { fromWireSnapshot } from "~/domain/snapshotWire";
 import { calculateFreshness, worseFreshness, type FreshnessInfo } from "~/domain/freshness";
 import { DEFAULT_UI_LOCALE, type UiLocale } from "~/domain/locale";
 import { useI18n } from "~/i18n/I18nContext";
@@ -64,7 +65,7 @@ export async function fetchSnapshotViaHttp(
     );
   }
   const json = (await response.json()) as unknown;
-  return Schema.decodeUnknownSync(AgencySnapshotSchema)(json) as AgencySnapshot;
+  return fromWireSnapshot(Schema.decodeUnknownSync(AgencySnapshotSchema)(json) as AgencySnapshot);
 }
 
 // A synchronous query seed keeps alerts from suspending the shell. It is not
