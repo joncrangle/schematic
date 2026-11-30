@@ -132,7 +132,7 @@ delivery timestamps for pruning. Lazy bootstrap adds both indexes and the
 `terminal_at` column to existing databases; successful and concurrent bootstrap
 is shared per binding identity, and failed initialization is retried. Building
 the indexes scans existing rows once. Active rows remain indexed for recovery
-and dedupe until a complete snapshot clears them. Recovery moves a row into the
+and dedupe until a complete snapshot clears them or partial reads retire them. Recovery moves a row into the
 terminal index, and pruning removes it after the retention period. These are
 notification-ledger mutations, never feed-payload storage or polling writes.
 D1 counts index maintenance and persisted retry-state mutations toward billed
@@ -145,7 +145,8 @@ push time for `cleared_silent`. Existing terminal rows without `terminal_at`
 use `delivered_at` as their best available age. The 30-day window supports recent
 incident review and replay while bounding cleared-row storage. Active incidents
 have no age limit because they still suppress duplicate pushes and may need a
-silent recovery after the next complete snapshot. The first cleanup after
+silent recovery after the next complete snapshot; only a sustained absence from
+partial reads retires one. The first cleanup after
 rollout may remove a backlog of old terminal rows; those deletions and index
 maintenance count toward D1's billed row writes.
 
@@ -252,20 +253,24 @@ answered but coverage is incomplete: a source declares `coverage: "partial"`, or
 a feed dropped malformed entities. The app shows it as stale. The snapshot also
 carries `partialRead`, and the evaluator sends and records its active severe
 alerts from complete sources with the normal dedupe. It logs
-`partial-read-no-recovery` and makes no recovery, all-clear or silent-clearing
-writes, so rows stay `active_sent`.
+`partial-read-no-recovery` and sends no recovery or all-clear.
 
 Notices from a source declaring `coverage: "partial"` are display-only, because
 such sources may rate every notice severe, news posts included. They carry
 `partialSourceOnly` and skip as `partial-source`. A source that only dropped
 entities still pushes its readable severe alerts, and so does a merged alert
 with any copy from a complete source. A partial read with nothing to push reads
-no subscriptions or deliveries.
+no subscriptions or deliveries unless the agency has outstanding `active_sent` rows
+to observe.
 
 An agency with a source that always declares partial coverage therefore never
-recovers: a recorded incident that recurs under the same incident key does not
-push again. A dropped entity can also change a merged alert's content key and
-send it again.
+sends an all-clear. Its rows are retired instead: `absent_since` marks the first
+partial read in which neither the incident key nor the upstream ID appears among
+active severe alerts, partial-source copies included. A later partial read at
+least 24 hours after that marks the row `cleared_silent`, and a recurrence pushes
+again. A sighting or a complete live snapshot resets the marker; stale reads
+change nothing. Only these transitions write. A dropped entity can also change a
+merged alert's content key and send it again.
 
 Any other incomplete read is stale: `snapshot-not-live` means no sends or ledger
 changes. Causes include a failed or unprovisioned source, a failed advisory page,

@@ -19,10 +19,12 @@ import type {
 import {
   SubscriptionRepository,
   SubscriptionStorageError,
+  createD1SubscriptionRepository,
   createMemorySubscriptionRepository,
 } from "~/infrastructure/storage/SubscriptionRepository";
 import { logger } from "~/infrastructure/logging/logger";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
+import { createMemoryD1 } from "../helpers/memoryD1";
 
 // Fixtures date between August and October 2026; a fixed clock keeps retention from expiring them.
 const memoryRepository = () =>
@@ -2549,10 +2551,10 @@ describe("notification recovery regressions", () => {
     partialRead: true,
     alerts,
   });
-  const evaluatorHarness = () => {
+  const evaluatorHarness = (repository = memoryRepository()) => {
     const sent: PushPayload[] = [];
     const dependencies = Layer.merge(
-      memoryRepository(),
+      repository,
       createMockVapidClient(async (_subscription, payload) => {
         sent.push(payload);
         return { success: true, statusCode: 201, expired: false };
@@ -2622,17 +2624,13 @@ describe("notification recovery regressions", () => {
         const repo = yield* SubscriptionRepository;
         const evaluator = yield* AlertEvaluatorService;
         yield* repo.upsertSubscription(makeSubscription("rider"));
-        return yield* evaluator.evaluateAndDispatch(
-          partialSnapshot([partialSourceNotice]),
-          now,
-          {
-            repository: {
-              ...repo,
-              getActiveSubscriptions: () => Effect.die("subscriptions read"),
-              getDeliveriesForSubscriptions: () => Effect.die("deliveries read"),
-            },
+        return yield* evaluator.evaluateAndDispatch(partialSnapshot([partialSourceNotice]), now, {
+          repository: {
+            ...repo,
+            getActiveSubscriptions: () => Effect.die("subscriptions read"),
+            getDeliveriesForSubscriptions: () => Effect.die("deliveries read"),
           },
-        );
+        });
       }).pipe(Effect.provide(layer)),
     );
 
@@ -2791,6 +2789,128 @@ describe("notification recovery regressions", () => {
     );
 
     expect(sent).toHaveLength(2);
+  });
+
+  const day = 24 * 60 * 60 * 1000;
+  const sqlRepository = async () =>
+    createD1SubscriptionRepository(await createMemoryD1(), { fallbackTimezone: "UTC" });
+  // The SQL adapter prunes against the real clock, so its rider must be fresh.
+  const freshSubscription = (id: string) => ({
+    ...makeSubscription(id),
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+  });
+
+  it.each([
+    { store: "memory", read: "nothing to send", others: [] },
+    { store: "memory", read: "another alert", others: [lineBSuspension] },
+    { store: "SQL", read: "nothing to send", others: [] },
+    { store: "SQL", read: "another alert", others: [lineBSuspension] },
+  ])(
+    "retires a row absent for a day of partial reads with $read silently, then pushes a recurrence ($store)",
+    async ({ store, others }) => {
+      const { sent, layer } = evaluatorHarness(
+        store === "SQL" ? await sqlRepository() : memoryRepository(),
+      );
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(freshSubscription("rider"));
+          const read = (alerts: AgencyAlert[], at: number) =>
+            evaluator.evaluateAndDispatch(partialSnapshot(alerts), at);
+          const status = Effect.map(
+            repo.getDelivery("fictional", "current-alert", "rider"),
+            (row) => row?.status,
+          );
+
+          yield* read([lineASuspension], now);
+          yield* read(others, now + 60_000);
+          yield* read(others, now + 60_000 + day - 1);
+          expect(yield* status).toBe("active_sent");
+          yield* read(others, now + 60_000 + day);
+          expect(yield* status).toBe("cleared_silent");
+          yield* read([lineASuspension], now + 120_000 + day);
+          expect(yield* status).toBe("active_sent");
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent.map((payload) => payload.data?.alertId)).toEqual([
+        "current-alert",
+        "current-alert",
+      ]);
+    },
+  );
+
+  it.each<{ sighting: string; alert: AgencyAlert }>([
+    { sighting: "the same alert", alert: lineASuspension },
+    { sighting: "a partial-source copy", alert: { ...lineASuspension, partialSourceOnly: true } },
+    { sighting: "a churned upstream id", alert: { ...lineASuspension, id: "churned-alert" } },
+    {
+      sighting: "a rewritten partial-source copy",
+      alert: { ...lineASuspension, title: "Line A closed", partialSourceOnly: true },
+    },
+  ])("restarts the absence period after $sighting", async ({ alert }) => {
+    const { sent, layer } = evaluatorHarness(await sqlRepository());
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(freshSubscription("rider"));
+        const reads: [AgencyAlert[], number][] = [
+          [[lineASuspension], 0],
+          [[], 60_000],
+          [[alert], day / 2],
+          [[], day / 2 + 60_000],
+          [[], day + 120_000],
+        ];
+        for (const [alerts, offset] of reads)
+          yield* evaluator.evaluateAndDispatch(partialSnapshot(alerts), now + offset);
+
+        expect((yield* repo.getDelivery("fictional", "current-alert", "rider"))?.status).toBe(
+          "active_sent",
+        );
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(sent).toHaveLength(1);
+  });
+
+  it("ends a run of partial reads at a complete read", async () => {
+    let accept = true;
+    const dependencies = Layer.merge(
+      memoryRepository(),
+      createMockVapidClient(async () =>
+        accept
+          ? { success: true, statusCode: 201, expired: false }
+          : { success: false, statusCode: 503, expired: false },
+      ),
+    );
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(makeSubscription("rider"));
+        yield* evaluator.evaluateAndDispatch(partialSnapshot([lineASuspension]), now);
+        yield* evaluator.evaluateAndDispatch(partialSnapshot([]), now + 60_000);
+        // A rejected all-clear leaves the row for the next complete read to retry.
+        accept = false;
+        yield* evaluator.evaluateAndDispatch(emptyLiveSnapshot, now + day);
+        yield* evaluator.evaluateAndDispatch(partialSnapshot([]), now + day + 120_000);
+        accept = true;
+        const summary = yield* evaluator.evaluateAndDispatch(
+          emptyLiveSnapshot,
+          now + day + 600_000,
+        );
+
+        expect(summary.clearedPushesSent).toBe(1);
+      }).pipe(
+        Effect.provide(createLiveAlertEvaluatorService().pipe(Layer.provideMerge(dependencies))),
+      ),
+    );
   });
 
   it("logs a recipient storage failure and continues with other recipients", async () => {
