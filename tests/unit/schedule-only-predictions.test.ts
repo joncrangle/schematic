@@ -408,22 +408,35 @@ describe("a failed vehicle read on station boards", () => {
     },
   );
 
-  it.each([
-    { change: "is not listed by the readable trip feed", calls: CALLS.slice(1), kept: true },
-    {
-      change: "is cancelled by the readable trip feed",
-      calls: changeTracked({ withdrawn: "canceled" }),
-      kept: false,
-    },
-  ])(
-    "keeps a retained departure ($kept) while another trip feed is down and it $change",
-    async ({ calls, kept }) => {
+  describe.each([
+    { feed: "a schedule-only opt-in", optIn: true },
+    { feed: "no schedule-only opt-in", optIn: false },
+  ])("while another trip feed is down, with $feed", ({ optIn }) => {
+    it.each([
+      { change: "is not listed by the readable trip feed", calls: CALLS.slice(1), kept: true },
+      {
+        change: "is cancelled by the readable trip feed",
+        calls: changeTracked({ withdrawn: "canceled" }),
+        kept: false,
+      },
+      {
+        change: "is deleted by the readable trip feed",
+        // No time, so only an earlier read could put the trip on the board.
+        calls: changeTracked({ withdrawn: "deleted", predicted: undefined, delay: undefined }),
+        kept: false,
+      },
+      {
+        change: "is skipped by the readable trip feed",
+        calls: changeTracked({ skipped: true }),
+        kept: false,
+      },
+    ])("keeps a retained departure ($kept) when it $change", async ({ calls, kept }) => {
       const result = await readThroughOutage(
         { calls, otherTrips: "unavailable" },
         // Declared from the start; the trip may belong to the feed that cannot be read.
-        { otherTrips: "unavailable" },
+        { optIn, otherTrips: "unavailable" },
       );
       expect(result.trips.includes("tracked")).toBe(kept);
-    },
-  );
+    });
+  });
 });

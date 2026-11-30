@@ -49,22 +49,24 @@ export function readStationCallStatus(
   const listed = new Set<string>();
   const cancelled = cancelledTripIds(bytes, options.idNamespace);
   const deleted = new Set<string>();
-  const skipped: { tripId: string; stopId: string | undefined; stopSequence?: number }[] = [];
+  const skipped = new Map<string, { stopId: string | undefined; stopSequence?: number }[]>();
   walkFeedMessage(bytes, {
     onEntity: (entity) => {
       const { entityId, updates } = readEntity(entity, options);
-      for (const update of updates) {
-        const trip = readTripUpdate(update, entityId, tripRoutes, options);
+      // Parse every update first, so a malformed entity changes no status.
+      const trips = updates.map((update) => readTripUpdate(update, entityId, tripRoutes, options));
+      for (const trip of trips) {
         const tripId = trip.tripId.trim();
         listed.add(tripId);
         if (trip.descriptor?.deleted) deleted.add(tripId);
         for (const stop of trip.stopUpdates) {
           if (stop.relationship !== "SKIPPED") continue;
-          skipped.push({
-            tripId,
+          const calls = skipped.get(tripId) ?? [];
+          calls.push({
             stopId: stop.stopId,
             ...(stop.hasStopSequence ? { stopSequence: stop.stopSequence } : {}),
           });
+          skipped.set(tripId, calls);
         }
       }
     },
@@ -74,14 +76,13 @@ export function readStationCallStatus(
     withdraws: (call: ArrivalPrediction) =>
       cancelled.has(call.tripId) ||
       deleted.has(call.tripId) ||
-      skipped.some(
-        (skip) =>
-          skip.tripId === call.tripId &&
-          // The sequence tells apart two visits of a loop trip to one stop.
-          (skip.stopSequence !== undefined && call.stopSequence > 0
-            ? skip.stopSequence === call.stopSequence
-            : skip.stopId === call.stopId),
-      ),
+      (skipped.get(call.tripId)?.some((skip) =>
+        // The sequence tells apart two visits of a loop trip to one stop.
+        skip.stopSequence !== undefined && (call.stopSequence > 0 || call.statedZeroSequence)
+          ? skip.stopSequence === call.stopSequence
+          : skip.stopId === call.stopId,
+      ) ??
+        false),
   };
 }
 
