@@ -373,6 +373,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("route-alert-cards"),
   Schema.Literal("news-flash-notices"),
   Schema.Literal("route-accordion-alerts"),
+  Schema.Literal("opencities-notices"),
 ]);
 export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 
@@ -597,6 +598,8 @@ export const AlertSourceSchema = Schema.Union([
     ),
     url: HttpUrlSchema,
     parser: WebAlertParserSchema,
+    /** Send the runtime's own User-Agent, for a firewall that refuses a browser claim. */
+    runtimeUserAgent: Schema.optional(Schema.Boolean),
     /** Drop notices another source publishes with the same wording, period and routes. */
     omitRepublishedNotices: Schema.optional(Schema.Boolean),
     /** Operator-published route names used by heading-led and service announcement boards. */

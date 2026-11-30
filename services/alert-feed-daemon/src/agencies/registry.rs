@@ -135,6 +135,7 @@ enum ParserKind {
     RouteAlertCards,
     NewsFlashNotices,
     RouteAccordionAlerts,
+    OpencitiesNotices,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -222,6 +223,10 @@ pub enum ConfiguredParser {
     },
     NewsFlashNotices {
         time_zone: Zone,
+    },
+    OpenCitiesNotices {
+        time_zone: Zone,
+        max_age_minutes: Option<u64>,
     },
     RouteAccordionAlerts {
         time_zone: Zone,
@@ -438,6 +443,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::RouteAlertCards
             | ParserKind::NewsFlashNotices
             | ParserKind::RouteAccordionAlerts
+            | ParserKind::OpencitiesNotices
             | ParserKind::AnyrideMessages
             | ParserKind::KeyedServiceNotices
             | ParserKind::BucketedTransitAlerts
@@ -455,6 +461,8 @@ pub fn parse_registry_config_with_secrets(
                     ("maxAgeMinutes", feed.max_age_minutes.0.as_ref()),
                 ] {
                     if value.is_some()
+                        && !(matches!(feed.parser, ParserKind::OpencitiesNotices)
+                            && field_name != "routeParser")
                         && !(field_name == "timeZone"
                             && matches!(
                                 feed.parser,
@@ -682,6 +690,28 @@ pub fn parse_registry_config_with_secrets(
                             )?;
                             ConfiguredParser::NewsFlashNotices {
                                 time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
+                            }
+                        }
+                        ParserKind::OpencitiesNotices => {
+                            let zone = decode_required_option::<String>(
+                                feed.time_zone.0.as_ref(),
+                                "timeZone",
+                                &feed.id,
+                            )?;
+                            let max_age_minutes = feed
+                                .max_age_minutes
+                                .0
+                                .as_ref()
+                                .map(|value| {
+                                    value
+                                        .as_u64()
+                                        .filter(|age| u32::try_from(*age).is_ok())
+                                        .ok_or("invalid maxAgeMinutes")
+                                })
+                                .transpose()?;
+                            ConfiguredParser::OpenCitiesNotices {
+                                time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
+                                max_age_minutes,
                             }
                         }
                         ParserKind::RouteAccordionAlerts => {

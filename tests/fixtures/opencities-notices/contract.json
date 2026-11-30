@@ -1,0 +1,170 @@
+{
+  "source": "https://transit.example.test/news",
+  "timeZone": "America/Los_Angeles",
+  "maxAgeMinutes": 129600,
+  "cases": [
+    {
+      "name": "caps a listed notice at the maximum age",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"><div class=\"list-item-container homepage-show\"><article><a href=\"/news/detour\"><h2 class=\"list-item-title\">\nCedar Street detour\n</h2><p class=\"oc-thumbnail-image\"><img src=\"/t.jpg\" alt=\"\"/></p><p class=\"published-on small-text\">Published on March 2, 2026</p><p>Buses use Birch Road.</p><p class=\"tagged-as-list\"><span class=\"label\">Tagged as:&nbsp;</span>Rider Alerts</p></a></article></div></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 2</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
+      "notices": [
+        {
+          "id": "https://transit.example.test/news/detour",
+          "title": "Cedar Street detour",
+          "description": "Buses use Birch Road.\n[Notice](https://transit.example.test/news/detour)",
+          "effect": "UNKNOWN_EFFECT",
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "endsAt": 1780214400000
+        }
+      ]
+    },
+    {
+      "name": "ends a notice after its stated last day",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"><div class=\"list-item-container homepage-show\"><article><a href=\"/news/closure\"><h2 class=\"list-item-title\">\nHoliday change\n</h2><p class=\"oc-thumbnail-image\"><img src=\"/t.jpg\" alt=\"\"/></p><p class=\"published-on small-text\">Published on March 2, 2026</p><p>Reduced trips through Sunday, March 8, 2026.</p><p class=\"tagged-as-list\"><span class=\"label\">Tagged as:&nbsp;</span>Rider Alerts</p></a></article></div></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 2</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
+      "notices": [
+        {
+          "id": "https://transit.example.test/news/closure",
+          "title": "Holiday change",
+          "description": "Reduced trips through Sunday, March 8, 2026.\n[Notice](https://transit.example.test/news/closure)",
+          "effect": "UNKNOWN_EFFECT",
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "endsAt": 1773039600000
+        }
+      ]
+    },
+    {
+      "name": "keeps an open-ended notice while listed",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"><div class=\"list-item-container homepage-show\"><article><a href=\"/news/open\"><h2 class=\"list-item-title\">\nBridge work\n</h2><p class=\"oc-thumbnail-image\"><img src=\"/t.jpg\" alt=\"\"/></p><p class=\"published-on small-text\">Published on March 2, 2026</p><p>Detour until further notice.</p><p class=\"tagged-as-list\"><span class=\"label\">Tagged as:&nbsp;</span>Rider Alerts</p></a></article></div></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 2</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
+      "notices": [
+        {
+          "id": "https://transit.example.test/news/open",
+          "title": "Bridge work",
+          "description": "Detour until further notice.\n[Notice](https://transit.example.test/news/open)",
+          "effect": "UNKNOWN_EFFECT",
+          "startsAt": 1772438400000,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "reads words between no and service as lost service",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"><div class=\"list-item-container homepage-show\"><article><a href=\"/news/none\"><h2 class=\"list-item-title\">\nStorm notice\n</h2><p class=\"oc-thumbnail-image\"><img src=\"/t.jpg\" alt=\"\"/></p><p class=\"published-on small-text\">Published on March 2, 2026</p><p>There is no Route 7 weekend service.</p><p class=\"tagged-as-list\"><span class=\"label\">Tagged as:&nbsp;</span>Rider Alerts</p></a></article></div></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 2</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
+      "notices": [
+        {
+          "id": "https://transit.example.test/news/none",
+          "title": "Storm notice",
+          "description": "There is no Route 7 weekend service.\n[Notice](https://transit.example.test/news/none)",
+          "effect": "NO_SERVICE",
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "endsAt": 1780214400000
+        }
+      ]
+    },
+    {
+      "name": "marks an unreadable date partial and keeps the notice open",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"><div class=\"list-item-container homepage-show\"><article><a href=\"/news/undated\"><h2 class=\"list-item-title\">\nStop moved\n</h2><p class=\"oc-thumbnail-image\"><img src=\"/t.jpg\" alt=\"\"/></p><p class=\"published-on small-text\">Published on Spring 2026</p><p>Use the next corner.</p><p class=\"tagged-as-list\"><span class=\"label\">Tagged as:&nbsp;</span>Rider Alerts</p></a></article></div></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 2</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/news/undated",
+          "title": "Stop moved",
+          "description": "Use the next corner.\n[Notice](https://transit.example.test/news/undated)",
+          "effect": "UNKNOWN_EFFECT",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "marks an end before the posting partial",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"><div class=\"list-item-container homepage-show\"><article><a href=\"/news/past\"><h2 class=\"list-item-title\">\nOld end\n</h2><p class=\"oc-thumbnail-image\"><img src=\"/t.jpg\" alt=\"\"/></p><p class=\"published-on small-text\">Published on March 2, 2026</p><p>Closed through March 1, 2026.</p><p class=\"tagged-as-list\"><span class=\"label\">Tagged as:&nbsp;</span>Rider Alerts</p></a></article></div></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 2</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/news/past",
+          "title": "Old end",
+          "description": "Closed through March 1, 2026.\n[Notice](https://transit.example.test/news/past)",
+          "effect": "UNKNOWN_EFFECT",
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "endsAt": 1780214400000
+        }
+      ]
+    },
+    {
+      "name": "reads a content page with only a subscription button as empty",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">Rider Alerts</h1><p><a href=\"https://public.govdelivery.com/accounts/X/subscriber/new\" class=\"styled-button-calltoaction\">Subscribe to receive alerts</a></p><p></p><div class=\"se-form-container\"><label>Was this helpful?</label></div><script>var a = 1;</script></div><footer>Footer words</footer></body></html>",
+      "notices": []
+    },
+    {
+      "name": "turns other page text into one network notice",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">Rider Alerts</h1><p><a href=\"https://public.govdelivery.com/accounts/X/subscriber/new\" class=\"styled-button-calltoaction\">Subscribe to receive alerts</a></p><p></p><div class=\"se-form-container\"><label>Was this helpful?</label></div><script>var a = 1;</script><div><p>Route 3 is suspended today.</p></div></div><footer>Footer words</footer></body></html>",
+      "notices": [
+        {
+          "id": "https://transit.example.test/news",
+          "title": "Rider Alerts",
+          "description": "Route 3 is suspended today.\n[Notice](https://transit.example.test/news)",
+          "effect": "UNKNOWN_EFFECT",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "keeps a call to action that is not the subscription",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">Rider Alerts</h1><p><a href=\"https://transit.example.test/x\" class=\"styled-button-calltoaction\">All service suspended</a></p></div><footer>Footer words</footer></body></html>",
+      "notices": [
+        {
+          "id": "https://transit.example.test/news",
+          "title": "Rider Alerts",
+          "description": "All service suspended\n[Notice](https://transit.example.test/news)",
+          "effect": "UNKNOWN_EFFECT",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "points at an image-only advisory and reads partial",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">Rider Alerts</h1><p><a href=\"https://public.govdelivery.com/accounts/X/subscriber/new\" class=\"styled-button-calltoaction\">Subscribe to receive alerts</a></p><p></p><div class=\"se-form-container\"><label>Was this helpful?</label></div><script>var a = 1;</script><p><img src=\"/storm.png\" alt=\"\"></p></div><footer>Footer words</footer></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/news",
+          "title": "Rider Alerts",
+          "description": "[Notice](https://transit.example.test/news)",
+          "effect": "UNKNOWN_EFFECT",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "fails a cut-off page",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">Rider Alerts</h1><p><a href=\"https://public.govdelivery.com/accounts/X/subscriber/new\" class=\"styled-button-calltoaction\">Subscribe to receive alerts</a></p><p></p><div class=\"se-form-container\"><label>Was this helpful?</label></div><script>var a = 1;</script></div><footer>Footer words</footer>",
+      "error": true
+    },
+    {
+      "name": "fails a page without a content block",
+      "html": "<html><body><p>Maintenance</p></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a content block without a page title",
+      "html": "<html><body><div id=\"main-content\"></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails an empty news listing",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 2</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a listed item without a link",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"news-list-container\"><div class=\"list-item-container\"><h2 class=\"list-item-title\">Notice</h2></div></div></div><footer>Footer words</footer></body></html>",
+      "error": true
+    }
+  ]
+}

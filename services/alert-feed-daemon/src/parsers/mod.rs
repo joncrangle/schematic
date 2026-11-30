@@ -6,6 +6,7 @@ pub mod ghd_news;
 pub mod gtfs_relay;
 pub mod heading_notices;
 pub mod news_flash_notices;
+pub mod opencities_notices;
 pub mod route_accordion_alerts;
 pub mod route_alert_cards;
 pub mod route_notices;

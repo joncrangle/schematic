@@ -175,6 +175,8 @@ export interface DecodedFeedRequest<T, E> {
   /** Request body; only meaningful alongside a POST method. */
   readonly body?: string | undefined;
   readonly headers?: Record<string, string>;
+  /** Leave User-Agent to the runtime instead of sending the default browser string. */
+  readonly runtimeUserAgent?: boolean | undefined;
   readonly decode: (bytes: Uint8Array) => Effect.Effect<T, unknown>;
   /** Explicit decoder version/configuration namespace. Absent disables decoded-value caching. */
   readonly cacheIdentity?: string;
@@ -480,7 +482,8 @@ export function fetchDecodedFeeds<T, E>(
           if (feed.headers) {
             for (const [key, value] of Object.entries(feed.headers)) headers.set(key, value);
           }
-          if (!headers.has("User-Agent")) headers.set("User-Agent", DEFAULT_USER_AGENT);
+          if (!feed.runtimeUserAgent && !headers.has("User-Agent"))
+            headers.set("User-Agent", DEFAULT_USER_AGENT);
           const store = options.conditionalStore;
           const activeStore =
             store !== undefined &&

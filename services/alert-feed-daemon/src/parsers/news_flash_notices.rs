@@ -33,13 +33,13 @@ fn within<'a>(root: ElementRef<'a>, selector: &Selector) -> Vec<ElementRef<'a>> 
 }
 
 /// A pattern with ASCII case folding and boundaries; `~` stands for JavaScript's `\s`.
-fn ascii_regex(pattern: &str) -> Regex {
+pub(super) fn ascii_regex(pattern: &str) -> Regex {
     const SPACE: &str = r"(?u:[\t\n\x0B\x0C\r \x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}])";
     Regex::new(&format!("(?i-u){}", pattern.replace('~', SPACE))).unwrap()
 }
 
 /// Only whitespace and comments may follow the closing tag.
-fn is_complete(html: &str) -> bool {
+pub(super) fn is_complete(html: &str) -> bool {
     ascii_regex(r"</html~*>").find_iter(html).any(|tag| {
         let mut rest = &html[tag.end()..];
         loop {
@@ -59,7 +59,7 @@ fn is_complete(html: &str) -> bool {
 }
 
 /// `Some(Err(()))` is an impossible date; `None` leaves the notice open.
-fn stated_end(text: &str, zone: Zone) -> Option<Result<i64, ()>> {
+pub(super) fn stated_end(text: &str, zone: Zone) -> Option<Result<i64, ()>> {
     if ascii_regex(r"\b(?:extended|originally|ongoing|indefinitely)\b").is_match(text) {
         return None;
     }
@@ -91,7 +91,7 @@ fn stated_end(text: &str, zone: Zone) -> Option<Result<i64, ()>> {
     Some(end.ok_or(()))
 }
 
-fn rfc3339(millis: i64) -> String {
+pub(super) fn rfc3339(millis: i64) -> String {
     chrono::DateTime::from_timestamp_millis(millis)
         .unwrap_or_default()
         .to_rfc3339_opts(chrono::SecondsFormat::Secs, true)

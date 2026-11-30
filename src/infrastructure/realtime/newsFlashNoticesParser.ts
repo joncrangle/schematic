@@ -8,7 +8,7 @@ type Element = DefaultTreeAdapterTypes.Element;
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 // No `u` flag: word boundaries and case folding stay ASCII, matching the daemon.
-const COMPLETE_PAGE = /<\/html\s*>(?:\s|<!--(?:(?!-->)[\s\S])*-->)*$/i;
+export const COMPLETE_PAGE = /<\/html\s*>(?:\s|<!--(?:(?!-->)[\s\S])*-->)*$/i;
 const OPEN_WORD = /\b(?:extended|originally|ongoing|indefinitely)\b/i;
 const END_WORD = /\b(?:through|thru|until)\b/gi;
 const END_DATE =
@@ -45,7 +45,7 @@ const plain = (node: Element) => stripHtml(serializeOuter(node)).replace(/\s+/gu
  * whose every end phrase names the same full date counts; anything else, or text
  * saying the end moved or is unknown, stays open.
  */
-function statedEnd(text: string, timeZone: string): number | null | undefined {
+export function statedEnd(text: string, timeZone: string): number | null | undefined {
   if (OPEN_WORD.test(text)) return undefined;
   const days = new Set<string>();
   for (const word of text.matchAll(END_WORD)) {
