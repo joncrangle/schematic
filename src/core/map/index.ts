@@ -897,7 +897,11 @@ export function deriveMapProjection(
       for (const station of alertStationReferences(alert)) {
         if (!station.stationId) continue;
         const stationInfo = topology.stationsById.get(station.stationId);
-        const stationImpact = alertStationRouteImpact(alert, station.stationId);
+        const stationImpact = alertStationRouteImpact(
+          alert,
+          station.stationId,
+          stationInfo?.name ?? station.stationName,
+        );
         if (!stationImpact.matched) continue;
         const stationRoutes = stationImpact.routeIds;
         if (

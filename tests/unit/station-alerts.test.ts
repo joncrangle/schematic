@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   filterStationAlerts,
+  getGroupedStationOutages,
   getStationServiceAlertGroups,
   getStationOverallStatus,
   getUniqueServiceAlerts,
@@ -104,6 +105,79 @@ describe("station status display", () => {
     { order: "severe then degraded", alerts: [closed, delayed] },
   ])("lists the most severe copy of a repeated notice, $order", ({ alerts }) => {
     expect(getUniqueServiceAlerts(alerts).map(({ id }) => id)).toEqual(["closed"]);
+  });
+
+  const suspension = { ...delayed, id: "suspension", kind: "suspension" as const };
+
+  it.each([
+    { order: "delay first", alerts: [delayed, { ...suspension, severity: "normal" as const }] },
+    {
+      order: "suspension first",
+      alerts: [{ ...suspension, severity: "normal" as const }, delayed],
+    },
+  ])("lists a suspension over a degraded copy, $order", ({ alerts }) => {
+    expect(getUniqueServiceAlerts(alerts).map(({ id }) => id)).toEqual(["suspension"]);
+  });
+
+  const elevator = {
+    ...delayed,
+    kind: "accessibility" as const,
+    severity: "normal" as const,
+    title: "Accessibility notice",
+  };
+  const north = { ...elevator, id: "north", description: "North entrance is closed." };
+  const south = { ...elevator, id: "south", description: "South entrance is closed." };
+
+  it.each([
+    { order: "north first", alerts: [north, south] },
+    { order: "south first", alerts: [south, north] },
+  ])("keeps notices that share a title but not a description, $order", ({ alerts }) => {
+    expect(getGroupedStationOutages(alerts).others.map(({ id }) => id)).toEqual(
+      alerts.map(({ id }) => id),
+    );
+  });
+
+  const outage = (id: string, equipment: string) => ({
+    ...elevator,
+    id,
+    equipmentOutages: [
+      { id, type: "elevator" as const, equipment, location: "Union", rawText: "Out of service" },
+    ],
+  });
+  const platformLift = outage("platform", "Platform elevator");
+  const streetLift = outage("street", "Street elevator");
+
+  it.each([
+    { order: "platform first", alerts: [platformLift, streetLift] },
+    { order: "street first", alerts: [streetLift, platformLift] },
+  ])("keeps outages that differ only in equipment, $order", ({ alerts }) => {
+    expect(getGroupedStationOutages(alerts).elevators.map(({ id }) => id)).toEqual(
+      alerts.map(({ id }) => id),
+    );
+  });
+
+  const nameOnlyClosure = {
+    ...closed,
+    affectedRouteIds: ["R1"],
+    targets: [
+      { routeId: "R1", station: { stationId: "hub", stationName: "Hub" } },
+      { station: { stationName: "Exchange Station" } },
+    ],
+  };
+
+  it.each([
+    { order: "identified first", targets: nameOnlyClosure.targets },
+    { order: "name-only first", targets: [...nameOnlyClosure.targets].reverse() },
+  ])("covers the whole station a route-less target names, $order", ({ targets }) => {
+    const alerts = filterStationAlerts([{ ...nameOnlyClosure, targets }], "exchange", "Exchange", [
+      "R2",
+      "R3",
+    ]);
+
+    expect(alerts).toHaveLength(1);
+    expect(getStationOverallStatus(alerts, ["R2", "R3"], "exchange", "Exchange").text).toBe(
+      "No Service",
+    );
   });
 
   it("filters a station by its targeted route instead of the alert-wide route union", () => {

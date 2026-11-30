@@ -10,7 +10,7 @@ import {
 import { toServiceAlerts, toUpcomingClosures } from "~/domain/serviceAlerts";
 import { buildMapModel, deriveMapProjection } from "~/core/map";
 import { doesAlertMatchSubscription } from "~/services/notifications/AlertEvaluatorService";
-import { filterStationAlerts } from "~/domain/stationAlerts";
+import { filterStationAlerts, getStationOverallStatus } from "~/domain/stationAlerts";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import type { DecodedFeed, GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import type { AgencyAlert, AgencyManifest, Schematic } from "~/agencies/types";
@@ -3395,4 +3395,48 @@ it.each([
   expect(snapshot.alerts[0]?.targets).toMatchObject(targets);
   expect(snapshot.alerts[0]?.targets).toHaveLength(2);
   expect(reach(snapshot)).toMatchObject({ dots: ["elm-street"], notified: ["Elm Street"] });
+});
+
+describe("copies of one notice that name a station differently", () => {
+  const copy = {
+    id: "closure",
+    title: "Service suspended",
+    effect: "NO_SERVICE",
+    startsAt: NOW - 1_000,
+    updatedAt: NOW,
+  };
+  const stationCopy = { ...copy, affectedStations: ["North"] };
+  const routeCopy = {
+    ...copy,
+    routeIds: ["R1"],
+    targets: [{ routeId: "R1", stopId: "feed-north" }],
+  };
+  const spanCopy = {
+    ...copy,
+    routeIds: ["R1"],
+    fromStationId: "South",
+    toStationId: "Campus",
+    targets: [{ routeId: "R1" }],
+  };
+  const card = (alerts: DecodedFeed["alerts"], id: SchematicStationId, lines: string[]) => {
+    const name = railSchematic.stations.find((station) => station.id === id)!.name;
+    const shown = filterStationAlerts(interpretFixtureAlert(alerts).alerts, id, name, lines);
+    return getStationOverallStatus(shown, lines, id, name).text;
+  };
+
+  it.each([
+    { order: "station copy first", alerts: [stationCopy, routeCopy] },
+    { order: "route copy first", alerts: [routeCopy, stationCopy] },
+  ])("keeps the station-wide scope, $order", ({ alerts }) => {
+    expect(card(alerts, "north", ["R1", "R2"])).toBe("No Service");
+    expect(card(alerts, "north", ["R2", "R3"])).toBe("No Service");
+  });
+
+  it.each([
+    { order: "station copy first", alerts: [stationCopy, spanCopy] },
+    { order: "span copy first", alerts: [spanCopy, stationCopy] },
+  ])("keeps the span ends beside the added station, $order", ({ alerts }) => {
+    expect(card(alerts, "south", ["R1"])).toBe("No Service");
+    expect(card(alerts, "campus", ["R1"])).toBe("No Service");
+  });
 });

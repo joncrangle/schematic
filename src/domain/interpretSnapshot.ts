@@ -1388,7 +1388,7 @@ function mergeDecodedAlerts(
     title: isPlaceholderTitle(first.title, stripLinePrefixFromTitle) ? second.title : first.title,
     description: first.description ?? second.description,
     lineId: first.lineId ?? second.lineId,
-    targets: mergeAlertTargets(first.targets, second.targets),
+    targets: mergedCopyTargets(first, second),
     sourceTargets: mergedSourceTargets(first, second),
     tripIds: mergedTripIds(first.tripIds, second.tripIds),
     tripScoped: first.tripScoped === true && second.tripScoped === true ? true : undefined,
@@ -1434,6 +1434,22 @@ function preferredEffect(
   second: GenericAlert["effect"],
 ): GenericAlert["effect"] {
   return isGenericEffect(first) && !isGenericEffect(second) ? second : (first ?? second);
+}
+
+/** A stop one copy names without a target stays station-wide beside another copy's targets. */
+function mergedCopyTargets(first: GenericAlert, second: GenericAlert): GenericAlert["targets"] {
+  const targets = mergeAlertTargets(first.targets, second.targets);
+  if (!targets) return undefined;
+  const stationWide = [first, second].flatMap((copy) => {
+    const targeted = new Set(copy.targets?.map((target) => target.stopId));
+    return (
+      (copy.affectedStations ?? [])
+        .filter((stopId) => !targeted.has(stopId))
+        // The label flag keeps an unrecognised name displayable, as it was without a target.
+        .map((stopId) => ({ stopId, publishedStopLabel: true as const }))
+    );
+  });
+  return mergeAlertTargets(targets, stationWide);
 }
 
 function mergeAlertTargets(
