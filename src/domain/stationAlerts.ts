@@ -183,7 +183,7 @@ export function alertStationReferences(
 export interface AlertStationRouteImpact {
   /** Whether structured targets identify this station at all. */
   readonly matched: boolean;
-  /** Routes/lines that the alert targets at this station. */
+  /** Routes/lines targeted at this station; empty when the impact is station-wide. */
   readonly routeIds: readonly string[];
 }
 
@@ -204,11 +204,13 @@ export function alertStationRouteImpact(
   const stationTargets = explicitTargets.filter(
     (target) => target.station?.stationId === stationId,
   );
+  // A target without a route covers the whole station, whatever its siblings name.
+  const stationWide = stationTargets.some((target) => !target.routeId);
   return {
     matched: stationTargets.length > 0,
-    routeIds: [
-      ...new Set(stationTargets.flatMap((target) => (target.routeId ? [target.routeId] : []))),
-    ],
+    routeIds: stationWide
+      ? []
+      : [...new Set(stationTargets.flatMap((target) => (target.routeId ? [target.routeId] : [])))],
   };
 }
 
@@ -267,9 +269,13 @@ export function getUniqueServiceAlerts(
   stationAlerts: readonly AgencyAlert[],
 ): readonly AgencyAlert[] {
   const seen = new Set<string>();
-  // The worst copy of a repeated notice is the one listed.
+  // The worst copy of a repeated notice is the one listed; a suspension renders as severe.
   return [...stationAlerts]
-    .sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity])
+    .sort(
+      (a, b) =>
+        SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity] ||
+        Number(b.kind === "suspension") - Number(a.kind === "suspension"),
+    )
     .filter((alert) => {
       if (alert.kind === "accessibility") return false;
       const key = JSON.stringify([alert.scope === "network", alert.title, alert.description]);
@@ -336,10 +342,15 @@ export function getGroupedStationOutages(
   const seen = new Set<string>();
 
   for (const alert of stationAlerts.filter((candidate) => candidate.kind === "accessibility")) {
-    const key = alert.title || alert.description || "";
+    const outages = alert.equipmentOutages ?? [];
+    // Outage ids follow the alert id, so only their content identifies a repeat.
+    const key = JSON.stringify([
+      alert.title,
+      alert.description,
+      outages.map(({ type, equipment, location, rawText }) => [type, equipment, location, rawText]),
+    ]);
     if (seen.has(key)) continue;
     seen.add(key);
-    const outages = alert.equipmentOutages ?? [];
     for (const outage of outages) {
       if (outage.type === "escalator") escalators.push(outage);
       else if (outage.type === "elevator") elevators.push(outage);

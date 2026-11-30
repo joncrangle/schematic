@@ -3,9 +3,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@solidjs/testing-library";
 import { StationPopover } from "~/components/map/StationPopover";
 import { BaseMapPopover } from "~/components/map/popovers/BaseMapPopover";
-import { makeStationSchematic } from "../helpers/agency-fixtures";
+import { makeStationSchematic, makeTestProvider } from "../helpers/agency-fixtures";
 import type { AgencyAlert } from "~/agencies/types";
-import { buildMapModel } from "~/core/map";
+import { buildMapModel, deriveMapProjection } from "~/core/map";
+import { interpretSnapshot } from "~/domain/interpretSnapshot";
+import { filterStationAlerts, getUniqueServiceAlerts } from "~/domain/stationAlerts";
+import type { DecodedFeed, GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { UserPreferencesProvider } from "~/context/UserPreferencesContext";
 import { createMemoryPreferencesStorage } from "~/infrastructure/storage/PreferencesStorage";
 import { DEFAULT_PREFERENCES } from "~/domain/preferences/UserPreferences";
@@ -187,11 +190,147 @@ describe.each([
       alerts: [delayed, { ...delayed, id: "slow", kind: "slow-service" as const }],
       status: "Service Delay",
     },
+    {
+      copies: "as degraded slow zones",
+      alerts: ["slow", "slow-again"].map((id) => ({
+        ...delayed,
+        id,
+        kind: "slow-service" as const,
+      })),
+      status: "Reduced Speed Zone",
+    },
   ])("reads $status and lists once copies $copies", ({ alerts, status }) => {
     renderPopover(reversed ? [...alerts].reverse() : alerts, { ...station, lines: ["R1", "R2"] });
 
     expect(screen.getByText(status)).toBeDefined();
     expect(screen.getAllByText("Station closed")).toHaveLength(1);
+  });
+});
+
+function interpret(
+  alerts: readonly Omit<GenericAlert, "startsAt" | "updatedAt">[],
+): readonly AgencyAlert[] {
+  const now = 1_800_000_000_000;
+  const feed: DecodedFeed = {
+    header: { version: "2.0", timestamp: now },
+    tripUpdates: [],
+    vehiclePositions: [],
+    alerts: alerts.map((alert) => ({ ...alert, startsAt: now, updatedAt: now })),
+  };
+  return interpretSnapshot(feed, {
+    agencyId: "sample",
+    now,
+    manifest: makeTestProvider({
+      alertInterpretation: {
+        rules: [
+          {
+            match: { effects: ["MODIFIED_SERVICE"] },
+            result: { kind: "suspension", severity: "degraded" },
+          },
+          {
+            match: { effects: ["REDUCED_SERVICE"] },
+            result: { kind: "delay", severity: "degraded" },
+          },
+          {
+            match: { titleIncludes: ["elevator"] },
+            result: { kind: "accessibility", severity: "normal" },
+          },
+        ],
+      },
+    }).manifest,
+    stationIndex: railSchematic.stationIndex,
+    schematic: railSchematic,
+  }).alerts;
+}
+
+const closure = { id: "closure", title: "Station closed", effect: "NO_SERVICE" };
+const stationWide = { stopId: "feed-sample-station" };
+const routeOnly = { routeId: "R1", stopId: "feed-sample-station" };
+
+describe.each([
+  { feed: "one alert, station-wide first", alerts: [[stationWide, routeOnly]] },
+  { feed: "one alert, route first", alerts: [[routeOnly, stationWide]] },
+  { feed: "two copies, station-wide first", alerts: [[stationWide], [routeOnly]] },
+  { feed: "two copies, route first", alerts: [[routeOnly], [stationWide]] },
+])("a closure targeting the station and one route there: $feed", ({ alerts }) => {
+  const interpreted = () => interpret(alerts.map((targets) => ({ ...closure, targets })));
+
+  it("closes the whole station in the popover", () => {
+    renderPopover(interpreted(), { ...station, lines: ["R1", "R2"] });
+
+    expect(screen.getByText("No Service")).toBeDefined();
+  });
+
+  it("reaches the card and map marker of a station off that route", () => {
+    const elsewhere = { ...station, lines: ["R2", "R3"] };
+    const map = { ...railMap, stationsById: new Map([[station.id, elsewhere]]) };
+
+    expect(
+      filterStationAlerts(interpreted(), station.id, station.name, elsewhere.lines),
+    ).toHaveLength(1);
+    expect(
+      deriveMapProjection({ alerts: interpreted() }, map).stationSeverities.get(station.id),
+    ).toBe("severe");
+  });
+});
+
+const northElevator = "The north elevator to the platform is out of service.";
+const southElevator = "The south elevator to the street is out of service.";
+
+describe.each([
+  { order: "as listed", descriptions: [northElevator, southElevator] },
+  { order: "reversed", descriptions: [southElevator, northElevator] },
+])("StationPopover elevator outages sharing a title, feed $order", ({ descriptions }) => {
+  const outages = (texts: readonly string[]) =>
+    interpret(
+      texts.map((description, index) => ({
+        id: `outage-${index}`,
+        title: "Elevator outage",
+        description,
+        // Distinct routes keep Core from merging the copies first.
+        routeIds: [`R${index}`],
+        affectedStations: ["feed-sample-station"],
+      })),
+    );
+
+  it("describes each elevator", () => {
+    renderPopover(outages(descriptions));
+
+    for (const description of descriptions) {
+      expect(screen.getByText(description, { exact: false })).toBeDefined();
+    }
+  });
+
+  it("lists a repeated outage once", () => {
+    renderPopover(outages([descriptions[0]!, descriptions[0]!]));
+
+    expect(screen.getAllByText(descriptions[0]!, { exact: false })).toHaveLength(1);
+  });
+});
+
+describe.each([
+  { order: "suspension first", reversed: false },
+  { order: "delay first", reversed: true },
+])("equally severe copies of a station notice, $order", ({ reversed }) => {
+  it("lists the suspension", () => {
+    const copies = [
+      { id: "suspended", routeIds: ["R1"], effect: "MODIFIED_SERVICE" },
+      { id: "slower", routeIds: ["R2"], effect: "REDUCED_SERVICE" },
+    ].map((copy) => ({
+      ...copy,
+      title: "Platform work",
+      affectedStations: ["feed-sample-station"],
+    }));
+    const alerts = filterStationAlerts(
+      interpret(reversed ? copies.reverse() : copies),
+      station.id,
+      station.name,
+    );
+
+    expect(alerts).toHaveLength(2);
+    expect(getUniqueServiceAlerts(alerts)).toMatchObject([
+      { id: "suspended", kind: "suspension", severity: "degraded" },
+    ]);
   });
 });
 
