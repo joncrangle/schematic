@@ -360,6 +360,10 @@ describe.each(Object.entries(paths))("schedule-only predictions in %s", (path, d
     );
   });
 
+  it("counts a fix over five minutes old as untracked", async () => {
+    expect((await departures({ fixAgeSeconds: 7 * 60 })).trips).toEqual(UNTRACKED_LIVE);
+  });
+
   it("keeps every prediction on a feed that has not opted in", async () => {
     expect((await departures({ optIn: false })).trips).toEqual([...ALL].sort());
   });

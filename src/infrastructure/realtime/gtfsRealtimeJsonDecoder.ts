@@ -151,10 +151,15 @@ export function decodeGtfsRealtimeJsonAlertFeed(
       return {
         ...decoded,
         ...(incomplete ? { sourceScopeIncomplete: true } : {}),
-        alerts: decoded.alerts.map((alert, index) => ({
-          ...alert,
-          sourceFields: extensionSourceFields(entities[index]?.alert),
-        })),
+        alerts: decoded.alerts.map((alert, index) => {
+          const published = {
+            ...alert,
+            sourceFields: extensionSourceFields(entities[index]?.alert),
+          };
+          return entityList && namesWholeAgency(entities[index]?.alert)
+            ? asAgencyWide(published)
+            : published;
+        }),
       };
     }),
     Effect.flatMap((feed) =>
@@ -165,6 +170,33 @@ export function decodeGtfsRealtimeJsonAlertFeed(
       }),
     ),
   );
+}
+
+/** Whether some selector names no route, stop or trip, so it covers the whole operator. */
+function namesWholeAgency(alert: unknown): boolean {
+  const selectors = (alert as Schema.Schema.Type<typeof AlertSchema> | undefined)?.informed_entity;
+  return (selectors ?? []).some(
+    (selector) =>
+      !selector.route_id?.trim() &&
+      !selector.stop_id?.trim() &&
+      !selector.trip?.trip_id?.trim() &&
+      !selector.trip?.route_id?.trim(),
+  );
+}
+
+/** Listed stops stay for display, but nothing narrower may bound an operator-wide notice. */
+function asAgencyWide(alert: GenericAlert): GenericAlert {
+  const targets = alert.targets?.flatMap(({ routeId: _routeId, ...target }) =>
+    target.stopId ? [target] : [],
+  );
+  return {
+    ...alert,
+    routeIds: undefined,
+    tripIds: undefined,
+    tripScoped: undefined,
+    targets: targets?.length ? targets : undefined,
+    stopScoped: false,
+  };
 }
 
 export interface SharedJsonFeed {

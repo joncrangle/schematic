@@ -21,6 +21,7 @@ import {
   splitPublishedCancellations,
 } from "~/domain/alerts/publishedImpactPeriod";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
+import { normalizedNoticeText } from "~/domain/alerts/noticeText";
 import {
   alertPeriodsSignature,
   alertWindowsCanMerge,
@@ -175,8 +176,30 @@ function stopIdPattern(source: string): RegExp {
   return pattern;
 }
 
+const textPatternCache = new Map<string, RegExp>();
+function textPattern(source: string): RegExp {
+  let pattern = textPatternCache.get(source);
+  if (!pattern) {
+    pattern = new RegExp(source, "u");
+    textPatternCache.set(source, pattern);
+  }
+  return pattern;
+}
+
+/** Every published text must be the one declared reminder, so added wording ends the match. */
+function isStandingNotice(alert: GenericAlert, notices: readonly string[] | undefined): boolean {
+  const texts = [alert.title === PLACEHOLDER_ALERT_TITLE ? "" : alert.title, alert.description]
+    .map((text) => normalizedNoticeText(text))
+    .filter(Boolean);
+  return (
+    texts.length > 0 &&
+    (notices ?? []).some((notice) => texts.every((text) => text === normalizedNoticeText(notice)))
+  );
+}
+
 function ruleMatches(alert: GenericAlert, rule: AlertInterpretationRule): boolean {
-  const { effects, sourceField, sourceValue, textIncludes, titleIncludes } = rule.match;
+  const { effects, sourceField, sourceValue, textIncludes, titleIncludes, textPatterns } =
+    rule.match;
   if (effects && effects.length > 0) {
     const actualEffect = effectName(alert.effect);
     const matchesEffect = effects.some((candidate) => {
@@ -193,7 +216,7 @@ function ruleMatches(alert: GenericAlert, rule: AlertInterpretationRule): boolea
     }
   }
 
-  if (!titleIncludes?.length && !textIncludes?.length) return true;
+  if (!titleIncludes?.length && !textIncludes?.length && !textPatterns?.length) return true;
   const translatedTitles = alert.sourceTranslations
     ?.filter((translation) => translation.field === "title")
     .map((translation) => translation.text)
@@ -202,12 +225,14 @@ function ruleMatches(alert: GenericAlert, rule: AlertInterpretationRule): boolea
     ?.filter((translation) => translation.field === "description")
     .map((translation) => translation.text)
     .join(" ");
+  const wholeText = `${alert.title} ${translatedTitles ?? ""} ${alert.description ?? ""} ${translatedDescriptions ?? ""} ${alert.category ?? ""}`;
+  if (textPatterns?.length) {
+    const text = normalizeText(wholeText);
+    if (!textPatterns.some((source) => textPattern(source).test(text))) return false;
+  }
   for (const [terms, value] of [
     [titleIncludes, `${alert.title} ${translatedTitles ?? ""}`],
-    [
-      textIncludes,
-      `${alert.title} ${translatedTitles ?? ""} ${alert.description ?? ""} ${translatedDescriptions ?? ""} ${alert.category ?? ""}`,
-    ],
+    [textIncludes, wholeText],
   ] as const) {
     if (!terms?.length) continue;
     const text = normalizeText(value);
@@ -443,6 +468,9 @@ function interpretationConfig(options: InterpretSnapshotOptions): AlertInterpret
     minimumSeverity:
       options.interpretation?.minimumSeverity ??
       options.manifest?.alertInterpretation?.minimumSeverity,
+    standingNotices:
+      options.interpretation?.standingNotices ??
+      options.manifest?.alertInterpretation?.standingNotices,
     routeIdNormalization:
       options.routeIdNormalization ??
       options.interpretation?.routeIdNormalization ??
@@ -1110,6 +1138,9 @@ function toAgencyAlert(
     scope: isSystemwide ? "network" : scope,
     // Absent rather than empty, so an unmerged alert keeps the client contract.
     ...(severeCopies && { severeCopies }),
+    ...(severity !== "severe" && isStandingNotice(normalizedAlert, config.standingNotices)
+      ? { standing: true as const }
+      : {}),
     serviceChange: interpretation.serviceChange,
     equipmentOutages: equipmentOutages?.map((outage) => {
       const location =

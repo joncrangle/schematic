@@ -13,6 +13,7 @@ import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
+import { deriveLineStatuses } from "~/domain/interpretSnapshot";
 import type { CommuteSchedule } from "~/domain/preferences/UserPreferences";
 import type {
   AlertDeliveryRecord,
@@ -28,6 +29,7 @@ import {
 import { logger } from "~/infrastructure/logging/logger";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import { createMemoryD1 } from "../helpers/memoryD1";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
 import { concatBuffers, encodeFeed, encodeMessage, encodeString } from "../helpers/gtfs-rt-binary";
 
 // Fixtures date between August and October 2026; a fixed clock keeps retention from expiring them.
@@ -3518,7 +3520,7 @@ describe("notification recovery regressions", () => {
             [standing],
             [standing, first],
             [standing, first, second],
-            // An edit under a published id pushes again and recovers nothing.
+            // An edit pushes again and recovers nothing.
             [standing, first, edited],
             [],
             [standing, first, edited],
@@ -3545,6 +3547,156 @@ describe("notification recovery regressions", () => {
       expect(sent).toHaveLength(4);
     },
   );
+
+  /** Fictional staff notices on a bare list, read with a line, a route and two stations. */
+  const readStaffNotices = (
+    notices: readonly (readonly [id: number, text: string, selectors: readonly unknown[]])[],
+  ) =>
+    fetchAgencyAlerts({
+      agencyId: "fictional",
+      sources: [
+        {
+          type: "gtfs-rt",
+          url: "https://sample.test/list",
+          format: "json",
+          jsonKeys: "pascal-case",
+          entityList: true,
+          emptyIsStale: true,
+        },
+      ],
+      manifest: {
+        alertInterpretation: {
+          lineIds: ["A"],
+          routeLineMap: { R1: "A" },
+          standingNotices: ["Mind the gap."],
+          rules: [
+            {
+              priority: 2,
+              match: { textPatterns: ["\\b(?:suspend\\w*|closed)\\b"] },
+              result: { kind: "suspension", severity: "severe" },
+            },
+            {
+              priority: 1,
+              match: { effects: ["UNKNOWN_EFFECT"] },
+              result: { kind: "delay", severity: "degraded" },
+            },
+          ],
+        },
+      },
+      stationIndex: makeStationSchematic(["Hub", "Pier"], "A").stationIndex,
+      fetch: async () =>
+        new Response(
+          JSON.stringify(
+            notices.map(([id, text, selectors]) => ({
+              Id: id,
+              Alert: {
+                InformedEntity: selectors,
+                DescriptionText: { Translation: [{ Text: text, Language: "en" }] },
+              },
+            })),
+          ),
+        ),
+      now: () => now,
+      timeZone: "UTC",
+      hostingTarget: "self-hosted",
+    });
+  const operator = { AgencyId: "x" };
+  const hubStop = { AgencyId: "x", StopId: "hub" };
+  const pierStop = { AgencyId: "x", StopId: "pier" };
+
+  it.each([
+    { store: "memory", order: "first", selectors: [operator, hubStop, pierStop] },
+    { store: "memory", order: "last", selectors: [hubStop, pierStop, operator] },
+    { store: "SQL", order: "first", selectors: [operator, hubStop, pierStop] },
+    { store: "SQL", order: "last", selectors: [hubStop, pierStop, operator] },
+  ])(
+    "pushes an operator-wide notice listing stops to every favourite, operator selector $order ($store)",
+    async ({ store, selectors }) => {
+      const { sent, layer } = evaluatorHarness(
+        store === "SQL" ? await sqlRepository() : memoryRepository(),
+      );
+      const riders: PushSubscriptionRecord[] = [
+        {
+          ...freshSubscription("station"),
+          favouriteLines: [],
+          // Not among the listed stops.
+          favouriteStations: [{ agencyId: "fictional", stationName: "Quarry" }],
+        },
+        freshSubscription("line"),
+        {
+          ...freshSubscription("route"),
+          favouriteLines: [],
+          favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: "R1" }],
+        },
+      ];
+
+      const statuses = await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          for (const rider of riders) yield* repo.upsertSubscription(rider);
+          const snapshot = yield* readStaffNotices([[1, "All trains are suspended.", selectors]]);
+          yield* evaluator.evaluateAndDispatch(snapshot, now);
+          return deriveLineStatuses(snapshot.alerts, ["A", "B"]);
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent).toHaveLength(3);
+      expect([statuses.A?.severity, statuses.B?.severity]).toEqual(["severe", "severe"]);
+    },
+  );
+
+  it.each(["memory", "SQL"])(
+    "neither repeats a push nor recovers when a notice is renumbered (%s)",
+    async (store) => {
+      const { sent, layer } = evaluatorHarness(
+        store === "SQL" ? await sqlRepository() : memoryRepository(),
+      );
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(freshSubscription("rider"));
+          for (const [tick, id] of [41, 9300].entries()) {
+            const snapshot = yield* readStaffNotices([[id, "Hub closed.", [hubStop, operator]]]);
+            yield* evaluator.evaluateAndDispatch(snapshot, now + tick * 60_000);
+          }
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent).toHaveLength(1);
+    },
+  );
+
+  it.each([
+    { standing: "the declared reminder", other: "Mind the gap.", cleared: 1 },
+    { standing: "a reminder with added wording", other: "Mind the gap. Delays.", cleared: 0 },
+    { standing: "another degraded notice", other: "Expect delays.", cleared: 0 },
+  ])("sends $cleared station all-clear beside $standing", async ({ other, cleared }) => {
+    const { layer } = evaluatorHarness();
+    const reminder = [7, other, [operator]] as const;
+
+    const summary = await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription({
+          ...freshSubscription("rider"),
+          favouriteLines: [],
+          favouriteStations: [{ agencyId: "fictional", stationName: "Hub" }],
+        });
+        const closure = yield* readStaffNotices([[1, "Hub closed.", [hubStop]], reminder]);
+        yield* evaluator.evaluateAndDispatch(closure, now);
+        return yield* evaluator.evaluateAndDispatch(
+          yield* readStaffNotices([reminder]),
+          now + 60_000,
+        );
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(summary.clearedPushesSent).toBe(cleared);
+  });
 
   /** Every notice shares one header and has no scope, so only its id and text tell them apart. */
   const readAdvisoryBoard = (notices: readonly (readonly [id: string, text: string])[]) =>

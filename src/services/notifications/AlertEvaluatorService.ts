@@ -1402,7 +1402,10 @@ export function createLiveAlertEvaluatorService(
             // Everything an all-clear waits for.
             const hiddenClosures = [...severeAlerts, ...unshownClosures];
             const isNetworkSuspended = severeAlerts.some(isSevereNetworkDisruption);
-            const isNetworkDisrupted = snapshot.alerts.some(isNetworkDisruption);
+            // A permanent rider reminder is no evidence that the incident being cleared continues.
+            const isNetworkDisrupted = snapshot.alerts.some(
+              (alert) => !alert.standing && isNetworkDisruption(alert),
+            );
             const currentSevereSnapshot: SevereSnapshotEvidence = {
               severeAlerts,
               severeIncidentKeys: currentSevereIncidentKeys,

@@ -88,15 +88,20 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
   again.
 - **`entityList: true`** for a bare JSON array of PascalCase alert entities with
   no feed header, declared with `format: "json"` and
-  `jsonKeys: "pascal-case"`. Selectors, periods and effects are read as in any
-  alert feed, and numeric IDs are accepted. A notice naming no stop is never
-  narrowed to a station or segment by its wording. Each combination of
-  text, effect and selectors is its own incident, so notices sharing a header or
-  having none all push and never merge, while a reissue under a new ID neither
-  pushes again nor reads as a recovery.
-  Anything but an array of alert entities fails the source; pair it with
-  `emptyIsStale` when the list should never be empty. The daemon does not relay
-  this form.
+  `jsonKeys: "pascal-case"`. Periods and effects are read as in any alert feed,
+  and numeric IDs are accepted.
+  - A notice with a selector naming no route, stop or trip covers the whole
+    operator, whatever else it lists. It keeps its stops for display and drops
+    route and trip scope.
+  - A notice naming no stop, or covering the operator, is never narrowed to a
+    station or segment by its wording.
+  - Its normalized text, effect and bounding selectors are its incident, so
+    notices sharing a header or having none all push and never merge. A numeric
+    ID is a row number that changes between reads, so a hash of that content
+    replaces it. A text ID is kept.
+  - Anything but an array of alert entities fails the source; pair it with
+    `emptyIsStale` when the list should never be empty. The daemon does not relay
+    this form.
 - **`entityOnly: true`** for a source that publishes scope and effects without
   rider wording. Core enriches readable notices with the same stable entity ID.
   Unmatched entities keep their scope and effect with fallback wording saying
@@ -699,6 +704,16 @@ decoder `sourceFields`, and normalized title, description, and category text,
 with `priority` settling overlaps. `titleIncludes` matches headlines only; with
 `textIncludes`, both must match. Use `textIncludes` only for meaning the source
 doesn't expose structurally.
+
+`textPatterns` lists regular expressions read against the same lowercased text.
+Any one matching satisfies it. Use it where wording is defined by its structure,
+such as every negative contraction with or without an apostrophe, or every tense
+of a verb, which a phrase list always leaves gaps in.
+
+`standingNotices` lists the exact texts of permanent rider reminders. A notice
+saying only one of them, and not rated severe, no longer holds back an all-clear
+for a station. It still displays and keeps its severity. Any added or changed
+wording ends the match.
 
 ```json
 "alertInterpretation": {

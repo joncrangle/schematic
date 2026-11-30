@@ -1,5 +1,6 @@
-import { Effect } from "effect";
+import { Effect, Schema } from "effect";
 import { describe, expect, it } from "vitest";
+import { AlertSourceSchema } from "~/agencies/types";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import { decodeGtfsRealtimeFeed } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { decodeGtfsRealtimeJsonAlertFeed } from "~/infrastructure/realtime/gtfsRealtimeJsonDecoder";
@@ -225,31 +226,102 @@ describe("a bare PascalCase alert list", () => {
     });
   const text = (value: string) => ({ Translation: [{ Text: value, Language: "en" }] });
 
-  it("reads numeric ids, untitled notices and published stop scope", async () => {
+  const staffNotice = (id: number | string, description: string, selectors: unknown[]) => ({
+    Id: id,
+    Source: "STAFF",
+    Alert: {
+      InformedEntity: selectors,
+      HeaderText: text(""),
+      DescriptionText: text(description),
+    },
+  });
+  const operator = { AgencyId: "x" };
+  const hub = { AgencyId: "x", StopId: "hub" };
+
+  it("reads untitled notices and published stop scope", async () => {
     const snapshot = await Effect.runPromise(
-      list([
-        {
-          Id: 41,
-          Source: "STAFF",
-          Alert: {
-            InformedEntity: [{ AgencyId: "x" }, { AgencyId: "x", StopId: "hub" }],
-            HeaderText: text(""),
-            DescriptionText: text("Hub entrance closed."),
-          },
-        },
-      ]),
+      list([staffNotice(41, "Hub entrance closed.", [hub])]),
     );
 
     expect(snapshot.freshness).toBe("live");
     expect(snapshot.alerts).toMatchObject([
       {
-        id: "41",
         title: "Hub entrance closed.",
         severity: "severe",
         scope: "station",
         affectedStations: [{ stationId: "hub" }],
       },
     ]);
+  });
+
+  it.each([
+    ["listed first", [operator, hub, { ...operator, StopId: "pier" }]],
+    ["listed last", [hub, { ...operator, StopId: "pier" }, operator]],
+    ["beside a route", [{ ...operator, RouteId: "R1" }, operator]],
+    ["beside a trip", [{ ...operator, Trip: { TripId: "t1" } }, operator]],
+  ])("keeps a notice operator-wide when the operator selector is %s", async (_name, selectors) => {
+    const snapshot = await Effect.runPromise(
+      list([staffNotice(41, "Station closed between Hub and Pier.", selectors)]),
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ scope: "network", severity: "severe" }]);
+    expect(snapshot.alerts[0]!.affectedRouteIds).toBeUndefined();
+  });
+
+  it.each([
+    ["one stop", [hub], [hub]],
+    ["a changed list under the operator", [operator, hub], [operator]],
+  ])("gives a renumbered notice with %s the same id", async (_name, before, after) => {
+    const read = (id: number, description: string, selectors: unknown[]) =>
+      Effect.runPromise(list([staffNotice(id, description, selectors)]));
+    const [first, second, edited] = await Promise.all([
+      read(41, "Hub entrance closed.", before),
+      read(9300, "Hub  entrance closed. ", after),
+      read(41, "Pier entrance closed.", before),
+    ]);
+
+    expect(second.alerts[0]!.id).toBe(first.alerts[0]!.id);
+    expect(edited.alerts[0]!.id).not.toBe(first.alerts[0]!.id);
+  });
+
+  it("keeps a publisher's text id through an edit", async () => {
+    const snapshot = await Effect.runPromise(
+      list([staffNotice("notice-a", "Hub entrance closed.", [hub])]),
+    );
+
+    expect(snapshot.alerts[0]!.id).toBe("notice-a");
+  });
+
+  it.each([
+    ["station", [{ StopId: "hub" }], [{ StopId: "pier" }], undefined],
+    ["route", [{ RouteId: "R1" }], [{ RouteId: "R2" }], undefined],
+    ["effect", [{ StopId: "hub" }], [{ StopId: "hub" }], 1],
+  ])(
+    "separates notices with one text that differ by %s",
+    async (_name, selectors, otherSelectors, otherEffect) => {
+      const second = staffNotice(2, "Station closed.", otherSelectors);
+      const snapshot = await Effect.runPromise(
+        list([
+          staffNotice(1, "Station closed.", selectors),
+          { ...second, Alert: { ...second.Alert, Effect: otherEffect } },
+        ]),
+      );
+      const incidents = snapshot.alerts.map((alert) => incidentKeyForAlert("fictional", alert));
+
+      expect(new Set(incidents).size).toBe(2);
+      expect(new Set(snapshot.alerts.map((alert) => alert.id)).size).toBe(2);
+    },
+  );
+
+  it.each([
+    ["protobuf", { format: "protobuf" as const, jsonKeys: "pascal-case" as const }],
+    ["standard JSON keys", { format: "json" as const }],
+  ])("rejects an entity list declared with %s", (_name, wire) => {
+    const declare = Schema.decodeUnknownSync(AlertSourceSchema);
+    const source = { type: "gtfs-rt", url: "https://sample.test/list", entityList: true };
+
+    expect(() => declare({ ...source, ...wire })).toThrow();
+    expect(() => declare({ ...source, format: "json", jsonKeys: "pascal-case" })).not.toThrow();
   });
 
   it("never narrows a notice that names no stop from its wording", async () => {

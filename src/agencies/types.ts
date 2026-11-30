@@ -1447,6 +1447,24 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
     sourceValue: Schema.optional(AlertSourceValueSchema),
     textIncludes: Schema.optional(NonEmptyStringArraySchema),
     titleIncludes: Schema.optional(NonEmptyStringArraySchema),
+    /**
+     * Regex sources read against the same lowercased text as `textIncludes`, for wording
+     * defined by its structure (any tense or contraction) rather than listed phrases.
+     */
+    textPatterns: Schema.optional(
+      Schema.Array(
+        NonBlankStringSchema.check(
+          Schema.makeFilter((pattern) => {
+            try {
+              new RegExp(pattern, "u");
+              return undefined;
+            } catch {
+              return "must be a valid regular expression";
+            }
+          }),
+        ),
+      ).check(Schema.isMinLength(1)),
+    ),
   }),
   result: Schema.Struct({
     kind: AlertKindSchema,
@@ -1455,12 +1473,14 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
   }),
 }).check(
   Schema.makeFilter((rule) => {
-    const { effects, sourceField, sourceValue, textIncludes, titleIncludes } = rule.match;
+    const { effects, sourceField, sourceValue, textIncludes, titleIncludes, textPatterns } =
+      rule.match;
     const hasPredicate =
       (effects?.length ?? 0) > 0 ||
       sourceField !== undefined ||
       (textIncludes?.length ?? 0) > 0 ||
-      (titleIncludes?.length ?? 0) > 0;
+      (titleIncludes?.length ?? 0) > 0 ||
+      (textPatterns?.length ?? 0) > 0;
     if (sourceValue !== undefined && sourceField === undefined) {
       return { path: ["match", "sourceValue"], issue: "requires sourceField" };
     }
@@ -1492,6 +1512,11 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   rules: Schema.optional(Schema.Array(AlertInterpretationRuleSchema)),
   /** No wording, effect or platform reading rates this agency's notices lower. */
   minimumSeverity: Schema.optional(Schema.Literal("severe")),
+  /**
+   * Exact texts of permanent rider reminders. A notice saying only one of them, and not
+   * rated severe, no longer holds back all-clears. Any other wording is unaffected.
+   */
+  standingNotices: Schema.optional(NonEmptyStringArraySchema),
   routeIdNormalization: Schema.optional(RouteIdNormalizationSchema),
   /** Ignore a leading `Line N:` segment when comparing duplicate alert titles. */
   stripLinePrefixFromTitle: Schema.optional(Schema.Boolean),
@@ -2374,6 +2399,8 @@ export const CopyStationScopesSchema = Schema.Array(
 
 const AgencyAlertFieldsSchema = Schema.Struct({
   id: NonBlankStringSchema,
+  /** Set on a declared standing reminder, which is not evidence of a current disruption. */
+  standing: Schema.optional(Schema.Literal(true)),
   /** Optional canonical source identity shared by explicitly grouped language variants. */
   incidentIdentity: Schema.optional(
     Schema.Struct({

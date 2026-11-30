@@ -252,7 +252,7 @@ export function prepareScheduledPredictions(
         : {}),
     };
     const delayOnly = options.predictionTimeSource === "static-with-delay";
-    const comparesTimetable = options.trackedTripIds && !identity.dropUntrackedCalls;
+    const comparesTimetable = options.trackedTripIds !== undefined && !identity.dropUntrackedCalls;
     if (!delayOnly && !comparesTimetable) return identity;
     if (delayOnly && !options.getScheduledStopTimes)
       return yield* Effect.fail(new Error("Static schedule resolver unavailable"));
@@ -300,7 +300,7 @@ export function prepareScheduledPredictions(
               if (stop.relationship !== "SCHEDULED") continue;
               const absolute = absoluteEvent(stop);
               const needsTimetable = absolute
-                ? comparesTimetable !== undefined &&
+                ? comparesTimetable &&
                   absolute.scheduledTime === undefined &&
                   lacksLiveEvidence(stop, trip.tripId, identity)
                 : delayOnly && (stop.arrival?.hasDelay || stop.departure?.hasDelay);
