@@ -2941,11 +2941,14 @@ describe("station cards on a feed that drops undelayed trips", () => {
     });
   });
 
-  it.each([
-    { kind: "a card with departures", stationId: "served", mode: "drop-undelayed-trips" as const },
-    { kind: "an empty card on any other feed", stationId: "empty", mode: undefined },
-  ])("leaves $kind unmarked", async ({ stationId, mode }) => {
-    expect((await card(stationId, mode)).livePredictionsOnly).toBeUndefined();
+  it("says a card with departures shows tracked trips only", async () => {
+    const served = await card("served", "drop-undelayed-trips");
+    expect(served.arrivals).toHaveLength(1);
+    expect(served.livePredictionsOnly).toBe(true);
+  });
+
+  it.each(["served", "empty"])("leaves the %s card unmarked on any other feed", async (id) => {
+    expect((await card(id)).livePredictionsOnly).toBeUndefined();
   });
 });
 

@@ -52,7 +52,8 @@ downgrade a wider notice. Core removes route, stop and trip selectors, forbids
 station or segment scope from wording, and adds
 `sourceFields.advisoryBoard: true`, so every notice is network-wide. Each ID and
 text is its own incident, so a new or edited notice pushes even under a shared
-header. On an `rss` source a listed item is current whatever its dates say: Core
+header, and no differing notice is ever merged into another. RSS IDs are scoped
+to their feed. On an `rss` source a listed item is current whatever its dates say: Core
 caps the start at the read time and ignores any end. Items sharing an ID become
 one notice holding every distinct text. Rate them with one rule, which also
 covers a missing effect:

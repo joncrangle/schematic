@@ -1758,10 +1758,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       walkingMinutes: calculateWalkingMinutes(distanceMeters),
       arrivals,
       arrivalsStale: arrivalsStale ? true : undefined,
-      // Dropped trips still run, so an empty card must not read as no service.
-      ...(arrivals.length === 0 && dropsUndelayedTrips
-        ? { livePredictionsOnly: true as const }
-        : {}),
+      // Dropped trips still run, so every card says only tracked departures appear.
+      ...(dropsUndelayedTrips ? { livePredictionsOnly: true as const } : {}),
     };
   };
 

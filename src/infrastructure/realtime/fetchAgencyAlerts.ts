@@ -11,7 +11,9 @@ import type {
 } from "~/agencies/types";
 import { AgencySnapshotSchema } from "~/agencies/types";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
+import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
 import {
+  ADVISORY_BOARD_NAMESPACE,
   alertImpact,
   deduplicateDecodedAlerts,
   interpretSnapshot,
@@ -334,6 +336,8 @@ function advisoryBoardNotices(
   return mergeSharedIds(alerts).map((alert) =>
     asBoardNotice({
       ...alert,
+      // Two boards may reuse one item id, which is only unique within its feed.
+      id: stableAlertFallbackId(ADVISORY_BOARD_NAMESPACE, source.url, alert.id),
       startsAt: Math.min(alert.startsAt ?? now, now),
       endsAt: undefined,
       activePeriods: undefined,
@@ -372,7 +376,7 @@ function asBoardNotice(alert: GenericAlert): GenericAlert {
     ...alert,
     // A board's notices share kind, scope and often a header, so id and text name the incident.
     incidentIdentity: {
-      namespace: "advisory-board",
+      namespace: ADVISORY_BOARD_NAMESPACE,
       value: JSON.stringify([alert.id, alert.title, alert.description ?? ""]),
     },
     routeIds: undefined,

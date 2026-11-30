@@ -138,9 +138,10 @@ its update, and keeps all of that trip's calls. It reads no timetable and ignore
 vehicle positions, so declare it only on a feed without them.
 
 This also hides trips that really are on time, and a trip disappears again while
-its delay reads zero. An empty station card then says "No live predictions
-available" instead of "No active departures". To check, compare delay-free times
-across reads and against trips that have not started.
+its delay reads zero. Every station card then says that only tracked departures
+appear, and an empty one says "No live predictions available" instead of "No
+active departures". To check, compare delay-free times across reads and against
+trips that have not started.
 
 **`cancelledTripsFrom`** on the `trip_updates` feed, set to the GTFS-RT alerts
 URL, for a trip feed that still predicts trips its alerts cancelled. To check,

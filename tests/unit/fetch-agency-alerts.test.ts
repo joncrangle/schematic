@@ -1503,6 +1503,59 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     );
   });
 
+  it("keeps textless advisory-board notices with placeholder titles apart", async () => {
+    // With no header the title is the placeholder, which another notice would otherwise absorb.
+    const textless = (id: string) =>
+      encodeMessage(2, concatBuffers(encodeString(1, id), encodeMessage(5, new Uint8Array())));
+    const snapshot = await readBoard(
+      [gtfsBoard],
+      () =>
+        new Response(
+          new Uint8Array(
+            encodeFeed(NOW / 1_000, [
+              boardEntity("n1", undefined),
+              textless("bare"),
+              textless("other"),
+            ]),
+          ),
+        ),
+    );
+
+    expect(snapshot.alerts.map((alert) => alert.id)).toEqual(["n1", "bare", "other"]);
+  });
+
+  it("keeps both texts, under stable ids, when two RSS boards share an item id", async () => {
+    const board = (body: string) =>
+      new Response(
+        rssBoard(
+          `<item><guid>article-1</guid><title>Advisory</title><description>${body}</description></item>`,
+        ),
+      );
+    const sources: AlertSource[] = [
+      { ...rssBoardSource, coverage: "partial", partialOnFailure: true },
+      {
+        ...rssBoardSource,
+        url: "https://sample.test/escalators",
+        coverage: "partial",
+        partialOnFailure: true,
+      },
+    ];
+    const respond = (url: string) =>
+      board(url.endsWith("/planned") ? "Single tracking." : "Entrance closed.");
+
+    const both = await readBoard(sources, respond);
+    const one = await readBoard(sources, (url) =>
+      url.endsWith("/planned") ? new Response(null, { status: 500 }) : respond(url),
+    );
+
+    expect(both.alerts.map((alert) => alert.description)).toEqual([
+      "Single tracking.",
+      "Entrance closed.",
+    ]);
+    expect(new Set(both.alerts.map((alert) => alert.id)).size).toBe(2);
+    expect(one.alerts.map((alert) => alert.id)).toEqual([both.alerts[1]!.id]);
+  });
+
   const supplement: AlertSource = {
     ...rssBoardSource,
     coverage: "partial",
@@ -1530,10 +1583,20 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(snapshot.alerts[0]?.partialSourceOnly).toBeUndefined();
   });
 
-  it("reads as failed when the source a supplement adds to fails", async () => {
-    const snapshot = await readBoard([gtfsBoard, supplement], (url) =>
-      url.endsWith("/board") ? new Response(null, { status: 500 }) : new Response(rssBoard("")),
-    );
+  it.each<{ failure: string; added: AlertSource; down: string }>([
+    { failure: "the source a supplement adds to fails", added: supplement, down: "/board" },
+    {
+      failure: "a partial source that did not opt in fails",
+      added: { ...rssBoardSource, coverage: "partial" },
+      down: "/planned",
+    },
+  ])("reads as failed when $failure", async ({ added, down }) => {
+    const snapshot = await readBoard([gtfsBoard, added], (url) => {
+      if (url.endsWith(down)) return new Response(null, { status: 500 });
+      return url.endsWith("/board")
+        ? new Response(new Uint8Array(encodeFeed(NOW / 1_000, [boardEntity("n1", undefined)])))
+        : new Response(rssBoard(""));
+    });
 
     expect(snapshot.freshness).toBe("stale");
     expect(snapshot.partialRead).toBeUndefined();

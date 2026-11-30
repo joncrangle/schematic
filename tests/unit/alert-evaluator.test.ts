@@ -2878,55 +2878,97 @@ describe("notification recovery regressions", () => {
     expect(sent).toHaveLength(1);
   });
 
+  /** Every notice shares one header and has no scope, so only its id and text tell them apart. */
+  const readAdvisoryBoard = (notices: readonly (readonly [id: string, text: string])[]) =>
+    fetchAgencyAlerts({
+      agencyId: "fictional",
+      sources: [{ type: "gtfs-rt", url: "https://sample.test/board", advisoryBoard: true }],
+      manifest: {
+        alertInterpretation: {
+          rules: [
+            {
+              match: { sourceField: "advisoryBoard", sourceValue: true },
+              result: { kind: "suspension", severity: "severe" },
+            },
+          ],
+        },
+      },
+      fetch: async () =>
+        new Response(
+          new Uint8Array(
+            encodeFeed(
+              now / 1000,
+              notices.map(([id, text]) => {
+                const translated = (value: string) => encodeMessage(1, encodeString(1, value));
+                return encodeMessage(
+                  2,
+                  concatBuffers(
+                    encodeString(1, id),
+                    encodeMessage(
+                      5,
+                      concatBuffers(
+                        encodeMessage(10, translated("Rider notice")),
+                        encodeMessage(11, translated(text)),
+                      ),
+                    ),
+                  ),
+                );
+              }),
+            ),
+          ),
+        ),
+      now: () => now,
+      timeZone: "UTC",
+      hostingTarget: "self-hosted",
+    });
+
+  it.each(["memory", "SQL"])(
+    "pushes an advisory-board notice listed after one that could absorb it (%s)",
+    async (store) => {
+      const { sent, layer } = evaluatorHarness(
+        store === "SQL" ? await sqlRepository() : memoryRepository(),
+      );
+      const textless = ["standing", ""] as const;
+      const outage = ["outage", "All trains stopped."] as const;
+      const sharedId = [
+        ["outage", "Station closed."],
+        ["outage", "Elevator out of service."],
+      ] as const;
+      const sameText = ["copy", "All trains stopped."] as const;
+
+      const pushes = await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(freshSubscription("rider"));
+          const counts: number[] = [];
+          const reads = [
+            [textless],
+            [textless, outage],
+            [textless, outage, ...sharedId],
+            [textless, outage, ...sharedId, sameText],
+            [textless, outage, ...sharedId, sameText],
+          ];
+          for (const [tick, notices] of reads.entries()) {
+            const snapshot = yield* readAdvisoryBoard(notices);
+            const summary = yield* evaluator.evaluateAndDispatch(snapshot, now + tick * 60_000);
+            counts.push(summary.activePushesSent);
+          }
+          return counts;
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(pushes).toEqual([1, 1, 2, 1, 0]);
+      expect(sent).toHaveLength(5);
+    },
+  );
+
   it.each(["memory", "SQL"])(
     "pushes each advisory-board notice under one header and recovers each departure once (%s)",
     async (store) => {
       const { sent, layer } = evaluatorHarness(
         store === "SQL" ? await sqlRepository() : memoryRepository(),
       );
-      // Every notice shares one header and has no scope, so only its text and id tell them apart.
-      const read = (notices: readonly (readonly [id: string, text: string])[]) =>
-        fetchAgencyAlerts({
-          agencyId: "fictional",
-          sources: [{ type: "gtfs-rt", url: "https://sample.test/board", advisoryBoard: true }],
-          manifest: {
-            alertInterpretation: {
-              rules: [
-                {
-                  match: { sourceField: "advisoryBoard", sourceValue: true },
-                  result: { kind: "suspension", severity: "severe" },
-                },
-              ],
-            },
-          },
-          fetch: async () =>
-            new Response(
-              new Uint8Array(
-                encodeFeed(
-                  now / 1000,
-                  notices.map(([id, text]) => {
-                    const translated = (value: string) => encodeMessage(1, encodeString(1, value));
-                    return encodeMessage(
-                      2,
-                      concatBuffers(
-                        encodeString(1, id),
-                        encodeMessage(
-                          5,
-                          concatBuffers(
-                            encodeMessage(10, translated("Rider notice")),
-                            encodeMessage(11, translated(text)),
-                          ),
-                        ),
-                      ),
-                    );
-                  }),
-                ),
-              ),
-            ),
-          now: () => now,
-          timeZone: "UTC",
-          hostingTarget: "self-hosted",
-        });
       const delays = ["standing", "Late night delays."] as const;
       const outage = ["outage", "All trains stopped."] as const;
       const edited = ["outage", "All trains stopped in both directions."] as const;
@@ -2954,7 +2996,7 @@ describe("notification recovery regressions", () => {
             [],
           ];
           for (const [tick, notices] of reads.entries()) {
-            const snapshot = yield* read(notices);
+            const snapshot = yield* readAdvisoryBoard(notices);
             const summary = yield* evaluator.evaluateAndDispatch(snapshot, now + tick * 60_000);
             counts.push([summary.activePushesSent, summary.clearedPushesSent]);
           }
