@@ -598,7 +598,7 @@ export const AlertSourceSchema = Schema.Union([
     ),
     url: HttpUrlSchema,
     parser: WebAlertParserSchema,
-    /** Send the runtime's own User-Agent, for a firewall that refuses a browser claim. */
+    /** Claim no browser User-Agent, for a firewall that refuses one. */
     runtimeUserAgent: Schema.optional(Schema.Boolean),
     /** Drop notices another source publishes with the same wording, period and routes. */
     omitRepublishedNotices: Schema.optional(Schema.Boolean),

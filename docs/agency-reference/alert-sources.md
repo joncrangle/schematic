@@ -177,9 +177,10 @@ active while published. An item's own expiry date wins under either policy.
 ## Web parsers
 
 A `web` source sends a browser `User-Agent`. Set `runtimeUserAgent: true` only
-when a live capture shows the publisher's firewall refusing it: Core then sends
-the runtime's own identity and no navigation headers. The daemon can set
-`request.headers` per feed instead.
+when a live capture shows the publisher's firewall refusing it: Core then sets
+no `User-Agent` and no navigation headers. The runtime's default applies, and
+Workers may send no `User-Agent` at all. The daemon can set `request.headers`
+per feed instead.
 
 On `web`, an unset `maxAgeMinutes` means postings never age out. Omit it for
 notices that stay valid while published.
@@ -482,17 +483,24 @@ Reads OpenCities (Granicus) pages through their `#main-content` block, both news
 listings and plain advisory pages. Every `.list-item-container` is a network
 notice, whatever its category tag, with its title, teaser, link and
 `Published on <date>` line. A stated `through`, `thru` or `until` last day ends
-it, by the same rule as `news-flash-notices`; otherwise `maxAgeMinutes` counts
-from the posting date, except for wording such as `until further notice` or
-`ongoing`. An unreadable date or an end before the posting keeps the notice and
-marks the read partial.
+it, by the same rule as `news-flash-notices`. The notice stays open instead when
+it says `at least` or `at the earliest`, names a later month and day (a yearless
+one up to six months on counts), or has `starting`, `beginning`, `as of` or
+`effective` that isn't followed by its date and then `through` or `thru`.
+Without a stated end, `maxAgeMinutes` counts from the posting date, except for
+that wording and for `until further notice` or `ongoing`; omit it when only a
+stated end may expire a listed notice. An unreadable date or an end before the
+posting keeps the notice and marks the read partial.
 
 Any other text or media in the block, apart from the page title, a GovDelivery
 subscribe button and known page furniture, becomes one network notice, so an
 advisory written into the page body is never read as clear. No route or stop
-scope is inferred, and each notice sets `stopScoped: false`. A notice saying there is `no … service` carries `NO_SERVICE`;
-all others carry `UNKNOWN_EFFECT`, so declare rules that rate both. Only the
-first listing page is read, so declare `coverage: "partial"`. A page without its
+scope is inferred, and each notice sets `stopScoped: false`. A notice saying
+there is `no … service` or `no … trips` (up to eight words between), or using
+service-loss wording such as `paused`, `discontinued`, `out of service` or
+`cancel`, carries `NO_SERVICE`; all others carry `UNKNOWN_EFFECT`, so declare
+rules that rate both. Only the first listing page is read, and a listing showing
+more pages is partial, so declare `coverage: "partial"`. A page without its
 closing tag, content block or title, an empty listing, or an item without a title
 or link fails. The daemon requires `timeZone` and accepts `maxAgeMinutes`.
 

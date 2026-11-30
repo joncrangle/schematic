@@ -4,7 +4,7 @@ use super::strip_html::{collapse_line, is_js_space, strip_html};
 use crate::agencies::ScrapeOutcome;
 use crate::util::zone::Zone;
 use bytes::Bytes;
-use chrono::{NaiveDate, TimeZone};
+use chrono::{Datelike, NaiveDate, TimeZone};
 use reqwest::Url;
 use scraper::{ElementRef, Html, Selector};
 use serde_json::{Value, json};
@@ -13,6 +13,7 @@ use std::{error::Error, io};
 const MONTHS: [&str; 12] = [
     "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
 ];
+const MONTH: &str = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
 const INERT: &str = "script, style, template, noscript";
 const MEDIA: &str = "img, iframe, video, object, embed";
 /// Page furniture that never carries an advisory.
@@ -50,7 +51,7 @@ fn pruned(root: ElementRef<'_>, drop: impl Fn(&ElementRef<'_>) -> bool) -> Strin
     let mut html = root.html();
     for element in root.descendants().skip(1).filter_map(ElementRef::wrap) {
         if inert.matches(&element) || drop(&element) {
-            html = html.replace(&element.html(), " ");
+            html = html.replace(&element.html(), "");
         }
     }
     html
@@ -79,9 +80,71 @@ fn published_at(text: &str, zone: Zone) -> Option<i64> {
         .map(|date| date.timestamp_millis())
 }
 
+/// Whether the wording may run past its stated end: a hedged end, a start that no
+/// end answers, or a later month and day. A yearless date up to six months on
+/// counts as later.
+fn may_outlast(text: &str, end: Option<i64>, zone: Zone) -> bool {
+    if ascii_regex(r"\bat~+(?:least|the~+earliest)\b").is_match(text) {
+        return true;
+    }
+    // A start word is paired only when its own date runs straight into the end word.
+    let paired = ascii_regex(&format!(
+        r"^(?:starting|beginning|as~+of|effective)~+(?:on~+)?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?~+)?{MONTH}\.?~+[0-9]{{1,2}}(?:st|nd|rd|th)?(?:,?~+20[0-9]{{2}})?,?~+(?:through|thru)\b"
+    ));
+    if ascii_regex(r"\b(?:starting|beginning|as~+of|effective)\b")
+        .find_iter(text)
+        .any(|word| !paired.is_match(&text[word.start()..]))
+    {
+        return true;
+    }
+    // `end` is the midnight after the stated day.
+    let Some(last) = end.and_then(|end| zone.timestamp_millis_opt(end - 1).single()) else {
+        return false;
+    };
+    let last = last.date_naive();
+    let (year, month, day) = (last.year(), last.month(), last.day());
+    let later = |m: u32, d: u32, y: Option<i32>| match y {
+        Some(y) => (y, m, d) > (year, month, day),
+        None => (m, d) > (month, day) || (1..=6).contains(&((m + 12 - month) % 12)),
+    };
+    // A month with its day or list of days, and the year when written.
+    let month_days = ascii_regex(&format!(
+        r"\b({MONTH})\.?~*([0-9]{{1,2}}(?:st|nd|rd|th)?\b(?:~*(?:-|–|—|&|,|and\b|to\b)~*[0-9]{{1,2}}(?:st|nd|rd|th)?\b)*)(?:,?~*(20[0-9]{{2}})\b)?"
+    ));
+    let number = ascii_regex(r"[0-9]+");
+    let listed = month_days.captures_iter(text).any(|found| {
+        let name = found[1][..3].to_lowercase();
+        let Some(m) = MONTHS.iter().position(|month| *month == name) else {
+            return false;
+        };
+        let y = found.get(3).and_then(|y| y.as_str().parse().ok());
+        number
+            .find_iter(&found[2])
+            .filter_map(|d| d.as_str().parse().ok())
+            .any(|d| later(m as u32 + 1, d, y))
+    });
+    listed
+        || ascii_regex(r"\b(1[0-2]|0?[1-9])/(3[01]|[12][0-9]|0?[1-9])(?:/((?:20)?[0-9]{2}))?\b")
+            .captures_iter(text)
+            .any(|found| {
+                let y = found
+                    .get(3)
+                    .and_then(|y| y.as_str().parse::<i32>().ok())
+                    .map(|y| 2000 + y % 100);
+                matches!(
+                    (found[1].parse(), found[2].parse()),
+                    (Ok(m), Ok(d)) if later(m, d, y)
+                )
+            })
+}
+
 fn effect_of(text: &str) -> &'static str {
-    // Words between "no" and "service" are beyond a manifest phrase rule.
-    if ascii_regex(r"\bno[ \n]+(?:[a-z0-9&/'-]+,?[ \n]+){0,4}service\b").is_match(text) {
+    // Words between "no" and "service" or "trips" are beyond a manifest phrase rule.
+    if ascii_regex(
+        r"\bno[ \n]+(?:(?:[a-z0-9&/'().#:-]|’)+,?[ \n]+){0,8}(?:services?|trips?)\b|\b(?:on[ \n]+pause|paus(?:e[sd]?|ing)|discontinu(?:e[sd]?|ing|ations?)|eliminat(?:e[sd]?|ing|ions?)|(?:will[ \n]+no[ \n]+longer|does[ \n]+not)[ \n]+operate|will[ \n]+not[ \n]+(?:be[ \n]+(?:in[ \n]+service|available|provided|operational)|serve)|out[ \n]+of[ \n]+service|not[ \n]+serving|halt(?:s|ed|ing)?|shut(?:s|ting)?[ \n-]*down|ceas(?:e[sd]?|ing)|service[ \n]+interruptions?|cancel(?:s|l?ed|l?ing|l?ations?)?|trips[ \n]+are[ \n]+being[ \n]+cut|temporarily[ \n]+unavailable)\b",
+    )
+    .is_match(text)
+    {
         "NO_SERVICE"
     } else {
         "UNKNOWN_EFFECT"
@@ -123,7 +186,16 @@ pub fn decode(
     let item_furniture =
         selector(".list-item-title, .published-on, .tagged-as-list, .oc-thumbnail-image");
     let stays_open = ascii_regex(r"\b(?:further notice|ongoing|indefinitely|extended)\b");
-    let mut partial = false;
+    // Later pages need a form postback, so a listing with more of them is a partial read.
+    let pages = within(content, ".seamless-pagination-info");
+    let first_of_one = ascii_regex(r"^Page 1 of 1$");
+    let mut partial = if pages.is_empty() {
+        !within(content, ".seamless-pagination").is_empty()
+    } else {
+        pages
+            .iter()
+            .any(|page| !first_of_one.is_match(&plain(*page)))
+    };
     let mut alerts: Vec<Value> = Vec::new();
     for item in items {
         let title = within(item, ".list-item-title")
@@ -150,14 +222,19 @@ pub fn decode(
         let body = plain_html(&pruned(item, |element| item_furniture.matches(element)));
         let text = format!("{title}\n{body}");
         let mut end = None;
-        match stated_end(&text, zone) {
+        let stated = stated_end(&text, zone);
+        let outlasts = may_outlast(&text, stated.and_then(Result::ok), zone);
+        match stated {
             Some(Ok(stated)) if stated > published.unwrap_or(0) => end = Some(stated),
             Some(_) => partial = true,
             None => {}
         }
+        if outlasts {
+            end = None;
+        }
         match published {
             None => partial = true,
-            Some(published) if end.is_none() && !stays_open.is_match(&text) => {
+            Some(published) if end.is_none() && !outlasts && !stays_open.is_match(&text) => {
                 end = max_age_minutes.map(|age| published + age as i64 * 60_000);
             }
             Some(_) => {}
