@@ -530,7 +530,10 @@ These run after decoding, for direct and daemon sources alike:
   `stop 12` or `stop #12`, a platform, or a published station name or alias is
   station-scoped even when the feed carries no stop selector. Severity still
   comes from the matching rule. Other wording, and titles that also say
-  suspended, cancelled, closed or shut down, keep their usual scope.
+  suspended, cancelled, closed or shut down, keep their usual scope. So do a
+  name followed by range or list wording (`-`, `to`, `through`, `until`, `all
+  stops`, or another station) and a generic area name such as `downtown` or
+  `airport` without a following `station` or `stop`.
 
 - **`routeIdNormalization.aliases`** maps raw route tokens to canonical IDs for
   alert route scope and stop targets. `routeLineMap` handles line attribution

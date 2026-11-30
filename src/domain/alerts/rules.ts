@@ -14,6 +14,13 @@ export interface AlertStopClosurePattern {
   readonly stop: RegExp;
   /** Where a station name opening the captured text may end. */
   readonly nameEnd: RegExp;
+  /** Station keys that are also area words, so need `stopNoun` after them. */
+  readonly genericName: RegExp;
+  readonly stopNoun: RegExp;
+  /** Text after a station name that widens the closure to a range of stops. */
+  readonly range: RegExp;
+  /** Leads to another entry, which widens the closure when it is also a station. */
+  readonly listSeparator: RegExp;
 }
 
 export interface AlertLanguageCatalog {
@@ -141,7 +148,13 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
           /^(?!.*(?:\b(?:suspended|suspension|cancell?ed|closed)\b|\bshut(?:s|ting)?[\s-]*down\b)).*?\bno service at\s+(.+)/is,
         stop: /^(?:this (?:bus )?(?:stop|station)\b|(?:the )?(?:bus )?stops?\s*(?:#\s*)?\d|(?:(?:this|the) )?(?:(?:(?:north|south|east|west)[\s-]*bound|upper|lower) )?platform\b|(?:the )?platforms\s*#?\s*\d)/i,
         nameEnd:
-          /[.,;:!?([]|\s+(?:[-–—]|(?:stop|station|platforms?|due|until|from|for|on|today|tonight|this|because|during)\b)/gi,
+          /[.,;:!?([]|\s+(?:[-–—&/+]|(?:stop|station|platforms?|due|until|from|for|on|today|tonight|this|because|during|and|or|to|through|thru)\b)/gi,
+        genericName:
+          /^(?:(?:down|mid|up)town|(?:city )?cent(?:re|er)|(?:the )?mall|airport|campus|college|hospital|terminal|university)$/,
+        stopNoun: /^\s+(?:station|stop)\b/i,
+        range:
+          /\b(?:and all|all stops)\b|^(?:\s+(?:station|stop)s?\b)*\s*,?\s*(?:[-–—]|(?:to|through|thru|until)\b)/i,
+        listSeparator: /^(?:\s+(?:station|stop)s?\b)*(?:\s*[,;&/+]|\s+(?:and|or)\b)+\s*/i,
       },
     ],
     directionalScopePatterns: [
