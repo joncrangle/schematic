@@ -698,13 +698,19 @@ These run after decoding, for direct and daemon sources alike:
   with a recognised cause (`due to construction`, `because of weather`) or
   `Use stop #34 instead`; the description must be empty, hold only those
   endings, or repeat such a closure. Anything else keeps the usual scope,
-  including a second sentence, a range or list, a time, weekday or holiday, and
-  a generic area name such as `downtown` or `airport` without a following
-  `station` or `stop`. Severity still comes from the matching rule.
-  When copies of a notice merge, every copy's wording must pass.
+  including a second sentence, a range or list, a time, weekday or holiday, a
+  generic area name such as `downtown` or `airport` without a following
+  `station` or `stop`, and a station name with non-Latin letters. Severity still
+  comes from the matching rule. When copies of a notice merge, every copy's
+  wording must pass.
 - **`stopScoped: false`** from a source forbids station scope, whether it would
-  come from wording or from stop selectors, and segment scope inferred from
-  station names in prose. A denial wins when copies merge.
+  come from wording or from stop selectors, and segment scope inferred from two
+  listed stations or from station names in prose. Span endpoints the source
+  publishes still give segment scope, and two listed stations still draw their
+  span on the map. A denial wins when copies merge. It also blocks
+  `stopIdPattern`, but not equipment titles: when the notice lists no stop, a
+  station an equipment title names gets the notice on its card and map dot,
+  without being listed as affected, so the notice stays wide.
 - **Partial-bay selections.** An alert whose effect is `NO_SERVICE` or one Core
   does not map (unstated, `UNKNOWN_EFFECT`, `OTHER_EFFECT`, `NO_EFFECT`,
   `STOP_MOVED`) reads degraded, whatever its wording or rules say, when it

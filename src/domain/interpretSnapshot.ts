@@ -525,6 +525,8 @@ function isKnownStationName(
 ): boolean {
   // A bare number reads as a time as easily as a station, and a trailing joiner starts a range.
   if (!/\D/u.test(name) || !/[\p{L}\p{N}.)]$/u.test(name)) return false;
+  // Station keys drop non-Latin letters, which could hide a wider loss; the \u escapes are ʻokinas.
+  if (/(?![\p{Script=Latin}\u02bb\u02bc])\p{L}/u.test(name)) return false;
   const key = alertStationKey(name);
   let indexed = indexedStationNames.get(stationIndex);
   if (!indexed) {
@@ -792,7 +794,12 @@ function toAgencyAlert(
     routeIds,
   };
   const affectedLineIds = affectedLines(normalizedAlert, config);
-  const ownScope = alertScope(scopeEvidence(normalizedAlert), affectedLineIds, isStation);
+  const denied = normalizedAlert.stopScoped === false;
+  // Under a denial, promoted endpoints still draw on the map but only a published span bounds.
+  const boundingAlert = denied
+    ? { ...normalizedAlert, fromStationId: alert.fromStationId, toStationId: alert.toStationId }
+    : normalizedAlert;
+  const ownScope = alertScope(scopeEvidence(boundingAlert), affectedLineIds, isStation);
   const stationResolution = stationResolutionOptions(options);
   const equipmentOutages = equipmentOutagesForAlert(
     `${normalizedAlert.title} ${normalizedAlert.description ?? ""}`,
@@ -809,6 +816,17 @@ function toAgencyAlert(
       ? "segment"
       : routeWideScope(normalizedAlert, affectedLineIds);
   const classified = classifyAlert(normalizedAlert, options, ALERT_LANGUAGE_DATA.baselineRules);
+  // Cards and dots only: listing it as affected would cost the line overlay and prose push reach.
+  const equipmentStations =
+    denied && copyStations(alert).length === 0
+      ? equipmentSubjectStations(
+          readableAlertTitle(normalizedAlert),
+          normalizedAlert.id,
+          config,
+          stationCandidates,
+          options,
+        )
+      : [];
   const interpretation = scope === "trip" ? capTripScope(classified) : classified;
   const lifecycle = lifecycleFor(normalizedAlert, now);
   const kind = lifecycle === "upcoming" ? "upcoming" : interpretation.kind;
@@ -882,7 +900,11 @@ function toAgencyAlert(
     serviceChange: interpretation.serviceChange,
     equipmentOutages: equipmentOutages?.map((outage) => {
       const location =
-        affectedStations?.length === 1 ? riderStationName(affectedStations[0]) : undefined;
+        affectedStations?.length === 1
+          ? riderStationName(affectedStations[0])
+          : equipmentStations.length === 1
+            ? equipmentStations[0]
+            : undefined;
       return location ? { ...outage, location } : outage;
     }),
     title: readableAlertTitle(normalizedAlert),
@@ -896,7 +918,9 @@ function toAgencyAlert(
   };
   const copyStationScopes = unreadCopyScopes(
     interpreted,
-    alert.untargetedCopies,
+    equipmentStations.length
+      ? [...(alert.untargetedCopies ?? []), { ...alert, affectedStations: equipmentStations }]
+      : alert.untargetedCopies,
     config,
     resolveStation,
   );
