@@ -165,6 +165,7 @@
       "url": "https://www.wegotransit.com/ride/alerts/",
       "parser": "route-accordion-alerts",
       "omitRepublishedNotices": true,
+      "coverage": "partial",
       "language": "en",
       "requestTimeoutMs": 8000,
       "pollIntervalSeconds": 300
@@ -175,9 +176,45 @@
     "openEndedEndTimestamp": 32503701600000,
     "rules": [
       {
-        "priority": 200,
+        "priority": 300,
         "match": {
-          "titleIncludes": ["suspended", "suspension", "no service"]
+          "textIncludes": [
+            "no service",
+            "suspend",
+            "suspends",
+            "suspended",
+            "suspending",
+            "suspension",
+            "suspensions",
+            "is cancelled",
+            "is canceled",
+            "are cancelled",
+            "are canceled",
+            "been cancelled",
+            "been canceled",
+            "be cancelled",
+            "be canceled",
+            "service cancelled",
+            "service canceled",
+            "cancelled service",
+            "canceled service",
+            "service cancellation",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate",
+            "not running",
+            "not operating",
+            "not be running",
+            "not be operating",
+            "route will not be served",
+            "route is not being served",
+            "route is not currently being served",
+            "routes are not being served",
+            "routes are not currently being served"
+          ]
         },
         "result": {
           "kind": "suspension",
@@ -185,13 +222,35 @@
         }
       },
       {
-        "priority": 150,
+        "priority": 200,
         "match": {
           "textIncludes": [
-            "service is suspended",
-            "service has been suspended",
-            "service suspended"
+            "stop is not being served",
+            "stop is not currently being served",
+            "stops are not being served",
+            "stops are not currently being served"
           ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 150,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["not being served", "not currently being served"]
         },
         "result": {
           "kind": "suspension",
@@ -201,7 +260,7 @@
       {
         "priority": 50,
         "match": {
-          "textIncludes": ["detour", "not currently being served", "not being served"]
+          "textIncludes": ["detour", "will not be served"]
         },
         "result": {
           "kind": "delay",
