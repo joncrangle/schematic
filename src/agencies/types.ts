@@ -373,6 +373,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("connexionz-service-calendar"),
   Schema.Literal("route-alert-cards"),
   Schema.Literal("news-flash-notices"),
+  Schema.Literal("current-advisory-accordion"),
   Schema.Literal("route-accordion-alerts"),
   Schema.Literal("opencities-notices"),
 ]);

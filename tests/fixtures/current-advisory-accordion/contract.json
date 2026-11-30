@@ -1,0 +1,138 @@
+{
+  "timeZone": "America/New_York",
+  "source": "https://example.test/riders/advisories",
+  "now": 1795953600000,
+  "maxAgeMinutes": 525600,
+  "cases": [
+    {
+      "name": "reads dated and undated current notices and skips the archive",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3 class=\"x\">Harbour bridge detour</h3><p><strong>Effective Nov.&nbsp;20, 2026</strong></p><p>Routes 7, 8 and RIB2 will detour.</p><p><img alt=\"map\" src=\"/m.png\"></p><p>__________</p><h3>&nbsp;</h3><h3><strong>Pier stop closed</strong></h3><p>For Immediate Release<br> November 25, 2026</p><p>Stop 4521 is closed.</p><hr><p><o:p></o:p><strong>Mill Street work</strong></p><p>Route 12 will detour around the work.</p><ul><li>Use the temporary stop.</li></ul><p>MILL STREET WORK</p></div></div></div></div><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Old fair detour</h3><p>Nov. 1, 2026</p><p>Route 9 was detoured.</p></div></div></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#harbour-bridge-detour",
+          "title": "Harbour bridge detour",
+          "description": "Effective Nov. 20, 2026\nRoutes 7, 8 and RIB2 will detour.\n[Advisories](https://example.test/riders/advisories)",
+          "startsAt": 1795150800000,
+          "routeIds": [
+            "7",
+            "8",
+            "RIB2"
+          ]
+        },
+        {
+          "id": "https://example.test/riders/advisories#pier-stop-closed",
+          "title": "Pier stop closed",
+          "description": "For Immediate Release November 25, 2026\nStop 4521 is closed.\n[Advisories](https://example.test/riders/advisories)",
+          "startsAt": 1795582800000,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/riders/advisories#mill-street-work",
+          "title": "Mill Street work",
+          "description": "Route 12 will detour around the work.\nUse the temporary stop.\n[Advisories](https://example.test/riders/advisories)",
+          "startsAt": 0,
+          "routeIds": [
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "drops aged notices and marks the read partial",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Ferry detour</h3><p>Jan. 10, 2020</p><p>Route 4 will detour until further notice.</p><hr><h3>Quay road work</h3><p>Route 5/6 will detour.</p></div></div></div></div></div></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#quay-road-work",
+          "title": "Quay road work",
+          "description": "Route 5/6 will detour.\n[Advisories](https://example.test/riders/advisories)",
+          "startsAt": 0,
+          "routeIds": [
+            "5",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "marks a board with only aged notices partial",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Ferry detour</h3><p>Effective May 12, 2022</p><p>Route 4 will detour.</p></div></div></div></div><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Old fair detour</h3><p>Nov. 1, 2026</p><p>Route 9 was detoured.</p></div></div></div></div></div></body></html>",
+      "partial": true,
+      "notices": []
+    },
+    {
+      "name": "marks an empty current card partial",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><p>&nbsp;</p></div></div></div></div><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Old fair detour</h3><p>Nov. 1, 2026</p><p>Route 9 was detoured.</p></div></div></div></div></div></body></html>",
+      "partial": true,
+      "notices": []
+    },
+    {
+      "name": "marks a section holding only an image partial",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Quay road work</h3><p>Nov 28, 2026</p><hr><p><img src=\"/n.png\" alt=\"\"></p></div></div></div></div></div></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#quay-road-work",
+          "title": "Quay road work",
+          "description": "Nov 28, 2026\n[Advisories](https://example.test/riders/advisories)",
+          "startsAt": 1795842000000,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "keeps a notice with an impossible date and marks the read partial",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Quay road work</h3><p>Effective November 31, 2026</p></div></div></div></div></div></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#quay-road-work",
+          "title": "Quay road work",
+          "description": "Effective November 31, 2026\n[Advisories](https://example.test/riders/advisories)",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "numbers different notices that share a title",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Detour</h3><p>First street.</p><h3>Detour</h3><p>Second street.</p><h3>Detour</h3><p>First street.</p></div></div></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/advisories#detour",
+          "title": "Detour",
+          "description": "First street.\n[Advisories](https://example.test/riders/advisories)",
+          "startsAt": 0,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/riders/advisories#detour-2",
+          "title": "Detour",
+          "description": "Second street.\n[Advisories](https://example.test/riders/advisories)",
+          "startsAt": 0,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "fails a page without an advisory board",
+      "html": "<!doctype html><html><body><p>Moved</p></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a board holding only the archive",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Old fair detour</h3><p>Nov. 1, 2026</p><p>Route 9 was detoured.</p></div></div></div></div></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a card without a body",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card\"><div class=\"card-header\"><button>x</button></div></div></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a cut-off page",
+      "html": "<!doctype html><html><body><div class=\"widget accordion\"><h2 class=\"widget-title\"><div>Sample Transit Advisories</div></h2><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\">  </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3 class=\"x\">Harbour bridge detour</h3><p><strong>Effective Nov.&nbsp;20, 2026</strong></p><p>Routes 7, 8 and RIB2 will detour.</p><p><img alt=\"map\" src=\"/m.png\"></p><p>__________</p><h3>&nbsp;</h3><h3><strong>Pier stop closed</strong></h3><p>For Immediate Release<br> November 25, 2026</p><p>Stop 4521 is closed.</p><hr><p><o:p></o:p><strong>Mill Street work</strong></p><p>Route 12 will detour around the work.</p><ul><li>Use the temporary stop.</li></ul><p>MILL STREET WORK</p></div></div></div></div><div class=\"card theme\"><div class=\"card-header\"><h2><button type=\"button\"> Completed Advisories </button></h2></div><div class=\"collapse\"><div class=\"card-body\"><div class=\"field\"><h3>Old fair detour</h3><p>Nov. 1, 2026</p><p>Route 9 was detoured.</p></div></div></div></div>",
+      "error": true
+    }
+  ]
+}

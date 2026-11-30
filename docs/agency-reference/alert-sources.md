@@ -521,6 +521,24 @@ listing page is read, and a listing showing more pages is partial, so declare
 empty listing, or an item without a title or link fails. The daemon requires
 `timeZone`.
 
+### `current-advisory-accordion`
+
+Reads an accordion widget (`.accordion`) whose `.widget-title` names
+advisories. Every card is current unless its toggle caption starts with
+`Completed`, `Archived`, `Past` or `Expired`. Rules and headings separate the
+notices in a card body: the first line is the title. A full date opening the next
+line, optionally after `Effective` or `For Immediate Release`, is the start in
+the agency time zone. `maxAgeMinutes` drops dated notices older than the limit.
+An undated notice stays active while listed. `Route` and `Routes` phrases set
+route scope, and a notice without one is systemwide. No end or effect is
+inferred, so declare interpretation rules.
+
+A board with no notice left, a dropped notice, an impossible date, or a section
+holding only images is partial, so a neglected board never reads as all clear. A
+page without such a board or current card, a card missing its toggle or body, or
+a page without its closing tag fails. The daemon requires `timeZone` and accepts
+`maxAgeMinutes`.
+
 ## Keyed service notice boards
 
 The `keyed-service-notices` JSON parser reads `serviceAdvisories` and

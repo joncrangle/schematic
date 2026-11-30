@@ -135,6 +135,7 @@ enum ParserKind {
     ConnexionzServiceCalendar,
     RouteAlertCards,
     NewsFlashNotices,
+    CurrentAdvisoryAccordion,
     RouteAccordionAlerts,
     OpencitiesNotices,
 }
@@ -227,6 +228,10 @@ pub enum ConfiguredParser {
     },
     NewsFlashNotices {
         time_zone: Zone,
+    },
+    CurrentAdvisoryAccordion {
+        time_zone: Zone,
+        max_age_minutes: Option<u64>,
     },
     OpenCitiesNotices {
         time_zone: Zone,
@@ -446,6 +451,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::ConnexionzServiceCalendar
             | ParserKind::RouteAlertCards
             | ParserKind::NewsFlashNotices
+            | ParserKind::CurrentAdvisoryAccordion
             | ParserKind::RouteAccordionAlerts
             | ParserKind::OpencitiesNotices
             | ParserKind::AnyrideMessages
@@ -465,6 +471,8 @@ pub fn parse_registry_config_with_secrets(
                     ("maxAgeMinutes", feed.max_age_minutes.0.as_ref()),
                 ] {
                     if value.is_some()
+                        && !(field_name == "maxAgeMinutes"
+                            && matches!(feed.parser, ParserKind::CurrentAdvisoryAccordion))
                         && !(field_name == "timeZone"
                             && matches!(
                                 feed.parser,
@@ -473,6 +481,7 @@ pub fn parse_registry_config_with_secrets(
                                     | ParserKind::RouteStationAdvisories
                                     | ParserKind::RouteAlertCards
                                     | ParserKind::NewsFlashNotices
+                                    | ParserKind::CurrentAdvisoryAccordion
                                     | ParserKind::OpencitiesNotices
                                     | ParserKind::RouteAccordionAlerts
                                     | ParserKind::StopClosureTable
@@ -684,6 +693,27 @@ pub fn parse_registry_config_with_secrets(
                                     }
                                 }
                                 _ => ConfiguredParser::ServiceAnnouncementBoard { route_names },
+                            }
+                        }
+                        ParserKind::CurrentAdvisoryAccordion => {
+                            let zone = decode_required_option::<String>(
+                                feed.time_zone.0.as_ref(),
+                                "timeZone",
+                                &feed.id,
+                            )?;
+                            let max_age_minutes = feed
+                                .max_age_minutes
+                                .0
+                                .as_ref()
+                                .map(|value| {
+                                    serde_json::from_value::<u32>(value.clone())
+                                        .map(u64::from)
+                                        .map_err(|_| "invalid maxAgeMinutes")
+                                })
+                                .transpose()?;
+                            ConfiguredParser::CurrentAdvisoryAccordion {
+                                time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
+                                max_age_minutes,
                             }
                         }
                         ParserKind::NewsFlashNotices => {
