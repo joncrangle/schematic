@@ -220,7 +220,23 @@ function sourceValuesEqual(actual: AlertSourceValue, expected: AlertSourceValue)
   return actual === expected;
 }
 
+/** A notice left listed for too long stays visible but cannot mark service down. */
+function capAgedNotice(classification: AlertClassification): AlertClassification {
+  return classification.severity === "severe"
+    ? { ...classification, kind: "delay", severity: "degraded" }
+    : classification;
+}
+
 function classifyAlert(
+  alert: GenericAlert,
+  options: InterpretSnapshotOptions,
+  baselineRules: readonly AlertInterpretationRule[],
+): AlertClassification {
+  const classification = classifyEvidence(alert, options, baselineRules);
+  return alert.agedNotice ? capAgedNotice(classification) : classification;
+}
+
+function classifyEvidence(
   alert: GenericAlert,
   options: InterpretSnapshotOptions,
   baselineRules: readonly AlertInterpretationRule[],
@@ -1392,6 +1408,8 @@ function mergeDecodedAlerts(
     sourceTargets: mergedSourceTargets(first, second),
     tripIds: mergedTripIds(first.tripIds, second.tripIds),
     tripScoped: first.tripScoped === true && second.tripScoped === true ? true : undefined,
+    // A current copy keeps its full severity.
+    agedNotice: first.agedNotice && second.agedNotice ? true : undefined,
     stopScoped: first.stopScoped ?? second.stopScoped,
     stopScopeDenied: mergedStopScopeDenial(first, second),
     mergedWording: mergedWording(first, second),

@@ -1025,6 +1025,7 @@ const webAdapter = (
                 ctx.now(),
                 ctx.timeZone,
                 source.maxAgeMinutes,
+                source.routeNames,
               ),
               pageUrls: [],
             }),

@@ -525,19 +525,28 @@ empty listing, or an item without a title or link fails. The daemon requires
 
 Reads an accordion widget (`.accordion`) whose `.widget-title` names
 advisories. Every card is current unless its toggle caption starts with
-`Completed`, `Archived`, `Past` or `Expired`. Rules and headings separate the
-notices in a card body: the first line is the title. A full date opening the next
-line, optionally after `Effective` or `For Immediate Release`, is the start in
-the agency time zone. `maxAgeMinutes` drops dated notices older than the limit.
-An undated notice stays active while listed. `Route` and `Routes` phrases set
-route scope, and a notice without one is systemwide. No end or effect is
-inferred, so declare interpretation rules.
+`Completed`, `Archived`, `Past` or `Expired`. Rules, headings, and paragraphs
+opening with a wholly bold line separate the notices in a card body: the first
+line is the title. A bold date line, a bold line ending in a colon, or a bold
+paragraph directly after a title does not start a notice, and a bare repeat of the
+previous title is ignored. A full date opening the second line, optionally after
+`Effective` or `For Immediate Release`, is the start in the agency time zone.
 
-A board with no notice left, a dropped notice, an impossible date, or a section
-holding only images is partial, so a neglected board never reads as all clear. A
-page without such a board or current card, a card missing its toggle or body, or
-a page without its closing tag fails. The daemon requires `timeZone` and accepts
-`maxAgeMinutes`.
+A notice dated past `maxAgeMinutes`, with no more recent date anywhere in it,
+stays listed as `agedNotice`, which Core caps at degraded. An undated notice is
+never aged. Every notice carries `UNKNOWN_EFFECT` and no end, so declare
+interpretation rules, including one that rates that effect at least degraded.
+
+`routeNames` is the route catalog, mapping each route ID to the names the page
+uses. `Route` and `Routes` phrases set route scope only when every number they
+list is in the catalog. A notice naming any other number, such as a road, a range
+or a list that cannot be read whole, is systemwide, as is a notice naming none.
+
+A board with no notice, an aged notice, an impossible date, or a section holding
+only images is partial, so a neglected board never reads as all clear. A page
+without such a board or current card, a card missing its toggle or body, or a
+page without its closing tag fails. The daemon requires `timeZone` and accepts
+`maxAgeMinutes` and `routeNames`.
 
 ## Keyed service notice boards
 

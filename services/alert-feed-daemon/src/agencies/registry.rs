@@ -232,6 +232,7 @@ pub enum ConfiguredParser {
     CurrentAdvisoryAccordion {
         time_zone: Zone,
         max_age_minutes: Option<u64>,
+        route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     OpenCitiesNotices {
         time_zone: Zone,
@@ -345,10 +346,11 @@ pub fn parse_registry_config_with_secrets(
                     | ParserKind::RouteStationAdvisories
                     | ParserKind::CalendarPostingAdvisories
                     | ParserKind::RouteAlertCards
+                    | ParserKind::CurrentAdvisoryAccordion
             )
         {
             return Err(
-                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, and route-alert-cards"
+                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, route-alert-cards, and current-advisory-accordion"
                     .into(),
             );
         }
@@ -711,9 +713,25 @@ pub fn parse_registry_config_with_secrets(
                                         .map_err(|_| "invalid maxAgeMinutes")
                                 })
                                 .transpose()?;
+                            let route_names: std::collections::BTreeMap<String, Vec<String>> =
+                                match feed.route_names.0.as_ref() {
+                                    Some(value) => serde_json::from_value(value.clone())
+                                        .map_err(|e| e.to_string())?,
+                                    None => Default::default(),
+                                };
+                            if route_names.iter().any(|(id, names)| {
+                                id.trim().is_empty()
+                                    || names.is_empty()
+                                    || names.iter().any(|name| name.trim().is_empty())
+                            }) {
+                                return Err(
+                                    "routeNames must contain nonblank route IDs and names".into()
+                                );
+                            }
                             ConfiguredParser::CurrentAdvisoryAccordion {
                                 time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
                                 max_age_minutes,
+                                route_names,
                             }
                         }
                         ParserKind::NewsFlashNotices => {

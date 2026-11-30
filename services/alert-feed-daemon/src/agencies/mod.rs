@@ -473,12 +473,14 @@ fn scrape_configured_feed(
             registry::ConfiguredParser::CurrentAdvisoryAccordion {
                 time_zone,
                 max_age_minutes,
+                route_names,
             } => {
                 crate::parsers::current_advisory_accordion::scrape(
                     &client,
                     &feed.upstream_url,
                     *time_zone,
                     *max_age_minutes,
+                    route_names,
                 )
                 .await
             }
