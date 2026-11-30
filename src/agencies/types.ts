@@ -2268,6 +2268,14 @@ export const AgencyAlertTargetSchema = Schema.Struct({
 );
 export type AgencyAlertTarget = Schema.Schema.Type<typeof AgencyAlertTargetSchema>;
 
+/** Station scope a merged copy stated beyond the combined targets; no routes means all of it. */
+const CopyStationScopesSchema = Schema.Array(
+  Schema.Struct({
+    station: AgencyStationReferenceSchema,
+    routeIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+  }),
+);
+
 const AgencyAlertFieldsSchema = Schema.Struct({
   id: NonBlankStringSchema,
   /** Optional canonical source identity shared by explicitly grouped language variants. */
@@ -2283,15 +2291,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   affectedLineIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   affectedRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   targets: Schema.optional(Schema.Array(AgencyAlertTargetSchema)),
-  /** Station scope a merged copy stated beyond the combined targets; no routes means all of it. */
-  copyStationScopes: Schema.optional(
-    Schema.Array(
-      Schema.Struct({
-        station: AgencyStationReferenceSchema,
-        routeIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
-      }),
-    ),
-  ),
+  /** The snapshot wire carries this beside the alerts, never inside one. */
+  copyStationScopes: Schema.optional(CopyStationScopesSchema),
   affectedStations: Schema.optional(Schema.Array(AgencyStationReferenceSchema)),
   fromStation: Schema.optional(AgencyStationReferenceSchema),
   toStation: Schema.optional(AgencyStationReferenceSchema),
@@ -2361,6 +2362,10 @@ export const AgencySnapshotSchema = Schema.Struct({
    */
   partialCoverage: Schema.optional(Schema.Boolean),
   alerts: Schema.Array(AgencyAlertSchema),
+  /** Wire form of each alert's copy scopes, in a key that older pages ignore. */
+  copyStationScopes: Schema.optional(
+    Schema.Array(Schema.Struct({ alertId: NonBlankStringSchema, scopes: CopyStationScopesSchema })),
+  ),
 }).check(
   Schema.makeFilter((snapshot) =>
     duplicateIssue(

@@ -56,12 +56,16 @@ describe("isAgencyAlertContentEqual", () => {
 });
 
 describe("merged copy station scope", () => {
+  const scope = (stationName: string, routeId?: string) => [
+    { station: { stationName }, routeIds: routeId ? [routeId] : undefined },
+  ];
   it.each([
     ["appears", undefined],
-    ["changes lines", [{ station: { stationName: "Union" }, routeIds: ["2"] }]],
+    ["changes lines", scope("Union", "2")],
+    ["moves to another station", scope("King")],
   ])("breaks equality when it %s", (_change, before) => {
     const base = makeAlert({ id: "a1", copyStationScopes: before });
-    const after = { ...base, copyStationScopes: [{ station: { stationName: "Union" } }] };
+    const after = { ...base, copyStationScopes: scope("Union") };
     expect(isAgencyAlertContentEqual(base, after)).toBe(false);
   });
 });

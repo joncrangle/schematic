@@ -3434,6 +3434,8 @@ describe("merged copies keep each copy's station scope", () => {
     { id: "junction", name: "Junction", x: 10, y: 10, lines: ["R1", "R2"] },
     { id: "orchard", name: "Orchard", x: 40, y: 40, lines: ["R2", "R3"] },
     { id: "quarry", name: "Quarry", x: 70, y: 70, lines: ["R1"] },
+    { id: "ford-east", name: "Ford", x: 90, y: 90, lines: ["R3"] },
+    { id: "ford-west", name: "Ford", x: 95, y: 95, lines: ["R3"] },
   ];
   const schematic = makeTestSchematic({
     lines: ["R1", "R2", "R3"].map((id) => ({
@@ -3443,7 +3445,11 @@ describe("merged copies keep each copy's station scope", () => {
       points: stations.filter((s) => s.lines.includes(id)).map(({ x, y }) => ({ x, y })),
     })),
     stations,
-    sequences: { R1: ["junction", "quarry"], R2: ["junction", "orchard"], R3: ["orchard"] },
+    sequences: {
+      R1: ["junction", "quarry"],
+      R2: ["junction", "orchard"],
+      R3: ["orchard", "ford-east", "ford-west"],
+    },
     stationIndex: stations.map(({ id, name, lines }) => ({
       id: `feed-${id}`,
       schematicId: id,
@@ -3457,11 +3463,11 @@ describe("merged copies keep each copy's station scope", () => {
   const manifest = makeTestProvider({
     alertInterpretation: { lineIds: ["R1", "R2", "R3"], reconcileUntimedNotices: true },
   }).manifest;
-  const interpret = (alerts: readonly GenericAlert[]) =>
+  const interpret = (alerts: readonly GenericAlert[], using = manifest) =>
     interpretSnapshot(feed(alerts), {
       agencyId: "sample",
       now: NOW,
-      manifest,
+      manifest: using,
       schematic,
       stationIndex: schematic.stationIndex,
     });
@@ -3514,10 +3520,30 @@ describe("merged copies keep each copy's station scope", () => {
   );
 
   it.each(bothOrders<GenericAlert>(listing, targeted))(
-    "leaves merged targets, the service list and push as the targets state them, $order",
+    "adds no targets to the merged alert, $order",
     ({ copies }) => {
-      const snapshot = interpret(copies);
-      const alert = snapshot.alerts[0]!;
+      const alert = interpret(copies).alerts[0]!;
+
+      expect(alert.targets?.map((target) => [target.routeId, target.station?.stationId])).toEqual([
+        ["R1", "junction"],
+        ["R1", "orchard"],
+      ]);
+      expect(alert.affectedRouteIds).toEqual(["R1"]);
+    },
+  );
+
+  it.each(bothOrders<GenericAlert>(listing, targeted))(
+    "lists the merged alert once on its targeted line, $order",
+    ({ copies }) => {
+      expect(toServiceAlerts(interpret(copies).alerts, schematic)).toMatchObject([
+        { id: "works", lineId: "R1", severity: "severe" },
+      ]);
+    },
+  );
+
+  it.each(bothOrders<GenericAlert>(listing, targeted))(
+    "pushes to a rider saving a station both copies name, $order",
+    ({ copies }) => {
       const subscription: PushSubscriptionRecord = {
         id: "sub",
         endpoint: "https://push.example.test/sub",
@@ -3532,25 +3558,82 @@ describe("merged copies keep each copy's station scope", () => {
         updatedAt: 0,
       };
 
-      expect(alert.targets?.map((target) => [target.routeId, target.station?.stationId])).toEqual([
-        ["R1", "junction"],
-        ["R1", "orchard"],
-      ]);
-      expect(alert.affectedRouteIds).toEqual(["R1"]);
-      expect(toServiceAlerts(snapshot.alerts, schematic)).toMatchObject([
-        { id: "works", lineId: "R1", severity: "severe" },
-      ]);
-      expect(doesAlertMatchSubscription(alert, subscription, "sample")).toEqual({
-        matches: true,
-        lineId: "R1",
+      expect(
+        doesAlertMatchSubscription(interpret(copies).alerts[0]!, subscription, "sample"),
+      ).toEqual({ matches: true, lineId: "R1" });
+    },
+  );
+
+  it.each(bothOrders<GenericAlert>(listing, targeted))(
+    "keys the incident by the merged targets alone, $order",
+    ({ copies }) => {
+      const { copyStationScopes, ...targetsOnly } = interpret(copies).alerts[0]!;
+
+      expect(copyStationScopes).toHaveLength(2);
+      expect(incidentKeyForAlert("sample", { ...targetsOnly, copyStationScopes })).toBe(
+        incidentKeyForAlert("sample", targetsOnly),
+      );
+    },
+  );
+
+  it.each(bothOrders<GenericAlert>(listing, targeted))(
+    "leaves line status as the merged alert states it, $order",
+    ({ copies }) => {
+      expect(deriveLineStatuses(interpret(copies).alerts, ["R1"]).R1?.severity).toBe("degraded");
+    },
+  );
+
+  it("states each station's scope once when listings repeat", () => {
+    const { alerts } = interpret([listing, { ...listing }, targeted]);
+
+    expect(alerts[0]?.copyStationScopes?.map(({ station }) => station.stationId)).toEqual([
+      "junction",
+      "orchard",
+    ]);
+  });
+
+  const unrouted = ["feed-junction", "feed-orchard"].map((stopId) => ({
+    ...copy,
+    affectedStations: [stopId],
+    targets: [{ routeId: "R1", stopId }],
+  }));
+
+  it.each(bothOrders<GenericAlert>(unrouted[0]!, unrouted[1]!))(
+    "does not widen a copy whose targets bind its station, $order",
+    ({ copies }) => {
+      const { alerts } = interpret(copies);
+
+      expect(read(alerts, "junction").status).toBe("Service Delay");
+    },
+  );
+
+  const mapped = makeTestProvider({
+    alertInterpretation: { lineIds: ["R1", "R2", "R3"], routeLineMap: { "501": "R1" } },
+  }).manifest;
+
+  it.each(bothOrders<GenericAlert>({ ...copy, affectedStations: ["Quarry"], routeIds: ["501"] }, targeted))(
+    "reads a listing's route on the line it maps to, $order",
+    ({ copies }) => {
+      expect(read(interpret(copies, mapped).alerts, "quarry")).toMatchObject({
+        cards: 1,
+        dot: "severe",
       });
-      expect(incidentKeyForAlert("sample", alert)).toBe(
-        incidentKeyForAlert("sample", interpret([targeted, listing]).alerts[0]!),
-      );
-      expect(deriveLineStatuses(snapshot.alerts, ["R1"]).R1?.severity).toBe("degraded");
-      expect(Schema.decodeUnknownSync(AgencySnapshotSchema)(snapshot).alerts).toEqual(
-        snapshot.alerts,
-      );
+    },
+  );
+
+  const sharedName = {
+    ...copy,
+    routeIds: ["R3"],
+    targets: [{ routeId: "R1", stopId: "Ford" }],
+  };
+
+  it.each(bothOrders<GenericAlert>(sharedName, targeted))(
+    "keeps a copy's lines at a station only its name-only target reaches, $order",
+    ({ copies }) => {
+      const { alerts } = interpret(copies);
+
+      for (const stationId of ["ford-east", "ford-west"])
+        expect(read(alerts, stationId)).toMatchObject({ cards: 1, dot: "severe" });
     },
   );
 
@@ -3585,19 +3668,17 @@ describe("merged copies keep each copy's station scope", () => {
     },
   );
 
+  // The merge keeps the better-named span end, so the listing's feed ID is dropped.
   it.each(
     bothOrders<GenericAlert>(
-      { ...copy, fromStationId: "Quarry", toStationId: "Quarry" },
-      {
-        ...targeted,
-        fromStationId: "feed-junction",
-        toStationId: "feed-junction",
-      },
+      { ...copy, fromStationId: "feed-quarry", toStationId: "feed-quarry" },
+      { ...targeted, fromStationId: "Junction", toStationId: "Junction" },
     ),
   )("keeps a span end the merge drops, $order", ({ copies }) => {
-    expect(read(interpret(copies).alerts, "quarry")).toMatchObject({
+    expect(read(interpret(copies).alerts, "quarry")).toEqual({
       status: "No Service",
       cards: 1,
+      dot: "severe",
     });
   });
 

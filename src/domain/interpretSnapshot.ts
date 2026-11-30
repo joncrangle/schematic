@@ -1397,11 +1397,14 @@ function mergedSourceTargets(first: PreparedAlert, second: PreparedAlert): Gener
   return mergeAlertTargets(first.sourceTargets, second.sourceTargets);
 }
 
-/** Every station one source record names, whatever its targets say. */
+/** Every station one source record names: listed, targeted or ending its span. */
 function copyStations(alert: GenericAlert): readonly string[] {
-  return [...(alert.affectedStations ?? []), alert.fromStationId, alert.toStationId].filter(
-    (station): station is string => Boolean(station?.trim()),
-  );
+  return [
+    ...(alert.affectedStations ?? []),
+    ...(alert.targets ?? []).map((target) => target.stopId),
+    alert.fromStationId,
+    alert.toStationId,
+  ].filter((station): station is string => Boolean(station?.trim()));
 }
 
 /** Without a station target a copy covers each station it names, on its own routes or all. */

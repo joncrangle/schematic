@@ -5,7 +5,10 @@ vi.mock("~/agencies/agencyCatalog", async () => {
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import * as Schema from "effect/Schema";
 import type { AgencySnapshot } from "~/agencies/types";
+import { fetchSnapshotViaHttp } from "~/hooks/useAgencySnapshot";
+import { PreviousSnapshotSchema } from "../helpers/previous-snapshot-schema";
 import { resetSnapshotCachesForTests } from "~/services/SnapshotClient";
 import {
   handleSnapshotGet,
@@ -165,5 +168,40 @@ describe("HEAD /api/snapshot/:agencyId", () => {
     expect(response.status).toBe(404);
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(await response.text()).toBe("");
+  });
+});
+
+describe("snapshots carrying merged copy station scope", () => {
+  const station = { stationId: "hub", stationName: "Hub" };
+  const closure = {
+    kind: "suspension",
+    severity: "severe",
+    lifecycle: "active",
+    scope: "station",
+    title: "Closure",
+    startsAt: 0,
+    updatedAt: 0,
+  } as const;
+  const scoped: AgencySnapshot = {
+    ...fixture("sample"),
+    alerts: [
+      { ...closure, id: "merged", copyStationScopes: [{ station, routeIds: ["2"] }] },
+      { ...closure, id: "new-closure" },
+    ],
+  };
+  const serve = () => handleSnapshotGet("sample", async () => scoped, "en-CA");
+
+  it("keeps every alert readable to a page with the previous closed schema", async () => {
+    const body: unknown = await (await serve()).json();
+
+    const snapshot = Schema.decodeUnknownSync(PreviousSnapshotSchema)(body);
+
+    expect(snapshot.alerts.map(({ id }) => id)).toEqual(["merged", "new-closure"]);
+  });
+
+  it("gives a current page each alert's scope back", async () => {
+    const snapshot = await fetchSnapshotViaHttp("sample", serve);
+
+    expect(snapshot).toEqual(scoped);
   });
 });

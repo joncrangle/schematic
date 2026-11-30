@@ -880,6 +880,23 @@ function networkOverlaySegments(
     }));
 }
 
+const stationNameIndexes = new WeakMap<MapModel, ReadonlyMap<string, readonly StationInfo[]>>();
+
+/** Indexed once per model: every name-only reference of every alert looks a name up. */
+function stationsByNameKey(topology: MapModel): ReadonlyMap<string, readonly StationInfo[]> {
+  let index = stationNameIndexes.get(topology);
+  if (!index) {
+    const stations = new Map<string, StationInfo[]>();
+    for (const station of topology.stationsById.values()) {
+      const key = alertStationKey(station.name);
+      if (key) stations.set(key, [...(stations.get(key) ?? []), station]);
+    }
+    index = stations;
+    stationNameIndexes.set(topology, index);
+  }
+  return index;
+}
+
 /** Referenced stations with their labels; a name-only one marks every station so named. */
 function referencedStations(
   alert: MapAlert,
@@ -889,11 +906,8 @@ function referencedStations(
     alertDisplayStationReferences(alert).flatMap((reference) => {
       const { stationId, stationName } = reference;
       if (stationId) return [[stationId, stationName] as const];
-      const key = alertStationKey(stationName);
-      if (!key) return [];
-      return [...topology.stationsById.values()]
-        .filter((station) => alertStationKey(station.name) === key)
-        .map((station) => [station.id, station.name] as const);
+      const named = stationsByNameKey(topology).get(alertStationKey(stationName)) ?? [];
+      return named.map((station) => [station.id, station.name] as const);
     }),
   );
 }
