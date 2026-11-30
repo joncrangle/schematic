@@ -965,6 +965,7 @@ function toAgencyAlert(
     impactPeriods: normalizedAlert.impactPeriods,
     updatedAt: normalizedAlert.updatedAt,
     partialSourceOnly: normalizedAlert.partialSourceOnly,
+    mergedAlertIds: normalizedAlert.mergedAlertIds,
   };
   const copyStationScopes = unreadCopyScopes(
     interpreted,
@@ -1384,6 +1385,7 @@ function reconcileUntimedNotices(
       sourceTargets: mergedSourceTargets(precise, notice),
       untargetedCopies: mergedUntargetedCopies(precise, notice, options),
       partialSourceOnly: mergedPartialSourceOnly(precise, notice),
+      mergedAlertIds: mergedAlertIds(precise, notice),
       title: notice.title,
       description: notice.description,
       sourceTranslations: [
@@ -1481,6 +1483,17 @@ function mergedPartialSourceOnly(first: PreparedAlert, second: PreparedAlert): t
 
 function mergedSourceTargets(first: PreparedAlert, second: PreparedAlert): GenericAlert["targets"] {
   return mergeAlertTargets(first.sourceTargets, second.sourceTargets);
+}
+
+/** A merge keeps one ID, and recovery must still see the others as published. */
+function mergedAlertIds(kept: GenericAlert, merged: GenericAlert): readonly string[] | undefined {
+  const ids = new Set([
+    ...(kept.mergedAlertIds ?? []),
+    merged.id,
+    ...(merged.mergedAlertIds ?? []),
+  ]);
+  ids.delete(kept.id);
+  return ids.size > 0 ? [...ids] : undefined;
 }
 
 /** Every station one source record names: listed, targeted or ending its span. */
@@ -1591,6 +1604,7 @@ function mergeDecodedAlerts(
     impactPeriods: impactPeriods.length > 0 ? impactPeriods : undefined,
     updatedAt: Math.max(first.updatedAt, second.updatedAt),
     partialSourceOnly: mergedPartialSourceOnly(first, second),
+    mergedAlertIds: mergedAlertIds(first, second),
   };
 }
 

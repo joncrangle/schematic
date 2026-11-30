@@ -89,6 +89,15 @@ describe("republished page notices", () => {
     );
   });
 
+  it("records the page notice a feed copy replaces", async () => {
+    const { alerts } = await snapshot([feedCopy("a", detour), feedCopy("b", shared)]);
+    expect(Object.fromEntries(alerts.map((alert) => [alert.id, alert.mergedAlertIds]))).toEqual({
+      a: [detour!.id],
+      b: [shared!.id],
+      [listed.notices![2]!.id]: undefined,
+    });
+  });
+
   it("lets a complete feed copy replace a partial page notice as pushable", async () => {
     const { alerts } = await snapshot([feedCopy("a", detour)], { coverage: "partial" });
     expect(

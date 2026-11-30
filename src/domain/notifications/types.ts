@@ -62,6 +62,11 @@ export interface AlertDeliveryRecord {
   readonly deliveredAt: number;
   /** Start of the current run of partial reads without this incident. */
   readonly absentSince?: number;
+  /**
+   * Set once an accepted row has outlived its severe incident while still owing an
+   * all-clear. Such a row no longer suppresses a push of the same incident.
+   */
+  readonly lapsedSince?: number;
 }
 
 export interface PushPayload {

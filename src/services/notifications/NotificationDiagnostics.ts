@@ -43,6 +43,7 @@ const ReplaySchema = Schema.Struct({
         locale: Schema.optional(UiLocaleSchema),
         status: Schema.Literals(["active_sent", "cleared_sent", "cleared_silent"]),
         deliveredAt: Schema.Number,
+        lapsedSince: Schema.optional(Schema.Number),
       }),
     ),
   ),

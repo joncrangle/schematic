@@ -396,7 +396,8 @@ export function createMemorySubscriptionRepository(
             if (
               existing.some(
                 (delivery) =>
-                  claim.localeScope === "*" || normalizeLocale(delivery.locale) === claim.locale,
+                  delivery.lapsedSince === undefined &&
+                  (claim.localeScope === "*" || normalizeLocale(delivery.locale) === claim.locale),
               )
             )
               return false;
@@ -595,6 +596,7 @@ interface RawDeliveryRow {
   delivered_at: number;
   locale?: string;
   absent_since?: number;
+  lapsed_since?: number;
 }
 
 const StoredFavouriteLineRefsSchema = Schema.Array(FavouriteLineRefSchema);
@@ -669,6 +671,7 @@ function ensureSubscriptionSchema(binding: D1DatabaseBinding, db = binding): Pro
       ["alert_deliveries", "locale", "TEXT NOT NULL DEFAULT 'en-CA'"],
       ["alert_deliveries", "terminal_at", "INTEGER NOT NULL DEFAULT 0"],
       ["alert_deliveries", "absent_since", "INTEGER NOT NULL DEFAULT 0"],
+      ["alert_deliveries", "lapsed_since", "INTEGER NOT NULL DEFAULT 0"],
       ["push_subscription_tombstones", "deleted_at", "INTEGER NOT NULL DEFAULT 0"],
     ] as const;
     for (const [table, columnName, definition] of columnsToEnsure) {
@@ -1209,8 +1212,8 @@ function makeSqlSubscriptionRepositoryService(
           const query = `
               INSERT INTO alert_deliveries (
                 id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id,
-                status, delivered_at, locale, terminal_at, absent_since
-              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                status, delivered_at, locale, terminal_at, absent_since, lapsed_since
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
               ON CONFLICT(agency_id, alert_id, subscription_id) DO UPDATE SET
                 incident_key = excluded.incident_key,
                 line_id = excluded.line_id,
@@ -1219,7 +1222,8 @@ function makeSqlSubscriptionRepositoryService(
                 delivered_at = excluded.delivered_at,
                 locale = excluded.locale,
                 terminal_at = excluded.terminal_at,
-                absent_since = excluded.absent_since
+                absent_since = excluded.absent_since,
+                lapsed_since = excluded.lapsed_since
             `;
           await db
             .prepare(query)
@@ -1236,6 +1240,7 @@ function makeSqlSubscriptionRepositoryService(
               normalizeLocale(delivery.locale),
               delivery.status === "active_sent" ? 0 : (terminalAt ?? delivery.deliveredAt),
               delivery.status === "active_sent" ? (delivery.absentSince ?? 0) : 0,
+              delivery.status === "active_sent" ? (delivery.lapsedSince ?? 0) : 0,
             )
             .run();
         },
@@ -1333,7 +1338,7 @@ function makeSqlSubscriptionRepositoryService(
               ? `NOT EXISTS (
                   SELECT 1 FROM alert_deliveries
                   WHERE agency_id = ? AND subscription_id = ? AND incident_key = ?
-                    AND status = 'active_sent' AND (? = '*' OR locale = ?)
+                    AND status = 'active_sent' AND lapsed_since = 0 AND (? = '*' OR locale = ?)
                 )`
               : `EXISTS (
                   SELECT 1 FROM alert_deliveries
@@ -1421,7 +1426,8 @@ function makeSqlSubscriptionRepositoryService(
                       delivered_at = excluded.delivered_at,
                       locale = excluded.locale,
                       terminal_at = 0,
-                      absent_since = 0
+                      absent_since = 0,
+                      lapsed_since = 0
                     RETURNING id
                   `)
                   .bind(
@@ -1592,7 +1598,7 @@ function makeSqlSubscriptionRepositoryService(
         try: async () => {
           await ensureSchema();
           const query = `
-              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since
+              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since
               FROM alert_deliveries
               WHERE agency_id = ? AND alert_id = ? AND subscription_id = ?
               LIMIT 1
@@ -1616,6 +1622,7 @@ function makeSqlSubscriptionRepositoryService(
             deliveredAt: row.delivered_at,
             locale: normalizeLocale(row.locale),
             absentSince: row.absent_since || undefined,
+            lapsedSince: row.lapsed_since || undefined,
           };
         },
         catch: (err) =>
@@ -1630,7 +1637,7 @@ function makeSqlSubscriptionRepositoryService(
         try: async () => {
           await ensureSchema();
           const query = `
-              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since
+              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since
               FROM alert_deliveries
               WHERE agency_id = ? AND alert_id = ?
             `;
@@ -1649,6 +1656,7 @@ function makeSqlSubscriptionRepositoryService(
             deliveredAt: row.delivered_at,
             locale: normalizeLocale(row.locale),
             absentSince: row.absent_since || undefined,
+            lapsedSince: row.lapsed_since || undefined,
           }));
         },
         catch: (err) =>
@@ -1663,7 +1671,7 @@ function makeSqlSubscriptionRepositoryService(
         try: async () => {
           await ensureSchema();
           const query = `
-              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since
+              SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since
               FROM alert_deliveries
               WHERE agency_id = ? AND subscription_id = ?
             `;
@@ -1682,6 +1690,7 @@ function makeSqlSubscriptionRepositoryService(
             deliveredAt: row.delivered_at,
             locale: normalizeLocale(row.locale),
             absentSince: row.absent_since || undefined,
+            lapsedSince: row.lapsed_since || undefined,
           }));
         },
         catch: (err) =>
@@ -1699,7 +1708,7 @@ function makeSqlSubscriptionRepositoryService(
               await ensureSchema();
               const result = await db
                 .prepare(`
-                  SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since
+                  SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since
                   FROM alert_deliveries
                   WHERE agency_id = ? AND status = 'active_sent' AND subscription_id IN (
                     SELECT value FROM json_each(?)
@@ -1719,6 +1728,7 @@ function makeSqlSubscriptionRepositoryService(
                 deliveredAt: row.delivered_at,
                 locale: normalizeLocale(row.locale),
                 absentSince: row.absent_since || undefined,
+                lapsedSince: row.lapsed_since || undefined,
               }));
             },
             catch: (err) =>

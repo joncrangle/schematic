@@ -25,13 +25,15 @@ const minute = (time: number | undefined) =>
 /**
  * Drops page notices another source already states with the same wording and period
  * for every listed route. The other copy keeps its structured effect and scope;
- * any difference, a trip-only copy or a weaker impact leaves both.
+ * any difference, a trip-only copy or a weaker impact leaves both. Each copy that
+ * replaces a notice is reported with it.
  */
 export function omitRepublishedNotices(
   notices: readonly GenericAlert[],
   others: readonly GenericAlert[],
   impactOf: (alert: GenericAlert) => Impact,
   openEndedEndTimestamp?: number,
+  onReplaced?: (notice: GenericAlert, copy: GenericAlert) => void,
 ): GenericAlert[] {
   return notices.filter((notice) => {
     const text = wording(notice);
@@ -52,6 +54,15 @@ export function omitRepublishedNotices(
           : minute(other.endsAt) === minute(notice.endsAt)) &&
         keepsImpact(impactOf(other), impactOf(notice)),
     );
-    return !notice.routeIds.every((route) => copies.some((copy) => copy.routeIds?.includes(route)));
+    const replaced = notice.routeIds.every((route) =>
+      copies.some((copy) => copy.routeIds?.includes(route)),
+    );
+    if (replaced) {
+      for (const copy of copies) {
+        if (copy.routeIds?.some((route) => notice.routeIds?.includes(route)))
+          onReplaced?.(notice, copy);
+      }
+    }
+    return !replaced;
   });
 }

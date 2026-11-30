@@ -12,6 +12,7 @@ import {
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
 import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import { alertStationReferences } from "~/domain/stationAlerts";
+import { periodsForAlert } from "~/domain/alerts/periods";
 import { isNetworkDisruption, isSevereNetworkDisruption } from "~/domain/networkAlerts";
 import {
   canonicalAlertRouteId,
@@ -497,6 +498,68 @@ function deliveryTargetStillPresent(
   return false;
 }
 
+/** The line or route a row's all-clear names; rows with neither share the generic one. */
+function deliveryTargetKey(target: Pick<AlertDeliveryRecord, "lineId" | "routeId">): string {
+  if (target.lineId) return `line:${normalizeIncidentId(target.lineId)}`;
+  if (target.routeId) return `route:${normalizeIncidentId(target.routeId)}`;
+  return "generic";
+}
+
+/** Whether a notice reaches a row's line or route, however this rider would have matched it. */
+function alertReachesTarget(
+  alert: AgencyAlert,
+  { lineId, routeId }: AlertDeliveryRecord,
+  routeIdNormalization?: RouteIdNormalization,
+): boolean {
+  // A severe network suspension silences rows earlier, so this covers a held notice.
+  if (alert.scope === "network" && alert.kind !== "accessibility") return true;
+  const names = (ids: readonly string[] | undefined, id: string) =>
+    ids?.some((candidate) => normalizeIncidentId(candidate) === normalizeIncidentId(id)) === true;
+  if (lineId) return names(alert.affectedLineIds, lineId);
+  if (!routeId) return false;
+  if (names(alert.affectedRouteIds, routeId)) return true;
+  // A held notice may be upcoming, which the route matcher would otherwise skip.
+  const current: AgencyAlert = {
+    ...alert,
+    lifecycle: "active",
+    kind: alert.kind === "upcoming" ? "information" : alert.kind,
+  };
+  return matchAlertsForSubscribedRoute(routeId, [current], routeIdNormalization).length > 0;
+}
+
+/** Every listed notice, under its own ID and under each ID merged into it. */
+function listedAlertsById(
+  alerts: readonly AgencyAlert[],
+): ReadonlyMap<string, readonly AgencyAlert[]> {
+  const listed = new Map<string, AgencyAlert[]>();
+  for (const alert of alerts) {
+    for (const id of [alert.id, ...(alert.mergedAlertIds ?? [])]) {
+      listed.set(id, [...(listed.get(id) ?? []), alert]);
+    }
+  }
+  return listed;
+}
+
+/**
+ * A listed notice has not ended, whatever it rates now. An upcoming one counts only
+ * while no window has ended since the push, so a postponed start holds and the gap
+ * after a published window does not.
+ */
+function isStillPublished(
+  delivery: AlertDeliveryRecord,
+  listed: readonly AgencyAlert[],
+  now: number,
+): boolean {
+  return listed.some(
+    (alert) =>
+      alert.lifecycle === "active" ||
+      (alert.lifecycle === "upcoming" &&
+        !periodsForAlert(alert).some(
+          ({ endsAt }) => endsAt !== undefined && endsAt <= now && endsAt > delivery.deliveredAt,
+        )),
+  );
+}
+
 /**
  * A source that never reads complete cannot prove an incident ended, so a lasting
  * absence retires its row without an all-clear and a recurrence pushes again.
@@ -778,6 +841,7 @@ export function createLiveAlertEvaluatorService(
             const currentSevereAlertIds = new Set(severeAlerts.map((alert) => alert.id));
             const isNetworkSuspended = severeAlerts.some(isSevereNetworkDisruption);
             const isNetworkDisrupted = snapshot.alerts.some(isNetworkDisruption);
+            const listedAlerts = listedAlertsById(snapshot.alerts);
             const currentSevereSnapshot: SevereSnapshotEvidence = {
               severeAlerts,
               severeIncidentKeys: currentSevereIncidentKeys,
@@ -799,6 +863,8 @@ export function createLiveAlertEvaluatorService(
               const notificationCopy = getLocaleMessages(subscriptionLocale).notifications;
               const acceptedIncidentKeys = new Set<string>();
               const acceptedAlertIds = new Set<string>();
+              const acceptedTargets = new Set<string>();
+              const clearedIncidentKeys = new Set<string>();
               // Check if any commute schedule is currently active
               const isCommuteActive = sub.commuteSchedules.some((s) =>
                 isScheduleActive(s, sub.timezone, now),
@@ -830,6 +896,97 @@ export function createLiveAlertEvaluatorService(
               const previousDeliveries = deliveriesBySubscription.get(sub.id) ?? [];
               // Rows a partial read may recover or clear: none.
               const clearableDeliveries = isPartialRead ? [] : previousDeliveries;
+              const isStillSevere = (delivery: AlertDeliveryRecord) =>
+                currentSevereIncidentKeys.has(delivery.incidentKey) ||
+                currentSevereAlertIds.has(delivery.alertId);
+              // Kept by its ID alone: the notice now states another incident.
+              const isRewritten = (delivery: AlertDeliveryRecord) =>
+                currentSevereAlertIds.has(delivery.alertId) &&
+                !currentSevereIncidentKeys.has(delivery.incidentKey);
+              // Rows whose notice is still listed but no longer severe under its own ID.
+              const heldDeliveries = new Set(
+                clearableDeliveries.filter(
+                  (delivery) =>
+                    delivery.status === "active_sent" &&
+                    !currentSevereAlertIds.has(delivery.alertId) &&
+                    isStillPublished(delivery, listedAlerts.get(delivery.alertId) ?? [], now) &&
+                    subscriptionStillFavouritesDeliveryTarget(delivery, sub, snapshot.agencyId),
+                ),
+              );
+              // One all-clear closes every row of its key, so a key waits for all its listed
+              // rows. Built on first use, which follows any push that replaced one.
+              let listedKeys: ReadonlySet<string> | undefined;
+              const isHeld = (delivery: AlertDeliveryRecord) => {
+                listedKeys ??= new Set(
+                  clearableDeliveries
+                    .filter(
+                      (row) =>
+                        heldDeliveries.has(row) ||
+                        (currentSevereAlertIds.has(row.alertId) &&
+                          !acceptedAlertIds.has(row.alertId)),
+                    )
+                    .map((row) => row.incidentKey),
+                );
+                return heldDeliveries.has(delivery) || listedKeys.has(delivery.incidentKey);
+              };
+              // Rows this pass has already written, which a later release must not overwrite.
+              const settledDeliveries = new Set<AlertDeliveryRecord>();
+              const closeSilently = (delivery: AlertDeliveryRecord) =>
+                Effect.suspend(() => {
+                  settledDeliveries.add(delivery);
+                  return isolateStorageFailure(
+                    repository.recordDelivery({ ...delivery, status: "cleared_silent" }, now),
+                  );
+                });
+              // A row whose notice this language still lists can send its all-clear here.
+              const moveToLocale = (delivery: AlertDeliveryRecord) =>
+                isolateStorageFailure(
+                  repository.recordDelivery(
+                    {
+                      ...delivery,
+                      locale: subscriptionLocale,
+                      lapsedSince: delivery.lapsedSince ?? now,
+                    },
+                    now,
+                  ),
+                );
+              // The row still owes an all-clear, but must not suppress the next push.
+              const keepLapsed = (delivery: AlertDeliveryRecord) =>
+                Effect.suspend(() => {
+                  settledDeliveries.add(delivery);
+                  return delivery.lapsedSince === undefined
+                    ? isolateStorageFailure(
+                        repository.recordDelivery({ ...delivery, lapsedSince: now }, now),
+                      )
+                    : Effect.void;
+                });
+              // A rejected or backed-off recipient skips rows whose incident key has already
+              // left the severe set. Best effort, so it never fails the other recipients.
+              const releaseUnsent = Effect.suspend(() =>
+                Effect.forEach(
+                  clearableDeliveries.filter(
+                    (delivery) =>
+                      delivery.status === "active_sent" &&
+                      delivery.lapsedSince === undefined &&
+                      normalizeLocale(delivery.locale) === subscriptionLocale &&
+                      !currentSevereIncidentKeys.has(delivery.incidentKey) &&
+                      !acceptedAlertIds.has(delivery.alertId) &&
+                      !clearedIncidentKeys.has(delivery.incidentKey) &&
+                      !settledDeliveries.has(delivery),
+                  ),
+                  (delivery) =>
+                    repository.recordDelivery({ ...delivery, lapsedSince: now }, now).pipe(
+                      Effect.catchTag("SubscriptionStorageError", () =>
+                        Effect.sync(() =>
+                          logger.warn("AlertEvaluator: delivery not released", {
+                            agencyId: snapshot.agencyId,
+                          }),
+                        ),
+                      ),
+                    ),
+                  { discard: true },
+                ),
+              );
               // Reconcile old-language evidence against the complete live
               // state before the commute gate. A localized notification may
               // have been rejected, so delivery success cannot decide whether
@@ -838,8 +995,13 @@ export function createLiveAlertEvaluatorService(
               // recipient-target match for legacy content keys.
               for (const delivery of clearableDeliveries) {
                 if (
-                  delivery.status === "active_sent" &&
-                  normalizeLocale(delivery.locale) !== subscriptionLocale &&
+                  delivery.status !== "active_sent" ||
+                  normalizeLocale(delivery.locale) === subscriptionLocale
+                )
+                  continue;
+                if (heldDeliveries.has(delivery)) {
+                  yield* moveToLocale(delivery);
+                } else if (
                   !deliveryTargetStillPresent(
                     delivery,
                     currentSevereSnapshot,
@@ -848,11 +1010,11 @@ export function createLiveAlertEvaluatorService(
                     evaluationOptions.routeIdNormalization,
                   )
                 ) {
-                  yield* isolateStorageFailure(
-                    repository.recordDelivery({ ...delivery, status: "cleared_silent" }, now),
-                  );
-                  if (recipientStorageFailed) break;
+                  yield* currentSevereAlertIds.has(delivery.alertId)
+                    ? moveToLocale(delivery)
+                    : closeSilently(delivery);
                 }
+                if (recipientStorageFailed) break;
               }
               if (recipientStorageFailed) continue recipientLoop;
               if (!isCommuteActive) {
@@ -865,12 +1027,13 @@ export function createLiveAlertEvaluatorService(
                   if (
                     delivery.status === "active_sent" &&
                     normalizeLocale(delivery.locale) === subscriptionLocale &&
-                    !currentSevereIncidentKeys.has(delivery.incidentKey) &&
-                    !currentSevereAlertIds.has(delivery.alertId)
+                    (!isStillSevere(delivery) || isRewritten(delivery)) &&
+                    // A held row waits for an open window rather than lose its all-clear.
+                    delivery.lapsedSince === undefined
                   ) {
-                    yield* isolateStorageFailure(
-                      repository.recordDelivery({ ...delivery, status: "cleared_silent" }, now),
-                    );
+                    yield* isRewritten(delivery) || isHeld(delivery)
+                      ? keepLapsed(delivery)
+                      : closeSilently(delivery);
                     if (recipientStorageFailed) break;
                   }
                 }
@@ -880,6 +1043,7 @@ export function createLiveAlertEvaluatorService(
               }
               if ((sub.pushRetryAt ?? 0) > now) {
                 emit({ stage: "skip", reason: "push-backoff" });
+                yield* releaseUnsent;
                 markRecipientProcessed(sub);
                 continue;
               }
@@ -893,6 +1057,7 @@ export function createLiveAlertEvaluatorService(
                   .filter(
                     (d) =>
                       d.status === "active_sent" &&
+                      d.lapsedSince === undefined &&
                       (normalizeLocale(d.locale) === subscriptionLocale ||
                         declaredIncidentKeys.has(d.incidentKey)),
                   )
@@ -1066,6 +1231,7 @@ export function createLiveAlertEvaluatorService(
                               seenIncidentKeys.add(incidentKey);
                               acceptedIncidentKeys.add(incidentKey);
                               acceptedAlertIds.add(alert.id);
+                              acceptedTargets.add(deliveryTargetKey(match));
                               const delivery: AlertDeliveryClaimOutcome = {
                                 id: `del_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
                                 agencyId: snapshot.agencyId,
@@ -1125,6 +1291,7 @@ export function createLiveAlertEvaluatorService(
                 continue;
               }
               if (isRecipientBackedOff) {
+                yield* releaseUnsent;
                 markRecipientProcessed(sub);
                 continue;
               }
@@ -1136,6 +1303,38 @@ export function createLiveAlertEvaluatorService(
               // One all-clear per incident: id churn can leave several rows
               // for the same content hash behind (one per upstream id).
               const attemptedRecoveryIncidentKeys = new Set<string>();
+              // One all-clear per line or route, however many of its rows end together.
+              const attemptedRecoveryTargets = new Set<string>();
+              const clearedTargets = new Set<string>();
+              const heldTargets = new Set(Array.from(heldDeliveries, deliveryTargetKey));
+              const heldNotices = Array.from(heldDeliveries).flatMap(
+                (held) => listedAlerts.get(held.alertId) ?? [],
+              );
+              const isStillReached = (delivery: AlertDeliveryRecord) => {
+                if (!delivery.lineId && !delivery.routeId) return heldDeliveries.size > 0;
+                const reaches = (alert: AgencyAlert) =>
+                  alertReachesTarget(alert, delivery, evaluationOptions.routeIdNormalization);
+                return (
+                  heldTargets.has(deliveryTargetKey(delivery)) ||
+                  severeAlerts.some(reaches) ||
+                  heldNotices.some(reaches)
+                );
+              };
+              // Whether another outstanding row will send this target's all-clear later.
+              const isCarried = (delivery: AlertDeliveryRecord) => {
+                const target = deliveryTargetKey(delivery);
+                return (
+                  acceptedTargets.has(target) ||
+                  activeDeliveries.some(
+                    (other) =>
+                      other.alertId !== delivery.alertId &&
+                      !acceptedAlertIds.has(other.alertId) &&
+                      normalizeLocale(other.locale) === subscriptionLocale &&
+                      deliveryTargetKey(other) === target &&
+                      (isStillSevere(other) || isHeld(other)),
+                  )
+                );
+              };
 
               for (const prevDelivery of activeDeliveries) {
                 if (normalizeLocale(prevDelivery.locale) !== subscriptionLocale) {
@@ -1146,36 +1345,48 @@ export function createLiveAlertEvaluatorService(
                   // silently so it cannot create a false recovery push.
                   if (acceptedIncidentKeys.has(prevDelivery.incidentKey)) {
                     // A successful localized send under this upstream ID
-                    // replaced the old row. Other same-incident rows remain
-                    // old-language evidence and can be retired silently.
-                    if (acceptedAlertIds.has(prevDelivery.alertId)) continue;
-                    yield* isolateStorageFailure(
-                      repository.recordDelivery(
-                        {
-                          ...prevDelivery,
-                          status: "cleared_silent",
-                        },
-                        now,
-                      ),
-                    );
+                    // replaced the old row. Other same-incident rows are retired
+                    // silently unless this language still lists their notice.
+                    if (
+                      acceptedAlertIds.has(prevDelivery.alertId) ||
+                      heldDeliveries.has(prevDelivery)
+                    )
+                      continue;
+                    yield* currentSevereAlertIds.has(prevDelivery.alertId)
+                      ? moveToLocale(prevDelivery)
+                      : closeSilently(prevDelivery);
                     if (recipientStorageFailed) break;
                   }
                   continue;
                 }
-                const stillActiveByKey = currentSevereIncidentKeys.has(prevDelivery.incidentKey);
-                const stillActiveById = currentSevereAlertIds.has(prevDelivery.alertId);
                 // If the incident's content hash left the active set, send recovery notification
-                if (stillActiveByKey || stillActiveById) {
+                if (isStillSevere(prevDelivery)) {
                   // Keep prior locale evidence until the active pass records a
                   // successful delivery in this locale. A rejected push must
                   // never turn old-language history into a recovery baseline
                   // for a notification the rider did not receive.
+                  if (isRewritten(prevDelivery) && !acceptedAlertIds.has(prevDelivery.alertId)) {
+                    yield* keepLapsed(prevDelivery);
+                    if (recipientStorageFailed) break;
+                  }
                   continue;
                 }
                 // The active loop may have re-recorded this upstream id under
                 // a new key this same tick (headline rewrite); do not recover a
                 // row already replaced by the active pass.
                 if (acceptedAlertIds.has(prevDelivery.alertId)) continue;
+                // An earlier row's all-clear covers every row of this incident.
+                if (attemptedRecoveryIncidentKeys.has(prevDelivery.incidentKey)) continue;
+                const isFavourite = subscriptionStillFavouritesDeliveryTarget(
+                  prevDelivery,
+                  sub,
+                  snapshot.agencyId,
+                );
+                if (isFavourite && isHeld(prevDelivery)) {
+                  yield* keepLapsed(prevDelivery);
+                  if (recipientStorageFailed) break;
+                  continue;
+                }
                 // A row with no target may stand for any of the rider's favourites.
                 const isUntargeted = !prevDelivery.lineId && !prevDelivery.routeId;
                 const isStillDisrupted =
@@ -1192,23 +1403,32 @@ export function createLiveAlertEvaluatorService(
                           ).matches,
                       )));
                 // Close every silenced row so none can suppress a recurrence.
-                if (
-                  isStillDisrupted ||
-                  !subscriptionStillFavouritesDeliveryTarget(prevDelivery, sub, snapshot.agencyId)
-                ) {
-                  yield* isolateStorageFailure(
-                    repository.recordDelivery(
-                      {
-                        ...prevDelivery,
-                        status: "cleared_silent",
-                      },
-                      now,
-                    ),
-                  );
+                if (!isFavourite || isStillDisrupted) {
+                  // A held row waits out the disruption rather than lose its all-clear.
+                  if (isFavourite && prevDelivery.lapsedSince !== undefined) continue;
+                  yield* closeSilently(prevDelivery);
                   if (recipientStorageFailed) break;
                   continue;
                 }
-                if (attemptedRecoveryIncidentKeys.has(prevDelivery.incidentKey)) continue;
+                const target = deliveryTargetKey(prevDelivery);
+                if (isStillReached(prevDelivery)) {
+                  yield* isCarried(prevDelivery)
+                    ? closeSilently(prevDelivery)
+                    : keepLapsed(prevDelivery);
+                  if (recipientStorageFailed) break;
+                  continue;
+                }
+                if (clearedTargets.has(target)) {
+                  yield* closeSilently(prevDelivery);
+                  if (recipientStorageFailed) break;
+                  continue;
+                }
+                if (attemptedRecoveryTargets.has(target)) {
+                  yield* keepLapsed(prevDelivery);
+                  if (recipientStorageFailed) break;
+                  continue;
+                }
+                attemptedRecoveryTargets.add(target);
                 attemptedRecoveryIncidentKeys.add(prevDelivery.incidentKey);
                 const recoveryRecord: AlertDeliveryClaimOutcome = {
                   id: `del_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
@@ -1291,6 +1511,8 @@ export function createLiveAlertEvaluatorService(
                               isSubPruned = true;
                             } else if (result.success) {
                               clearedPushesSent++;
+                              clearedTargets.add(target);
+                              clearedIncidentKeys.add(prevDelivery.incidentKey);
                               // The history still reads active_sent until the
                               // owner-checked outcome lands, so competing
                               // evaluations cannot infer a recovery from a
@@ -1334,6 +1556,7 @@ export function createLiveAlertEvaluatorService(
                 break recipientLoop;
               }
               if (isRecipientBackedOff) {
+                yield* releaseUnsent;
                 markRecipientProcessed(sub);
                 continue;
               }

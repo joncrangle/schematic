@@ -129,17 +129,31 @@ key, because publishers change upstream IDs between fetches:
   `v2-` key uses only agency, language group, and the captured operator
   identifier, so translated variants share dedupe and recovery state.
 
-One incident may occupy several rows. The evaluator sends one push and one
-all-clear per key per pass. Only `active_sent` rows suppress delivery, so an
-incident that clears and recurs pushes again.
+One incident may occupy several rows. The evaluator sends one push per key per
+pass, and at most one all-clear per key and per line or route. Only
+`active_sent` rows without `lapsed_since` suppress delivery, so an incident that
+ends and recurs pushes again.
 
 **Recovery.** A complete live snapshot updates incident state even when a
-subscriber's commute window is closed. A delivered incident absent from that
-snapshot becomes `cleared_silent`, with no recovery push, which releases dedupe
-for a later recurrence. Recovery requires both the incident key and its upstream
-ID to be absent from the current severe set; a headline rewritten under the
-same ID is not an all-clear. Stale or unavailable snapshots neither dispatch nor
-change the ledger. Transport failures leave the delivery unchanged for retry.
+subscriber's commute window is closed. A delivered incident that has ended by
+then becomes `cleared_silent`, with no recovery push, which releases dedupe for
+a later recurrence. Recovery requires both the incident key and its upstream ID
+to be absent from the current severe set; a headline rewritten under the same ID
+is not an all-clear. Stale or unavailable snapshots neither dispatch nor change
+the ledger. Transport failures leave the delivery unchanged for retry.
+
+**Held rows.** An all-clear must not announce service that is still disrupted,
+so a row that has left the severe set can stay `active_sent`:
+
+- Its notice is still published under the same upstream ID, or merged into
+  another notice, and has not ended: it now rates below severe, names only
+  trips, or had its start postponed.
+- Another severe notice, or a held one, still reaches its line or route. The row
+  is instead closed as `cleared_silent` when another outstanding row for that
+  target will send the all-clear.
+
+A held row records `lapsed_since`. It still owes an all-clear, but no longer
+suppresses a push, so the incident notifies again if it turns severe again.
 
 **Subscription write ordering.** Subscription updates and healing deletes carry
 a monotonic browser `policyRevision`, persisted in LocalStorage and advanced

@@ -2232,6 +2232,8 @@ export const GenericAlertSchema = Schema.Struct({
   updatedAt: NonNegativeFiniteNumberSchema,
   /** Set while every copy comes from a source declaring partial coverage; Core owns it. */
   partialSourceOnly: Schema.optional(Schema.Literal(true)),
+  /** IDs of the notices merged into this one, which are therefore still published; Core owns it. */
+  mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
 }).check(
   Schema.makeFilter((alert) =>
     alert.endsAt === undefined || alert.endsAt >= alert.startsAt
@@ -2353,6 +2355,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   updatedAt: NonNegativeFiniteNumberSchema,
   /** Every copy comes from a partial-coverage source, so a partial read only displays it. */
   partialSourceOnly: Schema.optional(Schema.Literal(true)),
+  /** Source IDs merged into this alert; the snapshot wire drops them. */
+  mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
 }).check(
   Schema.makeFilter((alert) =>
     alert.endsAt === undefined || alert.endsAt >= alert.startsAt

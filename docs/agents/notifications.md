@@ -83,7 +83,8 @@ evaluation time rather than using today's already-expired snapshot to explain
 yesterday's eligibility. Each file is limited to 5 MiB; replay accepts at most
 1,000 alerts and 1,000 delivery rows. Omit `--deliveries` for an empty baseline.
 For dedupe/recovery, export only that subscription's rows with `agencyId`,
-`alertId`, `incidentKey`, `status`, `deliveredAt`, and optional `lineId`/`routeId`.
+`alertId`, `incidentKey`, `status`, `deliveredAt`, and optional `lineId`,
+`routeId`, and `lapsedSince`.
 The command's accepted pushes are hypothetical mock results.
 
 ## Production correlation
@@ -144,9 +145,9 @@ tracks that time separately from `delivered_at`, which remains the last accepted
 push time for `cleared_silent`. Existing terminal rows without `terminal_at`
 use `delivered_at` as their best available age. The 30-day window supports recent
 incident review and replay while bounding cleared-row storage. Active incidents
-have no age limit because they still suppress duplicate pushes and may need a
-silent recovery after the next complete snapshot; only a sustained absence from
-partial reads retires one. The first cleanup after
+have no age limit because they still suppress duplicate pushes, or owe a held
+all-clear, and may need a silent recovery after the next complete snapshot; only
+a sustained absence from partial reads retires one. The first cleanup after
 rollout may remove a backlog of old terminal rows; those deletions and index
 maintenance count toward D1's billed row writes.
 
@@ -192,7 +193,7 @@ the affected subscription ID, obtained from the rider's existing registration:
 bunx wrangler d1 execute DB_NOTIFICATIONS --remote --command \
   "SELECT timezone, favourite_lines_json, favourite_stations_json, favourite_routes_json, commute_schedules_json FROM push_subscriptions WHERE id = '<subscription-id>'"
 bunx wrangler d1 execute DB_NOTIFICATIONS --remote --command \
-  "SELECT agency_id, alert_id, incident_key, line_id, route_id, status, delivered_at FROM alert_deliveries WHERE subscription_id = '<subscription-id>' AND agency_id = 'ttc' ORDER BY delivered_at DESC LIMIT 100"
+  "SELECT agency_id, alert_id, incident_key, line_id, route_id, status, delivered_at, lapsed_since FROM alert_deliveries WHERE subscription_id = '<subscription-id>' AND agency_id = 'ttc' ORDER BY delivered_at DESC LIMIT 100"
 ```
 
 Project these facts into the replay schema locally. Do not select or print
@@ -242,11 +243,44 @@ subscriber whatever the number of favourites or lines, records no line or route,
 and uses the generic target. These sends spend the same query budget as any
 other, so a large recipient set drains over successive ticks.
 
-Some departed incidents are recorded `cleared_silent` inside a commute window.
-Any incident that leaves the feed while a severe network disruption is current is
-silenced. A delivery with no line or route is also silenced while any network
-disruption, degraded included, is current or any severe alert still matches the
-subscriber. A silenced row gets no later all-clear, and a recurrence pushes again.
+A complete live read holds a delivered row, sending no all-clear and keeping it
+`active_sent`, while either of these applies:
+
+- Its upstream ID is still listed, directly or merged into another notice, and
+  the notice is active: rated below severe, trip-only, or merged. An upcoming
+  notice also holds the row unless one of its windows ended after the push, so a
+  postponed start holds and the gap between published windows recovers. A row
+  sharing an incident key with a held row, or with a row whose upstream ID is
+  still severe, is held with it.
+- A severe or held notice still reaches the row's line or route, and no other
+  outstanding row for that target can send the all-clear. A held network-scope
+  notice reaches every target. A row with no line or route waits for every held
+  row.
+
+Normal recovery applies on the first complete read where nothing holds the row.
+A notice the operator edits to say service resumed, but leaves published under
+the same ID, therefore delays the all-clear until it is removed or ends.
+
+A held row records `lapsed_since`. It no longer suppresses a push, so a notice
+that turns severe again notifies again, under the same or a new upstream ID. A
+held row also keeps its all-clear through a closed commute window and through the
+disruptions that silence other rows, and sends it afterwards.
+
+A push rejection, or a recipient still backing off, skips the rest of that
+recipient's recovery. Rows whose incident has already left the severe set are
+recorded as held, so they cannot suppress its return and their all-clear is
+retried.
+
+Other rows are recorded `cleared_silent` inside a commute window. A row closes
+that way while a severe or held notice reaches its line or route and another
+outstanding row for the target, such as the second notice on a route, will send
+the all-clear. Rows for one target that end together send one all-clear and close
+the rest. One all-clear also closes every row with its incident key. A row that
+was never held is silenced when its incident ends while a severe network
+disruption is current. A delivery with no line or route is also silenced while any
+network disruption, degraded included, is current or any severe alert still
+matches the subscriber. A silenced row gets no later all-clear, and a recurrence
+pushes again.
 
 Recovery requires a complete live snapshot. A partial read means coverage is
 incomplete: a source declares `coverage: "partial"`, a feed dropped malformed
@@ -309,7 +343,15 @@ policy; reload the current app to reconcile it.
 
 A rewritten severe active alert with the same upstream ID is still outstanding
 even if its replacement push fails. Neither recovery delivery nor closed-window
-bookkeeping treats a changed headline as evidence of resumed service.
+bookkeeping treats a changed headline as evidence of resumed service. Its row is
+recorded as held, so the earlier wording can notify again if it returns.
+
+After a language change, a row whose upstream ID the new feed still lists moves
+to the new language instead of being retired, and sends its all-clear there. Any
+other row in the previous language closes silently once its incident leaves the
+rider's feed, even if it had closed other rows for the same target, so no
+all-clear may follow. Sending the same notice again under another line or route
+replaces its row, and the earlier target then gets no all-clear.
 
 Push rejection state lives in `push_subscription_retry_state`, separate from
 accepted delivery history. Each subscription has a consecutive retry count, a
