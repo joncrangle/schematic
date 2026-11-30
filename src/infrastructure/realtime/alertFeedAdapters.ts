@@ -992,13 +992,7 @@ const webAdapter = (
         if (source.type === "web" && source.parser === "opencities-notices") {
           return Effect.try({
             try: () => ({
-              feed: decodeOpenCitiesNotices(
-                decodeAlertText(bytes),
-                url,
-                ctx.now(),
-                ctx.timeZone,
-                source.maxAgeMinutes,
-              ),
+              feed: decodeOpenCitiesNotices(decodeAlertText(bytes), url, ctx.now(), ctx.timeZone),
               pageUrls: [],
             }),
             catch: (cause) =>

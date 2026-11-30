@@ -45,7 +45,7 @@ const plain = (node: Element) => stripHtml(serializeOuter(node)).replace(/\s+/gu
  * whose every end phrase names the same full date counts; anything else, or text
  * saying the end moved or is unknown, stays open.
  */
-export function statedEnd(text: string, timeZone: string): number | null | undefined {
+function statedEnd(text: string, timeZone: string): number | null | undefined {
   if (OPEN_WORD.test(text)) return undefined;
   const days = new Set<string>();
   for (const word of text.matchAll(END_WORD)) {

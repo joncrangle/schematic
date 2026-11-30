@@ -59,7 +59,7 @@ pub(super) fn is_complete(html: &str) -> bool {
 }
 
 /// `Some(Err(()))` is an impossible date; `None` leaves the notice open.
-pub(super) fn stated_end(text: &str, zone: Zone) -> Option<Result<i64, ()>> {
+fn stated_end(text: &str, zone: Zone) -> Option<Result<i64, ()>> {
     if ascii_regex(r"\b(?:extended|originally|ongoing|indefinitely)\b").is_match(text) {
         return None;
     }

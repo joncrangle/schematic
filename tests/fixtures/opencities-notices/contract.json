@@ -1,67 +1,87 @@
 {
   "source": "https://transit.example.test/news",
   "timeZone": "America/Los_Angeles",
-  "maxAgeMinutes": 129600,
   "cases": [
     {
-      "name": "caps a listed notice at the maximum age",
-      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"><div class=\"list-item-container homepage-show\"><article><a href=\"/news/detour\"><h2 class=\"list-item-title\">\nCedar Street detour\n</h2><p class=\"oc-thumbnail-image\"><img src=\"/t.jpg\" alt=\"\"/></p><p class=\"published-on small-text\">Published on March 2, 2026</p><p>Buses use Birch Road.</p><p class=\"tagged-as-list\"><span class=\"label\">Tagged as:&nbsp;</span>Rider Alerts</p></a></article></div></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 1</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
+      "name": "keeps every listed notice open and network-wide whatever its wording",
+      "html": "<!doctype html><html><body><div id=\"main-content\"><h1 class=\"oc-page-title\">News</h1><div class=\"news-list-container\"><div class=\"list-item-container\"><article><a href=\"/news/dated-end\"><h2 class=\"list-item-title\">dated-end</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Detour through December 5, 2026.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/past-end\"><h2 class=\"list-item-title\">past-end</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Closed through March 1, 2026.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/open-ended\"><h2 class=\"list-item-title\">open-ended</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Detour until further notice.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss\"><h2 class=\"list-item-title\">loss</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 is suspended. No weekend service.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/mild\"><h2 class=\"list-item-title\">mild</h2><p class=\"published-on\">Published on March 2, 2026</p><p>We are hiring drivers.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/span\"><h2 class=\"list-item-title\">span</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Work between Oak Road and Elm Street affects Route 3 stop #12.</p></a></article></div></div></div></body></html>",
       "notices": [
         {
-          "id": "https://transit.example.test/news/detour",
-          "title": "Cedar Street detour",
-          "description": "Buses use Birch Road.\n[Notice](https://transit.example.test/news/detour)",
+          "id": "https://transit.example.test/news/dated-end",
+          "title": "dated-end",
+          "description": "Detour through December 5, 2026.\n[Notice](https://transit.example.test/news/dated-end)",
           "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "endsAt": 1780214400000,
-          "stopScoped": false
-        }
-      ]
-    },
-    {
-      "name": "ends a notice after its stated last day",
-      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"><div class=\"list-item-container homepage-show\"><article><a href=\"/news/closure\"><h2 class=\"list-item-title\">\nHoliday change\n</h2><p class=\"oc-thumbnail-image\"><img src=\"/t.jpg\" alt=\"\"/></p><p class=\"published-on small-text\">Published on March 2, 2026</p><p>Reduced trips through Sunday, March 8, 2026.</p><p class=\"tagged-as-list\"><span class=\"label\">Tagged as:&nbsp;</span>Rider Alerts</p></a></article></div></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 1</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
-      "notices": [
-        {
-          "id": "https://transit.example.test/news/closure",
-          "title": "Holiday change",
-          "description": "Reduced trips through Sunday, March 8, 2026.\n[Notice](https://transit.example.test/news/closure)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "endsAt": 1773039600000,
-          "stopScoped": false
-        }
-      ]
-    },
-    {
-      "name": "keeps an open-ended notice while listed",
-      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"><div class=\"list-item-container homepage-show\"><article><a href=\"/news/open\"><h2 class=\"list-item-title\">\nBridge work\n</h2><p class=\"oc-thumbnail-image\"><img src=\"/t.jpg\" alt=\"\"/></p><p class=\"published-on small-text\">Published on March 2, 2026</p><p>Detour until further notice.</p><p class=\"tagged-as-list\"><span class=\"label\">Tagged as:&nbsp;</span>Rider Alerts</p></a></article></div></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 1</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
-      "notices": [
-        {
-          "id": "https://transit.example.test/news/open",
-          "title": "Bridge work",
-          "description": "Detour until further notice.\n[Notice](https://transit.example.test/news/open)",
-          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
           "startsAt": 1772438400000,
           "routeIds": [],
           "stopScoped": false
-        }
-      ]
-    },
-    {
-      "name": "reads words between no and service as lost service",
-      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"><div class=\"list-item-container homepage-show\"><article><a href=\"/news/none\"><h2 class=\"list-item-title\">\nStorm notice\n</h2><p class=\"oc-thumbnail-image\"><img src=\"/t.jpg\" alt=\"\"/></p><p class=\"published-on small-text\">Published on March 2, 2026</p><p>There is no Route 7 weekend service.</p><p class=\"tagged-as-list\"><span class=\"label\">Tagged as:&nbsp;</span>Rider Alerts</p></a></article></div></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 1</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
-      "notices": [
+        },
         {
-          "id": "https://transit.example.test/news/none",
-          "title": "Storm notice",
-          "description": "There is no Route 7 weekend service.\n[Notice](https://transit.example.test/news/none)",
-          "effect": "NO_SERVICE",
+          "id": "https://transit.example.test/news/past-end",
+          "title": "past-end",
+          "description": "Closed through March 1, 2026.\n[Notice](https://transit.example.test/news/past-end)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
           "startsAt": 1772438400000,
           "routeIds": [],
-          "endsAt": 1780214400000,
+          "stopScoped": false
+        },
+        {
+          "id": "https://transit.example.test/news/open-ended",
+          "title": "open-ended",
+          "description": "Detour until further notice.\n[Notice](https://transit.example.test/news/open-ended)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        },
+        {
+          "id": "https://transit.example.test/news/loss",
+          "title": "loss",
+          "description": "Route 3 is suspended. No weekend service.\n[Notice](https://transit.example.test/news/loss)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        },
+        {
+          "id": "https://transit.example.test/news/mild",
+          "title": "mild",
+          "description": "We are hiring drivers.\n[Notice](https://transit.example.test/news/mild)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        },
+        {
+          "id": "https://transit.example.test/news/span",
+          "title": "span",
+          "description": "Work between Oak Road and Elm Street affects Route 3 stop #12.\n[Notice](https://transit.example.test/news/span)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
           "stopScoped": false
         }
       ]
@@ -76,25 +96,12 @@
           "title": "Stop moved",
           "description": "Use the next corner.\n[Notice](https://transit.example.test/news/undated)",
           "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
           "startsAt": 0,
           "routeIds": [],
-          "stopScoped": false
-        }
-      ]
-    },
-    {
-      "name": "marks an end before the posting partial",
-      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"><div class=\"list-item-container homepage-show\"><article><a href=\"/news/past\"><h2 class=\"list-item-title\">\nOld end\n</h2><p class=\"oc-thumbnail-image\"><img src=\"/t.jpg\" alt=\"\"/></p><p class=\"published-on small-text\">Published on March 2, 2026</p><p>Closed through March 1, 2026.</p><p class=\"tagged-as-list\"><span class=\"label\">Tagged as:&nbsp;</span>Rider Alerts</p></a></article></div></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 1</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
-      "partial": true,
-      "notices": [
-        {
-          "id": "https://transit.example.test/news/past",
-          "title": "Old end",
-          "description": "Closed through March 1, 2026.\n[Notice](https://transit.example.test/news/past)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "endsAt": 1780214400000,
           "stopScoped": false
         }
       ]
@@ -113,6 +120,10 @@
           "title": "Rider Alerts",
           "description": "Route 3 is suspended today.\n[Notice](https://transit.example.test/news)",
           "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
           "startsAt": 0,
           "routeIds": [],
           "stopScoped": false
@@ -128,6 +139,10 @@
           "title": "Rider Alerts",
           "description": "All service suspended\n[Notice](https://transit.example.test/news)",
           "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
           "startsAt": 0,
           "routeIds": [],
           "stopScoped": false
@@ -144,378 +159,13 @@
           "title": "Rider Alerts",
           "description": "[Notice](https://transit.example.test/news)",
           "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
           "startsAt": 0,
           "routeIds": [],
           "stopScoped": false
-        }
-      ]
-    },
-    {
-      "name": "leaves a notice open when it may outlast its stated end",
-      "html": "<!doctype html><html><body><div id=\"main-content\"><h1 class=\"oc-page-title\">News</h1><div class=\"news-list-container\"><div class=\"list-item-container\"><article><a href=\"/news/unpaired-start\"><h2 class=\"list-item-title\">unpaired-start</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Stop closed starting March 3. Fare promo runs through March 5, 2026.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/second-start\"><h2 class=\"list-item-title\">second-start</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 detours from March 3 through March 5, 2026 and Route 4 detours starting March 7.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/later-range\"><h2 class=\"list-item-title\">later-range</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Detour through March 5, 2026. Route 4 detours March 7 to April 9.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/earliest\"><h2 class=\"list-item-title\">earliest</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Detour through March 5, 2026 at the earliest.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/least\"><h2 class=\"list-item-title\">least</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Detour through at least the spring.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/day-list\"><h2 class=\"list-item-title\">day-list</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Detour through March 5, 2026. Also detours March 4 and 12.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/numeric\"><h2 class=\"list-item-title\">numeric</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Detour through March 5, 2026. Also detours on 3/12.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/next-year\"><h2 class=\"list-item-title\">next-year</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Detour through December 30, 2026. Oak Road detours again January 4.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/effective\"><h2 class=\"list-item-title\">effective</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Fare change effective soon. Detour through March 5, 2026.</p></a></article></div></div><div class=\"seamless-pagination-info\">Page 1 of 1</div></div></body></html>",
-      "notices": [
-        {
-          "id": "https://transit.example.test/news/unpaired-start",
-          "title": "unpaired-start",
-          "description": "Stop closed starting March 3. Fare promo runs through March 5, 2026.\n[Notice](https://transit.example.test/news/unpaired-start)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false
-        },
-        {
-          "id": "https://transit.example.test/news/second-start",
-          "title": "second-start",
-          "description": "Route 3 detours from March 3 through March 5, 2026 and Route 4 detours starting March 7.\n[Notice](https://transit.example.test/news/second-start)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false
-        },
-        {
-          "id": "https://transit.example.test/news/later-range",
-          "title": "later-range",
-          "description": "Detour through March 5, 2026. Route 4 detours March 7 to April 9.\n[Notice](https://transit.example.test/news/later-range)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false
-        },
-        {
-          "id": "https://transit.example.test/news/earliest",
-          "title": "earliest",
-          "description": "Detour through March 5, 2026 at the earliest.\n[Notice](https://transit.example.test/news/earliest)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false
-        },
-        {
-          "id": "https://transit.example.test/news/least",
-          "title": "least",
-          "description": "Detour through at least the spring.\n[Notice](https://transit.example.test/news/least)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false
-        },
-        {
-          "id": "https://transit.example.test/news/day-list",
-          "title": "day-list",
-          "description": "Detour through March 5, 2026. Also detours March 4 and 12.\n[Notice](https://transit.example.test/news/day-list)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false
-        },
-        {
-          "id": "https://transit.example.test/news/numeric",
-          "title": "numeric",
-          "description": "Detour through March 5, 2026. Also detours on 3/12.\n[Notice](https://transit.example.test/news/numeric)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false
-        },
-        {
-          "id": "https://transit.example.test/news/next-year",
-          "title": "next-year",
-          "description": "Detour through December 30, 2026. Oak Road detours again January 4.\n[Notice](https://transit.example.test/news/next-year)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false
-        },
-        {
-          "id": "https://transit.example.test/news/effective",
-          "title": "effective",
-          "description": "Fare change effective soon. Detour through March 5, 2026.\n[Notice](https://transit.example.test/news/effective)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false
-        }
-      ]
-    },
-    {
-      "name": "ends a notice whose start runs into its stated end",
-      "html": "<!doctype html><html><body><div id=\"main-content\"><h1 class=\"oc-page-title\">News</h1><div class=\"news-list-container\"><div class=\"list-item-container\"><article><a href=\"/news/paired\"><h2 class=\"list-item-title\">paired</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Detour starting Monday, March 2, through Thursday, March 5, 2026.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/earlier-date\"><h2 class=\"list-item-title\">earlier-date</h2><p class=\"published-on\">Published on March 2, 2026</p><p>As of March 2 through March 5, 2026, use Oak Road.</p></a></article></div></div><div class=\"seamless-pagination-info\">Page 1 of 1</div></div></body></html>",
-      "notices": [
-        {
-          "id": "https://transit.example.test/news/paired",
-          "title": "paired",
-          "description": "Detour starting Monday, March 2, through Thursday, March 5, 2026.\n[Notice](https://transit.example.test/news/paired)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1772784000000
-        },
-        {
-          "id": "https://transit.example.test/news/earlier-date",
-          "title": "earlier-date",
-          "description": "As of March 2 through March 5, 2026, use Oak Road.\n[Notice](https://transit.example.test/news/earlier-date)",
-          "effect": "UNKNOWN_EFFECT",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1772784000000
-        }
-      ]
-    },
-    {
-      "name": "reads service-loss wording as lost service",
-      "html": "<!doctype html><html><body><div id=\"main-content\"><h1 class=\"oc-page-title\">News</h1><div class=\"news-list-container\"><div class=\"list-item-container\"><article><a href=\"/news/loss-0\"><h2 class=\"list-item-title\">loss-0</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 is paused.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-1\"><h2 class=\"list-item-title\">loss-1</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 is on pause.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-2\"><h2 class=\"list-item-title\">loss-2</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 is discontinued.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-3\"><h2 class=\"list-item-title\">loss-3</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 is eliminated.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-4\"><h2 class=\"list-item-title\">loss-4</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 will no longer operate.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-5\"><h2 class=\"list-item-title\">loss-5</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 does not operate.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-6\"><h2 class=\"list-item-title\">loss-6</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 will not be in service.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-7\"><h2 class=\"list-item-title\">loss-7</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 is out of service.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-8\"><h2 class=\"list-item-title\">loss-8</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 will not serve Oak Road.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-9\"><h2 class=\"list-item-title\">loss-9</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 is not serving Oak Road.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-10\"><h2 class=\"list-item-title\">loss-10</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 will not be available.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-11\"><h2 class=\"list-item-title\">loss-11</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 will not be provided.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-12\"><h2 class=\"list-item-title\">loss-12</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 will not be operational.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-13\"><h2 class=\"list-item-title\">loss-13</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 is halted.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-14\"><h2 class=\"list-item-title\">loss-14</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 is shut down.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-15\"><h2 class=\"list-item-title\">loss-15</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 will cease.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-16\"><h2 class=\"list-item-title\">loss-16</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Expect a service interruption.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-17\"><h2 class=\"list-item-title\">loss-17</h2><p class=\"published-on\">Published on March 2, 2026</p><p>We will cancel Route 3.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-18\"><h2 class=\"list-item-title\">loss-18</h2><p class=\"published-on\">Published on March 2, 2026</p><p>We are canceling Route 3.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-19\"><h2 class=\"list-item-title\">loss-19</h2><p class=\"published-on\">Published on March 2, 2026</p><p>We are cancelling Route 3.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-20\"><h2 class=\"list-item-title\">loss-20</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 trips are being cut.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-21\"><h2 class=\"list-item-title\">loss-21</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 is temporarily unavailable.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-22\"><h2 class=\"list-item-title\">loss-22</h2><p class=\"published-on\">Published on March 2, 2026</p><p>No Line 3 trips today.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-23\"><h2 class=\"list-item-title\">loss-23</h2><p class=\"published-on\">Published on March 2, 2026</p><p>There is no weekend or holiday Line 3 bus service.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss-24\"><h2 class=\"list-item-title\">loss-24</h2><p class=\"published-on\">Published on March 2, 2026</p><p>No Route 1, 2, 3, 4 or 6 evening service.</p></a></article></div></div><div class=\"seamless-pagination-info\">Page 1 of 1</div></div></body></html>",
-      "notices": [
-        {
-          "id": "https://transit.example.test/news/loss-0",
-          "title": "loss-0",
-          "description": "Route 3 is paused.\n[Notice](https://transit.example.test/news/loss-0)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-1",
-          "title": "loss-1",
-          "description": "Route 3 is on pause.\n[Notice](https://transit.example.test/news/loss-1)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-2",
-          "title": "loss-2",
-          "description": "Route 3 is discontinued.\n[Notice](https://transit.example.test/news/loss-2)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-3",
-          "title": "loss-3",
-          "description": "Route 3 is eliminated.\n[Notice](https://transit.example.test/news/loss-3)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-4",
-          "title": "loss-4",
-          "description": "Route 3 will no longer operate.\n[Notice](https://transit.example.test/news/loss-4)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-5",
-          "title": "loss-5",
-          "description": "Route 3 does not operate.\n[Notice](https://transit.example.test/news/loss-5)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-6",
-          "title": "loss-6",
-          "description": "Route 3 will not be in service.\n[Notice](https://transit.example.test/news/loss-6)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-7",
-          "title": "loss-7",
-          "description": "Route 3 is out of service.\n[Notice](https://transit.example.test/news/loss-7)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-8",
-          "title": "loss-8",
-          "description": "Route 3 will not serve Oak Road.\n[Notice](https://transit.example.test/news/loss-8)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-9",
-          "title": "loss-9",
-          "description": "Route 3 is not serving Oak Road.\n[Notice](https://transit.example.test/news/loss-9)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-10",
-          "title": "loss-10",
-          "description": "Route 3 will not be available.\n[Notice](https://transit.example.test/news/loss-10)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-11",
-          "title": "loss-11",
-          "description": "Route 3 will not be provided.\n[Notice](https://transit.example.test/news/loss-11)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-12",
-          "title": "loss-12",
-          "description": "Route 3 will not be operational.\n[Notice](https://transit.example.test/news/loss-12)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-13",
-          "title": "loss-13",
-          "description": "Route 3 is halted.\n[Notice](https://transit.example.test/news/loss-13)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-14",
-          "title": "loss-14",
-          "description": "Route 3 is shut down.\n[Notice](https://transit.example.test/news/loss-14)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-15",
-          "title": "loss-15",
-          "description": "Route 3 will cease.\n[Notice](https://transit.example.test/news/loss-15)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-16",
-          "title": "loss-16",
-          "description": "Expect a service interruption.\n[Notice](https://transit.example.test/news/loss-16)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-17",
-          "title": "loss-17",
-          "description": "We will cancel Route 3.\n[Notice](https://transit.example.test/news/loss-17)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-18",
-          "title": "loss-18",
-          "description": "We are canceling Route 3.\n[Notice](https://transit.example.test/news/loss-18)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-19",
-          "title": "loss-19",
-          "description": "We are cancelling Route 3.\n[Notice](https://transit.example.test/news/loss-19)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-20",
-          "title": "loss-20",
-          "description": "Route 3 trips are being cut.\n[Notice](https://transit.example.test/news/loss-20)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-21",
-          "title": "loss-21",
-          "description": "Route 3 is temporarily unavailable.\n[Notice](https://transit.example.test/news/loss-21)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-22",
-          "title": "loss-22",
-          "description": "No Line 3 trips today.\n[Notice](https://transit.example.test/news/loss-22)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-23",
-          "title": "loss-23",
-          "description": "There is no weekend or holiday Line 3 bus service.\n[Notice](https://transit.example.test/news/loss-23)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
-        },
-        {
-          "id": "https://transit.example.test/news/loss-24",
-          "title": "loss-24",
-          "description": "No Route 1, 2, 3, 4 or 6 evening service.\n[Notice](https://transit.example.test/news/loss-24)",
-          "effect": "NO_SERVICE",
-          "startsAt": 1772438400000,
-          "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
         }
       ]
     },
@@ -529,10 +179,13 @@
           "title": "paged",
           "description": "Use Oak Road.\n[Notice](https://transit.example.test/news/paged)",
           "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
           "startsAt": 1772438400000,
           "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
+          "stopScoped": false
         }
       ]
     },
@@ -546,10 +199,13 @@
           "title": "paged",
           "description": "Use Oak Road.\n[Notice](https://transit.example.test/news/paged)",
           "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
           "startsAt": 1772438400000,
           "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
+          "stopScoped": false
         }
       ]
     },
@@ -562,10 +218,13 @@
           "title": "paged",
           "description": "Use Oak Road.\n[Notice](https://transit.example.test/news/paged)",
           "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
           "startsAt": 1772438400000,
           "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
+          "stopScoped": false
         }
       ]
     },
@@ -578,10 +237,13 @@
           "title": "script",
           "description": "xy\n[Notice](https://transit.example.test/news/script)",
           "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
           "startsAt": 1772438400000,
           "routeIds": [],
-          "stopScoped": false,
-          "endsAt": 1780214400000
+          "stopScoped": false
         }
       ]
     },

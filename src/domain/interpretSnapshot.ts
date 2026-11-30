@@ -603,6 +603,7 @@ function toAgencyAlert(
   // only when the agency has opted into line attribution below.
   const routeIds = normalizeRouteIdList(namedRouteIds(alert, config), config.routeIdNormalization);
   const inferredStationSpan =
+    alert.stopScoped !== false &&
     !alert.fromStationId &&
     !alert.toStationId &&
     (!alert.affectedStations || alert.affectedStations.length === 0)

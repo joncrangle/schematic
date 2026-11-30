@@ -1,7 +1,7 @@
 import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
 import { stripHtml } from "./stripHtml";
 import { parseWallClock } from "./wallClock";
-import { COMPLETE_PAGE, statedEnd } from "./newsFlashNoticesParser";
+import { COMPLETE_PAGE } from "./newsFlashNoticesParser";
 import type { DecodedFeed, GenericAlert } from "./gtfsRealtimeDecoder";
 
 type Node = DefaultTreeAdapterTypes.Node;
@@ -11,19 +11,7 @@ const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "
 // No `u` flag: word boundaries and case folding stay ASCII, matching the daemon.
 const PUBLISHED =
   /^Published on (january|february|march|april|may|june|july|august|september|october|november|december) ([0-9]{1,2}), (20[0-9]{2})$/i;
-// Words between "no" and "service" or "trips" are beyond a manifest phrase rule.
-const NO_SERVICE =
-  /\bno[ \n]+(?:(?:[a-z0-9&/'().#:-]|’)+,?[ \n]+){0,8}(?:services?|trips?)\b|\b(?:on[ \n]+pause|paus(?:e[sd]?|ing)|discontinu(?:e[sd]?|ing|ations?)|eliminat(?:e[sd]?|ing|ions?)|(?:will[ \n]+no[ \n]+longer|does[ \n]+not)[ \n]+operate|will[ \n]+not[ \n]+(?:be[ \n]+(?:in[ \n]+service|available|provided|operational)|serve)|out[ \n]+of[ \n]+service|not[ \n]+serving|halt(?:s|ed|ing)?|shut(?:s|ting)?[ \n-]*down|ceas(?:e[sd]?|ing)|service[ \n]+interruptions?|cancel(?:s|l?ed|l?ing|l?ations?)?|trips[ \n]+are[ \n]+being[ \n]+cut|temporarily[ \n]+unavailable)\b/i;
-const STAYS_OPEN = /\b(?:further notice|ongoing|indefinitely|extended)\b/i;
-const HEDGED_END = /\bat\s+(?:least|the\s+earliest)\b/i;
-const START_WORD = /\b(?:starting|beginning|as\s+of|effective)\b/gi;
-/** A start word is paired only when its own date runs straight into the end word. */
-const PAIRED_START =
-  /^(?:starting|beginning|as\s+of|effective)\s+(?:on\s+)?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+[0-9]{1,2}(?:st|nd|rd|th)?(?:,?\s+20[0-9]{2})?,?\s+(?:through|thru)\b/i;
-/** A month with its day or list of days, and the year when written. */
-const MONTH_DAYS =
-  /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s*([0-9]{1,2}(?:st|nd|rd|th)?\b(?:\s*(?:-|–|—|&|,|and\b|to\b)\s*[0-9]{1,2}(?:st|nd|rd|th)?\b)*)(?:,?\s*(20[0-9]{2})\b)?/gi;
-const NUMERIC_DAY = /\b(1[0-2]|0?[1-9])\/(3[01]|[12][0-9]|0?[1-9])(?:\/((?:20)?[0-9]{2}))?\b/g;
+const CATEGORY = "opencities-notices";
 /** HTML splits class lists on ASCII whitespace only. */
 const CLASS_SPACE = /[\t\n\f\r ]+/;
 const MEDIA = new Set(["img", "iframe", "video", "object", "embed"]);
@@ -37,6 +25,15 @@ const FURNITURE = [
   "seamless-pagination-info",
   "se-form-container",
 ];
+
+/** Wording is never read for scope or impact; manifest rules rate the category. */
+const NETWORK_NOTICE = {
+  effect: "UNKNOWN_EFFECT",
+  category: CATEGORY,
+  sourceFields: { category: CATEGORY },
+  routeIds: [],
+  stopScoped: false,
+};
 
 const attr = (node: Element, name: string) => node.attrs.find((a) => a.name === name)?.value;
 const hasClass = (node: Element, name: string) =>
@@ -80,52 +77,16 @@ function publishedAt(text: string, timeZone: string): number | undefined {
 }
 
 /**
- * Whether the wording may run past its stated end: a hedged end, a start that no
- * end answers, or a later month and day. A yearless date up to six months on
- * counts as later.
- */
-function mayOutlast(text: string, end: number | null | undefined, timeZone: string): boolean {
-  if (HEDGED_END.test(text)) return true;
-  for (const word of text.matchAll(START_WORD))
-    if (!PAIRED_START.test(text.slice(word.index))) return true;
-  if (typeof end !== "number") return false;
-  // `end` is the midnight after the stated day.
-  const last = new Intl.DateTimeFormat("en-CA", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(end - 1);
-  const [year, month, day] = last.split("-").map(Number);
-  const later = (m: number, d: number, y: number | undefined) =>
-    y === undefined
-      ? m * 100 + d > month * 100 + day || [1, 2, 3, 4, 5, 6].includes((m - month + 12) % 12)
-      : y * 10_000 + m * 100 + d > year * 10_000 + month * 100 + day;
-  for (const match of text.matchAll(MONTH_DAYS)) {
-    const m = MONTHS.indexOf(match[1].slice(0, 3).toLowerCase()) + 1;
-    const y = match[3] === undefined ? undefined : Number(match[3]);
-    if ((match[2].match(/[0-9]+/g) ?? []).some((d) => later(m, Number(d), y))) return true;
-  }
-  for (const match of text.matchAll(NUMERIC_DAY)) {
-    const y = match[3] === undefined ? undefined : 2000 + (Number(match[3]) % 100);
-    if (later(Number(match[1]), Number(match[2]), y)) return true;
-  }
-  return false;
-}
-
-const effectOf = (text: string) => (NO_SERVICE.test(text) ? "NO_SERVICE" : "UNKNOWN_EFFECT");
-
-/**
  * Reads an OpenCities news listing or advisory content page. Every listed item is a
- * network notice, and so is any other text or media in the content block. Only the
- * first listing page is read. A page cut short, without its content block, or with an empty listing fails.
+ * network notice with no end, and so is any other text or media in the content block.
+ * Only the first listing page is read. A page cut short, without its content block,
+ * or with an empty listing fails.
  */
 export function decodeOpenCitiesNotices(
   html: string,
   source: string,
   now: number,
   timeZone: string,
-  maxAgeMinutes?: number,
 ): DecodedFeed {
   if (!COMPLETE_PAGE.test(html)) throw new Error("Truncated advisory page");
   const contents = elements(parse(html)).filter((e) => attr(e, "id") === "main-content");
@@ -163,31 +124,13 @@ export function decodeOpenCitiesNotices(
       ),
     );
     const body = plain(item);
-    const text = `${title}\n${body}`;
-    let end = statedEnd(text, timeZone);
-    const outlasts = mayOutlast(text, end, timeZone);
-    if (end === null || (typeof end === "number" && end <= (published ?? 0))) {
-      partial = true;
-      end = undefined;
-    }
-    if (outlasts) end = undefined;
     if (published === undefined) partial = true;
-    else if (
-      end === undefined &&
-      maxAgeMinutes !== undefined &&
-      !outlasts &&
-      !STAYS_OPEN.test(text)
-    )
-      end = published + maxAgeMinutes * 60_000;
     alerts.push({
       id: link.href,
       title,
       description: `${body}${body ? "\n" : ""}[Notice](${link.href})`,
-      effect: effectOf(text),
+      ...NETWORK_NOTICE,
       startsAt: published ?? 0,
-      ...(typeof end === "number" ? { endsAt: end } : {}),
-      routeIds: [],
-      stopScoped: false,
       updatedAt: now,
     });
   }
@@ -208,10 +151,8 @@ export function decodeOpenCitiesNotices(
       id: source,
       title: pageTitle,
       description: `${rest}${rest ? "\n" : ""}[Notice](${source})`,
-      effect: effectOf(rest),
+      ...NETWORK_NOTICE,
       startsAt: 0,
-      routeIds: [],
-      stopScoped: false,
       updatedAt: now,
     });
   }

@@ -472,17 +472,9 @@ fn scrape_configured_feed(
                 crate::parsers::news_flash_notices::scrape(&client, &feed.upstream_url, *time_zone)
                     .await
             }
-            registry::ConfiguredParser::OpenCitiesNotices {
-                time_zone,
-                max_age_minutes,
-            } => {
-                crate::parsers::opencities_notices::scrape(
-                    &client,
-                    &feed.upstream_url,
-                    *time_zone,
-                    *max_age_minutes,
-                )
-                .await
+            registry::ConfiguredParser::OpenCitiesNotices { time_zone } => {
+                crate::parsers::opencities_notices::scrape(&client, &feed.upstream_url, *time_zone)
+                    .await
             }
             registry::ConfiguredParser::RouteAccordionAlerts { time_zone } => {
                 crate::parsers::route_accordion_alerts::scrape(

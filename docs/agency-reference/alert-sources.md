@@ -482,27 +482,21 @@ with another kind, so a page can back up a machine feed without hiding impact.
 Reads OpenCities (Granicus) pages through their `#main-content` block, both news
 listings and plain advisory pages. Every `.list-item-container` is a network
 notice, whatever its category tag, with its title, teaser, link and
-`Published on <date>` line. A stated `through`, `thru` or `until` last day ends
-it, by the same rule as `news-flash-notices`. The notice stays open instead when
-it says `at least` or `at the earliest`, names a later month and day (a yearless
-one up to six months on counts), or has `starting`, `beginning`, `as of` or
-`effective` that isn't followed by its date and then `through` or `thru`.
-Without a stated end, `maxAgeMinutes` counts from the posting date, except for
-that wording and for `until further notice` or `ongoing`; omit it when only a
-stated end may expire a listed notice. An unreadable date or an end before the
-posting keeps the notice and marks the read partial.
+`Published on <date>` line. No end date is ever set: a notice stays active until
+the publisher removes it, even after a date in its text has passed. An
+unreadable posting date keeps the notice and marks the read partial.
 
 Any other text or media in the block, apart from the page title, a GovDelivery
 subscribe button and known page furniture, becomes one network notice, so an
-advisory written into the page body is never read as clear. No route or stop
-scope is inferred, and each notice sets `stopScoped: false`. A notice saying
-there is `no … service` or `no … trips` (up to eight words between), or using
-service-loss wording such as `paused`, `discontinued`, `out of service` or
-`cancel`, carries `NO_SERVICE`; all others carry `UNKNOWN_EFFECT`, so declare
-rules that rate both. Only the first listing page is read, and a listing showing
-more pages is partial, so declare `coverage: "partial"`. A page without its
-closing tag, content block or title, an empty listing, or an item without a title
-or link fails. The daemon requires `timeZone` and accepts `maxAgeMinutes`.
+advisory written into the page body is never read as clear. Wording is never
+read for route scope, stop scope or impact: each notice sets
+`stopScoped: false`, carries `UNKNOWN_EFFECT` and has the category
+`opencities-notices`. Rate it with a rule matching `sourceField: "category"`;
+rate it severe, since any listed item may report lost service. Only the first
+listing page is read, and a listing showing more pages is partial, so declare
+`coverage: "partial"`. A page without its closing tag, content block or title, an
+empty listing, or an item without a title or link fails. The daemon requires
+`timeZone`.
 
 ## Keyed service notice boards
 
@@ -598,7 +592,8 @@ These run after decoding, for direct and daemon sources alike:
   a generic area name such as `downtown` or `airport` without a following
   `station` or `stop`. Severity still comes from the matching rule.
 - **`stopScoped: false`** from a source forbids station scope, whether it would
-  come from wording or from stop selectors.
+  come from wording or from stop selectors, and segment scope inferred from
+  station names in prose.
 
 - **`routeIdNormalization.aliases`** maps raw route tokens to canonical IDs for
   alert route scope and stop targets. `routeLineMap` handles line attribution
