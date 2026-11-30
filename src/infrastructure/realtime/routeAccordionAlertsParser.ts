@@ -14,6 +14,11 @@ const STAMP =
 const PERIOD = new RegExp(`^${STAMP}\\s*-\\s*(?:until further notice|${STAMP})$`, "i");
 const ROUTE = /^[0-9A-Z]{1,5}$/i;
 const COUNT = /^([0-9]+) Alerts?$/i;
+const DIGIT = /[0-9]/;
+/** A section title that names advisories without stating one. */
+const SECTION_TITLE = /\balerts (?:&|and) detours\b/gi;
+const ADVISORY =
+  /\b(?:detour|suspen|cancel|delay|closed|closure|disrupt|emergency|snow|no service|not (?:currently )?(?:be |being )?(?:served|running|operating)|will not (?:run|operate))/i;
 const MEDIA = new Set(["img", "iframe", "object", "embed", "video", "picture", "svg", "canvas"]);
 const INERT = new Set(["script", "style", "template"]);
 /** HTML splits class lists on ASCII whitespace only. */
@@ -31,16 +36,43 @@ function byClass(node: Node, name: string, found: Element[] = []): Element[] {
 }
 const plain = (node: Element) => stripHtml(serializeOuter(node)).replace(/\s+/gu, " ").trim();
 
-/** Whether anything beside the route groups says something this parser does not read. */
-function hasUnreadContent(node: Node, groups: ReadonlySet<Node>): boolean {
-  if (groups.has(node)) return false;
+/** Whether anything outside the skipped nodes says something this parser does not read. */
+function hasUnreadContent(node: Node, skip: (node: Node) => boolean): boolean {
+  if (skip(node)) return false;
   if (node.nodeName === "#text")
     return (node as DefaultTreeAdapterTypes.TextNode).value.trim() !== "";
   if (isElement(node)) {
     if (INERT.has(node.tagName)) return false;
     if (MEDIA.has(node.tagName)) return true;
   }
-  return children(node).some((child) => hasUnreadContent(child, groups));
+  return children(node).some((child) => hasUnreadContent(child, skip));
+}
+
+const isReadPart = (node: Node) =>
+  hasClass(node, "accordion-toggle") || hasClass(node, "alert-item");
+
+/** A list entry that is only a link is a menu entry, not an advisory. */
+function isMenuEntry(node: Element): boolean {
+  if (node.tagName !== "li") return false;
+  const said = node.childNodes.filter((child) => hasUnreadContent(child, () => false));
+  return said.length === 1 && isElement(said[0]!) && said[0].tagName === "a";
+}
+
+/** Text of the content column around the groups, leaving out menus. */
+function surroundingText(node: Node, groups: ReadonlySet<Node>, parts: string[] = []): string[] {
+  if (groups.has(node)) return parts;
+  if (node.nodeName === "#text") parts.push((node as DefaultTreeAdapterTypes.TextNode).value);
+  if (isElement(node) && (INERT.has(node.tagName) || node.tagName === "nav" || isMenuEntry(node)))
+    return parts;
+  for (const child of children(node)) surroundingText(child, groups, parts);
+  return parts;
+}
+
+function contentColumn(group: Element): Element {
+  let node = group;
+  while (node.tagName !== "main" && node.tagName !== "body" && isElement(node.parentNode!))
+    node = node.parentNode as Element;
+  return node;
 }
 
 function instant(parts: readonly string[], timeZone: string): number {
@@ -86,36 +118,40 @@ export function decodeRouteAccordionAlerts(
   if (!groups.length) throw new Error("No route advisory groups; recovery is unconfirmed");
   const known: ReadonlySet<Node> = new Set<Node>(groups);
   const containers = new Set(groups.map((group) => group.parentNode!));
-  let partial = [...containers].some((container) => hasUnreadContent(container, known));
+  const around = surroundingText(contentColumn(groups[0]!), known).join(" ").replace(/\s+/gu, " ");
+  let partial =
+    ADVISORY.test(around.replace(SECTION_TITLE, "")) ||
+    [...containers].some((container) => hasUnreadContent(container, (node) => known.has(node))) ||
+    groups.some((group) => group.childNodes.some((child) => hasUnreadContent(child, isReadPart)));
   let grouped = 0;
   const alerts = new Map<string, GenericAlert & { routeIds: string[] }>();
   for (const group of groups) {
     const numbers = byClass(group, "route-number");
-    const route = numbers.length === 1 ? plain(numbers[0]).toUpperCase() : "";
+    const label = numbers.length === 1 ? plain(numbers[0]).toUpperCase() : "";
+    // A label without a digit may name the whole network, so it must not narrow its notices.
+    const route = ROUTE.test(label) && DIGIT.test(label) ? label : undefined;
     const items = byClass(group, "alert-item");
     grouped += items.length;
     const counts = byClass(group, "number-alerts");
     const stated = counts.length === 1 ? COUNT.exec(plain(counts[0]))?.[1] : undefined;
     if (!items.length || Number(stated) !== items.length) partial = true;
-    // An unread route label must never let that route look clear.
-    if (!ROUTE.test(route)) {
-      partial = true;
-      continue;
-    }
+    if (!route) partial = true;
     for (const item of items) {
       const heading = item.childNodes.find(
         (child): child is Element => isElement(child) && child.tagName === "b",
       );
-      const body = stripHtml(
-        serializeOuter({ ...item, childNodes: item.childNodes.filter((c) => c !== heading) }),
-      );
       const caption = heading ? plain(heading) : "";
       let span: { startsAt: number; endsAt?: number } = { startsAt: 0 };
+      let dated = false;
       try {
         span = period(caption, timeZone);
+        dated = true;
       } catch {
         partial = true;
       }
+      // A heading that is not a period is part of the advisory.
+      const childNodes = item.childNodes.filter((child) => !dated || child !== heading);
+      const body = stripHtml(serializeOuter({ ...item, childNodes }));
       const description = body || caption;
       if (!body) partial = true;
       if (!description) continue;
@@ -123,7 +159,10 @@ export function decodeRouteAccordionAlerts(
       // One notice repeated under several routes is one rider-facing alert.
       const existing = alerts.get(identity);
       if (existing) {
-        if (!existing.routeIds.includes(route)) existing.routeIds.push(route);
+        // An empty list is network scope, which a routed copy never narrows.
+        if (!route) existing.routeIds = [];
+        else if (existing.routeIds.length && !existing.routeIds.includes(route))
+          existing.routeIds.push(route);
         continue;
       }
       alerts.set(identity, {
@@ -131,7 +170,7 @@ export function decodeRouteAccordionAlerts(
         title: description.split("\n")[0],
         description,
         ...span,
-        routeIds: [route],
+        routeIds: route ? [route] : [],
         updatedAt: now,
       });
     }

@@ -12,7 +12,11 @@ use std::{error::Error, io};
 const MONTHS: [&str; 12] = [
     "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
 ];
-const STAMP: &str = r"(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?,?\s+)?([a-z]{3})[a-z]*\.?\s+([0-9]{1,2}),?\s+([0-9]{4})\s+([0-9]{1,2}):([0-9]{2})\s*([ap])m";
+// Captions arrive with whitespace collapsed, and ASCII-only matching mirrors the TypeScript twin.
+const STAMP: &str = r"(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?,? +)?([a-z]{3})[a-z]*\.? +([0-9]{1,2}),? +([0-9]{4}) +([0-9]{1,2}):([0-9]{2}) *([ap])m";
+/// A section title that names advisories without stating one.
+const SECTION_TITLE: &str = r"(?i-u)\balerts (?:&|and) detours\b";
+const ADVISORY: &str = r"(?i-u)\b(?:detour|suspen|cancel|delay|closed|closure|disrupt|emergency|snow|no service|not (?:currently )?(?:be |being )?(?:served|running|operating)|will not (?:run|operate))";
 
 fn plain(element: ElementRef<'_>) -> String {
     collapse_line(&strip_html(&element.html()))
@@ -34,11 +38,16 @@ fn within<'a>(root: ElementRef<'a>, selector: &Selector) -> Vec<ElementRef<'a>> 
 
 /// Only whitespace and comments may follow the closing tag.
 fn is_complete(html: &str) -> bool {
-    Regex::new(r"(?i)</html\s*>")
+    Regex::new(r"(?i-u)</html")
         .unwrap()
         .find_iter(html)
         .any(|tag| {
-            let mut rest = &html[tag.end()..];
+            let Some(mut rest) = html[tag.end()..]
+                .trim_start_matches(is_js_space)
+                .strip_prefix('>')
+            else {
+                return false;
+            };
             loop {
                 rest = rest.trim_start_matches(is_js_space);
                 if rest.is_empty() {
@@ -55,9 +64,9 @@ fn is_complete(html: &str) -> bool {
         })
 }
 
-/// Whether anything beside the route groups says something this parser does not read.
-fn has_unread_content(element: ElementRef<'_>, groups: &[ElementRef<'_>]) -> bool {
-    if groups.contains(&element) {
+/// Whether anything outside the skipped elements says something this parser does not read.
+fn has_unread_content(element: ElementRef<'_>, skip: &dyn Fn(ElementRef<'_>) -> bool) -> bool {
+    if skip(element) {
         return false;
     }
     match element.value().name() {
@@ -67,10 +76,69 @@ fn has_unread_content(element: ElementRef<'_>, groups: &[ElementRef<'_>]) -> boo
         }
         _ => {}
     }
+    holds_unread_content(element, skip)
+}
+
+fn holds_unread_content(element: ElementRef<'_>, skip: &dyn Fn(ElementRef<'_>) -> bool) -> bool {
     element.children().any(|child| match child.value() {
         Node::Text(text) => !text.trim_matches(is_js_space).is_empty(),
-        _ => ElementRef::wrap(child).is_some_and(|child| has_unread_content(child, groups)),
+        _ => ElementRef::wrap(child).is_some_and(|child| has_unread_content(child, skip)),
     })
+}
+
+fn is_read_part(element: ElementRef<'_>) -> bool {
+    element
+        .value()
+        .classes()
+        .any(|class| class == "accordion-toggle" || class == "alert-item")
+}
+
+/// A list entry that is only a link is a menu entry, not an advisory.
+fn is_menu_entry(element: ElementRef<'_>) -> bool {
+    if element.value().name() != "li" {
+        return false;
+    }
+    let said: Vec<_> = element
+        .children()
+        .filter(|child| match child.value() {
+            Node::Text(text) => !text.trim_matches(is_js_space).is_empty(),
+            _ => {
+                ElementRef::wrap(*child).is_some_and(|child| has_unread_content(child, &|_| false))
+            }
+        })
+        .collect();
+    matches!(said.as_slice(), [only] if ElementRef::wrap(*only)
+        .is_some_and(|only| only.value().name() == "a"))
+}
+
+/// Text of the content column around the groups, leaving out menus.
+fn surrounding_text(element: ElementRef<'_>, groups: &[ElementRef<'_>], parts: &mut Vec<String>) {
+    if groups.contains(&element)
+        || matches!(
+            element.value().name(),
+            "script" | "style" | "template" | "nav"
+        )
+        || is_menu_entry(element)
+    {
+        return;
+    }
+    for child in element.children() {
+        match child.value() {
+            Node::Text(text) => parts.push(text.to_string()),
+            _ => {
+                if let Some(child) = ElementRef::wrap(child) {
+                    surrounding_text(child, groups, parts);
+                }
+            }
+        }
+    }
+}
+
+fn content_column(group: ElementRef<'_>) -> ElementRef<'_> {
+    std::iter::once(group)
+        .chain(group.ancestors().filter_map(ElementRef::wrap))
+        .find(|element| matches!(element.value().name(), "main" | "body"))
+        .unwrap_or(group)
 }
 
 /// The item's text without the heading that states its period.
@@ -116,7 +184,7 @@ fn instant(captures: &Captures<'_>, first: usize, zone: Zone) -> Option<i64> {
 
 fn period(caption: &str, zone: Zone) -> Option<(i64, Option<i64>)> {
     let pattern = Regex::new(&format!(
-        r"(?i)^{STAMP}\s*-\s*(?:until further notice|{STAMP})$"
+        r"(?i-u)^{STAMP} *- *(?:until further notice|{STAMP})$"
     ))
     .unwrap();
     let captures = pattern.captures(caption)?;
@@ -159,25 +227,36 @@ pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io:
             "No route advisory groups; recovery is unconfirmed",
         ));
     }
-    let mut partial = groups
-        .iter()
-        .filter_map(|group| group.parent().and_then(ElementRef::wrap))
-        .any(|container| has_unread_content(container, &groups));
+    let mut around = Vec::new();
+    surrounding_text(content_column(groups[0]), &groups, &mut around);
+    let around = collapse_line(&around.join(" "));
+    let around = Regex::new(SECTION_TITLE).unwrap().replace_all(&around, "");
+    let mut partial = Regex::new(ADVISORY).unwrap().is_match(&around)
+        || groups
+            .iter()
+            .filter_map(|group| group.parent().and_then(ElementRef::wrap))
+            .any(|container| has_unread_content(container, &|element| groups.contains(&element)))
+        || groups
+            .iter()
+            .any(|group| holds_unread_content(*group, &is_read_part));
     let (number_selector, count_selector, item_selector) = (
         selector(".route-number"),
         selector(".number-alerts"),
         selector(".alert-item"),
     );
     let route_pattern = Regex::new(r"^[0-9A-Z]{1,5}$").unwrap();
-    let count_pattern = Regex::new(r"(?i)^([0-9]+) Alerts?$").unwrap();
+    let count_pattern = Regex::new(r"(?i-u)^([0-9]+) Alerts?$").unwrap();
     let mut grouped = 0;
     let mut notices: Vec<Notice> = Vec::new();
     for group in &groups {
         let numbers = within(*group, &number_selector);
-        let route = match numbers.as_slice() {
+        let label = match numbers.as_slice() {
             [number] => plain(*number).to_uppercase(),
             _ => String::new(),
         };
+        // A label without a digit may name the whole network, so it must not narrow its notices.
+        let route = (route_pattern.is_match(&label) && label.bytes().any(|b| b.is_ascii_digit()))
+            .then_some(label);
         let items = within(*group, &item_selector);
         grouped += items.len();
         let counts = within(*group, &count_selector);
@@ -188,22 +267,18 @@ pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io:
             _ => None,
         };
         partial |= items.is_empty() || stated != Some(items.len());
-        // An unread route label must never let that route look clear.
-        if !route_pattern.is_match(&route) {
-            partial = true;
-            continue;
-        }
+        partial |= route.is_none();
         for item in items {
             let heading = item
                 .children()
                 .filter_map(ElementRef::wrap)
                 .find(|child| child.value().name() == "b");
-            let body = body_text(item, heading);
             let caption = heading.map(plain).unwrap_or_default();
-            let (starts_at, ends_at) = period(&caption, zone).unwrap_or_else(|| {
-                partial = true;
-                (0, None)
-            });
+            let span = period(&caption, zone);
+            partial |= span.is_none();
+            // A heading that is not a period is part of the advisory.
+            let body = body_text(item, heading.filter(|_| span.is_some()));
+            let (starts_at, ends_at) = span.unwrap_or((0, None));
             partial |= body.is_empty();
             let description = if body.is_empty() { caption } else { body };
             if description.is_empty() {
@@ -212,14 +287,21 @@ pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io:
             let key = (starts_at, ends_at, description);
             // One notice repeated under several routes is one rider-facing alert.
             if let Some(existing) = notices.iter_mut().find(|notice| notice.key == key) {
-                if !existing.routes.contains(&route) {
-                    existing.routes.push(route.clone());
+                // An empty list is network scope, which a routed copy never narrows.
+                match &route {
+                    None => existing.routes.clear(),
+                    Some(route)
+                        if !existing.routes.is_empty() && !existing.routes.contains(route) =>
+                    {
+                        existing.routes.push(route.clone());
+                    }
+                    Some(_) => {}
                 }
                 continue;
             }
             notices.push(Notice {
                 key,
-                routes: vec![route.clone()],
+                routes: route.iter().cloned().collect(),
             });
         }
     }

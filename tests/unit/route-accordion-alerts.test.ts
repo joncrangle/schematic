@@ -1,5 +1,6 @@
 import { Effect } from "effect";
 import { describe, expect, it } from "vitest";
+import type { AlertInterpretationRule } from "~/agencies/types";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import { decodeRouteAccordionAlerts } from "~/infrastructure/realtime/routeAccordionAlertsParser";
 import contract from "../fixtures/route-accordion-alerts/contract.json";
@@ -30,12 +31,23 @@ const feedCopy = (id: string, notice: typeof detour, routeIds = notice!.routeIds
   alert: {
     header_text: { translation: [{ text: `Feed ${id}` }] },
     description_text: { translation: [{ text: notice!.description }] },
-    informed_entity: routeIds.map((route_id) => ({ route_id })),
+    informed_entity: routeIds.map((route_id): { route_id: string; trip?: { trip_id: string } } => ({
+      route_id,
+    })),
     active_period: [{ start: notice!.startsAt / 1000, end: openEnd / 1000 }],
   },
 });
 
-const snapshot = (entities: unknown[], page = listed.html, pageStatus = 200) =>
+interface Setup {
+  page?: string;
+  pageStatus?: number;
+  coverage?: "partial";
+  rules?: AlertInterpretationRule[];
+}
+const snapshot = (
+  entities: unknown[],
+  { page = listed.html, pageStatus = 200, coverage, rules }: Setup = {},
+) =>
   Effect.runPromise(
     fetchAgencyAlerts({
       agencyId: "sample",
@@ -46,9 +58,10 @@ const snapshot = (entities: unknown[], page = listed.html, pageStatus = 200) =>
           parser: "route-accordion-alerts",
           url: contract.source,
           omitRepublishedNotices: true,
+          coverage,
         },
       ],
-      manifest: { alertInterpretation: { openEndedEndTimestamp: openEnd } },
+      manifest: { alertInterpretation: { openEndedEndTimestamp: openEnd, rules } },
       fetch: (async (url: string | URL) =>
         String(url).endsWith(".json")
           ? Response.json({
@@ -82,6 +95,48 @@ describe("republished page notices", () => {
   });
 
   it("stays stale when the page cannot be read", async () => {
-    await expect(snapshot([], "", 503)).resolves.toMatchObject({ freshness: "stale" });
+    await expect(snapshot([], { page: "", pageStatus: 503 })).resolves.toMatchObject({
+      freshness: "stale",
+    });
+  });
+
+  it("never reads an empty partial source as live", async () => {
+    const empty = listed.html.replace(/<li class="alert-item">.*?(?=<li|<\/ul>)/gs, "");
+    await expect(snapshot([], { page: empty, coverage: "partial" })).resolves.toMatchObject({
+      freshness: "stale",
+      alerts: [],
+    });
+  });
+
+  it("keeps both copies when the feed copy names only trips", async () => {
+    const copy = feedCopy("a", detour);
+    copy.alert.informed_entity = [{ route_id: "7", trip: { trip_id: "sample-trip" } }];
+    await expect(titles([copy])).resolves.toEqual(
+      expect.arrayContaining(["Feed a", detour!.title]),
+    );
+  });
+
+  it.each([
+    { name: "keeps both copies when the feed copy is less severe", titled: detour!.title, kept: 2 },
+    { name: "folds into a feed copy that is more severe", titled: "Feed a", kept: 1 },
+  ])("$name", async ({ titled, kept }) => {
+    const rules: AlertInterpretationRule[] = [
+      { match: { titleIncludes: [titled] }, result: { kind: "suspension", severity: "severe" } },
+    ];
+    const { alerts } = await snapshot([feedCopy("a", detour)], { rules });
+    expect(alerts.filter((alert) => alert.description === detour!.description)).toHaveLength(kept);
+  });
+
+  it("keeps an unparsed bold lead severe", async () => {
+    const lead = contract.cases.find((entry) => entry.name.includes("unparsed bold lead"))!;
+    const rules: AlertInterpretationRule[] = [
+      {
+        match: { textIncludes: ["no service"] },
+        result: { kind: "suspension", severity: "severe" },
+      },
+    ];
+    await expect(snapshot([], { page: lead.html, rules })).resolves.toMatchObject({
+      alerts: [{ severity: "severe", affectedRouteIds: ["7"] }],
+    });
   });
 });

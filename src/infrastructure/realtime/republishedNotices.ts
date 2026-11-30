@@ -1,4 +1,16 @@
+import type { AlertKind } from "~/agencies/types";
+import { SEVERITY_RANK, type Severity } from "~/domain/severity";
 import type { GenericAlert } from "./gtfsRealtimeDecoder";
+
+interface Impact {
+  readonly kind: AlertKind;
+  readonly severity: Severity;
+}
+
+/** A copy may stand in for a notice only if it is stronger, or states the same impact. */
+const keepsImpact = (copy: Impact, notice: Impact) =>
+  SEVERITY_RANK[copy.severity] > SEVERITY_RANK[notice.severity] ||
+  (copy.severity === notice.severity && copy.kind === notice.kind);
 
 const wording = (alert: GenericAlert) =>
   (alert.description ?? "").replace(/\s+/gu, " ").trim().toLowerCase();
@@ -8,11 +20,12 @@ const minute = (time: number | undefined) =>
 /**
  * Drops page notices another source already states with the same wording and period
  * for every listed route. The other copy keeps its structured effect and scope;
- * any difference leaves both.
+ * any difference, a trip-only copy or a weaker impact leaves both.
  */
 export function omitRepublishedNotices(
   notices: readonly GenericAlert[],
   others: readonly GenericAlert[],
+  impactOf: (alert: GenericAlert) => Impact,
   openEndedEndTimestamp?: number,
 ): GenericAlert[] {
   return notices.filter((notice) => {
@@ -20,12 +33,14 @@ export function omitRepublishedNotices(
     if (!text || notice.startsAt <= 0 || !notice.routeIds?.length) return true;
     const copies = others.filter(
       (other) =>
+        !other.tripScoped &&
         wording(other) === text &&
         minute(other.startsAt) === minute(notice.startsAt) &&
         (other.activePeriods?.length ?? 0) <= 1 &&
         (notice.endsAt === undefined
           ? other.endsAt === undefined || other.endsAt === openEndedEndTimestamp
-          : minute(other.endsAt) === minute(notice.endsAt)),
+          : minute(other.endsAt) === minute(notice.endsAt)) &&
+        keepsImpact(impactOf(other), impactOf(notice)),
     );
     return !notice.routeIds.every((route) => copies.some((copy) => copy.routeIds?.includes(route)));
   });

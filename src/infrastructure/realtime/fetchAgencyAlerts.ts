@@ -11,7 +11,11 @@ import type {
 } from "~/agencies/types";
 import { AgencySnapshotSchema } from "~/agencies/types";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
-import { deduplicateDecodedAlerts, interpretSnapshot } from "~/domain/interpretSnapshot";
+import {
+  alertImpact,
+  deduplicateDecodedAlerts,
+  interpretSnapshot,
+} from "~/domain/interpretSnapshot";
 import { omitRepublishedNotices } from "./republishedNotices";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import { isAlertSourceActive } from "./alertSourceActivity";
@@ -163,6 +167,12 @@ export function fetchAgencyAlerts(
     const originals = results.flatMap((result) =>
       result.status === "fulfilled" && !republishes(result.source) ? result.value.alerts : [],
     );
+    const impactOf = (alert: (typeof originals)[number]) =>
+      alertImpact(alert, {
+        agencyId: options.agencyId,
+        manifest: options.manifest,
+        stationIndex: options.stationIndex,
+      });
     let combined = combineAlertFeeds(
       results.flatMap((result) => {
         if (result.status !== "fulfilled") return [];
@@ -170,6 +180,7 @@ export function fetchAgencyAlerts(
         const alerts = omitRepublishedNotices(
           result.value.alerts,
           originals,
+          impactOf,
           options.manifest?.alertInterpretation?.openEndedEndTimestamp,
         );
         return [{ ...result.value, alerts }];
