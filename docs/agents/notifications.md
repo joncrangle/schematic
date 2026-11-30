@@ -133,10 +133,10 @@ delivery timestamps for pruning. Lazy bootstrap adds both indexes and the
 is shared per binding identity, and failed initialization is retried. Building
 the indexes scans existing rows once. Active rows remain indexed for recovery
 and dedupe until a complete snapshot clears them or declared partial coverage
-retires them. Recovery moves a row into the terminal index, and pruning removes it after the retention period. These are
-notification-ledger mutations, never feed-payload storage or polling writes.
-D1 counts index maintenance and persisted retry-state mutations toward billed
-row writes; see
+retires them. Recovery moves a row into the terminal index, and pruning removes
+it after the retention period. These are notification-ledger mutations, never
+feed-payload storage or polling writes. D1 counts index maintenance and
+persisted retry-state mutations toward billed row writes; see
 [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/).
 
 Terminal history stays for 30 days after its status changes. `terminal_at`
