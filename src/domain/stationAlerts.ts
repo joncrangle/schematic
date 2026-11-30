@@ -194,28 +194,21 @@ export interface AlertStationRouteImpact {
  * fallback for legacy snapshots that have no structured station targets.
  */
 export function alertStationRouteImpact(
-  alert: Pick<
-    AgencyAlert,
-    "affectedLineIds" | "affectedRouteIds" | "targets" | "fromStation" | "toStation"
-  >,
+  alert: Pick<AgencyAlert, "affectedLineIds" | "affectedRouteIds" | "targets">,
   stationId: SchematicStationId,
   stationName?: string,
 ): AlertStationRouteImpact {
   const targets = alert.targets ?? [];
   const nameKey = stationName === undefined ? "" : alertStationKey(stationName);
-  const isStation = (station: AgencyStationReference | undefined) => {
+  const stationTargets = targets.filter(({ station }) => {
     if (!station) return false;
     if (station.stationId) return station.stationId === stationId;
     return nameKey !== "" && alertStationKey(station.stationName) === nameKey;
-  };
-  const stationTargets = targets.filter((target) => isStation(target.station));
+  });
   // A target without a route covers the whole station, whatever its siblings name.
   const stationWide = stationTargets.some((target) => !target.routeId);
-  // A routed name cannot narrow an unidentified alert, and targets cannot drop its span ends.
-  const unbounded =
-    !targets.some((target) => target.station?.stationId) ||
-    (stationTargets.length === 0 && [alert.fromStation, alert.toStation].some(isStation));
-  if (!stationWide && unbounded) {
+  // A routed name cannot narrow an alert that identifies no station.
+  if (!stationWide && !targets.some((target) => target.station?.stationId)) {
     return { matched: true, routeIds: alertTargetRoutes(alert) };
   }
   return {

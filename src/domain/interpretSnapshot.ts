@@ -569,8 +569,6 @@ type PreparedAlert = GenericAlert & {
   readonly patternStopsOnly?: boolean;
   /** Selectors that inferred stop targets stand in for until output. */
   readonly sourceTargets?: GenericAlert["targets"];
-  /** The copies' own targets, without the station-wide ones a merge adds. */
-  readonly copyTargets?: GenericAlert["targets"];
 };
 
 type TextTest = (text: string | undefined, pattern: AlertStopClosurePattern) => boolean;
@@ -1165,7 +1163,6 @@ function prepareAlertEvidence(
     ...alert,
     routeIds,
     targets,
-    ...(inferredStops.length ? { copyTargets: undefined } : {}),
     ...(namedByEquipmentTitle && alert.targets?.length ? { sourceTargets: alert.targets } : {}),
     affectedStations: inferredStops.length ? inferredStops : alert.affectedStations,
     ...(patternStopsOnly ? { patternStopsOnly } : {}),
@@ -1195,7 +1192,7 @@ function reconcileUntimedNotices(
       .join("|");
   const targetScope = (alert: GenericAlert) => {
     const targets =
-      ownTargets(alert) ??
+      alert.targets ??
       (alert.affectedStations ?? []).map((stopId) => ({
         stopId,
         routeId: undefined,
@@ -1347,11 +1344,6 @@ function mergedSourceTargets(first: PreparedAlert, second: PreparedAlert): Gener
   return mergeAlertTargets(first.sourceTargets, second.sourceTargets);
 }
 
-/** Merge decisions read these, so an added station-wide target cannot change them. */
-function ownTargets(alert: PreparedAlert): GenericAlert["targets"] {
-  return alert.copyTargets ?? alert.targets;
-}
-
 function mergedWording(first: PreparedAlert, second: PreparedAlert): readonly AlertWording[] {
   const wording = new Map(
     [...wordingOf(first), ...wordingOf(second)]
@@ -1403,9 +1395,8 @@ function mergeDecodedAlerts(
     title: isPlaceholderTitle(first.title, stripLinePrefixFromTitle) ? second.title : first.title,
     description: first.description ?? second.description,
     lineId: first.lineId ?? second.lineId,
-    targets: mergedCopyTargets(first, second, options),
+    targets: mergeAlertTargets(first.targets, second.targets),
     sourceTargets: mergedSourceTargets(first, second),
-    copyTargets: mergeAlertTargets(ownTargets(first), ownTargets(second)),
     tripIds: mergedTripIds(first.tripIds, second.tripIds),
     tripScoped: first.tripScoped === true && second.tripScoped === true ? true : undefined,
     stopScoped: first.stopScoped ?? second.stopScoped,
@@ -1451,30 +1442,6 @@ function preferredEffect(
   second: GenericAlert["effect"],
 ): GenericAlert["effect"] {
   return isGenericEffect(first) && !isGenericEffect(second) ? second : (first ?? second);
-}
-
-/** A stop one copy names without a target stays station-wide beside another copy's targets. */
-function mergedCopyTargets(
-  first: GenericAlert,
-  second: GenericAlert,
-  options: StationReferenceResolutionOptions,
-): GenericAlert["targets"] {
-  const targets = mergeAlertTargets(first.targets, second.targets);
-  if (!targets) return undefined;
-  const stationWide = [first, second].flatMap((copy) => {
-    const targeted = new Set(
-      copy.targets?.flatMap((target) =>
-        target.stopId ? [stationReferenceKey(target.stopId, options)] : [],
-      ),
-    );
-    return (
-      (copy.affectedStations ?? [])
-        .filter((stopId) => !targeted.has(stationReferenceKey(stopId, options)))
-        // The label flag keeps an unrecognised name displayable, as it was without a target.
-        .map((stopId) => ({ stopId, publishedStopLabel: true as const }))
-    );
-  });
-  return mergeAlertTargets(targets, stationWide);
 }
 
 function mergeAlertTargets(
@@ -1544,12 +1511,12 @@ function spatialReferences(
   });
 }
 
-function directionScopesCanMerge(first: PreparedAlert, second: PreparedAlert): boolean {
+function directionScopesCanMerge(first: GenericAlert, second: GenericAlert): boolean {
   if (Boolean(first.stopScoped) !== Boolean(second.stopScoped)) return false;
-  const directions = (alert: PreparedAlert) =>
+  const directions = (alert: GenericAlert) =>
     [
       ...new Set(
-        (ownTargets(alert) ?? []).map(
+        (alert.targets ?? []).map(
           (t) => `${t.routeId ?? ""}|${t.directionId ?? t.directionText ?? ""}`,
         ),
       ),
@@ -1626,7 +1593,7 @@ export function deduplicateDecodedAlerts(
       normalizedAlertTitle(alert.title, stripLinePrefixFromTitle),
       (alert.description ?? "").trim().toLowerCase(),
       [...(alert.routeIds ?? [])].sort().join(","),
-      [...(ownTargets(alert) ?? [])]
+      [...(alert.targets ?? [])]
         .map(
           (target) =>
             `${target.routeId ?? ""}:${target.stopId ?? ""}:${target.directionId ?? target.directionText ?? ""}`,
@@ -1720,7 +1687,7 @@ function spatialScopeKey(alert: GenericAlert): string {
   return [
     alert.lineId ?? "",
     [...(alert.routeIds ?? [])].sort().join(","),
-    [...(ownTargets(alert) ?? [])]
+    [...(alert.targets ?? [])]
       .map(
         (target) =>
           `${target.routeId ?? ""}:${target.stopId ?? ""}:${target.directionId ?? target.directionText ?? ""}`,
