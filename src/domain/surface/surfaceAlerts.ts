@@ -189,7 +189,7 @@ export function createPatternCache(
 const BAY_LABEL =
   /(?:^|[-:]|\b(?:at|from|to|stn\.?|station|terminal|transit cent(?:er|re)|platform|gate))[ \t]*\bbay(s?)[ \t:#-]*(?=\d)/gimu;
 // Each reads one item, suffix included, and its separator, ending at the next number.
-const BAY_COMMA = /\d+\p{L}*[ \t]*,[ \t:#-]*(?=\d)/uy;
+const BAY_COMMA = /\d+(?:(?!and(?!\p{L}))\p{L})*[ \t]*,[ \t:#-]*(?=\d)/iuy;
 const BAY_CLOSE = /\d+(?:(?!and(?!\p{L}))\p{L})*[ \t]*(,[ \t]*)?(?:and|&)[ \t:#-]*(?=\d)/iuy;
 // Real bays are small bare numbers, so a longer or lettered item may be a route.
 const BAY_NUMBER = /\d{1,2}(?!\d|(?!and(?!\p{L}))\p{L})/iuy;

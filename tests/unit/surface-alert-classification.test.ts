@@ -301,6 +301,8 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     ["a long number closing a bay-like list", "From Bays 5, 6 and 504", "504", true],
     ["a number leading a list with a lettered item", "From Bays 5, 7A and 9", "5", true],
     ["a number leading an unclosed list with a long number", "From Bays 5, 504", "5", true],
+    ["a route after a glued connector and a comma", "From Bays 5and, 7 and 9", "7", true],
+    ["a route closing a list after a glued connector", "From Bays 5and, 7 and 9", "9", true],
     ["a bay pair joined without spaces", "Buses leave from Bays 5and6", "6", false],
     ["a two-digit bay", "Buses leave from Bays 11, 12 and 14", "14", false],
     ["the middle of a bay list", "Buses leave from Bays 5, 6 and 7", "6", false],
