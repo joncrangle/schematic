@@ -473,8 +473,8 @@ pub fn decode_generic_json_alert_feed_for_source(
             if raw.get("tripScoped") == Some(&Value::Bool(true)) {
                 alert.insert("tripScoped".into(), json!(true));
             }
-            if raw.get("stopScoped") == Some(&Value::Bool(true)) {
-                alert.insert("stopScoped".into(), json!(true));
+            if let Some(stop_scoped) = raw.get("stopScoped") {
+                alert.insert("stopScoped".into(), stop_scoped.clone());
             }
             if let Some(targets) = raw.get("targets").filter(|v| !v.is_null()) {
                 alert.insert("targets".into(), targets.clone());

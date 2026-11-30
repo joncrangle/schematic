@@ -2156,8 +2156,8 @@ export const GenericAlertSchema = Schema.Struct({
   tripIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /** True when every informed_entity selector is trip-level, so the alert reaches those trips only. */
   tripScoped: Schema.optional(Schema.Literal(true)),
-  /** Published stop restriction, even when the source omits the stop identity. */
-  stopScoped: Schema.optional(Schema.Literal(true)),
+  /** True for a published stop restriction, even without a stop identity; false forbids stop scope. */
+  stopScoped: Schema.optional(Schema.Boolean),
   lineId: Schema.optional(NonBlankStringSchema),
   fromStationId: Schema.optional(NonBlankStringSchema),
   toStationId: Schema.optional(NonBlankStringSchema),
