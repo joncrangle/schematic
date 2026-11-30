@@ -48,7 +48,7 @@ read.
 A long failure would then keep suppressing a repeated headline. A `web` source
 that never carries a push itself can also declare `retireWhileFailed: true`:
 while it is failed, a notice that leaves the other sources retires silently after
-a day's absence, and a repeat pushes again. No all-clear is sent.
+an hour's absence, and a repeat pushes again. No all-clear is sent.
 
 ## Advisory boards
 
@@ -92,6 +92,11 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
   can rate the alert. Protobuf treats an unrecognised effect value as missing.
   JSON fills only a missing or null effect, and keeps an unrecognised value as
   published.
+
+**Protobuf `STOP_MOVED`, `NO_EFFECT` and `ACCESSIBILITY_ISSUE`.** Core rates
+these alerts twice, once as an unstated effect (so `defaultEffect` still applies)
+and once as the stated effect, and keeps the worse severity. Rules naming them
+can therefore raise a protobuf alert's rating but never lower it.
 
 The standard JSON decoder also retains scalar fields from fully qualified
 protobuf extension objects as `sourceFields`, keyed `extension.name.field`.

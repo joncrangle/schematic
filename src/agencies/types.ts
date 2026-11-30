@@ -2225,6 +2225,8 @@ export const GenericAlertSchema = Schema.Struct({
   sourceTranslations: Schema.optional(Schema.Array(GenericAlertTranslationEvidenceSchema)),
   /** GTFS-RT Alert.effect, retained as a protocol value for Core interpretation. */
   effect: Schema.optional(Schema.Union([NonBlankStringSchema, FiniteNumberSchema])),
+  /** Further effect names to rate the alert under; they can only worsen its rating. */
+  raisingEffects: Schema.optional(Schema.Array(NonBlankStringSchema)),
   cause: Schema.optional(Schema.Union([NonBlankStringSchema, FiniteNumberSchema])),
   updatedAt: NonNegativeFiniteNumberSchema,
   /** Set while every copy comes from a source declaring partial coverage; Core owns it. */

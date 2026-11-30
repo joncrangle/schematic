@@ -268,7 +268,7 @@ gap in an otherwise answered read, or every failed source declares
 complete, so it sends no all-clear. Its rows are retired instead: `absent_since`
 marks the first such read in which neither the incident key nor the upstream ID
 appears among active severe alerts, partial-source copies included. A later such
-read at least 24 hours after that marks the row `cleared_silent`, and a
+read at least an hour after that marks the row `cleared_silent`, and a
 recurrence pushes again. A sighting or a complete live snapshot resets the
 marker. Stale reads and temporarily partial reads, such as dropped entities or a
 failed source without that option, change no markers and retire nothing. Only
