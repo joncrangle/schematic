@@ -450,22 +450,64 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     },
   );
 
+  // The numeric platform id proves a bare number never counts as a station reference.
+  const closureStations = {
+    stationIndex: [
+      { id: "elm", name: "Elm Street", lat: 0, lon: 0, lines: ["blue"], platformIds: ["1700"] },
+    ],
+    schematic: { stations: [], stationAliases: {} },
+  };
+
   it.each([
-    ["No Service at Elm Street", "station"],
-    ["Stop notice: no service at this stop", "station"],
-    ["No service at 5th Avenue and Oak", "station"],
-    ["No service at this time", "network"],
-    ["No service at all stops", "network"],
-    ["No service at 5 p.m. Friday", "network"],
-    ["Service suspended, no service at Elm Street", "network"],
-    ["No service December 25th", "network"],
-  ])("scopes the unattributed notice '%s' to the %s", (title, scope) => {
+    "No service at the present time",
+    "No service at the current time",
+    "No service at that time",
+    "No service at this time",
+    "No service at this moment",
+    "No service at the entire system",
+    "No service at the whole network",
+    "No service at either end of the line",
+    "No service at most stops",
+    "No service at all stops",
+    "No service at any platform",
+    "No service at stations between Foo and Bar",
+    "No service at Christmas",
+    "No service at 1700 today",
+    "No service at 5 p.m. Friday",
+    "No service December 25th",
+    "Service suspended, no service at Elm Street",
+    "Line closed, no service at Elm Street",
+    "No service at this stop while the line is shut down",
+  ])("keeps the wider scope and severity of '%s'", (title) => {
+    const alert = { id: "closure", title, startsAt: NOW - 1_000, updatedAt: NOW };
+    const interpret = (routeIds?: string[]) =>
+      interpretSnapshot(feed([{ ...alert, routeIds }]), {
+        agencyId: "metro",
+        now: NOW,
+        lineIds: ["blue"],
+        ...closureStations,
+      }).alerts[0];
+
+    expect(interpret()).toMatchObject({ scope: "network", severity: "severe" });
+    expect(interpret(["blue"])).toMatchObject({ scope: "line", severity: "severe" });
+  });
+
+  it.each([
+    "No service at this stop",
+    "Stop notice: no service at this station",
+    "No service at stop #1234",
+    "No service at stop 1234 today",
+    "No service at the northbound platform",
+    "No service at platform 2",
+    "No Service at Elm Street",
+    "No service at the Elm Street station due to repairs",
+  ])("scopes '%s' to the station without lowering its severity", (title) => {
     const snapshot = interpretSnapshot(
       feed([{ id: "closure", title, startsAt: NOW - 1_000, updatedAt: NOW }]),
-      { agencyId: "metro", now: NOW },
+      { agencyId: "metro", now: NOW, ...closureStations },
     );
 
-    expect(snapshot.alerts[0]).toMatchObject({ scope, kind: "suspension", severity: "severe" });
+    expect(snapshot.alerts[0]).toMatchObject({ scope: "station", severity: "severe" });
   });
 
   it("caps a route-attributed stop closure at degraded line status, even under an agency rule", () => {
@@ -473,7 +515,7 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
       feed([
         {
           id: "closure",
-          title: "No Service at Elm Street",
+          title: "No Service at stop #1234",
           startsAt: NOW - 1_000,
           updatedAt: NOW,
           routeIds: ["blue"],

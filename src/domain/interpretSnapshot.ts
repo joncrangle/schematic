@@ -492,17 +492,50 @@ function affectedLines(
   return result.length > 0 ? result : undefined;
 }
 
+const indexedStationNames = new WeakMap<
+  readonly SchematicStationIndexEntry[],
+  ReadonlySet<string>
+>();
+function isKnownStationName(
+  name: string,
+  candidates: readonly StationTextCandidate[],
+  stationIndex: readonly SchematicStationIndexEntry[] = [],
+): boolean {
+  const key = alertStationKey(name);
+  // A bare number reads as a time or a date as easily as a station.
+  if (!/\D/u.test(key)) return false;
+  let indexed = indexedStationNames.get(stationIndex);
+  if (!indexed) {
+    indexed = new Set(stationIndex.map((station) => alertStationKey(station.name)));
+    indexedStationNames.set(stationIndex, indexed);
+  }
+  return indexed.has(key) || candidates.some((candidate) => candidate.key === key);
+}
+
+/** Only positive stop evidence narrows a closure, so unclear wording keeps its wider scope. */
+function closesIdentifiedStop(title: string, isStation: (name: string) => boolean): boolean {
+  return ALERT_LANGUAGE_DATA.stopClosurePatterns.some((pattern) => {
+    const closed = pattern.title.exec(title)?.[1]?.trim();
+    if (!closed) return false;
+    if (pattern.stop.test(closed)) return true;
+    const name = closed.replace(/^the\s+/iu, "");
+    return [...name.matchAll(pattern.nameEnd), { index: name.length }].some(({ index }) =>
+      isStation(name.slice(0, index)),
+    );
+  });
+}
+
 function alertScope(
   alert: GenericAlert,
   affectedLineIds: readonly string[] | undefined,
+  isStation: (name: string) => boolean,
 ): AlertScope {
   // Stops qualify a trip restriction; they never broaden it to station service.
   if (alert.tripScoped) return "trip";
   if (alert.stopScoped) return "station";
   if (alert.fromStationId && alert.toStationId) return "segment";
-  // A named stop closure stays local even when the feed identifies no stop.
-  if (ALERT_LANGUAGE_DATA.stopClosureTitlePatterns.some((pattern) => pattern.test(alert.title)))
-    return "station";
+  // A stop closure stays local even when the feed carries no stop selector.
+  if (closesIdentifiedStop(alert.title, isStation)) return "station";
   if ((alert.affectedStations?.length ?? 0) > 0) return "station";
   if (alert.targets?.some((target) => target.stopId !== undefined)) return "station";
   if ((affectedLineIds?.length ?? 0) > 0) return "line";
@@ -568,7 +601,9 @@ function toAgencyAlert(
     routeIds,
   };
   const affectedLineIds = affectedLines(normalizedAlert, config);
-  const scope = alertScope(normalizedAlert, affectedLineIds);
+  const scope = alertScope(normalizedAlert, affectedLineIds, (name) =>
+    isKnownStationName(name, stationCandidates, options.stationIndex),
+  );
   const classified = classifyAlert(normalizedAlert, options, ALERT_LANGUAGE_DATA.baselineRules);
   const interpretation = scope === "trip" ? capTripScope(classified) : classified;
   const lifecycle = lifecycleFor(normalizedAlert, now);
