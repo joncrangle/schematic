@@ -4339,6 +4339,121 @@ it.each([
   expect(snapshot.alerts[0]).toMatchObject({ kind: "delay", severity: "degraded" });
 });
 
+/** One platform of a two-platform hub drawn on line R, which route X also serves. */
+function interpretSharedHubAlert(
+  alert: Partial<GenericAlert>,
+  interpretation?: InterpretSnapshotOptions["interpretation"],
+) {
+  const schematic = makeStationSchematic(["Hub"], "R");
+  const stationIndex = [
+    {
+      id: "hub",
+      schematicId: "hub",
+      name: "Hub",
+      lat: 0,
+      lon: 0,
+      lines: ["R"],
+      platformIds: ["a", "b"],
+      departureRouteIds: ["R", "X"],
+    },
+  ];
+  const snapshot = interpretSnapshot(
+    feed([
+      {
+        id: "platform",
+        title: "Temporary stop relocation",
+        startsAt: NOW - 1000,
+        updatedAt: NOW,
+        affectedStations: ["a"],
+        ...alert,
+      },
+    ]),
+    { agencyId: "sample", now: NOW, lineIds: ["R"], schematic, stationIndex, interpretation },
+  );
+  const stationId = "hub" as SchematicStationId;
+  const topology = buildMapModel(schematic);
+  const shown = filterStationAlerts(snapshot.alerts, stationId, "Hub", ["R"]);
+  return {
+    alert: snapshot.alerts[0],
+    line: deriveLineStatuses(snapshot.alerts, ["R"])["R"].severity,
+    station: getStationOverallStatus(shown, ["R"], stationId, "Hub").text,
+    marker: deriveMapProjection(snapshot, topology).stationSeverities.get(stationId),
+    shown: shown.length,
+  };
+}
+
+it.each([undefined, 0, "NO_EFFECT", "STOP_MOVED"])(
+  "keeps an unrated platform alert degraded when its route covers only part of the station: %s",
+  (effect) => {
+    expect(
+      interpretSharedHubAlert({
+        effect,
+        routeIds: ["R"],
+        targets: [{ routeId: "R", stopId: "a" }],
+      }),
+    ).toMatchObject({
+      alert: { kind: "delay", severity: "degraded" },
+      line: "degraded",
+      station: "Service Delay",
+      marker: "degraded",
+    });
+  },
+);
+
+it.each([
+  [undefined, "Temporary stop relocation"],
+  [undefined, "No service"],
+  ["STOP_MOVED", "Temporary stop relocation"],
+  ["NO_SERVICE", "Temporary stop relocation"],
+])("shows a trip-resolved platform alert as a delay at its station: %s, %s", (effect, title) => {
+  expect(
+    interpretSharedHubAlert({
+      effect,
+      title,
+      routeIds: ["X"],
+      targets: [{ routeId: "X", stopId: "a" }],
+      tripIds: ["trip"],
+      tripScoped: true,
+    }),
+  ).toMatchObject({
+    alert: { scope: "trip", kind: "delay", severity: "degraded" },
+    station: "Service Delay",
+    marker: "degraded",
+  });
+});
+
+it("keeps a platform suspension severe when its route covers only part of the station", () => {
+  expect(
+    interpretSharedHubAlert({
+      effect: "NO_SERVICE",
+      routeIds: ["R"],
+      targets: [{ routeId: "R", stopId: "a" }],
+    }).alert,
+  ).toMatchObject({ kind: "suspension", severity: "severe" });
+});
+
+it("keeps a foreign-route accessibility notice for part of a station on its card", () => {
+  expect(
+    interpretSharedHubAlert(
+      { title: "Elevator notice", routeIds: ["X"], targets: [{ routeId: "X", stopId: "a" }] },
+      {
+        rules: [
+          {
+            match: { textIncludes: ["elevator"] },
+            result: { kind: "accessibility", severity: "normal" },
+          },
+        ],
+      },
+    ),
+  ).toMatchObject({ alert: { kind: "accessibility" }, shown: 1 });
+});
+
+it("keeps stronger wording severe on an unrated platform alert for part of the station", () => {
+  expect(interpretSharedHubAlert({ title: "No service", routeIds: ["R"] }).alert).toMatchObject({
+    severity: "severe",
+  });
+});
+
 it("removes only the publisher-declared open-ended retirement sentinel", () => {
   const sentinel = 32_503_694_400_000;
   const input = feed([

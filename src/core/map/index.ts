@@ -937,7 +937,9 @@ export function deriveMapProjection(
         const stationImpact = alertStationRouteImpact(alert, stationId, stationInfo?.name ?? label);
         if (!stationImpact.matched) continue;
         const stationRoutes = stationImpact.routeIds;
+        // A trip's route may not be drawn here, yet the alert names this station's stop.
         if (
+          alert.scope !== "trip" &&
           stationInfo &&
           stationInfo.lines.length > 0 &&
           stationRoutes.length > 0 &&

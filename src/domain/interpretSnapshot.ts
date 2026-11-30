@@ -112,36 +112,46 @@ function structuredEffect(effect: string | number | undefined): AlertClassificat
 }
 
 const indexedPlatforms = new WeakMap<readonly SchematicStationIndexEntry[], ReadonlySet<string>>();
-function isPartialPlatformClosure(
+/** The multi-platform stations an alert closes only part of, when that is all it selects. */
+function partiallyClosedStations(
   alertStops: readonly string[] | undefined,
-  alertRoutes: readonly string[],
   stationIndex: readonly SchematicStationIndexEntry[] | undefined,
-): boolean {
+): readonly SchematicStationIndexEntry[] | undefined {
   if (!alertStops || alertStops.length === 0 || !stationIndex || stationIndex.length === 0) {
-    return false;
+    return undefined;
   }
   let platformIds = indexedPlatforms.get(stationIndex);
   if (!platformIds) {
     platformIds = new Set(stationIndex.flatMap((station) => station.platformIds));
     indexedPlatforms.set(stationIndex, platformIds);
   }
-  if (alertStops.some((stopId) => !platformIds.has(stopId))) return false;
+  if (alertStops.some((stopId) => !platformIds.has(stopId))) return undefined;
   const matchedStations = stationIndex.filter((station) =>
     station.platformIds.some((platformId) => alertStops.includes(platformId)),
   );
-  if (matchedStations.length === 0) return false;
-  return matchedStations.every((station) => {
-    // Unaffected routes may own the remaining platforms, so they cannot prove partial service.
-    const stationRoutes = station.departureRouteIds ?? station.lines;
-    if (alertRoutes.length > 0 && stationRoutes.some((routeId) => !alertRoutes.includes(routeId))) {
-      return false;
-    }
+  const partly = matchedStations.every((station) => {
     if (station.platformIds.length <= 1) return false;
     const closedPlatforms = station.platformIds.filter((platformId) =>
       alertStops.includes(platformId),
     );
     return closedPlatforms.length < station.platformIds.length;
   });
+  return partly && matchedStations.length > 0 ? matchedStations : undefined;
+}
+
+/** Unaffected routes may own the remaining platforms, so they cannot prove partial service. */
+function routesCoverStations(
+  alertRoutes: readonly string[],
+  stations: readonly SchematicStationIndexEntry[],
+): boolean {
+  return (
+    alertRoutes.length === 0 ||
+    stations.every((station) =>
+      (station.departureRouteIds ?? station.lines).every((routeId) =>
+        alertRoutes.includes(routeId),
+      ),
+    )
+  );
 }
 
 function interpretationRules(
@@ -233,20 +243,29 @@ function classifyAlert(
   // When an alert only closes a subset of platforms at multi-platform stations
   // (and other platforms remain open), it is a platform relocation or partial closure.
   // A published non-suspension effect already states the alert's meaning.
-  const partialClosure =
-    (!structured || structured.kind === "suspension") &&
-    isPartialPlatformClosure(
-      alert.affectedStations,
-      [...(alert.routeIds ?? []), ...(alert.lineId ? [alert.lineId] : [])],
-      options.stationIndex,
-    );
+  const partialStations =
+    !structured || structured.kind === "suspension"
+      ? partiallyClosedStations(alert.affectedStations, options.stationIndex)
+      : undefined;
+  if (!partialStations) return classifyStatement(alert, options, baselineRules, structured);
+  const softens = routesCoverStations(
+    [...(alert.routeIds ?? []), ...(alert.lineId ? [alert.lineId] : [])],
+    partialStations,
+  );
   const partialImpact: AlertClassification = { kind: "delay", severity: "degraded" };
-  if (partialClosure && alert.stopScoped !== false) return partialImpact;
+  if (softens && alert.stopScoped !== false) return partialImpact;
 
   const stated = classifyStatement(alert, options, baselineRules, structured);
   // A source that denies stop scope means more than the platforms another copy
   // selects, so it may read worse than a partial closure but never better.
-  return partialClosure && stated.severity !== "severe" ? partialImpact : stated;
+  if (softens) return stated.severity !== "severe" ? partialImpact : stated;
+  // A trip never suspends a route, so route coverage has no suspension to guard on one.
+  if (alert.tripScoped && stated.kind === "suspension") return partialImpact;
+  // Whatever routes it names, an unrated partial closure never reads as normal service.
+  // Station cards list an accessibility notice by its kind, so that one keeps it.
+  const unratedNormal =
+    !structured && stated.severity === "normal" && stated.kind !== "accessibility";
+  return unratedNormal ? partialImpact : stated;
 }
 
 /** What an alert's rules, effect and wording state, apart from the platforms it selects. */

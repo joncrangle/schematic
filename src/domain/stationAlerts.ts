@@ -288,12 +288,12 @@ export function isStationInAlertSpan(
 
   // Station cards only display alerts directly impacting the station or its routes.
   // When the station's lines are known, alerts with route/line attribution must touch
-  // at least one line serving this station (unless station-scoped accessibility).
+  // at least one of them, unless the alert is accessibility or names trips at this stop.
   if (stationLines && stationLines.length > 0) {
     const stationImpact = alertStationRouteImpact(alert, stationId, stationName);
     if (!stationImpact.matched && alert.kind !== "accessibility") return false;
     const alertRoutes = stationImpact.routeIds;
-    if (alertRoutes.length > 0 && alert.kind !== "accessibility") {
+    if (alertRoutes.length > 0 && alert.kind !== "accessibility" && alert.scope !== "trip") {
       const impactsStationRoute = alertRoutes.some((route) => stationLines.includes(route));
       if (!impactsStationRoute) return false;
     }
