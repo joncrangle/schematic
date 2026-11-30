@@ -79,6 +79,8 @@ export interface GenericStationsSourceOptions {
   readonly directionLiterals?: Readonly<Record<string, string>>;
   readonly routeType?: SurfaceRouteType;
   readonly splitByLine?: boolean;
+  /** Schematic station ids whose empty cards state that no live predictions exist. */
+  readonly unpredictedStationIds?: readonly string[];
   readonly lineMetadata?: readonly LineMetadata[];
   /**
    * Ordered schematic station ids per line, for terminus detection. A trip
@@ -1754,6 +1756,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       walkingMinutes: calculateWalkingMinutes(distanceMeters),
       arrivals,
       arrivalsStale: arrivalsStale ? true : undefined,
+      ...(arrivals.length === 0 &&
+      opts.unpredictedStationIds?.includes(station.schematicId ?? station.id)
+        ? { livePredictionsOnly: true as const }
+        : {}),
     };
   };
 

@@ -1,0 +1,1590 @@
+{
+  "viewBoxWidth": 2100,
+  "viewBoxHeight": 2220,
+  "lines": [
+    {
+      "id": "yellow",
+      "name": "Yellow Line",
+      "color": "#FFFF33",
+      "points": [
+        {
+          "x": 1910,
+          "y": 310
+        },
+        {
+          "x": 1690,
+          "y": 310
+        },
+        {
+          "x": 1610,
+          "y": 390
+        },
+        {
+          "x": 1610,
+          "y": 580
+        },
+        {
+          "x": 1530,
+          "y": 660
+        },
+        {
+          "x": 1200,
+          "y": 660
+        },
+        {
+          "x": 1088,
+          "y": 772
+        },
+        {
+          "x": 1088,
+          "y": 947
+        },
+        {
+          "x": 993,
+          "y": 1042
+        },
+        {
+          "x": 733,
+          "y": 1042
+        },
+        {
+          "x": 482,
+          "y": 1293
+        },
+        {
+          "x": 482,
+          "y": 1483
+        },
+        {
+          "x": 302,
+          "y": 1663
+        },
+        {
+          "x": 302,
+          "y": 1939
+        },
+        {
+          "x": 388,
+          "y": 2025
+        },
+        {
+          "x": 388,
+          "y": 2110
+        }
+      ]
+    },
+    {
+      "id": "orange",
+      "name": "Orange Line",
+      "color": "#FF9933",
+      "points": [
+        {
+          "x": 1526,
+          "y": 2020
+        },
+        {
+          "x": 1526,
+          "y": 1369
+        },
+        {
+          "x": 1112,
+          "y": 955
+        },
+        {
+          "x": 1112,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "name": "Green Line",
+      "color": "#339933",
+      "points": [
+        {
+          "x": 1514,
+          "y": 2020
+        },
+        {
+          "x": 1514,
+          "y": 1374
+        },
+        {
+          "x": 1206,
+          "y": 1066
+        },
+        {
+          "x": 742,
+          "y": 1066
+        },
+        {
+          "x": 506,
+          "y": 1302
+        },
+        {
+          "x": 506,
+          "y": 1492
+        },
+        {
+          "x": 324,
+          "y": 1674
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "name": "Red Line",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 1100,
+          "y": 200
+        },
+        {
+          "x": 1100,
+          "y": 952
+        },
+        {
+          "x": 998,
+          "y": 1054
+        },
+        {
+          "x": 738,
+          "y": 1054
+        },
+        {
+          "x": 494,
+          "y": 1298
+        },
+        {
+          "x": 494,
+          "y": 1488
+        },
+        {
+          "x": 314,
+          "y": 1668
+        },
+        {
+          "x": 314,
+          "y": 1934
+        },
+        {
+          "x": 400,
+          "y": 2020
+        },
+        {
+          "x": 400,
+          "y": 2110
+        }
+      ]
+    },
+    {
+      "id": "blue",
+      "name": "Blue Line",
+      "color": "#0099CC",
+      "points": [
+        {
+          "x": 1880,
+          "y": 1380
+        },
+        {
+          "x": 1503,
+          "y": 1380
+        },
+        {
+          "x": 1201,
+          "y": 1078
+        },
+        {
+          "x": 747,
+          "y": 1078
+        },
+        {
+          "x": 518,
+          "y": 1307
+        },
+        {
+          "x": 518,
+          "y": 1497
+        },
+        {
+          "x": 333,
+          "y": 1683
+        }
+      ]
+    },
+    {
+      "id": "oak",
+      "name": "BART to OAK",
+      "color": "#B0BEC7",
+      "points": [
+        {
+          "x": 1360,
+          "y": 1220
+        },
+        {
+          "x": 1260,
+          "y": 1320
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "antioch",
+      "name": "Antioch",
+      "x": 1910,
+      "y": 310,
+      "lines": ["yellow"],
+      "terminal": true,
+      "label": {
+        "x": 1910,
+        "y": 276,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pittsburg-center",
+      "name": "Pittsburg Center",
+      "x": 1800,
+      "y": 310,
+      "lines": ["yellow"],
+      "terminal": false,
+      "label": {
+        "x": 1800,
+        "y": 348,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pittsburg-bay-point",
+      "name": "Pittsburg / Bay Point",
+      "x": 1690,
+      "y": 310,
+      "lines": ["yellow"],
+      "terminal": false,
+      "label": {
+        "x": 1672,
+        "y": 276,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-concord-martinez",
+      "name": "North Concord / Martinez",
+      "x": 1610,
+      "y": 390,
+      "lines": ["yellow"],
+      "terminal": false,
+      "label": {
+        "x": 1636,
+        "y": 398,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "concord",
+      "name": "Concord",
+      "x": 1610,
+      "y": 480,
+      "lines": ["yellow"],
+      "terminal": false,
+      "label": {
+        "x": 1636,
+        "y": 480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pleasant-hill-contra-costa-centre",
+      "name": "Pleasant Hill / Contra Costa Centre",
+      "x": 1610,
+      "y": 580,
+      "lines": ["yellow"],
+      "terminal": false,
+      "label": {
+        "x": 1636,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walnut-creek",
+      "name": "Walnut Creek",
+      "x": 1530,
+      "y": 660,
+      "lines": ["yellow"],
+      "terminal": false,
+      "label": {
+        "x": 1530,
+        "y": 698,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lafayette",
+      "name": "Lafayette",
+      "x": 1420,
+      "y": 660,
+      "lines": ["yellow"],
+      "terminal": false,
+      "label": {
+        "x": 1420,
+        "y": 628,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "orinda",
+      "name": "Orinda",
+      "x": 1310,
+      "y": 660,
+      "lines": ["yellow"],
+      "terminal": false,
+      "label": {
+        "x": 1310,
+        "y": 698,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rockridge",
+      "name": "Rockridge",
+      "x": 1200,
+      "y": 660,
+      "lines": ["yellow"],
+      "terminal": false,
+      "label": {
+        "x": 1200,
+        "y": 628,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "richmond",
+      "name": "Richmond",
+      "x": 1100,
+      "y": 200,
+      "lines": ["orange", "red"],
+      "terminal": true,
+      "label": {
+        "x": 1074,
+        "y": 200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "el-cerrito-del-norte",
+      "name": "El Cerrito del Norte",
+      "x": 1100,
+      "y": 290,
+      "lines": ["orange", "red"],
+      "terminal": false,
+      "label": {
+        "x": 1074,
+        "y": 290,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "el-cerrito-plaza",
+      "name": "El Cerrito Plaza",
+      "x": 1100,
+      "y": 380,
+      "lines": ["orange", "red"],
+      "terminal": false,
+      "label": {
+        "x": 1074,
+        "y": 380,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-berkeley",
+      "name": "North Berkeley",
+      "x": 1100,
+      "y": 470,
+      "lines": ["orange", "red"],
+      "terminal": false,
+      "label": {
+        "x": 1074,
+        "y": 470,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "downtown-berkeley",
+      "name": "Downtown Berkeley",
+      "x": 1100,
+      "y": 560,
+      "lines": ["orange", "red"],
+      "terminal": false,
+      "label": {
+        "x": 1074,
+        "y": 560,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ashby",
+      "name": "Ashby",
+      "x": 1100,
+      "y": 650,
+      "lines": ["orange", "red"],
+      "terminal": false,
+      "label": {
+        "x": 1074,
+        "y": 650,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "macarthur",
+      "name": "MacArthur",
+      "x": 1100,
+      "y": 760,
+      "lines": ["yellow", "orange", "red"],
+      "terminal": false,
+      "label": {
+        "x": 1060,
+        "y": 760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "19th-street-oakland",
+      "name": "19th Street Oakland",
+      "x": 1100,
+      "y": 860,
+      "lines": ["yellow", "orange", "red"],
+      "terminal": false,
+      "label": {
+        "x": 1060,
+        "y": 860,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "12th-street-oakland-city-center",
+      "name": "12th Street / Oakland City Center",
+      "x": 1100,
+      "y": 960,
+      "lines": ["yellow", "orange", "red"],
+      "terminal": false,
+      "label": {
+        "x": 1060,
+        "y": 948,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-oakland",
+      "name": "West Oakland",
+      "x": 900,
+      "y": 1060,
+      "lines": ["yellow", "green", "red", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 900,
+        "y": 1118,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "embarcadero",
+      "name": "Embarcadero",
+      "x": 740,
+      "y": 1060,
+      "lines": ["yellow", "green", "red", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 740,
+        "y": 1008,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "montgomery-street",
+      "name": "Montgomery Street",
+      "x": 660,
+      "y": 1140,
+      "lines": ["yellow", "green", "red", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 622,
+        "y": 1126,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "powell-street",
+      "name": "Powell Street",
+      "x": 580,
+      "y": 1220,
+      "lines": ["yellow", "green", "red", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 542,
+        "y": 1206,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "civic-center-un-plaza",
+      "name": "Civic Center / UN Plaza",
+      "x": 500,
+      "y": 1300,
+      "lines": ["yellow", "green", "red", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 462,
+        "y": 1290,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "16th-street-mission",
+      "name": "16th Street / Mission",
+      "x": 500,
+      "y": 1400,
+      "lines": ["yellow", "green", "red", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 458,
+        "y": 1400,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "24th-street-mission",
+      "name": "24th Street / Mission",
+      "x": 500,
+      "y": 1490,
+      "lines": ["yellow", "green", "red", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 458,
+        "y": 1490,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "glen-park",
+      "name": "Glen Park",
+      "x": 440,
+      "y": 1550,
+      "lines": ["yellow", "green", "red", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 402,
+        "y": 1538,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "balboa-park",
+      "name": "Balboa Park",
+      "x": 380,
+      "y": 1610,
+      "lines": ["yellow", "green", "red", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 342,
+        "y": 1598,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "daly-city",
+      "name": "Daly City",
+      "x": 320,
+      "y": 1670,
+      "lines": ["yellow", "green", "red", "blue"],
+      "terminal": true,
+      "label": {
+        "x": 278,
+        "y": 1670,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "colma",
+      "name": "Colma",
+      "x": 320,
+      "y": 1760,
+      "lines": ["yellow", "red"],
+      "terminal": false,
+      "label": {
+        "x": 278,
+        "y": 1760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-san-francisco",
+      "name": "South San Francisco",
+      "x": 320,
+      "y": 1850,
+      "lines": ["yellow", "red"],
+      "terminal": false,
+      "label": {
+        "x": 278,
+        "y": 1850,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-bruno",
+      "name": "San Bruno",
+      "x": 320,
+      "y": 1940,
+      "lines": ["yellow", "red"],
+      "terminal": false,
+      "label": {
+        "x": 278,
+        "y": 1940,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sfo-airport",
+      "name": "San Francisco Airport (SFO)",
+      "x": 400,
+      "y": 2020,
+      "lines": ["yellow", "red"],
+      "terminal": false,
+      "label": {
+        "x": 432,
+        "y": 2012,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "millbrae",
+      "name": "Millbrae",
+      "x": 400,
+      "y": 2110,
+      "lines": ["yellow", "red"],
+      "terminal": true,
+      "label": {
+        "x": 432,
+        "y": 2110,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-merritt",
+      "name": "Lake Merritt",
+      "x": 1200,
+      "y": 1060,
+      "lines": ["orange", "green", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 1234,
+        "y": 1048,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fruitvale",
+      "name": "Fruitvale",
+      "x": 1280,
+      "y": 1140,
+      "lines": ["orange", "green", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 1314,
+        "y": 1128,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "coliseum",
+      "name": "Coliseum",
+      "x": 1360,
+      "y": 1220,
+      "lines": ["orange", "green", "blue", "oak"],
+      "terminal": false,
+      "label": {
+        "x": 1394,
+        "y": 1208,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-leandro",
+      "name": "San Leandro",
+      "x": 1440,
+      "y": 1300,
+      "lines": ["orange", "green", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 1474,
+        "y": 1288,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bay-fair",
+      "name": "Bay Fair",
+      "x": 1520,
+      "y": 1380,
+      "lines": ["orange", "green", "blue"],
+      "terminal": false,
+      "label": {
+        "x": 1482,
+        "y": 1406,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "castro-valley",
+      "name": "Castro Valley",
+      "x": 1630,
+      "y": 1380,
+      "lines": ["blue"],
+      "terminal": false,
+      "label": {
+        "x": 1630,
+        "y": 1346,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-dublin-pleasanton",
+      "name": "West Dublin",
+      "x": 1750,
+      "y": 1380,
+      "lines": ["blue"],
+      "terminal": false,
+      "label": {
+        "x": 1750,
+        "y": 1418,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dublin-pleasanton",
+      "name": "Dublin / Pleasanton",
+      "x": 1880,
+      "y": 1380,
+      "lines": ["blue"],
+      "terminal": true,
+      "label": {
+        "x": 1880,
+        "y": 1346,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hayward",
+      "name": "Hayward",
+      "x": 1520,
+      "y": 1480,
+      "lines": ["orange", "green"],
+      "terminal": false,
+      "label": {
+        "x": 1552,
+        "y": 1480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-hayward",
+      "name": "South Hayward",
+      "x": 1520,
+      "y": 1570,
+      "lines": ["orange", "green"],
+      "terminal": false,
+      "label": {
+        "x": 1552,
+        "y": 1570,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "union-city",
+      "name": "Union City",
+      "x": 1520,
+      "y": 1660,
+      "lines": ["orange", "green"],
+      "terminal": false,
+      "label": {
+        "x": 1552,
+        "y": 1660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fremont",
+      "name": "Fremont",
+      "x": 1520,
+      "y": 1750,
+      "lines": ["orange", "green"],
+      "terminal": false,
+      "label": {
+        "x": 1552,
+        "y": 1750,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "warm-springs-south-fremont",
+      "name": "Warm Springs / South Fremont",
+      "x": 1520,
+      "y": 1840,
+      "lines": ["orange", "green"],
+      "terminal": false,
+      "label": {
+        "x": 1552,
+        "y": 1840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "milpitas",
+      "name": "Milpitas",
+      "x": 1520,
+      "y": 1930,
+      "lines": ["orange", "green"],
+      "terminal": false,
+      "label": {
+        "x": 1552,
+        "y": 1930,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "berryessa-north-san-jose",
+      "name": "Berryessa / North San José",
+      "x": 1520,
+      "y": 2020,
+      "lines": ["orange", "green"],
+      "terminal": true,
+      "label": {
+        "x": 1552,
+        "y": 2020,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oakland-airport",
+      "name": "Oakland Airport (OAK)",
+      "x": 1260,
+      "y": 1320,
+      "lines": ["oak"],
+      "terminal": true,
+      "label": {
+        "x": 1260,
+        "y": 1360,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "yellow": [
+      "antioch",
+      "pittsburg-center",
+      "pittsburg-bay-point",
+      "north-concord-martinez",
+      "concord",
+      "pleasant-hill-contra-costa-centre",
+      "walnut-creek",
+      "lafayette",
+      "orinda",
+      "rockridge",
+      "macarthur",
+      "19th-street-oakland",
+      "12th-street-oakland-city-center",
+      "west-oakland",
+      "embarcadero",
+      "montgomery-street",
+      "powell-street",
+      "civic-center-un-plaza",
+      "16th-street-mission",
+      "24th-street-mission",
+      "glen-park",
+      "balboa-park",
+      "daly-city",
+      "colma",
+      "south-san-francisco",
+      "san-bruno",
+      "sfo-airport",
+      "millbrae"
+    ],
+    "red": [
+      "richmond",
+      "el-cerrito-del-norte",
+      "el-cerrito-plaza",
+      "north-berkeley",
+      "downtown-berkeley",
+      "ashby",
+      "macarthur",
+      "19th-street-oakland",
+      "12th-street-oakland-city-center",
+      "west-oakland",
+      "embarcadero",
+      "montgomery-street",
+      "powell-street",
+      "civic-center-un-plaza",
+      "16th-street-mission",
+      "24th-street-mission",
+      "glen-park",
+      "balboa-park",
+      "daly-city",
+      "colma",
+      "south-san-francisco",
+      "san-bruno",
+      "sfo-airport",
+      "millbrae"
+    ],
+    "orange": [
+      "richmond",
+      "el-cerrito-del-norte",
+      "el-cerrito-plaza",
+      "north-berkeley",
+      "downtown-berkeley",
+      "ashby",
+      "macarthur",
+      "19th-street-oakland",
+      "12th-street-oakland-city-center",
+      "lake-merritt",
+      "fruitvale",
+      "coliseum",
+      "san-leandro",
+      "bay-fair",
+      "hayward",
+      "south-hayward",
+      "union-city",
+      "fremont",
+      "warm-springs-south-fremont",
+      "milpitas",
+      "berryessa-north-san-jose"
+    ],
+    "green": [
+      "berryessa-north-san-jose",
+      "milpitas",
+      "warm-springs-south-fremont",
+      "fremont",
+      "union-city",
+      "south-hayward",
+      "hayward",
+      "bay-fair",
+      "san-leandro",
+      "coliseum",
+      "fruitvale",
+      "lake-merritt",
+      "west-oakland",
+      "embarcadero",
+      "montgomery-street",
+      "powell-street",
+      "civic-center-un-plaza",
+      "16th-street-mission",
+      "24th-street-mission",
+      "glen-park",
+      "balboa-park",
+      "daly-city"
+    ],
+    "blue": [
+      "dublin-pleasanton",
+      "west-dublin-pleasanton",
+      "castro-valley",
+      "bay-fair",
+      "san-leandro",
+      "coliseum",
+      "fruitvale",
+      "lake-merritt",
+      "west-oakland",
+      "embarcadero",
+      "montgomery-street",
+      "powell-street",
+      "civic-center-un-plaza",
+      "16th-street-mission",
+      "24th-street-mission",
+      "glen-park",
+      "balboa-park",
+      "daly-city"
+    ],
+    "oak": ["coliseum", "oakland-airport"]
+  },
+  "stationAliases": {
+    "El Cerrito Del Norte": "el-cerrito-del-norte",
+    "San Francisco International Airport": "sfo-airport",
+    "Millbrae (Caltrain Transfer Platform)": "millbrae",
+    "West Dublin / Pleasanton": "west-dublin-pleasanton",
+    "Berryessa / North San Jose": "berryessa-north-san-jose",
+    "Oakland International Airport Station": "oakland-airport"
+  },
+  "badges": [
+    {
+      "line": "yellow",
+      "num": "Y",
+      "x": 1575,
+      "y": 530,
+      "color": "#FFFF33",
+      "textColor": "#000000"
+    },
+    {
+      "line": "orange",
+      "num": "O",
+      "x": 1146,
+      "y": 335,
+      "color": "#FF9933",
+      "textColor": "#000000"
+    },
+    {
+      "line": "green",
+      "num": "G",
+      "x": 1480,
+      "y": 1705,
+      "color": "#339933",
+      "textColor": "#000000"
+    },
+    {
+      "line": "red",
+      "num": "R",
+      "x": 1066,
+      "y": 245,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "blue",
+      "num": "B",
+      "x": 1630,
+      "y": 1416,
+      "color": "#0099CC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "oak",
+      "num": "OAK",
+      "x": 1335,
+      "y": 1296,
+      "color": "#B0BEC7",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2060,
+      "minY": 150,
+      "maxY": 2170
+    },
+    "minZoom": 0.25,
+    "maxZoom": 30
+  },
+  "geoProjection": {
+    "refLonWest": -122.468922,
+    "refLonEast": -121.780373,
+    "refXWest": 320,
+    "refXEast": 1910,
+    "refLatNorth": 38.018881,
+    "refLatSouth": 37.368474,
+    "refYNorth": 310,
+    "refYSouth": 2020
+  },
+  "stationIndex": [
+    {
+      "id": "12TH",
+      "schematicId": "12th-street-oakland-city-center",
+      "name": "12th Street / Oakland City Center",
+      "lat": 37.803482,
+      "lon": -122.27163,
+      "lines": ["orange", "red", "yellow"],
+      "platformIds": ["K10-1", "K10-2", "K10-3"],
+      "departureRouteIds": ["1", "2", "3", "4", "7", "8"]
+    },
+    {
+      "id": "16TH",
+      "schematicId": "16th-street-mission",
+      "name": "16th Street / Mission",
+      "lat": 37.765173,
+      "lon": -122.419704,
+      "lines": ["blue", "green", "red", "yellow"],
+      "platformIds": ["M50-1", "M50-2"],
+      "departureRouteIds": ["1", "11", "12", "2", "5", "6", "7", "8"]
+    },
+    {
+      "id": "19TH",
+      "schematicId": "19th-street-oakland",
+      "name": "19th Street Oakland",
+      "lat": 37.808078,
+      "lon": -122.268758,
+      "lines": ["orange", "red", "yellow"],
+      "platformIds": ["K20-1", "K20-2", "K20-3"],
+      "departureRouteIds": ["1", "2", "3", "4", "7", "8"]
+    },
+    {
+      "id": "24TH",
+      "schematicId": "24th-street-mission",
+      "name": "24th Street / Mission",
+      "lat": 37.752419,
+      "lon": -122.418468,
+      "lines": ["blue", "green", "red", "yellow"],
+      "platformIds": ["M60-1", "M60-2", "M60-B"],
+      "departureRouteIds": ["1", "11", "12", "2", "5", "6", "7", "8"]
+    },
+    {
+      "id": "ANTC",
+      "schematicId": "antioch",
+      "name": "Antioch",
+      "lat": 37.995373,
+      "lon": -121.780346,
+      "lines": ["yellow"],
+      "platformIds": ["E30-1", "E30-2"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "ASHB",
+      "schematicId": "ashby",
+      "name": "Ashby",
+      "lat": 37.853072,
+      "lon": -122.269771,
+      "lines": ["orange", "red"],
+      "platformIds": ["R10-1", "R10-2"],
+      "departureRouteIds": ["3", "4", "7", "8"]
+    },
+    {
+      "id": "BALB",
+      "schematicId": "balboa-park",
+      "name": "Balboa Park",
+      "lat": 37.721747,
+      "lon": -122.447457,
+      "lines": ["blue", "green", "red", "yellow"],
+      "platformIds": ["M80-1", "M80-2", "M80-B"],
+      "departureRouteIds": ["1", "11", "12", "2", "5", "6", "7", "8"]
+    },
+    {
+      "id": "BAYF",
+      "schematicId": "bay-fair",
+      "name": "Bay Fair",
+      "lat": 37.696908,
+      "lon": -122.126446,
+      "lines": ["blue", "green", "orange"],
+      "platformIds": ["A50-1", "A50-2"],
+      "departureRouteIds": ["11", "12", "3", "4", "5", "6"]
+    },
+    {
+      "id": "BERY",
+      "schematicId": "berryessa-north-san-jose",
+      "name": "Berryessa / North San José",
+      "lat": 37.368473,
+      "lon": -121.874681,
+      "lines": ["green", "orange"],
+      "platformIds": ["S50-1", "S50-2"],
+      "departureRouteIds": ["3", "4", "5", "6"]
+    },
+    {
+      "id": "CAST",
+      "schematicId": "castro-valley",
+      "name": "Castro Valley",
+      "lat": 37.690737,
+      "lon": -122.075601,
+      "lines": ["blue"],
+      "platformIds": ["L10-1", "L10-2"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "CIVC",
+      "schematicId": "civic-center-un-plaza",
+      "name": "Civic Center / UN Plaza",
+      "lat": 37.779408,
+      "lon": -122.413826,
+      "lines": ["blue", "green", "red", "yellow"],
+      "platformIds": ["M40-1", "M40-2"],
+      "departureRouteIds": ["1", "11", "12", "2", "5", "6", "7", "8"]
+    },
+    {
+      "id": "COLS",
+      "schematicId": "coliseum",
+      "name": "Coliseum",
+      "lat": 37.753576,
+      "lon": -122.196716,
+      "lines": ["blue", "green", "oak", "orange"],
+      "platformIds": ["A30-1", "A30-2", "H10"],
+      "departureRouteIds": ["11", "12", "19", "20", "3", "4", "5", "6"]
+    },
+    {
+      "id": "COLM",
+      "schematicId": "colma",
+      "name": "Colma",
+      "lat": 37.684635,
+      "lon": -122.466157,
+      "lines": ["red", "yellow"],
+      "platformIds": ["W10-1", "W10-2"],
+      "departureRouteIds": ["1", "2", "7", "8"]
+    },
+    {
+      "id": "CONC",
+      "schematicId": "concord",
+      "name": "Concord",
+      "lat": 37.973757,
+      "lon": -122.029072,
+      "lines": ["yellow"],
+      "platformIds": ["C60-1", "C60-2"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "DALY",
+      "schematicId": "daly-city",
+      "name": "Daly City",
+      "lat": 37.706259,
+      "lon": -122.468908,
+      "lines": ["blue", "green", "red", "yellow"],
+      "platformIds": ["M90-1", "M90-2", "M90-3", "M90-B"],
+      "departureRouteIds": ["1", "11", "12", "2", "5", "6", "7", "8"]
+    },
+    {
+      "id": "DBRK",
+      "schematicId": "downtown-berkeley",
+      "name": "Downtown Berkeley",
+      "lat": 37.87011,
+      "lon": -122.268109,
+      "lines": ["orange", "red"],
+      "platformIds": ["R20-1", "R20-2"],
+      "departureRouteIds": ["3", "4", "7", "8"]
+    },
+    {
+      "id": "DUBL",
+      "schematicId": "dublin-pleasanton",
+      "name": "Dublin / Pleasanton",
+      "lat": 37.701646,
+      "lon": -121.899229,
+      "lines": ["blue"],
+      "platformIds": ["L30-1", "L30-2"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "DELN",
+      "schematicId": "el-cerrito-del-norte",
+      "name": "El Cerrito del Norte",
+      "lat": 37.925184,
+      "lon": -122.316892,
+      "lines": ["orange", "red"],
+      "platformIds": ["R50-1", "R50-2"],
+      "departureRouteIds": ["3", "4", "7", "8"]
+    },
+    {
+      "id": "PLZA",
+      "schematicId": "el-cerrito-plaza",
+      "name": "El Cerrito Plaza",
+      "lat": 37.90261,
+      "lon": -122.29892,
+      "lines": ["orange", "red"],
+      "platformIds": ["R40-1", "R40-2"],
+      "departureRouteIds": ["3", "4", "7", "8"]
+    },
+    {
+      "id": "EMBR",
+      "schematicId": "embarcadero",
+      "name": "Embarcadero",
+      "lat": 37.792762,
+      "lon": -122.397037,
+      "lines": ["blue", "green", "red", "yellow"],
+      "platformIds": ["M16-1", "M16-2"],
+      "departureRouteIds": ["1", "11", "12", "2", "5", "6", "7", "8"]
+    },
+    {
+      "id": "FRMT",
+      "schematicId": "fremont",
+      "name": "Fremont",
+      "lat": 37.55748,
+      "lon": -121.976619,
+      "lines": ["green", "orange"],
+      "platformIds": ["A90-1", "A90-2"],
+      "departureRouteIds": ["3", "4", "5", "6"]
+    },
+    {
+      "id": "FTVL",
+      "schematicId": "fruitvale",
+      "name": "Fruitvale",
+      "lat": 37.774841,
+      "lon": -122.224081,
+      "lines": ["blue", "green", "orange"],
+      "platformIds": ["A20-1", "A20-2"],
+      "departureRouteIds": ["11", "12", "3", "4", "5", "6"]
+    },
+    {
+      "id": "GLEN",
+      "schematicId": "glen-park",
+      "name": "Glen Park",
+      "lat": 37.733235,
+      "lon": -122.433515,
+      "lines": ["blue", "green", "red", "yellow"],
+      "platformIds": ["M70-1", "M70-2", "M70-B"],
+      "departureRouteIds": ["1", "11", "12", "2", "5", "6", "7", "8"]
+    },
+    {
+      "id": "HAYW",
+      "schematicId": "hayward",
+      "name": "Hayward",
+      "lat": 37.669699,
+      "lon": -122.086958,
+      "lines": ["green", "orange"],
+      "platformIds": ["A60-1", "A60-2"],
+      "departureRouteIds": ["3", "4", "5", "6"]
+    },
+    {
+      "id": "LAFY",
+      "schematicId": "lafayette",
+      "name": "Lafayette",
+      "lat": 37.893183,
+      "lon": -122.12462,
+      "lines": ["yellow"],
+      "platformIds": ["C30-1", "C30-2"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "LAKE",
+      "schematicId": "lake-merritt",
+      "name": "Lake Merritt",
+      "lat": 37.797322,
+      "lon": -122.265247,
+      "lines": ["blue", "green", "orange"],
+      "platformIds": ["A10-1", "A10-2"],
+      "departureRouteIds": ["11", "12", "3", "4", "5", "6"]
+    },
+    {
+      "id": "MCAR",
+      "schematicId": "macarthur",
+      "name": "MacArthur",
+      "lat": 37.828803,
+      "lon": -122.267105,
+      "lines": ["orange", "red", "yellow"],
+      "platformIds": ["K30-1", "K30-2", "K30-3", "K30-4"],
+      "departureRouteIds": ["1", "2", "3", "4", "7", "8"]
+    },
+    {
+      "id": "MLBR",
+      "schematicId": "millbrae",
+      "name": "Millbrae",
+      "lat": 37.600237,
+      "lon": -122.386757,
+      "lines": ["red", "yellow"],
+      "platformIds": ["W40-3"],
+      "departureRouteIds": ["1", "2", "7", "8"]
+    },
+    {
+      "id": "MLPT",
+      "schematicId": "milpitas",
+      "name": "Milpitas",
+      "lat": 37.410277,
+      "lon": -121.891081,
+      "lines": ["green", "orange"],
+      "platformIds": ["S40-1", "S40-2"],
+      "departureRouteIds": ["3", "4", "5", "6"]
+    },
+    {
+      "id": "MONT",
+      "schematicId": "montgomery-street",
+      "name": "Montgomery Street",
+      "lat": 37.789173,
+      "lon": -122.401587,
+      "lines": ["blue", "green", "red", "yellow"],
+      "platformIds": ["M20-1", "M20-2"],
+      "departureRouteIds": ["1", "11", "12", "2", "5", "6", "7", "8"]
+    },
+    {
+      "id": "NBRK",
+      "schematicId": "north-berkeley",
+      "name": "North Berkeley",
+      "lat": 37.874005,
+      "lon": -122.283523,
+      "lines": ["orange", "red"],
+      "platformIds": ["R30-1", "R30-2"],
+      "departureRouteIds": ["3", "4", "7", "8"]
+    },
+    {
+      "id": "NCON",
+      "schematicId": "north-concord-martinez",
+      "name": "North Concord / Martinez",
+      "lat": 38.003383,
+      "lon": -122.024512,
+      "lines": ["yellow"],
+      "platformIds": ["C70-1", "C70-2"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "OAKL",
+      "schematicId": "oakland-airport",
+      "name": "Oakland Airport (OAK)",
+      "lat": 37.713256,
+      "lon": -122.212237,
+      "lines": ["oak"],
+      "platformIds": ["H40"],
+      "departureRouteIds": ["19", "20"]
+    },
+    {
+      "id": "ORIN",
+      "schematicId": "orinda",
+      "name": "Orinda",
+      "lat": 37.878481,
+      "lon": -122.183667,
+      "lines": ["yellow"],
+      "platformIds": ["C20-1", "C20-2"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "PITT",
+      "schematicId": "pittsburg-bay-point",
+      "name": "Pittsburg / Bay Point",
+      "lat": 38.01891,
+      "lon": -121.944236,
+      "lines": ["yellow"],
+      "platformIds": ["C80-1", "C80-2"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "PCTR",
+      "schematicId": "pittsburg-center",
+      "name": "Pittsburg Center",
+      "lat": 38.016847,
+      "lon": -121.889062,
+      "lines": ["yellow"],
+      "platformIds": ["E20-1", "E20-2"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "PHIL",
+      "schematicId": "pleasant-hill-contra-costa-centre",
+      "name": "Pleasant Hill / Contra Costa Centre",
+      "lat": 37.928434,
+      "lon": -122.055971,
+      "lines": ["yellow"],
+      "platformIds": ["C50-1", "C50-2"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "POWL",
+      "schematicId": "powell-street",
+      "name": "Powell Street",
+      "lat": 37.784606,
+      "lon": -122.407331,
+      "lines": ["blue", "green", "red", "yellow"],
+      "platformIds": ["M30-1", "M30-2"],
+      "departureRouteIds": ["1", "11", "12", "2", "5", "6", "7", "8"]
+    },
+    {
+      "id": "RICH",
+      "schematicId": "richmond",
+      "name": "Richmond",
+      "lat": 37.936758,
+      "lon": -122.353047,
+      "lines": ["orange", "red"],
+      "platformIds": ["R60-1", "R60-2"],
+      "departureRouteIds": ["3", "4", "7", "8"]
+    },
+    {
+      "id": "ROCK",
+      "schematicId": "rockridge",
+      "name": "Rockridge",
+      "lat": 37.844755,
+      "lon": -122.251235,
+      "lines": ["yellow"],
+      "platformIds": ["C10-1", "C10-2"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "SBRN",
+      "schematicId": "san-bruno",
+      "name": "San Bruno",
+      "lat": 37.63773,
+      "lon": -122.416326,
+      "lines": ["red", "yellow"],
+      "platformIds": ["W30-1", "W30-2"],
+      "departureRouteIds": ["1", "2", "7", "8"]
+    },
+    {
+      "id": "SFIA",
+      "schematicId": "sfo-airport",
+      "name": "San Francisco Airport (SFO)",
+      "lat": 37.616091,
+      "lon": -122.391954,
+      "lines": ["red", "yellow"],
+      "platformIds": ["Y10-1", "Y10-2", "Y10-3"],
+      "departureRouteIds": ["1", "2", "7", "8"]
+    },
+    {
+      "id": "SANL",
+      "schematicId": "san-leandro",
+      "name": "San Leandro",
+      "lat": 37.721784,
+      "lon": -122.16074,
+      "lines": ["blue", "green", "orange"],
+      "platformIds": ["A40-1", "A40-2"],
+      "departureRouteIds": ["11", "12", "3", "4", "5", "6"]
+    },
+    {
+      "id": "SHAY",
+      "schematicId": "south-hayward",
+      "name": "South Hayward",
+      "lat": 37.63434,
+      "lon": -122.057182,
+      "lines": ["green", "orange"],
+      "platformIds": ["A70-1", "A70-2"],
+      "departureRouteIds": ["3", "4", "5", "6"]
+    },
+    {
+      "id": "SSAN",
+      "schematicId": "south-san-francisco",
+      "name": "South San Francisco",
+      "lat": 37.664462,
+      "lon": -122.444211,
+      "lines": ["red", "yellow"],
+      "platformIds": ["W20-1", "W20-2"],
+      "departureRouteIds": ["1", "2", "7", "8"]
+    },
+    {
+      "id": "UCTY",
+      "schematicId": "union-city",
+      "name": "Union City",
+      "lat": 37.590735,
+      "lon": -122.017248,
+      "lines": ["green", "orange"],
+      "platformIds": ["A80-1", "A80-2"],
+      "departureRouteIds": ["3", "4", "5", "6"]
+    },
+    {
+      "id": "WCRK",
+      "schematicId": "walnut-creek",
+      "name": "Walnut Creek",
+      "lat": 37.905791,
+      "lon": -122.067327,
+      "lines": ["yellow"],
+      "platformIds": ["C40-1", "C40-2"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "WARM",
+      "schematicId": "warm-springs-south-fremont",
+      "name": "Warm Springs / South Fremont",
+      "lat": 37.502285,
+      "lon": -121.939395,
+      "lines": ["green", "orange"],
+      "platformIds": ["S20-1", "S20-2"],
+      "departureRouteIds": ["3", "4", "5", "6"]
+    },
+    {
+      "id": "WDUB",
+      "schematicId": "west-dublin-pleasanton",
+      "name": "West Dublin",
+      "lat": 37.699721,
+      "lon": -121.928277,
+      "lines": ["blue"],
+      "platformIds": ["L20-1", "L20-2"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "WOAK",
+      "schematicId": "west-oakland",
+      "name": "West Oakland",
+      "lat": 37.804888,
+      "lon": -122.295151,
+      "lines": ["blue", "green", "red", "yellow"],
+      "platformIds": ["M10-1", "M10-2"],
+      "departureRouteIds": ["1", "11", "12", "2", "5", "6", "7", "8"]
+    }
+  ]
+}

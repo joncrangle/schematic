@@ -8,7 +8,8 @@ import {
   STATION_DEPARTURES_CONCURRENCY,
 } from "~/infrastructure/realtime/genericStationsSource";
 import { logger } from "~/infrastructure/logging/logger";
-import { makeStationSchematic } from "../helpers/agency-fixtures";
+import { makeStationSchematic, makeTestManifest } from "../helpers/agency-fixtures";
+import { createAgencyProvider } from "~/agencies/createAgencyProvider";
 const railSchematic = makeStationSchematic(["North Terminal", "Middle", "South Terminal"], "rail");
 const middle = railSchematic.stationIndex![1]!;
 const stationIndex = railSchematic.stationIndex!.map((entry) =>
@@ -2894,6 +2895,49 @@ it("includes boarding routes omitted from the simplified schematic", async () =>
   expect(cards.find((card) => card.lineIds.includes("E9"))?.arrivals[0]?.times).toEqual([
     now + 120_000,
   ]);
+});
+
+describe("stations the trip feed never predicts", () => {
+  const schematic = makeStationSchematic(["Served", "Unpredicted"], "A");
+  const [served, unpredicted] = schematic.stationIndex!;
+  const cards = (stationId: string, predictedStopId: string) => {
+    const bytes = encodeFeed(1_700_000_000, [
+      encodeSubwayTripUpdateEntity({
+        entityId: "t1",
+        tripId: "t1",
+        routeId: "A",
+        stopId: predictedStopId,
+        arrivalTimeSec: 1_700_000_300,
+      }),
+    ]);
+    const source = createAgencyProvider({
+      manifest: makeTestManifest({
+        stationService: { routeType: "subway", unpredictedStationIds: ["unpredicted"] },
+      }),
+      schematic,
+    }).createStationsSource!({
+      fetch: (async () => new Response(new Uint8Array(bytes))) as unknown as typeof fetch,
+      now: () => 1_700_000_000_000,
+    });
+    return Effect.runPromise(source.fetchByIds({ stationIds: [stationId] }));
+  };
+
+  it("marks an empty card at a declared station as having no live predictions", async () => {
+    const [card] = await cards("unpredicted", served!.platformIds[0]!);
+    expect(card).toMatchObject({ arrivals: [], livePredictionsOnly: true });
+  });
+
+  it.each([
+    { card: "an undeclared empty station", stationId: "served", at: unpredicted! },
+    {
+      card: "a declared station that gained predictions",
+      stationId: "unpredicted",
+      at: unpredicted!,
+    },
+  ])("leaves $card unmarked", async ({ stationId, at }) => {
+    const [card] = await cards(stationId, at.platformIds[0]!);
+    expect(card?.livePredictionsOnly).toBeUndefined();
+  });
 });
 
 describe("nested station departures", () => {

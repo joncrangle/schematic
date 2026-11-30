@@ -310,6 +310,8 @@ import wegoManifestRaw from "./us/tn/wego/manifest.json";
 import wegoSchematicRaw from "./us/tn/wego/schematic.json";
 import culverCitybusManifestRaw from "./us/ca/culver-citybus/manifest.json";
 import culverCitybusSchematicRaw from "./us/ca/culver-citybus/schematic.json";
+import bartManifestRaw from "./us/ca/bart/manifest.json";
+import bartSchematicRaw from "./us/ca/bart/schematic.json";
 import samtransManifestRaw from "./us/ca/samtrans/manifest.json";
 import samtransSchematicRaw from "./us/ca/samtrans/schematic.json";
 
@@ -748,5 +750,9 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   {
     manifest: decodeManifest(samtransManifestRaw),
     schematic: decodeSchematic(samtransSchematicRaw),
+  },
+  {
+    manifest: decodeManifest(bartManifestRaw),
+    schematic: decodeSchematic(bartSchematicRaw),
   },
 ];

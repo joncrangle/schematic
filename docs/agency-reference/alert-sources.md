@@ -38,6 +38,25 @@ own notices are displayed but never pushed. It is not a label for web sources or
 for "the operator might post elsewhere". Reconcile current notices first; a
 fully read source covering them should omit the flag.
 
+## Advisory boards
+
+Declare `advisoryBoard: true` on a `gtfs-rt` or `rss` source that relays rider
+advisories as prose, where a published selector or phrase could narrow or
+downgrade a wider notice. Core removes route, stop and trip selectors, forbids
+station or segment scope from wording, and adds
+`sourceFields.advisoryBoard: true`, so every notice is network-wide. Rate them
+with one rule, which also covers a missing effect:
+
+```json
+{
+  "match": { "sourceField": "advisoryBoard", "sourceValue": true },
+  "result": { "kind": "suspension", "severity": "severe" }
+}
+```
+
+It over-alerts by design. Leave it off a feed whose selectors and effects can be
+trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
+
 ## GTFS-RT sources
 
 - `format: "json"` selects GTFS-RT's standard JSON mapping.

@@ -158,6 +158,11 @@ export const StationServiceConfigSchema = Schema.Struct({
   routeType: StationRouteTypeSchema,
   /** Whether each served line should render as its own station card. */
   splitByLine: Schema.optional(Schema.Boolean),
+  /**
+   * Schematic station ids the live feed never predicts. Their empty cards say no
+   * live predictions exist instead of reading as no service.
+   */
+  unpredictedStationIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
 });
 export type StationServiceConfig = Schema.Schema.Type<typeof StationServiceConfigSchema>;
 
@@ -474,6 +479,13 @@ const unsupportedAcceptField = {
   accept: Schema.optional(Schema.Never),
 };
 
+/**
+ * The source relays rider advisories as prose, so published selectors and wording
+ * never narrow a notice. Every notice is network-wide and carries
+ * `sourceFields.advisoryBoard` for a manifest rule to classify. Opt-in.
+ */
+const advisoryBoardField = { advisoryBoard: Schema.optional(Schema.Literal(true)) };
+
 /** A provider-selected upstream alert source. Core owns every adapter. */
 const FeedNamespaceSchema = Schema.String.check(Schema.isPattern(/^[a-z][a-z0-9-]*$/));
 export const AlertSourceSchema = Schema.Union([
@@ -503,6 +515,7 @@ export const AlertSourceSchema = Schema.Union([
      * source then reports stale instead of a clean board. Opt-in.
      */
     emptyIsStale: Schema.optional(Schema.Boolean),
+    ...advisoryBoardField,
   }),
   Schema.Struct({
     ...alertSourceCommonFields,
@@ -574,6 +587,7 @@ export const AlertSourceSchema = Schema.Union([
     routeIdsFromTitle: Schema.optional(Schema.Boolean),
     /** One capture group extracts a locale-neutral identity from an RSS GUID or link. */
     incidentIdentityPattern: Schema.optional(IncidentIdentityPatternSchema),
+    ...advisoryBoardField,
   }).check(
     Schema.makeFilter((source) => {
       if (source.incidentIdentityPattern !== undefined && source.languageGroup === undefined) {

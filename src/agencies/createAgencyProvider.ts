@@ -257,6 +257,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       directionLiterals: manifest.directionLiterals,
                       routeType: service.routeType,
                       splitByLine: service.splitByLine,
+                      unpredictedStationIds: service.unpredictedStationIds,
                       lineMetadata: schematic?.lines,
                       lineSequences: terminusSequences,
                       getSecret: ctx.getSecret,

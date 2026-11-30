@@ -167,6 +167,11 @@ this requirement.
 
 - `splitByLine: true` gives a station one card per line (as GO does). The
   default is one combined card.
+- `unpredictedStationIds` lists schematic stations the live feed never predicts.
+  An empty card there reads "No live predictions available" and points to the
+  operator's timetable instead of "No active departures". A card that has
+  departures is unchanged. Verify the gap against a live capture and the
+  operator's documentation.
 - An agency running more than one mode into the same station, as GRT does with
   ION light rail and its bus terminals, declares an array. It must be non-empty
   with unique route types. Don't use an array to give one mode two cards; that's

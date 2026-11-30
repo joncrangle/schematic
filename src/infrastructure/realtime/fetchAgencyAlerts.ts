@@ -20,7 +20,7 @@ import { omitRepublishedNotices } from "./republishedNotices";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import { isAlertSourceActive } from "./alertSourceActivity";
 import { selectAlertSourcesForLocale } from "./alertSourceSelection";
-import type { DecodedFeed } from "./gtfsRealtimeDecoder";
+import type { GenericAlert, DecodedFeed } from "./gtfsRealtimeDecoder";
 import {
   DEFAULT_FETCH_ATTEMPTS,
   DEFAULT_FETCH_RETRY_DELAY_MS,
@@ -309,7 +309,31 @@ export function fetchAgencyAlerts(
 /** The manifest alone decides this, whatever the upstream document claims. */
 function markSourceCoverage(feed: DecodedFeed, source: AlertSource): DecodedFeed {
   const partialSourceOnly = source.coverage === "partial" ? true : undefined;
-  return { ...feed, alerts: feed.alerts.map((alert) => ({ ...alert, partialSourceOnly })) };
+  const advisoryBoard = "advisoryBoard" in source && source.advisoryBoard === true;
+  return {
+    ...feed,
+    alerts: feed.alerts.map((alert) => ({
+      ...(advisoryBoard ? asBoardNotice(alert) : alert),
+      partialSourceOnly,
+    })),
+  };
+}
+
+/** Drops every bound on a notice and forbids inferring one from its wording. */
+function asBoardNotice(alert: GenericAlert): GenericAlert {
+  return {
+    ...alert,
+    routeIds: undefined,
+    lineId: undefined,
+    fromStationId: undefined,
+    toStationId: undefined,
+    affectedStations: undefined,
+    targets: undefined,
+    tripIds: undefined,
+    tripScoped: undefined,
+    stopScoped: false,
+    sourceFields: { ...alert.sourceFields, advisoryBoard: true },
+  };
 }
 
 /** Classify failures without exposing upstream URLs, credentials, or raw error text. */
