@@ -267,6 +267,7 @@ function decodeFeedEntity(
   const updates: ProtobufReader[] = [],
     positions: ProtobufReader[] = [],
     notices: ProtobufReader[] = [];
+  let misframedAlert = false;
   while (reader.hasMore()) {
     const tag = reader.readTag();
     if (!tag) break;
@@ -276,8 +277,12 @@ function decodeFeedEntity(
     else if (field === 3 && wire === 2) updates.push(reader.readSubReader());
     else if (field === 4 && wire === 2) positions.push(reader.readSubReader());
     else if (field === 5 && wire === 2) notices.push(reader.readSubReader());
-    else reader.skip(wire);
+    else {
+      misframedAlert ||= field === 5;
+      reader.skip(wire);
+    }
   }
+  if (misframedAlert && notices.length === 0) throw new Error("Unreadable alert field");
   const trips = updates.map((update) => decodeTripUpdate(update, entityId, tripUpdates, options));
   const entityTrip = options.vehicleTripSource && trips.length === 1 ? trips[0] : undefined;
   for (const position of positions) {

@@ -41,6 +41,8 @@ export function omitRepublishedNotices(
     const copies = others.filter(
       (other) =>
         !other.tripScoped &&
+        // A partial-source copy cannot replace a notice that may push.
+        (notice.partialSourceOnly || !other.partialSourceOnly) &&
         !(severe && isStopScoped(other)) &&
         wording(other) === text &&
         minute(other.startsAt) === minute(notice.startsAt) &&

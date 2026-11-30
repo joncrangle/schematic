@@ -33,9 +33,10 @@ validates and decodes to nothing. Always [verify the count](#verify-a-source-bef
 
 Set `coverage: "partial"` when declared sources miss known current advisories
 or a source is known to be read incompletely. The snapshot and header then stay
-stale after every refresh, and recovery notifications are blocked. It is not a
-label for web sources or for "the operator might post elsewhere". Reconcile
-current notices first; a fully read source covering them should omit the flag.
+stale after every refresh, and recovery notifications are blocked. The source's
+own notices are displayed but never pushed. It is not a label for web sources or
+for "the operator might post elsewhere". Reconcile current notices first; a
+fully read source covering them should omit the flag.
 
 ## GTFS-RT sources
 

@@ -268,6 +268,24 @@ describe("AnyRide message alert source", () => {
     expect((await readAlerts(fetch, stopSource())).freshness).toBe("stale");
   });
 
+  it.each([
+    { read: "every stop answers", failedStop: undefined, partialRead: true },
+    { read: "a stop poll fails", failedStop: "S2", partialRead: undefined },
+  ])(
+    "offers a partial-coverage read for push only when $read",
+    async ({ failedStop, partialRead }) => {
+      const fetch = anyRideFetch((stopId) =>
+        stopId === failedStop
+          ? new Response("upstream down", { status: 503 })
+          : new Response(wireBody([wireMessage()])),
+      );
+      const snapshot = await readAlerts(fetch, stopSource({ coverage: "partial" }));
+
+      expect(snapshot.freshness).toBe("stale");
+      expect(snapshot.partialRead).toBe(partialRead);
+    },
+  );
+
   it("fails the source when no stop can be read", async () => {
     const fetch = anyRideFetch(() => new Response("down", { status: 500 }));
 

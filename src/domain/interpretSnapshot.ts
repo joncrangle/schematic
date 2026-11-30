@@ -875,6 +875,7 @@ function toAgencyAlert(
     activePeriods: normalizedAlert.activePeriods,
     impactPeriods: normalizedAlert.impactPeriods,
     updatedAt: normalizedAlert.updatedAt,
+    partialSourceOnly: normalizedAlert.partialSourceOnly,
   };
 }
 
@@ -1243,6 +1244,7 @@ function reconcileUntimedNotices(
       patternStopsOnly: mergedPatternStopsOnly(precise, notice),
       mergedWording: mergedWording(precise, notice),
       sourceTargets: mergedSourceTargets(precise, notice),
+      partialSourceOnly: mergedPartialSourceOnly(precise, notice),
       title: notice.title,
       description: notice.description,
       sourceTranslations: [
@@ -1333,6 +1335,11 @@ function mergedPatternStopsOnly(first: PreparedAlert, second: PreparedAlert): tr
     : undefined;
 }
 
+/** One complete-source copy is enough for the merged notice to push. */
+function mergedPartialSourceOnly(first: PreparedAlert, second: PreparedAlert): true | undefined {
+  return first.partialSourceOnly && second.partialSourceOnly ? true : undefined;
+}
+
 function mergedSourceTargets(first: PreparedAlert, second: PreparedAlert): GenericAlert["targets"] {
   return mergeAlertTargets(first.sourceTargets, second.sourceTargets);
 }
@@ -1411,6 +1418,7 @@ function mergeDecodedAlerts(
     activePeriods,
     impactPeriods: impactPeriods.length > 0 ? impactPeriods : undefined,
     updatedAt: Math.max(first.updatedAt, second.updatedAt),
+    partialSourceOnly: mergedPartialSourceOnly(first, second),
   };
 }
 

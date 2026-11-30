@@ -2178,6 +2178,8 @@ export const GenericAlertSchema = Schema.Struct({
   effect: Schema.optional(Schema.Union([NonBlankStringSchema, FiniteNumberSchema])),
   cause: Schema.optional(Schema.Union([NonBlankStringSchema, FiniteNumberSchema])),
   updatedAt: NonNegativeFiniteNumberSchema,
+  /** Set while every copy comes from a source declaring partial coverage; Core owns it. */
+  partialSourceOnly: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((alert) =>
     alert.endsAt === undefined || alert.endsAt >= alert.startsAt
@@ -2206,6 +2208,11 @@ export const GenericDecodedFeedSchema = Schema.Struct({
    */
   partial: Schema.optional(Schema.Boolean),
   /**
+   * The source gave no current answer: a failed page, an old board or a relayed
+   * last good copy. Such a read is never merely partial.
+   */
+  stale: Schema.optional(Schema.Boolean),
+  /**
    * A shared-feed trip-only selector was dropped because the trip lookup failed,
    * so it may have been this agency's. Kept on the feed so 304 revalidation
    * stays stale until a read decodes with a working lookup.
@@ -2213,8 +2220,8 @@ export const GenericDecodedFeedSchema = Schema.Struct({
   sourceScopeIncomplete: Schema.optional(Schema.Boolean),
   /**
    * Count of malformed protobuf entities the decoder skipped. Absent when none
-   * were skipped. The rest of the feed is still usable, so this is for logging
-   * and does not mark the feed partial.
+   * were skipped. The rest of the feed is still usable, but an alert read with
+   * any skipped entity is partial.
    */
   droppedEntities: Schema.optional(NonNegativeFiniteNumberSchema),
 });
@@ -2282,6 +2289,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   activePeriods: Schema.optional(Schema.Array(AlertPeriodSchema)),
   impactPeriods: Schema.optional(Schema.Array(AlertPeriodSchema)),
   updatedAt: NonNegativeFiniteNumberSchema,
+  /** Every copy comes from a partial-coverage source, so a partial read only displays it. */
+  partialSourceOnly: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((alert) =>
     alert.endsAt === undefined || alert.endsAt >= alert.startsAt
@@ -2325,6 +2334,11 @@ export const AgencySnapshotSchema = Schema.Struct({
   sourceUpdatedAt: Schema.optional(NonNegativeFiniteNumberSchema),
   generatedAt: NonNegativeFiniteNumberSchema,
   freshness: FreshnessStateSchema,
+  /**
+   * Set on a stale snapshot whose sources all answered but cover only part of the
+   * agency. Its alerts are current, but a missing one proves nothing.
+   */
+  partialRead: Schema.optional(Schema.Boolean),
   alerts: Schema.Array(AgencyAlertSchema),
 }).check(
   Schema.makeFilter((snapshot) =>

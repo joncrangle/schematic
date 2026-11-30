@@ -20,6 +20,7 @@ import { omitRepublishedNotices } from "./republishedNotices";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import { isAlertSourceActive } from "./alertSourceActivity";
 import { selectAlertSourcesForLocale } from "./alertSourceSelection";
+import type { DecodedFeed } from "./gtfsRealtimeDecoder";
 import {
   DEFAULT_FETCH_ATTEMPTS,
   DEFAULT_FETCH_RETRY_DELAY_MS,
@@ -132,7 +133,11 @@ export function fetchAgencyAlerts(
             ? ctx
             : { ...ctx, anyRideStopBudget: anyRideStopBudgets[index] },
         ).pipe(
-          Effect.map((value) => ({ status: "fulfilled" as const, value, source })),
+          Effect.map((feed) => ({
+            status: "fulfilled" as const,
+            value: markSourceCoverage(feed, source),
+            source,
+          })),
           Effect.catch((reason) =>
             Effect.sync(() => {
               logger.warn(`${options.agencyId} alert source failed`, {
@@ -186,6 +191,7 @@ export function fetchAgencyAlerts(
         return [{ ...result.value, alerts }];
       }),
     );
+    let stopScopeUnresolved = false;
     if (
       combined.alerts.some((alert) => alert.targets?.some((target) => target.stopCode)) &&
       options.getSourceAgencyScope
@@ -193,9 +199,9 @@ export function fetchAgencyAlerts(
       const scope = yield* options
         .getSourceAgencyScope()
         .pipe(Effect.catch(() => Effect.succeed(undefined)));
+      stopScopeUnresolved = scope === undefined;
       combined = {
         ...combined,
-        partial: combined.partial || scope === undefined || undefined,
         alerts: combined.alerts.map((alert) => {
           const aliases = new Map<string, string>();
           const targets = alert.targets?.map((target) => {
@@ -260,26 +266,42 @@ export function fetchAgencyAlerts(
         }),
       };
     }
+    const readFailed =
+      missingRequiredSource ||
+      stopScopeUnresolved ||
+      results.some(
+        (result) =>
+          result.status === "rejected" ||
+          result.value.stale === true ||
+          (result.value.partial === true && result.source.coverage !== "partial"),
+      );
+    // A dropped entity may be the only notice for a line, so it also bars an all-clear.
+    const readIncomplete = results.some(
+      (result) =>
+        result.status === "fulfilled" &&
+        (result.source.coverage === "partial" || (result.value.droppedEntities ?? 0) > 0),
+    );
+    const snapshot = interpretSnapshot(combined, {
+      agencyId: options.agencyId,
+      now,
+      manifest: options.manifest,
+      locale,
+      stationIndex: options.stationIndex,
+      schematic: options.schematic,
+      // Riders see failed and incomplete reads alike: advisories may be missing.
+      feedIsStale: readFailed || readIncomplete,
+    });
     return yield* validateAgencySnapshot(
       options,
-      interpretSnapshot(combined, {
-        agencyId: options.agencyId,
-        now,
-        manifest: options.manifest,
-        locale,
-        stationIndex: options.stationIndex,
-        schematic: options.schematic,
-        // A source that failed outright and a source that was only read in part
-        // are the same honesty problem — the board is missing advisories — so
-        // they reach the interpreter as the same stale verdict.
-        feedIsStale:
-          missingRequiredSource ||
-          activeSources.some((source) => source.coverage === "partial") ||
-          results.some((result) => result.status === "rejected") ||
-          combined.partial === true,
-      }),
+      !readFailed && snapshot.freshness === "stale" ? { ...snapshot, partialRead: true } : snapshot,
     );
   });
+}
+
+/** The manifest alone decides this, whatever the upstream document claims. */
+function markSourceCoverage(feed: DecodedFeed, source: AlertSource): DecodedFeed {
+  const partialSourceOnly = source.coverage === "partial" ? true : undefined;
+  return { ...feed, alerts: feed.alerts.map((alert) => ({ ...alert, partialSourceOnly })) };
 }
 
 /** Classify failures without exposing upstream URLs, credentials, or raw error text. */

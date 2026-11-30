@@ -42,17 +42,23 @@ interface Setup {
   page?: string;
   pageStatus?: number;
   coverage?: "partial";
+  feedCoverage?: "partial";
   rules?: AlertInterpretationRule[];
 }
 const snapshot = (
   entities: unknown[],
-  { page = listed.html, pageStatus = 200, coverage, rules }: Setup = {},
+  { page = listed.html, pageStatus = 200, coverage, feedCoverage, rules }: Setup = {},
 ) =>
   Effect.runPromise(
     fetchAgencyAlerts({
       agencyId: "sample",
       sources: [
-        { type: "gtfs-rt", format: "json", url: "https://transit.example.test/alerts.json" },
+        {
+          type: "gtfs-rt",
+          format: "json",
+          url: "https://transit.example.test/alerts.json",
+          coverage: feedCoverage,
+        },
         {
           type: "web",
           parser: "route-accordion-alerts",
@@ -83,6 +89,17 @@ describe("republished page notices", () => {
     );
   });
 
+  it("lets a complete feed copy replace a partial page notice as pushable", async () => {
+    const { alerts } = await snapshot([feedCopy("a", detour)], { coverage: "partial" });
+    expect(
+      Object.fromEntries(alerts.map((alert) => [alert.title, alert.partialSourceOnly ?? false])),
+    ).toEqual({
+      "Feed a": false,
+      [shared!.title]: true,
+      [listed.notices![2]!.title]: true,
+    });
+  });
+
   it("keeps a page notice whose feed copy misses a listed route", async () => {
     await expect(titles([feedCopy("b", shared, ["7"])])).resolves.toContain(shared!.title);
   });
@@ -106,6 +123,13 @@ describe("republished page notices", () => {
       freshness: "stale",
       alerts: [],
     });
+  });
+
+  it("keeps a complete page notice that only a partial feed copy repeats", async () => {
+    const result = await snapshot([feedCopy("a", detour)], { feedCoverage: "partial" });
+    expect(result.alerts.map((alert) => alert.title)).toEqual(
+      expect.arrayContaining(["Feed a", detour!.title]),
+    );
   });
 
   it("keeps both copies when the feed copy names only trips", async () => {
