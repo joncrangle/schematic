@@ -47,9 +47,11 @@ export function EquipmentOutageCard(props: EquipmentOutageCardProps) {
           <ul class="flex flex-col gap-1 pl-4 list-disc text-[10px] leading-tight text-warning-300/90">
             <For each={props.items}>
               {(item) => (
-                <li>
+                <li class="wrap-break-word">
                   <span class="font-medium text-warning-300">{item.equipment}</span>
                   {item.location ? `: ${item.location}` : ""}
+                  {/* Outages at one station can share a label; the wording tells them apart. */}
+                  <div>{item.rawText}</div>
                 </li>
               )}
             </For>

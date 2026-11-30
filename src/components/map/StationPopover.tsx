@@ -58,8 +58,9 @@ export function StationPopover(props: StationPopoverProps) {
   const isFavourited = () =>
     isFavouriteStation(userPrefs.preferences, props.agencyId, stationName());
 
-  const relevantAlerts = () =>
-    filterStationAlerts(props.alerts, props.station.id, stationName(), props.station.lines);
+  const relevantAlerts = createMemo(() =>
+    filterStationAlerts(props.alerts, props.station.id, stationName(), props.station.lines),
+  );
 
   const uniqueServiceAlerts = createMemo(() => getUniqueServiceAlerts(relevantAlerts()));
 
