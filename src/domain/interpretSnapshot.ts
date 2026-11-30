@@ -285,6 +285,11 @@ function classifyAlert(
   return { kind: "information", severity: "normal" };
 }
 
+/** The kind and severity an alert's own evidence supports, for comparing copies of it. */
+export function alertImpact(alert: GenericAlert, options: InterpretSnapshotOptions) {
+  return classifyAlert(alert, options, ALERT_LANGUAGE_DATA.baselineRules);
+}
+
 function lifecycleFor(
   alert: Pick<GenericAlert, "startsAt" | "endsAt" | "activePeriods">,
   now: number,

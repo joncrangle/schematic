@@ -1,0 +1,294 @@
+{
+  "id": "wego",
+  "name": "WeGo Public Transit",
+  "shortName": "WeGo",
+  "serviceArea": "Nashville and Middle Tennessee",
+  "brandColor": "#753CBE",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tn"
+  },
+  "bounds": [
+    {
+      "minLat": 35.99,
+      "maxLat": 36.315,
+      "minLon": -87.0,
+      "maxLon": -86.58
+    },
+    {
+      "minLat": 35.985,
+      "maxLat": 36.028,
+      "minLon": -86.585,
+      "maxLon": -86.518
+    },
+    {
+      "minLat": 35.835,
+      "maxLat": 35.858,
+      "minLon": -86.418,
+      "maxLon": -86.362
+    },
+    {
+      "minLat": 35.734,
+      "maxLat": 35.75,
+      "minLon": -86.901,
+      "maxLon": -86.885
+    },
+    {
+      "minLat": 35.854,
+      "maxLat": 35.869,
+      "minLon": -86.835,
+      "maxLon": -86.819
+    },
+    {
+      "minLat": 35.941,
+      "maxLat": 35.956,
+      "minLon": -86.814,
+      "maxLon": -86.798
+    },
+    {
+      "minLat": 36.052,
+      "maxLat": 36.068,
+      "minLon": -87.387,
+      "maxLon": -87.371
+    },
+    {
+      "minLat": 36.314,
+      "maxLat": 36.329,
+      "minLon": -86.875,
+      "maxLon": -86.859
+    },
+    {
+      "minLat": 36.325,
+      "maxLat": 36.341,
+      "minLon": -86.633,
+      "maxLon": -86.616
+    },
+    {
+      "minLat": 36.359,
+      "maxLat": 36.375,
+      "minLon": -86.511,
+      "maxLon": -86.495
+    },
+    {
+      "minLat": 36.383,
+      "maxLat": 36.398,
+      "minLon": -87.029,
+      "maxLon": -87.013
+    },
+    {
+      "minLat": 36.476,
+      "maxLat": 36.515,
+      "minLon": -86.894,
+      "maxLon": -86.879
+    },
+    {
+      "minLat": 36.517,
+      "maxLat": 36.533,
+      "minLon": -87.225,
+      "maxLon": -87.209
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "WeGo Central",
+      "lat": 36.166527,
+      "lon": -86.781468
+    },
+    {
+      "name": "North Nashville Transit Center",
+      "lat": 36.185779,
+      "lon": -86.818166
+    },
+    {
+      "name": "Hillsboro Transit Center",
+      "lat": 36.107575,
+      "lon": -86.812719
+    }
+  ],
+  "popularSurfaceRoutes": ["55", "56", "52", "3", "22", "50", "7", "23"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data: Nashville MTA / RTA (WeGo Public Transit)",
+    "url": "https://www.wegotransit.com/contact-us/developer-data-requests/",
+    "license": "WeGo Public Transit's data licence grants a limited, revocable, non-exclusive right to use and redistribute the data.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "WeGo Public Transit GTFS",
+        "url": "https://www.wegotransit.com/googleexport/google_transit.zip",
+        "cacheFileName": "wego-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#753CBE",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "http://transitdata.nashvillemta.org/TMGTFSRealTimeWebService/vehicle/vehiclepositions.pb",
+        "format": "protobuf",
+        "accept": "application/protocol-buffer",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "http://transitdata.nashvillemta.org/TMGTFSRealTimeWebService/tripupdate/tripupdates.pb",
+        "format": "protobuf",
+        "accept": "application/protocol-buffer",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://transitdata.nashvillemta.org/TMGTFSRealTimeWebService/alert/alerts.pb",
+      "format": "protobuf",
+      "accept": "application/protocol-buffer",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.wegotransit.com/ride/alerts/",
+      "parser": "route-accordion-alerts",
+      "omitRepublishedNotices": true,
+      "coverage": "partial",
+      "language": "en",
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["3", "7", "22", "23", "50", "52", "55", "56"],
+    "openEndedEndTimestamp": 32503701600000,
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textIncludes": [
+            "no service",
+            "suspend",
+            "suspends",
+            "suspended",
+            "suspending",
+            "suspension",
+            "suspensions",
+            "is cancelled",
+            "is canceled",
+            "are cancelled",
+            "are canceled",
+            "been cancelled",
+            "been canceled",
+            "be cancelled",
+            "be canceled",
+            "service cancelled",
+            "service canceled",
+            "cancelled service",
+            "canceled service",
+            "service cancellation",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate",
+            "not running",
+            "not operating",
+            "not be running",
+            "not be operating",
+            "route will not be served",
+            "route is not being served",
+            "route is not currently being served",
+            "routes are not being served",
+            "routes are not currently being served",
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "not currently operating",
+            "not currently running",
+            "no longer run",
+            "not currently run",
+            "won't be running",
+            "won’t be running",
+            "isn't operating",
+            "isn’t operating",
+            "not be operated",
+            "no bus service",
+            "no buses",
+            "not in service",
+            "all stops are not being served",
+            "all stops are not currently being served",
+            "all stops will not be served"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "textIncludes": [
+            "stop is not being served",
+            "stop is not currently being served",
+            "stops are not being served",
+            "stops are not currently being served",
+            "stop will not be served",
+            "stops will not be served"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["not being served", "not currently being served", "will not be served"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

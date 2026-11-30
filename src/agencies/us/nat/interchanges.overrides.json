@@ -288,6 +288,40 @@
         "agencyId": "flixbus-us",
         "stationName": "Hempstead"
       }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Nashville",
+        "stationId": "nashville"
+      },
+      "right": {
+        "agencyId": "wego",
+        "stationName": "Fulton Station",
+        "stationId": "fulton"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Nashville",
+        "stationId": "nashville"
+      },
+      "right": {
+        "agencyId": "wego",
+        "stationName": "LAFAYETTE ST & 4TH AVE S WB"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Nashville",
+        "stationId": "nashville"
+      },
+      "right": {
+        "agencyId": "wego",
+        "stationName": "LAFAYETTE ST & EWING AVE SB"
+      }
     }
   ],
   "isolated": [

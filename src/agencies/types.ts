@@ -373,6 +373,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("connexionz-service-calendar"),
   Schema.Literal("route-alert-cards"),
   Schema.Literal("news-flash-notices"),
+  Schema.Literal("route-accordion-alerts"),
 ]);
 export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 
@@ -597,6 +598,8 @@ export const AlertSourceSchema = Schema.Union([
     ),
     url: HttpUrlSchema,
     parser: WebAlertParserSchema,
+    /** Drop notices another source publishes with the same wording, period and routes. */
+    omitRepublishedNotices: Schema.optional(Schema.Boolean),
     /** Operator-published route names used by heading-led and service announcement boards. */
     routeNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
     /** Published stop aliases for heading and calendar notices, keyed by station name or stop ID. */

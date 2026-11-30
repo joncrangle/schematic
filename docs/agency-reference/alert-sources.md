@@ -481,6 +481,34 @@ tag fails. The widget can show a subset of notices, so declare
 `coverage: "partial"` unless the list is verified complete. The daemon requires
 `timeZone`.
 
+### `route-accordion-alerts`
+
+Reads advisory pages with one `.alerts-accordion` per route: a `.route-number`
+label, an `N Alerts` count, and `li.alert-item` rows headed by a bold period such
+as `Mon March 2, 2026 9:00 AM-Until Further Notice` in the agency time zone.
+The first body line is the title, and a notice repeated under several routes
+becomes one alert. No effect or stop scope is inferred, so declare
+interpretation rules. A route label is read only when it is up to five letters or
+digits and includes a digit. Any other label, such as `All Routes`, `Rail` or
+`7/8`, gives its notices no route IDs, which is network scope, and a routed copy
+of the same notice never narrows it. A bold heading is removed only when it parses
+as a period; an unreadable or reversed one stays in the body and keeps the notice
+open.
+
+An unreadable period or route label, a count that disagrees with the rows, a row
+without text, or text or images beside the groups or inside one but outside its
+toggle button and rows mark the read partial. So does advisory wording, such as
+detour, cancellation or snow, elsewhere in `main` (or `body` without one); `nav`,
+list entries that are only a link, and an `Alerts & Detours` section title are
+skipped. A page without groups, or one without its closing tag, fails, so an
+empty page never reads as no service impact. The daemon requires `timeZone`.
+
+`omitRepublishedNotices: true` on a web source drops a notice that another source
+states with the same wording and start, a matching end, and every listed route.
+The surviving copy keeps its structured effect and scope. Any difference keeps
+both, as does a copy that names only trips, is less severe, or is equally severe
+with another kind, so a page can back up a machine feed without hiding impact.
+
 ## Keyed service notice boards
 
 The `keyed-service-notices` JSON parser reads `serviceAdvisories` and
