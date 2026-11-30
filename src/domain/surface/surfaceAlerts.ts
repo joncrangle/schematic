@@ -185,11 +185,19 @@ export function createPatternCache(
   };
 }
 
-// Compiled non-digit-boundary matchers for route-number tokens: "25" never
-// matches inside "125 Don Mills Rd", "6" never inside "506/106", while a
-// route number at end-of-string ("...on the 25") still matches. Route ids
-// are a small finite set, so hot loops (alert evaluation) never recompile.
-const routeTokenPattern = createPatternCache((key) => new RegExp(`(^|\\D)${key}(\\D|$)`, "i"));
+// Whole route tokens: never part of a longer number ("9" in "95"), a street
+// ordinal, a bay label, or another prefixed route ("M1" in "SIM1"). Letters may
+// otherwise touch the token, as operators glue branches and words onto ids.
+// Route ids are a small finite set, so hot loops never recompile.
+const routeTokenPattern = createPatternCache((key) => {
+  const start = /^\d/.test(key)
+    ? "(?<!\\d|\\bbays?[ \\t]*#?[ \\t]*)"
+    : /^\p{L}.*\d/u.test(key)
+      ? "(?:(?<![\\p{L}\\d])|(?<=route|rte))"
+      : "(?<!\\d)";
+  const end = /\d$/.test(key) ? "(?!\\d|(?:st|nd|rd|th)(?!\\p{L}))" : "(?!\\d)";
+  return new RegExp(`${start}${key}${end}`, "iu");
+});
 
 /**
  * Text-pattern matcher linking alerts to a surface route for ROUTE CHIPS and
@@ -200,12 +208,11 @@ const routeTokenPattern = createPatternCache((key) => new RegExp(`(^|\\D)${key}(
  * route chip. Stored tokens are compared exactly: ingest owns their
  * normalization (normalizeRouteIdList at every ingest point), while this
  * matcher normalizes only its own routeId argument. Unattributed alerts fall
- * back to the text heuristic: the route number (prefixed, "route N", or with
- * a mode suffix) matched against title/description. Accessibility and station
- * equipment outage alerts (elevators, escalators) are excluded either way so
- * Surface Transit cards only display direct SurfaceAlert disruptions (see
- * GLOSSARY.md "SurfaceAlert" taxonomy). A network disruption matches every
- * route.
+ * back to the text heuristic: the route id matched as a whole token against
+ * title/description. Accessibility and station equipment outage alerts
+ * (elevators, escalators) are excluded either way so Surface Transit cards only
+ * display direct SurfaceAlert disruptions (see GLOSSARY.md "SurfaceAlert"
+ * taxonomy). A network disruption matches every route.
  *
  * For favourite/notification matching use matchAlertsForSubscribedRoute,
  * which trades some of this precision for recall.
@@ -255,8 +262,7 @@ function matchRouteAlerts(
   const routeNum = normalizeRouteId(routeId, routeIdNormalization);
   if (!routeNum) return matching;
 
-  const bareToken = routeTokenPattern(routeNum);
-  const labeled = `route ${routeNum.toLowerCase()}`;
+  const routeToken = routeTokenPattern(routeNum);
 
   for (const alert of alerts) {
     if (alert.lifecycle !== "active" || alert.kind === "upcoming") {
@@ -308,7 +314,7 @@ function matchRouteAlerts(
       continue;
     }
 
-    if (bareToken.test(text) || text.includes(labeled)) {
+    if (routeToken.test(text)) {
       matching.push(alert);
     }
   }
