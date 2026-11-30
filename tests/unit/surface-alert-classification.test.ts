@@ -299,6 +299,8 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     ["a long number inside a bay-like list", "From Bays 1, 504 and 505", "504", true],
     ["a long number after another long number", "From Bays 1, 504 and 505", "505", true],
     ["a long number closing a bay-like list", "From Bays 5, 6 and 504", "504", true],
+    ["a number leading a list with a lettered item", "From Bays 5, 7A and 9", "5", true],
+    ["a number leading an unclosed list with a long number", "From Bays 5, 504", "5", true],
     ["a bay pair joined without spaces", "Buses leave from Bays 5and6", "6", false],
     ["a two-digit bay", "Buses leave from Bays 11, 12 and 14", "14", false],
     ["the middle of a bay list", "Buses leave from Bays 5, 6 and 7", "6", false],
@@ -315,7 +317,7 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
   });
 
   // The self-hosted server runs on Bun, whose regex engine gives up where Node's does not.
-  it("reads a route after a very long bay list under Bun", () => {
+  it("reads a route after a very long bay list under Bun", { timeout: 15_000 }, () => {
     const script = `
       import { matchAlertsForRoute } from "./src/domain/surface/surfaceAlerts.ts";
       import { makeAgencyAlert } from "./tests/helpers/fixtures.ts";
@@ -335,7 +337,7 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
       encoding: "utf8",
       timeout: 10_000,
     });
-    expect(result.error, "this test needs `bun` on PATH").toBeUndefined();
+    expect(result.error, "`bun` did not run to completion (is it on PATH?)").toBeUndefined();
     expect(result.status, result.stderr).toBe(0);
     expect(JSON.parse(result.stdout)).toEqual([1, 1, 1]);
   });
