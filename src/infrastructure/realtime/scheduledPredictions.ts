@@ -26,9 +26,14 @@ export interface PredictionIdentityOptions {
   readonly scheduledStops?: ReadonlyMap<string, ScheduledStopTime>;
   /** Present only for a feed that drops timetable repeats on trips absent from this set. */
   readonly trackedTripIds?: ReadonlySet<string>;
+  /** Present only for a feed whose trips need a stated delay to count as live. */
+  readonly dropUndelayedTrips?: true;
 }
 /** Producers round an echoed timetable time, so exact equality would miss some. */
 const SCHEDULE_ECHO_TOLERANCE_MS = 30_000;
+export function statesDelay(stop: ReturnType<typeof readLiveStopUpdate>): boolean {
+  return Boolean(stop.arrival?.statedDelaySeconds || stop.departure?.statedDelaySeconds);
+}
 export function canonicalFeedStopId(value: string, options: PredictionIdentityOptions): string {
   const id = namespaceFeedId(value, options.idNamespace);
   return options.stopAliases?.get(id) ?? id;
@@ -85,8 +90,7 @@ function lacksLiveEvidence(
   return (
     options.trackedTripIds !== undefined &&
     !(tripId && options.trackedTripIds.has(tripId)) &&
-    !stop.arrival?.statedDelaySeconds &&
-    !stop.departure?.statedDelaySeconds &&
+    !statesDelay(stop) &&
     !missesPublishedSchedule(stop.arrival) &&
     !missesPublishedSchedule(stop.departure)
   );
@@ -170,6 +174,7 @@ export function liveStopPrediction(
     : undefined;
 }
 export interface SchedulePreparationOptions extends PredictionIdentityOptions {
+  readonly scheduleOnlyPredictions?: "drop" | "drop-undelayed-trips";
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
   readonly emptyTripUpdates?: "error";
   readonly tripRoutes?: ReadonlyMap<string, import("~/domain/surface/boarding").TripRoute>;
@@ -230,6 +235,9 @@ export function prepareScheduledPredictions(
       stopAliases,
       tripDirectionExtension: options.tripDirectionExtension,
       trackedTripIds: options.trackedTripIds,
+      ...(options.scheduleOnlyPredictions === "drop-undelayed-trips"
+        ? { dropUndelayedTrips: true as const }
+        : {}),
     };
     const delayOnly = options.predictionTimeSource === "static-with-delay";
     if (!delayOnly && !options.trackedTripIds) return identity;

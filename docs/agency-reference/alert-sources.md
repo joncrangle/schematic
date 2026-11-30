@@ -38,14 +38,24 @@ own notices are displayed but never pushed. It is not a label for web sources or
 for "the operator might post elsewhere". Reconcile current notices first; a
 fully read source covering them should omit the flag.
 
+A failed source normally fails the whole read, so nothing pushes. Add
+`partialOnFailure: true` to a partial `rss` source that only supplements the
+others: its failure then leaves the read stale and partial. The other sources'
+notices still push, no all-clear is sent, and no delivery retires until it reads
+again.
+
 ## Advisory boards
 
 Declare `advisoryBoard: true` on a `gtfs-rt` or `rss` source that relays rider
 advisories as prose, where a published selector or phrase could narrow or
 downgrade a wider notice. Core removes route, stop and trip selectors, forbids
 station or segment scope from wording, and adds
-`sourceFields.advisoryBoard: true`, so every notice is network-wide. Rate them
-with one rule, which also covers a missing effect:
+`sourceFields.advisoryBoard: true`, so every notice is network-wide. Each ID and
+text is its own incident, so a new or edited notice pushes even under a shared
+header. On an `rss` source a listed item is current whatever its dates say: Core
+caps the start at the read time and ignores any end. Items sharing an ID become
+one notice holding every distinct text. Rate them with one rule, which also
+covers a missing effect:
 
 ```json
 {

@@ -158,11 +158,6 @@ export const StationServiceConfigSchema = Schema.Struct({
   routeType: StationRouteTypeSchema,
   /** Whether each served line should render as its own station card. */
   splitByLine: Schema.optional(Schema.Boolean),
-  /**
-   * Schematic station ids the live feed never predicts. Their empty cards say no
-   * live predictions exist instead of reading as no service.
-   */
-  unpredictedStationIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
 });
 export type StationServiceConfig = Schema.Schema.Type<typeof StationServiceConfigSchema>;
 
@@ -481,8 +476,8 @@ const unsupportedAcceptField = {
 
 /**
  * The source relays rider advisories as prose, so published selectors and wording
- * never narrow a notice. Every notice is network-wide and carries
- * `sourceFields.advisoryBoard` for a manifest rule to classify. Opt-in.
+ * never narrow a notice. Every notice is network-wide, is its own incident, and
+ * carries `sourceFields.advisoryBoard` for a manifest rule to classify. Opt-in.
  */
 const advisoryBoardField = { advisoryBoard: Schema.optional(Schema.Literal(true)) };
 
@@ -588,8 +583,16 @@ export const AlertSourceSchema = Schema.Union([
     /** One capture group extracts a locale-neutral identity from an RSS GUID or link. */
     incidentIdentityPattern: Schema.optional(IncidentIdentityPatternSchema),
     ...advisoryBoardField,
+    /**
+     * This source only adds to the others, so its failure leaves the read partial
+     * rather than failed and their current notices still push. Opt-in.
+     */
+    partialOnFailure: Schema.optional(Schema.Literal(true)),
   }).check(
     Schema.makeFilter((source) => {
+      if (source.partialOnFailure && source.coverage !== "partial") {
+        return { path: ["partialOnFailure"], issue: "requires partial coverage" };
+      }
       if (source.incidentIdentityPattern !== undefined && source.languageGroup === undefined) {
         return {
           path: ["incidentIdentityPattern"],
@@ -1143,8 +1146,12 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
     kind: Schema.Literal("trip_updates"),
-    /** Drop timetable repeats on trips that no vehicle position tracks. */
-    scheduleOnlyPredictions: Schema.optional(Schema.Literal("drop")),
+    /**
+     * `drop` removes timetable repeats on trips that no vehicle position tracks.
+     * `drop-undelayed-trips` removes every trip stating no nonzero delay on any
+     * call, for a feed with no positions or comparable timetable. Opt-in.
+     */
+    scheduleOnlyPredictions: Schema.optional(Schema.Literals(["drop", "drop-undelayed-trips"])),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

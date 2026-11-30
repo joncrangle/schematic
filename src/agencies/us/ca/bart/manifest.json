@@ -28,8 +28,7 @@
   ],
   "modes": ["subway"],
   "stationService": {
-    "routeType": "subway",
-    "unpredictedStationIds": ["antioch", "pittsburg-center", "oakland-airport"]
+    "routeType": "subway"
   },
   "attribution": {
     "name": "Bay Area Rapid Transit",
@@ -71,7 +70,7 @@
         "format": "protobuf",
         "pollIntervalSeconds": 30,
         "tripDirectionSource": "static",
-        "scheduleOnlyPredictions": "drop"
+        "scheduleOnlyPredictions": "drop-undelayed-trips"
       }
     ]
   },
@@ -131,6 +130,7 @@
       "expiryPolicy": "feed-presence",
       "advisoryBoard": true,
       "coverage": "partial",
+      "partialOnFailure": true,
       "language": "en",
       "pollIntervalSeconds": 300
     },
@@ -140,6 +140,7 @@
       "expiryPolicy": "feed-presence",
       "advisoryBoard": true,
       "coverage": "partial",
+      "partialOnFailure": true,
       "language": "en",
       "pollIntervalSeconds": 300
     },
@@ -149,6 +150,7 @@
       "expiryPolicy": "feed-presence",
       "advisoryBoard": true,
       "coverage": "partial",
+      "partialOnFailure": true,
       "language": "en",
       "pollIntervalSeconds": 300
     }

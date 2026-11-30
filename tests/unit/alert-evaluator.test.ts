@@ -25,6 +25,7 @@ import {
 import { logger } from "~/infrastructure/logging/logger";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import { createMemoryD1 } from "../helpers/memoryD1";
+import { concatBuffers, encodeFeed, encodeMessage, encodeString } from "../helpers/gtfs-rt-binary";
 
 // Fixtures date between August and October 2026; a fixed clock keeps retention from expiring them.
 const memoryRepository = () =>
@@ -2876,6 +2877,108 @@ describe("notification recovery regressions", () => {
 
     expect(sent).toHaveLength(1);
   });
+
+  it.each(["memory", "SQL"])(
+    "pushes each advisory-board notice under one header and recovers each departure once (%s)",
+    async (store) => {
+      const { sent, layer } = evaluatorHarness(
+        store === "SQL" ? await sqlRepository() : memoryRepository(),
+      );
+      // Every notice shares one header and has no scope, so only its text and id tell them apart.
+      const read = (notices: readonly (readonly [id: string, text: string])[]) =>
+        fetchAgencyAlerts({
+          agencyId: "fictional",
+          sources: [{ type: "gtfs-rt", url: "https://sample.test/board", advisoryBoard: true }],
+          manifest: {
+            alertInterpretation: {
+              rules: [
+                {
+                  match: { sourceField: "advisoryBoard", sourceValue: true },
+                  result: { kind: "suspension", severity: "severe" },
+                },
+              ],
+            },
+          },
+          fetch: async () =>
+            new Response(
+              new Uint8Array(
+                encodeFeed(
+                  now / 1000,
+                  notices.map(([id, text]) => {
+                    const translated = (value: string) => encodeMessage(1, encodeString(1, value));
+                    return encodeMessage(
+                      2,
+                      concatBuffers(
+                        encodeString(1, id),
+                        encodeMessage(
+                          5,
+                          concatBuffers(
+                            encodeMessage(10, translated("Rider notice")),
+                            encodeMessage(11, translated(text)),
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
+                ),
+              ),
+            ),
+          now: () => now,
+          timeZone: "UTC",
+          hostingTarget: "self-hosted",
+        });
+      const delays = ["standing", "Late night delays."] as const;
+      const outage = ["outage", "All trains stopped."] as const;
+      const edited = ["outage", "All trains stopped in both directions."] as const;
+      const later = ["later", "Station closed."] as const;
+
+      const pushes = await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(freshSubscription("rider"));
+          const counts: [active: number, cleared: number][] = [];
+          const reads = [
+            [delays, outage],
+            [delays, outage],
+            // One notice leaves while another is published, so nothing is clear yet.
+            [outage],
+            [edited],
+            [],
+            [],
+            [later],
+            [],
+            [delays],
+            [delays, outage],
+            [delays],
+            [],
+          ];
+          for (const [tick, notices] of reads.entries()) {
+            const snapshot = yield* read(notices);
+            const summary = yield* evaluator.evaluateAndDispatch(snapshot, now + tick * 60_000);
+            counts.push([summary.activePushesSent, summary.clearedPushesSent]);
+          }
+          return counts;
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(pushes).toEqual([
+        [2, 0],
+        [0, 0],
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [1, 0],
+        [1, 0],
+        [0, 0],
+        [0, 1],
+      ]);
+      expect(sent).toHaveLength(9);
+    },
+  );
 
   it.each([
     { read: "nothing to send", others: [] },

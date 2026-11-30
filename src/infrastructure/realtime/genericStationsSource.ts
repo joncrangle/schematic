@@ -79,8 +79,6 @@ export interface GenericStationsSourceOptions {
   readonly directionLiterals?: Readonly<Record<string, string>>;
   readonly routeType?: SurfaceRouteType;
   readonly splitByLine?: boolean;
-  /** Schematic station ids whose empty cards state that no live predictions exist. */
-  readonly unpredictedStationIds?: readonly string[];
   readonly lineMetadata?: readonly LineMetadata[];
   /**
    * Ordered schematic station ids per line, for terminus detection. A trip
@@ -1206,6 +1204,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     );
   };
 
+  const dropsUndelayedTrips = opts.feeds.some(
+    (feed) =>
+      feed.kind === "trip_updates" && feed.scheduleOnlyPredictions === "drop-undelayed-trips",
+  );
   const normalizeRouteId = (routeId?: string): string | undefined => {
     if (!routeId) return undefined;
     const stripped = canonicalDepartureRouteIds.has(routeId)
@@ -1756,8 +1758,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       walkingMinutes: calculateWalkingMinutes(distanceMeters),
       arrivals,
       arrivalsStale: arrivalsStale ? true : undefined,
-      ...(arrivals.length === 0 &&
-      opts.unpredictedStationIds?.includes(station.schematicId ?? station.id)
+      // Dropped trips still run, so an empty card must not read as no service.
+      ...(arrivals.length === 0 && dropsUndelayedTrips
         ? { livePredictionsOnly: true as const }
         : {}),
     };

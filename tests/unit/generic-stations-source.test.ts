@@ -2897,46 +2897,55 @@ it("includes boarding routes omitted from the simplified schematic", async () =>
   ]);
 });
 
-describe("stations the trip feed never predicts", () => {
-  const schematic = makeStationSchematic(["Served", "Unpredicted"], "A");
-  const [served, unpredicted] = schematic.stationIndex!;
-  const cards = (stationId: string, predictedStopId: string) => {
+describe("station cards on a feed that drops undelayed trips", () => {
+  const schematic = makeStationSchematic(["Served", "Empty"], "A");
+  const [served] = schematic.stationIndex!;
+  const card = async (stationId: string, mode?: "drop-undelayed-trips") => {
+    const trip = concatBuffers(encodeString(1, "t1"), encodeString(5, "A"));
+    const departure = concatBuffers(encodeVarintField(1, 60), encodeVarintField(2, 1_700_000_300));
+    const update = concatBuffers(
+      encodeMessage(1, trip),
+      encodeMessage(
+        2,
+        concatBuffers(encodeMessage(3, departure), encodeString(4, served!.platformIds[0]!)),
+      ),
+    );
     const bytes = encodeFeed(1_700_000_000, [
-      encodeSubwayTripUpdateEntity({
-        entityId: "t1",
-        tripId: "t1",
-        routeId: "A",
-        stopId: predictedStopId,
-        arrivalTimeSec: 1_700_000_300,
-      }),
+      encodeMessage(2, concatBuffers(encodeString(1, "t1"), encodeMessage(3, update))),
     ]);
     const source = createAgencyProvider({
       manifest: makeTestManifest({
-        stationService: { routeType: "subway", unpredictedStationIds: ["unpredicted"] },
+        realtime: {
+          feeds: [
+            {
+              kind: "trip_updates",
+              url: "https://example.test/trips",
+              format: "protobuf",
+              ...(mode ? { scheduleOnlyPredictions: mode } : {}),
+            },
+          ],
+        },
       }),
       schematic,
     }).createStationsSource!({
       fetch: (async () => new Response(new Uint8Array(bytes))) as unknown as typeof fetch,
       now: () => 1_700_000_000_000,
     });
-    return Effect.runPromise(source.fetchByIds({ stationIds: [stationId] }));
+    return (await Effect.runPromise(source.fetchByIds({ stationIds: [stationId] })))[0]!;
   };
 
-  it("marks an empty card at a declared station as having no live predictions", async () => {
-    const [card] = await cards("unpredicted", served!.platformIds[0]!);
-    expect(card).toMatchObject({ arrivals: [], livePredictionsOnly: true });
+  it("says an empty card has no live predictions", async () => {
+    expect(await card("empty", "drop-undelayed-trips")).toMatchObject({
+      arrivals: [],
+      livePredictionsOnly: true,
+    });
   });
 
   it.each([
-    { card: "an undeclared empty station", stationId: "served", at: unpredicted! },
-    {
-      card: "a declared station that gained predictions",
-      stationId: "unpredicted",
-      at: unpredicted!,
-    },
-  ])("leaves $card unmarked", async ({ stationId, at }) => {
-    const [card] = await cards(stationId, at.platformIds[0]!);
-    expect(card?.livePredictionsOnly).toBeUndefined();
+    { kind: "a card with departures", stationId: "served", mode: "drop-undelayed-trips" as const },
+    { kind: "an empty card on any other feed", stationId: "empty", mode: undefined },
+  ])("leaves $kind unmarked", async ({ stationId, mode }) => {
+    expect((await card(stationId, mode)).livePredictionsOnly).toBeUndefined();
   });
 });
 
