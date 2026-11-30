@@ -389,12 +389,10 @@ export function doesAlertMatchSubscription(
   // 2. Match station references or explicit station mentions in prose.
   if (sub.favouriteStations.length > 0) {
     const stationReferences = alertStationReferences(alert);
-    // Resolved identities bound only station and segment notices. Wider notices,
-    // and unresolved or absent references, also need prose recovery.
+    // Fully resolved station identities are authoritative. Only unresolved or
+    // absent references need prose recovery, such as a JSON header prefix.
     const hasCanonicalStationTargets =
-      (alert.scope === "station" || alert.scope === "segment") &&
-      stationReferences.length > 0 &&
-      stationReferences.every((station) => station.stationId);
+      stationReferences.length > 0 && stationReferences.every((station) => station.stationId);
     for (const favourite of sub.favouriteStations) {
       if (favourite.agencyId !== agencyId) continue;
       if (stationReferences.some((station) => station.stationName === favourite.stationName)) {

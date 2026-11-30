@@ -317,13 +317,7 @@ describe("Alert Matching to Subscriptions (doesAlertMatchSubscription)", () => {
     expect(doesAlertMatchSubscription(alert, subscription, "metro").matches).toBe(false);
   });
 
-  it.each<{
-    title: string;
-    expected: boolean;
-    scope?: AgencyAlert["scope"];
-    stationName?: string;
-    affectedStations?: AgencyAlert["affectedStations"];
-  }>([
+  it.each([
     { title: "Buses diverted via Woodbine Avenue", expected: false },
     { title: "Buses bypass Woodbine Station", expected: true },
     { title: "Buses bypass Woodbine Stationary Market", expected: false },
@@ -331,7 +325,6 @@ describe("Alert Matching to Subscriptions (doesAlertMatchSubscription)", () => {
     { title: "Buses bypass WOODBINE STATION", expected: true },
     {
       title: "No service between York and York University stations",
-      scope: "segment",
       stationName: "University",
       affectedStations: [
         { stationId: "york", stationName: "York" },
@@ -342,14 +335,12 @@ describe("Alert Matching to Subscriptions (doesAlertMatchSubscription)", () => {
     {
       title: "No service between College and Humber College stations",
       stationName: "Humber College",
-      scope: "station",
       affectedStations: [{ stationId: "college", stationName: "College" }],
       expected: false,
     },
     {
       title: "No service between College and Humber College stations",
       stationName: "College",
-      scope: "station",
       affectedStations: [{ stationId: "humber-college", stationName: "Humber College" }],
       expected: false,
     },
@@ -361,17 +352,10 @@ describe("Alert Matching to Subscriptions (doesAlertMatchSubscription)", () => {
     },
     {
       title: "Line 6 Finch West: No service between Duncanwoods and Humber College stations",
-      scope: "station",
       stationName: "College",
       affectedStations: [{ stationId: "humber-college", stationName: "Humber College" }],
       expected: false,
     },
-    ...(["line", "network"] as const).map((scope) => ({
-      title: "No service at Woodbine Station and everywhere else",
-      scope,
-      affectedStations: [{ stationId: "college", stationName: "College" }],
-      expected: true,
-    })),
     { title: "No service between Woodbine and Coxwell stations.", expected: true },
     { title: "No service between Coxwell and Woodbine stations.", expected: true },
     { title: "No service between Woodbine Racetrack and Islington stations.", expected: false },
@@ -390,11 +374,11 @@ describe("Alert Matching to Subscriptions (doesAlertMatchSubscription)", () => {
     },
   ])(
     "uses station evidence for $title",
-    ({ title, affectedStations, scope = "route", stationName = "Woodbine", expected }) => {
+    ({ title, affectedStations, stationName = "Woodbine", expected }) => {
       const alert: AgencyAlert = {
         id: "station-evidence",
         kind: "suspension",
-        scope,
+        scope: "route",
         title,
         affectedStations,
         severity: "severe",
