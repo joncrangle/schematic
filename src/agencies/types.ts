@@ -374,6 +374,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("route-alert-cards"),
   Schema.Literal("news-flash-notices"),
   Schema.Literal("route-accordion-alerts"),
+  Schema.Literal("opencities-notices"),
 ]);
 export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 
@@ -598,6 +599,8 @@ export const AlertSourceSchema = Schema.Union([
     ),
     url: HttpUrlSchema,
     parser: WebAlertParserSchema,
+    /** Claim no browser User-Agent, for a firewall that refuses one. */
+    runtimeUserAgent: Schema.optional(Schema.Boolean),
     /** Drop notices another source publishes with the same wording, period and routes. */
     omitRepublishedNotices: Schema.optional(Schema.Boolean),
     /** Operator-published route names used by heading-led and service announcement boards. */
@@ -2157,8 +2160,8 @@ export const GenericAlertSchema = Schema.Struct({
   tripIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /** True when every informed_entity selector is trip-level, so the alert reaches those trips only. */
   tripScoped: Schema.optional(Schema.Literal(true)),
-  /** Published stop restriction, even when the source omits the stop identity. */
-  stopScoped: Schema.optional(Schema.Literal(true)),
+  /** True for a published stop restriction, even without a stop identity; false forbids stop scope. */
+  stopScoped: Schema.optional(Schema.Boolean),
   lineId: Schema.optional(NonBlankStringSchema),
   fromStationId: Schema.optional(NonBlankStringSchema),
   toStationId: Schema.optional(NonBlankStringSchema),

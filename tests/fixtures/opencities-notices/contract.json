@@ -1,0 +1,276 @@
+{
+  "source": "https://transit.example.test/news",
+  "timeZone": "America/Los_Angeles",
+  "cases": [
+    {
+      "name": "keeps every listed notice open and network-wide whatever its wording",
+      "html": "<!doctype html><html><body><div id=\"main-content\"><h1 class=\"oc-page-title\">News</h1><div class=\"news-list-container\"><div class=\"list-item-container\"><article><a href=\"/news/dated-end\"><h2 class=\"list-item-title\">dated-end</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Detour through December 5, 2026.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/past-end\"><h2 class=\"list-item-title\">past-end</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Closed through March 1, 2026.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/open-ended\"><h2 class=\"list-item-title\">open-ended</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Detour until further notice.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/loss\"><h2 class=\"list-item-title\">loss</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Route 3 is suspended. No weekend service.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/mild\"><h2 class=\"list-item-title\">mild</h2><p class=\"published-on\">Published on March 2, 2026</p><p>We are hiring drivers.</p></a></article></div><div class=\"list-item-container\"><article><a href=\"/news/span\"><h2 class=\"list-item-title\">span</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Work between Oak Road and Elm Street affects Route 3 stop #12.</p></a></article></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://transit.example.test/news/dated-end",
+          "title": "dated-end",
+          "description": "Detour through December 5, 2026.\n[Notice](https://transit.example.test/news/dated-end)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        },
+        {
+          "id": "https://transit.example.test/news/past-end",
+          "title": "past-end",
+          "description": "Closed through March 1, 2026.\n[Notice](https://transit.example.test/news/past-end)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        },
+        {
+          "id": "https://transit.example.test/news/open-ended",
+          "title": "open-ended",
+          "description": "Detour until further notice.\n[Notice](https://transit.example.test/news/open-ended)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        },
+        {
+          "id": "https://transit.example.test/news/loss",
+          "title": "loss",
+          "description": "Route 3 is suspended. No weekend service.\n[Notice](https://transit.example.test/news/loss)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        },
+        {
+          "id": "https://transit.example.test/news/mild",
+          "title": "mild",
+          "description": "We are hiring drivers.\n[Notice](https://transit.example.test/news/mild)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        },
+        {
+          "id": "https://transit.example.test/news/span",
+          "title": "span",
+          "description": "Work between Oak Road and Elm Street affects Route 3 stop #12.\n[Notice](https://transit.example.test/news/span)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "marks an unreadable date partial and keeps the notice open",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"><div class=\"list-item-container homepage-show\"><article><a href=\"/news/undated\"><h2 class=\"list-item-title\">\nStop moved\n</h2><p class=\"oc-thumbnail-image\"><img src=\"/t.jpg\" alt=\"\"/></p><p class=\"published-on small-text\">Published on Spring 2026</p><p>Use the next corner.</p><p class=\"tagged-as-list\"><span class=\"label\">Tagged as:&nbsp;</span>Rider Alerts</p></a></article></div></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 1</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/news/undated",
+          "title": "Stop moved",
+          "description": "Use the next corner.\n[Notice](https://transit.example.test/news/undated)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 0,
+          "routeIds": [],
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "reads a content page with only a subscription button as empty",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">Rider Alerts</h1><p><a href=\"https://public.govdelivery.com/accounts/X/subscriber/new\" class=\"styled-button-calltoaction\">Subscribe to receive alerts</a></p><p></p><div class=\"se-form-container\"><label>Was this helpful?</label></div><script>var a = 1;</script></div><footer>Footer words</footer></body></html>",
+      "notices": []
+    },
+    {
+      "name": "turns other page text into one network notice",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">Rider Alerts</h1><p><a href=\"https://public.govdelivery.com/accounts/X/subscriber/new\" class=\"styled-button-calltoaction\">Subscribe to receive alerts</a></p><p></p><div class=\"se-form-container\"><label>Was this helpful?</label></div><script>var a = 1;</script><div><p>Route 3 is suspended today.</p></div></div><footer>Footer words</footer></body></html>",
+      "notices": [
+        {
+          "id": "https://transit.example.test/news",
+          "title": "Rider Alerts",
+          "description": "Route 3 is suspended today.\n[Notice](https://transit.example.test/news)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 0,
+          "routeIds": [],
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "keeps a call to action that is not the subscription",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">Rider Alerts</h1><p><a href=\"https://transit.example.test/x\" class=\"styled-button-calltoaction\">All service suspended</a></p></div><footer>Footer words</footer></body></html>",
+      "notices": [
+        {
+          "id": "https://transit.example.test/news",
+          "title": "Rider Alerts",
+          "description": "All service suspended\n[Notice](https://transit.example.test/news)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 0,
+          "routeIds": [],
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "points at an image-only advisory and reads partial",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">Rider Alerts</h1><p><a href=\"https://public.govdelivery.com/accounts/X/subscriber/new\" class=\"styled-button-calltoaction\">Subscribe to receive alerts</a></p><p></p><div class=\"se-form-container\"><label>Was this helpful?</label></div><script>var a = 1;</script><p><img src=\"/storm.png\" alt=\"\"></p></div><footer>Footer words</footer></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/news",
+          "title": "Rider Alerts",
+          "description": "[Notice](https://transit.example.test/news)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 0,
+          "routeIds": [],
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "reads a listing with more pages as partial",
+      "html": "<!doctype html><html><body><div id=\"main-content\"><h1 class=\"oc-page-title\">News</h1><div class=\"news-list-container\"><div class=\"list-item-container\"><article><a href=\"/news/paged\"><h2 class=\"list-item-title\">paged</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Use Oak Road.</p></a></article></div></div><div class=\"seamless-pagination-info\">Page 1 of 7</div></div></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/news/paged",
+          "title": "paged",
+          "description": "Use Oak Road.\n[Notice](https://transit.example.test/news/paged)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "reads a pager without a page count as partial",
+      "html": "<!doctype html><html><body><div id=\"main-content\"><h1 class=\"oc-page-title\">News</h1><div class=\"news-list-container\"><div class=\"list-item-container\"><article><a href=\"/news/paged\"><h2 class=\"list-item-title\">paged</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Use Oak Road.</p></a></article></div></div><div class=\"seamless-pagination\"></div></div></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/news/paged",
+          "title": "paged",
+          "description": "Use Oak Road.\n[Notice](https://transit.example.test/news/paged)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "reads a listing without a pager as complete",
+      "html": "<!doctype html><html><body><div id=\"main-content\"><h1 class=\"oc-page-title\">News</h1><div class=\"news-list-container\"><div class=\"list-item-container\"><article><a href=\"/news/paged\"><h2 class=\"list-item-title\">paged</h2><p class=\"published-on\">Published on March 2, 2026</p><p>Use Oak Road.</p></a></article></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://transit.example.test/news/paged",
+          "title": "paged",
+          "description": "Use Oak Road.\n[Notice](https://transit.example.test/news/paged)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "joins text around an empty script",
+      "html": "<!doctype html><html><body><div id=\"main-content\"><h1 class=\"oc-page-title\">News</h1><div class=\"news-list-container\"><div class=\"list-item-container\"><article><a href=\"/news/script\"><h2 class=\"list-item-title\">script</h2><p class=\"published-on\">Published on March 2, 2026</p><p>x<script></script>y</p></a></article></div></div><div class=\"seamless-pagination-info\">Page 1 of 1</div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://transit.example.test/news/script",
+          "title": "script",
+          "description": "xy\n[Notice](https://transit.example.test/news/script)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "opencities-notices",
+          "sourceFields": {
+            "category": "opencities-notices"
+          },
+          "startsAt": 1772438400000,
+          "routeIds": [],
+          "stopScoped": false
+        }
+      ]
+    },
+    {
+      "name": "fails a cut-off page",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">Rider Alerts</h1><p><a href=\"https://public.govdelivery.com/accounts/X/subscriber/new\" class=\"styled-button-calltoaction\">Subscribe to receive alerts</a></p><p></p><div class=\"se-form-container\"><label>Was this helpful?</label></div><script>var a = 1;</script></div><footer>Footer words</footer>",
+      "error": true
+    },
+    {
+      "name": "fails a page without a content block",
+      "html": "<html><body><p>Maintenance</p></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a content block without a page title",
+      "html": "<html><body><div id=\"main-content\"></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails an empty news listing",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"listing-results\">2 Result(s) Found</div><div class=\"list-container news-list-container\"></div><div class=\"seamless-pagination\"><span>Page</span></div><div class=\"seamless-pagination-info\">Page 1 of 1</div><div class=\"search-filter\"><h2>Search News</h2></div></div><footer>Footer words</footer></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a listed item without a link",
+      "html": "<!doctype html><html><body><nav>Home</nav><div id=\"main-content\" class=\"main-container\"><h1 class=\"oc-page-title\">News</h1><div class=\"news-list-container\"><div class=\"list-item-container\"><h2 class=\"list-item-title\">Notice</h2></div></div></div><footer>Footer words</footer></body></html>",
+      "error": true
+    }
+  ]
+}

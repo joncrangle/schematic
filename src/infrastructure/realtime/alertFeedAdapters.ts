@@ -5,6 +5,7 @@ import { decodeStopClosureTable } from "./stopClosureTableParser";
 import { decodeCalendarPostingAdvisories } from "./calendarPostingAdvisoriesParser";
 import { decodeRouteAlertCards } from "./routeAlertCardsParser";
 import { decodeNewsFlashNotices } from "./newsFlashNoticesParser";
+import { decodeOpenCitiesNotices } from "./openCitiesNoticesParser";
 import { decodeRouteAccordionAlerts } from "./routeAccordionAlertsParser";
 import { decodeDisruptionDetailsTable } from "./disruptionDetailsTableParser";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
@@ -805,7 +806,11 @@ function loggablePageUrl(url: string): string {
   }
 }
 
-function webAlertHeaders(locale: UiLocale, agencyLocale: string): Readonly<Record<string, string>> {
+function webAlertHeaders(
+  locale: UiLocale,
+  agencyLocale: string,
+  runtimeUserAgent = false,
+): Readonly<Record<string, string>> {
   const languages = localeFallbacks(locale, agencyLocale).filter(Boolean);
   const qualityStep = Math.min(0.1, 0.9 / Math.max(1, languages.length - 1));
   const acceptLanguage = languages
@@ -813,9 +818,14 @@ function webAlertHeaders(locale: UiLocale, agencyLocale: string): Readonly<Recor
       index === 0 ? language : `${language};q=${Number((1 - index * qualityStep).toFixed(3))}`,
     )
     .join(",");
-  return {
+  const content = {
     Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": acceptLanguage,
+  };
+  // A client that does not claim to be a browser sends no navigation metadata either.
+  if (runtimeUserAgent) return content;
+  return {
+    ...content,
     "Sec-Fetch-Dest": "document",
     "Sec-Fetch-Mode": "navigate",
     "Sec-Fetch-Site": "none",
@@ -861,6 +871,7 @@ const webAdapter = (
           }
         : context;
     const maxAgeMinutes = source.type === "web" ? source.maxAgeMinutes : undefined;
+    const runtimeUserAgent = source.type === "web" && source.runtimeUserAgent === true;
     const firstPageResult = yield* fetchOneAlertFeed<{
       readonly feed: DecodedFeed;
       readonly pageUrls: string[];
@@ -871,7 +882,9 @@ const webAdapter = (
       headers: webAlertHeaders(
         ctx.locale ?? DEFAULT_UI_LOCALE,
         ctx.agencyLocale ?? DEFAULT_UI_LOCALE,
+        runtimeUserAgent,
       ),
+      runtimeUserAgent,
       validateCached: isDecodedPage,
       attempts: slowFeedAttempts(ctx.hostingTarget),
       onNotModified: (cached, reusedAt) => ({
@@ -975,6 +988,16 @@ const webAdapter = (
               pageUrls: [],
             }),
             catch: (cause) => alertError(ctx, url, "News notices could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "opencities-notices") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeOpenCitiesNotices(decodeAlertText(bytes), url, ctx.now(), ctx.timeZone),
+              pageUrls: [],
+            }),
+            catch: (cause) =>
+              alertError(ctx, url, "OpenCities notices could not be decoded", cause),
           });
         }
         if (source.type === "web" && source.parser === "route-accordion-alerts") {
@@ -1131,7 +1154,9 @@ const webAdapter = (
             headers: webAlertHeaders(
               ctx.locale ?? DEFAULT_UI_LOCALE,
               ctx.agencyLocale ?? DEFAULT_UI_LOCALE,
+              runtimeUserAgent,
             ),
+            runtimeUserAgent,
             validateCached: isDecodedPage,
             attempts: slowFeedAttempts(ctx.hostingTarget),
             onNotModified: (cached, reusedAt) => ({

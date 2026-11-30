@@ -8,7 +8,7 @@ type Element = DefaultTreeAdapterTypes.Element;
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 // No `u` flag: word boundaries and case folding stay ASCII, matching the daemon.
-const COMPLETE_PAGE = /<\/html\s*>(?:\s|<!--(?:(?!-->)[\s\S])*-->)*$/i;
+export const COMPLETE_PAGE = /<\/html\s*>(?:\s|<!--(?:(?!-->)[\s\S])*-->)*$/i;
 const OPEN_WORD = /\b(?:extended|originally|ongoing|indefinitely)\b/i;
 const END_WORD = /\b(?:through|thru|until)\b/gi;
 const END_DATE =

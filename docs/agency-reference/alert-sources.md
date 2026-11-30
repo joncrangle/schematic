@@ -176,6 +176,12 @@ active while published. An item's own expiry date wins under either policy.
 
 ## Web parsers
 
+A `web` source sends a browser `User-Agent`. Set `runtimeUserAgent: true` only
+when a live capture shows the publisher's firewall refusing it: Core then sets
+no `User-Agent` and no navigation headers. The runtime's default applies, and
+Workers may send no `User-Agent` at all. The daemon can set `request.headers`
+per feed instead.
+
 On `web`, an unset `maxAgeMinutes` means postings never age out. Omit it for
 notices that stay valid while published.
 
@@ -490,6 +496,27 @@ The surviving copy keeps its structured effect and scope. Any difference keeps
 both, as does a copy that names only trips, is less severe, or is equally severe
 with another kind, so a page can back up a machine feed without hiding impact.
 
+### `opencities-notices`
+
+Reads OpenCities (Granicus) pages through their `#main-content` block, both news
+listings and plain advisory pages. Every `.list-item-container` is a network
+notice, whatever its category tag, with its title, teaser, link and
+`Published on <date>` line. No end date is ever set: a notice stays active until
+the publisher removes it, even after a date in its text has passed. An
+unreadable posting date keeps the notice and marks the read partial.
+
+Any other text or media in the block, apart from the page title, a GovDelivery
+subscribe button and known page furniture, becomes one network notice, so an
+advisory written into the page body is never read as clear. Wording is never
+read for route scope, stop scope or impact: each notice sets
+`stopScoped: false`, carries `UNKNOWN_EFFECT` and has the category
+`opencities-notices`. Rate it with a rule matching `sourceField: "category"`;
+rate it severe, since any listed item may report lost service. Only the first
+listing page is read, and a listing showing more pages is partial, so declare
+`coverage: "partial"`. A page without its closing tag, content block or title, an
+empty listing, or an item without a title or link fails. The daemon requires
+`timeZone`.
+
 ## Keyed service notice boards
 
 The `keyed-service-notices` JSON parser reads `serviceAdvisories` and
@@ -575,12 +602,18 @@ These run after decoding, for direct and daemon sources alike:
 
 - A title reading `No service at` followed by `this stop`, `this station`,
   `stop 12` or `stop #12`, a platform, or a published station name or alias is
-  station-scoped even when the feed carries no stop selector. Severity still
-  comes from the matching rule. Other wording, and titles that also say
-  suspended, cancelled, closed or shut down, keep their usual scope. So do a
-  name followed by range or list wording (`-`, `to`, `through`, `until`, `all
-  stops`, or another station) and a generic area name such as `downtown` or
-  `airport` without a following `station` or `stop`.
+  station-scoped even when the feed carries no stop selector, but only when
+  that is the whole impact. The title may open with `Stop notice:` and close
+  with a recognised cause (`due to construction`, `because of weather`) or
+  `Use stop #34 instead`; the description must be empty, hold only those
+  endings, or repeat such a closure. Anything else keeps the usual scope,
+  including a second sentence, a range or list, a time, weekday or holiday, and
+  a generic area name such as `downtown` or `airport` without a following
+  `station` or `stop`. Severity still comes from the matching rule.
+  When copies of a notice merge, every copy's wording must pass.
+- **`stopScoped: false`** from a source forbids station scope, whether it would
+  come from wording or from stop selectors, and segment scope inferred from
+  station names in prose. A denial wins when copies merge.
 
 - **`routeIdNormalization.aliases`** maps raw route tokens to canonical IDs for
   alert route scope and stop targets. `routeLineMap` handles line attribution
@@ -591,7 +624,15 @@ These run after decoding, for direct and daemon sources alike:
 - **`stopIdPattern`** captures a feed stop ID from notices that lack a stop
   selector. Confirm the capture is the GTFS stop ID, not a public stop code, and
   bound it to the closure statement so replacement stops aren't marked closed.
-  Structured selectors win.
+  Structured selectors win. Core attaches the captured stop, but the match alone
+  never sets station scope. It stays local when every title and description says
+  nothing beyond that closure: `Stop #12 closed`, optionally with a
+  street-shaped place (`at Main Street`, `(West Road)`), `(1234) Stop Closure`,
+  a generic `Stop closure` heading, or the `No service at` forms and endings
+  above. Place words are Latin letters or digits, each capitalized or starting
+  with a digit, excluding words that read as a time, range or wider loss. Any
+  other wording is scoped as if there were no pattern, so a described span or an
+  equipment subject can still bound it.
 - **`titleDateTimezone`** for feeds whose periods describe publication, not
   impact. Core reads a leading dated title, a full date caption after `|` or
   `:`, an explicit weekend title, a holiday's `which occurs on <date>`, or a

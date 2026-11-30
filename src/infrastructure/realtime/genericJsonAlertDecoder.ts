@@ -334,7 +334,7 @@ export function decodeGenericJsonAlertFeed(
           id,
           tripIds: raw.tripIds,
           tripScoped: raw.tripScoped === true ? true : undefined,
-          stopScoped: raw.stopScoped === true ? true : undefined,
+          stopScoped: raw.stopScoped,
           title,
           description,
           sourceTranslations: options.language

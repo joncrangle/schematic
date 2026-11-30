@@ -976,5 +976,35 @@
         }
       ]
     }
+  },
+  {
+    "name": "keeps an explicit unrestricted stop mark",
+    "valid": true,
+    "payload": [
+      {
+        "id": "wide",
+        "title": "No service at this stop",
+        "stopScoped": false,
+        "routes": ["R"]
+      }
+    ],
+    "expected": {
+      "header": {
+        "version": "json",
+        "timestamp": 1791993600000
+      },
+      "tripUpdates": [],
+      "vehiclePositions": [],
+      "alerts": [
+        {
+          "id": "wide",
+          "title": "No service at this stop",
+          "stopScoped": false,
+          "routeIds": ["R"],
+          "startsAt": 1791993600000,
+          "updatedAt": 1791993600000
+        }
+      ]
+    }
   }
 ]

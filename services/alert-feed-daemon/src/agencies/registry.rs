@@ -136,6 +136,7 @@ enum ParserKind {
     RouteAlertCards,
     NewsFlashNotices,
     RouteAccordionAlerts,
+    OpencitiesNotices,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -225,6 +226,9 @@ pub enum ConfiguredParser {
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     NewsFlashNotices {
+        time_zone: Zone,
+    },
+    OpenCitiesNotices {
         time_zone: Zone,
     },
     RouteAccordionAlerts {
@@ -443,6 +447,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::RouteAlertCards
             | ParserKind::NewsFlashNotices
             | ParserKind::RouteAccordionAlerts
+            | ParserKind::OpencitiesNotices
             | ParserKind::AnyrideMessages
             | ParserKind::KeyedServiceNotices
             | ParserKind::BucketedTransitAlerts
@@ -468,6 +473,7 @@ pub fn parse_registry_config_with_secrets(
                                     | ParserKind::RouteStationAdvisories
                                     | ParserKind::RouteAlertCards
                                     | ParserKind::NewsFlashNotices
+                                    | ParserKind::OpencitiesNotices
                                     | ParserKind::RouteAccordionAlerts
                                     | ParserKind::StopClosureTable
                                     | ParserKind::DisruptionDetailsTable
@@ -697,6 +703,16 @@ pub fn parse_registry_config_with_secrets(
                                 &feed.id,
                             )?;
                             ConfiguredParser::ConnexionzServiceCalendar {
+                                time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
+                            }
+                        }
+                        ParserKind::OpencitiesNotices => {
+                            let zone = decode_required_option::<String>(
+                                feed.time_zone.0.as_ref(),
+                                "timeZone",
+                                &feed.id,
+                            )?;
+                            ConfiguredParser::OpenCitiesNotices {
                                 time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
                             }
                         }
