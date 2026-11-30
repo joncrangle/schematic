@@ -12,6 +12,7 @@ import type {
 import { AgencySnapshotSchema } from "~/agencies/types";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { deduplicateDecodedAlerts, interpretSnapshot } from "~/domain/interpretSnapshot";
+import { omitRepublishedNotices } from "./republishedNotices";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import { isAlertSourceActive } from "./alertSourceActivity";
 import { selectAlertSourcesForLocale } from "./alertSourceSelection";
@@ -157,7 +158,23 @@ export function fetchAgencyAlerts(
     }
 
     const now = options.now();
-    let combined = combineAlertFeeds(successful);
+    const republishes = (source: AlertSource) =>
+      source.type === "web" && source.omitRepublishedNotices === true;
+    const originals = results.flatMap((result) =>
+      result.status === "fulfilled" && !republishes(result.source) ? result.value.alerts : [],
+    );
+    let combined = combineAlertFeeds(
+      results.flatMap((result) => {
+        if (result.status !== "fulfilled") return [];
+        if (!republishes(result.source)) return [result.value];
+        const alerts = omitRepublishedNotices(
+          result.value.alerts,
+          originals,
+          options.manifest?.alertInterpretation?.openEndedEndTimestamp,
+        );
+        return [{ ...result.value, alerts }];
+      }),
+    );
     if (
       combined.alerts.some((alert) => alert.targets?.some((target) => target.stopCode)) &&
       options.getSourceAgencyScope

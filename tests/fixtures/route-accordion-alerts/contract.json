@@ -1,0 +1,156 @@
+{
+  "source": "https://transit.example.test/alerts/",
+  "timeZone": "America/Chicago",
+  "cases": [
+    {
+      "name": "groups one notice repeated under several routes",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\"> 7 </span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>2 Alerts</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nDetour in effect on route 7<br />Buses use Sample Road &amp; Pine.</li><li class=\"alert-item\"><b>Tue January 6, 2026 1:30 PM-Until Further Notice</b><br /><br />\nThe Example Street stop is not currently being served.</li></ul></div></div><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\"> 8 </span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>2 Alerts</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Tue January 6, 2026 1:30 PM-Until Further Notice</b><br /><br />\nThe Example Street stop is not currently being served.</li><li class=\"alert-item\"><b>Wed March 4, 2026 4:00 PM-Wed March 4, 2026 6:30 PM</b><br /><br />\nThe 4:00 PM sample trip is not running.</li></ul></div></div>&nbsp;</div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#a72b2a80",
+          "title": "Detour in effect on route 7",
+          "description": "Detour in effect on route 7\nBuses use Sample Road & Pine.",
+          "startsAt": 1772463600000,
+          "routeIds": ["7"]
+        },
+        {
+          "id": "https://transit.example.test/alerts/#30e6f421",
+          "title": "The Example Street stop is not currently being served.",
+          "description": "The Example Street stop is not currently being served.",
+          "startsAt": 1767727800000,
+          "routeIds": ["7", "8"]
+        },
+        {
+          "id": "https://transit.example.test/alerts/#d725e606",
+          "title": "The 4:00 PM sample trip is not running.",
+          "description": "The 4:00 PM sample trip is not running.",
+          "startsAt": 1772661600000,
+          "endsAt": 1772670600000,
+          "routeIds": ["8"]
+        }
+      ]
+    },
+    {
+      "name": "keeps an unreadable period open and partial",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\"> 7 </span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Starting soon</b><br /><br />\nDetour in effect on route 7</li></ul></div></div>&nbsp;</div></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#8d44962f",
+          "title": "Detour in effect on route 7",
+          "description": "Detour in effect on route 7",
+          "startsAt": 0,
+          "routeIds": ["7"]
+        }
+      ]
+    },
+    {
+      "name": "keeps a reversed period open and partial",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\"> 7 </span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Wed March 4, 2026 7:00 PM-Wed March 4, 2026 5:00 PM</b><br /><br />\nDetour in effect on route 7</li></ul></div></div>&nbsp;</div></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#8d44962f",
+          "title": "Detour in effect on route 7",
+          "description": "Detour in effect on route 7",
+          "startsAt": 0,
+          "routeIds": ["7"]
+        }
+      ]
+    },
+    {
+      "name": "marks a missing item partial",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\"> 7 </span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>2 Alerts</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nDetour in effect on route 7<br />Buses use Sample Road &amp; Pine.</li></ul></div></div>&nbsp;</div></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#a72b2a80",
+          "title": "Detour in effect on route 7",
+          "description": "Detour in effect on route 7\nBuses use Sample Road & Pine.",
+          "startsAt": 1772463600000,
+          "routeIds": ["7"]
+        }
+      ]
+    },
+    {
+      "name": "withholds an unreadable route and marks the read partial",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\"> All routes </span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nDetour in effect on route 7<br />Buses use Sample Road &amp; Pine.</li></ul></div></div><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\"> 8 </span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Tue January 6, 2026 1:30 PM-Until Further Notice</b><br /><br />\nThe Example Street stop is not currently being served.</li></ul></div></div>&nbsp;</div></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#30e6f421",
+          "title": "The Example Street stop is not currently being served.",
+          "description": "The Example Street stop is not currently being served.",
+          "startsAt": 1767727800000,
+          "routeIds": ["8"]
+        }
+      ]
+    },
+    {
+      "name": "marks text beside the groups partial",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>All service is suspended.</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\"> 7 </span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nDetour in effect on route 7<br />Buses use Sample Road &amp; Pine.</li></ul></div></div>&nbsp;</div></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#a72b2a80",
+          "title": "Detour in effect on route 7",
+          "description": "Detour in effect on route 7\nBuses use Sample Road & Pine.",
+          "startsAt": 1772463600000,
+          "routeIds": ["7"]
+        }
+      ]
+    },
+    {
+      "name": "marks an image beside the groups partial",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><img src=\"/notice.png\" alt=\"\"></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\"> 7 </span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nDetour in effect on route 7<br />Buses use Sample Road &amp; Pine.</li></ul></div></div>&nbsp;</div></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#a72b2a80",
+          "title": "Detour in effect on route 7",
+          "description": "Detour in effect on route 7\nBuses use Sample Road & Pine.",
+          "startsAt": 1772463600000,
+          "routeIds": ["7"]
+        }
+      ]
+    },
+    {
+      "name": "marks an item outside the groups partial",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\"> 7 </span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nDetour in effect on route 7<br />Buses use Sample Road &amp; Pine.</li></ul></div></div>&nbsp;</div><ul><li class=\"alert-item\"><b>Wed March 4, 2026 4:00 PM-Wed March 4, 2026 6:30 PM</b><br /><br />\nThe 4:00 PM sample trip is not running.</li></ul></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#a72b2a80",
+          "title": "Detour in effect on route 7",
+          "description": "Detour in effect on route 7\nBuses use Sample Road & Pine.",
+          "startsAt": 1772463600000,
+          "routeIds": ["7"]
+        }
+      ]
+    },
+    {
+      "name": "marks an item without a body partial",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\"> 7 </span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\n</li></ul></div></div>&nbsp;</div></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://transit.example.test/alerts/#4e2df11a",
+          "title": "Mon March 2, 2026 9:00 AM-Until Further Notice",
+          "description": "Mon March 2, 2026 9:00 AM-Until Further Notice",
+          "startsAt": 1772463600000,
+          "routeIds": ["7"]
+        }
+      ]
+    },
+    {
+      "name": "fails a page without route groups",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><p>No alerts.</p>&nbsp;</div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a cut-off page",
+      "html": "<!doctype html><html><body><main><div class=\"rail\"><div class=\"block\"><p>&nbsp;</p></div><script>var a = 1;</script><div class=\"accordion alerts-accordion\"><button class=\"accordion-toggle\"><span class=\"route-number\"> 7 </span><span class=\"route-name\">SAMPLE</span><span class=\"number-alerts\"><svg><use href=\"#a\"></use></svg> <span>1 Alert</span></span></button><div class=\"accordion-target\"><ul class=\"alerts-list-route\"><li class=\"alert-item\"><b>Mon March 2, 2026 9:00 AM-Until Further Notice</b><br /><br />\nDetour in effect on route 7<br />Buses use Sample Road &amp; Pine.</li></ul></div></div>&nbsp;</div><",
+      "error": true
+    }
+  ]
+}

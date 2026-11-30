@@ -443,6 +443,24 @@ tag fails. The widget can show a subset of notices, so declare
 `coverage: "partial"` unless the list is verified complete. The daemon requires
 `timeZone`.
 
+### `route-accordion-alerts`
+
+Reads advisory pages with one `.alerts-accordion` per route: a `.route-number`
+label, an `N Alerts` count, and `li.alert-item` rows headed by a bold period such
+as `Mon March 2, 2026 9:00 AM-Until Further Notice` in the agency time zone.
+The first body line is the title, and a notice repeated under several routes
+becomes one alert. No effect or stop scope is inferred, so declare
+interpretation rules. An unreadable or reversed period keeps the notice open; an
+unreadable route label withholds its group; a count that disagrees with the rows,
+a row without text, or text or images beside the groups also mark the read
+partial. A page without groups, or one without its closing tag, fails, so an
+empty page never reads as no service impact. The daemon requires `timeZone`.
+
+`omitRepublishedNotices: true` on a web source drops a notice that another source
+states with the same wording and start, a matching end, and every listed route.
+The surviving copy keeps its structured effect and scope. Any difference keeps
+both, so a page can back up a machine feed without doubling it.
+
 ## Keyed service notice boards
 
 The `keyed-service-notices` JSON parser reads `serviceAdvisories` and
