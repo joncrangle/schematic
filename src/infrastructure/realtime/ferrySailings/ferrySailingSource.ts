@@ -184,11 +184,15 @@ export function createFerrySailingStationsSource(
               const key = JSON.stringify([sailing.routeId, sailing.headsign, sailing.status]);
               groups.set(key, [...(groups.get(key) ?? []), sailing]);
             }
+            // The card takes its line and direction from the first listed line with departures.
+            const tracked = station.lines
+              .map((line) => sailings.find((sailing) => lineOf(sailing.routeId) === line))
+              .find((sailing) => sailing !== undefined);
             return {
               id: station.schematicId ?? station.id,
               stationName: station.name,
               lineIds: station.lines,
-              trackingRouteId: sailings[0]?.routeId,
+              trackingRouteId: tracked?.routeId,
               agencyId: options.agencyId,
               routeType: "ferry",
               lat: station.lat,
