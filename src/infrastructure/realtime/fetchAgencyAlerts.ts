@@ -13,7 +13,6 @@ import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
-import { listedNoticeId } from "~/domain/alerts/listedNotice";
 import {
   ADVISORY_BOARD_NAMESPACE,
   alertImpact,
@@ -409,9 +408,9 @@ function mergeSharedIds(alerts: readonly GenericAlert[]): GenericAlert[] {
 function asListedNotice(alert: GenericAlert, sourceUrl: string): GenericAlert {
   // An operator-wide notice's listed stops bound nothing, so a changed list is no new notice.
   const stops = alert.stopScoped === false ? [] : (alert.affectedStations ?? []);
-  const text = [normalizedNoticeText(alert.title), normalizedNoticeText(alert.description)];
   const content = [
-    ...text,
+    normalizedNoticeText(alert.title),
+    normalizedNoticeText(alert.description),
     alert.effect ?? "",
     [...(alert.routeIds ?? [])].sort(),
     [...stops].sort(),
@@ -421,7 +420,7 @@ function asListedNotice(alert: GenericAlert, sourceUrl: string): GenericAlert {
   const rowNumber = /^\d+$/u.test(alert.id);
   return {
     ...alert,
-    id: rowNumber ? listedNoticeId(sourceUrl, text, content) : alert.id,
+    id: rowNumber ? stableAlertFallbackId("listed-notice", sourceUrl, content) : alert.id,
     incidentIdentity: { namespace: ADVISORY_BOARD_NAMESPACE, value: JSON.stringify(content) },
     statedImpact: true,
     // Lost service stays severe even when the notice names only trips.

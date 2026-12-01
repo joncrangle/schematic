@@ -3632,120 +3632,184 @@ describe("notification recovery regressions", () => {
   const original: StaffNotices[number] = [1, "Trains suspended.", [onRoute]];
   const closure: StaffNotices[number] = [1, "Hub closed.", [hubStop]];
 
-  const replay = async (
+  /** Replays reads of listed notices for one rider, keeping what each read sent. */
+  const replaySent = async (
     store: string,
     favourite: "line" | "route" | "station",
     reads: readonly StaffNotices[],
+    rider_: PushSubscriptionRecord = rider(favourite),
   ) => {
-    const { layer } = evaluatorHarness(
+    const { layer, sent } = evaluatorHarness(
       store === "SQL" ? await sqlRepository() : memoryRepository(),
     );
     return Effect.runPromise(
       Effect.gen(function* () {
         const repo = yield* SubscriptionRepository;
         const evaluator = yield* AlertEvaluatorService;
-        yield* repo.upsertSubscription(rider(favourite));
-        const counts: [active: number, cleared: number][] = [];
+        yield* repo.upsertSubscription(rider_);
+        const titles: string[][] = [];
         for (const [tick, notices] of reads.entries()) {
+          const before = sent.length;
           const snapshot = yield* readStaffNotices([...notices, reminder]);
-          const summary = yield* evaluator.evaluateAndDispatch(snapshot, now + tick * 60_000);
-          counts.push([summary.activePushesSent, summary.clearedPushesSent]);
+          yield* evaluator.evaluateAndDispatch(snapshot, now + tick * 60_000);
+          titles.push(sent.slice(before).map((payload) => payload.title));
         }
-        return counts;
+        return titles;
       }).pipe(Effect.provide(layer)),
     );
   };
 
-  describe.each(["memory", "SQL"])("an edited row-numbered notice (%s)", (store) => {
+  /** What a rider read in each read: pushes, plain all-clears and all-clears warning of delays. */
+  const heard = (reads: readonly string[][]) =>
+    reads.map((titles) =>
+      titles.map((title) =>
+        title.includes("Service Resumed")
+          ? "resumed"
+          : title.includes("Service Update")
+            ? "update"
+            : "push",
+      ),
+    );
+  const hubRider = (favouriteLine = false): PushSubscriptionRecord => ({
+    ...rider("station"),
+    favouriteLines: favouriteLine ? [{ agencyId: "fictional", lineId: "A" }] : [],
+  });
+  const hubDelayed = [2, "Hub trains delayed.", [hubStop]] as const;
+  const hubClosedStop = (id: number, text: string, ...more: readonly object[]) =>
+    [id, text, [hubStop, ...more]] as const;
+
+  // Notices read as a numbered list change their id with every edit.
+  describe.each(["memory", "SQL"])("after a numbered notice is edited or leaves (%s)", (store) => {
+    const heardBy = async (
+      favourite: "line" | "route" | "station",
+      reads: readonly StaffNotices[],
+      subscription?: PushSubscriptionRecord,
+    ) => heard(await replaySent(store, favourite, reads, subscription));
+
     it.each([
-      { edit: "delay wording", favourite: "line", notice: [2, "Trains delayed.", [onRoute]] },
-      { edit: "delay wording", favourite: "route", notice: [2, "Trains delayed.", [onRoute]] },
       {
-        edit: "delay wording at its stop",
-        favourite: "station",
-        notice: [2, "Hub trains delayed.", [hubStop]],
+        edit: "delay wording, stop only",
+        reads: [[closure], [hubDelayed], [hubDelayed], []],
+        expected: [["push"], ["update"], [], []],
       },
       {
-        edit: "delay wording for the operator",
-        favourite: "line",
-        notice: [2, "Trains delayed.", [{ AgencyId: "x" }]],
+        edit: "delay wording, the route moves to another line",
+        reads: [[closure], [[2, "Hub trains delayed.", [hubStop, offRoute]]], []],
+        expected: [["push"], ["update"], []],
       },
       {
-        edit: "delay wording naming only a trip",
-        favourite: "line",
-        notice: [2, "Train delayed.", [{ AgencyId: "x", Trip: { TripId: "t1" } }]],
+        edit: "a station-naming route notice moved to another line as a delay",
+        reads: [
+          [[1, "Hub station closed.", [onRoute]]],
+          [[2, "Hub station delayed.", [offRoute]]],
+          [],
+        ],
+        expected: [["push"], ["update"], []],
+      },
+      {
+        edit: "an end time, stop only",
+        reads: [[closure], [hubClosedStop(2, "Hub closed until noon.")], []],
+        expected: [["push"], ["push"], ["resumed"]],
+      },
+      {
+        edit: "an end time, the route moves to another line",
+        reads: [[closure], [hubClosedStop(2, "Hub closed all day.", offRoute)], []],
+        expected: [["push"], ["push"], ["resumed"]],
       },
     ] as const)(
-      "sends no all-clear for $edit, then one when it leaves ($favourite favourite)",
-      async ({ favourite, notice }) => {
-        const first = favourite === "station" ? closure : original;
-        const counts = await replay(store, favourite, [[first], [notice], [notice], [], []]);
-
-        expect(counts).toEqual([
-          [1, 0],
-          [0, 0],
-          [0, 0],
-          [0, 1],
-          [0, 0],
-        ]);
+      "gives a station rider no plain all-clear while the edit still covers the station: $edit",
+      async ({ reads, expected }) => {
+        expect(await heardBy("station", reads)).toEqual(expected);
       },
     );
+
+    it("gives a station rider who also follows the line no plain all-clear for a delay edit", async () => {
+      const heardTitles = await heardBy(
+        "station",
+        [[closure], [hubDelayed], [hubDelayed], []],
+        hubRider(true),
+      );
+
+      expect(heardTitles.flat()).toEqual(["push", "update"]);
+    });
+
+    it("holds a station rider's all-clear while another notice at the station remains", async () => {
+      const elevator = [3, "Hub elevator closed.", [hubStop]] as const;
+
+      expect(await heardBy("station", [[closure, elevator], [elevator], [elevator], []])).toEqual([
+        ["push", "push"],
+        [],
+        [],
+        ["resumed"],
+      ]);
+    });
 
     it.each([
       { edit: "new wording", notice: [2, "Trains suspended until 5.", [onRoute]] },
       { edit: "one more route", notice: [2, "Trains suspended.", [onRoute, offRoute]] },
-    ] as const)("pushes a still-severe edit with $edit and recovers once", async ({ notice }) => {
-      const counts = await replay(store, "line", [[original], [notice], [], []]);
-
-      expect(counts).toEqual([
-        [1, 0],
-        [1, 0],
-        [0, 1],
-        [0, 0],
+    ] as const)("pushes a still-severe edit with $edit and clears once", async ({ notice }) => {
+      expect(await heardBy("line", [[original], [notice], [], []])).toEqual([
+        ["push"],
+        ["push"],
+        ["resumed"],
+        [],
       ]);
     });
 
-    it("closes silently when the same words move elsewhere, and pushes their return", async () => {
-      const moved = [2, "Trains suspended.", [offRoute]] as const;
-      const counts = await replay(store, "line", [[original], [moved], [original]]);
+    it("sends a station rider one all-clear after a closure at another station leaves", async () => {
+      const hub = [1, "Hub closed.", [hubStop, onRoute]] as const;
+      const pier = [3, "Pier closed.", [pierStop, onRoute]] as const;
+      const heardTitles = await heardBy("station", [[hub, pier], [pier], [pier], []]);
 
-      expect(counts).toEqual([
-        [1, 0],
-        [0, 0],
-        [1, 0],
-      ]);
+      expect(heardTitles).toEqual([["push"], [], [], ["resumed"]]);
     });
 
-    it("pushes the original again after a lesser notice held its recovery", async () => {
-      const lesser = [2, "Trains delayed.", [onRoute]] as const;
-      const counts = await replay(store, "line", [[original], [lesser], [original, lesser], []]);
+    it.each([
+      {
+        case: "a line rider when the same words stay on another line",
+        favourite: "line",
+        reads: [
+          [original, [2, "Trains suspended.", [offRoute]]],
+          [[2, "Trains suspended.", [offRoute]]],
+          [],
+        ],
+      },
+      {
+        case: "a station rider when the same words stay at another station",
+        favourite: "station",
+        reads: [
+          [
+            [1, "Elevator closed.", [hubStop]],
+            [2, "Elevator closed.", [pierStop]],
+          ],
+          [[2, "Elevator closed.", [pierStop]]],
+          [],
+        ],
+      },
+      {
+        case: "a line rider when the same words move to another line",
+        favourite: "line",
+        reads: [[original], [[2, "Trains suspended.", [offRoute]]], []],
+      },
+    ] as const)("sends one plain all-clear to $case", async ({ favourite, reads }) => {
+      const heardTitles = (await heardBy(favourite, reads)).flat();
 
-      expect(counts).toEqual([
-        [1, 0],
-        [0, 0],
-        [1, 0],
-        [0, 1],
-      ]);
+      expect(heardTitles).toEqual(["push", "resumed"]);
     });
 
     it("does not hold recovery for a notice that keeps its own id", async () => {
       const published = ["feed-notice", "Trains delayed.", [onRoute]] as const;
-      const counts = await replay(store, "line", [[original, published], [published]]);
 
-      expect(counts).toEqual([
-        [1, 0],
-        [0, 1],
+      expect(await heardBy("line", [[original, published], [published]])).toEqual([
+        ["push"],
+        ["update"],
       ]);
     });
 
     it("recovers when the edit states an end already past", async () => {
       const over = [2, "Trains suspended earlier.", [onRoute], ended] as const;
-      const counts = await replay(store, "line", [[original], [over]]);
 
-      expect(counts).toEqual([
-        [1, 0],
-        [0, 1],
-      ]);
+      expect(await heardBy("line", [[original], [over]])).toEqual([["push"], ["resumed"]]);
     });
   });
 

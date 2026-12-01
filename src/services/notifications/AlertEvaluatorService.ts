@@ -656,7 +656,8 @@ function mayStillDisrupt(
   agencyId: string,
   routeIdNormalization?: RouteIdNormalization,
 ): boolean {
-  if (!isCurrentDisruption(alert)) return false;
+  // A permanent reminder says nothing about whether the incident being cleared continues.
+  if (alert.standing || !isCurrentDisruption(alert)) return false;
   const matches = (rider: PushSubscriptionRecord) =>
     doesAlertMatchSubscription(alert, rider, agencyId, routeIdNormalization).matches;
   // A row with no target may stand for any of the rider's favourites.
