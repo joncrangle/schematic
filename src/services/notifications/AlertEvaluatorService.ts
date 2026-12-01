@@ -58,6 +58,7 @@ import {
   type DeliveryAbsenceUpdate,
   type DeliveryWriteReservation,
   type SubscriptionRepositoryService,
+  type SubscriptionMutationReservation,
 } from "~/infrastructure/storage/SubscriptionRepository";
 import {
   VapidClient,
@@ -72,6 +73,11 @@ import {
   TITLE_SEND_HOLD_MS,
   titleIncidentKey,
 } from "~/domain/notifications/titleIncident";
+import {
+  isTripIncidentKey,
+  TRIP_INCIDENT_SUFFIX,
+  TRIP_UNANSWERED_HOLD_MS,
+} from "~/domain/notifications/tripIncident";
 import { createPatternCache, matchAlertsForSubscribedRoute } from "~/domain/surface/surfaceAlerts";
 import { logger } from "~/infrastructure/logging/logger";
 
@@ -194,6 +200,8 @@ export interface EvaluationOptions {
   readonly debtStartDeadline?: number;
   /** Every recipient is here for earlier-target debts alone, so only those rows may change. */
   readonly onlyTargetDebts?: boolean;
+  /** Take over the trip-only sends, to run after everything else every agency does. */
+  readonly deferTripDispatch?: (dispatch: TripDispatch) => void;
   /** Route matching uses the same declared policy as alert interpretation. */
   readonly routeIdNormalization?: RouteIdNormalization;
   /** Rider-facing route labels, resolved as the service sheet resolves them. */
@@ -212,6 +220,20 @@ export interface EvaluationOptions {
 }
 
 export type StationNetwork = Pick<Schematic, "stations" | "stationIndex">;
+
+/** What one run's trip-only dispatches share. */
+export interface TripRun {
+  /** Recipients whose trip-only send failed, who are tried no further in this run. */
+  readonly failedRecipients: Set<string>;
+  /** Whether the run may start no more trip-only sends. */
+  readonly isOver?: () => boolean;
+}
+
+/**
+ * One agency's trip-only sends and ledger writes, left until nothing else can need
+ * the run's query budget.
+ */
+export type TripDispatch = (run: TripRun) => Effect.Effect<void>;
 
 export interface AlertEvaluatorServiceApi {
   /** Distinct subscription locales that need a snapshot in the next evaluation cycle. */
@@ -328,6 +350,8 @@ function cyrb53(str: string, seed = 0): number {
   return 4294967296 * (2097151 & h2) + (h1 >>> 0);
 }
 
+const tripSuffix = (alert: AgencyAlert) => (alert.scope === "trip" ? TRIP_INCIDENT_SUFFIX : "");
+
 /**
  * Stable incident identity for dedupe: agency + kind + severity + sorted
  * attribution + normalized title. `kind`/`severity` already encode the raw
@@ -349,7 +373,7 @@ export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): strin
       alert.incidentIdentity.namespace.trim(),
       alert.incidentIdentity.value.trim(),
     ]);
-    return `v2-${cyrb53(canonical).toString(16)}`;
+    return `v2-${cyrb53(canonical).toString(16)}${tripSuffix(alert)}`;
   }
 
   const lines = [...(alert.affectedLineIds ?? [])].map(normalizeIncidentId).sort();
@@ -387,7 +411,7 @@ export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): strin
     stations,
     normalizeIncidentText(alert.title),
   ]);
-  return `v1-${cyrb53(canonical).toString(16)}`;
+  return `v1-${cyrb53(canonical).toString(16)}${tripSuffix(alert)}`;
 }
 
 function makeDeliveryClaim(input: {
@@ -611,10 +635,12 @@ function alertReachesTarget(
   return matchAlertsForSubscribedRoute(routeId, [current], routeIdNormalization).length > 0;
 }
 
-/** A trips-only notice naming no route or line cannot be ruled out for any target. */
+/** A trips-only notice with a trip on no known route cannot be ruled out for any target. */
 function isUnplacedTripNotice(alert: AgencyAlert): boolean {
   return (
-    alert.scope === "trip" && !alert.affectedRouteIds?.length && !alert.affectedLineIds?.length
+    alert.scope === "trip" &&
+    (alert.unresolvedTrips === true ||
+      (!alert.affectedRouteIds?.length && !alert.affectedLineIds?.length))
   );
 }
 
@@ -1272,16 +1298,23 @@ export function createLiveAlertEvaluatorService(
 
             // Released, owed and widened rows, saved in one query after dispatch so no
             // recipient's push waits on them. A later direct write of a row replaces it.
-            // Title rows are saved apart, after the title sends.
+            // Title and trip-only rows are saved apart, after their own sends.
             const bookkeeping = new Map<string, AlertDeliveryRecord>();
             const titleBookkeeping = new Map<string, AlertDeliveryRecord>();
+            const tripBookkeeping = new Map<string, AlertDeliveryRecord>();
             const bookkeepingKey = (row: AlertDeliveryRecord) =>
               JSON.stringify([row.subscriptionId, row.alertId]);
+            const isTripRow = (row: AlertDeliveryRecord) => isTripIncidentKey(row.incidentKey);
             const ledgerFor = (row: AlertDeliveryRecord) =>
-              isTitleRow(row) ? titleBookkeeping : bookkeeping;
+              isTitleRow(row) ? titleBookkeeping : isTripRow(row) ? tripBookkeeping : bookkeeping;
             const saveLater = (row: AlertDeliveryRecord) =>
               ledgerFor(row).set(bookkeepingKey(row), row);
-            const forget = (row: AlertDeliveryRecord) => ledgerFor(row).delete(bookkeepingKey(row));
+            // A closed row may sit in either apart-ledger, or the main one.
+            const forget = (row: AlertDeliveryRecord) => {
+              bookkeeping.delete(bookkeepingKey(row));
+              titleBookkeeping.delete(bookkeepingKey(row));
+              tripBookkeeping.delete(bookkeepingKey(row));
+            };
             const localeById = new Map(
               orderedSubscriptions.map((sub) => [
                 sub.id,
@@ -1353,6 +1386,13 @@ export function createLiveAlertEvaluatorService(
               evaluationOptions.onRecipientProcessed?.(snapshot.agencyId, subscription.id);
             };
 
+            // Each recipient's trip-only sends: suspensions, then all-clears.
+            const tripAlertSends: Effect.Effect<void, SubscriptionStorageError>[][] = [];
+            const tripClearSends: Effect.Effect<void, SubscriptionStorageError>[][] = [];
+            const tripRecipients: string[] = [];
+            let isTripPhase = false;
+            let tripRun: TripRun | undefined;
+            let isTripRunOver = false;
             const declaredIncidentKeys = new Set(
               severeAlerts
                 .filter((alert) => alert.incidentIdentity !== undefined)
@@ -1386,7 +1426,9 @@ export function createLiveAlertEvaluatorService(
                   .filter((row) => row.status === "push_owed")
                   .map((row) => row.alertId),
               );
+              // A trip-only push is never owed: it must not cost another push its query.
               return severeAlerts.flatMap((alert) => {
+                if (alert.scope === "trip") return [];
                 const match = doesAlertMatchSubscription(
                   alert,
                   sub,
@@ -1452,7 +1494,7 @@ export function createLiveAlertEvaluatorService(
                 (sub) =>
                   deliveriesBySubscription
                     .get(sub.id)
-                    ?.some((row) => !isTitleRow(row) && isOtherRow(row)) ||
+                    ?.some((row) => !isTitleRow(row) && !isTripRow(row) && isOtherRow(row)) ||
                   (isCommuteOpen(sub) && unsentRows(sub, seenKeysFor(sub)).length > 0),
               )
             )
@@ -1502,6 +1544,7 @@ export function createLiveAlertEvaluatorService(
               // another agency's push may need.
               return reservation === undefined ? settleAbsence(save) : save;
             });
+            const isPastTripStart = () => tripRun?.isOver?.() === true;
             // Set when the invocation cannot send any more.
             let isRunDeferred = false;
             // Late pushes and all-clears, run once every recipient's current alerts are sent.
@@ -1676,6 +1719,13 @@ export function createLiveAlertEvaluatorService(
                     locale: subscriptionLocale,
                     lapsedSince: delivery.lapsedSince ?? now,
                   });
+                const closeWithAllClear = (delivery: AlertDeliveryRecord) => {
+                  const key = bookkeepingKey(delivery);
+                  const row = tripBookkeeping.get(key);
+                  if (row === undefined) return;
+                  tripBookkeeping.delete(key);
+                  bookkeeping.set(key, row);
+                };
                 // The row still owes an all-clear, but must not suppress the next push.
                 const keepLapsed = (delivery: AlertDeliveryRecord) => {
                   settledDeliveries.add(delivery);
@@ -1878,7 +1928,11 @@ export function createLiveAlertEvaluatorService(
                         ),
                       );
                     // A deferred send is owed to a later run, like one the budget refused.
-                    if (isPastDeadline() || (isTitlePhase && isTitleWorkOver()))
+                    if (
+                      isPastDeadline() ||
+                      (isTitlePhase && isTitleWorkOver()) ||
+                      (isTripPhase && isPastTripStart())
+                    )
                       return Effect.succeed({
                         success: false,
                         expired: false,
@@ -1889,6 +1943,7 @@ export function createLiveAlertEvaluatorService(
                       } satisfies SendPushResult);
                     return Effect.flatMap(attempt, (result) => {
                       if (result.deferred && isTitlePhase) isTitleRunOver = true;
+                      if (result.deferred && isTripPhase) isTripRunOver = true;
                       if (!result.deferred || reservedWrite === undefined)
                         return Effect.succeed(result);
                       // The held query is the last thing a push waits for.
@@ -1916,9 +1971,11 @@ export function createLiveAlertEvaluatorService(
                       | "completeDeliveryClaim"
                       | "releaseDeliveryClaim"
                       | "holdStationSends"
+                      | "holdTripSends"
                       | "recordPushFailure"
                       | "deleteSubscriptionByEndpoint"
-                    >,
+                    > &
+                      Pick<SubscriptionMutationReservation, "keepDeliveryWrite">,
                   ) => Effect.Effect<A, E>,
                 ) =>
                   Effect.acquireUseRelease(
@@ -1927,7 +1984,8 @@ export function createLiveAlertEvaluatorService(
                     (reservation) =>
                       Effect.sync(() => {
                         // A query the push left unspent goes to the bookkeeping.
-                        if (!isTitlePhase) reservedWrite ??= reservation?.keepDeliveryWrite?.();
+                        if (!isTitlePhase && !isTripPhase)
+                          reservedWrite ??= reservation?.keepDeliveryWrite?.();
                         reservation?.release();
                       }),
                   );
@@ -1941,6 +1999,8 @@ export function createLiveAlertEvaluatorService(
                     replaced === undefined ||
                     isTitleRow(replaced) ||
                     isTitleRow(sent) ||
+                    // A trip-only row's all-clear is best effort, so it leaves no debt.
+                    isTripRow(replaced) ||
                     deliveryTargetKey(replaced) === deliveryTargetKey(sent) ||
                     !subscriptionStillFavouritesDeliveryTarget(replaced, sub, snapshot.agencyId)
                   )
@@ -1960,6 +2020,50 @@ export function createLiveAlertEvaluatorService(
                     mergedAlertIds: mergedAlertIds.length > 0 ? mergedAlertIds : undefined,
                   });
                 };
+
+                /**
+                 * Records a rejected send. A trip-only one never counts toward pruning, and
+                 * delays the recipient's other pushes only when the provider asks.
+                 */
+                const recordRejection = (
+                  mutation: Pick<
+                    typeof repository,
+                    "holdTripSends" | "recordPushFailure" | "deleteSubscriptionByEndpoint"
+                  >,
+                  claim: AlertDeliveryClaim,
+                  result: SendPushResult,
+                  isExtraPush: boolean,
+                  markRecorded: () => void,
+                ) =>
+                  Effect.gen(function* () {
+                    const isTrip = isTripIncidentKey(claim.incidentKey);
+                    if (isTrip) tripRun?.failedRecipients.add(sub.id);
+                    const providerAsks =
+                      result.statusCode === 429 || result.retryAfterAt !== undefined;
+                    if (isTrip && !providerAsks) {
+                      // No answer costs the full timeout, so trip-only sends wait a moment.
+                      if (result.statusCode === 0)
+                        yield* mutation.holdTripSends(claim, now + TRIP_UNANSWERED_HOLD_MS);
+                      markRecorded();
+                      isRecipientBackedOff = true;
+                      return;
+                    }
+                    const failure = yield* mutation.recordPushFailure(claim, {
+                      attemptedAt: now,
+                      hardFailure:
+                        !isTrip &&
+                        shouldCountHardPushFailure(result.statusCode, result.credentialFailure),
+                      retryAfterAt: result.retryAfterAt,
+                      firstRetryAtOnce: !isTrip && mayRetryAtOnce(isExtraPush, result),
+                    });
+                    markRecorded();
+                    if (failure !== null && failure.hardFailureCount >= PUSH_HARD_FAILURE_LIMIT) {
+                      yield* mutation.deleteSubscriptionByEndpoint(sub.endpoint);
+                      rejectedSubscriptionsPruned++;
+                      isSubPruned = true;
+                    }
+                    isRecipientBackedOff = !isSubPruned;
+                  });
 
                 // A current notice, or a late push still owed. Without a notice that reaches
                 // the target, the text names only the target. A late push is recorded as
@@ -2098,26 +2202,10 @@ export function createLiveAlertEvaluatorService(
                                 yield* mutation.releaseDeliveryClaim(claim);
                                 isRecipientBackedOff = true;
                               } else {
-                                const failure = yield* mutation.recordPushFailure(claim, {
-                                  attemptedAt: now,
-                                  hardFailure: shouldCountHardPushFailure(
-                                    result.statusCode,
-                                    result.credentialFailure,
-                                  ),
-                                  retryAfterAt: result.retryAfterAt,
-                                  firstRetryAtOnce: mayRetryAtOnce(isExtraPush, result),
+                                yield* recordRejection(mutation, claim, result, isExtraPush, () => {
+                                  settled = true;
                                 });
-                                settled = true;
-                                if (
-                                  failure !== null &&
-                                  failure.hardFailureCount >= PUSH_HARD_FAILURE_LIMIT
-                                ) {
-                                  yield* mutation.deleteSubscriptionByEndpoint(sub.endpoint);
-                                  rejectedSubscriptionsPruned++;
-                                  isSubPruned = true;
-                                }
                                 yield* mutation.releaseDeliveryClaim(claim);
-                                isRecipientBackedOff = !isSubPruned;
                               }
                             }),
                           () => (settled ? Effect.void : mutation.releaseDeliveryClaim(claim)),
@@ -2126,6 +2214,26 @@ export function createLiveAlertEvaluatorService(
                     ),
                   );
                 };
+
+                // Whether this recipient can still be sent a trip-only push.
+                const canSendTrip = () =>
+                  !isSubPruned &&
+                  !isRecipientBackedOff &&
+                  !recipientStorageFailed &&
+                  !tripRun?.failedRecipients.has(sub.id);
+                // A rider keeps one row per notice ID, so one from before the notice named
+                // only trips stands: replacing it would lose that line or route's all-clear.
+                const holdsOtherRow = (alertId: string) =>
+                  acceptedAlertIds.has(alertId) ||
+                  (deliveriesBySubscription.get(sub.id) ?? []).some(
+                    (row) =>
+                      row.status === "active_sent" && row.alertId === alertId && !isTripRow(row),
+                  );
+                const tripAlerts: Effect.Effect<void, SubscriptionStorageError>[] = [];
+                const tripClears: Effect.Effect<void, SubscriptionStorageError>[] = [];
+                tripAlertSends.push(tripAlerts);
+                tripClearSends.push(tripClears);
+                tripRecipients.push(sub.id);
 
                 // 1. Evaluate active severe alerts
                 for (const alert of isForDebtsOnly(sub) ? [] : severeAlerts) {
@@ -2151,6 +2259,19 @@ export function createLiveAlertEvaluatorService(
                       incidentKey,
                       reason: "incident-already-sent",
                     });
+                    continue;
+                  }
+
+                  if (alert.scope === "trip") {
+                    tripAlerts.push(
+                      Effect.suspend(() =>
+                        !canSendTrip() ||
+                        seenIncidentKeys.has(incidentKey) ||
+                        holdsOtherRow(alert.id)
+                          ? Effect.void
+                          : pushNotice(alert.id, alert, match, incidentKey),
+                      ),
+                    );
                     continue;
                   }
 
@@ -2233,9 +2354,10 @@ export function createLiveAlertEvaluatorService(
 
                   // 2. Evaluate Cleared / Recovery Notifications
                   // Station rows go after the rest, so they never take another row's all-clear
-                  // turn, and debts after every row has had its say about a target.
+                  // turn, trip-only rows before them, and debts after every row has had its say
+                  // about a target.
                   const rank = (row: AlertDeliveryRecord) =>
-                    isTargetDebt(row) ? 2 : isTitleRow(row) ? 1 : 0;
+                    isTargetDebt(row) ? 3 : isTitleRow(row) ? 2 : isTripRow(row) ? 1 : 0;
                   const activeDeliveries = clearableDeliveries
                     .filter((d) => d.status === "active_sent")
                     .sort((a, b) => rank(a) - rank(b));
@@ -2244,6 +2366,9 @@ export function createLiveAlertEvaluatorService(
                   const attemptedRecoveryIncidentKeys = new Set<string>();
                   // One all-clear per line or route, however many of its rows end together.
                   const attemptedRecoveryTargets = new Set<string>();
+                  // The same, less trip-only rows' turns: a debt or station row waits on those
+                  // of ordinary rows alone, and a trip-only all-clear never carries them.
+                  const attemptedOtherTargets = new Set<string>();
                   const clearedTargets = new Set<string>();
                   // Title rows a target's queued all-clear closes once it is accepted.
                   const awaitingTitleClear = new Map<string, AlertDeliveryRecord[]>();
@@ -2266,6 +2391,8 @@ export function createLiveAlertEvaluatorService(
                       if (owedTarget === target) bookkeeping.delete(key);
                     }
                   };
+                  // Rows a target's queued all-clear closes once it is accepted.
+                  const awaitingQueuedClear = new Map<string, AlertDeliveryRecord[]>();
                   // An owed notice, sent just now or still waiting, blocks like a held one.
                   const owedPublished = owedDeliveries.filter(
                     (owed) =>
@@ -2298,9 +2425,14 @@ export function createLiveAlertEvaluatorService(
                   });
                   // A debt waits on every hold of an earlier-target or ordinary row, and no row
                   // waits on a debt. A station row sees every hold but a debt's, and neither of
-                  // the others sees a station row's.
-                  const debtHolds = holdsFrom(stillPublished.filter((row) => !isTitleRow(row)));
-                  const titleHolds = holdsFrom(stillPublished.filter((row) => !isTargetDebt(row)));
+                  // the others sees a station row's. A trip-only row's notice holds ordinary
+                  // rows alone: debts and station rows never wait on it, nor it on them.
+                  const debtHolds = holdsFrom(
+                    stillPublished.filter((row) => !isTitleRow(row) && !isTripRow(row)),
+                  );
+                  const titleHolds = holdsFrom(
+                    stillPublished.filter((row) => !isTargetDebt(row) && !isTripRow(row)),
+                  );
                   const otherHolds = holdsFrom(
                     stillPublished.filter((row) => !isTitleRow(row) && !isTargetDebt(row)),
                   );
@@ -2311,13 +2443,21 @@ export function createLiveAlertEvaluatorService(
                         ? titleHolds
                         : otherHolds;
                     if (!delivery.lineId && !delivery.routeId)
-                      return held.targets.size > 0 || isReachedBy(unshownClosures, delivery);
+                      return (
+                        held.targets.size > 0 ||
+                        isReachedBy(unshownClosures, delivery) ||
+                        (!isTitleRow(delivery) && hiddenClosures.some(isUnplacedTripNotice))
+                      );
                     const reaches = (alert: AgencyAlert) =>
                       alertReachesTarget(alert, delivery, evaluationOptions.routeIdNormalization);
+                    // A trip notice with a trip on no known route can't be ruled out for any
+                    // target, except for a station row, whose holds stay as they were.
+                    const mayReach = (alert: AgencyAlert) =>
+                      (!isTitleRow(delivery) && isUnplacedTripNotice(alert)) || reaches(alert);
                     return (
                       held.targets.has(deliveryTargetKey(delivery)) ||
-                      isReachedBy(hiddenClosures, delivery) ||
-                      held.notices.some((alert) => isUnplacedTripNotice(alert) || reaches(alert))
+                      hiddenClosures.some(mayReach) ||
+                      held.notices.some(mayReach)
                     );
                   };
                   // Whether another outstanding row will send this target's all-clear later.
@@ -2332,6 +2472,7 @@ export function createLiveAlertEvaluatorService(
                           !isTargetDebt(other) &&
                           other.alertId !== delivery.alertId &&
                           (isTitleRow(delivery) || !isTitleRow(other)) &&
+                          !(isTitleRow(delivery) && isTripRow(other)) &&
                           !acceptedAlertIds.has(other.alertId) &&
                           normalizeLocale(other.locale) === subscriptionLocale &&
                           deliveryTargetKey(other) === target &&
@@ -2437,6 +2578,9 @@ export function createLiveAlertEvaluatorService(
                     }
                     if (clearedTargets.has(target)) {
                       closeSilently(prevDelivery);
+                      // A row closed by a sent all-clear takes the held query, even a trip
+                      // row: saved later, a spent budget could repeat the all-clear.
+                      closeWithAllClear(prevDelivery);
                       continue;
                     }
                     const awaiting = debtsAwaiting.get(target);
@@ -2446,14 +2590,23 @@ export function createLiveAlertEvaluatorService(
                       keepLapsed(prevDelivery);
                       continue;
                     }
-                    if (attemptedRecoveryTargets.has(target)) {
+                    if (
+                      (isTargetDebt(prevDelivery) || isTitleRow(prevDelivery)
+                        ? attemptedOtherTargets
+                        : attemptedRecoveryTargets
+                      ).has(target)
+                    ) {
                       keepLapsed(prevDelivery);
                       if (isTitleRow(prevDelivery))
                         awaitingTitleClear.get(target)?.push(prevDelivery);
+                      if (isTripRow(prevDelivery))
+                        awaitingQueuedClear.get(target)?.push(prevDelivery);
                       continue;
                     }
                     // A debt is paid by its own send alone, so it takes no other row's turn.
                     if (!isTargetDebt(prevDelivery)) attemptedRecoveryTargets.add(target);
+                    if (!isTargetDebt(prevDelivery) && !isTripRow(prevDelivery))
+                      attemptedOtherTargets.add(target);
                     attemptedRecoveryIncidentKeys.add(prevDelivery.incidentKey);
                     const recoveryRecord: AlertDeliveryClaimOutcome = {
                       id: `del_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
@@ -2564,7 +2717,8 @@ export function createLiveAlertEvaluatorService(
                                       )
                                         forget(row);
                                     }
-                                    payNewDebts(target);
+                                    // A trip-only all-clear pays no debt, and no debt's pays it.
+                                    if (!isTripRow(prevDelivery)) payNewDebts(target);
                                     // The history still reads active_sent until the
                                     // owner-checked outcome lands, so competing
                                     // evaluations cannot infer a recovery from a
@@ -2572,8 +2726,32 @@ export function createLiveAlertEvaluatorService(
                                     settled = true;
                                     yield* mutation.completeDeliveryClaim(claim, recoveryRecord);
                                     for (const row of awaitingTitleClear.get(target) ?? [])
-                                      if (row.incidentKey !== prevDelivery.incidentKey)
+                                      if (
+                                        !isTripRow(prevDelivery) &&
+                                        row.incidentKey !== prevDelivery.incidentKey
+                                      )
                                         saveLater({ ...row, status: "cleared_silent" });
+                                    // Only a trip-only or ordinary all-clear answers queued trip rows.
+                                    const answered = (
+                                      isTargetDebt(prevDelivery) || isTitleRow(prevDelivery)
+                                        ? []
+                                        : (awaitingQueuedClear.get(target) ?? [])
+                                    )
+                                      .filter((row) => row.incidentKey !== prevDelivery.incidentKey)
+                                      .map((row) => ({
+                                        ...row,
+                                        status: "cleared_silent" as const,
+                                      }));
+                                    if (answered.length > 0) {
+                                      // Saved now, or a later read finds these open and says
+                                      // this again. The outcome leaves a query reserved for it.
+                                      const kept = mutation.keepDeliveryWrite?.();
+                                      yield* (kept ?? repository)
+                                        .recordDeliveries(answered, now)
+                                        .pipe(Effect.ensuring(Effect.sync(() => kept?.release())));
+                                      // Until saved, their pending held marks must survive.
+                                      answered.forEach(forget);
+                                    }
                                   } else if (
                                     isTitleRow(prevDelivery) &&
                                     result.retryAfterAt === undefined
@@ -2586,30 +2764,17 @@ export function createLiveAlertEvaluatorService(
                                     yield* mutation.releaseDeliveryClaim(claim);
                                     isRecipientBackedOff = true;
                                   } else {
-                                    const failure = yield* mutation.recordPushFailure(claim, {
-                                      attemptedAt: now,
-                                      hardFailure: shouldCountHardPushFailure(
-                                        result.statusCode,
-                                        result.credentialFailure,
-                                      ),
-                                      retryAfterAt: result.retryAfterAt,
-                                      firstRetryAtOnce: mayRetryAtOnce(
-                                        isTitleRow(prevDelivery) ||
-                                          prevDelivery.lapsedSince !== undefined,
-                                        result,
-                                      ),
-                                    });
-                                    settled = true;
-                                    if (
-                                      failure !== null &&
-                                      failure.hardFailureCount >= PUSH_HARD_FAILURE_LIMIT
-                                    ) {
-                                      yield* mutation.deleteSubscriptionByEndpoint(sub.endpoint);
-                                      rejectedSubscriptionsPruned++;
-                                      isSubPruned = true;
-                                    }
+                                    yield* recordRejection(
+                                      mutation,
+                                      claim,
+                                      result,
+                                      isTitleRow(prevDelivery) ||
+                                        prevDelivery.lapsedSince !== undefined,
+                                      () => {
+                                        settled = true;
+                                      },
+                                    );
                                     yield* mutation.releaseDeliveryClaim(claim);
-                                    isRecipientBackedOff = !isSubPruned;
                                   }
                                 }),
                               () => (settled ? Effect.void : mutation.releaseDeliveryClaim(claim)),
@@ -2634,6 +2799,15 @@ export function createLiveAlertEvaluatorService(
                     if (isTargetDebt(prevDelivery)) {
                       debtsAwaiting.set(target, []);
                       debtSends.push({ target, send: sendAllClear });
+                      continue;
+                    }
+                    if (isTripRow(prevDelivery)) {
+                      // Until sent, it must not suppress the notice's return.
+                      keepLapsed(prevDelivery);
+                      awaitingQueuedClear.set(target, []);
+                      tripClears.push(
+                        Effect.suspend(() => (canSendTrip() ? sendAllClear : Effect.void)),
+                      );
                       continue;
                     }
                     yield* sendAllClear;
@@ -2719,7 +2893,11 @@ export function createLiveAlertEvaluatorService(
             // After this agency's pushes; a deferring caller also waits for every other agency's.
             const titleRows = deliveryRows.filter(isTitleRow);
             yield* settleAbsence(
-              observeAbsence(deliveryRows.filter((row) => !isTitleRow(row) && !isTargetDebt(row))),
+              observeAbsence(
+                deliveryRows.filter(
+                  (row) => !isTitleRow(row) && !isTripRow(row) && !isTargetDebt(row),
+                ),
+              ),
             );
             const debtRows = deliveryRows.filter(isTargetDebt);
             if (debtRows.length > 0) yield* settleDebt(observeAbsence(debtRows), "write");
@@ -2792,6 +2970,56 @@ export function createLiveAlertEvaluatorService(
               titleRows.length > 0
             )
               yield* settleTitles(titleDispatch);
+            const tripRows = deliveryRows.filter(isTripRow);
+
+            // One send for each recipient in turn, so no recipient's list starves another.
+            const sendInTurn = (queues: Effect.Effect<void, SubscriptionStorageError>[][]) =>
+              Effect.gen(function* () {
+                const longest = Math.max(0, ...queues.map((queue) => queue.length));
+                for (let turn = 0; turn < longest; turn += 1) {
+                  for (const [index, queue] of queues.entries()) {
+                    const send = queue[turn];
+                    if (send === undefined || isTripRunOver || isPastTripStart()) continue;
+                    if (tripRun?.failedRecipients.has(tripRecipients[index]!)) continue;
+                    yield* send;
+                  }
+                }
+              });
+            const tripDispatch: TripDispatch = (run) =>
+              Effect.gen(function* () {
+                tripRun = run;
+                isTripPhase = true;
+                yield* sendInTurn(tripAlertSends).pipe(
+                  Effect.andThen(sendInTurn(tripClearSends)),
+                  Effect.catchTag("SubscriptionStorageError", () =>
+                    // A spent query budget ends the sends; a later read repeats them.
+                    Effect.sync(() => {
+                      isTripRunOver = true;
+                    }),
+                  ),
+                );
+                const rows = [...tripBookkeeping.values()];
+                if (rows.length > 0)
+                  yield* repository.recordDeliveries(rows, now).pipe(
+                    Effect.catchTag("SubscriptionStorageError", () =>
+                      Effect.sync(() =>
+                        logger.warn("AlertEvaluator: trip delivery bookkeeping not saved", {
+                          agencyId: snapshot.agencyId,
+                        }),
+                      ),
+                    ),
+                  );
+                if (tripRows.length > 0) yield* observeAbsence(tripRows);
+              });
+            const hasTripWork =
+              tripRows.length > 0 ||
+              tripBookkeeping.size > 0 ||
+              tripAlertSends.some((queue) => queue.length > 0);
+            const deferTrips = evaluationOptions.deferTripDispatch;
+            if (hasTripWork) {
+              if (deferTrips) deferTrips(tripDispatch);
+              else yield* tripDispatch({ failedRecipients: new Set() });
+            }
 
             const summary = {
               activeAlertsEvaluated: severeAlerts.length,

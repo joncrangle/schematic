@@ -1,9 +1,13 @@
 import type { AgencyAlert, AgencySnapshot } from "~/agencies/types";
 
-/** Merged source IDs and severe copies only steer push recovery, so they never leave the server. */
+/**
+ * Merged source IDs, severe copies and unresolved trips only steer push recovery,
+ * so they never leave the server.
+ */
 export function toClientAlert({
   mergedAlertIds: _ids,
   severeCopies: _copies,
+  unresolvedTrips: _trips,
   ...alert
 }: AgencyAlert): AgencyAlert {
   return alert;
@@ -18,7 +22,7 @@ export function toWireSnapshot(snapshot: AgencySnapshot): AgencySnapshot {
     scopes ? [{ alertId: id, scopes }] : [],
   );
   const hasServerFields = snapshot.alerts.some(
-    (alert) => alert.mergedAlertIds || alert.severeCopies,
+    (alert) => alert.mergedAlertIds || alert.severeCopies || alert.unresolvedTrips,
   );
   if (copyStationScopes.length === 0 && !hasServerFields) return snapshot;
   return {

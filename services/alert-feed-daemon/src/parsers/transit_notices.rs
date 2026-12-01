@@ -51,12 +51,15 @@ pub fn bucketed(payload: &Value) -> Result<Value, io::Error> {
         for item in array(&payload[bucket])? {
             let mut targets = Vec::new();
             let mut trip_ids = Vec::new();
+            let mut trips = Vec::new();
             for entity in array(&item["entities"])? {
                 let route = optional(&entity["route_id"])?;
                 let stop = optional(&entity["stop_id"])?;
-                if let Some(trip) = optional(&entity["trip_id"])? {
+                let trip = optional(&entity["trip_id"])?;
+                if let Some(trip) = trip {
                     trip_ids.push(json!(trip));
                 }
+                trips.push((trip, route));
                 if route.is_none() && stop.is_none() && entity["trip_id"].is_null() {
                     return Err(invalid());
                 }
@@ -107,6 +110,9 @@ pub fn bucketed(payload: &Value) -> Result<Value, io::Error> {
                 if !trip_ids.is_empty() {
                     alert["tripIds"] = json!(unique(trip_ids.iter().cloned()));
                     alert["tripScoped"] = json!(true);
+                }
+                if super::unrouted_trips::has_unrouted_trip(trips.iter().copied()) {
+                    alert["unresolvedTrips"] = json!(true);
                 }
                 alerts.push(alert);
             }

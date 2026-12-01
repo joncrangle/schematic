@@ -60,6 +60,7 @@ fn alert_valid(value: &Value) -> bool {
             })
         })
         && alert.get("tripScoped").is_none_or(Value::is_boolean)
+        && alert.get("unresolvedTrips").is_none_or(Value::is_boolean)
         && alert.get("stopScoped").is_none_or(Value::is_boolean)
         && alert.get("tripIds").is_none_or(|value| {
             value.as_array().is_some_and(|ids| {
@@ -472,6 +473,9 @@ pub fn decode_generic_json_alert_feed_for_source(
             }
             if raw.get("tripScoped") == Some(&Value::Bool(true)) {
                 alert.insert("tripScoped".into(), json!(true));
+            }
+            if raw.get("unresolvedTrips") == Some(&Value::Bool(true)) {
+                alert.insert("unresolvedTrips".into(), json!(true));
             }
             if let Some(stop_scoped) = raw.get("stopScoped") {
                 alert.insert("stopScoped".into(), stop_scoped.clone());

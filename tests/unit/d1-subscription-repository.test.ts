@@ -1037,3 +1037,59 @@ describe.each(["memory", "sqlite"] as const)("outstanding debt-only pairs (%s)",
     expect(targets).toHaveLength(3);
   });
 });
+
+describe.each(["memory", "sqlite"] as const)("a trips-only delivery (%s)", (adapter) => {
+  it("never takes over the notice's row of another kind", async () => {
+    const { createMemorySubscriptionRepository } =
+      await import("~/infrastructure/storage/SubscriptionRepository");
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const layer =
+      adapter === "memory"
+        ? createMemorySubscriptionRepository()
+        : createD1SubscriptionRepository(await createMemoryD1(), {
+            fallbackTimezone: "America/Toronto",
+          });
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const sub = makeRecord();
+        yield* repo.upsertSubscription(sub);
+        const deliver = (incidentKey: string, routeId: string, at: number) =>
+          Effect.gen(function* () {
+            const claim = {
+              agencyId: "fictional",
+              alertId: "notice",
+              incidentKey,
+              subscriptionId: sub.id,
+              locale: "en-CA" as const,
+              localeScope: "en-CA",
+              ownerToken: incidentKey,
+              claimedAt: at,
+              expiresAt: at + 30_000,
+              phase: "active" as const,
+            };
+            expect(yield* repo.claimDelivery(claim)).toBe(true);
+            return yield* repo.completeDeliveryClaim(claim, {
+              id: incidentKey,
+              agencyId: "fictional",
+              alertId: "notice",
+              incidentKey,
+              subscriptionId: sub.id,
+              locale: "en-CA",
+              routeId,
+              status: "active_sent",
+              deliveredAt: at,
+            });
+          });
+        const now = Date.now();
+
+        expect(yield* deliver("v1-route", "A", now)).toBe(true);
+        expect(yield* deliver("v1-trips-t", "B", now + 1)).toBe(false);
+
+        expect(yield* repo.getDeliveriesForSubscriptions("fictional", [sub.id])).toMatchObject([
+          { incidentKey: "v1-route", routeId: "A" },
+        ]);
+      }).pipe(Effect.provide(layer)),
+    );
+  });
+});

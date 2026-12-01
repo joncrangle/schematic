@@ -1659,6 +1659,7 @@
             "targets": [],
             "stopScoped": false,
             "tripScoped": true,
+            "unresolvedTrips": true,
             "tripIds": ["t1"],
             "activePeriod": {
               "start": "2026-11-11T08:00:00Z"
@@ -1772,9 +1773,7 @@
             "title": "Final update",
             "description": "AAA-BB resuming normal service.",
             "posted_at": "2026-01-10T12:01:00.000Z",
-            "routes": [
-              "AAA-BB"
-            ],
+            "routes": ["AAA-BB"],
             "category": "Closed",
             "effect": "UNKNOWN_EFFECT",
             "reason": "restoration"
@@ -1784,9 +1783,7 @@
             "title": "Service adjustment",
             "description": "Expect delays on DDD-EE today.",
             "posted_at": "2026-01-10T12:01:40.000Z",
-            "routes": [
-              "DDD-EE"
-            ],
+            "routes": ["DDD-EE"],
             "category": "Closed",
             "effect": "UNKNOWN_EFFECT"
           }
@@ -1901,9 +1898,7 @@
             "title": "AAA-BB resuming normal service.",
             "description": "AAA-BB resuming normal service. Work at Junction.",
             "posted_at": "2026-01-10T12:00:00.000Z",
-            "routes": [
-              "AAA-BB"
-            ],
+            "routes": ["AAA-BB"],
             "category": "Open",
             "effect": "UNKNOWN_EFFECT",
             "reason": "restoration"
@@ -1913,9 +1908,7 @@
             "title": "DDD-EE delays continue.",
             "description": "DDD-EE delays continue. Work at Junction.",
             "posted_at": "2026-01-10T12:00:00.000Z",
-            "routes": [
-              "DDD-EE"
-            ],
+            "routes": ["DDD-EE"],
             "category": "Open",
             "effect": "UNKNOWN_EFFECT"
           }
@@ -1975,6 +1968,136 @@
           {
             "id": "cms-notice:Panel3",
             "title": "Detour Poster"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rendered cancellation with one trip on no route is marked",
+      "parser": "rendered-advisory-board",
+      "payload": [
+        {
+          "alerts": [
+            {
+              "uniqueId": "event-a",
+              "gtfsentityId": "entity-trip",
+              "subject": null,
+              "alertDescriptions": [
+                {
+                  "text": null
+                }
+              ],
+              "alertHeaders": null,
+              "alertEntityAffecteds": [
+                {
+                  "routeId": "R1",
+                  "tripId": "T1"
+                },
+                {
+                  "routeId": null,
+                  "tripId": "T2"
+                }
+              ],
+              "alertPeriods": [
+                {
+                  "startDateTime": "2026-10-23T15:09:00",
+                  "endDateTime": "1970-01-01T00:00:00"
+                }
+              ],
+              "renderedAlert": {
+                "message": {
+                  "header": "",
+                  "description": "Trip Departure @2:16 PM"
+                },
+                "effect": {
+                  "token": "NO_SERVICE",
+                  "displayText": "Stop Closure"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "entity-trip",
+            "title": "Stop Closure",
+            "description": "Trip Departure @2:16 PM",
+            "routes": ["R1"],
+            "targets": [
+              {
+                "routeId": "R1"
+              }
+            ],
+            "tripIds": ["T1", "T2"],
+            "tripScoped": true,
+            "effect": "NO_SERVICE",
+            "activePeriod": {
+              "start": "2026-10-23T15:09:00Z"
+            },
+            "unresolvedTrips": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a trip routed by one of its entries is not marked",
+      "parser": "bucketed-transit-alerts",
+      "payload": {
+        "cancelled_stops": [],
+        "cancelled_trips": [
+          {
+            "id": "cancel",
+            "headline": "Departures cancelled",
+            "description": "One departure cancelled",
+            "effect": "NO_SERVICE",
+            "entities": [
+              {
+                "route_id": "A",
+                "trip_id": "t1"
+              },
+              {
+                "stop_id": "s1",
+                "trip_id": "t1"
+              }
+            ],
+            "periods": [
+              {
+                "start": "2026-11-11 08:00:00",
+                "end": null
+              }
+            ]
+          }
+        ],
+        "significant_delays": [],
+        "other": []
+      },
+      "expected": {
+        "partial": false,
+        "alerts": [
+          {
+            "id": "cancel:0",
+            "title": "Departures cancelled",
+            "description": "One departure cancelled",
+            "effect": "NO_SERVICE",
+            "routes": ["A"],
+            "stops": ["s1"],
+            "targets": [
+              {
+                "routeId": "A"
+              },
+              {
+                "stopId": "s1"
+              }
+            ],
+            "stopScoped": false,
+            "tripScoped": true,
+            "tripIds": ["t1"],
+            "activePeriod": {
+              "start": "2026-11-11T08:00:00Z"
+            }
           }
         ]
       }

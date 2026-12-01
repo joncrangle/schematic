@@ -9,11 +9,12 @@ import {
 } from "~/infrastructure/http/InvocationIo";
 import {
   ALERT_EVALUATION_CRON,
+  ALERT_TICK_MS,
   EVALUATION_LEASE_MS,
   EVALUATION_RUN_DEADLINE_MS,
+  isSlowTick,
   SLOW_ALERT_EVALUATION_CRON,
   TITLE_WORK_START_LIMIT_MS,
-  isSlowTick,
   TARGET_DEBT_START_LIMIT_MS,
 } from "~/domain/notifications/cron";
 import { createHostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
@@ -29,9 +30,11 @@ import {
 import {
   isScheduleActive,
   type EvaluationOptions,
+  type TripDispatch,
 } from "~/services/notifications/AlertEvaluatorService";
 import type { AgencySnapshot } from "~/agencies/types";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
+import { TRIP_ONLY_DEFERRAL_MS } from "~/domain/notifications/tripIncident";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import {
   SubscriptionRepository,
@@ -140,6 +143,8 @@ interface NotificationWork {
   readonly providerOffset: number;
   readonly recipientOrder: ReadonlyMap<string, number>;
   readonly processedRecipientIndexes: Set<number>;
+  /** How many of the first recipients the cursor rotates through. */
+  readonly rotationSize: number;
   readonly repository: SubscriptionRepositoryService;
   /** Recipients whose only outstanding rows in an agency are earlier-target debts. */
   readonly debtOnly: readonly {
@@ -197,6 +202,7 @@ function evaluationJob(
     readonly debtStartDeadline?: number;
     /** This job reads only recipients held for an earlier target, and ends by that time. */
     readonly onlyTargetDebts?: boolean;
+    readonly deferTripDispatch?: (dispatch: TripDispatch) => void;
     /** When the run's evaluation lease stops covering new work. */
     readonly deadline?: number;
     /** When this tick fired, before any wait for the lease. */
@@ -395,6 +401,7 @@ function evaluationJob(
                                 deferTitleDispatch: selection.deferTitleDispatch,
                                 titleWorkCutoff: selection.titleWorkCutoff,
                                 deferDebtWork: selection.deferDebtWork,
+                                deferTripDispatch: selection.deferTripDispatch,
                                 deadline: selection.deadline,
                                 debtStartDeadline: selection.debtStartDeadline,
                                 onlyTargetDebts: selection.onlyTargetDebts,
@@ -531,6 +538,34 @@ function retireStrandedStationRows(now: number, generation: number | undefined) 
   );
 }
 
+/** Counts self-hosted cycles, so a newer one ends an older one's trip-only sends. */
+let selfHostedCycle = 0;
+const tripSendFibers = new Set<Fiber.Fiber<void>>();
+
+/** Every agency's trip-only sends in turn, none starting once the run is over. */
+function sendTrips(
+  dispatches: readonly TripDispatch[],
+  isOver: () => boolean,
+): Effect.Effect<void> {
+  const failedRecipients = new Set<string>();
+  return Effect.forEach(dispatches, (dispatch) => dispatch({ failedRecipients, isOver }), {
+    discard: true,
+  }).pipe(
+    Effect.catchCause((cause) =>
+      Effect.sync(() =>
+        logger.warn("ProductionScheduler: trip-only dispatch failed", { cause: String(cause) }),
+      ),
+    ),
+  );
+}
+
+/** Runs outside the cycle that queued it, until it ends or the scheduler stops. */
+function runApart(sends: Effect.Effect<void>): void {
+  const fiber = Effect.runFork(sends);
+  tripSendFibers.add(fiber);
+  fiber.addObserver(() => tripSendFibers.delete(fiber));
+}
+
 function runEvaluationCycleEffect(
   options: {
     readonly onAggregate?: AgencyJobAggregatePolicy;
@@ -550,6 +585,8 @@ function runEvaluationCycleEffect(
       });
     }
     const hostingTarget = detectHostingTarget();
+    // Claimed before any feed is read, so an older cycle's trip-only sends stop first.
+    const cycle = hostingTarget === "cloudflare" ? selfHostedCycle : ++selfHostedCycle;
     const now = Date.now();
     // A tick the slow cadence shares has a run waiting on the lease, so a fast run that
     // held it for debts would make the slow run claim priority over the next fast tick.
@@ -573,6 +610,8 @@ function runEvaluationCycleEffect(
         const targetIds = new Map<string, Set<string>>();
         const outstandingIdsByAgency = new Map<string, Set<string>>();
         const debtOnlyTargets: OutstandingDeliveryTarget[] = [];
+        // Recipients held only by trips-only rows young enough to wait for a spare place.
+        const deferredTargets = new Set<string>();
         const addTarget = (agencyId: string, subscriptionId: string) => {
           const ids = targetIds.get(agencyId) ?? new Set<string>();
           ids.add(subscriptionId);
@@ -589,6 +628,11 @@ function runEvaluationCycleEffect(
             const ids = outstandingIdsByAgency.get(target.agencyId) ?? new Set<string>();
             ids.add(target.subscriptionId);
             outstandingIdsByAgency.set(target.agencyId, ids);
+            if (
+              target.tripOnlySince !== undefined &&
+              now - target.tripOnlySince < TRIP_ONLY_DEFERRAL_MS
+            )
+              deferredTargets.add(recipientKey(target.agencyId, target.subscriptionId));
           }
           for (const subscription of subscriptions) {
             for (const favourite of [
@@ -618,35 +662,49 @@ function runEvaluationCycleEffect(
             )
               return [];
             const outstanding = outstandingIdsByAgency.get(agencyId) ?? new Set<string>();
-            return subscriptions
-              .filter((subscription) => {
-                if (!ids.has(subscription.id)) return false;
-                if (outstanding.has(subscription.id)) return true;
-                const hasFavourite = [
-                  ...subscription.favouriteLines,
-                  ...subscription.favouriteStations,
-                  ...subscription.favouriteSurfaceRoutes,
-                ].some((favourite) => favourite.agencyId === agencyId);
-                return (
-                  hasFavourite &&
+            return subscriptions.flatMap((subscription) => {
+              if (!ids.has(subscription.id)) return [];
+              const isOutstanding = outstanding.has(subscription.id);
+              const isDeferred = deferredTargets.has(recipientKey(agencyId, subscription.id));
+              const hasFavourite = [
+                ...subscription.favouriteLines,
+                ...subscription.favouriteStations,
+                ...subscription.favouriteSurfaceRoutes,
+              ].some((favourite) => favourite.agencyId === agencyId);
+              const isDue =
+                (isOutstanding && !isDeferred) ||
+                (hasFavourite &&
                   subscription.commuteSchedules.some((schedule) =>
                     isScheduleActive(schedule, subscription.timezone, now),
-                  )
-                );
-              })
-              .map((subscription) => ({ agencyId, subscription }));
+                  ));
+              return isDue || isOutstanding ? [{ agencyId, subscription, isDue }] : [];
+            });
           })
           .sort(
             (left, right) =>
               left.agencyId.localeCompare(right.agencyId) ||
               left.subscription.id.localeCompare(right.subscription.id),
           );
-        const pageStart = candidates.length === 0 ? 0 : recipientCursor % candidates.length;
-        const pageCount = Math.min(candidates.length, WORKER_RECIPIENT_PAGE_SIZE);
-        const page = Array.from(
-          { length: pageCount },
-          (_, index) => candidates[(pageStart + index) % candidates.length]!,
+        const rotate = <T>(list: readonly T[], count: number) => {
+          const start = list.length === 0 ? 0 : recipientCursor % list.length;
+          return Array.from(
+            { length: Math.min(list.length, count) },
+            (_, index) => list[(start + index) % list.length]!,
+          );
+        };
+        // Deferred riders take the places others leave, so they neither delay nor shift
+        // another rider's turn.
+        const duePage = rotate(
+          candidates.filter((candidate) => candidate.isDue),
+          WORKER_RECIPIENT_PAGE_SIZE,
         );
+        const page = [
+          ...duePage,
+          ...rotate(
+            candidates.filter((candidate) => !candidate.isDue),
+            WORKER_RECIPIENT_PAGE_SIZE - duePage.length,
+          ),
+        ];
         const recipientOrder = new Map(
           page.map(({ agencyId, subscription }, index) => [
             recipientKey(agencyId, subscription.id),
@@ -697,6 +755,7 @@ function runEvaluationCycleEffect(
           providerOffset,
           recipientOrder,
           processedRecipientIndexes,
+          rotationSize: duePage.length || page.length,
           repository,
         } satisfies NotificationWork;
       });
@@ -774,6 +833,7 @@ function runEvaluationCycleEffect(
         const reads: InvocationReads = { io: invocationIo(), snapshots: new Map() };
         const absenceObservations: Effect.Effect<void>[] = [];
         const debtWork = { write: [] as Effect.Effect<void>[], send: [] as Effect.Effect<void>[] };
+        const tripDispatches: TripDispatch[] = [];
         return Effect.tryPromise({
           try: () =>
             agencyTaskRunner.runJob(
@@ -791,6 +851,7 @@ function runEvaluationCycleEffect(
                   deferDebtWork: (work, kind) => debtWork[kind].push(work),
                   debtStartDeadline,
                   reads,
+                  deferTripDispatch: (dispatch) => tripDispatches.push(dispatch),
                 },
                 generation,
               ),
@@ -828,6 +889,22 @@ function runEvaluationCycleEffect(
                 ),
               ),
             ),
+          ),
+          // Trip-only sends spend only what every agency's other work left over.
+          Effect.ensuring(
+            Effect.suspend(() => {
+              if (generation !== undefined && generation !== schedulerGeneration)
+                return Effect.void;
+              if (deadline === undefined) {
+                // No query budget or lease bounds a self-hosted run, and a later tick must
+                // not wait on these sends, so they run apart until the next cycle starts.
+                const isOver = () => selfHostedCycle !== cycle;
+                return Effect.sync(() => runApart(sendTrips(tripDispatches, isOver)));
+              }
+              // The same start limit as earlier-target all-clears, counted from the tick and
+              // zero where the slow cron shares it, so the phases never add up past it.
+              return sendTrips(tripDispatches, () => Date.now() >= debtStartDeadline);
+            }),
           ),
         );
       });
@@ -871,7 +948,10 @@ function runEvaluationCycleEffect(
             Effect.flatMap((notificationWork) => {
               // With no candidate recipients there is no rotation to move.
               if (notificationWork.recipientOrder.size > 0)
-                reached.count = () => notificationWork.processedRecipientIndexes.size;
+                reached.count = () =>
+                  [...notificationWork.processedRecipientIndexes].filter(
+                    (index) => index < notificationWork.rotationSize,
+                  ).length;
               return dispatchEvaluation(notificationWork, deadline);
             }),
           );
@@ -987,7 +1067,7 @@ let schedulerTimer: ReturnType<typeof setInterval> | null = null;
 let alertWarmupTimer: ReturnType<typeof setTimeout> | null = null;
 let schedulerGeneration = 0;
 
-export function startSelfHostedScheduler(intervalMs = 60_000): void {
+export function startSelfHostedScheduler(intervalMs = ALERT_TICK_MS): void {
   if (
     typeof window !== "undefined" ||
     detectHostingTarget() === "cloudflare" ||
@@ -1033,6 +1113,7 @@ export async function stopSelfHostedScheduler(): Promise<void> {
   for (const cycle of inFlight) {
     await Effect.runPromise(Fiber.interrupt(cycle.fiber)).then(() => undefined);
   }
+  await Effect.runPromise(Effect.forEach([...tripSendFibers], Fiber.interrupt, { discard: true }));
 }
 
 let schedulerInitialized = false;

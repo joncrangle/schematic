@@ -27,6 +27,11 @@ import {
   TITLE_ROW_RANGE,
 } from "~/domain/notifications/titleIncident";
 import {
+  isTripIncidentKey,
+  TRIP_HOLD_CLAIM_KEY,
+  TRIP_INCIDENT_SUFFIX,
+} from "~/domain/notifications/tripIncident";
+import {
   CommuteScheduleSchema,
   FavouriteLineRefSchema,
   FavouriteStationRefSchema,
@@ -55,6 +60,8 @@ export interface OutstandingDeliveryTarget {
   readonly subscriptionId: string;
   /** Set when every outstanding row there is an earlier-target debt. */
   readonly isDebtOnly?: boolean;
+  /** Set when every outstanding row is for a trips-only notice: the oldest one's delivery. */
+  readonly tripOnlySince?: number;
 }
 
 export interface AlertDeliveryClaim {
@@ -102,6 +109,7 @@ export interface SubscriptionMutationReservation {
   readonly claimDelivery: SubscriptionRepositoryService["claimDelivery"];
   readonly completeDeliveryClaim: SubscriptionRepositoryService["completeDeliveryClaim"];
   readonly releaseDeliveryClaim: SubscriptionRepositoryService["releaseDeliveryClaim"];
+  readonly holdTripSends: SubscriptionRepositoryService["holdTripSends"];
   readonly deleteSubscriptionByEndpoint: SubscriptionRepositoryService["deleteSubscriptionByEndpoint"];
   readonly recordPushFailure: SubscriptionRepositoryService["recordPushFailure"];
   readonly holdStationSends: SubscriptionRepositoryService["holdStationSends"];
@@ -227,6 +235,15 @@ export interface SubscriptionRepositoryService {
     until: number,
   ) => Effect.Effect<void, SubscriptionStorageError>;
 
+  /**
+   * Refuse this claim's recipient any trips-only claim until then. Their other
+   * pushes never wait for it, and a later hold replaces an earlier one.
+   */
+  readonly holdTripSends: (
+    claim: AlertDeliveryClaim,
+    until: number,
+  ) => Effect.Effect<void, SubscriptionStorageError>;
+
   /** Persist a rejected send while this owner still holds its delivery claim. */
   readonly recordPushFailure: (
     claim: AlertDeliveryClaim,
@@ -298,6 +315,17 @@ function stationHoldClaim(claim: AlertDeliveryClaim, until: number): AlertDelive
     ...claim,
     agencyId: "*",
     incidentKey: TITLE_HOLD_CLAIM_KEY,
+    localeScope: "*",
+    expiresAt: until,
+  };
+}
+
+/** The stored form of a recipient's wait before their next trips-only send. */
+function tripHoldClaim(claim: AlertDeliveryClaim, until: number): AlertDeliveryClaim {
+  return {
+    ...claim,
+    agencyId: "*",
+    incidentKey: TRIP_HOLD_CLAIM_KEY,
     localeScope: "*",
     expiresAt: until,
   };
@@ -442,8 +470,12 @@ export function createMemorySubscriptionRepository(
       getOutstandingDeliveryTargets: () =>
         Effect.sync(() => {
           const subscriberIds = new Set(Array.from(subscriptions.values(), (sub) => sub.id));
-          // Whether every row seen for the pair is a debt.
-          const targets = new Map<string, Map<string, boolean>>();
+          // Per recipient: whether every row is an earlier-target debt, and the oldest
+          // trips-only delivery, or null once any other row is outstanding.
+          const targets = new Map<
+            string,
+            Map<string, { debtOnly: boolean; tripSince: number | null }>
+          >();
           for (const delivery of deliveries.values()) {
             if (
               delivery.status !== "active_sent" ||
@@ -451,18 +483,26 @@ export function createMemorySubscriptionRepository(
               !subscriberIds.has(delivery.subscriptionId)
             )
               continue;
-            const ids = targets.get(delivery.agencyId) ?? new Map<string, boolean>();
-            ids.set(
-              delivery.subscriptionId,
-              isTargetDebtKey(delivery.incidentKey) && (ids.get(delivery.subscriptionId) ?? true),
-            );
+            const ids =
+              targets.get(delivery.agencyId) ??
+              new Map<string, { debtOnly: boolean; tripSince: number | null }>();
+            const seen = ids.get(delivery.subscriptionId);
+            const isTrip = isTripIncidentKey(delivery.incidentKey);
+            ids.set(delivery.subscriptionId, {
+              debtOnly: isTargetDebtKey(delivery.incidentKey) && (seen?.debtOnly ?? true),
+              tripSince:
+                isTrip && (seen === undefined || seen.tripSince !== null)
+                  ? Math.min(seen?.tripSince ?? delivery.deliveredAt, delivery.deliveredAt)
+                  : null,
+            });
             targets.set(delivery.agencyId, ids);
           }
           return Array.from(targets, ([agencyId, ids]) =>
-            Array.from(ids, ([subscriptionId, isDebtOnly]) => ({
+            Array.from(ids, ([subscriptionId, { debtOnly, tripSince }]) => ({
               agencyId,
               subscriptionId,
-              isDebtOnly: isDebtOnly || undefined,
+              isDebtOnly: debtOnly || undefined,
+              tripOnlySince: tripSince ?? undefined,
             })),
           ).flat();
         }),
@@ -512,8 +552,14 @@ export function createMemorySubscriptionRepository(
           const key = deliveryClaimKey(claim);
           const current = deliveryClaims.get(key);
           if (current !== undefined && current.expiresAt > claim.claimedAt) return false;
-          const hold = deliveryClaims.get(deliveryClaimKey(stationHoldClaim(claim, 0)));
-          if (isTitleIncidentKey(claim.incidentKey) && (hold?.expiresAt ?? 0) > claim.claimedAt)
+          const stationHold = deliveryClaims.get(deliveryClaimKey(stationHoldClaim(claim, 0)));
+          if (
+            isTitleIncidentKey(claim.incidentKey) &&
+            (stationHold?.expiresAt ?? 0) > claim.claimedAt
+          )
+            return false;
+          const tripHold = deliveryClaims.get(deliveryClaimKey(tripHoldClaim(claim, 0)));
+          if (isTripIncidentKey(claim.incidentKey) && (tripHold?.expiresAt ?? 0) > claim.claimedAt)
             return false;
 
           const existing = Array.from(deliveries.values()).filter(
@@ -560,6 +606,15 @@ export function createMemorySubscriptionRepository(
             const rowKey = `${delivery.agencyId}:${delivery.alertId}:${delivery.subscriptionId}`;
             const stored = deliveries.get(rowKey);
             const outstanding = stored?.status === "active_sent" ? stored : undefined;
+            // A trips-only push never takes over the notice's row of another kind.
+            if (
+              outstanding !== undefined &&
+              isTripIncidentKey(delivery.incidentKey) &&
+              !isTripIncidentKey(outstanding.incidentKey)
+            ) {
+              deliveryClaims.delete(key);
+              return false;
+            }
             deliveries.set(rowKey, {
               ...delivery,
               locale: normalizeLocale(delivery.locale),
@@ -616,6 +671,12 @@ export function createMemorySubscriptionRepository(
       holdStationSends: (claim, until) =>
         Effect.sync(() => {
           const hold = stationHoldClaim(claim, until);
+          deliveryClaims.set(deliveryClaimKey(hold), hold);
+        }),
+
+      holdTripSends: (claim, until) =>
+        Effect.sync(() => {
+          const hold = tripHoldClaim(claim, until);
           deliveryClaims.set(deliveryClaimKey(hold), hold);
         }),
 
@@ -1249,6 +1310,7 @@ function makeSqlSubscriptionRepositoryService(
                   claimDelivery: reserved.claimDelivery,
                   completeDeliveryClaim: reserved.completeDeliveryClaim,
                   releaseDeliveryClaim: reserved.releaseDeliveryClaim,
+                  holdTripSends: reserved.holdTripSends,
                   recordPushFailure: reserved.recordPushFailure,
                   holdStationSends: reserved.holdStationSends,
                   deleteSubscriptionByEndpoint: reserved.deleteSubscriptionByEndpoint,
@@ -1515,18 +1577,27 @@ function makeSqlSubscriptionRepositoryService(
           const result = await db
             .prepare(`
           SELECT delivery.agency_id, delivery.subscription_id,
-            MIN(substr(delivery.incident_key, 1, 1) = char(31)) AS debt_only
+            MIN(substr(delivery.incident_key, 1, 1) = char(31)) AS debt_only,
+            CASE WHEN MIN(delivery.incident_key LIKE '%${TRIP_INCIDENT_SUFFIX}'
+                AND substr(delivery.incident_key, 1, 1) <> char(31)) = 1
+              THEN MIN(delivery.delivered_at) END AS trip_only_since
           FROM alert_deliveries AS delivery
           JOIN push_subscriptions AS subscription ON subscription.id = delivery.subscription_id
           WHERE delivery.status = 'active_sent'
             AND delivery.incident_key NOT LIKE '%${TITLE_KEY_SUFFIX}'
           GROUP BY delivery.agency_id, delivery.subscription_id
         `)
-            .all<{ agency_id: string; subscription_id: string; debt_only: number }>();
+            .all<{
+              agency_id: string;
+              subscription_id: string;
+              debt_only: number;
+              trip_only_since: number | null;
+            }>();
           return (result.results ?? []).map((row) => ({
             agencyId: row.agency_id,
             subscriptionId: row.subscription_id,
             isDebtOnly: row.debt_only === 1 || undefined,
+            tripOnlySince: row.trip_only_since ?? undefined,
           }));
         },
         catch: (cause) =>
@@ -1908,18 +1979,20 @@ function makeSqlSubscriptionRepositoryService(
                   claim.expectedRevision ?? -1,
                   claim.expectedRevision ?? -1,
                 ];
-          // Only a station-title claim waits out a hold.
+          // Only a station-title or trips-only claim waits out its own hold.
           const held = isTitleIncidentKey(claim.incidentKey)
             ? stationHoldClaim(claim, 0)
-            : undefined;
-          const stationHold = held
+            : isTripIncidentKey(claim.incidentKey)
+              ? tripHoldClaim(claim, 0)
+              : undefined;
+          const sendHold = held
             ? ` AND NOT EXISTS (
                 SELECT 1 FROM alert_delivery_claims
                 WHERE agency_id = ? AND subscription_id = ? AND incident_key = ?
                   AND locale_scope = ? AND expires_at > ?
               )`
             : "";
-          const stationHoldValues = held
+          const sendHoldValues = held
             ? [
                 held.agencyId,
                 held.subscriptionId,
@@ -1935,10 +2008,10 @@ function makeSqlSubscriptionRepositoryService(
               WHERE (${baseline}) AND NOT EXISTS (
                 SELECT 1 FROM push_subscription_retry_state
                 WHERE subscription_id = ? AND retry_at > ?
-              )${stationHold}
+              )${sendHold}
               ${conflict}
             `)
-            .bind(...values, claim.subscriptionId, claim.claimedAt, ...stationHoldValues)
+            .bind(...values, claim.subscriptionId, claim.claimedAt, ...sendHoldValues)
             .first<{ owner_token: string }>();
           return row?.owner_token === claim.ownerToken;
         },
@@ -1987,6 +2060,12 @@ function makeSqlSubscriptionRepositoryService(
                         ELSE excluded.merged_alert_ids END,
                       merged_absent_since = '',
                       revision = alert_deliveries.revision + 1
+                    -- A trips-only push never takes over the notice's row of another kind.
+                    WHERE NOT (
+                      excluded.incident_key LIKE '%${TRIP_INCIDENT_SUFFIX}'
+                      AND alert_deliveries.status = 'active_sent'
+                      AND alert_deliveries.incident_key NOT LIKE '%${TRIP_INCIDENT_SUFFIX}'
+                    )
                     RETURNING id
                   `)
                   .bind(
@@ -2103,6 +2182,41 @@ function makeSqlSubscriptionRepositoryService(
         catch: (cause) =>
           new SubscriptionStorageError({
             message: "Failed to hold station sends",
+            cause,
+          }),
+      }),
+
+    holdTripSends: (claim, until) =>
+      Effect.tryPromise({
+        try: async () => {
+          await ensureSchema();
+          const hold = tripHoldClaim(claim, until);
+          await db
+            .prepare(`
+              INSERT INTO alert_delivery_claims (
+                agency_id, subscription_id, incident_key, locale_scope, alert_id,
+                phase, owner_token, claimed_at, expires_at
+              )
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+              ON CONFLICT(agency_id, subscription_id, incident_key, locale_scope)
+              DO UPDATE SET expires_at = excluded.expires_at
+            `)
+            .bind(
+              hold.agencyId,
+              hold.subscriptionId,
+              hold.incidentKey,
+              hold.localeScope,
+              hold.alertId,
+              hold.phase,
+              hold.ownerToken,
+              hold.claimedAt,
+              hold.expiresAt,
+            )
+            .run();
+        },
+        catch: (cause) =>
+          new SubscriptionStorageError({
+            message: "Failed to hold trips-only sends",
             cause,
           }),
       }),
