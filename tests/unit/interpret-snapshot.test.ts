@@ -943,15 +943,6 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     "Fare payment is suspended system-wide",
     "All bus fares are cancelled for election day",
     "We are suspending all fares system-wide",
-    "No service is suspended system-wide",
-    "No transit services have been cancelled",
-    "No services are cancelled on all routes",
-    "Aucun service n’est annulé sur l’ensemble du réseau",
-    "Les tarifs sont suspendus sur l’ensemble du réseau",
-    "La perception des tarifs est suspendue sur tout le réseau",
-    "Sur l’ensemble du réseau, les tarifs sont suspendus aujourd’hui",
-    "Suspension de la perception des tarifs sur tout le réseau",
-    "La société suspend les tarifs sur tout le réseau",
     "Nous ne suspendons pas le service sur l’ensemble du réseau",
     "All stops on these bus routes are cancelled",
   ])("keeps a stop-marked notice without a service loss at the station: '%s'", (description) => {
@@ -991,6 +982,13 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     "All service temporarily suspended fares will be refunded",
     "All transit suspended fares refunded",
     "All of our transit has been suspended fares refunded",
+    "All service was suspended fares refunded",
+    "All routes were suspended fares refunded",
+    "All service remains suspended fares refunded",
+    "All routes remained suspended fares refunded",
+    "All routes are being suspended fares refunded",
+    "All routes are currently suspended fares refunded",
+    "All routes are also suspended fares refunded",
     "System-wide suspended fares refunded",
     "No services are cancelled, but all routes are suspended",
     "Aucun service n’est annulé, mais tous les circuits sont suspendus",
@@ -999,12 +997,78 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     "Les tarifs sont suspendus et tous les circuits aussi",
     "Les tarifs sont suspendus sur tout le réseau, tout comme le service",
     "Tous les circuits sont annulés, les tarifs sont suspendus",
+    "Les tarifs sont suspendus sur tout le réseau. Le service aussi.",
+    "Les tarifs sont suspendus sur tout le réseau; le service aussi",
+    "Le service et\nles tarifs sont suspendus sur tout le réseau",
   ])("widens a stop-marked notice that still states a loss: '%s'", (description) => {
     const snapshot = interpretRecords([
       { title: "Stop notice", description, stopScoped: true, effect: "NO_SERVICE" },
     ]);
 
     expect(snapshot.alerts[0]?.scope).toBe("network");
+  });
+
+  it.each<Partial<GenericAlert>>([
+    { title: "No service is suspended system-wide" },
+    { title: "Transit Alert", description: "No transit services have been cancelled." },
+    { title: "No services are cancelled on all routes" },
+    { title: "No bus service will be suspended system-wide today" },
+    { title: "On all routes, no trip has been canceled tonight!" },
+    { title: "Aucun service n’est annulé sur l’ensemble du réseau" },
+    { title: "Aucune ligne ne sera suspendue sur tout le réseau aujourd’hui" },
+    {
+      title: "No service is suspended system-wide",
+      sourceTranslations: [
+        { field: "title", text: "Aucun service n’est suspendu sur tout le réseau" },
+      ],
+    },
+  ])("keeps a notice that only denies a loss at the station: %j", (alert) => {
+    const snapshot = interpretRecords([{ ...alert, stopScoped: true, effect: "NO_SERVICE" }]);
+
+    expect(snapshot.alerts[0]?.scope).toBe("station");
+  });
+
+  it.each([
+    "No trips are cancelled except on all rural routes",
+    "No buses are cancelled except on all rural routes",
+    "No routes are suspended other than all school routes",
+    "No trains are cancelled apart from all trains on Line 2",
+    "No service is cancelled, but all routes are on hold",
+    "Aucun service n’est annulé sauf sur tous les circuits ruraux",
+    "Aucun circuit n’est suspendu à l’exception de tous les circuits scolaires",
+    "No trips are cancelled - all routes are stopped",
+    "No services are cancelled on all routes. Rural ones excepted.",
+    "No services are cancelled on all routes\nexcept rural ones",
+    "Except on all rural routes, no trips are cancelled",
+  ])("widens a lone notice whose denial is qualified: '%s'", (title) => {
+    const snapshot = interpretRecords([{ title, stopScoped: true, effect: "NO_SERVICE" }]);
+
+    expect(snapshot.alerts[0]?.scope).toBe("network");
+  });
+
+  it.each<[string, Partial<GenericAlert>[]]>([
+    ["a heading", [{ title: "Stop notice", description: "No service is suspended system-wide" }]],
+    [
+      "a description",
+      [{ title: "No services are cancelled on all routes", description: "Rural ones excepted" }],
+    ],
+    [
+      "a translation",
+      [
+        {
+          title: "No service is suspended system-wide",
+          sourceTranslations: [{ field: "title", text: "Sauf les circuits ruraux" }],
+        },
+      ],
+    ],
+    [
+      "a merged copy",
+      [{ title: "No service is suspended system-wide" }, { title: "Rural routes excepted" }],
+    ],
+  ])("widens a denial that %s may qualify", (_, records) => {
+    const snapshot = interpretRecords(records.map((record) => ({ ...record, stopScoped: true })));
+
+    expect(snapshot.alerts.map((alert) => alert.scope)).toEqual(["network"]);
   });
 
   it("widens a stop notice when only a translation says all routes are suspended", () => {
