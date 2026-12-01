@@ -166,13 +166,14 @@ function stopIdPattern(source: string): RegExp {
 }
 
 function ruleMatches(alert: GenericAlert, rule: AlertInterpretationRule): boolean {
-  const { effects, excludeEffects, sourceField, sourceValue, textIncludes, titleIncludes } =
-    rule.match;
-  const actualEffect = effectName(alert.effect);
-  const hasEffect = (candidates: readonly (string | number)[]) =>
-    candidates.some((candidate) => actualEffect === effectName(candidate));
-  if (effects && effects.length > 0 && !hasEffect(effects)) return false;
-  if (actualEffect && excludeEffects && hasEffect(excludeEffects)) return false;
+  const { effects, sourceField, sourceValue, textIncludes, titleIncludes } = rule.match;
+  if (effects && effects.length > 0) {
+    const actualEffect = effectName(alert.effect);
+    const matchesEffect = effects.some((candidate) => {
+      return actualEffect === effectName(candidate);
+    });
+    if (!matchesEffect) return false;
+  }
 
   if (sourceField !== undefined) {
     const value = alert.sourceFields?.[sourceField];

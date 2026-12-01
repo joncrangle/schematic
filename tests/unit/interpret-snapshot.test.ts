@@ -412,30 +412,6 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     expect(snapshot.alerts[0]).toMatchObject({ kind, severity, affectedLineIds: ["blue"] });
   });
 
-  it.each<[string | number | undefined, string, string]>([
-    ["ACCESSIBILITY_ISSUE", "accessibility", "normal"],
-    [11, "accessibility", "normal"],
-    ["accessibility issue", "accessibility", "normal"],
-    ["DETOUR", "suspension", "severe"],
-    [undefined, "suspension", "severe"],
-  ])("applies a rule excluding accessibility to effect %s as %s", (effect, kind, severity) => {
-    const snapshot = interpretSnapshot(
-      feed([{ id: "lift", title: "Lift shut down", startsAt: NOW - 1, updatedAt: NOW, effect }]),
-      {
-        agencyId: "metro",
-        now: NOW,
-        rules: [
-          {
-            match: { textIncludes: ["shut down"], excludeEffects: ["ACCESSIBILITY_ISSUE"] },
-            result: { kind: "suspension", severity: "severe" },
-          },
-        ],
-      },
-    );
-
-    expect(snapshot.alerts[0]).toMatchObject({ kind, severity });
-  });
-
   it("carries structured detour semantics to downstream presentation as informational service change", () => {
     const snapshot = interpretSnapshot(
       feed([
@@ -984,6 +960,11 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     "No cancellations expected until all service is halted",
     "No service on all routes until further notice",
     "La société suspend tous les services",
+    "All service and all fares are suspended",
+    "All service and monthly fares are suspended",
+    "We have suspended all bus fares and all routes",
+    "All routes suspended fares will be refunded",
+    "We are suspending fare payments and all routes",
   ])("widens a stop-marked notice that still states a loss: '%s'", (description) => {
     const snapshot = interpretRecords([
       { title: "Stop notice", description, stopScoped: true, effect: "NO_SERVICE" },

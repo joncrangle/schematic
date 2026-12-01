@@ -1407,8 +1407,6 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
   priority: Schema.optional(Schema.Int),
   match: Schema.Struct({
     effects: Schema.optional(Schema.Array(AlertEffectValueSchema)),
-    /** Never matches an alert with one of these effects; not a predicate on its own. */
-    excludeEffects: Schema.optional(Schema.Array(AlertEffectValueSchema)),
     sourceField: Schema.optional(NonBlankStringSchema),
     sourceValue: Schema.optional(AlertSourceValueSchema),
     textIncludes: Schema.optional(NonEmptyStringArraySchema),

@@ -675,9 +675,8 @@ Prefer a feed's structured `effect`. When meaning only exists in a labelled
 field or prose, declare `alertInterpretation.rules`. Rules match on `effect`,
 decoder `sourceFields`, and normalized title, description, and category text,
 with `priority` settling overlaps. `titleIncludes` matches headlines only; with
-`textIncludes`, both must match. `excludeEffects` keeps a rule off alerts with
-those effects, and needs another predicate beside it. Use `textIncludes` only
-for meaning the source doesn't expose structurally.
+`textIncludes`, both must match. Use `textIncludes` only for meaning the source
+doesn't expose structurally.
 
 ```json
 "alertInterpretation": {
