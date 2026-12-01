@@ -2,7 +2,7 @@ import { Effect, Layer } from "effect";
 import { describe, expect, it } from "vitest";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import type { UiLocale } from "~/domain/locale";
-import type { PushSubscriptionRecord } from "~/domain/notifications/types";
+import type { AlertDeliveryRecord, PushSubscriptionRecord } from "~/domain/notifications/types";
 import type { RouteNaming } from "~/domain/riderNames";
 import type { AgencyAlert, Schematic, SchematicStationId } from "~/agencies/types";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
@@ -150,6 +150,7 @@ async function replay(
     schematic,
     onClear,
     onDeferred,
+    onRows,
   }: {
     rider?: PushSubscriptionRecord;
     store?: "memory" | "SQL";
@@ -164,6 +165,8 @@ async function replay(
      * are marked absent before and after the station work.
      */
     onDeferred?: (before: boolean[], after: boolean[]) => void;
+    /** Receives every row the rider holds once the last read is done. */
+    onRows?: (rows: readonly AlertDeliveryRecord[]) => void;
   } = {},
 ) {
   let now = START;
@@ -239,6 +242,7 @@ async function replay(
         }
         pushes.push(accepted.sort());
       }
+      if (onRows) onRows(yield* repo.getDeliveriesForSubscription("sample", rider.id));
       return pushes;
     }).pipe(
       Effect.provide(createLiveAlertEvaluatorService().pipe(Layer.provideMerge(dependencies))),
@@ -676,6 +680,29 @@ describe.each(["memory", "SQL"] as const)(
       );
 
       expect(pushes).toEqual([["alert lift"], [], ["clear R2"]]);
+    });
+
+    it("leaves no earlier-target debt when a station push replaces its own row", async () => {
+      const rider = {
+        ...following("Quay"),
+        favouriteStations: stations("Sample Quay", "Sample Hill"),
+      };
+      let rows: readonly AlertDeliveryRecord[] = [];
+
+      const pushes = await replay(
+        [{ notices: [lift("Quay")] }, { notices: [{ ...lift("Hill"), routeIds: ["1"] }] }],
+        {
+          rider,
+          store,
+          stationNetwork: mapped,
+          schematic: mapped,
+          onRows: (held) => (rows = held),
+        },
+      );
+
+      expect(pushes).toEqual([["alert lift"], ["alert lift"]]);
+      expect(rows.map((row) => row.lineId)).toEqual(["R1"]);
+      expect(rows.filter((row) => row.alertId.includes("debt"))).toEqual([]);
     });
 
     it("sends one all-clear for two station pushes on one line", async () => {

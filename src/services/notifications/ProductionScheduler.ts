@@ -13,6 +13,8 @@ import {
   EVALUATION_RUN_DEADLINE_MS,
   SLOW_ALERT_EVALUATION_CRON,
   TITLE_WORK_START_LIMIT_MS,
+  isSlowTick,
+  TARGET_DEBT_START_LIMIT_MS,
 } from "~/domain/notifications/cron";
 import { createHostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
 import { isAlertSourceActive } from "~/infrastructure/realtime/alertSourceActivity";
@@ -24,12 +26,17 @@ import {
   type AgencyJobAggregatePolicy,
   type AgencyJobDescriptor,
 } from "~/services/AgencyTaskRunner";
-import { isScheduleActive } from "~/services/notifications/AlertEvaluatorService";
+import {
+  isScheduleActive,
+  type EvaluationOptions,
+} from "~/services/notifications/AlertEvaluatorService";
+import type { AgencySnapshot } from "~/agencies/types";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import {
   SubscriptionRepository,
   type EvaluationLease,
+  type OutstandingDeliveryTarget,
   type SubscriptionStorageError,
   type SubscriptionRepositoryService,
   createLiveNotificationsRepositoryLayer,
@@ -134,6 +141,32 @@ interface NotificationWork {
   readonly recipientOrder: ReadonlyMap<string, number>;
   readonly processedRecipientIndexes: Set<number>;
   readonly repository: SubscriptionRepositoryService;
+  /** Recipients whose only outstanding rows in an agency are earlier-target debts. */
+  readonly debtOnly: readonly {
+    readonly agencyId: string;
+    readonly subscription: PushSubscriptionRecord;
+  }[];
+}
+
+/** What one invocation's jobs share: its subrequest budget and snapshots worth reading again. */
+interface InvocationReads {
+  readonly io: ReturnType<typeof invocationIo>;
+  /** Successes and failures alike, so no feed is fetched twice. */
+  readonly snapshots: Map<string, Promise<AgencySnapshot>>;
+}
+
+function invocationIo() {
+  const cache =
+    typeof caches === "undefined"
+      ? undefined
+      : (caches as CacheStorage & { default?: Cache }).default;
+  return detectHostingTarget() === "cloudflare"
+    ? createCloudflareInvocationIo({
+        fetch: (...args) => globalThis.fetch(...args),
+        cache,
+        limit: 49,
+      })
+    : undefined;
 }
 
 function recipientKey(agencyId: string, subscriptionId: string): string {
@@ -158,6 +191,12 @@ function evaluationJob(
     readonly deferAbsenceObservation?: (observation: Effect.Effect<void>) => void;
     readonly deferTitleDispatch?: (dispatch: Effect.Effect<void>) => void;
     readonly titleWorkCutoff?: number;
+    readonly deferDebtWork?: EvaluationOptions["deferDebtWork"];
+    readonly reads?: InvocationReads;
+    /** Wall-clock time after which no earlier-target send starts. */
+    readonly debtStartDeadline?: number;
+    /** This job reads only recipients held for an earlier target, and ends by that time. */
+    readonly onlyTargetDebts?: boolean;
     /** When the run's evaluation lease stops covering new work. */
     readonly deadline?: number;
     /** When this tick fired, before any wait for the lease. */
@@ -166,18 +205,7 @@ function evaluationJob(
   generation?: number,
 ): AgencyJobDescriptor {
   const hostingTarget = detectHostingTarget();
-  const cache =
-    typeof caches === "undefined"
-      ? undefined
-      : (caches as CacheStorage & { default?: Cache }).default;
-  const io =
-    hostingTarget === "cloudflare"
-      ? createCloudflareInvocationIo({
-          fetch: (...args) => globalThis.fetch(...args),
-          cache,
-          limit: 49,
-        })
-      : undefined;
+  const io = selection.reads ? selection.reads.io : invocationIo();
   // Job-scoped so no promise crosses a Workers invocation.
   const alertHostLimiter = createHostConcurrencyLimiter(ALERT_HOST_CONCURRENCY);
   const presenceTypes = selection.presenceTypes;
@@ -277,15 +305,38 @@ function evaluationJob(
                   return Effect.succeed(undefined);
                 }
                 const fetchStartedAt = Date.now();
+                const startsBy = selection.onlyTargetDebts
+                  ? selection.debtStartDeadline
+                  : undefined;
+                if (startsBy !== undefined && fetchStartedAt >= startsBy)
+                  return Effect.succeed(undefined);
                 logger.debug("ProductionScheduler: snapshot fetch started", {
                   agencyId: provider.manifest.id,
                   locale,
                   fetchStartedAt,
                 });
-                return Effect.tryPromise({
-                  try: () => runtime.getSnapshot(locale),
+                const fetched = Effect.tryPromise({
+                  try: () => {
+                    const key = JSON.stringify([provider.manifest.id, locale]);
+                    const snapshot =
+                      selection.reads?.snapshots.get(key) ?? runtime.getSnapshot(locale);
+                    // Kept only where a later pass reads it, to spare memory and subrequests.
+                    if (
+                      selection.notificationWork?.debtOnly.some(
+                        ({ agencyId }) => agencyId === provider.manifest.id,
+                      )
+                    )
+                      selection.reads?.snapshots.set(key, snapshot);
+                    return snapshot;
+                  },
                   catch: (cause) => cause,
-                }).pipe(
+                });
+                // A slow feed read only for a debt must not hold the run past its start limit.
+                const limited =
+                  startsBy === undefined
+                    ? fetched
+                    : Effect.timeout(fetched, startsBy - fetchStartedAt);
+                return limited.pipe(
                   Effect.tap((snapshot) =>
                     Effect.sync(() =>
                       logger.info("ProductionScheduler: snapshot received", {
@@ -343,7 +394,10 @@ function evaluationJob(
                                 deferAbsenceObservation: selection.deferAbsenceObservation,
                                 deferTitleDispatch: selection.deferTitleDispatch,
                                 titleWorkCutoff: selection.titleWorkCutoff,
+                                deferDebtWork: selection.deferDebtWork,
                                 deadline: selection.deadline,
+                                debtStartDeadline: selection.debtStartDeadline,
+                                onlyTargetDebts: selection.onlyTargetDebts,
                                 tickedAt: selection.tickedAt,
                               }),
                             catch: (cause) => cause,
@@ -482,6 +536,7 @@ function runEvaluationCycleEffect(
     readonly onAggregate?: AgencyJobAggregatePolicy;
     readonly presenceTypes?: readonly AlertSourceType[];
     readonly cron?: string;
+    readonly scheduledTime?: number;
   } = {},
   generation?: number,
 ): Effect.Effect<void, unknown> {
@@ -496,6 +551,14 @@ function runEvaluationCycleEffect(
     }
     const hostingTarget = detectHostingTarget();
     const now = Date.now();
+    // A tick the slow cadence shares has a run waiting on the lease, so a fast run that
+    // held it for debts would make the slow run claim priority over the next fast tick.
+    // Counted from the tick the cron was scheduled for, so a run that starts late cannot push
+    // its debt work into the next minute. A clock a little early still names its own tick.
+    const sharesSlowTick =
+      hostingTarget === "cloudflare" && isSlowTick(options.scheduledTime ?? now);
+    const tickedFor = Math.min(options.scheduledTime ?? now, now);
+    const debtStartDeadline = tickedFor + (sharesSlowTick ? 0 : TARGET_DEBT_START_LIMIT_MS);
     const cadenceOrdinal = Math.floor(
       now / (options.cron === SLOW_ALERT_EVALUATION_CRON ? 900_000 : 60_000),
     );
@@ -509,6 +572,7 @@ function runEvaluationCycleEffect(
         const subscriptions = yield* repository.getActiveSubscriptions();
         const targetIds = new Map<string, Set<string>>();
         const outstandingIdsByAgency = new Map<string, Set<string>>();
+        const debtOnlyTargets: OutstandingDeliveryTarget[] = [];
         const addTarget = (agencyId: string, subscriptionId: string) => {
           const ids = targetIds.get(agencyId) ?? new Set<string>();
           ids.add(subscriptionId);
@@ -516,6 +580,11 @@ function runEvaluationCycleEffect(
         };
         if (subscriptions.length > 0) {
           for (const target of yield* repository.getOutstandingDeliveryTargets()) {
+            // A debt alone takes no poll, page place or ledger read before other work is done.
+            if (target.isDebtOnly) {
+              debtOnlyTargets.push(target);
+              continue;
+            }
             addTarget(target.agencyId, target.subscriptionId);
             const ids = outstandingIdsByAgency.get(target.agencyId) ?? new Set<string>();
             ids.add(target.subscriptionId);
@@ -612,7 +681,15 @@ function runEvaluationCycleEffect(
             ids.add(subscription.id);
           }
         }
+        const subscriptionsById = new Map(
+          subscriptions.map((subscription) => [subscription.id, subscription]),
+        );
+        const debtOnly = debtOnlyTargets.flatMap(({ agencyId, subscriptionId }) => {
+          const subscription = subscriptionsById.get(subscriptionId);
+          return subscription && providersById.has(agencyId) ? [{ agencyId, subscription }] : [];
+        });
         return {
+          debtOnly,
           subscriptionsByAgency,
           outstandingSubscriptionIdsByAgency: new Map(
             [...selectedOutstandingIds].map(([agencyId, ids]) => [agencyId, [...ids]]),
@@ -625,14 +702,78 @@ function runEvaluationCycleEffect(
       });
     // Filled by the run's agencies and played afterwards, outside any lease.
     const titleDispatches: Effect.Effect<void>[] = [];
+    /** Evaluates the recipients no agency's own run reached, with whatever is left. */
+    const evaluateDebtOnly = (
+      work: NotificationWork,
+      reads: InvocationReads,
+      deadline: number | undefined,
+    ) =>
+      Effect.suspend(() => {
+        const subscriptionsByAgency = new Map<string, PushSubscriptionRecord[]>();
+        for (const { agencyId, subscription } of work.debtOnly) {
+          const index = work.recipientOrder.get(recipientKey(agencyId, subscription.id));
+          if (index !== undefined && work.processedRecipientIndexes.has(index)) continue;
+          const waiting = subscriptionsByAgency.get(agencyId) ?? [];
+          subscriptionsByAgency.set(agencyId, [...waiting, subscription]);
+        }
+        if (subscriptionsByAgency.size === 0) return Effect.void;
+        // A budget that runs out cuts off a different recipient each tick.
+        for (const [agencyId, waiting] of subscriptionsByAgency) {
+          const start = cadenceOrdinal % waiting.length;
+          subscriptionsByAgency.set(agencyId, [
+            ...waiting.slice(start),
+            ...waiting.slice(0, start),
+          ]);
+        }
+        const leftover: NotificationWork = {
+          ...work,
+          subscriptionsByAgency,
+          outstandingSubscriptionIdsByAgency: new Map(
+            [...subscriptionsByAgency].map(([agencyId, waiting]) => [
+              agencyId,
+              waiting.map((subscription) => subscription.id),
+            ]),
+          ),
+          providerOffset: cadenceOrdinal,
+          recipientOrder: new Map(),
+          processedRecipientIndexes: new Set(),
+        };
+        return Effect.tryPromise({
+          try: () =>
+            agencyTaskRunner.runJob(
+              evaluationJob(
+                {
+                  presenceTypes: options.presenceTypes,
+                  cron: options.cron,
+                  cadenceOrdinal,
+                  notificationWork: leftover,
+                  deadline,
+                  debtStartDeadline,
+                  onlyTargetDebts: true,
+                  tickedAt: now,
+                  reads,
+                },
+                generation,
+              ),
+              { onAggregate: "swallow+debug" },
+            ),
+          catch: (cause) => cause,
+        }).pipe(Effect.asVoid);
+      });
     const dispatchEvaluation = (
       notificationWork: NotificationWork | undefined,
       deadline?: number,
     ) =>
       Effect.suspend(() => {
-        if (notificationWork !== undefined && notificationWork.subscriptionsByAgency.size === 0)
+        if (
+          notificationWork !== undefined &&
+          notificationWork.subscriptionsByAgency.size === 0 &&
+          notificationWork.debtOnly.length === 0
+        )
           return Effect.void;
+        const reads: InvocationReads = { io: invocationIo(), snapshots: new Map() };
         const absenceObservations: Effect.Effect<void>[] = [];
+        const debtWork = { write: [] as Effect.Effect<void>[], send: [] as Effect.Effect<void>[] };
         return Effect.tryPromise({
           try: () =>
             agencyTaskRunner.runJob(
@@ -647,6 +788,9 @@ function runEvaluationCycleEffect(
                   deferAbsenceObservation: (observation) => absenceObservations.push(observation),
                   deferTitleDispatch: (dispatch) => titleDispatches.push(dispatch),
                   titleWorkCutoff: now + TITLE_WORK_START_LIMIT_MS,
+                  deferDebtWork: (work, kind) => debtWork[kind].push(work),
+                  debtStartDeadline,
+                  reads,
                 },
                 generation,
               ),
@@ -655,18 +799,30 @@ function runEvaluationCycleEffect(
           catch: (cause) => cause,
         }).pipe(
           Effect.asVoid,
-          // Last, so absence bookkeeping only spends queries that no agency's push needed.
+          // Last, so absence bookkeeping only spends queries that no agency's push needed,
+          // and debts, which only add all-clears, spend what that leaves. Recipients here
+          // only for a debt come after all of it.
           Effect.ensuring(
             Effect.suspend(() =>
               generation !== undefined && generation !== schedulerGeneration
                 ? Effect.void
-                : Effect.forEach(absenceObservations, (observation) => observation, {
-                    discard: true,
-                  }),
+                : Effect.forEach(
+                    // Each list is read when reached, after earlier work has added to it.
+                    [absenceObservations, debtWork.write, debtWork.send],
+                    (list) =>
+                      Effect.suspend(() => Effect.forEach(list, (work) => work, { discard: true })),
+                    { discard: true },
+                  ).pipe(
+                    Effect.andThen(
+                      notificationWork === undefined
+                        ? Effect.void
+                        : evaluateDebtOnly(notificationWork, reads, deadline),
+                    ),
+                  ),
             ).pipe(
               Effect.catchCause((cause) =>
                 Effect.sync(() =>
-                  logger.warn("ProductionScheduler: delivery absence observation failed", {
+                  logger.warn("ProductionScheduler: deferred delivery work failed", {
                     cause: String(cause),
                   }),
                 ),
@@ -776,6 +932,7 @@ function startEvaluationCycle(
     readonly onAggregate?: AgencyJobAggregatePolicy;
     readonly presenceTypes?: readonly AlertSourceType[];
     readonly cron?: string;
+    readonly scheduledTime?: number;
   } = {},
   generation?: number,
 ): Promise<void> {
@@ -811,6 +968,8 @@ export interface EvaluationCycleOptions {
   readonly presenceTypes?: readonly AlertSourceType[];
   /** Cron expression attributed in aggregate logging. */
   readonly cron?: string;
+  /** When the cron was scheduled to fire; deferred debt work counts its limit from it. */
+  readonly scheduledTime?: number;
 }
 
 /**
@@ -936,6 +1095,7 @@ export function handleScheduledEvent(
           onAggregate: "swallow+debug",
           presenceTypes: FAST_ALERT_SOURCE_TYPES,
           cron: ALERT_EVALUATION_CRON,
+          scheduledTime: event.scheduledTime,
         }),
       );
       return;
@@ -945,6 +1105,7 @@ export function handleScheduledEvent(
           onAggregate: "swallow+debug",
           presenceTypes: SLOW_ALERT_SOURCE_TYPES,
           cron: SLOW_ALERT_EVALUATION_CRON,
+          scheduledTime: event.scheduledTime,
         }),
       );
       return;
