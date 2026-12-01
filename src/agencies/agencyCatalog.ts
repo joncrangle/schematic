@@ -339,426 +339,170 @@ function decodeSchematic(raw: unknown): Schematic | undefined {
   return Schema.decodeUnknownSync(SchematicSchema)(raw);
 }
 
+/**
+ * Decoding every manifest and schematic costs far more than Cloudflare allows
+ * a Worker to spend evaluating its module, so each file decodes the first time
+ * a definition's field is read and the result is kept for the isolate. A
+ * malformed file throws on that first read instead of at import. `deploy:check`
+ * and `agency:check` read every definition before a deploy ships.
+ */
+function lazyDefinition(manifestRaw: unknown, schematicRaw: unknown): AgencyDefinition {
+  let manifest: AgencyManifestConfig | undefined;
+  let schematic: { readonly value: Schematic | undefined } | undefined;
+  return {
+    get manifest() {
+      return (manifest ??= decodeManifest(manifestRaw));
+    },
+    get schematic() {
+      return (schematic ??= { value: decodeSchematic(schematicRaw) }).value;
+    },
+  };
+}
+
 export const agencyCatalog: readonly AgencyDefinition[] = [
-  { manifest: decodeManifest(pathManifestRaw), schematic: decodeSchematic(pathSchematicRaw) },
-  {
-    manifest: decodeManifest(metroNorthManifestRaw),
-    schematic: decodeSchematic(metroNorthSchematicRaw),
-  },
-  { manifest: decodeManifest(lirrManifestRaw), schematic: decodeSchematic(lirrSchematicRaw) },
-  { manifest: decodeManifest(kasperManifestRaw), schematic: decodeSchematic(kasperSchematicRaw) },
-  {
-    manifest: decodeManifest(sherbrookeManifestRaw),
-    schematic: decodeSchematic(sherbrookeSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(yellowknifeManifestRaw),
-    schematic: decodeSchematic(yellowknifeSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(hautSaintLaurentManifestRaw),
-    schematic: decodeSchematic(hautSaintLaurentSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(rouynNorandaManifestRaw),
-    schematic: decodeSchematic(rouynNorandaSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(saintHyacintheManifestRaw),
-    schematic: decodeSchematic(saintHyacintheSchematicRaw),
-  },
-  { manifest: decodeManifest(rtcManifestRaw), schematic: decodeSchematic(rtcSchematicRaw) },
-  { manifest: decodeManifest(stlevisManifestRaw), schematic: decodeSchematic(stlevisSchematicRaw) },
-  {
-    manifest: decodeManifest(saintJeanManifestRaw),
-    schematic: decodeSchematic(saintJeanSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(plumobileManifestRaw),
-    schematic: decodeSchematic(plumobileSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(grandePrairieManifestRaw),
-    schematic: decodeSchematic(grandePrairieSchematicRaw),
-  },
-  { manifest: decodeManifest(stoManifestRaw), schematic: decodeSchematic(stoSchematicRaw) },
-  { manifest: decodeManifest(tidalManifestRaw), schematic: decodeSchematic(tidalSchematicRaw) },
-  {
-    manifest: decodeManifest(metrobusManifestRaw),
-    schematic: decodeSchematic(metrobusSchematicRaw),
-  },
-  { manifest: decodeManifest(brandonManifestRaw), schematic: decodeSchematic(brandonSchematicRaw) },
-  {
-    manifest: decodeManifest(lethbridgeManifestRaw),
-    schematic: decodeSchematic(lethbridgeSchematicRaw),
-  },
-  { manifest: decodeManifest(codiacManifestRaw), schematic: decodeSchematic(codiacSchematicRaw) },
-  {
-    manifest: decodeManifest(whitecourtManifestRaw),
-    schematic: decodeSchematic(whitecourtSchematicRaw),
-  },
-  { manifest: decodeManifest(redDeerManifestRaw), schematic: decodeSchematic(redDeerSchematicRaw) },
-  {
-    manifest: decodeManifest(princeAlbertManifestRaw),
-    schematic: decodeSchematic(princeAlbertSchematicRaw),
-  },
-  { manifest: decodeManifest(rmwbManifestRaw), schematic: decodeSchematic(rmwbSchematicRaw) },
-  {
-    manifest: decodeManifest(fraserValleyManifestRaw),
-    schematic: decodeSchematic(fraserValleySchematicRaw),
-  },
-  {
-    manifest: decodeManifest(kitimatStikineManifestRaw),
-    schematic: decodeSchematic(kitimatStikineSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(eastKootenayManifestRaw),
-    schematic: decodeSchematic(eastKootenaySchematicRaw),
-  },
-  {
-    manifest: decodeManifest(princeRupertManifestRaw),
-    schematic: decodeSchematic(princeRupertSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(crestonValleyManifestRaw),
-    schematic: decodeSchematic(crestonValleySchematicRaw),
-  },
-  {
-    manifest: decodeManifest(westKootenayManifestRaw),
-    schematic: decodeSchematic(westKootenaySchematicRaw),
-  },
-  {
-    manifest: decodeManifest(clearwaterManifestRaw),
-    schematic: decodeSchematic(clearwaterSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(oneHundredMileHouseManifestRaw),
-    schematic: decodeSchematic(oneHundredMileHouseSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(mountWaddingtonManifestRaw),
-    schematic: decodeSchematic(mountWaddingtonSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(dawsonCreekManifestRaw),
-    schematic: decodeSchematic(dawsonCreekSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(fortStJohnManifestRaw),
-    schematic: decodeSchematic(fortStJohnSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(williamsLakeManifestRaw),
-    schematic: decodeSchematic(williamsLakeSchematicRaw),
-  },
-  { manifest: decodeManifest(merrittManifestRaw), schematic: decodeSchematic(merrittSchematicRaw) },
-  { manifest: decodeManifest(quesnelManifestRaw), schematic: decodeSchematic(quesnelSchematicRaw) },
-  {
-    manifest: decodeManifest(smithersManifestRaw),
-    schematic: decodeSchematic(smithersSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(northOkanaganManifestRaw),
-    schematic: decodeSchematic(northOkanaganSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(southOkanaganManifestRaw),
-    schematic: decodeSchematic(southOkanaganSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(revelstokeManifestRaw),
-    schematic: decodeSchematic(revelstokeSchematicRaw),
-  },
+  lazyDefinition(pathManifestRaw, pathSchematicRaw),
+  lazyDefinition(metroNorthManifestRaw, metroNorthSchematicRaw),
+  lazyDefinition(lirrManifestRaw, lirrSchematicRaw),
+  lazyDefinition(kasperManifestRaw, kasperSchematicRaw),
+  lazyDefinition(sherbrookeManifestRaw, sherbrookeSchematicRaw),
+  lazyDefinition(yellowknifeManifestRaw, yellowknifeSchematicRaw),
+  lazyDefinition(hautSaintLaurentManifestRaw, hautSaintLaurentSchematicRaw),
+  lazyDefinition(rouynNorandaManifestRaw, rouynNorandaSchematicRaw),
+  lazyDefinition(saintHyacintheManifestRaw, saintHyacintheSchematicRaw),
+  lazyDefinition(rtcManifestRaw, rtcSchematicRaw),
+  lazyDefinition(stlevisManifestRaw, stlevisSchematicRaw),
+  lazyDefinition(saintJeanManifestRaw, saintJeanSchematicRaw),
+  lazyDefinition(plumobileManifestRaw, plumobileSchematicRaw),
+  lazyDefinition(grandePrairieManifestRaw, grandePrairieSchematicRaw),
+  lazyDefinition(stoManifestRaw, stoSchematicRaw),
+  lazyDefinition(tidalManifestRaw, tidalSchematicRaw),
+  lazyDefinition(metrobusManifestRaw, metrobusSchematicRaw),
+  lazyDefinition(brandonManifestRaw, brandonSchematicRaw),
+  lazyDefinition(lethbridgeManifestRaw, lethbridgeSchematicRaw),
+  lazyDefinition(codiacManifestRaw, codiacSchematicRaw),
+  lazyDefinition(whitecourtManifestRaw, whitecourtSchematicRaw),
+  lazyDefinition(redDeerManifestRaw, redDeerSchematicRaw),
+  lazyDefinition(princeAlbertManifestRaw, princeAlbertSchematicRaw),
+  lazyDefinition(rmwbManifestRaw, rmwbSchematicRaw),
+  lazyDefinition(fraserValleyManifestRaw, fraserValleySchematicRaw),
+  lazyDefinition(kitimatStikineManifestRaw, kitimatStikineSchematicRaw),
+  lazyDefinition(eastKootenayManifestRaw, eastKootenaySchematicRaw),
+  lazyDefinition(princeRupertManifestRaw, princeRupertSchematicRaw),
+  lazyDefinition(crestonValleyManifestRaw, crestonValleySchematicRaw),
+  lazyDefinition(westKootenayManifestRaw, westKootenaySchematicRaw),
+  lazyDefinition(clearwaterManifestRaw, clearwaterSchematicRaw),
+  lazyDefinition(oneHundredMileHouseManifestRaw, oneHundredMileHouseSchematicRaw),
+  lazyDefinition(mountWaddingtonManifestRaw, mountWaddingtonSchematicRaw),
+  lazyDefinition(dawsonCreekManifestRaw, dawsonCreekSchematicRaw),
+  lazyDefinition(fortStJohnManifestRaw, fortStJohnSchematicRaw),
+  lazyDefinition(williamsLakeManifestRaw, williamsLakeSchematicRaw),
+  lazyDefinition(merrittManifestRaw, merrittSchematicRaw),
+  lazyDefinition(quesnelManifestRaw, quesnelSchematicRaw),
+  lazyDefinition(smithersManifestRaw, smithersSchematicRaw),
+  lazyDefinition(northOkanaganManifestRaw, northOkanaganSchematicRaw),
+  lazyDefinition(southOkanaganManifestRaw, southOkanaganSchematicRaw),
+  lazyDefinition(revelstokeManifestRaw, revelstokeSchematicRaw),
 
-  {
-    manifest: decodeManifest(saguenayManifestRaw),
-    schematic: decodeSchematic(saguenaySchematicRaw),
-  },
-  {
-    manifest: decodeManifest(stcPierreDeSaurelManifestRaw),
-    schematic: decodeSchematic(stcPierreDeSaurelSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(frederictonManifestRaw),
-    schematic: decodeSchematic(frederictonSchematicRaw),
-  },
+  lazyDefinition(saguenayManifestRaw, saguenaySchematicRaw),
+  lazyDefinition(stcPierreDeSaurelManifestRaw, stcPierreDeSaurelSchematicRaw),
+  lazyDefinition(frederictonManifestRaw, frederictonSchematicRaw),
 
-  {
-    manifest: decodeManifest(pembertonManifestRaw),
-    schematic: decodeSchematic(pembertonSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(squamishManifestRaw),
-    schematic: decodeSchematic(squamishSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(whistlerManifestRaw),
-    schematic: decodeSchematic(whistlerSchematicRaw),
-  },
-  { manifest: decodeManifest(halifaxManifestRaw), schematic: decodeSchematic(halifaxSchematicRaw) },
-  {
-    manifest: decodeManifest(winnipegManifestRaw),
-    schematic: decodeSchematic(winnipegSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(whitehorseManifestRaw),
-    schematic: decodeSchematic(whitehorseSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(ashcroftManifestRaw),
-    schematic: decodeSchematic(ashcroftSchematicRaw),
-  },
-  { manifest: decodeManifest(t3ManifestRaw), schematic: decodeSchematic(t3SchematicRaw) },
-  {
-    manifest: decodeManifest(kamloopsManifestRaw),
-    schematic: decodeSchematic(kamloopsSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(sunshineCoastManifestRaw),
-    schematic: decodeSchematic(sunshineCoastSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(powellRiverManifestRaw),
-    schematic: decodeSchematic(powellRiverSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(saltSpringIslandManifestRaw),
-    schematic: decodeSchematic(saltSpringIslandSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(campbellRiverManifestRaw),
-    schematic: decodeSchematic(campbellRiverSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(comoxValleyManifestRaw),
-    schematic: decodeSchematic(comoxValleySchematicRaw),
-  },
-  {
-    manifest: decodeManifest(cowichanValleyManifestRaw),
-    schematic: decodeSchematic(cowichanValleySchematicRaw),
-  },
-  {
-    manifest: decodeManifest(portAlberniManifestRaw),
-    schematic: decodeSchematic(portAlberniSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(westCoastManifestRaw),
-    schematic: decodeSchematic(westCoastSchematicRaw),
-  },
-  { manifest: decodeManifest(nanaimoManifestRaw), schematic: decodeSchematic(nanaimoSchematicRaw) },
-  { manifest: decodeManifest(kelownaManifestRaw), schematic: decodeSchematic(kelownaSchematicRaw) },
-  { manifest: decodeManifest(exoManifestRaw), schematic: decodeSchematic(exoSchematicRaw) },
-  { manifest: decodeManifest(stlManifestRaw), schematic: decodeSchematic(stlSchematicRaw) },
-  { manifest: decodeManifest(rtlManifestRaw), schematic: decodeSchematic(rtlSchematicRaw) },
+  lazyDefinition(pembertonManifestRaw, pembertonSchematicRaw),
+  lazyDefinition(squamishManifestRaw, squamishSchematicRaw),
+  lazyDefinition(whistlerManifestRaw, whistlerSchematicRaw),
+  lazyDefinition(halifaxManifestRaw, halifaxSchematicRaw),
+  lazyDefinition(winnipegManifestRaw, winnipegSchematicRaw),
+  lazyDefinition(whitehorseManifestRaw, whitehorseSchematicRaw),
+  lazyDefinition(ashcroftManifestRaw, ashcroftSchematicRaw),
+  lazyDefinition(t3ManifestRaw, t3SchematicRaw),
+  lazyDefinition(kamloopsManifestRaw, kamloopsSchematicRaw),
+  lazyDefinition(sunshineCoastManifestRaw, sunshineCoastSchematicRaw),
+  lazyDefinition(powellRiverManifestRaw, powellRiverSchematicRaw),
+  lazyDefinition(saltSpringIslandManifestRaw, saltSpringIslandSchematicRaw),
+  lazyDefinition(campbellRiverManifestRaw, campbellRiverSchematicRaw),
+  lazyDefinition(comoxValleyManifestRaw, comoxValleySchematicRaw),
+  lazyDefinition(cowichanValleyManifestRaw, cowichanValleySchematicRaw),
+  lazyDefinition(portAlberniManifestRaw, portAlberniSchematicRaw),
+  lazyDefinition(westCoastManifestRaw, westCoastSchematicRaw),
+  lazyDefinition(nanaimoManifestRaw, nanaimoSchematicRaw),
+  lazyDefinition(kelownaManifestRaw, kelownaSchematicRaw),
+  lazyDefinition(exoManifestRaw, exoSchematicRaw),
+  lazyDefinition(stlManifestRaw, stlSchematicRaw),
+  lazyDefinition(rtlManifestRaw, rtlSchematicRaw),
 
-  { manifest: decodeManifest(stmManifestRaw), schematic: decodeSchematic(stmSchematicRaw) },
-  {
-    manifest: decodeManifest(victoriaManifestRaw),
-    schematic: decodeSchematic(victoriaSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(bcFerriesManifestRaw),
-    schematic: decodeSchematic(bcFerriesSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(translinkManifestRaw),
-    schematic: decodeSchematic(translinkSchematicRaw),
-  },
-  { manifest: decodeManifest(roamManifestRaw), schematic: decodeSchematic(roamSchematicRaw) },
-  { manifest: decodeManifest(etsManifestRaw), schematic: decodeSchematic(etsSchematicRaw) },
-  {
-    manifest: decodeManifest(princeGeorgeManifestRaw),
-    schematic: decodeSchematic(princeGeorgeSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(medicineHatTransitManifestRaw),
-    schematic: decodeSchematic(medicineHatTransitSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(saskatoonTransitManifestRaw),
-    schematic: decodeSchematic(saskatoonTransitSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(reginaTransitManifestRaw),
-    schematic: decodeSchematic(reginaTransitSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(taclInterManifestRaw),
-    schematic: decodeSchematic(taclInterSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(busMontTremblantManifestRaw),
-    schematic: decodeSchematic(busMontTremblantSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(stAlbertTransitManifestRaw),
-    schematic: decodeSchematic(stAlbertTransitSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(strathconaCountyTransitManifestRaw),
-    schematic: decodeSchematic(strathconaCountyTransitSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(spruceGroveTransitManifestRaw),
-    schematic: decodeSchematic(spruceGroveTransitSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(fortSaskatchewanTransitManifestRaw),
-    schematic: decodeSchematic(fortSaskatchewanTransitSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(calgaryTransitManifestRaw),
-    schematic: decodeSchematic(calgaryTransitSchematicRaw),
-  },
-  { manifest: decodeManifest(midPenManifestRaw), schematic: decodeSchematic(midPenSchematicRaw) },
-  { manifest: decodeManifest(rideCkManifestRaw), schematic: decodeSchematic(rideCkSchematicRaw) },
-  { manifest: decodeManifest(lindsayManifestRaw), schematic: decodeSchematic(lindsaySchematicRaw) },
-  {
-    manifest: decodeManifest(temiskamingManifestRaw),
-    schematic: decodeSchematic(temiskamingSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(owenSoundManifestRaw),
-    schematic: decodeSchematic(owenSoundSchematicRaw),
-  },
-  { manifest: decodeManifest(orilliaManifestRaw), schematic: decodeSchematic(orilliaSchematicRaw) },
-  {
-    manifest: decodeManifest(stThomasManifestRaw),
-    schematic: decodeSchematic(stThomasSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(cornwallManifestRaw),
-    schematic: decodeSchematic(cornwallSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(ontarioNorthlandManifestRaw),
-    schematic: decodeSchematic(ontarioNorthlandSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(stratfordManifestRaw),
-    schematic: decodeSchematic(stratfordSchematicRaw),
-  },
-  { manifest: decodeManifest(sarniaManifestRaw), schematic: decodeSchematic(sarniaSchematicRaw) },
-  { manifest: decodeManifest(timminsManifestRaw), schematic: decodeSchematic(timminsSchematicRaw) },
-  { manifest: decodeManifest(saultManifestRaw), schematic: decodeSchematic(saultSchematicRaw) },
-  {
-    manifest: decodeManifest(peterboroughManifestRaw),
-    schematic: decodeSchematic(peterboroughSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(bellevilleManifestRaw),
-    schematic: decodeSchematic(bellevilleSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(brantfordManifestRaw),
-    schematic: decodeSchematic(brantfordSchematicRaw),
-  },
-  { manifest: decodeManifest(windsorManifestRaw), schematic: decodeSchematic(windsorSchematicRaw) },
-  {
-    manifest: decodeManifest(orangevilleManifestRaw),
-    schematic: decodeSchematic(orangevilleSchematicRaw),
-  },
-  { manifest: decodeManifest(linxManifestRaw), schematic: decodeSchematic(linxSchematicRaw) },
-  { manifest: decodeManifest(govaManifestRaw), schematic: decodeSchematic(govaSchematicRaw) },
-  {
-    manifest: decodeManifest(thunderBayManifestRaw),
-    schematic: decodeSchematic(thunderBaySchematicRaw),
-  },
-  { manifest: decodeManifest(nrtManifestRaw), schematic: decodeSchematic(nrtSchematicRaw) },
-  {
-    manifest: decodeManifest(northBayManifestRaw),
-    schematic: decodeSchematic(northBaySchematicRaw),
-  },
-  { manifest: decodeManifest(barrieManifestRaw), schematic: decodeSchematic(barrieSchematicRaw) },
-  { manifest: decodeManifest(ttcManifestRaw), schematic: decodeSchematic(ttcSchematicRaw) },
-  { manifest: decodeManifest(goManifestRaw), schematic: decodeSchematic(goSchematicRaw) },
-  {
-    manifest: decodeManifest(kingstonManifestRaw),
-    schematic: decodeSchematic(kingstonSchematicRaw),
-  },
-  { manifest: decodeManifest(yrtManifestRaw), schematic: decodeSchematic(yrtSchematicRaw) },
-  {
-    manifest: decodeManifest(hamiltonManifestRaw),
-    schematic: decodeSchematic(hamiltonSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(burlingtonManifestRaw),
-    schematic: decodeSchematic(burlingtonSchematicRaw),
-  },
-  { manifest: decodeManifest(miwayManifestRaw), schematic: decodeSchematic(miwaySchematicRaw) },
-  {
-    manifest: decodeManifest(bramptonManifestRaw),
-    schematic: decodeSchematic(bramptonSchematicRaw),
-  },
-  { manifest: decodeManifest(miltonManifestRaw), schematic: decodeSchematic(miltonSchematicRaw) },
-  { manifest: decodeManifest(drtManifestRaw), schematic: decodeSchematic(drtSchematicRaw) },
-  { manifest: decodeManifest(grtManifestRaw), schematic: decodeSchematic(grtSchematicRaw) },
-  {
-    manifest: decodeManifest(oakvilleManifestRaw),
-    schematic: decodeSchematic(oakvilleSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(ocTranspoManifestRaw),
-    schematic: decodeSchematic(ocTranspoSchematicRaw),
-  },
-  { manifest: decodeManifest(viaManifestRaw), schematic: decodeSchematic(viaSchematicRaw) },
-  { manifest: decodeManifest(ltcManifestRaw), schematic: decodeSchematic(ltcSchematicRaw) },
-  { manifest: decodeManifest(guelphManifestRaw), schematic: decodeSchematic(guelphSchematicRaw) },
-  {
-    manifest: decodeManifest(amtrakManifestRaw),
-    schematic: decodeSchematic(amtrakSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(flixbusCaManifestRaw),
-    schematic: decodeSchematic(flixbusCaSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(flixbusUsManifestRaw),
-    schematic: decodeSchematic(flixbusUsSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(mtaSubwayManifestRaw),
-    schematic: decodeSchematic(mtaSubwaySchematicRaw),
-  },
-  { manifest: decodeManifest(mtaBusManifestRaw), schematic: decodeSchematic(mtaBusSchematicRaw) },
-  { manifest: decodeManifest(lynxManifestRaw), schematic: decodeSchematic(lynxSchematicRaw) },
-  {
-    manifest: decodeManifest(mckinneyAvenueStreetcarManifestRaw),
-    schematic: decodeSchematic(mckinneyAvenueStreetcarSchematicRaw),
-  },
-  { manifest: decodeManifest(pstaManifestRaw), schematic: decodeSchematic(pstaSchematicRaw) },
-  {
-    manifest: decodeManifest(southwestTransitManifestRaw),
-    schematic: decodeSchematic(southwestTransitSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(triRailManifestRaw),
-    schematic: decodeSchematic(triRailSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(cobblincManifestRaw),
-    schematic: decodeSchematic(cobblincSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(pasadenaTransitManifestRaw),
-    schematic: decodeSchematic(pasadenaTransitSchematicRaw),
-  },
-  { manifest: decodeManifest(goapexManifestRaw), schematic: decodeSchematic(goapexSchematicRaw) },
-  { manifest: decodeManifest(wegoManifestRaw), schematic: decodeSchematic(wegoSchematicRaw) },
-  {
-    manifest: decodeManifest(culverCitybusManifestRaw),
-    schematic: decodeSchematic(culverCitybusSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(fairfaxConnectorManifestRaw),
-    schematic: decodeSchematic(fairfaxConnectorSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(samtransManifestRaw),
-    schematic: decodeSchematic(samtransSchematicRaw),
-  },
-  {
-    manifest: decodeManifest(bartManifestRaw),
-    schematic: decodeSchematic(bartSchematicRaw),
-  },
+  lazyDefinition(stmManifestRaw, stmSchematicRaw),
+  lazyDefinition(victoriaManifestRaw, victoriaSchematicRaw),
+  lazyDefinition(bcFerriesManifestRaw, bcFerriesSchematicRaw),
+  lazyDefinition(translinkManifestRaw, translinkSchematicRaw),
+  lazyDefinition(roamManifestRaw, roamSchematicRaw),
+  lazyDefinition(etsManifestRaw, etsSchematicRaw),
+  lazyDefinition(princeGeorgeManifestRaw, princeGeorgeSchematicRaw),
+  lazyDefinition(medicineHatTransitManifestRaw, medicineHatTransitSchematicRaw),
+  lazyDefinition(saskatoonTransitManifestRaw, saskatoonTransitSchematicRaw),
+  lazyDefinition(reginaTransitManifestRaw, reginaTransitSchematicRaw),
+  lazyDefinition(taclInterManifestRaw, taclInterSchematicRaw),
+  lazyDefinition(busMontTremblantManifestRaw, busMontTremblantSchematicRaw),
+  lazyDefinition(stAlbertTransitManifestRaw, stAlbertTransitSchematicRaw),
+  lazyDefinition(strathconaCountyTransitManifestRaw, strathconaCountyTransitSchematicRaw),
+  lazyDefinition(spruceGroveTransitManifestRaw, spruceGroveTransitSchematicRaw),
+  lazyDefinition(fortSaskatchewanTransitManifestRaw, fortSaskatchewanTransitSchematicRaw),
+  lazyDefinition(calgaryTransitManifestRaw, calgaryTransitSchematicRaw),
+  lazyDefinition(midPenManifestRaw, midPenSchematicRaw),
+  lazyDefinition(rideCkManifestRaw, rideCkSchematicRaw),
+  lazyDefinition(lindsayManifestRaw, lindsaySchematicRaw),
+  lazyDefinition(temiskamingManifestRaw, temiskamingSchematicRaw),
+  lazyDefinition(owenSoundManifestRaw, owenSoundSchematicRaw),
+  lazyDefinition(orilliaManifestRaw, orilliaSchematicRaw),
+  lazyDefinition(stThomasManifestRaw, stThomasSchematicRaw),
+  lazyDefinition(cornwallManifestRaw, cornwallSchematicRaw),
+  lazyDefinition(ontarioNorthlandManifestRaw, ontarioNorthlandSchematicRaw),
+  lazyDefinition(stratfordManifestRaw, stratfordSchematicRaw),
+  lazyDefinition(sarniaManifestRaw, sarniaSchematicRaw),
+  lazyDefinition(timminsManifestRaw, timminsSchematicRaw),
+  lazyDefinition(saultManifestRaw, saultSchematicRaw),
+  lazyDefinition(peterboroughManifestRaw, peterboroughSchematicRaw),
+  lazyDefinition(bellevilleManifestRaw, bellevilleSchematicRaw),
+  lazyDefinition(brantfordManifestRaw, brantfordSchematicRaw),
+  lazyDefinition(windsorManifestRaw, windsorSchematicRaw),
+  lazyDefinition(orangevilleManifestRaw, orangevilleSchematicRaw),
+  lazyDefinition(linxManifestRaw, linxSchematicRaw),
+  lazyDefinition(govaManifestRaw, govaSchematicRaw),
+  lazyDefinition(thunderBayManifestRaw, thunderBaySchematicRaw),
+  lazyDefinition(nrtManifestRaw, nrtSchematicRaw),
+  lazyDefinition(northBayManifestRaw, northBaySchematicRaw),
+  lazyDefinition(barrieManifestRaw, barrieSchematicRaw),
+  lazyDefinition(ttcManifestRaw, ttcSchematicRaw),
+  lazyDefinition(goManifestRaw, goSchematicRaw),
+  lazyDefinition(kingstonManifestRaw, kingstonSchematicRaw),
+  lazyDefinition(yrtManifestRaw, yrtSchematicRaw),
+  lazyDefinition(hamiltonManifestRaw, hamiltonSchematicRaw),
+  lazyDefinition(burlingtonManifestRaw, burlingtonSchematicRaw),
+  lazyDefinition(miwayManifestRaw, miwaySchematicRaw),
+  lazyDefinition(bramptonManifestRaw, bramptonSchematicRaw),
+  lazyDefinition(miltonManifestRaw, miltonSchematicRaw),
+  lazyDefinition(drtManifestRaw, drtSchematicRaw),
+  lazyDefinition(grtManifestRaw, grtSchematicRaw),
+  lazyDefinition(oakvilleManifestRaw, oakvilleSchematicRaw),
+  lazyDefinition(ocTranspoManifestRaw, ocTranspoSchematicRaw),
+  lazyDefinition(viaManifestRaw, viaSchematicRaw),
+  lazyDefinition(ltcManifestRaw, ltcSchematicRaw),
+  lazyDefinition(guelphManifestRaw, guelphSchematicRaw),
+  lazyDefinition(amtrakManifestRaw, amtrakSchematicRaw),
+  lazyDefinition(flixbusCaManifestRaw, flixbusCaSchematicRaw),
+  lazyDefinition(flixbusUsManifestRaw, flixbusUsSchematicRaw),
+  lazyDefinition(mtaSubwayManifestRaw, mtaSubwaySchematicRaw),
+  lazyDefinition(mtaBusManifestRaw, mtaBusSchematicRaw),
+  lazyDefinition(lynxManifestRaw, lynxSchematicRaw),
+  lazyDefinition(mckinneyAvenueStreetcarManifestRaw, mckinneyAvenueStreetcarSchematicRaw),
+  lazyDefinition(pstaManifestRaw, pstaSchematicRaw),
+  lazyDefinition(southwestTransitManifestRaw, southwestTransitSchematicRaw),
+  lazyDefinition(triRailManifestRaw, triRailSchematicRaw),
+  lazyDefinition(cobblincManifestRaw, cobblincSchematicRaw),
+  lazyDefinition(pasadenaTransitManifestRaw, pasadenaTransitSchematicRaw),
+  lazyDefinition(goapexManifestRaw, goapexSchematicRaw),
+  lazyDefinition(wegoManifestRaw, wegoSchematicRaw),
+  lazyDefinition(culverCitybusManifestRaw, culverCitybusSchematicRaw),
+  lazyDefinition(fairfaxConnectorManifestRaw, fairfaxConnectorSchematicRaw),
+  lazyDefinition(samtransManifestRaw, samtransSchematicRaw),
+  lazyDefinition(bartManifestRaw, bartSchematicRaw),
 ];
