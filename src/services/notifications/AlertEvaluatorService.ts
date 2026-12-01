@@ -13,7 +13,11 @@ import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages"
 import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import { alertStationReferences } from "~/domain/stationAlerts";
 import { periodsForAlert } from "~/domain/alerts/periods";
-import { isNetworkDisruption, isSevereNetworkDisruption } from "~/domain/networkAlerts";
+import {
+  isCurrentDisruption,
+  isNetworkDisruption,
+  isSevereNetworkDisruption,
+} from "~/domain/networkAlerts";
 import {
   canonicalAlertRouteId,
   riderLineName,
@@ -554,6 +558,33 @@ function alertReachesTarget(
 function isUnplacedTripNotice(alert: AgencyAlert): boolean {
   return (
     alert.scope === "trip" && !alert.affectedRouteIds?.length && !alert.affectedLineIds?.length
+  );
+}
+
+/**
+ * Whether a current disruption, of any severity, may still affect what a row's all-clear
+ * names. Holds have already kept back the all-clear for the severe and held notices
+ * they cover, so this only chooses its wording.
+ */
+function mayStillDisrupt(
+  alert: AgencyAlert,
+  delivery: AlertDeliveryRecord,
+  subscription: PushSubscriptionRecord,
+  agencyId: string,
+  routeIdNormalization?: RouteIdNormalization,
+): boolean {
+  if (!isCurrentDisruption(alert)) return false;
+  const matches = (rider: PushSubscriptionRecord) =>
+    doesAlertMatchSubscription(alert, rider, agencyId, routeIdNormalization).matches;
+  // A row with no target may stand for any of the rider's favourites.
+  if (!delivery.lineId && !delivery.routeId) return matches(subscription);
+  return (
+    isUnplacedTripNotice(alert) ||
+    alertReachesTarget(alert, delivery, routeIdNormalization) ||
+    // A line row may come from a favourite station that a notice naming no line still names.
+    (delivery.lineId !== undefined &&
+      !alert.affectedLineIds?.length &&
+      matches({ ...subscription, favouriteLines: [], favouriteSurfaceRoutes: [] }))
   );
 }
 
@@ -1993,11 +2024,22 @@ export function createLiveAlertEvaluatorService(
                           }))
                         : notificationCopy.recovery.genericTarget;
 
+                    const isQualified = snapshot.alerts.some((alert) =>
+                      mayStillDisrupt(
+                        alert,
+                        prevDelivery,
+                        sub,
+                        snapshot.agencyId,
+                        evaluationOptions.routeIdNormalization,
+                      ),
+                    );
+                    const { title, body, qualifiedTitle, delaysRemainBody } =
+                      notificationCopy.recovery;
                     const recoveryPayload: PushPayload = {
-                      title: formatLocaleMessage(notificationCopy.recovery.title, {
+                      title: formatLocaleMessage(isQualified ? qualifiedTitle : title, {
                         target: targetLabel,
                       }),
-                      body: formatLocaleMessage(notificationCopy.recovery.body, {
+                      body: formatLocaleMessage(isQualified ? delaysRemainBody : body, {
                         target: targetLabel,
                       }),
                       tag: `transit-alert-${snapshot.agencyId}-${prevDelivery.incidentKey}`,

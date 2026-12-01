@@ -374,10 +374,28 @@ outstanding row for the target, such as the second notice on a route, will send
 the all-clear. Rows for one target that end together send one all-clear and close
 the rest. One all-clear also closes every row with its incident key. A row that
 was never held is silenced when its incident ends while a severe network
-disruption is current. A delivery with no line or route is also silenced while any
-network disruption, degraded included, is current or any severe alert still
-matches the subscriber. A silenced row gets no later all-clear, and a recurrence
-pushes again.
+disruption is current, if it is in the recipient's language. A delivery with no
+line or route is also silenced while any network disruption, degraded included,
+is current or any severe alert still matches the subscriber. A silenced row gets
+no later all-clear, and a recurrence pushes again.
+
+A row in the recipient's previous language that has left the severe set, but that
+a severe notice keeps for its target, is recorded as held instead. A row with no
+line or route and no declared identity is kept by any severe notice, a network
+suspension included. It suppresses nothing and sends nothing in the new
+language, and a recipient who changes back while it is still held gets its
+all-clear. A complete read in another language closes it once nothing keeps it.
+
+An all-clear reports normal service only when no current disruption, degraded
+ones included, may still affect what it names. Otherwise it is titled "Service
+Update" and says the severe disruption has ended but delays may remain. A row
+with a line or route counts a notice reaching it, any network notice, and a
+trip-only notice naming no route or line. A line row also counts a notice that
+names no line but names one of the recipient's favourite stations. A row with no
+line or route counts a notice matching any favourite. Upcoming and accessibility
+notices do not count. A severe notice reaching the line or route holds the
+all-clear, so no wording announces a second severe disruption. The wording never
+changes whether or when an all-clear is sent.
 
 Recovery requires a complete live snapshot. A partial read means coverage is
 incomplete: a source declares `coverage: "partial"`, a feed dropped malformed

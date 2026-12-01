@@ -15,6 +15,8 @@ export interface LocaleMessages {
       readonly genericTarget: string;
       readonly title: string;
       readonly body: string;
+      readonly qualifiedTitle: string;
+      readonly delaysRemainBody: string;
     };
   };
 }
@@ -36,6 +38,8 @@ export const LOCALE_MESSAGES = {
         genericTarget: "Transit service",
         title: "✅ Service Resumed: {target}",
         body: "Normal service has resumed on {target}.",
+        qualifiedTitle: "⚠️ Service Update: {target}",
+        delaysRemainBody: "The severe disruption on {target} has ended; delays may remain.",
       },
     },
   },
@@ -54,6 +58,9 @@ export const LOCALE_MESSAGES = {
         genericTarget: "Service de transport",
         title: "✅ Service rétabli : {target}",
         body: "Le service normal a repris sur {target}.",
+        qualifiedTitle: "⚠️ Mise à jour du service : {target}",
+        delaysRemainBody:
+          "{target} : la perturbation majeure est terminée, mais des retards sont encore possibles.",
       },
     },
   },
