@@ -431,10 +431,17 @@ export function getStationOverallStatus(
   const severeAlerts = relevantAlerts.filter((alert) => alert.severity === "severe");
   if (severeAlerts.length > 0) {
     if (stationLines && stationLines.length > 1) {
-      const routesForStation = (alert: AgencyAlert): readonly string[] =>
-        stationId && !isSevereNetworkDisruption(alert)
-          ? alertStationRouteImpact(alert, stationId, stationName).routeIds
-          : alertTargetRoutes(alert);
+      const routesForStation = (alert: AgencyAlert): readonly string[] => {
+        const alertRoutes = alertTargetRoutes(alert);
+        if (!stationId) return alertRoutes;
+        const impact = alertStationRouteImpact(alert, stationId, stationName);
+        if (!isSevereNetworkDisruption(alert)) return impact.routeIds;
+        if (!impact.matched) return alertRoutes;
+        // Network scope must not lighten a station the notice names, so no routes stays station-wide.
+        return alertRoutes.length === 0 || impact.routeIds.length === 0
+          ? []
+          : [...alertRoutes, ...impact.routeIds];
+      };
       const hasStationWideSevere = severeAlerts.some(
         (alert) => routesForStation(alert).length === 0,
       );

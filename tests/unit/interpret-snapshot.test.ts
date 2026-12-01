@@ -827,6 +827,164 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     );
   });
 
+  const stopTies: [string, Partial<GenericAlert>][] = [
+    [
+      "a source mark and stop target",
+      { stopScoped: true, affectedStations: ["1700"], targets: [{ stopId: "1700" }] },
+    ],
+    ["a source mark alone", { stopScoped: true }],
+    ["a listed stop", { affectedStations: ["1700"] }],
+    ["a stop selector", { targets: [{ stopId: "1700", routeId: "blue" }] }],
+  ];
+
+  it.each(stopTies)("takes a network-wide suspension tied by %s to every rider", (_, tie) => {
+    const rider = {
+      favouriteLines: [{ agencyId: "metro", lineId: "red" }],
+      favouriteStations: [],
+      favouriteSurfaceRoutes: [],
+    } as unknown as PushSubscriptionRecord;
+    for (const routeIds of [undefined, ["blue"]]) {
+      const snapshot = interpretRecords([
+        {
+          title: "(1700) Stop Closure",
+          description: "All routes suspended",
+          routeIds,
+          ...tie,
+        },
+      ]);
+      const alert = snapshot.alerts[0]!;
+
+      expect(alert).toMatchObject({ scope: "network", severity: "severe" });
+      expect(deriveLineStatuses(snapshot.alerts, ["red"]).red?.severity).toBe("severe");
+      expect(doesAlertMatchSubscription(alert, rider, "metro").matches).toBe(true);
+    }
+  });
+
+  it.each([
+    "All routes are suspended",
+    "All Metro service is cancelled",
+    "All bus and ferry services have been canceled",
+    "We are suspending all trips",
+    "Service is suspended system-wide",
+    "Buses are not running system-wide",
+    "No service on all routes",
+    "Buses won’t run on the entire network",
+    "Transit service has been halted",
+    "Every route is shut down",
+    "Tous les circuits sont annulés",
+    "Service interrompu sur l’ensemble du réseau",
+  ])("widens a stop-marked notice saying '%s'", (description) => {
+    const snapshot = interpretRecords([
+      { title: "Stop notice", description, stopScoped: true, effect: "NO_SERVICE" },
+    ]);
+
+    expect(snapshot.alerts[0]).toMatchObject({ scope: "network", severity: "severe" });
+  });
+
+  it.each([
+    "Stop temporarily closed",
+    "Service to this stop is suspended",
+    "Stop closed. All routes will use the temporary stop",
+    "All routes continue to run; this stop is cancelled",
+    "Metro Transit Service Update: this stop is cancelled",
+    "Tous les circuits utilisent l’arrêt temporaire",
+  ])("keeps a stop-marked notice saying '%s' at the station", (description) => {
+    const snapshot = interpretRecords([
+      { title: "Stop notice", description, stopScoped: true, effect: "NO_SERVICE" },
+    ]);
+
+    expect(snapshot.alerts[0]?.scope).toBe("station");
+  });
+
+  it("widens a stop notice when only a merged copy says all routes are suspended", () => {
+    const copy = { title: "Stop closure", stopScoped: true, affectedStations: ["1700"] };
+    const snapshot = interpretRecords([
+      { ...copy, description: "Use the next stop" },
+      { ...copy, description: "All routes suspended" },
+    ]);
+
+    expect(snapshot.alerts.map((alert) => alert.scope)).toEqual(["network"]);
+  });
+
+  it("does not cap a network-wide suspension that selects one bay", () => {
+    const snapshot = interpretRecords(
+      [{ title: "All routes suspended", effect: "NO_SERVICE", affectedStations: ["bay-1"] }],
+      { stationIndex: [twoBayHub] },
+    );
+
+    expect(snapshot.alerts[0]).toMatchObject({ scope: "network", severity: "severe" });
+  });
+
+  it("keeps cancelled departures trip scoped when the notice says all trips", () => {
+    const snapshot = interpretRecords([
+      {
+        title: "All trips cancelled",
+        effect: "NO_SERVICE",
+        tripScoped: true,
+        affectedStations: ["1700"],
+      },
+    ]);
+
+    expect(snapshot.alerts[0]).toMatchObject({ scope: "trip", severity: "degraded" });
+  });
+
+  it.each([
+    "No cancellations on all routes today",
+    "There are no major service disruptions system-wide",
+    "All routes: no service changes this holiday",
+    "Not all routes are suspended",
+    "All routes are running and none are cancelled",
+    "All routes are not suspended",
+    "All trips won’t be cancelled",
+    "All routes are no longer suspended",
+    "Aucune annulation sur l’ensemble du réseau",
+    "Tous les circuits circulent normalement, aucune interruption",
+    "Tous les circuits ne sont pas suspendus",
+    "Fare payment is suspended system-wide",
+    "All bus fares are cancelled for election day",
+    "We are suspending all fares system-wide",
+  ])("keeps a stop-marked notice without a service loss at the station: '%s'", (description) => {
+    const snapshot = interpretRecords([
+      { title: "Stop notice", description, stopScoped: true, effect: "NO_SERVICE" },
+    ]);
+
+    expect(snapshot.alerts[0]?.scope).toBe("station");
+  });
+
+  it.each([
+    "No fare changes, but all routes are suspended",
+    "All routes suspended, fares are cancelled",
+    "All routes and fares are suspended",
+    "All fare-free service suspended",
+    "Not suspended last week, all routes are suspended today",
+    "No cancellations expected until all service is halted",
+    "No service on all routes until further notice",
+    "La société suspend tous les services",
+    "All service and all fares are suspended",
+    "All service and monthly fares are suspended",
+    "We have suspended all bus fares and all routes",
+    "All routes suspended fares will be refunded",
+    "We are suspending fare payments and all routes",
+  ])("widens a stop-marked notice that still states a loss: '%s'", (description) => {
+    const snapshot = interpretRecords([
+      { title: "Stop notice", description, stopScoped: true, effect: "NO_SERVICE" },
+    ]);
+
+    expect(snapshot.alerts[0]?.scope).toBe("network");
+  });
+
+  it("widens a stop notice when only a translation says all routes are suspended", () => {
+    const snapshot = interpretRecords([
+      {
+        title: "Avis",
+        stopScoped: true,
+        sourceTranslations: [{ field: "description", text: "All routes suspended" }],
+      },
+    ]);
+
+    expect(snapshot.alerts[0]?.scope).toBe("network");
+  });
+
   const reachSchematic = makeStationSchematic(["Elm Street", "Oak Park"], "blue");
   const reach: Partial<InterpretSnapshotOptions> = {
     ...identifiedStops,
@@ -1062,6 +1220,45 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
       }
     },
   );
+
+  const allSuspended = { title: "All routes suspended", effect: "NO_SERVICE" };
+
+  it("widens a segment that two listed stops alone bound", () => {
+    const snapshot = interpretRecords([{ ...allSuspended, affectedStations: spanEnds }], reach);
+
+    expect(snapshot.alerts[0]?.scope).toBe("network");
+  });
+
+  it.each<[string, Partial<GenericAlert>]>([
+    ["both published ends", { fromStationId: "Elm Street", toStationId: "Oak Park" }],
+    ["a published start", { fromStationId: "Elm Street", affectedStations: spanEnds }],
+    ["a published end", { toStationId: "Oak Park", affectedStations: spanEnds }],
+    ["a span in its wording", { title: "All trains suspended between Elm Street and Oak Park" }],
+  ])("keeps the segment of an all-routes notice with %s", (_, span) => {
+    const snapshot = interpretRecords([{ ...allSuspended, ...span }], reach);
+
+    expect(snapshot.alerts[0]?.scope).toBe("segment");
+  });
+
+  const elmStreetCard = (records: readonly Partial<GenericAlert>[]) => {
+    const { alerts } = interpretRecords(records, reach);
+    return filterStationAlerts(alerts, elmStreet, "Elm Street", ["blue"]);
+  };
+
+  it("reads no title station on a stop-scoped equipment notice that lists no stop", () => {
+    const notice = { ...equipmentNotice, description: "Board at Oak Park station." };
+
+    expect(elmStreetCard([{ ...notice, stopScoped: true, routeIds: ["blue"] }])).toEqual([]);
+  });
+
+  it.each<[string, Partial<GenericAlert>]>([
+    ["an affected station", { affectedStations: ["Oak Park"] }],
+    ["a stop target", { targets: [{ stopId: "Oak Park" }] }],
+    ["a span start", { fromStationId: "Oak Park" }],
+    ["a span end", { toStationId: "Oak Park" }],
+  ])("reads no title station on a denied equipment notice that lists %s", (_, listed) => {
+    expect(elmStreetCard([{ ...equipmentNotice, ...listed, routeIds: ["blue"] }])).toEqual([]);
+  });
 
   it("keeps the line overlay and prose riders of a denied equipment notice", () => {
     const snapshot = interpretRecords([{ ...equipmentNotice, routeIds: ["blue"] }], reach);
