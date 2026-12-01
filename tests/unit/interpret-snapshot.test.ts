@@ -1063,6 +1063,26 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     },
   );
 
+  const elmStreetCard = (records: readonly Partial<GenericAlert>[]) => {
+    const { alerts } = interpretRecords(records, reach);
+    return filterStationAlerts(alerts, elmStreet, "Elm Street", ["blue"]);
+  };
+
+  it("reads no title station on a stop-scoped equipment notice that lists no stop", () => {
+    expect(elmStreetCard([{ ...equipmentNotice, stopScoped: true, routeIds: ["blue"] }])).toEqual(
+      [],
+    );
+  });
+
+  it.each<[string, Partial<GenericAlert>]>([
+    ["an affected station", { affectedStations: ["Oak Park"] }],
+    ["a stop target", { targets: [{ stopId: "Oak Park" }] }],
+    ["a span start", { fromStationId: "Oak Park" }],
+    ["a span end", { toStationId: "Oak Park" }],
+  ])("reads no title station on a denied equipment notice that lists %s", (_, listed) => {
+    expect(elmStreetCard([{ ...equipmentNotice, ...listed, routeIds: ["blue"] }])).toEqual([]);
+  });
+
   it("keeps the line overlay and prose riders of a denied equipment notice", () => {
     const snapshot = interpretRecords([{ ...equipmentNotice, routeIds: ["blue"] }], reach);
     const projection = deriveMapProjection(snapshot, buildMapModel(reachSchematic));
