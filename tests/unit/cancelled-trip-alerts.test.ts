@@ -1,7 +1,8 @@
-import { Effect, Layer } from "effect";
+import { Effect, Layer, Schema } from "effect";
 import { describe, expect, it } from "vitest";
-import type { AlertInterpretationConfig, AlertSource } from "~/agencies/types";
+import type { AgencyAlert, AlertInterpretationConfig, AlertSource } from "~/agencies/types";
 import { deriveLineStatuses, interpretSnapshot } from "~/domain/interpretSnapshot";
+import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import { toWireSnapshot } from "~/domain/snapshotWire";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
@@ -435,6 +436,38 @@ describe("a trip notice's unresolved trips", () => {
 
     expect(snapshot.alerts[0]!.unresolvedTrips).toBe(true);
     expect(toWireSnapshot(snapshot).alerts[0]).not.toHaveProperty("unresolvedTrips");
+  });
+
+  it("stay on the server when a severe copy carries them", () => {
+    const alert = {
+      id: "merged",
+      kind: "information" as const,
+      severity: "degraded" as const,
+      lifecycle: "active" as const,
+      scope: "route" as const,
+      title: "Service notice",
+      startsAt: 0,
+      updatedAt: 0,
+      severeCopies: [
+        {
+          kind: "suspension" as const,
+          scope: "trip" as const,
+          title: "Trips",
+          unresolvedTrips: true as const,
+        },
+      ],
+    };
+    const snapshot = Schema.decodeUnknownSync(ServerAgencySnapshotSchema)({
+      agencyId: "fictional",
+      generatedAt: 0,
+      freshness: "live",
+      alerts: [alert],
+    });
+
+    expect((snapshot.alerts[0] as AgencyAlert).severeCopies?.[0]).toMatchObject({
+      unresolvedTrips: true,
+    });
+    expect(JSON.stringify(toWireSnapshot(snapshot))).not.toContain("unresolvedTrips");
   });
 
   it("stay marked when another copy of the notice resolved all of its own", () => {

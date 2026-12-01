@@ -1,7 +1,8 @@
-import { Effect, Layer } from "effect";
+import { Effect, Layer, Schema } from "effect";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AgencyAlert } from "~/agencies/types";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
+import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import type { SendPushResult } from "~/infrastructure/notifications/VapidClient";
 import {
@@ -80,7 +81,7 @@ afterEach(() => {
 const evaluate = (
   reads: readonly Read[],
   respond: (push: string) => SendPushResult = () => accepted,
-  { failFollowerSaves = 0 } = {},
+  { failFollowerSaves = 0, decode = false } = {},
 ) => {
   let sent: string[] = [];
   const dependencies = Layer.merge(
@@ -112,8 +113,15 @@ const evaluate = (
         const at = NOW + (hour === undefined ? index * MINUTE : hour * 60 * MINUTE);
         // Claims and their holds are dated by the clock, not by the read.
         vi.spyOn(Date, "now").mockReturnValue(at);
+        const snapshot = {
+          agencyId: "fictional",
+          generatedAt: at,
+          freshness: "live" as const,
+          alerts,
+        };
         yield* evaluator.evaluateAndDispatch(
-          { agencyId: "fictional", generatedAt: at, freshness: "live", alerts },
+          // As the feed read hands it over, through the server's own schema.
+          decode ? Schema.decodeUnknownSync(ServerAgencySnapshotSchema)(snapshot) : snapshot,
           at,
           { deferTripDispatch: (dispatch) => queue.push(dispatch) },
         );
@@ -283,12 +291,12 @@ describe("trip-only pushes", () => {
         affectedRouteIds: ["B"],
         severeCopies: [{ title: "Route closed", ...severeCopy }],
       };
-      const { results } = await evaluate([
-        { alerts: [trips] },
-        { alerts: [merged] },
-        { alerts: [merged] },
-        { alerts: [] },
-      ]);
+      const { results } = await evaluate(
+        [{ alerts: [trips] }, { alerts: [merged] }, { alerts: [merged] }, { alerts: [] }],
+        () => accepted,
+        // Through the server's snapshot schema, which must keep what the evaluator reads.
+        { decode: true },
+      );
 
       expect(results.map(({ queued }) => queued)).toEqual([["trips"], [], [], ["clear trips"]]);
     },
