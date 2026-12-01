@@ -1,7 +1,12 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import type { AgencyAlert, AgencySnapshot, RouteIdNormalization } from "~/agencies/types";
+import type {
+  AgencyAlert,
+  AgencySnapshot,
+  RouteIdNormalization,
+  Schematic,
+} from "~/agencies/types";
 import type { CommuteSchedule } from "~/domain/preferences/UserPreferences";
 import {
   DEFAULT_UI_LOCALE,
@@ -11,7 +16,12 @@ import {
 } from "~/domain/locale";
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
 import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
-import { alertStationReferences } from "~/domain/stationAlerts";
+import {
+  alertDisplayStationReferences,
+  alertStationKey,
+  alertStationReferences,
+} from "~/domain/stationAlerts";
+import { normalizeRouteId } from "~/domain/routeId";
 import { periodsForAlert } from "~/domain/alerts/periods";
 import {
   isCurrentDisruption,
@@ -171,6 +181,8 @@ export interface EvaluationOptions {
   readonly routeNaming?: RouteNaming;
   /** The map's line names by ID; a drawn name is the whole push target. */
   readonly drawnLineNames?: ReadonlyMap<string, string>;
+  /** Places stations on lines and routes. Without it, every followed station counts. */
+  readonly stationNetwork?: StationNetwork;
   /** Wall-clock time after which this run no longer owns evaluation and starts nothing. */
   readonly deadline?: number;
   /**
@@ -179,6 +191,8 @@ export interface EvaluationOptions {
    */
   readonly tickedAt?: number;
 }
+
+export type StationNetwork = Pick<Schematic, "stations" | "stationIndex">;
 
 export interface AlertEvaluatorServiceApi {
   /** Distinct subscription locales that need a snapshot in the next evaluation cycle. */
@@ -586,6 +600,90 @@ function mayStillDisrupt(
       !alert.affectedLineIds?.length &&
       matches({ ...subscription, favouriteLines: [], favouriteSurfaceRoutes: [] }))
   );
+}
+
+/** Where the agency's station data puts each station, by line and boarding route. */
+function placeStations(network: StationNetwork | undefined, normalization?: RouteIdNormalization) {
+  const routeKey = (id: string) => normalizeIncidentId(normalizeRouteId(id, normalization));
+  const stations = [...(network?.stationIndex ?? []), ...(network?.stations ?? [])].map(
+    (station) => {
+      const boarding = "departureRouteIds" in station ? station.departureRouteIds : undefined;
+      return {
+        id: ("schematicId" in station && station.schematicId) || station.id,
+        nameKey: alertStationKey(station.name),
+        routes: new Set([...station.lines, ...(boarding ?? [])].map(routeKey)),
+        hasBoardingRoutes: boarding !== undefined,
+      };
+    },
+  );
+  const on = (target: string) => {
+    const key = routeKey(target);
+    return stations.filter((station) => station.routes.has(key));
+  };
+  return {
+    on,
+    /** False only when the data lists both the station and the target, apart. */
+    mayServe: (stationName: string, target: string, isRoute: boolean) => {
+      const nameKey = alertStationKey(stationName);
+      const named = stations.filter((station) => station.nameKey === nameKey);
+      const members = on(target);
+      return (
+        named.length === 0 ||
+        members.length === 0 ||
+        (isRoute && !named.some((station) => station.hasBoardingRoutes)) ||
+        named.some((station) => members.includes(station))
+      );
+    },
+  };
+}
+
+/**
+ * Matches notices reaching a station that a row's all-clear speaks for: any station on a
+ * favourited line or route, and each followed station that may be on it. A row with no
+ * target speaks for every favourite.
+ */
+function stationReachFor(
+  { lineId, routeId }: AlertDeliveryRecord,
+  subscription: PushSubscriptionRecord,
+  agencyId: string,
+  placement: ReturnType<typeof placeStations>,
+): (alert: AgencyAlert) => boolean {
+  const lines = subscription.favouriteLines.flatMap((favourite) =>
+    favourite.agencyId === agencyId ? [favourite.lineId] : [],
+  );
+  const routes = subscription.favouriteSurfaceRoutes.flatMap((favourite) =>
+    favourite.agencyId === agencyId ? [favourite.routeId] : [],
+  );
+  const target = lineId || routeId;
+  // A line row from a station favourite records only the first line its notice named.
+  const favouriteTarget =
+    target &&
+    (lineId ? lines : routes).some((id) => normalizeIncidentId(id) === normalizeIncidentId(target))
+      ? target
+      : undefined;
+  const covered = (
+    target ? (favouriteTarget ? [favouriteTarget] : []) : [...lines, ...routes]
+  ).flatMap(placement.on);
+  const followed = subscription.favouriteStations.filter(
+    (favourite) =>
+      favourite.agencyId === agencyId &&
+      (!favouriteTarget || placement.mayServe(favourite.stationName, favouriteTarget, !lineId)),
+  );
+  const ids = new Set<string>(covered.map((station) => station.id));
+  const names = new Set(covered.map((station) => station.nameKey));
+  const followedNames = new Set(followed.map((station) => alertStationKey(station.stationName)));
+  // Reads a followed station named only in prose, as its pushes do.
+  const stationRider: PushSubscriptionRecord = {
+    ...subscription,
+    favouriteLines: [],
+    favouriteStations: followed,
+    favouriteSurfaceRoutes: [],
+  };
+  return (alert) =>
+    alertDisplayStationReferences(alert).some(({ stationId, stationName }) => {
+      const name = alertStationKey(stationName);
+      return followedNames.has(name) || (stationId ? ids.has(stationId) : names.has(name));
+    }) || doesAlertMatchSubscription(alert, stationRider, agencyId).matches;
 }
 
 /** Every listed notice, under its own ID and under each ID merged into it. */
@@ -1065,6 +1163,7 @@ export function createLiveAlertEvaluatorService(
               deliveriesBySubscription.set(delivery.subscriptionId, rows);
             }
 
+            let stationPlacement: ReturnType<typeof placeStations> | undefined;
             const currentSevereAlertIds = new Set(severeAlerts.map((alert) => alert.id));
             const isNetworkSuspended = severeAlerts.some(isSevereNetworkDisruption);
             const isNetworkDisrupted = snapshot.alerts.some(isNetworkDisruption);
@@ -1319,6 +1418,17 @@ export function createLiveAlertEvaluatorService(
                   );
                   return heldDeliveries.has(delivery) || listedKeys.has(delivery.incidentKey);
                 };
+                // A severe station notice holds the all-clear even when it names no line or route.
+                const isStationClosed = (delivery: AlertDeliveryRecord) => {
+                  if (severeAlerts.length === 0) return false;
+                  stationPlacement ??= placeStations(
+                    evaluationOptions.stationNetwork,
+                    evaluationOptions.routeIdNormalization,
+                  );
+                  return severeAlerts.some(
+                    stationReachFor(delivery, sub, snapshot.agencyId, stationPlacement),
+                  );
+                };
                 // Rows this pass has already written, which a later release must not overwrite.
                 const settledDeliveries = new Set<AlertDeliveryRecord>();
                 const closeSilently = (delivery: AlertDeliveryRecord) => {
@@ -1365,7 +1475,13 @@ export function createLiveAlertEvaluatorService(
                     normalizeLocale(delivery.locale) === subscriptionLocale
                   )
                     continue;
-                  if (heldDeliveries.has(delivery)) {
+                  if (
+                    heldDeliveries.has(delivery) ||
+                    // A row a closed station holds follows the rider to keep its all-clear.
+                    (delivery.lapsedSince !== undefined &&
+                      !isStillSevere(delivery) &&
+                      isStationClosed(delivery))
+                  ) {
                     moveToLocale(delivery);
                   } else if (
                     !deliveryTargetStillPresent(
@@ -1984,6 +2100,11 @@ export function createLiveAlertEvaluatorService(
                     const target = deliveryTargetKey(prevDelivery);
                     if (isStillReached(prevDelivery)) {
                       (isCarried(prevDelivery) ? closeSilently : keepLapsed)(prevDelivery);
+                      continue;
+                    }
+                    // Never closed here, even beside another row: only a delay is safe.
+                    if (isStationClosed(prevDelivery)) {
+                      keepLapsed(prevDelivery);
                       continue;
                     }
                     if (clearedTargets.has(target)) {

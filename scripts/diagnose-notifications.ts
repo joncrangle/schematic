@@ -111,7 +111,10 @@ async function main(): Promise<void> {
       }),
     );
   }
-  const report = await replayNotificationEvaluation({ now, snapshot, subscription, deliveries });
+  const report = await replayNotificationEvaluation(
+    { now, snapshot, subscription, deliveries },
+    (agencyId) => agencyCatalog.find((entry) => entry.manifest.id === agencyId)?.schematic,
+  );
   console.log(
     JSON.stringify(
       { ...report, captureMode: values.has("--snapshot") ? "agency-snapshot" : "single-source" },

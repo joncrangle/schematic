@@ -152,6 +152,9 @@ so a row that has left the severe set can stay `active_sent`:
 - Another severe notice, or a held one, still reaches its line or route. The row
   is instead closed as `cleared_silent` when another outstanding row for that
   target will send the all-clear.
+- A severe notice reaches a station on that line or route that the recipient
+  follows or has favourited with it, even if the notice names no line or route.
+  This hold never closes the row.
 
 A held row records `lapsed_since`. It still owes an all-clear, but no longer
 suppresses a push, so the incident notifies again if it turns severe again.

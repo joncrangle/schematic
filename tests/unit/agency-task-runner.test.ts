@@ -345,4 +345,80 @@ describe("AgencyTaskRunner public seams", () => {
     expect(titles[1]).toContain(name);
     expect(resolveBinding).not.toHaveBeenCalled();
   });
+
+  it("places the agency's stations so a closed one holds its line's all-clear", async () => {
+    const now = Date.now();
+    const agency = makeTestProvider({}, makeStationSchematic(["Sample Quay"], "R2"));
+    const titles: string[] = [];
+    const repository = createMemorySubscriptionRepository();
+    const dependencies = Layer.merge(
+      repository,
+      createMockVapidClient(async (_subscription, payload) => {
+        titles.push(payload.title);
+        return { success: true, statusCode: 201, expired: false };
+      }),
+    );
+    const evaluator = await Effect.runPromise(
+      Effect.gen(function* () {
+        yield* (yield* SubscriptionRepository).upsertSubscription({
+          id: "sub",
+          endpoint: "https://push.example.com/sub",
+          p256dh: "key",
+          auth: "auth",
+          favouriteLines: [{ agencyId: "sample", lineId: "R2" }],
+          favouriteStations: [],
+          favouriteSurfaceRoutes: [],
+          commuteSchedules: [
+            {
+              id: "always",
+              label: "Always",
+              enabled: true,
+              days: [0, 1, 2, 3, 4, 5, 6],
+              start: "00:00",
+              end: "23:59",
+            },
+          ],
+          timezone: "UTC",
+          createdAt: now,
+          updatedAt: now,
+        });
+        return yield* AlertEvaluatorService;
+      }).pipe(
+        Effect.provide(
+          Layer.merge(createLiveAlertEvaluatorService(), dependencies).pipe(
+            Layer.provide(dependencies),
+          ),
+        ),
+      ),
+    );
+    const runner = new AgencyTaskRunner({
+      buildStack: async () => ({ evaluator }),
+      vapidConfig: () => ({ publicKey: "public", privateKey: "private", subject: "mailto:test" }),
+    });
+    const evaluate = (alerts: readonly ReturnType<typeof makeAgencyAlert>[]) =>
+      runner.evaluateSnapshot(agency, {
+        agencyId: "sample",
+        generatedAt: now,
+        freshness: "live",
+        alerts,
+      });
+
+    await evaluate([
+      makeAgencyAlert({ severity: "severe", affectedLineIds: ["R2"], startsAt: now - 1_000 }),
+    ]);
+    await evaluate([
+      makeAgencyAlert({
+        id: "quay",
+        title: "Stop closed",
+        severity: "severe",
+        scope: "station",
+        affectedLineIds: undefined,
+        affectedRouteIds: undefined,
+        affectedStations: [{ stationId: "sample-quay", stationName: "Sample Quay" }],
+        startsAt: now - 1_000,
+      }),
+    ]);
+
+    expect(titles).toHaveLength(1);
+  });
 });
