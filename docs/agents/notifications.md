@@ -102,7 +102,9 @@ incidents, then evaluate only current-window favourites and outstanding
 recovery recipients for each agency. Self-hosted evaluation applies the same
 recipient prefilter while continuing to poll every registered agency.
 Commute windows do not restrict this selection: a removed favourite still needs
-a complete live snapshot to record silent recovery. With no validated
+a complete live snapshot to record silent recovery. A recipient whose only
+outstanding rows in an agency are debt rows is the exception: those rows add no
+agency, locale, recipient place or ledger read to a Worker run. With no validated
 subscriptions, no feeds are fetched. Repository read errors fail the invocation.
 Current favourites with a closed commute window still keep their agency in the
 Worker polling set, but do not incur delivery-history reads until their window
@@ -130,10 +132,11 @@ lacks and one to drop a replaced trigger.
 These bootstrap statements are charged to the same invocation budget. A
 returning client recreates its row on its next registration sync.
 
-The outstanding-target query uses a covering partial index on
+The outstanding-target query uses a partial index on
 `(agency_id, subscription_id)` restricted to `active_sent`, so cleared history
-does not contribute to its scan. The delivery-history read uses another on the
-same columns, restricted to `active_sent` and `push_owed`. A further partial
+does not contribute to its scan. It also reads each row's incident key, to tell
+a pair holding only debt rows. The delivery-history read uses another index on
+the same columns, restricted to `active_sent` and `push_owed`. A further partial
 index covers terminal delivery timestamps for pruning. Lazy bootstrap adds these indexes and the
 `terminal_at` column to existing databases; successful and concurrent bootstrap
 is shared per binding identity, and failed initialization is retried. Building
@@ -402,6 +405,70 @@ A stop notice that names no route, at a stop the station data does not list, is
 not placed on any route, so a route all-clear does not wait for it unless the
 recipient follows that stop by name.
 
+One row holds one target per upstream ID. When a push of a notice replaces its
+row under another line or route, the evaluator keeps the earlier target in a
+debt row. Its `alert_id` is `debt:<target>` and the upstream ID, separated and
+prefixed by the control character U+001F, which no feed ID carries. Its
+`incident_key` adds the replaced row's key after another U+001F, left empty when
+the push reused that key. None is written for a target the rider no longer
+follows.
+
+A debt row is a held row: it suppresses no push and every hold above applies to
+it. Its own notice, under any of its IDs, holds it only while that notice still
+reaches the earlier line or route or one of its stations, or names no line or
+route at all. For a row with neither line nor route, reaching means matching any
+favourite. So the earlier target's all-clear can go out while the notice remains
+published under another target. It follows a rider to another language while the
+new feed lists its notice, and it retires like any held row.
+
+A debt also waits while any current disruption, degraded ones included, may
+still affect its target by the all-clear wording rule below. The rows closed in
+favour of the replaced one are gone, so no hold remembers their notices. A debt
+therefore reports its target resumed or sends nothing, and never uses the
+"delays may remain" wording.
+
+Debts stay out of other rows' decisions. No other row waits on a debt, closes in
+its favour or closes it that way, so another row can report a target resumed
+while its debt still waits, and the debt reports it again later. Debts hold each
+other and never close in another debt's favour, because a closed debt's notice
+would stop holding. Debts of one target released together send one all-clear:
+the others stay open until the push service accepts it, and are then closed. A
+debt's all-clear takes the earlier alert's notification tag, so it replaces that
+notification, unless the push reused the key or an alert pushed in this read,
+still severe or still outstanding has it.
+
+Debts spend only what other work leaves. Debt rows alone hold no query during
+dispatch. A debt is saved in the read's batched write when that write has other
+rows. Otherwise, on Workers, it is written once every agency's absence and
+bookkeeping work is done, and if no query is left that earlier all-clear is
+lost. Under the scheduler, writes and absence marks that concern only debts,
+then debt all-clears, run in that same last place, and the agency's `complete`
+diagnostic does not count those sends. A merged copy recorded for a debt is part
+of that write, which lands before the debt's all-clear is claimed, so a copy is
+kept whether or not the send goes out.
+
+**Debts never delay the next tick.** On both hosts the scheduler starts no debt
+all-clear, and no evaluation made only for debts, more than 45 seconds after its
+tick (on Workers, the time the cron was scheduled for, so a run that starts late
+gets less), which leaves a push that times out ten seconds later and the writes after
+it to finish within the minute. A feed read only for a debt is abandoned at the
+same time. What is left waits for a later tick. On Workers it starts none at all
+on a tick the slow cadence shares, every fifteenth minute: a slow run is then
+waiting for the lease, and a fast run still holding it past its first retries
+would make that run claim priority over the next fast tick. Debt writes and
+absence marks still run.
+
+A recipient whose only outstanding rows in an agency are debts is not part of
+that agency's Worker run unless an open commute window and a favourite select
+them, as they would without the debt. After all the work above, the scheduler
+evaluates whoever that left unread, fetching an agency or language no run
+needed, and rotates them by tick. A feed that already answered or failed in this
+run is not fetched again. Their reads, feed requests and sends use what remains
+of the invocation, and a spent budget leaves them for a later tick. Self-hosted
+evaluation has no budget and reads them with everyone else. On both hosts, a
+recipient read only for a debt has only debt rows changed: nothing else is sent
+to them, and their owed pushes are neither recorded, closed nor marked.
+
 A complete read in the row's language records in `merged_absent_since` when it
 first lacks a merged ID. A later complete read at least five minutes after that
 drops the ID, and any read that lists it again clears the mark, so an older
@@ -566,9 +633,7 @@ rider's feed, even if it had closed other rows for the same target, so no
 all-clear may follow. That includes a station hold that ends on the first
 complete read in the new language. A previous-language row kept because a severe
 notice still reaches its target is recorded as held once its own incident ends,
-so it cannot suppress that incident when it returns. Sending the same notice
-again under another line or route replaces its row, and the earlier target then
-gets no all-clear.
+so it cannot suppress that incident when it returns.
 
 Push rejection state lives in `push_subscription_retry_state`, separate from
 accepted delivery history. Each subscription has a consecutive retry count, a

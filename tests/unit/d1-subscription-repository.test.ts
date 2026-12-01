@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { logger } from "~/infrastructure/logging/logger";
 import { Effect } from "effect";
+import { TARGET_DEBT_PREFIX } from "~/domain/notifications/targetDebt";
 import {
   SubscriptionRepository,
   createD1SubscriptionRepository,
@@ -757,7 +758,7 @@ describe("outstanding notification agency selection", () => {
     const prepare = db.prepare;
     let outstandingQuery = "";
     db.prepare = (query) => {
-      if (query.includes("SELECT DISTINCT delivery.agency_id")) outstandingQuery = query;
+      if (query.includes("AS debt_only")) outstandingQuery = query;
       return prepare(query);
     };
     const repository = makeD1SubscriptionRepositoryService(db, {
@@ -981,5 +982,58 @@ describe.each(["memory", "sqlite"] as const)("a hold on station sends (%s)", (ad
         expect(saved?.pushRetryAt ?? 0).toBe(0);
       }).pipe(Effect.provide(layer)),
     );
+  });
+});
+
+describe.each(["memory", "sqlite"] as const)("outstanding debt-only pairs (%s)", (adapter) => {
+  it("flags a recipient whose only rows in an agency are earlier-target debts", async () => {
+    const { createMemorySubscriptionRepository } =
+      await import("~/infrastructure/storage/SubscriptionRepository");
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const layer =
+      adapter === "memory"
+        ? createMemorySubscriptionRepository()
+        : createD1SubscriptionRepository(await createMemoryD1(), { fallbackTimezone: "UTC" });
+    const debtKey = `${TARGET_DEBT_PREFIX}route:15\u001fnotice\u001f`;
+    const now = Date.now();
+    const targets = await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        yield* repo.upsertSubscription({
+          id: "rider",
+          endpoint: "https://push.example.test/rider",
+          p256dh: "key",
+          auth: "auth",
+          timezone: "UTC",
+          favouriteLines: [],
+          favouriteStations: [],
+          favouriteSurfaceRoutes: [],
+          commuteSchedules: [],
+          createdAt: now,
+          updatedAt: now,
+        });
+        for (const [agencyId, alertId, incidentKey] of [
+          ["owing", debtKey, debtKey],
+          ["mixed", debtKey, debtKey],
+          ["mixed", "notice", "v1-notice"],
+          ["plain", "notice", "v1-notice"],
+        ] as const)
+          yield* repo.recordDelivery({
+            id: `${agencyId}-${incidentKey}`,
+            agencyId,
+            alertId,
+            incidentKey,
+            subscriptionId: "rider",
+            status: "active_sent",
+            deliveredAt: now,
+          });
+        return yield* repo.getOutstandingDeliveryTargets();
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(targets.filter((target) => target.isDebtOnly).map((target) => target.agencyId)).toEqual([
+      "owing",
+    ]);
+    expect(targets).toHaveLength(3);
   });
 });

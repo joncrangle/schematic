@@ -18,6 +18,7 @@ import {
   PUSH_RETRY_BASE_DELAY_MS,
   pushRetryDelayMs,
 } from "~/domain/notifications/pushRetryPolicy";
+import { isTargetDebtKey } from "~/domain/notifications/targetDebt";
 import { normalizeLocale } from "~/domain/locale";
 import {
   isTitleIncidentKey,
@@ -52,6 +53,8 @@ export class SubscriptionStorageError extends Data.TaggedError("SubscriptionStor
 export interface OutstandingDeliveryTarget {
   readonly agencyId: string;
   readonly subscriptionId: string;
+  /** Set when every outstanding row there is an earlier-target debt. */
+  readonly isDebtOnly?: boolean;
 }
 
 export interface AlertDeliveryClaim {
@@ -439,7 +442,8 @@ export function createMemorySubscriptionRepository(
       getOutstandingDeliveryTargets: () =>
         Effect.sync(() => {
           const subscriberIds = new Set(Array.from(subscriptions.values(), (sub) => sub.id));
-          const targets = new Map<string, Set<string>>();
+          // Whether every row seen for the pair is a debt.
+          const targets = new Map<string, Map<string, boolean>>();
           for (const delivery of deliveries.values()) {
             if (
               delivery.status !== "active_sent" ||
@@ -447,12 +451,19 @@ export function createMemorySubscriptionRepository(
               !subscriberIds.has(delivery.subscriptionId)
             )
               continue;
-            const ids = targets.get(delivery.agencyId) ?? new Set<string>();
-            ids.add(delivery.subscriptionId);
+            const ids = targets.get(delivery.agencyId) ?? new Map<string, boolean>();
+            ids.set(
+              delivery.subscriptionId,
+              isTargetDebtKey(delivery.incidentKey) && (ids.get(delivery.subscriptionId) ?? true),
+            );
             targets.set(delivery.agencyId, ids);
           }
           return Array.from(targets, ([agencyId, ids]) =>
-            Array.from(ids, (subscriptionId) => ({ agencyId, subscriptionId })),
+            Array.from(ids, ([subscriptionId, isDebtOnly]) => ({
+              agencyId,
+              subscriptionId,
+              isDebtOnly: isDebtOnly || undefined,
+            })),
           ).flat();
         }),
 
@@ -1503,16 +1514,19 @@ function makeSqlSubscriptionRepositoryService(
           await ensureSchema();
           const result = await db
             .prepare(`
-          SELECT DISTINCT delivery.agency_id, delivery.subscription_id
+          SELECT delivery.agency_id, delivery.subscription_id,
+            MIN(substr(delivery.incident_key, 1, 1) = char(31)) AS debt_only
           FROM alert_deliveries AS delivery
           JOIN push_subscriptions AS subscription ON subscription.id = delivery.subscription_id
           WHERE delivery.status = 'active_sent'
             AND delivery.incident_key NOT LIKE '%${TITLE_KEY_SUFFIX}'
+          GROUP BY delivery.agency_id, delivery.subscription_id
         `)
-            .all<{ agency_id: string; subscription_id: string }>();
+            .all<{ agency_id: string; subscription_id: string; debt_only: number }>();
           return (result.results ?? []).map((row) => ({
             agencyId: row.agency_id,
             subscriptionId: row.subscription_id,
+            isDebtOnly: row.debt_only === 1 || undefined,
           }));
         },
         catch: (cause) =>

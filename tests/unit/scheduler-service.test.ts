@@ -16,6 +16,11 @@ import * as Effect from "effect/Effect";
 import { Layer } from "effect";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import type { D1DatabaseBinding } from "~/infrastructure/storage/RuntimeBindings";
+import { interpretSnapshot } from "~/domain/interpretSnapshot";
+import { SLOW_ALERT_TICK_MS, TARGET_DEBT_START_LIMIT_MS } from "~/domain/notifications/cron";
+import { TARGET_DEBT_PREFIX } from "~/domain/notifications/targetDebt";
+import { createInvocationBudget } from "~/infrastructure/http/InvocationIo";
+import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import {
   captureServerEnvChannels,
   clearServerEnvChannels,
@@ -96,7 +101,12 @@ import {
 } from "~/agencies/registry";
 import type { AgencyProvider, AgencySnapshot } from "~/agencies/types";
 import { agencyTaskRunner } from "~/services/AgencyTaskRunner";
-import type { EvaluationSummary } from "~/services/notifications/AlertEvaluatorService";
+import {
+  AlertEvaluatorService,
+  createLiveAlertEvaluatorService,
+  type EvaluationOptions,
+  type EvaluationSummary,
+} from "~/services/notifications/AlertEvaluatorService";
 import { buildSpoofSnapshot } from "~/services/notifications/DevAlertSpoof";
 import {
   ALERT_EVALUATION_CRON,
@@ -328,6 +338,161 @@ describe("ProductionScheduler absence bookkeeping", () => {
 
     expect(events).toEqual(["dispatch", "dispatch", "observe", "observe"]);
   });
+});
+
+describe("ProductionScheduler earlier-target work", () => {
+  afterEach(() => {
+    dangerouslyResetProviders();
+  });
+
+  const hour = 60 * 60 * 1000;
+  const agencies = ["debt-first", "absent-second"] as const;
+
+  /** A complete read, or a partial one whose only gap is a declared partial source. */
+  function read(
+    agencyId: string,
+    routeId: string | undefined,
+    now: number,
+    partial = false,
+    ongoing = false,
+  ) {
+    const snapshot = interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: now },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          ...(routeId ? [{ id: "closure", effect: "NO_SERVICE", routeIds: [routeId] }] : []),
+          // Ongoing but not severe, so the read takes the full evaluation path.
+          ...(ongoing ? [{ id: "slow", effect: "SIGNIFICANT_DELAYS", routeIds: ["99"] }] : []),
+        ].map((alert) => ({
+          ...alert,
+          title: alert.effect,
+          startsAt: now - hour,
+          updatedAt: now - hour,
+        })),
+      },
+      { agencyId, now, lineIds: ["R1"], routeLineMap: { "1": "R1" } },
+    );
+    return partial
+      ? { ...snapshot, freshness: "stale" as const, partialRead: true, partialCoverage: true }
+      : snapshot;
+  }
+
+  it.each([
+    { debtWork: "all-clear", queries: 6, lineRowEnded: false, ongoing: false },
+    { debtWork: "absence mark", queries: 3, lineRowEnded: true, ongoing: false },
+    { debtWork: "absence mark beside a notice", queries: 3, lineRowEnded: true, ongoing: true },
+  ])(
+    "runs an earlier target's $debtWork after another agency's retirement",
+    async ({ queries, lineRowEnded, ongoing }) => {
+      const { createMemoryD1 } = await import("../helpers/memoryD1");
+      const { makeD1SubscriptionRepositoryService, SubscriptionRepository } =
+        await import("~/infrastructure/storage/SubscriptionRepository");
+      const binding = await createMemoryD1();
+      const repository = (limit?: number) =>
+        makeD1SubscriptionRepositoryService(binding, {
+          fallbackTimezone: "UTC",
+          queryBudget: limit === undefined ? undefined : createInvocationBudget(limit),
+        });
+      const start = Date.now() - 24 * hour;
+      const always = {
+        id: "always",
+        label: "Always",
+        enabled: true,
+        days: [0, 1, 2, 3, 4, 5, 6],
+        start: "00:00",
+        end: "23:59",
+      };
+      const rider: PushSubscriptionRecord = {
+        ...scheduledSubscriber([]),
+        favouriteLines: [{ agencyId: "debt-first", lineId: "R1" }],
+        favouriteSurfaceRoutes: agencies.map((agencyId) => ({ agencyId, routeId: "15" })),
+        commuteSchedules: [always],
+        timezone: "UTC",
+      };
+      const sent: string[] = [];
+      const evaluator = await Effect.runPromise(
+        AlertEvaluatorService.pipe(
+          Effect.provide(
+            createLiveAlertEvaluatorService().pipe(
+              Layer.provide(
+                Layer.merge(
+                  Layer.succeed(SubscriptionRepository, repository()),
+                  createMockVapidClient(async (_subscription, payload) => {
+                    sent.push(`${payload.data?.agencyId} ${payload.data?.alertId}`);
+                    return { success: true, statusCode: 201, expired: false };
+                  }),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      const evaluate = (snapshot: AgencySnapshot, now: number, options: EvaluationOptions = {}) =>
+        Effect.runPromise(evaluator.evaluateAndDispatch(snapshot, now, options));
+      await Effect.runPromise(repository().upsertSubscription(rider));
+      // The first agency's notice moves to the line, leaving the route's all-clear owed.
+      await evaluate(read("debt-first", "15", start), start);
+      await evaluate(read("debt-first", "1", start + 60_000), start + 60_000);
+      if (lineRowEnded) {
+        await Effect.runPromise(
+          repository().upsertSubscription({ ...rider, commuteSchedules: [] }),
+        );
+        await evaluate(read("debt-first", undefined, start + 120_000), start + 120_000);
+        await Effect.runPromise(repository().upsertSubscription(rider));
+      }
+      // The second agency's incident has been missing from partial reads for two hours.
+      await evaluate(read("absent-second", "15", start), start);
+      await evaluate(read("absent-second", undefined, start + 60_000, true), start + 60_000);
+
+      clearServerEnvChannels(vapidVarNames);
+      setGlobalEnvChannel({ VAPID_PUBLIC_KEY: "pk-debt", VAPID_PRIVATE_KEY: "sk-debt" });
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => new Response(null, { status: 404 })),
+      );
+      stubEligibleLocaleSubscriptions();
+      const baseline = makeTestProvider();
+      for (const id of agencies)
+        dangerouslyRegisterProvider({
+          ...baseline,
+          manifest: { ...baseline.manifest, id },
+          snapshot: { get: async () => read(id, undefined, start) },
+        } as AgencyProvider);
+      const later = start + 2 * hour;
+      const shared = repository(queries);
+      const subscriptions = await Effect.runPromise(repository().getActiveSubscriptions());
+      let finishFirst = () => {};
+      const firstDispatched = new Promise<void>((resolve) => (finishFirst = resolve));
+      vi.spyOn(agencyTaskRunner, "evaluateSnapshot").mockImplementation(
+        async (provider, _snapshot, options) => {
+          const id = provider.manifest.id;
+          if (id !== "debt-first" && id !== "absent-second") return undefined as never;
+          // The first agency queues its work first, as it could in any cycle.
+          if (id === "absent-second") await firstDispatched;
+          const snapshot =
+            id === "absent-second"
+              ? read(id, undefined, later, true)
+              : read(id, lineRowEnded ? undefined : "1", later, lineRowEnded, ongoing);
+          const summary = await evaluate(snapshot, later, {
+            ...options,
+            repository: shared,
+            subscriptions,
+            outstandingSubscriptionIds: [rider.id],
+          });
+          if (id === "debt-first") finishFirst();
+          return summary;
+        },
+      );
+
+      await runEvaluationCycle().catch(() => undefined);
+      sent.length = 0;
+      await evaluate(read("absent-second", "15", later + 60_000), later + 60_000);
+
+      expect(sent).toEqual(["absent-second closure"]);
+    },
+  );
 });
 
 describe("ProductionScheduler locale failures", () => {
@@ -753,6 +918,7 @@ describe("handleScheduledEvent dispatch", () => {
       onAggregate: "swallow+debug",
       presenceTypes: FAST_ALERT_SOURCE_TYPES,
       cron: ALERT_EVALUATION_CRON,
+      scheduledTime: SCHEDULED_TIME,
     });
     await promises[0];
   });
@@ -768,6 +934,7 @@ describe("handleScheduledEvent dispatch", () => {
       onAggregate: "swallow+debug",
       presenceTypes: SLOW_ALERT_SOURCE_TYPES,
       cron: SLOW_ALERT_EVALUATION_CRON,
+      scheduledTime: SCHEDULED_TIME,
     });
     await promises[0];
   });
@@ -1453,5 +1620,435 @@ describe("Workers notification work selection", () => {
     await runEvaluationCycle({ presenceTypes: FAST_ALERT_SOURCE_TYPES });
     expect(all).toHaveBeenCalledTimes(1);
     expect(get).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("Workers recipients holding only an earlier target's debt", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    dangerouslyResetProviders();
+  });
+
+  const hour = 60 * 60 * 1000;
+  const debtId = `${TARGET_DEBT_PREFIX}route:15\u001fclosure`;
+  const always = {
+    id: "always",
+    label: "Always",
+    enabled: true,
+    days: [0, 1, 2, 3, 4, 5, 6],
+    start: "00:00",
+    end: "23:59",
+  };
+
+  interface Tick {
+    /** Agencies sorted first, each with one recipient due a new severe push. */
+    readonly pushers?: number;
+    /** Agencies sorted last, each costing one ledger read. */
+    readonly fillers?: number;
+    /** Whether the debts' agencies answer with a partial read. */
+    readonly partial?: boolean;
+    /** Agencies whose one recipient holds only a debt. */
+    readonly debtAgencies?: number;
+    readonly debt?: boolean;
+    /** The debt's recipient no longer follows anything in its agency. */
+    readonly unfollowed?: boolean;
+    /** How long the debt's notice has already been missing from partial reads. */
+    readonly absentFor?: number;
+    readonly locale?: "en-CA" | "fr-CA";
+    /** An open commute window selects the debt's recipient with everyone else. */
+    readonly debtWindow?: boolean;
+    /** Nobody but the debts' recipients has anything in the ledger or a favourite. */
+    readonly alone?: boolean;
+    /** Recipients holding only a debt in each of its agencies. */
+    readonly debtRiders?: number;
+    /** When the tick fires. */
+    readonly at?: number;
+    readonly selfHosted?: boolean;
+    readonly cron?: string;
+    /** When the cron was scheduled, if the run started after it. */
+    readonly scheduledTime?: number;
+    /** How long each push request takes before the push service refuses it. */
+    readonly sendMs?: number;
+    /** The debts' feeds fail, or never answer. */
+    readonly feed?: "failing" | "silent";
+    /** Each debt's recipient is also owed a push their feed no longer lists. */
+    readonly owed?: boolean;
+  }
+
+  /** One scheduled Workers run on a seeded SQL ledger, at its real query budget. */
+  async function tick({
+    pushers = 0,
+    fillers = 0,
+    partial = false,
+    debt = true,
+    debtAgencies = 1,
+    unfollowed = false,
+    absentFor,
+    locale = "en-CA",
+    debtWindow = false,
+    alone = false,
+    debtRiders = 1,
+    at,
+    selfHosted = false,
+    cron,
+    scheduledTime,
+    sendMs,
+    feed,
+    owed = false,
+  }: Tick) {
+    dangerouslyResetProviders();
+    clearServerEnvChannels(vapidVarNames);
+    setGlobalEnvChannel({ VAPID_PUBLIC_KEY: "fictional-public", VAPID_PRIVATE_KEY: "fictional" });
+    if (!selfHosted) vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(null, { status: 404 })),
+    );
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const { makeD1SubscriptionRepositoryService, SubscriptionRepository } =
+      await import("~/infrastructure/storage/SubscriptionRepository");
+    const db = await createMemoryD1();
+    const repository = makeD1SubscriptionRepositoryService(db, { fallbackTimezone: "UTC" });
+    // A wall-clock minute the slow cadence shares would skip the deferred debt work.
+    const wallClock = Date.now();
+    const sharedMinute = Math.floor(wallClock / 60_000) % (SLOW_ALERT_TICK_MS / 60_000) === 0;
+    const clock = at ?? (sharedMinute ? wallClock + 2 * 60_000 : undefined);
+    if (clock !== undefined) vi.spyOn(Date, "now").mockReturnValue(clock);
+    if (sendMs !== undefined) vi.useFakeTimers({ toFake: ["Date"] });
+    const now = Date.now();
+    const numbered = (prefix: string, count: number) =>
+      Array.from({ length: count }, (_, index) => `${prefix}${String(index).padStart(2, "0")}`);
+    const pushing = numbered("a-push", pushers);
+    const reading = numbered("d-read", fillers);
+    const owing = numbered("b-debt", debtAgencies);
+    const feeds = new Map<string, number>();
+    /** The recipient of each agency, and the further ones holding only its debt. */
+    const ridersOf = (agencyId: string) =>
+      owing.includes(agencyId)
+        ? [agencyId, ...numbered(`${agencyId}-rider`, debtRiders - 1)]
+        : [agencyId];
+    for (const agencyId of [...pushing, ...owing, ...(alone ? [] : ["c-absent"]), ...reading]) {
+      const isDebt = owing.includes(agencyId);
+      // With no window, or nothing followed, only the debt could select its recipient.
+      const isSelected = !isDebt || unfollowed || debtWindow;
+      for (const id of ridersOf(agencyId))
+        await Effect.runPromise(
+          repository.upsertSubscription({
+            ...scheduledSubscriber([]),
+            id,
+            endpoint: `https://example.test/${id}`,
+            favouriteSurfaceRoutes: isDebt && unfollowed ? [] : [{ agencyId, routeId: "15" }],
+            commuteSchedules: isSelected ? [always] : [],
+            locale: isDebt ? locale : "en-CA",
+            timezone: "UTC",
+          }),
+        );
+      const snapshot = interpretSnapshot(
+        {
+          header: { version: "2.0", timestamp: now },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: pushing.includes(agencyId)
+            ? [
+                {
+                  id: "closure",
+                  title: "No service",
+                  effect: "NO_SERVICE",
+                  routeIds: ["15"],
+                  startsAt: now - hour,
+                  updatedAt: now - hour,
+                },
+              ]
+            : [],
+        },
+        { agencyId, now, lineIds: [] },
+      );
+      const isPartial = agencyId === "c-absent" || (isDebt && partial);
+      dangerouslyRegisterProvider({
+        ...makeTestProvider({ id: agencyId }),
+        snapshot: {
+          get: async () => {
+            feeds.set(agencyId, (feeds.get(agencyId) ?? 0) + 1);
+            if (isDebt && feed === "failing") throw new Error("feed unavailable");
+            if (isDebt && feed === "silent") return new Promise<never>(() => {});
+            return isPartial
+              ? { ...snapshot, freshness: "stale", partialRead: true, partialCoverage: true }
+              : snapshot;
+          },
+        },
+      } as AgencyProvider);
+    }
+    await Effect.runPromise(repository.getActiveSubscriptions());
+    const row = {
+      id: "seeded",
+      alertId: "closure",
+      incidentKey: "v1-seeded",
+      routeId: "15",
+      status: "active_sent" as const,
+      deliveredAt: now - 3 * hour,
+      locale,
+    };
+    if (!alone)
+      await Effect.runPromise(
+        repository.recordDelivery({
+          ...row,
+          agencyId: "c-absent",
+          subscriptionId: "c-absent",
+          locale: "en-CA",
+          absentSince: now - 2 * hour,
+        }),
+      );
+    for (const agencyId of debt ? owing : [])
+      for (const id of ridersOf(agencyId))
+        await Effect.runPromise(
+          repository.recordDelivery({
+            ...row,
+            id: `debt-${id}`,
+            agencyId,
+            subscriptionId: id,
+            alertId: debtId,
+            incidentKey: `${debtId}\u001f`,
+            lapsedSince: now - hour,
+            absentSince: absentFor === undefined ? undefined : now - absentFor,
+          }),
+        );
+    for (const agencyId of owed ? owing : [])
+      await Effect.runPromise(
+        repository.recordDelivery({
+          ...row,
+          id: "owed",
+          agencyId,
+          subscriptionId: agencyId,
+          alertId: "owed:v1-owed:closure",
+          incidentKey: "v1-owed",
+          status: "push_owed",
+          deliveredAt: now - hour,
+        }),
+      );
+    const pushed: string[] = [];
+    /** When each push request started, from the tick. */
+    const sentAt: number[] = [];
+    const evaluator = await Effect.runPromise(
+      AlertEvaluatorService.pipe(
+        Effect.provide(
+          createLiveAlertEvaluatorService().pipe(
+            Layer.provide(
+              Layer.merge(
+                Layer.succeed(SubscriptionRepository, repository),
+                createMockVapidClient(async (subscription) => {
+                  sentAt.push(Date.now() - now);
+                  if (sendMs !== undefined) {
+                    vi.setSystemTime(Date.now() + sendMs);
+                    return { success: false, statusCode: 503, expired: false };
+                  }
+                  pushed.push(subscription.id);
+                  return { success: true, statusCode: 201, expired: false };
+                }),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    vi.spyOn(agencyTaskRunner, "getEvaluationStackEffect").mockReturnValue(
+      Effect.succeed({ evaluator }),
+    );
+    notificationDb.current = db;
+    const evaluations = vi.spyOn(agencyTaskRunner, "evaluateSnapshot");
+
+    // A silent feed is waited on by timers alone, which only the fake clock can end.
+    if (feed === "silent") vi.useFakeTimers({ now });
+    const running = runEvaluationCycle({ onAggregate: "swallow+debug", cron, scheduledTime });
+    if (feed === "silent") await vi.advanceTimersByTimeAsync(TARGET_DEBT_START_LIMIT_MS + 1_000);
+    await running;
+    const ran = Date.now() - now;
+
+    notificationDb.current = undefined;
+    const status = async (agencyId: string, alertId: string) =>
+      (await Effect.runPromise(repository.getDelivery(agencyId, alertId, agencyId)))?.status;
+    return {
+      others: { pushed: pushed.sort(), retired: await status("c-absent", "closure") },
+      debt: await status("b-debt00", debtId),
+      owed: await status("b-debt00", "owed:v1-owed:closure"),
+      sentAt,
+      ran,
+      debtFeedReads: feeds.get("b-debt00"),
+      debtEvaluations: evaluations.mock.calls.flatMap(([provider, , options]) =>
+        provider.manifest.id === "b-debt00"
+          ? [options?.subscriptions?.map((subscription) => subscription.id)]
+          : [],
+      ),
+    };
+  }
+
+  it.each([
+    { read: "partial", partial: true },
+    { read: "complete", partial: false },
+  ])(
+    "costs other recipients nothing at the query budget on a $read read",
+    async ({ partial }) => {
+      // The ranges straddle the budget, so one query taken early changes some outcome.
+      for (const debtAgencies of [1, 4]) {
+        for (let fillers = 0; fillers <= 4; fillers += 1) {
+          for (let pushers = 8; pushers <= 14; pushers += 1) {
+            const run = { pushers, fillers, partial, debtAgencies };
+            const without = await tick({ ...run, debt: false });
+            const withDebt = await tick(run);
+
+            expect(withDebt.others, JSON.stringify(run)).toEqual(without.others);
+          }
+        }
+      }
+    },
+    60_000,
+  );
+
+  it.each([
+    { selected: "only by its debt", debtWindow: false },
+    { selected: "by an open window", debtWindow: true },
+  ])(
+    "reads the feed and evaluates once for a recipient selected $selected",
+    async ({ debtWindow }) => {
+      const result = await tick({ debtWindow });
+
+      expect(result.debtFeedReads).toBe(1);
+      expect(result.debtEvaluations.flat()).toEqual(["b-debt00"]);
+    },
+  );
+
+  it.each([
+    { host: "Workers", selfHosted: false, debtRiders: 12, sendMs: 10_000 },
+    { host: "self-hosted", selfHosted: true, debtRiders: 250, sendMs: 250 },
+  ])(
+    "ends slow earlier-target all-clears before the next $host tick",
+    async ({ selfHosted, debtRiders, sendMs }) => {
+      const result = await tick({ selfHosted, debtRiders, sendMs, debtWindow: true, alone: true });
+
+      expect(result.sentAt.length).toBeGreaterThan(1);
+      expect(Math.max(...result.sentAt)).toBeLessThan(TARGET_DEBT_START_LIMIT_MS);
+      expect(result.ran).toBeLessThan(60_000);
+    },
+    20_000,
+  );
+
+  it.each([
+    {
+      tick: "a fast tick the slow cadence shares",
+      cron: ALERT_EVALUATION_CRON,
+      shift: 0,
+      sends: false,
+    },
+    { tick: "the slow tick", cron: SLOW_ALERT_EVALUATION_CRON, shift: 0, sends: false },
+    { tick: "an ordinary fast tick", cron: ALERT_EVALUATION_CRON, shift: 60_000, sends: true },
+  ])("sends earlier-target all-clears on $tick: $sends", async ({ cron, shift, sends }) => {
+    // Every fifteenth minute a slow run waits for the lease, which debt work must not hold.
+    const at = Math.floor(Date.now() / SLOW_ALERT_TICK_MS) * SLOW_ALERT_TICK_MS + shift;
+
+    const result = await tick({ debtWindow: true, debtRiders: 2, alone: true, cron, at });
+
+    expect(result.others.pushed.length > 0).toBe(sends);
+  });
+
+  it.each([
+    { tick: "an ordinary tick", shift: 2 * 60_000, late: 50_000 },
+    { tick: "a tick the slow cadence shares", shift: 0, late: 70_000 },
+  ])(
+    "sends no earlier-target all-clear when a run for $tick starts $late ms late",
+    async ({ shift, late }) => {
+      const scheduledTime =
+        Math.floor(Date.now() / SLOW_ALERT_TICK_MS) * SLOW_ALERT_TICK_MS + shift;
+
+      const result = await tick({
+        debtWindow: true,
+        debtRiders: 2,
+        alone: true,
+        scheduledTime,
+        at: scheduledTime + late,
+      });
+
+      expect(result.others.pushed).toEqual([]);
+    },
+  );
+
+  it("sends no earlier-target all-clear when the clock reads 5 ms before a shared tick", async () => {
+    const scheduledTime = Math.floor(Date.now() / SLOW_ALERT_TICK_MS) * SLOW_ALERT_TICK_MS;
+
+    const result = await tick({
+      debtWindow: true,
+      debtRiders: 2,
+      alone: true,
+      scheduledTime,
+      at: scheduledTime - 5,
+    });
+
+    expect(result.others.pushed).toEqual([]);
+  });
+
+  it("still sends earlier-target all-clears when a run starts 10 s late", async () => {
+    const scheduledTime =
+      Math.floor(Date.now() / SLOW_ALERT_TICK_MS) * SLOW_ALERT_TICK_MS + 120_000;
+
+    const result = await tick({
+      debtWindow: true,
+      debtRiders: 2,
+      alone: true,
+      scheduledTime,
+      at: scheduledTime + 10_000,
+    });
+
+    expect(result.others.pushed.length).toBeGreaterThan(0);
+  });
+
+  it("reads no recipient for a debt alone once the start limit has passed", async () => {
+    // One slow push uses up the time before the debt's recipient could be read.
+    const sendMs = TARGET_DEBT_START_LIMIT_MS;
+
+    const result = await tick({ pushers: 1, sendMs, unfollowed: true });
+
+    expect(result).toMatchObject({ debtFeedReads: undefined, debtEvaluations: [] });
+  });
+
+  it("stops waiting at the start limit for a feed read only for a debt", async () => {
+    const result = await tick({ unfollowed: true, alone: true, feed: "silent" });
+
+    expect(result).toMatchObject({ debtFeedReads: 1, debt: "active_sent" });
+  });
+
+  it("fetches a failed feed once for a debt's agency", async () => {
+    const result = await tick({ feed: "failing" });
+
+    expect(result.debtFeedReads).toBe(1);
+  });
+
+  it("leaves the owed push of a recipient read only for a debt", async () => {
+    const result = await tick({ owed: true });
+
+    expect(result.debtEvaluations.flat()).toEqual(["b-debt00"]);
+    expect(result.owed).toBe("push_owed");
+  });
+
+  it("starts with a different recipient of a debt on the next tick", async () => {
+    const at = Math.floor(Date.now() / SLOW_ALERT_TICK_MS) * SLOW_ALERT_TICK_MS + 2 * 60_000;
+    const first = await tick({ debtRiders: 2, at });
+    vi.restoreAllMocks();
+    const next = await tick({ debtRiders: 2, at: at + 60_000 });
+
+    expect(next.debtEvaluations.at(-1)).toEqual([...first.debtEvaluations.at(-1)!].reverse());
+  });
+
+  it.each([
+    {
+      retired: "an unfollowed target when no run needs its agency",
+      options: { unfollowed: true, alone: true },
+    },
+    {
+      retired: "a French rider's notice missing from partial reads",
+      options: { partial: true, absentFor: 2 * hour, locale: "fr-CA" as const },
+    },
+  ])("still closes $retired once other work leaves queries", async ({ options }) => {
+    const result = await tick(options);
+
+    expect(result.debt).toBe("cleared_silent");
   });
 });
