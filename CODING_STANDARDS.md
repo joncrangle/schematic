@@ -29,6 +29,11 @@ server-only `*Server.ts` modules behind the `server-only` boundary; shared
 argument inside the server body. Process static transit geometry and large GTFS
 feeds on the server to keep them out of client bundles.
 
+Keep Worker module evaluation cheap. Cloudflare rejects a deploy whose startup
+CPU passes one second, and `bun run check:worker-startup` fails above half of
+that. Decoding catalogs, building large tables, and compiling pattern sets
+belong behind a memoized first-use initializer, not at module scope.
+
 ## Agencies and live service
 
 Every registered agency must declare and support:

@@ -29,6 +29,12 @@ describe("agency registry adapters", () => {
     expect(browserProviders().map(({ manifest }) => manifest.id)).toEqual(catalogIds);
   });
 
+  it("decodes each catalog file once per isolate", () => {
+    const [definition] = agencyCatalog;
+    expect(definition?.manifest).toBe(definition?.manifest);
+    expect(definition?.schematic).toBe(definition?.schematic);
+  });
+
   it("projects build-time trimmed manifests to the same browser agencies", () => {
     for (const entry of agencyCatalog) {
       const trimmed = markBrowserManifest(trimBrowserManifest(entry.manifest));

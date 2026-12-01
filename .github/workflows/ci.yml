@@ -121,3 +121,14 @@ jobs:
           path: schematic-build.tar.gz
           if-no-files-found: error
           retention-days: 1
+      # The packaged build above has no Worker output without wrangler.jsonc, so
+      # rebuild from the sample config. Shared runners are slower than a deploy
+      # machine; the budget stays under Cloudflare's 1000 ms startup limit.
+      - name: Check Worker startup CPU
+        if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
+        env:
+          WORKER_STARTUP_BUDGET_MS: "800"
+        run: |
+          cp wrangler.sample.jsonc wrangler.jsonc
+          bun run build
+          bun run check:worker-startup

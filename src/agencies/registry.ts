@@ -15,35 +15,45 @@ import {
 export { interchanges } from "./interchanges";
 export type { InterchangeHub, InterchangeEndpoint } from "~/domain/map/Interchange";
 
-const baselineProviders: readonly AgencyProvider[] = Object.freeze(
-  agencyCatalog.map((definition) => createAgencyProvider(definition)),
-);
-const mutableProviders: AgencyProvider[] = [...baselineProviders];
+// Building and validating every provider is most of the Worker's startup CPU,
+// and Cloudflare rejects a deploy whose module evaluation runs too long. The
+// first registry read in an isolate builds them instead. A malformed provider
+// still throws before anything serves it: that first read fails loudly, and
+// the registry tests and `agency:check` read every provider.
+let baselineProviders: readonly AgencyProvider[] | undefined;
+let mutableProviders: AgencyProvider[] | undefined;
 
-// Fail-fast registration validation: a malformed
-// provider throws at module load, so dev, CI, and prod startup all refuse to
-// boot with an agency that violates its Effect Schema contract.
-for (const provider of baselineProviders) {
-  validateProvider(provider);
+function registeredProviders(): AgencyProvider[] {
+  if (mutableProviders) return mutableProviders;
+  baselineProviders ??= Object.freeze(
+    agencyCatalog.map((definition) => createAgencyProvider(definition)),
+  );
+  for (const provider of baselineProviders) {
+    validateProvider(provider);
+  }
+  mutableProviders = [...baselineProviders];
+  return mutableProviders;
 }
 
 export function dangerouslyRegisterProvider(provider: AgencyProvider): void {
   validateProvider(provider);
-  if (!mutableProviders.some((p) => p.manifest.id === provider.manifest.id)) {
-    mutableProviders.push(provider);
+  const providers = registeredProviders();
+  if (!providers.some((p) => p.manifest.id === provider.manifest.id)) {
+    providers.push(provider);
   }
 }
 
 export function dangerouslyResetProviders(): void {
-  mutableProviders.splice(0, mutableProviders.length, ...baselineProviders);
+  const providers = registeredProviders();
+  providers.splice(0, providers.length, ...(baselineProviders ?? []));
 }
 
 export function allProviders(): readonly AgencyProvider[] {
-  return mutableProviders;
+  return registeredProviders();
 }
 
 export function getAgencyById(id: string): AgencyProvider | undefined {
-  return mutableProviders.find((p) => p.manifest.id === id);
+  return registeredProviders().find((p) => p.manifest.id === id);
 }
 
 type RegisteredResolutionInput = Omit<ResolveEffectiveAgencyInput, "providers">;
@@ -52,10 +62,10 @@ function resolveRegisteredAgency(input: RegisteredResolutionInput): {
   readonly providers: readonly AgencyProvider[];
   readonly snapshot: EffectiveAgencySnapshot;
 } {
-  const registeredProviders = allProviders();
+  const providers = allProviders();
   return {
-    providers: registeredProviders,
-    snapshot: resolveEffectiveAgency({ ...input, providers: registeredProviders }),
+    providers,
+    snapshot: resolveEffectiveAgency({ ...input, providers }),
   };
 }
 
@@ -100,8 +110,8 @@ export function getActiveAgency(point?: { lat: number; lon: number }): AgencyPro
     const id = resolveAgencyAtPoint(point).automaticAgencyId;
     return id ? getAgencyById(id) : undefined;
   }
-  const active =
-    mutableProviders.find((p) => p.manifest.status === "active") ?? mutableProviders[0];
+  const providers = registeredProviders();
+  const active = providers.find((p) => p.manifest.status === "active") ?? providers[0];
   if (!active) throw new Error("No agency providers registered");
   return active;
 }

@@ -25,10 +25,15 @@ const LocaleSchema = NonBlankStringSchema.check(
     }
   }),
 );
+// Constructing an Intl.DateTimeFormat is the dearest step of manifest
+// validation, and a manifest repeats a handful of zones hundreds of times.
+const validTimeZones = new Set<string>();
 const TimeZoneSchema = NonBlankStringSchema.check(
   Schema.makeFilter((value) => {
+    if (validTimeZones.has(value)) return undefined;
     try {
       new Intl.DateTimeFormat("en-US", { timeZone: value }).format();
+      validTimeZones.add(value);
       return undefined;
     } catch {
       return "must be a valid IANA time zone";
