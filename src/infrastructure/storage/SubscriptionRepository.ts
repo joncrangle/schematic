@@ -23,6 +23,7 @@ import {
   isTitleIncidentKey,
   TITLE_HOLD_CLAIM_KEY,
   TITLE_KEY_SUFFIX,
+  TITLE_ROW_RANGE,
 } from "~/domain/notifications/titleIncident";
 import {
   CommuteScheduleSchema,
@@ -2300,10 +2301,10 @@ function makeSqlSubscriptionRepositoryService(
             .prepare(`
               SELECT id, agency_id, alert_id, incident_key, subscription_id, line_id, route_id, status, delivered_at, locale, absent_since, lapsed_since, merged_alert_ids, merged_absent_since, revision
               FROM alert_deliveries
-              WHERE agency_id = ? AND status = 'active_sent'
+              WHERE alert_id >= ? AND alert_id < ? AND agency_id = ? AND status = 'active_sent'
                 AND incident_key LIKE '%${TITLE_KEY_SUFFIX}'
             `)
-            .bind(agencyId)
+            .bind(...TITLE_ROW_RANGE, agencyId)
             .all<RawDeliveryRow>();
           return (result.results ?? []).map(toDeliveryRecord);
         },
@@ -2320,7 +2321,8 @@ function makeSqlSubscriptionRepositoryService(
             .prepare(`
               UPDATE alert_deliveries
               SET status = 'cleared_silent', terminal_at = ?, revision = revision + 1
-              WHERE status = 'active_sent' AND incident_key LIKE '%${TITLE_KEY_SUFFIX}'
+              WHERE alert_id >= ? AND alert_id < ?
+                AND status = 'active_sent' AND incident_key LIKE '%${TITLE_KEY_SUFFIX}'
                 AND EXISTS (
                   SELECT 1 FROM push_subscriptions AS rider
                   WHERE rider.id = alert_deliveries.subscription_id AND (
@@ -2345,7 +2347,7 @@ function makeSqlSubscriptionRepositoryService(
                   )
                 )
             `)
-            .bind(now, now - UNSENDABLE_DELIVERY_RETENTION_MS)
+            .bind(now, ...TITLE_ROW_RANGE, now - UNSENDABLE_DELIVERY_RETENTION_MS)
             .run();
         },
         catch: (cause) =>

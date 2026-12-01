@@ -354,9 +354,14 @@ and from leftover budget, so a spent budget leaves them to a later run:
   of recipients now using that language. A long
   absence then retires one as it does any row. Only agencies with drawn stations
   spend this query.
-- Each scheduler run ends with one query that closes the station rows whose
+- Each scheduler run ends with one statement that closes the station rows whose
   recipient follows no station of that agency, and those delivered, or held,
   eight days or more ago for a recipient whose schedules can never open.
+
+Both reads seek station rows alone: their alert IDs share a prefix, so the
+alert-ID index finds them, and neither reads the rest of the ledger. A read's cost
+follows the station rows (cleared ones count until the daily cleanup removes
+them), not the outstanding rows of every other push.
 
 A complete live read holds a delivered row, sending no all-clear and keeping it
 `active_sent`, while any of these applies:

@@ -774,6 +774,33 @@ describe("outstanding notification agency selection", () => {
     expect(plan.results?.map((row) => row.detail).join("\n")).not.toContain("USE TEMP B-TREE");
   });
 
+  it("finds station rows through the alert-ID index instead of every outstanding row", async () => {
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const db = await createMemoryD1();
+    const prepare = db.prepare;
+    const stationQueries: string[] = [];
+    db.prepare = (query) => {
+      if (query.includes("-title")) stationQueries.push(query);
+      return prepare(query);
+    };
+    const repository = makeD1SubscriptionRepositoryService(db, {
+      fallbackTimezone: "America/Toronto",
+    });
+    await Effect.runPromise(repository.getStationDeliveries("fictional"));
+    await Effect.runPromise(repository.retireStrandedStationDeliveries(0));
+
+    expect(stationQueries).toHaveLength(2);
+    for (const query of stationQueries) {
+      const marks = (query.match(/\?/g) ?? []).length;
+      const plan = await prepare(`EXPLAIN QUERY PLAN ${query}`)
+        .bind(...Array.from({ length: marks }, () => "title:"))
+        .all<{ detail: string }>();
+      const details = plan.results!.map((row) => row.detail).join("\n");
+      expect(details).toMatch(/SEARCH alert_deliveries USING INDEX .*alert_id>\? AND alert_id<\?/);
+      expect(details).not.toMatch(/SCAN alert_deliveries/);
+    }
+  });
+
   it("reads a recipient batch's history through a partial index", async () => {
     const { createMemoryD1 } = await import("../helpers/memoryD1");
     const db = await createMemoryD1();

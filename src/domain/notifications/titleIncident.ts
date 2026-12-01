@@ -4,6 +4,11 @@
  */
 export const TITLE_ROW_PREFIX = "title:";
 export const TITLE_KEY_SUFFIX = "-title";
+/** Every station row's alert ID lies in this range, which an index on alert IDs can seek. */
+export const TITLE_ROW_RANGE = [
+  TITLE_ROW_PREFIX,
+  `${TITLE_ROW_PREFIX.slice(0, -1)}${String.fromCharCode(TITLE_ROW_PREFIX.charCodeAt(TITLE_ROW_PREFIX.length - 1) + 1)}`,
+] as const;
 
 /** A rejected station send holds that recipient's station sends this long, and no longer. */
 export const TITLE_SEND_HOLD_MS = 2 * 60_000;

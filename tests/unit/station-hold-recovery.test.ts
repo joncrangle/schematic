@@ -4,7 +4,7 @@ import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import type { UiLocale } from "~/domain/locale";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import type { RouteNaming } from "~/domain/riderNames";
-import type { Schematic, SchematicStationId } from "~/agencies/types";
+import type { AgencyAlert, Schematic, SchematicStationId } from "~/agencies/types";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import {
@@ -130,6 +130,8 @@ interface Read {
   readonly closed?: boolean;
   /** One source covers only part of the agency, so the read cannot end an incident. */
   readonly partial?: boolean;
+  /** Alerts added as interpreted, such as one carrying a merged copy's own reading. */
+  readonly extra?: readonly AgencyAlert[];
   /** The run is already past the time it may start station work. */
   readonly late?: boolean;
   /** The rider has no commute window that could ever open. */
@@ -205,7 +207,10 @@ async function replay(
               ? [{ ...everyDay, start: clock(hour), end: clock(hour + 1) }]
               : rider.commuteSchedules,
         });
-        const snapshot = snapshotOf(read.notices, now, schematic);
+        const interpreted = snapshotOf(read.notices, now, schematic);
+        const snapshot = read.extra
+          ? { ...interpreted, alerts: [...interpreted.alerts, ...read.extra] }
+          : interpreted;
         const absence: Effect.Effect<void>[] = [];
         const stationWork: Effect.Effect<void>[] = [];
         yield* evaluator.evaluateAndDispatch(
@@ -647,6 +652,30 @@ describe.each(["memory", "SQL"] as const)(
         [[false], [false]],
         [[false], [false]],
       ]);
+    });
+
+    it("holds a station all-clear while a merged copy's own reading still closes its line", async () => {
+      const merged: AgencyAlert = {
+        id: "merged",
+        kind: "delay",
+        severity: "degraded",
+        lifecycle: "active",
+        scope: "line",
+        affectedLineIds: ["R2"],
+        title: "Delays on R2",
+        startsAt: 0,
+        updatedAt: 0,
+        severeCopies: [
+          { kind: "suspension", scope: "line", title: "No service on R2", affectedLineIds: ["R2"] },
+        ],
+      };
+
+      const pushes = await run(
+        [{ notices: [lift("Quay")] }, { notices: [], extra: [merged] }, { notices: [] }],
+        following("Quay"),
+      );
+
+      expect(pushes).toEqual([["alert lift"], [], ["clear R2"]]);
     });
 
     it("sends one all-clear for two station pushes on one line", async () => {
