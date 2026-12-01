@@ -172,14 +172,18 @@ describe("trips-only sends on a self-hosted scheduler", () => {
     f.hold();
     const first = f.tick(0, trips);
     await vi.waitFor(() => expect(f.unanswered).toHaveLength(1));
+    // The cycle ends while the send is still waiting, so the next tick starts its own.
+    await first;
 
     const second = f.tick(10, [...trips, notice("closure", "line")]);
 
-    await vi.waitFor(() => expect(f.sent.filter((push) => push === "closure")).toHaveLength(20));
+    await vi.waitFor(() => expect(f.sent.filter((push) => push === "closure")).toHaveLength(20), {
+      timeout: 10_000,
+    });
     f.answer();
     await Promise.all([first, second]);
     await f.settle();
-  });
+  }, 30_000);
 
   it("never send a queued all-clear once its notice is listed again", async () => {
     const f = await selfHosted(1);

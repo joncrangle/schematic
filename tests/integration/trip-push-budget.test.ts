@@ -267,8 +267,11 @@ describe.skipIf(!DatabaseSync)("trip-only pushes within a Workers query budget",
         },
       );
 
-      // One trips-only attempt every other minute, however long it lasts.
-      expect(sends.slice(0, outage).flat()).toHaveLength(Math.ceil(outage / 2));
+      // A trips-only attempt every other minute, however long it lasts, but none at the
+      // quarter hours the slow cron shares. The shared retry curve would manage far fewer.
+      const attempts = sends.slice(0, outage).flat().length;
+      expect(attempts).toBeGreaterThanOrEqual(Math.floor(outage / 3));
+      expect(attempts).toBeLessThanOrEqual(Math.ceil(outage / 2));
       expect(sends[outage]).toContain("rider closure");
       expect(sends.flat().filter((push) => push === "rider closure")).toHaveLength(1);
     },

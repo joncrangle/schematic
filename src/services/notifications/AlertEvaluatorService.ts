@@ -2366,6 +2366,9 @@ export function createLiveAlertEvaluatorService(
                   const attemptedRecoveryIncidentKeys = new Set<string>();
                   // One all-clear per line or route, however many of its rows end together.
                   const attemptedRecoveryTargets = new Set<string>();
+                  // The same, less trip-only rows' turns: a debt or station row waits on those
+                  // of ordinary rows alone, and a trip-only all-clear never carries them.
+                  const attemptedOtherTargets = new Set<string>();
                   const clearedTargets = new Set<string>();
                   // Title rows a target's queued all-clear closes once it is accepted.
                   const awaitingTitleClear = new Map<string, AlertDeliveryRecord[]>();
@@ -2587,7 +2590,12 @@ export function createLiveAlertEvaluatorService(
                       keepLapsed(prevDelivery);
                       continue;
                     }
-                    if (attemptedRecoveryTargets.has(target)) {
+                    if (
+                      (isTargetDebt(prevDelivery) || isTitleRow(prevDelivery)
+                        ? attemptedOtherTargets
+                        : attemptedRecoveryTargets
+                      ).has(target)
+                    ) {
                       keepLapsed(prevDelivery);
                       if (isTitleRow(prevDelivery))
                         awaitingTitleClear.get(target)?.push(prevDelivery);
@@ -2597,6 +2605,8 @@ export function createLiveAlertEvaluatorService(
                     }
                     // A debt is paid by its own send alone, so it takes no other row's turn.
                     if (!isTargetDebt(prevDelivery)) attemptedRecoveryTargets.add(target);
+                    if (!isTargetDebt(prevDelivery) && !isTripRow(prevDelivery))
+                      attemptedOtherTargets.add(target);
                     attemptedRecoveryIncidentKeys.add(prevDelivery.incidentKey);
                     const recoveryRecord: AlertDeliveryClaimOutcome = {
                       id: `del_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
