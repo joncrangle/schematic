@@ -156,6 +156,64 @@ describe("severe network-scope alerts", () => {
   });
 });
 
+describe("severe network notices at a shared station", () => {
+  const station = model.stationList[0]!;
+  const reference = { stationId: station.id, stationName: station.name };
+  const [named] = interpret({
+    ...suspension,
+    affectedStations: ["feed-north"],
+    routeIds: ["R1"],
+    targets: [{ stopId: "feed-north" }, { routeId: "R1" }],
+  }).alerts;
+  const unnamed = { ...named!, affectedStations: undefined, targets: undefined };
+  const status = (alert: NonNullable<typeof named>) =>
+    getStationOverallStatus([alert], ["R1", "R2"], station.id, station.name).text;
+
+  it("stays station-wide where it names the station without a route", () => {
+    expect(named).toMatchObject({ scope: "network", severity: "severe" });
+    expect(status(named!)).toBe("No Service");
+  });
+
+  it.each([
+    {
+      case: "its own route and a target's there",
+      alert: { ...unnamed, targets: [{ station: reference, routeId: "R2" }] },
+      text: "No Service",
+    },
+    {
+      case: "its own route and a merged copy's there",
+      alert: { ...unnamed, copyStationScopes: [{ station: reference, routeIds: ["R2"] }] },
+      text: "No Service",
+    },
+    {
+      case: "no route of its own and a target's there",
+      alert: {
+        ...unnamed,
+        affectedLineIds: undefined,
+        affectedRouteIds: undefined,
+        targets: [{ station: reference, routeId: "R2" }],
+      },
+      text: "No Service",
+    },
+    { case: "only its own route elsewhere", alert: unnamed, text: "Service Delay" },
+    {
+      case: "a target at another station only",
+      alert: {
+        ...unnamed,
+        targets: [
+          {
+            station: { stationId: model.stationList[1]!.id, stationName: "Campus" },
+            routeId: "R1",
+          },
+        ],
+      },
+      text: "Service Delay",
+    },
+  ])("reads $text for $case", ({ alert, text }) => {
+    expect(status(alert)).toBe(text);
+  });
+});
+
 describe("degraded network-scope alerts", () => {
   const { alerts } = interpret(delay);
 

@@ -675,8 +675,9 @@ Prefer a feed's structured `effect`. When meaning only exists in a labelled
 field or prose, declare `alertInterpretation.rules`. Rules match on `effect`,
 decoder `sourceFields`, and normalized title, description, and category text,
 with `priority` settling overlaps. `titleIncludes` matches headlines only; with
-`textIncludes`, both must match. Use `textIncludes` only for meaning the source
-doesn't expose structurally.
+`textIncludes`, both must match. `excludeEffects` keeps a rule off alerts with
+those effects, and needs another predicate beside it. Use `textIncludes` only
+for meaning the source doesn't expose structurally.
 
 ```json
 "alertInterpretation": {
@@ -725,8 +726,10 @@ These run after decoding, for direct and daemon sources alike:
   One sentence of any title, description, translation, or merged copy must name
   every route or the whole system (`all routes`, `system-wide`,
   `transit service`) and a loss (`suspended`, `cancelled`, `not running`), in
-  English or French. The notice takes network scope, keeps its stops, and isn't
-  capped by selected bays. Trip scope and published spans stay as they are.
+  English or French. Negated losses (`no cancellations`, `not suspended`) and
+  suspended fares don't count. The notice takes network scope, keeps its stops,
+  and isn't capped by selected bays. Trip scope and published spans stay as they
+  are.
 - **Partial-bay selections.** An alert whose effect is `NO_SERVICE` or one Core
   does not map (unstated, `UNKNOWN_EFFECT`, `OTHER_EFFECT`, `NO_EFFECT`,
   `STOP_MOVED`) reads degraded, whatever its wording or rules say, when it

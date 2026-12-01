@@ -27,6 +27,8 @@ export interface AlertNetworkLossPattern {
   readonly subject: RegExp;
   /** Wording that withdraws service. */
   readonly loss: RegExp;
+  /** Negated and fare-only phrases, removed before `loss` is read; global. */
+  readonly exempt: RegExp;
 }
 
 export interface AlertLanguageCatalog {
@@ -84,12 +86,16 @@ const NETWORK_LOSS_EN: AlertNetworkLossPattern = {
   subject:
     /\b(?:all|every)(?:\s+(?!stops?\b)[\p{L}\p{N}'’-]+){0,4}?\s+(?:routes?|services?|bus(?:es)?|lines?|trains?|trips?|ferries|transit)\b|\b(?:system|network|service)[\s-]?wide\b|\b(?:entire|whole)(?:\s+[\p{L}'’-]+){0,2}?\s+(?:system|network|fleet|service)\b|\btransit\s+services?\b(?!\s+(?:update|notice|alert|advisory))/u,
   loss: /\b(?:suspen(?:d|ds|ded|ding|sion|sions)|cancel(?:s|ed|led|ing|ling|ation|lation|ations|lations)?|halt(?:s|ed|ing)?|paus(?:e|es|ed|ing)|shut(?:s|ting)?[\s-]?down|ramping down|off the roads?|no buses)\b|\bno(?:\s+[\p{L}-]+){0,2}\s+service\b|(?:\bnot|\bwon['’]t|\baren['’]t|\bisn['’]t)(?:\s+be)?\s+(?:run|running|operate|operating)\b|\bservices?(?:\s+(?:will|is|are))?\s+(?:end|ends|ended|ending|stop|stops|stopped|stopping)\b/u,
+  exempt:
+    /\bno(?:\s+(?:major|further|planned|scheduled|known|other|new|current|reported|bus|transit|route|trip|service))*\s+(?:cancell?ations?|disruptions?|suspensions?|interruptions?|changes)\b|\b(?:not all(?:\s+[\p{L}'’-]+){0,4}?|none(?:\s+(?:are|is|were|have been|has been|will be))?)\s+(?:suspended|cancell?ed)\b|(?:\bnot|n['’]t|\bno longer)(?:\s+(?:be|been|being|currently|yet))*\s+(?:suspended|cancell?ed|interrupted)\b|(?<!(?:\band|&)\s+(?:bus\s+)?)\bfares?(?:\s+(?:payments?|collection))?(?:\s+(?:is|are|was|were|will be|has been|have been|being))?\s+(?:suspended|cancell?ed|paused|halted)\b|\bsuspend(?:s|ed|ing)?(?:\s+all)?(?:\s+bus)?\s+fares?(?![-\p{L}])(?:\s+(?:payments?|collection))?/gu,
 };
 
 const NETWORK_LOSS_FR: AlertNetworkLossPattern = {
   subject:
     /\b(?:tous les|toutes les)(?:\s+[\p{L}'’-]+){0,3}?\s+(?:circuits?|lignes?|parcours|trajets?|services?|autobus|bus|trains?|voyages?|departs?)\b|\b(?:ensemble|totalite) (?:du|des|de la) (?:reseau|service|circuits|lignes)\b|\btout le (?:reseau|service)\b|\bservices? de transport\b/u,
-  loss: /\b(?:suspendue?s?|suspensions?|annulee?s?|annulations?|interrompue?s?|interruptions?|paralysee?s?)\b|\b(?:aucun|pas de) service\b|\bne (?:circule|circulent|circulera|circuleront|roule|roulent) pas\b/u,
+  loss: /\b(?:suspend(?:s|ons|ez|ent|ra|ront)?|suspendue?s?|suspensions?|annulee?s?|annulations?|interrompue?s?|interruptions?|paralysee?s?)\b|\b(?:aucun|pas de) service\b|\bne (?:circule|circulent|circulera|circuleront|roule|roulent) pas\b/u,
+  exempt:
+    /\b(?:aucune?|pas de)\s+(?:annulations?|suspensions?|interruptions?)\b|(?:\bne\s+|\bn['’])\p{L}+\s+pas\s+(?:suspendue?s?|annulee?s?|interrompue?s?)\b|\bne\s+suspend\p{L}*\s+pas\b/gu,
 };
 
 /** Protocol-level GTFS effect names and their normalized alert semantics. */
