@@ -3688,10 +3688,26 @@ describe("same-ID copies", () => {
     expect(snapshot.alerts).toMatchObject([{ lifecycle: "active", severity: "severe" }]);
   });
 
+  it("keeps a stale shown title's system-wide loss from widening a stop notice", () => {
+    const startsAt = Date.parse("2027-05-30T12:00:00-04:00");
+    const stop = { affectedStations: ["Elm"], startsAt, updatedAt: startsAt };
+    const snapshot = interpret(
+      [
+        { ...stop, id: "shared", title: "June 10: All routes are suspended", effect: "NO_SERVICE" },
+        { ...stop, id: "shared", title: "Delays at Elm", effect: "SIGNIFICANT_DELAYS" },
+      ],
+      Date.parse("2027-06-03T12:00:00-04:00"),
+      "America/Toronto",
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ scope: "station", severity: "degraded" }]);
+  });
+
   it.each([
-    ["a worse copy", "June 5: Route 1 detour", "June 10: Route 2 suspended"],
-    ["a milder copy", "June 5: Route 1 suspended", "June 10: Route 2 delays suspected"],
-  ])("keeps the own date of %s", (_, first, second) => {
+    ["a worse copy", "June 5: Route 1 detour", "June 10: Route 2 suspended", "severe"],
+    // The June 5 suspension is over, so only the delays copy rates the notice.
+    ["a milder copy", "June 5: Route 1 suspended", "June 10: Route 2 delays", "degraded"],
+  ])("keeps the own date of %s", (_, first, second, severity) => {
     const startsAt = Date.parse("2027-05-30T12:00:00-04:00");
     const snapshot = interpret(
       [
@@ -3708,7 +3724,58 @@ describe("same-ID copies", () => {
       "America/Toronto",
     );
 
-    expect(snapshot.alerts).toMatchObject([{ lifecycle: "active", severity: "severe" }]);
+    expect(snapshot.alerts).toMatchObject([{ lifecycle: "active", severity }]);
+  });
+});
+
+describe("a rule limited to one notice's title and sentence", () => {
+  const sentence = "Buses will use the Central terminal instead.";
+  const rules = [
+    {
+      priority: 500,
+      match: { titleIncludes: ["Harbour Closure"], textIncludes: ["suspended", "no service"] },
+      result: { kind: "suspension" as const, severity: "severe" as const },
+    },
+    {
+      priority: 400,
+      match: { titleIncludes: ["Harbour Closure"], textIncludes: ["terminal instead"] },
+      result: { kind: "delay" as const, severity: "degraded" as const },
+    },
+  ];
+  const read = (record: Partial<GenericAlert>) =>
+    interpretSnapshot(
+      feed([
+        {
+          id: "harbour",
+          title: "Harbour Closure",
+          description: sentence,
+          effect: "NO_SERVICE",
+          startsAt: NOW - 1_000,
+          updatedAt: NOW,
+          ...record,
+        },
+      ]),
+      { agencyId: "sample", now: NOW, interpretation: { rules } },
+    ).alerts[0];
+
+  it("reads the closure it names as degraded, whatever its feed effect", () => {
+    expect(read({})).toMatchObject({ kind: "delay", severity: "degraded" });
+  });
+
+  it.each<[string, Partial<GenericAlert>]>([
+    ["another title with the sentence", { title: "No service on Route 32" }],
+    [
+      "suspension wording without the title",
+      { title: "Route 31 service suspended", effect: undefined },
+    ],
+    ["an agency-wide suspension", { title: "All service suspended" }],
+    [
+      "the title with other suspension wording",
+      { description: `Route 5 service suspended. ${sentence}` },
+    ],
+    ["the title and a no-service line", { description: `No service on Route 5. ${sentence}` }],
+  ])("keeps %s severe", (_, record) => {
+    expect(read(record)).toMatchObject({ severity: "severe" });
   });
 });
 

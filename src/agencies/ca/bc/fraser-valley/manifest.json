@@ -336,8 +336,19 @@
     },
     "rules": [
       {
+        "priority": 500,
+        "match": {
+          "titleIncludes": ["Mission Exchange Closure"],
+          "textIncludes": ["suspended", "suspension", "no service", "cancelled", "canceled"]
+        },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
         "priority": 400,
-        "match": { "textIncludes": ["Mission City Station terminal instead"] },
+        "match": {
+          "titleIncludes": ["Mission Exchange Closure"],
+          "textIncludes": ["Mission City Station terminal instead"]
+        },
         "result": { "kind": "delay", "severity": "degraded" }
       },
       {

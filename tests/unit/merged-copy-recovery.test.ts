@@ -269,6 +269,57 @@ describe("an all-clear beside a merged notice with a severe copy", () => {
     },
   );
 
+  const zone = "America/Toronto";
+  it.each<[string, string, Partial<Notice>]>([
+    ["planned title", `${dayName(START + 7 * DAY)}: All service suspended`, {}],
+    ["ended title", `${dayName(START - 7 * DAY)}: All service suspended`, {}],
+    [
+      "planned title beside a copy naming a station",
+      `${dayName(START + 7 * DAY)}: All service suspended`,
+      { title: "Delays at Oak" },
+    ],
+  ])(
+    "sends route all-clears as before when a %s shows a notice another copy keeps current",
+    async (_, shown, current) => {
+      const merged: Notice[] = [
+        { id: "merged", title: shown, effect: "NO_SERVICE" },
+        { id: "merged", title: "Network delays", effect: "SIGNIFICANT_DELAYS", ...current },
+      ];
+      const again = { ...routeClosure, id: "again" };
+
+      const reads = await replay(
+        rider,
+        [[routeClosure, ...merged], merged, [again, ...merged], merged],
+        zone,
+      );
+
+      expect(reads[0]).toEqual([expect.stringContaining("Route 3 closed")]);
+      // The live delays copy only qualifies the wording: delays may remain.
+      expect(reads[1]).toEqual([expect.stringMatching(/Service (Resumed|Update)/)]);
+      expect(reads[3]).toEqual([expect.stringMatching(/Service (Resumed|Update)/)]);
+      expect(snapshotOf(merged, START, zone).alerts).toMatchObject([
+        { lifecycle: "active", scope: "network", severity: "degraded" },
+      ]);
+    },
+  );
+
+  it("sends a station all-clear as before when a planned route suspension is shown", async () => {
+    const merged: Notice[] = [
+      {
+        id: "merged",
+        title: `${dayName(START + 7 * DAY)}: Route 3 suspended`,
+        routeIds: ["3"],
+        effect: "NO_SERVICE",
+      },
+      { id: "merged", title: "Route 1 delays", routeIds: ["1"], effect: "SIGNIFICANT_DELAYS" },
+    ];
+
+    const reads = await replay(elmAndRouteRider, [[elmClosure, ...merged], merged], zone);
+
+    expect(reads[0]).toEqual([expect.stringContaining("Elm closed")]);
+    expect(reads[1]).toEqual([expect.stringMatching(/Service (Resumed|Update)/)]);
+  });
+
   it("sends an untargeted all-clear beside a suspension that has not started", async () => {
     const merged: Notice[] = [
       { ...routeCopy, effect: "DETOUR" },

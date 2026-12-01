@@ -873,7 +873,21 @@ function toAgencyAlert(
       endpointStations !== undefined &&
       !alert.fromStationId &&
       !alert.toStationId);
-  const networkLoss = boundedByStops && statesNetworkLoss(normalizedAlert);
+  const readCopyDate = copyDateReader(config.titleDateTimezone);
+  // Per-trip records repeat exactly, and reading a copy is not free.
+  const records = new Map((alert.sourceCopies ?? []).map((copy) => [JSON.stringify(copy), copy]));
+  const prepared = [...records.values()].map((source) => {
+    const copy = prepareAlertEvidence(source, config, stationCandidates, options);
+    const ownDate = readCopyDate(copy);
+    const ownPeriods = ownDate ? { ...ownDate, activePeriods: [ownDate] } : copy;
+    return { copy, ownDate, isCurrent: lifecycleFor(ownPeriods, now) === "active" };
+  });
+  // A planned or ended shown title states nothing live once a current copy dates the notice.
+  const isShownStale =
+    titlePeriod !== undefined &&
+    lifecycleFor(normalizedAlert, now) !== "active" &&
+    prepared.some(({ isCurrent }) => isCurrent);
+  const networkLoss = boundedByStops && !isShownStale && statesNetworkLoss(normalizedAlert);
   const scope = networkLoss ? "network" : boundedScope;
   // Selected bays can't cap a loss that reaches past them.
   const classified = classifyReadings(
@@ -892,13 +906,13 @@ function toAgencyAlert(
           options,
         )
       : [];
-  const merged = scope === "trip" ? capTripScope(classified) : classified;
-  const readCopyDate = copyDateReader(config.titleDateTimezone);
-  // Per-trip records repeat exactly, and reading a copy is not free.
-  const records = new Map((alert.sourceCopies ?? []).map((copy) => [JSON.stringify(copy), copy]));
+  const shownReading: AlertClassification = isShownStale
+    ? { kind: "information", severity: "normal" }
+    : scope === "trip"
+      ? capTripScope(classified)
+      : classified;
   // Each copy is also read alone, and a worse one rates the whole notice.
-  const copies = [...records.values()].map((source) => {
-    const copy = prepareAlertEvidence(source, config, stationCandidates, options);
+  const copies = prepared.map(({ copy, ownDate, isCurrent }) => {
     // Targets alone show no open platforms, so one heading's copies share the merged list.
     const splitsSelection =
       !copy.affectedStations?.length &&
@@ -925,16 +939,13 @@ function toAgencyAlert(
       ALERT_LANGUAGE_DATA.baselineRules,
     );
     const reading = scope === "trip" || copy.tripScoped ? capTripScope(read) : read;
-    const ownDate = readCopyDate(copy);
-    const ownPeriods = ownDate ? { ...ownDate, activePeriods: [ownDate] } : copy;
-    const isCurrent = lifecycleFor(ownPeriods, now) === "active";
     return { copy, reading, splitsSelection, ownDate, isCurrent };
   });
   // A planned or ended copy rates nothing, or it would silence all-clears for no live closure.
   const interpretation = copies.reduce(
     (worst, { reading, isCurrent }) =>
       isCurrent && isWorse(reading, worst) ? withReading(worst, reading) : worst,
-    merged,
+    shownReading,
   );
   // Each live severe copy read whole, since the merged notice may not reach all it does.
   const severeReadings = copies
@@ -958,7 +969,7 @@ function toAgencyAlert(
   const datingCopies = copies.filter(
     ({ copy, reading }) =>
       reading.severity === "severe" ||
-      isWorse(reading, merged) ||
+      isWorse(reading, shownReading) ||
       (reading.severity !== "normal" && statesOwnText(copy)),
   );
   const timedAlert = config.titleDateTimezone
@@ -1059,7 +1070,7 @@ function toAgencyAlert(
     normalizedAlertText(`${copy.title}\n${copy.description ?? ""}`);
   // A restoration answers the shown text, so it must not end what only a copy states.
   if (
-    interpretation !== merged ||
+    interpretation !== shownReading ||
     alertPeriodsSignature(periodsForAlert(timedAlert)) !==
       alertPeriodsSignature(periodsForAlert(normalizedAlert)) ||
     copies.some(
