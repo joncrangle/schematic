@@ -943,6 +943,17 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     "Fare payment is suspended system-wide",
     "All bus fares are cancelled for election day",
     "We are suspending all fares system-wide",
+    "No service is suspended system-wide",
+    "No transit services have been cancelled",
+    "No services are cancelled on all routes",
+    "Aucun service n’est annulé sur l’ensemble du réseau",
+    "Les tarifs sont suspendus sur l’ensemble du réseau",
+    "La perception des tarifs est suspendue sur tout le réseau",
+    "Sur l’ensemble du réseau, les tarifs sont suspendus aujourd’hui",
+    "Suspension de la perception des tarifs sur tout le réseau",
+    "La société suspend les tarifs sur tout le réseau",
+    "Nous ne suspendons pas le service sur l’ensemble du réseau",
+    "All stops on these bus routes are cancelled",
   ])("keeps a stop-marked notice without a service loss at the station: '%s'", (description) => {
     const snapshot = interpretRecords([
       { title: "Stop notice", description, stopScoped: true, effect: "NO_SERVICE" },
@@ -965,6 +976,29 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     "We have suspended all bus fares and all routes",
     "All routes suspended fares will be refunded",
     "We are suspending fare payments and all routes",
+    "All routes & fares are suspended",
+    "We are suspending fares & all routes",
+    "All services suspended fares will be refunded",
+    "All buses suspended fares will be refunded",
+    "All trips suspended fares will be refunded",
+    "All lines suspended fares will be refunded",
+    "All trains suspended fares will be refunded",
+    "All ferries are now suspended fares refunded",
+    "Every route is suspended fares will be refunded",
+    "All routes are suspended fares will be refunded",
+    "All routes have been suspended fares will be refunded",
+    "All routes will be suspended fares refunded",
+    "All service temporarily suspended fares will be refunded",
+    "All transit suspended fares refunded",
+    "All of our transit has been suspended fares refunded",
+    "System-wide suspended fares refunded",
+    "No services are cancelled, but all routes are suspended",
+    "Aucun service n’est annulé, mais tous les circuits sont suspendus",
+    "Tous les services et les tarifs sont suspendus",
+    "Tous les services et la perception des tarifs sont suspendus",
+    "Les tarifs sont suspendus et tous les circuits aussi",
+    "Les tarifs sont suspendus sur tout le réseau, tout comme le service",
+    "Tous les circuits sont annulés, les tarifs sont suspendus",
   ])("widens a stop-marked notice that still states a loss: '%s'", (description) => {
     const snapshot = interpretRecords([
       { title: "Stop notice", description, stopScoped: true, effect: "NO_SERVICE" },
@@ -2570,6 +2604,76 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
       startsAt: Date.parse(start),
       endsAt: Date.parse(end),
     });
+  });
+
+  // The feed contract requires a start, so an absent one needs a cast.
+  const undated = (record: Omit<GenericAlert, "startsAt" | "updatedAt">) =>
+    ({ ...record, updatedAt: NOW }) as GenericAlert;
+  const interpretTitleDated = (alerts: readonly GenericAlert[]) =>
+    interpretSnapshot(feed(alerts), {
+      agencyId: "sample",
+      now: NOW,
+      interpretation: { titleDateTimezone: "America/Toronto" },
+    });
+
+  it("merges two same-id notices that have no start time", () => {
+    const snapshot = interpretTitleDated([
+      undated({ id: "shared", title: "Route 1 service suspended", routeIds: ["1"] }),
+      undated({ id: "shared", title: "Route 2 detour", routeIds: ["2"] }),
+      {
+        id: "other",
+        title: "Route 3 detour",
+        routeIds: ["3"],
+        startsAt: NOW - 1_000,
+        updatedAt: NOW,
+      },
+    ]);
+
+    expect(snapshot.alerts).toMatchObject([
+      {
+        id: "shared",
+        lifecycle: "active",
+        severity: "severe",
+        startsAt: 0,
+        affectedRouteIds: ["1", "2"],
+      },
+      { id: "other", affectedRouteIds: ["3"] },
+    ]);
+    expect(() => Schema.decodeUnknownSync(AgencySnapshotSchema)(snapshot)).not.toThrow();
+  });
+
+  it("keeps a notice current when its same-id copy starts later and it has no start", () => {
+    const title = "Service suspended";
+    const snapshot = interpretTitleDated([
+      undated({ id: "shared", title }),
+      { id: "shared", title, startsAt: NOW + 60_000, updatedAt: NOW },
+    ]);
+
+    expect(snapshot.alerts).toMatchObject([
+      { lifecycle: "active", severity: "severe", startsAt: 0 },
+    ]);
+  });
+
+  it.each([
+    ["one notice", 1],
+    ["two merged notices", 2],
+  ])("dates a holiday from the update when %s has an unknown start", (_, copies) => {
+    const notice = {
+      id: "holiday",
+      title: "Holiday service",
+      description: "No service on December 25",
+      startsAt: 0,
+      updatedAt: Date.parse("2026-11-30T12:00:00-05:00"),
+    };
+    const snapshot = interpretSnapshot(feed(Array(copies).fill(notice)), {
+      agencyId: "sample",
+      now: notice.updatedAt,
+      interpretation: { titleDateTimezone: "America/Toronto" },
+    });
+
+    expect(snapshot.alerts).toMatchObject([
+      { lifecycle: "upcoming", startsAt: Date.parse("2026-12-25T00:00:00-05:00") },
+    ]);
   });
 
   it("uses active-period timing instead of planned wording for an already active alert", () => {

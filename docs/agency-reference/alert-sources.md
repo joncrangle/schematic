@@ -738,8 +738,10 @@ These run after decoding, for direct and daemon sources alike:
   One sentence of any title, description, translation, or merged copy must name
   every route or the whole system (`all routes`, `system-wide`,
   `transit service`) and a loss (`suspended`, `cancelled`, `not running`), in
-  English or French. Negated losses (`no cancellations`, `not suspended`) and
-  suspended fares don't count. The notice takes network scope, keeps its stops,
+  English or French. Negated losses (`no cancellations`, `not suspended`,
+  `no service is suspended`) and suspended fares don't count. A French fare
+  phrase is skipped only when its sentence adds nothing but where and when. The
+  notice takes network scope, keeps its stops,
   and isn't capped by selected bays. Trip scope and published spans stay as they
   are.
 - **Partial-bay selections.** An alert whose effect is `NO_SERVICE` or one Core

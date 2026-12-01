@@ -87,15 +87,30 @@ const NETWORK_LOSS_EN: AlertNetworkLossPattern = {
     /\b(?:all|every)(?:\s+(?!stops?\b)[\p{L}\p{N}'’-]+){0,4}?\s+(?:routes?|services?|bus(?:es)?|lines?|trains?|trips?|ferries|transit)\b|\b(?:system|network|service)[\s-]?wide\b|\b(?:entire|whole)(?:\s+[\p{L}'’-]+){0,2}?\s+(?:system|network|fleet|service)\b|\btransit\s+services?\b(?!\s+(?:update|notice|alert|advisory))/u,
   loss: /\b(?:suspen(?:d|ds|ded|ding|sion|sions)|cancel(?:s|ed|led|ing|ling|ation|lation|ations|lations)?|halt(?:s|ed|ing)?|paus(?:e|es|ed|ing)|shut(?:s|ting)?[\s-]?down|ramping down|off the roads?|no buses)\b|\bno(?:\s+[\p{L}-]+){0,2}\s+service\b|(?:\bnot|\bwon['’]t|\baren['’]t|\bisn['’]t)(?:\s+be)?\s+(?:run|running|operate|operating)\b|\bservices?(?:\s+(?:will|is|are))?\s+(?:end|ends|ended|ending|stop|stops|stopped|stopping)\b/u,
   exempt:
-    /\bno(?:\s+(?:major|further|planned|scheduled|known|other|new|current|reported|bus|transit|route|trip|service))*\s+(?:cancell?ations?|disruptions?|suspensions?|interruptions?|changes)\b|\b(?:not all(?:\s+[\p{L}'’-]+){0,4}?|none(?:\s+(?:are|is|were|have been|has been|will be))?)\s+(?:suspended|cancell?ed)\b|(?:\bnot|n['’]t|\bno longer)(?:\s+(?:be|been|being|currently|yet))*\s+(?:suspended|cancell?ed|interrupted)\b|(?<!(?:\band|&)\s+(?:[\p{L}-]+\s+){0,2})\bfares?(?:\s+(?:payments?|collection))?(?:\s+(?:is|are|was|were|will be|has been|have been|being))?\s+(?:suspended|cancell?ed|paused|halted)\b|(?<!\b(?:routes?|services?|buses|trips|lines)\s+(?:(?:are|is)\s+)?)\bsuspend(?:s|ed|ing)?(?:\s+all)?(?:\s+bus)?\s+fares?(?![-\p{L}])(?!(?:\s+(?:payments?|collection))?\s+(?:and|&)(?![\p{L}]))(?:\s+(?:payments?|collection))?/gu,
+    /\bno(?:\s+(?:transit|bus|train|rail|subway|ferry|public|scheduled|planned|regular))*\s+(?:routes?|services?|buses|trips|lines|trains|ferries)\s+(?:is|are|was|were|will be|has been|have been)(?:\s+(?:being|currently|now|temporarily|yet))*\s+(?:suspended|cancell?ed|interrupted|halted|paused)\b|\bno(?:\s+(?:major|further|planned|scheduled|known|other|new|current|reported|bus|transit|route|trip|service))*\s+(?:cancell?ations?|disruptions?|suspensions?|interruptions?|changes)\b|\b(?:not all(?:\s+[\p{L}'’-]+){0,4}?|none(?:\s+(?:are|is|were|have been|has been|will be))?)\s+(?:suspended|cancell?ed)\b|(?:\bnot|n['’]t|\bno longer)(?:\s+(?:be|been|being|currently|yet))*\s+(?:suspended|cancell?ed|interrupted)\b|(?<!(?:\band|&)\s+(?:[\p{L}-]+\s+){0,2})\bfares?(?:\s+(?:payments?|collection))?(?:\s+(?:is|are|was|were|will be|has been|have been|being))?\s+(?:suspended|cancell?ed|paused|halted)\b|(?<!\b(?:routes?|services?|buses|trips|lines|trains|ferries|all\s+transit|transit(?=\s+(?:is|are|was|were|will|has|have|be|been|remains?)\b)|(?:system|network|service)[\s-]?wide)\s+(?:(?:will|have|has)\s+)?(?:(?:be|been|are|is|was|were|remains?|remained)\s+)?(?:(?:being|now|temporarily|currently|also)\s+)*)\bsuspend(?:s|ed|ing)?(?:\s+all)?(?:\s+bus)?\s+fares?(?![-\p{L}])(?!(?:\s+(?:payments?|collection))?\s+(?:and|&)(?![\p{L}]))(?:\s+(?:payments?|collection))?/gu,
 };
+
+// A French fare phrase is exempt only as a whole sentence, since any other words may share its loss.
+const FR_WHERE = String.raw`(?:sur|dans|pour|a travers)\s+(?:l['’]ensemble\s+(?:du|de\s+la|des)|tout(?:e)?\s+(?:le|la)|tous\s+les|toutes\s+les)\s+(?:reseau|service|circuits|lignes|trajets|autobus|bus)`;
+const FR_FARES = String.raw`(?:(?:la\s+)?(?:perception|collecte)\s+(?:des|du)\s+|(?:le\s+)?paiement\s+(?:des|du)\s+|les\s+|tous\s+les\s+)?(?:tarifs?|tarification|droits?\s+de\s+passage)`;
+const FR_FARE_LOSS = String.raw`(?:${FR_FARES}(?:\s+(?:est|sont|sera|seront|a\s+ete|ont\s+ete))?(?:\s+(?:maintenant|temporairement|actuellement))?\s+(?:suspendue?s?|annulee?s?|interrompue?s?)|suspension\s+(?:temporaire\s+)?(?:des\s+|de\s+la\s+(?:perception|collecte)\s+des\s+|du\s+paiement\s+des\s+)(?:tarifs|droits\s+de\s+passage)|(?:nous|la\s+[\p{L}-]+)\s+suspend(?:ons|ra|rons)?\s+${FR_FARES})`;
+const FR_FARE_ONLY = String.raw`^(?:${FR_WHERE}\s*,\s*)?${FR_FARE_LOSS}(?:\s+${FR_WHERE})?(?:\s+(?:aujourd['’]hui|jusqu['’]a\s+nouvel\s+ordre))?$`;
+const FR_DENIED_LOSS = String.raw`\baucune?\s+(?:services?|circuits?|lignes?|parcours|trajets?|voyages?|departs?|autobus|bus|trains?)(?:\s+(?:de\s+transport(?:\s+en\s+commun)?|d['’]autobus|de\s+bus))?\s+n(?:e\s+|['’]\s*)(?:est|sont|sera|seront|a\s+ete|ont\s+ete)(?:\s+(?:actuellement|presentement))?\s+(?:suspendue?s?|annulee?s?|interrompue?s?|paralysee?s?)\b`;
 
 const NETWORK_LOSS_FR: AlertNetworkLossPattern = {
   subject:
     /\b(?:tous les|toutes les)(?:\s+[\p{L}'’-]+){0,3}?\s+(?:circuits?|lignes?|parcours|trajets?|services?|autobus|bus|trains?|voyages?|departs?)\b|\b(?:ensemble|totalite) (?:du|des|de la) (?:reseau|service|circuits|lignes)\b|\btout le (?:reseau|service)\b|\bservices? de transport\b/u,
   loss: /\b(?:suspend(?:s|ons|ez|ent|ra|ront)?|suspendue?s?|suspensions?|annulee?s?|annulations?|interrompue?s?|interruptions?|paralysee?s?)\b|\b(?:aucun|pas de) service\b|\bne (?:circule|circulent|circulera|circuleront|roule|roulent) pas\b/u,
-  exempt:
-    /\b(?:aucune?|pas de)\s+(?:annulations?|suspensions?|interruptions?)\b|(?:\bne\s+|\bn['’])\p{L}+\s+pas\s+(?:suspendue?s?|annulee?s?|interrompue?s?)\b|\bne\s+suspend\p{L}*\s+pas\b/gu,
+  exempt: new RegExp(
+    [
+      FR_FARE_ONLY,
+      FR_DENIED_LOSS,
+      String.raw`\b(?:aucune?|pas de)\s+(?:annulations?|suspensions?|interruptions?)\b`,
+      String.raw`(?:\bne\s+|\bn['’])\p{L}+\s+pas\s+(?:suspendue?s?|annulee?s?|interrompue?s?)\b`,
+      String.raw`\bne\s+suspend\p{L}*\s+pas\b`,
+    ].join("|"),
+    "gu",
+  ),
 };
 
 /** Protocol-level GTFS effect names and their normalized alert semantics. */

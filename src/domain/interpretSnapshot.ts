@@ -825,8 +825,12 @@ function toAgencyAlert(
     !evidence.targets?.length && evidence.affectedStations && evidence.affectedStations.length === 2
       ? evidence.affectedStations
       : undefined;
+  // An unknown start can't date a publication, so title dates are read against the update.
   const titlePeriod = config.titleDateTimezone
-    ? publishedImpactPeriod(alert, config.titleDateTimezone)
+    ? publishedImpactPeriod(
+        alert.startsAt ? alert : { ...alert, startsAt: alert.updatedAt },
+        config.titleDateTimezone,
+      )
     : undefined;
   const normalizedAlert: PreparedAlert = {
     ...alert,
@@ -1747,7 +1751,8 @@ function mergeDecodedAlerts(
   const mergedPeriods = mergeAlertPeriods(first, second);
   const periodSummary = summarizeAlertPeriods(
     mergedPeriods,
-    Math.min(first.startsAt, second.startsAt),
+    // A copy with no start leaves it unknown (0); NaN would fail the whole read.
+    Math.min(first.startsAt ?? 0, second.startsAt ?? 0),
   );
   const activePeriods =
     first.activePeriods !== undefined ||
