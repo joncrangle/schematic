@@ -1040,6 +1040,7 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     "No services are cancelled on all routes. Rural ones excepted.",
     "No services are cancelled on all routes\nexcept rural ones",
     "Except on all rural routes, no trips are cancelled",
+    "No service is suspended system-wide?",
   ])("widens a lone notice whose denial is qualified: '%s'", (title) => {
     const snapshot = interpretRecords([{ title, stopScoped: true, effect: "NO_SERVICE" }]);
 
