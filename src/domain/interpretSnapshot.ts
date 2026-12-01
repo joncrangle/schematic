@@ -301,6 +301,19 @@ function classifyStatement(
   return { kind: "information", severity: "normal" };
 }
 
+function isWorse(reading: AlertClassification, than: AlertClassification): boolean {
+  return SEVERITY_RANK[reading.severity] > SEVERITY_RANK[than.severity];
+}
+
+/** Route rows, station cards and line status sort by kind, so accessibility can't switch. */
+function withReading(
+  current: AlertClassification,
+  reading: AlertClassification,
+): AlertClassification {
+  const kind = [current.kind, reading.kind].includes("accessibility") ? current.kind : reading.kind;
+  return { ...current, ...reading, kind };
+}
+
 /** The alert's own classification, worsened by any raising effect that reads worse. */
 function classifyReadings(
   alert: GenericAlert,
@@ -312,10 +325,8 @@ function classifyReadings(
       if (worst.kind === "upcoming") return worst;
       const reading = classifyAlert({ ...alert, effect }, options, baselineRules);
       const silent = worst.severity === "normal" && !worst.serviceChange;
-      if (!silent && SEVERITY_RANK[reading.severity] <= SEVERITY_RANK[worst.severity]) return worst;
-      // Route rows, station cards and line status sort by this kind, so a reading can't switch it.
-      const kind = [worst.kind, reading.kind].includes("accessibility") ? worst.kind : reading.kind;
-      return { ...worst, ...reading, kind };
+      if (!silent && !isWorse(reading, worst)) return worst;
+      return withReading(worst, reading);
     },
     classifyAlert(alert, options, baselineRules),
   );
@@ -608,6 +619,8 @@ type PreparedAlert = GenericAlert & {
   readonly sourceTargets?: GenericAlert["targets"];
   /** Merged copies that bound no station, so each one's own station scope survives the merge. */
   readonly untargetedCopies?: readonly GenericAlert[];
+  /** Every record behind a merge, since the merged text drops what some of them state. */
+  readonly sourceCopies?: readonly GenericAlert[];
 };
 
 type TextTest = (text: string | undefined, pattern: AlertStopClosurePattern) => boolean;
@@ -877,8 +890,49 @@ function toAgencyAlert(
           options,
         )
       : [];
-  const interpretation = scope === "trip" ? capTripScope(classified) : classified;
-  const lifecycle = lifecycleFor(normalizedAlert, now);
+  const merged = scope === "trip" ? capTripScope(classified) : classified;
+  // Each copy is also read alone, and a worse one rates the whole notice.
+  const copies = (alert.sourceCopies ?? []).map((source) => {
+    const copy = prepareAlertEvidence(source, config, stationCandidates, options);
+    // Targets alone show no open platforms, so one heading's copies share the merged list.
+    const splitsSelection =
+      !copy.affectedStations?.length &&
+      namesStops(copy) &&
+      (!statesOwnText(copy) ||
+        normalizedAlertTitle(copy.title) === normalizedAlertTitle(normalizedAlert.title));
+    const selected = splitsSelection
+      ? {
+          ...copy,
+          affectedStations: normalizedAlert.affectedStations,
+          lineId: normalizedAlert.lineId,
+          routeIds,
+        }
+      : copy;
+    const read = classifyReadings(
+      denied || networkLoss ? { ...selected, stopScoped: false } : selected,
+      options,
+      ALERT_LANGUAGE_DATA.baselineRules,
+    );
+    return { copy, reading: scope === "trip" || copy.tripScoped ? capTripScope(read) : read };
+  });
+  const interpretation = copies.reduce(
+    (worst, { reading }) => (isWorse(reading, worst) ? withReading(worst, reading) : worst),
+    merged,
+  );
+  // A text-free copy dates the notice only when it rates it.
+  const datingCopies = copies.filter(
+    ({ copy, reading }) =>
+      isWorse(reading, merged) || (reading.severity !== "normal" && statesOwnText(copy)),
+  );
+  const timedAlert = config.titleDateTimezone
+    ? withCopyPeriods(
+        normalizedAlert,
+        datingCopies.map(({ copy }) => copy),
+        titlePeriod !== undefined,
+        config.titleDateTimezone,
+      )
+    : normalizedAlert;
+  const lifecycle = lifecycleFor(timedAlert, now);
   const kind = lifecycle === "upcoming" ? "upcoming" : interpretation.kind;
   const severity = kind === "upcoming" ? "normal" : interpretation.severity;
   // Stop codes and label flags mark adapters that put a published label in the stop ID slot.
@@ -959,10 +1013,10 @@ function toAgencyAlert(
     }),
     title: readableAlertTitle(normalizedAlert),
     description: normalizedAlert.description,
-    startsAt: normalizedAlert.startsAt,
-    endsAt: normalizedAlert.endsAt,
-    activePeriods: normalizedAlert.activePeriods,
-    impactPeriods: normalizedAlert.impactPeriods,
+    startsAt: timedAlert.startsAt,
+    endsAt: timedAlert.endsAt,
+    activePeriods: timedAlert.activePeriods,
+    impactPeriods: timedAlert.impactPeriods,
     updatedAt: normalizedAlert.updatedAt,
     partialSourceOnly: normalizedAlert.partialSourceOnly,
     mergedAlertIds: normalizedAlert.mergedAlertIds,
@@ -976,6 +1030,43 @@ function toAgencyAlert(
     resolveStation,
   );
   return copyStationScopes ? { ...interpreted, copyStationScopes } : interpreted;
+}
+
+/** A title date times only the copy stating it, so other disruptive copies keep their dates. */
+function withCopyPeriods(
+  alert: PreparedAlert,
+  copies: readonly GenericAlert[],
+  isTitleDated: boolean,
+  timeZone: string,
+): PreparedAlert {
+  // Per-stop copies repeat one text and window, and each date read is costly.
+  const distinct = new Map(
+    copies.map((copy) => {
+      const { title, description, sourceTranslations, startsAt, updatedAt } = copy;
+      const text = [title, description, sourceTranslations];
+      const times = [startsAt, updatedAt, periodsForAlert(copy), copy.impactPeriods];
+      return [JSON.stringify([text, times]), copy];
+    }),
+  );
+  const added = [...distinct.values()].flatMap((copy) => {
+    // An unknown start can't date a publication, so the update stands in.
+    const dated = publishedImpactPeriod(
+      copy.startsAt ? copy : { ...copy, startsAt: copy.updatedAt },
+      timeZone,
+    );
+    // A merged title date replaced the feed times, which an undated copy still needs.
+    return dated ?? (isTitleDated ? periodsForAlert(copy) : []);
+  });
+  if (added.length === 0) return alert;
+  const periods = foldAlertPeriods([...periodsForAlert(alert), ...added]);
+  const { startsAt, endsAt } = summarizeAlertPeriods(periods, alert.startsAt);
+  return {
+    ...alert,
+    startsAt,
+    endsAt,
+    activePeriods: periods,
+    impactPeriods: foldAlertPeriods([...(alert.impactPeriods ?? []), ...added]),
+  };
 }
 
 /** What each merged copy said about its stations that the combined alert would not read there. */
@@ -1384,6 +1475,7 @@ function reconcileUntimedNotices(
       mergedWording: mergedWording(precise, notice),
       sourceTargets: mergedSourceTargets(precise, notice),
       untargetedCopies: mergedUntargetedCopies(precise, notice, options),
+      sourceCopies: mergedSourceCopies(precise, notice),
       partialSourceOnly: mergedPartialSourceOnly(precise, notice),
       mergedAlertIds: mergedAlertIds(precise, notice),
       title: notice.title,
@@ -1527,14 +1619,22 @@ function mergedUntargetedCopies(
   return copies.length > 0 ? copies : undefined;
 }
 
+/** A text-free machine copy states no impact of its own. */
+function statesOwnText({ title, description }: AlertWording): boolean {
+  return Boolean(description) || !isPlaceholderTitle(title, false);
+}
+
 function mergedWording(first: PreparedAlert, second: PreparedAlert): readonly AlertWording[] {
   const wording = new Map(
     [...wordingOf(first), ...wordingOf(second)]
-      // A text-free machine copy states no impact of its own.
-      .filter(({ title, description }) => description || !isPlaceholderTitle(title, false))
+      .filter(statesOwnText)
       .map((entry) => [JSON.stringify([entry.title, entry.description ?? ""]), entry]),
   );
   return [...wording.values()];
+}
+
+function mergedSourceCopies(first: PreparedAlert, second: PreparedAlert): readonly GenericAlert[] {
+  return [...(first.sourceCopies ?? [first]), ...(second.sourceCopies ?? [second])];
 }
 
 function mergeDecodedAlerts(
@@ -1581,6 +1681,7 @@ function mergeDecodedAlerts(
     targets: mergeAlertTargets(first.targets, second.targets),
     sourceTargets: mergedSourceTargets(first, second),
     untargetedCopies: mergedUntargetedCopies(first, second, options),
+    sourceCopies: mergedSourceCopies(first, second),
     tripIds: mergedTripIds(first.tripIds, second.tripIds),
     tripScoped: first.tripScoped === true && second.tripScoped === true ? true : undefined,
     stopScoped: first.stopScoped ?? second.stopScoped,

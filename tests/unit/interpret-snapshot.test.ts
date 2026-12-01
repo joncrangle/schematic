@@ -3510,20 +3510,42 @@ describe("published advisory impact captions", () => {
     },
   );
 
-  it("rejects a contradictory explicit caption instead of claiming a fresh all-clear", () => {
-    expect(() =>
-      interpretSnapshot(
-        feed([
+  it.each([
+    ["Detour | December 20, 2026 – January 5, 2026", ""],
+    ["Detour | June 31", ""],
+    ["Detour | February 29, 2027", ""],
+    ["Detour: June 28 - June 31", ""],
+    ["Monday, June 31, there will be no transit service", ""],
+    ["Detour", "Route 1 detour on June 31"],
+    ["Detour", "There is no bus service on June 31"],
+    ["Holiday service", "No buses on June 31"],
+    ["Jour du Souvenir", "Aucun autobus le 31 juin"],
+    ["Detour | June 5, 1960", ""],
+  ])("keeps feed times when a date can't be read: %s %s", (title, description) => {
+    const now = Date.parse("2027-06-15T12:00:00-04:00");
+    const times = { startsAt: now - 60_000, updatedAt: now - 30_000 };
+    const snapshot = interpretSnapshot(
+      feed(
+        [
           {
-            id: "invalid",
-            title: "Detour | December 20, 2026 – January 5, 2026",
-            startsAt: NOW,
-            updatedAt: NOW,
+            id: "bad-date",
+            title,
+            description: description || undefined,
+            effect: "NO_SERVICE",
+            ...times,
           },
-        ]),
-        { agencyId: "sample", now: NOW, interpretation: { titleDateTimezone: "America/Toronto" } },
+          { id: "other", title: "Route 2 detour", ...times },
+        ],
+        now,
       ),
-    ).toThrow(/impact period/);
+      { agencyId: "sample", now, interpretation: { titleDateTimezone: "America/Toronto" } },
+    );
+
+    expect(snapshot.alerts).toMatchObject([
+      { id: "bad-date", lifecycle: "active", severity: "severe", startsAt: times.startsAt },
+      { id: "other" },
+    ]);
+    expect(() => Schema.decodeUnknownSync(AgencySnapshotSchema)(snapshot)).not.toThrow();
   });
 
   it("attributes coordinated published route names to both fictional routes", () => {
@@ -3550,6 +3572,137 @@ describe("published advisory impact captions", () => {
       affectedRouteIds: ["A", "B"],
       affectedLineIds: ["A", "B"],
     });
+  });
+});
+
+describe("same-ID copies", () => {
+  const lineIds = ["1", "2"];
+  const copy = (record: Partial<GenericAlert>): GenericAlert => ({
+    id: "shared",
+    title: "Route 1 detour",
+    startsAt: NOW - 60_000,
+    updatedAt: NOW,
+    routeIds: ["1"],
+    ...record,
+  });
+  const suspension = copy({ title: "Route 2 suspended", routeIds: ["2"] });
+  const interpret = (alerts: readonly GenericAlert[], now = NOW, titleDateTimezone?: string) =>
+    interpretSnapshot(feed(alerts, now), {
+      agencyId: "sample",
+      now,
+      lineIds,
+      interpretation: { titleDateTimezone },
+    });
+
+  it.each<[string, GenericAlert[]]>([
+    ["a later text", [copy({}), suspension]],
+    ["an earlier text", [suspension, copy({})]],
+    [
+      "a later effect",
+      [copy({ effect: "DETOUR" }), copy({ effect: "NO_SERVICE", routeIds: ["2"] })],
+    ],
+  ])("rates the merged notice from %s", (_, records) => {
+    const snapshot = interpret(records);
+
+    expect(snapshot.alerts).toMatchObject([
+      { id: "shared", kind: "suspension", severity: "severe" },
+    ]);
+    expect([...snapshot.alerts[0]!.affectedRouteIds!].sort()).toEqual(["1", "2"]);
+    expect(deriveLineStatuses(snapshot.alerts, lineIds)["2"]?.severity).toBe("severe");
+  });
+
+  it("keeps the rating of an untimed copy merged into its timed notice", () => {
+    const body = { title: "Elm work", description: "Crews on site.", affectedStations: ["Elm"] };
+    const snapshot = interpretSnapshot(
+      feed([
+        copy({ ...body, id: "timed", effect: "DETOUR", endsAt: NOW + 60_000 }),
+        copy({ ...body, id: "untimed", effect: "NO_SERVICE", startsAt: 0 }),
+      ]),
+      { agencyId: "sample", now: NOW, interpretation: { reconcileUntimedNotices: true } },
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ id: "timed", severity: "severe" }]);
+  });
+
+  const bayTargets = { targets: [{ stopId: "bay-1" }] };
+  it.each<[string, Partial<GenericAlert>, string]>([
+    ["targets a bay under the shown title", { title: "Bay work", ...bayTargets }, "degraded"],
+    ["targets a bay under its own title", { title: "Route 1 suspended", ...bayTargets }, "severe"],
+    ["lists its own bays", { title: "Bay work", affectedStations: ["bay-1"] }, "severe"],
+  ])("judges a copy that %s", (_, record, severity) => {
+    const snapshot = interpretSnapshot(
+      feed([
+        copy({ title: "Bay work", affectedStations: ["bay-1", "bay-2"], routeIds: ["1", "2"] }),
+        copy({ description: "Closed stops: bay 1", effect: "NO_SERVICE", ...record }),
+      ]),
+      {
+        agencyId: "sample",
+        now: NOW,
+        stationIndex: [
+          {
+            id: "hub",
+            schematicId: "hub" as SchematicStationId,
+            name: "Hub",
+            lines: ["1", "2"],
+            platformIds: ["bay-1", "bay-2", "bay-3"],
+            lat: 43.5,
+            lon: -79.5,
+          },
+        ],
+      },
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ severity }]);
+  });
+
+  it("caps a trips-only copy as it would read alone", () => {
+    const snapshot = interpret([
+      copy({ effect: "DETOUR" }),
+      copy({ effect: "NO_SERVICE", tripScoped: true }),
+    ]);
+
+    expect(snapshot.alerts).toMatchObject([{ severity: "degraded", scope: "line" }]);
+  });
+
+  it("keeps an equipment notice's kind when a worse copy raises it", () => {
+    const snapshot = interpret([copy({ effect: "ACCESSIBILITY_ISSUE" }), suspension]);
+
+    expect(snapshot.alerts).toMatchObject([{ kind: "accessibility", severity: "severe" }]);
+  });
+
+  it.each([
+    ["2027-06-05T12:00:00-04:00"],
+    ["2027-06-10T12:00:00-04:00"],
+    ["2027-06-01T12:00:00-04:00"],
+  ])("keeps an undated worse copy current beside a dated one at %s", (time) => {
+    const startsAt = Date.parse("2027-05-30T12:00:00-04:00");
+    const snapshot = interpret(
+      [
+        copy({ title: "June 5: Route 1 detour", startsAt, updatedAt: startsAt }),
+        { ...suspension, startsAt, updatedAt: startsAt },
+      ],
+      Date.parse(time),
+      "America/Toronto",
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ lifecycle: "active", severity: "severe" }]);
+  });
+
+  it.each([
+    ["a worse copy", "June 5: Route 1 detour", "June 10: Route 2 suspended"],
+    ["a milder copy", "June 5: Route 1 suspended", "June 10: Route 2 delays suspected"],
+  ])("keeps the own date of %s", (_, first, second) => {
+    const startsAt = Date.parse("2027-05-30T12:00:00-04:00");
+    const snapshot = interpret(
+      [
+        copy({ title: first, startsAt, updatedAt: startsAt }),
+        { ...suspension, title: second, effect: "SIGNIFICANT_DELAYS", startsAt, updatedAt: startsAt },
+      ],
+      Date.parse("2027-06-10T12:00:00-04:00"),
+      "America/Toronto",
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ lifecycle: "active", severity: "severe" }]);
   });
 });
 

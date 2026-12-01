@@ -97,6 +97,36 @@ it("preserves the last cancelled day of a range in a compound bulletin", () => {
   );
 });
 
+it("leaves an impossible cancellation line in the bulletin and splits the rest", () => {
+  const snapshot = interpretSnapshot(
+    {
+      header: { version: "test", timestamp: bulletin.updatedAt },
+      tripUpdates: [],
+      vehiclePositions: [],
+      alerts: [
+        {
+          ...bulletin,
+          description:
+            "There will be no transit on February 29\nThere will be no transit on January 11",
+        },
+      ],
+    },
+    {
+      agencyId: "sample",
+      now: bulletin.updatedAt,
+      interpretation: { titleDateTimezone: "America/Regina" },
+    },
+  );
+  expect(snapshot.alerts).toMatchObject([
+    {
+      id: "bulletin",
+      description: "There will be no transit on February 29",
+      lifecycle: "active",
+    },
+    { id: "bulletin#cancellation-2027-01-11", lifecycle: "upcoming" },
+  ]);
+});
+
 it("uses the service date at the start of a cancellation title rather than its posting date", () => {
   const now = Date.parse("2027-01-09T15:00:00Z");
   const snapshot = interpretSnapshot(

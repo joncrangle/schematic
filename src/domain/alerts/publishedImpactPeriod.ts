@@ -3,8 +3,26 @@ import type { AlertPeriod } from "./periods";
 
 const DAY = 86_400_000;
 
+/** An unreadable date leaves feed times in charge, so one notice can't fail an agency's read. */
+function readableDate<T extends Required<AlertPeriod>>(read: () => T | undefined): T | undefined {
+  try {
+    const period = read();
+    // Snapshot times can't precede 1970.
+    return period && period.startsAt >= 0 ? period : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Publication age cannot bound explicitly stated service impacts. */
 export function publishedImpactPeriod(
+  alert: GenericAlert,
+  timeZone: string,
+): Required<AlertPeriod> | undefined {
+  return readableDate(() => statedImpactPeriod(alert, timeZone));
+}
+
+function statedImpactPeriod(
   alert: GenericAlert,
   timeZone: string,
 ): Required<AlertPeriod> | undefined {
@@ -229,6 +247,14 @@ export function splitPublishedCancellations(
   alert: GenericAlert,
   timeZone: string,
 ): readonly GenericAlert[] {
+  try {
+    return datedCancellations(alert, timeZone);
+  } catch {
+    return [alert];
+  }
+}
+
+function datedCancellations(alert: GenericAlert, timeZone: string): readonly GenericAlert[] {
   if (alert.activePeriods?.length || alert.impactPeriods?.length || alert.endsAt !== undefined)
     return [alert];
   const lines =
@@ -253,7 +279,9 @@ export function splitPublishedCancellations(
       /^(?:There will be )?no (?:transit|bus service|service) on ((?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+)?[A-Za-z]+\.?\s+\d{1,2}(?:,?\s+\d{4})?(?:\s*[-–]\s*(?:[A-Za-z]+\s+)?\d{1,2}(?:,?\s+\d{4})?)?)(?:\s*[-–]\s*[^\d.]+)?\.?$/iu.exec(
         line,
       )?.[1];
-    const calendar = dateText ? calendarCaption(dateText, reference) : undefined;
+    const calendar = dateText
+      ? readableDate(() => calendarCaption(dateText, reference))
+      : undefined;
     if (!calendar) {
       remaining.push(line);
       continue;
