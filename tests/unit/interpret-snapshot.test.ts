@@ -2720,28 +2720,6 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     ]);
   });
 
-  it.each([
-    ["one notice", 1],
-    ["two merged notices", 2],
-  ])("dates a holiday from the update when %s has an unknown start", (_, copies) => {
-    const notice = {
-      id: "holiday",
-      title: "Holiday service",
-      description: "No service on December 25",
-      startsAt: 0,
-      updatedAt: Date.parse("2026-11-30T12:00:00-05:00"),
-    };
-    const snapshot = interpretSnapshot(feed(Array(copies).fill(notice)), {
-      agencyId: "sample",
-      now: notice.updatedAt,
-      interpretation: { titleDateTimezone: "America/Toronto" },
-    });
-
-    expect(snapshot.alerts).toMatchObject([
-      { lifecycle: "upcoming", startsAt: Date.parse("2026-12-25T00:00:00-05:00") },
-    ]);
-  });
-
   it("uses active-period timing instead of planned wording for an already active alert", () => {
     const snapshot = interpretSnapshot(
       feed([

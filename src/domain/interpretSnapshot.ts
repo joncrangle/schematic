@@ -833,12 +833,8 @@ function toAgencyAlert(
     !evidence.targets?.length && evidence.affectedStations && evidence.affectedStations.length === 2
       ? evidence.affectedStations
       : undefined;
-  // An unknown start can't date a publication, so title dates are read against the update.
   const titlePeriod = config.titleDateTimezone
-    ? publishedImpactPeriod(
-        alert.startsAt ? alert : { ...alert, startsAt: alert.updatedAt },
-        config.titleDateTimezone,
-      )
+    ? publishedImpactPeriod(alert, config.titleDateTimezone)
     : undefined;
   const normalizedAlert: PreparedAlert = {
     ...alert,
