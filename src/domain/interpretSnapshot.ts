@@ -309,6 +309,7 @@ function classifyReadings(
 ): AlertClassification {
   return (alert.raisingEffects ?? []).reduce(
     (worst, effect) => {
+      if (worst.kind === "upcoming") return worst;
       const reading = classifyAlert({ ...alert, effect }, options, baselineRules);
       const silent = worst.severity === "normal" && !worst.serviceChange;
       if (!silent && SEVERITY_RANK[reading.severity] <= SEVERITY_RANK[worst.severity]) return worst;

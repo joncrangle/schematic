@@ -11,6 +11,7 @@ import {
 } from "../helpers/gtfs-rt-binary";
 
 const now = Date.UTC(2026, 10, 29);
+const REDUCED_SERVICE = 2;
 const STOP_MOVED = 9;
 const NO_EFFECT = 10;
 const ACCESSIBILITY_ISSUE = 11;
@@ -194,4 +195,23 @@ describe("protobuf stop-moved, no-effect and accessibility effects", () => {
       expect(alerts).toMatchObject([{ severity: "severe", kind: "suspension" }]);
     },
   );
+
+  it.each(
+    [STOP_MOVED, NO_EFFECT].flatMap((effect) => [
+      { effects: [REDUCED_SERVICE, effect] },
+      { effects: [effect, REDUCED_SERVICE] },
+    ]),
+  )("keeps a merged notice upcoming with effects ordered $effects", async ({ effects }) => {
+    const alerts = await interpret(
+      effects.map((effect) => ({ title: "Pier Street notice", effect })),
+      [
+        {
+          match: { effects: ["REDUCED_SERVICE"] },
+          result: { kind: "upcoming", severity: "normal" },
+        },
+      ],
+    );
+
+    expect(alerts).toMatchObject([{ severity: "normal", kind: "upcoming" }]);
+  });
 });
