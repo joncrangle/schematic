@@ -47,6 +47,18 @@ describe("toServiceAlerts", () => {
     const alerts = formatAlerts(["Elm", "Oak"].map(name => makeAgencyAlert({id: name, title: "Transit Alert", description: undefined, scope: "station", kind: "suspension", affectedStations: [{stationName: name}]})));
     expect(alerts.map(alert => alert.description)).toEqual(["Elm", "Oak"]);
   });
+  it("names the stops of a textless placeholder notice widened to the network", () => {
+    const [alert] = formatAlerts([
+      makeAgencyAlert({
+        scope: "network",
+        title: "Transit Alert",
+        description: undefined,
+        affectedStations: [{ stationName: "Elm" }],
+      }),
+    ]);
+
+    expect(alert).toMatchObject({ title: "Service alert", description: "Elm" });
+  });
   it("does not label an unattributed stop closure as systemwide", () => {
     const alerts = formatAlerts([makeAgencyAlert({ scope: "station", affectedLineIds: [], affectedRouteIds: [], affectedStations: [{stationName: "Elm at Main"}], title: "Transit Alert", description: undefined, kind: "suspension", severity: "severe" })]);
     expect(alerts[0]?.lineName).not.toBe("Systemwide");
@@ -431,6 +443,7 @@ describe("toUpcomingClosures", () => {
       "Elm, Oak",
     ],
     ["only a route", { scope: "route" }, ""],
+    ["a network-wide reach and a route", { scope: "network" }, "Transit Network"],
   ] as const)("describes the section of a notice with %s", (_label, overrides, expected) => {
     const [closure] = formatClosures([
       makeAgencyAlert({ lifecycle: "upcoming", affectedRouteIds: ["36"], ...overrides }),

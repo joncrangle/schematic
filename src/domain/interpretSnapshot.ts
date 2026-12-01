@@ -666,10 +666,18 @@ function wordingOf({ title, description, mergedWording }: PreparedAlert): AlertW
 
 /** Whether any copy's sentence says every route or the whole system loses service. */
 function statesNetworkLoss(alert: PreparedAlert): boolean {
-  return [
+  const texts = [
     ...wordingOf(alert).flatMap(({ title, description }) => [title, description ?? ""]),
     ...(alert.sourceTranslations ?? []).map((translation) => translation.text),
-  ]
+  ].filter((text) => text && !isPlaceholderTitle(text, false));
+  // Other words anywhere in the notice may qualify a denial, so every text must be one.
+  const onlyDenials = texts
+    .map(normalizeText)
+    .every((text) =>
+      ALERT_LANGUAGE_DATA.networkLossPatterns.some(({ denial }) => denial.test(text)),
+    );
+  if (onlyDenials) return false;
+  return texts
     .flatMap((text) => text.split(/[.!?;](?=\s|$)|[\r\n\u2028\u2029]/u))
     .map(normalizeText)
     .some((sentence) =>
@@ -1747,7 +1755,8 @@ function mergeDecodedAlerts(
   const mergedPeriods = mergeAlertPeriods(first, second);
   const periodSummary = summarizeAlertPeriods(
     mergedPeriods,
-    Math.min(first.startsAt, second.startsAt),
+    // A copy with no start leaves it unknown (0); NaN would fail the whole read.
+    Math.min(first.startsAt ?? 0, second.startsAt ?? 0),
   );
   const activePeriods =
     first.activePeriods !== undefined ||

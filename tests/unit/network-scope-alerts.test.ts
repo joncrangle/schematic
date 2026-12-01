@@ -174,6 +174,12 @@ describe("severe network notices at a shared station", () => {
     expect(status(named!)).toBe("No Service");
   });
 
+  it("reads a delay where no station is selected and one line is suspended", () => {
+    const oneLine = { ...unnamed, scope: "line" as const };
+
+    expect(getStationOverallStatus([oneLine], ["R1", "R2"]).text).toBe("Service Delay");
+  });
+
   it.each([
     {
       case: "its own route and a target's there",
