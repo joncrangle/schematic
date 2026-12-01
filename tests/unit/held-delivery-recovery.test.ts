@@ -61,8 +61,8 @@ function snapshotOf(notices: readonly Notice[], now: number, reconcileUntimedNot
     {
       agencyId: "sample",
       now,
-      lineIds: ["R1"],
-      routeLineMap: { "1": "R1" },
+      lineIds: ["R1", "R2"],
+      routeLineMap: { "1": "R1", "2": "R2" },
       interpretation: { reconcileUntimedNotices },
     },
   );
@@ -176,9 +176,9 @@ async function replay(
       }
       texts.push({ title: payload.title, body: payload.body, url: payload.data?.url });
       accepted.push(
-        payload.title.startsWith("✅")
-          ? `clear ${payload.data?.routeId ?? payload.data?.lineId ?? "service"}`
-          : `alert ${payload.data?.alertId}`,
+        payload.title.startsWith("🚨")
+          ? `alert ${payload.data?.alertId}`
+          : `clear ${payload.data?.routeId ?? payload.data?.lineId ?? "service"}`,
       );
       return { success: true, statusCode: 201, expired: false };
     }),
@@ -1512,3 +1512,190 @@ describe.each<Store>(["memory", "SQL"])("narrow guards (%s)", (store) => {
     expect(pushes).toEqual([["alert closure"], [], []]);
   });
 });
+
+const delays = (id: string, overrides: Partial<GenericAlert> = {}) =>
+  downgraded(notice(id, overrides));
+const stationRider: PushSubscriptionRecord = {
+  ...rider,
+  favouriteStations: [{ agencyId: "sample", stationName: "Campus" }],
+  favouriteSurfaceRoutes: [],
+};
+const atStation = { routeIds: undefined, affectedStations: ["Campus"] };
+const networkWide = { routeIds: undefined };
+
+describe.each<Store>(["memory", "SQL"])("all-clear wording (%s)", (store) => {
+  /** The all-clear sent when `ended` leaves and the other notices stay. */
+  async function allClear(
+    ended: Notice,
+    remaining: readonly Notice[],
+    subscription = rider,
+    locale: UiLocale = "en-CA",
+  ) {
+    const { pushes, texts } = await replay(
+      [
+        { notices: [ended], locale },
+        { notices: remaining, locale },
+      ],
+      { subscription, store },
+    );
+    expect(pushes[1]!.filter((push) => push.startsWith("clear"))).toHaveLength(1);
+    return texts.at(-1)!;
+  }
+
+  it.each([
+    {
+      locale: "en-CA" as const,
+      title: "⚠️ Service Update: Route 15",
+      body: "The severe disruption on Route 15 has ended; delays may remain.",
+    },
+    {
+      locale: "fr-CA" as const,
+      title: "⚠️ Mise à jour du service : Itinéraire 15",
+      body: "Itinéraire 15 : la perturbation majeure est terminée, mais des retards sont encore possibles.",
+    },
+  ])("says delays may remain ($locale)", async ({ locale, title, body }) => {
+    expect(await allClear(closure, [delays("slow")], rider, locale)).toMatchObject({
+      title,
+      body,
+    });
+  });
+
+  it.each([
+    {
+      reached: "a line by its own notice",
+      ended: { routeIds: ["1"] },
+      remaining: { routeIds: ["1"] },
+      subscription: lineRider,
+    },
+    {
+      reached: "a route by a network notice",
+      ended: {},
+      remaining: networkWide,
+      subscription: rider,
+    },
+    {
+      reached: "a route by a trips-only notice naming none",
+      ended: {},
+      remaining: { ...networkWide, tripScoped: true as const, tripIds: ["t1"] },
+      subscription: rider,
+    },
+    {
+      reached: "a station rider's line by a notice naming no line",
+      ended: { routeIds: ["1"], affectedStations: ["Campus"] },
+      remaining: atStation,
+      subscription: stationRider,
+    },
+    {
+      reached: "an unnamed target by a favourite station",
+      ended: atStation,
+      remaining: atStation,
+      subscription: stationRider,
+    },
+  ])("qualifies it while delays reach $reached", async ({ ended, remaining, subscription }) => {
+    const text = await allClear(
+      notice("closure", ended),
+      [delays("slow", remaining)],
+      subscription,
+    );
+
+    expect(text.body).toContain("delays may remain");
+  });
+
+  it("qualifies it while a severe notice naming no line is at a station rider's stop", async () => {
+    const text = await allClear(
+      notice("closure", { routeIds: ["1"], affectedStations: ["Campus"] }),
+      [notice("detour", atStation)],
+      stationRider,
+    );
+
+    expect(text.body).toContain("delays may remain");
+  });
+
+  it.each([
+    {
+      remaining: "delays on another route",
+      ended: closure,
+      other: delays("slow", { routeIds: ["20"] }),
+      subscription: rider,
+      target: "Route 15",
+    },
+    {
+      remaining: "delays still to start",
+      ended: closure,
+      other: startingAt(delays("slow"), START + 48 * 60 * MINUTE),
+      subscription: rider,
+      target: "Route 15",
+    },
+    {
+      remaining: "delays at a station, for a route",
+      ended: closure,
+      other: delays("slow", atStation),
+      subscription: { ...stationRider, favouriteSurfaceRoutes: rider.favouriteSurfaceRoutes },
+      target: "Route 15",
+    },
+    {
+      remaining: "delays on another line at the same station",
+      ended: notice("closure", { routeIds: ["1"], affectedStations: ["Campus"] }),
+      other: delays("slow", { routeIds: ["2"], affectedStations: ["Campus"] }),
+      subscription: stationRider,
+      target: "Line R1",
+    },
+  ])("reports normal service beside $remaining", async ({ ended, other, subscription, target }) => {
+    const text = await allClear(ended, [other], subscription);
+
+    expect(text.body).toBe(`Normal service has resumed on ${target}.`);
+  });
+});
+
+describe.each<Store>(["memory", "SQL"])(
+  "a previous-language delivery under a network suspension (%s)",
+  (store) => {
+    const storm = notice("storm", networkWide);
+    const flood = notice("flood", networkWide);
+    const french = "fr-CA" as const;
+
+    it("pushes again when its incident returns", async () => {
+      const { pushes } = await replay(
+        [{ notices: [storm] }, { notices: [flood], locale: french }, { notices: [storm] }],
+        { store },
+      );
+
+      expect(pushes).toEqual([["alert storm"], ["alert flood"], ["alert storm"]]);
+    });
+
+    it("sends no all-clear until the suspension ends", async () => {
+      const { pushes } = await replay(
+        [
+          { notices: [storm] },
+          { notices: [flood], locale: french },
+          { notices: [flood] },
+          { notices: [] },
+        ],
+        { store },
+      );
+
+      expect(pushes).toEqual([
+        ["alert storm"],
+        ["alert flood"],
+        ["alert flood"],
+        ["clear service"],
+      ]);
+    });
+
+    it("keeps its all-clear for a rider who changes back", async () => {
+      const { pushes, texts } = await replay(
+        [
+          { notices: [notice("closure", atStation)] },
+          { notices: [flood], locale: french },
+          { notices: [delays("slow", atStation)] },
+        ],
+        { subscription: stationRider, store },
+      );
+
+      expect(pushes).toEqual([["alert closure"], ["alert flood"], ["clear service"]]);
+      expect(texts.at(-1)!.body).toBe(
+        "The severe disruption on Transit service has ended; delays may remain.",
+      );
+    });
+  },
+);

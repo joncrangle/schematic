@@ -156,6 +156,9 @@ so a row that has left the severe set can stay `active_sent`:
 A held row records `lapsed_since`. It still owes an all-clear, but no longer
 suppresses a push, so the incident notifies again if it turns severe again.
 
+An all-clear sent while another current disruption may still affect its target
+says that delays may remain instead of reporting normal service.
+
 A row records at most 32 merged IDs and drops one only after complete reads have
 lacked it for five minutes. A full list holds while any notice is ongoing.
 
