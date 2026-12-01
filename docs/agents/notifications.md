@@ -661,10 +661,12 @@ from a source that does not declare partial coverage. Check for these when the
 app has alerts but the evaluator suppresses the snapshot.
 
 The one ledger change on a stale read is an empty board from `emptyIsStale`
-sources that all answered. It sends nothing and sets `absent_since` to -1 on
-outstanding rows. A notice published again then pushes again, and one that stays
-gone recovers on the next live read. Absence writes skip any row pushed again
-since it was read, so a late observation cannot retire an accepted push.
+sources that all answered. It sends nothing and holds each delivered row by
+recording `lapsed_since`, as for a notice that has left the feed. A notice
+published again then pushes again, and the held rows keep their all-clears, which
+go out once no published notice reaches their target. A notice that stays gone
+recovers on the next live read, even if it returned under a new ID and then moved
+to another line. A second empty read rewrites nothing.
 
 An accepted request has a 60-second TTL. If the device is unreachable until after
 that lifetime, the message may expire despite an `active_sent` ledger row. HTTP

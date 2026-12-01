@@ -139,6 +139,10 @@ seed and deploy. A trip counts as tracked only when its fix has a route, so a
 renumbered trip whose fix omits one is dropped as well. Declare it only after
 weighing that loss against showing repeats.
 
+The first date bounds it too. A board seeded before its first date drops
+unmatched calls dated earlier until that day, so seed it on its first day or
+accept that loss until then.
+
 To check, count delay-free predictions on trips without a fix and compare their
 times with `stop_times.txt`. On 2026-11-29 CobbLinc repeated the timetable on
 1,797 of 2,387 rows, and Core kept the other 590, including all 543 on tracked

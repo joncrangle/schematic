@@ -1184,7 +1184,16 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * stated delay or a feed-published offset. It hides unproven live calls too. Opt-in.
      */
     dropOutsideScheduleDates: Schema.optional(Schema.Literal(true)),
-  }),
+  }).check(
+    Schema.makeFilter((feed) =>
+      feed.dropOutsideScheduleDates === true && feed.scheduleOnlyPredictions !== "drop"
+        ? {
+            path: ["dropOutsideScheduleDates"],
+            issue: 'requires scheduleOnlyPredictions "drop"',
+          }
+        : undefined,
+    ),
+  ),
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
