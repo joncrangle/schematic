@@ -13,7 +13,6 @@ import {
   type InterpretSnapshotOptions,
 } from "~/domain/interpretSnapshot";
 import { toServiceAlerts, toUpcomingClosures } from "~/domain/serviceAlerts";
-import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import { buildMapModel, deriveMapProjection } from "~/core/map";
 import {
   doesAlertMatchSubscription,
