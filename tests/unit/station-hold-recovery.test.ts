@@ -398,9 +398,16 @@ describe("the stations an all-clear speaks for", () => {
     expect(pushes[1]).not.toContain("clear R2");
   });
 
-  it("holds the line for a station boarding it through a mapped route", async () => {
-    const pushes = await replay([{ notices: [lineNotice] }, { notices: [closureAt("mall")] }], {
-      rider: lineRider,
+  it.each([
+    { favourite: "line a boarding route maps to", rider: lineRider, notice: lineNotice },
+    {
+      favourite: "boarding route that maps to a line",
+      rider: { ...routeRider, favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "2A" }] },
+      notice: { ...lineNotice, routeIds: ["2A"] },
+    },
+  ])("holds a favourite $favourite while its station is closed", async ({ rider, notice }) => {
+    const pushes = await replay([{ notices: [notice] }, { notices: [closureAt("mall")] }], {
+      rider,
       routeNaming: { alertInterpretation: { routeLineMap: { "2A": "R2" } } },
     });
 
