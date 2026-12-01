@@ -301,9 +301,29 @@ function classifyStatement(
   return { kind: "information", severity: "normal" };
 }
 
+/** The alert's own classification, worsened by any raising effect that reads worse. */
+function classifyReadings(
+  alert: GenericAlert,
+  options: InterpretSnapshotOptions,
+  baselineRules: readonly AlertInterpretationRule[],
+): AlertClassification {
+  return (alert.raisingEffects ?? []).reduce(
+    (worst, effect) => {
+      if (worst.kind === "upcoming") return worst;
+      const reading = classifyAlert({ ...alert, effect }, options, baselineRules);
+      const silent = worst.severity === "normal" && !worst.serviceChange;
+      if (!silent && SEVERITY_RANK[reading.severity] <= SEVERITY_RANK[worst.severity]) return worst;
+      // Route rows, station cards and line status sort by this kind, so a reading can't switch it.
+      const kind = [worst.kind, reading.kind].includes("accessibility") ? worst.kind : reading.kind;
+      return { ...worst, ...reading, kind };
+    },
+    classifyAlert(alert, options, baselineRules),
+  );
+}
+
 /** The kind and severity an alert's own evidence supports, for comparing copies of it. */
 export function alertImpact(alert: GenericAlert, options: InterpretSnapshotOptions) {
-  return classifyAlert(alert, options, ALERT_LANGUAGE_DATA.baselineRules);
+  return classifyReadings(alert, options, ALERT_LANGUAGE_DATA.baselineRules);
 }
 
 function lifecycleFor(
@@ -815,7 +835,7 @@ function toAgencyAlert(
     : companion.span
       ? "segment"
       : routeWideScope(normalizedAlert, affectedLineIds);
-  const classified = classifyAlert(normalizedAlert, options, ALERT_LANGUAGE_DATA.baselineRules);
+  const classified = classifyReadings(normalizedAlert, options, ALERT_LANGUAGE_DATA.baselineRules);
   // Cards and dots only: listing it as affected would cost the line overlay and prose push reach.
   const equipmentStations =
     denied && copyStations(alert).length === 0
@@ -1533,6 +1553,7 @@ function mergeDecodedAlerts(
     sourceFields: Object.keys(sourceFields).length > 0 ? sourceFields : undefined,
     sourceTranslations: sourceTranslations.length > 0 ? sourceTranslations : undefined,
     effect: preferredEffect(first.effect, second.effect),
+    raisingEffects: mergedRaisingEffects(first, second),
     cause: first.cause ?? second.cause,
     startsAt: periodSummary.startsAt,
     endsAt: periodSummary.endsAt,
@@ -1549,6 +1570,15 @@ function mergedTripIds(
 ): GenericAlert["tripIds"] {
   const tripIds = [...new Set([...(first ?? []), ...(second ?? [])])];
   return tripIds.length > 0 ? tripIds : undefined;
+}
+
+function mergedRaisingEffects(
+  first: GenericAlert,
+  second: GenericAlert,
+): GenericAlert["raisingEffects"] {
+  const effects = new Set([...(first.raisingEffects ?? []), ...(second.raisingEffects ?? [])]);
+  // Sorted, so equally severe readings resolve alike in any feed order.
+  return effects.size > 0 ? [...effects].sort() : undefined;
 }
 
 /** `OTHER_EFFECT` and `UNKNOWN_EFFECT` state nothing the operator committed to. */

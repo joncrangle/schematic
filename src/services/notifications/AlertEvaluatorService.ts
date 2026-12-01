@@ -47,7 +47,8 @@ import { createPatternCache, matchAlertsForSubscribedRoute } from "~/domain/surf
 import { logger } from "~/infrastructure/logging/logger";
 
 const DELIVERY_CLAIM_LEASE_MS = 30_000;
-const PARTIAL_READ_RETIREMENT_MS = 24 * 60 * 60 * 1000;
+// Short enough that a notice returning each day pushes each time; a duplicate costs less.
+const ABSENT_DELIVERY_RETIREMENT_MS = 60 * 60 * 1000;
 
 function causedByInvocationBudgetExceeded(error: unknown): boolean {
   const seen = new Set<object>();
@@ -497,7 +498,7 @@ function deliveryTargetStillPresent(
 }
 
 /**
- * A source that never reads complete cannot prove an incident ended, so a long
+ * A source that never reads complete cannot prove an incident ended, so a lasting
  * absence retires its row without an all-clear and a recurrence pushes again.
  * A complete read ends the run of partial reads; a temporarily partial read
  * changes nothing.
@@ -521,7 +522,9 @@ function deliveryAbsenceUpdates(
     if (!isPartialRead || keys.has(delivery.incidentKey) || ids.has(delivery.alertId))
       return absentSince === undefined ? [] : [{ delivery, change: "present" }];
     if (absentSince === undefined) return [{ delivery, change: "missing" }];
-    return now - absentSince >= PARTIAL_READ_RETIREMENT_MS ? [{ delivery, change: "retire" }] : [];
+    return now - absentSince >= ABSENT_DELIVERY_RETIREMENT_MS
+      ? [{ delivery, change: "retire" }]
+      : [];
   });
 }
 

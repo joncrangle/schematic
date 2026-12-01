@@ -2869,7 +2869,8 @@ describe("notification recovery regressions", () => {
     expect(sent).toHaveLength(2);
   });
 
-  const day = 24 * 60 * 60 * 1000;
+  const hour = 60 * 60 * 1000;
+  const day = 24 * hour;
   const sqlRepository = async () =>
     createD1SubscriptionRepository(await createMemoryD1(), { fallbackTimezone: "UTC" });
   // The SQL adapter prunes against the real clock, so its rider must be fresh.
@@ -2885,7 +2886,7 @@ describe("notification recovery regressions", () => {
     { store: "SQL", read: "nothing to send", others: [] },
     { store: "SQL", read: "another alert", others: [lineBSuspension] },
   ])(
-    "retires a row absent for a day of partial reads with $read silently, then pushes a recurrence ($store)",
+    "retires a row absent for an hour of partial reads with $read silently, then pushes a recurrence ($store)",
     async ({ store, others }) => {
       const { sent, layer } = evaluatorHarness(
         store === "SQL" ? await sqlRepository() : memoryRepository(),
@@ -2905,11 +2906,11 @@ describe("notification recovery regressions", () => {
 
           yield* read([lineASuspension], now);
           yield* read(others, now + 60_000);
-          yield* read(others, now + 60_000 + day - 1);
+          yield* read(others, now + 60_000 + hour - 1);
           expect(yield* status).toBe("active_sent");
-          yield* read(others, now + 60_000 + day);
+          yield* read(others, now + 60_000 + hour);
           expect(yield* status).toBe("cleared_silent");
-          yield* read([lineASuspension], now + 120_000 + day);
+          yield* read([lineASuspension], now + 120_000 + hour);
           expect(yield* status).toBe("active_sent");
         }).pipe(Effect.provide(layer)),
       );
@@ -2918,6 +2919,39 @@ describe("notification recovery regressions", () => {
         "current-alert",
         "current-alert",
       ]);
+    },
+  );
+
+  it.each(
+    ["memory", "SQL"].flatMap((store) => [
+      { store, hours: 1 },
+      { store, hours: 22 },
+    ]),
+  )(
+    "pushes a headline each day it returns for $hours h of partial reads ($store)",
+    async ({ store, hours }) => {
+      const { sent, layer } = evaluatorHarness(
+        store === "SQL" ? await sqlRepository() : memoryRepository(),
+      );
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(freshSubscription("rider"));
+          for (const start of [0, day, 2 * day]) {
+            const reads: [AgencyAlert[], number][] = [
+              [[lineASuspension], start],
+              [[], start + hours * hour],
+              [[], start + (hours + 1) * hour],
+            ];
+            for (const [alerts, offset] of reads)
+              yield* evaluator.evaluateAndDispatch(partialSnapshot(alerts), now + offset);
+          }
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent).toHaveLength(3);
     },
   );
 
@@ -2938,9 +2972,9 @@ describe("notification recovery regressions", () => {
         const reads: [AgencyAlert[], number][] = [
           [[lineASuspension], 0],
           [[], 60_000],
-          [[alert], day / 2],
-          [[], day / 2 + 60_000],
-          [[], day + 120_000],
+          [[alert], hour / 2],
+          [[], hour / 2 + 60_000],
+          [[], hour + 120_000],
         ];
         for (const [alerts, offset] of reads)
           yield* evaluator.evaluateAndDispatch(partialSnapshot(alerts), now + offset);

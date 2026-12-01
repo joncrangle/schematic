@@ -604,6 +604,7 @@ function decodeAlert(
   const communicationPeriods: AlertPeriod[] = [];
   const impactPeriodsFromFeed: AlertPeriod[] = [];
   let effect: string | undefined;
+  let raisingEffect: string | undefined;
   let cause: string | undefined;
   const rawRouteIds: string[] = [];
   const stopIds: string[] = [];
@@ -700,7 +701,9 @@ function decodeAlert(
     } else if (fieldNum === 6 && wireType === 0) {
       cause = GTFS_RT_CAUSE_NAMES[reader.readVarint()];
     } else if (fieldNum === 7 && wireType === 0) {
-      effect = GTFS_RT_EFFECT_NAMES[reader.readVarint()];
+      const value = reader.readVarint();
+      effect = GTFS_RT_EFFECT_NAMES[value];
+      raisingEffect = GTFS_RT_RAISING_EFFECT_NAMES[value];
     } else if (fieldNum === 10 && wireType === 2) {
       const sub = reader.readSubReader();
       const translated = decodeTranslatedString(sub, options.locale, options.agencyLocale);
@@ -808,6 +811,7 @@ function decodeAlert(
     affectedStations: affectedStations.length > 0 ? affectedStations : undefined,
     equipmentOutages: undefined,
     effect,
+    raisingEffects: raisingEffect ? [raisingEffect] : undefined,
     cause,
     startsAt: timing.startsAt,
     endsAt: timing.endsAt,
@@ -855,6 +859,13 @@ const GTFS_RT_EFFECT_NAMES: Record<number, string> = {
   6: "MODIFIED_SERVICE",
   7: "OTHER_EFFECT",
   8: "UNKNOWN_EFFECT",
+};
+
+// These also keep the rating of an unstated effect, so naming them never lowers one.
+const GTFS_RT_RAISING_EFFECT_NAMES: Record<number, string> = {
+  9: "STOP_MOVED",
+  10: "NO_EFFECT",
+  11: "ACCESSIBILITY_ISSUE",
 };
 
 interface DecodedTranslatedString {

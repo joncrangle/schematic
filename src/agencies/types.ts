@@ -661,6 +661,7 @@ export const AlertSourceSchema = Schema.Union([
     /**
      * While this source is failed, absent notices from the others still retire
      * silently, so a repeat pushes again. Opt-in.
+     * Needs `partialOnFailure`, hence partial coverage: complete reads would lose all-clears.
      */
     retireWhileFailed: Schema.optional(Schema.Literal(true)),
   }).check(
@@ -2225,6 +2226,8 @@ export const GenericAlertSchema = Schema.Struct({
   sourceTranslations: Schema.optional(Schema.Array(GenericAlertTranslationEvidenceSchema)),
   /** GTFS-RT Alert.effect, retained as a protocol value for Core interpretation. */
   effect: Schema.optional(Schema.Union([NonBlankStringSchema, FiniteNumberSchema])),
+  /** Further effect names to rate the alert under; they can only worsen its rating. */
+  raisingEffects: Schema.optional(Schema.Array(NonBlankStringSchema)),
   cause: Schema.optional(Schema.Union([NonBlankStringSchema, FiniteNumberSchema])),
   updatedAt: NonNegativeFiniteNumberSchema,
   /** Set while every copy comes from a source declaring partial coverage; Core owns it. */

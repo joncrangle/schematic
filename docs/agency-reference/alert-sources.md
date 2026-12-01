@@ -48,7 +48,9 @@ read.
 A long failure would then keep suppressing a repeated headline. A `web` source
 that never carries a push itself can also declare `retireWhileFailed: true`:
 while it is failed, a notice that leaves the other sources retires silently after
-a day's absence, and a repeat pushes again. No all-clear is sent.
+an hour's absence, and a repeat pushes again. No all-clear is sent. It requires
+`partialOnFailure`, and so `coverage: "partial"`: an agency that can read
+complete would lose all-clears to so short a window.
 
 ## Advisory boards
 
@@ -97,6 +99,13 @@ The standard JSON decoder also retains scalar fields from fully qualified
 protobuf extension objects as `sourceFields`, keyed `extension.name.field`.
 Use those source fields for published categories instead of reclassifying
 structured notices from prose. The daemon preserves the original JSON.
+
+**Protobuf `STOP_MOVED`, `NO_EFFECT` and `ACCESSIBILITY_ISSUE`.** Core rates
+these alerts twice, once as an unstated effect (so `defaultEffect` still applies)
+and once as the stated effect, and keeps the worse severity. Rules naming them
+can therefore raise a protobuf alert's severity but never lower it. Neither
+reading moves an alert into or out of the `accessibility` kind, so it stays on
+the route rows and station cards its unstated reading gives it.
 
 **Trip scope.** An alert whose every informed entity names a trip gets
 `scope: "trip"`. A stop in the same entity limits the affected part of that
