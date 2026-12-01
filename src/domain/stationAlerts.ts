@@ -411,6 +411,33 @@ export function getGroupedStationOutages(
   return { escalators, elevators, others };
 }
 
+/**
+ * By alert ID, the stations an equipment title names whose card reads "No Service" with
+ * that severe notice on it. Their favourites push as the card reads, and no wider.
+ */
+export function equipmentTitleClosures(
+  alerts: readonly AgencyAlert[],
+  stations: readonly Pick<SchematicStation, "id" | "name" | "lines">[],
+): ReadonlyMap<string, ReadonlySet<string>> {
+  const closures = new Map<string, ReadonlySet<string>>();
+  for (const alert of alerts) {
+    const titled = alert.copyStationScopes?.filter((scope) => scope.equipmentTitle) ?? [];
+    // An accessibility notice never counts towards a card's status.
+    if (titled.length === 0 || alert.severity !== "severe" || alert.kind === "accessibility")
+      continue;
+    const closed = stations.filter(({ id, name, lines }) => {
+      const nameKey = alertStationKey(name);
+      if (!titled.some((scope) => isSameStation(scope.station, id, nameKey))) return false;
+      const card = filterStationAlerts(alerts, id, name, lines);
+      return (
+        card.includes(alert) && getStationOverallStatus(card, lines, id, name).text === "No Service"
+      );
+    });
+    if (closed.length > 0) closures.set(alert.id, new Set(closed.map((station) => station.name)));
+  }
+  return closures;
+}
+
 /** Takes every copy of a notice: repeated text can name different routes. */
 export function getStationOverallStatus(
   stationAlerts: readonly AgencyAlert[],

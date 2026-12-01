@@ -1084,7 +1084,10 @@ function toAgencyAlert(
   const copyStationScopes = unreadCopyScopes(
     interpreted,
     equipmentStations.length
-      ? [...(alert.untargetedCopies ?? []), { ...alert, affectedStations: equipmentStations }]
+      ? [
+          ...(alert.untargetedCopies ?? []),
+          { ...alert, affectedStations: equipmentStations, equipmentTitle: true },
+        ]
       : alert.untargetedCopies,
     config,
     resolveStation,
@@ -1163,7 +1166,7 @@ function withCopyPeriods(
 /** What each merged copy said about its stations that the combined alert would not read there. */
 function unreadCopyScopes(
   alert: AgencyAlert,
-  copies: readonly GenericAlert[] | undefined,
+  copies: readonly (GenericAlert & { readonly equipmentTitle?: true })[] | undefined,
   config: AlertInterpretationConfig,
   resolveStation: (station: string) => AgencyStationReference | undefined,
 ): AgencyAlert["copyStationScopes"] {
@@ -1193,7 +1196,13 @@ function unreadCopyScopes(
         (combined.routeIds.length === 0 ||
           (routeIds.length > 0 && routeIds.every((id) => combined.routeIds.includes(id))));
       if (alreadyRead) return [];
-      return [{ station, routeIds: routeIds.length > 0 ? routeIds : undefined }];
+      return [
+        {
+          station,
+          routeIds: routeIds.length > 0 ? routeIds : undefined,
+          equipmentTitle: copy.equipmentTitle,
+        },
+      ];
     });
   });
   const unique = new Map(scopes.map((scope) => [JSON.stringify(scope), scope]));

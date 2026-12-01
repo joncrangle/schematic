@@ -4,6 +4,7 @@ import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import type { UiLocale } from "~/domain/locale";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import type { RouteNaming } from "~/domain/riderNames";
+import type { AgencyAlert, Schematic, SchematicStationId } from "~/agencies/types";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import {
@@ -16,6 +17,7 @@ import {
   createLiveAlertEvaluatorService,
   type StationNetwork,
 } from "~/services/notifications/AlertEvaluatorService";
+import { makeTestSchematic } from "../helpers/agency-fixtures";
 import { createMemoryD1 } from "../helpers/memoryD1";
 
 const MINUTE = 60_000;
@@ -60,7 +62,7 @@ const eased = (source: Notice): Notice => ({
   effect: "SIGNIFICANT_DELAYS",
 });
 
-function snapshotOf(notices: readonly Notice[], now: number) {
+function snapshotOf(notices: readonly Notice[], now: number, schematic?: Schematic) {
   return interpretSnapshot(
     {
       header: { version: "2.0", timestamp: now },
@@ -80,6 +82,7 @@ function snapshotOf(notices: readonly Notice[], now: number) {
       lineIds: ["R1", "R2"],
       routeLineMap: { "1": "R1", "2": "R2" },
       stationIndex: network.stationIndex,
+      schematic,
     },
   );
 }
@@ -125,6 +128,12 @@ interface Read {
   readonly locale?: UiLocale;
   /** The rider's commute window is not open for this read. */
   readonly closed?: boolean;
+  /** One source covers only part of the agency, so the read cannot end an incident. */
+  readonly partial?: boolean;
+  /** Alerts added as interpreted, such as one carrying a merged copy's own reading. */
+  readonly extra?: readonly AgencyAlert[];
+  /** The run is already past the time it may start station work. */
+  readonly late?: boolean;
   /** The rider has no commute window that could ever open. */
   readonly never?: boolean;
   readonly minutes?: number;
@@ -138,11 +147,23 @@ async function replay(
     store = "memory",
     stationNetwork = network,
     routeNaming,
+    schematic,
+    onClear,
+    onDeferred,
   }: {
     rider?: PushSubscriptionRecord;
     store?: "memory" | "SQL";
     stationNetwork?: StationNetwork | null;
     routeNaming?: RouteNaming;
+    /** The drawn map, whose station names an equipment title can name. */
+    schematic?: Schematic;
+    /** Receives the notice each accepted all-clear names. */
+    onClear?: (alertId: string) => void;
+    /**
+     * Runs a caller's deferred work as the scheduler does, reporting which station rows
+     * are marked absent before and after the station work.
+     */
+    onDeferred?: (before: boolean[], after: boolean[]) => void;
   } = {},
 ) {
   let now = START;
@@ -156,6 +177,7 @@ async function replay(
     repository,
     createMockVapidClient(async (_subscription, payload) => {
       if (rejected) return { success: false, statusCode: 503, expired: false };
+      if (!payload.data?.url?.startsWith("/?alert=")) onClear?.(payload.data!.alertId!);
       accepted.push(
         // Only an all-clear's link names no alert.
         !payload.data?.url?.startsWith("/?alert=")
@@ -185,10 +207,36 @@ async function replay(
               ? [{ ...everyDay, start: clock(hour), end: clock(hour + 1) }]
               : rider.commuteSchedules,
         });
-        yield* evaluator.evaluateAndDispatch(snapshotOf(read.notices, now), now, {
-          stationNetwork: stationNetwork ?? undefined,
-          routeNaming,
-        });
+        const interpreted = snapshotOf(read.notices, now, schematic);
+        const snapshot = read.extra
+          ? { ...interpreted, alerts: [...interpreted.alerts, ...read.extra] }
+          : interpreted;
+        const absence: Effect.Effect<void>[] = [];
+        const stationWork: Effect.Effect<void>[] = [];
+        yield* evaluator.evaluateAndDispatch(
+          read.partial
+            ? { ...snapshot, freshness: "stale", partialRead: true, partialCoverage: true }
+            : snapshot,
+          now,
+          {
+            stationNetwork: stationNetwork ?? undefined,
+            routeNaming,
+            titleWorkCutoff: read.late ? 0 : undefined,
+            ...(onDeferred && {
+              deferAbsenceObservation: (work) => absence.push(work),
+              deferTitleDispatch: (work) => stationWork.push(work),
+            }),
+          },
+        );
+        if (onDeferred) {
+          const marks = repo
+            .getStationDeliveries("sample")
+            .pipe(Effect.map((rows) => rows.map((row) => row.absentSince !== undefined)));
+          yield* Effect.all(absence);
+          const before = yield* marks;
+          yield* Effect.all(stationWork);
+          onDeferred(before, yield* marks);
+        }
         pushes.push(accepted.sort());
       }
       return pushes;
@@ -437,3 +485,276 @@ describe("the stations an all-clear speaks for", () => {
     expect(pushes).toEqual([["alert network"], [], ["clear service"], []]);
   });
 });
+
+describe.each(["memory", "SQL"] as const)(
+  "an equipment notice denying stop scope that closes its named station (%s)",
+  (store) => {
+    const drawn = (id: string, name: string, ...served: string[]) => ({
+      id: id as SchematicStationId,
+      name,
+      x: 0,
+      y: 0,
+      lines: served,
+    });
+    const mapped = makeTestSchematic({
+      stationIndex: [...network.stationIndex!],
+      stations: [
+        drawn("quay", "Sample Quay", "R2"),
+        drawn("park", "Sample Park", "R2"),
+        drawn("hill", "Sample Hill", "R1"),
+        drawn("mall", "Sample Mall", "R1", "R2"),
+      ],
+    });
+    const lift = (name: string): Notice => ({
+      id: "lift",
+      title: `Sample ${name} elevator closed`,
+      stopScoped: false,
+      routeIds: ["2"],
+    });
+    const following = (name: string) => ({
+      ...stationRider,
+      favouriteStations: stations(`Sample ${name}`),
+    });
+    const run = (reads: readonly Read[], rider: PushSubscriptionRecord) =>
+      replay(reads, { rider, store, stationNetwork: mapped, schematic: mapped });
+
+    it("pushes to the station favourite", async () => {
+      const pushes = await run([{ notices: [lift("Quay")] }], following("Quay"));
+
+      expect(pushes).toEqual([["alert lift"]]);
+    });
+
+    it("sends the station favourite one all-clear once the notice ends", async () => {
+      const pushes = await run(
+        [
+          { notices: [lift("Quay")] },
+          { notices: [lift("Quay")] },
+          { notices: [eased(lift("Quay"))] },
+          { notices: [] },
+          { notices: [] },
+        ],
+        following("Quay"),
+      );
+
+      expect(pushes).toEqual([["alert lift"], [], [], ["clear R2"], []]);
+    });
+
+    it("pushes once another suspension closes the rest of the station's lines", async () => {
+      const rest = { ...closureAt("mall"), routeIds: ["1"] };
+
+      const pushes = await run(
+        [{ notices: [lift("Mall")] }, { notices: [lift("Mall"), rest] }],
+        following("Mall"),
+      );
+
+      expect(pushes).toEqual([[], ["alert lift", "alert mall"]]);
+    });
+
+    it.each([
+      { card: "reads Service Delay", rider: following("Mall"), notice: lift("Mall") },
+      { card: "is off the notice's line", rider: following("Hill"), notice: lift("Hill") },
+      { card: "is another station's", rider: following("Park"), notice: lift("Quay") },
+      {
+        card: "omits a stop-scoped notice",
+        rider: following("Quay"),
+        notice: { ...lift("Quay"), stopScoped: true },
+      },
+    ])("sends nothing when the followed station's card $card", async ({ rider, notice }) => {
+      const pushes = await run([{ notices: [notice] }], rider);
+
+      expect(pushes).toEqual([[]]);
+    });
+
+    const closedQuay = { ...quay, routeIds: ["2"] };
+
+    it("sends a rider whose line also matches only the usual push", async () => {
+      const rider = { ...following("Quay"), favouriteLines: lines("R2") };
+
+      const pushes = await run([{ notices: [lift("Quay")] }], rider);
+
+      expect(pushes).toEqual([["alert lift"]]);
+    });
+
+    it.each([
+      {
+        ends: "together",
+        reads: [[lift("Quay")], [lift("Quay"), closedQuay], [], []],
+        expected: [["alert lift"], ["alert quay"], ["clear R2"], []],
+      },
+      {
+        ends: "first",
+        reads: [[closedQuay], [lift("Quay"), closedQuay], [lift("Quay")], [], []],
+        expected: [["alert quay"], ["alert lift"], [], ["clear R2"], []],
+      },
+    ])(
+      "leaves the line's all-clear to another notice's row when it ends $ends",
+      async ({ reads, expected }) => {
+        const cleared: string[] = [];
+
+        const pushes = await replay(
+          reads.map((notices) => ({ notices })),
+          {
+            rider: following("Quay"),
+            store,
+            stationNetwork: mapped,
+            schematic: mapped,
+            onClear: (alertId) => cleared.push(alertId),
+          },
+        );
+
+        expect(pushes).toEqual(expected);
+        expect(cleared).toEqual(["quay"]);
+      },
+    );
+
+    it.each([
+      { read: "a quiet partial read", opening: [lift("Quay")], later: [] },
+      { read: "a quiet partial read beside another row", opening: [lift("Quay"), quay], later: [] },
+      { read: "a partial read with a suspension", opening: [lift("Quay")], later: [hill] },
+    ])("observes station rows only with the station work on $read", async ({ opening, later }) => {
+      const marks: [boolean[], boolean[]][] = [];
+
+      await replay([{ notices: opening }, { notices: later, partial: true }], {
+        rider: following("Quay"),
+        store,
+        stationNetwork: mapped,
+        schematic: mapped,
+        onDeferred: (before, after) => marks.push([before, after]),
+      });
+
+      expect(marks.at(-1)).toEqual([[false], [true]]);
+    });
+
+    it("starts no station push, all-clear or row work past the run's cutoff", async () => {
+      const marks: [boolean[], boolean[]][] = [];
+
+      const pushes = await replay(
+        [
+          { notices: [lift("Quay")], late: true },
+          { notices: [lift("Quay")] },
+          { notices: [], partial: true, late: true },
+          { notices: [hill], partial: true, late: true },
+          { notices: [], late: true },
+          { notices: [] },
+        ],
+        {
+          rider: following("Quay"),
+          store,
+          stationNetwork: mapped,
+          schematic: mapped,
+          onDeferred: (before, after) => marks.push([before, after]),
+        },
+      );
+
+      expect(pushes).toEqual([[], ["alert lift"], [], [], [], ["clear R2"]]);
+      // Neither the quiet partial read nor the one with a suspension marked the row.
+      expect(marks.slice(2, 4)).toEqual([
+        [[false], [false]],
+        [[false], [false]],
+      ]);
+    });
+
+    it("holds a station all-clear while a merged copy's own reading still closes its line", async () => {
+      const merged: AgencyAlert = {
+        id: "merged",
+        kind: "delay",
+        severity: "degraded",
+        lifecycle: "active",
+        scope: "line",
+        affectedLineIds: ["R2"],
+        title: "Delays on R2",
+        startsAt: 0,
+        updatedAt: 0,
+        severeCopies: [
+          { kind: "suspension", scope: "line", title: "No service on R2", affectedLineIds: ["R2"] },
+        ],
+      };
+
+      const pushes = await run(
+        [{ notices: [lift("Quay")] }, { notices: [], extra: [merged] }, { notices: [] }],
+        following("Quay"),
+      );
+
+      expect(pushes).toEqual([["alert lift"], [], ["clear R2"]]);
+    });
+
+    it("sends one all-clear for two station pushes on one line", async () => {
+      const escalator = { ...lift("Quay"), id: "stairs", title: "Sample Quay escalator closed" };
+
+      const pushes = await run(
+        [{ notices: [lift("Quay"), escalator] }, { notices: [] }, { notices: [] }],
+        following("Quay"),
+      );
+
+      expect(pushes).toEqual([["alert lift", "alert stairs"], ["clear R2"], []]);
+    });
+
+    it("never holds another notice's all-clear", async () => {
+      const everywhere = { id: "network", title: "All service suspended", routeIds: [] };
+
+      const pushes = await run(
+        [{ notices: [everywhere, lift("Quay")] }, { notices: [eased(lift("Quay"))] }],
+        following("Quay"),
+      );
+
+      expect(pushes).toEqual([["alert lift", "alert network"], ["clear service"]]);
+    });
+
+    it("keeps the all-clear owed for an earlier version of the notice", async () => {
+      const earlier = { id: "lift", title: "No service: 15", routeIds: ["15"] };
+      const rider = { ...routeRider, favouriteStations: stations("Sample Quay") };
+
+      const pushes = await run(
+        [{ notices: [earlier] }, { notices: [lift("Quay")] }, { notices: [] }],
+        rider,
+      );
+
+      expect(pushes).toEqual([["alert lift"], ["alert lift"], ["clear 15", "clear R2"]]);
+    });
+
+    it("keeps an owed push across a closed window", async () => {
+      const rider = { ...routeRider, favouriteStations: stations("Sample Quay") };
+      const works = { ...lineNotice, routeIds: ["15"] };
+
+      const pushes = await run(
+        [
+          { notices: [lift("Quay")] },
+          { notices: [lift("Quay"), works], rejected: true },
+          { notices: [lift("Quay")], closed: true },
+          { notices: [lift("Quay"), eased(works)] },
+        ],
+        rider,
+      );
+
+      expect(pushes).toEqual([["alert lift"], [], [], ["alert line"]]);
+    });
+
+    it("retries a rejected push on the next read", async () => {
+      const pushes = await run(
+        [
+          { notices: [lift("Quay")], rejected: true, minutes: 1 },
+          { notices: [lift("Quay")], minutes: 1 },
+        ],
+        following("Quay"),
+      );
+
+      expect(pushes).toEqual([[], ["alert lift"]]);
+    });
+
+    it.each([
+      { target: "line", rider: lineRider, notice: lineNotice, id: "R2" },
+      { target: "route", rider: routeRider, notice: { ...lineNotice, routeIds: ["15"] }, id: "15" },
+    ])(
+      "holds a $target all-clear while a station on it is closed",
+      async ({ rider, notice, id }) => {
+        const pushes = await run(
+          [{ notices: [notice, lift("Quay")] }, { notices: [lift("Quay")] }, { notices: [] }],
+          rider,
+        );
+
+        expect(pushes[1]).toEqual([]);
+        expect(pushes[2]).toContain(`clear ${id}`);
+      },
+    );
+  },
+);

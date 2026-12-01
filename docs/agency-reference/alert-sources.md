@@ -730,7 +730,9 @@ These run after decoding, for direct and daemon sources alike:
   span on the map. A denial wins when copies merge. It also blocks
   `stopIdPattern`, but not equipment titles: when the notice lists no stop, a
   station an equipment title names gets the notice on its card and map dot,
-  without being listed as affected, so the notice stays wide.
+  without being listed as affected, so the notice stays wide. While that card
+  reads "No Service" with a severe notice on it, the notice also pushes to that
+  station's favourite.
 - **Network-wide suspension wording** widens a notice that its stops alone would
   bound, whether a source mark, a stop selector, or two listed stations tie them.
   One sentence of any title, description, translation, or merged copy must name

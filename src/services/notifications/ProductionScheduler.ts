@@ -12,6 +12,7 @@ import {
   EVALUATION_LEASE_MS,
   EVALUATION_RUN_DEADLINE_MS,
   SLOW_ALERT_EVALUATION_CRON,
+  TITLE_WORK_START_LIMIT_MS,
 } from "~/domain/notifications/cron";
 import { createHostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
 import { isAlertSourceActive } from "~/infrastructure/realtime/alertSourceActivity";
@@ -155,6 +156,8 @@ function evaluationJob(
     readonly cadenceOrdinal?: number;
     readonly notificationWork?: NotificationWork;
     readonly deferAbsenceObservation?: (observation: Effect.Effect<void>) => void;
+    readonly deferTitleDispatch?: (dispatch: Effect.Effect<void>) => void;
+    readonly titleWorkCutoff?: number;
     /** When the run's evaluation lease stops covering new work. */
     readonly deadline?: number;
     /** When this tick fired, before any wait for the lease. */
@@ -338,6 +341,8 @@ function evaluationJob(
                                 },
                                 repository: selection.notificationWork?.repository,
                                 deferAbsenceObservation: selection.deferAbsenceObservation,
+                                deferTitleDispatch: selection.deferTitleDispatch,
+                                titleWorkCutoff: selection.titleWorkCutoff,
                                 deadline: selection.deadline,
                                 tickedAt: selection.tickedAt,
                               }),
@@ -452,6 +457,24 @@ function withEvaluationLease<E>(
       );
     });
   return attempt(isSlow ? SLOW_LEASE_WAITS_MS : FAST_LEASE_WAITS_MS);
+}
+
+/** Closes station-title rows nothing else would, from whatever query budget and time is left. */
+function retireStrandedStationRows(now: number, generation: number | undefined) {
+  return Effect.gen(function* () {
+    if (generation !== undefined && generation !== schedulerGeneration) return;
+    if (Date.now() >= now + TITLE_WORK_START_LIMIT_MS) return;
+    const repository = yield* SubscriptionRepository;
+    yield* repository.retireStrandedStationDeliveries(now);
+  }).pipe(
+    Effect.catchCause((cause) =>
+      Effect.sync(() =>
+        logger.warn("ProductionScheduler: stranded station rows not retired", {
+          cause: String(cause),
+        }),
+      ),
+    ),
+  );
 }
 
 function runEvaluationCycleEffect(
@@ -600,6 +623,8 @@ function runEvaluationCycleEffect(
           repository,
         } satisfies NotificationWork;
       });
+    // Filled by the run's agencies and played afterwards, outside any lease.
+    const titleDispatches: Effect.Effect<void>[] = [];
     const dispatchEvaluation = (
       notificationWork: NotificationWork | undefined,
       deadline?: number,
@@ -620,6 +645,8 @@ function runEvaluationCycleEffect(
                   deadline,
                   tickedAt: now,
                   deferAbsenceObservation: (observation) => absenceObservations.push(observation),
+                  deferTitleDispatch: (dispatch) => titleDispatches.push(dispatch),
+                  titleWorkCutoff: now + TITLE_WORK_START_LIMIT_MS,
                 },
                 generation,
               ),
@@ -648,24 +675,68 @@ function runEvaluationCycleEffect(
           ),
         );
       });
-    if (hostingTarget !== "cloudflare") return dispatchEvaluation(undefined);
+    // Station-title work spends only what every agency's other work left over.
+    const dispatchStationWork = Effect.suspend(() =>
+      generation !== undefined && generation !== schedulerGeneration
+        ? Effect.void
+        : Effect.forEach(titleDispatches, (dispatch) => dispatch, { discard: true }),
+    ).pipe(
+      Effect.catchCause((cause) =>
+        Effect.sync(() =>
+          logger.warn("ProductionScheduler: station-title dispatch failed", {
+            cause: String(cause),
+          }),
+        ),
+      ),
+    );
+    if (hostingTarget !== "cloudflare")
+      return dispatchEvaluation(undefined).pipe(
+        Effect.ensuring(dispatchStationWork),
+        Effect.ensuring(
+          retireStrandedStationRows(now, generation).pipe(
+            Effect.provide(createLiveNotificationsRepositoryLayer()),
+            // A layer that cannot be built is as harmless as a refused query.
+            Effect.catchCause(() => Effect.void),
+          ),
+        ),
+      );
     // Workers cadences and isolates overlap, so one run at a time holds the ledger.
     // A self-hosted process already shares its only cycle in flight.
     return Effect.gen(function* () {
       const repository = yield* SubscriptionRepository;
+      let tookLease = false;
       yield* withEvaluationLease(
         repository,
         recipientCursorId,
         options.cron,
-        (lease, deadline, reached) =>
-          selectNotificationWork(repository, lease.recipientCursor).pipe(
+        (lease, deadline, reached) => {
+          tookLease = true;
+          return selectNotificationWork(repository, lease.recipientCursor).pipe(
             Effect.flatMap((notificationWork) => {
               // With no candidate recipients there is no rotation to move.
               if (notificationWork.recipientOrder.size > 0)
                 reached.count = () => notificationWork.processedRecipientIndexes.size;
               return dispatchEvaluation(notificationWork, deadline);
             }),
+          );
+        },
+      ).pipe(
+        // After the lease is released, so it never holds another cron's run back. Its
+        // claims go by owner token, its rows by revision and its absence marks by their
+        // last value, so it is safe beside another run. The cleanup comes last of all.
+        Effect.ensuring(
+          Effect.suspend(() =>
+            tookLease
+              ? dispatchStationWork.pipe(
+                  Effect.andThen(
+                    retireStrandedStationRows(now, generation).pipe(
+                      Effect.provideService(SubscriptionRepository, repository),
+                    ),
+                  ),
+                )
+              : Effect.void,
           ),
+        ),
       );
     }).pipe(
       Effect.provide(
