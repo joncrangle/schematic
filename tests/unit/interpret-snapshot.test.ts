@@ -3696,7 +3696,13 @@ describe("same-ID copies", () => {
     const snapshot = interpret(
       [
         copy({ title: first, startsAt, updatedAt: startsAt }),
-        { ...suspension, title: second, effect: "SIGNIFICANT_DELAYS", startsAt, updatedAt: startsAt },
+        {
+          ...suspension,
+          title: second,
+          effect: "SIGNIFICANT_DELAYS",
+          startsAt,
+          updatedAt: startsAt,
+        },
       ],
       Date.parse("2027-06-10T12:00:00-04:00"),
       "America/Toronto",
@@ -3745,6 +3751,58 @@ describe("published restoration chronology", () => {
     });
     expect(deriveLineStatuses(snapshot.alerts, ["A"]).A?.severity).toBe("normal");
     expect(() => Schema.decodeUnknownSync(AgencySnapshotSchema)(snapshot)).not.toThrow();
+  });
+  const unruled = { ...options, interpretation: { ...options.interpretation, rules: [] } };
+  it.each<[string, GenericAlert[], InterpretSnapshotOptions]>([
+    [
+      "that a later copy raised",
+      [
+        { ...cancellation, effect: "SIGNIFICANT_DELAYS" },
+        { ...cancellation, effect: "NO_SERVICE" },
+      ],
+      unruled,
+    ],
+    [
+      "with another suspension under its ID",
+      [
+        cancellation,
+        {
+          ...cancellation,
+          title: "Westport route suspended | September 11, 2026",
+          effect: "NO_SERVICE",
+        },
+      ],
+      options,
+    ],
+  ])("keeps a cancellation open %s", (_, copies, readAs) => {
+    const snapshot = interpretSnapshot(feed([...copies, restoration]), readAs);
+    expect(snapshot.alerts.find((a) => a.id === "cancel")).toMatchObject({
+      lifecycle: "active",
+      severity: "severe",
+    });
+  });
+  it("drops the severe copies of a cancellation it retires", () => {
+    const snapshot = interpretSnapshot(feed([cancellation, cancellation, restoration]), options);
+    const retired = snapshot.alerts.find((a) => a.id === "cancel");
+    expect(retired?.lifecycle).toBe("expired");
+    expect(retired?.severeCopies).toBeUndefined();
+  });
+  it("keeps a relocation open while an undated severe copy extends it", () => {
+    const move: GenericAlert = {
+      ...cancellation,
+      id: "move",
+      title: "Eastport stop relocation | September 11, 2026",
+      description: "Buses stop at Harbour Hub.",
+    };
+    const snapshot = interpretSnapshot(
+      feed([
+        move,
+        { ...move, title: "Transit Alert", description: undefined, effect: "NO_SERVICE" },
+        { ...restoration, description: "Eastport buses have moved back to Harbour Hub." },
+      ]),
+      unruled,
+    );
+    expect(snapshot.alerts.find((a) => a.id === "move")?.lifecycle).toBe("active");
   });
   it.each([
     { ...restoration, updatedAt: cancellation.updatedAt },

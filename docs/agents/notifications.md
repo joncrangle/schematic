@@ -349,6 +349,13 @@ evaluation that finishes late cannot drop an ID a newer read still lists. A row
 keeps at most 32 merged IDs. A full list cannot say which copies it left out, so
 it is never trimmed and the row holds while any notice in the feed is ongoing.
 
+A merged notice shows one reading, so it also lists in `severeCopies` each copy
+that is current and severe on its own. A row waits, as for a severe notice, while
+such a copy reaches its line or route, or, for a row with neither, matches the
+recipient. These copies send no push of their own. A severe equipment notice
+holds rows the same way for the routes and lines it names, although route
+matching otherwise skips equipment.
+
 Normal recovery applies on the first complete read where nothing holds the row.
 A notice the operator edits to say service resumed, but leaves published under
 the same ID, therefore delays the all-clear until it is removed or ends.

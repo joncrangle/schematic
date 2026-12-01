@@ -705,9 +705,11 @@ These run after decoding, for direct and daemon sources alike:
 - **Merged copies** show one title and description, but each copy's text and
   effect are also read, and the worst reading rates the notice. A copy that names
   stops only as targets, under the shown title or with no text, is read against
-  the merged stops and routes, so a split selection can still read as partial
-  bays. A trips-only copy keeps its trip cap, and an equipment notice keeps its
-  kind.
+  the merged stops and routes plus its own targets, so a split selection can
+  still read as partial bays. A trips-only copy keeps its trip cap, and an
+  equipment notice keeps its kind. A severe copy that reads system-wide on its
+  own gives the notice network scope. All-clears also wait while any copy that
+  is current and severe on its own reaches the rider.
 - A title reading `No service at` followed by `this stop`, `this station`,
   `stop 12` or `stop #12`, a platform, or a published station name or alias is
   station-scoped even when the feed carries no stop selector, but only when
@@ -777,8 +779,8 @@ These run after decoding, for direct and daemon sources alike:
   prose dates are ignored. A notice whose date can't be read (`June 31`,
   29 February outside a leap year, a range that ends before it starts, or a date
   before 1970) keeps its feed times. A title date times only the copy stating
-  it: merged copies that read worse, or state a disruption in their own text,
-  add their own dates, or their feed times.
+  it: merged copies that are severe, read worse, or state a disruption in their
+  own text add their own dates, or their feed times.
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.
@@ -789,7 +791,8 @@ These run after decoding, for direct and daemon sources alike:
 - **`reconcilePublishedRestorations`** for boards that post separate
   restoration notices. Use it only when title stems, route scope, impact
   windows, and an explicit resolved cause establish the link. Core requires a
-  strictly later publication and keeps ambiguous cancellations.
+  strictly later publication and keeps ambiguous cancellations. A merged notice
+  whose copies state more than its shown text stays open.
 
 HTML text recovery drops tags, scripts, and stylesheets.
 

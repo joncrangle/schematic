@@ -28,6 +28,7 @@ const locationKeys = (text: string) =>
 export function reconcilePublishedRestorations(
   alerts: readonly AgencyAlert[],
   now: number,
+  keptOpen: ReadonlySet<string> = new Set(),
 ): readonly AgencyAlert[] {
   return alerts.map((alert) => {
     const alertRoutes = alert.affectedRouteIds;
@@ -36,6 +37,7 @@ export function reconcilePublishedRestorations(
       /\b(?:relocat\w*|temporary (?:stop|hub)|alternate (?:stop|terminal)|temporarily stopping)\b/iu.test(
         relocationText,
       );
+    if (keptOpen.has(alert.id)) return alert;
     if (!alertRoutes?.length || (alert.kind !== "suspension" && !isRelocation)) return alert;
     const restoration = alerts
       .filter((candidate) => {
@@ -94,6 +96,8 @@ export function reconcilePublishedRestorations(
       endsAt,
       activePeriods: clip(alert.activePeriods),
       impactPeriods: clip(alert.impactPeriods),
+      // Only same-text copies reach here, so the restoration ends them too.
+      severeCopies: now >= endsAt ? undefined : alert.severeCopies,
       lifecycle: now >= endsAt ? "expired" : alert.lifecycle,
     };
   });

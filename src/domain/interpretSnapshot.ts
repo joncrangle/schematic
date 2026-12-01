@@ -796,6 +796,8 @@ function toAgencyAlert(
   now: number,
   options: InterpretSnapshotOptions,
   stationCandidates: readonly StationTextCandidate[],
+  /** Collects notices whose merged copies state more than the shown text does. */
+  keptOpen?: Set<string>,
 ): AgencyAlert {
   const config = interpretationConfig(options);
   // Agency interpretation at the Core seam: raw decoder route ids are
@@ -891,8 +893,10 @@ function toAgencyAlert(
         )
       : [];
   const merged = scope === "trip" ? capTripScope(classified) : classified;
+  // Per-trip records repeat exactly, and reading a copy is not free.
+  const records = new Map((alert.sourceCopies ?? []).map((copy) => [JSON.stringify(copy), copy]));
   // Each copy is also read alone, and a worse one rates the whole notice.
-  const copies = (alert.sourceCopies ?? []).map((source) => {
+  const copies = [...records.values()].map((source) => {
     const copy = prepareAlertEvidence(source, config, stationCandidates, options);
     // Targets alone show no open platforms, so one heading's copies share the merged list.
     const splitsSelection =
@@ -903,7 +907,13 @@ function toAgencyAlert(
     const selected = splitsSelection
       ? {
           ...copy,
-          affectedStations: normalizedAlert.affectedStations,
+          // Raw IDs, so platforms of one station stay distinct.
+          affectedStations: normalizedAlert.affectedStations && [
+            ...new Set([
+              ...normalizedAlert.affectedStations,
+              ...(copy.targets ?? []).flatMap((target) => target.stopId ?? []),
+            ]),
+          ],
           lineId: normalizedAlert.lineId,
           routeIds,
         }
@@ -913,16 +923,33 @@ function toAgencyAlert(
       options,
       ALERT_LANGUAGE_DATA.baselineRules,
     );
-    return { copy, reading: scope === "trip" || copy.tripScoped ? capTripScope(read) : read };
+    const reading = scope === "trip" || copy.tripScoped ? capTripScope(read) : read;
+    return { copy, reading, splitsSelection };
   });
   const interpretation = copies.reduce(
     (worst, { reading }) => (isWorse(reading, worst) ? withReading(worst, reading) : worst),
     merged,
   );
-  // A text-free copy dates the notice only when it rates it.
+  // Each severe copy read whole, since the merged notice may not reach all it does.
+  const severeReadings = copies
+    // A split selection can rate a copy below how it reads alone.
+    .filter(({ reading, splitsSelection }) => reading.severity === "severe" || splitsSelection)
+    .map(({ copy }) =>
+      toAgencyAlert(
+        denied ? { ...copy, stopScoped: false } : copy,
+        now,
+        options,
+        stationCandidates,
+      ),
+    );
+  // A severe system-wide copy keeps its reach, whatever the other copies select.
+  const isSystemwide = severeReadings.some((reading) => reading.scope === "network");
+  // A milder text-free copy dates the notice only when it rates it.
   const datingCopies = copies.filter(
     ({ copy, reading }) =>
-      isWorse(reading, merged) || (reading.severity !== "normal" && statesOwnText(copy)),
+      reading.severity === "severe" ||
+      isWorse(reading, merged) ||
+      (reading.severity !== "normal" && statesOwnText(copy)),
   );
   const timedAlert = config.titleDateTimezone
     ? withCopyPeriods(
@@ -1000,7 +1027,8 @@ function toAgencyAlert(
         : affectedStations,
     fromStation: fromStationId ? resolveStation(fromStationId) : undefined,
     toStation: toStationId ? resolveStation(toStationId) : undefined,
-    scope,
+    scope: isSystemwide ? "network" : scope,
+    severeCopies: severeCopyEvidence(severeReadings),
     serviceChange: interpretation.serviceChange,
     equipmentOutages: equipmentOutages?.map((outage) => {
       const location =
@@ -1021,6 +1049,21 @@ function toAgencyAlert(
     partialSourceOnly: normalizedAlert.partialSourceOnly,
     mergedAlertIds: normalizedAlert.mergedAlertIds,
   };
+  const wording = (copy: GenericAlert) =>
+    normalizedAlertText(`${copy.title}\n${copy.description ?? ""}`);
+  // A restoration answers the shown text, so it must not end what only a copy states.
+  if (
+    interpretation !== merged ||
+    alertPeriodsSignature(periodsForAlert(timedAlert)) !==
+      alertPeriodsSignature(periodsForAlert(normalizedAlert)) ||
+    copies.some(
+      ({ copy, reading }) =>
+        reading.severity !== "normal" &&
+        statesOwnText(copy) &&
+        wording(copy) !== wording(normalizedAlert),
+    )
+  )
+    keptOpen?.add(interpreted.id);
   const copyStationScopes = unreadCopyScopes(
     interpreted,
     equipmentStations.length
@@ -1030,6 +1073,25 @@ function toAgencyAlert(
     resolveStation,
   );
   return copyStationScopes ? { ...interpreted, copyStationScopes } : interpreted;
+}
+
+function severeCopyEvidence(readings: readonly AgencyAlert[]): AgencyAlert["severeCopies"] {
+  const evidence = readings
+    .filter((reading) => reading.severity === "severe" && reading.lifecycle === "active")
+    .map((reading) => ({
+      kind: reading.kind,
+      scope: reading.scope,
+      title: reading.title,
+      description: reading.description,
+      affectedLineIds: reading.affectedLineIds,
+      affectedRouteIds: reading.affectedRouteIds,
+      targets: reading.targets,
+      affectedStations: reading.affectedStations,
+      fromStation: reading.fromStation,
+      toStation: reading.toStation,
+    }));
+  const unique = new Map(evidence.map((copy) => [JSON.stringify(copy), copy]));
+  return unique.size > 0 ? [...unique.values()] : undefined;
 }
 
 /** A title date times only the copy stating it, so other disruptive copies keep their dates. */
@@ -1259,8 +1321,9 @@ export function interpretSnapshot(
         options.schematic,
         config.stripLinePrefixFromTitle ?? false,
       );
+  const keptOpen = new Set<string>();
   const interpretedAlerts = finalAlerts.map((alert) =>
-    toAgencyAlert(alert, now, options, stationCandidates),
+    toAgencyAlert(alert, now, options, stationCandidates, keptOpen),
   );
   return {
     agencyId: options.agencyId,
@@ -1268,7 +1331,7 @@ export function interpretSnapshot(
     generatedAt: now,
     freshness: freshnessFromReceipt(feed.header.timestamp, options.feedIsStale),
     alerts: interpretationConfig(options).reconcilePublishedRestorations
-      ? reconcilePublishedRestorations(interpretedAlerts, now)
+      ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
       : interpretedAlerts,
   };
 }

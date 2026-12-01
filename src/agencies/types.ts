@@ -2323,6 +2323,22 @@ const CopyStationScopesSchema = Schema.Array(
   }),
 );
 
+/** What a merged copy that is severe on its own says it reaches. */
+const SevereCopiesSchema = Schema.Array(
+  Schema.Struct({
+    kind: AlertKindSchema,
+    scope: AlertScopeSchema,
+    title: NonBlankStringSchema,
+    description: Schema.optional(NonBlankStringSchema),
+    affectedLineIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+    affectedRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+    targets: Schema.optional(Schema.Array(AgencyAlertTargetSchema)),
+    affectedStations: Schema.optional(Schema.Array(AgencyStationReferenceSchema)),
+    fromStation: Schema.optional(AgencyStationReferenceSchema),
+    toStation: Schema.optional(AgencyStationReferenceSchema),
+  }),
+);
+
 const AgencyAlertFieldsSchema = Schema.Struct({
   id: NonBlankStringSchema,
   /** Optional canonical source identity shared by explicitly grouped language variants. */
@@ -2357,6 +2373,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   partialSourceOnly: Schema.optional(Schema.Literal(true)),
   /** Source IDs merged into this alert; the snapshot wire drops them. */
   mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+  /** Current severe copies as each reads alone, which hold all-clears; the wire drops them. */
+  severeCopies: Schema.optional(SevereCopiesSchema),
 }).check(
   Schema.makeFilter((alert) =>
     alert.endsAt === undefined || alert.endsAt >= alert.startsAt

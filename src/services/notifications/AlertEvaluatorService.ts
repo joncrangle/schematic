@@ -1176,6 +1176,23 @@ export function createLiveAlertEvaluatorService(
 
             let stationPlacement: ReturnType<typeof placeStations> | undefined;
             const currentSevereAlertIds = new Set(severeAlerts.map((alert) => alert.id));
+            // Closures a severe notice may not show: a merged copy's own reading, or a route
+            // inside an equipment notice, which route matching skips. All-clears wait for both.
+            const hiddenClosures: readonly AgencyAlert[] = [
+              ...snapshot.alerts.flatMap((alert) =>
+                (alert.severeCopies ?? []).map((copy): AgencyAlert => ({
+                  id: alert.id,
+                  startsAt: alert.startsAt,
+                  updatedAt: alert.updatedAt,
+                  severity: "severe",
+                  lifecycle: "active",
+                  ...copy,
+                })),
+              ),
+              ...severeAlerts,
+            ].map((alert) =>
+              alert.kind === "accessibility" ? { ...alert, kind: "information" } : alert,
+            );
             const isNetworkSuspended = severeAlerts.some(isSevereNetworkDisruption);
             const isNetworkDisrupted = snapshot.alerts.some(isNetworkDisruption);
             const currentSevereSnapshot: SevereSnapshotEvidence = {
@@ -2013,12 +2030,25 @@ export function createLiveAlertEvaluatorService(
                     ...owedPublished.flatMap(ongoingOwedNotices),
                   ];
                   const isStillReached = (delivery: AlertDeliveryRecord) => {
-                    if (!delivery.lineId && !delivery.routeId) return heldTargets.size > 0;
+                    if (!delivery.lineId && !delivery.routeId)
+                      return (
+                        heldTargets.size > 0 ||
+                        hiddenClosures.some(
+                          (alert) =>
+                            doesAlertMatchSubscription(
+                              alert,
+                              sub,
+                              snapshot.agencyId,
+                              evaluationOptions.routeIdNormalization,
+                            ).matches,
+                        )
+                      );
                     const reaches = (alert: AgencyAlert) =>
                       alertReachesTarget(alert, delivery, evaluationOptions.routeIdNormalization);
                     return (
                       heldTargets.has(deliveryTargetKey(delivery)) ||
                       severeAlerts.some(reaches) ||
+                      hiddenClosures.some(reaches) ||
                       heldNotices.some((alert) => isUnplacedTripNotice(alert) || reaches(alert))
                     );
                   };

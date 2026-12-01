@@ -282,11 +282,12 @@ function datedCancellations(alert: GenericAlert, timeZone: string): readonly Gen
     const calendar = dateText
       ? readableDate(() => calendarCaption(dateText, reference))
       : undefined;
-    if (!calendar) {
+    // East of UTC, local midnight can precede 1970 although the calendar date doesn't.
+    const period = calendar && readableDate(() => zonedPeriod(calendar, timeZone));
+    if (!calendar || !period) {
       remaining.push(line);
       continue;
     }
-    const period = zonedPeriod(calendar, timeZone);
     children.push({
       ...alert,
       id: `${alert.id}#cancellation-${new Date(calendar.startsAt).toISOString().slice(0, 10)}`,
