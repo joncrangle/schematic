@@ -86,6 +86,8 @@ For dedupe/recovery, export only that subscription's rows with `agencyId`,
 `alertId`, `incidentKey`, `status`, `deliveredAt`, and optional `lineId`,
 `routeId`, `lapsedSince`, `mergedAlertIds`, `mergedAbsentSince` and `revision`.
 Omitting the merged IDs can make a replay send an all-clear that production held.
+The replay places stations with the snapshot agency's station data and route
+mapping.
 The command's accepted pushes are hypothetical mock results.
 
 ## Production correlation
@@ -302,7 +304,7 @@ and uses the generic target. These sends spend the same query budget as any
 other, so a large recipient set drains over successive ticks.
 
 A complete live read holds a delivered row, sending no all-clear and keeping it
-`active_sent`, while either of these applies:
+`active_sent`, while any of these applies:
 
 - Any upstream ID of its notice is still listed and the notice is active: rated
   below severe, trip-only, or merged. A row keeps every ID merged into its
@@ -320,6 +322,25 @@ A complete live read holds a delivered row, sending no all-clear and keeping it
   outstanding row for that target can send the all-clear. A held network-scope
   notice reaches every target, and so does a held trip-only notice that names no
   route or line. A row with no line or route waits for every held row.
+- A severe notice reaches a station the row speaks for, whatever lines or routes
+  it names. See below.
+
+A favourited line or route speaks for every station the agency's station data
+lists on it, by drawn line, boarding route, or the line the manifest's
+`routeLineMap` gives a boarding route. A followed station counts unless
+that data lists both the station and the target, apart. It always counts for a
+row whose line or route is not itself a favourite, because such a row records
+only the first line its station notice named. A row with no line or route speaks
+for every favourite. A followed station is matched by its references or, as for a
+push, by name in the text; other stations only by their references. The hold
+reads the current notices alone, so it ends on the first complete read where no
+severe notice reaches any of those stations, and rows for one target then send
+one all-clear. It never closes a row, and it keeps no row past its notice: the
+eight-day close-out for recipients who can never be notified still applies.
+
+A stop notice that names no route, at a stop the station data does not list, is
+not placed on any route, so a route all-clear does not wait for it unless the
+recipient follows that stop by name.
 
 A complete read in the row's language records in `merged_absent_since` when it
 first lacks a merged ID. A later complete read at least five minutes after that
@@ -382,9 +403,12 @@ no later all-clear, and a recurrence pushes again.
 A row in the recipient's previous language that has left the severe set, but that
 a severe notice keeps for its target, is recorded as held instead. A row with no
 line or route and no declared identity is kept by any severe notice, a network
-suspension included. It suppresses nothing and sends nothing in the new
-language, and a recipient who changes back while it is still held gets its
-all-clear. A complete read in another language closes it once nothing keeps it.
+suspension included. It suppresses nothing. While no severe notice reaches one of
+its stations, it sends nothing in the new language: a recipient who changes back
+while it is still held gets its all-clear, and a complete read in another
+language closes it once nothing keeps it. Once it is held, a complete read on
+which a severe notice reaches one of its stations moves it to the new language
+instead. There it waits like any held row and can send its all-clear.
 
 An all-clear reports normal service only when no current disruption, degraded
 ones included, may still affect what it names. Otherwise it is titled "Service
@@ -466,14 +490,16 @@ bookkeeping treats a changed headline as evidence of resumed service. Its row is
 recorded as held, so the earlier wording can notify again if it returns.
 
 After a language change, a row whose upstream ID the new feed still lists moves
-to the new language instead of being retired, and sends its all-clear there. Any
+to the new language instead of being retired, and sends its all-clear there. So
+does a held row while a severe notice still reaches one of its stations. Any
 other row in the previous language closes silently once its incident leaves the
 rider's feed, even if it had closed other rows for the same target, so no
-all-clear may follow. A previous-language row kept because a severe notice still
-reaches its target is recorded as held once its own incident ends, so it cannot
-suppress that incident when it returns. Sending the same notice again under
-another line or route replaces its row, and the earlier target then gets no
-all-clear.
+all-clear may follow. That includes a station hold that ends on the first
+complete read in the new language. A previous-language row kept because a severe
+notice still reaches its target is recorded as held once its own incident ends,
+so it cannot suppress that incident when it returns. Sending the same notice
+again under another line or route replaces its row, and the earlier target then
+gets no all-clear.
 
 Push rejection state lives in `push_subscription_retry_state`, separate from
 accepted delivery history. Each subscription has a consecutive retry count, a

@@ -249,6 +249,7 @@ export class AgencyTaskRunner {
             provider.manifest.alertInterpretation?.routeIdNormalization,
           routeNaming: provider.manifest,
           drawnLineNames: new Map(provider.schematic?.lines.map((line) => [line.id, line.name])),
+          stationNetwork: provider.schematic,
         }),
       ),
     );

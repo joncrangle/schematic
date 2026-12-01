@@ -1601,16 +1601,6 @@ describe.each<Store>(["memory", "SQL"])("all-clear wording (%s)", (store) => {
     expect(text.body).toContain("delays may remain");
   });
 
-  it("qualifies it while a severe notice naming no line is at a station rider's stop", async () => {
-    const text = await allClear(
-      notice("closure", { routeIds: ["1"], affectedStations: ["Campus"] }),
-      [notice("detour", atStation)],
-      stationRider,
-    );
-
-    expect(text.body).toContain("delays may remain");
-  });
-
   it.each([
     {
       remaining: "delays on another route",

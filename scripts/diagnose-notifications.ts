@@ -111,7 +111,19 @@ async function main(): Promise<void> {
       }),
     );
   }
-  const report = await replayNotificationEvaluation({ now, snapshot, subscription, deliveries });
+  const report = await replayNotificationEvaluation(
+    { now, snapshot, subscription, deliveries },
+    (agencyId) => {
+      const entry = agencyCatalog.find(({ manifest }) => manifest.id === agencyId);
+      return (
+        entry && {
+          stationNetwork: entry.schematic,
+          routeNaming: entry.manifest,
+          routeIdNormalization: entry.manifest.alertInterpretation?.routeIdNormalization,
+        }
+      );
+    },
+  );
   console.log(
     JSON.stringify(
       { ...report, captureMode: values.has("--snapshot") ? "agency-snapshot" : "single-source" },

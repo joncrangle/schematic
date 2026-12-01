@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AgencyAlert } from "~/agencies/types";
 import { incidentKeyForAlert } from "~/services/notifications/AlertEvaluatorService";
 import { replayNotificationEvaluation } from "~/services/notifications/NotificationDiagnostics";
+import { makeStationSchematic, makeTestManifest } from "../helpers/agency-fixtures";
 
 const now = Date.parse("2026-08-19T12:00:00Z");
 const alert: AgencyAlert = {
@@ -101,6 +102,60 @@ describe("offline notification replay", () => {
       expect.objectContaining({ stage: "push", phase: "recovery", outcome: "accepted" }),
     );
     expect(report.summary.clearedPushesSent).toBe(1);
+  });
+
+  it("holds a recovery with the snapshot agency's station data and route mapping", async () => {
+    // The station boards line R2 only through a route the manifest maps to it.
+    const schematic = makeStationSchematic(["Sample Quay"], "R1");
+    const stationNetwork = {
+      ...schematic,
+      stationIndex: schematic.stationIndex?.map((entry) => ({
+        ...entry,
+        departureRouteIds: ["2A"],
+      })),
+    };
+    const report = await replayNotificationEvaluation(
+      {
+        now,
+        subscription: {
+          ...subscription,
+          favouriteLines: [{ agencyId: "sample", lineId: "R2" }],
+        },
+        snapshot: {
+          agencyId: "sample",
+          generatedAt: now,
+          freshness: "live",
+          alerts: [
+            {
+              ...alert,
+              scope: "station",
+              affectedLineIds: undefined,
+              affectedStations: [{ stationId: "sample-quay", stationName: "Sample Quay" }],
+            },
+          ],
+        },
+        deliveries: [
+          {
+            agencyId: "sample",
+            alertId: "ended",
+            incidentKey: "v1-ended",
+            status: "active_sent",
+            deliveredAt: now - 1000,
+            lineId: "R2",
+          },
+        ],
+      },
+      (agencyId) =>
+        agencyId === "sample"
+          ? {
+              stationNetwork,
+              routeNaming: makeTestManifest({
+                alertInterpretation: { routeLineMap: { "2A": "R2" } },
+              }),
+            }
+          : undefined,
+    );
+    expect(report.summary.clearedPushesSent).toBe(0);
   });
 
   it.each(["invalid timezone", "unbounded snapshot", "nonfinite time", "invalid preferences"])(
