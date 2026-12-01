@@ -132,7 +132,8 @@ export interface EvaluationDiagnostic {
     | "push-backoff"
     | "snapshot-not-live"
     | "partial-read-no-recovery"
-    | "partial-source";
+    | "partial-source"
+    | "run-deadline";
   readonly phase?: "active" | "recovery";
   readonly outcome?: "accepted" | "rejected" | "expired" | "failed";
   readonly statusCode?: number;
@@ -166,6 +167,8 @@ export interface EvaluationOptions {
   readonly routeNaming?: RouteNaming;
   /** The map's line names by ID; a drawn name is the whole push target. */
   readonly drawnLineNames?: ReadonlyMap<string, string>;
+  /** Wall-clock time after which this run no longer owns evaluation and starts nothing. */
+  readonly deadline?: number;
 }
 
 export interface AlertEvaluatorServiceApi {
@@ -820,6 +823,12 @@ export function createLiveAlertEvaluatorService(
             };
             if (snapshot.freshness !== "live" && !isPartialRead) {
               emit({ stage: "skip", reason: "snapshot-not-live" });
+              return completeUnevaluated();
+            }
+            const isPastDeadline = () =>
+              evaluationOptions.deadline !== undefined && Date.now() >= evaluationOptions.deadline;
+            if (isPastDeadline()) {
+              emit({ stage: "skip", reason: "run-deadline" });
               return completeUnevaluated();
             }
             if (isPartialRead) emit({ stage: "skip", reason: "partial-read-no-recovery" });
@@ -1484,6 +1493,16 @@ export function createLiveAlertEvaluatorService(
                           } satisfies SendPushResult),
                         ),
                       );
+                    // A deferred send is owed to a later run, like one the budget refused.
+                    if (isPastDeadline())
+                      return Effect.succeed({
+                        success: false,
+                        expired: false,
+                        statusCode: 0,
+                        credentialFailure: false,
+                        retryAfterAt: undefined,
+                        deferred: true,
+                      } satisfies SendPushResult);
                     return Effect.flatMap(attempt, (result) => {
                       if (!result.deferred || reservedWrite === undefined)
                         return Effect.succeed(result);
@@ -1741,7 +1760,18 @@ export function createLiveAlertEvaluatorService(
                     if (
                       notices.length === 0 ||
                       isAged(owed.deliveredAt) ||
-                      currentSevereIncidentKeys.has(owed.incidentKey) ||
+                      // The current alerts carry it, unless it is now severe only elsewhere.
+                      severeByKey
+                        .get(owed.incidentKey)
+                        ?.some(
+                          (alert) =>
+                            doesAlertMatchSubscription(
+                              alert,
+                              sub,
+                              snapshot.agencyId,
+                              evaluationOptions.routeIdNormalization,
+                            ).matches,
+                        ) ||
                       isSuperseded(owed) ||
                       !subscriptionStillFavouritesDeliveryTarget(owed, sub, snapshot.agencyId)
                     )

@@ -235,12 +235,26 @@ Distinguish operator onset, source publication, first observed feed presence,
 evaluation, push-service acceptance, and device receipt. One-minute cron
 configuration establishes intended cadence, not successful execution or receipt.
 The fast alert cron runs every minute and the slow alert cron every fifteen
-minutes. Offsetting the slow cron cannot avoid their overlap. Claims protect
-these overlaps and invocations that run longer than their cadence.
-Use [scheduler tests](../../tests/unit/scheduler-service.test.ts),
-[evaluator tests](../../tests/unit/alert-evaluator.test.ts), and
-[replay tests](../../tests/unit/notification-diagnostics.test.ts) for regressions
-at the stage the evidence identifies.
+minutes. Offsetting the slow cron cannot avoid their overlap. Use [scheduler
+tests](../../tests/unit/scheduler-service.test.ts), [evaluator
+tests](../../tests/unit/alert-evaluator.test.ts), and [replay
+tests](../../tests/unit/notification-diagnostics.test.ts) for regressions at the
+stage the evidence identifies.
+
+**Evaluation lease.** On Workers one run at a time reads and writes the ledger.
+A run takes the single `evaluation_lease` row with a conditional update before
+it reads anything, and releases it after its last write, also when it fails. The
+lease expires after five minutes, so a run that dies delays later ticks by at
+most that long. A run starts no send after four minutes: an agency it has not
+reached is skipped, and a push it has not sent is recorded as `push_owed`. A run
+that finds the lease held tries again after 5, 10 and 20 seconds, and a slow run
+twice more after 40 seconds each. It then logs `evaluation skipped, another run
+holds the lease` and leaves the ledger untouched for a later tick. A state that
+begins and ends between two evaluated ticks is never seen. Taking and releasing
+the lease each write one row, at most 3,072 rows a day for 1,440 fast and 96
+slow runs, and a refused attempt writes none. A self-hosted process takes no
+lease because its overlapping ticks already share one cycle in flight. Delivery
+claims still guard each send.
 
 ## Policy and transport checks
 

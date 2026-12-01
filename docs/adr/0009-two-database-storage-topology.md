@@ -23,7 +23,8 @@ Schematic serves many agencies from one deployment. Storage must:
      `route_direction_trips`, `route_trip_terminals`, `topology_meta`,
      `seed_topology_meta`).
    - **`DB_NOTIFICATIONS` (`push-notifications-db`)** holds push subscriptions,
-     the delivery ledger, delivery claims, and scheduler cursors.
+     the delivery ledger, delivery claims, scheduler cursors, and the evaluation
+     lease.
 2. **Agency scoping**: every topology table has an `agency_id TEXT NOT NULL`
    column and a composite primary key such as `(agency_id, id)`. Queries and
    writes are scoped by `agency_id`.
@@ -158,9 +159,15 @@ suppresses a push, so the incident notifies again if it turns severe again.
 A row records at most 32 merged IDs and drops one only after complete reads have
 lacked it for five minutes. A full list holds while any notice is ongoing.
 
-**Concurrent writes.** Evaluations can overlap, so each row has a revision. A
-batched write based on an older read holds a row it would have closed, and keeps
-the held state and merged IDs of both copies.
+**Concurrent writes.** One evaluation run at a time owns the ledger. Workers
+cadences and isolates overlap, so a run holds the single `evaluation_lease` row,
+taken by conditional update, and skips its tick if it cannot take it after short
+waits. The lease expires after five minutes and a run starts no send after four.
+A Durable Object would add a second binding and deployment step for the same
+guarantee, and a row in the delivery claim table would write its indexes too. A
+self-hosted process already shares its only cycle in flight. Each row also
+carries a revision: a batched write based on an older read holds a row it would
+have closed, and keeps the held state and merged IDs of both copies.
 
 **Owed pushes.** A severe push kept back by backoff, a rejection, a refused
 claim or an exhausted query budget stays in the ledger as `push_owed` until it

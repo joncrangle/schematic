@@ -23,6 +23,8 @@ const STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS worker_recipient_cursors (cursor_id TEXT PRIMARY KEY, cursor INTEGER NOT NULL DEFAULT 0)`,
   `INSERT OR IGNORE INTO worker_recipient_cursors (cursor_id, cursor) VALUES ('evaluate-alerts', 0)`,
   `INSERT OR IGNORE INTO worker_recipient_cursors (cursor_id, cursor) VALUES ('evaluate-slow-alerts', 0)`,
+  `CREATE TABLE IF NOT EXISTS evaluation_lease (id INTEGER PRIMARY KEY CHECK (id = 1), owner_token TEXT NOT NULL DEFAULT '', expires_at INTEGER NOT NULL DEFAULT 0)`,
+  `INSERT OR IGNORE INTO evaluation_lease (id) VALUES (1)`,
   `CREATE TABLE IF NOT EXISTS push_registration_windows (window_start INTEGER PRIMARY KEY, salt TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS push_registration_counts (client_key TEXT PRIMARY KEY, window_start INTEGER NOT NULL, count INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS idx_push_registration_counts_window ON push_registration_counts(window_start)`,

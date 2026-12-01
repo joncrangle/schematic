@@ -160,18 +160,18 @@ describe("notification invocation query budget", () => {
 
   it("counts cold bootstrap and refuses the first query beyond capacity", async () => {
     const f = await fixture([]);
-    // Marker read, 18 schema statements, column inspection, delivery backfill,
+    // Marker read, 20 schema statements, column inspection, delivery backfill,
     // two delivery triggers, terminal index, and version marker; the prune
     // batch is the first query over budget.
-    const bounded = f.bounded(25);
+    const bounded = f.bounded(27);
     expect((await Effect.runPromiseExit(bounded.repository.getActiveSubscriptions()))._tag).toBe(
       "Failure",
     );
-    expect(f.count()).toBe(25);
+    expect(f.count()).toBe(27);
     expect(bounded.queryBudget.remaining).toBe(0);
     const retry = f.bounded(1);
     await Effect.runPromise(retry.repository.getDelivery("fictional", "none", "none"));
-    expect(f.count()).toBe(26);
+    expect(f.count()).toBe(28);
   });
 
   it("reads one marker on a warm database in a cold isolate and skips the bootstrap", async () => {
@@ -217,6 +217,23 @@ describe("notification invocation query budget", () => {
     );
     expect(f.count()).toBe(10);
     expect(nextRead.queryBudget.remaining).toBe(0);
+  });
+
+  it("charges the evaluation lease and keeps a query to release it", async () => {
+    const f = await fixture([]);
+    await Effect.runPromise(f.repository.getDelivery("fictional", "none", "none"));
+    f.reset();
+    const bounded = f.bounded(3);
+
+    const lease = await Effect.runPromise(bounded.repository.acquireEvaluationLease(now, 60_000));
+    expect(bounded.queryBudget.remaining).toBe(1);
+    await Effect.runPromise(bounded.repository.getOutstandingDeliveryTargets());
+    await Effect.runPromise(lease!.release);
+
+    expect(f.count()).toBe(3);
+    expect(
+      await Effect.runPromise(f.repository.acquireEvaluationLease(now, 60_000)),
+    ).not.toBeNull();
   });
 
   it("batches a warmed 49-recipient empty cycle including both preflight reads", async () => {

@@ -105,6 +105,11 @@ export interface DeliveryWriteReservation {
   readonly release: () => void;
 }
 
+export interface EvaluationLease {
+  /** Frees the lease if this run still owns it. */
+  readonly release: Effect.Effect<void, SubscriptionStorageError>;
+}
+
 export interface RecipientRotationCursorReservation {
   readonly advance: (
     cursorId: string,
@@ -228,6 +233,15 @@ export interface SubscriptionRepositoryService {
     observedAt: number,
   ) => Effect.Effect<void, SubscriptionStorageError>;
 
+  /**
+   * Take the single lease under which one evaluation run at a time reads and writes
+   * the ledger. Null while another run holds it and it has not expired.
+   */
+  readonly acquireEvaluationLease: (
+    now: number,
+    ttlMs: number,
+  ) => Effect.Effect<EvaluationLease | null, SubscriptionStorageError>;
+
   readonly getRecipientRotationCursor: (
     cursorId: string,
   ) => Effect.Effect<number, SubscriptionStorageError>;
@@ -260,6 +274,7 @@ export function createMemorySubscriptionRepository(
   const deliveries = new Map<string, AlertDeliveryRecord>();
   const deliveryClaims = new Map<string, AlertDeliveryClaim>();
   const recipientCursors = new Map<string, number>();
+  let evaluationLease: { owner: string; expiresAt: number } | undefined;
   const lastDeliveredAt = new Map<string, number>();
   const registrationSalts = new Map<number, string>();
   const registrationCounts = new Map<string, { windowStart: number; count: number }>();
@@ -596,6 +611,18 @@ export function createMemorySubscriptionRepository(
               selected.has(delivery.subscriptionId) &&
               (delivery.status === "active_sent" || delivery.status === "push_owed"),
           );
+        }),
+
+      acquireEvaluationLease: (now, ttlMs) =>
+        Effect.sync(() => {
+          if (evaluationLease !== undefined && evaluationLease.expiresAt > now) return null;
+          const owner = crypto.randomUUID();
+          evaluationLease = { owner, expiresAt: now + ttlMs };
+          return {
+            release: Effect.sync(() => {
+              if (evaluationLease?.owner === owner) evaluationLease = undefined;
+            }),
+          };
         }),
 
       getRecipientRotationCursor: (cursorId) =>
@@ -1401,6 +1428,55 @@ function makeSqlSubscriptionRepositoryService(
         catch: (cause) =>
           new SubscriptionStorageError({
             message: "Failed to fetch outstanding notification agencies",
+            cause,
+          }),
+      }),
+
+    acquireEvaluationLease: (now, ttlMs) =>
+      Effect.tryPromise({
+        try: async () => {
+          await ensureSchema();
+          // Held back first, so a run that spends the rest of its budget can still release.
+          const permit = mutationBudget?.reserve();
+          const owner = crypto.randomUUID();
+          let taken: { owner_token: string } | null = null;
+          try {
+            taken = await db
+              .prepare(`
+                UPDATE evaluation_lease SET owner_token = ?, expires_at = ?
+                WHERE id = 1 AND expires_at <= ?
+                RETURNING owner_token
+              `)
+              .bind(owner, now + ttlMs, now)
+              .first<{ owner_token: string }>();
+          } finally {
+            if (taken === null) permit?.release();
+          }
+          if (taken === null) return null;
+          const releaseDb =
+            permit === undefined ? db : accountQueries(binding, () => permit.consume());
+          return {
+            release: Effect.tryPromise({
+              try: async () => {
+                await releaseDb
+                  .prepare(`
+                    UPDATE evaluation_lease SET owner_token = '', expires_at = 0
+                    WHERE id = 1 AND owner_token = ?
+                  `)
+                  .bind(owner)
+                  .run();
+              },
+              catch: (cause) =>
+                new SubscriptionStorageError({
+                  message: "Failed to release the evaluation lease",
+                  cause,
+                }),
+            }),
+          } satisfies EvaluationLease;
+        },
+        catch: (cause) =>
+          new SubscriptionStorageError({
+            message: "Failed to acquire the evaluation lease",
             cause,
           }),
       }),

@@ -1091,6 +1091,23 @@ describe.each<Store>(["memory", "SQL"])("an older evaluation saving late (%s)", 
   });
 });
 
+describe.each<Store>(["memory", "SQL"])("an owed push severe only elsewhere (%s)", (store) => {
+  it("is sent late, naming only the rider's route", async () => {
+    const identity = { namespace: "sample", value: "quarry" };
+    const here = notice("closure", { incidentIdentity: identity });
+    const moved = { ...here, routeIds: ["20"] };
+
+    const { pushes, texts } = await replay(
+      [{ notices: [here], rejected: true }, { notices: [moved] }, { notices: [moved] }],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], ["alert closure"], []]);
+    expect(texts[0]?.title).toContain("15");
+    expect(texts[0]?.body).not.toContain("closure");
+  });
+});
+
 describe.each<Store>(["memory", "SQL"])("a partial read that cannot push (%s)", (store) => {
   it("still records the copies it shows merged", async () => {
     const copy = (id: string) => ({ ...downgraded(notice(id)), title: "Delays: Alpha" });
