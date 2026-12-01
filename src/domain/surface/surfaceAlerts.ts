@@ -220,9 +220,18 @@ function bayNumberStarts(text: string): ReadonlySet<number> {
 
 // Whole route tokens: never part of a longer number ("9" in "95"), a street
 // ordinal, or another prefixed route ("M1" in "SIM1"). Letters may otherwise
-// touch the token, as operators glue branches and words onto ids.
+// touch a token that has a digit, as operators glue branches and words onto ids.
+// An id with no digit ("D", "red") is a word, so a letter or digit beside it
+// makes another word or id; hyphens, slashes, brackets and other punctuation
+// still bound it ("D-Line", "D/E", "(D)"). The English contraction endings
+// ("don't", "it's", "we'd") are not routes T, S or D, but "l'Inter" is one.
 // Route ids are a small finite set, so hot loops never recompile.
+const CONTRACTION_ENDING = /^(?:t|s|d|m|ll|re|ve)$/i;
 const routeTokenPattern = createPatternCache((key) => {
+  if (!/\d/.test(key) && /^\p{L}/u.test(key) && /\p{L}$/u.test(key)) {
+    const afterContraction = CONTRACTION_ENDING.test(key) ? "(?<!\\p{L}['’])" : "";
+    return new RegExp(`(?<![\\p{L}\\p{N}])${afterContraction}${key}(?![\\p{L}\\p{N}])`, "gimu");
+  }
   const start = /^\d/.test(key)
     ? // A clock hour after "bay" ("Thunder Bay 2:30") is not a route.
       `(?<!\\d)(?!(?<=\\bbays?[ \\t]+)${key}:[0-5]\\d)`

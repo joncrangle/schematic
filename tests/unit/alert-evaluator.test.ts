@@ -499,6 +499,34 @@ describe("Alert Matching to Subscriptions (doesAlertMatchSubscription)", () => {
     expect(result.matches).toBe(true);
     expect(result.routeId).toBe("504");
   });
+
+  it.each([
+    ["the attributed route", "Route C suspended", "C", true],
+    ["a letter inside the word suspended", "Route C suspended", "D", false],
+    ["a letter inside the word Buses", "Buses cancelled", "B", false],
+    ["a genuine mention beside a wrong attribution", "Route D suspended", "D", true],
+    ["a route in a slashed pair", "D/E trains suspended", "E", true],
+  ])("reaches a letter-route rider by %s", (_label, title, followed, reaches) => {
+    const alert: AgencyAlert = {
+      id: "alert_letter_route",
+      kind: "suspension",
+      severity: "severe",
+      lifecycle: "active",
+      affectedRouteIds: ["C"],
+      scope: "route",
+      title,
+      startsAt: fixedNow,
+      updatedAt: fixedNow,
+    };
+    const rider = {
+      ...baseSub,
+      favouriteLines: [],
+      favouriteStations: [],
+      favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: followed }],
+    };
+
+    expect(doesAlertMatchSubscription(alert, rider, "fictional").matches).toBe(reaches);
+  });
 });
 
 describe("incidentKeyForAlert (content-hash incident identity)", () => {

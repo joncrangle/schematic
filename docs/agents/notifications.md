@@ -354,6 +354,17 @@ pays no debt, and no debt's or station row's all-clear closes a queued trips-onl
 row. Debts and station rows never wait on a trips-only row's notice, and it never
 waits on theirs.
 
+A followed surface route matches a notice through the route IDs it names. When
+those name only other routes, the route ID in the title or description still
+matches, so a mis-attributed severe notice reaches its riders. An ID with no
+digit, such as `D` or `red`, matches only as a whole word: a letter or digit on
+either side makes it part of another word or ID ("suspended" for `D`, "Station"
+for `ion`, "D2"). Hyphens, slashes, brackets and other punctuation bound it
+("D-Line", "D/E", "(D)"), and "D's" still names `D`. An English contraction
+ending is no route, so "don't" never names `T` or "it's" `S`, while "l'Inter"
+still names `Inter`. Matching ignores case,
+so a plain "a" or "I" still matches routes `A` and `I`.
+
 A severe equipment notice whose source denies stop scope and lists no stop also
 matches a followed station its title names, while that station's card reads "No
 Service" with the notice on it. The card is read from the snapshot's current
