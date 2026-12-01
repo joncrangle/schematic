@@ -499,6 +499,34 @@ describe("Alert Matching to Subscriptions (doesAlertMatchSubscription)", () => {
     expect(result.matches).toBe(true);
     expect(result.routeId).toBe("504");
   });
+
+  it.each([
+    ["the attributed route", "Route C suspended", "C", true],
+    ["a letter inside the word suspended", "Route C suspended", "D", false],
+    ["a letter inside the word Buses", "Buses cancelled", "B", false],
+    ["a genuine mention beside a wrong attribution", "Route D suspended", "D", true],
+    ["a route in a slashed pair", "D/E trains suspended", "E", true],
+  ])("reaches a letter-route rider by %s", (_label, title, followed, reaches) => {
+    const alert: AgencyAlert = {
+      id: "alert_letter_route",
+      kind: "suspension",
+      severity: "severe",
+      lifecycle: "active",
+      affectedRouteIds: ["C"],
+      scope: "route",
+      title,
+      startsAt: fixedNow,
+      updatedAt: fixedNow,
+    };
+    const rider = {
+      ...baseSub,
+      favouriteLines: [],
+      favouriteStations: [],
+      favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: followed }],
+    };
+
+    expect(doesAlertMatchSubscription(alert, rider, "fictional").matches).toBe(reaches);
+  });
 });
 
 describe("incidentKeyForAlert (content-hash incident identity)", () => {
@@ -3497,6 +3525,49 @@ describe("notification recovery regressions", () => {
       );
     },
   );
+
+  it.each([
+    ["a held notice naming the route in Han text", "地铁D线暂停", 0, "cleared_silent"],
+    ["a notice that only has the letter inside a word", "Route C suspended", 1, "cleared_sent"],
+  ])("gates a route all-clear on %s", async (_label, title, cleared, status) => {
+    const { sent, layer } = evaluatorHarness();
+    const held: AgencyAlert = {
+      ...lineASuspension,
+      id: "held-alert",
+      scope: "route",
+      affectedLineIds: undefined,
+      affectedRouteIds: ["C"],
+      title,
+    };
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription({
+          ...makeSubscription("route-d-rider"),
+          favouriteLines: [],
+          favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: "D" }],
+        });
+        yield* repo.recordDelivery({
+          ...makeDelivery("route-d-rider"),
+          lineId: undefined,
+          routeId: "D",
+        });
+
+        const summary = yield* evaluator.evaluateAndDispatch(
+          { ...emptyLiveSnapshot, alerts: [held] },
+          now,
+        );
+
+        expect(summary.clearedPushesSent).toBe(cleared);
+        expect((yield* repo.getDelivery("fictional", "ended-alert", "route-d-rider"))?.status).toBe(
+          status,
+        );
+      }).pipe(Effect.provide(layer)),
+    );
+    expect(sent.some((payload) => payload.data?.alertId === "held-alert")).toBe(cleared === 0);
+  });
 
   it("keeps recovery for legacy line-tagged station matches while station favourites remain", async () => {
     const sent: PushPayload[] = [];
