@@ -12,6 +12,7 @@ import {
   type InterpretSnapshotOptions,
 } from "~/domain/interpretSnapshot";
 import { toServiceAlerts, toUpcomingClosures } from "~/domain/serviceAlerts";
+import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import { buildMapModel, deriveMapProjection } from "~/core/map";
 import {
   doesAlertMatchSubscription,
@@ -2704,7 +2705,7 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
       },
       { id: "other", affectedRouteIds: ["3"] },
     ]);
-    expect(() => Schema.decodeUnknownSync(AgencySnapshotSchema)(snapshot)).not.toThrow();
+    expect(() => Schema.decodeUnknownSync(ServerAgencySnapshotSchema)(snapshot)).not.toThrow();
   });
 
   it("keeps a notice current when its same-id copy starts later and it has no start", () => {
