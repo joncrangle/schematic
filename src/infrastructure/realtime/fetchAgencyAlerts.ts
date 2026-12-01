@@ -9,7 +9,7 @@ import type {
   Schematic,
   SchematicStationIndexEntry,
 } from "~/agencies/types";
-import { AgencySnapshotSchema } from "~/agencies/types";
+import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
 import {
@@ -580,7 +580,7 @@ function validateAgencySnapshot(
   snapshot: unknown,
 ): Effect.Effect<AgencySnapshot, AlertFetchError> {
   return Effect.try({
-    try: () => Schema.decodeUnknownSync(AgencySnapshotSchema)(snapshot),
+    try: () => Schema.decodeUnknownSync(ServerAgencySnapshotSchema)(snapshot),
     catch: (cause) =>
       alertError(options, "snapshot", "Normalized snapshot failed contract validation", cause),
   });

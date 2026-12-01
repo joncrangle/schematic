@@ -10,7 +10,7 @@ import { lookupLocaleTag, type UiLocale } from "~/domain/locale";
 import type { RequestScopedEffectCache } from "~/domain/requestScopedEffectCache";
 import type { HostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
 
-const NonBlankStringSchema = Schema.String.check(
+export const NonBlankStringSchema = Schema.String.check(
   Schema.makeFilter((value) =>
     value.trim().length > 0 ? undefined : "must contain at least one non-whitespace character",
   ),
@@ -2316,26 +2316,10 @@ export const AgencyAlertTargetSchema = Schema.Struct({
 export type AgencyAlertTarget = Schema.Schema.Type<typeof AgencyAlertTargetSchema>;
 
 /** Station scope a merged copy stated beyond the combined targets; no routes means all of it. */
-const CopyStationScopesSchema = Schema.Array(
+export const CopyStationScopesSchema = Schema.Array(
   Schema.Struct({
     station: AgencyStationReferenceSchema,
     routeIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
-  }),
-);
-
-/** What a merged copy that is severe on its own says it reaches. */
-const SevereCopiesSchema = Schema.Array(
-  Schema.Struct({
-    kind: AlertKindSchema,
-    scope: AlertScopeSchema,
-    title: NonBlankStringSchema,
-    description: Schema.optional(NonBlankStringSchema),
-    affectedLineIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
-    affectedRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
-    targets: Schema.optional(Schema.Array(AgencyAlertTargetSchema)),
-    affectedStations: Schema.optional(Schema.Array(AgencyStationReferenceSchema)),
-    fromStation: Schema.optional(AgencyStationReferenceSchema),
-    toStation: Schema.optional(AgencyStationReferenceSchema),
   }),
 );
 
@@ -2371,40 +2355,60 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   updatedAt: NonNegativeFiniteNumberSchema,
   /** Every copy comes from a partial-coverage source, so a partial read only displays it. */
   partialSourceOnly: Schema.optional(Schema.Literal(true)),
-  /** Source IDs merged into this alert; the snapshot wire drops them. */
+  /** Source IDs merged into this alert; surfaces drop them. */
   mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
-  /** Current severe copies as each reads alone, which hold all-clears; the wire drops them. */
-  severeCopies: Schema.optional(SevereCopiesSchema),
-}).check(
-  Schema.makeFilter((alert) =>
-    alert.endsAt === undefined || alert.endsAt >= alert.startsAt
-      ? undefined
-      : { path: ["endsAt"], issue: "must be greater than or equal to startsAt" },
-  ),
-);
-
-const AgencyAlertKnownKeys = new Set(Object.keys(AgencyAlertFieldsSchema.fields));
+});
 
 /** AgencyAlert is a closed contract: removed station fields must fail, not strip. */
-const StrictAgencyAlertSchema = Schema.StructWithRest(AgencyAlertFieldsSchema, [
-  Schema.Record(Schema.String, Schema.Unknown),
-]).check(
-  Schema.makeFilter<
-    Schema.Schema.Type<typeof AgencyAlertFieldsSchema> & Readonly<Record<string, unknown>>
-  >((alert) => {
-    const unexpectedKeys = Object.keys(alert).filter((key) => !AgencyAlertKnownKeys.has(key));
-    return unexpectedKeys.length === 0
-      ? undefined
-      : unexpectedKeys.map((key) => ({ path: [key], issue: "unexpected AgencyAlert field" }));
-  }),
-);
+export function closedAlertSchema(serverFields: Schema.Struct.Fields = {}) {
+  const fields = Schema.Struct({ ...AgencyAlertFieldsSchema.fields, ...serverFields }).check(
+    Schema.makeFilter((alert) => {
+      const { startsAt, endsAt } = alert as { readonly startsAt: number; readonly endsAt?: number };
+      return endsAt === undefined || endsAt >= startsAt
+        ? undefined
+        : { path: ["endsAt"], issue: "must be greater than or equal to startsAt" };
+    }),
+  );
+  const knownKeys = new Set([
+    ...Object.keys(AgencyAlertFieldsSchema.fields),
+    ...Object.keys(serverFields),
+  ]);
+  const strict = Schema.StructWithRest(fields, [
+    Schema.Record(Schema.String, Schema.Unknown),
+  ]).check(
+    Schema.makeFilter((alert) => {
+      const unexpectedKeys = Object.keys(alert).filter((key) => !knownKeys.has(key));
+      return unexpectedKeys.length === 0
+        ? undefined
+        : unexpectedKeys.map((key) => ({ path: [key], issue: "unexpected AgencyAlert field" }));
+    }),
+  );
+  // StructWithRest lets the closed-contract check observe excess input keys;
+  // valid output has no excess keys, so expose the field schema's exact type.
+  return strict as unknown as typeof AgencyAlertFieldsSchema;
+}
 
-// StructWithRest lets the closed-contract check observe excess input keys;
-// valid output has no excess keys, so expose the same exact type as the field
-// schema to callers.
-export const AgencyAlertSchema =
-  StrictAgencyAlertSchema as unknown as typeof AgencyAlertFieldsSchema;
-export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema>;
+export const AgencyAlertSchema = closedAlertSchema();
+
+/** What a merged copy that is severe on its own says it reaches. */
+export type SevereAlertCopy = Pick<
+  Schema.Schema.Type<typeof AgencyAlertSchema>,
+  | "kind"
+  | "scope"
+  | "title"
+  | "description"
+  | "affectedLineIds"
+  | "affectedRouteIds"
+  | "targets"
+  | "affectedStations"
+  | "fromStation"
+  | "toStation"
+  | "copyStationScopes"
+>;
+export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
+  /** Current severe copies as each reads alone, which hold all-clears; surfaces drop them. */
+  readonly severeCopies?: readonly SevereAlertCopy[];
+};
 
 /**
  * The alert-centric snapshot a provider ports to Core: point-in-time
@@ -2412,36 +2416,44 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema>;
  * status is never stored here; schematic-bearing agencies derive it via
  * deriveLineStatuses (~/domain/interpretSnapshot).
  */
-export const AgencySnapshotSchema = Schema.Struct({
-  agencyId: NonBlankStringSchema,
-  /** Epoch milliseconds reported by the upstream feed header, for diagnostics only. */
-  sourceUpdatedAt: Schema.optional(NonNegativeFiniteNumberSchema),
-  generatedAt: NonNegativeFiniteNumberSchema,
-  freshness: FreshnessStateSchema,
-  /**
-   * Set on a stale snapshot whose sources all answered but cover only part of the
-   * agency. Its alerts are current, but a missing one proves nothing.
-   */
-  partialRead: Schema.optional(Schema.Boolean),
-  /**
-   * Set on a partial read whose only gap is a source declaring partial coverage,
-   * so a long absence may retire a delivery.
-   */
-  partialCoverage: Schema.optional(Schema.Boolean),
-  alerts: Schema.Array(AgencyAlertSchema),
-  /** Wire form of each alert's copy scopes, in a key that older pages ignore. */
-  copyStationScopes: Schema.optional(
-    Schema.Array(Schema.Struct({ alertId: NonBlankStringSchema, scopes: CopyStationScopesSchema })),
-  ),
-}).check(
-  Schema.makeFilter((snapshot) =>
-    duplicateIssue(
-      ["alerts"],
-      snapshot.alerts.map((alert) => alert.id),
+export function snapshotSchema(alert: typeof AgencyAlertSchema) {
+  return Schema.Struct({
+    agencyId: NonBlankStringSchema,
+    /** Epoch milliseconds reported by the upstream feed header, for diagnostics only. */
+    sourceUpdatedAt: Schema.optional(NonNegativeFiniteNumberSchema),
+    generatedAt: NonNegativeFiniteNumberSchema,
+    freshness: FreshnessStateSchema,
+    /**
+     * Set on a stale snapshot whose sources all answered but cover only part of the
+     * agency. Its alerts are current, but a missing one proves nothing.
+     */
+    partialRead: Schema.optional(Schema.Boolean),
+    /**
+     * Set on a partial read whose only gap is a source declaring partial coverage,
+     * so a long absence may retire a delivery.
+     */
+    partialCoverage: Schema.optional(Schema.Boolean),
+    alerts: Schema.Array(alert),
+    /** Wire form of each alert's copy scopes, in a key that older pages ignore. */
+    copyStationScopes: Schema.optional(
+      Schema.Array(
+        Schema.Struct({ alertId: NonBlankStringSchema, scopes: CopyStationScopesSchema }),
+      ),
     ),
-  ),
-);
-export type AgencySnapshot = Schema.Schema.Type<typeof AgencySnapshotSchema>;
+  }).check(
+    Schema.makeFilter((snapshot) =>
+      duplicateIssue(
+        ["alerts"],
+        snapshot.alerts.map((alert) => alert.id),
+      ),
+    ),
+  );
+}
+
+export const AgencySnapshotSchema = snapshotSchema(AgencyAlertSchema);
+export type AgencySnapshot = Omit<Schema.Schema.Type<typeof AgencySnapshotSchema>, "alerts"> & {
+  readonly alerts: readonly AgencyAlert[];
+};
 
 // D1 core seams, re-exported for agency authors (Q2/Q17).
 export type {

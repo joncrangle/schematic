@@ -336,6 +336,11 @@
     },
     "rules": [
       {
+        "priority": 400,
+        "match": { "textIncludes": ["Mission City Station terminal instead"] },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 100,
         "match": {
           "effects": ["DETOUR"]

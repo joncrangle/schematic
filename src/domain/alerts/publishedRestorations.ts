@@ -91,13 +91,13 @@ export function reconcilePublishedRestorations(
       periods
         ?.map((p) => ({ ...p, endsAt: Math.min(p.endsAt ?? Infinity, endsAt) }))
         .filter((p) => p.startsAt === undefined || p.endsAt > p.startsAt);
+    // Only same-text copies reach here, so the restoration ends their holds too.
+    const { severeCopies: _ended, ...restoredAlert } = alert;
     return {
-      ...alert,
+      ...restoredAlert,
       endsAt,
       activePeriods: clip(alert.activePeriods),
       impactPeriods: clip(alert.impactPeriods),
-      // Only same-text copies reach here, so the restoration ends them too.
-      severeCopies: now >= endsAt ? undefined : alert.severeCopies,
       lifecycle: now >= endsAt ? "expired" : alert.lifecycle,
     };
   });

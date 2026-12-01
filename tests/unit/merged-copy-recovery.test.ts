@@ -2,6 +2,7 @@ import { Effect, Layer, Schema } from "effect";
 import { describe, expect, it } from "vitest";
 import type { SchematicStationId } from "~/agencies/types";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
+import type { UiLocale } from "~/domain/locale";
 import type { PushPayload, PushSubscriptionRecord } from "~/domain/notifications/types";
 import { toWireSnapshot } from "~/domain/snapshotWire";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
@@ -14,6 +15,7 @@ import {
   AlertEvaluatorService,
   createLiveAlertEvaluatorService,
 } from "~/services/notifications/AlertEvaluatorService";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
 import { PreviousSnapshotSchema } from "../helpers/previous-snapshot-schema";
 
 const MINUTE = 60_000;
@@ -74,11 +76,19 @@ const rider: PushSubscriptionRecord = {
   updatedAt: START,
 };
 
+const dayName = (time: number) =>
+  new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Toronto",
+    month: "long",
+    day: "numeric",
+  }).format(time);
+
 /** The push titles each read had accepted. */
 function replay(
   subscription: PushSubscriptionRecord,
   reads: readonly (readonly Notice[])[],
   titleDateTimezone?: string,
+  locales: readonly UiLocale[] = [],
 ): Promise<string[][]> {
   const pushed: string[] = [];
   const dependencies = Layer.merge(
@@ -100,6 +110,8 @@ function replay(
       const results: string[][] = [];
       for (const [index, notices] of reads.entries()) {
         const now = START + index * MINUTE;
+        const locale = locales[index];
+        if (locale) yield* repository.upsertSubscription({ ...subscription, locale });
         yield* evaluator.evaluateAndDispatch(snapshotOf(notices, now, titleDateTimezone), now);
         results.push(pushed.splice(0));
       }
@@ -185,6 +197,10 @@ describe("an all-clear beside a merged notice with a severe copy", () => {
     },
   );
 
+  const elmAndRouteRider: PushSubscriptionRecord = {
+    ...rider,
+    favouriteStations: [{ agencyId: "sample", stationName: "Elm" }],
+  };
   const hiddenRoute: Notice[] = [
     { id: "merged", title: "Route 1 suspended", routeIds: ["1"], effect: "NO_SERVICE" },
     { id: "merged", title: "Route 3 suspended", routeIds: ["1"], effect: "NO_SERVICE" },
@@ -216,6 +232,107 @@ describe("an all-clear beside a merged notice with a severe copy", () => {
       expect(third).toEqual([expect.stringContaining("Service Resumed")]);
     },
   );
+
+  it.each<[string, Partial<Notice>, string | undefined]>([
+    ["starts next week", { startsAt: START + 7 * DAY }, undefined],
+    ["ended last week", { startsAt: START - 10 * DAY, endsAt: START - 5 * DAY }, undefined],
+    [
+      "is dated next week",
+      { title: `${dayName(START + 7 * DAY)}: All service suspended` },
+      "America/Toronto",
+    ],
+    [
+      "was dated last week",
+      { title: `${dayName(START - 7 * DAY)}: All service suspended` },
+      "America/Toronto",
+    ],
+  ])(
+    "sends later all-clears beside a system-wide copy that %s",
+    async (_, timing, titleDateTimezone) => {
+      const merged: Notice[] = [
+        routeCopy,
+        { id: "merged", title: "All service suspended", effect: "NO_SERVICE", ...timing },
+      ];
+
+      const [, second, third, fourth] = await replay(
+        rider,
+        [[routeClosure, ...merged], merged, [{ ...routeClosure, id: "again" }, ...merged], merged],
+        titleDateTimezone,
+      );
+
+      expect(second).toEqual([expect.stringContaining("Service Resumed")]);
+      expect(third).not.toEqual([]);
+      expect(fourth).toEqual([expect.stringContaining("Service Resumed")]);
+      expect(snapshotOf(merged, START, titleDateTimezone).alerts).toMatchObject([
+        { scope: "route" },
+      ]);
+    },
+  );
+
+  it("sends an untargeted all-clear beside a suspension that has not started", async () => {
+    const merged: Notice[] = [
+      { ...routeCopy, effect: "DETOUR" },
+      {
+        id: "merged",
+        title: "Route 3 suspended",
+        routeIds: ["3"],
+        effect: "NO_SERVICE",
+        startsAt: START + 7 * DAY,
+      },
+    ];
+
+    const [, second] = await replay(elmAndRouteRider, [[elmClosure, ...merged], merged]);
+
+    expect(second).toEqual([expect.stringContaining("Service Resumed")]);
+    expect(snapshotOf(merged, START).alerts).toMatchObject([{ severity: "normal" }]);
+  });
+
+  it("carries a held all-clear into the rider's new language", async () => {
+    const merged: Notice[] = [
+      { id: "merged", title: "Route 1 suspended", routeIds: ["1"], effect: "NO_SERVICE" },
+      { id: "merged", title: "Route 3 suspended", routeIds: ["1"], effect: "NO_SERVICE" },
+    ];
+
+    const [, held, switched, released] = await replay(
+      rider,
+      [[routeClosure, ...merged], merged, merged, [merged[0]!]],
+      undefined,
+      ["en-CA", "en-CA", "fr-CA", "fr-CA"],
+    );
+
+    expect([held, switched]).toEqual([[], []]);
+    expect(released).toHaveLength(1);
+  });
+
+  it("keeps the station scope a severe copy states only for equipment", () => {
+    const snapshot = interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: START },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          { title: "Route 3 detour", routeIds: ["3"] },
+          { title: "Elm elevator closed", effect: "NO_SERVICE" },
+        ].map((notice) => ({
+          id: "merged",
+          stopScoped: false,
+          startsAt: START - MINUTE,
+          updatedAt: START,
+          ...notice,
+        })),
+      },
+      {
+        agencyId: "sample",
+        now: START,
+        stationIndex,
+        schematic: makeStationSchematic(["Oak", "Elm"], "3"),
+      },
+    );
+
+    expect(snapshot.alerts[0]?.severeCopies).toMatchObject([
+      { copyStationScopes: [{ station: { stationName: "Elm" } }] },
+    ]);
+  });
 
   it("keeps severe copies off the snapshot wire", () => {
     const snapshot = snapshotOf(hiddenRoute, START);

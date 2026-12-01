@@ -1,7 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
-import { AgencySnapshotSchema } from "~/agencies/types";
+import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import type { UiLocale } from "~/domain/locale";
 import { UiLocaleSchema } from "~/domain/localeSchema";
 import {
@@ -24,7 +24,7 @@ import {
 
 const ReplaySchema = Schema.Struct({
   now: Schema.Number,
-  snapshot: AgencySnapshotSchema,
+  snapshot: ServerAgencySnapshotSchema,
   subscription: Schema.Struct({
     locale: Schema.optional(UiLocaleSchema),
     timezone: Schema.NonEmptyString,

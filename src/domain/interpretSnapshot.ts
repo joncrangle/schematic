@@ -893,6 +893,7 @@ function toAgencyAlert(
         )
       : [];
   const merged = scope === "trip" ? capTripScope(classified) : classified;
+  const readCopyDate = copyDateReader(config.titleDateTimezone);
   // Per-trip records repeat exactly, and reading a copy is not free.
   const records = new Map((alert.sourceCopies ?? []).map((copy) => [JSON.stringify(copy), copy]));
   // Each copy is also read alone, and a worse one rates the whole notice.
@@ -924,16 +925,24 @@ function toAgencyAlert(
       ALERT_LANGUAGE_DATA.baselineRules,
     );
     const reading = scope === "trip" || copy.tripScoped ? capTripScope(read) : read;
-    return { copy, reading, splitsSelection };
+    const ownDate = readCopyDate(copy);
+    const ownPeriods = ownDate ? { ...ownDate, activePeriods: [ownDate] } : copy;
+    const isCurrent = lifecycleFor(ownPeriods, now) === "active";
+    return { copy, reading, splitsSelection, ownDate, isCurrent };
   });
+  // A planned or ended copy rates nothing, or it would silence all-clears for no live closure.
   const interpretation = copies.reduce(
-    (worst, { reading }) => (isWorse(reading, worst) ? withReading(worst, reading) : worst),
+    (worst, { reading, isCurrent }) =>
+      isCurrent && isWorse(reading, worst) ? withReading(worst, reading) : worst,
     merged,
   );
-  // Each severe copy read whole, since the merged notice may not reach all it does.
+  // Each live severe copy read whole, since the merged notice may not reach all it does.
   const severeReadings = copies
     // A split selection can rate a copy below how it reads alone.
-    .filter(({ reading, splitsSelection }) => reading.severity === "severe" || splitsSelection)
+    .filter(
+      ({ reading, splitsSelection, isCurrent }) =>
+        isCurrent && (reading.severity === "severe" || splitsSelection),
+    )
     .map(({ copy }) =>
       toAgencyAlert(
         denied ? { ...copy, stopScoped: false } : copy,
@@ -942,8 +951,9 @@ function toAgencyAlert(
         stationCandidates,
       ),
     );
+  const severeCopies = severeCopyEvidence(severeReadings);
   // A severe system-wide copy keeps its reach, whatever the other copies select.
-  const isSystemwide = severeReadings.some((reading) => reading.scope === "network");
+  const isSystemwide = severeCopies?.some((copy) => copy.scope === "network") === true;
   // A milder text-free copy dates the notice only when it rates it.
   const datingCopies = copies.filter(
     ({ copy, reading }) =>
@@ -952,12 +962,7 @@ function toAgencyAlert(
       (reading.severity !== "normal" && statesOwnText(copy)),
   );
   const timedAlert = config.titleDateTimezone
-    ? withCopyPeriods(
-        normalizedAlert,
-        datingCopies.map(({ copy }) => copy),
-        titlePeriod !== undefined,
-        config.titleDateTimezone,
-      )
+    ? withCopyPeriods(normalizedAlert, datingCopies, titlePeriod !== undefined)
     : normalizedAlert;
   const lifecycle = lifecycleFor(timedAlert, now);
   const kind = lifecycle === "upcoming" ? "upcoming" : interpretation.kind;
@@ -1028,7 +1033,8 @@ function toAgencyAlert(
     fromStation: fromStationId ? resolveStation(fromStationId) : undefined,
     toStation: toStationId ? resolveStation(toStationId) : undefined,
     scope: isSystemwide ? "network" : scope,
-    severeCopies: severeCopyEvidence(severeReadings),
+    // Absent rather than empty, so an unmerged alert keeps the client contract.
+    ...(severeCopies && { severeCopies }),
     serviceChange: interpretation.serviceChange,
     equipmentOutages: equipmentOutages?.map((outage) => {
       const location =
@@ -1089,36 +1095,48 @@ function severeCopyEvidence(readings: readonly AgencyAlert[]): AgencyAlert["seve
       affectedStations: reading.affectedStations,
       fromStation: reading.fromStation,
       toStation: reading.toStation,
+      copyStationScopes: reading.copyStationScopes,
     }));
   const unique = new Map(evidence.map((copy) => [JSON.stringify(copy), copy]));
   return unique.size > 0 ? [...unique.values()] : undefined;
 }
 
+/** Reads a copy's title date; per-stop copies repeat one text, so each is read once. */
+function copyDateReader(timeZone: string | undefined) {
+  const dates = new Map<string, ReturnType<typeof publishedImpactPeriod>>();
+  return (copy: GenericAlert): ReturnType<typeof publishedImpactPeriod> => {
+    if (!timeZone) return undefined;
+    const { title, description, sourceTranslations, startsAt, updatedAt, impactPeriods } = copy;
+    const key = JSON.stringify([
+      title,
+      description,
+      sourceTranslations,
+      startsAt,
+      updatedAt,
+      impactPeriods,
+    ]);
+    if (!dates.has(key)) {
+      // An unknown start can't date a publication, so the update stands in.
+      const published = startsAt ? copy : { ...copy, startsAt: updatedAt };
+      dates.set(key, publishedImpactPeriod(published, timeZone));
+    }
+    return dates.get(key);
+  };
+}
+
 /** A title date times only the copy stating it, so other disruptive copies keep their dates. */
 function withCopyPeriods(
   alert: PreparedAlert,
-  copies: readonly GenericAlert[],
+  copies: readonly {
+    readonly copy: GenericAlert;
+    readonly ownDate: ReturnType<typeof publishedImpactPeriod>;
+  }[],
   isTitleDated: boolean,
-  timeZone: string,
 ): PreparedAlert {
-  // Per-stop copies repeat one text and window, and each date read is costly.
-  const distinct = new Map(
-    copies.map((copy) => {
-      const { title, description, sourceTranslations, startsAt, updatedAt } = copy;
-      const text = [title, description, sourceTranslations];
-      const times = [startsAt, updatedAt, periodsForAlert(copy), copy.impactPeriods];
-      return [JSON.stringify([text, times]), copy];
-    }),
+  // A merged title date replaced the feed times, which an undated copy still needs.
+  const added = copies.flatMap(
+    ({ copy, ownDate }) => ownDate ?? (isTitleDated ? periodsForAlert(copy) : []),
   );
-  const added = [...distinct.values()].flatMap((copy) => {
-    // An unknown start can't date a publication, so the update stands in.
-    const dated = publishedImpactPeriod(
-      copy.startsAt ? copy : { ...copy, startsAt: copy.updatedAt },
-      timeZone,
-    );
-    // A merged title date replaced the feed times, which an undated copy still needs.
-    return dated ?? (isTitleDated ? periodsForAlert(copy) : []);
-  });
   if (added.length === 0) return alert;
   const periods = foldAlertPeriods([...periodsForAlert(alert), ...added]);
   const { startsAt, endsAt } = summarizeAlertPeriods(periods, alert.startsAt);

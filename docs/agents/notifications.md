@@ -322,8 +322,8 @@ A complete live read holds a delivered row, sending no all-clear and keeping it
   outstanding row for that target can send the all-clear. A held network-scope
   notice reaches every target, and so does a held trip-only notice that names no
   route or line. A row with no line or route waits for every held row.
-- A severe notice reaches a station the row speaks for, whatever lines or routes
-  it names. See below.
+- A severe notice or severe copy reaches a station the row speaks for, whatever
+  lines or routes it names. See below.
 
 A favourited line or route speaks for every station the agency's station data
 lists on it, by drawn line, boarding route, or the line the manifest's
@@ -498,8 +498,10 @@ recorded as held, so the earlier wording can notify again if it returns.
 
 After a language change, a row whose upstream ID the new feed still lists moves
 to the new language instead of being retired, and sends its all-clear there. So
-does a held row while a severe notice still reaches one of its stations. Any
-other row in the previous language closes silently once its incident leaves the
+does a row whose incident ended while a severe copy or a severe equipment notice
+still reaches it, and a held row while a severe notice or copy still reaches one
+of its stations. Any other row in the previous language closes silently once its
+incident leaves the
 rider's feed, even if it had closed other rows for the same target, so no
 all-clear may follow. That includes a station hold that ends on the first
 complete read in the new language. A previous-language row kept because a severe
