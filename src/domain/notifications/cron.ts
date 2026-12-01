@@ -20,3 +20,10 @@ export const EVALUATION_LEASE_MS = 5 * 60_000;
  * times out after ten seconds, and the ledger writes that follow it.
  */
 export const EVALUATION_RUN_DEADLINE_MS = EVALUATION_LEASE_MS - 60_000;
+
+/**
+ * A run starts no deferred station-title work this long after its tick, so it ends before
+ * the next one: ticks are a minute apart, the last push times out after ten seconds, and
+ * five more cover the ledger writes that follow it.
+ */
+export const TITLE_WORK_START_LIMIT_MS = 60_000 - 10_000 - 5_000;

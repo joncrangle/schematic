@@ -153,7 +153,9 @@ incident review and replay while bounding cleared-row storage. Active incidents
 have no age limit because they still suppress duplicate pushes, or owe a held
 all-clear, and may need a silent recovery after the next complete snapshot. Two
 things retire one: a sustained absence from partial reads, and eight days as a
-held row for a rider whose schedules can never open. A `push_owed` row is closed
+held row for a rider whose schedules can never open. Station rows
+([policy checks](#policy-and-transport-checks)) have a third: their rider
+follows no station of that agency. A `push_owed` row is closed
 eight days after it was recorded, by the daily cleanup or an evaluation. Eight
 days outlasts a weekly commute window, and none of these send an all-clear. The first cleanup after
 rollout may remove a backlog of old terminal rows; those deletions and index
@@ -302,6 +304,59 @@ favourite line, station, or route in that agency. Each incident sends one push p
 subscriber whatever the number of favourites or lines, records no line or route,
 and uses the generic target. These sends spend the same query budget as any
 other, so a large recipient set drains over successive ticks.
+
+A severe equipment notice whose source denies stop scope and lists no stop also
+matches a followed station its title names, while that station's card reads "No
+Service" with the notice on it. The card is read from the snapshot's current
+notices and the agency's drawn stations, so an agency without a map sends no such
+push, and a card reading "Service Delay" sends none. A rider whose other
+favourites match the notice gets only that usual push.
+
+This push is additive and records the notice's first line. Its ledger row stores
+the alert ID as `title:<id>` under an incident key ending `-title`, so it never
+replaces or suppresses another row, and never holds or closes another row's
+all-clear. The usual holds still apply to its own all-clear. It is never owed: a
+later read tries again while the card still reads "No Service".
+
+A rejected station send reaches the rider's other pushes only through a push
+service's `Retry-After`, which delays all of them as for any push. Any other
+failure, whether a 5xx, a 429 without one or no answer, holds just that rider's
+station sends for two minutes and ends them for the run. The wait never grows,
+and it changes neither the rider's retry count nor their count toward removal.
+A 404 or 410 still removes the subscription, as for any push.
+
+**Station pushes spend only what is left.** Their pushes, all-clears and ledger
+writes wait until every agency in the run has finished its sends, bookkeeping and
+absence observations, and on Workers until the run has released its evaluation
+lease. Holding it would make the other cron's run wait, and its waiting claim
+refuse the next tick, at the quarter-hours when both crons fire. Nothing here
+needs the lease: a send is claimed by owner token, a ledger row is written by
+revision, an absence mark by its previous value, and the cleanup is one idempotent
+statement. A spent query or subrequest budget drops what remains, and a later
+read tries again. These rows also do not count as outstanding
+deliveries, so alone they add no agency or recipient place: a recipient holding
+only station rows is evaluated while a commute window is open. An incident that
+ends outside it therefore sends its all-clear at the next window instead of
+closing silently, and one that returns first is not pushed again. An accepted
+station push or all-clear leaves the recipient's push backoff in place.
+
+No station send, all-clear, row write or sweep starts 45 seconds or more after the
+run's tick, on Workers or self-hosted, so a last send that waits out its
+ten-second timeout still ends before the next tick. Where a run's other work
+regularly takes that long, station pushes wait and station rows are not retired
+until a quicker run.
+
+Two paths retire the station rows no recipient evaluation would, both silently
+and from leftover budget, so a spent budget leaves them to a later run:
+
+- A partial read that is partial by coverage, or that shows a merge, reads every
+  station row of its agency in the read's language, whoever holds it, and those
+  of recipients now using that language. A long
+  absence then retires one as it does any row. Only agencies with drawn stations
+  spend this query.
+- Each scheduler run ends with one query that closes the station rows whose
+  recipient follows no station of that agency, and those delivered, or held,
+  eight days or more ago for a recipient whose schedules can never open.
 
 A complete live read holds a delivered row, sending no all-clear and keeping it
 `active_sent`, while any of these applies:

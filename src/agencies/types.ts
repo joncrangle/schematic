@@ -2320,6 +2320,8 @@ export const CopyStationScopesSchema = Schema.Array(
   Schema.Struct({
     station: AgencyStationReferenceSchema,
     routeIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+    /** Read from an equipment title, so its station pushes only while its card reads No Service. */
+    equipmentTitle: Schema.optional(Schema.Literal(true)),
   }),
 );
 
