@@ -123,6 +123,14 @@ Outstanding `active_sent` deliveries for selected recipients are loaded in one
 agency-scoped batch query rather than one query per recipient. Terminal history
 remains available to diagnostics for 30 days after recovery.
 
+Outstanding [rule-raised rows](#policy-and-transport-checks) never make a
+recipient a candidate or an agency polled, any more than debts do, and a
+recipient held only by the two is read after all other work. After the run's
+rule-raised sends, before the same limit and on what is left of the budgets, the
+run takes such agencies one at a time, rotating which goes first, and reads and
+writes only those recipients' rule-raised rows. That sends their rule-raised
+all-clears and retires their rows.
+
 `getActiveSubscriptions` prunes registrations whose `updated_at` is older than
 365 days, tombstones whose `deleted_at` is older than 365 days, expired claims,
 and terminal delivery rows older than 30 days, and closes `push_owed` rows older
@@ -228,6 +236,11 @@ and does not mean a recovery notification was sent. For accepted sends,
 `delivered_at` is the evaluator's supplied time; the push diagnostic's
 `observedAt` is the response observation time.
 
+An `incident_key` ending `-w`, on a row whose `alert_id` starts `raised:`, is a
+notice that only a `raisesOnly` manifest rule rates severe. See
+[rule-raised notices](#policy-and-transport-checks) before reading a missing push
+or a late all-clear as a fault.
+
 Observe current Worker events with `bunx wrangler tail`. Historical events may
 require separate dashboard access under the Worker's Observability/trigger
 views. Missing live-tail entries alone do not prove a skipped invocation.
@@ -274,7 +287,7 @@ fast run fails at once. Taking and releasing the lease each write one row, at
 most 3,072 rows a day for 1,440 fast and 96 slow runs, besides the cursor row
 the advance already wrote, and refused slow attempts add at most 864. A
 self-hosted process takes no lease because its overlapping ticks already share
-one cycle in flight, outside which only trips-only sends run. Delivery claims
+one cycle in flight, outside which only trips-only and rule-raised sends run. Delivery claims
 still guard each send.
 
 **Commute windows after a wait.** A window counts as open if it was open when the
@@ -342,6 +355,34 @@ none at all. The two runs compete for the lease there, and a slow run that has
 waited claims priority over the next fast tick, which then reads the feed late
 and can lose a short suspension. Trips-only sends resume at the next tick. A run
 whose other work or ledger writes take longer can still overlap the next tick.
+
+**Rule-raised notices give way.** A notice that only a `raisesOnly` rule rates
+severe, and names more than trips, has an incident key ending `-w` and a row of
+its own, named `raised:<upstream ID>`, so it never replaces, suppresses, holds or
+answers for another incident's row. Its pushes, all-clears and ledger writes go
+the way trips-only ones do: queued until every agency in the run has finished
+its other sends and bookkeeping, then one per recipient in turn, on what is left
+of the query and subrequest budgets, never owed, and with the same start limit,
+counted from the tick and zero where the slow cron also fires. A self-hosted
+process runs them apart from the cycle. A recipient's failure in one kind
+never ends the other kind's sends. A rejected rule-raised send counts no retry
+or failure and ends that recipient's rule-raised sends for the run. A
+`Retry-After` delays all that recipient's pushes until the stated time and no
+longer. A 429 without one, or no answer, holds just their rule-raised sends for
+two minutes. An accepted one leaves the retry state alone. Every ordinary row
+reads the notice as the rules without `raisesOnly` do, except that while it is
+severe and reaches what an ordinary row's all-clear names, that all-clear
+waits. A raised network notice, or one naming a station the row speaks for,
+reaches it too.
+
+Rule-raised rows stay apart from trips-only rows, station rows and debts. A push
+that replaces a notice's row under the same ID leaves no debt for a rule-raised
+row, and none of the other kinds waits on, carries, pays or answers for one, nor
+it for them. A rule-raised all-clear is closed silently only by an ordinary or
+rule-raised all-clear of its own target. A recipient held only by rule-raised
+rows, or those and debts, is no candidate, takes no page place, locale run or
+ledger read, and is read after everything else, like one held only by debts, on
+what the limit leaves. Their rows still close, retire and time out there.
 
 A recipient keeps one row per notice ID. One whose active row for that ID is
 from before the notice named only trips gets no trips-only push under it, so
@@ -558,7 +599,7 @@ disruptions that silence other rows, and sends it afterwards.
 
 A severe push that backoff, a rejection, a refused claim or an exhausted query
 budget kept from a recipient inside the commute window is recorded as
-`push_owed`, unless its notice names only trips. Its `alert_id` reads
+`push_owed`, unless its notice names only trips or is rule-raised. Its `alert_id` reads
 `owed:<incident key>:<upstream ID>`. A later read sends it, after every
 recipient's current severe alerts and once any backoff has passed, while its
 notice is still published, even if it no longer rates severe. A partial read
@@ -712,7 +753,9 @@ so it cannot suppress that incident when it returns.
 Push rejection state lives in `push_subscription_retry_state`, separate from
 accepted delivery history. Each subscription has a consecutive retry count, a
 consecutive hard-failure count, and a `retry_at` time. A rejected trips-only
-send counts here only on a 429 or a `Retry-After` (see above). Every other
+send counts here only on a 429 or a `Retry-After`, a rejected rule-raised
+one only on a `Retry-After`, which holds the wait without counting a retry (see
+above). Every other
 rejected send adds to the retry count and, with the exception below, waits: two
 minutes after the first failure, doubling to a one-hour cap. A `Retry-After`
 header on any rejected status, 503 included, can only lengthen that wait, up to

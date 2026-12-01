@@ -542,7 +542,20 @@ describe("agency contract schemas", () => {
     });
   });
 
+  it("keeps the effects an alert interpretation rule excludes", () => {
+    const rule = {
+      match: { textIncludes: ["closed"], excludeEffects: ["ACCESSIBILITY_ISSUE"] },
+      result: { kind: "suspension", severity: "severe" },
+    };
+
+    expect(Schema.decodeUnknownSync(AlertInterpretationRuleSchema)(rule).match).toEqual(rule.match);
+  });
+
   it.each([
+    [
+      "only excluded effects",
+      { match: { excludeEffects: ["DETOUR"] }, result: { kind: "delay", severity: "degraded" } },
+    ],
     ["empty matcher", { match: {}, result: { kind: "delay", severity: "degraded" } }],
     [
       "sourceValue without sourceField",

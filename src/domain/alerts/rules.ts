@@ -101,6 +101,56 @@ const DENIAL_FR = wholeDenial(
   String.raw`aujourd['’]hui`,
 );
 
+const LOSS_NOUN =
+  "(?:(?:stop )?closure|detour|cancell?ation|suspension|disruption|interruption|service change)s?";
+/** Words that may sit between a denial and the loss it denies. */
+const DENIAL_FILLER =
+  "(?:longer|be|been|being|currently|yet|any|more|further|major|planned|scheduled|expected|anticipated|known|other|new|services?|transit|bus(?:es)?|routes?|trips?|stops?|detour|are|is|was|were|will)";
+
+/** The words that state a loss, for the clauses below. */
+const LOSS_TERM =
+  "(?:suspend(?:ed|ing)|suspensions?|cancel(?:led|ed|ling|ing)?|cancell?ations?|disruptions?|interruptions?|closed|closures?|halted|paused|shut[\\s-]?down|out of service)";
+/** What says service is back, after a loss that ended. */
+const RESUMED =
+  "(?:resumed|restored|reopened|reinstated|running|operating|back in service|returned to service)";
+
+/**
+ * Clauses of lowercased wording that deny a loss or report its end. A `raisesOnly` rule
+ * reads a notice without them, so restoring service never raises it.
+ */
+export const RAISE_EXEMPT_CLAUSES: readonly RegExp[] = [
+  // "service is not suspended", "no buses are cancelled", "none paused or halted"
+  new RegExp(
+    String.raw`\b(?:no|not|never|nothing|none(?: of(?: the)?)?|without|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|won['’]t|hasn['’]t|haven['’]t)(?:\s+${DENIAL_FILLER}){0,4}\s+${LOSS_TERM}(?:(?:\s*,\s*|\s+)(?:or|and|nor)\s+${LOSS_TERM}|\s*,\s*${LOSS_TERM})*\b`,
+    "gu",
+  ),
+  // "after being paused", "following the earlier suspension", "replacing the cancellation"
+  new RegExp(
+    String.raw`\b(?:after|following|since|replacing|replaced|ending|ended|lifting)\s+(?:(?:being|the|an?|its|their|earlier|previous|prior|brief|short|temporary)\s+)*${LOSS_TERM}\b`,
+    "gu",
+  ),
+  // "was suspended earlier but has resumed", "cancelled earlier; service now running"
+  new RegExp(
+    String.raw`\b${LOSS_TERM}(?:\s+(?:earlier(?:\s+today)?|previously|yesterday|this morning|last night))?\s*[,;]?\s*(?:(?:but|and)\s+)?(?:(?:service|buses|trips|it|route\s+\S+)\s+)?(?:(?:has|have|is|are|was|were|now|since|been)\s+)*${RESUMED}\b`,
+    "gu",
+  ),
+  // "cancellation of detour"
+  new RegExp(
+    String.raw`\bcancell?ations?\s+of\s+(?:(?:the|a|this|that)\s+)?(?:detour|stop closure|closure|suspension|disruption|service change)s?\b`,
+    "gu",
+  ),
+  // "the detour has been cancelled", "stop closure lifted"
+  new RegExp(
+    String.raw`\b${LOSS_NOUN}(?:\s+(?:on|of|for|at)\s+(?:(?:bus )?(?:route|stop)s?\s+)?[\p{L}\p{N}()/]+)?(?:\s*[-:])?(?:\s+(?:has|have|had|is|are|was|were|been|being|will|be|now|officially))*\s+(?:cancell?ed|lifted|removed|ended|over|rescinded|reversed|postponed)\b(?!\s+(?:trips?|bus(?:es)?|services?|routes?|stops?)\b)`,
+    "gu",
+  ),
+  // "Cancelled: stop closure"
+  new RegExp(
+    String.raw`(?<=^|[.!?]\s*)cancell?ed\s*[-:]?\s+(?:the\s+)?(?:stop closure|detour)\b`,
+    "gu",
+  ),
+];
+
 const NETWORK_LOSS_EN: AlertNetworkLossPattern = {
   subject:
     /\b(?:all|every)(?:\s+(?!stops?\b)[\p{L}\p{N}'’-]+){0,4}?\s+(?:routes?|services?|bus(?:es)?|lines?|trains?|trips?|ferries|transit)\b|\b(?:system|network|service)[\s-]?wide\b|\b(?:entire|whole)(?:\s+[\p{L}'’-]+){0,2}?\s+(?:system|network|fleet|service)\b|\btransit\s+services?\b(?!\s+(?:update|notice|alert|advisory))/u,

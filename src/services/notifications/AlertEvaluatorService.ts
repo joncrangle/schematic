@@ -78,6 +78,11 @@ import {
   TRIP_INCIDENT_SUFFIX,
   TRIP_UNANSWERED_HOLD_MS,
 } from "~/domain/notifications/tripIncident";
+import {
+  isRaisedIncidentKey,
+  RAISED_HOLD_MS,
+  RAISED_INCIDENT_SUFFIX,
+} from "~/domain/notifications/raisedIncident";
 import { createPatternCache, matchAlertsForSubscribedRoute } from "~/domain/surface/surfaceAlerts";
 import { logger } from "~/infrastructure/logging/logger";
 
@@ -202,6 +207,10 @@ export interface EvaluationOptions {
   readonly onlyTargetDebts?: boolean;
   /** Take over the trip-only sends, to run after everything else every agency does. */
   readonly deferTripDispatch?: (dispatch: TripDispatch) => void;
+  /** Take over the rule-raised sends, to run after everything else every agency does. */
+  readonly deferRaisedDispatch?: (dispatch: RaisedDispatch) => void;
+  /** Every recipient is here for rule-raised rows alone, so only those rows may change. */
+  readonly onlyRaisedRows?: boolean;
   /** Route matching uses the same declared policy as alert interpretation. */
   readonly routeIdNormalization?: RouteIdNormalization;
   /** Rider-facing route labels, resolved as the service sheet resolves them. */
@@ -234,6 +243,12 @@ export interface TripRun {
  * the run's query budget.
  */
 export type TripDispatch = (run: TripRun) => Effect.Effect<void>;
+
+/**
+ * One agency's rule-raised sends and ledger writes. They run beside the trip-only ones,
+ * on the same terms, but a recipient's failure in one kind never reaches the other.
+ */
+export type RaisedDispatch = TripDispatch;
 
 export interface AlertEvaluatorServiceApi {
   /** Distinct subscription locales that need a snapshot in the next evaluation cycle. */
@@ -352,6 +367,9 @@ function cyrb53(str: string, seed = 0): number {
 
 const tripSuffix = (alert: AgencyAlert) => (alert.scope === "trip" ? TRIP_INCIDENT_SUFFIX : "");
 
+/** A rule-raised notice never shares a key with one that is severe without the rule. */
+const raisedSuffix = (alert: AgencyAlert) => (alert.raisedFrom ? RAISED_INCIDENT_SUFFIX : "");
+
 /**
  * Stable incident identity for dedupe: agency + kind + severity + sorted
  * attribution + normalized title. `kind`/`severity` already encode the raw
@@ -365,6 +383,10 @@ const tripSuffix = (alert: AgencyAlert) => (alert.scope === "trip" ? TRIP_INCIDE
  * A declared source identity (`v2-`) is the operator's statement that
  * translated variants are one incident. It excludes `kind`/`severity` because
  * those are classified from translated prose and may differ by language.
+ *
+ * A rule-raised notice never shares a key with one that is severe without the
+ * rule, which would otherwise be read as already sent. Its content key also
+ * covers the description, since the wording is what rated it.
  */
 export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): string {
   if (alert.incidentIdentity) {
@@ -373,7 +395,7 @@ export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): strin
       alert.incidentIdentity.namespace.trim(),
       alert.incidentIdentity.value.trim(),
     ]);
-    return `v2-${cyrb53(canonical).toString(16)}${tripSuffix(alert)}`;
+    return `v2-${cyrb53(canonical).toString(16)}${raisedSuffix(alert)}${tripSuffix(alert)}`;
   }
 
   const lines = [...(alert.affectedLineIds ?? [])].map(normalizeIncidentId).sort();
@@ -410,8 +432,9 @@ export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): strin
     routes,
     stations,
     normalizeIncidentText(alert.title),
+    ...(alert.raisedFrom ? [normalizeIncidentText(alert.description)] : []),
   ]);
-  return `v1-${cyrb53(canonical).toString(16)}${tripSuffix(alert)}`;
+  return `v1-${cyrb53(canonical).toString(16)}${raisedSuffix(alert)}${tripSuffix(alert)}`;
 }
 
 function makeDeliveryClaim(input: {
@@ -534,13 +557,23 @@ function debtOriginKey({ alertId, incidentKey }: AlertDeliveryRecord): string {
   return incidentKey.slice(alertId.length + 1);
 }
 
-/** The upstream ID a row was sent under, which a station or debt row's own ID wraps. */
+/** The upstream ID a row was sent under, which a station, rule-raised or debt row's own ID wraps. */
 function rowNoticeId(row: Pick<AlertDeliveryRecord, "alertId" | "incidentKey">): string {
   if (isTitleRow(row)) return row.alertId.slice(TITLE_ROW_PREFIX.length);
+  if (isRaisedRow(row)) return row.alertId.slice(RAISED_ROW_PREFIX.length);
   return isTargetDebt(row)
     ? row.alertId.slice(row.alertId.indexOf("\u001f", TARGET_DEBT_PREFIX.length) + 1)
     : row.alertId;
 }
+
+/**
+ * A rule-raised push is additive: its row and incident key are its own, so it never
+ * replaces, suppresses, holds or answers for another push's row.
+ */
+const RAISED_ROW_PREFIX = "raised:";
+// The key marks the row: an upstream ID could start with the prefix, a hash key never marks so.
+const isRaisedRow = ({ incidentKey }: Pick<AlertDeliveryRecord, "incidentKey">) =>
+  isRaisedIncidentKey(incidentKey);
 
 /**
  * The ID a row stands under in the severe set. A debt's own ID is never severe: its notice
@@ -953,13 +986,14 @@ function deliveryAbsenceUpdates(
     }),
   );
   const ids = new Set(current.map((alert) => alert.id));
+  const statedIds = new Set(current.filter((alert) => !alert.raisedFrom).map(({ id }) => id));
   return deliveries.flatMap((delivery): DeliveryAbsenceUpdate[] => {
     if (delivery.status !== "active_sent") return [];
     const { absentSince } = delivery;
     if (
       !isPartialRead ||
       keys.has(delivery.incidentKey) ||
-      rowAlertIds(delivery).some((id) => ids.has(id))
+      rowAlertIds(delivery).some((id) => (isRaisedRow(delivery) ? ids : statedIds).has(id))
     )
       return absentSince === undefined ? [] : [{ delivery, change: "present" }];
     if (absentSince === undefined) return [{ delivery, change: "missing" }];
@@ -1135,6 +1169,14 @@ export function createLiveAlertEvaluatorService(
               Date.now() >= evaluationOptions.titleWorkCutoff;
             const unlessTitleWorkOver = (work: Effect.Effect<void>) =>
               Effect.suspend(() => (isTitleWorkOver() ? Effect.void : work));
+            // Rule-raised pushes are extra, so their reads, sends and writes wait for all other
+            // work, and for the same cutoff as trip-only sends.
+            const settleRaised = (work: Effect.Effect<void>) => {
+              const defer = evaluationOptions.deferRaisedDispatch;
+              return defer
+                ? Effect.sync(() => defer((run) => (run.isOver?.() ? Effect.void : work)))
+                : work;
+            };
             // Debts only add all-clears, so their queries wait for all other work.
             const settleDebt = (work: Effect.Effect<void>, kind: "write" | "send") => {
               const defer = evaluationOptions.deferDebtWork;
@@ -1271,14 +1313,22 @@ export function createLiveAlertEvaluatorService(
                     : row,
                 );
                 const grown = rows.filter((row, index) => row !== stored[index]);
-                const observe = (isDebt: boolean) =>
+                // Debts and rule-raised rows are each read apart, and a read held only for one
+                // kind changes no other.
+                const observe = (isOfKind: (row: AlertDeliveryRecord) => boolean) =>
                   Effect.gen(function* () {
-                    const widened = grown.filter((row) => isTargetDebt(row) === isDebt);
+                    const widened = grown.filter(isOfKind);
                     if (widened.length > 0) yield* repository.recordDeliveries(widened, now);
-                    yield* observeAbsence(rows.filter((row) => isTargetDebt(row) === isDebt));
+                    yield* observeAbsence(rows.filter(isOfKind));
                   }).pipe(Effect.catchTag("SubscriptionStorageError", warnUnread));
-                yield* observe(false);
-                if (rows.some(isTargetDebt)) yield* settleDebt(observe(true), "write");
+                const isOther = (row: AlertDeliveryRecord) =>
+                  !isTargetDebt(row) && !isRaisedRow(row);
+                if (!evaluationOptions.onlyTargetDebts && !evaluationOptions.onlyRaisedRows)
+                  yield* observe(isOther);
+                if (!evaluationOptions.onlyRaisedRows && rows.some(isTargetDebt))
+                  yield* settleDebt(observe(isTargetDebt), "write");
+                if (!evaluationOptions.onlyTargetDebts && rows.some(isRaisedRow))
+                  yield* settleRaised(observe(isRaisedRow));
               }).pipe(Effect.catchTag("SubscriptionStorageError", warnUnread));
               const showsMerge = snapshot.alerts.some((a) => a.mergedAlertIds?.length);
               if (snapshot.partialCoverage || showsMerge) yield* settleAbsence(observeOutstanding);
@@ -1316,13 +1366,19 @@ export function createLiveAlertEvaluatorService(
                     ...localeSubscriptions.slice(recipientOffset),
                     ...localeSubscriptions.slice(0, recipientOffset),
                   ];
-            const deliveryRows =
+            const storedRows =
               orderedSubscriptions.length === 0
                 ? []
                 : yield* repository.getDeliveriesForSubscriptions(
                     snapshot.agencyId,
                     orderedSubscriptions.map((subscription) => subscription.id),
                   );
+            // Work held for one kind of row reads, sends and writes that kind alone.
+            const deliveryRows = evaluationOptions.onlyRaisedRows
+              ? storedRows.filter(isRaisedRow)
+              : evaluationOptions.onlyTargetDebts
+                ? storedRows.filter(isTargetDebt)
+                : storedRows;
             const severeByKey = new Map<string, AgencyAlert[]>();
             for (const alert of severeAlerts) {
               const key = incidentKeyForAlert(snapshot.agencyId, alert);
@@ -1338,22 +1394,30 @@ export function createLiveAlertEvaluatorService(
 
             // Released, owed and widened rows, saved in one query after dispatch so no
             // recipient's push waits on them. A later direct write of a row replaces it.
-            // Title and trip-only rows are saved apart, after their own sends.
+            // Title, trip-only and rule-raised rows are saved apart, after their own sends.
             const bookkeeping = new Map<string, AlertDeliveryRecord>();
             const titleBookkeeping = new Map<string, AlertDeliveryRecord>();
             const tripBookkeeping = new Map<string, AlertDeliveryRecord>();
+            const raisedBookkeeping = new Map<string, AlertDeliveryRecord>();
             const bookkeepingKey = (row: AlertDeliveryRecord) =>
               JSON.stringify([row.subscriptionId, row.alertId]);
             const isTripRow = (row: AlertDeliveryRecord) => isTripIncidentKey(row.incidentKey);
             const ledgerFor = (row: AlertDeliveryRecord) =>
-              isTitleRow(row) ? titleBookkeeping : isTripRow(row) ? tripBookkeeping : bookkeeping;
+              isTitleRow(row)
+                ? titleBookkeeping
+                : isTripRow(row)
+                  ? tripBookkeeping
+                  : isRaisedRow(row)
+                    ? raisedBookkeeping
+                    : bookkeeping;
             const saveLater = (row: AlertDeliveryRecord) =>
               ledgerFor(row).set(bookkeepingKey(row), row);
-            // A closed row may sit in either apart-ledger, or the main one.
+            // A closed row may sit in any apart-ledger, or the main one.
             const forget = (row: AlertDeliveryRecord) => {
               bookkeeping.delete(bookkeepingKey(row));
               titleBookkeeping.delete(bookkeepingKey(row));
               tripBookkeeping.delete(bookkeepingKey(row));
+              raisedBookkeeping.delete(bookkeepingKey(row));
             };
             const localeById = new Map(
               orderedSubscriptions.map((sub) => [
@@ -1385,36 +1449,64 @@ export function createLiveAlertEvaluatorService(
             }
 
             let stationPlacement: ReturnType<typeof placeStations> | undefined;
-            const currentSevereAlertIds = new Set(severeAlerts.map((alert) => alert.id));
             // Closures no severe notice shows to route matching: a merged copy's own reading,
-            // or a severe equipment notice, which that matching skips.
-            const unshownClosures: readonly AgencyAlert[] = [
-              ...snapshot.alerts.flatMap((alert) =>
-                (alert.severeCopies ?? []).map((copy): AgencyAlert => ({
-                  id: alert.id,
-                  startsAt: alert.startsAt,
-                  updatedAt: alert.updatedAt,
-                  severity: "severe",
-                  lifecycle: "active",
-                  ...copy,
-                })),
-              ),
-              ...severeAlerts.filter((alert) => alert.kind === "accessibility"),
-            ].map((alert) =>
-              alert.kind === "accessibility" ? { ...alert, kind: "information" } : alert,
+            // or a severe equipment notice, which that matching skips. A row that is severe
+            // without any rule raise reads a raised notice, or a raised copy, as no longer
+            // severe; the raise only delays its all-clear. A raised row reads all.
+            const evidenceOf = (alerts: readonly AgencyAlert[], includeRaisedCopies: boolean) => {
+              const unshownClosures: readonly AgencyAlert[] = [
+                ...snapshot.alerts.flatMap((alert) =>
+                  (alert.severeCopies ?? [])
+                    .filter((copy) => includeRaisedCopies || !copy.raisedFrom)
+                    .map((copy): AgencyAlert => ({
+                      id: alert.id,
+                      startsAt: alert.startsAt,
+                      updatedAt: alert.updatedAt,
+                      severity: "severe",
+                      lifecycle: "active",
+                      ...copy,
+                    })),
+                ),
+                ...alerts.filter((alert) => alert.kind === "accessibility"),
+              ].map((alert) =>
+                alert.kind === "accessibility" ? { ...alert, kind: "information" } : alert,
+              );
+              return {
+                severeAlerts: alerts,
+                severeIncidentKeys: new Set(
+                  alerts.map((alert) => incidentKeyForAlert(snapshot.agencyId, alert)),
+                ),
+                severeAlertIds: new Set(alerts.map((alert) => alert.id)),
+                isNetworkSuspended: alerts.some(isSevereNetworkDisruption),
+                unshownClosures,
+                // Everything an all-clear waits for.
+                hiddenClosures: [...alerts, ...unshownClosures],
+              };
+            };
+            const statedAlerts = severeAlerts.filter((alert) => !alert.raisedFrom);
+            const raisedAlerts = severeAlerts.filter((alert) => alert.raisedFrom);
+            const statedEvidence = evidenceOf(statedAlerts, false);
+            // A trip-only notice holds ordinary rows, but never a rule-raised one, as it is none's.
+            const allEvidence = evidenceOf(
+              severeAlerts.filter((alert) => alert.scope !== "trip"),
+              true,
             );
-            // Everything an all-clear waits for.
-            const hiddenClosures = [...severeAlerts, ...unshownClosures];
-            const isNetworkSuspended = severeAlerts.some(isSevereNetworkDisruption);
+            // Merged copies that only a rule raise rates severe.
+            const raisedClosures = allEvidence.unshownClosures.filter((copy) => copy.raisedFrom);
+            const evidenceFor = (row: AlertDeliveryRecord) =>
+              isRaisedRow(row) ? allEvidence : statedEvidence;
+            // Stated rows close silently only where the other rules' reading would.
             // A permanent rider reminder is no evidence that the incident being cleared continues.
+            const isStatedNetworkDisrupted = snapshot.alerts.some(
+              (alert) =>
+                !alert.standing &&
+                isNetworkDisruption(
+                  alert.raisedFrom ? { ...alert, severity: alert.raisedFrom } : alert,
+                ),
+            );
             const isNetworkDisrupted = snapshot.alerts.some(
               (alert) => !alert.standing && isNetworkDisruption(alert),
             );
-            const currentSevereSnapshot: SevereSnapshotEvidence = {
-              severeAlerts,
-              severeIncidentKeys: currentSevereIncidentKeys,
-              severeAlertIds: currentSevereAlertIds,
-            };
 
             let activePushesSent = 0;
             let clearedPushesSent = 0;
@@ -1469,8 +1561,9 @@ export function createLiveAlertEvaluatorService(
                   .filter((row) => row.status === "push_owed")
                   .map((row) => row.alertId),
               );
-              // A trip-only push is never owed: it must not cost another push its query.
-              return severeAlerts.flatMap((alert) => {
+              // Trip-only and rule-raised pushes are never owed: they must not cost another
+              // push its query.
+              return (evaluationOptions.onlyRaisedRows ? [] : statedAlerts).flatMap((alert) => {
                 if (alert.scope === "trip") return [];
                 const match = doesAlertMatchSubscription(
                   alert,
@@ -1530,7 +1623,8 @@ export function createLiveAlertEvaluatorService(
                   ),
             );
             // Debt rows alone hold no query: they are written from what is left over.
-            const isOtherRow = (row: AlertDeliveryRecord) => !isTargetDebt(row);
+            const isOtherRow = (row: AlertDeliveryRecord) =>
+              !isTargetDebt(row) && !isRaisedRow(row);
             if (
               [...bookkeeping.values()].some(isOtherRow) ||
               orderedSubscriptions.some(
@@ -1590,6 +1684,14 @@ export function createLiveAlertEvaluatorService(
             const isPastTripStart = () => tripRun?.isOver?.() === true;
             // Set when the invocation cannot send any more.
             let isRunDeferred = false;
+            // Each recipient's rule-raised sends: pushes, then all-clears.
+            const raisedAlertSends: Effect.Effect<void, SubscriptionStorageError>[][] = [];
+            const raisedClearSends: Effect.Effect<void, SubscriptionStorageError>[][] = [];
+            const raisedRecipients: string[] = [];
+            let isRaisedPhase = false;
+            let raisedRun: TripRun | undefined;
+            let isRaisedRunOver = false;
+            const isPastRaisedStart = () => raisedRun?.isOver?.() === true;
             // Late pushes and all-clears, run once every recipient's current alerts are sent.
             const followUps: Effect.Effect<void, SubscriptionStorageError>[] = [];
             const awaitingFollowUp: PushSubscriptionRecord[] = [];
@@ -1654,12 +1756,14 @@ export function createLiveAlertEvaluatorService(
                   .sort((a, b) => b.deliveredAt - a.deliveredAt);
                 // Rows a partial read may recover or clear: none.
                 const clearableDeliveries = isPartialRead ? [] : previousDeliveries;
+                const isSevereAsPublished = (delivery: AlertDeliveryRecord) =>
+                  evidenceFor(delivery).severeAlertIds.has(severeNoticeId(delivery));
                 const isStillSevere = (delivery: AlertDeliveryRecord) =>
                   currentSevereIncidentKeys.has(delivery.incidentKey) ||
-                  currentSevereAlertIds.has(severeNoticeId(delivery));
+                  isSevereAsPublished(delivery);
                 // Kept by its ID alone: the notice now states another incident.
                 const isRewritten = (delivery: AlertDeliveryRecord) =>
-                  currentSevereAlertIds.has(severeNoticeId(delivery)) &&
+                  isSevereAsPublished(delivery) &&
                   !currentSevereIncidentKeys.has(delivery.incidentKey);
                 const reachesStationOf = (delivery: AlertDeliveryRecord) => {
                   stationPlacement ??= placeStations(
@@ -1698,13 +1802,13 @@ export function createLiveAlertEvaluatorService(
                   );
                 };
                 const isSevereById = (delivery: AlertDeliveryRecord) =>
-                  rowAlertIds(delivery).some((id) => currentSevereAlertIds.has(id));
+                  rowAlertIds(delivery).some((id) => evidenceFor(delivery).severeAlertIds.has(id));
                 // Rows whose notice is still listed but no longer severe under its own ID.
                 const heldDeliveries = new Set(
                   clearableDeliveries.filter(
                     (delivery) =>
                       delivery.status === "active_sent" &&
-                      !currentSevereAlertIds.has(severeNoticeId(delivery)) &&
+                      !isSevereAsPublished(delivery) &&
                       isStillPublished(
                         delivery,
                         hasFullIdList(delivery) ? snapshot.alerts : listedUnder(delivery),
@@ -1722,8 +1826,7 @@ export function createLiveAlertEvaluatorService(
                       .filter(
                         (row) =>
                           heldDeliveries.has(row) ||
-                          (currentSevereAlertIds.has(severeNoticeId(row)) &&
-                            !acceptedAlertIds.has(row.alertId)),
+                          (isSevereAsPublished(row) && !acceptedAlertIds.has(row.alertId)),
                       )
                       .map((row) => row.incidentKey),
                   );
@@ -1745,9 +1848,12 @@ export function createLiveAlertEvaluatorService(
                         ).matches,
                   );
                 // A severe station notice holds the all-clear even when it names no line or route.
-                const isStationClosed = (delivery: AlertDeliveryRecord) => {
-                  if (hiddenClosures.length === 0) return false;
-                  return hiddenClosures.some(reachesStationOf(delivery));
+                const isStationClosed = (
+                  delivery: AlertDeliveryRecord,
+                  alerts: readonly AgencyAlert[] = evidenceFor(delivery).hiddenClosures,
+                ) => {
+                  if (alerts.length === 0) return false;
+                  return alerts.some(reachesStationOf(delivery));
                 };
                 // Rows this pass has already written, which a later release must not overwrite.
                 const settledDeliveries = new Set<AlertDeliveryRecord>();
@@ -1805,7 +1911,8 @@ export function createLiveAlertEvaluatorService(
                   if (
                     heldDeliveries.has(delivery) ||
                     // A row an unshown closure holds follows the rider to keep its all-clear.
-                    (!isStillSevere(delivery) && isReachedBy(unshownClosures, delivery)) ||
+                    (!isStillSevere(delivery) &&
+                      isReachedBy(evidenceFor(delivery).unshownClosures, delivery)) ||
                     // Its notice may have left this target, so listing it is enough.
                     (isTargetDebt(delivery) &&
                       rowAlertIds(delivery).some((id) => listedAlerts.has(id))) ||
@@ -1818,7 +1925,7 @@ export function createLiveAlertEvaluatorService(
                   } else if (
                     !deliveryTargetStillPresent(
                       delivery,
-                      currentSevereSnapshot,
+                      evidenceFor(delivery),
                       sub,
                       snapshot.agencyId,
                       evaluationOptions.routeIdNormalization,
@@ -1845,7 +1952,7 @@ export function createLiveAlertEvaluatorService(
                   return (
                     seenIncidentKeys.has(owed.incidentKey) ||
                     acceptedAlertIds.has(noticeId) ||
-                    severeAlerts.some(
+                    statedAlerts.some(
                       (alert) =>
                         alert.id === noticeId &&
                         seenIncidentKeys.has(incidentKeyForAlert(snapshot.agencyId, alert)),
@@ -1904,7 +2011,9 @@ export function createLiveAlertEvaluatorService(
                       );
                     }
                   }
-                  settleOwed(false);
+                  // Rule-raised rows alone must not retire an owed push this window would keep.
+                  if (previousDeliveries.length === 0 || !previousDeliveries.every(isRaisedRow))
+                    settleOwed(false);
                   markRecipientProcessed(sub);
                   continue;
                 }
@@ -1974,7 +2083,8 @@ export function createLiveAlertEvaluatorService(
                     if (
                       isPastDeadline() ||
                       (isTitlePhase && isTitleWorkOver()) ||
-                      (isTripPhase && isPastTripStart())
+                      (isTripPhase && isPastTripStart()) ||
+                      (isRaisedPhase && isPastRaisedStart())
                     )
                       return Effect.succeed({
                         success: false,
@@ -1987,6 +2097,7 @@ export function createLiveAlertEvaluatorService(
                     return Effect.flatMap(attempt, (result) => {
                       if (result.deferred && isTitlePhase) isTitleRunOver = true;
                       if (result.deferred && isTripPhase) isTripRunOver = true;
+                      if (result.deferred && isRaisedPhase) isRaisedRunOver = true;
                       if (!result.deferred || reservedWrite === undefined)
                         return Effect.succeed(result);
                       // The held query is the last thing a push waits for.
@@ -2015,6 +2126,8 @@ export function createLiveAlertEvaluatorService(
                       | "releaseDeliveryClaim"
                       | "holdStationSends"
                       | "holdTripSends"
+                      | "holdPushes"
+                      | "holdRaisedSends"
                       | "recordPushFailure"
                       | "deleteSubscriptionByEndpoint"
                     > &
@@ -2027,7 +2140,7 @@ export function createLiveAlertEvaluatorService(
                     (reservation) =>
                       Effect.sync(() => {
                         // A query the push left unspent goes to the bookkeeping.
-                        if (!isTitlePhase && !isTripPhase)
+                        if (!isTitlePhase && !isTripPhase && !isRaisedPhase)
                           reservedWrite ??= reservation?.keepDeliveryWrite?.();
                         reservation?.release();
                       }),
@@ -2044,6 +2157,9 @@ export function createLiveAlertEvaluatorService(
                     isTitleRow(sent) ||
                     // A trip-only row's all-clear is best effort, so it leaves no debt.
                     isTripRow(replaced) ||
+                    // A rule-raised row is extra, so it leaves none either.
+                    isRaisedRow(replaced) ||
+                    isRaisedRow(sent) ||
                     deliveryTargetKey(replaced) === deliveryTargetKey(sent) ||
                     !subscriptionStillFavouritesDeliveryTarget(replaced, sub, snapshot.agencyId)
                   )
@@ -2066,12 +2182,18 @@ export function createLiveAlertEvaluatorService(
 
                 /**
                  * Records a rejected send. A trip-only one never counts toward pruning, and
-                 * delays the recipient's other pushes only when the provider asks.
+                 * delays the recipient's other pushes only when the provider asks. A
+                 * rule-raised one counts no retry or failure, and reaches them only for as
+                 * long as the push service says to wait.
                  */
                 const recordRejection = (
                   mutation: Pick<
                     typeof repository,
-                    "holdTripSends" | "recordPushFailure" | "deleteSubscriptionByEndpoint"
+                    | "holdTripSends"
+                    | "holdPushes"
+                    | "holdRaisedSends"
+                    | "recordPushFailure"
+                    | "deleteSubscriptionByEndpoint"
                   >,
                   claim: AlertDeliveryClaim,
                   result: SendPushResult,
@@ -2079,6 +2201,16 @@ export function createLiveAlertEvaluatorService(
                   markRecorded: () => void,
                 ) =>
                   Effect.gen(function* () {
+                    if (isRaisedIncidentKey(claim.incidentKey)) {
+                      raisedRun?.failedRecipients.add(sub.id);
+                      if (result.retryAfterAt !== undefined)
+                        yield* mutation.holdPushes(claim, result.retryAfterAt);
+                      else if (result.statusCode === 0 || result.statusCode === 429)
+                        yield* mutation.holdRaisedSends(claim, now + RAISED_HOLD_MS);
+                      markRecorded();
+                      isRecipientBackedOff = true;
+                      return;
+                    }
                     const isTrip = isTripIncidentKey(claim.incidentKey);
                     if (isTrip) tripRun?.failedRecipients.add(sub.id);
                     const providerAsks =
@@ -2278,8 +2410,21 @@ export function createLiveAlertEvaluatorService(
                 tripClearSends.push(tripClears);
                 tripRecipients.push(sub.id);
 
+                // Whether this recipient can still be sent a rule-raised push.
+                const canSendRaised = () =>
+                  !isSubPruned &&
+                  !isRecipientBackedOff &&
+                  !recipientStorageFailed &&
+                  !raisedRun?.failedRecipients.has(sub.id);
+                const raisedPushes: Effect.Effect<void, SubscriptionStorageError>[] = [];
+                const raisedClears: Effect.Effect<void, SubscriptionStorageError>[] = [];
+                raisedAlertSends.push(raisedPushes);
+                raisedClearSends.push(raisedClears);
+                raisedRecipients.push(sub.id);
+
                 // 1. Evaluate active severe alerts
                 for (const alert of isForDebtsOnly(sub) ? [] : severeAlerts) {
+                  if (evaluationOptions.onlyRaisedRows && !alert.raisedFrom) continue;
                   const match = doesAlertMatchSubscription(
                     alert,
                     sub,
@@ -2318,6 +2463,23 @@ export function createLiveAlertEvaluatorService(
                     continue;
                   }
 
+                  if (alert.raisedFrom) {
+                    raisedPushes.push(
+                      Effect.suspend(() =>
+                        !canSendRaised() || seenIncidentKeys.has(incidentKey)
+                          ? Effect.void
+                          : pushNotice(
+                              alert.id,
+                              alert,
+                              match,
+                              incidentKey,
+                              undefined,
+                              `${RAISED_ROW_PREFIX}${alert.id}`,
+                            ),
+                      ),
+                    );
+                    continue;
+                  }
                   yield* pushNotice(alert.id, alert, match, incidentKey);
                   if (recipientStorageFailed) break;
                   if (isSubPruned) break;
@@ -2397,10 +2559,18 @@ export function createLiveAlertEvaluatorService(
 
                   // 2. Evaluate Cleared / Recovery Notifications
                   // Station rows go after the rest, so they never take another row's all-clear
-                  // turn, trip-only rows before them, and debts after every row has had its say
-                  // about a target.
+                  // turn, trip-only rows before them, debts after every row has had its say
+                  // about a target, and rule-raised rows last of all.
                   const rank = (row: AlertDeliveryRecord) =>
-                    isTargetDebt(row) ? 3 : isTitleRow(row) ? 2 : isTripRow(row) ? 1 : 0;
+                    isRaisedRow(row)
+                      ? 4
+                      : isTargetDebt(row)
+                        ? 3
+                        : isTitleRow(row)
+                          ? 2
+                          : isTripRow(row)
+                            ? 1
+                            : 0;
                   const activeDeliveries = clearableDeliveries
                     .filter((d) => d.status === "active_sent")
                     .sort((a, b) => rank(a) - rank(b));
@@ -2413,6 +2583,10 @@ export function createLiveAlertEvaluatorService(
                   // of ordinary rows alone, and a trip-only all-clear never carries them.
                   const attemptedOtherTargets = new Set<string>();
                   const clearedTargets = new Set<string>();
+                  // Targets an ordinary or rule-raised all-clear answered, which alone close a
+                  // rule-raised row silently; trip-only, station and debt all-clears never do.
+                  const clearedRaisedTargets = new Set<string>();
+                  const attemptedRaisedTargets = new Set<string>();
                   // Title rows a target's queued all-clear closes once it is accepted.
                   const awaitingTitleClear = new Map<string, AlertDeliveryRecord[]>();
                   const debtSends: {
@@ -2436,6 +2610,8 @@ export function createLiveAlertEvaluatorService(
                   };
                   // Rows a target's queued all-clear closes once it is accepted.
                   const awaitingQueuedClear = new Map<string, AlertDeliveryRecord[]>();
+                  // The same for rule-raised rows, which no other kind's all-clear answers.
+                  const awaitingRaisedClear = new Map<string, AlertDeliveryRecord[]>();
                   // An owed notice, sent just now or still waiting, blocks like a held one.
                   const owedPublished = owedDeliveries.filter(
                     (owed) =>
@@ -2452,7 +2628,7 @@ export function createLiveAlertEvaluatorService(
                         !isTargetDebt(delivery) &&
                         (delivery.mergedAlertIds ?? []).some(
                           (id) =>
-                            !currentSevereAlertIds.has(id) &&
+                            !evidenceFor(delivery).severeAlertIds.has(id) &&
                             isStillPublished(delivery, listedAlerts.get(id) ?? [], now),
                         ) &&
                         subscriptionStillFavouritesDeliveryTarget(delivery, sub, snapshot.agencyId),
@@ -2469,40 +2645,85 @@ export function createLiveAlertEvaluatorService(
                   // A debt waits on every hold of an earlier-target or ordinary row, and no row
                   // waits on a debt. A station row sees every hold but a debt's, and neither of
                   // the others sees a station row's. A trip-only row's notice holds ordinary
-                  // rows alone: debts and station rows never wait on it, nor it on them.
+                  // rows alone: debts and station rows never wait on it, nor it on them. A
+                  // rule-raised row's notice holds only ordinary rows and rule-raised ones, and
+                  // is held by nothing else: the other kinds never see its row.
                   const debtHolds = holdsFrom(
-                    stillPublished.filter((row) => !isTitleRow(row) && !isTripRow(row)),
+                    stillPublished.filter(
+                      (row) => !isTitleRow(row) && !isTripRow(row) && !isRaisedRow(row),
+                    ),
                   );
                   const titleHolds = holdsFrom(
-                    stillPublished.filter((row) => !isTargetDebt(row) && !isTripRow(row)),
+                    stillPublished.filter(
+                      (row) => !isTargetDebt(row) && !isTripRow(row) && !isRaisedRow(row),
+                    ),
                   );
                   const otherHolds = holdsFrom(
-                    stillPublished.filter((row) => !isTitleRow(row) && !isTargetDebt(row)),
+                    stillPublished.filter(
+                      (row) => !isTitleRow(row) && !isTargetDebt(row) && !isRaisedRow(row),
+                    ),
+                  );
+                  const raisedHolds = holdsFrom(
+                    stillPublished.filter(
+                      (row) => !isTitleRow(row) && !isTargetDebt(row) && !isTripRow(row),
+                    ),
                   );
                   const isStillReached = (delivery: AlertDeliveryRecord) => {
-                    const held = isTargetDebt(delivery)
-                      ? debtHolds
-                      : isTitleRow(delivery)
-                        ? titleHolds
-                        : otherHolds;
+                    const held = isRaisedRow(delivery)
+                      ? raisedHolds
+                      : isTargetDebt(delivery)
+                        ? debtHolds
+                        : isTitleRow(delivery)
+                          ? titleHolds
+                          : otherHolds;
                     if (!delivery.lineId && !delivery.routeId)
                       return (
                         held.targets.size > 0 ||
-                        isReachedBy(unshownClosures, delivery) ||
-                        (!isTitleRow(delivery) && hiddenClosures.some(isUnplacedTripNotice))
+                        isReachedBy(evidenceFor(delivery).unshownClosures, delivery) ||
+                        (!isTitleRow(delivery) &&
+                          !isRaisedRow(delivery) &&
+                          evidenceFor(delivery).hiddenClosures.some(isUnplacedTripNotice))
                       );
                     const reaches = (alert: AgencyAlert) =>
                       alertReachesTarget(alert, delivery, evaluationOptions.routeIdNormalization);
                     // A trip notice with a trip on no known route can't be ruled out for any
                     // target, except for a station row, whose holds stay as they were.
                     const mayReach = (alert: AgencyAlert) =>
-                      (!isTitleRow(delivery) && isUnplacedTripNotice(alert)) || reaches(alert);
+                      (!isTitleRow(delivery) &&
+                        !isRaisedRow(delivery) &&
+                        isUnplacedTripNotice(alert)) ||
+                      reaches(alert);
                     return (
                       held.targets.has(deliveryTargetKey(delivery)) ||
-                      hiddenClosures.some(mayReach) ||
+                      evidenceFor(delivery).hiddenClosures.some(mayReach) ||
                       held.notices.some(mayReach)
                     );
                   };
+                  const reachesRider = (alert: AgencyAlert) =>
+                    doesAlertMatchSubscription(
+                      alert,
+                      sub,
+                      snapshot.agencyId,
+                      evaluationOptions.routeIdNormalization,
+                    ).matches;
+                  // A raised notice reaching a stated row's target delays its all-clear.
+                  const isAwaitingRaise = (delivery: AlertDeliveryRecord) =>
+                    !isRaisedRow(delivery) &&
+                    !isTripRow(delivery) &&
+                    !isTitleRow(delivery) &&
+                    !isTargetDebt(delivery) &&
+                    (raisedAlerts.length > 0 || raisedClosures.length > 0) &&
+                    (raisedAlerts.some((alert) =>
+                      delivery.lineId || delivery.routeId
+                        ? alertReachesTarget(
+                            alert,
+                            delivery,
+                            evaluationOptions.routeIdNormalization,
+                          )
+                        : reachesRider(alert),
+                    ) ||
+                      isReachedBy(raisedClosures, delivery) ||
+                      isStationClosed(delivery, raisedAlerts));
                   // Whether another outstanding row will send this target's all-clear later.
                   // A debt carries no row and is never carried: only an accepted send pays it.
                   const isCarried = (delivery: AlertDeliveryRecord) => {
@@ -2514,6 +2735,11 @@ export function createLiveAlertEvaluatorService(
                         (other) =>
                           !isTargetDebt(other) &&
                           other.alertId !== delivery.alertId &&
+                          // A rule-raised row's all-clear may never leave, so it carries no other, and
+                          // only an ordinary or rule-raised row carries it.
+                          (isRaisedRow(delivery)
+                            ? !isTripRow(other) && !isTitleRow(other) && !isTargetDebt(other)
+                            : !isRaisedRow(other)) &&
                           (isTitleRow(delivery) || !isTitleRow(other)) &&
                           !(isTitleRow(delivery) && isTripRow(other)) &&
                           !acceptedAlertIds.has(other.alertId) &&
@@ -2575,19 +2801,14 @@ export function createLiveAlertEvaluatorService(
                     }
                     // A row with no target may stand for any of the rider's favourites.
                     const isUntargeted = !prevDelivery.lineId && !prevDelivery.routeId;
+                    const evidence = evidenceFor(prevDelivery);
                     const isStillDisrupted =
-                      isNetworkSuspended ||
+                      evidence.isNetworkSuspended ||
                       (isUntargeted &&
-                        (isNetworkDisrupted ||
-                          severeAlerts.some(
-                            (alert) =>
-                              doesAlertMatchSubscription(
-                                alert,
-                                sub,
-                                snapshot.agencyId,
-                                evaluationOptions.routeIdNormalization,
-                              ).matches,
-                          )));
+                        ((isRaisedRow(prevDelivery)
+                          ? isNetworkDisrupted
+                          : isStatedNetworkDisrupted) ||
+                          evidence.severeAlerts.some(reachesRider)));
                     // Close every silenced row so none can suppress a recurrence.
                     if (!isFavourite || isStillDisrupted) {
                       // A held row waits out the disruption rather than lose its all-clear.
@@ -2601,7 +2822,7 @@ export function createLiveAlertEvaluatorService(
                       continue;
                     }
                     // Never closed here, even beside another row: only a delay is safe.
-                    if (isStationClosed(prevDelivery)) {
+                    if (isStationClosed(prevDelivery) || isAwaitingRaise(prevDelivery)) {
                       keepLapsed(prevDelivery);
                       continue;
                     }
@@ -2621,14 +2842,21 @@ export function createLiveAlertEvaluatorService(
                       keepLapsed(prevDelivery);
                       continue;
                     }
-                    if (clearedTargets.has(target)) {
+                    if (
+                      (isRaisedRow(prevDelivery) ? clearedRaisedTargets : clearedTargets).has(
+                        target,
+                      )
+                    ) {
                       closeSilently(prevDelivery);
                       // A row closed by a sent all-clear takes the held query, even a trip
                       // row: saved later, a spent budget could repeat the all-clear.
                       closeWithAllClear(prevDelivery);
                       continue;
                     }
-                    const awaiting = debtsAwaiting.get(target);
+                    // A debt's all-clear pays no rule-raised row, so none waits on it.
+                    const awaiting = isRaisedRow(prevDelivery)
+                      ? undefined
+                      : debtsAwaiting.get(target);
                     if (awaiting) {
                       // Open until that send is accepted, so its notice still holds if refused.
                       awaiting.push(afterOwnWrite(prevDelivery));
@@ -2638,7 +2866,9 @@ export function createLiveAlertEvaluatorService(
                     if (
                       (isTargetDebt(prevDelivery) || isTitleRow(prevDelivery)
                         ? attemptedOtherTargets
-                        : attemptedRecoveryTargets
+                        : isRaisedRow(prevDelivery)
+                          ? attemptedRaisedTargets
+                          : attemptedRecoveryTargets
                       ).has(target)
                     ) {
                       keepLapsed(prevDelivery);
@@ -2646,11 +2876,19 @@ export function createLiveAlertEvaluatorService(
                         awaitingTitleClear.get(target)?.push(prevDelivery);
                       if (isTripRow(prevDelivery))
                         awaitingQueuedClear.get(target)?.push(prevDelivery);
+                      if (isRaisedRow(prevDelivery))
+                        awaitingRaisedClear.get(target)?.push(prevDelivery);
                       continue;
                     }
                     // A debt is paid by its own send alone, so it takes no other row's turn.
-                    if (!isTargetDebt(prevDelivery)) attemptedRecoveryTargets.add(target);
-                    if (!isTargetDebt(prevDelivery) && !isTripRow(prevDelivery))
+                    // A rule-raised row takes none either, and waits on none but its own kind.
+                    if (isRaisedRow(prevDelivery)) attemptedRaisedTargets.add(target);
+                    else if (!isTargetDebt(prevDelivery)) attemptedRecoveryTargets.add(target);
+                    if (
+                      !isTargetDebt(prevDelivery) &&
+                      !isTripRow(prevDelivery) &&
+                      !isRaisedRow(prevDelivery)
+                    )
                       attemptedOtherTargets.add(target);
                     attemptedRecoveryIncidentKeys.add(prevDelivery.incidentKey);
                     const recoveryRecord: AlertDeliveryClaimOutcome = {
@@ -2752,7 +2990,17 @@ export function createLiveAlertEvaluatorService(
                                     isSubPruned = true;
                                   } else if (result.success) {
                                     clearedPushesSent++;
-                                    clearedTargets.add(target);
+                                    if (!isRaisedRow(prevDelivery)) clearedTargets.add(target);
+                                    // Only an ordinary or rule-raised all-clear answers a raised row.
+                                    if (
+                                      isRaisedRow(prevDelivery) ||
+                                      !(
+                                        isTripRow(prevDelivery) ||
+                                        isTargetDebt(prevDelivery) ||
+                                        isTitleRow(prevDelivery)
+                                      )
+                                    )
+                                      clearedRaisedTargets.add(target);
                                     clearedIncidentKeys.add(prevDelivery.incidentKey);
                                     // The completion closes this language's rows of the incident.
                                     for (const row of activeDeliveries) {
@@ -2762,8 +3010,10 @@ export function createLiveAlertEvaluatorService(
                                       )
                                         forget(row);
                                     }
-                                    // A trip-only all-clear pays no debt, and no debt's pays it.
-                                    if (!isTripRow(prevDelivery)) payNewDebts(target);
+                                    // A trip-only or rule-raised all-clear pays no debt, and no debt's
+                                    // pays it.
+                                    if (!isTripRow(prevDelivery) && !isRaisedRow(prevDelivery))
+                                      payNewDebts(target);
                                     // The history still reads active_sent until the
                                     // owner-checked outcome lands, so competing
                                     // evaluations cannot infer a recovery from a
@@ -2773,14 +3023,18 @@ export function createLiveAlertEvaluatorService(
                                     for (const row of awaitingTitleClear.get(target) ?? [])
                                       if (
                                         !isTripRow(prevDelivery) &&
+                                        !isRaisedRow(prevDelivery) &&
                                         row.incidentKey !== prevDelivery.incidentKey
                                       )
                                         saveLater({ ...row, status: "cleared_silent" });
-                                    // Only a trip-only or ordinary all-clear answers queued trip rows.
+                                    // Only a trip-only or ordinary all-clear answers queued trip rows,
+                                    // and only a rule-raised one answers queued rule-raised rows.
                                     const answered = (
-                                      isTargetDebt(prevDelivery) || isTitleRow(prevDelivery)
-                                        ? []
-                                        : (awaitingQueuedClear.get(target) ?? [])
+                                      isRaisedRow(prevDelivery)
+                                        ? (awaitingRaisedClear.get(target) ?? [])
+                                        : isTargetDebt(prevDelivery) || isTitleRow(prevDelivery)
+                                          ? []
+                                          : (awaitingQueuedClear.get(target) ?? [])
                                     )
                                       .filter((row) => row.incidentKey !== prevDelivery.incidentKey)
                                       .map((row) => ({
@@ -2852,6 +3106,15 @@ export function createLiveAlertEvaluatorService(
                       awaitingQueuedClear.set(target, []);
                       tripClears.push(
                         Effect.suspend(() => (canSendTrip() ? sendAllClear : Effect.void)),
+                      );
+                      continue;
+                    }
+                    if (isRaisedRow(prevDelivery)) {
+                      // Until sent, it must not suppress the notice's return.
+                      keepLapsed(prevDelivery);
+                      awaitingRaisedClear.set(target, []);
+                      raisedClears.push(
+                        Effect.suspend(() => (canSendRaised() ? sendAllClear : Effect.void)),
                       );
                       continue;
                     }
@@ -2940,7 +3203,8 @@ export function createLiveAlertEvaluatorService(
             yield* settleAbsence(
               observeAbsence(
                 deliveryRows.filter(
-                  (row) => !isTitleRow(row) && !isTripRow(row) && !isTargetDebt(row),
+                  (row) =>
+                    !isTitleRow(row) && !isTripRow(row) && !isTargetDebt(row) && !isRaisedRow(row),
                 ),
               ),
             );
@@ -3016,16 +3280,22 @@ export function createLiveAlertEvaluatorService(
             )
               yield* settleTitles(titleDispatch);
             const tripRows = deliveryRows.filter(isTripRow);
+            const raisedRows = deliveryRows.filter(isRaisedRow);
 
             // One send for each recipient in turn, so no recipient's list starves another.
-            const sendInTurn = (queues: Effect.Effect<void, SubscriptionStorageError>[][]) =>
+            const sendInTurn = (
+              queues: Effect.Effect<void, SubscriptionStorageError>[][],
+              recipients: readonly string[],
+              run: TripRun | undefined,
+              isRunOver: () => boolean,
+            ) =>
               Effect.gen(function* () {
                 const longest = Math.max(0, ...queues.map((queue) => queue.length));
                 for (let turn = 0; turn < longest; turn += 1) {
                   for (const [index, queue] of queues.entries()) {
                     const send = queue[turn];
-                    if (send === undefined || isTripRunOver || isPastTripStart()) continue;
-                    if (tripRun?.failedRecipients.has(tripRecipients[index]!)) continue;
+                    if (send === undefined || isRunOver() || run?.isOver?.() === true) continue;
+                    if (run?.failedRecipients.has(recipients[index]!)) continue;
                     yield* send;
                   }
                 }
@@ -3034,8 +3304,9 @@ export function createLiveAlertEvaluatorService(
               Effect.gen(function* () {
                 tripRun = run;
                 isTripPhase = true;
-                yield* sendInTurn(tripAlertSends).pipe(
-                  Effect.andThen(sendInTurn(tripClearSends)),
+                const isRunOver = () => isTripRunOver;
+                yield* sendInTurn(tripAlertSends, tripRecipients, run, isRunOver).pipe(
+                  Effect.andThen(sendInTurn(tripClearSends, tripRecipients, run, isRunOver)),
                   Effect.catchTag("SubscriptionStorageError", () =>
                     // A spent query budget ends the sends; a later read repeats them.
                     Effect.sync(() => {
@@ -3064,6 +3335,49 @@ export function createLiveAlertEvaluatorService(
             if (hasTripWork) {
               if (deferTrips) deferTrips(tripDispatch);
               else yield* tripDispatch({ failedRecipients: new Set() });
+            }
+
+            const raisedDispatch: RaisedDispatch = (run) =>
+              Effect.gen(function* () {
+                raisedRun = run;
+                isRaisedPhase = true;
+                yield* sendInTurn(
+                  raisedAlertSends,
+                  raisedRecipients,
+                  run,
+                  () => isRaisedRunOver,
+                ).pipe(
+                  Effect.andThen(
+                    sendInTurn(raisedClearSends, raisedRecipients, run, () => isRaisedRunOver),
+                  ),
+                  Effect.catchTag("SubscriptionStorageError", () =>
+                    // A spent query budget ends the sends; a later read repeats them.
+                    Effect.sync(() => {
+                      isRaisedRunOver = true;
+                    }),
+                  ),
+                );
+                const rows = [...raisedBookkeeping.values()];
+                if (rows.length > 0)
+                  yield* repository.recordDeliveries(rows, now).pipe(
+                    Effect.catchTag("SubscriptionStorageError", () =>
+                      Effect.sync(() =>
+                        logger.warn("AlertEvaluator: raised delivery bookkeeping not saved", {
+                          agencyId: snapshot.agencyId,
+                        }),
+                      ),
+                    ),
+                  );
+                if (raisedRows.length > 0) yield* observeAbsence(raisedRows);
+              });
+            const hasRaisedWork =
+              raisedRows.length > 0 ||
+              raisedBookkeeping.size > 0 ||
+              raisedAlertSends.some((queue) => queue.length > 0);
+            const deferRaised = evaluationOptions.deferRaisedDispatch;
+            if (hasRaisedWork) {
+              if (deferRaised) deferRaised(raisedDispatch);
+              else yield* raisedDispatch({ failedRecipients: new Set() });
             }
 
             const summary = {
