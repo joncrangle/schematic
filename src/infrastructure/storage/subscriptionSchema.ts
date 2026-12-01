@@ -1,5 +1,5 @@
 /** Bump with any STATEMENTS or lazy migration change; older databases re-run the idempotent bootstrap once. */
-export const SUBSCRIPTION_SCHEMA_VERSION = 4;
+export const SUBSCRIPTION_SCHEMA_VERSION = 5;
 
 /**
  * Schema for push-notification persistence tables, shared by every

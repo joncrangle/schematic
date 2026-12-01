@@ -164,13 +164,14 @@ cadences and isolates overlap, so a run holds a single lease row beside the
 recipient cursors, taken by conditional update in the query that reads its
 cursor and freed in the one that advances it, and skips its tick if it cannot
 take it after waiting. A waiting slow run takes priority over fast ones, so the
-slow cadence cannot be starved. The lease expires after five minutes and a run
-starts no send after four. A Durable Object would add a second binding and
-deployment step for the same guarantee, and a row in the delivery claim table
-would write its indexes too. A self-hosted process already shares its only cycle
-in flight. Each row also carries a revision: a batched write based on an older
-read holds a row it would have closed, and keeps the held state and merged IDs
-of both copies.
+slow cadence cannot be starved. A commute window open when the tick fired stays
+open for that run, however long it waited. The lease expires after five minutes
+and a run starts no send after four. A Durable Object would add a second binding
+and deployment step for the same guarantee, and a row in the delivery claim
+table would write its indexes too. A self-hosted process already shares its only
+cycle in flight. Each row also carries a revision: a batched write based on an
+older read holds a row it would have closed, and keeps the held state and merged
+IDs of both copies.
 
 **Owed pushes.** A severe push kept back by backoff, a rejection, a refused
 claim or an exhausted query budget stays in the ledger as `push_owed` until it

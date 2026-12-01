@@ -124,6 +124,8 @@ interface Read {
   readonly rewritten?: boolean;
   /** Every notice in a partial read comes from the source that cannot push. */
   readonly displayOnly?: boolean;
+  /** How long this evaluation waited after its tick. */
+  readonly waitedMinutes?: number;
 }
 
 /** A schedule on every day whose window is half a day away. */
@@ -221,6 +223,7 @@ async function replay(
           : complete;
         let overlap = read.overlapped;
         yield* evaluator.evaluateAndDispatch(snapshot, now, {
+          tickedAt: now - (read.waitedMinutes ?? 0) * MINUTE,
           repository: {
             ...repo,
             recordDeliveries: (rows, terminalAt) => {
@@ -1467,6 +1470,31 @@ describe.each<Store>(["memory", "SQL"])("narrow guards (%s)", (store) => {
 
     expect(pushes).toEqual([[], [], []]);
     expect(owed).toBe(0);
+  });
+
+  it("sends an owed push that turned eight days old while its run waited", async () => {
+    const { pushes } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [downgraded(closure)], minutes: 8 * day + 2, waitedMinutes: 5 },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], ["alert closure"]]);
+  });
+
+  it("keeps an owed push that a partial read's wait took past a day", async () => {
+    const { pushes } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [downgraded(detour)], partial: true, minutes: day + 2, waitedMinutes: 5 },
+        { notices: [downgraded(closure)] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], [], ["alert closure"]]);
   });
 
   it("blocks the all-clear for a route that still owes a push", async () => {

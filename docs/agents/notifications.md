@@ -257,12 +257,23 @@ priority while it waits: each refused attempt records in `waiting_until` that it
 will try again, and until ten seconds past that attempt fast runs are refused
 even a free lease. So fast runs cannot keep the slow cadence out, and a claim
 lapses with a run that stops waiting. Each refused attempt spends one query. A
-fast one writes nothing and a slow one writes the lease row. Taking and
-releasing the lease each write one row, at most 3,072 rows a day for 1,440 fast
-and 96 slow runs, besides the cursor row the advance already wrote, and refused
-slow attempts add at most 864. A self-hosted process takes no lease because its
-overlapping ticks already share one cycle in flight. Delivery claims still guard
-each send.
+fast one writes nothing and a slow one writes the lease row. A slow attempt that
+cannot reach storage logs `evaluation lease attempt failed, retrying`, uses up
+its turn and renews no claim; the run fails only if its last attempt does. A
+fast run fails at once. Taking and releasing the lease each write one row, at
+most 3,072 rows a day for 1,440 fast and 96 slow runs, besides the cursor row
+the advance already wrote, and refused slow attempts add at most 864. A
+self-hosted process takes no lease because its overlapping ticks already share
+one cycle in flight. Delivery claims still guard each send.
+
+**Commute windows after a wait.** A window counts as open if it was open when the
+tick fired or when the agency is evaluated, so waiting for the lease or for a
+feed never closes a rider's window. A push or all-clear can therefore arrive
+shortly after the window ends. Workers pick recipients as of the tick, so a
+window that opens during a wait adds nobody who has no outstanding delivery. The
+age limits on held and owed rows are also measured to the tick. Whether a notice
+is still published is judged when it is read. A replay takes one time: pass the
+tick time to explain a send just after a window ended.
 
 **Skipped ticks.** A run that gives up logs the warning `evaluation skipped,
 another run holds the lease` with its `cron`, the `waitedMs` it spent and
@@ -272,7 +283,8 @@ between two evaluated ticks is never sent. Push requests time out after ten
 seconds and are sent one at a time within an agency, so a push service that
 stops answering can hold a run well past a minute and make following fast ticks
 skip until sends stop at four minutes. A fast tick also skips when a waiting
-slow run keeps priority past its 35 seconds. A slow tick outwaits any lease.
+slow run keeps priority past its 35 seconds. A slow tick outwaits any lease
+while storage answers.
 
 ## Policy and transport checks
 

@@ -63,6 +63,7 @@ const restoreEnvChannels = captureServerEnvChannels(vapidVarNames);
 const NOW = Date.parse("2026-10-14T12:01:00Z");
 const MINUTE = 60_000;
 const CURSOR = "evaluate-alerts";
+const QUARTER_HOUR = Date.parse("2026-10-14T12:15:00Z");
 
 const rider: PushSubscriptionRecord = {
   id: "rider",
@@ -193,7 +194,7 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
     vi.spyOn(agencyTaskRunner, "evaluateSnapshot").mockImplementation(
       (_provider, snapshot, options) => {
         evaluations += 1;
-        return Effect.runPromise(evaluator.evaluateAndDispatch(snapshot, now, options));
+        return Effect.runPromise(evaluator.evaluateAndDispatch(snapshot, Date.now(), options));
       },
     );
   });
@@ -472,6 +473,143 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
     expect(await isFree()).toBe(true);
   });
 
+  /** Ticks the slow cadence while another run holds the lease for `heldFor` ms. */
+  async function delayedSlowTick(tickAt: number, heldFor: number) {
+    vi.mocked(Date.now).mockRestore();
+    vi.useFakeTimers({ now: tickAt, toFake: ["setTimeout", "clearTimeout", "Date"] });
+    const holder = (await abandonedRun(tickAt))!;
+    const cycle = slowTick();
+    await vi.advanceTimersByTimeAsync(heldFor);
+    await Effect.runPromise(holder.release());
+    await vi.advanceTimersByTimeAsync(5 * MINUTE);
+    await cycle;
+  }
+
+  const rideDuring = (start: string, end: string) =>
+    Effect.runPromise(
+      repository.upsertSubscription({
+        ...rider,
+        commuteSchedules: [{ ...rider.commuteSchedules[0]!, start, end }],
+        policyRevision: 1,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      }),
+    );
+  const deliveryStatus = async () =>
+    (await Effect.runPromise(repository.getDelivery("leased", "suspension", "rider")))?.status;
+
+  describe.each([40_000, 80_000])("a slow tick that waits %i ms for the lease", (heldFor) => {
+    it("pushes to a rider whose window ended during the wait", async () => {
+      await rideDuring("00:00", "12:15");
+
+      await delayedSlowTick(QUARTER_HOUR, heldFor);
+
+      expect(Date.now()).toBeGreaterThan(QUARTER_HOUR + MINUTE);
+      expect(sent).toHaveLength(1);
+      expect(await deliveryStatus()).toBe("active_sent");
+    });
+
+    it("sends the all-clear to a rider whose window ended during the wait", async () => {
+      await rideDuring("00:00", "12:15");
+      await fastTick();
+      alerts = [];
+
+      await delayedSlowTick(QUARTER_HOUR, heldFor);
+
+      expect(sent).toHaveLength(2);
+      expect(await deliveryStatus()).toBe("cleared_sent");
+    });
+
+    it("sends the all-clear to a rider whose window opened during the wait", async () => {
+      await fastTick();
+      await rideDuring("12:16", "13:00");
+      alerts = [];
+
+      await delayedSlowTick(QUARTER_HOUR, heldFor);
+
+      expect(sent).toHaveLength(2);
+      expect(await deliveryStatus()).toBe("cleared_sent");
+    });
+
+    it("leaves closed a window that ended before the tick", async () => {
+      await rideDuring("00:00", "12:14");
+
+      await delayedSlowTick(QUARTER_HOUR, heldFor);
+
+      expect(sent).toHaveLength(0);
+    });
+  });
+
+  const storageFailure = Effect.fail(
+    new SubscriptionStorageError({ message: "storage unavailable" }),
+  );
+  /** Fails the numbered lease attempts, counted from one. */
+  function failAttempts(isFailing: (attempt: number) => boolean) {
+    const acquire = repository.acquireEvaluationLease;
+    let attempt = 0;
+    return vi
+      .spyOn(repository, "acquireEvaluationLease")
+      .mockImplementation((...claim) =>
+        isFailing(++attempt) ? storageFailure : acquire(...claim),
+      );
+  }
+
+  it.each([
+    { failing: "the first attempt", isFailing: (attempt: number) => attempt === 1 },
+    { failing: "a retry", isFailing: (attempt: number) => attempt === 2 },
+  ])("has a slow run try again when $failing cannot reach storage", async ({ isFailing }) => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const held = (await abandonedRun(now))!;
+    failAttempts(isFailing);
+
+    const cycle = slowTick();
+    await vi.advanceTimersByTimeAsync(10_000);
+    await Effect.runPromise(held.release());
+    await vi.advanceTimersByTimeAsync(5_000);
+    await cycle;
+
+    expect(sent).toHaveLength(1);
+    expect(logger.warn).toHaveBeenCalledWith(
+      "ProductionScheduler: evaluation lease attempt failed, retrying",
+      expect.objectContaining({ cron: SLOW_ALERT_EVALUATION_CRON }),
+    );
+  });
+
+  it.each([
+    { cadence: "slow", tick: () => slowTick(), attempts: 9 },
+    { cadence: "fast", tick: () => fastTick(), attempts: 1 },
+  ])(
+    "fails a $cadence run after $attempts attempts that cannot reach storage",
+    async ({ tick, attempts }) => {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      const acquire = failAttempts(() => true);
+
+      const failed = expect(tick()).rejects.toThrow("storage unavailable");
+      await vi.advanceTimersByTimeAsync(315_000);
+      await failed;
+
+      expect(acquire).toHaveBeenCalledTimes(attempts);
+      expect(evaluations).toBe(0);
+    },
+  );
+
+  it("keeps a waiting slow run's claim for ten seconds past its next attempt", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const held = (await abandonedRun(now))!;
+    const cycle = slowTick();
+    // The first attempt is refused, and the next is due in five seconds.
+    await vi.advanceTimersByTimeAsync(0);
+    await Effect.runPromise(held.release());
+
+    expect(await abandonedRun(now + 14_999)).toBeNull();
+    const fast = await abandonedRun(now + 15_000);
+    expect(fast).not.toBeNull();
+
+    await Effect.runPromise(fast!.release());
+    await vi.advanceTimersByTimeAsync(5_000);
+    await cycle;
+  });
+
   it("reads and writes nothing for an agency reached after the deadline", async () => {
     const evaluate = vi.mocked(agencyTaskRunner.evaluateSnapshot).getMockImplementation()!;
     const read = vi.spyOn(repository, "getDeliveriesForSubscriptions");
@@ -571,6 +709,29 @@ describe("a notification database from before the lease", () => {
     );
     await db.exec(
       "INSERT INTO worker_recipient_cursors (cursor_id, cursor) VALUES ('evaluate-alerts', 7)",
+    );
+    const repo = makeD1SubscriptionRepositoryService(db, { fallbackTimezone: "UTC" });
+
+    const lease = await Effect.runPromise(
+      repo.acquireEvaluationLease(CURSOR, NOW, EVALUATION_LEASE_MS),
+    );
+
+    expect(lease?.recipientCursor).toBe(7);
+  });
+});
+
+describe("a notification database bootstrapped before slow runs claimed priority", () => {
+  it("gains the claim column", async () => {
+    const db = await createMemoryD1();
+    await db.exec(
+      "CREATE TABLE subscription_meta (id INTEGER PRIMARY KEY CHECK (id = 1), schema_version INTEGER NOT NULL DEFAULT 0, pruned_at INTEGER NOT NULL DEFAULT 0)",
+    );
+    await db.exec("INSERT INTO subscription_meta (id, schema_version, pruned_at) VALUES (1, 4, 0)");
+    await db.exec(
+      "CREATE TABLE worker_recipient_cursors (cursor_id TEXT PRIMARY KEY, cursor INTEGER NOT NULL DEFAULT 0, owner_token TEXT NOT NULL DEFAULT '')",
+    );
+    await db.exec(
+      "INSERT INTO worker_recipient_cursors (cursor_id, cursor) VALUES ('evaluate-alerts', 7), ('evaluation-lease', 0)",
     );
     const repo = makeD1SubscriptionRepositoryService(db, { fallbackTimezone: "UTC" });
 

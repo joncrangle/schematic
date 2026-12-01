@@ -169,6 +169,11 @@ export interface EvaluationOptions {
   readonly drawnLineNames?: ReadonlyMap<string, string>;
   /** Wall-clock time after which this run no longer owns evaluation and starts nothing. */
   readonly deadline?: number;
+  /**
+   * When the run's tick fired, before any wait to evaluate. A commute window open then
+   * or at evaluation is open, and stored pushes age only up to then.
+   */
+  readonly tickedAt?: number;
 }
 
 export interface AlertEvaluatorServiceApi {
@@ -848,6 +853,14 @@ export function createLiveAlertEvaluatorService(
               if (reason) emit({ stage: "skip", alertId: a.id, reason });
               return reason === undefined;
             });
+            const tickedAt = evaluationOptions.tickedAt ?? now;
+            // Either time counts, so waiting to evaluate never closes a rider's window.
+            const isCommuteOpen = (sub: PushSubscriptionRecord) =>
+              sub.commuteSchedules.some(
+                (schedule) =>
+                  isScheduleActive(schedule, sub.timezone, tickedAt) ||
+                  isScheduleActive(schedule, sub.timezone, now),
+              );
             // Best effort: a later read repeats any observation that fails to save.
             const observeAbsence = (deliveries: readonly AlertDeliveryRecord[]) =>
               Effect.suspend(() =>
@@ -946,9 +959,7 @@ export function createLiveAlertEvaluatorService(
                 subscription.favouriteSurfaceRoutes.some(
                   (favourite) => favourite.agencyId === snapshot.agencyId,
                 );
-              const isCommuteActive = subscription.commuteSchedules.some((schedule) =>
-                isScheduleActive(schedule, subscription.timezone, now),
-              );
+              const isCommuteActive = isCommuteOpen(subscription);
               if (hasFavourite && isCommuteActive) return true;
               if (snapshot.alerts.length > 0) {
                 emit({
@@ -1050,8 +1061,6 @@ export function createLiveAlertEvaluatorService(
                 .filter((alert) => alert.incidentIdentity !== undefined)
                 .map((alert) => incidentKeyForAlert(snapshot.agencyId, alert)),
             );
-            const isCommuteOpen = (sub: PushSubscriptionRecord) =>
-              sub.commuteSchedules.some((s) => isScheduleActive(s, sub.timezone, now));
             /** Incidents already sent to this recipient that must not push again. */
             const seenKeysFor = (sub: PushSubscriptionRecord) =>
               new Set(
@@ -1363,7 +1372,8 @@ export function createLiveAlertEvaluatorService(
                         snapshot.agencyId,
                         evaluationOptions.routeIdNormalization,
                       ).matches;
-                const isAged = (since: number) => now - since >= UNSENDABLE_DELIVERY_RETENTION_MS;
+                const isAged = (since: number) =>
+                  tickedAt - since >= UNSENDABLE_DELIVERY_RETENTION_MS;
                 // The rider has the incident, or the notice's newer wording.
                 const isSuperseded = (owed: AlertDeliveryRecord) => {
                   const noticeId = owedNoticeId(owed);
@@ -1392,7 +1402,8 @@ export function createLiveAlertEvaluatorService(
                       isAged(owed.deliveredAt) ||
                       // Only a complete read, or a long run of partial ones, ends a notice.
                       (!hasOwedNotice(owed) &&
-                        (!isPartialRead || now - owed.deliveredAt >= OWED_PARTIAL_RETIREMENT_MS))
+                        (!isPartialRead ||
+                          tickedAt - owed.deliveredAt >= OWED_PARTIAL_RETIREMENT_MS))
                     )
                       saveLater({ ...owed, status: "cleared_silent" });
                   }

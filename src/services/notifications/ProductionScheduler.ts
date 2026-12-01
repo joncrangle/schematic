@@ -157,6 +157,8 @@ function evaluationJob(
     readonly deferAbsenceObservation?: (observation: Effect.Effect<void>) => void;
     /** When the run's evaluation lease stops covering new work. */
     readonly deadline?: number;
+    /** When this tick fired, before any wait for the lease. */
+    readonly tickedAt?: number;
   } = {},
   generation?: number,
 ): AgencyJobDescriptor {
@@ -337,6 +339,7 @@ function evaluationJob(
                                 repository: selection.notificationWork?.repository,
                                 deferAbsenceObservation: selection.deferAbsenceObservation,
                                 deadline: selection.deadline,
+                                tickedAt: selection.tickedAt,
                               }),
                             catch: (cause) => cause,
                           }),
@@ -403,8 +406,23 @@ function withEvaluationLease<E>(
         : waits[0] === undefined
           ? 0
           : startedAt + waits[0] + LEASE_CLAIM_GRACE_MS;
+      // A slow tick has no near successor, so a failed attempt spends one try, not the run.
+      const acquire = repository
+        .acquireEvaluationLease(cursorId, startedAt, EVALUATION_LEASE_MS, waitingUntil)
+        .pipe(
+          Effect.catchTag("SubscriptionStorageError", (error) => {
+            if (!isSlow || waits.length === 0) return Effect.fail(error);
+            return Effect.sync(() => {
+              logger.warn("ProductionScheduler: evaluation lease attempt failed, retrying", {
+                cron,
+                cause: String(error),
+              });
+              return null;
+            });
+          }),
+        );
       return Effect.acquireUseRelease(
-        repository.acquireEvaluationLease(cursorId, startedAt, EVALUATION_LEASE_MS, waitingUntil),
+        acquire,
         (lease) => {
           if (lease !== null) return run(lease, startedAt + EVALUATION_RUN_DEADLINE_MS, reached);
           const [wait, ...later] = waits;
@@ -600,6 +618,7 @@ function runEvaluationCycleEffect(
                   cadenceOrdinal,
                   notificationWork,
                   deadline,
+                  tickedAt: now,
                   deferAbsenceObservation: (observation) => absenceObservations.push(observation),
                 },
                 generation,
