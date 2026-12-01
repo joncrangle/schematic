@@ -1601,7 +1601,11 @@ describe("invocation budget deferral", () => {
         expect(next.expiredSubscriptionsPruned).toBe(0);
         expect(yield* repo.getActiveSubscriptions()).toHaveLength(3);
         for (const id of ["one", "two", "three"])
-          expect(yield* repo.getDeliveriesForSubscription("fictional", id)).toHaveLength(1);
+          expect(
+            (yield* repo.getDeliveriesForSubscription("fictional", id)).filter(
+              (row) => row.status === "active_sent",
+            ),
+          ).toHaveLength(1);
       }).pipe(Effect.provide(layer)),
     );
     expect(upstream).toHaveBeenCalledTimes(3);
@@ -3362,27 +3366,19 @@ describe("notification recovery regressions", () => {
   });
 
   it("logs a recipient storage failure and continues with other recipients", async () => {
-    let failLegacyCleanup = false;
     const repository = Layer.effect(
       SubscriptionRepository,
       Effect.gen(function* () {
         const memory = yield* SubscriptionRepository;
         return {
           ...memory,
-          recordDelivery: (delivery: AlertDeliveryRecord) => {
-            if (
-              failLegacyCleanup &&
-              delivery.subscriptionId === "storage-failure" &&
-              delivery.id === "prior-delivery" &&
-              delivery.status === "cleared_silent"
-            ) {
-              return Effect.fail(
-                new SubscriptionStorageError({ message: "Subscription was removed mid-run" }),
-              );
-            }
-            return memory.recordDelivery(delivery);
-          },
-        };
+          completeDeliveryClaim: (claim, delivery) =>
+            claim.subscriptionId === "storage-failure"
+              ? Effect.fail(
+                  new SubscriptionStorageError({ message: "Subscription was removed mid-run" }),
+                )
+              : memory.completeDeliveryClaim(claim, delivery),
+        } satisfies typeof memory;
       }).pipe(Effect.provide(memoryRepository())),
     );
     const sentTo: string[] = [];
@@ -3424,7 +3420,6 @@ describe("notification recovery regressions", () => {
             alertId: "prior-alert",
             incidentKey,
           });
-          failLegacyCleanup = true;
 
           const summary = yield* evaluator.evaluateAndDispatch(
             { ...emptyLiveSnapshot, alerts: [alert] },
@@ -3678,9 +3673,9 @@ describe("recipient work selection", () => {
             legacyRead(agencyId, subscriptionId);
             return memory.getDeliveriesForSubscription(agencyId, subscriptionId);
           },
-          recordDelivery: (delivery: AlertDeliveryRecord) => {
-            recorded(delivery);
-            return memory.recordDelivery(delivery);
+          recordDeliveries: (rows: readonly AlertDeliveryRecord[], terminalAt: number) => {
+            rows.forEach((row) => recorded(row));
+            return memory.recordDeliveries(rows, terminalAt);
           },
         };
       }).pipe(Effect.provide(memoryRepository())),

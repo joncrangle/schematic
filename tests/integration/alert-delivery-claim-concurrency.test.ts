@@ -167,9 +167,12 @@ describe.skipIf(!DatabaseSync)("atomic delivery claims", () => {
       await Promise.all([first, second]);
 
       expect(transportsBeforeRelease).toBe(1);
-      const deliveries = await Effect.runPromise(
-        setup.repository.getDeliveriesForSubscription("fictional", subscription.id),
-      );
+      // The refused evaluator also queues the push, which the accepted row supersedes.
+      const deliveries = (
+        await Effect.runPromise(
+          setup.repository.getDeliveriesForSubscription("fictional", subscription.id),
+        )
+      ).filter((delivery) => delivery.status !== "push_owed");
       expect(deliveries).toHaveLength(1);
       expect(deliveries[0]).toMatchObject({
         agencyId: "fictional",
@@ -475,7 +478,8 @@ describe.skipIf(!DatabaseSync)("atomic delivery claims", () => {
 
     expect(deferred.activePushesSent).toBe(0);
     expect(sends).toBe(0);
-    expect(deferredBudget.remaining).toBe(3);
+    // One query beyond the claim and its release records the push as owed.
+    expect(deferredBudget.remaining).toBe(2);
     expect(
       await Effect.runPromise(
         setup.repository.getDelivery("fictional", activeAlert.id, subscription.id),
@@ -496,7 +500,8 @@ describe.skipIf(!DatabaseSync)("atomic delivery claims", () => {
 
     expect(accepted.activePushesSent).toBe(1);
     expect(sends).toBe(1);
-    expect(acceptedBudget.remaining).toBe(1);
+    // The last query closes the owed row the accepted push supersedes.
+    expect(acceptedBudget.remaining).toBe(0);
     expect(
       (
         await Effect.runPromise(

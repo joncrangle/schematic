@@ -549,6 +549,8 @@ states with the same wording and start, a matching end, and every listed route.
 The surviving copy keeps its structured effect and scope. Any difference keeps
 both, as does a copy that names only trips, is less severe, or is equally severe
 with another kind, so a page can back up a machine feed without hiding impact.
+The surviving copy remembers the dropped ID, so push recovery still sees that
+notice as published.
 
 ### `opencities-notices`
 

@@ -1338,6 +1338,7 @@ describe("Workers notification work selection", () => {
       status: "active_sent" as const,
       deliveredAt: 123,
     };
+    await Effect.runPromise(repository.upsertSubscription(sub));
     await Effect.runPromise(repository.recordDelivery(delivery));
     const provider = makeTestProvider({
       id: delivery.agencyId,
@@ -1382,7 +1383,7 @@ describe("Workers notification work selection", () => {
     await runEvaluationCycle({ presenceTypes: FAST_ALERT_SOURCE_TYPES });
     expect(
       await Effect.runPromise(repository.getDelivery(delivery.agencyId, delivery.alertId, sub.id)),
-    ).toEqual({ ...delivery, locale: "en-CA", status: "cleared_silent" });
+    ).toMatchObject({ ...delivery, locale: "en-CA", status: "cleared_silent" });
     expect(send).not.toHaveBeenCalled();
   });
 

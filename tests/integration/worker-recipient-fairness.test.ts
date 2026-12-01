@@ -234,7 +234,9 @@ describe.skipIf(!DatabaseSync)("Workers recipient fairness against SQLite", () =
     for (const alerts of attempted.values())
       expect(alerts).toEqual(new Set(["budget-incident-one", "budget-incident-two"]));
     const deliveries = await db
-      .prepare("SELECT subscription_id, alert_id FROM alert_deliveries WHERE agency_id = ?")
+      .prepare(
+        "SELECT subscription_id, alert_id FROM alert_deliveries WHERE agency_id = ? AND status = 'active_sent'",
+      )
       .bind("fairness-target")
       .all<{ subscription_id: string; alert_id: string }>();
     expect(deliveries.results).toHaveLength(90);
@@ -410,29 +412,5 @@ describe.skipIf(!DatabaseSync)("Workers recipient fairness against SQLite", () =
       repo.getDeliveriesForSubscriptions("agency-a", ["selected"]),
     );
     expect(rows.map((row) => row.id)).toEqual(["kept"]);
-  });
-
-  it("advances an observed recipient cursor only once across concurrent updates", async () => {
-    const { makeD1SubscriptionRepositoryService } =
-      await import("~/infrastructure/storage/SubscriptionRepository");
-    const db = await createNodeSqliteBinding(":memory:", DatabaseSync!);
-    const repo = makeD1SubscriptionRepositoryService(db, { fallbackTimezone: "UTC" });
-    expect(await Effect.runPromise(repo.getRecipientRotationCursor("evaluate-alerts"))).toBe(0);
-    const reserve = repo.reserveRecipientRotationCursorAdvance;
-    if (!reserve) throw new Error("Expected the SQL repository to reserve cursor updates");
-    const first = await Effect.runPromise(reserve());
-    const second = await Effect.runPromise(reserve());
-    try {
-      await Promise.all([
-        Effect.runPromise(first.advance("evaluate-alerts", 0, 2)),
-        Effect.runPromise(second.advance("evaluate-alerts", 0, 3)),
-      ]);
-      expect([2, 3]).toContain(
-        await Effect.runPromise(repo.getRecipientRotationCursor("evaluate-alerts")),
-      );
-    } finally {
-      first.release();
-      second.release();
-    }
   });
 });

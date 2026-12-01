@@ -438,10 +438,15 @@ describe("network-scope push delivery", () => {
     ).toEqual([["local"], ["storm"], [], ["local"]]);
   });
 
-  it("sends no all-clear when a network suspension eases to delays", async () => {
-    expect(
-      await pushedAlerts(interpret(suspension), interpret({ ...delay, id: "storm" }), interpret()),
-    ).toEqual([["storm"], [], []]);
+  it("holds the all-clear while a network suspension eases to delays", async () => {
+    const eased = interpret({ ...delay, id: "storm" });
+
+    expect(await pushedAlerts(interpret(suspension), eased, eased, interpret())).toEqual([
+      ["storm"],
+      [],
+      [],
+      ["storm"],
+    ]);
   });
 
   it.each([

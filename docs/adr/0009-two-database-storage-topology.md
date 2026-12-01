@@ -23,7 +23,8 @@ Schematic serves many agencies from one deployment. Storage must:
      `route_direction_trips`, `route_trip_terminals`, `topology_meta`,
      `seed_topology_meta`).
    - **`DB_NOTIFICATIONS` (`push-notifications-db`)** holds push subscriptions,
-     the delivery ledger, delivery claims, and scheduler cursors.
+     the delivery ledger, delivery claims, scheduler cursors, and the evaluation
+     lease.
 2. **Agency scoping**: every topology table has an `agency_id TEXT NOT NULL`
    column and a composite primary key such as `(agency_id, id)`. Queries and
    writes are scoped by `agency_id`.
@@ -129,17 +130,53 @@ key, because publishers change upstream IDs between fetches:
   `v2-` key uses only agency, language group, and the captured operator
   identifier, so translated variants share dedupe and recovery state.
 
-One incident may occupy several rows. The evaluator sends one push and one
-all-clear per key per pass. Only `active_sent` rows suppress delivery, so an
-incident that clears and recurs pushes again.
+One incident may occupy several rows. The evaluator sends one push per key per
+pass, and at most one all-clear per key and per line or route. Only
+`active_sent` rows without `lapsed_since` suppress delivery, so an incident that
+ends and recurs pushes again.
 
 **Recovery.** A complete live snapshot updates incident state even when a
-subscriber's commute window is closed. A delivered incident absent from that
-snapshot becomes `cleared_silent`, with no recovery push, which releases dedupe
-for a later recurrence. Recovery requires both the incident key and its upstream
-ID to be absent from the current severe set; a headline rewritten under the
-same ID is not an all-clear. Stale or unavailable snapshots neither dispatch nor
-change the ledger. Transport failures leave the delivery unchanged for retry.
+subscriber's commute window is closed. A delivered incident that has ended by
+then becomes `cleared_silent`, with no recovery push, which releases dedupe for
+a later recurrence. Recovery requires both the incident key and its upstream ID
+to be absent from the current severe set; a headline rewritten under the same ID
+is not an all-clear. Stale or unavailable snapshots neither dispatch nor change
+the ledger. Transport failures leave the delivery unchanged for retry.
+
+**Held rows.** An all-clear must not announce service that is still disrupted,
+so a row that has left the severe set can stay `active_sent`:
+
+- Its notice is still published under any upstream ID the row records, merged
+  copies included, and has not ended: it now rates below severe, names only
+  trips, or had its start postponed.
+- Another severe notice, or a held one, still reaches its line or route. The row
+  is instead closed as `cleared_silent` when another outstanding row for that
+  target will send the all-clear.
+
+A held row records `lapsed_since`. It still owes an all-clear, but no longer
+suppresses a push, so the incident notifies again if it turns severe again.
+
+A row records at most 32 merged IDs and drops one only after complete reads have
+lacked it for five minutes. A full list holds while any notice is ongoing.
+
+**Concurrent writes.** One evaluation run at a time owns the ledger. Workers
+cadences and isolates overlap, so a run holds a single lease row beside the
+recipient cursors, taken by conditional update in the query that reads its
+cursor and freed in the one that advances it, and skips its tick if it cannot
+take it after waiting. A waiting slow run takes priority over fast ones, so the
+slow cadence cannot be starved. A commute window open when the tick fired stays
+open for that run, however long it waited. The lease expires after five minutes
+and a run starts no send after four. A Durable Object would add a second binding
+and deployment step for the same guarantee, and a row in the delivery claim
+table would write its indexes too. A self-hosted process already shares its only
+cycle in flight. Each row also carries a revision: a batched write based on an
+older read holds a row it would have closed, and keeps the held state and merged
+IDs of both copies.
+
+**Owed pushes.** A severe push kept back by backoff, a rejection, a refused
+claim or an exhausted query budget stays in the ledger as `push_owed` until it
+is sent or its notice leaves, so a rider receives it late instead of losing it.
+A late push never quotes wording that has moved off the rider's target.
 
 **Subscription write ordering.** Subscription updates and healing deletes carry
 a monotonic browser `policyRevision`, persisted in LocalStorage and advanced
@@ -158,10 +195,11 @@ older than 365 days are pruned.
 **Recipient rotation.** Workers persist one monotonic recipient cursor per cron
 cadence. Each invocation selects at most 50 interested or recovering recipients,
 finishes the first recipient's agency before starting others concurrently, and
-advances by the number of recipients that finished (at least one). A
-conditional update stops overlapping invocations from advancing the same
-position twice. Agency and locale priority follow the cursor, so a slow source
-cannot starve the same recipients every run.
+advances by the number of recipients that finished (at least one). The advance
+shares its query with the lease release, and its condition stops a run that
+outlived its lease from advancing a position another has moved. Agency and
+locale priority follow the cursor, so a slow source cannot starve the same
+recipients every run.
 
 **Delivery claims.** Before contacting Web Push, an invocation claims the
 delivery in `alert_delivery_claims`, keyed by agency, subscription, incident
@@ -174,8 +212,10 @@ D1 cannot share a transaction, so delivery is at-least-once: a worker that exits
 after Web Push accepts a message but before recording it can resend after the
 lease expires.
 
-**History retention.** The evaluator reads only `active_sent` rows. Active rows
-have no age limit. `cleared_sent` and `cleared_silent` rows record `terminal_at`
+**History retention.** The evaluator reads only `active_sent` and `push_owed`
+rows. Active rows have no age limit, except a held row for a rider whose
+schedules can never open, which closes silently after eight days. Owed rows close
+silently after eight days. `cleared_sent` and `cleared_silent` rows record `terminal_at`
 and are pruned 30 days later by the daily cleanup, using a partial index on
 terminal rows.
 

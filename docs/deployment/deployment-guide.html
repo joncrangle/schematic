@@ -500,6 +500,7 @@
         The D1 free tier includes 100,000 rows written per calendar day with a UTC reset. Initial
         population writes the complete selected topology. Later seeds and runtime refreshes upsert
         only new or changed rows and delete only removed keys, scoped by <code>agency_id</code>.
+        The alert crons also write up to 3,072 rows a day to take and release the evaluation lease.
         Monitor actual rows written.
       </div>
       <p>

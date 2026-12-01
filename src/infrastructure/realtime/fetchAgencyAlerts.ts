@@ -180,18 +180,27 @@ export function fetchAgencyAlerts(
         manifest: options.manifest,
         stationIndex: options.stationIndex,
       });
+    const replacedIds = new Map<(typeof originals)[number], string[]>();
+    const feeds = results.flatMap((result) => {
+      if (result.status !== "fulfilled") return [];
+      if (!republishes(result.source)) return [result.value];
+      const alerts = omitRepublishedNotices(
+        result.value.alerts,
+        originals,
+        impactOf,
+        options.manifest?.alertInterpretation?.openEndedEndTimestamp,
+        (notice, copy) => replacedIds.set(copy, [...(replacedIds.get(copy) ?? []), notice.id]),
+      );
+      return [{ ...result.value, alerts }];
+    });
     let combined = combineAlertFeeds(
-      results.flatMap((result) => {
-        if (result.status !== "fulfilled") return [];
-        if (!republishes(result.source)) return [result.value];
-        const alerts = omitRepublishedNotices(
-          result.value.alerts,
-          originals,
-          impactOf,
-          options.manifest?.alertInterpretation?.openEndedEndTimestamp,
-        );
-        return [{ ...result.value, alerts }];
-      }),
+      feeds.map((feed) => ({
+        ...feed,
+        alerts: feed.alerts.map((alert) => {
+          const ids = replacedIds.get(alert);
+          return ids ? { ...alert, mergedAlertIds: ids } : alert;
+        }),
+      })),
     );
     let stopScopeUnresolved = false;
     if (

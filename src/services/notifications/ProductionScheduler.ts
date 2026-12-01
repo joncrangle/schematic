@@ -7,7 +7,12 @@ import {
   createCloudflareInvocationIo,
   createInvocationBudget,
 } from "~/infrastructure/http/InvocationIo";
-import { ALERT_EVALUATION_CRON, SLOW_ALERT_EVALUATION_CRON } from "~/domain/notifications/cron";
+import {
+  ALERT_EVALUATION_CRON,
+  EVALUATION_LEASE_MS,
+  EVALUATION_RUN_DEADLINE_MS,
+  SLOW_ALERT_EVALUATION_CRON,
+} from "~/domain/notifications/cron";
 import { createHostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
 import { isAlertSourceActive } from "~/infrastructure/realtime/alertSourceActivity";
 import { getFeedSecret, getVapidConfig } from "~/infrastructure/env/ServerEnv";
@@ -23,7 +28,7 @@ import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import {
   SubscriptionRepository,
-  type RecipientRotationCursorReservation,
+  type EvaluationLease,
   type SubscriptionStorageError,
   type SubscriptionRepositoryService,
   createLiveNotificationsRepositoryLayer,
@@ -106,18 +111,27 @@ export function resolveCronJob(cron: string): CronJob | null {
 const EVALUATION_CONCURRENCY = 6;
 /** Per-host alert requests per job, so a shared vendor host isn't hit all at once. */
 const ALERT_HOST_CONCURRENCY = 4;
+/**
+ * A run that finds the lease held tries again before giving up its tick, so runs that
+ * start together take turns. The fast waits end before the next minute's tick. A slow
+ * tick would otherwise wait another fifteen minutes, so it claims priority over fast
+ * runs and waits longer than a lease can last. Each attempt spends one query.
+ */
+const FAST_LEASE_WAITS_MS: readonly number[] = [5_000, 10_000, 20_000];
+const SLOW_LEASE_WAITS_MS: readonly number[] = [
+  5_000, 10_000, 20_000, 40_000, 60_000, 60_000, 60_000, 60_000,
+];
+/** A waiting claim lasts this long past its next attempt, then lapses with its run. */
+const LEASE_CLAIM_GRACE_MS = 10_000;
 /** Bound one cursor page while reserving room for ledger and outcome queries. */
 const WORKER_RECIPIENT_PAGE_SIZE = 50;
 
 interface NotificationWork {
   readonly subscriptionsByAgency: ReadonlyMap<string, readonly PushSubscriptionRecord[]>;
   readonly outstandingSubscriptionIdsByAgency: ReadonlyMap<string, readonly string[]>;
-  readonly recipientCursorId: string;
-  readonly recipientCursor: number;
   readonly providerOffset: number;
   readonly recipientOrder: ReadonlyMap<string, number>;
   readonly processedRecipientIndexes: Set<number>;
-  readonly cursorReservation?: RecipientRotationCursorReservation;
   readonly repository: SubscriptionRepositoryService;
 }
 
@@ -141,6 +155,10 @@ function evaluationJob(
     readonly cadenceOrdinal?: number;
     readonly notificationWork?: NotificationWork;
     readonly deferAbsenceObservation?: (observation: Effect.Effect<void>) => void;
+    /** When the run's evaluation lease stops covering new work. */
+    readonly deadline?: number;
+    /** When this tick fired, before any wait for the lease. */
+    readonly tickedAt?: number;
   } = {},
   generation?: number,
 ): AgencyJobDescriptor {
@@ -320,6 +338,8 @@ function evaluationJob(
                                 },
                                 repository: selection.notificationWork?.repository,
                                 deferAbsenceObservation: selection.deferAbsenceObservation,
+                                deadline: selection.deadline,
+                                tickedAt: selection.tickedAt,
                               }),
                             catch: (cause) => cause,
                           }),
@@ -356,6 +376,84 @@ function evaluationJob(
   };
 }
 
+/** Ticks this isolate has given up, so a log line shows how often it happens. */
+let skippedEvaluationTicks = 0;
+
+/**
+ * Runs notification evaluation under the single lease. A tick that cannot take it is
+ * skipped: it reads and writes no ledger state, so a later tick finds the same work.
+ * `run` fills `reached` once it has picked recipients, and the release rotates past them.
+ */
+function withEvaluationLease<E>(
+  repository: SubscriptionRepositoryService,
+  cursorId: string,
+  cron: string | undefined,
+  run: (
+    lease: EvaluationLease,
+    deadline: number,
+    reached: { count?: () => number },
+  ) => Effect.Effect<void, E>,
+): Effect.Effect<void, E | SubscriptionStorageError> {
+  const isSlow = cron === SLOW_ALERT_EVALUATION_CRON;
+  const firstAttemptAt = Date.now();
+  const attempt = (waits: readonly number[]): Effect.Effect<void, E | SubscriptionStorageError> =>
+    Effect.suspend(() => {
+      const startedAt = Date.now();
+      const reached: { count?: () => number } = {};
+      // Fast runs stand aside until a waiting slow run's next attempt; its last claims nothing.
+      const waitingUntil = !isSlow
+        ? undefined
+        : waits[0] === undefined
+          ? 0
+          : startedAt + waits[0] + LEASE_CLAIM_GRACE_MS;
+      // A slow tick has no near successor, so a failed attempt spends one try, not the run.
+      const acquire = repository
+        .acquireEvaluationLease(cursorId, startedAt, EVALUATION_LEASE_MS, waitingUntil)
+        .pipe(
+          Effect.catchTag("SubscriptionStorageError", (error) => {
+            if (!isSlow || waits.length === 0) return Effect.fail(error);
+            return Effect.sync(() => {
+              logger.warn("ProductionScheduler: evaluation lease attempt failed, retrying", {
+                cron,
+                cause: String(error),
+              });
+              return null;
+            });
+          }),
+        );
+      return Effect.acquireUseRelease(
+        acquire,
+        (lease) => {
+          if (lease !== null) return run(lease, startedAt + EVALUATION_RUN_DEADLINE_MS, reached);
+          const [wait, ...later] = waits;
+          if (wait !== undefined) return Effect.sleep(wait).pipe(Effect.andThen(attempt(later)));
+          return Effect.sync(() => {
+            skippedEvaluationTicks += 1;
+            logger.warn("ProductionScheduler: evaluation skipped, another run holds the lease", {
+              cron,
+              waitedMs: Date.now() - firstAttemptAt,
+              skippedTicks: skippedEvaluationTicks,
+            });
+          });
+        },
+        (lease) =>
+          lease === null
+            ? Effect.void
+            : lease.release(reached.count?.()).pipe(
+                Effect.catchCause((cause) =>
+                  Effect.sync(() =>
+                    // The lease expires on its own if this write is lost.
+                    logger.warn("ProductionScheduler: evaluation lease not released", {
+                      cause: String(cause),
+                    }),
+                  ),
+                ),
+              ),
+      );
+    });
+  return attempt(isSlow ? SLOW_LEASE_WAITS_MS : FAST_LEASE_WAITS_MS);
+}
+
 function runEvaluationCycleEffect(
   options: {
     readonly onAggregate?: AgencyJobAggregatePolicy;
@@ -380,148 +478,133 @@ function runEvaluationCycleEffect(
     );
     const recipientCursorId =
       options.cron === SLOW_ALERT_EVALUATION_CRON ? "evaluate-slow-alerts" : "evaluate-alerts";
-    const work: Effect.Effect<NotificationWork | undefined, SubscriptionStorageError> =
-      hostingTarget === "cloudflare"
-        ? Effect.gen(function* () {
-            const repository = yield* SubscriptionRepository;
-            const subscriptions = yield* repository.getActiveSubscriptions();
-            const targetIds = new Map<string, Set<string>>();
-            const outstandingIdsByAgency = new Map<string, Set<string>>();
-            const addTarget = (agencyId: string, subscriptionId: string) => {
-              const ids = targetIds.get(agencyId) ?? new Set<string>();
-              ids.add(subscriptionId);
-              targetIds.set(agencyId, ids);
-            };
-            if (subscriptions.length > 0) {
-              for (const target of yield* repository.getOutstandingDeliveryTargets()) {
-                addTarget(target.agencyId, target.subscriptionId);
-                const ids = outstandingIdsByAgency.get(target.agencyId) ?? new Set<string>();
-                ids.add(target.subscriptionId);
-                outstandingIdsByAgency.set(target.agencyId, ids);
-              }
-              for (const subscription of subscriptions) {
-                for (const favourite of [
+    const selectNotificationWork = (
+      repository: SubscriptionRepositoryService,
+      recipientCursor: number,
+    ) =>
+      Effect.gen(function* () {
+        const subscriptions = yield* repository.getActiveSubscriptions();
+        const targetIds = new Map<string, Set<string>>();
+        const outstandingIdsByAgency = new Map<string, Set<string>>();
+        const addTarget = (agencyId: string, subscriptionId: string) => {
+          const ids = targetIds.get(agencyId) ?? new Set<string>();
+          ids.add(subscriptionId);
+          targetIds.set(agencyId, ids);
+        };
+        if (subscriptions.length > 0) {
+          for (const target of yield* repository.getOutstandingDeliveryTargets()) {
+            addTarget(target.agencyId, target.subscriptionId);
+            const ids = outstandingIdsByAgency.get(target.agencyId) ?? new Set<string>();
+            ids.add(target.subscriptionId);
+            outstandingIdsByAgency.set(target.agencyId, ids);
+          }
+          for (const subscription of subscriptions) {
+            for (const favourite of [
+              ...subscription.favouriteLines,
+              ...subscription.favouriteStations,
+              ...subscription.favouriteSurfaceRoutes,
+            ])
+              addTarget(favourite.agencyId, subscription.id);
+          }
+        }
+        const providers = allProviders();
+        const providersById = new Map(
+          providers.map((provider) => [provider.manifest.id, provider]),
+        );
+        const candidates = [...targetIds]
+          .flatMap(([agencyId, ids]) => {
+            const provider = providersById.get(agencyId);
+            if (provider === undefined) return [];
+            if (
+              options.presenceTypes !== undefined &&
+              provider.alerts !== undefined &&
+              !provider.alerts.some(
+                (source) =>
+                  options.presenceTypes!.includes(source.type) &&
+                  isAlertSourceActive(source, hostingTarget, getFeedSecret),
+              )
+            )
+              return [];
+            const outstanding = outstandingIdsByAgency.get(agencyId) ?? new Set<string>();
+            return subscriptions
+              .filter((subscription) => {
+                if (!ids.has(subscription.id)) return false;
+                if (outstanding.has(subscription.id)) return true;
+                const hasFavourite = [
                   ...subscription.favouriteLines,
                   ...subscription.favouriteStations,
                   ...subscription.favouriteSurfaceRoutes,
-                ])
-                  addTarget(favourite.agencyId, subscription.id);
-              }
-            }
-            const providers = allProviders();
-            const providersById = new Map(
-              providers.map((provider) => [provider.manifest.id, provider]),
-            );
-            const candidates = [...targetIds]
-              .flatMap(([agencyId, ids]) => {
-                const provider = providersById.get(agencyId);
-                if (provider === undefined) return [];
-                if (
-                  options.presenceTypes !== undefined &&
-                  provider.alerts !== undefined &&
-                  !provider.alerts.some(
-                    (source) =>
-                      options.presenceTypes!.includes(source.type) &&
-                      isAlertSourceActive(source, hostingTarget, getFeedSecret),
+                ].some((favourite) => favourite.agencyId === agencyId);
+                return (
+                  hasFavourite &&
+                  subscription.commuteSchedules.some((schedule) =>
+                    isScheduleActive(schedule, subscription.timezone, now),
                   )
-                )
-                  return [];
-                const outstanding = outstandingIdsByAgency.get(agencyId) ?? new Set<string>();
-                return subscriptions
-                  .filter((subscription) => {
-                    if (!ids.has(subscription.id)) return false;
-                    if (outstanding.has(subscription.id)) return true;
-                    const hasFavourite = [
-                      ...subscription.favouriteLines,
-                      ...subscription.favouriteStations,
-                      ...subscription.favouriteSurfaceRoutes,
-                    ].some((favourite) => favourite.agencyId === agencyId);
-                    return (
-                      hasFavourite &&
-                      subscription.commuteSchedules.some((schedule) =>
-                        isScheduleActive(schedule, subscription.timezone, now),
-                      )
-                    );
-                  })
-                  .map((subscription) => ({ agencyId, subscription }));
+                );
               })
-              .sort(
-                (left, right) =>
-                  left.agencyId.localeCompare(right.agencyId) ||
-                  left.subscription.id.localeCompare(right.subscription.id),
+              .map((subscription) => ({ agencyId, subscription }));
+          })
+          .sort(
+            (left, right) =>
+              left.agencyId.localeCompare(right.agencyId) ||
+              left.subscription.id.localeCompare(right.subscription.id),
+          );
+        const pageStart = candidates.length === 0 ? 0 : recipientCursor % candidates.length;
+        const pageCount = Math.min(candidates.length, WORKER_RECIPIENT_PAGE_SIZE);
+        const page = Array.from(
+          { length: pageCount },
+          (_, index) => candidates[(pageStart + index) % candidates.length]!,
+        );
+        const recipientOrder = new Map(
+          page.map(({ agencyId, subscription }, index) => [
+            recipientKey(agencyId, subscription.id),
+            index,
+          ]),
+        );
+        const processedRecipientIndexes = new Set<number>();
+        const firstRecipientAgency = page[0]?.agencyId;
+        const providerOffset =
+          firstRecipientAgency === undefined
+            ? providers.length === 0
+              ? 0
+              : cadenceOrdinal % providers.length
+            : Math.max(
+                0,
+                providers.findIndex((provider) => provider.manifest.id === firstRecipientAgency),
               );
-            const recipientCursor =
-              candidates.length === 0
-                ? 0
-                : yield* repository.getRecipientRotationCursor(recipientCursorId);
-            const cursorReservation =
-              candidates.length === 0 ||
-              repository.reserveRecipientRotationCursorAdvance === undefined
-                ? undefined
-                : yield* repository.reserveRecipientRotationCursorAdvance();
-            const pageStart = candidates.length === 0 ? 0 : recipientCursor % candidates.length;
-            const pageCount = Math.min(candidates.length, WORKER_RECIPIENT_PAGE_SIZE);
-            const page = Array.from(
-              { length: pageCount },
-              (_, index) => candidates[(pageStart + index) % candidates.length]!,
-            );
-            const recipientOrder = new Map(
-              page.map(({ agencyId, subscription }, index) => [
-                recipientKey(agencyId, subscription.id),
-                index,
-              ]),
-            );
-            const processedRecipientIndexes = new Set<number>();
-            const firstRecipientAgency = page[0]?.agencyId;
-            const providerOffset =
-              firstRecipientAgency === undefined
-                ? providers.length === 0
-                  ? 0
-                  : cadenceOrdinal % providers.length
-                : Math.max(
-                    0,
-                    providers.findIndex(
-                      (provider) => provider.manifest.id === firstRecipientAgency,
-                    ),
-                  );
-            const pollAgencyIds = [...targetIds.keys()].filter((agencyId) =>
-              providersById.has(agencyId),
-            );
-            const subscriptionsByAgency = new Map<string, readonly PushSubscriptionRecord[]>(
-              pollAgencyIds.map((agencyId) => [agencyId, []]),
-            );
-            const selectedOutstandingIds = new Map<string, Set<string>>(
-              pollAgencyIds.map((agencyId) => [agencyId, new Set<string>()]),
-            );
-            for (const { agencyId, subscription } of page) {
-              const selected = [...(subscriptionsByAgency.get(agencyId) ?? []), subscription];
-              subscriptionsByAgency.set(agencyId, selected);
-              if (outstandingIdsByAgency.get(agencyId)?.has(subscription.id)) {
-                const ids = selectedOutstandingIds.get(agencyId)!;
-                ids.add(subscription.id);
-              }
-            }
-            return {
-              subscriptionsByAgency,
-              outstandingSubscriptionIdsByAgency: new Map(
-                [...selectedOutstandingIds].map(([agencyId, ids]) => [agencyId, [...ids]]),
-              ),
-              recipientCursorId,
-              recipientCursor,
-              providerOffset,
-              recipientOrder,
-              processedRecipientIndexes,
-              cursorReservation,
-              repository,
-            } satisfies NotificationWork;
-          }).pipe(
-            Effect.provide(
-              createLiveNotificationsRepositoryLayer({ queryBudget: createInvocationBudget(50) }),
-            ),
-          )
-        : Effect.succeed(undefined);
-    return work.pipe(
-      Effect.flatMap((notificationWork) => {
+        const pollAgencyIds = [...targetIds.keys()].filter((agencyId) =>
+          providersById.has(agencyId),
+        );
+        const subscriptionsByAgency = new Map<string, readonly PushSubscriptionRecord[]>(
+          pollAgencyIds.map((agencyId) => [agencyId, []]),
+        );
+        const selectedOutstandingIds = new Map<string, Set<string>>(
+          pollAgencyIds.map((agencyId) => [agencyId, new Set<string>()]),
+        );
+        for (const { agencyId, subscription } of page) {
+          const selected = [...(subscriptionsByAgency.get(agencyId) ?? []), subscription];
+          subscriptionsByAgency.set(agencyId, selected);
+          if (outstandingIdsByAgency.get(agencyId)?.has(subscription.id)) {
+            const ids = selectedOutstandingIds.get(agencyId)!;
+            ids.add(subscription.id);
+          }
+        }
+        return {
+          subscriptionsByAgency,
+          outstandingSubscriptionIdsByAgency: new Map(
+            [...selectedOutstandingIds].map(([agencyId, ids]) => [agencyId, [...ids]]),
+          ),
+          providerOffset,
+          recipientOrder,
+          processedRecipientIndexes,
+          repository,
+        } satisfies NotificationWork;
+      });
+    const dispatchEvaluation = (
+      notificationWork: NotificationWork | undefined,
+      deadline?: number,
+    ) =>
+      Effect.suspend(() => {
         if (notificationWork !== undefined && notificationWork.subscriptionsByAgency.size === 0)
           return Effect.void;
         const absenceObservations: Effect.Effect<void>[] = [];
@@ -534,6 +617,8 @@ function runEvaluationCycleEffect(
                   cron: options.cron,
                   cadenceOrdinal,
                   notificationWork,
+                  deadline,
+                  tickedAt: now,
                   deferAbsenceObservation: (observation) => absenceObservations.push(observation),
                 },
                 generation,
@@ -543,28 +628,6 @@ function runEvaluationCycleEffect(
           catch: (cause) => cause,
         }).pipe(
           Effect.asVoid,
-          Effect.ensuring(
-            notificationWork?.cursorReservation === undefined
-              ? Effect.void
-              : Effect.acquireUseRelease(
-                  Effect.succeed(notificationWork.cursorReservation),
-                  (reservation) =>
-                    reservation.advance(
-                      notificationWork.recipientCursorId,
-                      notificationWork.recipientCursor,
-                      notificationWork.processedRecipientIndexes.size,
-                    ),
-                  (reservation) => Effect.sync(() => reservation.release()),
-                ).pipe(
-                  Effect.catchCause((cause) =>
-                    Effect.sync(() =>
-                      logger.warn("ProductionScheduler: recipient rotation update failed", {
-                        cause: String(cause),
-                      }),
-                    ),
-                  ),
-                ),
-          ),
           // Last, so absence bookkeeping only spends queries that no agency's push needed.
           Effect.ensuring(
             Effect.suspend(() =>
@@ -584,7 +647,30 @@ function runEvaluationCycleEffect(
             ),
           ),
         );
-      }),
+      });
+    if (hostingTarget !== "cloudflare") return dispatchEvaluation(undefined);
+    // Workers cadences and isolates overlap, so one run at a time holds the ledger.
+    // A self-hosted process already shares its only cycle in flight.
+    return Effect.gen(function* () {
+      const repository = yield* SubscriptionRepository;
+      yield* withEvaluationLease(
+        repository,
+        recipientCursorId,
+        options.cron,
+        (lease, deadline, reached) =>
+          selectNotificationWork(repository, lease.recipientCursor).pipe(
+            Effect.flatMap((notificationWork) => {
+              // With no candidate recipients there is no rotation to move.
+              if (notificationWork.recipientOrder.size > 0)
+                reached.count = () => notificationWork.processedRecipientIndexes.size;
+              return dispatchEvaluation(notificationWork, deadline);
+            }),
+          ),
+      );
+    }).pipe(
+      Effect.provide(
+        createLiveNotificationsRepositoryLayer({ queryBudget: createInvocationBudget(50) }),
+      ),
     );
   });
 }
