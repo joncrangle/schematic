@@ -17,6 +17,7 @@ pub mod route_status_table;
 pub mod rss;
 pub mod service_announcements;
 pub mod strip_html;
+mod unrouted_trips;
 pub mod vendor_json;
 
 pub mod rendered_advisory_board;

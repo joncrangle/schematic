@@ -112,8 +112,14 @@ the route rows and station cards its unstated reading gives it.
 trip; it doesn't widen the notice to the whole stop. Core resolves each trip's
 route from seeded trips, so the alert reaches only that route's chips and
 subscribers. If the lookup fails, the alert stays in the list but can't attach to
-a route by a number in its prose. Trip-scoped alerts cap at degraded, because a
-cancelled trip isn't a suspended route.
+a route by a number in its prose.
+
+A trip-scoped alert caps at degraded, because a cancelled departure isn't a
+suspended route. The cap lifts once three or more of its distinct trips could
+share a route. The effect or manifest rules then decide, so `NO_SERVICE` reads
+severe and pushes to the alert's routes. The alert doesn't pair its trips with its
+routes, so Core assumes each other route holds only one trip and gives the rest to
+one route. A two-and-two split therefore lifts the cap for both routes.
 
 **Merging.** A description-less `NO_SERVICE` twin of a placeholder-titled text
 alert folds into it only when period and full scope match, and lends its effect.

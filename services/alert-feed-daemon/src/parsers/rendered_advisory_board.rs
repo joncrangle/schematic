@@ -189,6 +189,11 @@ pub fn normalize(payload: Value) -> Result<Value, io::Error> {
             && entities
                 .iter()
                 .all(|e| text(e.trip_id.as_deref()).is_some());
+        let unresolved_trips = super::unrouted_trips::has_unrouted_trip(
+            entities
+                .iter()
+                .map(|e| (e.trip_id.as_deref(), e.route_id.as_deref())),
+        );
         let periods = if notice.alert_periods.is_empty() {
             vec![Period {
                 start_date_time: None,
@@ -214,6 +219,9 @@ pub fn normalize(payload: Value) -> Result<Value, io::Error> {
                 window["end"] = json!(end);
             }
             let mut alert = json!({"id":text(notice.gtfsentity_id.as_deref()).unwrap_or(&notice.unique_id),"title":title,"description":description,"routes":routes,"targets":targets,"tripIds":trips,"tripScoped":trip_scoped,"activePeriod":window});
+            if unresolved_trips {
+                alert["unresolvedTrips"] = json!(true);
+            }
             if let Some(category) = &notice.effect_text {
                 alert["category"] = json!(category);
             }

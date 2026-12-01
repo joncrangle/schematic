@@ -1006,5 +1006,67 @@
         }
       ]
     }
+  },
+  {
+    "name": "trips on no known route stay marked",
+    "valid": true,
+    "payload": [
+      {
+        "id": "cut-in",
+        "title": "Trip starts late",
+        "tripIds": [
+          "T1",
+          "T2"
+        ],
+        "tripScoped": true,
+        "targets": [
+          {
+            "routeId": "R1",
+            "stopId": "S1"
+          }
+        ],
+        "effect": "NO_SERVICE",
+        "unresolvedTrips": true
+      }
+    ],
+    "expected": {
+      "header": {
+        "version": "json",
+        "timestamp": 1791993600000
+      },
+      "tripUpdates": [],
+      "vehiclePositions": [],
+      "alerts": [
+        {
+          "id": "cut-in",
+          "title": "Trip starts late",
+          "tripIds": [
+            "T1",
+            "T2"
+          ],
+          "tripScoped": true,
+          "targets": [
+            {
+              "routeId": "R1",
+              "stopId": "S1"
+            }
+          ],
+          "effect": "NO_SERVICE",
+          "startsAt": 1791993600000,
+          "updatedAt": 1791993600000,
+          "unresolvedTrips": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "invalid unresolvedTrips",
+    "valid": false,
+    "payload": [
+      {
+        "id": "bad",
+        "unresolvedTrips": "yes"
+      }
+    ]
   }
 ]

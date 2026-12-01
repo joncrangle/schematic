@@ -1,3 +1,4 @@
+import { hasUnroutedTrip } from "./unroutedTrips";
 import { parseWallClock } from "./wallClock";
 
 type RecordValue = Record<string, unknown>;
@@ -47,12 +48,14 @@ export function normalizeBucketedTransitAlerts(payload: unknown) {
       array(board[bucket]).flatMap((entry) => {
         const item = object(entry);
         const tripIds: string[] = [];
+        const trips: { tripId?: string; routeId?: string }[] = [];
         const targets = array(item.entities).flatMap((entry) => {
           const entity = object(entry);
           const routeId = optionalText(entity.route_id),
             stopId = optionalText(entity.stop_id);
           const tripId = optionalText(entity.trip_id);
           if (tripId) tripIds.push(tripId);
+          trips.push({ tripId, routeId });
           if (!routeId && !stopId && !tripId) throw new Error("Notice entity has no scope");
           return routeId || stopId
             ? [{ ...(routeId ? { routeId } : {}), ...(stopId ? { stopId } : {}) }]
@@ -79,6 +82,7 @@ export function normalizeBucketedTransitAlerts(payload: unknown) {
             targets,
             stopScoped: targets.length > 0 && targets.every((t) => Boolean(t.stopId)),
             ...(tripIds.length ? { tripIds: [...new Set(tripIds)], tripScoped: true } : {}),
+            ...(hasUnroutedTrip(trips) ? { unresolvedTrips: true } : {}),
             activePeriod: { start, ...(end ? { end } : {}) },
           };
         });

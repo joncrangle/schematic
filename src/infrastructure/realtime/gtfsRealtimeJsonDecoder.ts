@@ -327,6 +327,13 @@ function toGenericAlert(
   const tripIds = uniqueNonBlank(
     (alert.informed_entity ?? []).map((selector) => selector.trip?.trip_id),
   );
+  const routedTripIds = new Set(
+    uniqueNonBlank(
+      (alert.informed_entity ?? []).map((selector) =>
+        selectedRoute(selector) ? selector.trip?.trip_id : undefined,
+      ),
+    ),
+  );
   const normalizedId = String(rawId ?? "").trim();
   const id =
     normalizedId ||
@@ -378,6 +385,7 @@ function toGenericAlert(
       alert.informed_entity.every((selector) => Boolean(selector.trip?.trip_id?.trim()))
         ? true
         : undefined,
+    unresolvedTrips: tripIds.some((id) => !routedTripIds.has(id)) ? true : undefined,
     affectedStations: affectedStations.length > 0 ? affectedStations : undefined,
     sourceFields: undefined,
     effect: alert.effect === null ? undefined : alert.effect,

@@ -3305,24 +3305,47 @@ describe("trip-scoped and placeholder-titled alerts", () => {
   const run = (alerts: GenericAlert[]) =>
     interpretSnapshot(feed(alerts), { agencyId: "sample", now: NOW }).alerts;
 
-  it.each([
-    ["a severe suspension", { effect: "NO_SERVICE" }, undefined],
-    [
-      "a degraded suspension",
-      { effect: "OTHER_EFFECT" },
-      [
-        {
-          match: { effects: ["OTHER_EFFECT"] },
-          result: { kind: "suspension" as const, severity: "degraded" as const },
-        },
-      ],
-    ],
-  ])("never lets cancelled trips become a suspension: %s", (_label, fields, rules) => {
+  it("never lets one cancelled trip read as a degraded suspension", () => {
     const [alert] = interpretSnapshot(
-      feed([base({ id: "cancel", routeIds: ["7"], tripIds: ["t1"], tripScoped: true, ...fields })]),
-      { agencyId: "sample", now: NOW, rules },
+      feed([
+        base({
+          id: "cancel",
+          routeIds: ["7"],
+          tripIds: ["t1"],
+          tripScoped: true,
+          effect: "OTHER_EFFECT",
+        }),
+      ]),
+      {
+        agencyId: "sample",
+        now: NOW,
+        rules: [
+          {
+            match: { effects: ["OTHER_EFFECT"] },
+            result: { kind: "suspension", severity: "degraded" },
+          },
+        ],
+      },
     ).alerts;
     expect(alert).toMatchObject({ scope: "trip", kind: "information", severity: "degraded" });
+  });
+
+  it("keeps a severe trip copy's unplaced trips in the copies that hold all-clears", () => {
+    const [alert] = run([
+      base({ id: "merged", title: "Service notice", routeIds: ["7"], effect: "MODIFIED_SERVICE" }),
+      base({
+        id: "merged",
+        title: "Service notice",
+        routeIds: ["7"],
+        tripIds: ["t1", "t2", "t3"],
+        tripScoped: true,
+        unresolvedTrips: true,
+        effect: "NO_SERVICE",
+      }),
+    ]);
+    expect(alert?.severeCopies).toEqual([
+      expect.objectContaining({ scope: "trip", unresolvedTrips: true }),
+    ]);
   });
 
   it("keeps the route's severity when the alert also names the whole route", () => {

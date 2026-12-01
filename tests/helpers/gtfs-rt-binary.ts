@@ -224,6 +224,7 @@ export function encodeAlertEntity(options: {
   id: string;
   selectors: readonly { agencyId?: string; routeId?: string; tripId?: string; stopId?: string }[];
   effect: number;
+  headline?: string;
   startSec?: number;
   endSec?: number;
 }): Uint8Array {
@@ -245,6 +246,9 @@ export function encodeAlertEntity(options: {
     parts.push(encodeMessage(5, concatBuffers(...entity)));
   }
   parts.push(encodeVarintField(7, options.effect));
+  if (options.headline !== undefined) {
+    parts.push(encodeMessage(10, encodeMessage(1, encodeString(1, options.headline))));
+  }
   return encodeMessage(
     2,
     concatBuffers(encodeString(1, options.id), encodeMessage(5, concatBuffers(...parts))),

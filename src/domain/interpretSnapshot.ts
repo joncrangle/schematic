@@ -785,13 +785,22 @@ function companionImpact(
     : undefined;
 }
 
+/** Distinct trips on one route at which a trip notice counts as lost route service. */
+const ROUTE_LOSS_TRIP_COUNT = 3;
+
 /**
- * Cancelled departures are not a suspended route. A trip-scoped verdict is never
- * a suspension and never severe, whatever the effect says, so the line and its
- * route chips are not marked down by a few cancelled trips. This is the one place
- * the cap lives; line status only needs its station and segment cap.
+ * One or two cancelled departures are not a suspended route, so a trip-scoped
+ * verdict stays below suspension and severe until enough trips could share a
+ * route. This is the one place the cap lives; line status only needs its station
+ * and segment cap.
  */
-function capTripScope(classification: AlertClassification): AlertClassification {
+function capTripScope(
+  classification: AlertClassification,
+  { tripIds, routeIds }: Pick<GenericAlert, "tripIds" | "routeIds">,
+): AlertClassification {
+  // Trips aren't paired with routes here, so give one route every trip the others can spare.
+  const otherRoutes = Math.max((routeIds?.length ?? 0) - 1, 0);
+  if (new Set(tripIds).size - otherRoutes >= ROUTE_LOSS_TRIP_COUNT) return classification;
   return {
     ...classification,
     kind: classification.kind === "suspension" ? "information" : classification.kind,
@@ -917,7 +926,7 @@ function toAgencyAlert(
   const shownReading: AlertClassification = isShownStale
     ? { kind: "information", severity: "normal" }
     : scope === "trip"
-      ? capTripScope(classified)
+      ? capTripScope(classified, normalizedAlert)
       : classified;
   // Each copy is also read alone, and a worse one rates the whole notice.
   const copies = prepared.map(({ copy, ownDate, isCurrent }) => {
@@ -946,7 +955,7 @@ function toAgencyAlert(
       options,
       ALERT_LANGUAGE_DATA.baselineRules,
     );
-    const reading = scope === "trip" || copy.tripScoped ? capTripScope(read) : read;
+    const reading = scope === "trip" || copy.tripScoped ? capTripScope(read, copy) : read;
     return { copy, reading, splitsSelection, ownDate, isCurrent };
   });
   // A planned or ended copy rates nothing, or it would silence all-clears for no live closure.
@@ -1073,6 +1082,7 @@ function toAgencyAlert(
     updatedAt: normalizedAlert.updatedAt,
     partialSourceOnly: normalizedAlert.partialSourceOnly,
     mergedAlertIds: normalizedAlert.mergedAlertIds,
+    unresolvedTrips: scope === "trip" ? normalizedAlert.unresolvedTrips : undefined,
   };
   const wording = (copy: GenericAlert) =>
     normalizedAlertText(`${copy.title}\n${copy.description ?? ""}`);
@@ -1118,6 +1128,7 @@ function severeCopyEvidence(readings: readonly AgencyAlert[]): AgencyAlert["seve
       fromStation: reading.fromStation,
       toStation: reading.toStation,
       copyStationScopes: reading.copyStationScopes,
+      unresolvedTrips: reading.unresolvedTrips,
     }));
   const unique = new Map(evidence.map((copy) => [JSON.stringify(copy), copy]));
   return unique.size > 0 ? [...unique.values()] : undefined;
@@ -1844,6 +1855,8 @@ function mergeDecodedAlerts(
     sourceCopies: mergedSourceCopies(first, second),
     tripIds: mergedTripIds(first.tripIds, second.tripIds),
     tripScoped: first.tripScoped === true && second.tripScoped === true ? true : undefined,
+    // A trip one copy cannot place stays unplaced, whatever another copy resolved.
+    unresolvedTrips: first.unresolvedTrips || second.unresolvedTrips,
     stopScoped: first.stopScoped ?? second.stopScoped,
     stopScopeDenied: mergedStopScopeDenial(first, second),
     mergedWording: mergedWording(first, second),

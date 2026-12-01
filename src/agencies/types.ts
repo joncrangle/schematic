@@ -1394,7 +1394,7 @@ export const AlertScopeSchema = Schema.Union([
   Schema.Literal("segment"),
   Schema.Literal("station"),
   Schema.Literal("route"),
-  /** Named trips only, such as a cancelled departure. Never a whole line. */
+  /** Named trips only, such as a cancelled departure. */
   Schema.Literal("trip"),
 ]);
 export type AlertScope = Schema.Schema.Type<typeof AlertScopeSchema>;
@@ -2215,6 +2215,8 @@ export const GenericAlertSchema = Schema.Struct({
   tripIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /** True when every informed_entity selector is trip-level, so the alert reaches those trips only. */
   tripScoped: Schema.optional(Schema.Literal(true)),
+  /** Set when some named trip has no known route, so the routes listed may not be all. */
+  unresolvedTrips: Schema.optional(Schema.Literal(true)),
   /** True for a published stop restriction, even without a stop identity; false forbids stop scope. */
   stopScoped: Schema.optional(Schema.Boolean),
   lineId: Schema.optional(NonBlankStringSchema),
@@ -2364,6 +2366,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   partialSourceOnly: Schema.optional(Schema.Literal(true)),
   /** Source IDs merged into this alert; surfaces drop them. */
   mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+  /** A trips-only alert with a trip on no known route; the snapshot wire drops it. */
+  unresolvedTrips: Schema.optional(Schema.Literal(true)),
 });
 
 /** AgencyAlert is a closed contract: removed station fields must fail, not strip. */
@@ -2411,6 +2415,7 @@ export type SevereAlertCopy = Pick<
   | "fromStation"
   | "toStation"
   | "copyStationScopes"
+  | "unresolvedTrips"
 >;
 export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
   /** Current severe copies as each reads alone, which hold all-clears; surfaces drop them. */

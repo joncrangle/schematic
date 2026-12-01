@@ -609,6 +609,7 @@ function decodeAlert(
   const rawRouteIds: string[] = [];
   const stopIds: string[] = [];
   const tripIds: string[] = [];
+  const routedTripIds = new Set<string>();
   let originalSelectorCount = 0;
   let selectorCount = 0;
   let tripSelectorCount = 0;
@@ -695,6 +696,7 @@ function decodeAlert(
       if (tripId) tripIds.push(tripId);
       // A route named by the selector itself wins over one resolved from a trip.
       routeId ??= tripRouteId;
+      if (tripId && routeId) routedTripIds.add(tripId);
       if (routeId) rawRouteIds.push(routeId);
       if (stopId) stopIds.push(stopId);
       if (routeId || stopId) targets.push({ routeId, stopId });
@@ -808,6 +810,7 @@ function decodeAlert(
     // Only when every selector is trip-level: an alert that also names a whole
     // route or stop is about more than those trips.
     tripScoped: selectorCount > 0 && tripSelectorCount === selectorCount ? true : undefined,
+    unresolvedTrips: affectedTrips.some((id) => !routedTripIds.has(id)) ? true : undefined,
     affectedStations: affectedStations.length > 0 ? affectedStations : undefined,
     equipmentOutages: undefined,
     effect,
