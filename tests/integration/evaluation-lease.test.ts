@@ -8,6 +8,7 @@ import type { AgencyAlert } from "~/agencies/types";
 import { dangerouslyRegisterProvider, dangerouslyResetProviders } from "~/agencies/registry";
 import { EVALUATION_LEASE_MS, EVALUATION_RUN_DEADLINE_MS } from "~/domain/notifications/cron";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
+import { logger } from "~/infrastructure/logging/logger";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import {
   createD1SubscriptionRepository,
@@ -60,6 +61,7 @@ const restoreEnvChannels = captureServerEnvChannels(vapidVarNames);
 // One minute past a quarter hour, so only the slow cadence is due elsewhere.
 const NOW = Date.parse("2026-10-14T12:01:00Z");
 const MINUTE = 60_000;
+const CURSOR = "evaluate-alerts";
 
 const rider: PushSubscriptionRecord = {
   id: "rider",
@@ -196,11 +198,11 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
   const slowTick = () => runEvaluationCycle({ cron: SLOW_ALERT_EVALUATION_CRON });
   /** A run that took the lease and never released it. */
   const abandonedRun = (takenAt: number) =>
-    Effect.runPromise(repository.acquireEvaluationLease(takenAt, EVALUATION_LEASE_MS));
+    Effect.runPromise(repository.acquireEvaluationLease(CURSOR, takenAt, EVALUATION_LEASE_MS));
   const isFree = async () => {
     const lease = await abandonedRun(now);
     if (lease === null) return false;
-    await Effect.runPromise(lease.release);
+    await Effect.runPromise(lease.release());
     return true;
   };
 
@@ -254,8 +256,16 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
     expect(
       await Effect.runPromise(repository.getDeliveriesForSubscriptions("leased", ["rider"])),
     ).toEqual([]);
+    expect(logger.warn).toHaveBeenCalledWith(
+      "ProductionScheduler: evaluation skipped, another run holds the lease",
+      {
+        cron: ALERT_EVALUATION_CRON,
+        waitedMs: expect.any(Number),
+        skippedTicks: expect.any(Number),
+      },
+    );
 
-    await Effect.runPromise(held.release);
+    await Effect.runPromise(held.release());
     now += MINUTE;
     await fastTick();
 
@@ -272,6 +282,36 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
     now += 1;
     await fastTick();
     expect(sent).toHaveLength(1);
+  });
+
+  it("rotates past the reached recipients as it releases", async () => {
+    await fastTick();
+
+    expect(await Effect.runPromise(repository.getRecipientRotationCursor("evaluate-alerts"))).toBe(
+      1,
+    );
+    expect(await isFree()).toBe(true);
+    // The check above took the lease without recipients, which moves nothing.
+    expect(await Effect.runPromise(repository.getRecipientRotationCursor("evaluate-alerts"))).toBe(
+      1,
+    );
+  });
+
+  it("leaves the cursor alone when no recipient is due", async () => {
+    await Effect.runPromise(
+      repository.upsertSubscription({
+        ...rider,
+        commuteSchedules: [],
+        policyRevision: 1,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      }),
+    );
+
+    await fastTick();
+
+    expect(await Effect.runPromise(repository.getRecipientRotationCursor(CURSOR))).toBe(0);
+    expect(await isFree()).toBe(true);
   });
 
   it("releases the lease when the run fails", async () => {
@@ -311,7 +351,7 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
     const cycle = slowTick();
     await vi.advanceTimersByTimeAsync(4_000);
     expect(evaluations).toBe(0);
-    await Effect.runPromise(held.release);
+    await Effect.runPromise(held.release());
     await vi.advanceTimersByTimeAsync(1_000);
     await cycle;
 
@@ -365,13 +405,13 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
 });
 
 describe("evaluation lease writes", () => {
-  it("writes one row to take the lease, one to release it and none while it is held", async () => {
+  it("writes the lease row to take it, adds the cursor row to release and nothing while held", async () => {
     const db = await createMemoryD1();
     const changes: number[] = [];
     const prepare = db.prepare;
     db.prepare = (query) => {
       const statement = prepare(query);
-      if (!query.includes("UPDATE evaluation_lease")) return statement;
+      if (!query.includes("UPDATE worker_recipient_cursors")) return statement;
       const bind = statement.bind;
       statement.bind = (...values) => {
         const bound = bind(...values);
@@ -398,21 +438,41 @@ describe("evaluation lease writes", () => {
       return statement;
     };
     const repo = makeD1SubscriptionRepositoryService(db, { fallbackTimezone: "UTC" });
+    const take = () =>
+      Effect.runPromise(repo.acquireEvaluationLease(CURSOR, NOW, EVALUATION_LEASE_MS));
 
-    const lease = (await Effect.runPromise(repo.acquireEvaluationLease(NOW, EVALUATION_LEASE_MS)))!;
-    expect(
-      await Effect.runPromise(repo.acquireEvaluationLease(NOW, EVALUATION_LEASE_MS)),
-    ).toBeNull();
-    await Effect.runPromise(lease.release);
+    const lease = (await take())!;
+    expect(await take()).toBeNull();
+    await Effect.runPromise(lease.release(3));
+    await Effect.runPromise((await take())!.release());
 
-    expect(changes).toEqual([1, 0, 1]);
+    expect(changes).toEqual([1, 0, 2, 1, 1]);
+  });
+});
+
+describe("a notification database from before the lease", () => {
+  it("gains the lease and keeps its recipient cursor", async () => {
+    const db = await createMemoryD1();
+    await db.exec(
+      "CREATE TABLE worker_recipient_cursors (cursor_id TEXT PRIMARY KEY, cursor INTEGER NOT NULL DEFAULT 0)",
+    );
+    await db.exec(
+      "INSERT INTO worker_recipient_cursors (cursor_id, cursor) VALUES ('evaluate-alerts', 7)",
+    );
+    const repo = makeD1SubscriptionRepositoryService(db, { fallbackTimezone: "UTC" });
+
+    const lease = await Effect.runPromise(
+      repo.acquireEvaluationLease(CURSOR, NOW, EVALUATION_LEASE_MS),
+    );
+
+    expect(lease?.recipientCursor).toBe(7);
   });
 });
 
 describe.each(["memory", "SQL"] as const)("lease ownership (%s)", (store) => {
-  it("cannot release a lease another run has since taken", async () => {
+  async function repository() {
     const db = await createMemoryD1();
-    const repo = await Effect.runPromise(
+    return Effect.runPromise(
       Effect.gen(function* () {
         return yield* SubscriptionRepository;
       }).pipe(
@@ -423,13 +483,39 @@ describe.each(["memory", "SQL"] as const)("lease ownership (%s)", (store) => {
         ),
       ),
     );
+  }
+
+  it("cannot release a lease another run has since taken", async () => {
+    const repo = await repository();
     const take = (at: number) =>
-      Effect.runPromise(repo.acquireEvaluationLease(at, EVALUATION_LEASE_MS));
+      Effect.runPromise(repo.acquireEvaluationLease(CURSOR, at, EVALUATION_LEASE_MS));
     const first = (await take(NOW))!;
     await take(NOW + EVALUATION_LEASE_MS);
 
-    await Effect.runPromise(first.release);
+    await Effect.runPromise(first.release());
 
     expect(await take(NOW + EVALUATION_LEASE_MS + 1)).toBeNull();
+  });
+
+  it("reads each cadence's cursor and moves it once when a lease is taken over", async () => {
+    const repo = await repository();
+    const take = async (cursorId: string, at: number) =>
+      (await Effect.runPromise(repo.acquireEvaluationLease(cursorId, at, EVALUATION_LEASE_MS)))!;
+    const cursor = (cursorId: string) =>
+      Effect.runPromise(repo.getRecipientRotationCursor(cursorId));
+    const first = await take(CURSOR, NOW);
+    const second = await take(CURSOR, NOW + EVALUATION_LEASE_MS);
+
+    // The run that lost the lease still reports its recipients, as does its successor.
+    await Effect.runPromise(first.release(2));
+    await Effect.runPromise(second.release(3));
+
+    expect(await cursor(CURSOR)).toBe(2);
+    expect(await cursor("evaluate-slow-alerts")).toBe(0);
+    const third = await take(CURSOR, NOW);
+    expect(third.recipientCursor).toBe(2);
+    // A run that reached nobody still moves on by one.
+    await Effect.runPromise(third.release(0));
+    expect(await cursor(CURSOR)).toBe(3);
   });
 });

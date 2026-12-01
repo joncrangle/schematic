@@ -28,7 +28,7 @@ import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import {
   SubscriptionRepository,
-  type RecipientRotationCursorReservation,
+  type EvaluationLease,
   type SubscriptionStorageError,
   type SubscriptionRepositoryService,
   createLiveNotificationsRepositoryLayer,
@@ -125,12 +125,9 @@ const WORKER_RECIPIENT_PAGE_SIZE = 50;
 interface NotificationWork {
   readonly subscriptionsByAgency: ReadonlyMap<string, readonly PushSubscriptionRecord[]>;
   readonly outstandingSubscriptionIdsByAgency: ReadonlyMap<string, readonly string[]>;
-  readonly recipientCursorId: string;
-  readonly recipientCursor: number;
   readonly providerOffset: number;
   readonly recipientOrder: ReadonlyMap<string, number>;
   readonly processedRecipientIndexes: Set<number>;
-  readonly cursorReservation?: RecipientRotationCursorReservation;
   readonly repository: SubscriptionRepositoryService;
 }
 
@@ -372,34 +369,48 @@ function evaluationJob(
   };
 }
 
+/** Ticks this isolate has given up, so a log line shows how often it happens. */
+let skippedEvaluationTicks = 0;
+
 /**
  * Runs notification evaluation under the single lease. A tick that cannot take it is
  * skipped: it reads and writes no ledger state, so a later tick finds the same work.
+ * `run` fills `reached` once it has picked recipients, and the release rotates past them.
  */
 function withEvaluationLease<E>(
   repository: SubscriptionRepositoryService,
+  cursorId: string,
   cron: string | undefined,
-  run: (deadline: number) => Effect.Effect<void, E>,
+  run: (
+    lease: EvaluationLease,
+    deadline: number,
+    reached: { count?: () => number },
+  ) => Effect.Effect<void, E>,
 ): Effect.Effect<void, E | SubscriptionStorageError> {
+  const firstAttemptAt = Date.now();
   const attempt = (waits: readonly number[]): Effect.Effect<void, E | SubscriptionStorageError> =>
     Effect.suspend(() => {
       const startedAt = Date.now();
+      const reached: { count?: () => number } = {};
       return Effect.acquireUseRelease(
-        repository.acquireEvaluationLease(startedAt, EVALUATION_LEASE_MS),
+        repository.acquireEvaluationLease(cursorId, startedAt, EVALUATION_LEASE_MS),
         (lease) => {
-          if (lease !== null) return run(startedAt + EVALUATION_RUN_DEADLINE_MS);
+          if (lease !== null) return run(lease, startedAt + EVALUATION_RUN_DEADLINE_MS, reached);
           const [wait, ...later] = waits;
           if (wait !== undefined) return Effect.sleep(wait).pipe(Effect.andThen(attempt(later)));
-          return Effect.sync(() =>
-            logger.info("ProductionScheduler: evaluation skipped, another run holds the lease", {
+          return Effect.sync(() => {
+            skippedEvaluationTicks += 1;
+            logger.warn("ProductionScheduler: evaluation skipped, another run holds the lease", {
               cron,
-            }),
-          );
+              waitedMs: Date.now() - firstAttemptAt,
+              skippedTicks: skippedEvaluationTicks,
+            });
+          });
         },
         (lease) =>
           lease === null
             ? Effect.void
-            : lease.release.pipe(
+            : lease.release(reached.count?.()).pipe(
                 Effect.catchCause((cause) =>
                   Effect.sync(() =>
                     // The lease expires on its own if this write is lost.
@@ -438,7 +449,10 @@ function runEvaluationCycleEffect(
     );
     const recipientCursorId =
       options.cron === SLOW_ALERT_EVALUATION_CRON ? "evaluate-slow-alerts" : "evaluate-alerts";
-    const selectNotificationWork = (repository: SubscriptionRepositoryService) =>
+    const selectNotificationWork = (
+      repository: SubscriptionRepositoryService,
+      recipientCursor: number,
+    ) =>
       Effect.gen(function* () {
         const subscriptions = yield* repository.getActiveSubscriptions();
         const targetIds = new Map<string, Set<string>>();
@@ -506,14 +520,6 @@ function runEvaluationCycleEffect(
               left.agencyId.localeCompare(right.agencyId) ||
               left.subscription.id.localeCompare(right.subscription.id),
           );
-        const recipientCursor =
-          candidates.length === 0
-            ? 0
-            : yield* repository.getRecipientRotationCursor(recipientCursorId);
-        const cursorReservation =
-          candidates.length === 0 || repository.reserveRecipientRotationCursorAdvance === undefined
-            ? undefined
-            : yield* repository.reserveRecipientRotationCursorAdvance();
         const pageStart = candidates.length === 0 ? 0 : recipientCursor % candidates.length;
         const pageCount = Math.min(candidates.length, WORKER_RECIPIENT_PAGE_SIZE);
         const page = Array.from(
@@ -559,12 +565,9 @@ function runEvaluationCycleEffect(
           outstandingSubscriptionIdsByAgency: new Map(
             [...selectedOutstandingIds].map(([agencyId, ids]) => [agencyId, [...ids]]),
           ),
-          recipientCursorId,
-          recipientCursor,
           providerOffset,
           recipientOrder,
           processedRecipientIndexes,
-          cursorReservation,
           repository,
         } satisfies NotificationWork;
       });
@@ -595,28 +598,6 @@ function runEvaluationCycleEffect(
           catch: (cause) => cause,
         }).pipe(
           Effect.asVoid,
-          Effect.ensuring(
-            notificationWork?.cursorReservation === undefined
-              ? Effect.void
-              : Effect.acquireUseRelease(
-                  Effect.succeed(notificationWork.cursorReservation),
-                  (reservation) =>
-                    reservation.advance(
-                      notificationWork.recipientCursorId,
-                      notificationWork.recipientCursor,
-                      notificationWork.processedRecipientIndexes.size,
-                    ),
-                  (reservation) => Effect.sync(() => reservation.release()),
-                ).pipe(
-                  Effect.catchCause((cause) =>
-                    Effect.sync(() =>
-                      logger.warn("ProductionScheduler: recipient rotation update failed", {
-                        cause: String(cause),
-                      }),
-                    ),
-                  ),
-                ),
-          ),
           // Last, so absence bookkeeping only spends queries that no agency's push needed.
           Effect.ensuring(
             Effect.suspend(() =>
@@ -642,10 +623,19 @@ function runEvaluationCycleEffect(
     // A self-hosted process already shares its only cycle in flight.
     return Effect.gen(function* () {
       const repository = yield* SubscriptionRepository;
-      yield* withEvaluationLease(repository, options.cron, (deadline) =>
-        selectNotificationWork(repository).pipe(
-          Effect.flatMap((notificationWork) => dispatchEvaluation(notificationWork, deadline)),
-        ),
+      yield* withEvaluationLease(
+        repository,
+        recipientCursorId,
+        options.cron,
+        (lease, deadline, reached) =>
+          selectNotificationWork(repository, lease.recipientCursor).pipe(
+            Effect.flatMap((notificationWork) => {
+              // With no candidate recipients there is no rotation to move.
+              if (notificationWork.recipientOrder.size > 0)
+                reached.count = () => notificationWork.processedRecipientIndexes.size;
+              return dispatchEvaluation(notificationWork, deadline);
+            }),
+          ),
       );
     }).pipe(
       Effect.provide(

@@ -160,14 +160,16 @@ A row records at most 32 merged IDs and drops one only after complete reads have
 lacked it for five minutes. A full list holds while any notice is ongoing.
 
 **Concurrent writes.** One evaluation run at a time owns the ledger. Workers
-cadences and isolates overlap, so a run holds the single `evaluation_lease` row,
-taken by conditional update, and skips its tick if it cannot take it after short
-waits. The lease expires after five minutes and a run starts no send after four.
-A Durable Object would add a second binding and deployment step for the same
-guarantee, and a row in the delivery claim table would write its indexes too. A
-self-hosted process already shares its only cycle in flight. Each row also
-carries a revision: a batched write based on an older read holds a row it would
-have closed, and keeps the held state and merged IDs of both copies.
+cadences and isolates overlap, so a run holds a single lease row beside the
+recipient cursors, taken by conditional update in the query that reads its
+cursor and freed in the one that advances it, and skips its tick if it cannot
+take it after short waits. The lease expires after five minutes and a run starts
+no send after four. A Durable Object would add a second binding and deployment
+step for the same guarantee, and a row in the delivery claim table would write
+its indexes too. A self-hosted process already shares its only cycle in flight.
+Each row also carries a revision: a batched write based on an older read holds a
+row it would have closed, and keeps the held state and merged IDs of both
+copies.
 
 **Owed pushes.** A severe push kept back by backoff, a rejection, a refused
 claim or an exhausted query budget stays in the ledger as `push_owed` until it
@@ -191,10 +193,11 @@ older than 365 days are pruned.
 **Recipient rotation.** Workers persist one monotonic recipient cursor per cron
 cadence. Each invocation selects at most 50 interested or recovering recipients,
 finishes the first recipient's agency before starting others concurrently, and
-advances by the number of recipients that finished (at least one). A
-conditional update stops overlapping invocations from advancing the same
-position twice. Agency and locale priority follow the cursor, so a slow source
-cannot starve the same recipients every run.
+advances by the number of recipients that finished (at least one). The advance
+shares its query with the lease release, and its condition stops a run that
+outlived its lease from advancing a position another has moved. Agency and
+locale priority follow the cursor, so a slow source cannot starve the same
+recipients every run.
 
 **Delivery claims.** Before contacting Web Push, an invocation claims the
 delivery in `alert_delivery_claims`, keyed by agency, subscription, incident

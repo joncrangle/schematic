@@ -160,18 +160,18 @@ describe("notification invocation query budget", () => {
 
   it("counts cold bootstrap and refuses the first query beyond capacity", async () => {
     const f = await fixture([]);
-    // Marker read, 20 schema statements, column inspection, delivery backfill,
+    // Marker read, 19 schema statements, column inspection, delivery backfill,
     // two delivery triggers, terminal index, and version marker; the prune
     // batch is the first query over budget.
-    const bounded = f.bounded(27);
+    const bounded = f.bounded(26);
     expect((await Effect.runPromiseExit(bounded.repository.getActiveSubscriptions()))._tag).toBe(
       "Failure",
     );
-    expect(f.count()).toBe(27);
+    expect(f.count()).toBe(26);
     expect(bounded.queryBudget.remaining).toBe(0);
     const retry = f.bounded(1);
     await Effect.runPromise(retry.repository.getDelivery("fictional", "none", "none"));
-    expect(f.count()).toBe(28);
+    expect(f.count()).toBe(27);
   });
 
   it("reads one marker on a warm database in a cold isolate and skips the bootstrap", async () => {
@@ -219,21 +219,25 @@ describe("notification invocation query budget", () => {
     expect(nextRead.queryBudget.remaining).toBe(0);
   });
 
-  it("charges the evaluation lease and keeps a query to release it", async () => {
+  it("takes and releases the lease in the two queries the rotation cursor used", async () => {
     const f = await fixture([]);
     await Effect.runPromise(f.repository.getDelivery("fictional", "none", "none"));
     f.reset();
     const bounded = f.bounded(3);
+    const take = (repository: typeof f.repository) =>
+      Effect.runPromise(repository.acquireEvaluationLease("evaluate-alerts", now, 60_000));
 
-    const lease = await Effect.runPromise(bounded.repository.acquireEvaluationLease(now, 60_000));
+    const lease = await take(bounded.repository);
     expect(bounded.queryBudget.remaining).toBe(1);
     await Effect.runPromise(bounded.repository.getOutstandingDeliveryTargets());
-    await Effect.runPromise(lease!.release);
+    // The release was held back, so a run that spent the rest can still make it.
+    await Effect.runPromise(lease!.release(1));
 
     expect(f.count()).toBe(3);
     expect(
-      await Effect.runPromise(f.repository.acquireEvaluationLease(now, 60_000)),
-    ).not.toBeNull();
+      await Effect.runPromise(f.repository.getRecipientRotationCursor("evaluate-alerts")),
+    ).toBe(1);
+    expect(await take(f.repository)).not.toBeNull();
   });
 
   it("batches a warmed 49-recipient empty cycle including both preflight reads", async () => {

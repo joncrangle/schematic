@@ -106,17 +106,13 @@ export interface DeliveryWriteReservation {
 }
 
 export interface EvaluationLease {
-  /** Frees the lease if this run still owns it. */
-  readonly release: Effect.Effect<void, SubscriptionStorageError>;
-}
-
-export interface RecipientRotationCursorReservation {
-  readonly advance: (
-    cursorId: string,
-    expectedCursor: number,
-    processedCount: number,
-  ) => Effect.Effect<void, SubscriptionStorageError>;
-  readonly release: () => void;
+  /** The cadence's recipient cursor, read as the lease was taken. */
+  readonly recipientCursor: number;
+  /**
+   * Frees the lease if this run still owns it and, in the same query, moves the
+   * cursor past the recipients the run reached unless another run has moved it.
+   */
+  readonly release: (processedCount?: number) => Effect.Effect<void, SubscriptionStorageError>;
 }
 
 /**
@@ -235,9 +231,11 @@ export interface SubscriptionRepositoryService {
 
   /**
    * Take the single lease under which one evaluation run at a time reads and writes
-   * the ledger. Null while another run holds it and it has not expired.
+   * the ledger, reading a recipient cursor in the same query. Null while another run
+   * holds it and it has not expired.
    */
   readonly acquireEvaluationLease: (
+    cursorId: string,
     now: number,
     ttlMs: number,
   ) => Effect.Effect<EvaluationLease | null, SubscriptionStorageError>;
@@ -245,12 +243,10 @@ export interface SubscriptionRepositoryService {
   readonly getRecipientRotationCursor: (
     cursorId: string,
   ) => Effect.Effect<number, SubscriptionStorageError>;
-  readonly reserveRecipientRotationCursorAdvance?: () => Effect.Effect<
-    RecipientRotationCursorReservation,
-    SubscriptionStorageError
-  >;
 }
 
+/** The cursor row holding the evaluation lease; its cursor is the expiry time. */
+const EVALUATION_LEASE_ROW = "evaluation-lease";
 const SUBSCRIPTION_RETENTION_MS = 365 * 24 * 60 * 60 * 1000;
 const SUBSCRIPTION_PRUNE_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const DELIVERY_HISTORY_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
@@ -613,30 +609,28 @@ export function createMemorySubscriptionRepository(
           );
         }),
 
-      acquireEvaluationLease: (now, ttlMs) =>
+      acquireEvaluationLease: (cursorId, now, ttlMs) =>
         Effect.sync(() => {
           if (evaluationLease !== undefined && evaluationLease.expiresAt > now) return null;
           const owner = crypto.randomUUID();
           evaluationLease = { owner, expiresAt: now + ttlMs };
+          const recipientCursor = recipientCursors.get(cursorId) ?? 0;
           return {
-            release: Effect.sync(() => {
-              if (evaluationLease?.owner === owner) evaluationLease = undefined;
-            }),
+            recipientCursor,
+            release: (processedCount) =>
+              Effect.sync(() => {
+                if (evaluationLease?.owner === owner) evaluationLease = undefined;
+                if (
+                  processedCount !== undefined &&
+                  (recipientCursors.get(cursorId) ?? 0) === recipientCursor
+                )
+                  recipientCursors.set(cursorId, recipientCursor + Math.max(1, processedCount));
+              }),
           };
         }),
 
       getRecipientRotationCursor: (cursorId) =>
         Effect.sync(() => recipientCursors.get(cursorId) ?? 0),
-
-      reserveRecipientRotationCursorAdvance: () =>
-        Effect.succeed({
-          advance: (cursorId, expectedCursor, processedCount) =>
-            Effect.sync(() => {
-              if ((recipientCursors.get(cursorId) ?? 0) === expectedCursor)
-                recipientCursors.set(cursorId, expectedCursor + Math.max(1, processedCount));
-            }),
-          release: () => {},
-        }),
     }),
   );
 }
@@ -846,13 +840,16 @@ function ensureSubscriptionSchema(binding: D1DatabaseBinding, db = binding): Pro
            UNION ALL
            SELECT 'alert_deliveries' AS table_name, name FROM pragma_table_info('alert_deliveries')
            UNION ALL
-           SELECT 'push_subscription_tombstones' AS table_name, name FROM pragma_table_info('push_subscription_tombstones')`,
+           SELECT 'push_subscription_tombstones' AS table_name, name FROM pragma_table_info('push_subscription_tombstones')
+           UNION ALL
+           SELECT 'worker_recipient_cursors' AS table_name, name FROM pragma_table_info('worker_recipient_cursors')`,
         )
         .all<{ table_name: string; name: string }>();
     const columns = new Map<string, Set<string>>([
       ["push_subscriptions", new Set()],
       ["alert_deliveries", new Set()],
       ["push_subscription_tombstones", new Set()],
+      ["worker_recipient_cursors", new Set()],
     ]);
     for (const column of (await inspectColumns()).results ?? []) {
       columns.get(column.table_name)?.add(column.name);
@@ -869,6 +866,7 @@ function ensureSubscriptionSchema(binding: D1DatabaseBinding, db = binding): Pro
       ["alert_deliveries", "merged_absent_since", "TEXT NOT NULL DEFAULT ''"],
       ["alert_deliveries", "revision", "INTEGER NOT NULL DEFAULT 0"],
       ["push_subscription_tombstones", "deleted_at", "INTEGER NOT NULL DEFAULT 0"],
+      ["worker_recipient_cursors", "owner_token", "TEXT NOT NULL DEFAULT ''"],
     ] as const;
     for (const [table, columnName, definition] of columnsToEnsure) {
       const tableColumns = columns.get(table)!;
@@ -1142,42 +1140,6 @@ function makeSqlSubscriptionRepositoryService(
                   cause,
                 }),
             }),
-    reserveRecipientRotationCursorAdvance: () =>
-      Effect.tryPromise({
-        try: async () => {
-          await ensureSchema();
-          const permit = mutationBudget?.reserve();
-          const reservedDb =
-            permit === undefined ? db : accountQueries(binding, () => permit.consume());
-          return {
-            advance: (cursorId, expectedCursor, processedCount) =>
-              Effect.tryPromise({
-                try: async () => {
-                  const advanceBy = Math.max(1, processedCount);
-                  await reservedDb
-                    .prepare(`
-                          UPDATE worker_recipient_cursors
-                          SET cursor = cursor + ?
-                          WHERE cursor_id = ? AND cursor = ?
-                        `)
-                    .bind(advanceBy, cursorId, expectedCursor)
-                    .run();
-                },
-                catch: (cause) =>
-                  new SubscriptionStorageError({
-                    message: "Failed to advance Workers recipient rotation",
-                    cause,
-                  }),
-              }),
-            release: () => permit?.release(),
-          } satisfies RecipientRotationCursorReservation;
-        },
-        catch: (cause) =>
-          new SubscriptionStorageError({
-            message: "Failed to reserve Workers recipient rotation capacity",
-            cause,
-          }),
-      }),
     upsertSubscription: (sub) =>
       Effect.tryPromise({
         try: async () => {
@@ -1432,46 +1394,61 @@ function makeSqlSubscriptionRepositoryService(
           }),
       }),
 
-    acquireEvaluationLease: (now, ttlMs) =>
+    acquireEvaluationLease: (cursorId, now, ttlMs) =>
       Effect.tryPromise({
         try: async () => {
           await ensureSchema();
           // Held back first, so a run that spends the rest of its budget can still release.
           const permit = mutationBudget?.reserve();
           const owner = crypto.randomUUID();
-          let taken: { owner_token: string } | null = null;
+          let taken: { recipient_cursor: number | null } | null = null;
           try {
             taken = await db
               .prepare(`
-                UPDATE evaluation_lease SET owner_token = ?, expires_at = ?
-                WHERE id = 1 AND expires_at <= ?
-                RETURNING owner_token
+                UPDATE worker_recipient_cursors SET owner_token = ?, cursor = ?
+                WHERE cursor_id = '${EVALUATION_LEASE_ROW}' AND cursor <= ?
+                RETURNING (
+                  SELECT cursor FROM worker_recipient_cursors WHERE cursor_id = ?
+                ) AS recipient_cursor
               `)
-              .bind(owner, now + ttlMs, now)
-              .first<{ owner_token: string }>();
+              .bind(owner, now + ttlMs, now, cursorId)
+              .first<{ recipient_cursor: number | null }>();
           } finally {
             if (taken === null) permit?.release();
           }
           if (taken === null) return null;
+          const recipientCursor = taken.recipient_cursor ?? 0;
           const releaseDb =
             permit === undefined ? db : accountQueries(binding, () => permit.consume());
           return {
-            release: Effect.tryPromise({
-              try: async () => {
-                await releaseDb
-                  .prepare(`
-                    UPDATE evaluation_lease SET owner_token = '', expires_at = 0
-                    WHERE id = 1 AND owner_token = ?
-                  `)
-                  .bind(owner)
-                  .run();
-              },
-              catch: (cause) =>
-                new SubscriptionStorageError({
-                  message: "Failed to release the evaluation lease",
-                  cause,
-                }),
-            }),
+            recipientCursor,
+            release: (processedCount) =>
+              Effect.tryPromise({
+                try: async () => {
+                  // Without a count no row matches the cadence, so only the lease is freed.
+                  await releaseDb
+                    .prepare(`
+                      UPDATE worker_recipient_cursors
+                      SET cursor = CASE WHEN cursor_id = '${EVALUATION_LEASE_ROW}'
+                            THEN 0 ELSE cursor + ? END,
+                          owner_token = ''
+                      WHERE (cursor_id = '${EVALUATION_LEASE_ROW}' AND owner_token = ?)
+                        OR (cursor_id = ? AND cursor = ?)
+                    `)
+                    .bind(
+                      Math.max(1, processedCount ?? 0),
+                      owner,
+                      processedCount === undefined ? null : cursorId,
+                      recipientCursor,
+                    )
+                    .run();
+                },
+                catch: (cause) =>
+                  new SubscriptionStorageError({
+                    message: "Failed to release the evaluation lease",
+                    cause,
+                  }),
+              }),
           } satisfies EvaluationLease;
         },
         catch: (cause) =>

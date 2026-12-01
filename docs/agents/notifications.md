@@ -242,19 +242,30 @@ tests](../../tests/unit/notification-diagnostics.test.ts) for regressions at the
 stage the evidence identifies.
 
 **Evaluation lease.** On Workers one run at a time reads and writes the ledger.
-A run takes the single `evaluation_lease` row with a conditional update before
-it reads anything, and releases it after its last write, also when it fails. The
+The lease is the `evaluation-lease` row of `worker_recipient_cursors`, whose
+`cursor` holds the expiry time. A run takes it with a conditional update before
+it reads anything, and that query also returns the cadence's recipient cursor.
+The run frees it after its last write, also when it fails, in the query that
+advances the cursor, so a run with recipients spends no query on the lease. The
 lease expires after five minutes, so a run that dies delays later ticks by at
-most that long. A run starts no send after four minutes: an agency it has not
-reached is skipped, and a push it has not sent is recorded as `push_owed`. A run
-that finds the lease held tries again after 5, 10 and 20 seconds, and a slow run
-twice more after 40 seconds each. It then logs `evaluation skipped, another run
-holds the lease` and leaves the ledger untouched for a later tick. A state that
-begins and ends between two evaluated ticks is never seen. Taking and releasing
+most that long and leaves the cursor where it was. A run starts no send after
+four minutes: an agency it has not reached is skipped, and a push it has not
+sent is recorded as `push_owed`. A run that finds the lease held tries again
+after 5, 10 and 20 seconds, and a slow run twice more after 40 seconds each;
+each refused attempt spends one query and writes nothing. Taking and releasing
 the lease each write one row, at most 3,072 rows a day for 1,440 fast and 96
-slow runs, and a refused attempt writes none. A self-hosted process takes no
-lease because its overlapping ticks already share one cycle in flight. Delivery
-claims still guard each send.
+slow runs, besides the cursor row the advance already wrote. A self-hosted
+process takes no lease because its overlapping ticks already share one cycle in
+flight. Delivery claims still guard each send.
+
+**Skipped ticks.** A run that gives up logs the warning `evaluation skipped,
+another run holds the lease` with its `cron`, the `waitedMs` it spent and
+`skippedTicks`, a count that starts again with each isolate. Count the warnings
+over a period to see how often ticks are lost; a state that begins and ends
+between two evaluated ticks is never sent. Push requests time out after ten
+seconds and are sent one at a time within an agency, so a push service that
+stops answering can hold a run well past a minute and make following ticks skip
+until sends stop at four minutes.
 
 ## Policy and transport checks
 
