@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
 import { createSignal, Loading } from "solid-js";
 import type { UiLocale } from "~/domain/locale";
@@ -46,6 +46,13 @@ function stubFetch(payload: unknown = groupPayload) {
     vi.fn(async () => ({ ok: true, json: async () => payload }) as Response),
   );
 }
+
+// The departures query loads its client on demand. Warm it once so the first
+// case that fetches is not timed against a cold module graph under CPU load
+// (#678).
+beforeAll(async () => {
+  await import("~/services/StationsClient");
+}, 30_000);
 
 beforeEach(() => {
   queryClient.clear();

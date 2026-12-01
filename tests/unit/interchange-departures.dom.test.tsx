@@ -4,7 +4,7 @@ vi.mock("~/agencies/agencyCatalog", async () => {
 });
 // @vitest-environment happy-dom
 import { Effect } from "effect";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@solidjs/testing-library";
 import { makeTestProvider, makeStationSchematic } from "../helpers/agency-fixtures";
 const interchanges = [
@@ -64,6 +64,17 @@ const provider = makeTestProvider({
   staticTopology: { source: "seed", routeIdField: "short_name" },
   alertInterpretation: { routeIdNormalization: { extractPattern: "^[^-]+-(.+)$" } },
 });
+
+// The departures pipeline loads these on demand. Warm them once so the first
+// rendered interaction below is not timed against cold module transforms,
+// which exceed `findBy*`'s 1s default under CPU load (#678).
+beforeAll(async () => {
+  await Promise.all([
+    import("~/services/StationsClient"),
+    import("~/infrastructure/realtime/genericStationsSource"),
+    import("~/infrastructure/realtime/trackedTrips"),
+  ]);
+}, 30_000);
 
 afterEach(() => {
   cleanup();
