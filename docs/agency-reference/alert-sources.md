@@ -702,6 +702,15 @@ current cancellations and emergency detours still affect the map.
 
 These run after decoding, for direct and daemon sources alike:
 
+- **Merged copies** show one title and description, but each copy's text and
+  effect are also read, and the worst reading of a copy current on its own dates
+  rates the notice. A planned or ended copy raises nothing. A copy that names
+  stops only as targets, under the shown title or with no text, is read against
+  the merged stops and routes plus its own targets, so a split selection can
+  still read as partial bays. A trips-only copy keeps its trip cap, and an
+  equipment notice keeps its kind. A current severe copy that reads system-wide
+  on its own gives the notice network scope. All-clears also wait while any copy
+  that is current and severe on its own reaches the rider.
 - A title reading `No service at` followed by `this stop`, `this station`,
   `stop 12` or `stop #12`, a platform, or a published station name or alias is
   station-scoped even when the feed carries no stop selector, but only when
@@ -767,8 +776,12 @@ These run after decoding, for direct and daemon sources alike:
   impact. Core reads a leading dated title, a full date caption after `|` or
   `:`, an explicit weekend title, a holiday's `which occurs on <date>`, or a
   `transit detour on <date>` clause. Single dates last the local service day;
-  ranges include their last date. Operator impact periods win, unrelated prose
-  dates are ignored, and contradictory captions fail the read.
+  ranges include their last date. Operator impact periods win and unrelated
+  prose dates are ignored. A notice whose date can't be read (`June 31`,
+  29 February outside a leap year, a range that ends before it starts, or a date
+  before 1970) keeps its feed times. A title date times only the copy stating
+  it: merged copies that are severe, read worse, or state a disruption in their
+  own text add their own dates, or their feed times.
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.
@@ -779,7 +792,8 @@ These run after decoding, for direct and daemon sources alike:
 - **`reconcilePublishedRestorations`** for boards that post separate
   restoration notices. Use it only when title stems, route scope, impact
   windows, and an explicit resolved cause establish the link. Core requires a
-  strictly later publication and keeps ambiguous cancellations.
+  strictly later publication and keeps ambiguous cancellations. A merged notice
+  whose copies state more than its shown text stays open.
 
 HTML text recovery drops tags, scripts, and stylesheets.
 

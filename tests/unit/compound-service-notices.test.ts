@@ -1,4 +1,6 @@
+import { Schema } from "effect";
 import { expect, it } from "vitest";
+import { AgencySnapshotSchema } from "~/agencies/types";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 
@@ -97,6 +99,63 @@ it("preserves the last cancelled day of a range in a compound bulletin", () => {
   );
 });
 
+it("leaves an impossible cancellation line in the bulletin and splits the rest", () => {
+  const snapshot = interpretSnapshot(
+    {
+      header: { version: "test", timestamp: bulletin.updatedAt },
+      tripUpdates: [],
+      vehiclePositions: [],
+      alerts: [
+        {
+          ...bulletin,
+          description:
+            "There will be no transit on February 29\nThere will be no transit on January 11",
+        },
+      ],
+    },
+    {
+      agencyId: "sample",
+      now: bulletin.updatedAt,
+      interpretation: { titleDateTimezone: "America/Regina" },
+    },
+  );
+  expect(snapshot.alerts).toMatchObject([
+    {
+      id: "bulletin",
+      description: "There will be no transit on February 29",
+      lifecycle: "active",
+    },
+    { id: "bulletin#cancellation-2027-01-11", lifecycle: "upcoming" },
+  ]);
+});
+
+it("leaves a date whose local midnight precedes 1970 in the bulletin", () => {
+  const snapshot = interpretSnapshot(
+    {
+      header: { version: "test", timestamp: bulletin.updatedAt },
+      tripUpdates: [],
+      vehiclePositions: [],
+      alerts: [
+        {
+          ...bulletin,
+          description:
+            "There will be no transit on January 1, 1970\nThere will be no transit on January 11",
+        },
+      ],
+    },
+    {
+      agencyId: "sample",
+      now: bulletin.updatedAt,
+      interpretation: { titleDateTimezone: "Europe/Paris" },
+    },
+  );
+  expect(snapshot.alerts).toMatchObject([
+    { id: "bulletin", description: "There will be no transit on January 1, 1970" },
+    { id: "bulletin#cancellation-2027-01-11" },
+  ]);
+  expect(() => Schema.decodeUnknownSync(AgencySnapshotSchema)(snapshot)).not.toThrow();
+});
+
 it("uses the service date at the start of a cancellation title rather than its posting date", () => {
   const now = Date.parse("2027-01-09T15:00:00Z");
   const snapshot = interpretSnapshot(
@@ -157,7 +216,9 @@ it.each([
     publishedImpactPeriod(
       {
         ...bulletin,
-        title: description.startsWith("Vous") ? "Service de transport le jour du Souvenir" : "Remembrance Day Service",
+        title: description.startsWith("Vous")
+          ? "Service de transport le jour du Souvenir"
+          : "Remembrance Day Service",
         description,
         startsAt: Date.parse("2026-11-02T12:00:00Z"),
         updatedAt: Date.parse("2027-11-01T12:00:00Z"),

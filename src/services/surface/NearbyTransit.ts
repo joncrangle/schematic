@@ -1,4 +1,5 @@
 import { isTerminatingPrediction } from "~/domain/surface/boarding";
+import { toClientAlert } from "~/domain/snapshotWire";
 import * as Context from "effect/Context";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
@@ -563,6 +564,8 @@ export const NearbyTransitLive = Layer.effect(
             ? snapshotSource.getSnapshot(locale, requestCache)
             : snapshotSource.getSnapshot;
         return snapshotEffect.pipe(
+          // Surface payloads carry whole alerts, so server-only fields stop here.
+          Effect.map((snapshot) => ({ ...snapshot, alerts: snapshot.alerts.map(toClientAlert) })),
           Effect.tap((snapshot) =>
             Effect.sync(() => {
               cachedSnapshots.set(locale, {

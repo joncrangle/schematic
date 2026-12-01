@@ -1176,6 +1176,25 @@ export function createLiveAlertEvaluatorService(
 
             let stationPlacement: ReturnType<typeof placeStations> | undefined;
             const currentSevereAlertIds = new Set(severeAlerts.map((alert) => alert.id));
+            // Closures no severe notice shows to route matching: a merged copy's own reading,
+            // or a severe equipment notice, which that matching skips.
+            const unshownClosures: readonly AgencyAlert[] = [
+              ...snapshot.alerts.flatMap((alert) =>
+                (alert.severeCopies ?? []).map((copy): AgencyAlert => ({
+                  id: alert.id,
+                  startsAt: alert.startsAt,
+                  updatedAt: alert.updatedAt,
+                  severity: "severe",
+                  lifecycle: "active",
+                  ...copy,
+                })),
+              ),
+              ...severeAlerts.filter((alert) => alert.kind === "accessibility"),
+            ].map((alert) =>
+              alert.kind === "accessibility" ? { ...alert, kind: "information" } : alert,
+            );
+            // Everything an all-clear waits for.
+            const hiddenClosures = [...severeAlerts, ...unshownClosures];
             const isNetworkSuspended = severeAlerts.some(isSevereNetworkDisruption);
             const isNetworkDisrupted = snapshot.alerts.some(isNetworkDisruption);
             const currentSevereSnapshot: SevereSnapshotEvidence = {
@@ -1429,15 +1448,30 @@ export function createLiveAlertEvaluatorService(
                   );
                   return heldDeliveries.has(delivery) || listedKeys.has(delivery.incidentKey);
                 };
+                // A row with no target may stand for any of the rider's favourites.
+                const isReachedBy = (
+                  alerts: readonly AgencyAlert[],
+                  delivery: AlertDeliveryRecord,
+                ) =>
+                  alerts.some((alert) =>
+                    delivery.lineId || delivery.routeId
+                      ? alertReachesTarget(alert, delivery, evaluationOptions.routeIdNormalization)
+                      : doesAlertMatchSubscription(
+                          alert,
+                          sub,
+                          snapshot.agencyId,
+                          evaluationOptions.routeIdNormalization,
+                        ).matches,
+                  );
                 // A severe station notice holds the all-clear even when it names no line or route.
                 const isStationClosed = (delivery: AlertDeliveryRecord) => {
-                  if (severeAlerts.length === 0) return false;
+                  if (hiddenClosures.length === 0) return false;
                   stationPlacement ??= placeStations(
                     evaluationOptions.stationNetwork,
                     evaluationOptions.routeIdNormalization,
                     evaluationOptions.routeNaming?.alertInterpretation?.routeLineMap,
                   );
-                  return severeAlerts.some(
+                  return hiddenClosures.some(
                     stationReachFor(delivery, sub, snapshot.agencyId, stationPlacement),
                   );
                 };
@@ -1489,6 +1523,8 @@ export function createLiveAlertEvaluatorService(
                     continue;
                   if (
                     heldDeliveries.has(delivery) ||
+                    // A row an unshown closure holds follows the rider to keep its all-clear.
+                    (!isStillSevere(delivery) && isReachedBy(unshownClosures, delivery)) ||
                     // A row a closed station holds follows the rider to keep its all-clear.
                     (delivery.lapsedSince !== undefined &&
                       !isStillSevere(delivery) &&
@@ -2013,12 +2049,13 @@ export function createLiveAlertEvaluatorService(
                     ...owedPublished.flatMap(ongoingOwedNotices),
                   ];
                   const isStillReached = (delivery: AlertDeliveryRecord) => {
-                    if (!delivery.lineId && !delivery.routeId) return heldTargets.size > 0;
+                    if (!delivery.lineId && !delivery.routeId)
+                      return heldTargets.size > 0 || isReachedBy(unshownClosures, delivery);
                     const reaches = (alert: AgencyAlert) =>
                       alertReachesTarget(alert, delivery, evaluationOptions.routeIdNormalization);
                     return (
                       heldTargets.has(deliveryTargetKey(delivery)) ||
-                      severeAlerts.some(reaches) ||
+                      isReachedBy(hiddenClosures, delivery) ||
                       heldNotices.some((alert) => isUnplacedTripNotice(alert) || reaches(alert))
                     );
                   };

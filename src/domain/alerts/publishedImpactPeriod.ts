@@ -3,18 +3,51 @@ import type { AlertPeriod } from "./periods";
 
 const DAY = 86_400_000;
 
+// Building a formatter costs far more than using one, and every dated notice needs them.
+const zonedFormatters = new Map<string, Intl.DateTimeFormat>();
+function zonedFormatter(timeZone: string, isTimed = false): Intl.DateTimeFormat {
+  const key = `${timeZone}|${isTimed}`;
+  let formatter = zonedFormatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      ...(isTimed
+        ? { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }
+        : {}),
+    });
+    zonedFormatters.set(key, formatter);
+  }
+  return formatter;
+}
+
+/** An unreadable date leaves feed times in charge, so one notice can't fail an agency's read. */
+function readableDate<T extends Required<AlertPeriod>>(read: () => T | undefined): T | undefined {
+  try {
+    const period = read();
+    // Snapshot times can't precede 1970.
+    return period && period.startsAt >= 0 ? period : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Publication age cannot bound explicitly stated service impacts. */
 export function publishedImpactPeriod(
   alert: GenericAlert,
   timeZone: string,
 ): Required<AlertPeriod> | undefined {
+  return readableDate(() => statedImpactPeriod(alert, timeZone));
+}
+
+function statedImpactPeriod(
+  alert: GenericAlert,
+  timeZone: string,
+): Required<AlertPeriod> | undefined {
   if (alert.impactPeriods?.length) return undefined;
-  const formatter = new Intl.DateTimeFormat("en-CA", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  });
+  const formatter = zonedFormatter(timeZone);
   const parts = formatter.formatToParts(alert.updatedAt);
   const part = (type: Intl.DateTimeFormatPartTypes) =>
     Number(parts.find((p) => p.type === type)?.value);
@@ -179,33 +212,31 @@ function zonedPeriod(period: Required<AlertPeriod>, timeZone: string): Required<
   };
 }
 
+let monthNames: ReadonlyMap<string, number> | undefined;
 function monthIndex(text: string): number | undefined {
-  for (let month = 0; month < 12; month++) {
+  if (!monthNames) {
+    const names = new Map<string, number>();
     for (const locale of ["en", "fr"]) {
       for (const width of ["short", "long"] as const) {
-        const name = new Intl.DateTimeFormat(locale, { month: width, timeZone: "UTC" })
-          .format(Date.UTC(2024, month, 1))
-          .toLocaleLowerCase()
-          .replace(/\.$/, "");
-        if (name === text) return month;
+        const formatter = new Intl.DateTimeFormat(locale, { month: width, timeZone: "UTC" });
+        for (let month = 0; month < 12; month++) {
+          const name = formatter
+            .format(Date.UTC(2024, month, 1))
+            .toLocaleLowerCase()
+            .replace(/\.$/, "");
+          // An earlier month keeps a name two months would share.
+          if (month < (names.get(name) ?? 12)) names.set(name, month);
+        }
       }
     }
+    monthNames = names;
   }
-  return undefined;
+  return monthNames.get(text);
 }
 
 /** Convert a calendar date to local midnight, including DST offset changes. */
 function midnightInZone(calendar: number, timeZone: string): number {
-  const formatter = new Intl.DateTimeFormat("en-CA", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23",
-  });
+  const formatter = zonedFormatter(timeZone, true);
   let instant = calendar;
   for (let i = 0; i < 3; i++) {
     const parts = formatter.formatToParts(instant);
@@ -229,6 +260,14 @@ export function splitPublishedCancellations(
   alert: GenericAlert,
   timeZone: string,
 ): readonly GenericAlert[] {
+  try {
+    return datedCancellations(alert, timeZone);
+  } catch {
+    return [alert];
+  }
+}
+
+function datedCancellations(alert: GenericAlert, timeZone: string): readonly GenericAlert[] {
   if (alert.activePeriods?.length || alert.impactPeriods?.length || alert.endsAt !== undefined)
     return [alert];
   const lines =
@@ -237,12 +276,7 @@ export function splitPublishedCancellations(
       .map((line) => line.trim())
       .filter(Boolean) ?? [];
   if (lines.length < 2) return [alert];
-  const referenceParts = new Intl.DateTimeFormat("en-CA", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(alert.updatedAt);
+  const referenceParts = zonedFormatter(timeZone).formatToParts(alert.updatedAt);
   const part = (name: Intl.DateTimeFormatPartTypes) =>
     Number(referenceParts.find((entry) => entry.type === name)?.value);
   const reference = Date.UTC(part("year"), part("month") - 1, part("day"));
@@ -253,12 +287,15 @@ export function splitPublishedCancellations(
       /^(?:There will be )?no (?:transit|bus service|service) on ((?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+)?[A-Za-z]+\.?\s+\d{1,2}(?:,?\s+\d{4})?(?:\s*[-–]\s*(?:[A-Za-z]+\s+)?\d{1,2}(?:,?\s+\d{4})?)?)(?:\s*[-–]\s*[^\d.]+)?\.?$/iu.exec(
         line,
       )?.[1];
-    const calendar = dateText ? calendarCaption(dateText, reference) : undefined;
-    if (!calendar) {
+    const calendar = dateText
+      ? readableDate(() => calendarCaption(dateText, reference))
+      : undefined;
+    // East of UTC, local midnight can precede 1970 although the calendar date doesn't.
+    const period = calendar && readableDate(() => zonedPeriod(calendar, timeZone));
+    if (!calendar || !period) {
       remaining.push(line);
       continue;
     }
-    const period = zonedPeriod(calendar, timeZone);
     children.push({
       ...alert,
       id: `${alert.id}#cancellation-${new Date(calendar.startsAt).toISOString().slice(0, 10)}`,

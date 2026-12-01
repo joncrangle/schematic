@@ -1,21 +1,29 @@
 import type { AgencyAlert, AgencySnapshot } from "~/agencies/types";
 
+/** Merged source IDs and severe copies only steer push recovery, so they never leave the server. */
+export function toClientAlert({
+  mergedAlertIds: _ids,
+  severeCopies: _copies,
+  ...alert
+}: AgencyAlert): AgencyAlert {
+  return alert;
+}
+
 /**
  * An open page keeps the schema it was built with, which rejects unknown alert
  * keys, so copy scopes travel beside the alerts in a key it drops instead.
- * Merged source IDs only steer push recovery, so they stay on the server.
  */
 export function toWireSnapshot(snapshot: AgencySnapshot): AgencySnapshot {
   const copyStationScopes = snapshot.alerts.flatMap(({ id, copyStationScopes: scopes }) =>
     scopes ? [{ alertId: id, scopes }] : [],
   );
-  if (copyStationScopes.length === 0 && !snapshot.alerts.some((alert) => alert.mergedAlertIds))
-    return snapshot;
+  const hasServerFields = snapshot.alerts.some(
+    (alert) => alert.mergedAlertIds || alert.severeCopies,
+  );
+  if (copyStationScopes.length === 0 && !hasServerFields) return snapshot;
   return {
     ...snapshot,
-    alerts: snapshot.alerts.map(
-      ({ copyStationScopes: _scopes, mergedAlertIds: _ids, ...alert }) => alert,
-    ),
+    alerts: snapshot.alerts.map(({ copyStationScopes: _scopes, ...alert }) => toClientAlert(alert)),
     ...(copyStationScopes.length > 0 ? { copyStationScopes } : {}),
   };
 }
