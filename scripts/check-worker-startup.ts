@@ -24,6 +24,8 @@ import process from "node:process";
 export const STARTUP_LIMIT_MS = 1000;
 /** Half the limit: headroom for slower Cloudflare CPUs and the next PRs' module-level growth. */
 export const STARTUP_BUDGET_MS = STARTUP_LIMIT_MS / 2;
+/** Profiling takes about 5 s; three minutes covers a cold wrangler install on a slow runner. */
+const PROFILE_TIMEOUT_MS = 180_000;
 const BUILT_WORKER = "dist/worker/index.js";
 /** A noisy profile only fails when every attempt is over budget. */
 const MAX_ATTEMPTS = 3;
@@ -62,8 +64,9 @@ export function checkStartupBudget(
 }
 
 /**
- * Shared CI runners are slower than a deploy machine, so CI raises the budget
- * through WORKER_STARTUP_BUDGET_MS. Keep it below the limit.
+ * CI sets WORKER_STARTUP_BUDGET_MS to match what its runner measures (about
+ * 60 ms), which keeps its budget tighter than the deploy default. Keep it below
+ * the limit.
  */
 function budgetFromEnv(): number {
   const override = Number(process.env.WORKER_STARTUP_BUDGET_MS);
@@ -75,10 +78,12 @@ function budgetFromEnv(): number {
 function profileStartup(outfile: string): number {
   const result = spawnSync("bun", ["x", "wrangler", "check", "startup", "--outfile", outfile], {
     encoding: "utf8",
+    // A hung wrangler must fail the check instead of stalling a deploy or CI.
+    timeout: PROFILE_TIMEOUT_MS,
   });
   if (result.status !== 0) {
     throw new Error(
-      `wrangler check startup failed (run bun run build first):\n${result.stdout}${result.stderr}`,
+      `wrangler check startup failed (run bun run build first):\n${result.error?.message ?? ""}${result.stdout}${result.stderr}`,
     );
   }
   const activeMs = activeStartupMs(JSON.parse(readFileSync(outfile, "utf8")) as CpuProfile);

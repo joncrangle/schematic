@@ -119,8 +119,8 @@ jobs:
           bun run build
       - name: Check Worker startup CPU
         env:
-          # Shared runners are slower than a deploy machine; stay under Cloudflare's 1000 ms limit.
-          WORKER_STARTUP_BUDGET_MS: "800"
+          # Runners measure about 60 ms; 400 ms leaves wide headroom under Cloudflare's 1000 ms limit.
+          WORKER_STARTUP_BUDGET_MS: "400"
         run: bun run check:worker-startup
 
   alert-daemon:
