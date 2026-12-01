@@ -233,11 +233,15 @@ export interface SubscriptionRepositoryService {
    * Take the single lease under which one evaluation run at a time reads and writes
    * the ledger, reading a recipient cursor in the same query. Null while another run
    * holds it and it has not expired.
+   *
+   * A run that passes `waitingUntil` has priority: while it is refused, runs that do
+   * not pass it are refused too until that time. Zero withdraws the claim.
    */
   readonly acquireEvaluationLease: (
     cursorId: string,
     now: number,
     ttlMs: number,
+    waitingUntil?: number,
   ) => Effect.Effect<EvaluationLease | null, SubscriptionStorageError>;
 
   readonly getRecipientRotationCursor: (
@@ -271,6 +275,7 @@ export function createMemorySubscriptionRepository(
   const deliveryClaims = new Map<string, AlertDeliveryClaim>();
   const recipientCursors = new Map<string, number>();
   let evaluationLease: { owner: string; expiresAt: number } | undefined;
+  let leaseWaitingUntil = 0;
   const lastDeliveredAt = new Map<string, number>();
   const registrationSalts = new Map<number, string>();
   const registrationCounts = new Map<string, { windowStart: number; count: number }>();
@@ -609,9 +614,14 @@ export function createMemorySubscriptionRepository(
           );
         }),
 
-      acquireEvaluationLease: (cursorId, now, ttlMs) =>
+      acquireEvaluationLease: (cursorId, now, ttlMs, waitingUntil) =>
         Effect.sync(() => {
-          if (evaluationLease !== undefined && evaluationLease.expiresAt > now) return null;
+          if (evaluationLease !== undefined && evaluationLease.expiresAt > now) {
+            if (waitingUntil !== undefined) leaseWaitingUntil = waitingUntil;
+            return null;
+          }
+          if (waitingUntil === undefined && leaseWaitingUntil > now) return null;
+          leaseWaitingUntil = 0;
           const owner = crypto.randomUUID();
           evaluationLease = { owner, expiresAt: now + ttlMs };
           const recipientCursor = recipientCursors.get(cursorId) ?? 0;
@@ -867,6 +877,7 @@ function ensureSubscriptionSchema(binding: D1DatabaseBinding, db = binding): Pro
       ["alert_deliveries", "revision", "INTEGER NOT NULL DEFAULT 0"],
       ["push_subscription_tombstones", "deleted_at", "INTEGER NOT NULL DEFAULT 0"],
       ["worker_recipient_cursors", "owner_token", "TEXT NOT NULL DEFAULT ''"],
+      ["worker_recipient_cursors", "waiting_until", "INTEGER NOT NULL DEFAULT 0"],
     ] as const;
     for (const [table, columnName, definition] of columnsToEnsure) {
       const tableColumns = columns.get(table)!;
@@ -1394,25 +1405,44 @@ function makeSqlSubscriptionRepositoryService(
           }),
       }),
 
-    acquireEvaluationLease: (cursorId, now, ttlMs) =>
+    acquireEvaluationLease: (cursorId, now, ttlMs, waitingUntil) =>
       Effect.tryPromise({
         try: async () => {
           await ensureSchema();
           // Held back first, so a run that spends the rest of its budget can still release.
           const permit = mutationBudget?.reserve();
           const owner = crypto.randomUUID();
-          let taken: { recipient_cursor: number | null } | null = null;
+          const returning = `RETURNING owner_token, (
+            SELECT cursor FROM worker_recipient_cursors WHERE cursor_id = ?
+          ) AS recipient_cursor`;
+          // A refused run with priority writes its claim; any other writes nothing.
+          const statement =
+            waitingUntil === undefined
+              ? db
+                  .prepare(`
+                    UPDATE worker_recipient_cursors SET owner_token = ?, cursor = ?
+                    WHERE cursor_id = '${EVALUATION_LEASE_ROW}'
+                      AND cursor <= ? AND waiting_until <= ?
+                    ${returning}
+                  `)
+                  .bind(owner, now + ttlMs, now, now, cursorId)
+              : db
+                  .prepare(`
+                    UPDATE worker_recipient_cursors SET
+                      owner_token = CASE WHEN cursor <= ?1 THEN ?2 ELSE owner_token END,
+                      waiting_until = CASE WHEN cursor <= ?1 THEN 0 ELSE ?4 END,
+                      cursor = CASE WHEN cursor <= ?1 THEN ?3 ELSE cursor END
+                    WHERE cursor_id = '${EVALUATION_LEASE_ROW}'
+                    ${returning.replace("?", "?5")}
+                  `)
+                  .bind(now, owner, now + ttlMs, waitingUntil, cursorId);
+          let taken: { owner_token: string; recipient_cursor: number | null } | null = null;
           try {
-            taken = await db
-              .prepare(`
-                UPDATE worker_recipient_cursors SET owner_token = ?, cursor = ?
-                WHERE cursor_id = '${EVALUATION_LEASE_ROW}' AND cursor <= ?
-                RETURNING (
-                  SELECT cursor FROM worker_recipient_cursors WHERE cursor_id = ?
-                ) AS recipient_cursor
-              `)
-              .bind(owner, now + ttlMs, now, cursorId)
-              .first<{ recipient_cursor: number | null }>();
+            const row = await statement.first<{
+              owner_token: string;
+              recipient_cursor: number | null;
+            }>();
+            if (row?.owner_token === owner) taken = row;
           } finally {
             if (taken === null) permit?.release();
           }

@@ -15,6 +15,7 @@ import {
   createMemorySubscriptionRepository,
   makeD1SubscriptionRepositoryService,
   SubscriptionRepository,
+  SubscriptionStorageError,
   type SubscriptionRepositoryService,
 } from "~/infrastructure/storage/SubscriptionRepository";
 import { agencyTaskRunner } from "~/services/AgencyTaskRunner";
@@ -98,10 +99,18 @@ const suspension: AgencyAlert = {
   updatedAt: 0,
 };
 
+/** Durations from 56 to 59 seconds in a fixed, irregular order. */
+function uneven() {
+  let step = 0;
+  return () => 56_000 + ((step++ * 7) % 13) * 250;
+}
+
 describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)", (store) => {
   let now = NOW;
   let alerts: AgencyAlert[] = [];
   let sent: string[] = [];
+  /** How long each snapshot read takes, on the fake clock. */
+  let readTime: () => number = () => 0;
   /** Runs inside each push, while its run still holds the lease. */
   let duringSend: () => Promise<unknown> = async () => {};
   let repository: SubscriptionRepositoryService;
@@ -113,6 +122,7 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
     sent = [];
     evaluations = 0;
     duringSend = async () => {};
+    readTime = () => 0;
     const db = await createMemoryD1();
     repository = await Effect.runPromise(
       Effect.gen(function* () {
@@ -153,12 +163,16 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
     vi.spyOn(runtimeModule, "createAgencyRuntime").mockImplementation((provider, options) => ({
       ...createRuntime(provider, options),
       hasSnapshot: true,
-      getSnapshot: async () => ({
-        agencyId: provider.manifest.id,
-        generatedAt: now,
-        freshness: "live",
-        alerts: provider.manifest.id === "leased" ? alerts : [],
-      }),
+      getSnapshot: async () => {
+        const delay = provider.manifest.id === "leased" ? readTime() : 0;
+        if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
+        return {
+          agencyId: provider.manifest.id,
+          generatedAt: now,
+          freshness: "live",
+          alerts: provider.manifest.id === "leased" ? alerts : [],
+        };
+      },
     }));
     const dependencies = Layer.merge(
       Layer.succeed(SubscriptionRepository, repository),
@@ -314,6 +328,31 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
     expect(await isFree()).toBe(true);
   });
 
+  it("finishes a run whose lease release fails", async () => {
+    const acquire = repository.acquireEvaluationLease;
+    vi.spyOn(repository, "acquireEvaluationLease").mockImplementation((...claim) =>
+      acquire(...claim).pipe(
+        Effect.map((lease) =>
+          lease === null
+            ? lease
+            : {
+                ...lease,
+                release: () =>
+                  Effect.fail(new SubscriptionStorageError({ message: "storage unavailable" })),
+              },
+        ),
+      ),
+    );
+
+    await expect(fastTick()).resolves.toBeUndefined();
+
+    expect(sent).toHaveLength(1);
+    expect(logger.warn).toHaveBeenCalledWith(
+      "ProductionScheduler: evaluation lease not released",
+      expect.anything(),
+    );
+  });
+
   it("releases the lease when the run fails", async () => {
     vi.spyOn(agencyTaskRunner, "runJob").mockRejectedValue(new Error("job failed"));
 
@@ -324,12 +363,12 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
 
   it.each([
     { cadence: "fast", cron: ALERT_EVALUATION_CRON, patience: 35_000, attempts: 4 },
-    { cadence: "slow", cron: SLOW_ALERT_EVALUATION_CRON, patience: 115_000, attempts: 6 },
+    { cadence: "slow", cron: SLOW_ALERT_EVALUATION_CRON, patience: 315_000, attempts: 9 },
   ])(
     "has a $cadence run wait $patience ms, then give up its tick",
     async ({ cron, patience, attempts }) => {
       vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-      await abandonedRun(now);
+      const held = (await abandonedRun(now))!;
       const acquire = vi.spyOn(repository, "acquireEvaluationLease");
       let finished = false;
 
@@ -341,8 +380,82 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
 
       expect(evaluations).toBe(0);
       expect(acquire).toHaveBeenCalledTimes(attempts);
+
+      // A run that gave up leaves no claim to hold the next one back.
+      await Effect.runPromise(held.release());
+      await waitOut(fastTick);
+      expect(evaluations).toBe(1);
     },
   );
+
+  it.each([
+    { length: "56", duration: () => 56_000 },
+    { length: "58", duration: () => 58_000 },
+    // A fixed sequence spread over 56 to 59 seconds.
+    { length: "56 to 59", duration: uneven() },
+  ])(
+    "runs every slow tick while fast runs take $length seconds",
+    async ({ duration }) => {
+      vi.mocked(Date.now).mockRestore();
+      vi.useFakeTimers({ now: NOW - MINUTE, toFake: ["setTimeout", "clearTimeout", "Date"] });
+      readTime = duration;
+      const acquire = repository.acquireEvaluationLease;
+      let slowRuns = 0;
+      vi.spyOn(repository, "acquireEvaluationLease").mockImplementation((cursorId, ...rest) =>
+        acquire(cursorId, ...rest).pipe(
+          Effect.tap((lease) =>
+            Effect.sync(() => {
+              if (cursorId === "evaluate-slow-alerts" && lease !== null) slowRuns += 1;
+            }),
+          ),
+        ),
+      );
+      const cycles: Promise<void>[] = [];
+
+      for (let minute = 0; minute < 120; minute += 1) {
+        // The fast cron fires first on the quarter hour the two share.
+        cycles.push(fastTick());
+        if (minute % 15 === 0) cycles.push(slowTick());
+        await vi.advanceTimersByTimeAsync(MINUTE);
+      }
+      await vi.advanceTimersByTimeAsync(10 * MINUTE);
+      await Promise.all(cycles);
+
+      expect(slowRuns).toBe(8);
+    },
+    30_000,
+  );
+
+  it("holds fast runs back only while a slow run is waiting", async () => {
+    const take = (waitingUntil?: number) =>
+      Effect.runPromise(
+        repository.acquireEvaluationLease(CURSOR, now, EVALUATION_LEASE_MS, waitingUntil),
+      );
+    const holder = (await take())!;
+    expect(await take(now + MINUTE)).toBeNull();
+    await Effect.runPromise(holder.release());
+
+    // The lease is free, but promised to the waiting run.
+    expect(await take()).toBeNull();
+    const slow = (await take(now + MINUTE))!;
+    await Effect.runPromise(slow.release());
+    expect(await take()).not.toBeNull();
+  });
+
+  it.each([
+    { claim: "lapses with a run that stops waiting", waitingUntil: () => now + MINUTE },
+    { claim: "is withdrawn by a last attempt", waitingUntil: () => 0 },
+  ])("a waiting claim $claim", async ({ waitingUntil }) => {
+    const take = (claim?: number) =>
+      Effect.runPromise(repository.acquireEvaluationLease(CURSOR, now, EVALUATION_LEASE_MS, claim));
+    const holder = (await take())!;
+    expect(await take(now + MINUTE)).toBeNull();
+    expect(await take(waitingUntil())).toBeNull();
+    await Effect.runPromise(holder.release());
+
+    if (waitingUntil() > 0) now += MINUTE;
+    expect(await take()).not.toBeNull();
+  });
 
   it("runs a waiting tick as soon as the lease is released", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });

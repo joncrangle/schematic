@@ -414,6 +414,38 @@ describe("notification invocation query budget", () => {
     expect(summary.activePushesSent).toBe(1);
   });
 
+  it("takes the bookkeeping query back from a push that borrowed it", async () => {
+    const send = vi.fn(async () => ({ success: true, expired: false, statusCode: 201 }));
+    const f = await fixture(["one", "two"], send);
+    f.reset();
+    // Too few for a reservation unless the held query is lent to it.
+    const bounded = f.bounded(7);
+    const reserve = bounded.repository.reserveMutation!;
+    let isDrained = false;
+
+    await Effect.runPromiseExit(
+      f.evaluator.evaluateAndDispatch(snapshot, now, {
+        subscriptions: f.subscriptions,
+        repository: {
+          ...bounded.repository,
+          // Another agency takes every free query once the first push is done.
+          reserveMutation: () =>
+            Effect.suspend(() => {
+              if (!isDrained && send.mock.calls.length === 1) {
+                isDrained = true;
+                while (bounded.queryBudget.remaining > 0) bounded.queryBudget.consume();
+              }
+              return reserve();
+            }),
+        },
+      }),
+    );
+
+    expect(
+      await Effect.runPromise(f.repository.getDeliveriesForSubscriptions("fictional", ["two"])),
+    ).toEqual([expect.objectContaining({ status: "push_owed" })]);
+  });
+
   it("sends every recipient's current alert before any late push", async () => {
     const send = vi.fn(async (_subscription?: unknown, payload?: PushPayload) => {
       sent.push(`${payload?.data?.alertId}`);

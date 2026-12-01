@@ -118,6 +118,10 @@ interface Read {
   readonly held?: boolean;
   /** Runs the waiting writes before this read, as a slower, older evaluation would. */
   readonly releaseHeld?: boolean;
+  /** The rider's only favourite is a route no notice names. */
+  readonly unfavourited?: boolean;
+  /** Another evaluation rewrites the row just before its all-clear is claimed. */
+  readonly rewritten?: boolean;
   /** Every notice in a partial read comes from the source that cannot push. */
   readonly displayOnly?: boolean;
 }
@@ -199,6 +203,9 @@ async function replay(
               ? [closedWindow(now)]
               : subscription.commuteSchedules,
           locale: read.locale ?? subscription.locale,
+          ...(read.unfavourited
+            ? { favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "99" }] }
+            : {}),
         });
         const complete = snapshotOf(read.notices, now, reconcileUntimedNotices);
         const snapshot = read.partial
@@ -225,6 +232,10 @@ async function replay(
             claimDelivery: (claim) =>
               Effect.gen(function* () {
                 if (claim.alertId === read.refused) return false;
+                if (read.rewritten && claim.phase === "recovery") {
+                  const row = (yield* repo.getDelivery("sample", claim.alertId, "rider"))!;
+                  yield* repo.recordDeliveries([{ ...row, mergedAlertIds: ["newer"] }], now);
+                }
                 if (overlap) {
                   overlap = false;
                   yield* evaluator.evaluateAndDispatch(snapshot, now).pipe(Effect.orDie);
@@ -238,8 +249,10 @@ async function replay(
       }
       const status = (alertId: string) =>
         repo.getDelivery("sample", alertId, "rider").pipe(Effect.map((row) => row?.status));
+      const ledger = yield* repo.getDeliveriesForSubscriptions("sample", ["rider"]);
       return {
         pushes,
+        owed: ledger.filter((row) => row.status === "push_owed").length,
         attempted,
         texts,
         statuses: { closure: yield* status("closure"), detour: yield* status("detour") },
@@ -1327,11 +1340,147 @@ describe.each<Store>(["memory", "SQL"])("a feed that changes IDs (%s)", (store) 
     const sizes: number[] = [];
 
     const { pushes } = await replay(
-      [{ notices: copies }, { notices: [unrelated] }, { notices: [], minutes: 90 }],
+      // Two complete reads without the copies would trim a list that is not full.
+      [{ notices: copies }, { notices: [unrelated] }, { notices: [unrelated] }, { notices: [] }],
       { store, onBatch: (rows) => rows.forEach((r) => sizes.push(r.mergedAlertIds?.length ?? 0)) },
     );
 
-    expect(pushes).toEqual([["alert copy-0"], [], ["clear 15"]]);
+    expect(pushes).toEqual([["alert copy-0"], [], [], ["clear 15"]]);
     expect(Math.max(0, ...sizes)).toBeLessThanOrEqual(MERGED_ALERT_ID_LIMIT);
+  });
+});
+
+describe.each<Store>(["memory", "SQL"])("what may drop a merged copy (%s)", (store) => {
+  const identity = { namespace: "sample", value: "quarry" };
+  const copy = (id: string) => notice(id, { title: "Alpha", incidentIdentity: identity });
+  const [alpha, bravo] = [copy("closure"), copy("detour")];
+  const eased = { ...downgraded(bravo), title: "Delays: Alpha" };
+
+  it.each([
+    {
+      reads: "a partial read long after the copy went missing",
+      middle: [{ notices: [alpha] }, { notices: [alpha], partial: true }],
+    },
+    {
+      reads: "a partial read that is first to lack the copy",
+      middle: [{ notices: [alpha], partial: true }, { notices: [alpha] }],
+    },
+    {
+      reads: "complete reads in another language",
+      middle: [
+        { notices: [alpha], locale: "fr-CA" as const },
+        { notices: [alpha], locale: "fr-CA" as const },
+      ],
+    },
+  ])("keeps it through $reads", async ({ middle }) => {
+    const { pushes } = await replay(
+      [{ notices: [alpha, bravo] }, ...middle, { notices: [eased] }, { notices: [] }],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], [], [], ["clear 15"]]);
+  });
+});
+
+describe.each<Store>(["memory", "SQL"])("narrow guards (%s)", (store) => {
+  const day = 24 * 60;
+
+  it("claims no all-clear for a row rewritten since it was read", async () => {
+    const { pushes } = await replay(
+      [{ notices: [closure] }, { notices: [], rewritten: true }, { notices: [] }],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], ["clear 15"]]);
+  });
+
+  it("holds nothing for a route that is no longer a favourite", async () => {
+    const eased = downgraded(closure);
+
+    const { pushes } = await replay(
+      [
+        { notices: [closure] },
+        { notices: [eased], unfavourited: true },
+        { notices: [eased] },
+        { notices: [] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], [], []]);
+  });
+
+  it("keeps no all-clear for a held route removed outside the commute window", async () => {
+    const eased = downgraded(closure);
+
+    const { pushes } = await replay(
+      [
+        { notices: [closure] },
+        { notices: [eased], unfavourited: true, closed: true },
+        { notices: [eased] },
+        { notices: [] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], [], []]);
+  });
+
+  it("drops an owed push once newer wording of its notice was delivered", async () => {
+    const reworded = { ...closure, title: "No service: bridge" };
+
+    const { pushes } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        // The batch that would close the owed row never lands.
+        { notices: [reworded], held: true },
+        { notices: [downgraded(reworded)] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], ["alert closure"], []]);
+  });
+
+  it("closes an owed push unsent for eight days while its notice stays", async () => {
+    const { pushes, owed } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [downgraded(closure)], minutes: 9 * day },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], []]);
+    expect(owed).toBe(0);
+  });
+
+  it("closes an owed push missing from partial reads for a day", async () => {
+    const { pushes, owed } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [downgraded(detour)], partial: true, minutes: 25 * 60 },
+        { notices: [downgraded(closure)] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], [], []]);
+    expect(owed).toBe(0);
+  });
+
+  it("blocks the all-clear for a route that still owes a push", async () => {
+    const moved = { ...downgraded(detour), routeIds: ["20"] };
+
+    const { pushes } = await replay(
+      [
+        { notices: [closure] },
+        { notices: [closure, detour], rejected: true },
+        { notices: [moved], refused: "detour" },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], []]);
   });
 });

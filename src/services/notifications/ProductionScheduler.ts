@@ -113,12 +113,16 @@ const EVALUATION_CONCURRENCY = 6;
 const ALERT_HOST_CONCURRENCY = 4;
 /**
  * A run that finds the lease held tries again before giving up its tick, so runs that
- * start together take turns. The fast waits end before the next minute's tick; a slow
- * tick would otherwise wait another fifteen minutes, so it waits longer. Each attempt
- * spends one query.
+ * start together take turns. The fast waits end before the next minute's tick. A slow
+ * tick would otherwise wait another fifteen minutes, so it claims priority over fast
+ * runs and waits longer than a lease can last. Each attempt spends one query.
  */
 const FAST_LEASE_WAITS_MS: readonly number[] = [5_000, 10_000, 20_000];
-const SLOW_LEASE_WAITS_MS: readonly number[] = [5_000, 10_000, 20_000, 40_000, 40_000];
+const SLOW_LEASE_WAITS_MS: readonly number[] = [
+  5_000, 10_000, 20_000, 40_000, 60_000, 60_000, 60_000, 60_000,
+];
+/** A waiting claim lasts this long past its next attempt, then lapses with its run. */
+const LEASE_CLAIM_GRACE_MS = 10_000;
 /** Bound one cursor page while reserving room for ledger and outcome queries. */
 const WORKER_RECIPIENT_PAGE_SIZE = 50;
 
@@ -387,13 +391,20 @@ function withEvaluationLease<E>(
     reached: { count?: () => number },
   ) => Effect.Effect<void, E>,
 ): Effect.Effect<void, E | SubscriptionStorageError> {
+  const isSlow = cron === SLOW_ALERT_EVALUATION_CRON;
   const firstAttemptAt = Date.now();
   const attempt = (waits: readonly number[]): Effect.Effect<void, E | SubscriptionStorageError> =>
     Effect.suspend(() => {
       const startedAt = Date.now();
       const reached: { count?: () => number } = {};
+      // Fast runs stand aside until a waiting slow run's next attempt; its last claims nothing.
+      const waitingUntil = !isSlow
+        ? undefined
+        : waits[0] === undefined
+          ? 0
+          : startedAt + waits[0] + LEASE_CLAIM_GRACE_MS;
       return Effect.acquireUseRelease(
-        repository.acquireEvaluationLease(cursorId, startedAt, EVALUATION_LEASE_MS),
+        repository.acquireEvaluationLease(cursorId, startedAt, EVALUATION_LEASE_MS, waitingUntil),
         (lease) => {
           if (lease !== null) return run(lease, startedAt + EVALUATION_RUN_DEADLINE_MS, reached);
           const [wait, ...later] = waits;
@@ -422,7 +433,7 @@ function withEvaluationLease<E>(
               ),
       );
     });
-  return attempt(cron === SLOW_ALERT_EVALUATION_CRON ? SLOW_LEASE_WAITS_MS : FAST_LEASE_WAITS_MS);
+  return attempt(isSlow ? SLOW_LEASE_WAITS_MS : FAST_LEASE_WAITS_MS);
 }
 
 function runEvaluationCycleEffect(
