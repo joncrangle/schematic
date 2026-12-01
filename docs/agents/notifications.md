@@ -90,6 +90,18 @@ The replay places stations with the snapshot agency's station data and route
 mapping.
 The command's accepted pushes are hypothetical mock results.
 
+## Replaying a change against main
+
+To review a change to the evaluator, scheduler or subscription repository, replay it
+against `main` with the shared harness rather than building another one. It drives each
+commit's own scheduler and evaluator over in-memory SQLite with fictional agencies and
+reports false all-clears, lost and late pushes, stranded rows and load. It is a developer
+tool and never runs in CI. See [the replay README](../../scripts/replay/README.md).
+
+```sh
+bun run replay -- --base main --head HEAD --profile all --sequences 200
+```
+
 ## Production correlation
 
 Workers use `DB_NOTIFICATIONS`; local Miniflare and self-hosted
