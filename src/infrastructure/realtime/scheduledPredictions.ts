@@ -26,6 +26,7 @@ export interface PredictionIdentityOptions {
   readonly scheduledStops?: ReadonlyMap<string, ScheduledStopTime>;
   /** Present only for a feed that drops timetable repeats on trips absent from this set. */
   readonly trackedTripIds?: ReadonlySet<string>;
+  readonly coversServiceDate?: ScheduledStopLookup["coversServiceDate"];
   /** Present only for a feed whose trips need a stated delay to count as live. */
   readonly dropUndelayedTrips?: true;
 }
@@ -95,7 +96,8 @@ function lacksLiveEvidence(
     !missesPublishedSchedule(stop.departure)
   );
 }
-function repeatsTimetable(
+/** True for a repeat of the timetable, or a call no published timetable could rule one out for. */
+function mayRepeatTimetable(
   stop: ReturnType<typeof readLiveStopUpdate>,
   event: NonNullable<ReturnType<typeof absoluteEvent>>,
   trip: ReturnType<typeof decodeTripDescriptor>,
@@ -118,8 +120,9 @@ function repeatsTimetable(
         : (scheduled?.arrivalTime ?? scheduled?.departureTime);
   }
   return (
-    scheduledTime !== undefined &&
-    Math.abs(event.predictedTime! - scheduledTime) <= SCHEDULE_ECHO_TOLERANCE_MS
+    options.coversServiceDate?.(event.predictedTime!, trip.startDate, scheduledTime) === false ||
+    (scheduledTime !== undefined &&
+      Math.abs(event.predictedTime! - scheduledTime) <= SCHEDULE_ECHO_TOLERANCE_MS)
   );
 }
 export function liveStopPrediction(
@@ -136,7 +139,7 @@ export function liveStopPrediction(
   if (absolute) {
     if (
       lacksLiveEvidence(stop, trip.tripId, options) &&
-      repeatsTimetable(stop, absolute, trip, options)
+      mayRepeatTimetable(stop, absolute, trip, options)
     )
       return undefined;
     return {
@@ -175,6 +178,7 @@ export function liveStopPrediction(
 }
 export interface SchedulePreparationOptions extends PredictionIdentityOptions {
   readonly scheduleOnlyPredictions?: "drop" | "drop-undelayed-trips";
+  readonly dropOutsideScheduleDates?: true;
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
   readonly emptyTripUpdates?: "error";
   readonly tripRoutes?: ReadonlyMap<string, import("~/domain/surface/boarding").TripRoute>;
@@ -235,6 +239,9 @@ export function prepareScheduledPredictions(
       stopAliases,
       tripDirectionExtension: options.tripDirectionExtension,
       trackedTripIds: options.trackedTripIds,
+      coversServiceDate: options.dropOutsideScheduleDates
+        ? options.getScheduledStopTimes?.coversServiceDate
+        : undefined,
       ...(options.scheduleOnlyPredictions === "drop-undelayed-trips"
         ? { dropUndelayedTrips: true as const }
         : {}),

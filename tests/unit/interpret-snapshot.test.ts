@@ -5234,3 +5234,53 @@ describe("merged copies keep each copy's station scope", () => {
     },
   );
 });
+
+describe("a declared minimum severity", () => {
+  const station = {
+    id: "orchard",
+    name: "Orchard",
+    lines: ["R1"],
+    platformIds: ["orchard-east", "orchard-west"],
+    lat: 43.5,
+    lon: -79.5,
+  };
+  const interpret = (alert: Partial<GenericAlert>, minimumSeverity?: "severe") => {
+    const { manifest } = makeTestProvider({ alertInterpretation: { minimumSeverity } });
+    return interpretSnapshot(
+      feed([{ id: "notice", title: "Notice", startsAt: NOW - 1_000, updatedAt: NOW, ...alert }]),
+      { agencyId: manifest.id, manifest, now: NOW, stationIndex: [station] },
+    ).alerts[0]!;
+  };
+
+  it.each<[string, Partial<GenericAlert>, AgencyAlert["severity"]]>([
+    ["no effect", {}, "normal"],
+    ["a bland effect", { effect: "ADDITIONAL_SERVICE" }, "normal"],
+    [
+      "restoration wording",
+      { effect: "OTHER_EFFECT", title: "Service has resumed" },
+      "normal",
+    ],
+    [
+      "one closed platform",
+      { effect: "NO_SERVICE", affectedStations: ["orchard-east"] },
+      "degraded",
+    ],
+  ])("raises a notice with %s to a severe suspension", (_, alert, otherwise) => {
+    expect(interpret(alert).severity).toBe(otherwise);
+    expect(interpret(alert, "severe")).toMatchObject({ kind: "suspension", severity: "severe" });
+  });
+
+  it("keeps the published detour label", () => {
+    expect(interpret({ effect: "DETOUR" }, "severe")).toMatchObject({
+      severity: "severe",
+      serviceChange: "detour",
+    });
+  });
+
+  it.each<[string, Partial<GenericAlert>, Partial<AgencyAlert>]>([
+    ["a trip-only notice", { tripScoped: true }, { scope: "trip", severity: "degraded" }],
+    ["an upcoming notice", { startsAt: NOW + 60_000 }, { kind: "upcoming", severity: "normal" }],
+  ])("leaves %s capped", (_, alert, expected) => {
+    expect(interpret(alert, "severe")).toMatchObject(expected);
+  });
+});

@@ -200,8 +200,28 @@
         "feedStopIds": [
           "f1b66338-7ec5-40b9-8b65-e0d9a2c98895"
         ]
+      },
+      {
+        "agencyId": "champaign-urbana-mtd",
+        "stationName": "Illinois Terminal",
+        "stationId": "illinois-terminal",
+        "feedStopIds": [
+          "IT:1",
+          "IT:2",
+          "IT:5"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "champaign-urbana-mtd": {
+        "dx": -120,
+        "dy": -30
+      },
+      "amtrak": {
+        "dx": 49.65,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-charlottesville",

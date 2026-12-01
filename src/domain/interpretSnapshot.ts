@@ -238,6 +238,17 @@ function classifyAlert(
   options: InterpretSnapshotOptions,
   baselineRules: readonly AlertInterpretationRule[],
 ): AlertClassification {
+  const evidence = classifyEvidence(alert, options, baselineRules);
+  return interpretationConfig(options).minimumSeverity === "severe"
+    ? { ...evidence, kind: "suspension", severity: "severe" }
+    : evidence;
+}
+
+function classifyEvidence(
+  alert: GenericAlert,
+  options: InterpretSnapshotOptions,
+  baselineRules: readonly AlertInterpretationRule[],
+): AlertClassification {
   const structured = structuredEffect(alert.effect);
 
   // When an alert only closes a subset of platforms at multi-platform stations
@@ -429,6 +440,9 @@ function interpretationConfig(options: InterpretSnapshotOptions): AlertInterpret
       options.rules ??
       options.interpretation?.rules ??
       options.manifest?.alertInterpretation?.rules,
+    minimumSeverity:
+      options.interpretation?.minimumSeverity ??
+      options.manifest?.alertInterpretation?.minimumSeverity,
     routeIdNormalization:
       options.routeIdNormalization ??
       options.interpretation?.routeIdNormalization ??

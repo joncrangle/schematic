@@ -44,6 +44,8 @@ export const REGION_KEYS: Readonly<Record<string, Readonly<Record<string, PlainT
       tn: "Tennessee",
       ca: "California",
       va: "Virginia",
+||||||| b5405d55
+      il: "Illinois",
     },
   };
 

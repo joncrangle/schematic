@@ -15,7 +15,10 @@ const files = {
     "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\nS,1,1,1,1,1,1,1,20260101,20261231\n",
   "calendar_dates.txt": "service_id,date,exception_type\nS,20261026,2\n",
 };
-import type { ScheduleArtifact } from "~/infrastructure/gtfs/schedules/artifacts";
+import {
+  publishedServiceDates,
+  type ScheduleArtifact,
+} from "~/infrastructure/gtfs/schedules/artifacts";
 async function lookupFor(route: ScheduleArtifact, now: string) {
   const bytes = new TextEncoder().encode(JSON.stringify({ ...route, agencyId: "sample" }));
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (x) =>
@@ -24,7 +27,13 @@ async function lookupFor(route: ScheduleArtifact, now: string) {
   return createStaticScheduleResolver({
     catalog: {
       version: 1,
-      agencies: { sample: { sourceHash: "x", routes: { R: [{ hash, bytes: bytes.length }] } } },
+      agencies: {
+        sample: {
+          sourceHash: "x",
+          serviceDates: publishedServiceDates(Object.values(route.services))!,
+          routes: { R: [{ hash, bytes: bytes.length }] },
+        },
+      },
     },
     cache: createVersionedAssetCache({ readAsset: async () => new Response(bytes) }),
   })("sample", "America/Toronto", () => Date.parse(now));
@@ -369,4 +378,194 @@ it("rejects a guarded header-only trip feed before stop filters can imply a live
     ),
   ).rejects.toThrow("upstream feed is empty");
   expect(await Effect.runPromise(prepareScheduledPredictions(bytes, {}))).toMatchObject({});
+});
+
+/** One untracked, delay-free prediction per trip unless the case says otherwise. */
+function untrackedFeed(time: number, startDate: string | undefined) {
+  const trips = [
+    { id: "T" },
+    { id: "renumbered" },
+    { id: "new-route", route: "R2" },
+    { id: "tracked" },
+    { id: "delayed", delay: 90 },
+    { id: "off-timetable", published: time - 120_000 },
+  ];
+  return encodeFeed(
+    time / 1000,
+    trips.map(({ id, route = "R", delay, published }) => {
+      const event = concatBuffers(
+        encodeVarintField(2, time / 1000 + 300),
+        ...(delay === undefined ? [] : [encodeSignedVarintField(1, delay)]),
+        ...(published === undefined ? [] : [encodeVarintField(4, published / 1000)]),
+      );
+      const descriptor = concatBuffers(
+        encodeString(1, id),
+        encodeString(5, route),
+        ...(startDate ? [encodeString(3, startDate)] : []),
+      );
+      const stop = concatBuffers(
+        encodeVarintField(1, 1),
+        encodeMessage(3, event),
+        encodeString(4, "P"),
+      );
+      const update = concatBuffers(encodeMessage(1, descriptor), encodeMessage(2, stop));
+      return encodeMessage(2, concatBuffers(encodeString(1, id), encodeMessage(3, update)));
+    }),
+  );
+}
+
+const PROVEN = ["delayed", "off-timetable", "tracked"];
+const EVERY = ["T", "delayed", "new-route", "off-timetable", "renumbered", "tracked"];
+
+it.each([
+  ["after the last published date", "2027-01-05T15:00:00Z", "20270105", PROVEN],
+  ["after it, without a start date", "2027-01-01T15:00:00Z", undefined, PROVEN],
+  ["on the last published date", "2026-12-31T15:00:00Z", "20261231", EVERY],
+])("keeps only proven live calls %s when none can be matched", async (_, now, startDate, kept) => {
+  const route = (await compileGtfsSchedules([gtfsZip(files)])).get("R")!;
+  const bytes = untrackedFeed(Date.parse(now), startDate);
+  const options = await Effect.runPromise(
+    prepareScheduledPredictions(bytes, {
+      trackedTripIds: new Set(["tracked"]),
+      dropOutsideScheduleDates: true,
+      getScheduledStopTimes: await lookupFor(route, now),
+    }),
+  );
+  for (const trips of [
+    decodeGtfsRealtimeSync(bytes, options).tripUpdates,
+    decodeStationTripUpdates(bytes, new Set(["P"]), undefined, options),
+  ])
+    expect(trips.map((trip) => trip.tripId).sort()).toEqual(kept);
+});
+
+it("bounds each agency by its own published dates on a shared resolver", async () => {
+  const resolver = createStaticScheduleResolver({
+    catalog: {
+      version: 1,
+      agencies: Object.fromEntries(
+        (
+          [
+            ["lapsed", "20260101", "20260131"],
+            ["current", "20260101", "20261231"],
+          ] as const
+        ).map(([id, from, to]) => [
+          id,
+          { sourceHash: "x", serviceDates: { from, to }, routes: {} },
+        ]),
+      ),
+    },
+    cache: createVersionedAssetCache({ readAsset: async () => new Response() }),
+  });
+  const time = Date.parse("2026-06-01T16:00:00Z");
+  const covers = (agencyId: string) =>
+    resolver(agencyId, "America/Toronto", () => time).coversServiceDate!(time);
+
+  expect([covers("lapsed"), covers("current")]).toEqual([false, true]);
+});
+
+it("dates published service by the days that run, not by an empty weekly range", () => {
+  expect(
+    publishedServiceDates([
+      {
+        start: "20260101",
+        end: "20261231",
+        days: "0000000",
+        exceptions: { "20260302": 1, "20260309": 1, "20260601": 2 },
+      },
+    ]),
+  ).toEqual({ from: "20260302", to: "20260309" });
+});
+
+/** Whether one untracked, delay-free departure survives against a board spanning `from` to `to`. */
+async function shown(call: {
+  from: string;
+  to: string;
+  predicted: string;
+  trip?: string;
+  startDate?: string;
+}) {
+  const board = {
+    ...files,
+    "calendar.txt": files["calendar.txt"].replace("20260101,20261231", `${call.from},${call.to}`),
+  };
+  const route = (await compileGtfsSchedules([gtfsZip(board)])).get("R")!;
+  const time = Date.parse(call.predicted) / 1000;
+  const descriptor = concatBuffers(
+    encodeString(1, call.trip ?? "T"),
+    encodeString(5, "R"),
+    ...(call.startDate ? [encodeString(3, call.startDate)] : []),
+  );
+  const stop = concatBuffers(
+    encodeVarintField(1, 1),
+    encodeMessage(3, encodeVarintField(2, time)),
+    encodeString(4, "P"),
+  );
+  const update = concatBuffers(encodeMessage(1, descriptor), encodeMessage(2, stop));
+  const bytes = encodeFeed(time, [
+    encodeMessage(2, concatBuffers(encodeString(1, "E"), encodeMessage(3, update))),
+  ]);
+  const options = await Effect.runPromise(
+    prepareScheduledPredictions(bytes, {
+      trackedTripIds: new Set(),
+      dropOutsideScheduleDates: true,
+      getScheduledStopTimes: await lookupFor(route, call.predicted),
+    }),
+  );
+  return decodeGtfsRealtimeSync(bytes, options).tripUpdates.length === 1;
+}
+
+// T departs at 25:01, so its last run is 01:01 Toronto time on the day after the board ends.
+const year = { from: "20260101", to: "20261231" };
+const unmatched = { trip: "renumbered" };
+
+it.each([
+  ["a late run past the last date's midnight", year, "2027-01-01T06:03:00Z", {}, true],
+  ["a timetable repeat past that midnight", year, "2027-01-01T06:01:00Z", {}, false],
+  ["an unmatched call past that midnight", year, "2027-01-01T06:03:00Z", unmatched, false],
+  ["a late evening on the last date", year, "2027-01-01T04:30:00Z", unmatched, true],
+  [
+    "a start date inside the board",
+    year,
+    "2027-01-01T20:00:00Z",
+    { ...unmatched, startDate: "20261231" },
+    true,
+  ],
+  [
+    "a start date past the board",
+    year,
+    "2027-01-01T04:30:00Z",
+    { ...unmatched, startDate: "20270101" },
+    false,
+  ],
+  [
+    "a start date before the board",
+    { from: "20260601", to: "20261231" },
+    "2026-06-01T16:00:00Z",
+    { ...unmatched, startDate: "20260531" },
+    false,
+  ],
+  [
+    "the day before the first date",
+    { from: "20260601", to: "20261231" },
+    "2026-05-31T16:00:00Z",
+    unmatched,
+    false,
+  ],
+  ["the first date", { from: "20260601", to: "20261231" }, "2026-06-01T16:00:00Z", unmatched, true],
+  [
+    "the hour after midnight when clocks fall back next day",
+    { from: "20260101", to: "20261031" },
+    "2026-11-01T04:30:00Z",
+    unmatched,
+    false,
+  ],
+  [
+    "the last hour when clocks spring forward next day",
+    { from: "20260101", to: "20260307" },
+    "2026-03-08T04:30:00Z",
+    unmatched,
+    true,
+  ],
+])("judges %s by its service day", async (_, board, predicted, call, expected) => {
+  expect(await shown({ ...board, predicted, ...call })).toBe(expected);
 });

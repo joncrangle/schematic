@@ -48,6 +48,41 @@ function serviceEpoch(id: string, timezone: string): number {
   }
   return noon - 12 * 3600000;
 }
+/** A call this near its matched time belongs to that trip's service day, even past midnight. */
+const MATCHED_CALL_REACH_MS = 6 * 3600000;
+
+function localDateId(time: number, timezone: string): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  })
+    .format(time)
+    .replaceAll("-", "");
+}
+
+function localMidnight(id: string, timezone: string): number {
+  const epoch = serviceEpoch(id, timezone);
+  // Noon minus twelve hours is an hour off midnight on the days the clocks change.
+  const hour = new Intl.DateTimeFormat("en-GB", {
+    timeZone: timezone,
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).format(epoch);
+  return epoch + (hour === "23" ? 3600000 : hour === "01" ? -3600000 : 0);
+}
+
+/** The instants the published dates span, resolved once rather than for every call. */
+function publishedWindow(dates: { from: string; to: string }, timezone: string) {
+  const after = serviceDate(dates.to)!;
+  after.setUTCDate(after.getUTCDate() + 1);
+  return {
+    first: localMidnight(dates.from, timezone),
+    end: localMidnight(dateId(after), timezone),
+  };
+}
+
 function frequencyOffset(
   variant: ScheduleVariant,
   request: ScheduledStopRequest,
@@ -68,101 +103,114 @@ export function createStaticScheduleResolver(options: {
   cache: VersionedAssetCache;
 }): (agencyId: string, timezone: string, now: () => number) => ScheduledStopLookup {
   const catalog = Schema.decodeUnknownSync(ScheduleCatalogSchema)(options.catalog);
-  return (agencyId, timezone, now) => (requests) =>
-    Effect.tryPromise(async () => {
-      const agency = catalog.agencies[agencyId];
-      if (!agency) throw new Error("Static schedule generation missing");
-      const today = new Intl.DateTimeFormat("en-CA", {
-        timeZone: timezone,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-      })
-        .format(now())
-        .replaceAll("-", "");
-      const day = serviceDate(today)!;
-      day.setUTCDate(day.getUTCDate() - 1);
-      const defaults = [today, dateId(day)];
-      const result = new Map<string, ScheduledStopTime>();
-      // Group reads so one feed cannot start an unbounded number of asset operations.
-      const groups = new Map<
-        string,
-        {
-          ref: { hash: string; bytes: number };
-          route: string;
-          bucket: number;
-          requests: ScheduledStopRequest[];
-        }
-      >();
-      for (const request of requests) {
-        if (!Object.hasOwn(agency.routes, request.routeId)) continue;
-        const refs = agency.routes[request.routeId];
-        if (!refs?.length) continue;
-        const bucket = scheduleBucket(request.tripId, refs.length),
-          ref = refs[bucket],
-          path = scheduleAssetPath(agencyId, ref.hash);
-        const group = groups.get(path) ?? {
-          ref,
-          route: request.routeId,
-          bucket,
-          requests: [] as ScheduledStopRequest[],
-        };
-        group.requests.push(request);
-        groups.set(path, group);
-      }
-      const pending = [...groups.entries()];
-      // Asset binding reads share the internal-services budget, separate from upstream HTTP fetches.
-      if (pending.length > 256) throw new Error("Static schedule request exceeds shard budget");
-      await Promise.all(
-        Array.from({ length: Math.min(4, pending.length) }, async () => {
-          while (pending.length) {
-            const [path, group] = pending.pop()!;
-            const data = await options.cache.load(path, group.ref, (value) => {
-              const artifact = Schema.decodeUnknownSync(ScheduleArtifactSchema)(value);
-              if (
-                artifact.agencyId !== agencyId ||
-                artifact.routeId !== group.route ||
-                artifact.bucket !== group.bucket
-              )
-                throw new Error("Static schedule scope mismatch");
-              return artifact;
-            });
-            for (const request of group.requests) {
-              const matches: ScheduledStopTime[] = [];
-              for (const variant of Object.hasOwn(data.trips, request.tripId)
-                ? data.trips[request.tripId]
-                : []) {
-                const offset = frequencyOffset(variant, request);
-                if (offset === undefined) continue;
-                const call = variant.calls.find(
-                  (c) =>
-                    c[0] === request.stopSequence && (!request.stopId || c[1] === request.stopId),
-                );
-                if (!call || !call[4]) continue;
-                for (const date of request.startDate ? [request.startDate] : defaults) {
-                  if (
-                    !data.services[variant.service] ||
-                    !serviceRunsOn(data.services[variant.service], date)
-                  )
-                    continue;
-                  const epoch = serviceEpoch(date, timezone);
-                  const arrivalTime =
-                    call[2] === null ? undefined : epoch + (call[2] + offset) * 1000;
-                  const departureTime =
-                    call[3] === null ? undefined : epoch + (call[3] + offset) * 1000;
-                  if (
-                    !request.startDate &&
-                    Math.abs((departureTime ?? arrivalTime ?? 0) - now()) > 12 * 3600000
-                  )
-                    continue;
-                  matches.push({ stopId: call[1], arrivalTime, departureTime });
-                }
-              }
-              if (matches.length === 1) result.set(scheduledStopKey(request), matches[0]);
-            }
+  const windows = new Map<string, ReturnType<typeof publishedWindow>>();
+  return (agencyId, timezone, now) => {
+    const lookup: ScheduledStopLookup = (requests) =>
+      Effect.tryPromise(async () => {
+        const agency = catalog.agencies[agencyId];
+        if (!agency) throw new Error("Static schedule generation missing");
+        const today = localDateId(now(), timezone);
+        const day = serviceDate(today)!;
+        day.setUTCDate(day.getUTCDate() - 1);
+        const defaults = [today, dateId(day)];
+        const result = new Map<string, ScheduledStopTime>();
+        // Group reads so one feed cannot start an unbounded number of asset operations.
+        const groups = new Map<
+          string,
+          {
+            ref: { hash: string; bytes: number };
+            route: string;
+            bucket: number;
+            requests: ScheduledStopRequest[];
           }
-        }),
-      );
-      return result;
+        >();
+        for (const request of requests) {
+          if (!Object.hasOwn(agency.routes, request.routeId)) continue;
+          const refs = agency.routes[request.routeId];
+          if (!refs?.length) continue;
+          const bucket = scheduleBucket(request.tripId, refs.length),
+            ref = refs[bucket],
+            path = scheduleAssetPath(agencyId, ref.hash);
+          const group = groups.get(path) ?? {
+            ref,
+            route: request.routeId,
+            bucket,
+            requests: [] as ScheduledStopRequest[],
+          };
+          group.requests.push(request);
+          groups.set(path, group);
+        }
+        const pending = [...groups.entries()];
+        // Asset binding reads share the internal-services budget, separate from upstream HTTP fetches.
+        if (pending.length > 256) throw new Error("Static schedule request exceeds shard budget");
+        await Promise.all(
+          Array.from({ length: Math.min(4, pending.length) }, async () => {
+            while (pending.length) {
+              const [path, group] = pending.pop()!;
+              const data = await options.cache.load(path, group.ref, (value) => {
+                const artifact = Schema.decodeUnknownSync(ScheduleArtifactSchema)(value);
+                if (
+                  artifact.agencyId !== agencyId ||
+                  artifact.routeId !== group.route ||
+                  artifact.bucket !== group.bucket
+                )
+                  throw new Error("Static schedule scope mismatch");
+                return artifact;
+              });
+              for (const request of group.requests) {
+                const matches: ScheduledStopTime[] = [];
+                for (const variant of Object.hasOwn(data.trips, request.tripId)
+                  ? data.trips[request.tripId]
+                  : []) {
+                  const offset = frequencyOffset(variant, request);
+                  if (offset === undefined) continue;
+                  const call = variant.calls.find(
+                    (c) =>
+                      c[0] === request.stopSequence && (!request.stopId || c[1] === request.stopId),
+                  );
+                  if (!call || !call[4]) continue;
+                  for (const date of request.startDate ? [request.startDate] : defaults) {
+                    if (
+                      !data.services[variant.service] ||
+                      !serviceRunsOn(data.services[variant.service], date)
+                    )
+                      continue;
+                    const epoch = serviceEpoch(date, timezone);
+                    const arrivalTime =
+                      call[2] === null ? undefined : epoch + (call[2] + offset) * 1000;
+                    const departureTime =
+                      call[3] === null ? undefined : epoch + (call[3] + offset) * 1000;
+                    if (
+                      !request.startDate &&
+                      Math.abs((departureTime ?? arrivalTime ?? 0) - now()) > 12 * 3600000
+                    )
+                      continue;
+                    matches.push({ stopId: call[1], arrivalTime, departureTime });
+                  }
+                }
+                if (matches.length === 1) result.set(scheduledStopKey(request), matches[0]);
+              }
+            }
+          }),
+        );
+        return result;
+      });
+    return Object.assign(lookup, {
+      coversServiceDate: (time: number, startDate?: string, scheduledTime?: number) => {
+        const dates = catalog.agencies[agencyId]?.serviceDates;
+        if (!dates) return false;
+        if (startDate && serviceDate(startDate))
+          return startDate >= dates.from && startDate <= dates.to;
+        const key = `${agencyId} ${timezone}`;
+        const window = windows.get(key) ?? publishedWindow(dates, timezone);
+        windows.set(key, window);
+        if (time < window.first) return false;
+        // An undated call past the last date still belongs to it when its trip matched nearby.
+        return (
+          time < window.end ||
+          (scheduledTime !== undefined && Math.abs(time - scheduledTime) <= MATCHED_CALL_REACH_MS)
+        );
+      },
     });
+  };
 }

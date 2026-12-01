@@ -22,6 +22,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BUS Mont-Tremblant | [Ville de Mont-Tremblant / Zenbus](<https://vdmt.ca/services/transport-en-commun>) | Aucune licence explicite de réutilisation des données n'a été trouvée. Les horaires et les données en temps réel sont attribués à la Ville de Mont-Tremblant et à son fournisseur de données Zenbus. |
 | Calgary Transit | [Calgary Transit / The City of Calgary](<https://data.calgary.ca/Transportation-Transit/Calgary-Transit-Scheduling-Data/npk7-z3bj>) | Contains information licensed under the Open Government Licence – City of Calgary. |
 | BC Transit Campbell River | [BC Transit Campbell River](<https://www.bctransit.com/campbell-river/>) | BC Transit Open Data Terms of Use |
+| Champaign-Urbana MTD | [Champaign-Urbana Mass Transit District](<https://developer.mtd.org/>) | Data provided by Champaign-Urbana Mass Transit District. Used under its developer terms of use, which grant a limited, revocable licence. |
 | BC Transit Clearwater | [BC Transit Clearwater](<https://www.bctransit.com/clearwater/>) | BC Transit Open Data Terms of Use |
 | CobbLinc | [CobbLinc (Cobb County, GA)](<https://www.cobbcounty.gov/transportation/cobblinc>) | Published by CobbLinc (Cobb County, GA). No explicit open-data licence was found. |
 | Codiac Transpo | [Codiac Transpo / City of Moncton](<https://www.codiactranspo.ca/>) | Official City transit data and TripSpark MyRide. No explicit reuse licence was found for the live API; attribution is provided on a best-effort basis. |

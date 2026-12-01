@@ -1,0 +1,122 @@
+{
+  "id": "champaign-urbana-mtd",
+  "name": "Champaign-Urbana MTD",
+  "shortName": "MTD",
+  "serviceArea": "Champaign, Urbana and Savoy",
+  "brandColor": "#006991",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "il"
+  },
+  "bounds": [
+    {
+      "minLat": 40.04,
+      "maxLat": 40.16,
+      "minLon": -88.33,
+      "maxLon": -88.15
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Illinois Terminal",
+      "lat": 40.115698,
+      "lon": -88.241092
+    },
+    {
+      "name": "Illini Union",
+      "lat": 40.110381,
+      "lon": -88.227409
+    },
+    {
+      "name": "Lincoln Square",
+      "lat": 40.111875,
+      "lon": -88.207525
+    }
+  ],
+  "popularSurfaceRoutes": ["ILLINI", "YELLOW", "GREEN", "TEAL", "SILVER", "GOLD", "ORANGE"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Champaign-Urbana Mass Transit District",
+    "url": "https://developer.mtd.org/",
+    "license": "Data provided by Champaign-Urbana Mass Transit District. Used under its developer terms of use, which grant a limited, revocable licence.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Champaign-Urbana MTD GTFS",
+        "url": "https://developer.mtd.org/gtfs/google_transit.zip",
+        "cacheFileName": "champaign-urbana-mtd-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#006991",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfs-rt.mtd.org/vehicle-positions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfs-rt.mtd.org/trip-updates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop",
+        "dropOutsideScheduleDates": true,
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfs-rt.mtd.org/service-alerts",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["YELLOW", "RED", "LAVENDER", "GREEN", "GREY", "TEAL", "ILLINI"],
+    "minimumSeverity": "severe",
+    "inclusiveEndDates": true,
+    "rules": [
+      {
+        "match": {
+          "textIncludes": [
+            "detour",
+            "detours",
+            "detoured",
+            "reroute",
+            "reroutes",
+            "rerouted",
+            "rerouting"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
+    "routeIdNormalization": {
+      "wholeWordRouteIds": true,
+      "extractPattern": "^([A-Z]+?)(?:HOPPER|EXPRESS|LIMITED|ALTERNATE|ALT|EVENING|SATURDAY|SUNDAY|LATENIGHT|ROUTE|LINE|BUS)*(?: .*)?$"
+    }
+  }
+}

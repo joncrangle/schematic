@@ -3,6 +3,10 @@
   "agencies": {
     "cobblinc": {
       "sourceHash": "bdd1d66fa58b571ce7061201f9ba2f562c12766bb142b201e4b4e6f57844a40f",
+      "serviceDates": {
+        "from": "20261020",
+        "to": "20270327"
+      },
       "routes": {
         "10": [
           {
@@ -100,6 +104,10 @@
     },
     "culver-citybus": {
       "sourceHash": "130ae0ac7d4b15fe4d57a33c232289cb40fb55cf158be616427cfd5efac66081",
+      "serviceDates": {
+        "from": "20260713",
+        "to": "20261213"
+      },
       "routes": {
         "1": [
           {
@@ -321,6 +329,10 @@
     },
     "exo": {
       "sourceHash": "572973ecdde66a37801b4d11bc1c690e2aaf4323dfe74d923f0505ec2942cddd",
+      "serviceDates": {
+        "from": "20261026",
+        "to": "20270103"
+      },
       "routes": {
         "citcrc:104": [
           {
@@ -2316,6 +2328,10 @@
     },
     "fairfax-connector": {
       "sourceHash": "4319be459eca97c2177e0ba480c23f36d78f2aefbd56666db07a69b04d26cf20",
+      "serviceDates": {
+        "from": "20261114",
+        "to": "20280930"
+      },
       "routes": {
         "101": [
           {
@@ -3073,6 +3089,10 @@
     },
     "goapex": {
       "sourceHash": "ba5c0a8460f83d5a5f4d1237edd85c301d33d2d3bd588dedd6711664bb986021",
+      "serviceDates": {
+        "from": "20261107",
+        "to": "20270827"
+      },
       "routes": {
         "GA1": [
           {
@@ -3088,6 +3108,10 @@
     },
     "pasadena-transit": {
       "sourceHash": "8c95473d32fc742896603caac51d1178cc1b65665c7ec5c160c32edb8e559ee4",
+      "serviceDates": {
+        "from": "20261127",
+        "to": "20271231"
+      },
       "routes": {
         "10": [
           {
@@ -3185,6 +3209,10 @@
     },
     "rmwb": {
       "sourceHash": "e5d86d669e7dee7dd10d5e42f3bde95085faf8c9b2cb28789f466eff15d8a33a",
+      "serviceDates": {
+        "from": "20260821",
+        "to": "20261210"
+      },
       "routes": {
         "100_WWAM": [
           {
@@ -3446,6 +3474,10 @@
     },
     "rtl": {
       "sourceHash": "5bf4162dd6ee424b37c8b59ea4b6997fc1ab7b2fd6b8e6990e92bb41bd0a986f",
+      "serviceDates": {
+        "from": "20261016",
+        "to": "20270103"
+      },
       "routes": {
         "1": [
           {
@@ -6071,6 +6103,10 @@
     },
     "samtrans": {
       "sourceHash": "5b420e7ce20cec3ea4a75dfa3826521310bff775d9e7e82ed76bc24b2d67eb40",
+      "serviceDates": {
+        "from": "20260920",
+        "to": "20270109"
+      },
       "routes": {
         "10": [
           {
@@ -6906,6 +6942,10 @@
     },
     "tri-rail": {
       "sourceHash": "bb4c84498eb8dd525982d0939939db39c5f21fbd373f7bb3ac48675e1b3e8559",
+      "serviceDates": {
+        "from": "20240812",
+        "to": "20271231"
+      },
       "routes": {
         "1": [
           {
@@ -6923,6 +6963,10 @@
     },
     "wego": {
       "sourceHash": "2d09a7d93339db6443665e48922e083a646a301cfca98e7bf6ac0ad15d9fc6e5",
+      "serviceDates": {
+        "from": "20261004",
+        "to": "20270102"
+      },
       "routes": {
         "3": [
           {

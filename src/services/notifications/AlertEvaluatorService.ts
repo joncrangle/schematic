@@ -1064,9 +1064,11 @@ export function createLiveAlertEvaluatorService(
               emit({ stage: "complete", summary, elapsedMs: Date.now() - startedAt });
               return summary;
             };
+            // An empty board from a source that must never be empty proves no end.
+            const isEmptyBoard = snapshot.emptyBoard === true && snapshot.alerts.length === 0;
             if (snapshot.freshness !== "live" && !isPartialRead) {
               emit({ stage: "skip", reason: "snapshot-not-live" });
-              return completeUnevaluated();
+              if (!isEmptyBoard) return completeUnevaluated();
             }
             const isPastDeadline = () =>
               evaluationOptions.deadline !== undefined && Date.now() >= evaluationOptions.deadline;
@@ -1204,6 +1206,40 @@ export function createLiveAlertEvaluatorService(
                 ),
               ),
             );
+            // Nothing recovers on an empty board, but a notice published again is new, so
+            // the delivered rows are held like any row whose incident has left the feed.
+            if (isEmptyBoard && snapshot.freshness !== "live") {
+              const holdOutstanding = Effect.gen(function* () {
+                const outstanding = yield* findOutstandingIds;
+                if (outstanding.size === 0) return;
+                const recipients = (
+                  evaluationOptions.subscriptions ?? (yield* repository.getActiveSubscriptions())
+                ).filter((sub) => outstanding.has(sub.id) && inSelectedLocale(sub));
+                const stored = yield* repository.getDeliveriesForSubscriptions(
+                  snapshot.agencyId,
+                  recipients.map((sub) => sub.id),
+                );
+                const held = stored
+                  .filter(
+                    (row) =>
+                      row.status === "active_sent" &&
+                      row.lapsedSince === undefined &&
+                      !isTitleRow(row),
+                  )
+                  .map((row) => ({ ...row, lapsedSince: now }));
+                if (held.length > 0) yield* repository.recordDeliveries(held, now);
+              }).pipe(
+                Effect.catchTag("SubscriptionStorageError", () =>
+                  Effect.sync(() =>
+                    logger.warn("AlertEvaluator: outstanding deliveries not held", {
+                      agencyId: snapshot.agencyId,
+                    }),
+                  ),
+                ),
+              );
+              yield* settleAbsence(holdOutstanding);
+              return completeUnevaluated();
+            }
             // With nothing to send, only rows that may retire, or that a merged notice
             // may widen, still need this read.
             if (isPartialRead && severeAlerts.length === 0 && !mayOweLatePush) {

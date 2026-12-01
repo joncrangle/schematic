@@ -122,7 +122,22 @@ than 30 seconds from its own `scheduled_time`. The timetable comparison uses
 requires. A missing resolver or unreadable asset fails the trip feed. A call the
 timetable cannot match (an added trip, an unknown stop sequence, or a trip from a
 newer board than the published assets) stays, so reseed when the operator
-publishes a new board.
+publishes a new board. Once the published calendars lapse, timetable repeats
+match nothing and stay too.
+
+**`dropOutsideScheduleDates: true`**, beside `drop`, closes that gap for one
+feed. Publication records the first and last date any calendar runs. Outside
+them Core keeps only calls on tracked trips, with a stated delay, or off the
+feed's own `scheduled_time`, and drops the rest. A call is dated by its
+`start_date`. Without one, a call past the last date's midnight still belongs to
+it when its trip matched a scheduled time within six hours, so after-midnight
+runs stay.
+
+The cost is real departures: a live time that only the lapsed timetable could
+tell from a repeat is dropped, so the board shows fewer departures until the next
+seed and deploy. A trip counts as tracked only when its fix has a route, so a
+renumbered trip whose fix omits one is dropped as well. Declare it only after
+weighing that loss against showing repeats.
 
 To check, count delay-free predictions on trips without a fix and compare their
 times with `stop_times.txt`. On 2026-11-29 CobbLinc repeated the timetable on
