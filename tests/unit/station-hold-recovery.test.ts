@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import type { UiLocale } from "~/domain/locale";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
+import type { RouteNaming } from "~/domain/riderNames";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import {
@@ -38,6 +39,7 @@ const network: StationNetwork = {
     station("quay", "Sample Quay", ["R2"], ["2", "15"]),
     station("park", "Sample Park", ["R2"], ["2"]),
     station("hill", "Sample Hill", ["R1"], ["1"]),
+    station("mall", "Sample Mall", ["R1"], ["1", "2A"]),
   ],
 };
 
@@ -135,10 +137,12 @@ async function replay(
     rider = lineAndStationRider,
     store = "memory",
     stationNetwork = network,
+    routeNaming,
   }: {
     rider?: PushSubscriptionRecord;
     store?: "memory" | "SQL";
     stationNetwork?: StationNetwork | null;
+    routeNaming?: RouteNaming;
   } = {},
 ) {
   let now = START;
@@ -183,6 +187,7 @@ async function replay(
         });
         yield* evaluator.evaluateAndDispatch(snapshotOf(read.notices, now), now, {
           stationNetwork: stationNetwork ?? undefined,
+          routeNaming,
         });
         pushes.push(accepted.sort());
       }
@@ -317,28 +322,39 @@ describe.each(["memory", "SQL"] as const)("a station closed on a cleared target 
   });
 
   it.each([
-    { rider: lineRider, first: [["alert line"], []], released: ["clear R2"] },
     {
+      follows: "no station",
+      rider: lineRider,
+      opening: [lineNotice],
+      closed: park,
+      first: [["alert line"], []],
+      released: ["clear R2"],
+    },
+    {
+      follows: "the closed station",
       rider: lineAndStationRider,
+      opening: [lineNotice, quay],
+      closed: quay,
       first: [["alert line", "alert quay"], []],
       released: ["clear R2", "clear service"],
     },
-  ])("keeps a held all-clear through a language change", async ({ rider, first, released }) => {
-    const closed = rider === lineRider ? park : quay;
+  ])(
+    "keeps a held all-clear through a language change for a rider following $follows",
+    async ({ rider, opening, closed, first, released }) => {
+      const pushes = await replay(
+        [
+          { notices: opening },
+          { notices: [closed] },
+          { notices: [closed], locale: "fr-CA" },
+          { notices: [], locale: "fr-CA" },
+        ],
+        { rider, store },
+      );
 
-    const pushes = await replay(
-      [
-        { notices: [lineNotice, ...(rider === lineRider ? [] : [closed])] },
-        { notices: [closed] },
-        { notices: [closed], locale: "fr-CA" },
-        { notices: [], locale: "fr-CA" },
-      ],
-      { rider, store },
-    );
-
-    expect(pushes.slice(0, 2)).toEqual(first);
-    expect(pushes[3]).toEqual(released);
-  });
+      expect(pushes.slice(0, 2)).toEqual(first);
+      expect(pushes[3]).toEqual(released);
+    },
+  );
 });
 
 describe("the stations an all-clear speaks for", () => {
@@ -380,6 +396,15 @@ describe("the stations an all-clear speaks for", () => {
     });
 
     expect(pushes[1]).not.toContain("clear R2");
+  });
+
+  it("holds the line for a station boarding it through a mapped route", async () => {
+    const pushes = await replay([{ notices: [lineNotice] }, { notices: [closureAt("mall")] }], {
+      rider: lineRider,
+      routeNaming: { alertInterpretation: { routeLineMap: { "2A": "R2" } } },
+    });
+
+    expect(pushes).toEqual([["alert line"], []]);
   });
 
   it("holds a station rider's line all-clear for another followed station", async () => {

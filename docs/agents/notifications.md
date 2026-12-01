@@ -86,7 +86,8 @@ For dedupe/recovery, export only that subscription's rows with `agencyId`,
 `alertId`, `incidentKey`, `status`, `deliveredAt`, and optional `lineId`,
 `routeId`, `lapsedSince`, `mergedAlertIds`, `mergedAbsentSince` and `revision`.
 Omitting the merged IDs can make a replay send an all-clear that production held.
-The replay places stations with the snapshot agency's station data.
+The replay places stations with the snapshot agency's station data and route
+mapping.
 The command's accepted pushes are hypothetical mock results.
 
 ## Production correlation
@@ -325,7 +326,8 @@ A complete live read holds a delivered row, sending no all-clear and keeping it
   it names. See below.
 
 A favourited line or route speaks for every station the agency's station data
-lists on it, by drawn line or boarding route. A followed station counts unless
+lists on it, by drawn line, boarding route, or the line the manifest's
+`routeLineMap` gives a boarding route. A followed station counts unless
 that data lists both the station and the target, apart. It always counts for a
 row whose line or route is not itself a favourite, because such a row records
 only the first line its station notice named. A row with no line or route speaks
@@ -401,9 +403,12 @@ no later all-clear, and a recurrence pushes again.
 A row in the recipient's previous language that has left the severe set, but that
 a severe notice keeps for its target, is recorded as held instead. A row with no
 line or route and no declared identity is kept by any severe notice, a network
-suspension included. It suppresses nothing and sends nothing in the new
-language, and a recipient who changes back while it is still held gets its
-all-clear. A complete read in another language closes it once nothing keeps it.
+suspension included. It suppresses nothing. While no severe notice reaches one of
+its stations, it sends nothing in the new language: a recipient who changes back
+while it is still held gets its all-clear, and a complete read in another
+language closes it once nothing keeps it. Once it is held, a complete read on
+which a severe notice reaches one of its stations moves it to the new language
+instead. There it waits like any held row and can send its all-clear.
 
 An all-clear reports normal service only when no current disruption, degraded
 ones included, may still affect what it names. Otherwise it is titled "Service

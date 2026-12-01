@@ -19,7 +19,7 @@ import {
   AlertEvaluatorService,
   createLiveAlertEvaluatorService,
   type EvaluationDiagnostic,
-  type StationNetwork,
+  type EvaluationOptions,
 } from "./AlertEvaluatorService";
 
 const ReplaySchema = Schema.Struct({
@@ -56,7 +56,11 @@ const ReplaySchema = Schema.Struct({
 /** Offline replay of production eligibility and dedupe with one anonymous subscription. */
 export async function replayNotificationEvaluation(
   input: unknown,
-  stationNetworkFor?: (agencyId: string) => StationNetwork | undefined,
+  agencyOptionsFor?: (
+    agencyId: string,
+  ) =>
+    | Pick<EvaluationOptions, "stationNetwork" | "routeNaming" | "routeIdNormalization">
+    | undefined,
 ) {
   // Decode errors can contain input values. The CLI and callers receive a safe error.
   let replay: Schema.Schema.Type<typeof ReplaySchema>;
@@ -122,8 +126,8 @@ export async function replayNotificationEvaluation(
       }
       const service = yield* AlertEvaluatorService;
       return yield* service.evaluateAndDispatch(replay.snapshot, replay.now, {
+        ...agencyOptionsFor?.(replay.snapshot.agencyId),
         locale: replay.subscription.locale as UiLocale | undefined,
-        stationNetwork: stationNetworkFor?.(replay.snapshot.agencyId),
       });
     }).pipe(Effect.provide(layer)),
   );

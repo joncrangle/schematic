@@ -22,6 +22,7 @@ import {
   alertStationReferences,
 } from "~/domain/stationAlerts";
 import { normalizeRouteId } from "~/domain/routeId";
+import { translateRawRouteId } from "~/domain/surface/routeIds";
 import { periodsForAlert } from "~/domain/alerts/periods";
 import {
   isCurrentDisruption,
@@ -603,15 +604,25 @@ function mayStillDisrupt(
 }
 
 /** Where the agency's station data puts each station, by line and boarding route. */
-function placeStations(network: StationNetwork | undefined, normalization?: RouteIdNormalization) {
+function placeStations(
+  network: StationNetwork | undefined,
+  normalization?: RouteIdNormalization,
+  routeLineMap?: Readonly<Record<string, string>>,
+) {
   const routeKey = (id: string) => normalizeIncidentId(normalizeRouteId(id, normalization));
+  // A boarding route also reaches the line the manifest maps it to.
+  const mappedKey = (id: string) =>
+    routeKey(translateRawRouteId(normalizeRouteId(id, normalization), routeLineMap));
   const stations = [...(network?.stationIndex ?? []), ...(network?.stations ?? [])].map(
     (station) => {
       const boarding = "departureRouteIds" in station ? station.departureRouteIds : undefined;
       return {
         id: ("schematicId" in station && station.schematicId) || station.id,
         nameKey: alertStationKey(station.name),
-        routes: new Set([...station.lines, ...(boarding ?? [])].map(routeKey)),
+        routes: new Set([
+          ...station.lines.map(routeKey),
+          ...(boarding ?? []).flatMap((id) => [routeKey(id), mappedKey(id)]),
+        ]),
         hasBoardingRoutes: boarding !== undefined,
       };
     },
@@ -1424,6 +1435,7 @@ export function createLiveAlertEvaluatorService(
                   stationPlacement ??= placeStations(
                     evaluationOptions.stationNetwork,
                     evaluationOptions.routeIdNormalization,
+                    evaluationOptions.routeNaming?.alertInterpretation?.routeLineMap,
                   );
                   return severeAlerts.some(
                     stationReachFor(delivery, sub, snapshot.agencyId, stationPlacement),

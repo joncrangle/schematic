@@ -113,7 +113,16 @@ async function main(): Promise<void> {
   }
   const report = await replayNotificationEvaluation(
     { now, snapshot, subscription, deliveries },
-    (agencyId) => agencyCatalog.find((entry) => entry.manifest.id === agencyId)?.schematic,
+    (agencyId) => {
+      const entry = agencyCatalog.find(({ manifest }) => manifest.id === agencyId);
+      return (
+        entry && {
+          stationNetwork: entry.schematic,
+          routeNaming: entry.manifest,
+          routeIdNormalization: entry.manifest.alertInterpretation?.routeIdNormalization,
+        }
+      );
+    },
   );
   console.log(
     JSON.stringify(
