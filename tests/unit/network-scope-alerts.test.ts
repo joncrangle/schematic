@@ -130,12 +130,16 @@ describe("severe network-scope alerts", () => {
   ])(
     "reads No Service beside a station notice with the same text, $first first",
     ({ reversed }) => {
+      // Wording naming all service would widen the station copy.
+      const title = "Service suspended";
       const local: Notice = {
         id: "stop",
+        title,
         effect: "SIGNIFICANT_DELAYS",
         affectedStations: ["North"],
       };
-      const notices = reversed ? [local, suspension] : [suspension, local];
+      const network = { ...suspension, title };
+      const notices = reversed ? [local, network] : [network, local];
       const both = interpret(...notices).alerts;
       const station = model.stationList[0]!;
       const listed = getUniqueServiceAlerts(

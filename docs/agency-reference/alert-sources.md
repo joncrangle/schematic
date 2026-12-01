@@ -720,6 +720,13 @@ These run after decoding, for direct and daemon sources alike:
   `stopIdPattern`, but not equipment titles: when the notice lists no stop, a
   station an equipment title names gets the notice on its card and map dot,
   without being listed as affected, so the notice stays wide.
+- **Network-wide suspension wording** widens a notice that its stops alone would
+  bound, whether a source mark, a stop selector, or two listed stations tie them.
+  One sentence of any title, description, translation, or merged copy must name
+  every route or the whole system (`all routes`, `system-wide`,
+  `transit service`) and a loss (`suspended`, `cancelled`, `not running`), in
+  English or French. The notice takes network scope, keeps its stops, and isn't
+  capped by selected bays. Trip scope and published spans stay as they are.
 - **Partial-bay selections.** An alert whose effect is `NO_SERVICE` or one Core
   does not map (unstated, `UNKNOWN_EFFECT`, `OTHER_EFFECT`, `NO_EFFECT`,
   `STOP_MOVED`) reads degraded, whatever its wording or rules say, when it

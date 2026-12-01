@@ -651,6 +651,21 @@ function wordingOf({ title, description, mergedWording }: PreparedAlert): AlertW
   return [{ title, description }, ...(mergedWording ?? [])];
 }
 
+/** Whether any copy's sentence says every route or the whole system loses service. */
+function statesNetworkLoss(alert: PreparedAlert): boolean {
+  return [
+    ...wordingOf(alert).flatMap(({ title, description }) => [title, description ?? ""]),
+    ...(alert.sourceTranslations ?? []).map((translation) => translation.text),
+  ]
+    .flatMap((text) => text.split(/[.!?;](?=\s|$)|[\r\n\u2028\u2029]/u))
+    .map(normalizeText)
+    .some((sentence) =>
+      ALERT_LANGUAGE_DATA.networkLossPatterns.some(
+        ({ subject, loss }) => subject.test(sentence) && loss.test(sentence),
+      ),
+    );
+}
+
 function alertScope(
   alert: PreparedAlert,
   affectedLineIds: readonly string[] | undefined,
@@ -830,12 +845,26 @@ function toAgencyAlert(
     ownScope === "station" && equipmentOutages
       ? companionImpact(normalizedAlert, stationCandidates, stationResolution)
       : undefined;
-  const scope = !companion
+  const boundedScope = !companion
     ? ownScope
     : companion.span
       ? "segment"
       : routeWideScope(normalizedAlert, affectedLineIds);
-  const classified = classifyReadings(normalizedAlert, options, ALERT_LANGUAGE_DATA.baselineRules);
+  // Two listed stops make a segment too, which still leaves most riders unreached.
+  const boundedByStops =
+    boundedScope === "station" ||
+    (boundedScope === "segment" &&
+      endpointStations !== undefined &&
+      !alert.fromStationId &&
+      !alert.toStationId);
+  const networkLoss = boundedByStops && statesNetworkLoss(normalizedAlert);
+  const scope = networkLoss ? "network" : boundedScope;
+  // Selected bays can't cap a loss that reaches past them.
+  const classified = classifyReadings(
+    networkLoss ? { ...normalizedAlert, stopScoped: false } : normalizedAlert,
+    options,
+    ALERT_LANGUAGE_DATA.baselineRules,
+  );
   // Cards and dots only: listing it as affected would cost the line overlay and prose push reach.
   const equipmentStations =
     denied && copyStations(alert).length === 0

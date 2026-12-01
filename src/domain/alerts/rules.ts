@@ -22,6 +22,13 @@ export interface AlertStopClosurePattern {
   readonly genericName: RegExp;
 }
 
+export interface AlertNetworkLossPattern {
+  /** Wording for every route or the whole system. */
+  readonly subject: RegExp;
+  /** Wording that withdraws service. */
+  readonly loss: RegExp;
+}
+
 export interface AlertLanguageCatalog {
   readonly baselineRules: readonly AlertInterpretationRule[];
   readonly equipmentKeywords: Readonly<Record<string, readonly string[]>>;
@@ -35,6 +42,8 @@ export interface AlertLanguageCatalog {
   readonly shuttleWords?: readonly string[];
   /** Wording that withdraws service at an identified stop and nowhere else. */
   readonly stopClosurePatterns?: readonly AlertStopClosurePattern[];
+  /** Matched against one lowercase, unaccented sentence, which needs both halves. */
+  readonly networkLossPatterns?: readonly AlertNetworkLossPattern[];
   /** Optional operator prose patterns used to infer a directional advisory scope. */
   readonly directionalScopePatterns?: readonly AlertDirectionalScopePattern[];
 }
@@ -70,6 +79,18 @@ const IDENTIFIED_CLOSURE_EN = new RegExp(
   ].join("|")})$`,
   "u",
 );
+
+const NETWORK_LOSS_EN: AlertNetworkLossPattern = {
+  subject:
+    /\b(?:all|every)(?:\s+(?!stops?\b)[\p{L}\p{N}'’-]+){0,4}?\s+(?:routes?|services?|bus(?:es)?|lines?|trains?|trips?|ferries|transit)\b|\b(?:system|network|service)[\s-]?wide\b|\b(?:entire|whole)(?:\s+[\p{L}'’-]+){0,2}?\s+(?:system|network|fleet|service)\b|\btransit\s+services?\b(?!\s+(?:update|notice|alert|advisory))/u,
+  loss: /\b(?:suspen(?:d|ds|ded|ding|sion|sions)|cancel(?:s|ed|led|ing|ling|ation|lation|ations|lations)?|halt(?:s|ed|ing)?|paus(?:e|es|ed|ing)|shut(?:s|ting)?[\s-]?down|ramping down|off the roads?|no buses)\b|\bno(?:\s+[\p{L}-]+){0,2}\s+service\b|(?:\bnot|\bwon['’]t|\baren['’]t|\bisn['’]t)(?:\s+be)?\s+(?:run|running|operate|operating)\b|\bservices?(?:\s+(?:will|is|are))?\s+(?:end|ends|ended|ending|stop|stops|stopped|stopping)\b/u,
+};
+
+const NETWORK_LOSS_FR: AlertNetworkLossPattern = {
+  subject:
+    /\b(?:tous les|toutes les)(?:\s+[\p{L}'’-]+){0,3}?\s+(?:circuits?|lignes?|parcours|trajets?|services?|autobus|bus|trains?|voyages?|departs?)\b|\b(?:ensemble|totalite) (?:du|des|de la) (?:reseau|service|circuits|lignes)\b|\btout le (?:reseau|service)\b|\bservices? de transport\b/u,
+  loss: /\b(?:suspendue?s?|suspensions?|annulee?s?|annulations?|interrompue?s?|interruptions?|paralysee?s?)\b|\b(?:aucun|pas de) service\b|\bne (?:circule|circulent|circulera|circuleront|roule|roulent) pas\b/u,
+};
 
 /** Protocol-level GTFS effect names and their normalized alert semantics. */
 export const STRUCTURED_ALERT_EFFECTS: Readonly<Record<string, AlertInterpretationRule["result"]>> =
@@ -114,6 +135,7 @@ export function alertEffectName(effect: string | number | undefined): string | u
  */
 export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatalog>> = {
   en: {
+    networkLossPatterns: [NETWORK_LOSS_EN],
     baselineRules: [
       {
         priority: 250,
@@ -242,6 +264,7 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
     ],
   },
   fr: {
+    networkLossPatterns: [NETWORK_LOSS_FR],
     baselineRules: [
       {
         priority: 250,
@@ -361,6 +384,7 @@ export interface ComposedAlertLanguageData {
   }[];
   readonly directionalScopePatterns: readonly AlertDirectionalScopePattern[];
   readonly stopClosurePatterns: readonly AlertStopClosurePattern[];
+  readonly networkLossPatterns: readonly AlertNetworkLossPattern[];
   readonly shuttleWords: readonly string[];
 }
 
@@ -395,6 +419,7 @@ export function composeAlertLanguageData(): ComposedAlertLanguageData {
     stationSpanConnectors: catalogs.flatMap((catalog) => catalog.stationSpanConnectors),
     directionalScopePatterns: catalogs.flatMap((catalog) => catalog.directionalScopePatterns ?? []),
     stopClosurePatterns: catalogs.flatMap((catalog) => catalog.stopClosurePatterns ?? []),
+    networkLossPatterns: catalogs.flatMap((catalog) => catalog.networkLossPatterns ?? []),
     shuttleWords: catalogs.flatMap((catalog) => catalog.shuttleWords ?? []),
   };
 }
