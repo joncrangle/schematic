@@ -1,5 +1,6 @@
 import { Schema } from "effect";
 import { AgencySnapshotSchema, type SchematicStationId } from "~/agencies/types";
+import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import {
   makeStationSchematic,
   makeTestProvider,
@@ -3873,6 +3874,91 @@ describe("same-ID copies", () => {
     );
 
     expect(snapshot.alerts).toMatchObject([{ lifecycle: "active", severity }]);
+  });
+});
+
+describe("same-ID copies that cannot merge", () => {
+  const DAY = 86_400_000;
+  const copy = (record: Partial<GenericAlert>): GenericAlert => ({
+    id: "shared",
+    title: "Route 1 closure",
+    startsAt: NOW - 60_000,
+    endsAt: NOW + DAY,
+    updatedAt: NOW,
+    routeIds: ["1"],
+    ...record,
+  });
+  const interpret = (alerts: readonly GenericAlert[], now = NOW) =>
+    interpretSnapshot(feed(alerts, now), { agencyId: "sample", now, lineIds: ["1", "2"] });
+  const decode = (snapshot: ReturnType<typeof interpret>) =>
+    Schema.decodeUnknownSync(ServerAgencySnapshotSchema)(snapshot);
+  const later = { startsAt: NOW + 3 * DAY, endsAt: NOW + 4 * DAY };
+
+  const toward = (directionId: number, record: Partial<GenericAlert> = {}) =>
+    copy({ targets: [{ routeId: "1", directionId }], ...record });
+
+  it.each<[string, GenericAlert[], number]>([
+    ["two directions", [toward(0), toward(1)], 2],
+    ["three directions", [toward(0), toward(1), toward(2)], 3],
+    ["five directions", [0, 1, 2, 3, 4].map((direction) => toward(direction)), 5],
+    [
+      "directions listed in another order",
+      [toward(2), toward(0, { description: "Crews." }), toward(1)],
+      3,
+    ],
+    [
+      // The merge rules still join the two stop copies.
+      "stop and route scopes that differ",
+      [
+        copy({ targets: [{ routeId: "1", stopId: "a" }], stopScoped: true }),
+        copy({ targets: [{ routeId: "1", stopId: "b" }], stopScoped: true }),
+        copy({ targets: [{ routeId: "1" }] }),
+      ],
+      2,
+    ],
+  ])("lists every copy once for %s", (_, records, listed) => {
+    const snapshot = interpret(records);
+
+    expect(snapshot.alerts).toHaveLength(listed);
+    expect(new Set(snapshot.alerts.map((alert) => alert.id)).size).toBe(listed);
+    expect(() => decode(snapshot)).not.toThrow();
+  });
+
+  it("lists a copy whose window never overlaps the others", () => {
+    const snapshot = interpret([toward(0), toward(1), toward(2, later)]);
+
+    expect(snapshot.alerts).toHaveLength(3);
+    expect(() => decode(snapshot)).not.toThrow();
+  });
+
+  it("keeps the first copy's own id and the same ids on every read", () => {
+    const records = [toward(0), toward(1), toward(2)];
+    const first = interpret(records);
+    const again = interpret(records, NOW + 1_000);
+
+    expect(first.alerts.map((alert) => alert.id)[0]).toBe("shared");
+    expect(again.alerts.map((alert) => alert.id)).toEqual(first.alerts.map((alert) => alert.id));
+  });
+
+  it("does not change an ID that main already kept unique", () => {
+    const snapshot = interpret([copy({ id: "other" }), toward(0), toward(1)]);
+    const again = interpret([toward(0), toward(1)]);
+
+    expect(snapshot.alerts.map((alert) => alert.id).sort()).toEqual(
+      ["other", ...again.alerts.map((alert) => alert.id)].sort(),
+    );
+  });
+
+  it("keeps each copy's own lifecycle and rating", () => {
+    const snapshot = interpret([
+      copy({ title: "Route 1 delays", effect: "SIGNIFICANT_DELAYS" }),
+      copy({ title: "Route 1 delays", effect: "NO_SERVICE", ...later }),
+    ]);
+
+    expect(snapshot.alerts.map(({ lifecycle, severity }) => `${lifecycle}:${severity}`)).toEqual([
+      "active:degraded",
+      "upcoming:normal",
+    ]);
   });
 });
 
