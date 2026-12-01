@@ -318,11 +318,12 @@ the recipient's line, route or favourites, and otherwise only names the target.
 Such a late push is recorded as held, and its claim is refused if the incident
 was delivered since it became owed. The row closes as `cleared_silent` once the
 incident is delivered, the rider receives newer wording of that notice, the
-favourite is removed, or the notice leaves a complete read. A recipient with no
-favourite and no `active_sent` row for the agency is not evaluated, so that row
-waits for the eight-day cleanup, and restoring the favourite first can still
-send it. A notice that leaves before the backoff ends is never sent. Owed
-notices block all-clears like held rows.
+favourite is removed, or the notice leaves a complete read. A partial read
+closes it only when the notice is missing and the row is at least a day old. A
+recipient with no favourite and no `active_sent` row for the agency is not
+evaluated, so that row waits for the eight-day cleanup, and restoring the
+favourite first can still send it. A notice that leaves before the backoff ends
+is never sent. Owed notices block all-clears like held rows.
 
 The batched write never reopens a closed row or replaces a newer delivery. Each
 row carries the `revision` it was read at. If the stored row has been written
