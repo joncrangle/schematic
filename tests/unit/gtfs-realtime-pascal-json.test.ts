@@ -464,6 +464,24 @@ describe("a bare PascalCase alert list", () => {
     expect(snapshot.alerts).toMatchObject([{ scope: "network", severity: "severe" }]);
   });
 
+  it("never narrows a notice that names only a route from its wording", async () => {
+    const snapshot = await Effect.runPromise(
+      list([
+        {
+          Id: 8,
+          Alert: {
+            InformedEntity: [{ AgencyId: "x", RouteId: "R1" }],
+            HeaderText: text("No service at Hub"),
+            DescriptionText: text("No service at Hub."),
+          },
+        },
+      ]),
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ scope: "route", severity: "severe" }]);
+    expect(snapshot.alerts[0]?.affectedStations).toBeUndefined();
+  });
+
   it("keeps notices that share a header and scope as separate incidents", async () => {
     const entity = (id: string, description: string) => ({
       Id: id,

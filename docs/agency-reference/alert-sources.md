@@ -101,10 +101,10 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
     notices sharing a header or having none all push and never merge. A numeric
     ID is a row number that changes between reads, so a hash of that content
     replaces it. A text ID is kept.
-  - An edit therefore looks like one notice leaving. No recovery is sent while a
-    hashed notice still reaches the rider's target: a severe one closes the old
-    delivery silently, and a lesser one holds it until that notice leaves too.
-    The same text under other selectors closes it silently.
+  - An edit therefore looks like one notice leaving, and the shared recovery
+    rules decide what each rider hears. A severe notice still reaching the
+    rider's line, route or station holds the old delivery, and any lesser one
+    makes the all-clear say delays may remain.
   - Anything but an array of alert entities fails the source; pair it with
     `emptyIsStale` when the list should never be empty. The daemon does not relay
     this form.
@@ -718,8 +718,8 @@ of a verb, which a phrase list always leaves gaps in.
 
 `standingNotices` lists the exact texts of permanent rider reminders. A notice
 saying only one of them, with no effect, `NO_EFFECT` or `UNKNOWN_EFFECT`, is
-`degraded` information ahead of every rule and no longer holds back an all-clear
-for a station. Any added or changed wording ends the match.
+`degraded` information ahead of every rule. It holds back no all-clear and does not
+turn one into a delays-may-remain update. Any added or changed wording ends the match.
 
 ```json
 "alertInterpretation": {
