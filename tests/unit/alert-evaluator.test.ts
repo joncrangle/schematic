@@ -3526,6 +3526,49 @@ describe("notification recovery regressions", () => {
     },
   );
 
+  it.each([
+    ["a held notice naming the route in Han text", "地铁D线暂停", 0, "cleared_silent"],
+    ["a notice that only has the letter inside a word", "Route C suspended", 1, "cleared_sent"],
+  ])("gates a route all-clear on %s", async (_label, title, cleared, status) => {
+    const { sent, layer } = evaluatorHarness();
+    const held: AgencyAlert = {
+      ...lineASuspension,
+      id: "held-alert",
+      scope: "route",
+      affectedLineIds: undefined,
+      affectedRouteIds: ["C"],
+      title,
+    };
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription({
+          ...makeSubscription("route-d-rider"),
+          favouriteLines: [],
+          favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: "D" }],
+        });
+        yield* repo.recordDelivery({
+          ...makeDelivery("route-d-rider"),
+          lineId: undefined,
+          routeId: "D",
+        });
+
+        const summary = yield* evaluator.evaluateAndDispatch(
+          { ...emptyLiveSnapshot, alerts: [held] },
+          now,
+        );
+
+        expect(summary.clearedPushesSent).toBe(cleared);
+        expect((yield* repo.getDelivery("fictional", "ended-alert", "route-d-rider"))?.status).toBe(
+          status,
+        );
+      }).pipe(Effect.provide(layer)),
+    );
+    expect(sent.some((payload) => payload.data?.alertId === "held-alert")).toBe(cleared === 0);
+  });
+
   it("keeps recovery for legacy line-tagged station matches while station favourites remain", async () => {
     const sent: PushPayload[] = [];
     const dependencies = Layer.merge(

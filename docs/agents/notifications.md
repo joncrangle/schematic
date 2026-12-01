@@ -356,14 +356,19 @@ waits on theirs.
 
 A followed surface route matches a notice through the route IDs it names. When
 those name only other routes, the route ID in the title or description still
-matches, so a mis-attributed severe notice reaches its riders. An ID with no
-digit, such as `D` or `red`, matches only as a whole word: a letter or digit on
-either side makes it part of another word or ID ("suspended" for `D`, "Station"
-for `ion`, "D2"). Hyphens, slashes, brackets and other punctuation bound it
-("D-Line", "D/E", "(D)"), and "D's" still names `D`. An English contraction
-ending is no route, so "don't" never names `T` or "it's" `S`, while "l'Inter"
-still names `Inter`. Matching ignores case,
-so a plain "a" or "I" still matches routes `A` and `I`.
+matches, so a mis-attributed severe notice reaches its riders. Push targeting,
+route chips and all-clear gating (`alertReachesTarget`) share this matcher.
+
+An ID with no digit, such as `D` or `red`, matches only as a whole word. A
+letter or digit on either side makes it part of another word or ID: "suspended"
+for `D`, "Station" for `ion`, "D2", and glued CamelCase such as "RedLine" for
+`red`. Hyphens, slashes, brackets and other punctuation bound it ("D-Line",
+"D/E", "(D)"), and "D's" still names `D`. Han, kana, Hangul, Thai, Lao, Khmer
+and Myanmar text has no spaces, so it bounds an ID too ("地铁D线暂停").
+
+An English contraction ending is no route, so "don't" never names `T` and
+"it's" never `S`. French elision before an ID still matches ("l'S"). Matching
+ignores case, so a plain "a" or "I" still matches routes `A` and `I`.
 
 A severe equipment notice whose source denies stop scope and lists no stop also
 matches a followed station its title names, while that station's card reads "No
