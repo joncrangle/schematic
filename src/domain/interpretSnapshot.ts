@@ -1368,7 +1368,7 @@ export function interpretSnapshot(
         config.stripLinePrefixFromTitle ?? false,
       );
   const keptOpen = new Set<string>();
-  const interpretedAlerts = finalAlerts.map((alert) =>
+  const interpretedAlerts = withUniqueIds(finalAlerts).map((alert) =>
     toAgencyAlert(alert, now, options, stationCandidates, keptOpen),
   );
   return {
@@ -1380,6 +1380,56 @@ export function interpretSnapshot(
       ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
       : interpretedAlerts,
   };
+}
+
+/**
+ * Gives each later copy that still shares an id its own id, so the snapshot stays valid
+ * and every copy is listed. The first keeps its id, as it would if it stood alone. Each
+ * new id comes from the copy's own content, so it holds across reads while the copies do.
+ */
+function withUniqueIds(alerts: readonly GenericAlert[]): readonly GenericAlert[] {
+  const seen = new Set<string>();
+  let renamed: GenericAlert[] | undefined;
+  alerts.forEach((alert, index) => {
+    if (!seen.has(alert.id)) {
+      seen.add(alert.id);
+      return;
+    }
+    renamed ??= [...alerts];
+    const id = unusedCopyId(alert, seen);
+    seen.add(id);
+    renamed[index] = { ...alert, id };
+  });
+  return renamed ?? alerts;
+}
+
+/** Widens what the id is built from until it no longer matches an id in use. */
+function unusedCopyId(alert: GenericAlert, used: ReadonlySet<string>): string {
+  const base = {
+    activePeriods: periodsForAlert(alert),
+    title: normalizedAlertTitle(alert.title),
+    routeIds: [...(alert.routeIds ?? [])].sort(),
+    incident: alert.incidentIdentity?.value,
+  };
+  const scope = {
+    ...base,
+    targets: (alert.targets ?? []).map((target) => JSON.stringify(target)).sort(),
+    affectedStations: [...(alert.affectedStations ?? [])].sort(),
+    fromStationId: alert.fromStationId,
+    toStationId: alert.toStationId,
+    tripIds: [...(alert.tripIds ?? [])].sort(),
+    effect: alert.effect,
+    stopScoped: alert.stopScoped,
+  };
+  const idFor = (content: unknown) => stableAlertFallbackId("alert-window", alert.id, content);
+  for (const content of [scope, { ...scope, description: alert.description?.trim() }]) {
+    const id = idFor(content);
+    if (!used.has(id)) return id;
+  }
+  for (let place = 2; ; place++) {
+    const id = idFor({ ...scope, description: alert.description?.trim(), place });
+    if (!used.has(id)) return id;
+  }
 }
 
 function readableAlertTitle(alert: GenericAlert): string {
