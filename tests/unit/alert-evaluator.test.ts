@@ -3028,7 +3028,10 @@ describe("notification recovery regressions", () => {
             yield* evaluator.evaluateAndDispatch(live([returned]), now + 120_000);
             rejecting = true;
             yield* evaluator.evaluateAndDispatch(live([returned]), now + 121_000, {
-              repository: { ...repo, getDeliveriesForSubscriptions: () => Effect.succeed(delivered) },
+              repository: {
+                ...repo,
+                getDeliveriesForSubscriptions: () => Effect.succeed(delivered),
+              },
             });
           }
           rejecting = false;
@@ -3522,6 +3525,7 @@ describe("notification recovery regressions", () => {
             [standing, first, second],
             // An edit pushes again and recovers nothing.
             [standing, first, edited],
+            // An empty list is stale: it recovers nothing, and what returns pushes again.
             [],
             [standing, first, edited],
             [standing, reissued, edited],
@@ -3541,10 +3545,10 @@ describe("notification recovery regressions", () => {
         [1, 0],
         [1, 0],
         [0, 0],
-        [0, 0],
+        [3, 0],
         [0, 0],
       ]);
-      expect(sent).toHaveLength(4);
+      expect(sent).toHaveLength(7);
     },
   );
 
