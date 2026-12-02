@@ -1669,8 +1669,12 @@ export function createLiveAlertEvaluatorService(
             // A batch that can lose an all-clear or an owed push keeps its query: a debt row, an
             // owed row or a lapse mark, saved or still to come, would be lost with it.
             const isRiskyRow = (row: AlertDeliveryRecord) =>
-              row.status === "push_owed" || row.lapsedSince !== undefined || isTargetDebt(row);
+              row.status === "push_owed" ||
+              row.lapsedSince !== undefined ||
+              isTargetDebt(row) ||
+              isRaisedRow(row);
             const batchMayLoseWork = () =>
+              raisedBookkeeping.size > 0 ||
               [...bookkeeping.values()].some(isRiskyRow) ||
               orderedSubscriptions.some((sub) => {
                 if ((deliveriesBySubscription.get(sub.id) ?? []).some(isRiskyRow)) return true;
@@ -2176,6 +2180,7 @@ export function createLiveAlertEvaluatorService(
                   (!isLatePhase &&
                     !isTitlePhase &&
                     !isTripPhase &&
+                    !isRaisedPhase &&
                     [...(latePasses?.lendableWrites ?? [])].some((lend) => lend()));
                 const reserveMutation: Effect.Effect<
                   SubscriptionMutationReservation | undefined,

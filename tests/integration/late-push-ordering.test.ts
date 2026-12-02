@@ -559,6 +559,44 @@ describe.skipIf(!DatabaseSync)("a query held for a ledger write", () => {
     }
   });
 
+  it("keeps the query that guards a rule-raised row", async () => {
+    const early = rider("early", ["alpha"]);
+    const steady = closure("steady");
+    const geometry = (limit: number, lending: boolean): Geometry => ({
+      limit,
+      lending,
+      alpha: {
+        alerts: [steady],
+        riders: [early],
+        seeds: [
+          {
+            subscriptionId: early.id,
+            agencyId: "alpha",
+            alertId: "steady",
+            incidentKey: incidentKeyForAlert("alpha", steady),
+            status: "active_sent",
+            lineId: "1",
+          },
+          {
+            subscriptionId: early.id,
+            agencyId: "alpha",
+            alertId: "raised:rule",
+            incidentKey: "v1-0123456789abcd-w",
+            status: "active_sent",
+            lineId: "1",
+          },
+        ],
+      },
+      beta: { alerts: [closure("closure")], riders: [rider("later", ["beta"])] },
+    });
+    for (const limit of limits) {
+      const lent = await read(geometry(limit, true));
+      const kept = await read(geometry(limit, false));
+      expect(lent.ledger, `limit ${limit}`).toEqual(kept.ledger);
+      expect(lent.sent, `limit ${limit}`).toEqual(kept.sent);
+    }
+  });
+
   it("never loses an earlier target's all-clear that no lending would keep", async () => {
     // The notice moves from line 1 to line 2, so line 1's all-clear is owed in a debt row.
     const moved = closure("moving", "2");
