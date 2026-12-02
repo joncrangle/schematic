@@ -890,137 +890,190 @@ function runEvaluationCycleEffect(
         // Every agency's late pushes and all-clears, played once all current alerts are sent.
         const latePasses: Effect.Effect<void>[] = [];
         const lateWrites = new Set<() => boolean>();
+        const sendHold: { isHeld: boolean; release?: () => void } = { isHeld: false };
+        // A recipient with an outstanding row may be owed an all-clear, which every agency's reads
+        // would otherwise leave too few queries for. Held before any agency reads.
+        const holdOutstandingSend = Effect.suspend(() => {
+          const repository = notificationWork?.repository;
+          if (
+            notificationWork === undefined ||
+            repository?.reserveMutation === undefined ||
+            ![...notificationWork.outstandingSubscriptionIdsByAgency.values()].some(
+              (ids) => ids.length > 0,
+            )
+          )
+            return Effect.void;
+          sendHold.isHeld = true;
+          return repository.reserveMutation().pipe(
+            Effect.map((reservation) => {
+              sendHold.release = () => {
+                sendHold.release = undefined;
+                reservation.release();
+              };
+              // A current push of any agency comes first, so it may take it.
+              lateWrites.add(() => {
+                if (sendHold.release === undefined) return false;
+                sendHold.release();
+                return true;
+              });
+            }),
+            Effect.catchTag("SubscriptionStorageError", () =>
+              Effect.sync(() => {
+                sendHold.isHeld = false;
+              }),
+            ),
+          );
+        });
         const debtWork = { write: [] as Effect.Effect<void>[], send: [] as Effect.Effect<void>[] };
         const tripDispatches: TripDispatch[] = [];
         const raisedDispatches: RaisedDispatch[] = [];
-        return Effect.tryPromise({
-          try: () =>
-            agencyTaskRunner.runJob(
-              evaluationJob(
-                {
-                  presenceTypes: options.presenceTypes,
-                  cron: options.cron,
-                  cadenceOrdinal,
-                  notificationWork,
-                  deadline,
-                  tickedAt: now,
-                  deferAbsenceObservation: (observation) => absenceObservations.push(observation),
-                  deferTitleDispatch: (dispatch) => titleDispatches.push(dispatch),
-                  titleWorkCutoff: now + TITLE_WORK_START_LIMIT_MS,
-                  deferDebtWork: (work, kind) => debtWork[kind].push(work),
-                  deferLatePass: {
-                    // One agency's failed pass leaves every other agency's to run.
-                    defer: (pass) =>
-                      latePasses.push(
-                        pass.pipe(
-                          Effect.catchCause((cause) =>
-                            Effect.sync(() => {
-                              const details = { cause: String(cause) };
-                              // A spent query budget ends a pass as it ends any other work.
-                              if (causedByInvocationBudgetExceeded(Cause.squash(cause)))
-                                logger.debug("ProductionScheduler: late push pass failed", details);
-                              else
-                                logger.warn("ProductionScheduler: late push pass failed", details);
-                            }),
-                          ),
+        return holdOutstandingSend
+          .pipe(
+            Effect.andThen(
+              Effect.tryPromise({
+                try: () =>
+                  agencyTaskRunner.runJob(
+                    evaluationJob(
+                      {
+                        presenceTypes: options.presenceTypes,
+                        cron: options.cron,
+                        cadenceOrdinal,
+                        notificationWork,
+                        deadline,
+                        tickedAt: now,
+                        deferAbsenceObservation: (observation) =>
+                          absenceObservations.push(observation),
+                        deferTitleDispatch: (dispatch) => titleDispatches.push(dispatch),
+                        titleWorkCutoff: now + TITLE_WORK_START_LIMIT_MS,
+                        deferDebtWork: (work, kind) => debtWork[kind].push(work),
+                        deferLatePass: {
+                          // One agency's failed pass leaves every other agency's to run.
+                          defer: (pass) =>
+                            latePasses.push(
+                              pass.pipe(
+                                Effect.catchCause((cause) =>
+                                  Effect.sync(() => {
+                                    const details = { cause: String(cause) };
+                                    // A spent query budget ends a pass as it ends any other work.
+                                    if (causedByInvocationBudgetExceeded(Cause.squash(cause)))
+                                      logger.debug(
+                                        "ProductionScheduler: late push pass failed",
+                                        details,
+                                      );
+                                    else
+                                      logger.warn(
+                                        "ProductionScheduler: late push pass failed",
+                                        details,
+                                      );
+                                  }),
+                                ),
+                              ),
+                            ),
+                          lendableWrites: lateWrites,
+                          sendHold,
+                        },
+                        debtStartDeadline,
+                        reads,
+                        deferTripDispatch: (dispatch) => tripDispatches.push(dispatch),
+                        deferRaisedDispatch: (dispatch) => raisedDispatches.push(dispatch),
+                      },
+                      generation,
+                    ),
+                    options,
+                  ),
+                catch: (cause) => cause,
+              }),
+            ),
+          )
+          .pipe(
+            Effect.asVoid,
+            // Late pushes come first, once every agency's current alerts are sent. Absence
+            // bookkeeping then only spends queries that no agency's push needed, and debts,
+            // which only add all-clears, spend what that leaves. Recipients here only for a
+            // debt come after all of it.
+            Effect.ensuring(
+              Effect.suspend(() =>
+                generation !== undefined && generation !== schedulerGeneration
+                  ? Effect.void
+                  : Effect.sync(() => sendHold.release?.()).pipe(
+                      Effect.andThen(
+                        Effect.forEach(
+                          // Each list is read when reached, after earlier work has added to it.
+                          [latePasses, absenceObservations, debtWork.write, debtWork.send],
+                          (list) =>
+                            Effect.suspend(() =>
+                              Effect.forEach(list, (work) => work, { discard: true }),
+                            ),
+                          { discard: true },
                         ),
                       ),
-                    lendableWrites: lateWrites,
-                  },
-                  debtStartDeadline,
-                  reads,
-                  deferTripDispatch: (dispatch) => tripDispatches.push(dispatch),
-                  deferRaisedDispatch: (dispatch) => raisedDispatches.push(dispatch),
-                },
-                generation,
-              ),
-              options,
-            ),
-          catch: (cause) => cause,
-        }).pipe(
-          Effect.asVoid,
-          // Late pushes come first, once every agency's current alerts are sent. Absence
-          // bookkeeping then only spends queries that no agency's push needed, and debts,
-          // which only add all-clears, spend what that leaves. Recipients here only for a
-          // debt come after all of it.
-          Effect.ensuring(
-            Effect.suspend(() =>
-              generation !== undefined && generation !== schedulerGeneration
-                ? Effect.void
-                : Effect.forEach(
-                    // Each list is read when reached, after earlier work has added to it.
-                    [latePasses, absenceObservations, debtWork.write, debtWork.send],
-                    (list) =>
-                      Effect.suspend(() => Effect.forEach(list, (work) => work, { discard: true })),
-                    { discard: true },
-                  ).pipe(
-                    Effect.andThen(
-                      notificationWork === undefined
-                        ? Effect.void
-                        : evaluateLeftover("debt", notificationWork, reads, deadline),
-                    ),
-                  ),
-            ).pipe(
-              Effect.catchCause((cause) =>
-                Effect.sync(() =>
-                  logger.warn("ProductionScheduler: deferred delivery work failed", {
-                    cause: String(cause),
-                  }),
-                ),
-              ),
-            ),
-          ),
-          // Trip-only sends spend only what every agency's other work left over.
-          Effect.ensuring(
-            Effect.suspend(() => {
-              if (generation !== undefined && generation !== schedulerGeneration)
-                return Effect.void;
-              if (deadline === undefined) {
-                // No query budget or lease bounds a self-hosted run, and a later tick must
-                // not wait on these sends, so they run apart until the next cycle starts.
-                const isOver = () => selfHostedCycle !== cycle;
-                return Effect.sync(() => runApart(sendTrips(tripDispatches, isOver)));
-              }
-              // The same start limit as earlier-target all-clears, counted from the tick and
-              // zero where the slow cron shares it, so the phases never add up past it.
-              return sendTrips(tripDispatches, () => Date.now() >= debtStartDeadline);
-            }),
-          ),
-          // Rule-raised sends, then the rows of recipients only they held, come after all of
-          // it, each kind of send failing a recipient apart from the others.
-          Effect.ensuring(
-            Effect.suspend(() => {
-              if (generation !== undefined && generation !== schedulerGeneration)
-                return Effect.void;
-              if (deadline === undefined) {
-                const isOver = () => selfHostedCycle !== cycle;
-                return Effect.sync(() => runApart(sendTrips(raisedDispatches, isOver)));
-              }
-              const isOver = () => Date.now() >= debtStartDeadline;
-              const failedRecipients = new Set<string>();
-              return sendTrips(raisedDispatches, isOver, failedRecipients).pipe(
-                Effect.andThen(
-                  notificationWork === undefined
-                    ? Effect.void
-                    : evaluateLeftover(
-                        "raised",
-                        notificationWork,
-                        reads,
-                        deadline,
-                        failedRecipients,
+                      Effect.andThen(
+                        notificationWork === undefined
+                          ? Effect.void
+                          : evaluateLeftover("debt", notificationWork, reads, deadline),
                       ),
-                ),
+                    ),
+              ).pipe(
                 Effect.catchCause((cause) =>
                   Effect.sync(() =>
-                    logger.warn("ProductionScheduler: rule-raised work failed", {
+                    logger.warn("ProductionScheduler: deferred delivery work failed", {
                       cause: String(cause),
                     }),
                   ),
                 ),
-              );
-            }),
-          ),
-        );
+              ),
+            ),
+            // Trip-only sends spend only what every agency's other work left over.
+            Effect.ensuring(
+              Effect.suspend(() => {
+                if (generation !== undefined && generation !== schedulerGeneration)
+                  return Effect.void;
+                if (deadline === undefined) {
+                  // No query budget or lease bounds a self-hosted run, and a later tick must
+                  // not wait on these sends, so they run apart until the next cycle starts.
+                  const isOver = () => selfHostedCycle !== cycle;
+                  return Effect.sync(() => runApart(sendTrips(tripDispatches, isOver)));
+                }
+                // The same start limit as earlier-target all-clears, counted from the tick and
+                // zero where the slow cron shares it, so the phases never add up past it.
+                return sendTrips(tripDispatches, () => Date.now() >= debtStartDeadline);
+              }),
+            ),
+            // Rule-raised sends, then the rows of recipients only they held, come after all of
+            // it, each kind of send failing a recipient apart from the others.
+            Effect.ensuring(
+              Effect.suspend(() => {
+                if (generation !== undefined && generation !== schedulerGeneration)
+                  return Effect.void;
+                if (deadline === undefined) {
+                  const isOver = () => selfHostedCycle !== cycle;
+                  return Effect.sync(() => runApart(sendTrips(raisedDispatches, isOver)));
+                }
+                const isOver = () => Date.now() >= debtStartDeadline;
+                const failedRecipients = new Set<string>();
+                return sendTrips(raisedDispatches, isOver, failedRecipients).pipe(
+                  Effect.andThen(
+                    notificationWork === undefined
+                      ? Effect.void
+                      : evaluateLeftover(
+                          "raised",
+                          notificationWork,
+                          reads,
+                          deadline,
+                          failedRecipients,
+                        ),
+                  ),
+                  Effect.catchCause((cause) =>
+                    Effect.sync(() =>
+                      logger.warn("ProductionScheduler: rule-raised work failed", {
+                        cause: String(cause),
+                      }),
+                    ),
+                  ),
+                );
+              }),
+            ),
+          );
       });
     // Station-title work spends only what every agency's other work left over.
     const dispatchStationWork = Effect.suspend(() =>
