@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Schematic } from "~/agencies/types";
 import {
+  assertStopIdOverrides,
   buildSubwayStationIndex,
   findMissingPopularRoutes,
   findStationsWithoutPlatforms,
@@ -726,5 +727,28 @@ other,30,Elsewhere,41,-74,0,
       [generated!],
     );
     expect(merged).toMatchObject([{ name: "Hub (curated)", departureStopIds: ["street"] }]);
+  });
+});
+
+describe("stop ID overrides against the static feed", () => {
+  const rows = parseGtfsStopRows(
+    "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station\nbay,Bay,40,-74,0,\nreal,Real,40,-74,0,",
+  );
+  const feeds = (stopIdOverrides: Record<string, string>) => [{ stopIdOverrides }, {}];
+
+  it("accepts a published stop the static feed omits that targets a static stop", () => {
+    expect(() => assertStopIdOverrides(feeds({ missing: "bay" }), rows)).not.toThrow();
+  });
+
+  it("fails when the published stop is also a static stop, so a real stop is never remapped", () => {
+    expect(() => assertStopIdOverrides(feeds({ real: "bay" }), rows)).toThrow(
+      /"real" is also a static stop_id/,
+    );
+  });
+
+  it("fails when the target is not a static stop", () => {
+    expect(() => assertStopIdOverrides(feeds({ missing: "gone" }), rows)).toThrow(
+      /target "gone" for "missing" is not a static stop_id/,
+    );
   });
 });

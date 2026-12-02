@@ -337,10 +337,13 @@ describe("agency contract schemas", () => {
     format: "protobuf" as const,
     stopIdOverrides,
   });
-  it.each<Record<string, string>>([{ A: "B" }, { A: "B", C: "B" }])("accepts stop ID overrides %j", (overrides) => {
-    const feed = overrideFeed(overrides);
-    expect(Schema.decodeUnknownSync(RealtimeFeedConfigSchema)(feed)).toEqual(feed);
-  });
+  it.each<Record<string, string>>([{ A: "B" }, { A: "B", C: "B" }])(
+    "accepts stop ID overrides %j",
+    (overrides) => {
+      const feed = overrideFeed(overrides);
+      expect(Schema.decodeUnknownSync(RealtimeFeedConfigSchema)(feed)).toEqual(feed);
+    },
+  );
   it.each<Record<string, string>>([{ A: "B", B: "C" }, { A: "A" }])(
     "rejects stop ID overrides %j that target another override",
     (overrides) => {

@@ -219,12 +219,7 @@ export function prepareScheduledPredictions(
         },
         catch: (cause) => cause,
       });
-    const stopAliases = new Map<string, string>(
-      Object.entries(options.stopIdOverrides ?? {}).map(([published, stopId]) => [
-        namespaceFeedId(published, options.idNamespace),
-        namespaceFeedId(stopId, options.idNamespace),
-      ]),
-    );
+    const stopAliases = new Map<string, string>();
     if (options.stopIdAliases) {
       if (!options.getSourceAgencyScope)
         return yield* Effect.fail(new Error("Stop identity assets unavailable"));
@@ -238,6 +233,12 @@ export function prepareScheduledPredictions(
           stopAliases.set(alias, candidates[0]);
       }
     }
+    // An explicit override outranks a public stop code that happens to match.
+    for (const [published, stopId] of Object.entries(options.stopIdOverrides ?? {}))
+      stopAliases.set(
+        namespaceFeedId(published, options.idNamespace),
+        namespaceFeedId(stopId, options.idNamespace),
+      );
     const identity = {
       completeTripUpdates: options.completeTripUpdates,
       stopSequenceZero: options.stopSequenceZero,

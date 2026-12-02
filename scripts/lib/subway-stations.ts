@@ -62,6 +62,31 @@ export interface AliasCandidate {
 }
 
 /**
+ * A published stop ID the static feed also has would be silently remapped away from its own stop,
+ * and an override with no static target would drop its departures.
+ */
+export function assertStopIdOverrides(
+  feeds: readonly object[],
+  rows: readonly GtfsStopRow[],
+): void {
+  const stopIds = new Set(rows.map((row) => row.stopId));
+  for (const feed of feeds) {
+    const overrides = (feed as { readonly stopIdOverrides?: Readonly<Record<string, string>> })
+      .stopIdOverrides;
+    for (const [published, target] of Object.entries(overrides ?? {})) {
+      if (stopIds.has(published))
+        throw new Error(
+          `[seed:station-index] stopIdOverrides key "${published}" is also a static stop_id`,
+        );
+      if (!stopIds.has(target))
+        throw new Error(
+          `[seed:station-index] stopIdOverrides target "${target}" for "${published}" is not a static stop_id`,
+        );
+    }
+  }
+}
+
+/**
  * Curated sequence stations left with no feed platforms in the merged index.
  * A station listed here loses departures and alert resolution until its
  * sequences entry, aliases, or feed mapping are fixed.

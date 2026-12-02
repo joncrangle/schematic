@@ -71,7 +71,8 @@ neighbouring calls, name the target. The target keeps its station
 membership, and nothing else changes. This is not `stopIdAliases`, which
 resolves a published public stop code and would send an ID that is also another
 stop's code to the wrong stop. An override can't target another override, and
-the published ID shouldn't exist in the static feed. A trip's alert selectors
+the seed fails when the published ID exists in the static feed or the target
+doesn't. An explicit override outranks a `stopIdAliases` match for the same ID. A trip's alert selectors
 name stops separately and are not remapped.
 
 **`stopSequenceZero: "published"`** for a verified `trip_updates` feed that

@@ -291,6 +291,22 @@ it("resolves a public stop code within its feed namespace and gives direct IDs p
   expect(options.stopAliases).toEqual(new Map([["north:CODE", "north:P"]]));
 });
 
+it("lets an explicit stop override win over a public stop code that matches its key", async () => {
+  const options = await Effect.runPromise(
+    prepareScheduledPredictions(new Uint8Array(), {
+      stopIdAliases: "static-code",
+      stopIdOverrides: { CODE: "OVERRIDE" },
+      getSourceAgencyScope: () =>
+        Effect.succeed({
+          routeIds: new Set(),
+          stopIds: new Set(["P", "OVERRIDE"]),
+          stopsByCode: new Map([["CODE", ["P"]]]),
+        }),
+    }),
+  );
+  expect(options.stopAliases).toEqual(new Map([["CODE", "OVERRIDE"]]));
+});
+
 it.each([0, 1])(
   "resolves frequency instances only with a published start, respecting exact_times=%s",
   async (exact) => {
