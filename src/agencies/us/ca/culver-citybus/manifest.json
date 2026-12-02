@@ -98,6 +98,9 @@
         "url": "https://nextccbus.org/gtfsrt/trips",
         "format": "protobuf",
         "scheduleOnlyPredictions": "drop",
+        "stopIdOverrides": {
+          "738": "736"
+        },
         "pollIntervalSeconds": 30
       }
     ]

@@ -99,6 +99,56 @@ it("keeps seeded suffixed route identities separate on one station board", async
   ]);
 });
 
+it("lists a published stop the static feed omits and a nearby departure-only stop on one card", async () => {
+  const now = 1_700_000_000_000;
+  const bytes = encodeFeed(now / 1000, [
+    ...[
+      ["unlisted", "6", "UNLISTED", 60],
+      ["nearby", "6R", "NEARBY", 120],
+      ["elsewhere", "6", "ELSEWHERE", 180],
+    ].map(([entityId, routeId, stopId, offset]) =>
+      encodeSubwayTripUpdateEntity({
+        entityId: entityId as string,
+        tripId: entityId as string,
+        routeId: routeId as string,
+        stopId: stopId as string,
+        arrivalTimeSec: now / 1000 + (offset as number),
+      }),
+    ),
+  ]);
+  const source = createGenericStationsSource({
+    agencyId: "sample",
+    routeType: "bus",
+    now: () => now,
+    stations: [
+      {
+        id: "hub",
+        name: "Hub",
+        lat: 43.7,
+        lon: -79.4,
+        lines: ["6"],
+        departureRouteIds: ["6", "6R"],
+        platformIds: ["BAY"],
+        departureStopIds: ["NEARBY"],
+      },
+    ],
+    feeds: [
+      {
+        kind: "trip_updates",
+        url: "https://example.test/trips",
+        format: "protobuf",
+        stopIdOverrides: { UNLISTED: "BAY" },
+      },
+    ],
+    fetch: vi.fn(async () => new Response(new Uint8Array(bytes))),
+  });
+  const [station] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+  expect(station.arrivals.map((row) => ({ lineId: row.lineId, times: row.times }))).toEqual([
+    { lineId: "6", times: [now + 60_000] },
+    { lineId: "6R", times: [now + 120_000] },
+  ]);
+});
+
 it("separates directionless rail station departures by their static trip direction", async () => {
   const station = middle;
   const now = 1_700_000_000_000;

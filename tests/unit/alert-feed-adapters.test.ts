@@ -1,3 +1,4 @@
+import culverManifest from "~/agencies/us/ca/culver-citybus/manifest.json";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
@@ -199,6 +200,34 @@ describe("alertFeedAdapters", () => {
     warn.mockRestore();
   });
 
+  it("keeps the stop an alert names even where the agency's trip feed overrides that stop", async () => {
+    const bytes = encodeFeed(NOW / 1_000, [
+      encodeAlertEntity({ id: "stop-738", selectors: [{ stopId: "738" }], effect: 1 }),
+    ]);
+    const trips = culverManifest.realtime.feeds.find((feed) => feed.kind === "trip_updates");
+    const source = culverManifest.alerts.find((alert) => alert.type === "gtfs-rt") as AlertSource;
+    expect(trips).toHaveProperty("stopIdOverrides.738");
+    const ctx: AlertFeedContext = {
+      agencyId: "culver-citybus",
+      now: () => NOW,
+      timeZone: "America/Los_Angeles",
+      fetchDecoded: ((request: FeedRequest) =>
+        request.decode(bytes).pipe(
+          Effect.match({
+            onFailure: (cause) => ({
+              usable: [],
+              firstError: alertError(ctx, request.source, String(cause), cause),
+            }),
+            onSuccess: (feed) => ({ usable: [feed] }),
+          }),
+        )) as AlertFeedContext["fetchDecoded"],
+    };
+
+    const result = await Effect.runPromise(alertFeedAdapters["gtfs-rt"](source, ctx));
+
+    expect(result.alerts.map((alert) => alert.affectedStations)).toEqual([["738"]]);
+  });
+
   it("uses Hamilton's explicit media type through the GTFS-RT alert adapter", async () => {
     const bytes = encodeFeed(NOW / 1_000, []);
     const observedAccepts: (string | null)[] = [];
@@ -332,7 +361,8 @@ describe("alertFeedAdapters", () => {
   it("dispatches a service announcement board without inventing stop or route scope", async () => {
     const url = "https://service.example.test/announcements";
     const ctx = passThroughCtx({
-      [url]: "<main><h2>Service Announcement</h2><p>Service will not stop at Central Stop during construction.</p></main>",
+      [url]:
+        "<main><h2>Service Announcement</h2><p>Service will not stop at Central Stop during construction.</p></main>",
     });
 
     const result = await Effect.runPromise(

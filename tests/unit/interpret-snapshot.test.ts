@@ -4481,6 +4481,42 @@ it.each([
   expect(snapshot.alerts[0]).toMatchObject({ kind: "delay", severity: "degraded" });
 });
 
+it.each([
+  ["a platform", "a", "degraded"],
+  ["a stop the card only lists departures from", "street", "severe"],
+])("rates a published no-service notice on %s as %s", (_label, stopId, severity) => {
+  const snapshot = interpretSnapshot(
+    feed([
+      {
+        id: "closure",
+        title: "Stop closed",
+        startsAt: NOW - 1000,
+        updatedAt: NOW,
+        affectedStations: [stopId],
+        effect: "NO_SERVICE",
+      },
+    ]),
+    {
+      agencyId: "sample",
+      now: NOW,
+      lineIds: ["R"],
+      stationIndex: [
+        {
+          id: "hub",
+          schematicId: "hub",
+          name: "Hub",
+          lat: 0,
+          lon: 0,
+          lines: ["R"],
+          platformIds: ["a", "b"],
+          departureStopIds: ["street"],
+        },
+      ],
+    },
+  );
+  expect(snapshot.alerts[0]).toMatchObject({ severity });
+});
+
 /** One platform of a two-platform hub drawn on line R, which route X also serves. */
 function interpretSharedHubAlert(
   alert: Partial<GenericAlert>,

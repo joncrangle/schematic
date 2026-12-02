@@ -187,6 +187,7 @@ export interface SchedulePreparationOptions extends PredictionIdentityOptions {
   readonly idNamespace?: string;
   readonly predictionTimeSource?: "static-with-delay";
   readonly stopIdAliases?: "static-code";
+  readonly stopIdOverrides?: Readonly<Record<string, string>>;
   readonly getScheduledStopTimes?: ScheduledStopLookup;
   readonly getSourceAgencyScope?: SourceAgencyScopeLookup;
   readonly stopIds?: ReadonlySet<string>;
@@ -232,6 +233,12 @@ export function prepareScheduledPredictions(
           stopAliases.set(alias, candidates[0]);
       }
     }
+    // An explicit override outranks a public stop code that happens to match.
+    for (const [published, stopId] of Object.entries(options.stopIdOverrides ?? {}))
+      stopAliases.set(
+        namespaceFeedId(published, options.idNamespace),
+        namespaceFeedId(stopId, options.idNamespace),
+      );
     const identity = {
       completeTripUpdates: options.completeTripUpdates,
       stopSequenceZero: options.stopSequenceZero,

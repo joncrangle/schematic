@@ -466,6 +466,10 @@
     "code:699": "lax-transit-center",
     "code:693": "lax-transit-center"
   },
+  "departureStopAliases": {
+    "code:688": "transit-center",
+    "code:413": "transit-center"
+  },
   "badges": [
     {
       "line": "1",
@@ -585,7 +589,8 @@
       "lon": -118.394806,
       "lines": ["2", "3", "4", "6"],
       "platformIds": ["240", "346", "591", "638", "743"],
-      "departureRouteIds": ["2", "3", "4", "6"]
+      "departureRouteIds": ["2", "3", "4", "6", "6R"],
+      "departureStopIds": ["347", "653"]
     },
     {
       "id": "downtown-culver-city",

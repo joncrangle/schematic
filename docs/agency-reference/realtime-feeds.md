@@ -64,6 +64,17 @@ manifest's direction policy, names the actual destination, and excludes only
 the final call from boarding. Direction and destination are resolved before
 stop filtering. Do not enable this for truncated or rolling prediction windows.
 
+**`stopIdOverrides`** maps a stop ID a trip feed publishes to the static stop it
+serves, for a stop the static feed omits. Declare one only after a live capture
+shows the stop on trips whose static call at the same sequence, and whose
+neighbouring calls, name the target. The target keeps its station
+membership, and nothing else changes. This is not `stopIdAliases`, which
+resolves a published public stop code and would send an ID that is also another
+stop's code to the wrong stop. An override can't target another override, and
+the seed fails when the published ID exists in the static feed or the target
+doesn't. An explicit override outranks a `stopIdAliases` match for the same ID. A trip's alert selectors
+name stops separately and are not remapped.
+
 **`stopSequenceZero: "published"`** for a verified `trip_updates` feed that
 writes `stop_sequence` 0 on a trip's first call. Core otherwise reads 0 as no
 sequence, which hides the departure when a loop trip starts and ends at the same
