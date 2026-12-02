@@ -1,3 +1,4 @@
+import * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -28,6 +29,7 @@ import {
   type AgencyJobDescriptor,
 } from "~/services/AgencyTaskRunner";
 import {
+  causedByInvocationBudgetExceeded,
   isScheduleActive,
   type EvaluationOptions,
   type RaisedDispatch,
@@ -912,11 +914,14 @@ function runEvaluationCycleEffect(
                       latePasses.push(
                         pass.pipe(
                           Effect.catchCause((cause) =>
-                            Effect.sync(() =>
-                              logger.warn("ProductionScheduler: late push pass failed", {
-                                cause: String(cause),
-                              }),
-                            ),
+                            Effect.sync(() => {
+                              const details = { cause: String(cause) };
+                              // A spent query budget ends a pass as it ends any other work.
+                              if (causedByInvocationBudgetExceeded(Cause.squash(cause)))
+                                logger.debug("ProductionScheduler: late push pass failed", details);
+                              else
+                                logger.warn("ProductionScheduler: late push pass failed", details);
+                            }),
                           ),
                         ),
                       ),

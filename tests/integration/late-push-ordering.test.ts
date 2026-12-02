@@ -109,6 +109,11 @@ const rider = (id: string, agencyIds: readonly string[], lineId = "1"): PushSubs
   updatedAt: Date.now(),
 });
 
+const riders = (prefix: string, agencyId: string, count: number) =>
+  Array.from({ length: count }, (_, index) =>
+    rider(`${prefix}-${String(index).padStart(2, "0")}`, [agencyId]),
+  );
+
 interface OwedPush {
   readonly subscriptionId: string;
   readonly agencyId: string;
@@ -124,6 +129,8 @@ describe.skipIf(!DatabaseSync)("late pushes within a Workers query budget", () =
     ticks = 1,
     /** Rows already accepted, so an all-clear can be owed. */
     accepted: readonly { subscriptionId: string; agencyId: string; alert: AgencyAlert }[] = [],
+    /** An agency whose evaluation also hands the scheduler a late pass that fails. */
+    failingLatePassOf?: string,
   ) {
     await resetSchedulerForTests();
     dangerouslyResetProviders();
@@ -225,6 +232,16 @@ describe.skipIf(!DatabaseSync)("late pushes within a Workers query budget", () =
     vi.spyOn(agencyTaskRunner, "getEvaluationStackEffect").mockReturnValue(
       Effect.succeed({ evaluator }),
     );
+    if (failingLatePassOf !== undefined) {
+      const evaluateSnapshot = agencyTaskRunner.evaluateSnapshot.bind(agencyTaskRunner);
+      vi.spyOn(agencyTaskRunner, "evaluateSnapshot").mockImplementation(
+        (provider, snapshot, options) => {
+          if (provider.manifest.id === failingLatePassOf)
+            options?.deferLatePass?.defer(Effect.fail(new Error("late pass failed")));
+          return evaluateSnapshot(provider, snapshot, options);
+        },
+      );
+    }
     vi.spyOn(Date, "now").mockImplementation(() => BASE + tick * 60_000);
     const sends: string[][] = [];
     const cursors: number[] = [];
@@ -242,11 +259,6 @@ describe.skipIf(!DatabaseSync)("late pushes within a Workers query budget", () =
     }
     return { sends, diagnostics, cursors, db };
   }
-
-  const riders = (prefix: string, agencyId: string, count: number) =>
-    Array.from({ length: count }, (_, index) =>
-      rider(`${prefix}-${String(index).padStart(2, "0")}`, [agencyId]),
-    );
 
   it("sends a later agency's current alert before an earlier agency's many late pushes", async () => {
     const lateRiders = riders("alpha", "alpha", 30);
@@ -289,6 +301,24 @@ describe.skipIf(!DatabaseSync)("late pushes within a Workers query budget", () =
     expect(cursors[last]! - cursors[last - 1]!).toBe(31);
     expect(new Set(sends.flat()).size).toBe(31);
     expect(sends.flat()).toHaveLength(31);
+  });
+
+  it("runs every other agency's late pass when one agency's fails", async () => {
+    const late = slowdown("slow");
+    const subscribers = [...riders("alpha", "alpha", 2), ...riders("beta", "beta", 2)];
+    const owed = subscribers.map((subscriber) => ({
+      subscriptionId: subscriber.id,
+      agencyId: subscriber.id.startsWith("alpha") ? "alpha" : "beta",
+      alert: late,
+    }));
+    const { sends } = await run({ alpha: [late], beta: [late] }, subscribers, owed, 1, [], "alpha");
+
+    expect([...sends[0]!].sort()).toEqual([
+      "alpha-00 slow",
+      "alpha-01 slow",
+      "beta-00 slow",
+      "beta-01 slow",
+    ]);
   });
 
   it("counts a late push and an all-clear in the agency's evaluation summary", async () => {
@@ -336,8 +366,36 @@ describe.skipIf(!DatabaseSync)("late pushes within a Workers query budget", () =
 });
 
 describe.skipIf(!DatabaseSync)("a query held for a ledger write", () => {
-  /** Whether a later agency's current alert is sent when the budget leaves `limit` queries. */
-  async function laterAgencySends(limit: number, holdsWrite: boolean): Promise<boolean> {
+  interface Seed {
+    readonly subscriptionId: string;
+    readonly agencyId: string;
+    readonly alertId: string;
+    readonly incidentKey: string;
+    readonly status: "push_owed" | "active_sent";
+    readonly lineId: string;
+  }
+  interface Geometry {
+    /** Queries the invocation has. */
+    readonly limit: number;
+    /** Whether another agency's current push may take a held query. */
+    readonly lending: boolean;
+    /** Whether the earlier agency holds a query at all. */
+    readonly holdsWrite?: boolean;
+    readonly alpha: {
+      readonly alerts: readonly AgencyAlert[];
+      readonly riders: readonly PushSubscriptionRecord[];
+      readonly seeds: readonly Seed[];
+    };
+    readonly beta: {
+      readonly alerts: readonly AgencyAlert[];
+      readonly riders: readonly PushSubscriptionRecord[];
+    };
+    /** Reads of the earlier agency with all the budget it wants, after the first. */
+    readonly laterReads?: number;
+  }
+
+  /** One scheduled read of two agencies, then reads with budget to spare. */
+  async function read(geometry: Geometry) {
     const { SubscriptionRepository, makeD1SubscriptionRepositoryService } =
       await import("~/infrastructure/storage/SubscriptionRepository");
     const { AlertEvaluatorService, createLiveAlertEvaluatorService } =
@@ -345,28 +403,20 @@ describe.skipIf(!DatabaseSync)("a query held for a ledger write", () => {
     const { createMockVapidClient } = await import("~/infrastructure/notifications/VapidClient");
     const db = await createNodeSqliteBinding(":memory:", DatabaseSync!);
     const seeding = makeD1SubscriptionRepositoryService(db, { fallbackTimezone: "UTC" });
-    const early = rider("early", ["alpha"]);
-    const later = rider("later", ["beta"]);
-    for (const subscriber of [early, later])
+    for (const subscriber of [...geometry.alpha.riders, ...geometry.beta.riders])
       await Effect.runPromise(seeding.upsertSubscription(subscriber));
-    const slow = slowdown("slow");
-    const incidentKey = incidentKeyForAlert("alpha", slow);
-    await Effect.runPromise(
-      seeding.recordDelivery({
-        id: "owed",
-        agencyId: "alpha",
-        alertId: `owed:${incidentKey}:slow`,
-        incidentKey,
-        subscriptionId: early.id,
-        lineId: "1",
-        status: "push_owed",
-        locale: "en-CA",
-        deliveredAt: BASE - 60_000,
-      }),
-    );
+    for (const [index, seed] of geometry.alpha.seeds.entries())
+      await Effect.runPromise(
+        seeding.recordDelivery({
+          id: `seed-${index}`,
+          ...seed,
+          locale: "en-CA",
+          deliveredAt: BASE - 60_000,
+        }),
+      );
     const budgeted = makeD1SubscriptionRepositoryService(db, {
       fallbackTimezone: "UTC",
-      queryBudget: createInvocationBudget(limit),
+      queryBudget: createInvocationBudget(geometry.limit),
     });
     const sent: string[] = [];
     const evaluator = await Effect.runPromise(
@@ -379,7 +429,12 @@ describe.skipIf(!DatabaseSync)("a query held for a ledger write", () => {
               Layer.merge(
                 Layer.succeed(SubscriptionRepository, seeding),
                 createMockVapidClient(async (subscription, payload) => {
-                  sent.push(`${subscription.id} ${payload.data!.alertId}`);
+                  const isClear = !payload.title.startsWith("🚨");
+                  sent.push(
+                    isClear
+                      ? `${subscription.id} clear ${payload.data!.alertId} line ${payload.data!.lineId}`
+                      : `${subscription.id} ${payload.data!.alertId}`,
+                  );
                   return { success: true, statusCode: 201, expired: false };
                 }),
               ),
@@ -389,43 +444,167 @@ describe.skipIf(!DatabaseSync)("a query held for a ledger write", () => {
       ),
     );
     const latePasses: Effect.Effect<void, unknown>[] = [];
+    // Without lending nothing is ever offered, so every held query stays with its agency.
+    class NothingLent extends Set<() => boolean> {
+      override add(): this {
+        return this;
+      }
+    }
     const deferLatePass = {
       defer: (pass: Effect.Effect<void, unknown>) => latePasses.push(pass),
-      lendableWrites: new Set<() => boolean>(),
+      lendableWrites: geometry.lending ? new Set<() => boolean>() : new NothingLent(),
     };
-    const read = (
+    const evaluate = (
       agencyId: string,
       alerts: readonly AgencyAlert[],
-      subscriber: PushSubscriptionRecord,
+      subscribers: readonly PushSubscriptionRecord[],
       repository: typeof budgeted,
+      options: object = {},
     ) =>
       Effect.runPromiseExit(
         evaluator.evaluateAndDispatch(
           { agencyId, generatedAt: BASE, freshness: "live", alerts },
           BASE,
-          { subscriptions: [subscriber], repository, deferLatePass },
+          { subscriptions: subscribers, repository, ...options },
         ),
       );
-    // The earlier agency has a late push and so a held write; without one it holds none.
-    await read(
+    await evaluate(
       "alpha",
-      [slow],
-      early,
-      holdsWrite ? budgeted : { ...budgeted, reserveDeliveryWrite: undefined },
+      geometry.alpha.alerts,
+      geometry.alpha.riders,
+      geometry.holdsWrite === false ? { ...budgeted, reserveDeliveryWrite: undefined } : budgeted,
+      { deferLatePass },
     );
-    await read("beta", [closure("closure")], later, budgeted);
+    await evaluate("beta", geometry.beta.alerts, geometry.beta.riders, budgeted, { deferLatePass });
     for (const pass of latePasses) await Effect.runPromiseExit(pass);
-    return sent.includes("later closure");
+    for (let index = 0; index < (geometry.laterReads ?? 0); index += 1)
+      await evaluate("alpha", geometry.alpha.alerts, geometry.alpha.riders, seeding);
+    const ledger = await db
+      .prepare(
+        "SELECT subscription_id AS r, alert_id AS a, status FROM alert_deliveries ORDER BY 1, 2",
+      )
+      .all<{ r: string; a: string; status: string }>();
+    return { sent, ledger: ledger.results };
   }
 
-  it("never cuts off a later agency's current alert", async () => {
-    const limits = Array.from({ length: 30 }, (_, index) => 6 + index);
-    const without = await Promise.all(limits.map((limit) => laterAgencySends(limit, false)));
-    const held = await Promise.all(limits.map((limit) => laterAgencySends(limit, true)));
+  const limits = Array.from({ length: 37 }, (_, index) => 8 + index);
+
+  it("is lent to a later agency's current alert when its batch guards nothing", async () => {
+    const early = rider("early", ["alpha"]);
+    const steady = closure("steady");
+    const geometry = (limit: number, holdsWrite: boolean): Geometry => ({
+      limit,
+      lending: true,
+      holdsWrite,
+      alpha: {
+        alerts: [steady],
+        riders: [early],
+        seeds: [
+          {
+            subscriptionId: early.id,
+            agencyId: "alpha",
+            alertId: "steady",
+            incidentKey: incidentKeyForAlert("alpha", steady),
+            status: "active_sent",
+            lineId: "1",
+          },
+        ],
+      },
+      beta: { alerts: [closure("closure")], riders: [rider("later", ["beta"])] },
+    });
+    const without = await Promise.all(
+      limits.map(async (limit) =>
+        (await read(geometry(limit, false))).sent.includes("later closure"),
+      ),
+    );
+    const held = await Promise.all(
+      limits.map(async (limit) =>
+        (await read(geometry(limit, true))).sent.includes("later closure"),
+      ),
+    );
 
     expect(held).toEqual(without);
     // The sweep crosses the point where the alert first fits.
     expect(without).toContain(false);
     expect(without).toContain(true);
+  });
+
+  it("keeps the query that guards an owed push", async () => {
+    const early = rider("early", ["alpha"]);
+    const slow = slowdown("slow");
+    const geometry = (limit: number, lending: boolean): Geometry => ({
+      limit,
+      lending,
+      alpha: {
+        alerts: [slow],
+        riders: [early],
+        seeds: [
+          {
+            subscriptionId: early.id,
+            agencyId: "alpha",
+            alertId: `owed:${incidentKeyForAlert("alpha", slow)}:slow`,
+            incidentKey: incidentKeyForAlert("alpha", slow),
+            status: "push_owed",
+            lineId: "1",
+          },
+        ],
+      },
+      beta: { alerts: [closure("closure")], riders: [rider("later", ["beta"])] },
+    });
+    for (const limit of limits) {
+      const lent = await read(geometry(limit, true));
+      const kept = await read(geometry(limit, false));
+      expect(lent.ledger, `limit ${limit}`).toEqual(kept.ledger);
+      expect(lent.sent, `limit ${limit}`).toEqual(kept.sent);
+    }
+  });
+
+  it("never loses an earlier target's all-clear that no lending would keep", async () => {
+    // The notice moves from line 1 to line 2, so line 1's all-clear is owed in a debt row.
+    const moved = closure("moving", "2");
+    const before = closure("moving", "1");
+    const mover = rider("mover", ["alpha"]);
+    const withTwoLines = {
+      ...mover,
+      favouriteLines: [
+        { agencyId: "alpha", lineId: "1" },
+        { agencyId: "alpha", lineId: "2" },
+      ],
+    };
+    const lost = { lending: 0, kept: 0 };
+    for (const betaRiders of [1, 3, 6])
+      for (const limit of limits) {
+        const geometry = (lending: boolean): Geometry => ({
+          limit,
+          lending,
+          alpha: {
+            alerts: [moved],
+            riders: [withTwoLines],
+            seeds: [
+              {
+                subscriptionId: mover.id,
+                agencyId: "alpha",
+                alertId: "moving",
+                incidentKey: incidentKeyForAlert("alpha", before),
+                status: "active_sent",
+                lineId: "1",
+              },
+            ],
+          },
+          beta: {
+            alerts: [closure("closure")],
+            riders: riders("beta", "beta", betaRiders),
+          },
+          laterReads: 3,
+        });
+        const isClearSent = (sent: readonly string[]) => sent.includes("mover clear moving line 1");
+        const lending = !isClearSent((await read(geometry(true))).sent);
+        const kept = !isClearSent((await read(geometry(false))).sent);
+        // Per geometry, lending never loses one that keeping every query would have sent.
+        expect(lending && !kept, `limit ${limit}, ${betaRiders} beta riders`).toBe(false);
+        lost.lending += Number(lending);
+        lost.kept += Number(kept);
+      }
+    expect(lost.lending).toBeLessThanOrEqual(lost.kept);
   });
 });

@@ -92,7 +92,7 @@ const ABSENT_DELIVERY_RETIREMENT_MS = 60 * 60 * 1000;
 // An unsent push waits longer: closing it loses the push rather than repeating one.
 const OWED_PARTIAL_RETIREMENT_MS = 24 * 60 * 60 * 1000;
 
-function causedByInvocationBudgetExceeded(error: unknown): boolean {
+export function causedByInvocationBudgetExceeded(error: unknown): boolean {
   const seen = new Set<object>();
   let current: unknown = error;
   while (typeof current === "object" && current !== null) {
@@ -1666,7 +1666,24 @@ export function createLiveAlertEvaluatorService(
               releaseWrite();
               return true;
             };
-            latePasses?.lendableWrites.add(lendOwnWrite);
+            // A batch that can lose an all-clear or an owed push keeps its query: a debt row, an
+            // owed row or a lapse mark, saved or still to come, would be lost with it.
+            const isRiskyRow = (row: AlertDeliveryRecord) =>
+              row.status === "push_owed" || row.lapsedSince !== undefined || isTargetDebt(row);
+            const batchMayLoseWork = () =>
+              [...bookkeeping.values()].some(isRiskyRow) ||
+              orderedSubscriptions.some((sub) => {
+                if ((deliveriesBySubscription.get(sub.id) ?? []).some(isRiskyRow)) return true;
+                if (releasableRows(sub).length > 0) return true;
+                if (settledRecipients.has(sub.id) || !isCommuteOpen(sub)) return false;
+                const seen = new Set([
+                  ...seenKeysFor(sub),
+                  ...(acceptedByRecipient.get(sub.id) ?? []),
+                ]);
+                return unsentRows(sub, seen).length > 0;
+              });
+            const lendToOthers = () => !batchMayLoseWork() && lendOwnWrite();
+            latePasses?.lendableWrites.add(lendToOthers);
             // Debt rows alone hold no query: they are written from what is left over.
             const isOtherRow = (row: AlertDeliveryRecord) =>
               !isTargetDebt(row) && !isRaisedRow(row);
@@ -1684,7 +1701,7 @@ export function createLiveAlertEvaluatorService(
             // Runs even when dispatch fails. Best effort: a later read repeats what it can.
             const saveBookkeeping = Effect.suspend(() => {
               // Mid-write, the held query is no longer another agency's to take.
-              latePasses?.lendableWrites.delete(lendOwnWrite);
+              latePasses?.lendableWrites.delete(lendToOthers);
               // A run that stopped among current alerts still rotates past those it served.
               if (!hasStartedFollowUps)
                 for (const sub of awaitingFollowUp)

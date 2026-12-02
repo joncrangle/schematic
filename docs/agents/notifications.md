@@ -194,8 +194,10 @@ plays these in turn once every agency has finished its current alerts, ahead of
 absence marks, debts, trips-only sends and station work. The agency saves its
 other ledger changes in one batched write after its own late pass, and holds one
 query for it that any push may borrow and the next unspent query replaces. Another
-agency's current alert may borrow that held query too, so it never cuts one off;
-a late push borrows only its own agency's. A run that stops early records every
+agency's current alert may borrow that held query too, so it never cuts one off,
+unless the batch holds a debt row, an owed row or a lapse mark, saved or still to
+come: losing those would lose an all-clear or an owed push, so that query stays.
+A late push borrows only its own agency's. A run that stops early records every
 push it did not reach as `push_owed`. If another consumer takes every query before
 one can be held, or storage fails, a later read records what it can still see.
 An agency's `complete` diagnostic and summary follow its late pass and count its
