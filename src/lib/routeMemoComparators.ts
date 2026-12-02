@@ -45,7 +45,9 @@ function stationRefListEqual(
 
 function targetEqual(a: AgencyAlertTarget, b: AgencyAlertTarget): boolean {
   return (
-    (a.routeId ?? undefined) === (b.routeId ?? undefined) && stationRefEqual(a.station, b.station)
+    (a.routeId ?? undefined) === (b.routeId ?? undefined) &&
+    a.routeFromTrip === b.routeFromTrip &&
+    stationRefEqual(a.station, b.station)
   );
 }
 

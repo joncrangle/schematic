@@ -25,6 +25,7 @@ import {
   alertDisplayStationReferences,
   alertStationKey,
   alertStationRouteImpact,
+  isOffStationLines,
 } from "~/domain/stationAlerts";
 
 export {
@@ -936,12 +937,10 @@ export function deriveMapProjection(
         const stationInfo = topology.stationsById.get(stationId);
         const stationImpact = alertStationRouteImpact(alert, stationId, stationInfo?.name ?? label);
         if (!stationImpact.matched) continue;
-        const stationRoutes = stationImpact.routeIds;
         if (
           stationInfo &&
           stationInfo.lines.length > 0 &&
-          stationRoutes.length > 0 &&
-          !stationRoutes.some((route) => stationInfo.lines.includes(route))
+          isOffStationLines(alert, stationInfo.lines, stationImpact.routeIds)
         ) {
           continue;
         }

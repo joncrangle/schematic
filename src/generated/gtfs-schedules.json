@@ -99,7 +99,7 @@
       }
     },
     "culver-citybus": {
-      "sourceHash": "b0bdd34c8744aa6cbd1ecdeb5c95636fc13180177958ee019091070423224fde",
+      "sourceHash": "130ae0ac7d4b15fe4d57a33c232289cb40fb55cf158be616427cfd5efac66081",
       "routes": {
         "1": [
           {
@@ -305,6 +305,16 @@
           {
             "hash": "819c66bdb5966f3975a5da0fa2f14a56e8b22823c97d5cf09bc8075c35962a00",
             "bytes": 101857
+          }
+        ],
+        "6R": [
+          {
+            "hash": "836d4535327eec62f5bc6bd5c9f3a5b8338b00d6a72e90d9987c47f8d4a88650",
+            "bytes": 96716
+          },
+          {
+            "hash": "c7f191ca7a8349559deeddae6db9b38bd57e7b20465f7cd7fd0b95a263868c83",
+            "bytes": 106058
           }
         ]
       }
