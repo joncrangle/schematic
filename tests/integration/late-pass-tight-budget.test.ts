@@ -227,7 +227,7 @@ describe.skipIf(!DatabaseSync)("an all-clear under a tight Workers query budget"
     return { afterAlert, afterEnd, open: open.results.map((row) => row.r) };
   }
 
-  it("sends the all-clear when another agency lists nothing, as it did before #683", async () => {
+  it("sends the all-clear when another agency lists nothing, as it did before late passes ran last", async () => {
     // r8 follows alpha L2 and beta L3; r9 follows alpha L1 and beta L3. Only r9 is told of N1.
     const r8 = rider("r8", "fr-CA", [
       { agencyId: "alpha", lineId: "L2" },

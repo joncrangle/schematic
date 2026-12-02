@@ -215,7 +215,7 @@ one can be held, or storage fails, a later read records what it can still see.
 An agency's `complete` diagnostic and summary follow its late pass and count its
 late pushes and all-clears. Those passes wait for every agency's reads, so a
 tight budget could leave an all-clear fewer than the five queries its send
-reserves at every tick, and the row would stay open (#685). The run therefore holds
+reserves at every tick, and the row would stay open. The run therefore holds
 those five queries before any agency reads when a selected recipient has an
 outstanding row, and an agency whose reads find late work to send holds them if
 nobody has. Reads cannot take the held queries. Another agency's current push may
