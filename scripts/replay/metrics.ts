@@ -6,6 +6,7 @@ import {
   isFalseAllClear,
   reaches,
   spellFor,
+  targetFollowed,
   stretchEnd,
   spellsOf,
   type Spell,
@@ -66,11 +67,17 @@ defineMetric({
     ["base", "main"],
     ["head", "head"],
     ["headOnly", "head only"],
+    ["unfollowed", "head, to unfollowed (not judged)"],
   ],
   focus: ["headOnly"],
   delta: (t) => Math.abs((t.head ?? 0) - (t.base ?? 0)) + (t.headOnly ?? 0),
   measure({ seq, base, head }) {
-    const out: Measures = { base: 0, head: 0, headOnly: 0 };
+    const out: Measures = {
+      base: 0,
+      head: 0,
+      headOnly: 0,
+      unfollowed: head.recovery.filter((send) => !targetFollowed(seq, send, send.t)).length,
+    };
     const falseKeys = (facts: SideFacts) => {
       const keys = new Map<string, number>();
       for (const send of facts.recovery)
@@ -140,8 +147,14 @@ defineMetric({
           notice: first.notice,
           from,
           to,
+          due: first.t,
         },
-        { newerWording: newer, sameKey: within.some((s) => s.tag === first.tag) },
+        {
+          newerWording: newer,
+          // Another notice holding the key, not this notice's own older wording.
+          sameKey: (end) =>
+            within.some((s) => s.tag === first.tag && s.notice !== first.notice && s.t <= end),
+        },
       );
       bump(out, "lost");
       bump(out, `lost.${cause === "hold" ? "unexplained" : cause}`);
@@ -215,8 +228,17 @@ defineMetric({
         );
         const cause = explain(
           head,
-          { rider, agencyId, cadence: cadenceOf(seq, agencyId), notice: Number(notice), from, to },
-          { sameKey: otherTarget, held },
+          {
+            rider,
+            agencyId,
+            cadence: cadenceOf(seq, agencyId),
+            notice: Number(notice),
+            from,
+            to,
+            due: tb,
+            ...(th === undefined ? {} : { until: th }),
+          },
+          { sameKey: () => otherTarget, held },
         );
         const kind = th === undefined ? "lost" : "late";
         bump(out, kind);

@@ -200,6 +200,8 @@ export function reaches(
 
 /** An all-clear that went out while the read it came from still listed a severe notice on its target. */
 export function isFalseAllClear(seq: Sequence, facts: SideFacts, send: Send): boolean {
+  // The product's hold speaks only for what the rider still follows.
+  if (!targetFollowed(seq, send, send.t)) return false;
   const read = facts.readBefore(send.agencyId, localeAt(seq, send.rider, send.t), send.t);
   if (!read) return false;
   const { listed } = snapshotAt(seq, send.agencyId, read.locale, read.t);
@@ -235,37 +237,77 @@ export const CAUSES: readonly Cause[] = [
   "unexplained",
 ];
 
-/** One lost push's own stretch: its rider and agency, from the stretch start to its grace end. */
+/** How far either side of its opportunity a run's own events can fall: feeds and sends take time. */
+const SLACK = 5 * MINUTE;
+/** A refusal backs a rider off for up to an hour. */
+const BACKOFF_LOOKBACK = HOUR + 10 * MINUTE;
+
+/** One lost or late push: its rider and agency, its stretch, and when main sent it. */
 export interface Window {
   rider: string;
   agencyId: string;
   cadence: Cadence;
   notice: number;
+  /** The stretch's bounds: reads and newer wordings are judged across all of it. */
   from: number;
   to: number;
+  /** When main sent the push. */
+  due: number;
+  /** When head finally sent it, for a late push. */
+  until?: number;
+}
+
+/**
+ * The span in which something could have stopped head sending: from just before main's push
+ * to head's next read of the agency (or head's late push) and the time that run takes.
+ * Anything outside it, in a long stretch, cannot excuse the loss.
+ */
+export function opportunity(head: SideFacts, w: Window): { from: number; to: number } {
+  if (w.until !== undefined) return { from: w.due - SLACK, to: w.until };
+  const next = head.outcome.reads
+    .filter((r) => r.agencyId === w.agencyId && r.t >= w.due - MINUTE && r.t <= w.to)
+    .reduce((soonest, r) => Math.min(soonest, r.t), Infinity);
+  return { from: w.due - SLACK, to: Math.min(w.to, next + SLACK) };
 }
 
 /**
  * Why a push never arrived or arrived late: the first cause that fits, in a fixed order.
- * Every check looks only at head's own rider, agency and window, so an unrelated event
- * elsewhere in the sequence never excuses a loss.
+ * Each looks only at head's own rider, agency and opportunity, so an unrelated event
+ * elsewhere in the stretch or the sequence never excuses a loss.
  */
 export function explain(
   head: SideFacts,
   w: Window,
-  extra: { newerWording?: boolean; sameKey?: boolean; held?: boolean },
+  extra: {
+    newerWording?: boolean;
+    /** Another notice already held this incident key, before head's opportunity ended. */
+    sameKey?: (opportunityEnd: number) => boolean;
+    held?: boolean;
+  },
 ): Cause {
+  const opp = opportunity(head, w);
   // Retry state is the rider's, so a refusal for any agency can back this one off.
-  const lookback = HOUR + 10 * MINUTE;
+  const refused = (only: (send: Send) => boolean) =>
+    head.failed(w.rider, opp.from - BACKOFF_LOOKBACK, opp.to, only);
   if (extra.newerWording) return "wording";
-  if (head.failed(w.rider, w.from - lookback, w.to, (s) => s.status !== 429)) return "backoff";
-  if (head.failed(w.rider, w.from - lookback, w.to, (s) => s.status === 429)) return "rateLimit";
-  if (head.cutIn(w.from, w.to, w.cadence)) return "budget";
-  if (head.skippedIn(w.from, w.to, w.cadence)) return "skipped";
+  if (refused((s) => s.status !== 429)) return "backoff";
+  if (refused((s) => s.status === 429)) return "rateLimit";
+  if (head.cutIn(opp.from, opp.to, w.cadence)) return "budget";
+  if (head.skippedIn(opp.from, opp.to, w.cadence)) return "skipped";
   if (head.readsIn(w.agencyId, w.from, w.to) === 0) return "left";
-  if (extra.sameKey) return "sameKey";
+  if (extra.sameKey?.(opp.to)) return "sameKey";
   if (extra.held) return "hold";
   return "unexplained";
+}
+
+/** Whether the rider still follows what an all-clear speaks for, as of `t`. */
+export function targetFollowed(seq: Sequence, send: Send, t: number): boolean {
+  if (send.target === "-") return true;
+  const [kind, id] = send.target.split(":") as [string, string];
+  const favourites = riderAt(seq, send.rider, t);
+  return kind === "line"
+    ? favourites.lines.some((f) => f.agencyId === send.agencyId && f.lineId === id)
+    : favourites.routes.some((f) => f.agencyId === send.agencyId && f.routeId === id);
 }
 
 export const DAYS = (ms: number) => ms / DAY;

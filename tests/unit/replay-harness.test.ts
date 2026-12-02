@@ -15,6 +15,7 @@ import { SideFacts } from "../../scripts/replay/analysis";
 import { SequenceBuilder } from "../../scripts/replay/builder";
 import { generate, profiles } from "../../scripts/replay/generate";
 import { measureAll } from "../../scripts/replay/metrics";
+import { describePush } from "../../scripts/replay/push";
 import {
   DAY,
   EPOCH,
@@ -156,6 +157,37 @@ describe("replay metrics", () => {
     expect(result["lost-suspensions"]).not.toHaveProperty("lost.sameKey");
   });
 
+  /** A long stretch: main pushes at +5 and head's trouble comes later, once it could have pushed. */
+  const longStretch = () => {
+    const b = new SequenceBuilder("t:1:7", "t", 1, 7);
+    b.agency("alpha").rider("a", { lines: [{ agencyId: "alpha", lineId: "L1" }] });
+    b.notice({ agency: "alpha", from: 5, to: 60, lines: ["L1"], reviseAt: [10] });
+    return b.ticks(70).build();
+  };
+  it.each([
+    ["a skipped tick at +40", { runs: [run({ t: at(40), skipped: true })] }],
+    [
+      "a budget cut at +40",
+      { budgetCuts: [at(40)], runs: [run({ t: at(39), durationMs: 3 * MINUTE })] },
+    ],
+    ["a refusal at +18", { sends: [push({ t: at(18), status: 503, notice: 2 })] }],
+    ["a 429 at +18", { sends: [push({ t: at(18), status: 429, notice: 2 })] }],
+  ])("does not excuse a loss at +5 with %s", (_name, head) => {
+    const sequence = longStretch();
+    const base = outcome([push({ t: at(5) })], reads(0, 70));
+    const result = score(sequence, base, { ...outcome([], reads(0, 70)), ...head });
+    expect(result["lost-suspensions"]).toMatchObject({ lost: 1, "lost.unexplained": 1 });
+  });
+
+  it("does not file a lost newer wording under the same notice's older push", () => {
+    const sequence = longStretch();
+    const base = outcome([push({ t: at(5) }), push({ t: at(10), rev: 2 })], reads(0, 70));
+    const head = outcome([push({ t: at(5) })], reads(0, 70));
+    const result = score(sequence, base, head)["lost-suspensions"];
+    expect(result).toMatchObject({ lost: 1, "lost.unexplained": 1 });
+    expect(result).not.toHaveProperty("lost.sameKey");
+  });
+
   /** Main's all-clear for N1 at minute 11 on L1; a second severe notice runs 12 to 20. */
   const lostAllClear: [string, Partial<Outcome>, string][] = [
     [
@@ -231,6 +263,50 @@ describe("replay metrics", () => {
       head: 1,
       headOnly: 1,
     });
+  });
+});
+
+describe("replay push classification", () => {
+  const seq = scenario();
+  const late = { title: "🚨 Line L1: Transit Alert", body: "Transit service alert" };
+  const data = { agencyId: "alpha", alertId: "N1", lineId: "L1", url: "/?line=L1" };
+
+  it.each([
+    [
+      "a resumed push",
+      { title: "✅ Service Resumed: Line L1", body: "Line L1 is running" },
+      "recovery",
+    ],
+    [
+      "a service update",
+      { title: "⚠️ Service Update: Line L1", body: "Delays may remain" },
+      "recovery",
+    ],
+    ["a late push naming only its target", late, "active"],
+    [
+      "a push carrying the notice text",
+      { title: "🚨 Line L1: N1 delays", body: "N1 rev1" },
+      "active",
+    ],
+  ])("files %s as %s", (_name, text, phase) => {
+    expect(describePush({ ...text, data }, seq, at(8)).phase).toBe(phase);
+  });
+
+  it("reads a late push's wording from what the feed listed under its ID", () => {
+    expect(describePush({ ...late, data }, seq, at(8))).toMatchObject({ notice: 1, rev: 1 });
+  });
+});
+
+describe("replay unfollowed targets", () => {
+  it("does not judge an all-clear for a line the rider no longer follows", () => {
+    const b = new SequenceBuilder("t:1:8", "t", 1, 8);
+    b.agency("alpha").rider("a", { lines: [{ agencyId: "alpha", lineId: "L1" }] });
+    b.notice({ agency: "alpha", from: 20, to: 30, lines: ["L1"] });
+    b.riderChange(14, "a", { lines: [] });
+    const sequence = b.ticks(40).build();
+    const clear = push({ t: at(25), phase: "recovery", rev: -1 });
+    const result = score(sequence, outcome([], reads(0, 40)), outcome([clear], reads(0, 40)));
+    expect(result["false-all-clears"]).toMatchObject({ head: 0, headOnly: 0, unfollowed: 1 });
   });
 });
 

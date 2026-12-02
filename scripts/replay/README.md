@@ -76,6 +76,7 @@ Options: `--base`, `--head` (any ref, or `WORKTREE`), `--profile a,b|all`, `--se
 | `retarget`     | notices re-sent under another route or line, with or without a new ID                                  |
 | `stations`     | station favourites and station notices, including routes mapped to lines                               |
 | `title-dated`  | copies of a notice with a date in each title                                                           |
+| `network`      | network-wide notices, which reach every line, route and station                                        |
 | `mixed`        | every trait at a moderate rate                                                                         |
 
 `--profile all` runs all of them, one table row each.
@@ -87,20 +88,24 @@ Per profile, as tables and JSON (`--json`):
 - **False all-clears.** An all-clear sent while a record in the read it came from is
   severe, active and reaches the cleared target: by line or route, by a station placed on
   it (through boarding routes and the manifest's route-to-line map), or because the notice
-  is network-wide, which reaches every target. Reported for main, head, and head only.
+  is network-wide, which reaches every target. An all-clear for a line or route the rider
+  no longer follows is not judged, because the hold speaks only for what they follow; it is
+  counted under its own heading. Reported for main, head, and head only.
 - **Suspensions lost on head.** Main delivered a wording of a notice to a rider during a
-  severe stretch and head never did. Each is filed under the first cause that fits, using
-  only head's events for that rider, agency and stretch (the stretch plus 20 minutes, or
-  until the notice's next stretch):
-  `wording` (head pushed a newer wording in it), `backoff` (a refused send to the rider
-  in the hour before or during it), `rateLimit` (a 429), `budget` (a run polling the
-  agency spent its query budget in it), `skipped` (a tick polling the agency lost the
-  lease in it), `left` (head read the agency not once in it), `sameKey` (head pushed the
-  same incident key in it) and `unexplained`. **`unexplained` is the figure that
-  matters.** A recurrence of the notice is never excused by an earlier push.
+  severe stretch and head never did. Each is filed under the first cause that fits. A
+  cause counts only if it is head's own, for that rider and agency, and falls in the span
+  in which head could have pushed: from five minutes before main's push to head's next
+  read of the agency (plus five minutes for the run). A skipped tick, budget cut or
+  refusal later in a long stretch never excuses it:
+  `wording` (head pushed a newer wording in the stretch), `backoff` (a refused send to the
+  rider in the hour before that span), `rateLimit` (a 429), `budget` (a run polling the
+  agency spent its query budget), `skipped` (a tick polling the agency lost the lease),
+  `left` (head read the agency not once in the stretch), `sameKey` (another notice already
+  held the incident key) and `unexplained`. **`unexplained` is the figure that matters.**
+  A recurrence of the notice is never excused by an earlier push.
 - **All-clears lost or late** (more than 5 minutes), with the same causes plus `hold`
-  (a severe notice reached the target while head waited). Main's own false all-clears are
-  not counted as lost.
+  (a severe notice reached the target while head waited); for a late one the span runs to
+  head's all-clear. Main's own false all-clears are not counted as lost.
 - **Extra pushes and all-clears** on head.
 - **Stranded rows.** Rows still `active_sent` or `push_owed` after the drain. The drain
   ticks inside each rider's commute window on the days after the last notice, so a held
@@ -198,8 +203,9 @@ title dates, merged IDs; no target makes it network-wide), `netFault` (`503`, `4
   existing agency tests for interpretation.
 - Trip-only and equipment notices are not modelled; network, line, route and station
   notices are.
-- Push content is read at the transport: active versus all-clear is inferred from the text
-  and target, and each push is attributed to the harness notice named in it.
+- Push content is read at the transport: a title starting with a check or warning mark is a
+  recovery, any other is an alert (including a late push that only names its target), and
+  each push is attributed to the harness notice named in it or its alert ID.
 - `backoff` and `rateLimit` look at any refusal to the rider, whatever the agency, because
   retry state belongs to the rider. `budget` and `skipped` match on a run that polls the
   agency's cadence, not on the exact run.

@@ -14,6 +14,7 @@ import {
   type TickCron,
 } from "./model";
 import { agencyManifest, agencySchematic, snapshotAt } from "./fixtures";
+import { describePush, type PushPayload } from "./push";
 import type { VirtualRuntime } from "./runtime";
 import type * as SideModule from "./sideEntry";
 
@@ -158,34 +159,12 @@ export async function runSequence(seq: Sequence, harness: Harness): Promise<Outc
     // The stand-in encryption keeps the plaintext: an 86-byte header, the JSON, a delimiter
     // byte and 16 bytes of tag.
     const body = init?.body as Uint8Array;
-    const payload = JSON.parse(new TextDecoder().decode(body.subarray(86, body.length - 17))) as {
-      body?: string;
-      tag?: string;
-      data?: {
-        agencyId?: string;
-        alertId?: string;
-        lineId?: string;
-        routeId?: string;
-        url?: string;
-      };
-    };
+    const payload = JSON.parse(
+      new TextDecoder().decode(body.subarray(86, body.length - 17)),
+    ) as PushPayload;
     const t = rt.now;
     const fault = faultFor(rider, t);
-    const data = payload.data ?? {};
-    const marker = /N(\d+) rev(\d+)/.exec(payload.body ?? "");
-    const active = marker !== null || (data.url ?? "").startsWith("/?alert=");
-    const send = {
-      t,
-      rider,
-      agencyId: data.agencyId ?? "",
-      phase: active ? ("active" as const) : ("recovery" as const),
-      notice: marker ? Number(marker[1]) : noticeOfId(data.alertId ?? ""),
-      rev: marker ? Number(marker[2]) : -1,
-      alertId: data.alertId ?? "",
-      target: data.lineId ? `line:${data.lineId}` : data.routeId ? `route:${data.routeId}` : "-",
-      tag: payload.tag ?? "",
-      status: 201,
-    };
+    const send = { t, rider, ...describePush(payload, seq, t), status: 201 };
     if (fault?.kind === "hang") {
       await rt.sleep(10 * SECOND);
       send.status = 0;

@@ -110,6 +110,7 @@ export function defineProfile(name: string, definition: ProfileDefinition): void
 
 const CADENCES: readonly Cadence[] = ["fast", "fast", "fast", "mixed", "slow"];
 
+/** Windows must fall on Monday to Friday or Sunday: those are the days the drain ticks inside them. */
 function chooseSchedule(rng: Rng, windows: number): ScheduleSpec[] {
   if (!rng.chance(windows)) return [ALL_DAY];
   const kind = rng.int(0, 4);
