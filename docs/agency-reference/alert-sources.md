@@ -103,8 +103,11 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
     replaces it. A text ID is kept.
   - An edit therefore looks like one notice leaving, and the shared recovery
     rules decide what each rider hears. A severe notice still reaching the
-    rider's line, route or station holds the old delivery, and any lesser one
-    makes the all-clear say delays may remain.
+    rider's line, route or station holds the old delivery. When a lesser notice
+    still reaches them, the all-clear says delays may remain. An operator-wide
+    notice is a network disruption, so a severe one edited to delay wording
+    closes the old delivery silently: no update and no all-clear are sent, as for
+    any network notice.
   - Anything but an array of alert entities fails the source; pair it with
     `emptyIsStale` when the list should never be empty. The daemon does not relay
     this form.

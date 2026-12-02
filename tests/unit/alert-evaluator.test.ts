@@ -3571,7 +3571,7 @@ describe("notification recovery regressions", () => {
       ],
       manifest: {
         alertInterpretation: {
-          lineIds: ["A"],
+          lineIds: ["A", "B"],
           routeLineMap: { R1: "A", R2: "B" },
           standingNotices: ["Mind the gap."],
           rules: [
@@ -3707,6 +3707,15 @@ describe("notification recovery regressions", () => {
         expected: [["push"], ["update"], []],
       },
       {
+        edit: "delay wording at the stop, the route moves to another line",
+        reads: [
+          [[1, "Hub closed.", [hubStop, onRoute]]],
+          [[2, "Hub trains delayed.", [hubStop, offRoute]]],
+          [],
+        ],
+        expected: [["push"], ["update"], []],
+      },
+      {
         edit: "an end time, stop only",
         reads: [[closure], [hubClosedStop(2, "Hub closed until noon.")], []],
         expected: [["push"], ["push"], ["resumed"]],
@@ -3795,6 +3804,18 @@ describe("notification recovery regressions", () => {
       const heardTitles = (await heardBy(favourite, reads)).flat();
 
       expect(heardTitles).toEqual(["push", "resumed"]);
+    });
+
+    it("sends a line rider nothing when an operator-wide notice is edited to delay wording", async () => {
+      const wide = [1, "Trains suspended.", [operator]] as const;
+      const delayed = [2, "Trains delayed.", [operator]] as const;
+
+      expect(await heardBy("line", [[wide], [delayed], [delayed], []])).toEqual([
+        ["push"],
+        [],
+        [],
+        [],
+      ]);
     });
 
     it("does not hold recovery for a notice that keeps its own id", async () => {

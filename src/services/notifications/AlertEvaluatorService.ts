@@ -665,9 +665,8 @@ function mayStillDisrupt(
   return (
     isUnplacedTripNotice(alert) ||
     alertReachesTarget(alert, delivery, routeIdNormalization) ||
-    // A line row may come from a favourite station that a notice naming no line still names.
+    // A line row may come from a favourite station that a notice still names, on any line.
     (delivery.lineId !== undefined &&
-      !alert.affectedLineIds?.length &&
       matches({ ...subscription, favouriteLines: [], favouriteSurfaceRoutes: [] }))
   );
 }

@@ -51,7 +51,7 @@
   "attribution": {
     "name": "Caltrain; schedule data by Trillium Solutions",
     "url": "https://www.caltrain.com/developer-resources",
-    "license": "Schedule, real-time and rider alert data from Caltrain under its Developer License Agreement, provided as is. Schedule feed produced by Trillium Solutions.",
+    "license": "Caltrain Developer License Agreement: non-exclusive, limited and revocable rights to use, reproduce and redistribute its data, provided as is. The agreement is published with the GTFS schedule file and states no separate terms for real-time or alert data. Caltrain trademarks, logo and system map need written consent. Schedule feed produced by Trillium Solutions.",
     "licenseIsStatement": true
   },
   "staticTopology": {

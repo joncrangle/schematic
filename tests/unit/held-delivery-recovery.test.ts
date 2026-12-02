@@ -1633,6 +1633,12 @@ describe.each<Store>(["memory", "SQL"])("all-clear wording (%s)", (store) => {
       subscription: stationRider,
     },
     {
+      reached: "a station rider's line by delays at the station on another line",
+      ended: { routeIds: ["1"], affectedStations: ["Campus"] },
+      remaining: { routeIds: ["2"], affectedStations: ["Campus"] },
+      subscription: stationRider,
+    },
+    {
       reached: "an unnamed target by a favourite station",
       ended: atStation,
       remaining: atStation,
@@ -1669,13 +1675,6 @@ describe.each<Store>(["memory", "SQL"])("all-clear wording (%s)", (store) => {
       other: delays("slow", atStation),
       subscription: { ...stationRider, favouriteSurfaceRoutes: rider.favouriteSurfaceRoutes },
       target: "Route 15",
-    },
-    {
-      remaining: "delays on another line at the same station",
-      ended: notice("closure", { routeIds: ["1"], affectedStations: ["Campus"] }),
-      other: delays("slow", { routeIds: ["2"], affectedStations: ["Campus"] }),
-      subscription: stationRider,
-      target: "Line R1",
     },
   ])("reports normal service beside $remaining", async ({ ended, other, subscription, target }) => {
     const text = await allClear(ended, [other], subscription);
