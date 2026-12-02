@@ -48,6 +48,13 @@ repository, so never copy GTFS parent or platform IDs into them.
   circuit's later pass through the station stays a separate departure.
 - Join stops that share no name with a `code:<stop_code>` alias, which matches by
   code and never by name.
+- List a nearby street stop's departures on a station's card without making it a
+  platform: add `"code:<stop_code>"` or `"id:<stop_id>"` to `departureStopAliases`.
+  The seed writes the stop to the entry's `departureStopIds` and its routes to
+  `departureRouteIds`. Alerts never resolve to the station through that stop, so
+  a stop-only `NO_SERVICE` there keeps its own severity instead of reading as a
+  partial closure of the station. An alias that matches no stop, or more than
+  one, fails the seed.
 - Interchange references are `{ agencyId, stationId }` pairs. `stationName` is
   display text and may stand alone on a mapless or feed-only endpoint;
   actionable map endpoints need `stationId`.

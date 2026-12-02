@@ -793,6 +793,15 @@ export const TripDirectionExtensionSchema = Schema.Struct({
 });
 export type TripDirectionExtension = Schema.Schema.Type<typeof TripDirectionExtensionSchema>;
 
+/** Each override names a static stop, never another override, so a lookup is one step. */
+const StopIdOverridesSchema = Schema.Record(NonBlankStringSchema, NonBlankStringSchema).check(
+  Schema.makeFilter((overrides) => {
+    const published = new Set(Object.keys(overrides));
+    const chained = Object.values(overrides).find((target) => published.has(target));
+    return chained === undefined ? undefined : `"${chained}" is also an overridden stop ID`;
+  }),
+);
+
 const gtfsRtFeedFields = {
   /** JSON published with PascalCase keys; declare with `format: "json"`. */
   jsonKeys: Schema.optional(JsonKeysSchema),
@@ -804,6 +813,8 @@ const gtfsRtFeedFields = {
   emptyTripUpdates: Schema.optional(Schema.Literal("error")),
   predictionTimeSource: Schema.optional(Schema.Literal("static-with-delay")),
   stopIdAliases: Schema.optional(Schema.Literal("static-code")),
+  /** Published stop ID → static stop ID, for a stop the feed publishes that the static feed omits. */
+  stopIdOverrides: Schema.optional(StopIdOverridesSchema),
   idNamespace: Schema.optional(FeedNamespaceSchema),
   /** Explicit media type for a GTFS-RT feed's Accept request header. */
   accept: Schema.optional(FeedAcceptSchema),
@@ -1853,6 +1864,12 @@ export const SchematicStationIndexEntrySchema = Schema.Struct({
   /** Feed-owned boarding routes, independent of the simplified drawing. */
   departureRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /**
+   * Nearby feed stops whose departures the station's card also lists. They are not
+   * platforms, so an alert naming one keeps its own scope and never resolves to
+   * the station. Seed-generated from `departureStopAliases`.
+   */
+  departureStopIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+  /**
    * Destination terminal per lowercase direction word, declared on stations
    * where the feed's direction vocabulary misleads on its own. Station cards
    * show the terminal instead of the direction word, and only there: every
@@ -1897,6 +1914,7 @@ interface SchematicValidationShape {
     readonly stationId: SchematicStationId;
   }[];
   readonly stationAliases?: Readonly<Record<string, SchematicStationId>>;
+  readonly departureStopAliases?: Readonly<Record<string, SchematicStationId>>;
   readonly stationIndex?: readonly {
     readonly id: string;
     readonly schematicId?: SchematicStationId;
@@ -2048,6 +2066,21 @@ const schematicSemanticCheck = Schema.makeFilter<SchematicValidationShape>((sche
     }
   }
 
+  for (const [alias, stationId] of Object.entries(schematic.departureStopAliases ?? {})) {
+    if (!/^(?:code|id):\S/.test(alias)) {
+      issues.push({
+        path: ["departureStopAliases", alias],
+        issue: 'must be "code:<stop_code>" or "id:<stop_id>"',
+      });
+    }
+    if (!declaredStationIds.has(stationId)) {
+      issues.push({
+        path: ["departureStopAliases", alias],
+        issue: `references undeclared station "${stationId}"`,
+      });
+    }
+  }
+
   const namesByKey = new Map<string, SchematicStationId[]>();
   for (const station of schematic.stations) {
     const key = schematicAliasKey(station.name);
@@ -2095,6 +2128,13 @@ export const SchematicSchema = Schema.Struct({
   ),
   /** Provider-owned normalized aliases for feed station names used during seed normalization. */
   stationAliases: Schema.optional(Schema.Record(NonBlankStringSchema, SchematicStationIdSchema)),
+  /**
+   * Feed stops (`code:<stop_code>` or `id:<stop_id>`) whose departures a station's card
+   * also lists, without making them platforms of that station for alerts.
+   */
+  departureStopAliases: Schema.optional(
+    Schema.Record(NonBlankStringSchema, SchematicStationIdSchema),
+  ),
   cornerInsertions: Schema.optional(Schema.Array(SchematicCornerInsertionSchema)),
   stationIndex: Schema.optional(Schema.Array(SchematicStationIndexEntrySchema)),
 }).check(schematicSemanticCheck);

@@ -109,6 +109,13 @@ export interface GenericStationsSourceOptions {
  * Keep a decoded station snapshot across the 15-second client poll cadence.
  * An interval of 12s ensures client polls always revalidate with fresh data.
  */
+/** Every feed stop whose departures the station's card lists, platforms first. */
+function cardStopIds(station: SchematicStationIndexEntry): readonly string[] {
+  return station.departureStopIds
+    ? [...station.platformIds, ...station.departureStopIds]
+    : station.platformIds;
+}
+
 export const STATION_FEED_CACHE_TTL_MS = 12_000;
 export const STATION_FEED_FAILURE_TTL_MS = STATION_FEED_CACHE_TTL_MS;
 export const STATION_FEED_FETCH_ATTEMPTS = 3;
@@ -618,7 +625,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     opts.stations.flatMap((station) => [
       station.id,
       ...(station.schematicId ? [station.schematicId] : []),
-      ...station.platformIds,
+      ...cardStopIds(station),
     ]),
   );
   const relevantStopIds = declaredPlatformIds.size > 0 ? declaredPlatformIds : undefined;
@@ -735,7 +742,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                         stopLocations: tripFeed.completeTripUpdates
                           ? new Map(
                               opts.stations.flatMap((station) =>
-                                station.platformIds.map((id) => [id, station] as const),
+                                cardStopIds(station).map((id) => [id, station] as const),
                               ),
                             )
                           : undefined,
@@ -1316,7 +1323,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       if (opts.getTripTerminals || opts.getDirectionsForTrips) {
         const wantedStops = new Set(
           stations.flatMap((station) => [
-            ...station.platformIds,
+            ...cardStopIds(station),
             station.id,
             station.schematicId ?? station.id,
           ]),
@@ -1465,7 +1472,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const turnaroundArrivals = new Map<string, number[]>();
 
     const stopKeys = [
-      ...station.platformIds,
+      ...cardStopIds(station),
       station.id,
       ...(station.schematicId ? [station.schematicId] : []),
     ];

@@ -678,3 +678,53 @@ east-platform,Central,40,-73.99,0,east
       { schematicId: "central-west", platformIds: ["west-platform"] },
     ]);
 });
+
+describe("departure stop aliases", () => {
+  const rows = parseGtfsStopRows(`stop_id,stop_code,stop_name,stop_lat,stop_lon,location_type,parent_station
+bay,10,Central Hub,40,-74,0,
+street,20,Main St/Elm St,40.001,-74,0,
+other,30,Elsewhere,41,-74,0,
+`);
+  const build = (aliases: Record<string, string>) =>
+    buildSubwayStationIndex(
+      rows,
+      { R: ["hub"] },
+      ["R"],
+      { "code:10": "hub" },
+      new Map([["hub", "Central Hub"]]),
+      aliases,
+    );
+
+  it.each(["code:20", "id:street"])(
+    "lists a nearby stop beside the platforms without making it one (%s)",
+    (alias) => {
+      expect(build({ [alias]: "hub" }).stations).toMatchObject([
+        { schematicId: "hub", platformIds: ["bay"], departureStopIds: ["street"] },
+      ]);
+    },
+  );
+
+  it("adds no field to a station that has no such stop", () => {
+    expect(build({}).stations[0]).not.toHaveProperty("departureStopIds");
+  });
+
+  it("never repeats a platform as a departure-only stop", () => {
+    expect(build({ "code:10": "hub" }).stations[0]).not.toHaveProperty("departureStopIds");
+  });
+
+  it.each([
+    ["code:99", "matches no feed stop"],
+    ["id:missing", "matches no feed stop"],
+  ])("fails the seed when %s %s", (alias) => {
+    expect(() => build({ [alias]: "hub" })).toThrow(/must match exactly one feed stop/);
+  });
+
+  it("keeps the refreshed departure stops through a station index merge", () => {
+    const [generated] = build({ "code:20": "hub" }).stations;
+    const merged = mergeStationIndex(
+      [{ ...generated!, departureStopIds: ["stale"], name: "Hub (curated)" }],
+      [generated!],
+    );
+    expect(merged).toMatchObject([{ name: "Hub (curated)", departureStopIds: ["street"] }]);
+  });
+});

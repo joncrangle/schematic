@@ -183,6 +183,7 @@ export function mergeStationIndex(
         lines: refreshed.lines,
         platformIds: refreshed.platformIds,
         ...(refreshed.departureRouteIds ? { departureRouteIds: refreshed.departureRouteIds } : {}),
+        ...(refreshed.departureStopIds ? { departureStopIds: refreshed.departureStopIds } : {}),
         ...(station.directionTermini ? { directionTermini: station.directionTermini } : {}),
       });
     } else if (!sequenceStationIds || sequenceStationIds.has(station.schematicId ?? station.id)) {
@@ -305,6 +306,7 @@ export function buildSubwayStationIndex(
   lineIds: readonly string[] = Object.keys(lineSequences),
   stationAliases: Readonly<Record<string, SchematicStationId>> = {},
   stationNames: ReadonlyMap<SchematicStationId, string> = new Map(),
+  departureStopAliases: Readonly<Record<string, SchematicStationId>> = {},
 ): SubwayStationsArtifact {
   // normalized feed/display name → distinct canonical station identities.
   const canonicalByNormName = new Map<
@@ -569,8 +571,38 @@ export function buildSubwayStationIndex(
     });
   }
 
+  const departureStopIds = new Map<SchematicStationId, Set<string>>();
+  for (const [alias, schematicId] of Object.entries(departureStopAliases)) {
+    const separator = alias.indexOf(":");
+    const kind = alias.slice(0, separator);
+    const value = alias.slice(separator + 1);
+    const matched = rows.filter((row) =>
+      kind === "id" ? row.stopId === value : row.stopCode === value,
+    );
+    if (matched.length !== 1) {
+      throw new Error(
+        `[seed:station-index] Departure stop alias "${alias}" must match exactly one feed stop, found ${matched.length}`,
+      );
+    }
+    const stopIds = departureStopIds.get(schematicId) ?? new Set<string>();
+    stopIds.add(matched[0]!.stopId);
+    departureStopIds.set(schematicId, stopIds);
+  }
+  const withDepartureStops = aggregated.map((station) => {
+    const joined = departureStopIds.get(station.schematicId ?? station.id);
+    // A platform already belongs to the station, so it never repeats as a departure-only stop.
+    const stopIds = [...(joined ?? [])].filter((id) => !station.platformIds.includes(id)).sort();
+    return stopIds.length > 0 ? { ...station, departureStopIds: stopIds } : station;
+  });
+  for (const schematicId of departureStopIds.keys()) {
+    if (!withDepartureStops.some((station) => (station.schematicId ?? station.id) === schematicId))
+      throw new Error(
+        `[seed:station-index] Departure stop alias targets station "${schematicId}" with no feed platforms`,
+      );
+  }
+
   return {
-    stations: aggregated.sort(
+    stations: withDepartureStops.sort(
       (a, b) =>
         a.name.localeCompare(b.name, "en", { sensitivity: "base" }) || a.id.localeCompare(b.id),
     ),

@@ -187,6 +187,7 @@ export interface SchedulePreparationOptions extends PredictionIdentityOptions {
   readonly idNamespace?: string;
   readonly predictionTimeSource?: "static-with-delay";
   readonly stopIdAliases?: "static-code";
+  readonly stopIdOverrides?: Readonly<Record<string, string>>;
   readonly getScheduledStopTimes?: ScheduledStopLookup;
   readonly getSourceAgencyScope?: SourceAgencyScopeLookup;
   readonly stopIds?: ReadonlySet<string>;
@@ -218,7 +219,12 @@ export function prepareScheduledPredictions(
         },
         catch: (cause) => cause,
       });
-    const stopAliases = new Map<string, string>();
+    const stopAliases = new Map<string, string>(
+      Object.entries(options.stopIdOverrides ?? {}).map(([published, stopId]) => [
+        namespaceFeedId(published, options.idNamespace),
+        namespaceFeedId(stopId, options.idNamespace),
+      ]),
+    );
     if (options.stopIdAliases) {
       if (!options.getSourceAgencyScope)
         return yield* Effect.fail(new Error("Stop identity assets unavailable"));

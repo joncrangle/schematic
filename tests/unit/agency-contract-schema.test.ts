@@ -331,6 +331,24 @@ describe("agency contract schemas", () => {
       expect(Schema.is(RealtimeFeedConfigSchema)(feed)).toBe(accepted);
     },
   );
+  const overrideFeed = (stopIdOverrides: Record<string, string>) => ({
+    kind: "trip_updates" as const,
+    url: "https://feeds.example.test/gtfs-rt",
+    format: "protobuf" as const,
+    stopIdOverrides,
+  });
+  it.each([{ A: "B" }, { A: "B", C: "B" }])("accepts stop ID overrides %j", (overrides) => {
+    const feed = overrideFeed(overrides);
+    expect(Schema.decodeUnknownSync(RealtimeFeedConfigSchema)(feed)).toEqual(feed);
+  });
+  it.each([{ A: "B", B: "C" }, { A: "A" }])(
+    "rejects stop ID overrides %j that target another override",
+    (overrides) => {
+      expect(() =>
+        Schema.decodeUnknownSync(RealtimeFeedConfigSchema)(overrideFeed(overrides)),
+      ).toThrow();
+    },
+  );
   it.each(realtimeFeedsFixture)("decodes feed config $url through the contract", (feed) => {
     expect(Schema.decodeUnknownSync(RealtimeFeedConfigSchema)(feed)).toEqual(feed);
   });
@@ -951,6 +969,20 @@ describe("agency contract schemas", () => {
             platformIds: [],
           },
         ],
+      }),
+    ],
+    [
+      "departure stop alias for an undeclared station",
+      (schematic: ReturnType<typeof makeMinimalSchematic>) => ({
+        ...schematic,
+        departureStopAliases: { "code:10": "missing" },
+      }),
+    ],
+    [
+      "departure stop alias that names a station",
+      (schematic: ReturnType<typeof makeMinimalSchematic>) => ({
+        ...schematic,
+        departureStopAliases: { Alpha: "alpha" },
       }),
     ],
     [

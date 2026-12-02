@@ -800,6 +800,7 @@ export function compileStationIndexArtifact(
     undefined,
     validatedSchematic.stationAliases,
     new Map(validatedSchematic.stations.map((station) => [station.id, station.name])),
+    validatedSchematic.departureStopAliases,
   );
   Schema.decodeUnknownSync(SchematicSchema)({
     ...validatedSchematic,
@@ -949,7 +950,13 @@ export async function compileStaticStationIndex(
     ]),
   );
   const routesForStation = (station: SchematicStationIndexEntry) =>
-    [...new Set(station.platformIds.flatMap((id) => routesByStop.get(id) ?? []))].sort();
+    [
+      ...new Set(
+        [...station.platformIds, ...(station.departureStopIds ?? [])].flatMap(
+          (id) => routesByStop.get(id) ?? [],
+        ),
+      ),
+    ].sort();
   let generatedStations = artifact.stations.map((station) => ({
     ...station,
     departureRouteIds: routesForStation(station),
