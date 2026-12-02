@@ -276,7 +276,8 @@ export class SequenceBuilder {
     ].slice(0, 8);
     const day0 = Math.floor(EPOCH / DAY) * DAY;
     const drains = new Set<number>([this.at(minutes) + HOUR]);
-    for (let day = 0; day <= 8; day++)
+    // Monday's later windows, the next weekday, and Sunday: where a held all-clear can go out.
+    for (const day of [0, 1, 6])
       for (const start of starts) drains.add(day0 + day * DAY + (start + 10) * MINUTE);
     for (const later of [9 * DAY, 9 * DAY + MINUTE, 9 * DAY + 20 * MINUTE])
       drains.add(this.at(minutes) + later);
