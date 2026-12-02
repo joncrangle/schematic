@@ -184,6 +184,16 @@ appear, and an empty one says "No live predictions available" instead of "No
 active departures". To check, compare delay-free times across reads and against
 trips that have not started.
 
+RTD Denver sometimes stops refreshing a light rail fix mid-trip, so after five
+minutes Core drops that trip's on-time rows too. In samples from 10:36 to 11:53
+UTC on 2026-11-30, 10 of 30 observations of started D, E, R and W trips were
+stale, across 4 of 8 trips. E Line trip 116058614 had its 5 to 6 upcoming
+non-terminal rows hidden from 04:34 to 04:38 MST. The C and T Lines and daytime
+light rail are unverified, so check them in service hours before promoting the
+agency. RTD keeps `drop`, because a timetable repeat is not a live departure. Its
+first published schedules end on 2027-01-02: reseed before then and whenever trip
+IDs change, or Core keeps the unmatched untracked repeats and shows them as live.
+
 **`cancelledTripsFrom`** on the `trip_updates` feed, set to the GTFS-RT alerts
 URL, for a trip feed that still predicts trips its alerts cancelled. To check,
 take the trips in active `NO_SERVICE` alerts and look for them across a few

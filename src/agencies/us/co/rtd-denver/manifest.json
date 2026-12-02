@@ -1,0 +1,185 @@
+{
+  "id": "rtd-denver",
+  "name": "RTD Denver",
+  "shortName": "RTD",
+  "serviceArea": "Denver and Boulder region",
+  "brandColor": "#0076CE",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "co"
+  },
+  "bounds": [
+    {
+      "minLat": 39.616,
+      "maxLat": 39.913,
+      "minLon": -105.11,
+      "maxLon": -104.738
+    },
+    {
+      "minLat": 39.464,
+      "maxLat": 40.009,
+      "minLon": -105.588,
+      "maxLon": -105.328
+    },
+    {
+      "minLat": 40.098,
+      "maxLat": 40.21,
+      "minLon": -105.181,
+      "maxLon": -105.07
+    },
+    {
+      "minLat": 39.932,
+      "maxLat": 40.098,
+      "minLon": -105.329,
+      "maxLon": -105.137
+    },
+    {
+      "minLat": 39.91,
+      "maxLat": 40.092,
+      "minLon": -105.142,
+      "maxLon": -104.749
+    },
+    {
+      "minLat": 39.778,
+      "maxLat": 39.851,
+      "minLon": -104.741,
+      "maxLon": -104.669
+    },
+    {
+      "minLat": 39.594,
+      "maxLat": 39.609,
+      "minLon": -104.734,
+      "maxLon": -104.702
+    },
+    {
+      "minLat": 39.615,
+      "maxLat": 39.938,
+      "minLon": -105.298,
+      "maxLon": -105.107
+    },
+    {
+      "minLat": 39.499,
+      "maxLat": 39.619,
+      "minLon": -105.326,
+      "maxLon": -104.951
+    },
+    {
+      "minLat": 39.453,
+      "maxLat": 39.619,
+      "minLon": -104.953,
+      "maxLon": -104.74
+    }
+  ],
+  "modes": ["rail", "bus"],
+  "stationService": [
+    {
+      "routeType": "rail"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "attribution": {
+    "name": "Regional Transportation District (RTD, Denver)",
+    "url": "https://www.rtd-denver.com/open-records/open-spatial-information/gtfs-realtime-license-agreement",
+    "license": "Schedule and realtime data from the Regional Transportation District under its GTFS Realtime licence agreement, a limited and revocable right to use and redistribute the data.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RTD GTFS",
+        "url": "https://www.rtd-denver.com/files/gtfs/google_transit.zip",
+        "cacheFileName": "rtd-denver-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0076CE",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "BOND": "30th Street"
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "rail",
+        "routeIds": ["A", "101C", "101D", "101E", "101T", "103W", "107R", "113B", "113G", "117N"]
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://open-data.rtd-denver.com/files/gtfs-rt/rtd/VehiclePosition.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://open-data.rtd-denver.com/files/gtfs-rt/rtd/TripUpdate.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["15", "0", "15L", "16", "43", "31", "FF1", "AB1"],
+  "cityPresets": [
+    {
+      "name": "Union Station",
+      "lat": 39.753698,
+      "lon": -105.0002
+    },
+    {
+      "name": "Denver Airport Station",
+      "lat": 39.846725,
+      "lon": -104.673986
+    },
+    {
+      "name": "Downtown Boulder Station",
+      "lat": 40.017238,
+      "lon": -105.276595
+    },
+    {
+      "name": "I-25 & Broadway Station",
+      "lat": 39.701958,
+      "lon": -104.990075
+    },
+    {
+      "name": "Peoria Station",
+      "lat": 39.767176,
+      "lon": -104.849977
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["A", "B", "C", "E", "G", "N", "R", "T", "W"],
+    "routeLineMap": {
+      "101C": "C",
+      "101E": "E",
+      "101T": "T",
+      "103W": "W",
+      "107R": "R",
+      "113B": "B",
+      "113G": "G",
+      "117N": "N"
+    },
+    "minimumSeverity": "severe"
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://open-data.rtd-denver.com/files/gtfs-rt/rtd/Alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "pollIntervalSeconds": 120
+    }
+  ]
+}

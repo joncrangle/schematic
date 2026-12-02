@@ -320,6 +320,8 @@ import samtransManifestRaw from "./us/ca/samtrans/manifest.json";
 import samtransSchematicRaw from "./us/ca/samtrans/schematic.json";
 import caltrainManifestRaw from "./us/ca/caltrain/manifest.json";
 import caltrainSchematicRaw from "./us/ca/caltrain/schematic.json";
+import rtdDenverManifestRaw from "./us/co/rtd-denver/manifest.json";
+import rtdDenverSchematicRaw from "./us/co/rtd-denver/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -511,4 +513,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(champaignUrbanaMtdManifestRaw, champaignUrbanaMtdSchematicRaw),
   lazyDefinition(bartManifestRaw, bartSchematicRaw),
   lazyDefinition(caltrainManifestRaw, caltrainSchematicRaw),
+  lazyDefinition(rtdDenverManifestRaw, rtdDenverSchematicRaw),
 ];
