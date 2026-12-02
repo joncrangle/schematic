@@ -117,6 +117,11 @@
         "stationId": "millbrae"
       },
       {
+        "agencyId": "caltrain",
+        "stationName": "Millbrae",
+        "stationId": "millbrae"
+      },
+      {
         "agencyId": "samtrans",
         "stationName": "Millbrae Transit Center",
         "stationId": "millbrae",
@@ -137,8 +142,14 @@
         "dy": 36
       },
       "samtrans": {
-        "dx": -55.5,
-        "dy": -28
+        "dx": -71,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "caltrain": {
+        "dx": 80,
+        "dy": 0,
+        "layout": "vertical"
       }
     }
   },
@@ -245,6 +256,319 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "caltrain-samtrans-bayshore",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Bayshore",
+        "stationId": "bayshore"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Bayshore Blvd & Visitation Ave",
+        "feedStopIds": [
+          "331537",
+          "331538",
+          "331545",
+          "331546"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-samtrans-belmont",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Belmont",
+        "stationId": "belmont"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "El Camino Real & Ralston Ave",
+        "feedStopIds": [
+          "342052",
+          "342053",
+          "342097",
+          "342098",
+          "342113",
+          "342600"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-samtrans-broadway",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Broadway",
+        "stationId": "broadway"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "California Dr & Broadway",
+        "feedStopIds": [
+          "340007",
+          "340008",
+          "340606"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-samtrans-burlingame",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Burlingame",
+        "stationId": "burlingame"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "California Dr & North Ln",
+        "feedStopIds": [
+          "340004",
+          "340005",
+          "340006",
+          "340022",
+          "340023"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-samtrans-haywardpark",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Hayward Park",
+        "stationId": "hayward-park"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "S Delaware St & Charles Ln",
+        "feedStopIds": [
+          "341608",
+          "341615"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-samtrans-hillsdale",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Hillsdale",
+        "stationId": "hillsdale"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "28th Ave & Hillsdale Station",
+        "feedStopIds": [
+          "341128",
+          "341129",
+          "341135",
+          "341628",
+          "341944",
+          "341945",
+          "341949",
+          "341950"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-samtrans-menlopark",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Menlo Park",
+        "stationId": "menlo-park"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Menlo Park Caltrain",
+        "stationId": "menlo-park",
+        "feedStopIds": [
+          "346047",
+          "346049",
+          "346087",
+          "346151"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": -71,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "samtrans": {
+        "dx": -68.9,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "caltrain-samtrans-paloalto",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Palo Alto",
+        "stationId": "palo-alto"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Palo Alto Transit Center",
+        "stationId": "palo-alto",
+        "feedStopIds": [
+          "347001",
+          "347016",
+          "347017",
+          "347026",
+          "347031",
+          "347082",
+          "347084",
+          "347085",
+          "347606",
+          "347609"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": 80,
+        "dy": 0
+      },
+      "samtrans": {
+        "dx": 70.9,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "caltrain-samtrans-redwoodcity",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Redwood City",
+        "stationId": "redwood-city"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Redwood City Transit Center",
+        "stationId": "redwood-city",
+        "feedStopIds": [
+          "344069",
+          "344085",
+          "344095",
+          "344631",
+          "344633",
+          "344636",
+          "344637",
+          "344647"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": 80,
+        "dy": 0
+      },
+      "samtrans": {
+        "dx": -70.9,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "caltrain-samtrans-sanbruno",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "San Bruno",
+        "stationId": "san-bruno"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "San Bruno Ave E & 3rd Ave",
+        "feedStopIds": [
+          "335003",
+          "335004",
+          "335005",
+          "335006",
+          "335097",
+          "335098",
+          "335154",
+          "335155"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-samtrans-sancarlos",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "San Carlos",
+        "stationId": "san-carlos"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "El Camino Real & San Carlos Ave",
+        "feedStopIds": [
+          "343063",
+          "343064",
+          "343108",
+          "343607"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-samtrans-sanmateo",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "San Mateo",
+        "stationId": "san-mateo"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "San Mateo Caltrain Station",
+        "feedStopIds": [
+          "341003",
+          "341103",
+          "341105",
+          "341107",
+          "341290",
+          "341658",
+          "341956"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-samtrans-southsanfrancisco",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "South San Francisco",
+        "stationId": "south-san-francisco"
+      },
+      {
+        "agencyId": "samtrans",
+        "stationName": "Grand Ave & Airport Blvd",
+        "feedStopIds": [
+          "334006",
+          "334636"
+        ]
+      }
+    ]
   },
   {
     "id": "culver-citybus-flixbus-us-sepulvedaexposition",

@@ -32,6 +32,22 @@
       ]
     },
     {
+      "id": "amtrak-flixbus-us-sanjose",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "San Jose", "feedStopIds": ["SJC"] },
+        {
+          "agencyId": "caltrain",
+          "stationId": "san-jose-diridon",
+          "stationName": "San Jose Diridon"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "San Jose Diridon Station",
+          "feedStopIds": ["229b2dc8-6a3d-4659-9e9a-80b25561f5a0"]
+        }
+      ]
+    },
+    {
       "id": "amtrak-metro-north-newhavenunion",
       "endpoints": [
         {

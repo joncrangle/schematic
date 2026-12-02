@@ -55,7 +55,11 @@ import { createStationTimetablesStationsSource } from "./stationTimetables/stati
 import { createFerrySailingStationsSource } from "./ferrySailings/ferrySailingSource";
 import { decodeStationTripUpdates, readStationCallStatus } from "./stationTripDecoder";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
-import { dropsScheduleOnlyPredictions, fetchTrackedTripIds } from "./trackedTrips";
+import {
+  dropsScheduleOnlyPredictions,
+  fetchTrackedTripIds,
+  trackedFixMaxAgeMs,
+} from "./trackedTrips";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 import { fetchTmixStationArrivals, inferTmixCallDirection } from "./tmix/tmixRealtimeSource";
 import { logger } from "~/infrastructure/logging/logger";
@@ -688,6 +692,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           devProxyOrigin: opts.devProxyOrigin,
           getRoutesForTrips: opts.getRoutesForTrips,
           restrictToSeededTrips: opts.restrictToSeededTrips,
+          fixMaxAgeMs: trackedFixMaxAgeMs(tripFeeds),
           // A lost vehicle read hides tracked departures, so it retries like the trip read.
           attempts: STATION_FEED_FETCH_ATTEMPTS,
           retryDelayMs: STATION_FEED_RETRY_DELAY_MS,
@@ -1204,9 +1209,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     );
   };
 
-  const dropsUndelayedTrips = opts.feeds.some(
+  const hidesRunningTrips = opts.feeds.some(
     (feed) =>
-      feed.kind === "trip_updates" && feed.scheduleOnlyPredictions === "drop-undelayed-trips",
+      feed.kind === "trip_updates" &&
+      (feed.scheduleOnlyPredictions === "drop-undelayed-trips" ||
+        feed.scheduleOnlyPredictions === "drop-untracked"),
   );
   const normalizeRouteId = (routeId?: string): string | undefined => {
     if (!routeId) return undefined;
@@ -1759,7 +1766,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       arrivals,
       arrivalsStale: arrivalsStale ? true : undefined,
       // Dropped trips still run, so every card says only tracked departures appear.
-      ...(dropsUndelayedTrips ? { livePredictionsOnly: true as const } : {}),
+      ...(hidesRunningTrips ? { livePredictionsOnly: true as const } : {}),
     };
   };
 

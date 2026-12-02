@@ -318,6 +318,8 @@ import champaignUrbanaMtdManifestRaw from "./us/il/champaign-urbana-mtd/manifest
 import champaignUrbanaMtdSchematicRaw from "./us/il/champaign-urbana-mtd/schematic.json";
 import samtransManifestRaw from "./us/ca/samtrans/manifest.json";
 import samtransSchematicRaw from "./us/ca/samtrans/schematic.json";
+import caltrainManifestRaw from "./us/ca/caltrain/manifest.json";
+import caltrainSchematicRaw from "./us/ca/caltrain/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -508,4 +510,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(samtransManifestRaw, samtransSchematicRaw),
   lazyDefinition(champaignUrbanaMtdManifestRaw, champaignUrbanaMtdSchematicRaw),
   lazyDefinition(bartManifestRaw, bartSchematicRaw),
+  lazyDefinition(caltrainManifestRaw, caltrainSchematicRaw),
 ];

@@ -614,9 +614,10 @@ ones included, may still affect what it names. Otherwise it is titled "Service
 Update" and says the severe disruption has ended but delays may remain. A row
 with a line or route counts a notice reaching it, any network notice, and a
 trip-only notice naming no route or line. A line row also counts a notice that
-names no line but names one of the recipient's favourite stations. A row with no
+names one of the recipient's favourite stations, whatever lines it names, but only for
+its wording: a debt row's wait counts such a notice only when it names no line. A row with no
 line or route counts a notice matching any favourite. Upcoming and accessibility
-notices do not count. A severe notice reaching the line or route holds the
+notices and declared standing reminders do not count. A severe notice reaching the line or route holds the
 all-clear, so no wording announces a second severe disruption. The wording never
 changes whether or when an all-clear is sent.
 

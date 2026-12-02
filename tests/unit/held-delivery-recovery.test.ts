@@ -1633,6 +1633,12 @@ describe.each<Store>(["memory", "SQL"])("all-clear wording (%s)", (store) => {
       subscription: stationRider,
     },
     {
+      reached: "a station rider's line by delays at the station on another line",
+      ended: { routeIds: ["1"], affectedStations: ["Campus"] },
+      remaining: { routeIds: ["2"], affectedStations: ["Campus"] },
+      subscription: stationRider,
+    },
+    {
       reached: "an unnamed target by a favourite station",
       ended: atStation,
       remaining: atStation,
@@ -1670,19 +1676,37 @@ describe.each<Store>(["memory", "SQL"])("all-clear wording (%s)", (store) => {
       subscription: { ...stationRider, favouriteSurfaceRoutes: rider.favouriteSurfaceRoutes },
       target: "Route 15",
     },
-    {
-      remaining: "delays on another line at the same station",
-      ended: notice("closure", { routeIds: ["1"], affectedStations: ["Campus"] }),
-      other: delays("slow", { routeIds: ["2"], affectedStations: ["Campus"] }),
-      subscription: stationRider,
-      target: "Line R1",
-    },
   ])("reports normal service beside $remaining", async ({ ended, other, subscription, target }) => {
     const text = await allClear(ended, [other], subscription);
 
     expect(text.body).toBe(`Normal service has resumed on ${target}.`);
   });
 });
+
+describe.each<Store>(["memory", "SQL"])(
+  "a station rider's debt beside other lines (%s)",
+  (store) => {
+    const onFirstLine = notice("n", { routeIds: ["1"], affectedStations: ["Campus"] });
+    const onSecondLine = { ...onFirstLine, routeIds: ["2"] };
+    const delayed = delays("o", { routeIds: ["2"], affectedStations: ["Campus"] });
+
+    it("sends the earlier line's all-clear while a delay stays at the station on another line", async () => {
+      const { pushes, texts } = await replay(
+        [
+          { notices: [onFirstLine, delayed] },
+          { notices: [onSecondLine, delayed] },
+          { notices: [delayed] },
+          { notices: [delayed] },
+        ],
+        { subscription: stationRider, store },
+      );
+
+      // The debt's send time follows its own line, so the other line's delay only words it.
+      expect(pushes).toEqual([["alert n"], ["alert n"], ["clear R2", "clear R1"], []]);
+      expect(texts.at(-1)!.title).toBe("⚠️ Service Update: Line R1");
+    });
+  },
+);
 
 describe.each<Store>(["memory", "SQL"])(
   "a previous-language delivery under a network suspension (%s)",

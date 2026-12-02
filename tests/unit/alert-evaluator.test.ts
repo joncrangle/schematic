@@ -13,6 +13,7 @@ import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
+import { deriveLineStatuses } from "~/domain/interpretSnapshot";
 import type { CommuteSchedule } from "~/domain/preferences/UserPreferences";
 import type {
   AlertDeliveryRecord,
@@ -28,6 +29,7 @@ import {
 import { logger } from "~/infrastructure/logging/logger";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import { createMemoryD1 } from "../helpers/memoryD1";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
 import { concatBuffers, encodeFeed, encodeMessage, encodeString } from "../helpers/gtfs-rt-binary";
 
 // Fixtures date between August and October 2026; a fixed clock keeps retention from expiring them.
@@ -3026,7 +3028,10 @@ describe("notification recovery regressions", () => {
             yield* evaluator.evaluateAndDispatch(live([returned]), now + 120_000);
             rejecting = true;
             yield* evaluator.evaluateAndDispatch(live([returned]), now + 121_000, {
-              repository: { ...repo, getDeliveriesForSubscriptions: () => Effect.succeed(delivered) },
+              repository: {
+                ...repo,
+                getDeliveriesForSubscriptions: () => Effect.succeed(delivered),
+              },
             });
           }
           rejecting = false;
@@ -3452,6 +3457,537 @@ describe("notification recovery regressions", () => {
       expect(sent.map((payload) => payload.data?.alertId)).toEqual(["morning", "evening"]);
     },
   );
+
+  /** A bare alert list whose notices share one header and no scope, so only their text differs. */
+  const readAlertList = (notices: readonly (readonly [id: number, text: string])[]) => {
+    const text = (value: string) => ({ Translation: [{ Text: value, Language: "en" }] });
+    return fetchAgencyAlerts({
+      agencyId: "fictional",
+      sources: [
+        {
+          type: "gtfs-rt",
+          url: "https://sample.test/list",
+          format: "json",
+          jsonKeys: "pascal-case",
+          entityList: true,
+          emptyIsStale: true,
+        },
+      ],
+      manifest: {
+        alertInterpretation: {
+          rules: [
+            {
+              match: { effects: ["UNKNOWN_EFFECT"] },
+              result: { kind: "suspension", severity: "severe" },
+            },
+          ],
+        },
+      },
+      fetch: async () =>
+        new Response(
+          JSON.stringify(
+            notices.map(([id, description]) => ({
+              Id: id,
+              Alert: {
+                HeaderText: text("Rider notice"),
+                DescriptionText: text(description),
+              },
+            })),
+          ),
+        ),
+      now: () => now,
+      timeZone: "UTC",
+      hostingTarget: "self-hosted",
+    });
+  };
+
+  it.each(["memory", "SQL"])(
+    "pushes every notice of a bare alert list without a false recovery (%s)",
+    async (store) => {
+      const { sent, layer } = evaluatorHarness(
+        store === "SQL" ? await sqlRepository() : memoryRepository(),
+      );
+      const first = [1, "North entrance closed."] as const;
+      const second = [2, "South entrance closed."] as const;
+      const edited = [2, "Both entrances closed."] as const;
+      const standing = [3, "Platform change."] as const;
+      const reissued = [4, "North entrance closed."] as const;
+
+      const pushes = await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(freshSubscription("rider"));
+          const counts: [active: number, cleared: number][] = [];
+          const reads = [
+            [standing],
+            [standing, first],
+            [standing, first, second],
+            // An edit pushes again and recovers nothing.
+            [standing, first, edited],
+            // An empty list is stale: it recovers nothing, and what returns pushes again.
+            [],
+            [standing, first, edited],
+            [standing, reissued, edited],
+          ];
+          for (const [tick, notices] of reads.entries()) {
+            const snapshot = yield* readAlertList(notices);
+            const summary = yield* evaluator.evaluateAndDispatch(snapshot, now + tick * 60_000);
+            counts.push([summary.activePushesSent, summary.clearedPushesSent]);
+          }
+          return counts;
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(pushes).toEqual([
+        [1, 0],
+        [1, 0],
+        [1, 0],
+        [1, 0],
+        [0, 0],
+        [3, 0],
+        [0, 0],
+      ]);
+      expect(sent).toHaveLength(7);
+    },
+  );
+
+  /** Fictional staff notices on a bare list, read with a line, a route and two stations. */
+  const readStaffNotices = (
+    notices: readonly (readonly [
+      id: number | string,
+      text: string,
+      selectors: readonly unknown[],
+      published?: Readonly<Record<string, unknown>>,
+    ])[],
+  ) =>
+    fetchAgencyAlerts({
+      agencyId: "fictional",
+      sources: [
+        {
+          type: "gtfs-rt",
+          url: "https://sample.test/list",
+          format: "json",
+          jsonKeys: "pascal-case",
+          entityList: true,
+          emptyIsStale: true,
+        },
+      ],
+      manifest: {
+        alertInterpretation: {
+          lineIds: ["A", "B"],
+          routeLineMap: { R1: "A", R2: "B" },
+          standingNotices: ["Mind the gap."],
+          rules: [
+            {
+              priority: 2,
+              match: { textPatterns: ["\\b(?:suspend\\w*|closed)\\b"] },
+              result: { kind: "suspension", severity: "severe" },
+            },
+            {
+              priority: 1,
+              match: { effects: ["UNKNOWN_EFFECT"] },
+              result: { kind: "delay", severity: "degraded" },
+            },
+          ],
+        },
+      },
+      // Each station has two platforms, so one listed alone is part of its station.
+      stationIndex: makeStationSchematic(["Hub", "Pier"], "A").stationIndex!.map((station) => ({
+        ...station,
+        platformIds: [...station.platformIds, `${station.schematicId}-2`],
+      })),
+      fetch: async () =>
+        new Response(
+          JSON.stringify(
+            notices.map(([id, text, selectors, published]) => ({
+              Id: id,
+              Alert: {
+                ...published,
+                InformedEntity: selectors,
+                DescriptionText: { Translation: [{ Text: text, Language: "en" }] },
+              },
+            })),
+          ),
+        ),
+      now: () => now,
+      timeZone: "UTC",
+      hostingTarget: "self-hosted",
+    });
+  const operator = { AgencyId: "x" };
+  const hubStop = { AgencyId: "x", StopId: "hub" };
+  const pierStop = { AgencyId: "x", StopId: "pier" };
+
+  const platform = { AgencyId: "x", StopId: "platform-hub" };
+  const rider = (favourite: "line" | "route" | "station"): PushSubscriptionRecord => ({
+    ...freshSubscription(favourite),
+    favouriteLines: favourite === "line" ? [{ agencyId: "fictional", lineId: "A" }] : [],
+    favouriteSurfaceRoutes: favourite === "route" ? [{ agencyId: "fictional", routeId: "R1" }] : [],
+    favouriteStations:
+      favourite === "station" ? [{ agencyId: "fictional", stationName: "Hub" }] : [],
+  });
+
+  type StaffNotices = Parameters<typeof readStaffNotices>[0];
+  const onRoute = { AgencyId: "x", RouteId: "R1" };
+  const offRoute = { AgencyId: "x", RouteId: "R2" };
+  const ended = { ActivePeriod: [{ Start: now / 1000 - 600, End: now / 1000 - 60 }] };
+  /** Always listed, so a removed notice leaves a complete, non-empty read. */
+  const reminder = [90, "Mind the gap.", [{ AgencyId: "x" }]] as const;
+  const original: StaffNotices[number] = [1, "Trains suspended.", [onRoute]];
+  const closure: StaffNotices[number] = [1, "Hub closed.", [hubStop]];
+
+  /** Replays reads of listed notices for one rider, keeping what each read sent. */
+  const replaySent = async (
+    store: string,
+    favourite: "line" | "route" | "station",
+    reads: readonly StaffNotices[],
+    rider_: PushSubscriptionRecord = rider(favourite),
+  ) => {
+    const { layer, sent } = evaluatorHarness(
+      store === "SQL" ? await sqlRepository() : memoryRepository(),
+    );
+    return Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(rider_);
+        const titles: string[][] = [];
+        for (const [tick, notices] of reads.entries()) {
+          const before = sent.length;
+          const snapshot = yield* readStaffNotices([...notices, reminder]);
+          yield* evaluator.evaluateAndDispatch(snapshot, now + tick * 60_000);
+          titles.push(sent.slice(before).map((payload) => payload.title));
+        }
+        return titles;
+      }).pipe(Effect.provide(layer)),
+    );
+  };
+
+  /** What a rider read in each read: pushes, plain all-clears and all-clears warning of delays. */
+  const heard = (reads: readonly string[][]) =>
+    reads.map((titles) =>
+      titles.map((title) =>
+        title.includes("Service Resumed")
+          ? "resumed"
+          : title.includes("Service Update")
+            ? "update"
+            : "push",
+      ),
+    );
+  const hubRider = (favouriteLine = false): PushSubscriptionRecord => ({
+    ...rider("station"),
+    favouriteLines: favouriteLine ? [{ agencyId: "fictional", lineId: "A" }] : [],
+  });
+  const hubDelayed = [2, "Hub trains delayed.", [hubStop]] as const;
+  const hubClosedStop = (id: number, text: string, ...more: readonly object[]) =>
+    [id, text, [hubStop, ...more]] as const;
+
+  // Notices read as a numbered list change their id with every edit.
+  describe.each(["memory", "SQL"])("after a numbered notice is edited or leaves (%s)", (store) => {
+    const heardBy = async (
+      favourite: "line" | "route" | "station",
+      reads: readonly StaffNotices[],
+      subscription?: PushSubscriptionRecord,
+    ) => heard(await replaySent(store, favourite, reads, subscription));
+
+    it.each([
+      {
+        edit: "delay wording, stop only",
+        reads: [[closure], [hubDelayed], [hubDelayed], []],
+        expected: [["push"], ["update"], [], []],
+      },
+      {
+        edit: "delay wording, the route moves to another line",
+        reads: [[closure], [[2, "Hub trains delayed.", [hubStop, offRoute]]], []],
+        expected: [["push"], ["update"], []],
+      },
+      {
+        edit: "a station-naming route notice moved to another line as a delay",
+        reads: [
+          [[1, "Hub station closed.", [onRoute]]],
+          [[2, "Hub station delayed.", [offRoute]]],
+          [],
+        ],
+        expected: [["push"], ["update"], []],
+      },
+      {
+        edit: "delay wording at the stop, the route moves to another line",
+        reads: [
+          [[1, "Hub closed.", [hubStop, onRoute]]],
+          [[2, "Hub trains delayed.", [hubStop, offRoute]]],
+          [],
+        ],
+        expected: [["push"], ["update"], []],
+      },
+      {
+        edit: "an end time, stop only",
+        reads: [[closure], [hubClosedStop(2, "Hub closed until noon.")], []],
+        expected: [["push"], ["push"], ["resumed"]],
+      },
+      {
+        edit: "an end time, the route moves to another line",
+        reads: [[closure], [hubClosedStop(2, "Hub closed all day.", offRoute)], []],
+        expected: [["push"], ["push"], ["resumed"]],
+      },
+    ] as const)(
+      "gives a station rider no plain all-clear while the edit still covers the station: $edit",
+      async ({ reads, expected }) => {
+        expect(await heardBy("station", reads)).toEqual(expected);
+      },
+    );
+
+    it("gives a station rider who also follows the line no plain all-clear for a delay edit", async () => {
+      const heardTitles = await heardBy(
+        "station",
+        [[closure], [hubDelayed], [hubDelayed], []],
+        hubRider(true),
+      );
+
+      expect(heardTitles.flat()).toEqual(["push", "update"]);
+    });
+
+    it("holds a station rider's all-clear while another notice at the station remains", async () => {
+      const elevator = [3, "Hub elevator closed.", [hubStop]] as const;
+
+      expect(await heardBy("station", [[closure, elevator], [elevator], [elevator], []])).toEqual([
+        ["push", "push"],
+        [],
+        [],
+        ["resumed"],
+      ]);
+    });
+
+    it.each([
+      { edit: "new wording", notice: [2, "Trains suspended until 5.", [onRoute]] },
+      { edit: "one more route", notice: [2, "Trains suspended.", [onRoute, offRoute]] },
+    ] as const)("pushes a still-severe edit with $edit and clears once", async ({ notice }) => {
+      expect(await heardBy("line", [[original], [notice], [], []])).toEqual([
+        ["push"],
+        ["push"],
+        ["resumed"],
+        [],
+      ]);
+    });
+
+    it("sends a station rider one all-clear after a closure at another station leaves", async () => {
+      const hub = [1, "Hub closed.", [hubStop, onRoute]] as const;
+      const pier = [3, "Pier closed.", [pierStop, onRoute]] as const;
+      const heardTitles = await heardBy("station", [[hub, pier], [pier], [pier], []]);
+
+      expect(heardTitles).toEqual([["push"], [], [], ["resumed"]]);
+    });
+
+    it.each([
+      {
+        case: "a line rider when the same words stay on another line",
+        favourite: "line",
+        reads: [
+          [original, [2, "Trains suspended.", [offRoute]]],
+          [[2, "Trains suspended.", [offRoute]]],
+          [],
+        ],
+      },
+      {
+        case: "a station rider when the same words stay at another station",
+        favourite: "station",
+        reads: [
+          [
+            [1, "Elevator closed.", [hubStop]],
+            [2, "Elevator closed.", [pierStop]],
+          ],
+          [[2, "Elevator closed.", [pierStop]]],
+          [],
+        ],
+      },
+      {
+        case: "a line rider when the same words move to another line",
+        favourite: "line",
+        reads: [[original], [[2, "Trains suspended.", [offRoute]]], []],
+      },
+    ] as const)("sends one plain all-clear to $case", async ({ favourite, reads }) => {
+      const heardTitles = (await heardBy(favourite, reads)).flat();
+
+      expect(heardTitles).toEqual(["push", "resumed"]);
+    });
+
+    it("sends a line rider nothing when an operator-wide notice is edited to delay wording", async () => {
+      const wide = [1, "Trains suspended.", [operator]] as const;
+      const delayed = [2, "Trains delayed.", [operator]] as const;
+
+      expect(await heardBy("line", [[wide], [delayed], [delayed], []])).toEqual([
+        ["push"],
+        [],
+        [],
+        [],
+      ]);
+    });
+
+    it("does not hold recovery for a notice that keeps its own id", async () => {
+      const published = ["feed-notice", "Trains delayed.", [onRoute]] as const;
+
+      expect(await heardBy("line", [[original, published], [published]])).toEqual([
+        ["push"],
+        ["update"],
+      ]);
+    });
+
+    it("recovers when the edit states an end already past", async () => {
+      const over = [2, "Trains suspended earlier.", [onRoute], ended] as const;
+
+      expect(await heardBy("line", [[original], [over]])).toEqual([["push"], ["resumed"]]);
+    });
+  });
+
+  it("leaves other agencies' recovery to their own rules", async () => {
+    const { layer } = evaluatorHarness();
+    const lesser: AgencyAlert = {
+      ...lineASuspension,
+      id: "lesser",
+      kind: "delay",
+      severity: "degraded",
+    };
+    const liveRead = (alerts: AgencyAlert[]): AgencySnapshot => ({
+      agencyId: "fictional",
+      generatedAt: now,
+      freshness: "live",
+      alerts,
+    });
+
+    const summary = await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription(freshSubscription("rider"));
+        yield* evaluator.evaluateAndDispatch(liveRead([lineASuspension]), now);
+        return yield* evaluator.evaluateAndDispatch(liveRead([lesser]), now + 60_000);
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(summary.clearedPushesSent).toBe(1);
+  });
+
+  it.each([
+    { order: "first", effect: 1, selectors: [operator, platform] },
+    { order: "last", effect: 1, selectors: [platform, operator] },
+    { order: "first", effect: undefined, selectors: [operator, platform] },
+    { order: "last", effect: undefined, selectors: [platform, operator] },
+  ])(
+    "pushes an operator-wide notice listing one platform, operator $order (effect $effect)",
+    async ({ effect, selectors }) => {
+      const { sent, layer } = evaluatorHarness();
+
+      const statuses = await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          for (const favourite of ["line", "route", "station"] as const)
+            yield* repo.upsertSubscription(rider(favourite));
+          const snapshot = yield* readStaffNotices([
+            [1, "All trains are suspended.", selectors, { Effect: effect }],
+          ]);
+          yield* evaluator.evaluateAndDispatch(snapshot, now);
+          return deriveLineStatuses(snapshot.alerts, ["A", "B"]);
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent).toHaveLength(3);
+      expect([statuses.A?.severity, statuses.B?.severity]).toEqual(["severe", "severe"]);
+    },
+  );
+
+  it.each([
+    { store: "memory", order: "first", selectors: [operator, hubStop, pierStop] },
+    { store: "memory", order: "last", selectors: [hubStop, pierStop, operator] },
+    { store: "SQL", order: "first", selectors: [operator, hubStop, pierStop] },
+    { store: "SQL", order: "last", selectors: [hubStop, pierStop, operator] },
+  ])(
+    "pushes an operator-wide notice listing stops to every favourite, operator selector $order ($store)",
+    async ({ store, selectors }) => {
+      const { sent, layer } = evaluatorHarness(
+        store === "SQL" ? await sqlRepository() : memoryRepository(),
+      );
+      const riders: PushSubscriptionRecord[] = [
+        {
+          ...freshSubscription("station"),
+          favouriteLines: [],
+          // Not among the listed stops.
+          favouriteStations: [{ agencyId: "fictional", stationName: "Quarry" }],
+        },
+        freshSubscription("line"),
+        {
+          ...freshSubscription("route"),
+          favouriteLines: [],
+          favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: "R1" }],
+        },
+      ];
+
+      const statuses = await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          for (const rider of riders) yield* repo.upsertSubscription(rider);
+          const snapshot = yield* readStaffNotices([[1, "All trains are suspended.", selectors]]);
+          yield* evaluator.evaluateAndDispatch(snapshot, now);
+          return deriveLineStatuses(snapshot.alerts, ["A", "B"]);
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent).toHaveLength(3);
+      expect([statuses.A?.severity, statuses.B?.severity]).toEqual(["severe", "severe"]);
+    },
+  );
+
+  it.each(["memory", "SQL"])(
+    "neither repeats a push nor recovers when a notice is renumbered (%s)",
+    async (store) => {
+      const { sent, layer } = evaluatorHarness(
+        store === "SQL" ? await sqlRepository() : memoryRepository(),
+      );
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(freshSubscription("rider"));
+          for (const [tick, id] of [41, 9300].entries()) {
+            const snapshot = yield* readStaffNotices([[id, "Hub closed.", [hubStop, operator]]]);
+            yield* evaluator.evaluateAndDispatch(snapshot, now + tick * 60_000);
+          }
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sent).toHaveLength(1);
+    },
+  );
+
+  it.each([
+    { standing: "the declared reminder", other: "Mind the gap.", cleared: 1 },
+    { standing: "a reminder with added wording", other: "Mind the gap. Delays.", cleared: 0 },
+    { standing: "another degraded notice", other: "Expect delays.", cleared: 0 },
+  ])("sends $cleared station all-clear beside $standing", async ({ other, cleared }) => {
+    const { layer } = evaluatorHarness();
+    const reminder = [7, other, [operator]] as const;
+
+    const summary = await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription({
+          ...freshSubscription("rider"),
+          favouriteLines: [],
+          favouriteStations: [{ agencyId: "fictional", stationName: "Hub" }],
+        });
+        const closure = yield* readStaffNotices([[1, "Hub closed.", [hubStop]], reminder]);
+        yield* evaluator.evaluateAndDispatch(closure, now);
+        return yield* evaluator.evaluateAndDispatch(
+          yield* readStaffNotices([reminder]),
+          now + 60_000,
+        );
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(summary.clearedPushesSent).toBe(cleared);
+  });
 
   /** Every notice shares one header and has no scope, so only its id and text tell them apart. */
   const readAdvisoryBoard = (notices: readonly (readonly [id: string, text: string])[]) =>

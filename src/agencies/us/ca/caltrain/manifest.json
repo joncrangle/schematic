@@ -1,0 +1,261 @@
+{
+  "id": "caltrain",
+  "name": "Caltrain",
+  "shortName": "Caltrain",
+  "serviceArea": "San Francisco Peninsula and South Bay",
+  "brandColor": "#E31837",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.706,
+      "maxLat": 37.79,
+      "minLon": -122.41,
+      "maxLon": -122.38
+    },
+    {
+      "minLat": 37.42,
+      "maxLat": 37.71,
+      "minLon": -122.42,
+      "maxLon": -122.13
+    },
+    {
+      "minLat": 37.36,
+      "maxLat": 37.43,
+      "minLon": -122.15,
+      "maxLon": -121.99
+    },
+    {
+      "minLat": 37.29,
+      "maxLat": 37.38,
+      "minLon": -122.01,
+      "maxLon": -121.87
+    },
+    {
+      "minLat": 36.99,
+      "maxLat": 37.3,
+      "minLon": -121.86,
+      "maxLon": -121.55
+    }
+  ],
+  "modes": ["rail"],
+  "stationService": {
+    "routeType": "rail"
+  },
+  "attribution": {
+    "name": "Caltrain; schedule data by Trillium Solutions",
+    "url": "https://www.caltrain.com/developer-resources",
+    "license": "Caltrain Developer License Agreement: non-exclusive, limited and revocable rights to use, reproduce and redistribute its data, provided as is. The agreement is published with the GTFS schedule file and states no separate terms for real-time or alert data. Caltrain trademarks, logo and system map need written consent. Schedule feed produced by Trillium Solutions.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Caltrain GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/caltrain-ca-us/caltrain-ca-us.zip",
+        "cacheFileName": "caltrain-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#E31837",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www.caltrain.com/files/rt/vehiclepositions/CT.json",
+        "format": "json",
+        "jsonKeys": "pascal-case",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://www.caltrain.com/files/rt/tripupdates/CT.json",
+        "format": "json",
+        "jsonKeys": "pascal-case",
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop-untracked",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["Local Weekday", "Local Weekend", "Limited", "Express", "South County"],
+  "cityPresets": [
+    {
+      "name": "San Francisco",
+      "lat": 37.776404,
+      "lon": -122.394911
+    },
+    {
+      "name": "Millbrae",
+      "lat": 37.5999,
+      "lon": -122.38675
+    },
+    {
+      "name": "Redwood City",
+      "lat": 37.485865,
+      "lon": -122.2315
+    },
+    {
+      "name": "Palo Alto",
+      "lat": 37.44322,
+      "lon": -122.16429
+    },
+    {
+      "name": "San Jose Diridon",
+      "lat": 37.329694,
+      "lon": -121.903208
+    },
+    {
+      "name": "Gilroy",
+      "lat": 37.004466,
+      "lon": -121.566727
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["local", "limited", "express", "south-county"],
+    "routeLineMap": {
+      "Local Weekday": "local",
+      "Local Weekend": "local",
+      "Limited": "limited",
+      "Express": "express",
+      "South County": "south-county",
+      "77119": "local",
+      "77120": "local",
+      "77121": "limited",
+      "77122": "express",
+      "77123": "south-county",
+      "Local": "local"
+    },
+    "routeIdNormalization": {
+      "aliases": {
+        "77119": "Local Weekday",
+        "77120": "Local Weekend",
+        "77121": "Limited",
+        "77122": "Express",
+        "77123": "South County"
+      }
+    },
+    "standingNotices": [
+      "Keep personal items under your seat or in overhead racks.",
+      "Walk with care, watch for slip and trip hazards."
+    ],
+    "rules": [
+      {
+        "priority": 400,
+        "match": {
+          "textPatterns": [
+            "\\b(?:ai|are|ca|could|dare|did|does|do|had|has|have|is|may|might|must|need|ought|sha|should|was|were|wo|would)n['’‘ʼ´` ]?t\\b",
+            "\\p{L}n['’‘ʼ´`]t\\b",
+            "\\b(?:no|not|cannot|never|neither|nor|none|nothing|nobody|nowhere|without|unable|unavailable|zero|0 (?:trains?|service))\\b",
+            "\\b(?:stop(?:s|ped|ping|page|pages)?|end(?:s|ed|ing)?|finish(?:es|ed|ing)?|ceas(?:e|es|ed|ing)|conclud(?:e|es|ed|ing)|wrap(?:s|ped|ping)? up|clos(?:e|es|ed|ing|ure|ures)|shut(?:s|ting)?(?:[ -]?down)?|shutdowns?|terminat\\w*|halt\\w*|discontinu\\w*|suspen(?:d|ds|ded|ding|sion|sions)|cancel\\w*|annul\\w*|eliminat\\w*|abandon\\w*|withdr[ae]w\\w*)\\b",
+            "\\b(?:last|final) (?:[\\p{L}\\p{N}:.-]+ ){0,3}?(?:trains?|trips?|departures?|services?|runs?)\\b",
+            "\\b(?:skip\\w*|by-?pass\\w*|miss(?:es|ed|ing)?|omit\\w*|drop(?:s|ped|ping)?|non-?stop)\\b",
+            "\\b(?:pass(?:es|ed|ing)?|run(?:s|ning)?|ran|go(?:es|ing)?|went|travel\\w*|proceed\\w*|operat\\w*|express(?:ing)?) (?:[\\p{L}\\p{N}]+ )?(?:through|thru|past|express)\\b",
+            "\\bpass(?:es|ed|ing)? by\\b",
+            "\\b(?:held|holds?|holding|stall(?:s|ed|ing)?|stuck|stranded|(?:broke|broken|break(?:s|ing)?)[ -]?downs?)\\b",
+            "\\b(?:out of|outages?|disabled|inoperative|inoperable|non-?operational|off-?line|blocked|blocking|blockages?|inaccessible|unserved|unserviced|non-?running)\\b",
+            "\\b(?:bus(?:es|ses|ed|sed|ing|sing)?|bus-?bridg\\w*|shuttl\\w*|motor ?coach(?:es)?|taxis?|replac\\w*|substitut\\w*|instead|in (?:place|lieu) of)\\b",
+            "\\b(?:alternat(?:e|ive)|other) (?:[\\p{L}]+ )?(?:transportation|transport|transit|travel|service|route|means|arrangement)s?\\b",
+            "\\b(?:must|should|please|needs? to|ha(?:ve|s) to|will have to|asked to|required to|advised to) (?:[\\p{L}]+ ){0,2}?(?:transfer|board|exit|disembark|deboard|detrain|alight)\\b",
+            "\\b(?:detrain\\w*|deboard\\w*)\\b",
+            "\\b(?:only|single[ -]?track\\w*|(?:one|1)[ -]track|shar(?:e|es|ed|ing) (?:one|a|the same) track|turn(?:s|ed|ing)?[ -]?(?:back|around)|short[ -]?turn\\w*|truncat\\w*|interrupt\\w*|paus(?:e|es|ed|ing)|postpon\\w*|scrap(?:s|ped|ping)?|shelv\\w*|ground(?:ed|ing)|pulled|called[ -]off|remov\\w*|relocat\\w*|mov(?:e|es|ed|ing))\\b",
+            "\\b(?:struck|strikes?|collisions?|fatalit\\w*|derail\\w*|fires?|evacuat\\w*|emergency|police activity|trespass\\w*)\\b",
+            "\\b(?:down|curtail\\w*|axed?|axing|scrubbed|scrubbing|cncl\\w*|cnl\\w*|cnx\\w*|cxl\\w*|canx\\w*|off today|delet(?:e|es|ed|ing|ion)|retir(?:e|es|ed|ing)|sidelin\\w*)\\b",
+            "\\b(?:standstill|stationary|waiting|standing|parked|walk-?outs?)\\b",
+            "\\b(?:sail(?:s|ed|ing)? past|roll(?:s|ed|ing)? (?:through|thru|past)|leav(?:e|es|ing) out|left out|originat\\w*|revers(?:e|es|ed|ing|al)|turn(?:s|ed|ing)? away)\\b",
+            "\\b(?:locked|prohibit\\w*|off[ -]limits|forbidden|barred|no access)\\b",
+            "\\b(?:coach(?:es)?|vans?|another way|find (?:other|alternate|alternative)|use (?:[\\p{L}\\p{N}]+ ){0,3}?(?:route|light rail|bart|muni|vta|samtrans))\\b",
+            "\\b(?:broken|unusable|out of order|fail(?:s|ed|ing|ure|ures)?)\\b",
+            "\\b(?:dead|frozen|service gaps?|off the (?:line|tracks?)|combin(?:e|es|ed|ing))\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 390,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 350,
+        "match": {
+          "textPatterns": [
+            "\\b(?:delay(?:s|ed|ing)?|(?:running|runs) late|(?:minutes?|mins?) late|behind schedule)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 340,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "NO_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 270,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 260,
+        "match": {
+          "effects": [
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "ADDITIONAL_SERVICE",
+            "MODIFIED_SERVICE",
+            "STOP_MOVED",
+            "ACCESSIBILITY_ISSUE"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www.caltrain.com/gtfs/api/v1/servicealerts/Caltrain",
+      "format": "json",
+      "jsonKeys": "pascal-case",
+      "entityList": true,
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ]
+}

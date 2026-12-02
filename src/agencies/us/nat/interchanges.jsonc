@@ -38,6 +38,23 @@
     ]
   },
   {
+    "id": "amtrak-caltrain-santaclaraamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Santa Clara Amtrak",
+        "feedStopIds": [
+          "SCC"
+        ]
+      },
+      {
+        "agencyId": "caltrain",
+        "stationName": "Santa Clara",
+        "stationId": "santa-clara"
+      }
+    ]
+  },
+  {
     "id": "amtrak-exo-rtl-via-saintlambert",
     "endpoints": [
       {
@@ -606,6 +623,11 @@
         "feedStopIds": [
           "SJC"
         ]
+      },
+      {
+        "agencyId": "caltrain",
+        "stationName": "San Jose Diridon",
+        "stationId": "san-jose-diridon"
       },
       {
         "agencyId": "flixbus-us",

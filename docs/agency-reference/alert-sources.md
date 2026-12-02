@@ -86,6 +86,31 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
   failure and reports stale, while a feed with alerts still pushes and recovers.
   An empty read sends no all-clear; a notice published again afterwards pushes
   again.
+- **`entityList: true`** for a bare JSON array of PascalCase alert entities with
+  no feed header, declared with `format: "json"` and
+  `jsonKeys: "pascal-case"`. Periods and effects are read as in any alert feed,
+  and numeric IDs are accepted.
+  - A notice with a selector naming no route, stop or trip covers the whole
+    operator, whatever else it lists. It keeps its stops for display and drops
+    route and trip scope.
+  - A notice naming no stop, or covering the operator, is never narrowed to a
+    station or segment by its wording.
+  - Listed platforms never reduce a notice to a partial-platform delay, and a
+    `NO_SERVICE` notice naming trips is not capped as a trip restriction.
+  - Its normalized text, effect and bounding selectors are its incident, so
+    notices sharing a header or having none all push and never merge. A numeric
+    ID is a row number that changes between reads, so a hash of that content
+    replaces it. A text ID is kept.
+  - An edit therefore looks like one notice leaving, and the shared recovery
+    rules decide what each rider hears. A severe notice still reaching the
+    rider's line, route or station holds the old delivery. When a lesser notice
+    still reaches them, the all-clear says delays may remain. An operator-wide
+    notice is a network disruption, so a severe one edited to delay wording
+    closes the old delivery silently: no update and no all-clear are sent, as for
+    any network notice.
+  - Anything but an array of alert entities fails the source; pair it with
+    `emptyIsStale` when the list should never be empty. The daemon does not relay
+    this form.
 - **`entityOnly: true`** for a source that publishes scope and effects without
   rider wording. Core enriches readable notices with the same stable entity ID.
   Unmatched entities keep their scope and effect with fallback wording saying
@@ -688,6 +713,16 @@ decoder `sourceFields`, and normalized title, description, and category text,
 with `priority` settling overlaps. `titleIncludes` matches headlines only; with
 `textIncludes`, both must match. Use `textIncludes` only for meaning the source
 doesn't expose structurally.
+
+`textPatterns` lists regular expressions read against the same lowercased text.
+Any one matching satisfies it. Use it where wording is defined by its structure,
+such as every negative contraction with or without an apostrophe, or every tense
+of a verb, which a phrase list always leaves gaps in.
+
+`standingNotices` lists the exact texts of permanent rider reminders. A notice
+saying only one of them, with no effect, `NO_EFFECT` or `UNKNOWN_EFFECT`, is
+`degraded` information ahead of every rule. It holds back no all-clear and does not
+turn one into a delays-may-remain update. Any added or changed wording ends the match.
 
 ```json
 "alertInterpretation": {

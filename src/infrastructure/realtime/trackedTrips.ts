@@ -12,19 +12,33 @@ import { resolveTripRoutes } from "./gtfsTripDescriptor";
 
 /** An older fix no longer shows that a vehicle is working the trip. */
 const TRACKED_FIX_MAX_AGE_MS = 5 * 60_000;
+/** `drop-untracked` has no timetable fallback, so a tracked trip must survive a slow republish. */
+const UNTRACKED_DROP_FIX_MAX_AGE_MS = 8 * 60_000;
+
+export function trackedFixMaxAgeMs(feeds: readonly RealtimeFeedConfig[]): number {
+  return feeds.some(
+    (feed) => feed.kind === "trip_updates" && feed.scheduleOnlyPredictions === "drop-untracked",
+  )
+    ? UNTRACKED_DROP_FIX_MAX_AGE_MS
+    : TRACKED_FIX_MAX_AGE_MS;
+}
 
 export function dropsScheduleOnlyPredictions(feed: RealtimeFeedConfig): boolean {
-  return feed.kind === "trip_updates" && feed.scheduleOnlyPredictions === "drop";
+  return (
+    feed.kind === "trip_updates" &&
+    (feed.scheduleOnlyPredictions === "drop" || feed.scheduleOnlyPredictions === "drop-untracked")
+  );
 }
 
 /** The trips that a current vehicle fix names. */
 export function trackedTripIds(
   vehicles: readonly LiveVehiclePosition[],
   now: number,
+  maxAgeMs: number,
 ): ReadonlySet<string> {
   return new Set(
     vehicles.flatMap((vehicle) =>
-      vehicle.tripId && now - vehicle.timestamp <= TRACKED_FIX_MAX_AGE_MS ? [vehicle.tripId] : [],
+      vehicle.tripId && now - vehicle.timestamp <= maxAgeMs ? [vehicle.tripId] : [],
     ),
   );
 }
@@ -44,6 +58,7 @@ export function fetchTrackedTripIds(
   options: FetchDecodedFeedsOptions & {
     readonly getRoutesForTrips?: TripRouteLookup;
     readonly restrictToSeededTrips?: boolean;
+    readonly fixMaxAgeMs: number;
   },
   now: () => number,
 ): Effect.Effect<TrackedTripsRead, never> {
@@ -83,7 +98,7 @@ export function fetchTrackedTripIds(
         });
       }
       return {
-        tripIds: trackedTripIds(usable.flat(), now()),
+        tripIds: trackedTripIds(usable.flat(), now(), options.fixMaxAgeMs),
         failed: firstError !== undefined,
       };
     }),

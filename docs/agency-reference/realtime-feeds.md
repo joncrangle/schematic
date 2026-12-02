@@ -43,6 +43,8 @@ Core re-encodes trips and vehicles as protobuf, so every GTFS-RT quirk below
 applies. Enum values must be numbers. A missing header or entity list, an
 unrecognized entity, or a mistyped value fails the feed.
 
+Pascal-case vehicle headings between -180 and 0 are read as west of north.
+
 The same option on a `gtfs-rt` alert source maps keys to the standard JSON form,
 accepting singular or plural repeated names. An entity without a readable alert
 fails the source. An absent effect reads as `UNKNOWN_EFFECT`, and an effect it
@@ -100,7 +102,7 @@ either event. That keeps a layover departure whose arrival carries the incoming
 bus's delay.
 
 A trip is tracked only by a positioned `vehicle_positions` fix that names its
-`trip_id` and is at most five minutes old. The vehicle needs a route, from the
+`trip_id` and is at most five minutes old (eight under `drop-untracked`). The vehicle needs a route, from the
 feed or from `tripDirectionSource: "static"`. When the vehicle feed is
 unavailable, stale, or undeclared, its trips count as untracked: timetable
 repeats drop and delayed predictions stay.
@@ -147,6 +149,15 @@ To check, count delay-free predictions on trips without a fix and compare their
 times with `stop_times.txt`. On 2026-11-29 CobbLinc repeated the timetable on
 1,797 of 2,387 rows, and Core kept the other 590, including all 543 on tracked
 trips.
+
+**`scheduleOnlyPredictions: "drop-untracked"`** on the `trip_updates` feed, for
+a feed with positions whose repeats `drop` cannot match: calls state no
+`stop_sequence`, or run on a finer timetable than the published one. A call stays
+only when a current vehicle fix names its trip, as under `drop`, or it states a
+nonzero delay or misses its own `scheduled_time`. Core reads no timetable. With
+no fallback, a fix counts for eight minutes here, so a tracked trip survives a
+publisher that republishes every few minutes. An untracked trip is hidden even when it is running, so every station card says only
+tracked departures appear, and a failed vehicle read is partial as under `drop`.
 
 **`scheduleOnlyPredictions: "drop-undelayed-trips"`** on the `trip_updates`
 feed, for a feed where nothing tells a tracked on-time trip from a timetable

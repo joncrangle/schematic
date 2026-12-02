@@ -18,7 +18,7 @@ import * as Effect from "effect/Effect";
 import { decodeGtfsRealtimeFeed } from "./gtfsRealtimeDecoder";
 import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
-import { dropsScheduleOnlyPredictions, trackedTripIds } from "./trackedTrips";
+import { dropsScheduleOnlyPredictions, trackedFixMaxAgeMs, trackedTripIds } from "./trackedTrips";
 import { redactFeedUrl } from "./feedAuth";
 import { fetchDecodedFeeds, TransportFailure } from "./fetchDecodedFeeds";
 import {
@@ -366,6 +366,7 @@ export function createGenericGtfsRealtimeSource(
             trackedTripIds(
               usable.flatMap((feed) => feed.vehiclePositions),
               now(),
+              trackedFixMaxAgeMs(tripFeeds),
             ),
           ),
         );

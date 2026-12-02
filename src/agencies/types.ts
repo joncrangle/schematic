@@ -531,8 +531,19 @@ export const AlertSourceSchema = Schema.Union([
     emptyIsStale: Schema.optional(Schema.Boolean),
     /** Effect for an alert that states none GTFS-RT decoding recognises. Opt-in. */
     defaultEffect: Schema.optional(Schema.Literal("UNKNOWN_EFFECT")),
+    /**
+     * The document is a bare list of PascalCase alert entities with no feed header.
+     * Each text and scope is its own incident, because such lists carry untitled notices.
+     */
+    entityList: Schema.optional(Schema.Literal(true)),
     ...advisoryBoardField,
-  }),
+  }).check(
+    Schema.makeFilter((source) =>
+      source.entityList && (source.format !== "json" || !source.jsonKeys)
+        ? { path: ["entityList"], issue: "requires json format with pascal-case keys" }
+        : undefined,
+    ),
+  ),
   Schema.Struct({
     ...alertSourceCommonFields,
     ...unsupportedAcceptField,
@@ -1176,9 +1187,13 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     /**
      * `drop` removes timetable repeats on trips that no vehicle position tracks.
      * `drop-undelayed-trips` removes every trip stating no nonzero delay on any
-     * call, for a feed with no positions or comparable timetable. Opt-in.
+     * call, for a feed with no positions or comparable timetable. `drop-untracked`
+     * removes calls that show no delay on trips without a position, reading no
+     * timetable. Opt-in.
      */
-    scheduleOnlyPredictions: Schema.optional(Schema.Literals(["drop", "drop-undelayed-trips"])),
+    scheduleOnlyPredictions: Schema.optional(
+      Schema.Literals(["drop", "drop-untracked", "drop-undelayed-trips"]),
+    ),
     /**
      * With `drop`, a call outside the published schedule dates needs a tracked vehicle, a
      * stated delay or a feed-published offset. It hides unproven live calls too. Opt-in.
@@ -1432,6 +1447,24 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
     sourceValue: Schema.optional(AlertSourceValueSchema),
     textIncludes: Schema.optional(NonEmptyStringArraySchema),
     titleIncludes: Schema.optional(NonEmptyStringArraySchema),
+    /**
+     * Regex sources read against the same lowercased text as `textIncludes`, for wording
+     * defined by its structure (any tense or contraction) rather than listed phrases.
+     */
+    textPatterns: Schema.optional(
+      Schema.Array(
+        NonBlankStringSchema.check(
+          Schema.makeFilter((pattern) => {
+            try {
+              new RegExp(pattern, "u");
+              return undefined;
+            } catch {
+              return "must be a valid regular expression";
+            }
+          }),
+        ),
+      ).check(Schema.isMinLength(1)),
+    ),
   }),
   result: Schema.Struct({
     kind: AlertKindSchema,
@@ -1440,12 +1473,14 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
   }),
 }).check(
   Schema.makeFilter((rule) => {
-    const { effects, sourceField, sourceValue, textIncludes, titleIncludes } = rule.match;
+    const { effects, sourceField, sourceValue, textIncludes, titleIncludes, textPatterns } =
+      rule.match;
     const hasPredicate =
       (effects?.length ?? 0) > 0 ||
       sourceField !== undefined ||
       (textIncludes?.length ?? 0) > 0 ||
-      (titleIncludes?.length ?? 0) > 0;
+      (titleIncludes?.length ?? 0) > 0 ||
+      (textPatterns?.length ?? 0) > 0;
     if (sourceValue !== undefined && sourceField === undefined) {
       return { path: ["match", "sourceValue"], issue: "requires sourceField" };
     }
@@ -1477,6 +1512,11 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   rules: Schema.optional(Schema.Array(AlertInterpretationRuleSchema)),
   /** No wording, effect or platform reading rates this agency's notices lower. */
   minimumSeverity: Schema.optional(Schema.Literal("severe")),
+  /**
+   * Exact texts of permanent rider reminders. A notice saying only one of them, with no
+   * stated effect, is degraded and no longer holds back all-clears.
+   */
+  standingNotices: Schema.optional(NonEmptyStringArraySchema),
   routeIdNormalization: Schema.optional(RouteIdNormalizationSchema),
   /** Ignore a leading `Line N:` segment when comparing duplicate alert titles. */
   stripLinePrefixFromTitle: Schema.optional(Schema.Boolean),
@@ -2215,6 +2255,8 @@ export type AlertPeriodValue = Schema.Schema.Type<typeof AlertPeriodSchema>;
 
 export const GenericAlertSchema = Schema.Struct({
   id: NonBlankStringSchema,
+  /** Rated as published: listed platforms don't make it a partial-platform impact. */
+  statedImpact: Schema.optional(Schema.Literal(true)),
   /** Optional canonical source identity shared by explicitly grouped language variants. */
   incidentIdentity: Schema.optional(
     Schema.Struct({
@@ -2359,6 +2401,8 @@ export const CopyStationScopesSchema = Schema.Array(
 
 const AgencyAlertFieldsSchema = Schema.Struct({
   id: NonBlankStringSchema,
+  /** Set on a declared standing reminder, which is not evidence of a current disruption. */
+  standing: Schema.optional(Schema.Literal(true)),
   /** Optional canonical source identity shared by explicitly grouped language variants. */
   incidentIdentity: Schema.optional(
     Schema.Struct({
