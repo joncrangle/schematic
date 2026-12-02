@@ -1684,6 +1684,31 @@ describe.each<Store>(["memory", "SQL"])("all-clear wording (%s)", (store) => {
 });
 
 describe.each<Store>(["memory", "SQL"])(
+  "a station rider's debt beside other lines (%s)",
+  (store) => {
+    const onFirstLine = notice("n", { routeIds: ["1"], affectedStations: ["Campus"] });
+    const onSecondLine = { ...onFirstLine, routeIds: ["2"] };
+    const delayed = delays("o", { routeIds: ["2"], affectedStations: ["Campus"] });
+
+    it("sends the earlier line's all-clear while a delay stays at the station on another line", async () => {
+      const { pushes, texts } = await replay(
+        [
+          { notices: [onFirstLine, delayed] },
+          { notices: [onSecondLine, delayed] },
+          { notices: [delayed] },
+          { notices: [delayed] },
+        ],
+        { subscription: stationRider, store },
+      );
+
+      // The debt's send time follows its own line, so the other line's delay only words it.
+      expect(pushes).toEqual([["alert n"], ["alert n"], ["clear R2", "clear R1"], []]);
+      expect(texts.at(-1)!.title).toBe("⚠️ Service Update: Line R1");
+    });
+  },
+);
+
+describe.each<Store>(["memory", "SQL"])(
   "a previous-language delivery under a network suspension (%s)",
   (store) => {
     const storm = notice("storm", networkWide);

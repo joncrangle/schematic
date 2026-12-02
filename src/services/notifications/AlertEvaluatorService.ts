@@ -647,14 +647,17 @@ function isUnplacedTripNotice(alert: AgencyAlert): boolean {
 /**
  * Whether a current disruption, of any severity, may still affect what a row's all-clear
  * names. Holds have already kept back the all-clear for the severe and held notices
- * they cover, so this only chooses its wording.
+ * they cover, so this chooses its wording. A debt row also waits on it, with
+ * `anyLineAtStation` false. That flag lets a line row count a favourite station's notice
+ * on any line, which only the wording does, so a debt's send time stays as it was.
  */
 function mayStillDisrupt(
   alert: AgencyAlert,
   delivery: AlertDeliveryRecord,
   subscription: PushSubscriptionRecord,
   agencyId: string,
-  routeIdNormalization?: RouteIdNormalization,
+  routeIdNormalization: RouteIdNormalization | undefined,
+  anyLineAtStation: boolean,
 ): boolean {
   // A permanent reminder says nothing about whether the incident being cleared continues.
   if (alert.standing || !isCurrentDisruption(alert)) return false;
@@ -665,8 +668,9 @@ function mayStillDisrupt(
   return (
     isUnplacedTripNotice(alert) ||
     alertReachesTarget(alert, delivery, routeIdNormalization) ||
-    // A line row may come from a favourite station that a notice still names, on any line.
+    // A line row may come from a favourite station that a notice still names.
     (delivery.lineId !== undefined &&
+      (anyLineAtStation || !alert.affectedLineIds?.length) &&
       matches({ ...subscription, favouriteLines: [], favouriteSurfaceRoutes: [] }))
   );
 }
@@ -2601,17 +2605,19 @@ export function createLiveAlertEvaluatorService(
                       keepLapsed(prevDelivery);
                       continue;
                     }
-                    const isQualified = snapshot.alerts.some((alert) =>
-                      mayStillDisrupt(
-                        alert,
-                        prevDelivery,
-                        sub,
-                        snapshot.agencyId,
-                        evaluationOptions.routeIdNormalization,
-                      ),
-                    );
+                    const isQualified = (anyLineAtStation: boolean) =>
+                      snapshot.alerts.some((alert) =>
+                        mayStillDisrupt(
+                          alert,
+                          prevDelivery,
+                          sub,
+                          snapshot.agencyId,
+                          evaluationOptions.routeIdNormalization,
+                          anyLineAtStation,
+                        ),
+                      );
                     // The rows it replaced are gone, so a debt only ever reports a clear target.
-                    if (isTargetDebt(prevDelivery) && isQualified) {
+                    if (isTargetDebt(prevDelivery) && isQualified(false)) {
                       keepLapsed(prevDelivery);
                       continue;
                     }
@@ -2687,10 +2693,10 @@ export function createLiveAlertEvaluatorService(
                         ? originKey
                         : prevDelivery.incidentKey;
                     const recoveryPayload: PushPayload = {
-                      title: formatLocaleMessage(isQualified ? qualifiedTitle : title, {
+                      title: formatLocaleMessage(isQualified(true) ? qualifiedTitle : title, {
                         target: targetLabel,
                       }),
-                      body: formatLocaleMessage(isQualified ? delaysRemainBody : body, {
+                      body: formatLocaleMessage(isQualified(true) ? delaysRemainBody : body, {
                         target: targetLabel,
                       }),
                       tag: `transit-alert-${snapshot.agencyId}-${tagKey}`,
