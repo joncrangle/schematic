@@ -241,6 +241,12 @@ export interface LatePasses {
   readonly defer: (pass: Effect.Effect<void, unknown>) => void;
   /** Queries held for a ledger write, which another agency's current push may take instead. */
   readonly lendableWrites: Set<() => boolean>;
+  /**
+   * The capacity of one send, held for the first agency with late work to send. Reads cannot
+   * take it, so every agency's reads leave a late send what it needs; a current push may borrow it,
+   * and the late passes release it before the first one starts.
+   */
+  readonly sendHold?: { isHeld: boolean; release?: () => void };
 }
 
 /** What one run's trip-only dispatches share. */
@@ -3279,11 +3285,45 @@ export function createLiveAlertEvaluatorService(
                 yield* followUp;
               }
             });
+            // Every agency's reads come before any late pass, so without this a late send never fits
+            // when they spend all but a few queries, tick after tick.
+            const holdLateSend = (shared: LatePasses) =>
+              Effect.suspend(() => {
+                const hold = shared.sendHold;
+                if (
+                  hold === undefined ||
+                  hold.isHeld ||
+                  repository.reserveMutation === undefined ||
+                  !batchMayLoseWork()
+                )
+                  return Effect.void;
+                hold.isHeld = true;
+                return repository.reserveMutation().pipe(
+                  Effect.map((reservation) => {
+                    hold.release = () => {
+                      hold.release = undefined;
+                      reservation.release();
+                    };
+                    // A current push of another agency comes first, so it may take it.
+                    shared.lendableWrites.add(() => {
+                      if (hold.release === undefined) return false;
+                      hold.release();
+                      return true;
+                    });
+                  }),
+                  Effect.catchTag("SubscriptionStorageError", () =>
+                    Effect.sync(() => {
+                      hold.isHeld = false;
+                    }),
+                  ),
+                );
+              });
             let isLateDeferred = false;
             yield* Effect.gen(function* () {
               yield* dispatch;
               if (latePasses !== undefined && !isRunDeferred && followUps.length > 0) {
                 isLateDeferred = true;
+                yield* holdLateSend(latePasses);
                 return;
               }
               yield* runFollowUps;
