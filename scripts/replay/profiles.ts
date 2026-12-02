@@ -76,6 +76,11 @@ defineProfile("title-dated", {
   traits: { titleDated: 0.5 },
 });
 
+defineProfile("network", {
+  description: "Network-wide notices, which reach every line, route and station.",
+  traits: { network: 0.4 },
+});
+
 defineProfile("mixed", {
   description: "Every trait at a moderate rate, on either host, up to three agencies.",
   traits: {
@@ -90,6 +95,7 @@ defineProfile("mixed", {
     languageSwitch: 0.2,
     retarget: 0.2,
     station: 0.2,
+    network: 0.1,
     followStation: 0.25,
     titleDated: 0.15,
     separateIsolates: 0.3,
@@ -112,5 +118,6 @@ export const STANDARD_PROFILES = [
   "retarget",
   "stations",
   "title-dated",
+  "network",
   "mixed",
 ] as const;

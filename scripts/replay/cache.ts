@@ -1,4 +1,11 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
 import type { Outcome } from "./model";
@@ -24,6 +31,7 @@ export function readBase(sha: string, profile: string, seed: number, count: numb
     .filter((entry) => entry.count >= count)
     .sort((a, b) => a.count - b.count)[0];
   if (!best) return undefined;
+  utimesSync(join(dir, best.file), new Date(), new Date());
   const outcomes = JSON.parse(
     gunzipSync(readFileSync(join(dir, best.file))).toString(),
   ) as Outcome[];

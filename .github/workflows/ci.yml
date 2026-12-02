@@ -96,7 +96,7 @@ jobs:
         with:
           node-version: 24
       - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
-        run: bunx oxfmt --check src
+        run: bunx oxfmt --check src scripts/replay
       - run: bun run docs:check
       - run: bun run attribution:check
       - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'

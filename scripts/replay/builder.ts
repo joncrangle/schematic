@@ -248,7 +248,9 @@ export class SequenceBuilder {
 
   /**
    * One tick a minute until `minutes`, then ticks that drain: an empty feed read several
-   * times, then days later, so rows that should have closed show as stranded.
+   * times, then once inside each commute window on the days after, since a held all-clear
+   * waits for one, and finally past eight days so rows that should have closed show as
+   * stranded.
    */
   ticks(minutes: number): this {
     const cron = (minute: number): TickCron =>
@@ -261,8 +263,26 @@ export class SequenceBuilder {
     this.seq.liveEnd = this.at(minutes);
     const drain = this.seq.hosting === "self-hosted" ? "cycle" : "both";
     for (let extra = 1; extra <= 10; extra++) this.tick(minutes + extra, cron(minutes + extra));
-    for (const later of [HOUR, DAY, 4 * DAY, 9 * DAY, 9 * DAY + MINUTE, 9 * DAY + 20 * MINUTE])
-      this.seq.events.push({ t: this.at(minutes) + later, kind: "tick", cron: drain });
+    const schedules = [
+      ...this.seq.riders.flatMap((rider) => rider.schedules),
+      ...this.seq.events.flatMap((event) =>
+        event.kind === "rider" ? (event.patch.schedules ?? []) : [],
+      ),
+    ];
+    const starts = [
+      ...new Set(
+        schedules.map(({ start }) => Number(start.slice(0, 2)) * 60 + Number(start.slice(3))),
+      ),
+    ].slice(0, 8);
+    const day0 = Math.floor(EPOCH / DAY) * DAY;
+    const drains = new Set<number>([this.at(minutes) + HOUR]);
+    for (let day = 0; day <= 8; day++)
+      for (const start of starts) drains.add(day0 + day * DAY + (start + 10) * MINUTE);
+    for (const later of [9 * DAY, 9 * DAY + MINUTE, 9 * DAY + 20 * MINUTE])
+      drains.add(this.at(minutes) + later);
+    for (const t of [...drains].sort((a, b) => a - b))
+      if (t > this.at(minutes) + 10 * MINUTE)
+        this.seq.events.push({ t, kind: "tick", cron: drain });
     return this;
   }
 

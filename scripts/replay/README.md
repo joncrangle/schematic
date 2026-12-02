@@ -14,7 +14,11 @@ bun run replay -- --base main --head HEAD --json out.json --counterexamples ./tr
 bun run replay -- --list                                          # profiles
 ```
 
-Options: `--base`, `--head` (any ref), `--profile a,b|all`, `--sequences N` (per profile),
+`--head WORKTREE` replays this checkout's files as they are, committed or not. With
+`--head HEAD` the harness warns when `src/` has uncommitted changes, because it replays
+only what is committed.
+
+Options: `--base`, `--head` (any ref, or `WORKTREE`), `--profile a,b|all`, `--sequences N` (per profile),
 `--seed S`, `--workers N` (default CPU count minus 2), `--json file`,
 `--counterexamples dir`, `--max-traces N` (at most 20 per metric), `--scenarios file`,
 `--trace file`, `--no-cache`.
@@ -25,7 +29,8 @@ Options: `--base`, `--head` (any ref), `--profile a,b|all`, `--sequences N` (per
   directory outside the repository, bundled into a single file with `Bun.build`, and the
   directory is deleted. The bundle is cached by commit under the system temp directory
   (`schematic-replay/bundles`). It shares this checkout's `node_modules` when the lockfiles
-  match and runs `bun install --frozen-lockfile` for that ref otherwise.
+  match and runs `bun install --frozen-lockfile` for that ref otherwise, which needs the
+  network unless Bun's package cache already holds it.
 - **Real code, in-memory storage.** The bundle's scheduler runs over `bun:sqlite` in memory,
   using that ref's own schema bootstrap and migrations. Only these seams are replaced: the
   agency catalog is empty (fictional agencies are registered per sequence), the logger is
@@ -46,7 +51,9 @@ Options: `--base`, `--head` (any ref), `--profile a,b|all`, `--sequences N` (per
   sides face identical conditions. Workers take sequences in chunks; results do not depend
   on which worker ran which.
 - **Cache.** Base outcomes are cached by `(base sha, profile, seed, N, harness digest)` in
-  `schematic-replay/cache` (gzip, a few KB per sequence). A cached count of at least N
+  `schematic-replay/cache` (gzip, a few KB per sequence), each profile as soon as it
+  finishes, so a crash keeps the profiles already done. Bundles and cache together are
+  trimmed to 150 MB, least recently used first. A cached count of at least N
   serves a smaller N. Changing any file in this directory changes the digest, so stale
   results are never reused. `--no-cache` skips reads and writes.
 - **Output.** Metrics are summed as sequences finish; no per-event logs are kept. The only
@@ -78,25 +85,29 @@ Options: `--base`, `--head` (any ref), `--profile a,b|all`, `--sequences N` (per
 Per profile, as tables and JSON (`--json`):
 
 - **False all-clears.** An all-clear sent while a record in the read it came from is
-  severe, active and reaches the cleared target, by line, route, or a station placed on it
-  (through boarding routes and the manifest's route-to-line map). Reported for main, head,
-  and head only.
-- **Suspensions lost on head.** Main delivered a suspension to a rider for a severe
-  stretch of a notice and head never did, split by the first cause that fits, in this
-  order: `wording` (head sent the rider newer or identical wording), `backoff` (a refused
-  send to that rider shortly before or during it), `rateLimit` (a 429), `budget` (a run
-  spent its query budget during it), `skipped` (a tick lost the lease), `left` (head read
-  nothing during the stretch), `sameKey` (head already pushed that incident key), and
-  `unexplained`. **`unexplained` is the figure that matters.**
+  severe, active and reaches the cleared target: by line or route, by a station placed on
+  it (through boarding routes and the manifest's route-to-line map), or because the notice
+  is network-wide, which reaches every target. Reported for main, head, and head only.
+- **Suspensions lost on head.** Main delivered a wording of a notice to a rider during a
+  severe stretch and head never did. Each is filed under the first cause that fits, using
+  only head's events for that rider, agency and stretch (the stretch plus 20 minutes, or
+  until the notice's next stretch):
+  `wording` (head pushed a newer wording in it), `backoff` (a refused send to the rider
+  in the hour before or during it), `rateLimit` (a 429), `budget` (a run polling the
+  agency spent its query budget in it), `skipped` (a tick polling the agency lost the
+  lease in it), `left` (head read the agency not once in it), `sameKey` (head pushed the
+  same incident key in it) and `unexplained`. **`unexplained` is the figure that
+  matters.** A recurrence of the notice is never excused by an earlier push.
 - **All-clears lost or late** (more than 5 minutes), with the same causes plus `hold`
   (a severe notice reached the target while head waited). Main's own false all-clears are
   not counted as lost.
 - **Extra pushes and all-clears** on head.
-- **Stranded rows.** Rows still `active_sent` or `push_owed` after the drain. Every
-  sequence ends with ticks more than eight days after its last notice left, so any open
-  row is stranded.
-- **Load.** Rows written per simulated day, queries per run (the invocation budget's
-  count on Workers), and the longest run in simulated time.
+- **Stranded rows.** Rows still `active_sent` or `push_owed` after the drain. The drain
+  ticks inside each rider's commute window on the days after the last notice, so a held
+  all-clear gets its chance, then past eight days. Only a row that survives both is
+  stranded.
+- **Load.** Rows written per simulated day (extrapolated from the live phase), queries per
+  run (the invocation budget's count on Workers), and the longest run in simulated time.
 
 A row of `differences` per profile is the sum of what head changes. Main against main
 must print zero everywhere.
@@ -109,7 +120,7 @@ dropping riders, notices, faults and ticks while the metric still shows it. Each
 JSON with the minimal `sequence`; replay one with `--trace file`, or paste the sequence
 into a test as data.
 
-## Adding a metric (about 15 lines)
+## Adding a metric
 
 ```ts
 // scripts/replay/metrics.ts
@@ -117,13 +128,13 @@ defineMetric({
   id: "double-pushes",
   title: "Riders pushed twice for one notice",
   columns: [["head", "head"]],
-  focus: ["head"], // a non-zero value makes the sequence a counterexample
+  focus: ["head"], // non-zero makes the sequence a counterexample
   delta: (t) => t.head ?? 0,
   measure: ({ head }) => {
     const seen = new Set<string>();
     let doubled = 0;
-    for (const send of head.active) {
-      const key = `${send.rider}|${send.notice}|${send.rev}`;
+    for (const s of head.active) {
+      const key = `${s.rider}|${s.notice}|${s.rev}`;
       if (seen.has(key)) doubled++;
       seen.add(key);
     }
@@ -132,41 +143,31 @@ defineMetric({
 });
 ```
 
-`measure` gets `seq` (the scripted world), `base` and `head` (`SideFacts`: accepted pushes,
-refusals, reads, budget cuts, skipped runs) and returns numbers; keys are summed across
-sequences (keys containing `max.` take the maximum). `derive` adds ratios from the sums.
+`measure` gets `seq` (the script), and `base` and `head` (`SideFacts`: accepted pushes,
+refusals, reads, budget cuts, skipped runs). Keys are summed across sequences, or maxed
+when they contain `max.`; `derive` adds ratios.
 
 ## Adding a scenario
 
-A profile is trait overrides on the shared generator (`generate.ts`, `Traits`). A new random
-profile is one call:
+A new random profile is trait overrides on the shared generator (`Traits` in
+`generate.ts`):
 
 ```ts
-// scripts/replay/profiles.ts
-defineProfile("flappy-feed", {
-  description: "Notices that churn IDs every few minutes while pushes are refused.",
-  traits: { churn: 0.9, refuse: 0.05, copies: 0.4 },
-});
+defineProfile("flappy-feed", { description: "...", traits: { churn: 0.9, refuse: 0.05 } });
 ```
 
-### A targeted adversarial scenario
-
-For one specific case, write the world by hand with the builder. Put it in any file and load
-it with `--scenarios`; `scratch: true` skips the random content. Times are minutes after the
-start (06:50 UTC on a Monday):
+A targeted adversarial scenario is written by hand with the builder, in any file, and
+loaded with `--scenarios` (`scratch` skips the random content; minutes count from 06:50 UTC
+on a Monday):
 
 ```ts
-// my-case.ts
 import { defineProfile } from "./scripts/replay/generate";
 
-defineProfile("suspension-then-delay-then-retarget", {
-  description:
-    "A line suspension eases, then is re-sent under another line while a send is refused.",
+defineProfile("eased-then-retargeted", {
+  description: "A suspension eases, then is re-sent under another line while a send is refused.",
   scratch: true,
   build: (b) => {
-    b.agency("alpha", "fast");
-    b.rider("a", { lines: [{ agencyId: "alpha", lineId: "L1" }] });
-    b.rider("b", { stations: [{ agencyId: "alpha", stationName: "Alpha" }] });
+    b.agency("alpha").rider("a", { lines: [{ agencyId: "alpha", lineId: "L1" }] });
     b.notice({
       agency: "alpha",
       from: 5,
@@ -176,29 +177,32 @@ defineProfile("suspension-then-delay-then-retarget", {
       retarget: { at: 20, lines: ["L2"], newId: true },
     });
     b.netFault("a", 4, 8, "503");
-    b.readFault("alpha", 12, 14, "partial");
-    b.ticks(40); // one tick a minute, then the drain
+    b.ticks(40); // a tick a minute, then the drain
   },
 });
 ```
 
 ```sh
-bun run replay -- --scenarios my-case.ts --profile suspension-then-delay-then-retarget \
-  --base main --head HEAD --sequences 1
+bun run replay -- --scenarios my-case.ts --profile eased-then-retargeted --sequences 1
 ```
 
 Builder calls: `host`, `agency`, `rider`, `notice` (ease, revise, churn, retarget, copies,
-title dates, merged IDs), `netFault` (`503`, `429`, `429-after`, `hang`, `410`), `readFault`
-(`partial`, `coverage-partial`), `slowFeed`, `riderChange`, `tick`, `ticks`. A sequence needs
-`ticks(...)`. Runs that load `--scenarios` files never use the cache.
+title dates, merged IDs; no target makes it network-wide), `netFault` (`503`, `429`,
+`429-after`, `hang`, `410`), `readFault` (`partial`, `coverage-partial`), `slowFeed`,
+`riderChange`, `tick`, `ticks`. Runs that load `--scenarios` files never use the cache.
 
 ## Limits
 
 - The interpretation layer (feed decoding, severity rules per manifest) is outside the
   seam. Use the snapshot-level scripts here for evaluator and scheduler changes, and the
   existing agency tests for interpretation.
+- Trip-only and equipment notices are not modelled; network, line, route and station
+  notices are.
 - Push content is read at the transport: active versus all-clear is inferred from the text
   and target, and each push is attributed to the harness notice named in it.
+- `backoff` and `rateLimit` look at any refusal to the rider, whatever the agency, because
+  retry state belongs to the rider. `budget` and `skipped` match on a run that polls the
+  agency's cadence, not on the exact run.
 - Judging a false all-clear uses the latest read of that agency and language at or before
   the send, so with overlapping runs it can pair a send with a neighbouring read.
 - Bun may crash when many worker threads load the same large module concurrently. The

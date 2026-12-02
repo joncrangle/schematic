@@ -262,7 +262,7 @@ export async function runSequence(seq: Sequence, harness: Harness): Promise<Outc
       inFlight--;
       const record: RunRecord = {
         t: startedAt,
-        cron: reported,
+        cron: reported === "cycle" ? "cycle" : cron,
         durationMs: rt.now - startedAt,
         skipped:
           skips.length > skipsBefore && skips.slice(skipsBefore).some((s) => s.t >= startedAt),

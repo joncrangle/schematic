@@ -6,10 +6,11 @@ import {
   isFalseAllClear,
   reaches,
   spellFor,
+  stretchEnd,
   spellsOf,
   type Spell,
 } from "./analysis";
-import { MINUTE, type Send, type Sequence } from "./model";
+import { HOUR, MINUTE, type Send, type Sequence } from "./model";
 
 export interface MetricContext {
   seq: Sequence;
@@ -44,6 +45,8 @@ const bump = (into: Measures, key: string, by = 1) => {
   into[key] = (into[key] ?? 0) + by;
 };
 const LATE_MS = 5 * MINUTE;
+const cadenceOf = (seq: Sequence, agencyId: string) =>
+  seq.agencies.find((agency) => agency.id === agencyId)!.cadence;
 
 /** Pushes grouped by a key, in time order. */
 function group(sends: readonly Send[], key: (send: Send) => string): Map<string, number[]> {
@@ -90,7 +93,8 @@ function suspensionPairs({ base, head, spells }: MetricContext) {
   const pairs = new Map<string, { send: Send; spell?: Spell; base: Send[]; head: Send[] }>();
   const add = (side: "base" | "head", send: Send) => {
     const spell = spellFor(spells, send.agencyId, send.notice, send.t);
-    const key = `${send.rider}|${send.agencyId}|${send.notice}|${spell?.from}`;
+    // Each wording of a notice is its own suspension: a newer push excuses an older one.
+    const key = `${send.rider}|${send.agencyId}|${send.notice}|${spell?.from}|${send.rev}`;
     const pair = pairs.get(key) ?? { send, spell, base: [], head: [] };
     pair[side].push(send);
     pairs.set(key, pair);
@@ -118,24 +122,26 @@ defineMetric({
       if (pair.head.length > 0 && pair.base.length === 0) out.headOnly! += 1;
       if (pair.base.length === 0 || pair.head.length > 0) continue;
       const first = pair.base[0]!;
-      const sameTag = ctx.head.active.some((s) => s.rider === first.rider && s.tag === first.tag);
-      const newer = ctx.head.active.some(
-        (s) =>
-          s.rider === first.rider &&
-          s.notice === first.notice &&
-          s.agencyId === first.agencyId &&
-          s.rev >= first.rev,
+      // Only head's pushes inside this stretch can excuse its loss, never a recurrence's.
+      const from = pair.spell?.from ?? first.t;
+      const to = pair.spell ? stretchEnd(ctx.spells, pair.spell) : first.t;
+      const within = ctx.head.active.filter(
+        (s) => s.rider === first.rider && s.t >= from && s.t <= to,
+      );
+      const newer = within.some(
+        (s) => s.agencyId === first.agencyId && s.notice === first.notice && s.rev > first.rev,
       );
       const cause = explain(
         ctx.head,
         {
           rider: first.rider,
           agencyId: first.agencyId,
+          cadence: cadenceOf(ctx.seq, first.agencyId),
           notice: first.notice,
-          from: pair.spell?.from ?? first.t,
-          to: Math.max(first.t, pair.spell?.to ?? first.t),
+          from,
+          to,
         },
-        { newerWording: newer, sameKey: sameTag },
+        { newerWording: newer, sameKey: within.some((s) => s.tag === first.tag) },
       );
       bump(out, "lost");
       bump(out, `lost.${cause === "hold" ? "unexplained" : cause}`);
@@ -150,12 +156,21 @@ defineMetric({
   columns: [
     ["sent", "main sent"],
     ["lost", "lost"],
-    ...CAUSES.filter((cause) => cause !== "wording" && cause !== "left").map(
+    ...CAUSES.filter((cause) => cause !== "wording").map(
       (cause) => [`lost.${cause}`, cause] as const,
     ),
     ["late", "late"],
     ...(
-      ["backoff", "rateLimit", "budget", "skipped", "sameKey", "hold", "unexplained"] as const
+      [
+        "backoff",
+        "rateLimit",
+        "budget",
+        "skipped",
+        "left",
+        "sameKey",
+        "hold",
+        "unexplained",
+      ] as const
     ).map((cause) => [`late.${cause}`, cause] as const),
   ],
   focus: ["lost.unexplained", "late.unexplained"],
@@ -178,6 +193,9 @@ defineMetric({
         const th = theirs[i];
         if (th !== undefined && th - tb <= LATE_MS) return;
         const end = th ?? spells.reduce((latest, s) => Math.max(latest, s.to), tb) + MINUTE;
+        // Its own window: from just before main's all-clear until head's, or an hour on.
+        const from = tb - 10 * MINUTE;
+        const to = th ?? tb + HOUR;
         const held = seq.listings.some(
           (l) =>
             l.agencyId === agencyId &&
@@ -188,11 +206,16 @@ defineMetric({
             reaches(seq, l, target, rider, tb),
         );
         const otherTarget = head.recovery.some(
-          (s) => s.rider === rider && s.notice === Number(notice) && s.agencyId === agencyId,
+          (s) =>
+            s.rider === rider &&
+            s.notice === Number(notice) &&
+            s.agencyId === agencyId &&
+            s.t >= from &&
+            s.t <= to,
         );
         const cause = explain(
           head,
-          { rider, agencyId, notice: Number(notice), from: tb - 10 * MINUTE, to: end },
+          { rider, agencyId, cadence: cadenceOf(seq, agencyId), notice: Number(notice), from, to },
           { sameKey: otherTarget, held },
         );
         const kind = th === undefined ? "lost" : "late";

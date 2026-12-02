@@ -108,7 +108,11 @@ export class VirtualRuntime {
   }
 
   install(): void {
-    const rt = this;
+    this.bind(this);
+  }
+
+  /** Takes the clock as a parameter so the closures below can name it. */
+  private bind(rt: VirtualRuntime): void {
     const handle = (timer: Timer) => ({
       timer,
       ref: () => undefined,

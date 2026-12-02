@@ -3,6 +3,7 @@ import {
   DAY,
   HOUR,
   MINUTE,
+  type Cadence,
   type Listing,
   type Locale,
   type Outcome,
@@ -44,15 +45,38 @@ export function spellsOf(seq: Sequence): Spell[] {
   return spells;
 }
 
+/** How long after a stretch ends a push still belongs to it. */
+export const STRETCH_GRACE = 20 * MINUTE;
+
 /** The spell a push belongs to: the one it falls in, else the last one before it. */
 export function spellFor(spells: readonly Spell[], agencyId: string, notice: number, t: number) {
   const mine = spells.filter((s) => s.agencyId === agencyId && s.notice === notice);
   return (
-    mine.find((s) => s.from <= t && t < s.to + 20 * MINUTE) ??
+    mine.find((s) => s.from <= t && t < s.to) ??
+    mine.find(
+      (s) =>
+        s.from <= t &&
+        t < s.to + STRETCH_GRACE &&
+        !mine.some((n) => n.from <= t && n.from > s.from),
+    ) ??
     [...mine].reverse().find((s) => s.from <= t) ??
     mine[0]
   );
 }
+
+/** Where a stretch's own events end: its grace, or the next stretch of the notice. */
+export function stretchEnd(spells: readonly Spell[], spell: Spell): number {
+  const next = spells
+    .filter(
+      (s) => s.agencyId === spell.agencyId && s.notice === spell.notice && s.from > spell.from,
+    )
+    .reduce((soonest, s) => Math.min(soonest, s.from), Infinity);
+  return Math.min(spell.to + STRETCH_GRACE, next);
+}
+
+/** Whether a run of this cron polls an agency whose sources have this cadence. */
+const polls = (cron: string, cadence: Cadence) =>
+  cron === "cycle" || cadence === "mixed" || cron === (cadence === "fast" ? "fast" : "slow");
 
 /** What one side did, indexed for the questions the metrics ask. */
 export class SideFacts {
@@ -81,12 +105,25 @@ export class SideFacts {
       .length;
   }
 
-  cutIn(from: number, to: number): boolean {
-    return this.outcome.budgetCuts.some((t) => t >= from && t <= to);
+  /** A run that polls an agency of this cadence was live at `t`. */
+  private runPolling(t: number, cadence: Cadence) {
+    return this.outcome.runs.filter(
+      (run) => run.t <= t && t <= run.t + run.durationMs && polls(run.cron, cadence),
+    );
   }
 
-  skippedIn(from: number, to: number): boolean {
-    return this.outcome.runs.some((run) => run.skipped && run.t >= from && run.t <= to);
+  /** A run polling this agency spent its whole query budget in the window. */
+  cutIn(from: number, to: number, cadence: Cadence): boolean {
+    return this.outcome.budgetCuts.some(
+      (t) => t >= from && t <= to && this.runPolling(t, cadence).length > 0,
+    );
+  }
+
+  /** A tick that would have polled this agency lost the lease in the window. */
+  skippedIn(from: number, to: number, cadence: Cadence): boolean {
+    return this.outcome.runs.some(
+      (run) => run.skipped && run.t >= from && run.t <= to && polls(run.cron, cadence),
+    );
   }
 
   /** The latest read of an agency's feed in a language at or before `t`. */
@@ -139,6 +176,8 @@ export function reaches(
           station.boardingRoutes.some((r) => agency.routeLineMap[r] === id)
         : station.boardingRoutes.includes(id),
     );
+  // A network-wide notice reaches every line, route and station.
+  if (listing.scope === "network") return true;
   const at = new Set(listing.stations ?? []);
   const hit = (kind: string, id: string) =>
     (kind === "line" ? listing.lines?.includes(id) : listing.routes?.includes(id)) ||
@@ -196,28 +235,35 @@ export const CAUSES: readonly Cause[] = [
   "unexplained",
 ];
 
+/** One lost push's own stretch: its rider and agency, from the stretch start to its grace end. */
 export interface Window {
   rider: string;
   agencyId: string;
+  cadence: Cadence;
   notice: number;
   from: number;
   to: number;
 }
 
+/**
+ * Why a push never arrived or arrived late: the first cause that fits, in a fixed order.
+ * Every check looks only at head's own rider, agency and window, so an unrelated event
+ * elsewhere in the sequence never excuses a loss.
+ */
 export function explain(
   head: SideFacts,
   w: Window,
   extra: { newerWording?: boolean; sameKey?: boolean; held?: boolean },
 ): Cause {
-  const sends = head.byRider.get(w.rider) ?? [];
+  // Retry state is the rider's, so a refusal for any agency can back this one off.
   const lookback = HOUR + 10 * MINUTE;
   if (extra.newerWording) return "wording";
   if (head.failed(w.rider, w.from - lookback, w.to, (s) => s.status !== 429)) return "backoff";
   if (head.failed(w.rider, w.from - lookback, w.to, (s) => s.status === 429)) return "rateLimit";
-  if (head.cutIn(w.from, w.to + 5 * MINUTE)) return "budget";
-  if (head.skippedIn(w.from - MINUTE, w.to)) return "skipped";
+  if (head.cutIn(w.from, w.to, w.cadence)) return "budget";
+  if (head.skippedIn(w.from, w.to, w.cadence)) return "skipped";
   if (head.readsIn(w.agencyId, w.from, w.to) === 0) return "left";
-  if (extra.sameKey || sends.some((s) => accepted(s) && s.notice === w.notice)) return "sameKey";
+  if (extra.sameKey) return "sameKey";
   if (extra.held) return "hold";
   return "unexplained";
 }

@@ -9,7 +9,16 @@ import { combine, differences, finish, renderTables, type ProfileTotals } from "
 import { loadScenarioFiles } from "./scenarios";
 import { Session } from "./session";
 import type { Trace } from "./shrink";
-import { REPLAY_TMP, buildSide, cleanRun, harnessDigest, pruneStale } from "./trees";
+import {
+  REPLAY_TMP,
+  WORKTREE,
+  buildSide,
+  cleanRun,
+  harnessDigest,
+  pruneStale,
+  trimStore,
+  uncommittedChanges,
+} from "./trees";
 import type { WorkerReply, WorkerRequest } from "./worker";
 
 const USAGE = `Usage: bun run replay -- --base <ref> --head <ref> [options]
@@ -18,7 +27,8 @@ Replays the same random notification sequences through two commits' real schedul
 evaluator over in-memory SQLite, and compares what riders would have been pushed.
 
   --base <ref>            Commit treated as the reference (default: main)
-  --head <ref>            Commit under test (default: HEAD)
+  --head <ref>            Commit under test (default: HEAD); WORKTREE replays this checkout's
+                          uncommitted files too
   --profile <names>       Comma-separated profile names, or "all" (default: all)
   --sequences <N>         Sequences per profile (default: 100)
   --seed <S>              Seed; the same seed gives the same sequences (default: 1)
@@ -119,6 +129,7 @@ async function main(): Promise<void> {
 
   mkdirSync(REPLAY_TMP, { recursive: true });
   pruneStale();
+  trimStore();
   const runDir = mkdtempSync(join(REPLAY_TMP, "run-"));
   const cleanup = () => cleanRun(runDir);
   for (const signal of ["SIGINT", "SIGTERM"] as const)
@@ -126,6 +137,17 @@ async function main(): Promise<void> {
       cleanup();
       process.exit(130);
     });
+
+  const warnings = [options.base, options.head]
+    .filter((ref, i, refs) => refs.indexOf(ref) === i)
+    .flatMap((ref) =>
+      uncommittedChanges(ref).length > 0
+        ? [
+            `${ref} has uncommitted changes that are NOT replayed; pass --head ${WORKTREE} to replay them`,
+          ]
+        : [],
+    );
+  for (const warning of warnings) log(`WARNING: ${warning}`);
 
   const started = Date.now();
   try {
@@ -142,7 +164,7 @@ async function main(): Promise<void> {
       await replayTrace(options.trace, bundles);
       return;
     }
-    await run(options, names, { base, head }, bundles, started);
+    await run(options, names, { base, head }, bundles, started, warnings);
   } finally {
     cleanup();
   }
@@ -171,6 +193,7 @@ async function run(
   sides: { base: { sha: string }; head: { sha: string } },
   bundles: Record<string, string>,
   started: number,
+  warnings: string[],
 ): Promise<void> {
   // Hand-written scenarios change without the harness digest changing, so never cache them.
   const useCache = options.cache && options.scenarios.length === 0;
@@ -280,19 +303,23 @@ async function run(
             ]);
           if (result.base) baseOutcomes.get(reply.profile)![result.index] = result.base;
         }
+        // A profile's main half is saved as soon as it is whole, so a crash keeps it.
+        if (
+          useCache &&
+          !cached.get(reply.profile) &&
+          done.get(reply.profile) === options.sequences
+        ) {
+          const outcomes = baseOutcomes.get(reply.profile)!;
+          if (outcomes.length === options.sequences && outcomes.every(Boolean))
+            writeBase(sides.base.sha, reply.profile, options.seed, outcomes);
+          baseOutcomes.set(reply.profile, []);
+        }
         progress();
       }
     }),
   );
   progress(true);
   if (process.stderr.isTTY) process.stderr.write("\n");
-
-  if (useCache)
-    for (const name of names) {
-      const outcomes = baseOutcomes.get(name)!;
-      if (!cached.get(name) && outcomes.length === options.sequences && outcomes.every(Boolean))
-        writeBase(sides.base.sha, name, options.seed, outcomes);
-    }
 
   const traces: Trace[] = [];
   if (options.counterexamples && candidates.size > 0) {
@@ -349,6 +376,7 @@ async function run(
   }
   const usage = process.cpuUsage();
   const cpuSeconds = (usage.user + usage.system) / 1e6;
+  for (const warning of warnings) console.log(`\nWARNING: ${warning}`);
   console.log(
     `\nfinished in ${seconds.toFixed(1)} s on ${workerCount} workers (${cpuSeconds.toFixed(0)} CPU-seconds)`,
   );
@@ -366,6 +394,7 @@ async function run(
           cpuSeconds,
           workers: workerCount,
           errors: errors.length,
+          warnings,
           differences: diffs,
           profiles: Object.fromEntries(
             names.map((name) => [name, { sequences: counts[name], metrics: results[name] }]),

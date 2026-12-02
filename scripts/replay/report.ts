@@ -13,7 +13,7 @@ export function finish(totals: ProfileTotals): ProfileTotals {
   const done: ProfileTotals = {};
   for (const metric of metrics) {
     const own = totals[metric.id] ?? {};
-    done[metric.id] = { ...own, ...(metric.derive?.(own) ?? {}) };
+    done[metric.id] = { ...own, ...metric.derive?.(own) };
   }
   return done;
 }

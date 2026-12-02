@@ -47,6 +47,8 @@ export interface Traits {
   retarget: number;
   /** Per notice: reaches a station, not a line. */
   station: number;
+  /** Per notice: network-wide, naming no line, route or station. */
+  network: number;
   /** Per rider: follows a station. */
   followStation: number;
   /** Per notice: several copies with a date in each title. */
@@ -83,6 +85,7 @@ export const DEFAULT_TRAITS: Traits = {
   merge: 0.1,
   retarget: 0,
   station: 0.08,
+  network: 0.05,
   followStation: 0.1,
   titleDated: 0,
   prefChange: 0.04,
@@ -109,7 +112,7 @@ const CADENCES: readonly Cadence[] = ["fast", "fast", "fast", "mixed", "slow"];
 
 function chooseSchedule(rng: Rng, windows: number): ScheduleSpec[] {
   if (!rng.chance(windows)) return [ALL_DAY];
-  const kind = rng.int(0, 3);
+  const kind = rng.int(0, 4);
   const at = (minutes: number) =>
     `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
   if (kind === 0) {
@@ -123,6 +126,8 @@ function chooseSchedule(rng: Rng, windows: number): ScheduleSpec[] {
     return [{ days: [1, 2, 3, 4, 5], start: "05:00", end: at(end) }];
   }
   if (kind === 2) return [{ days: [0], start: "07:00", end: "09:00" }];
+  // A schedule that never opens: its held rows can only retire after eight days.
+  if (kind === 4) return [{ days: [], start: "07:00", end: "09:00" }];
   return [
     { days: [1, 2, 3, 4, 5], start: "06:40", end: "07:10" },
     { days: [1, 2, 3, 4, 5], start: "07:30", end: "08:00" },
@@ -189,14 +194,17 @@ export function generate(profile: string, seed: number, index: number): Sequence
     for (let n = rng.int(...t.notices); n > 0; n--) {
       const [from, to] = span(3);
       const at = () => rng.int(from + 1, Math.max(from + 1, to - 1));
-      const atStation = rng.chance(t.station);
+      const atNetwork = rng.chance(t.network);
+      const atStation = !atNetwork && rng.chance(t.station);
       const byRoute = !atStation && rng.chance(0.3);
       const pick = <T>(items: readonly T[]) => rng.pick(items);
-      const place = atStation
-        ? { stations: [pick(agency.stations).id] }
-        : byRoute
-          ? { routes: [pick(agency.routes)] }
-          : { lines: [pick(agency.lines)] };
+      const place = atNetwork
+        ? {}
+        : atStation
+          ? { stations: [pick(agency.stations).id] }
+          : byRoute
+            ? { routes: [pick(agency.routes)] }
+            : { lines: [pick(agency.lines)] };
       const other = byRoute ? { routes: [pick(agency.routes)] } : { lines: [pick(agency.lines)] };
       b.notice({
         agency: agency.id,
