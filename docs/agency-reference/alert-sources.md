@@ -711,8 +711,21 @@ Prefer a feed's structured `effect`. When meaning only exists in a labelled
 field or prose, declare `alertInterpretation.rules`. Rules match on `effect`,
 decoder `sourceFields`, and normalized title, description, and category text,
 with `priority` settling overlaps. `titleIncludes` matches headlines only; with
-`textIncludes`, both must match. Use `textIncludes` only for meaning the source
-doesn't expose structurally.
+`textIncludes`, both must match. `excludeEffects` keeps a rule off alerts with
+those effects, whatever further effects the source states, and needs another
+predicate beside it. Use `textIncludes` only
+for meaning the source doesn't expose structurally.
+
+A rule marked `raisesOnly` applies only to a notice the other rules rate below
+severe, so a notice already severe keeps its rating. Use it for broad wording
+that rates notices severe where they would not push otherwise: what it raises is
+a [separate incident](../adr/0009-two-database-storage-topology.md#notification-delivery)
+for each description, and its pushes give way to every other push. Its
+`textIncludes` and `textPatterns` read each field without the English clauses that
+deny a loss or report its end, such as "no buses are cancelled", "the detour has
+been cancelled", "back in service after being paused" or "suspended earlier but
+has resumed". Wording that states a loss beside them still raises.
+`titleIncludes` reads the whole headline.
 
 `textPatterns` lists regular expressions read against the same lowercased text.
 Any one matching satisfies it. Use it where wording is defined by its structure,

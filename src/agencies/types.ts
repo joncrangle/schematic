@@ -1441,8 +1441,15 @@ export type AlertSourceValue = Schema.Schema.Type<typeof AlertSourceValueSchema>
 /** A generic predicate evaluated against protocol fields and optional text. */
 export const AlertInterpretationRuleSchema = Schema.Struct({
   priority: Schema.optional(Schema.Int),
+  /**
+   * Applies only to a notice the other rules rate below severe. What it raises to severe is
+   * deduplicated by description too, and its pushes give way to every other push.
+   */
+  raisesOnly: Schema.optional(Schema.Literal(true)),
   match: Schema.Struct({
     effects: Schema.optional(Schema.Array(AlertEffectValueSchema)),
+    /** Never matches an alert with one of these effects; not a predicate on its own. */
+    excludeEffects: Schema.optional(Schema.Array(AlertEffectValueSchema)),
     sourceField: Schema.optional(NonBlankStringSchema),
     sourceValue: Schema.optional(AlertSourceValueSchema),
     textIncludes: Schema.optional(NonEmptyStringArraySchema),
@@ -2423,6 +2430,11 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   toStation: Schema.optional(AgencyStationReferenceSchema),
   scope: AlertScopeSchema,
   serviceChange: Schema.optional(AlertServiceChangeSchema),
+  /**
+   * Set when only a `raisesOnly` rule rates this severe: the severity the other rules
+   * read. Only push delivery uses it.
+   */
+  raisedFrom: Schema.optional(SeveritySchema),
   equipmentOutages: Schema.optional(Schema.Array(EquipmentOutageSchema)),
   title: NonBlankStringSchema,
   description: Schema.optional(NonBlankStringSchema),
@@ -2485,6 +2497,7 @@ export type SevereAlertCopy = Pick<
   | "toStation"
   | "copyStationScopes"
   | "unresolvedTrips"
+  | "raisedFrom"
 >;
 export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
   /** Current severe copies as each reads alone, which hold all-clears; surfaces drop them. */

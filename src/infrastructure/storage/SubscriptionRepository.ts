@@ -18,6 +18,11 @@ import {
   PUSH_RETRY_BASE_DELAY_MS,
   pushRetryDelayMs,
 } from "~/domain/notifications/pushRetryPolicy";
+import {
+  isRaisedIncidentKey,
+  RAISED_HOLD_CLAIM_KEY,
+  RAISED_INCIDENT_SUFFIX,
+} from "~/domain/notifications/raisedIncident";
 import { isTargetDebtKey } from "~/domain/notifications/targetDebt";
 import { normalizeLocale } from "~/domain/locale";
 import {
@@ -62,6 +67,8 @@ export interface OutstandingDeliveryTarget {
   readonly isDebtOnly?: boolean;
   /** Set when every outstanding row is for a trips-only notice: the oldest one's delivery. */
   readonly tripOnlySince?: number;
+  /** Set when every outstanding row there is a rule-raised notice's or an earlier-target debt. */
+  readonly raisedOnly?: boolean;
 }
 
 export interface AlertDeliveryClaim {
@@ -110,6 +117,8 @@ export interface SubscriptionMutationReservation {
   readonly completeDeliveryClaim: SubscriptionRepositoryService["completeDeliveryClaim"];
   readonly releaseDeliveryClaim: SubscriptionRepositoryService["releaseDeliveryClaim"];
   readonly holdTripSends: SubscriptionRepositoryService["holdTripSends"];
+  readonly holdPushes: SubscriptionRepositoryService["holdPushes"];
+  readonly holdRaisedSends: SubscriptionRepositoryService["holdRaisedSends"];
   readonly deleteSubscriptionByEndpoint: SubscriptionRepositoryService["deleteSubscriptionByEndpoint"];
   readonly recordPushFailure: SubscriptionRepositoryService["recordPushFailure"];
   readonly holdStationSends: SubscriptionRepositoryService["holdStationSends"];
@@ -244,6 +253,24 @@ export interface SubscriptionRepositoryService {
     until: number,
   ) => Effect.Effect<void, SubscriptionStorageError>;
 
+  /**
+   * Keep every push from this claim's recipient until then, as a push service asked,
+   * without counting a retry or a failure. A later wait already stored stays.
+   */
+  readonly holdPushes: (
+    claim: AlertDeliveryClaim,
+    until: number,
+  ) => Effect.Effect<void, SubscriptionStorageError>;
+
+  /**
+   * Refuse this claim's recipient any rule-raised claim until then. Their other
+   * pushes never wait for it, and a later hold replaces an earlier one.
+   */
+  readonly holdRaisedSends: (
+    claim: AlertDeliveryClaim,
+    until: number,
+  ) => Effect.Effect<void, SubscriptionStorageError>;
+
   /** Persist a rejected send while this owner still holds its delivery claim. */
   readonly recordPushFailure: (
     claim: AlertDeliveryClaim,
@@ -326,6 +353,17 @@ function tripHoldClaim(claim: AlertDeliveryClaim, until: number): AlertDeliveryC
     ...claim,
     agencyId: "*",
     incidentKey: TRIP_HOLD_CLAIM_KEY,
+    localeScope: "*",
+    expiresAt: until,
+  };
+}
+
+/** The stored form of a recipient's wait before their next rule-raised send. */
+function raisedHoldClaim(claim: AlertDeliveryClaim, until: number): AlertDeliveryClaim {
+  return {
+    ...claim,
+    agencyId: "*",
+    incidentKey: RAISED_HOLD_CLAIM_KEY,
     localeScope: "*",
     expiresAt: until,
   };
@@ -470,12 +508,16 @@ export function createMemorySubscriptionRepository(
       getOutstandingDeliveryTargets: () =>
         Effect.sync(() => {
           const subscriberIds = new Set(Array.from(subscriptions.values(), (sub) => sub.id));
-          // Per recipient: whether every row is an earlier-target debt, and the oldest
-          // trips-only delivery, or null once any other row is outstanding.
-          const targets = new Map<
-            string,
-            Map<string, { debtOnly: boolean; tripSince: number | null }>
-          >();
+          // Per recipient: whether every row is an earlier-target debt or a rule-raised
+          // notice's, which of the two are there, and the oldest trips-only delivery, or null
+          // once any other row is outstanding.
+          interface Seen {
+            leftoverOnly: boolean;
+            hasDebt: boolean;
+            hasRaised: boolean;
+            tripSince: number | null;
+          }
+          const targets = new Map<string, Map<string, Seen>>();
           for (const delivery of deliveries.values()) {
             if (
               delivery.status !== "active_sent" ||
@@ -483,13 +525,15 @@ export function createMemorySubscriptionRepository(
               !subscriberIds.has(delivery.subscriptionId)
             )
               continue;
-            const ids =
-              targets.get(delivery.agencyId) ??
-              new Map<string, { debtOnly: boolean; tripSince: number | null }>();
+            const ids = targets.get(delivery.agencyId) ?? new Map<string, Seen>();
             const seen = ids.get(delivery.subscriptionId);
             const isTrip = isTripIncidentKey(delivery.incidentKey);
+            const isDebt = isTargetDebtKey(delivery.incidentKey);
+            const isRaised = isRaisedIncidentKey(delivery.incidentKey);
             ids.set(delivery.subscriptionId, {
-              debtOnly: isTargetDebtKey(delivery.incidentKey) && (seen?.debtOnly ?? true),
+              leftoverOnly: (isDebt || isRaised) && (seen?.leftoverOnly ?? true),
+              hasDebt: isDebt || (seen?.hasDebt ?? false),
+              hasRaised: isRaised || (seen?.hasRaised ?? false),
               tripSince:
                 isTrip && (seen === undefined || seen.tripSince !== null)
                   ? Math.min(seen?.tripSince ?? delivery.deliveredAt, delivery.deliveredAt)
@@ -498,11 +542,12 @@ export function createMemorySubscriptionRepository(
             targets.set(delivery.agencyId, ids);
           }
           return Array.from(targets, ([agencyId, ids]) =>
-            Array.from(ids, ([subscriptionId, { debtOnly, tripSince }]) => ({
+            Array.from(ids, ([subscriptionId, seen]) => ({
               agencyId,
               subscriptionId,
-              isDebtOnly: debtOnly || undefined,
-              tripOnlySince: tripSince ?? undefined,
+              isDebtOnly: (seen.leftoverOnly && seen.hasDebt) || undefined,
+              tripOnlySince: seen.tripSince ?? undefined,
+              raisedOnly: (seen.leftoverOnly && seen.hasRaised) || undefined,
             })),
           ).flat();
         }),
@@ -560,6 +605,12 @@ export function createMemorySubscriptionRepository(
             return false;
           const tripHold = deliveryClaims.get(deliveryClaimKey(tripHoldClaim(claim, 0)));
           if (isTripIncidentKey(claim.incidentKey) && (tripHold?.expiresAt ?? 0) > claim.claimedAt)
+            return false;
+          const raisedHold = deliveryClaims.get(deliveryClaimKey(raisedHoldClaim(claim, 0)));
+          if (
+            isRaisedIncidentKey(claim.incidentKey) &&
+            (raisedHold?.expiresAt ?? 0) > claim.claimedAt
+          )
             return false;
 
           const existing = Array.from(deliveries.values()).filter(
@@ -652,8 +703,9 @@ export function createMemorySubscriptionRepository(
               (currentSubscription) => currentSubscription.id === claim.subscriptionId,
             );
             if (subscription) {
-              // A station-title send is extra, so it never ends another push's backoff.
-              if (!isTitleIncidentKey(claim.incidentKey))
+              // A station-title or rule-raised send is extra, so it never ends another
+              // push's backoff.
+              if (!isTitleIncidentKey(claim.incidentKey) && !isRaisedIncidentKey(claim.incidentKey))
                 subscriptions.set(subscription.endpoint, {
                   ...subscription,
                   pushRetryCount: 0,
@@ -680,6 +732,25 @@ export function createMemorySubscriptionRepository(
           deliveryClaims.set(deliveryClaimKey(hold), hold);
         }),
 
+      holdPushes: (claim, until) =>
+        Effect.sync(() => {
+          const key = deliveryClaimKey(claim);
+          if (deliveryClaims.get(key)?.ownerToken !== claim.ownerToken) return;
+          for (const [endpoint, subscription] of subscriptions) {
+            if (subscription.id !== claim.subscriptionId) continue;
+            subscriptions.set(endpoint, {
+              ...subscription,
+              pushRetryAt: Math.max(subscription.pushRetryAt ?? 0, until),
+            });
+          }
+        }),
+
+      holdRaisedSends: (claim, until) =>
+        Effect.sync(() => {
+          const hold = raisedHoldClaim(claim, until);
+          deliveryClaims.set(deliveryClaimKey(hold), hold);
+        }),
+
       releaseDeliveryClaim: (claim) =>
         Effect.sync(() => {
           const key = deliveryClaimKey(claim);
@@ -700,7 +771,12 @@ export function createMemorySubscriptionRepository(
             : 0;
           const delay =
             failure.firstRetryAtOnce && retryCount === 1 ? 0 : pushRetryDelayMs(retryCount);
-          const retryAt = Math.max(failure.attemptedAt + delay, failure.retryAfterAt ?? 0);
+          // A wait stored while this send was in flight is never shortened.
+          const retryAt = Math.max(
+            failure.attemptedAt + delay,
+            failure.retryAfterAt ?? 0,
+            existing.pushRetryAt ?? 0,
+          );
           subscriptions.set(existing.endpoint, {
             ...existing,
             pushRetryCount: retryCount,
@@ -1311,6 +1387,8 @@ function makeSqlSubscriptionRepositoryService(
                   completeDeliveryClaim: reserved.completeDeliveryClaim,
                   releaseDeliveryClaim: reserved.releaseDeliveryClaim,
                   holdTripSends: reserved.holdTripSends,
+                  holdPushes: reserved.holdPushes,
+                  holdRaisedSends: reserved.holdRaisedSends,
                   recordPushFailure: reserved.recordPushFailure,
                   holdStationSends: reserved.holdStationSends,
                   deleteSubscriptionByEndpoint: reserved.deleteSubscriptionByEndpoint,
@@ -1577,7 +1655,10 @@ function makeSqlSubscriptionRepositoryService(
           const result = await db
             .prepare(`
           SELECT delivery.agency_id, delivery.subscription_id,
-            MIN(substr(delivery.incident_key, 1, 1) = char(31)) AS debt_only,
+            MIN(substr(delivery.incident_key, 1, 1) = char(31)
+              OR delivery.incident_key LIKE 'v_-%${RAISED_INCIDENT_SUFFIX}%') AS leftover_only,
+            MAX(substr(delivery.incident_key, 1, 1) = char(31)) AS has_debt,
+            MAX(delivery.incident_key LIKE 'v_-%${RAISED_INCIDENT_SUFFIX}%') AS has_raised,
             CASE WHEN MIN(delivery.incident_key LIKE '%${TRIP_INCIDENT_SUFFIX}'
                 AND substr(delivery.incident_key, 1, 1) <> char(31)) = 1
               THEN MIN(delivery.delivered_at) END AS trip_only_since
@@ -1590,13 +1671,16 @@ function makeSqlSubscriptionRepositoryService(
             .all<{
               agency_id: string;
               subscription_id: string;
-              debt_only: number;
+              leftover_only: number;
+              has_debt: number;
+              has_raised: number;
               trip_only_since: number | null;
             }>();
           return (result.results ?? []).map((row) => ({
             agencyId: row.agency_id,
             subscriptionId: row.subscription_id,
-            isDebtOnly: row.debt_only === 1 || undefined,
+            isDebtOnly: (row.leftover_only === 1 && row.has_debt === 1) || undefined,
+            raisedOnly: (row.leftover_only === 1 && row.has_raised === 1) || undefined,
             tripOnlySince: row.trip_only_since ?? undefined,
           }));
         },
@@ -1979,12 +2063,14 @@ function makeSqlSubscriptionRepositoryService(
                   claim.expectedRevision ?? -1,
                   claim.expectedRevision ?? -1,
                 ];
-          // Only a station-title or trips-only claim waits out its own hold.
+          // Only a station-title, trips-only or rule-raised claim waits out its own hold.
           const held = isTitleIncidentKey(claim.incidentKey)
             ? stationHoldClaim(claim, 0)
             : isTripIncidentKey(claim.incidentKey)
               ? tripHoldClaim(claim, 0)
-              : undefined;
+              : isRaisedIncidentKey(claim.incidentKey)
+                ? raisedHoldClaim(claim, 0)
+                : undefined;
           const sendHold = held
             ? ` AND NOT EXISTS (
                 SELECT 1 FROM alert_delivery_claims
@@ -2121,8 +2207,12 @@ function makeSqlSubscriptionRepositoryService(
           // the owner claim. If the process stops between them, the ledger
           // suppresses duplicate work after expiry.
           // An expired owner cannot mutate or remove a successor's claim.
-          // A station-title send is extra, so it never ends another push's backoff.
-          if (result !== null && !isTitleIncidentKey(claim.incidentKey)) {
+          // A station-title or rule-raised send is extra, so it never ends another push's backoff.
+          if (
+            result !== null &&
+            !isTitleIncidentKey(claim.incidentKey) &&
+            !isRaisedIncidentKey(claim.incidentKey)
+          ) {
             await db
               .prepare("DELETE FROM push_subscription_retry_state WHERE subscription_id = ?")
               .bind(claim.subscriptionId)
@@ -2221,6 +2311,73 @@ function makeSqlSubscriptionRepositoryService(
           }),
       }),
 
+    holdPushes: (claim, until) =>
+      Effect.tryPromise({
+        try: async () => {
+          await ensureSchema();
+          await db
+            .prepare(`
+              INSERT INTO push_subscription_retry_state (
+                subscription_id, retry_count, hard_failure_count, retry_at
+              )
+              SELECT ?, 0, 0, ?
+              FROM push_subscriptions AS subscription
+              WHERE subscription.id = ?
+                AND EXISTS (
+                  SELECT 1 FROM alert_delivery_claims
+                  WHERE agency_id = ? AND subscription_id = ? AND incident_key = ?
+                    AND locale_scope = ? AND owner_token = ?
+                )
+              ON CONFLICT(subscription_id) DO UPDATE SET
+                retry_at = MAX(push_subscription_retry_state.retry_at, excluded.retry_at)
+            `)
+            .bind(
+              claim.subscriptionId,
+              until,
+              claim.subscriptionId,
+              claim.agencyId,
+              claim.subscriptionId,
+              claim.incidentKey,
+              claim.localeScope,
+              claim.ownerToken,
+            )
+            .run();
+        },
+        catch: (cause) => new SubscriptionStorageError({ message: "Failed to hold pushes", cause }),
+      }),
+
+    holdRaisedSends: (claim, until) =>
+      Effect.tryPromise({
+        try: async () => {
+          await ensureSchema();
+          const hold = raisedHoldClaim(claim, until);
+          await db
+            .prepare(`
+              INSERT INTO alert_delivery_claims (
+                agency_id, subscription_id, incident_key, locale_scope, alert_id,
+                phase, owner_token, claimed_at, expires_at
+              )
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+              ON CONFLICT(agency_id, subscription_id, incident_key, locale_scope)
+              DO UPDATE SET expires_at = excluded.expires_at
+            `)
+            .bind(
+              hold.agencyId,
+              hold.subscriptionId,
+              hold.incidentKey,
+              hold.localeScope,
+              hold.alertId,
+              hold.phase,
+              hold.ownerToken,
+              hold.claimedAt,
+              hold.expiresAt,
+            )
+            .run();
+        },
+        catch: (cause) =>
+          new SubscriptionStorageError({ message: "Failed to hold rule-raised sends", cause }),
+      }),
+
     releaseDeliveryClaim: (claim) =>
       Effect.tryPromise({
         try: async () => {
@@ -2270,9 +2427,16 @@ function makeSqlSubscriptionRepositoryService(
                 hard_failure_count = CASE WHEN excluded.hard_failure_count > 0
                   THEN MIN(push_subscription_retry_state.hard_failure_count + 1, ?)
                   ELSE 0 END,
+                -- A row that only holds a wait has counted nothing, so this is the first.
+                -- A wait stored while this send was in flight is never shortened.
                 retry_at = MAX(
-                  ? + MIN(?, ? * (1 << MIN(push_subscription_retry_state.retry_count + 1, 6))),
-                  ?
+                  push_subscription_retry_state.retry_at,
+                  CASE WHEN push_subscription_retry_state.retry_count = 0
+                    THEN excluded.retry_at
+                    ELSE MAX(
+                      ? + MIN(?, ? * (1 << MIN(push_subscription_retry_state.retry_count + 1, 6))),
+                      ?
+                    ) END
                 )
               RETURNING retry_at, hard_failure_count
             `)

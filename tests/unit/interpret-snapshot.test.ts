@@ -11,6 +11,7 @@ import {
   deriveLineStatuses,
   interpretSnapshot,
   type InterpretSnapshotOptions,
+  alertImpact,
 } from "~/domain/interpretSnapshot";
 import { toServiceAlerts, toUpcomingClosures } from "~/domain/serviceAlerts";
 import { buildMapModel, deriveMapProjection } from "~/core/map";
@@ -24,7 +25,12 @@ import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDe
 import { encodeAlertEntity, encodeFeed } from "../helpers/gtfs-rt-binary";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import type { DecodedFeed, GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
-import type { AgencyAlert, AgencyManifest, Schematic } from "~/agencies/types";
+import type {
+  AgencyAlert,
+  AgencyManifest,
+  AlertInterpretationRule,
+  Schematic,
+} from "~/agencies/types";
 
 const NOW = 1_800_000_000_000;
 
@@ -414,6 +420,139 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     );
 
     expect(snapshot.alerts[0]).toMatchObject({ kind, severity, affectedLineIds: ["blue"] });
+  });
+
+  it.each<[string | number | undefined, string, string]>([
+    ["ACCESSIBILITY_ISSUE", "accessibility", "normal"],
+    [11, "accessibility", "normal"],
+    ["accessibility issue", "accessibility", "normal"],
+    ["DETOUR", "suspension", "severe"],
+    [undefined, "suspension", "severe"],
+  ])("applies a rule excluding accessibility to effect %s as %s", (effect, kind, severity) => {
+    const snapshot = interpretSnapshot(
+      feed([{ id: "lift", title: "Lift shut down", startsAt: NOW - 1, updatedAt: NOW, effect }]),
+      {
+        agencyId: "metro",
+        now: NOW,
+        rules: [
+          {
+            match: { textIncludes: ["shut down"], excludeEffects: ["ACCESSIBILITY_ISSUE"] },
+            result: { kind: "suspension", severity: "severe" },
+          },
+        ],
+      },
+    );
+
+    expect(snapshot.alerts[0]).toMatchObject({ kind, severity });
+  });
+
+  const raising: AlertInterpretationRule = {
+    raisesOnly: true,
+    match: {
+      textIncludes: [
+        "suspended",
+        "cancelled",
+        "no buses",
+        "no service",
+        "closed",
+        "not running",
+        "stop closure",
+        "paused",
+        "halted",
+        "suspension",
+        "cancellation",
+      ],
+      excludeEffects: ["ACCESSIBILITY_ISSUE"],
+    },
+    result: { kind: "suspension", severity: "severe" },
+  };
+  // A pattern reads a notice the same way, so a stop number may stand between the words.
+  const patterned: AlertInterpretationRule = {
+    raisesOnly: true,
+    match: { textPatterns: [String.raw`\bstops? \d+ (?:is )?closed\b`] },
+    result: { kind: "suspension", severity: "severe" },
+  };
+  // Rates every notice itself, as an agency's detour rule would, so only the raising
+  // rule can make one severe.
+  const standing: AlertInterpretationRule = {
+    priority: -1,
+    match: {},
+    result: { kind: "delay", severity: "degraded" },
+  };
+  const rated = (
+    title: string,
+    description: string,
+    overrides: Partial<GenericAlert> = {},
+    rules = [standing, raising, patterned],
+  ) =>
+    interpretSnapshot(
+      feed([{ id: "n", title, description, startsAt: NOW - 1, updatedAt: NOW, ...overrides }]),
+      { agencyId: "metro", now: NOW, rules },
+    ).alerts[0]!;
+
+  it.each([
+    ["Route change", "The detour has been cancelled. Regular routing has resumed."],
+    ["Stop Closure Cancelled", "The stop closure is cancelled. Regular service resumes."],
+    ["Update", "Service is not suspended. Buses detour on Elm Street."],
+    ["Update", "No service disruption expected."],
+    ["Update", "Delays expected; no buses are cancelled."],
+    ["Stop Closure Lifted", "The stop closure has been lifted."],
+    ["Update", "The suspension on Route 5 has been lifted."],
+    ["Update", "The suspension of stop 12 is now over."],
+    ["Update", "The stop is not closed."],
+    ["Update", "No further cancellations are expected."],
+    ["Update", "Service hasn’t been suspended."],
+    ["Cancelled: Stop Closure", "Buses call as usual."],
+    ["Update", "Route 8 is back in service after being paused."],
+    ["Update", "Route 8 was suspended earlier but has resumed."],
+    ["Update", "Service restored after earlier suspension."],
+    ["Update", "Cancellation of detour; normal routing"],
+    ["Update", "Service has been reinstated, replacing the cancellation."],
+    ["Update", "Trips were cancelled earlier; service now running."],
+    ["Update", "Weather: buses are running, none paused or halted."],
+    ["Update", "Stop 6451 closed earlier; service now running."],
+  ])("does not raise a restored or denied loss: %s. %s", (title, description) => {
+    expect(rated(title, description)).toMatchObject({ severity: "degraded" });
+  });
+
+  it.each([
+    ["Update", "The detour has been cancelled. Route 5 is suspended."],
+    ["Update", "No stops are closed but buses are not running."],
+    ["Update", "No service until further notice."],
+    ["Update", "No buses will serve this stop."],
+    ["Update", "Service is suspended until the closure is lifted."],
+    ["Update", "Cancelled trips: detour in effect."],
+    ["Stop Closure", "Cancelled trips on Route 5."],
+    ["Young Street Stop Closure", "Routes 5. End date unknown."],
+    ["Update", "Stop 12 closed. No further changes."],
+    ["Update", "Detour - cancelled trips on Route 5."],
+    ["Update", "Route 8 has resumed, but Route 5 is suspended."],
+    ["Update", "Service restored after earlier suspension. Route 5 is suspended."],
+    ["Update", "Weather: buses are running, none paused or halted. Route 5 is halted."],
+    ["Update", "Route 8 was suspended earlier and remains suspended."],
+    ["Update", "Trips were cancelled earlier; service on Route 5 is now cancelled."],
+    ["Update", "Stop 6451 closed."],
+    ["Update", "Stops 6451 is closed until further notice."],
+  ])("still raises a loss stated beside or without a denial: %s. %s", (title, description) => {
+    expect(rated(title, description)).toMatchObject({
+      severity: "severe",
+      raisedFrom: "degraded",
+    });
+  });
+
+  it("keeps an excluded effect's notice unraised whatever further effects it carries", () => {
+    const notice = { effect: "ACCESSIBILITY_ISSUE", raisingEffects: ["DETOUR"] };
+
+    expect(rated("Lift", "The lift is closed.", notice)).toMatchObject({ severity: "degraded" });
+  });
+
+  it("compares copies of a notice without its raises", () => {
+    expect(
+      alertImpact(
+        { id: "n", title: "Stop closed", startsAt: NOW - 1, updatedAt: NOW },
+        { agencyId: "metro", rules: [standing, raising] },
+      ).severity,
+    ).toBe("degraded");
   });
 
   it("carries structured detour semantics to downstream presentation as informational service change", () => {
@@ -5255,11 +5394,7 @@ describe("a declared minimum severity", () => {
   it.each<[string, Partial<GenericAlert>, AgencyAlert["severity"]]>([
     ["no effect", {}, "normal"],
     ["a bland effect", { effect: "ADDITIONAL_SERVICE" }, "normal"],
-    [
-      "restoration wording",
-      { effect: "OTHER_EFFECT", title: "Service has resumed" },
-      "normal",
-    ],
+    ["restoration wording", { effect: "OTHER_EFFECT", title: "Service has resumed" }, "normal"],
     [
       "one closed platform",
       { effect: "NO_SERVICE", affectedStations: ["orchard-east"] },

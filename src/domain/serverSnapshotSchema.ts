@@ -3,6 +3,7 @@
  * from `types.ts` so fields no client may receive stay out of client bundles.
  */
 import * as Schema from "effect/Schema";
+import { SeveritySchema } from "~/domain/severitySchema";
 import {
   AgencyAlertTargetSchema,
   AgencyStationReferenceSchema,
@@ -29,6 +30,7 @@ const SevereCopiesSchema = Schema.Array(
     copyStationScopes: Schema.optional(CopyStationScopesSchema),
     /** A trip-only copy with a trip on no known route: it holds every all-clear. */
     unresolvedTrips: Schema.optional(Schema.Literal(true)),
+    raisedFrom: Schema.optional(SeveritySchema),
   }),
 );
 

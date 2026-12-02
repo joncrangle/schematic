@@ -129,6 +129,10 @@ key, because publishers change upstream IDs between fetches:
 - A source in a `languageGroup` can declare an `incidentIdentityPattern`. Its
   `v2-` key uses only agency, language group, and the captured operator
   identifier, so translated variants share dedupe and recovery state.
+- A notice rated severe only by a `raisesOnly` rule gets a key ending `-w`, so
+  it never marks a notice severe without that rule as already sent. Its `v1-`
+  hash also covers the description: such rules rate wording, and operators reuse
+  headlines for different news. A rewording pushes again.
 
 One incident may occupy several rows. The evaluator sends one push per key per
 pass, and at most one all-clear per key and per line or route. Only
@@ -158,6 +162,19 @@ so a row that has left the severe set can stay `active_sent`:
 
 A held row records `lapsed_since`. It still owes an all-clear, but no longer
 suppresses a push, so the incident notifies again if it turns severe again.
+
+**Rule-raised notices.** A `-w` delivery is additive: its row is named
+`raised:<upstream ID>`, so it never replaces, suppresses, holds or answers for
+another incident's row, trips-only row, station row or debt. Its push, all-clear
+and ledger writes run after everything else every agency in the run does, on what
+is left of the budgets, under the start limit trips-only sends have: counted from
+the tick, and zero where the slow cron also fires. So does reading the rows of a
+recipient held only by such rows or debts: they take no page place and are never
+promoted. A rejected one counts no retry or failure; the recipient's other pushes
+wait only for as long as the push service's `Retry-After` says. It is never owed:
+a later read sends it while its notice is listed. Ordinary rows read the notice as
+the rules without `raisesOnly` do, with one difference: while it is severe and
+reaches what their all-clear names, that all-clear waits.
 
 An all-clear sent while another current disruption may still affect its target
 says that delays may remain instead of reporting normal service.
