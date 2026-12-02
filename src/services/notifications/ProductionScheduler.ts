@@ -1,3 +1,4 @@
+import * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -28,9 +29,11 @@ import {
   type AgencyJobDescriptor,
 } from "~/services/AgencyTaskRunner";
 import {
+  causedByInvocationBudgetExceeded,
   isScheduleActive,
   type EvaluationOptions,
   type RaisedDispatch,
+  type LatePasses,
   type TripDispatch,
 } from "~/services/notifications/AlertEvaluatorService";
 import type { AgencySnapshot } from "~/agencies/types";
@@ -203,6 +206,7 @@ function evaluationJob(
     readonly deferTitleDispatch?: (dispatch: Effect.Effect<void>) => void;
     readonly titleWorkCutoff?: number;
     readonly deferDebtWork?: EvaluationOptions["deferDebtWork"];
+    readonly deferLatePass?: LatePasses;
     readonly reads?: InvocationReads;
     /** Wall-clock time after which no earlier-target send starts. */
     readonly debtStartDeadline?: number;
@@ -418,6 +422,7 @@ function evaluationJob(
                                 deferTitleDispatch: selection.deferTitleDispatch,
                                 titleWorkCutoff: selection.titleWorkCutoff,
                                 deferDebtWork: selection.deferDebtWork,
+                                deferLatePass: selection.deferLatePass,
                                 deferTripDispatch: selection.deferTripDispatch,
                                 deferRaisedDispatch: selection.deferRaisedDispatch,
                                 onlyRaisedRows: selection.onlyRaisedRows,
@@ -882,6 +887,9 @@ function runEvaluationCycleEffect(
           return Effect.void;
         const reads: InvocationReads = { io: invocationIo(), snapshots: new Map() };
         const absenceObservations: Effect.Effect<void>[] = [];
+        // Every agency's late pushes and all-clears, played once all current alerts are sent.
+        const latePasses: Effect.Effect<void>[] = [];
+        const lateWrites = new Set<() => boolean>();
         const debtWork = { write: [] as Effect.Effect<void>[], send: [] as Effect.Effect<void>[] };
         const tripDispatches: TripDispatch[] = [];
         const raisedDispatches: RaisedDispatch[] = [];
@@ -900,6 +908,25 @@ function runEvaluationCycleEffect(
                   deferTitleDispatch: (dispatch) => titleDispatches.push(dispatch),
                   titleWorkCutoff: now + TITLE_WORK_START_LIMIT_MS,
                   deferDebtWork: (work, kind) => debtWork[kind].push(work),
+                  deferLatePass: {
+                    // One agency's failed pass leaves every other agency's to run.
+                    defer: (pass) =>
+                      latePasses.push(
+                        pass.pipe(
+                          Effect.catchCause((cause) =>
+                            Effect.sync(() => {
+                              const details = { cause: String(cause) };
+                              // A spent query budget ends a pass as it ends any other work.
+                              if (causedByInvocationBudgetExceeded(Cause.squash(cause)))
+                                logger.debug("ProductionScheduler: late push pass failed", details);
+                              else
+                                logger.warn("ProductionScheduler: late push pass failed", details);
+                            }),
+                          ),
+                        ),
+                      ),
+                    lendableWrites: lateWrites,
+                  },
                   debtStartDeadline,
                   reads,
                   deferTripDispatch: (dispatch) => tripDispatches.push(dispatch),
@@ -912,16 +939,17 @@ function runEvaluationCycleEffect(
           catch: (cause) => cause,
         }).pipe(
           Effect.asVoid,
-          // Last, so absence bookkeeping only spends queries that no agency's push needed,
-          // and debts, which only add all-clears, spend what that leaves. Recipients here
-          // only for a debt come after all of it.
+          // Late pushes come first, once every agency's current alerts are sent. Absence
+          // bookkeeping then only spends queries that no agency's push needed, and debts,
+          // which only add all-clears, spend what that leaves. Recipients here only for a
+          // debt come after all of it.
           Effect.ensuring(
             Effect.suspend(() =>
               generation !== undefined && generation !== schedulerGeneration
                 ? Effect.void
                 : Effect.forEach(
                     // Each list is read when reached, after earlier work has added to it.
-                    [absenceObservations, debtWork.write, debtWork.send],
+                    [latePasses, absenceObservations, debtWork.write, debtWork.send],
                     (list) =>
                       Effect.suspend(() => Effect.forEach(list, (work) => work, { discard: true })),
                     { discard: true },
