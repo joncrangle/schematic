@@ -11,6 +11,8 @@ import {
   scheduleBucket,
   MAX_SCHEDULE_ASSET_BYTES,
   readsStaticSchedules,
+  publishedServiceDates,
+  type ServiceCalendar,
 } from "~/infrastructure/gtfs/schedules/artifacts";
 const catalog = Schema.decodeUnknownSync(ScheduleCatalogSchema)(
   JSON.parse(readFileSync("src/generated/gtfs-schedules.json", "utf8")),
@@ -25,6 +27,7 @@ for (const id of eligible)
     throw new Error(`Generate static schedules for ${id} before deployment`);
 for (const [agency, entry] of Object.entries(catalog.agencies)) {
   if (!eligible.has(agency)) throw new Error(`Remove obsolete schedule generation for ${agency}`);
+  const calendars: ServiceCalendar[] = [];
   for (const [route, refs] of Object.entries(entry.routes)) {
     if (!refs.length || (refs.length & (refs.length - 1)) !== 0)
       throw new Error("Invalid schedule partition count");
@@ -46,7 +49,11 @@ for (const [agency, entry] of Object.entries(catalog.agencies)) {
         Object.keys(data.trips).some((trip) => scheduleBucket(trip, refs.length) !== bucket)
       )
         throw new Error("Invalid schedule scope");
+      calendars.push(...Object.values(data.services));
     }
   }
+  const dates = publishedServiceDates(calendars);
+  if (dates?.from !== entry.serviceDates.from || dates.to !== entry.serviceDates.to)
+    throw new Error(`Invalid schedule service dates for ${agency}`);
 }
 console.log("Static schedule assets verified");

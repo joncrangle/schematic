@@ -72,13 +72,13 @@ onboarding.
 
 ## Generated station data
 
-`scripts/seed.ts` owns feed-derived `platformIds`, `departureRouteIds`, `lines`, and coordinates in
+`scripts/seed.ts` owns feed-derived `platformIds`, `departureStopIds`, `departureRouteIds`, `lines`, and coordinates in
 `stationIndex`, and the regional `interchanges.jsonc`. Reseeding preserves curated
 station `name`, `directionTermini`, and station identities while refreshing
 feed-owned fields from current GTFS data.
 
 To change station membership or map unmatched stops, edit `sequences`,
-`stationAliases`, `interchanges.overrides.json`, or the feed, then run
+`stationAliases`, `departureStopAliases`, `interchanges.overrides.json`, or the feed, then run
 `bun scripts/seed.ts --agency=<id> --db=sqlite` and commit the generated result.
 Do not hand-edit these feed-owned fields.
 

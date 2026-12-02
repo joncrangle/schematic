@@ -35,6 +35,7 @@ import {
   resolveAgencySqlitePath,
 } from "./lib/gtfs-seeder-core";
 import {
+  assertStopIdOverrides,
   buildSubwayStationIndex,
   findMissingPopularRoutes,
   findStationsWithoutPlatforms,
@@ -800,6 +801,7 @@ export function compileStationIndexArtifact(
     undefined,
     validatedSchematic.stationAliases,
     new Map(validatedSchematic.stations.map((station) => [station.id, station.name])),
+    validatedSchematic.departureStopAliases,
   );
   Schema.decodeUnknownSync(SchematicSchema)({
     ...validatedSchematic,
@@ -935,6 +937,7 @@ export async function compileStaticStationIndex(
       })()
     : rows;
   const artifact = compileStationIndexArtifact(schematic, selectedRows);
+  assertStopIdOverrides(provider.realtime?.feeds ?? [], rows);
   // A network document can predict every rail station, including stations
   // omitted from the simplified drawing. Keep those in the geographic index
   // with feed identity only; they do not become schematic navigation targets.
@@ -942,6 +945,13 @@ export async function compileStaticStationIndex(
     (feed) =>
       feed.kind === "tsimobile" || feed.kind === "train_map" || feed.kind === "station_timetables",
   );
+  if (
+    Object.keys(provider.schematic?.departureStopAliases ?? {}).length > 0 &&
+    (networkFeed || provider.realtime?.feeds.some((feed) => feed.kind === "ferry_sailing_boards"))
+  )
+    throw new Error(
+      `[seed:${config.id}] departureStopAliases is not supported with a network document or ferry boards, which rebuild the station list`,
+    );
   const routesByStop = new Map(
     (options.topology.stops ?? []).map((stop) => [
       String(stop.id),
@@ -949,7 +959,13 @@ export async function compileStaticStationIndex(
     ]),
   );
   const routesForStation = (station: SchematicStationIndexEntry) =>
-    [...new Set(station.platformIds.flatMap((id) => routesByStop.get(id) ?? []))].sort();
+    [
+      ...new Set(
+        [...station.platformIds, ...(station.departureStopIds ?? [])].flatMap(
+          (id) => routesByStop.get(id) ?? [],
+        ),
+      ),
+    ].sort();
   let generatedStations = artifact.stations.map((station) => ({
     ...station,
     departureRouteIds: routesForStation(station),

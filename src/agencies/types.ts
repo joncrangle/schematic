@@ -531,8 +531,19 @@ export const AlertSourceSchema = Schema.Union([
     emptyIsStale: Schema.optional(Schema.Boolean),
     /** Effect for an alert that states none GTFS-RT decoding recognises. Opt-in. */
     defaultEffect: Schema.optional(Schema.Literal("UNKNOWN_EFFECT")),
+    /**
+     * The document is a bare list of PascalCase alert entities with no feed header.
+     * Each text and scope is its own incident, because such lists carry untitled notices.
+     */
+    entityList: Schema.optional(Schema.Literal(true)),
     ...advisoryBoardField,
-  }),
+  }).check(
+    Schema.makeFilter((source) =>
+      source.entityList && (source.format !== "json" || !source.jsonKeys)
+        ? { path: ["entityList"], issue: "requires json format with pascal-case keys" }
+        : undefined,
+    ),
+  ),
   Schema.Struct({
     ...alertSourceCommonFields,
     ...unsupportedAcceptField,
@@ -782,6 +793,15 @@ export const TripDirectionExtensionSchema = Schema.Struct({
 });
 export type TripDirectionExtension = Schema.Schema.Type<typeof TripDirectionExtensionSchema>;
 
+/** Each override names a static stop, never another override, so a lookup is one step. */
+const StopIdOverridesSchema = Schema.Record(NonBlankStringSchema, NonBlankStringSchema).check(
+  Schema.makeFilter((overrides) => {
+    const published = new Set(Object.keys(overrides));
+    const chained = Object.values(overrides).find((target) => published.has(target));
+    return chained === undefined ? undefined : `"${chained}" is also an overridden stop ID`;
+  }),
+);
+
 const gtfsRtFeedFields = {
   /** JSON published with PascalCase keys; declare with `format: "json"`. */
   jsonKeys: Schema.optional(JsonKeysSchema),
@@ -793,6 +813,8 @@ const gtfsRtFeedFields = {
   emptyTripUpdates: Schema.optional(Schema.Literal("error")),
   predictionTimeSource: Schema.optional(Schema.Literal("static-with-delay")),
   stopIdAliases: Schema.optional(Schema.Literal("static-code")),
+  /** Published stop ID → static stop ID, for a stop the feed publishes that the static feed omits. */
+  stopIdOverrides: Schema.optional(StopIdOverridesSchema),
   idNamespace: Schema.optional(FeedNamespaceSchema),
   /** Explicit media type for a GTFS-RT feed's Accept request header. */
   accept: Schema.optional(FeedAcceptSchema),
@@ -1176,10 +1198,28 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     /**
      * `drop` removes timetable repeats on trips that no vehicle position tracks.
      * `drop-undelayed-trips` removes every trip stating no nonzero delay on any
-     * call, for a feed with no positions or comparable timetable. Opt-in.
+     * call, for a feed with no positions or comparable timetable. `drop-untracked`
+     * removes calls that show no delay on trips without a position, reading no
+     * timetable. Opt-in.
      */
-    scheduleOnlyPredictions: Schema.optional(Schema.Literals(["drop", "drop-undelayed-trips"])),
-  }),
+    scheduleOnlyPredictions: Schema.optional(
+      Schema.Literals(["drop", "drop-untracked", "drop-undelayed-trips"]),
+    ),
+    /**
+     * With `drop`, a call outside the published schedule dates needs a tracked vehicle, a
+     * stated delay or a feed-published offset. It hides unproven live calls too. Opt-in.
+     */
+    dropOutsideScheduleDates: Schema.optional(Schema.Literal(true)),
+  }).check(
+    Schema.makeFilter((feed) =>
+      feed.dropOutsideScheduleDates === true && feed.scheduleOnlyPredictions !== "drop"
+        ? {
+            path: ["dropOutsideScheduleDates"],
+            issue: 'requires scheduleOnlyPredictions "drop"',
+          }
+        : undefined,
+    ),
+  ),
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
@@ -1328,6 +1368,10 @@ export const RouteIdNormalizationSchema = Schema.Struct({
   stripPrefix: Schema.optional(NonBlankStringSchema),
   /** Regex source with exactly one capture group; the group is the normalized id. */
   extractPattern: Schema.optional(NonBlankStringSchema),
+  /** For single-word ids that are ordinary words: only a whole word in alert text names one. */
+  wholeWordRouteIds: Schema.optional(Schema.Boolean),
+  /** Public route IDs that name a route in alert text only as a whole word in their own case. */
+  caseSensitiveRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
 }).check(
   Schema.makeFilter((config) => {
     if (config.extractPattern === undefined) return undefined;
@@ -1410,12 +1454,37 @@ export type AlertSourceValue = Schema.Schema.Type<typeof AlertSourceValueSchema>
 /** A generic predicate evaluated against protocol fields and optional text. */
 export const AlertInterpretationRuleSchema = Schema.Struct({
   priority: Schema.optional(Schema.Int),
+  /**
+   * Applies only to a notice the other rules rate below severe. What it raises to severe is
+   * deduplicated by description too, and its pushes give way to every other push.
+   */
+  raisesOnly: Schema.optional(Schema.Literal(true)),
   match: Schema.Struct({
     effects: Schema.optional(Schema.Array(AlertEffectValueSchema)),
+    /** Never matches an alert with one of these effects; not a predicate on its own. */
+    excludeEffects: Schema.optional(Schema.Array(AlertEffectValueSchema)),
     sourceField: Schema.optional(NonBlankStringSchema),
     sourceValue: Schema.optional(AlertSourceValueSchema),
     textIncludes: Schema.optional(NonEmptyStringArraySchema),
     titleIncludes: Schema.optional(NonEmptyStringArraySchema),
+    /**
+     * Regex sources read against the same lowercased text as `textIncludes`, for wording
+     * defined by its structure (any tense or contraction) rather than listed phrases.
+     */
+    textPatterns: Schema.optional(
+      Schema.Array(
+        NonBlankStringSchema.check(
+          Schema.makeFilter((pattern) => {
+            try {
+              new RegExp(pattern, "u");
+              return undefined;
+            } catch {
+              return "must be a valid regular expression";
+            }
+          }),
+        ),
+      ).check(Schema.isMinLength(1)),
+    ),
   }),
   result: Schema.Struct({
     kind: AlertKindSchema,
@@ -1424,12 +1493,14 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
   }),
 }).check(
   Schema.makeFilter((rule) => {
-    const { effects, sourceField, sourceValue, textIncludes, titleIncludes } = rule.match;
+    const { effects, sourceField, sourceValue, textIncludes, titleIncludes, textPatterns } =
+      rule.match;
     const hasPredicate =
       (effects?.length ?? 0) > 0 ||
       sourceField !== undefined ||
       (textIncludes?.length ?? 0) > 0 ||
-      (titleIncludes?.length ?? 0) > 0;
+      (titleIncludes?.length ?? 0) > 0 ||
+      (textPatterns?.length ?? 0) > 0;
     if (sourceValue !== undefined && sourceField === undefined) {
       return { path: ["match", "sourceValue"], issue: "requires sourceField" };
     }
@@ -1446,6 +1517,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   preserveFeedPeriods: Schema.optional(Schema.Boolean),
   /** Exact publisher timestamp used to mean an unknown retirement. */
   openEndedEndTimestamp: Schema.optional(FiniteNumberSchema),
+  /** A GTFS-RT period ending at local midnight names its last day, so it lasts through it. */
+  inclusiveEndDates: Schema.optional(Schema.Boolean),
   /** Reconcile untimed web copies only against a unique matching timed incident. */
   reconcileUntimedNotices: Schema.optional(Schema.Boolean),
   /** One capture containing a feed stop ID in an explicitly published stop-scoped notice. */
@@ -1457,6 +1530,13 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   /** Published route names used only when an alert carries no explicit route scope, on any transport. */
   routeNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
   rules: Schema.optional(Schema.Array(AlertInterpretationRuleSchema)),
+  /** No wording, effect or platform reading rates this agency's notices lower. */
+  minimumSeverity: Schema.optional(Schema.Literal("severe")),
+  /**
+   * Exact texts of permanent rider reminders. A notice saying only one of them, with no
+   * stated effect, is degraded and no longer holds back all-clears.
+   */
+  standingNotices: Schema.optional(NonEmptyStringArraySchema),
   routeIdNormalization: Schema.optional(RouteIdNormalizationSchema),
   /** Ignore a leading `Line N:` segment when comparing duplicate alert titles. */
   stripLinePrefixFromTitle: Schema.optional(Schema.Boolean),
@@ -1786,6 +1866,12 @@ export const SchematicStationIndexEntrySchema = Schema.Struct({
   /** Feed-owned boarding routes, independent of the simplified drawing. */
   departureRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /**
+   * Nearby feed stops whose departures the station's card also lists. They are not
+   * platforms, so an alert naming one keeps its own scope and never resolves to
+   * the station. Seed-generated from `departureStopAliases`.
+   */
+  departureStopIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+  /**
    * Destination terminal per lowercase direction word, declared on stations
    * where the feed's direction vocabulary misleads on its own. Station cards
    * show the terminal instead of the direction word, and only there: every
@@ -1830,6 +1916,7 @@ interface SchematicValidationShape {
     readonly stationId: SchematicStationId;
   }[];
   readonly stationAliases?: Readonly<Record<string, SchematicStationId>>;
+  readonly departureStopAliases?: Readonly<Record<string, SchematicStationId>>;
   readonly stationIndex?: readonly {
     readonly id: string;
     readonly schematicId?: SchematicStationId;
@@ -1981,6 +2068,21 @@ const schematicSemanticCheck = Schema.makeFilter<SchematicValidationShape>((sche
     }
   }
 
+  for (const [alias, stationId] of Object.entries(schematic.departureStopAliases ?? {})) {
+    if (!/^(?:code|id):\S/.test(alias)) {
+      issues.push({
+        path: ["departureStopAliases", alias],
+        issue: 'must be "code:<stop_code>" or "id:<stop_id>"',
+      });
+    }
+    if (!declaredStationIds.has(stationId)) {
+      issues.push({
+        path: ["departureStopAliases", alias],
+        issue: `references undeclared station "${stationId}"`,
+      });
+    }
+  }
+
   const namesByKey = new Map<string, SchematicStationId[]>();
   for (const station of schematic.stations) {
     const key = schematicAliasKey(station.name);
@@ -2028,6 +2130,13 @@ export const SchematicSchema = Schema.Struct({
   ),
   /** Provider-owned normalized aliases for feed station names used during seed normalization. */
   stationAliases: Schema.optional(Schema.Record(NonBlankStringSchema, SchematicStationIdSchema)),
+  /**
+   * Feed stops (`code:<stop_code>` or `id:<stop_id>`) whose departures a station's card
+   * also lists, without making them platforms of that station for alerts.
+   */
+  departureStopAliases: Schema.optional(
+    Schema.Record(NonBlankStringSchema, SchematicStationIdSchema),
+  ),
   cornerInsertions: Schema.optional(Schema.Array(SchematicCornerInsertionSchema)),
   stationIndex: Schema.optional(Schema.Array(SchematicStationIndexEntrySchema)),
 }).check(schematicSemanticCheck);
@@ -2195,6 +2304,8 @@ export type AlertPeriodValue = Schema.Schema.Type<typeof AlertPeriodSchema>;
 
 export const GenericAlertSchema = Schema.Struct({
   id: NonBlankStringSchema,
+  /** Rated as published: listed platforms don't make it a partial-platform impact. */
+  statedImpact: Schema.optional(Schema.Literal(true)),
   /** Optional canonical source identity shared by explicitly grouped language variants. */
   incidentIdentity: Schema.optional(
     Schema.Struct({
@@ -2339,6 +2450,8 @@ export const CopyStationScopesSchema = Schema.Array(
 
 const AgencyAlertFieldsSchema = Schema.Struct({
   id: NonBlankStringSchema,
+  /** Set on a declared standing reminder, which is not evidence of a current disruption. */
+  standing: Schema.optional(Schema.Literal(true)),
   /** Optional canonical source identity shared by explicitly grouped language variants. */
   incidentIdentity: Schema.optional(
     Schema.Struct({
@@ -2359,6 +2472,11 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   toStation: Schema.optional(AgencyStationReferenceSchema),
   scope: AlertScopeSchema,
   serviceChange: Schema.optional(AlertServiceChangeSchema),
+  /**
+   * Set when only a `raisesOnly` rule rates this severe: the severity the other rules
+   * read. Only push delivery uses it.
+   */
+  raisedFrom: Schema.optional(SeveritySchema),
   equipmentOutages: Schema.optional(Schema.Array(EquipmentOutageSchema)),
   title: NonBlankStringSchema,
   description: Schema.optional(NonBlankStringSchema),
@@ -2421,6 +2539,7 @@ export type SevereAlertCopy = Pick<
   | "toStation"
   | "copyStationScopes"
   | "unresolvedTrips"
+  | "raisedFrom"
 >;
 export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
   /** Current severe copies as each reads alone, which hold all-clears; surfaces drop them. */
@@ -2450,6 +2569,11 @@ export function snapshotSchema(alert: typeof AgencyAlertSchema) {
      * so a long absence may retire a delivery.
      */
     partialCoverage: Schema.optional(Schema.Boolean),
+    /**
+     * Set on a stale snapshot whose only gap is an empty board from a source that
+     * declares empty as stale. Nothing recovers, but a returning notice is new.
+     */
+    emptyBoard: Schema.optional(Schema.Boolean),
     alerts: Schema.Array(alert),
     /** Wire form of each alert's copy scopes, in a key that older pages ignore. */
     copyStationScopes: Schema.optional(

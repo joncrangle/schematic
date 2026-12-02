@@ -21,6 +21,7 @@ import {
   splitPublishedCancellations,
 } from "~/domain/alerts/publishedImpactPeriod";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
+import { normalizedNoticeText } from "~/domain/alerts/noticeText";
 import {
   alertPeriodsSignature,
   alertWindowsCanMerge,
@@ -38,6 +39,7 @@ import {
   alertEffectName as effectName,
   STRUCTURED_ALERT_EFFECTS,
   type AlertStopClosurePattern,
+  RAISE_EXEMPT_CLAUSES,
 } from "~/domain/alerts/rules";
 import {
   alertStationKey,
@@ -175,8 +177,35 @@ function stopIdPattern(source: string): RegExp {
   return pattern;
 }
 
+const textPatternCache = new Map<string, RegExp>();
+function textPattern(source: string): RegExp {
+  let pattern = textPatternCache.get(source);
+  if (!pattern) {
+    pattern = new RegExp(source, "u");
+    textPatternCache.set(source, pattern);
+  }
+  return pattern;
+}
+
+/**
+ * Every published text must be the one declared reminder, so added wording ends the match,
+ * and so does any effect that states an impact.
+ */
+function isStandingNotice(alert: GenericAlert, notices: readonly string[] | undefined): boolean {
+  const effect = effectName(alert.effect);
+  if (effect && effect !== "NO_EFFECT" && effect !== "UNKNOWN_EFFECT") return false;
+  const texts = [alert.title === PLACEHOLDER_ALERT_TITLE ? "" : alert.title, alert.description]
+    .map((text) => normalizedNoticeText(text))
+    .filter(Boolean);
+  return (
+    texts.length > 0 &&
+    (notices ?? []).some((notice) => texts.every((text) => text === normalizedNoticeText(notice)))
+  );
+}
+
 function ruleMatches(alert: GenericAlert, rule: AlertInterpretationRule): boolean {
-  const { effects, sourceField, sourceValue, textIncludes, titleIncludes } = rule.match;
+  const { effects, sourceField, sourceValue, textIncludes, titleIncludes, textPatterns } =
+    rule.match;
   if (effects && effects.length > 0) {
     const actualEffect = effectName(alert.effect);
     const matchesEffect = effects.some((candidate) => {
@@ -193,7 +222,7 @@ function ruleMatches(alert: GenericAlert, rule: AlertInterpretationRule): boolea
     }
   }
 
-  if (!titleIncludes?.length && !textIncludes?.length) return true;
+  if (!titleIncludes?.length && !textIncludes?.length && !textPatterns?.length) return true;
   const translatedTitles = alert.sourceTranslations
     ?.filter((translation) => translation.field === "title")
     .map((translation) => translation.text)
@@ -202,15 +231,30 @@ function ruleMatches(alert: GenericAlert, rule: AlertInterpretationRule): boolea
     ?.filter((translation) => translation.field === "description")
     .map((translation) => translation.text)
     .join(" ");
-  for (const [terms, value] of [
-    [titleIncludes, `${alert.title} ${translatedTitles ?? ""}`],
-    [
-      textIncludes,
-      `${alert.title} ${translatedTitles ?? ""} ${alert.description ?? ""} ${translatedDescriptions ?? ""} ${alert.category ?? ""}`,
-    ],
+  const bodyFields = [
+    alert.title,
+    translatedTitles,
+    alert.description,
+    translatedDescriptions,
+    alert.category,
+  ];
+  if (textPatterns?.length) {
+    // A raising rule reads each field without clauses that deny a loss or report its end.
+    const text = rule.raisesOnly
+      ? bodyFields.map((field) => withoutExemptClauses(normalizeText(field ?? ""))).join(" ")
+      : normalizeText(bodyFields.map((field) => field ?? "").join(" "));
+    if (!textPatterns.some((source) => textPattern(source).test(text))) return false;
+  }
+  for (const [terms, fields, isBody] of [
+    [titleIncludes, [alert.title, translatedTitles], false],
+    [textIncludes, bodyFields, true],
   ] as const) {
     if (!terms?.length) continue;
-    const text = normalizeText(value);
+    // Each field is read alone, so a heading's end never takes the next field's words.
+    const text =
+      isBody && rule.raisesOnly
+        ? fields.map((field) => withoutExemptClauses(normalizeText(field ?? ""))).join(" ")
+        : normalizeText(fields.map((field) => field ?? "").join(" "));
     if (
       !terms.some((term) => {
         const normalizedTerm = normalizeText(term);
@@ -225,6 +269,21 @@ function ruleMatches(alert: GenericAlert, rule: AlertInterpretationRule): boolea
   return true;
 }
 
+const withoutExemptClauses = (text: string) =>
+  RAISE_EXEMPT_CLAUSES.reduce((rest, clause) => rest.replace(clause, " . "), text);
+
+/** A notice's own excluded effect keeps a rule off every reading of it. */
+function applicableRules(
+  alert: GenericAlert,
+  rules: readonly AlertInterpretationRule[],
+): readonly AlertInterpretationRule[] {
+  const effect = effectName(alert.effect);
+  if (!effect) return rules;
+  return rules.filter(
+    (rule) => !rule.match.excludeEffects?.some((excluded) => effectName(excluded) === effect),
+  );
+}
+
 function sourceValuesEqual(actual: AlertSourceValue, expected: AlertSourceValue): boolean {
   if (typeof actual !== typeof expected) return false;
   if (typeof actual === "string" && typeof expected === "string") {
@@ -237,22 +296,38 @@ function classifyAlert(
   alert: GenericAlert,
   options: InterpretSnapshotOptions,
   baselineRules: readonly AlertInterpretationRule[],
+  rules: readonly AlertInterpretationRule[],
+): AlertClassification {
+  const evidence = classifyEvidence(alert, options, baselineRules, rules);
+  return interpretationConfig(options).minimumSeverity === "severe"
+    ? { ...evidence, kind: "suspension", severity: "severe" }
+    : evidence;
+}
+
+function classifyEvidence(
+  alert: GenericAlert,
+  options: InterpretSnapshotOptions,
+  baselineRules: readonly AlertInterpretationRule[],
+  rules: readonly AlertInterpretationRule[],
 ): AlertClassification {
   const structured = structuredEffect(alert.effect);
 
+  if (isStandingNotice(alert, interpretationConfig(options).standingNotices)) {
+    return { kind: "information", severity: "degraded" };
+  }
   // When an alert only closes a subset of platforms at multi-platform stations
   // (and other platforms remain open), it is a platform relocation or partial closure.
   // A published non-suspension effect already states the alert's meaning.
   const partialStations =
-    !structured || structured.kind === "suspension"
+    !alert.statedImpact && (!structured || structured.kind === "suspension")
       ? partiallyClosedStations(alert.affectedStations, options.stationIndex)
       : undefined;
-  if (!partialStations) return classifyStatement(alert, options, baselineRules, structured);
+  if (!partialStations) return classifyStatement(alert, baselineRules, rules, structured);
   const softens = routesCoverStations(
     [...(alert.routeIds ?? []), ...(alert.lineId ? [alert.lineId] : [])],
     partialStations,
   );
-  const stated = classifyStatement(alert, options, baselineRules, structured);
+  const stated = classifyStatement(alert, baselineRules, rules, structured);
   const partialImpact: AlertClassification = {
     kind: "delay",
     severity: "degraded",
@@ -276,11 +351,11 @@ function classifyAlert(
 /** What an alert's rules, effect and wording state, apart from the platforms it selects. */
 function classifyStatement(
   alert: GenericAlert,
-  options: InterpretSnapshotOptions,
   baselineRules: readonly AlertInterpretationRule[],
+  rules: readonly AlertInterpretationRule[],
   structured: AlertClassification | undefined,
 ): AlertClassification {
-  const matchingRule = interpretationRules(options)
+  const matchingRule = rules
     .map((rule, index) => ({ rule, index }))
     .filter(({ rule }) => ruleMatches(alert, rule))
     .sort((a, b) => (b.rule.priority ?? 0) - (a.rule.priority ?? 0) || a.index - b.index)[0]?.rule;
@@ -343,22 +418,28 @@ function classifyReadings(
   alert: GenericAlert,
   options: InterpretSnapshotOptions,
   baselineRules: readonly AlertInterpretationRule[],
+  rules: readonly AlertInterpretationRule[] = interpretationRules(options),
 ): AlertClassification {
+  const applicable = applicableRules(alert, rules);
   return (alert.raisingEffects ?? []).reduce(
     (worst, effect) => {
       if (worst.kind === "upcoming") return worst;
-      const reading = classifyAlert({ ...alert, effect }, options, baselineRules);
+      const reading = classifyAlert({ ...alert, effect }, options, baselineRules, applicable);
       const silent = worst.severity === "normal" && !worst.serviceChange;
       if (!silent && !isWorse(reading, worst)) return worst;
       return withReading(worst, reading);
     },
-    classifyAlert(alert, options, baselineRules),
+    classifyAlert(alert, options, baselineRules, applicable),
   );
 }
 
-/** The kind and severity an alert's own evidence supports, for comparing copies of it. */
+/**
+ * The kind and severity an alert's own evidence supports, for comparing copies of it.
+ * Raises are left out, so a raised copy never replaces one that is severe without them.
+ */
 export function alertImpact(alert: GenericAlert, options: InterpretSnapshotOptions) {
-  return classifyReadings(alert, options, ALERT_LANGUAGE_DATA.baselineRules);
+  const standing = interpretationRules(options).filter((rule) => !rule.raisesOnly);
+  return classifyReadings(alert, options, ALERT_LANGUAGE_DATA.baselineRules, standing);
 }
 
 function lifecycleFor(
@@ -429,6 +510,12 @@ function interpretationConfig(options: InterpretSnapshotOptions): AlertInterpret
       options.rules ??
       options.interpretation?.rules ??
       options.manifest?.alertInterpretation?.rules,
+    minimumSeverity:
+      options.interpretation?.minimumSeverity ??
+      options.manifest?.alertInterpretation?.minimumSeverity,
+    standingNotices:
+      options.interpretation?.standingNotices ??
+      options.manifest?.alertInterpretation?.standingNotices,
     routeIdNormalization:
       options.routeIdNormalization ??
       options.interpretation?.routeIdNormalization ??
@@ -932,11 +1019,6 @@ function toAgencyAlert(
   const networkLoss = boundedByStops && !isShownStale && statesNetworkLoss(normalizedAlert);
   const scope = networkLoss ? "network" : boundedScope;
   // Selected bays can't cap a loss that reaches past them.
-  const classified = classifyReadings(
-    networkLoss ? { ...normalizedAlert, stopScoped: false } : normalizedAlert,
-    options,
-    ALERT_LANGUAGE_DATA.baselineRules,
-  );
   // Cards and dots only: listing it as affected would cost the line overlay and prose push reach.
   const equipmentStations =
     denied && copyStations(alert).length === 0
@@ -948,47 +1030,72 @@ function toAgencyAlert(
           options,
         )
       : [];
-  const shownReading: AlertClassification = isShownStale
-    ? { kind: "information", severity: "normal" }
-    : scope === "trip"
-      ? capTripScope(classified, normalizedAlert)
-      : classified;
-  // Each copy is also read alone, and a worse one rates the whole notice.
-  const copies = prepared.map(({ copy, ownDate, isCurrent }) => {
-    // Targets alone show no open platforms, so one heading's copies share the merged list.
-    const splitsSelection =
-      !copy.affectedStations?.length &&
-      namesStops(copy) &&
-      (!statesOwnText(copy) ||
-        normalizedAlertTitle(copy.title) === normalizedAlertTitle(normalizedAlert.title));
-    const selected = splitsSelection
-      ? {
-          ...copy,
-          // Raw IDs, so platforms of one station stay distinct.
-          affectedStations: normalizedAlert.affectedStations && [
-            ...new Set([
-              ...normalizedAlert.affectedStations,
-              ...(copy.targets ?? []).flatMap((target) => target.stopId ?? []),
-            ]),
-          ],
-          lineId: normalizedAlert.lineId,
-          routeIds,
-        }
-      : copy;
-    const read = classifyReadings(
-      denied || networkLoss ? { ...selected, stopScoped: false } : selected,
+  // Selected bays can't cap a loss that reaches past them.
+  const rateWith = (rules: readonly AlertInterpretationRule[]) => {
+    const classified = classifyReadings(
+      networkLoss ? { ...normalizedAlert, stopScoped: false } : normalizedAlert,
       options,
       ALERT_LANGUAGE_DATA.baselineRules,
+      rules,
     );
-    const reading = scope === "trip" || copy.tripScoped ? capTripScope(read, copy) : read;
-    return { copy, reading, splitsSelection, ownDate, isCurrent };
-  });
-  // A planned or ended copy rates nothing, or it would silence all-clears for no live closure.
-  const interpretation = copies.reduce(
-    (worst, { reading, isCurrent }) =>
-      isCurrent && isWorse(reading, worst) ? withReading(worst, reading) : worst,
-    shownReading,
-  );
+    const shownReading: AlertClassification = isShownStale
+      ? { kind: "information", severity: "normal" }
+      : scope === "trip"
+        ? capTripScope(classified, normalizedAlert)
+        : classified;
+    // Each copy is also read alone, and a worse one rates the whole notice.
+    const copies = prepared.map(({ copy, ownDate, isCurrent }) => {
+      // Targets alone show no open platforms, so one heading's copies share the merged list.
+      const splitsSelection =
+        !copy.affectedStations?.length &&
+        namesStops(copy) &&
+        (!statesOwnText(copy) ||
+          normalizedAlertTitle(copy.title) === normalizedAlertTitle(normalizedAlert.title));
+      const selected = splitsSelection
+        ? {
+            ...copy,
+            // Raw IDs, so platforms of one station stay distinct.
+            affectedStations: normalizedAlert.affectedStations && [
+              ...new Set([
+                ...normalizedAlert.affectedStations,
+                ...(copy.targets ?? []).flatMap((target) => target.stopId ?? []),
+              ]),
+            ],
+            lineId: normalizedAlert.lineId,
+            routeIds,
+          }
+        : copy;
+      const read = classifyReadings(
+        denied || networkLoss ? { ...selected, stopScoped: false } : selected,
+        options,
+        ALERT_LANGUAGE_DATA.baselineRules,
+        rules,
+      );
+      const reading = scope === "trip" || copy.tripScoped ? capTripScope(read, copy) : read;
+      return { copy, reading, splitsSelection, ownDate, isCurrent };
+    });
+    // A planned or ended copy rates nothing, or it would silence all-clears for no live closure.
+    const interpretation = copies.reduce(
+      (worst, { reading, isCurrent }) =>
+        isCurrent && isWorse(reading, worst) ? withReading(worst, reading) : worst,
+      shownReading,
+    );
+    return { shownReading, copies, interpretation };
+  };
+  // A `raisesOnly` rule leaves a notice the other rules rate severe as they rate it, so it
+  // keeps its incident identity. Otherwise it may raise the whole reading, copies included.
+  const allRules = interpretationRules(options);
+  const standingRules = allRules.filter((rule) => !rule.raisesOnly);
+  const stated = rateWith(standingRules);
+  const raisedRating =
+    standingRules.length === allRules.length || stated.interpretation.severity === "severe"
+      ? undefined
+      : rateWith(allRules);
+  // A notice that names only trips has its own additive kind of push, so no raise reaches it.
+  const isRaised = raisedRating?.interpretation.severity === "severe" && scope !== "trip";
+  const { shownReading, copies } = isRaised ? raisedRating : stated;
+  const raisedFrom = isRaised ? stated.interpretation.severity : undefined;
+  const interpretation = isRaised ? raisedRating.interpretation : stated.interpretation;
   // Each live severe copy read whole, since the merged notice may not reach all it does.
   const severeReadings = copies
     // A split selection can rate a copy below how it reads alone.
@@ -1096,7 +1203,12 @@ function toAgencyAlert(
     scope: isSystemwide ? "network" : scope,
     // Absent rather than empty, so an unmerged alert keeps the client contract.
     ...(severeCopies && { severeCopies }),
-    serviceChange: interpretation.serviceChange,
+    ...(isStandingNotice(normalizedAlert, config.standingNotices)
+      ? { standing: true as const }
+      : {}),
+    serviceChange:
+      interpretation.serviceChange ?? (isRaised ? stated.interpretation.serviceChange : undefined),
+    raisedFrom: severity === "severe" ? raisedFrom : undefined,
     equipmentOutages: equipmentOutages?.map((outage) => {
       const location =
         affectedStations?.length === 1
@@ -1162,6 +1274,7 @@ function severeCopyEvidence(readings: readonly AgencyAlert[]): AgencyAlert["seve
       toStation: reading.toStation,
       copyStationScopes: reading.copyStationScopes,
       unresolvedTrips: reading.unresolvedTrips,
+      raisedFrom: reading.raisedFrom,
     }));
   const unique = new Map(evidence.map((copy) => [JSON.stringify(copy), copy]));
   return unique.size > 0 ? [...unique.values()] : undefined;

@@ -1,0 +1,2288 @@
+{
+  "viewBoxWidth": 2800,
+  "viewBoxHeight": 2420,
+  "lines": [
+    {
+      "id": "A",
+      "name": "A Line",
+      "color": "#57C1E9",
+      "points": [
+        {
+          "x": 1400,
+          "y": 800
+        },
+        {
+          "x": 2580,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "B Line",
+      "color": "#4E9D2D",
+      "points": [
+        {
+          "x": 1408,
+          "y": 792
+        },
+        {
+          "x": 1335.5,
+          "y": 719.5
+        },
+        {
+          "x": 1335.5,
+          "y": 545.5
+        },
+        {
+          "x": 1220,
+          "y": 430
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "C Line",
+      "color": "#F79239",
+      "points": [
+        {
+          "x": 1393.6,
+          "y": 793.6
+        },
+        {
+          "x": 1281,
+          "y": 906.3
+        },
+        {
+          "x": 1281,
+          "y": 1013.7
+        },
+        {
+          "x": 1581,
+          "y": 1313.7
+        },
+        {
+          "x": 1581,
+          "y": 1820
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "E Line",
+      "color": "#552683",
+      "points": [
+        {
+          "x": 1400,
+          "y": 800
+        },
+        {
+          "x": 1290,
+          "y": 910
+        },
+        {
+          "x": 1290,
+          "y": 1010
+        },
+        {
+          "x": 2590,
+          "y": 2310
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "name": "G Line",
+      "color": "#F6B221",
+      "points": [
+        {
+          "x": 1400,
+          "y": 800
+        },
+        {
+          "x": 1324.5,
+          "y": 724.5
+        },
+        {
+          "x": 1324.5,
+          "y": 540
+        },
+        {
+          "x": 820,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "name": "N Line",
+      "color": "#9F26B5",
+      "points": [
+        {
+          "x": 1400,
+          "y": 800
+        },
+        {
+          "x": 1460,
+          "y": 740
+        },
+        {
+          "x": 1460,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "R",
+      "name": "R Line",
+      "color": "#C4D600",
+      "points": [
+        {
+          "x": 2200,
+          "y": 800
+        },
+        {
+          "x": 2200,
+          "y": 1520
+        },
+        {
+          "x": 2006.4,
+          "y": 1713.6
+        },
+        {
+          "x": 2596.4,
+          "y": 2303.6
+        }
+      ]
+    },
+    {
+      "id": "T",
+      "name": "T Line",
+      "color": "#B71318",
+      "points": [
+        {
+          "x": 1526.4,
+          "y": 1233.6
+        },
+        {
+          "x": 1596.4,
+          "y": 1303.6
+        },
+        {
+          "x": 1583.6,
+          "y": 1316.4
+        },
+        {
+          "x": 2373.6,
+          "y": 2106.4
+        }
+      ]
+    },
+    {
+      "id": "W",
+      "name": "W Line",
+      "color": "#009DAA",
+      "points": [
+        {
+          "x": 1406.4,
+          "y": 806.4
+        },
+        {
+          "x": 1299,
+          "y": 913.7
+        },
+        {
+          "x": 1299,
+          "y": 1006.3
+        },
+        {
+          "x": 1399,
+          "y": 1106.3
+        },
+        {
+          "x": 1399,
+          "y": 1189
+        },
+        {
+          "x": 370,
+          "y": 1189
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 1400,
+      "y": 800,
+      "lines": ["A", "B", "C", "E", "G", "N", "W"],
+      "terminal": true,
+      "label": {
+        "x": 1372,
+        "y": 800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "38th-blake",
+      "name": "38th & Blake",
+      "x": 1600,
+      "y": 800,
+      "lines": ["A"],
+      "terminal": false,
+      "label": {
+        "x": 1606,
+        "y": 773,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "40th-colorado",
+      "name": "40th & Colorado",
+      "x": 1800,
+      "y": 800,
+      "lines": ["A"],
+      "terminal": false,
+      "label": {
+        "x": 1806,
+        "y": 773,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "central-park",
+      "name": "Central Park",
+      "x": 2000,
+      "y": 800,
+      "lines": ["A"],
+      "terminal": false,
+      "label": {
+        "x": 2006,
+        "y": 773,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "peoria",
+      "name": "Peoria",
+      "x": 2200,
+      "y": 800,
+      "lines": ["A", "R"],
+      "terminal": true,
+      "label": {
+        "x": 2206,
+        "y": 773,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "40th-airport",
+      "name": "40th & Airport–Gateway Park",
+      "x": 2330,
+      "y": 800,
+      "lines": ["A"],
+      "terminal": false,
+      "label": {
+        "x": 2336,
+        "y": 773,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "61st-pena",
+      "name": "61st & Peña",
+      "x": 2450,
+      "y": 800,
+      "lines": ["A"],
+      "terminal": false,
+      "label": {
+        "x": 2456,
+        "y": 773,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "denver-airport",
+      "name": "Denver Airport",
+      "x": 2580,
+      "y": 800,
+      "lines": ["A"],
+      "terminal": true,
+      "label": {
+        "x": 2606,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "48th-brighton",
+      "name": "48th & Brighton–National Western",
+      "x": 1460,
+      "y": 640,
+      "lines": ["N"],
+      "terminal": false,
+      "label": {
+        "x": 1486,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "72nd",
+      "name": "Commerce City–72nd",
+      "x": 1460,
+      "y": 540,
+      "lines": ["N"],
+      "terminal": false,
+      "label": {
+        "x": 1486,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "88th",
+      "name": "Original Thornton–88th",
+      "x": 1460,
+      "y": 440,
+      "lines": ["N"],
+      "terminal": false,
+      "label": {
+        "x": 1486,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "104th",
+      "name": "Thornton Crossroads–104th",
+      "x": 1460,
+      "y": 340,
+      "lines": ["N"],
+      "terminal": false,
+      "label": {
+        "x": 1486,
+        "y": 340,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "112th",
+      "name": "Northglenn–112th",
+      "x": 1460,
+      "y": 240,
+      "lines": ["N"],
+      "terminal": false,
+      "label": {
+        "x": 1486,
+        "y": 240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eastlake-124th",
+      "name": "Eastlake–124th",
+      "x": 1460,
+      "y": 140,
+      "lines": ["N"],
+      "terminal": true,
+      "label": {
+        "x": 1486,
+        "y": 140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "41st-fox",
+      "name": "41st & Fox",
+      "x": 1330,
+      "y": 640,
+      "lines": ["B", "G"],
+      "terminal": false,
+      "label": {
+        "x": 1356,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pecos-junction",
+      "name": "Pecos Junction",
+      "x": 1330,
+      "y": 540,
+      "lines": ["B", "G"],
+      "terminal": false,
+      "label": {
+        "x": 1356,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westminster",
+      "name": "Westminster",
+      "x": 1220,
+      "y": 430,
+      "lines": ["B"],
+      "terminal": true,
+      "label": {
+        "x": 1194,
+        "y": 430,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "clear-creek-federal",
+      "name": "Clear Creek–Federal",
+      "x": 1230,
+      "y": 540,
+      "lines": ["G"],
+      "terminal": false,
+      "label": {
+        "x": 1234,
+        "y": 568,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "60th-sheridan",
+      "name": "60th & Sheridan–Arvada Gold Strike",
+      "x": 1130,
+      "y": 540,
+      "lines": ["G"],
+      "terminal": false,
+      "label": {
+        "x": 1134,
+        "y": 568,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "olde-town-arvada",
+      "name": "Olde Town Arvada",
+      "x": 1030,
+      "y": 540,
+      "lines": ["G"],
+      "terminal": false,
+      "label": {
+        "x": 1034,
+        "y": 568,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "arvada-ridge",
+      "name": "Arvada Ridge",
+      "x": 930,
+      "y": 540,
+      "lines": ["G"],
+      "terminal": false,
+      "label": {
+        "x": 934,
+        "y": 568,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "wheat-ridge-ward",
+      "name": "Wheat Ridge–Ward",
+      "x": 820,
+      "y": 540,
+      "lines": ["G"],
+      "terminal": true,
+      "label": {
+        "x": 824,
+        "y": 568,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "ball-arena",
+      "name": "Ball Arena–Elitch Gardens",
+      "x": 1340,
+      "y": 860,
+      "lines": ["C", "E", "W"],
+      "terminal": false,
+      "label": {
+        "x": 1310,
+        "y": 852,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "empower-field",
+      "name": "Empower Field at Mile High",
+      "x": 1290,
+      "y": 960,
+      "lines": ["C", "E", "W"],
+      "terminal": false,
+      "label": {
+        "x": 1260,
+        "y": 960,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "auraria-west",
+      "name": "Auraria West",
+      "x": 1340,
+      "y": 1060,
+      "lines": ["C", "E", "W"],
+      "terminal": false,
+      "label": {
+        "x": 1310,
+        "y": 1072,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "10th-osage",
+      "name": "10th & Osage",
+      "x": 1450,
+      "y": 1170,
+      "lines": ["C", "E"],
+      "terminal": false,
+      "label": {
+        "x": 1478,
+        "y": 1156,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alameda",
+      "name": "Alameda",
+      "x": 1520,
+      "y": 1240,
+      "lines": ["C", "E", "T"],
+      "terminal": true,
+      "label": {
+        "x": 1548,
+        "y": 1226,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "i25-broadway",
+      "name": "I-25 & Broadway",
+      "x": 1590,
+      "y": 1310,
+      "lines": ["C", "E", "T"],
+      "terminal": false,
+      "label": {
+        "x": 1620,
+        "y": 1298,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "evans",
+      "name": "Evans",
+      "x": 1581,
+      "y": 1420,
+      "lines": ["C"],
+      "terminal": false,
+      "label": {
+        "x": 1555,
+        "y": 1420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "englewood",
+      "name": "Englewood",
+      "x": 1581,
+      "y": 1520,
+      "lines": ["C"],
+      "terminal": false,
+      "label": {
+        "x": 1555,
+        "y": 1520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oxford",
+      "name": "Oxford–City of Sheridan",
+      "x": 1581,
+      "y": 1620,
+      "lines": ["C"],
+      "terminal": false,
+      "label": {
+        "x": 1555,
+        "y": 1620,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "littleton-downtown",
+      "name": "Littleton–Downtown",
+      "x": 1581,
+      "y": 1720,
+      "lines": ["C"],
+      "terminal": false,
+      "label": {
+        "x": 1555,
+        "y": 1720,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "littleton-mineral",
+      "name": "Littleton–Mineral",
+      "x": 1581,
+      "y": 1820,
+      "lines": ["C"],
+      "terminal": true,
+      "label": {
+        "x": 1555,
+        "y": 1820,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "louisiana-pearl",
+      "name": "Louisiana & Pearl",
+      "x": 1660,
+      "y": 1380,
+      "lines": ["E", "T"],
+      "terminal": false,
+      "label": {
+        "x": 1686,
+        "y": 1364,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-of-denver",
+      "name": "University of Denver",
+      "x": 1730,
+      "y": 1450,
+      "lines": ["E", "T"],
+      "terminal": false,
+      "label": {
+        "x": 1756,
+        "y": 1434,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colorado",
+      "name": "Colorado",
+      "x": 1800,
+      "y": 1520,
+      "lines": ["E", "T"],
+      "terminal": false,
+      "label": {
+        "x": 1826,
+        "y": 1504,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yale",
+      "name": "Yale",
+      "x": 1870,
+      "y": 1590,
+      "lines": ["E", "T"],
+      "terminal": false,
+      "label": {
+        "x": 1896,
+        "y": 1574,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southmoor",
+      "name": "Southmoor",
+      "x": 1940,
+      "y": 1660,
+      "lines": ["E", "T"],
+      "terminal": false,
+      "label": {
+        "x": 1966,
+        "y": 1644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "belleview",
+      "name": "Belleview",
+      "x": 2030,
+      "y": 1750,
+      "lines": ["E", "R", "T"],
+      "terminal": false,
+      "label": {
+        "x": 2002,
+        "y": 1766,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "orchard",
+      "name": "Orchard",
+      "x": 2100,
+      "y": 1820,
+      "lines": ["E", "R", "T"],
+      "terminal": false,
+      "label": {
+        "x": 2072,
+        "y": 1836,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arapahoe",
+      "name": "Arapahoe at Village Center",
+      "x": 2170,
+      "y": 1890,
+      "lines": ["E", "R", "T"],
+      "terminal": false,
+      "label": {
+        "x": 2142,
+        "y": 1906,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dry-creek",
+      "name": "Dry Creek",
+      "x": 2240,
+      "y": 1960,
+      "lines": ["E", "R", "T"],
+      "terminal": false,
+      "label": {
+        "x": 2212,
+        "y": 1976,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "county-line",
+      "name": "County Line",
+      "x": 2310,
+      "y": 2030,
+      "lines": ["E", "R", "T"],
+      "terminal": false,
+      "label": {
+        "x": 2282,
+        "y": 2046,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lincoln",
+      "name": "Lincoln",
+      "x": 2380,
+      "y": 2100,
+      "lines": ["E", "R", "T"],
+      "terminal": true,
+      "label": {
+        "x": 2352,
+        "y": 2116,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sky-ridge",
+      "name": "Sky Ridge",
+      "x": 2450,
+      "y": 2170,
+      "lines": ["E", "R"],
+      "terminal": false,
+      "label": {
+        "x": 2422,
+        "y": 2186,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lone-tree",
+      "name": "Lone Tree City Center",
+      "x": 2520,
+      "y": 2240,
+      "lines": ["E", "R"],
+      "terminal": false,
+      "label": {
+        "x": 2492,
+        "y": 2256,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ridgegate",
+      "name": "RidgeGate Parkway",
+      "x": 2590,
+      "y": 2310,
+      "lines": ["E", "R"],
+      "terminal": true,
+      "label": {
+        "x": 2562,
+        "y": 2326,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fitzsimons",
+      "name": "Fitzsimons",
+      "x": 2200,
+      "y": 920,
+      "lines": ["R"],
+      "terminal": false,
+      "label": {
+        "x": 2226,
+        "y": 920,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colfax",
+      "name": "Colfax",
+      "x": 2200,
+      "y": 1020,
+      "lines": ["R"],
+      "terminal": false,
+      "label": {
+        "x": 2226,
+        "y": 1020,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "13th-ave",
+      "name": "13th Ave",
+      "x": 2200,
+      "y": 1120,
+      "lines": ["R"],
+      "terminal": false,
+      "label": {
+        "x": 2226,
+        "y": 1120,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "2nd-abilene",
+      "name": "2nd Ave & Abilene",
+      "x": 2200,
+      "y": 1220,
+      "lines": ["R"],
+      "terminal": false,
+      "label": {
+        "x": 2226,
+        "y": 1220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aurora-metro-center",
+      "name": "Aurora Metro Center",
+      "x": 2200,
+      "y": 1320,
+      "lines": ["R"],
+      "terminal": false,
+      "label": {
+        "x": 2226,
+        "y": 1320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "florida",
+      "name": "Florida",
+      "x": 2200,
+      "y": 1420,
+      "lines": ["R"],
+      "terminal": false,
+      "label": {
+        "x": 2226,
+        "y": 1420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "iliff",
+      "name": "Iliff",
+      "x": 2200,
+      "y": 1520,
+      "lines": ["R"],
+      "terminal": false,
+      "label": {
+        "x": 2226,
+        "y": 1520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nine-mile",
+      "name": "Nine Mile",
+      "x": 2135,
+      "y": 1585,
+      "lines": ["R"],
+      "terminal": false,
+      "label": {
+        "x": 2161,
+        "y": 1597,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dayton",
+      "name": "Dayton",
+      "x": 2070,
+      "y": 1650,
+      "lines": ["R"],
+      "terminal": false,
+      "label": {
+        "x": 2096,
+        "y": 1662,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "decatur-federal",
+      "name": "Decatur–Federal",
+      "x": 1290,
+      "y": 1189,
+      "lines": ["W"],
+      "terminal": false,
+      "label": {
+        "x": 1294,
+        "y": 1219,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "knox",
+      "name": "Knox",
+      "x": 1200,
+      "y": 1189,
+      "lines": ["W"],
+      "terminal": false,
+      "label": {
+        "x": 1204,
+        "y": 1219,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "perry",
+      "name": "Perry",
+      "x": 1110,
+      "y": 1189,
+      "lines": ["W"],
+      "terminal": false,
+      "label": {
+        "x": 1114,
+        "y": 1219,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "sheridan",
+      "name": "Sheridan",
+      "x": 1020,
+      "y": 1189,
+      "lines": ["W"],
+      "terminal": false,
+      "label": {
+        "x": 1024,
+        "y": 1219,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "lamar",
+      "name": "Lamar",
+      "x": 930,
+      "y": 1189,
+      "lines": ["W"],
+      "terminal": false,
+      "label": {
+        "x": 934,
+        "y": 1219,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "wadsworth",
+      "name": "Lakewood–Wadsworth",
+      "x": 840,
+      "y": 1189,
+      "lines": ["W"],
+      "terminal": false,
+      "label": {
+        "x": 844,
+        "y": 1219,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "garrison",
+      "name": "Garrison",
+      "x": 750,
+      "y": 1189,
+      "lines": ["W"],
+      "terminal": false,
+      "label": {
+        "x": 754,
+        "y": 1219,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "oak",
+      "name": "Oak",
+      "x": 660,
+      "y": 1189,
+      "lines": ["W"],
+      "terminal": false,
+      "label": {
+        "x": 664,
+        "y": 1219,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "federal-center",
+      "name": "Federal Center",
+      "x": 570,
+      "y": 1189,
+      "lines": ["W"],
+      "terminal": false,
+      "label": {
+        "x": 574,
+        "y": 1219,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "red-rocks",
+      "name": "Red Rocks College",
+      "x": 480,
+      "y": 1189,
+      "lines": ["W"],
+      "terminal": false,
+      "label": {
+        "x": 484,
+        "y": 1219,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "jeffco",
+      "name": "JeffCo Government Center–Golden",
+      "x": 370,
+      "y": 1189,
+      "lines": ["W"],
+      "terminal": true,
+      "label": {
+        "x": 374,
+        "y": 1219,
+        "anchor": "end",
+        "rot": -45
+      }
+    }
+  ],
+  "sequences": {
+    "A": [
+      "union-station",
+      "38th-blake",
+      "40th-colorado",
+      "central-park",
+      "peoria",
+      "40th-airport",
+      "61st-pena",
+      "denver-airport"
+    ],
+    "B": ["union-station", "41st-fox", "pecos-junction", "westminster"],
+    "C": [
+      "union-station",
+      "ball-arena",
+      "empower-field",
+      "auraria-west",
+      "10th-osage",
+      "alameda",
+      "i25-broadway",
+      "evans",
+      "englewood",
+      "oxford",
+      "littleton-downtown",
+      "littleton-mineral"
+    ],
+    "E": [
+      "union-station",
+      "ball-arena",
+      "empower-field",
+      "auraria-west",
+      "10th-osage",
+      "alameda",
+      "i25-broadway",
+      "louisiana-pearl",
+      "university-of-denver",
+      "colorado",
+      "yale",
+      "southmoor",
+      "belleview",
+      "orchard",
+      "arapahoe",
+      "dry-creek",
+      "county-line",
+      "lincoln",
+      "sky-ridge",
+      "lone-tree",
+      "ridgegate"
+    ],
+    "G": [
+      "union-station",
+      "41st-fox",
+      "pecos-junction",
+      "clear-creek-federal",
+      "60th-sheridan",
+      "olde-town-arvada",
+      "arvada-ridge",
+      "wheat-ridge-ward"
+    ],
+    "N": ["union-station", "48th-brighton", "72nd", "88th", "104th", "112th", "eastlake-124th"],
+    "R": [
+      "peoria",
+      "fitzsimons",
+      "colfax",
+      "13th-ave",
+      "2nd-abilene",
+      "aurora-metro-center",
+      "florida",
+      "iliff",
+      "nine-mile",
+      "dayton",
+      "belleview",
+      "orchard",
+      "arapahoe",
+      "dry-creek",
+      "county-line",
+      "lincoln",
+      "sky-ridge",
+      "lone-tree",
+      "ridgegate"
+    ],
+    "T": [
+      "alameda",
+      "i25-broadway",
+      "louisiana-pearl",
+      "university-of-denver",
+      "colorado",
+      "yale",
+      "southmoor",
+      "belleview",
+      "orchard",
+      "arapahoe",
+      "dry-creek",
+      "county-line",
+      "lincoln"
+    ],
+    "W": [
+      "union-station",
+      "ball-arena",
+      "empower-field",
+      "auraria-west",
+      "decatur-federal",
+      "knox",
+      "perry",
+      "sheridan",
+      "lamar",
+      "wadsworth",
+      "garrison",
+      "oak",
+      "federal-center",
+      "red-rocks",
+      "jeffco"
+    ]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 230,
+      "maxX": 2760,
+      "minY": 60,
+      "maxY": 2390
+    },
+    "minZoom": 0.25,
+    "maxZoom": 30
+  },
+  "geoProjection": {
+    "refLonWest": -105.200985,
+    "refLonEast": -104.673986,
+    "refXWest": 370,
+    "refXEast": 2580,
+    "refLatNorth": 39.923443,
+    "refLatSouth": 39.580413,
+    "refYNorth": 140,
+    "refYSouth": 1820
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 2515,
+      "y": 836,
+      "color": "#57C1E9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 1303,
+      "y": 462,
+      "color": "#4E9D2D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "C",
+      "num": "C",
+      "x": 1614,
+      "y": 1770,
+      "color": "#F79239",
+      "textColor": "#000000"
+    },
+    {
+      "line": "E",
+      "num": "E",
+      "x": 2626,
+      "y": 2346,
+      "color": "#552683",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "G",
+      "num": "G",
+      "x": 875,
+      "y": 505,
+      "color": "#F6B221",
+      "textColor": "#000000"
+    },
+    {
+      "line": "N",
+      "num": "N",
+      "x": 1425,
+      "y": 190,
+      "color": "#9F26B5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "R",
+      "num": "R",
+      "x": 2166,
+      "y": 970,
+      "color": "#C4D600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "T",
+      "num": "T",
+      "x": 1872,
+      "y": 1658,
+      "color": "#B71318",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "W",
+      "num": "W",
+      "x": 435,
+      "y": 1146,
+      "color": "#009DAA",
+      "textColor": "#000000"
+    }
+  ],
+  "stationAliases": {
+    "id:33727": "union-station",
+    "id:34684": "38th-blake",
+    "id:34500": "40th-colorado",
+    "id:34501": "central-park",
+    "id:34502": "peoria",
+    "id:33740": "40th-airport",
+    "id:34685": "61st-pena",
+    "id:34503": "denver-airport",
+    "id:35362": "48th-brighton",
+    "id:35363": "72nd",
+    "id:35364": "88th",
+    "id:35365": "104th",
+    "id:35366": "112th",
+    "id:35367": "eastlake-124th",
+    "id:34548": "41st-fox",
+    "id:34508": "pecos-junction",
+    "id:34549": "westminster",
+    "id:34507": "clear-creek-federal",
+    "id:34506": "60th-sheridan",
+    "id:33833": "olde-town-arvada",
+    "id:34505": "arvada-ridge",
+    "id:34504": "wheat-ridge-ward",
+    "id:34110": "ball-arena",
+    "id:34111": "empower-field",
+    "id:34112": "auraria-west",
+    "id:34109": "10th-osage",
+    "id:33704": "alameda",
+    "id:33686": "i25-broadway",
+    "id:33713": "evans",
+    "id:33712": "englewood",
+    "id:33726": "oxford",
+    "id:33715": "littleton-downtown",
+    "id:33716": "littleton-mineral",
+    "id:33725": "louisiana-pearl",
+    "id:33722": "university-of-denver",
+    "id:33708": "colorado",
+    "id:33723": "yale",
+    "id:33721": "southmoor",
+    "id:33706": "belleview",
+    "id:33720": "orchard",
+    "id:33705": "arapahoe",
+    "id:33711": "dry-creek",
+    "id:33709": "county-line",
+    "id:33714": "lincoln",
+    "id:35243": "sky-ridge",
+    "id:35244": "lone-tree",
+    "id:35245": "ridgegate",
+    "id:34683": "fitzsimons",
+    "id:34682": "colfax",
+    "id:34681": "13th-ave",
+    "id:34680": "2nd-abilene",
+    "id:34678": "aurora-metro-center",
+    "id:34679": "florida",
+    "id:34677": "iliff",
+    "id:33719": "nine-mile",
+    "id:33710": "dayton",
+    "id:34232": "decatur-federal",
+    "Decatur / Federal Station Gate G": "decatur-federal",
+    "Decatur / Federal Station Gate H": "decatur-federal",
+    "id:34233": "knox",
+    "id:34234": "perry",
+    "id:34235": "sheridan",
+    "id:34236": "lamar",
+    "id:34237": "wadsworth",
+    "id:34238": "garrison",
+    "id:34239": "oak",
+    "Oak Station Gate E": "oak",
+    "id:33741": "federal-center",
+    "id:34240": "red-rocks",
+    "id:34241": "jeffco",
+    "38th & Blake Station": "38th-blake",
+    "Sky Ridge Station": "sky-ridge"
+  },
+  "stationIndex": [
+    {
+      "id": "34109",
+      "schematicId": "10th-osage",
+      "name": "10th & Osage",
+      "lat": 39.73215,
+      "lon": -105.0055,
+      "lines": ["C", "E"],
+      "platformIds": ["23043", "23059"],
+      "departureRouteIds": ["101C", "101E"]
+    },
+    {
+      "id": "34681",
+      "schematicId": "13th-ave",
+      "name": "13th Ave",
+      "lat": 39.734452,
+      "lon": -104.824601,
+      "lines": ["R"],
+      "platformIds": ["34583", "34584"],
+      "departureRouteIds": ["107R"]
+    },
+    {
+      "id": "34680",
+      "schematicId": "2nd-abilene",
+      "name": "2nd Ave & Abilene",
+      "lat": 39.719484,
+      "lon": -104.825073,
+      "lines": ["R"],
+      "platformIds": ["22641", "34581", "34582", "34716"],
+      "departureRouteIds": ["107R", "6"]
+    },
+    {
+      "id": "38th-blake",
+      "schematicId": "38th-blake",
+      "name": "38th & Blake",
+      "lat": 39.770729,
+      "lon": -104.9734,
+      "lines": ["A"],
+      "platformIds": ["34465", "34466", "35320", "35437"],
+      "departureRouteIds": ["12", "7", "A"]
+    },
+    {
+      "id": "33740",
+      "schematicId": "40th-airport",
+      "name": "40th & Airport–Gateway Park",
+      "lat": 39.76983,
+      "lon": -104.785452,
+      "lines": ["A"],
+      "platformIds": [
+        "25497",
+        "26155",
+        "26156",
+        "26157",
+        "26158",
+        "26159",
+        "26160",
+        "26161",
+        "26163",
+        "26164",
+        "34473",
+        "34474"
+      ],
+      "departureRouteIds": ["121", "169", "37", "42", "45", "A", "ATA"]
+    },
+    {
+      "id": "34500",
+      "schematicId": "40th-colorado",
+      "name": "40th & Colorado",
+      "lat": 39.775841,
+      "lon": -104.944754,
+      "lines": ["A"],
+      "platformIds": ["34467", "34468", "34477", "34478", "34479", "34480", "34481"],
+      "departureRouteIds": ["24", "37", "40", "49", "A", "ART"]
+    },
+    {
+      "id": "34548",
+      "schematicId": "41st-fox",
+      "name": "41st & Fox",
+      "lat": 39.772741,
+      "lon": -104.995362,
+      "lines": ["B", "G"],
+      "platformIds": ["34552", "34553", "34558", "34559"],
+      "departureRouteIds": ["113B", "113G"]
+    },
+    {
+      "id": "35362",
+      "schematicId": "48th-brighton",
+      "name": "48th & Brighton–National Western",
+      "lat": 39.784667,
+      "lon": -104.967472,
+      "lines": ["N"],
+      "platformIds": ["25147", "25678", "35246", "35247"],
+      "departureRouteIds": ["117N", "48"]
+    },
+    {
+      "id": "34506",
+      "schematicId": "60th-sheridan",
+      "name": "60th & Sheridan–Arvada Gold Strike",
+      "lat": 39.804374,
+      "lon": -105.049081,
+      "lines": ["G"],
+      "platformIds": ["34525", "34526", "34527", "34528", "34920"],
+      "departureRouteIds": ["113G", "51"]
+    },
+    {
+      "id": "34685",
+      "schematicId": "61st-pena",
+      "name": "61st & Peña",
+      "lat": 39.806945,
+      "lon": -104.783907,
+      "lines": ["A"],
+      "platformIds": ["34605", "34606"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "33704",
+      "schematicId": "alameda",
+      "name": "Alameda",
+      "lat": 39.70892,
+      "lon": -104.992883,
+      "lines": ["C", "E", "T"],
+      "platformIds": ["23042", "23060", "26256", "26257", "26258", "35011", "35012"],
+      "departureRouteIds": ["101C", "101E", "101T", "3", "4", "52", "ART"]
+    },
+    {
+      "id": "33705",
+      "schematicId": "arapahoe",
+      "name": "Arapahoe at Village Center",
+      "lat": 39.601315,
+      "lon": -104.887494,
+      "lines": ["E", "R", "T"],
+      "platformIds": ["19074", "25990", "26187", "26188", "26189", "26190", "26292", "34008"],
+      "departureRouteIds": ["101E", "101T", "107R", "153", "169", "66", "AT"]
+    },
+    {
+      "id": "34505",
+      "schematicId": "arvada-ridge",
+      "name": "Arvada Ridge",
+      "lat": 39.791993,
+      "lon": -105.110976,
+      "lines": ["G"],
+      "platformIds": ["34519", "34520", "34523", "34524"],
+      "departureRouteIds": ["100", "113G"]
+    },
+    {
+      "id": "34112",
+      "schematicId": "auraria-west",
+      "name": "Auraria West",
+      "lat": 39.742207,
+      "lon": -105.011133,
+      "lines": ["C", "E", "W"],
+      "platformIds": ["25427", "25431"],
+      "departureRouteIds": ["101C", "101E", "103W"]
+    },
+    {
+      "id": "34678",
+      "schematicId": "aurora-metro-center",
+      "name": "Aurora Metro Center",
+      "lat": 39.709069,
+      "lon": -104.818422,
+      "lines": ["R"],
+      "platformIds": [
+        "26330",
+        "26331",
+        "26332",
+        "26333",
+        "26334",
+        "26335",
+        "26336",
+        "26337",
+        "26338",
+        "26339",
+        "34579",
+        "34580"
+      ],
+      "departureRouteIds": ["107R", "11", "130", "133", "153", "15L", "21", "3", "3L", "6"]
+    },
+    {
+      "id": "34110",
+      "schematicId": "ball-arena",
+      "name": "Ball Arena–Elitch Gardens",
+      "lat": 39.748691,
+      "lon": -105.009234,
+      "lines": ["C", "E", "W"],
+      "platformIds": ["25429", "25433"],
+      "departureRouteIds": ["101C", "101E", "103W"]
+    },
+    {
+      "id": "33706",
+      "schematicId": "belleview",
+      "name": "Belleview",
+      "lat": 39.627524,
+      "lon": -104.904746,
+      "lines": ["E", "R", "T"],
+      "platformIds": ["25991", "26293", "34010"],
+      "departureRouteIds": ["101E", "101T", "107R", "73"]
+    },
+    {
+      "id": "34501",
+      "schematicId": "central-park",
+      "name": "Central Park",
+      "lat": 39.769723,
+      "lon": -104.892912,
+      "lines": ["A"],
+      "platformIds": [
+        "34469",
+        "34470",
+        "34482",
+        "34483",
+        "34484",
+        "34485",
+        "34486",
+        "34487",
+        "34488",
+        "34489",
+        "34490",
+        "34491",
+        "34492",
+        "34493",
+        "34550",
+        "34551"
+      ],
+      "departureRouteIds": ["105", "28", "37", "38", "42", "43", "65", "73", "88", "A"]
+    },
+    {
+      "id": "34507",
+      "schematicId": "clear-creek-federal",
+      "name": "Clear Creek–Federal",
+      "lat": 39.804819,
+      "lon": -105.022624,
+      "lines": ["G"],
+      "platformIds": ["34529", "34530", "34531", "34532"],
+      "departureRouteIds": ["113G", "31"]
+    },
+    {
+      "id": "34682",
+      "schematicId": "colfax",
+      "name": "Colfax",
+      "lat": 39.74083,
+      "lon": -104.826398,
+      "lines": ["R"],
+      "platformIds": ["25560", "25561", "34585", "34586", "35014"],
+      "departureRouteIds": ["10", "107R", "15", "15L", "20", "FF5"]
+    },
+    {
+      "id": "33708",
+      "schematicId": "colorado",
+      "name": "Colorado",
+      "lat": 39.679398,
+      "lon": -104.937673,
+      "lines": ["E", "T"],
+      "platformIds": ["25980", "26121", "26122", "26149", "26150", "26151", "26152", "34013"],
+      "departureRouteIds": ["101E", "101T", "21", "40", "46"]
+    },
+    {
+      "id": "35363",
+      "schematicId": "72nd",
+      "name": "Commerce City–72nd",
+      "lat": 39.826497,
+      "lon": -104.942292,
+      "lines": ["N"],
+      "platformIds": ["24438", "24788", "25065", "25145", "35248", "35249"],
+      "departureRouteIds": ["117N", "49", "72", "88", "88L"]
+    },
+    {
+      "id": "33709",
+      "schematicId": "county-line",
+      "name": "County Line",
+      "lat": 39.561964,
+      "lon": -104.870532,
+      "lines": ["E", "R", "T"],
+      "platformIds": ["25988", "33373", "34006"],
+      "departureRouteIds": ["101E", "101T", "107R", "402L"]
+    },
+    {
+      "id": "33710",
+      "schematicId": "dayton",
+      "name": "Dayton",
+      "lat": 39.643677,
+      "lon": -104.878653,
+      "lines": ["R"],
+      "platformIds": ["25974", "34004"],
+      "departureRouteIds": ["107R"]
+    },
+    {
+      "id": "decatur-federal",
+      "schematicId": "decatur-federal",
+      "name": "Decatur–Federal",
+      "lat": 39.73805,
+      "lon": -105.025753,
+      "lines": ["W"],
+      "platformIds": [
+        "10224",
+        "13702",
+        "13703",
+        "21279",
+        "33558",
+        "33692",
+        "33693",
+        "33694",
+        "33958",
+        "33972"
+      ],
+      "departureRouteIds": ["1", "10", "103W", "16", "20", "30", "31"]
+    },
+    {
+      "id": "34503",
+      "schematicId": "denver-airport",
+      "name": "Denver Airport",
+      "lat": 39.847913,
+      "lon": -104.673943,
+      "lines": ["A"],
+      "platformIds": ["34475", "34476", "34650", "34651", "34652", "34653", "34654"],
+      "departureRouteIds": ["104L", "145X", "169L", "A", "AB1", "AB2", "AB3", "AL", "AT", "ATA"]
+    },
+    {
+      "id": "33711",
+      "schematicId": "dry-creek",
+      "name": "Dry Creek",
+      "lat": 39.579487,
+      "lon": -104.877416,
+      "lines": ["E", "R", "T"],
+      "platformIds": ["25989", "26291", "34007"],
+      "departureRouteIds": ["101E", "101T", "107R"]
+    },
+    {
+      "id": "35367",
+      "schematicId": "eastlake-124th",
+      "name": "Eastlake–124th",
+      "lat": 39.922525,
+      "lon": -104.962657,
+      "lines": ["N"],
+      "platformIds": ["25969", "26015", "35256", "35257", "35258"],
+      "departureRouteIds": ["117N", "120", "120L"]
+    },
+    {
+      "id": "34111",
+      "schematicId": "empower-field",
+      "name": "Empower Field at Mile High",
+      "lat": 39.743181,
+      "lon": -105.013483,
+      "lines": ["C", "E", "W"],
+      "platformIds": ["25428", "25432"],
+      "departureRouteIds": ["101C", "101E", "103W"]
+    },
+    {
+      "id": "33712",
+      "schematicId": "englewood",
+      "name": "Englewood",
+      "lat": 39.655506,
+      "lon": -104.999664,
+      "lines": ["C"],
+      "platformIds": [
+        "24890",
+        "25436",
+        "26174",
+        "26175",
+        "26176",
+        "26177",
+        "26178",
+        "26179",
+        "26180",
+        "40001"
+      ],
+      "departureRouteIds": ["0", "0B", "101C", "101D", "12", "35", "51"]
+    },
+    {
+      "id": "33713",
+      "schematicId": "evans",
+      "name": "Evans",
+      "lat": 39.677962,
+      "lon": -104.992465,
+      "lines": ["C"],
+      "platformIds": ["24882", "24987", "25435", "26300"],
+      "departureRouteIds": ["101C", "101E", "21", "22"]
+    },
+    {
+      "id": "33741",
+      "schematicId": "federal-center",
+      "name": "Federal Center",
+      "lat": 39.719005,
+      "lon": -105.129257,
+      "lines": ["W"],
+      "platformIds": [
+        "33566",
+        "33648",
+        "33649",
+        "33651",
+        "33652",
+        "33655",
+        "33656",
+        "33657",
+        "33658",
+        "33659",
+        "33660",
+        "33661",
+        "33662",
+        "33955"
+      ],
+      "departureRouteIds": ["100", "103W", "116X", "17", "3", "99", "CV", "EV", "GS"]
+    },
+    {
+      "id": "34683",
+      "schematicId": "fitzsimons",
+      "name": "Fitzsimons",
+      "lat": 39.755018,
+      "lon": -104.838018,
+      "lines": ["R"],
+      "platformIds": ["34587", "34588", "35016", "35017"],
+      "departureRouteIds": ["107R"]
+    },
+    {
+      "id": "34679",
+      "schematicId": "florida",
+      "name": "Florida",
+      "lat": 39.689917,
+      "lon": -104.828099,
+      "lines": ["R"],
+      "platformIds": ["24462", "24463", "34577", "34578"],
+      "departureRouteIds": ["107R", "11"]
+    },
+    {
+      "id": "34238",
+      "schematicId": "garrison",
+      "name": "Garrison",
+      "lat": 39.736531,
+      "lon": -105.099528,
+      "lines": ["W"],
+      "platformIds": ["33564", "33957"],
+      "departureRouteIds": ["103W"]
+    },
+    {
+      "id": "33686",
+      "schematicId": "i25-broadway",
+      "name": "I-25 & Broadway",
+      "lat": 39.701235,
+      "lon": -104.98886,
+      "lines": ["C", "E", "T"],
+      "platformIds": [
+        "23041",
+        "23061",
+        "23180",
+        "26272",
+        "26273",
+        "26274",
+        "26275",
+        "26279",
+        "26282",
+        "26285",
+        "26286",
+        "33379",
+        "35383",
+        "99750"
+      ],
+      "departureRouteIds": ["0", "0L", "101C", "101E", "101T", "11", "14"]
+    },
+    {
+      "id": "34677",
+      "schematicId": "iliff",
+      "name": "Iliff",
+      "lat": 39.673511,
+      "lon": -104.826044,
+      "lines": ["R"],
+      "platformIds": ["14518", "14519", "34574", "34575", "34576"],
+      "departureRouteIds": ["107R", "21"]
+    },
+    {
+      "id": "34241",
+      "schematicId": "jeffco",
+      "name": "JeffCo Government Center–Golden",
+      "lat": 39.726354,
+      "lon": -105.199734,
+      "lines": ["W"],
+      "platformIds": ["33568", "33948", "33949", "33950", "34404"],
+      "departureRouteIds": ["103W"]
+    },
+    {
+      "id": "34233",
+      "schematicId": "knox",
+      "name": "Knox",
+      "lat": 39.735434,
+      "lon": -105.03288,
+      "lines": ["W"],
+      "platformIds": ["33559", "33941", "33951", "33952"],
+      "departureRouteIds": ["1", "103W"]
+    },
+    {
+      "id": "34237",
+      "schematicId": "wadsworth",
+      "name": "Lakewood–Wadsworth",
+      "lat": 39.736884,
+      "lon": -105.081096,
+      "lines": ["W"],
+      "platformIds": ["16943", "33563", "33970", "33971"],
+      "departureRouteIds": ["103W", "76", "9"]
+    },
+    {
+      "id": "34236",
+      "schematicId": "lamar",
+      "name": "Lamar",
+      "lat": 39.736672,
+      "lon": -105.066483,
+      "lines": ["W"],
+      "platformIds": ["33562", "33953", "33954", "33959"],
+      "departureRouteIds": ["103W", "9"]
+    },
+    {
+      "id": "33714",
+      "schematicId": "lincoln",
+      "name": "Lincoln",
+      "lat": 39.546147,
+      "lon": -104.869738,
+      "lines": ["E", "R", "T"],
+      "platformIds": ["25973", "26271", "26294", "34005"],
+      "departureRouteIds": ["101E", "101T", "107R", "483"]
+    },
+    {
+      "id": "33715",
+      "schematicId": "littleton-downtown",
+      "name": "Littleton–Downtown",
+      "lat": 39.611904,
+      "lon": -105.01521,
+      "lines": ["C"],
+      "platformIds": ["16081", "24430", "24884", "24894", "25438", "26266", "26268", "33235"],
+      "departureRouteIds": ["101C", "101D", "30", "36", "59", "66"]
+    },
+    {
+      "id": "33716",
+      "schematicId": "littleton-mineral",
+      "name": "Littleton–Mineral",
+      "lat": 39.58039,
+      "lon": -105.02611,
+      "lines": ["C"],
+      "platformIds": [
+        "24896",
+        "24897",
+        "24940",
+        "25439",
+        "26181",
+        "26182",
+        "26183",
+        "26269",
+        "50105"
+      ],
+      "departureRouteIds": ["101C", "101D", "402L"]
+    },
+    {
+      "id": "35244",
+      "schematicId": "lone-tree",
+      "name": "Lone Tree City Center",
+      "lat": 39.527669,
+      "lon": -104.86294,
+      "lines": ["E", "R"],
+      "platformIds": ["35207", "35209"],
+      "departureRouteIds": ["101E", "107R"]
+    },
+    {
+      "id": "33725",
+      "schematicId": "louisiana-pearl",
+      "name": "Louisiana & Pearl",
+      "lat": 39.692708,
+      "lon": -104.97812,
+      "lines": ["E", "T"],
+      "platformIds": ["15056", "21467", "25982", "34015"],
+      "departureRouteIds": ["101E", "101T", "11", "12"]
+    },
+    {
+      "id": "33719",
+      "schematicId": "nine-mile",
+      "name": "Nine Mile",
+      "lat": 39.658414,
+      "lon": -104.845517,
+      "lines": ["R"],
+      "platformIds": [
+        "18672",
+        "25975",
+        "25987",
+        "26193",
+        "26194",
+        "26195",
+        "26196",
+        "26197",
+        "26198",
+        "26199",
+        "26527",
+        "34003"
+      ],
+      "departureRouteIds": [
+        "107R",
+        "121",
+        "130",
+        "133",
+        "135",
+        "139",
+        "35",
+        "483",
+        "83D",
+        "83L",
+        "AT",
+        "ATA"
+      ]
+    },
+    {
+      "id": "35366",
+      "schematicId": "112th",
+      "name": "Northglenn–112th",
+      "lat": 39.902677,
+      "lon": -104.959583,
+      "lines": ["N"],
+      "platformIds": ["23446", "23700", "35254", "35255", "35388"],
+      "departureRouteIds": ["112", "117N", "19", "7"]
+    },
+    {
+      "id": "oak",
+      "schematicId": "oak",
+      "name": "Oak",
+      "lat": 39.737381,
+      "lon": -105.119365,
+      "lines": ["W"],
+      "platformIds": ["33565", "33960", "33961", "33962", "33963", "33964", "35576"],
+      "departureRouteIds": ["103W", "16", "17"]
+    },
+    {
+      "id": "33833",
+      "schematicId": "olde-town-arvada",
+      "name": "Olde Town Arvada",
+      "lat": 39.798974,
+      "lon": -105.078976,
+      "lines": ["G"],
+      "platformIds": [
+        "25759",
+        "34534",
+        "34535",
+        "34536",
+        "34537",
+        "34538",
+        "34539",
+        "34540",
+        "34541",
+        "34542",
+        "35099"
+      ],
+      "departureRouteIds": ["113G", "28", "52", "72", "76", "80"]
+    },
+    {
+      "id": "33720",
+      "schematicId": "orchard",
+      "name": "Orchard",
+      "lat": 39.6134,
+      "lon": -104.89641,
+      "lines": ["E", "R", "T"],
+      "platformIds": ["25983", "34009"],
+      "departureRouteIds": ["101E", "101T", "107R"]
+    },
+    {
+      "id": "35364",
+      "schematicId": "88th",
+      "name": "Original Thornton–88th",
+      "lat": 39.858851,
+      "lon": -104.952449,
+      "lines": ["N"],
+      "platformIds": ["20517", "20829", "21936", "35250", "35251"],
+      "departureRouteIds": ["117N", "80", "88L", "92"]
+    },
+    {
+      "id": "33726",
+      "schematicId": "oxford",
+      "name": "Oxford–City of Sheridan",
+      "lat": 39.643421,
+      "lon": -105.004535,
+      "lines": ["C"],
+      "platformIds": ["24888", "24892", "25437"],
+      "departureRouteIds": ["101C", "101D", "51"]
+    },
+    {
+      "id": "34508",
+      "schematicId": "pecos-junction",
+      "name": "Pecos Junction",
+      "lat": 39.805421,
+      "lon": -105.003505,
+      "lines": ["B", "G"],
+      "platformIds": ["34543", "34544", "34546"],
+      "departureRouteIds": ["113B", "113G", "19"]
+    },
+    {
+      "id": "34502",
+      "schematicId": "peoria",
+      "name": "Peoria",
+      "lat": 39.766094,
+      "lon": -104.852057,
+      "lines": ["A", "R"],
+      "platformIds": [
+        "34471",
+        "34472",
+        "34495",
+        "34496",
+        "34497",
+        "34499",
+        "34738",
+        "34739",
+        "34744",
+        "34745",
+        "34746",
+        "34751"
+      ],
+      "departureRouteIds": ["107R", "121", "153", "37", "45", "A"]
+    },
+    {
+      "id": "34234",
+      "schematicId": "perry",
+      "name": "Perry",
+      "lat": 39.734568,
+      "lon": -105.040036,
+      "lines": ["W"],
+      "platformIds": ["33560", "33965"],
+      "departureRouteIds": ["103W"]
+    },
+    {
+      "id": "34240",
+      "schematicId": "red-rocks",
+      "name": "Red Rocks College",
+      "lat": 39.724954,
+      "lon": -105.149955,
+      "lines": ["W"],
+      "platformIds": ["33567", "33966"],
+      "departureRouteIds": ["103W"]
+    },
+    {
+      "id": "35245",
+      "schematicId": "ridgegate",
+      "name": "RidgeGate Parkway",
+      "lat": 39.51936,
+      "lon": -104.865365,
+      "lines": ["E", "R"],
+      "platformIds": ["35211", "35212"],
+      "departureRouteIds": ["101E", "107R"]
+    },
+    {
+      "id": "34235",
+      "schematicId": "sheridan",
+      "name": "Sheridan",
+      "lat": 39.735028,
+      "lon": -105.053634,
+      "lines": ["W"],
+      "platformIds": ["33561", "33967", "33968", "33969"],
+      "departureRouteIds": ["103W", "51"]
+    },
+    {
+      "id": "sky-ridge",
+      "schematicId": "sky-ridge",
+      "name": "Sky Ridge",
+      "lat": 39.532268,
+      "lon": -104.869854,
+      "lines": ["E", "R"],
+      "platformIds": ["35204", "35205", "35357"],
+      "departureRouteIds": ["101E", "107R"]
+    },
+    {
+      "id": "33721",
+      "schematicId": "southmoor",
+      "name": "Southmoor",
+      "lat": 39.648898,
+      "lon": -104.915046,
+      "lines": ["E", "T"],
+      "platformIds": [
+        "18673",
+        "25978",
+        "25985",
+        "26302",
+        "26303",
+        "26304",
+        "26312",
+        "26317",
+        "34011"
+      ],
+      "departureRouteIds": ["101E", "101T", "105", "35", "40", "46", "65"]
+    },
+    {
+      "id": "35365",
+      "schematicId": "104th",
+      "name": "Thornton Crossroads–104th",
+      "lat": 39.881986,
+      "lon": -104.940968,
+      "lines": ["N"],
+      "platformIds": ["13960", "15013", "15292", "35252", "35253"],
+      "departureRouteIds": ["104L", "117N", "93L"]
+    },
+    {
+      "id": "33727",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 39.754338,
+      "lon": -105.00214,
+      "lines": ["A", "B", "C", "E", "G", "N", "W"],
+      "platformIds": [
+        "10101",
+        "25430",
+        "25434",
+        "33646",
+        "33647",
+        "34310",
+        "34311",
+        "34312",
+        "34313",
+        "34314",
+        "34315",
+        "34316",
+        "34319",
+        "34321",
+        "34322",
+        "34323",
+        "34324",
+        "34325",
+        "34326",
+        "34327",
+        "34328",
+        "34329",
+        "34330",
+        "34331",
+        "34343",
+        "34344",
+        "34384",
+        "34385",
+        "34667",
+        "34668",
+        "34756",
+        "34780",
+        "34781",
+        "34782",
+        "50101",
+        "50104"
+      ],
+      "departureRouteIds": [
+        "0",
+        "101C",
+        "101E",
+        "103W",
+        "113B",
+        "113G",
+        "117N",
+        "120X",
+        "15",
+        "15L",
+        "19",
+        "23",
+        "83L",
+        "9",
+        "A",
+        "FF1",
+        "FF2",
+        "FF3",
+        "FMR",
+        "FREE",
+        "LD1",
+        "LX2"
+      ]
+    },
+    {
+      "id": "33722",
+      "schematicId": "university-of-denver",
+      "name": "University of Denver",
+      "lat": 39.684914,
+      "lon": -104.964677,
+      "lines": ["E", "T"],
+      "platformIds": ["25981", "26299", "26307", "34014"],
+      "departureRouteIds": ["101E", "101T", "24"]
+    },
+    {
+      "id": "34549",
+      "schematicId": "westminster",
+      "name": "Westminster",
+      "lat": 39.823124,
+      "lon": -105.027939,
+      "lines": ["B"],
+      "platformIds": ["34560", "34561", "34701", "34702", "34703"],
+      "departureRouteIds": ["113B", "31", "72"]
+    },
+    {
+      "id": "34504",
+      "schematicId": "wheat-ridge-ward",
+      "name": "Wheat Ridge–Ward",
+      "lat": 39.789544,
+      "lon": -105.13327,
+      "lines": ["G"],
+      "platformIds": ["34510", "34511", "34515", "34517", "34518"],
+      "departureRouteIds": ["113G", "44", "72"]
+    },
+    {
+      "id": "33723",
+      "schematicId": "yale",
+      "name": "Yale",
+      "lat": 39.668779,
+      "lon": -104.927566,
+      "lines": ["E", "T"],
+      "platformIds": ["25979", "26132", "34012"],
+      "departureRouteIds": ["101E", "101T", "46"]
+    }
+  ]
+}

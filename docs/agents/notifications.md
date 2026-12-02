@@ -125,8 +125,8 @@ opens or they have an outstanding delivery.
 Workers persist one recipient cursor per scheduled cadence in the notification
 database. A bounded page of at most 50 candidates starts at that cursor, and
 the first candidate's agency runs alone before the remaining agencies run concurrently. Within each agency, locales follow the selected recipient order so a fixed locale order cannot consume every tick's budget. Each invocation advances the cursor
-by the number of recipients that finish evaluation, with a one-position
-fallback when none finish. For a day after the oldest was delivered, a recipient
+by the number of recipients that finish evaluation, which is when their late
+pass finishes, with a one-position fallback when none finish. For a day after the oldest was delivered, a recipient
 selected only for outstanding trips-only rows, outside a commute window, fills a
 page slot nobody else needs and does not count toward the cursor. After that
 they take turns like any other candidate, so those rows are still closed. This
@@ -134,6 +134,14 @@ keeps repeated fully deferred runs moving through the recipient order.
 Outstanding `active_sent` deliveries for selected recipients are loaded in one
 agency-scoped batch query rather than one query per recipient. Terminal history
 remains available to diagnostics for 30 days after recovery.
+
+Outstanding [rule-raised rows](#policy-and-transport-checks) never make a
+recipient a candidate or an agency polled, any more than debts do, and a
+recipient held only by the two is read after all other work. After the run's
+rule-raised sends, before the same limit and on what is left of the budgets, the
+run takes such agencies one at a time, rotating which goes first, and reads and
+writes only those recipients' rule-raised rows. That sends their rule-raised
+all-clears and retires their rows.
 
 `getActiveSubscriptions` prunes registrations whose `updated_at` is older than
 365 days, tombstones whose `deleted_at` is older than 365 days, expired claims,
@@ -191,14 +199,23 @@ tombstone and deletes the subscription. An expired endpoint uses the tombstone
 and delete pair; its claim expires with the short lease. Rejected, failed, or
 budget-deferred attempts return unused capacity. Exhausted work fails before
 transport; later invocations retry with fresh capacity and rotate recipients.
-Each agency read sends every recipient's current severe alerts first, then their
-late pushes and all-clears. It saves its other ledger changes in one batched
-write, and holds one query for it that any push may borrow and the next unspent
-query replaces. A run that stops early records every push it did not reach as
-`push_owed`. If another consumer takes every query before one can be held, or
-storage fails, a later read records what it can still see. This bounds query
-count, not CPU or daily row quotas. A complete live source snapshot remains live
-when recipient work is deferred.
+Every agency's current severe alerts go out before any agency's late pushes and
+all-clears. Each agency read sends every recipient's current severe alerts, then
+hands its late pushes, all-clears and ledger write to the scheduler. The scheduler
+plays these in turn once every agency has finished its current alerts, ahead of
+absence marks, debts, trips-only sends, rule-raised sends and station work. The agency saves its
+other ledger changes in one batched write after its own late pass, and holds one
+query for it that any push may borrow and the next unspent query replaces. Another
+agency's current alert may borrow that held query too, so it never cuts one off,
+unless the batch holds a debt row, an owed row, a rule-raised row or a lapse mark,
+saved or still to come: losing those would lose an all-clear or an owed push, so that query stays.
+A late push borrows only its own agency's. A run that stops early records every
+push it did not reach as `push_owed`. If another consumer takes every query before
+one can be held, or storage fails, a later read records what it can still see.
+An agency's `complete` diagnostic and summary follow its late pass and count its
+late pushes and all-clears. This bounds query count, not CPU or daily row
+quotas. A complete live source snapshot remains live when recipient work is
+deferred.
 
 Claim acquisition checks persisted retry time as well as the delivery ledger,
 so an older subscription snapshot held by another agency cannot bypass backoff.
@@ -239,6 +256,11 @@ outside a commute window; it preserves the last accepted push's `delivered_at`
 and does not mean a recovery notification was sent. For accepted sends,
 `delivered_at` is the evaluator's supplied time; the push diagnostic's
 `observedAt` is the response observation time.
+
+An `incident_key` ending `-w`, on a row whose `alert_id` starts `raised:`, is a
+notice that only a `raisesOnly` manifest rule rates severe. See
+[rule-raised notices](#policy-and-transport-checks) before reading a missing push
+or a late all-clear as a fault.
 
 Observe current Worker events with `bunx wrangler tail`. Historical events may
 require separate dashboard access under the Worker's Observability/trigger
@@ -286,7 +308,7 @@ fast run fails at once. Taking and releasing the lease each write one row, at
 most 3,072 rows a day for 1,440 fast and 96 slow runs, besides the cursor row
 the advance already wrote, and refused slow attempts add at most 864. A
 self-hosted process takes no lease because its overlapping ticks already share
-one cycle in flight, outside which only trips-only sends run. Delivery claims
+one cycle in flight, outside which only trips-only and rule-raised sends run. Delivery claims
 still guard each send.
 
 **Commute windows after a wait.** A window counts as open if it was open when the
@@ -355,6 +377,34 @@ waited claims priority over the next fast tick, which then reads the feed late
 and can lose a short suspension. Trips-only sends resume at the next tick. A run
 whose other work or ledger writes take longer can still overlap the next tick.
 
+**Rule-raised notices give way.** A notice that only a `raisesOnly` rule rates
+severe, and names more than trips, has an incident key ending `-w` and a row of
+its own, named `raised:<upstream ID>`, so it never replaces, suppresses, holds or
+answers for another incident's row. Its pushes, all-clears and ledger writes go
+the way trips-only ones do: queued until every agency in the run has finished
+its other sends and bookkeeping, then one per recipient in turn, on what is left
+of the query and subrequest budgets, never owed, and with the same start limit,
+counted from the tick and zero where the slow cron also fires. A self-hosted
+process runs them apart from the cycle. A recipient's failure in one kind
+never ends the other kind's sends. A rejected rule-raised send counts no retry
+or failure and ends that recipient's rule-raised sends for the run. A
+`Retry-After` delays all that recipient's pushes until the stated time and no
+longer. A 429 without one, or no answer, holds just their rule-raised sends for
+two minutes. An accepted one leaves the retry state alone. Every ordinary row
+reads the notice as the rules without `raisesOnly` do, except that while it is
+severe and reaches what an ordinary row's all-clear names, that all-clear
+waits. A raised network notice, or one naming a station the row speaks for,
+reaches it too.
+
+Rule-raised rows stay apart from trips-only rows, station rows and debts. A push
+that replaces a notice's row under the same ID leaves no debt for a rule-raised
+row, and none of the other kinds waits on, carries, pays or answers for one, nor
+it for them. A rule-raised all-clear is closed silently only by an ordinary or
+rule-raised all-clear of its own target. A recipient held only by rule-raised
+rows, or those and debts, is no candidate, takes no page place, locale run or
+ledger read, and is read after everything else, like one held only by debts, on
+what the limit leaves. Their rows still close, retire and time out there.
+
 A recipient keeps one row per notice ID. One whose active row for that ID is
 from before the notice named only trips gets no trips-only push under it, so
 the older line or route still gets its all-clear. The store also refuses to
@@ -381,6 +431,13 @@ and Myanmar text has no spaces, so it bounds an ID too ("地铁D线暂停").
 An English contraction ending is no route, so "don't" never names `T` and
 "it's" never `S`. French elision before an ID still matches ("l'S"). Matching
 ignores case, so a plain "a" or "I" still matches routes `A` and `I`.
+
+An ID that is also a common word, such as RTD's `AT` for the preposition "at",
+matches any "at" in a notice's text. An agency lists such IDs in
+`routeIdNormalization.caseSensitiveRouteIds`. A listed ID then names a route
+only as a whole word in its own case ("AT service suspended", "Routes 15 and AT
+detoured"), never "Change at Orchard Station". The list applies to that agency's
+public route IDs alone, and every other ID keeps the matching above.
 
 A severe equipment notice whose source denies stop scope and lists no stop also
 matches a followed station its title names, while that station's card reads "No
@@ -570,7 +627,7 @@ disruptions that silence other rows, and sends it afterwards.
 
 A severe push that backoff, a rejection, a refused claim or an exhausted query
 budget kept from a recipient inside the commute window is recorded as
-`push_owed`, unless its notice names only trips. Its `alert_id` reads
+`push_owed`, unless its notice names only trips or is rule-raised. Its `alert_id` reads
 `owed:<incident key>:<upstream ID>`. A later read sends it, after every
 recipient's current severe alerts and once any backoff has passed, while its
 notice is still published, even if it no longer rates severe. A partial read
@@ -626,9 +683,10 @@ ones included, may still affect what it names. Otherwise it is titled "Service
 Update" and says the severe disruption has ended but delays may remain. A row
 with a line or route counts a notice reaching it, any network notice, and a
 trip-only notice naming no route or line. A line row also counts a notice that
-names no line but names one of the recipient's favourite stations. A row with no
+names one of the recipient's favourite stations, whatever lines it names, but only for
+its wording: a debt row's wait counts such a notice only when it names no line. A row with no
 line or route counts a notice matching any favourite. Upcoming and accessibility
-notices do not count. A severe notice reaching the line or route holds the
+notices and declared standing reminders do not count. A severe notice reaching the line or route holds the
 all-clear, so no wording announces a second severe disruption. The wording never
 changes whether or when an all-clear is sent.
 
@@ -671,6 +729,14 @@ without `partialOnFailure`, a proxy's `Warning` for a last good copy, an
 outdated board, an empty feed that should never be empty, and partial output
 from a source that does not declare partial coverage. Check for these when the
 app has alerts but the evaluator suppresses the snapshot.
+
+The one ledger change on a stale read is an empty board from `emptyIsStale`
+sources that all answered. It sends nothing and holds each delivered row by
+recording `lapsed_since`, as for a notice that has left the feed. A notice
+published again then pushes again, and the held rows keep their all-clears, which
+go out once no published notice reaches their target. A notice that stays gone
+recovers on the next live read, even if it returned under a new ID and then moved
+to another line. A second empty read rewrites nothing.
 
 An accepted request has a 60-second TTL. If the device is unreachable until after
 that lifetime, the message may expire despite an `active_sent` ledger row. HTTP
@@ -715,7 +781,9 @@ so it cannot suppress that incident when it returns.
 Push rejection state lives in `push_subscription_retry_state`, separate from
 accepted delivery history. Each subscription has a consecutive retry count, a
 consecutive hard-failure count, and a `retry_at` time. A rejected trips-only
-send counts here only on a 429 or a `Retry-After` (see above). Every other
+send counts here only on a 429 or a `Retry-After`, a rejected rule-raised
+one only on a `Retry-After`, which holds the wait without counting a retry (see
+above). Every other
 rejected send adds to the retry count and, with the exception below, waits: two
 minutes after the first failure, doubling to a one-hour cap. A `Retry-After`
 header on any rejected status, 503 included, can only lengthen that wait, up to

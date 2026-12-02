@@ -525,6 +525,42 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
   });
 });
 
+describe("whole-word route ids", () => {
+  const normalization = {
+    wholeWordRouteIds: true,
+    aliases: { "RED SATURDAY": "RED", REDHOPPER: "RED" },
+  };
+  const attributed = (title: string) =>
+    makeAlert({ title, description: "", affectedRouteIds: ["BLUE"] });
+
+  it.each([
+    ["a word containing it", "Service reduced and detour required", "RED", false],
+    ["a word starting with it", "Stops linked to the library", "LINK", false],
+    ["a word ending with it", "Evergreen Court closed", "GREEN", false],
+    ["a glued number", "Gate RED2 closed", "RED", false],
+    ["the word itself", "Red buses detoured", "RED", true],
+    ["punctuation around it", "Detour (Red/Blue)", "RED", true],
+    ["a variant folded to it", "Red buses detoured", "RED SATURDAY", true],
+    ["a variant word that folds to it", "Redhopper buses detoured", "RED", true],
+    ["its plural", "All Reds detoured", "RED", true],
+    ["a plural ending in es", "Both Oranges detoured", "ORANGE", true],
+    ["a plural adding es", "Both Redes detoured", "RED", true],
+    ["a plural of a folded variant", "Stop closed for Redhoppers", "RED", true],
+    ["its possessive", "Red's stop closed", "RED", true],
+    ["its curly possessive", "Redhopper’s stop closed", "RED", true],
+    ["a capitalised glued word", "Stop closed for RedExpress riders", "RED", true],
+    ["a word that only ends like a plural", "Boards altered across town", "RED", false],
+  ])("treats %s: '%s' for route %s -> %s", (_, title, routeId, shouldMatch) => {
+    const matched = matchAlertsForSubscribedRoute(routeId, [attributed(title)], normalization);
+    expect(matched.length > 0).toBe(shouldMatch);
+  });
+
+  it("matches a variant subscription through the folded attribution", () => {
+    const alert = makeAlert({ title: "Notice", affectedRouteIds: ["RED"] });
+    expect(matchAlertsForRoute("RED SATURDAY", [alert], normalization)).toEqual([alert]);
+  });
+});
+
 describe("matchAlertsForSubscribedRoute (notification-seam rescue)", () => {
   it("matches an attributed alert whose structured tokens cover the queried route", () => {
     const alerts = [

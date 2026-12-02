@@ -55,7 +55,11 @@ import { createStationTimetablesStationsSource } from "./stationTimetables/stati
 import { createFerrySailingStationsSource } from "./ferrySailings/ferrySailingSource";
 import { decodeStationTripUpdates, readStationCallStatus } from "./stationTripDecoder";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
-import { dropsScheduleOnlyPredictions, fetchTrackedTripIds } from "./trackedTrips";
+import {
+  dropsScheduleOnlyPredictions,
+  fetchTrackedTripIds,
+  trackedFixMaxAgeMs,
+} from "./trackedTrips";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 import { fetchTmixStationArrivals, inferTmixCallDirection } from "./tmix/tmixRealtimeSource";
 import { logger } from "~/infrastructure/logging/logger";
@@ -105,6 +109,13 @@ export interface GenericStationsSourceOptions {
  * Keep a decoded station snapshot across the 15-second client poll cadence.
  * An interval of 12s ensures client polls always revalidate with fresh data.
  */
+/** Every feed stop whose departures the station's card lists, platforms first. */
+function cardStopIds(station: SchematicStationIndexEntry): readonly string[] {
+  return station.departureStopIds
+    ? [...station.platformIds, ...station.departureStopIds]
+    : station.platformIds;
+}
+
 export const STATION_FEED_CACHE_TTL_MS = 12_000;
 export const STATION_FEED_FAILURE_TTL_MS = STATION_FEED_CACHE_TTL_MS;
 export const STATION_FEED_FETCH_ATTEMPTS = 3;
@@ -614,7 +625,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     opts.stations.flatMap((station) => [
       station.id,
       ...(station.schematicId ? [station.schematicId] : []),
-      ...station.platformIds,
+      ...cardStopIds(station),
     ]),
   );
   const relevantStopIds = declaredPlatformIds.size > 0 ? declaredPlatformIds : undefined;
@@ -688,6 +699,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           devProxyOrigin: opts.devProxyOrigin,
           getRoutesForTrips: opts.getRoutesForTrips,
           restrictToSeededTrips: opts.restrictToSeededTrips,
+          fixMaxAgeMs: trackedFixMaxAgeMs(tripFeeds),
           // A lost vehicle read hides tracked departures, so it retries like the trip read.
           attempts: STATION_FEED_FETCH_ATTEMPTS,
           retryDelayMs: STATION_FEED_RETRY_DELAY_MS,
@@ -730,7 +742,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                         stopLocations: tripFeed.completeTripUpdates
                           ? new Map(
                               opts.stations.flatMap((station) =>
-                                station.platformIds.map((id) => [id, station] as const),
+                                cardStopIds(station).map((id) => [id, station] as const),
                               ),
                             )
                           : undefined,
@@ -1204,9 +1216,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     );
   };
 
-  const dropsUndelayedTrips = opts.feeds.some(
+  const hidesRunningTrips = opts.feeds.some(
     (feed) =>
-      feed.kind === "trip_updates" && feed.scheduleOnlyPredictions === "drop-undelayed-trips",
+      feed.kind === "trip_updates" &&
+      (feed.scheduleOnlyPredictions === "drop-undelayed-trips" ||
+        feed.scheduleOnlyPredictions === "drop-untracked"),
   );
   const normalizeRouteId = (routeId?: string): string | undefined => {
     if (!routeId) return undefined;
@@ -1309,7 +1323,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       if (opts.getTripTerminals || opts.getDirectionsForTrips) {
         const wantedStops = new Set(
           stations.flatMap((station) => [
-            ...station.platformIds,
+            ...cardStopIds(station),
             station.id,
             station.schematicId ?? station.id,
           ]),
@@ -1458,7 +1472,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const turnaroundArrivals = new Map<string, number[]>();
 
     const stopKeys = [
-      ...station.platformIds,
+      ...cardStopIds(station),
       station.id,
       ...(station.schematicId ? [station.schematicId] : []),
     ];
@@ -1759,7 +1773,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       arrivals,
       arrivalsStale: arrivalsStale ? true : undefined,
       // Dropped trips still run, so every card says only tracked departures appear.
-      ...(dropsUndelayedTrips ? { livePredictionsOnly: true as const } : {}),
+      ...(hidesRunningTrips ? { livePredictionsOnly: true as const } : {}),
     };
   };
 

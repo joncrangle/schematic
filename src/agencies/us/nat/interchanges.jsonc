@@ -38,6 +38,23 @@
     ]
   },
   {
+    "id": "amtrak-caltrain-santaclaraamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Santa Clara Amtrak",
+        "feedStopIds": [
+          "SCC"
+        ]
+      },
+      {
+        "agencyId": "caltrain",
+        "stationName": "Santa Clara",
+        "stationId": "santa-clara"
+      }
+    ]
+  },
+  {
     "id": "amtrak-exo-rtl-via-saintlambert",
     "endpoints": [
       {
@@ -200,8 +217,28 @@
         "feedStopIds": [
           "f1b66338-7ec5-40b9-8b65-e0d9a2c98895"
         ]
+      },
+      {
+        "agencyId": "champaign-urbana-mtd",
+        "stationName": "Illinois Terminal",
+        "stationId": "illinois-terminal",
+        "feedStopIds": [
+          "IT:1",
+          "IT:2",
+          "IT:5"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "champaign-urbana-mtd": {
+        "dx": -120,
+        "dy": -30
+      },
+      "amtrak": {
+        "dx": 49.65,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-charlottesville",
@@ -253,8 +290,51 @@
         "feedStopIds": [
           "55b07fb1-b6da-4069-975d-e69d4278391a"
         ]
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "10101",
+          "25430",
+          "25434",
+          "33646",
+          "33647",
+          "34310",
+          "34311",
+          "34312",
+          "34314",
+          "34315",
+          "34319",
+          "34321",
+          "34325",
+          "34326",
+          "34327",
+          "34328",
+          "34329",
+          "34330",
+          "34343",
+          "34344",
+          "34384",
+          "34385",
+          "34667",
+          "34668",
+          "34781",
+          "34782"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "rtd-denver": {
+        "dx": 67.2,
+        "dy": 28
+      },
+      "amtrak": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-edmonds",
@@ -586,6 +666,11 @@
         "feedStopIds": [
           "SJC"
         ]
+      },
+      {
+        "agencyId": "caltrain",
+        "stationName": "San Jose Diridon",
+        "stationId": "san-jose-diridon"
       },
       {
         "agencyId": "flixbus-us",

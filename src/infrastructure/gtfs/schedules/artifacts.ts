@@ -36,6 +36,8 @@ export const ScheduleCatalogSchema = Schema.Struct({
     Id,
     Schema.Struct({
       sourceHash: Id,
+      /** First and last date any published calendar runs; outside them nothing can be matched. */
+      serviceDates: Schema.Struct({ from: DateId, to: DateId }),
       routes: Schema.Record(Id, Schema.Array(VersionedAssetReferenceSchema)),
     }),
   ),
@@ -81,6 +83,17 @@ export function serviceRunsOn(calendar: ServiceCalendar, id: string): boolean {
     id <= calendar.end &&
     calendar.days[(date.getUTCDay() + 6) % 7] === "1"
   );
+}
+export function publishedServiceDates(
+  calendars: Iterable<ServiceCalendar>,
+): { readonly from: string; readonly to: string } | undefined {
+  const dates: string[] = [];
+  for (const { start, end, days, exceptions } of calendars) {
+    if (start && end && days.includes("1")) dates.push(start, end);
+    for (const [date, type] of Object.entries(exceptions)) if (type === 1) dates.push(date);
+  }
+  dates.sort();
+  return dates.length ? { from: dates[0], to: dates[dates.length - 1] } : undefined;
 }
 export function gtfsSeconds(value: string): number | undefined {
   if (!/^\d{1,3}:[0-5]\d:[0-5]\d$/.test(value)) return undefined;

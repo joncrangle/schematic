@@ -60,9 +60,17 @@ function list(value: unknown, name: string): readonly unknown[] {
   return value;
 }
 
+/** A bare entity list publishes no header, so its entities stand in a minimal one. */
+function readDocument(bytes: Uint8Array, entityList: boolean): unknown {
+  const document = snakeKeys(JSON.parse(new TextDecoder().decode(bytes)));
+  return entityList
+    ? { header: { gtfs_realtime_version: "2.0" }, entity: list(document, "Entity list") }
+    : document;
+}
+
 /** A missing header or entity list is an unreadable feed, never an empty one. */
-function readMessage(bytes: Uint8Array) {
-  const message = fields(snakeKeys(JSON.parse(new TextDecoder().decode(bytes))), "Feed");
+function readMessage(bytes: Uint8Array, entityList = false) {
+  const message = fields(readDocument(bytes, entityList), "Feed");
   const header = fields(message.header, "Header");
   if (typeof header.gtfs_realtime_version !== "string")
     throw new Error("Header has no GTFS-RT version");
@@ -88,6 +96,11 @@ interface Shape {
   readonly [name: string]: readonly [field: number, kind: FieldKind];
 }
 
+/** Some publishers sign headings west of north, which would fail the whole vehicle feed. */
+function compassHeading(value: unknown): unknown {
+  return typeof value === "number" && value < 0 && value >= -180 ? value + 360 : value;
+}
+
 function encodeMessage(source: Fields, shape: Shape): number[] {
   const out: number[] = [];
   const lengthDelimited = (field: number, body: ArrayLike<number>) => {
@@ -96,7 +109,7 @@ function encodeMessage(source: Fields, shape: Shape): number[] {
     for (let index = 0; index < body.length; index++) out.push(body[index]!);
   };
   for (const [name, [field, kind]] of Object.entries(shape)) {
-    const value = source[name];
+    const value = name === "bearing" ? compassHeading(source[name]) : source[name];
     if (value === undefined) continue;
     if (kind === "string") {
       if (typeof value !== "string") throw new Error(`${name} is not text`);
@@ -231,8 +244,8 @@ function statedBounds(periods: unknown): unknown {
  * default and an unrecognized one fails the feed. Selector directions are dropped because a
  * serialized default of 0 would hide the other direction.
  */
-export function standardAlertPayload(bytes: Uint8Array): unknown {
-  const { header, entities } = readMessage(bytes);
+export function standardAlertPayload(bytes: Uint8Array, entityList = false): unknown {
+  const { header, entities } = readMessage(bytes, entityList);
   return {
     header,
     entity: entities.map((entity) => {

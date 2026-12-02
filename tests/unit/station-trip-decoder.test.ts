@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import * as Effect from "effect/Effect";
+import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
+import { prepareScheduledPredictions } from "~/infrastructure/realtime/scheduledPredictions";
 import { decodeStationTripUpdates } from "~/infrastructure/realtime/stationTripDecoder";
 import { encodeFeed, encodeSubwayTripUpdateEntity } from "../helpers/gtfs-rt-binary";
 
@@ -73,6 +76,62 @@ describe("station trip decoder", () => {
     expect(
       decodeStationTripUpdates(bytes, new Set(["6001"])).map((arrival) => arrival.stopId),
     ).toEqual(["6001"]);
+  });
+});
+
+describe("stop ID overrides", () => {
+  const bytes = encodeFeed(1_700_000_000, [
+    encodeSubwayTripUpdateEntity({
+      entityId: "unlisted",
+      tripId: "trip-a",
+      routeId: "6",
+      stopId: "UNLISTED",
+      arrivalTimeSec: 1_700_000_300,
+    }),
+    encodeSubwayTripUpdateEntity({
+      entityId: "listed",
+      tripId: "trip-b",
+      routeId: "6",
+      stopId: "LISTED",
+      arrivalTimeSec: 1_700_000_360,
+    }),
+  ]);
+
+  it.each([
+    [undefined, "LISTED"],
+    ["north", "north:LISTED"],
+  ])(
+    "reads a stop the static feed omits as its declared platform on both departure paths (namespace %s)",
+    async (idNamespace, platform) => {
+      const options = await Effect.runPromise(
+        prepareScheduledPredictions(bytes, {
+          idNamespace,
+          stopIdOverrides: { UNLISTED: "LISTED" },
+        }),
+      );
+      const stops = new Set([platform]);
+
+      expect(
+        decodeStationTripUpdates(bytes, stops, undefined, options).map((arrival) => arrival.stopId),
+      ).toEqual([platform, platform]);
+      expect(
+        decodeGtfsRealtimeSync(bytes, { ...options, stopIds: stops }).tripUpdates.map(
+          (update) => update.stopId,
+        ),
+      ).toEqual([platform, platform]);
+    },
+  );
+
+  it("leaves a stop alone when no override names it", async () => {
+    const options = await Effect.runPromise(
+      prepareScheduledPredictions(bytes, { stopIdOverrides: { OTHER: "LISTED" } }),
+    );
+
+    expect(
+      decodeStationTripUpdates(bytes, new Set(["UNLISTED"]), undefined, options).map(
+        (arrival) => arrival.stopId,
+      ),
+    ).toEqual(["UNLISTED"]);
   });
 });
 

@@ -758,7 +758,7 @@ describe("outstanding notification agency selection", () => {
     const prepare = db.prepare;
     let outstandingQuery = "";
     db.prepare = (query) => {
-      if (query.includes("AS debt_only")) outstandingQuery = query;
+      if (query.includes("AS leftover_only")) outstandingQuery = query;
       return prepare(query);
     };
     const repository = makeD1SubscriptionRepositoryService(db, {
@@ -1089,6 +1089,55 @@ describe.each(["memory", "sqlite"] as const)("a trips-only delivery (%s)", (adap
         expect(yield* repo.getDeliveriesForSubscriptions("fictional", [sub.id])).toMatchObject([
           { incidentKey: "v1-route", routeId: "A" },
         ]);
+      }).pipe(Effect.provide(layer)),
+    );
+  });
+});
+
+describe.each(["memory", "sqlite"] as const)("a push service's stated wait (%s)", (adapter) => {
+  it("is not shortened by a failure recorded for a send already in flight", async () => {
+    const { createMemorySubscriptionRepository } =
+      await import("~/infrastructure/storage/SubscriptionRepository");
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const layer =
+      adapter === "memory"
+        ? createMemorySubscriptionRepository()
+        : createD1SubscriptionRepository(await createMemoryD1(), {
+            fallbackTimezone: "America/Toronto",
+          });
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const sub = makeRecord();
+        yield* repo.upsertSubscription(sub);
+        const now = Date.now();
+        const claim = (incidentKey: string) => ({
+          agencyId: "fictional",
+          alertId: incidentKey,
+          incidentKey,
+          subscriptionId: sub.id,
+          locale: "en-CA" as const,
+          localeScope: "en-CA",
+          ownerToken: incidentKey,
+          claimedAt: now,
+          expiresAt: now + 30_000,
+          phase: "active" as const,
+        });
+        const inFlight = claim("v1-aa");
+        const limited = claim("v1-bb-w");
+        expect(yield* repo.claimDelivery(inFlight)).toBe(true);
+        expect(yield* repo.claimDelivery(limited)).toBe(true);
+        yield* repo.holdPushes(limited, now + 60 * 60_000);
+
+        for (const attemptedAt of [now, now + 1]) {
+          const failure = yield* repo.recordPushFailure(inFlight, {
+            attemptedAt,
+            hardFailure: false,
+            retryAfterAt: undefined,
+            firstRetryAtOnce: true,
+          });
+          expect(failure?.retryAt).toBe(now + 60 * 60_000);
+        }
       }).pipe(Effect.provide(layer)),
     );
   });

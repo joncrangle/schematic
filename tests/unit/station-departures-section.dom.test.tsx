@@ -211,6 +211,24 @@ describe("StationDeparturesSection", () => {
     expect(rows[1]?.querySelector('[aria-label="Line 57"]')).not.toBeNull();
   });
 
+  it("heads only the sections that have departures", async () => {
+    stubFetch([
+      { lineIds: ["R1"], lineName: "Daytime", arrivals: liveGroups[0].arrivals },
+      { lineIds: ["R2"], lineName: "Evening", arrivals: [] },
+      {
+        lineIds: ["R3"],
+        lineName: "Weekend",
+        arrivals: [{ directionId: 0, label: "Westbound", times: [] }],
+      },
+    ]);
+    render(() => <StationDeparturesSection agencyId="regional" stationId="campus" />);
+
+    // A lone listed section keeps its heading, so riders still see which line it is.
+    expect(await screen.findByText("Daytime")).toBeDefined();
+    expect(screen.queryByText("Evening")).toBeNull();
+    expect(screen.queryByText("Weekend")).toBeNull();
+  });
+
   it("does not imply no scheduled service when only tracked trains are predicted", async () => {
     stubFetch([{ lineIds: ["R1"], arrivals: [], livePredictionsOnly: true }]);
     render(() => <StationDeparturesSection agencyId="regional" stationId="campus" />);

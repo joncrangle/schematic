@@ -24,8 +24,11 @@ export interface PredictionIdentityOptions {
   readonly idNamespace?: string;
   readonly stopAliases?: ReadonlyMap<string, string>;
   readonly scheduledStops?: ReadonlyMap<string, ScheduledStopTime>;
-  /** Present only for a feed that drops timetable repeats on trips absent from this set. */
+  /** Present only for a feed that drops unproven calls on trips absent from this set. */
   readonly trackedTripIds?: ReadonlySet<string>;
+  readonly coversServiceDate?: ScheduledStopLookup["coversServiceDate"];
+  /** Present only for a feed whose unproven calls drop without a timetable comparison. */
+  readonly dropUntrackedCalls?: true;
   /** Present only for a feed whose trips need a stated delay to count as live. */
   readonly dropUndelayedTrips?: true;
 }
@@ -95,7 +98,8 @@ function lacksLiveEvidence(
     !missesPublishedSchedule(stop.departure)
   );
 }
-function repeatsTimetable(
+/** True for a repeat of the timetable, or a call no published timetable could rule one out for. */
+function mayRepeatTimetable(
   stop: ReturnType<typeof readLiveStopUpdate>,
   event: NonNullable<ReturnType<typeof absoluteEvent>>,
   trip: ReturnType<typeof decodeTripDescriptor>,
@@ -118,8 +122,9 @@ function repeatsTimetable(
         : (scheduled?.arrivalTime ?? scheduled?.departureTime);
   }
   return (
-    scheduledTime !== undefined &&
-    Math.abs(event.predictedTime! - scheduledTime) <= SCHEDULE_ECHO_TOLERANCE_MS
+    options.coversServiceDate?.(event.predictedTime!, trip.startDate, scheduledTime) === false ||
+    (scheduledTime !== undefined &&
+      Math.abs(event.predictedTime! - scheduledTime) <= SCHEDULE_ECHO_TOLERANCE_MS)
   );
 }
 export function liveStopPrediction(
@@ -136,7 +141,7 @@ export function liveStopPrediction(
   if (absolute) {
     if (
       lacksLiveEvidence(stop, trip.tripId, options) &&
-      repeatsTimetable(stop, absolute, trip, options)
+      (options.dropUntrackedCalls || mayRepeatTimetable(stop, absolute, trip, options))
     )
       return undefined;
     return {
@@ -174,13 +179,15 @@ export function liveStopPrediction(
     : undefined;
 }
 export interface SchedulePreparationOptions extends PredictionIdentityOptions {
-  readonly scheduleOnlyPredictions?: "drop" | "drop-undelayed-trips";
+  readonly scheduleOnlyPredictions?: "drop" | "drop-untracked" | "drop-undelayed-trips";
+  readonly dropOutsideScheduleDates?: true;
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
   readonly emptyTripUpdates?: "error";
   readonly tripRoutes?: ReadonlyMap<string, import("~/domain/surface/boarding").TripRoute>;
   readonly idNamespace?: string;
   readonly predictionTimeSource?: "static-with-delay";
   readonly stopIdAliases?: "static-code";
+  readonly stopIdOverrides?: Readonly<Record<string, string>>;
   readonly getScheduledStopTimes?: ScheduledStopLookup;
   readonly getSourceAgencyScope?: SourceAgencyScopeLookup;
   readonly stopIds?: ReadonlySet<string>;
@@ -226,6 +233,12 @@ export function prepareScheduledPredictions(
           stopAliases.set(alias, candidates[0]);
       }
     }
+    // An explicit override outranks a public stop code that happens to match.
+    for (const [published, stopId] of Object.entries(options.stopIdOverrides ?? {}))
+      stopAliases.set(
+        namespaceFeedId(published, options.idNamespace),
+        namespaceFeedId(stopId, options.idNamespace),
+      );
     const identity = {
       completeTripUpdates: options.completeTripUpdates,
       stopSequenceZero: options.stopSequenceZero,
@@ -235,12 +248,19 @@ export function prepareScheduledPredictions(
       stopAliases,
       tripDirectionExtension: options.tripDirectionExtension,
       trackedTripIds: options.trackedTripIds,
+      coversServiceDate: options.dropOutsideScheduleDates
+        ? options.getScheduledStopTimes?.coversServiceDate
+        : undefined,
       ...(options.scheduleOnlyPredictions === "drop-undelayed-trips"
         ? { dropUndelayedTrips: true as const }
         : {}),
+      ...(options.scheduleOnlyPredictions === "drop-untracked"
+        ? { dropUntrackedCalls: true as const }
+        : {}),
     };
     const delayOnly = options.predictionTimeSource === "static-with-delay";
-    if (!delayOnly && !options.trackedTripIds) return identity;
+    const comparesTimetable = options.trackedTripIds !== undefined && !identity.dropUntrackedCalls;
+    if (!delayOnly && !comparesTimetable) return identity;
     if (delayOnly && !options.getScheduledStopTimes)
       return yield* Effect.fail(new Error("Static schedule resolver unavailable"));
     const requests = yield* Effect.try(() => {
@@ -287,7 +307,8 @@ export function prepareScheduledPredictions(
               if (stop.relationship !== "SCHEDULED") continue;
               const absolute = absoluteEvent(stop);
               const needsTimetable = absolute
-                ? absolute.scheduledTime === undefined &&
+                ? comparesTimetable &&
+                  absolute.scheduledTime === undefined &&
                   lacksLiveEvidence(stop, trip.tripId, identity)
                 : delayOnly && (stop.arrival?.hasDelay || stop.departure?.hasDelay);
               if (!needsTimetable) continue;

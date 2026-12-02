@@ -314,6 +314,44 @@ describe("agency contract schemas", () => {
       expect(() => Schema.decodeUnknownSync(AlertSourceSchema)(source)).toThrow();
     },
   );
+  it.each([
+    { scheduleOnlyPredictions: undefined, accepted: false },
+    { scheduleOnlyPredictions: "drop-undelayed-trips", accepted: false },
+    { scheduleOnlyPredictions: "drop", accepted: true },
+  ])(
+    "accepts the schedule-date rule only beside drop ($scheduleOnlyPredictions)",
+    ({ scheduleOnlyPredictions, accepted }) => {
+      const feed = {
+        kind: "trip_updates" as const,
+        url: "https://feeds.example.test/trip-updates",
+        format: "protobuf" as const,
+        dropOutsideScheduleDates: true,
+        ...(scheduleOnlyPredictions ? { scheduleOnlyPredictions } : {}),
+      };
+      expect(Schema.is(RealtimeFeedConfigSchema)(feed)).toBe(accepted);
+    },
+  );
+  const overrideFeed = (stopIdOverrides: Record<string, string>) => ({
+    kind: "trip_updates" as const,
+    url: "https://feeds.example.test/gtfs-rt",
+    format: "protobuf" as const,
+    stopIdOverrides,
+  });
+  it.each<Record<string, string>>([{ A: "B" }, { A: "B", C: "B" }])(
+    "accepts stop ID overrides %j",
+    (overrides) => {
+      const feed = overrideFeed(overrides);
+      expect(Schema.decodeUnknownSync(RealtimeFeedConfigSchema)(feed)).toEqual(feed);
+    },
+  );
+  it.each<Record<string, string>>([{ A: "B", B: "C" }, { A: "A" }])(
+    "rejects stop ID overrides %j that target another override",
+    (overrides) => {
+      expect(() =>
+        Schema.decodeUnknownSync(RealtimeFeedConfigSchema)(overrideFeed(overrides)),
+      ).toThrow();
+    },
+  );
   it.each(realtimeFeedsFixture)("decodes feed config $url through the contract", (feed) => {
     expect(Schema.decodeUnknownSync(RealtimeFeedConfigSchema)(feed)).toEqual(feed);
   });
@@ -525,7 +563,20 @@ describe("agency contract schemas", () => {
     });
   });
 
+  it("keeps the effects an alert interpretation rule excludes", () => {
+    const rule = {
+      match: { textIncludes: ["closed"], excludeEffects: ["ACCESSIBILITY_ISSUE"] },
+      result: { kind: "suspension", severity: "severe" },
+    };
+
+    expect(Schema.decodeUnknownSync(AlertInterpretationRuleSchema)(rule).match).toEqual(rule.match);
+  });
+
   it.each([
+    [
+      "only excluded effects",
+      { match: { excludeEffects: ["DETOUR"] }, result: { kind: "delay", severity: "degraded" } },
+    ],
     ["empty matcher", { match: {}, result: { kind: "delay", severity: "degraded" } }],
     [
       "sourceValue without sourceField",
@@ -921,6 +972,20 @@ describe("agency contract schemas", () => {
             platformIds: [],
           },
         ],
+      }),
+    ],
+    [
+      "departure stop alias for an undeclared station",
+      (schematic: ReturnType<typeof makeMinimalSchematic>) => ({
+        ...schematic,
+        departureStopAliases: { "code:10": "missing" },
+      }),
+    ],
+    [
+      "departure stop alias that names a station",
+      (schematic: ReturnType<typeof makeMinimalSchematic>) => ({
+        ...schematic,
+        departureStopAliases: { Alpha: "alpha" },
       }),
     ],
     [

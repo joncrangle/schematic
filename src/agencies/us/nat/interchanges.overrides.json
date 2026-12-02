@@ -1,5 +1,5 @@
 {
-  "boardingIdentityAgencyIds": ["fairfax-connector", "lynx"],
+  "boardingIdentityAgencyIds": ["champaign-urbana-mtd", "fairfax-connector", "lynx", "rtd-denver"],
   "hubs": [
     {
       "id": "amtrak-fairfax-connector-burkecentre",
@@ -29,6 +29,34 @@
           "stationId": "franconia-springfield",
           "stationName": "Franconia-Springfield Metro"
         }
+      ]
+    },
+    {
+      "id": "amtrak-flixbus-us-sanjose",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "San Jose", "feedStopIds": ["SJC"] },
+        {
+          "agencyId": "caltrain",
+          "stationId": "san-jose-diridon",
+          "stationName": "San Jose Diridon"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "San Jose Diridon Station",
+          "feedStopIds": ["229b2dc8-6a3d-4659-9e9a-80b25561f5a0"]
+        }
+      ]
+    },
+    {
+      "id": "amtrak-flixbus-us-denver",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationId": "denver", "stationName": "Denver" },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Denver Union Station Bus Concourse",
+          "feedStopIds": ["55b07fb1-b6da-4069-975d-e69d4278391a"]
+        },
+        { "agencyId": "rtd-denver", "stationId": "union-station", "stationName": "Union Station" }
       ]
     },
     {
@@ -241,6 +269,29 @@
           "feedStopIds": ["331059", "331100", "331601", "331615", "331616"]
         }
       ]
+    },
+    {
+      "id": "amtrak-flixbus-us-champaignurbana",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationId": "champaign-urbana",
+          "stationName": "Champaign–Urbana"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Champaign Intermodal Trans Ctr",
+          "feedStopIds": ["f1b66338-7ec5-40b9-8b65-e0d9a2c98895"]
+        },
+        {
+          "agencyId": "champaign-urbana-mtd",
+          "stationId": "illinois-terminal",
+          "stationName": "Illinois Terminal"
+        }
+      ],
+      "badgeOffsets": {
+        "champaign-urbana-mtd": { "dx": -120, "dy": -30 }
+      }
     }
   ],
   "exclusions": [

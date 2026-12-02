@@ -78,6 +78,10 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
     groups()?.some((group) => group.arrivals.some((row) => row.times.length > 0)) ?? false;
   const isStale = () => groups()?.some((group) => group.arrivalsStale === true) ?? false;
   const livePredictionsOnly = () => groups()?.some((group) => group.livePredictionsOnly) ?? false;
+  // A heading with nothing under it only buries the sections that have departures.
+  const listedGroups = createMemo(
+    () => groups()?.filter((group) => group.arrivals.some((row) => row.times.length > 0)) ?? [],
+  );
 
   return (
     <div data-testid="station-departures-section" class="flex flex-col gap-1.5">
@@ -124,7 +128,7 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
             </span>
           }
         >
-          <For each={groups() ?? []}>
+          <For each={listedGroups()}>
             {(group) => {
               const showGroupHeader = () => (groups()?.length ?? 0) > 1;
 

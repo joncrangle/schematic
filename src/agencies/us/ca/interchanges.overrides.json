@@ -1,6 +1,66 @@
 {
-  "hubs": [],
-  "exclusions": [],
+  "hubs": [
+    {
+      "id": "bart-samtrans-millbrae",
+      "endpoints": [
+        {
+          "agencyId": "bart",
+          "stationId": "millbrae",
+          "stationName": "Millbrae"
+        },
+        {
+          "agencyId": "caltrain",
+          "stationId": "millbrae",
+          "stationName": "Millbrae"
+        },
+        {
+          "agencyId": "samtrans",
+          "stationId": "millbrae",
+          "stationName": "Millbrae Transit Center",
+          "feedStopIds": ["336623", "336624", "336627", "336628", "336629", "340125", "340126"]
+        }
+      ],
+      "badgeOffsets": {
+        "caltrain": {
+          "dx": 80,
+          "dy": 0,
+          "layout": "vertical"
+        }
+      }
+    },
+    {
+      "id": "caltrain-samtrans-paloalto",
+      "badgeOffsets": {
+        "caltrain": {
+          "dx": 80,
+          "dy": 0
+        }
+      }
+    },
+    {
+      "id": "caltrain-samtrans-redwoodcity",
+      "badgeOffsets": {
+        "caltrain": {
+          "dx": 80,
+          "dy": 0
+        }
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "caltrain",
+        "stationId": "san-francisco",
+        "stationName": "San Francisco"
+      },
+      "right": {
+        "agencyId": "flixbus-us",
+        "stationName": "San Francisco",
+        "feedStopIds": ["46589f71-1e02-4832-9261-cd7904ace0e7"]
+      }
+    }
+  ],
   "isolated": [
     { "agencyId": "bart", "stationName": "Embarcadero", "stationId": "embarcadero" },
     { "agencyId": "bart", "stationName": "Montgomery Street", "stationId": "montgomery-street" },
