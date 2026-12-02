@@ -269,6 +269,11 @@ const routeTokenPattern = createPatternCache((key) => {
   return new RegExp(`${start}${key}${end}`, "gimu");
 });
 
+// A declared id matches only a whole word in its own case, so "AT" is not the preposition "at".
+const caseSensitiveWordPattern = createPatternCache(
+  (key) => new RegExp(`(?<!${WORD_CHAR})${key}(?!${WORD_CHAR})`, "u"),
+);
+
 /**
  * Text-pattern matcher linking alerts to a surface route for ROUTE CHIPS and
  * banners. Alerts carrying structured `routeIds` attribution (populated at
@@ -383,6 +388,11 @@ function matchRouteAlerts(
       text.includes("escalator") ||
       text.includes("accessibility alert")
     ) {
+      continue;
+    }
+
+    if (routeIdNormalization?.caseSensitiveRouteIds?.includes(routeNum)) {
+      if (caseSensitiveWordPattern(routeNum).test(published)) matching.push(alert);
       continue;
     }
 

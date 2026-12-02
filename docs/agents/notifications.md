@@ -420,6 +420,13 @@ An English contraction ending is no route, so "don't" never names `T` and
 "it's" never `S`. French elision before an ID still matches ("l'S"). Matching
 ignores case, so a plain "a" or "I" still matches routes `A` and `I`.
 
+An ID that is also a common word, such as RTD's `AT` for the preposition "at",
+matches any "at" in a notice's text. An agency lists such IDs in
+`routeIdNormalization.caseSensitiveRouteIds`. A listed ID then names a route
+only as a whole word in its own case ("AT service suspended", "Routes 15 and AT
+detoured"), never "Change at Orchard Station". The list applies to that agency's
+public route IDs alone, and every other ID keeps the matching above.
+
 A severe equipment notice whose source denies stop scope and lists no stop also
 matches a followed station its title names, while that station's card reads "No
 Service" with the notice on it. The card is read from the snapshot's current

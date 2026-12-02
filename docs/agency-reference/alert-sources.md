@@ -835,6 +835,12 @@ These run after decoding, for direct and daemon sources alike:
   and suffixed IDs the rules don't fold (`redstops`, `Redbound`), because a
   capital after another capital starts no word. A street or place sharing the
   name still matches.
+- **`routeIdNormalization.caseSensitiveRouteIds`** lists public route IDs that are
+  also common words in the operator's language, such as `AT`, whose text
+  fallback otherwise matches the preposition in every notice. A listed ID matches
+  only as a whole word in its own case, so "AT service suspended" names the route
+  and "Change at Orchard Station" does not. Declare it only after a live capture
+  shows the false matches; other IDs and agencies are unchanged.
 - **`routeIdNormalization.aliases`** maps raw route tokens to canonical IDs for
   alert route scope and stop targets. `routeLineMap` handles line attribution
   (see [the manifest page](manifest.md#mapping-feed-routes-to-schematic-lines)).

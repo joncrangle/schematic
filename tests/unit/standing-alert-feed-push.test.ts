@@ -1,5 +1,6 @@
 import { Effect, Layer } from "effect";
-import { expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
+import type { RouteIdNormalization } from "~/agencies/types";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import {
@@ -15,15 +16,21 @@ import { encodeAlertEntity, encodeFeed } from "../helpers/gtfs-rt-binary";
 
 const NOW = Date.parse("2026-03-03T12:00:00Z");
 
-const alert = (id: string, effect: number, routeId: string, headerText?: string) =>
-  encodeAlertEntity({ id, effect, selectors: [{ routeId }], headerText });
+const alert = (id: string, effect: number, routeId: string, headline?: string) =>
+  encodeAlertEntity({ id, effect, selectors: [{ routeId }], headline });
+const severeFloor = () =>
+  makeTestProvider({ alertInterpretation: { minimumSeverity: "severe" } }).manifest;
 const standing = alert("standing", 7, "9");
 
-/** What one rider on route 41 receives as each successive read of the feed is evaluated. */
+/** What one rider on a favourite route (41 by default) receives as each successive read is evaluated. */
 function deliver(
   reads: readonly Uint8Array[][],
-  options: Partial<Parameters<typeof fetchAgencyAlerts>[0]> = {},
+  options: Partial<Parameters<typeof fetchAgencyAlerts>[0]> & {
+    routeId?: string;
+    routeIdNormalization?: RouteIdNormalization;
+  } = {},
 ) {
+  const { routeId = "41", routeIdNormalization, ...fetchOptions } = options;
   let pushed: (string | undefined)[] = [];
   const dependencies = Layer.merge(
     createMemorySubscriptionRepository({ now: () => NOW }),
@@ -48,7 +55,7 @@ function deliver(
         auth: "auth",
         favouriteLines: [],
         favouriteStations: [],
-        favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "41" }],
+        favouriteSurfaceRoutes: [{ agencyId: "sample", routeId }],
         commuteSchedules: [
           {
             id: "all-day",
@@ -73,9 +80,11 @@ function deliver(
           fetch: async () => new Response(new Uint8Array(encodeFeed(NOW / 1000, entities))),
           now: () => NOW,
           timeZone: "UTC",
-          ...options,
+          ...fetchOptions,
         });
-        const summary = yield* evaluator.evaluateAndDispatch(snapshot, NOW);
+        const summary = yield* evaluator.evaluateAndDispatch(snapshot, NOW, {
+          routeIdNormalization,
+        });
         ticks.push({ pushed, cleared: summary.clearedPushesSent, freshness: snapshot.freshness });
         pushed = [];
       }
@@ -104,7 +113,7 @@ it("sends no all-clear when a pushed notice is reworded under a minimum severity
       ],
     },
   });
-  const closure = (headerText: string) => alert("closure", 6, "41", headerText);
+  const closure = (headline: string) => alert("closure", 6, "41", headline);
 
   const ticks = await deliver(
     [
@@ -121,4 +130,89 @@ it("sends no all-clear when a pushed notice is reworded under a minimum severity
     { pushed: ["closure"], cleared: 0 },
     { pushed: ["closure"], cleared: 1 },
   ]);
+});
+
+describe("a minimum severity never reports recovery while the rider's route is still disrupted", () => {
+  const manifest = severeFloor();
+  const sendClear = (reads: readonly Uint8Array[][], routeId = "41") =>
+    deliver(reads, { manifest, routeId }).then((ticks) =>
+      ticks.map(({ pushed, cleared }) => ({ pushed, cleared })),
+    );
+
+  it("keeps a route recovery back while another severe notice on it is published", async () => {
+    const closure = alert("closure", 1, "41", "No service on Quarry Road");
+    const bay = alert("bay", 9, "41", "Boarding moves to another bay");
+
+    expect(await sendClear([[closure, bay], [closure], [standing]])).toEqual([
+      { pushed: expect.arrayContaining(["closure", "bay"]), cleared: 0 },
+      { pushed: [], cleared: 0 },
+      { pushed: ["closure"], cleared: 1 },
+    ]);
+  });
+
+  it("keeps recovery back when a published notice is edited to name only trips", async () => {
+    const closure = alert("closure", 1, "41", "No service on Quarry Road");
+    const edited = encodeAlertEntity({
+      id: "closure",
+      effect: 1,
+      selectors: [{ routeId: "41", tripId: "trip-1" }],
+      headline: "No service on Quarry Road",
+    });
+
+    const ticks = await sendClear([[closure], [edited]]);
+
+    expect(ticks[1]?.cleared).toBe(0);
+  });
+
+  it("keeps recovery back when an edit merges two published notices into one", async () => {
+    const alpha = alert("alpha", 1, "41", "Quarry Road closed");
+    const bravo = alert("bravo", 1, "41", "Orchard platform closed");
+    const merged = alert("bravo", 1, "41", "Quarry Road closed");
+
+    const ticks = await sendClear([
+      [alpha, bravo],
+      [alpha, merged],
+    ]);
+
+    expect(ticks[1]?.cleared).toBe(0);
+  });
+
+  it("keeps recovery back when a published notice's start moves into the future", async () => {
+    const started = (startSec: number) =>
+      encodeAlertEntity({
+        id: "closure",
+        effect: 1,
+        selectors: [{ routeId: "41" }],
+        headline: "No service on Quarry Road",
+        startSec,
+      });
+
+    const ticks = await sendClear([[started(NOW / 1000 - 3600)], [started(NOW / 1000 + 3600)]]);
+
+    expect(ticks[1]?.cleared).toBe(0);
+  });
+});
+
+describe("a declared case-sensitive route id", () => {
+  const routeIdNormalization = { caseSensitiveRouteIds: ["AT"] };
+  const options = { manifest: severeFloor(), routeId: "AT", routeIdNormalization };
+
+  it("is pushed for a notice naming it as a word, not for the preposition", async () => {
+    const preposition = alert("preposition", 1, "9", "Quarry Road closed at the bridge");
+    const listed = alert("listed", 1, "15", "Routes 15 and AT detoured");
+
+    const ticks = await deliver([[preposition, listed]], options);
+
+    expect(ticks.map(({ pushed }) => pushed)).toEqual([["listed"]]);
+  });
+
+  it("holds the recovery while another route's notice still names it", async () => {
+    const own = alert("n1", 1, "AT", "No service on the AT route");
+    const named = alert("n2", 1, "15", "AT service suspended");
+
+    const ticks = await deliver([[own, named], [named], [standing]], options);
+
+    expect(ticks.map(({ cleared }) => cleared)).toEqual([0, 0, 1]);
+    expect(ticks[0]?.pushed).toEqual(expect.arrayContaining(["n1", "n2"]));
+  });
 });
