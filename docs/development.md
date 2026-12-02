@@ -25,6 +25,9 @@ bun run test:integration
 For owned-scope writes, initialization timing, pending-query suspension, or
 secondary runner errors, follow [Solid debugging](agents/solid.md).
 
+Review notification changes against `main` with `bun run replay -- --base main --head HEAD`;
+see the [replay README](../scripts/replay/README.md). It is not part of either suite.
+
 `bun run docs:check` checks local documentation links and Markdown heading
 anchors separately from behavior tests.
 
