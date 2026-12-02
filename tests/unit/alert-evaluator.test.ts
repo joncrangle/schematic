@@ -3000,7 +3000,7 @@ describe("notification recovery regressions", () => {
           yield* repo.upsertSubscription(freshSubscription("rider"));
           yield* evaluator.evaluateAndDispatch(live([lineASuspension]), now);
           yield* evaluator.evaluateAndDispatch(emptyBoardSnapshot, now + 60_000);
-          const marked = yield* repo.getDeliveriesForSubscriptions("fictional", ["rider"]);
+          const delivered = yield* repo.getDeliveriesForSubscriptions("fictional", ["rider"]);
           let sentWhileBackingOff = 0;
 
           if (outcome === "rejected") {
@@ -3026,7 +3026,7 @@ describe("notification recovery regressions", () => {
             yield* evaluator.evaluateAndDispatch(live([returned]), now + 120_000);
             rejecting = true;
             yield* evaluator.evaluateAndDispatch(live([returned]), now + 121_000, {
-              repository: { ...repo, getDeliveriesForSubscriptions: () => Effect.succeed(marked) },
+              repository: { ...repo, getDeliveriesForSubscriptions: () => Effect.succeed(delivered) },
             });
           }
           rejecting = false;
@@ -3212,7 +3212,7 @@ describe("notification recovery regressions", () => {
     },
   );
 
-  // An observation that cleared the mark would suppress the notice when it can next be sent.
+  // A read that dropped the hold would suppress the notice when it can next be sent.
   it.each([
     {
       read: "a partial read that cannot push it",
@@ -3224,7 +3224,7 @@ describe("notification recovery regressions", () => {
       between: { ...emptyLiveSnapshot, alerts: [lineASuspension] },
       commuting: false,
     },
-  ])("keeps the empty-board mark through $read", async ({ between, commuting }) => {
+  ])("keeps the held rows through $read", async ({ between, commuting }) => {
     const { sent, layer } = evaluatorHarness();
 
     await Effect.runPromise(

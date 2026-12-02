@@ -74,7 +74,7 @@ export interface AlertDeliveryRecord {
   readonly locale?: UiLocale;
   /** Last accepted push time; retained when recovery is observed outside the commute window. */
   readonly deliveredAt: number;
-  /** Start of the current run of partial reads without this incident, or EMPTY_BOARD_ABSENCE. */
+  /** Start of the current run of partial reads without this incident. */
   readonly absentSince?: number;
   /**
    * Set once an accepted row has outlived its severe incident while still owing an
@@ -88,12 +88,6 @@ export interface AlertDeliveryRecord {
   /** Writes to the stored row, as read; a batched write based on an older one merges. */
   readonly revision?: number;
 }
-
-/**
- * Marks a delivery whose notice an empty board stopped listing. It stays recoverable, but no
- * longer suppresses a push.
- */
-export const EMPTY_BOARD_ABSENCE = -1;
 
 export interface PushPayload {
   readonly title: string;
