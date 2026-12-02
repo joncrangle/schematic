@@ -113,8 +113,8 @@ opens or they have an outstanding delivery.
 Workers persist one recipient cursor per scheduled cadence in the notification
 database. A bounded page of at most 50 candidates starts at that cursor, and
 the first candidate's agency runs alone before the remaining agencies run concurrently. Within each agency, locales follow the selected recipient order so a fixed locale order cannot consume every tick's budget. Each invocation advances the cursor
-by the number of recipients that finish evaluation, with a one-position
-fallback when none finish. For a day after the oldest was delivered, a recipient
+by the number of recipients that finish evaluation, which is when their late
+pass finishes, with a one-position fallback when none finish. For a day after the oldest was delivered, a recipient
 selected only for outstanding trips-only rows, outside a commute window, fills a
 page slot nobody else needs and does not count toward the cursor. After that
 they take turns like any other candidate, so those rows are still closed. This
@@ -187,14 +187,21 @@ tombstone and deletes the subscription. An expired endpoint uses the tombstone
 and delete pair; its claim expires with the short lease. Rejected, failed, or
 budget-deferred attempts return unused capacity. Exhausted work fails before
 transport; later invocations retry with fresh capacity and rotate recipients.
-Each agency read sends every recipient's current severe alerts first, then their
-late pushes and all-clears. It saves its other ledger changes in one batched
-write, and holds one query for it that any push may borrow and the next unspent
-query replaces. A run that stops early records every push it did not reach as
-`push_owed`. If another consumer takes every query before one can be held, or
-storage fails, a later read records what it can still see. This bounds query
-count, not CPU or daily row quotas. A complete live source snapshot remains live
-when recipient work is deferred.
+Every agency's current severe alerts go out before any agency's late pushes and
+all-clears. Each agency read sends every recipient's current severe alerts, then
+hands its late pushes, all-clears and ledger write to the scheduler. The scheduler
+plays these in turn once every agency has finished its current alerts, ahead of
+absence marks, debts, trips-only sends and station work. The agency saves its
+other ledger changes in one batched write after its own late pass, and holds one
+query for it that any push may borrow and the next unspent query replaces. Another
+agency's current alert may borrow that held query too, so it never cuts one off;
+a late push borrows only its own agency's. A run that stops early records every
+push it did not reach as `push_owed`. If another consumer takes every query before
+one can be held, or storage fails, a later read records what it can still see.
+An agency's `complete` diagnostic and summary follow its late pass and count its
+late pushes and all-clears. This bounds query count, not CPU or daily row
+quotas. A complete live source snapshot remains live when recipient work is
+deferred.
 
 Claim acquisition checks persisted retry time as well as the delivery ledger,
 so an older subscription snapshot held by another agency cannot bypass backoff.

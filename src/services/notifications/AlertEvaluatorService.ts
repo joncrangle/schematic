@@ -211,6 +211,8 @@ export interface EvaluationOptions {
   readonly deferRaisedDispatch?: (dispatch: RaisedDispatch) => void;
   /** Every recipient is here for rule-raised rows alone, so only those rows may change. */
   readonly onlyRaisedRows?: boolean;
+  /** Hold late pushes and all-clears until every agency has sent its current alerts. */
+  readonly deferLatePass?: LatePasses;
   /** Route matching uses the same declared policy as alert interpretation. */
   readonly routeIdNormalization?: RouteIdNormalization;
   /** Rider-facing route labels, resolved as the service sheet resolves them. */
@@ -229,6 +231,17 @@ export interface EvaluationOptions {
 }
 
 export type StationNetwork = Pick<Schematic, "stations" | "stationIndex">;
+
+/**
+ * What one run's agencies share so no late push spends a query before every agency's
+ * current alerts are sent.
+ */
+export interface LatePasses {
+  /** Takes over an agency's late pushes, all-clears and bookkeeping write, in turn. */
+  readonly defer: (pass: Effect.Effect<void, unknown>) => void;
+  /** Queries held for a ledger write, which another agency's current push may take instead. */
+  readonly lendableWrites: Set<() => boolean>;
+}
 
 /** What one run's trip-only dispatches share. */
 export interface TripRun {
@@ -1003,6 +1016,27 @@ function deliveryAbsenceUpdates(
   });
 }
 
+/** A failed evaluation reports only that it failed. */
+function reportFailure(
+  options: { readonly onDiagnostic?: (event: EvaluationDiagnostic) => void },
+  snapshot: AgencySnapshot,
+  now: number,
+): void {
+  const event: EvaluationDiagnostic = {
+    stage: "failed",
+    agencyId: snapshot.agencyId,
+    evaluatedAt: now,
+    observedAt: Date.now(),
+  };
+  if (options.onDiagnostic) {
+    try {
+      options.onDiagnostic(event);
+    } catch {
+      logger.warn("AlertEvaluator: diagnostic observer failed");
+    }
+  } else logger.warn("AlertEvaluator: diagnostic", event);
+}
+
 export function createLiveAlertEvaluatorService(
   options: { readonly onDiagnostic?: (event: EvaluationDiagnostic) => void } = {},
 ): Layer.Layer<AlertEvaluatorService, never, SubscriptionRepository | VapidClient> {
@@ -1622,6 +1656,17 @@ export function createLiveAlertEvaluatorService(
                     Effect.catchTag("SubscriptionStorageError", () => Effect.void),
                   ),
             );
+            // Set once the late pass starts, when a push no longer outranks another agency's write.
+            let isLatePhase = false;
+            const latePasses = evaluationOptions.deferLatePass;
+            // Frees the held query for a push that would otherwise be refused; the write then
+            // takes a free one, or is lost when none is left.
+            const lendOwnWrite = () => {
+              if (reservedWrite === undefined) return false;
+              releaseWrite();
+              return true;
+            };
+            latePasses?.lendableWrites.add(lendOwnWrite);
             // Debt rows alone hold no query: they are written from what is left over.
             const isOtherRow = (row: AlertDeliveryRecord) =>
               !isTargetDebt(row) && !isRaisedRow(row);
@@ -1638,6 +1683,8 @@ export function createLiveAlertEvaluatorService(
               yield* holdWrite;
             // Runs even when dispatch fails. Best effort: a later read repeats what it can.
             const saveBookkeeping = Effect.suspend(() => {
+              // Mid-write, the held query is no longer another agency's to take.
+              latePasses?.lendableWrites.delete(lendOwnWrite);
               // A run that stopped among current alerts still rotates past those it served.
               if (!hasStartedFollowUps)
                 for (const sub of awaitingFollowUp)
@@ -2106,15 +2153,24 @@ export function createLiveAlertEvaluatorService(
                     });
                   });
 
-                const reserveMutation = Effect.suspend(
+                // Only a current alert outranks another agency's ledger write.
+                const lendWrite = () =>
+                  lendOwnWrite() ||
+                  (!isLatePhase &&
+                    !isTitlePhase &&
+                    !isTripPhase &&
+                    [...(latePasses?.lendableWrites ?? [])].some((lend) => lend()));
+                const reserveMutation: Effect.Effect<
+                  SubscriptionMutationReservation | undefined,
+                  SubscriptionStorageError
+                > = Effect.suspend(
                   () => repository.reserveMutation?.() ?? Effect.succeed(undefined),
                 ).pipe(
                   Effect.catchTag("SubscriptionStorageError", (error) => {
-                    if (reservedWrite === undefined || !causedByInvocationBudgetExceeded(error))
+                    if (!causedByInvocationBudgetExceeded(error) || !lendWrite())
                       return Effect.fail(error);
-                    // A push comes first: lend it the bookkeeping query.
-                    releaseWrite();
-                    return repository.reserveMutation!().pipe(Effect.tapError(() => holdWrite));
+                    // A push comes first: lend it a bookkeeping query and try again.
+                    return reserveMutation.pipe(Effect.tapError(() => holdWrite));
                   }),
                 );
                 const withMutation = <A, E>(
@@ -3190,13 +3246,31 @@ export function createLiveAlertEvaluatorService(
                 });
                 if (titleClosures.size > 0) titlePushes.push(titlePush);
               }
+            });
+            // Late pushes and all-clears, after every agency's current alerts when a caller shares
+            // one run across agencies.
+            const runFollowUps = Effect.gen(function* () {
+              isLatePhase = true;
               for (const followUp of followUps) {
                 if (isRunDeferred) break;
                 hasStartedFollowUps = true;
                 yield* followUp;
               }
             });
-            yield* dispatch.pipe(Effect.ensuring(saveBookkeeping));
+            let isLateDeferred = false;
+            yield* Effect.gen(function* () {
+              yield* dispatch;
+              if (latePasses !== undefined && !isRunDeferred && followUps.length > 0) {
+                isLateDeferred = true;
+                return;
+              }
+              yield* runFollowUps;
+            }).pipe(
+              // The deferred pass saves after its own sends, so a failed one still does.
+              Effect.ensuring(
+                Effect.suspend(() => (isLateDeferred ? Effect.void : saveBookkeeping)),
+              ),
+            );
 
             // After this agency's pushes; a deferring caller also waits for every other agency's.
             const titleRows = deliveryRows.filter(isTitleRow);
@@ -3210,34 +3284,6 @@ export function createLiveAlertEvaluatorService(
             );
             const debtRows = deliveryRows.filter(isTargetDebt);
             if (debtRows.length > 0) yield* settleDebt(observeAbsence(debtRows), "write");
-            if (debtAllClears.length > 0)
-              yield* settleDebt(
-                Effect.all(debtAllClears, { discard: true }).pipe(
-                  // The bookkeeping is saved, so a query a send left unspent is freed.
-                  Effect.ensuring(Effect.sync(releaseWrite)),
-                  // Best effort: a debt left open only repeats the all-clear later.
-                  Effect.ensuring(
-                    Effect.suspend(() => repository.recordDeliveries(paidDebts, now)).pipe(
-                      Effect.catchTag("SubscriptionStorageError", () =>
-                        Effect.sync(() =>
-                          logger.warn("AlertEvaluator: paid earlier targets not closed", {
-                            agencyId: snapshot.agencyId,
-                          }),
-                        ),
-                      ),
-                    ),
-                  ),
-                  // Best effort: the debt row stays for a later read.
-                  Effect.catchTag("SubscriptionStorageError", () =>
-                    Effect.sync(() =>
-                      logger.warn("AlertEvaluator: earlier target all-clear not sent", {
-                        agencyId: snapshot.agencyId,
-                      }),
-                    ),
-                  ),
-                ),
-                "send",
-              );
 
             // Spends only what is left; whatever the budget refuses, a later read repeats.
             const titleDispatch = Effect.gen(function* () {
@@ -3271,14 +3317,6 @@ export function createLiveAlertEvaluatorService(
                 ),
               ),
             );
-            if (
-              observesStationRows ||
-              titlePushes.length > 0 ||
-              titleClears.length > 0 ||
-              titleBookkeeping.size > 0 ||
-              titleRows.length > 0
-            )
-              yield* settleTitles(titleDispatch);
             const tripRows = deliveryRows.filter(isTripRow);
             const raisedRows = deliveryRows.filter(isRaisedRow);
 
@@ -3327,15 +3365,6 @@ export function createLiveAlertEvaluatorService(
                   );
                 if (tripRows.length > 0) yield* observeAbsence(tripRows);
               });
-            const hasTripWork =
-              tripRows.length > 0 ||
-              tripBookkeeping.size > 0 ||
-              tripAlertSends.some((queue) => queue.length > 0);
-            const deferTrips = evaluationOptions.deferTripDispatch;
-            if (hasTripWork) {
-              if (deferTrips) deferTrips(tripDispatch);
-              else yield* tripDispatch({ failedRecipients: new Set() });
-            }
 
             const raisedDispatch: RaisedDispatch = (run) =>
               Effect.gen(function* () {
@@ -3370,45 +3399,104 @@ export function createLiveAlertEvaluatorService(
                   );
                 if (raisedRows.length > 0) yield* observeAbsence(raisedRows);
               });
-            const hasRaisedWork =
-              raisedRows.length > 0 ||
-              raisedBookkeeping.size > 0 ||
-              raisedAlertSends.some((queue) => queue.length > 0);
-            const deferRaised = evaluationOptions.deferRaisedDispatch;
-            if (hasRaisedWork) {
-              if (deferRaised) deferRaised(raisedDispatch);
-              else yield* raisedDispatch({ failedRecipients: new Set() });
-            }
 
-            const summary = {
-              activeAlertsEvaluated: severeAlerts.length,
-              subscriptionsChecked,
-              activePushesSent,
-              clearedPushesSent,
-              expiredSubscriptionsPruned,
-              rejectedSubscriptionsPruned,
+            // Read when asked for, so a late pass that runs after this returns still counts.
+            const summary: EvaluationSummary = {
+              get activeAlertsEvaluated() {
+                return severeAlerts.length;
+              },
+              get subscriptionsChecked() {
+                return subscriptionsChecked;
+              },
+              get activePushesSent() {
+                return activePushesSent;
+              },
+              get clearedPushesSent() {
+                return clearedPushesSent;
+              },
+              get expiredSubscriptionsPruned() {
+                return expiredSubscriptionsPruned;
+              },
+              get rejectedSubscriptionsPruned() {
+                return rejectedSubscriptionsPruned;
+              },
             };
-            emit({ stage: "complete", summary, elapsedMs: Date.now() - startedAt });
+            // Everything the late pass can add to, so a deferred pass runs it afterwards.
+            const finish = Effect.gen(function* () {
+              if (debtAllClears.length > 0)
+                yield* settleDebt(
+                  Effect.all(debtAllClears, { discard: true }).pipe(
+                    // The bookkeeping is saved, so a query a send left unspent is freed.
+                    Effect.ensuring(Effect.sync(releaseWrite)),
+                    // Best effort: a debt left open only repeats the all-clear later.
+                    Effect.ensuring(
+                      Effect.suspend(() => repository.recordDeliveries(paidDebts, now)).pipe(
+                        Effect.catchTag("SubscriptionStorageError", () =>
+                          Effect.sync(() =>
+                            logger.warn("AlertEvaluator: paid earlier targets not closed", {
+                              agencyId: snapshot.agencyId,
+                            }),
+                          ),
+                        ),
+                      ),
+                    ),
+                    // Best effort: the debt row stays for a later read.
+                    Effect.catchTag("SubscriptionStorageError", () =>
+                      Effect.sync(() =>
+                        logger.warn("AlertEvaluator: earlier target all-clear not sent", {
+                          agencyId: snapshot.agencyId,
+                        }),
+                      ),
+                    ),
+                  ),
+                  "send",
+                );
+              if (
+                observesStationRows ||
+                titlePushes.length > 0 ||
+                titleClears.length > 0 ||
+                titleBookkeeping.size > 0 ||
+                titleRows.length > 0
+              )
+                yield* settleTitles(titleDispatch);
+              const hasTripWork =
+                tripRows.length > 0 ||
+                tripBookkeeping.size > 0 ||
+                tripAlertSends.some((queue) => queue.length > 0);
+              const deferTrips = evaluationOptions.deferTripDispatch;
+              if (hasTripWork) {
+                if (deferTrips) deferTrips(tripDispatch);
+                else yield* tripDispatch({ failedRecipients: new Set() });
+              }
+              // Last of all, after trips-only sends.
+              const hasRaisedWork =
+                raisedRows.length > 0 ||
+                raisedBookkeeping.size > 0 ||
+                raisedAlertSends.some((queue) => queue.length > 0);
+              const deferRaised = evaluationOptions.deferRaisedDispatch;
+              if (hasRaisedWork) {
+                if (deferRaised) deferRaised(raisedDispatch);
+                else yield* raisedDispatch({ failedRecipients: new Set() });
+              }
+              emit({
+                stage: "complete",
+                summary: { ...summary },
+                elapsedMs: Date.now() - startedAt,
+              });
+            });
+            if (isLateDeferred && latePasses !== undefined) {
+              latePasses.defer(
+                runFollowUps.pipe(
+                  Effect.ensuring(saveBookkeeping),
+                  Effect.andThen(finish),
+                  Effect.tapError(() => Effect.sync(() => reportFailure(options, snapshot, now))),
+                ),
+              );
+              return summary;
+            }
+            yield* finish;
             return summary;
-          }).pipe(
-            Effect.tapError(() =>
-              Effect.sync(() => {
-                const event: EvaluationDiagnostic = {
-                  stage: "failed",
-                  agencyId: snapshot.agencyId,
-                  evaluatedAt: now,
-                  observedAt: Date.now(),
-                };
-                if (options.onDiagnostic) {
-                  try {
-                    options.onDiagnostic(event);
-                  } catch {
-                    logger.warn("AlertEvaluator: diagnostic observer failed");
-                  }
-                } else logger.warn("AlertEvaluator: diagnostic", event);
-              }),
-            ),
-          ),
+          }).pipe(Effect.tapError(() => Effect.sync(() => reportFailure(options, snapshot, now)))),
       });
     }),
   );
