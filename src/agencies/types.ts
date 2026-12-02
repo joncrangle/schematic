@@ -1370,6 +1370,8 @@ export const RouteIdNormalizationSchema = Schema.Struct({
   extractPattern: Schema.optional(NonBlankStringSchema),
   /** For single-word ids that are ordinary words: only a whole word in alert text names one. */
   wholeWordRouteIds: Schema.optional(Schema.Boolean),
+  /** Public route IDs that name a route in alert text only as a whole word in their own case. */
+  caseSensitiveRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
 }).check(
   Schema.makeFilter((config) => {
     if (config.extractPattern === undefined) return undefined;

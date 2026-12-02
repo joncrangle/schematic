@@ -8,7 +8,12 @@ import {
   AlertEvaluatorService,
   incidentKeyForAlert,
 } from "~/services/notifications/AlertEvaluatorService";
-import type { AgencyAlert, AgencySnapshot, AlertSource } from "~/agencies/types";
+import type {
+  AgencyAlert,
+  AgencySnapshot,
+  AlertSource,
+  RouteIdNormalization,
+} from "~/agencies/types";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
@@ -528,6 +533,74 @@ describe("Alert Matching to Subscriptions (doesAlertMatchSubscription)", () => {
     };
 
     expect(doesAlertMatchSubscription(alert, rider, "fictional").matches).toBe(reaches);
+  });
+
+  describe("a letters-only route id in notice text", () => {
+    const fixedNow = 1700000000000;
+    const reaches = (
+      title: string,
+      followed: string,
+      attributedTo: readonly string[] | undefined,
+      routeIdNormalization?: RouteIdNormalization,
+    ) => {
+      const alert: AgencyAlert = {
+        id: "alert_text_route",
+        kind: "suspension",
+        severity: "severe",
+        lifecycle: "active",
+        affectedRouteIds: attributedTo,
+        scope: "route",
+        title,
+        startsAt: fixedNow,
+        updatedAt: fixedNow,
+      };
+      const rider = {
+        ...baseSub,
+        favouriteLines: [],
+        favouriteStations: [],
+        favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: followed }],
+      };
+      return doesAlertMatchSubscription(alert, rider, "fictional", routeIdNormalization).matches;
+    };
+
+    it.each([
+      ["Loop", "The Loop is closed"],
+      ["Loop", "Service on the Loop is suspended"],
+      ["Express", "Express service suspended"],
+      ["Link", "Link light rail delayed"],
+      ["Blue", "Blue: no service"],
+      ["Red", "Routes 9 and Red delayed"],
+      ["RED", "Red Line delays"],
+      ["Red", "RED LINE delays"],
+      ["EPX", "Delays on EPX"],
+      ["AT", "AT service suspended"],
+    ])(
+      'still reaches a rider following %s through "%s" on a notice naming another route',
+      (id, title) => {
+        expect(reaches(title, id, ["9"])).toBe(true);
+      },
+    );
+
+    const declared: RouteIdNormalization = { caseSensitiveRouteIds: ["AT"] };
+
+    it.each([
+      ["AT service suspended", ["9"], true],
+      ["Routes 15 and AT detoured", ["15"], true],
+      ["Change at Orchard Station", ["9"], false],
+      ["Board at E. Colfax", ["9"], false],
+      ["Change at Orchard Station", undefined, false],
+      ["AT service suspended", undefined, true],
+    ])(
+      'reaches a rider following a declared AT through "%s" (attributed %j): %s',
+      (title, attributed, expected) => {
+        expect(reaches(title, "AT", attributed, declared)).toBe(expected);
+      },
+    );
+
+    it("leaves ids the agency did not declare matching in any case", () => {
+      expect(reaches("Red Line delays", "RED", ["9"], declared)).toBe(true);
+      expect(reaches("Service on the loop is suspended", "Loop", ["9"], declared)).toBe(true);
+    });
   });
 });
 

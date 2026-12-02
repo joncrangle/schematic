@@ -1,5 +1,5 @@
 {
-  "boardingIdentityAgencyIds": ["champaign-urbana-mtd", "fairfax-connector", "lynx"],
+  "boardingIdentityAgencyIds": ["champaign-urbana-mtd", "fairfax-connector", "lynx", "rtd-denver"],
   "hubs": [
     {
       "id": "amtrak-fairfax-connector-burkecentre",
@@ -45,6 +45,18 @@
           "stationName": "San Jose Diridon Station",
           "feedStopIds": ["229b2dc8-6a3d-4659-9e9a-80b25561f5a0"]
         }
+      ]
+    },
+    {
+      "id": "amtrak-flixbus-us-denver",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationId": "denver", "stationName": "Denver" },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Denver Union Station Bus Concourse",
+          "feedStopIds": ["55b07fb1-b6da-4069-975d-e69d4278391a"]
+        },
+        { "agencyId": "rtd-denver", "stationId": "union-station", "stationName": "Union Station" }
       ]
     },
     {
