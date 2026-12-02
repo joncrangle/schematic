@@ -125,6 +125,7 @@ export interface AlertFeedContext {
   readonly agencyLocale?: string;
   readonly now: () => number;
   readonly timeZone: string;
+  readonly inclusiveEndTimeZone?: string;
   readonly getSecret?: (name: string) => string | undefined;
   readonly devProxyOrigin?: string;
   /**
@@ -432,6 +433,7 @@ const gtfsRtAdapter = (
                   getRoutesForTrips: ctx.getRoutesForTrips,
                 },
                 source.jsonKeys,
+                ctx.inclusiveEndTimeZone,
               );
             })
           : sharedFeedScope(ctx).pipe(
@@ -461,6 +463,7 @@ const gtfsRtAdapter = (
                       tripRoutes,
                       tripLookupFailed,
                       sourceAgencyScope: scope,
+                      inclusiveEndTimeZone: ctx.inclusiveEndTimeZone,
                     }),
                   ),
                 ),

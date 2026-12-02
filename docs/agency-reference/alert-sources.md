@@ -81,8 +81,11 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
 - `format: "json"` selects GTFS-RT's standard JSON mapping.
 - A zero-byte body, on HTTP 200 or 204, is a failed read. A header-only
   `FeedMessage` is a complete, empty board.
-- **`emptyIsStale: true`** for an operator that always carries a standing alert.
-  Zero alerts then means a stub or failure and reports stale.
+- **`emptyIsStale: true`** for an operator that always carries a standing alert,
+  or whose board is never expected to be empty. Zero alerts then means a stub or
+  failure and reports stale, while a feed with alerts still pushes and recovers.
+  An empty read sends no all-clear; a notice published again afterwards pushes
+  again.
 - **`entityOnly: true`** for a source that publishes scope and effects without
   rider wording. Core enriches readable notices with the same stable entity ID.
   Unmatched entities keep their scope and effect with fallback wording saying
@@ -706,6 +709,15 @@ doesn't expose structurally.
 Rules can keep standing advisories in the panel as `information`/`normal` while
 current cancellations and emergency detours still affect the map.
 
+Declare `minimumSeverity: "severe"` when an operator's free text can't be
+trusted to rate lower. Every active notice then reads as a severe suspension,
+whatever its wording, effect or closed platforms, so rewording a notice never
+lowers its rating. Rules still supply `serviceChange`,
+as does a `DETOUR` effect. Published scope still applies: station notices cap
+line status at degraded, trip-only notices stay capped, and upcoming notices rate
+normal until they start. It over-alerts by design, including information and
+restoration notices, so prefer rules when the source states impact reliably.
+
 These run after decoding, for direct and daemon sources alike:
 
 - **Merged copies** show one title and description, but each copy's text and
@@ -766,6 +778,15 @@ These run after decoding, for direct and daemon sources alike:
   line, route or network scope, unless a clause starts or ends at an own station.
   Stations attached from an equipment title keep the feed's route selectors.
 
+- **`routeIdNormalization.wholeWordRouteIds`** is for single-word route IDs that
+  are ordinary words, such as colour names. The text fallback for route chips and
+  push then matches only a whole word that is the ID, its plural or possessive,
+  or that these rules fold to it, never part of another word. A capital after a
+  lowercase letter or digit starts a new word. Against the default matcher this
+  also stops matching all-caps glue (`ANDRED`, `REDSTOPS`, `REDStops`, `RTRed`)
+  and suffixed IDs the rules don't fold (`redstops`, `Redbound`), because a
+  capital after another capital starts no word. A street or place sharing the
+  name still matches.
 - **`routeIdNormalization.aliases`** maps raw route tokens to canonical IDs for
   alert route scope and stop targets. `routeLineMap` handles line attribution
   (see [the manifest page](manifest.md#mapping-feed-routes-to-schematic-lines)).
@@ -784,6 +805,10 @@ These run after decoding, for direct and daemon sources alike:
   with a digit, excluding words that read as a time, range or wider loss. Any
   other wording is scoped as if there were no pattern, so a described span or an
   equipment subject can still bound it.
+- **`inclusiveEndDates: true`** for a GTFS-RT source that ends a period at 00:00
+  on the last day its rider page lists. An end at local midnight in the manifest
+  `timezone` then lasts through that day, including a one-day period that starts
+  and ends at that instant. Verify against dated rider notices.
 - **`titleDateTimezone`** for feeds whose periods describe publication, not
   impact. Core reads a leading dated title, a full date caption after `|` or
   `:`, an explicit weekend title, a holiday's `which occurs on <date>`, or a

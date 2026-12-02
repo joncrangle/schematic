@@ -314,6 +314,23 @@ describe("agency contract schemas", () => {
       expect(() => Schema.decodeUnknownSync(AlertSourceSchema)(source)).toThrow();
     },
   );
+  it.each([
+    { scheduleOnlyPredictions: undefined, accepted: false },
+    { scheduleOnlyPredictions: "drop-undelayed-trips", accepted: false },
+    { scheduleOnlyPredictions: "drop", accepted: true },
+  ])(
+    "accepts the schedule-date rule only beside drop ($scheduleOnlyPredictions)",
+    ({ scheduleOnlyPredictions, accepted }) => {
+      const feed = {
+        kind: "trip_updates" as const,
+        url: "https://feeds.example.test/trip-updates",
+        format: "protobuf" as const,
+        dropOutsideScheduleDates: true,
+        ...(scheduleOnlyPredictions ? { scheduleOnlyPredictions } : {}),
+      };
+      expect(Schema.is(RealtimeFeedConfigSchema)(feed)).toBe(accepted);
+    },
+  );
   it.each(realtimeFeedsFixture)("decodes feed config $url through the contract", (feed) => {
     expect(Schema.decodeUnknownSync(RealtimeFeedConfigSchema)(feed)).toEqual(feed);
   });

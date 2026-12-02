@@ -242,7 +242,9 @@ These assets use the same bounded cache and read permits as alert identity asset
 and never query D1.
 
 Automatic topology refresh does not publish these assets. Reseed and deploy to
-admit new static trip IDs or the next timetable board.
+admit new static trip IDs or the next timetable board. The catalog records each
+agency's published service dates, which bound filtering on feeds that declare
+[`dropOutsideScheduleDates`](realtime-feeds.md#gtfs-rt-quirks).
 
 ## Delay-only live predictions
 

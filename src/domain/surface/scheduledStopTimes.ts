@@ -13,9 +13,20 @@ export interface ScheduledStopTime {
   readonly arrivalTime?: number;
   readonly departureTime?: number;
 }
-export type ScheduledStopLookup = (
-  requests: readonly ScheduledStopRequest[],
-) => Effect.Effect<ReadonlyMap<string, ScheduledStopTime>, unknown>;
+export interface ScheduledStopLookup {
+  (
+    requests: readonly ScheduledStopRequest[],
+  ): Effect.Effect<ReadonlyMap<string, ScheduledStopTime>, unknown>;
+  /**
+   * False once no published calendar reaches a call's service date. Without a start date, the
+   * matched scheduled time places an after-midnight call on its trip's service day.
+   */
+  readonly coversServiceDate?: (
+    time: number,
+    startDate?: string,
+    scheduledTime?: number,
+  ) => boolean;
+}
 export function scheduledStopKey(request: ScheduledStopRequest): string {
   return JSON.stringify([
     request.tripId,

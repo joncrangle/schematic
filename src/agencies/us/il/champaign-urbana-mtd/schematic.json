@@ -1,0 +1,1077 @@
+{
+  "viewBoxWidth": 1460,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "YELLOW",
+      "name": "Yellow",
+      "color": "#FCEE1F",
+      "points": [
+        {
+          "x": 360,
+          "y": 200
+        },
+        {
+          "x": 360,
+          "y": 380
+        },
+        {
+          "x": 480,
+          "y": 500
+        },
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 580,
+          "y": 740
+        },
+        {
+          "x": 360,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "RED",
+      "name": "Red",
+      "color": "#ED1C24",
+      "points": [
+        {
+          "x": 360,
+          "y": 200
+        },
+        {
+          "x": 540,
+          "y": 200
+        },
+        {
+          "x": 540,
+          "y": 440
+        },
+        {
+          "x": 480,
+          "y": 500
+        },
+        {
+          "x": 490,
+          "y": 510
+        },
+        {
+          "x": 490,
+          "y": 560
+        },
+        {
+          "x": 550,
+          "y": 620
+        },
+        {
+          "x": 700,
+          "y": 620
+        },
+        {
+          "x": 780,
+          "y": 700
+        },
+        {
+          "x": 780,
+          "y": 780
+        },
+        {
+          "x": 960,
+          "y": 960
+        },
+        {
+          "x": 960,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "LAVENDER",
+      "name": "Lavender",
+      "color": "#A78BC0",
+      "points": [
+        {
+          "x": 240,
+          "y": 80
+        },
+        {
+          "x": 360,
+          "y": 200
+        },
+        {
+          "x": 480,
+          "y": 320
+        },
+        {
+          "x": 480,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "GREEN",
+      "name": "Green",
+      "color": "#008063",
+      "points": [
+        {
+          "x": 120,
+          "y": 620
+        },
+        {
+          "x": 360,
+          "y": 620
+        },
+        {
+          "x": 480,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 620
+        },
+        {
+          "x": 840,
+          "y": 620
+        },
+        {
+          "x": 960,
+          "y": 500
+        },
+        {
+          "x": 1040,
+          "y": 580
+        },
+        {
+          "x": 1040,
+          "y": 680
+        },
+        {
+          "x": 960,
+          "y": 760
+        },
+        {
+          "x": 1060,
+          "y": 760
+        },
+        {
+          "x": 1200,
+          "y": 620
+        },
+        {
+          "x": 1200,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "GREY",
+      "name": "Grey",
+      "color": "#808285",
+      "points": [
+        {
+          "x": 180,
+          "y": 320
+        },
+        {
+          "x": 180,
+          "y": 380
+        },
+        {
+          "x": 300,
+          "y": 500
+        },
+        {
+          "x": 480,
+          "y": 500
+        },
+        {
+          "x": 490,
+          "y": 490
+        },
+        {
+          "x": 570,
+          "y": 490
+        },
+        {
+          "x": 640,
+          "y": 420
+        },
+        {
+          "x": 880,
+          "y": 420
+        },
+        {
+          "x": 960,
+          "y": 500
+        },
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1320,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "TEAL",
+      "name": "Teal",
+      "color": "#006991",
+      "points": [
+        {
+          "x": 480,
+          "y": 500
+        },
+        {
+          "x": 540,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 620
+        },
+        {
+          "x": 700,
+          "y": 820
+        },
+        {
+          "x": 700,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "ILLINI",
+      "name": "Illini",
+      "color": "#5A1D5A",
+      "points": [
+        {
+          "x": 760,
+          "y": 240
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 620
+        },
+        {
+          "x": 580,
+          "y": 740
+        },
+        {
+          "x": 660,
+          "y": 820
+        },
+        {
+          "x": 700,
+          "y": 820
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "interstate-research",
+      "name": "Interstate & Research",
+      "x": 240,
+      "y": 80,
+      "lines": ["LAVENDER"],
+      "label": {
+        "x": 265,
+        "y": 80,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "champaign-walmart",
+      "name": "Champaign Walmart",
+      "x": 360,
+      "y": 200,
+      "lines": ["YELLOW", "RED", "LAVENDER"],
+      "label": {
+        "x": 335,
+        "y": 200,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "parkland-college",
+      "name": "Parkland College",
+      "x": 180,
+      "y": 320,
+      "lines": ["GREY"],
+      "label": {
+        "x": 180,
+        "y": 290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "round-barn-road",
+      "name": "Round Barn Road",
+      "x": 120,
+      "y": 620,
+      "lines": ["GREEN"],
+      "label": {
+        "x": 120,
+        "y": 655,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "illinois-terminal",
+      "name": "Illinois Terminal",
+      "x": 480,
+      "y": 500,
+      "lines": ["YELLOW", "RED", "LAVENDER", "GREEN", "GREY", "TEAL"],
+      "label": {
+        "x": 420,
+        "y": 540,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "illini-union",
+      "name": "Illini Union",
+      "x": 700,
+      "y": 620,
+      "lines": ["RED", "GREEN", "TEAL", "ILLINI"],
+      "label": {
+        "x": 745,
+        "y": 595,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "transit-plaza",
+      "name": "Transit Plaza",
+      "x": 580,
+      "y": 740,
+      "lines": ["YELLOW", "ILLINI"],
+      "label": {
+        "x": 555,
+        "y": 745,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "par",
+      "name": "PAR",
+      "x": 700,
+      "y": 820,
+      "lines": ["TEAL", "ILLINI"],
+      "label": {
+        "x": 725,
+        "y": 845,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lincoln-killarney",
+      "name": "Lincoln & Killarney",
+      "x": 760,
+      "y": 240,
+      "lines": ["ILLINI"],
+      "label": {
+        "x": 785,
+        "y": 240,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lincoln-square",
+      "name": "Lincoln Square",
+      "x": 960,
+      "y": 500,
+      "lines": ["RED", "GREEN", "GREY"],
+      "label": {
+        "x": 985,
+        "y": 465,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "florida-philo",
+      "name": "Florida & Philo",
+      "x": 960,
+      "y": 760,
+      "lines": ["RED", "GREEN"],
+      "label": {
+        "x": 935,
+        "y": 760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "urbana-meijer",
+      "name": "Urbana Meijer",
+      "x": 960,
+      "y": 960,
+      "lines": ["RED"],
+      "label": {
+        "x": 985,
+        "y": 960,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-brady",
+      "name": "Main & Brady",
+      "x": 1200,
+      "y": 500,
+      "lines": ["GREEN", "GREY"],
+      "label": {
+        "x": 1225,
+        "y": 530,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "urbana-walmart",
+      "name": "Urbana Walmart",
+      "x": 1320,
+      "y": 380,
+      "lines": ["GREY"],
+      "label": {
+        "x": 1320,
+        "y": 345,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "savoy-walmart",
+      "name": "Savoy Walmart",
+      "x": 360,
+      "y": 960,
+      "lines": ["YELLOW"],
+      "label": {
+        "x": 335,
+        "y": 960,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "orchard-downs",
+      "name": "Orchard Downs",
+      "x": 700,
+      "y": 960,
+      "lines": ["TEAL"],
+      "label": {
+        "x": 725,
+        "y": 960,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "YELLOW": ["champaign-walmart", "illinois-terminal", "transit-plaza", "savoy-walmart"],
+    "RED": [
+      "champaign-walmart",
+      "illinois-terminal",
+      "illini-union",
+      "urbana-meijer",
+      "florida-philo",
+      "lincoln-square"
+    ],
+    "LAVENDER": ["interstate-research", "champaign-walmart", "illinois-terminal"],
+    "GREEN": [
+      "round-barn-road",
+      "illinois-terminal",
+      "illini-union",
+      "lincoln-square",
+      "florida-philo",
+      "main-brady"
+    ],
+    "GREY": [
+      "parkland-college",
+      "illinois-terminal",
+      "lincoln-square",
+      "main-brady",
+      "urbana-walmart"
+    ],
+    "TEAL": ["illinois-terminal", "illini-union", "par", "orchard-downs"],
+    "ILLINI": ["lincoln-killarney", "illini-union", "transit-plaza", "par"]
+  },
+  "stationAliases": {
+    "code:1374": "champaign-walmart",
+    "code:4450": "interstate-research",
+    "code:3534": "parkland-college",
+    "id:RNDBRNRD": "round-barn-road",
+    "id:IT": "illinois-terminal",
+    "id:IU": "illini-union",
+    "id:PLAZA": "transit-plaza",
+    "code:5524": "par",
+    "code:4225": "lincoln-killarney",
+    "id:LSE": "lincoln-square",
+    "code:7036": "florida-philo",
+    "code:5053": "urbana-meijer",
+    "code:6357": "main-brady",
+    "code:0127": "urbana-walmart",
+    "code:5430": "savoy-walmart",
+    "code:7317": "orchard-downs"
+  },
+  "badges": [
+    {
+      "line": "YELLOW",
+      "num": "1",
+      "x": 328,
+      "y": 300,
+      "color": "#FCEE1F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "RED",
+      "num": "2",
+      "x": 572,
+      "y": 300,
+      "color": "#ED1C24",
+      "textColor": "#000000"
+    },
+    {
+      "line": "LAVENDER",
+      "num": "3",
+      "x": 325,
+      "y": 117,
+      "color": "#A78BC0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "GREEN",
+      "num": "5",
+      "x": 240,
+      "y": 652,
+      "color": "#008063",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "GREY",
+      "num": "7",
+      "x": 148,
+      "y": 355,
+      "color": "#808285",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TEAL",
+      "num": "12",
+      "x": 668,
+      "y": 890,
+      "color": "#006991",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "ILLINI",
+      "num": "22",
+      "x": 792,
+      "y": 330,
+      "color": "#5A1D5A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1420,
+      "minY": 40,
+      "maxY": 1000
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -88.2556,
+    "refLonEast": -88.16,
+    "refXWest": 360,
+    "refXEast": 1320,
+    "refLatNorth": 40.1487,
+    "refLatSouth": 40.0481,
+    "refYNorth": 80,
+    "refYSouth": 960
+  },
+  "stationIndex": [
+    {
+      "id": "WALMART:2",
+      "schematicId": "champaign-walmart",
+      "name": "Champaign Walmart",
+      "lat": 40.148355,
+      "lon": -88.25557999999998,
+      "lines": ["LAVENDER", "RED", "YELLOW"],
+      "platformIds": ["WALMART:2"],
+      "departureRouteIds": [
+        "LAVENDER",
+        "LAVENDER SATURDAY",
+        "LAVENDER SUNDAY",
+        "RED",
+        "RED SATURDAY",
+        "YELLOW",
+        "YELLOW EVENING",
+        "YELLOW EVENING SATURDAY",
+        "YELLOW LATE NIGHT",
+        "YELLOW LATE NIGHT SATURDAY",
+        "YELLOW LATE NIGHT SUNDAY",
+        "YELLOW SATURDAY",
+        "YELLOW SUNDAY"
+      ]
+    },
+    {
+      "id": "florida-philo",
+      "schematicId": "florida-philo",
+      "name": "Florida & Philo",
+      "lat": 40.09843833,
+      "lon": -88.190355,
+      "lines": ["GREEN", "RED"],
+      "platformIds": ["FLPHILO:1", "FLPHILO:2", "FLPHILO:3", "FLPHILO:4"],
+      "departureRouteIds": [
+        "GREEN",
+        "GREEN ALT",
+        "GREEN EVENING",
+        "GREEN EVENING SATURDAY",
+        "GREEN SATURDAY",
+        "GREEN SUNDAY",
+        "GREENHOPPER",
+        "ORANGE ALT",
+        "RED",
+        "RED SATURDAY"
+      ]
+    },
+    {
+      "id": "IU",
+      "schematicId": "illini-union",
+      "name": "Illini Union",
+      "lat": 40.110380917499995,
+      "lon": -88.2274086675,
+      "lines": ["GREEN", "ILLINI", "RED", "TEAL"],
+      "platformIds": ["IU:1", "IU:2", "IU:9"],
+      "departureRouteIds": [
+        "BRONZE",
+        "CHERRY",
+        "GREEN",
+        "GREEN EVENING",
+        "GREEN EVENING SATURDAY",
+        "GREEN LATE NIGHT",
+        "GREEN LATE NIGHT SATURDAY",
+        "GREEN LATE NIGHT SUNDAY",
+        "GREEN SATURDAY",
+        "GREEN SUNDAY",
+        "GREENHOPPER",
+        "GREENHOPPER EVENING",
+        "GREENHOPPER EVENING SATURDAY",
+        "ILLINI",
+        "ILLINI EVENING",
+        "ILLINI EVENING SATURDAY",
+        "ILLINI EVENING SUNDAY",
+        "ILLINI LIMITED",
+        "ILLINI LIMITED EVENING",
+        "ILLINI LIMITED EVENING SATURDAY",
+        "ILLINI LIMITED SATURDAY",
+        "ILLINI LIMITED SUNDAY",
+        "LINK",
+        "RAVEN",
+        "RED",
+        "RED SATURDAY",
+        "SILVER",
+        "SILVER EVENING",
+        "SILVER EVENING SATURDAY",
+        "SILVER EVENING SUNDAY",
+        "SILVER LATE NIGHT",
+        "SILVER LIMITED EVENING",
+        "SILVER LIMITED EVENING SATURDAY",
+        "SILVER LIMITED SATURDAY",
+        "SILVER LIMITED SUNDAY",
+        "SILVER SATURDAY",
+        "SILVER SUNDAY",
+        "TEAL",
+        "TEAL EVENING",
+        "TEAL EVENING SATURDAY",
+        "TEAL LATE NIGHT",
+        "TEAL LATE NIGHT SATURDAY",
+        "TEAL LATE NIGHT SUNDAY",
+        "TEAL SATURDAY",
+        "TEAL SUNDAY"
+      ]
+    },
+    {
+      "id": "IT",
+      "schematicId": "illinois-terminal",
+      "name": "Illinois Terminal",
+      "lat": 40.115698,
+      "lon": -88.24109153399999,
+      "lines": ["GREEN", "GREY", "LAVENDER", "RED", "TEAL", "YELLOW"],
+      "platformIds": ["IT:1", "IT:2", "IT:5"],
+      "departureRouteIds": [
+        "BLUE",
+        "BROWN",
+        "GREEN",
+        "GREEN EVENING",
+        "GREEN EVENING SATURDAY",
+        "GREEN LATE NIGHT",
+        "GREEN LATE NIGHT SATURDAY",
+        "GREEN LATE NIGHT SUNDAY",
+        "GREEN SATURDAY",
+        "GREEN SUNDAY",
+        "GREENHOPPER",
+        "GREENHOPPER EVENING",
+        "GREENHOPPER EVENING SATURDAY",
+        "GREY",
+        "GREY ALT",
+        "GREY EVENING",
+        "GREY EVENING SATURDAY",
+        "GREY SATURDAY",
+        "GREY SUNDAY",
+        "LAVENDER",
+        "LAVENDER SATURDAY",
+        "LAVENDER SUNDAY",
+        "NAVY",
+        "ORANGE",
+        "ORANGEHOPPER",
+        "RED",
+        "RED SATURDAY",
+        "TEAL",
+        "TEAL EVENING",
+        "TEAL EVENING SATURDAY",
+        "TEAL LATE NIGHT",
+        "TEAL LATE NIGHT SATURDAY",
+        "TEAL LATE NIGHT SUNDAY",
+        "TEAL SATURDAY",
+        "TEAL SUNDAY",
+        "YELLOW",
+        "YELLOW EVENING",
+        "YELLOW EVENING SATURDAY",
+        "YELLOW LATE NIGHT",
+        "YELLOW LATE NIGHT SATURDAY",
+        "YELLOW LATE NIGHT SUNDAY",
+        "YELLOW SATURDAY",
+        "YELLOW SUNDAY",
+        "YELLOWHOPPER"
+      ]
+    },
+    {
+      "id": "interstate-research",
+      "schematicId": "interstate-research",
+      "name": "Interstate & Research",
+      "lat": 40.148767,
+      "lon": -88.274788,
+      "lines": ["LAVENDER"],
+      "platformIds": ["INTRSRCH:1", "INTRSRCH:3"],
+      "departureRouteIds": ["LAVENDER"]
+    },
+    {
+      "id": "lincoln-killarney",
+      "schematicId": "lincoln-killarney",
+      "name": "Lincoln & Killarney",
+      "lat": 40.132354,
+      "lon": -88.218639,
+      "lines": ["ILLINI"],
+      "platformIds": ["LNCLNKLRNY:1", "LNCLNKLRNY:2", "LNCLNKLRNY:3"],
+      "departureRouteIds": [
+        "ILLINI",
+        "ILLINI EVENING",
+        "ILLINI EVENING SATURDAY",
+        "ILLINI EVENING SUNDAY",
+        "ILLINI LIMITED",
+        "ILLINI LIMITED EVENING",
+        "ILLINI LIMITED EVENING SATURDAY",
+        "ILLINI LIMITED SATURDAY",
+        "ILLINI LIMITED SUNDAY"
+      ]
+    },
+    {
+      "id": "LSE",
+      "schematicId": "lincoln-square",
+      "name": "Lincoln Square",
+      "lat": 40.1118745825,
+      "lon": -88.20752499999999,
+      "lines": ["GREEN", "GREY", "RED"],
+      "platformIds": ["LSE:1", "LSE:2", "LSE:8"],
+      "departureRouteIds": [
+        "BRONZE",
+        "GOLD",
+        "GOLDHOPPER",
+        "GREEN",
+        "GREEN EVENING",
+        "GREEN EVENING SATURDAY",
+        "GREEN LATE NIGHT",
+        "GREEN LATE NIGHT SATURDAY",
+        "GREEN LATE NIGHT SUNDAY",
+        "GREEN SATURDAY",
+        "GREEN SUNDAY",
+        "GREENHOPPER",
+        "GREENHOPPER EVENING",
+        "GREENHOPPER EVENING SATURDAY",
+        "GREY",
+        "GREY EVENING",
+        "GREY EVENING SATURDAY",
+        "GREY SATURDAY",
+        "GREY SUNDAY",
+        "ORANGE",
+        "ORANGEHOPPER",
+        "RED",
+        "RUBY EVENING",
+        "RUBY EVENING SATURDAY",
+        "RUBY SATURDAY",
+        "RUBY SUNDAY",
+        "SILVER",
+        "SILVER EVENING",
+        "SILVER EVENING SATURDAY",
+        "SILVER EVENING SUNDAY",
+        "SILVER LATE NIGHT",
+        "SILVER LIMITED EVENING",
+        "SILVER LIMITED EVENING SATURDAY",
+        "SILVER LIMITED SATURDAY",
+        "SILVER LIMITED SUNDAY",
+        "SILVER SATURDAY",
+        "SILVER SUNDAY"
+      ]
+    },
+    {
+      "id": "main-brady",
+      "schematicId": "main-brady",
+      "name": "Main & Brady",
+      "lat": 40.11246490478517,
+      "lon": -88.17043304443358,
+      "lines": ["GREEN", "GREY"],
+      "platformIds": ["MNBRDY:1", "MNBRDY:2", "MNBRDY:3", "MNBRDY:7"],
+      "departureRouteIds": [
+        "GREEN",
+        "GREEN ALT",
+        "GREEN SATURDAY",
+        "GREY",
+        "GREY EVENING",
+        "GREY EVENING SATURDAY",
+        "GREY SATURDAY",
+        "GREY SUNDAY"
+      ]
+    },
+    {
+      "id": "orchard-downs",
+      "schematicId": "orchard-downs",
+      "name": "Orchard Downs",
+      "lat": 40.09090667000001,
+      "lon": -88.21104333,
+      "lines": ["TEAL"],
+      "platformIds": ["ODSS:1", "ODSS:4"],
+      "departureRouteIds": [
+        "BRONZE",
+        "BRONZE ALT",
+        "GREEN EVENING",
+        "GREEN EVENING SATURDAY",
+        "GREEN SATURDAY",
+        "GREEN SUNDAY",
+        "TEAL",
+        "TEAL EVENING",
+        "TEAL EVENING SATURDAY",
+        "TEAL LATE NIGHT",
+        "TEAL LATE NIGHT SATURDAY",
+        "TEAL LATE NIGHT SUNDAY",
+        "TEAL SATURDAY",
+        "TEAL SUNDAY"
+      ]
+    },
+    {
+      "id": "PAR:2",
+      "schematicId": "par",
+      "name": "PAR",
+      "lat": 40.09949000000001,
+      "lon": -88.220416,
+      "lines": ["ILLINI", "TEAL"],
+      "platformIds": ["PAR:2"],
+      "departureRouteIds": [
+        "ILLINI",
+        "ILLINI EVENING",
+        "ILLINI EVENING SATURDAY",
+        "ILLINI EVENING SUNDAY",
+        "RAVEN",
+        "SILVER",
+        "SILVER EVENING",
+        "SILVER EVENING SATURDAY",
+        "SILVER EVENING SUNDAY",
+        "SILVER LATE NIGHT",
+        "SILVER SATURDAY",
+        "SILVER SUNDAY",
+        "TEAL",
+        "TEAL EVENING",
+        "TEAL EVENING SATURDAY",
+        "TEAL LATE NIGHT",
+        "TEAL LATE NIGHT SATURDAY",
+        "TEAL LATE NIGHT SUNDAY",
+        "TEAL SATURDAY",
+        "TEAL SUNDAY"
+      ]
+    },
+    {
+      "id": "PKLN:1",
+      "schematicId": "parkland-college",
+      "name": "Parkland College",
+      "lat": 40.131574,
+      "lon": -88.288138,
+      "lines": ["GREY"],
+      "platformIds": ["PKLN:1"],
+      "departureRouteIds": [
+        "BROWN",
+        "GREEN",
+        "GREEN EVENING",
+        "GREENHOPPER",
+        "GREENHOPPER EVENING",
+        "GREY",
+        "GREY EVENING",
+        "LIME SATURDAY",
+        "PINK"
+      ]
+    },
+    {
+      "id": "RNDBRNRD",
+      "schematicId": "round-barn-road",
+      "name": "Round Barn Road",
+      "lat": 40.111065499999995,
+      "lon": -88.280334,
+      "lines": ["GREEN"],
+      "platformIds": ["RNDBRNRD:1", "RNDBRNRD:2"],
+      "departureRouteIds": [
+        "BLUE",
+        "BROWN",
+        "CHERRY",
+        "CHERRY ALT",
+        "GREEN",
+        "GREEN EVENING",
+        "GREEN EVENING SATURDAY",
+        "GREEN SATURDAY",
+        "GREEN SUNDAY",
+        "GREENHOPPER",
+        "GREENHOPPER EVENING",
+        "GREENHOPPER EVENING SATURDAY",
+        "GREY EVENING",
+        "GREY EVENING SATURDAY",
+        "GREY SATURDAY",
+        "GREY SUNDAY",
+        "LIME EVENING",
+        "LIME EVENING SATURDAY",
+        "LIME SATURDAY",
+        "LIME SUNDAY",
+        "ORANGE",
+        "PINK"
+      ]
+    },
+    {
+      "id": "SWALMART:1",
+      "schematicId": "savoy-walmart",
+      "name": "Savoy Walmart",
+      "lat": 40.04806518554688,
+      "lon": -88.25595092773438,
+      "lines": ["YELLOW"],
+      "platformIds": ["SWALMART:1"],
+      "departureRouteIds": [
+        "YELLOW",
+        "YELLOW EVENING",
+        "YELLOW EVENING SATURDAY",
+        "YELLOW SATURDAY",
+        "YELLOW SUNDAY"
+      ]
+    },
+    {
+      "id": "PLAZA",
+      "schematicId": "transit-plaza",
+      "name": "Transit Plaza",
+      "lat": 40.1083579175,
+      "lon": -88.2288875,
+      "lines": ["ILLINI", "YELLOW"],
+      "platformIds": ["PLAZA:1", "PLAZA:2", "PLAZA:3", "PLAZA:4"],
+      "departureRouteIds": [
+        "BLUE",
+        "BRONZE",
+        "BROWN",
+        "GREEN",
+        "ILLINI",
+        "ILLINI EVENING",
+        "ILLINI EVENING SATURDAY",
+        "ILLINI EVENING SUNDAY",
+        "ILLINI LIMITED",
+        "ILLINI LIMITED EVENING",
+        "ILLINI LIMITED EVENING SATURDAY",
+        "ILLINI LIMITED SATURDAY",
+        "ILLINI LIMITED SUNDAY",
+        "LINK",
+        "RAVEN",
+        "SILVER",
+        "SILVER EVENING",
+        "SILVER EVENING SATURDAY",
+        "SILVER EVENING SUNDAY",
+        "SILVER LATE NIGHT",
+        "SILVER LIMITED EVENING",
+        "SILVER LIMITED EVENING SATURDAY",
+        "SILVER LIMITED SATURDAY",
+        "SILVER LIMITED SUNDAY",
+        "SILVER SATURDAY",
+        "SILVER SUNDAY",
+        "YELLOW",
+        "YELLOW EVENING",
+        "YELLOW EVENING SATURDAY",
+        "YELLOW LATE NIGHT",
+        "YELLOW LATE NIGHT SATURDAY",
+        "YELLOW LATE NIGHT SUNDAY",
+        "YELLOW SATURDAY",
+        "YELLOW SUNDAY",
+        "YELLOWHOPPER"
+      ]
+    },
+    {
+      "id": "urbana-meijer",
+      "schematicId": "urbana-meijer",
+      "name": "Urbana Meijer",
+      "lat": 40.087355,
+      "lon": -88.187794,
+      "lines": ["RED"],
+      "platformIds": ["URBMEIJ:1", "URBMEIJ:2"],
+      "departureRouteIds": [
+        "GREEN EVENING",
+        "GREEN EVENING SATURDAY",
+        "GREEN SATURDAY",
+        "GREEN SUNDAY",
+        "RED",
+        "RED SATURDAY"
+      ]
+    },
+    {
+      "id": "UWALMART:2",
+      "schematicId": "urbana-walmart",
+      "name": "Urbana Walmart",
+      "lat": 40.110467,
+      "lon": -88.159994,
+      "lines": ["GREY"],
+      "platformIds": ["UWALMART:2"],
+      "departureRouteIds": [
+        "GREY",
+        "GREY EVENING",
+        "GREY EVENING SATURDAY",
+        "GREY SATURDAY",
+        "GREY SUNDAY"
+      ]
+    }
+  ]
+}

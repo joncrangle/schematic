@@ -23,6 +23,7 @@ import {
 import {
   foldAlertPeriods,
   foldGtfsAlertPeriods,
+  throughNamedEndDay,
   summarizeAlertPeriods,
   type AlertPeriod,
 } from "~/domain/alerts/periods";
@@ -114,6 +115,7 @@ export function decodeGtfsRealtimeJsonAlertFeed(
   sourceScope = "gtfs-rt-json",
   shared?: SharedJsonFeed,
   jsonKeys?: "pascal-case",
+  inclusiveEndTimeZone?: string,
 ): Effect.Effect<DecodedFeed, DecodeError | JsonDecodeError> {
   return Effect.try({
     try: () =>
@@ -141,6 +143,7 @@ export function decodeGtfsRealtimeJsonAlertFeed(
         sourceLanguage,
         sourceScope,
         tripRoute,
+        inclusiveEndTimeZone,
       );
       const raw = payload as { entity?: { is_deleted?: boolean; alert?: unknown }[] };
       const entities = (raw.entity ?? []).filter((entity) => !entity.is_deleted && entity.alert);
@@ -241,6 +244,7 @@ export function decodeValidatedGtfsRealtimeJsonAlerts(
   sourceLanguage?: string,
   sourceScope = "gtfs-rt-json",
   tripRoute?: TripRouteResolver,
+  inclusiveEndTimeZone?: string,
 ): DecodedFeed {
   const timestamp = epochMillis(feed.header.timestamp, now);
   const alerts = (feed.entity ?? []).flatMap((entity) => {
@@ -256,6 +260,7 @@ export function decodeValidatedGtfsRealtimeJsonAlerts(
         sourceLanguage,
         sourceScope,
         tripRoute,
+        inclusiveEndTimeZone,
       ),
     ];
   });
@@ -281,6 +286,7 @@ function toGenericAlert(
   sourceLanguage?: string,
   sourceScope = "gtfs-rt-json",
   tripRoute?: TripRouteResolver,
+  inclusiveEndTimeZone?: string,
 ): GenericAlert {
   const toRanges = (
     periods: readonly Schema.Schema.Type<typeof ActivePeriodSchema>[] | null | undefined,
@@ -289,10 +295,13 @@ function toGenericAlert(
       (periods ?? []).map((period) => {
         const start = epochMillis(period.start, Number.NaN);
         const end = epochMillis(period.end, Number.NaN);
-        return {
-          startsAt: Number.isFinite(start) && start >= 0 ? start : undefined,
-          endsAt: Number.isFinite(end) && end >= 0 ? end : undefined,
-        };
+        return throughNamedEndDay(
+          {
+            startsAt: Number.isFinite(start) && start >= 0 ? start : undefined,
+            endsAt: Number.isFinite(end) && end >= 0 ? end : undefined,
+          },
+          inclusiveEndTimeZone,
+        );
       }),
     );
   const { activePeriods: selectedPeriods, impactPeriods } = foldGtfsAlertPeriods({

@@ -170,6 +170,7 @@ interface Scenario {
   readonly calls?: readonly Call[];
   readonly optIn?: boolean;
   readonly mode?: "drop-undelayed-trips";
+  readonly dropOutsideScheduleDates?: true;
   readonly vehicles?: "fresh" | "stale" | "unavailable" | "flaky";
   readonly lookup?: ScheduledStopLookup | "absent";
   readonly staticWithDelay?: true;
@@ -193,6 +194,7 @@ function setup(scenario: Scenario) {
         ? {}
         : { scheduleOnlyPredictions: scenario.mode ?? ("drop" as const) }),
       ...(scenario.staticWithDelay ? { predictionTimeSource: "static-with-delay" as const } : {}),
+      ...(scenario.dropOutsideScheduleDates ? { dropOutsideScheduleDates: true as const } : {}),
       cancelledTripsFrom: "https://example.test/alerts",
     },
     ...(scenario.otherTrips
@@ -353,6 +355,19 @@ describe.each(Object.entries(paths))("schedule-only predictions in %s", (path, d
 
   it("keeps every prediction on a feed that has not opted in", async () => {
     expect((await departures({ optIn: false })).trips).toEqual([...ALL].sort());
+  });
+
+  // A lapsed board matches no call and covers no date.
+  const lapsed: ScheduledStopLookup = Object.assign(timetable([]), {
+    coversServiceDate: () => false,
+  });
+
+  it.each([
+    { feed: "has not declared the expiry rule", rule: undefined, kept: [...ALL].sort() },
+    { feed: "declares it", rule: true as const, kept: ["early", "late", "tracked"] },
+  ])("judges calls on a lapsed board when the feed $feed", async ({ rule, kept }) => {
+    const result = await departures({ lookup: lapsed, dropOutsideScheduleDates: rule });
+    expect(result.trips).toEqual(kept);
   });
 
   it("compares against the scheduled time the feed publishes without a timetable", async () => {

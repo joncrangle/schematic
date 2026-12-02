@@ -40,6 +40,7 @@ import { collapseByKey, compareVehicleIds } from "~/domain/surface/collapseDupli
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import {
   foldGtfsAlertPeriods,
+  throughNamedEndDay,
   summarizeAlertPeriods,
   type AlertPeriod,
 } from "~/domain/alerts/periods";
@@ -102,6 +103,8 @@ export interface GtfsRealtimeDecodeOptions extends PredictionIdentityOptions {
   /** The trip lookup failed, so a shared-feed trip-only selector cannot be classified. */
   readonly tripLookupFailed?: boolean;
   readonly alertDescriptionField?: "description_text" | "tts_description_text";
+  /** Set to read an alert period ending at local midnight here as lasting through that day. */
+  readonly inclusiveEndTimeZone?: string;
   /** Rider locale for multilingual alert text in a single GTFS-RT feed. */
   readonly locale?: UiLocale;
   /** Provider default used after the rider's language variant is absent. */
@@ -641,7 +644,7 @@ function decodeAlert(
           : fieldNum === 2
             ? communicationPeriods
             : impactPeriodsFromFeed;
-      destination.push(period);
+      destination.push(throughNamedEndDay(period, options.inclusiveEndTimeZone));
     } else if (fieldNum === 5 && wireType === 2) {
       const sub = reader.readSubReader();
       originalSelectorCount++;

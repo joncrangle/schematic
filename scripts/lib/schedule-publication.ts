@@ -17,6 +17,7 @@ import {
   scheduleAssetPath,
   scheduleBucket,
   MAX_SCHEDULE_ASSET_BYTES,
+  publishedServiceDates,
   type ScheduleCatalog,
   type ScheduleArtifact,
 } from "~/infrastructure/gtfs/schedules/artifacts";
@@ -83,9 +84,13 @@ export async function publishSchedules(options: {
         JSON.parse(readFileSync(options.catalogFile, "utf8")),
       )
     : { version: 1, agencies: {} };
+  const serviceDates = publishedServiceDates(
+    [...compiled.values()].flatMap((data) => Object.values(data.services)),
+  );
+  if (!serviceDates) throw new Error("Static schedules publish no service dates");
   const agencies = {
     ...old.agencies,
-    [options.agencyId]: { sourceHash: options.sourceHash, routes },
+    [options.agencyId]: { sourceHash: options.sourceHash, serviceDates, routes },
   };
   const catalog = Schema.decodeUnknownSync(ScheduleCatalogSchema)({
     version: 1,

@@ -1,8 +1,645 @@
 {
   "version": 1,
   "agencies": {
+    "champaign-urbana-mtd": {
+      "sourceHash": "d94f0f6df51f4179ce946c8efb47dea69206b3d711192633e5f13b058f6261ee",
+      "serviceDates": {
+        "from": "20260809",
+        "to": "20261219"
+      },
+      "routes": {
+        "BLUE": [
+          {
+            "hash": "ac5b6a8da21bdc3c52315af9342ddda76e7445b8294d4d1538263c679c4cba16",
+            "bytes": 121457
+          }
+        ],
+        "BRONZE": [
+          {
+            "hash": "536ac7def243c2fd0d0c801df5dbf4a8fcb08818cb93367354c2c1cab9a60a31",
+            "bytes": 90680
+          },
+          {
+            "hash": "0ce98efd1b04af5dfd33f3a74264373d916b640ec1abd9b4c83340bcf7222c79",
+            "bytes": 70123
+          }
+        ],
+        "BRONZE ALT": [
+          {
+            "hash": "a4c872bcc4a4095de67be654ce544b097026ab70bf810641ca8ab98c6a40f5f3",
+            "bytes": 6576
+          }
+        ],
+        "BROWN": [
+          {
+            "hash": "3901350904e6d08e375648b2336e80bcb6e83c89a6d82dec6ab838c2514bffb1",
+            "bytes": 100539
+          },
+          {
+            "hash": "afe2bbaa99e4540d0aa2d6cd3e3803194898642247c357df48431a0609c5a220",
+            "bytes": 113303
+          }
+        ],
+        "BROWN ALT": [
+          {
+            "hash": "4f65d6f3711b748a2576234f7fe1e16f736b0690dd99684ad42222b2a010ea17",
+            "bytes": 32352
+          }
+        ],
+        "CHERRY": [
+          {
+            "hash": "0b75cdd664439313c8814de65f46f8ec67d5c9bbfe5de010d89cd5f688cda660",
+            "bytes": 104652
+          }
+        ],
+        "CHERRY ALT": [
+          {
+            "hash": "9b3bccc373b42498ea0becd4af1eaf973dae7d7bf9e55fdf6103008b75478619",
+            "bytes": 22141
+          }
+        ],
+        "GOLD": [
+          {
+            "hash": "e6172e422b08757ea5269b9014f446167cd17eba8877ab4ea0913bc21df044fe",
+            "bytes": 71480
+          },
+          {
+            "hash": "fe7cdeee0fe6c6c4384a646cfdf97b62a35f13296ed2b474750c878f8d906a8c",
+            "bytes": 71437
+          }
+        ],
+        "GOLD ALT": [
+          {
+            "hash": "8a4bfc377e33f4314ed932f2b951d456389d775312cbb9f2bfcf93459b74f9f3",
+            "bytes": 15099
+          }
+        ],
+        "GOLDHOPPER": [
+          {
+            "hash": "67dff94d50f2fa5331a98552b6e3cc4ca61abac48ad80f525b8937c6185afd56",
+            "bytes": 32252
+          }
+        ],
+        "GREEN": [
+          {
+            "hash": "5edfef87099e864ba0054259a2370d2ef98dc3bf88e24a7fbe02e2ed99c994ff",
+            "bytes": 82359
+          },
+          {
+            "hash": "84e5fea255f56b7c63177e383efec272b43eb0cce21d686d0b87710e6ea36804",
+            "bytes": 58692
+          },
+          {
+            "hash": "0f5bc41c8ea49f28ef45813146c404d0e6b38f1a5c72c17132a3770a3d44c37f",
+            "bytes": 84689
+          },
+          {
+            "hash": "a024d50ca3540301845683315a35877081302d6b0c1240bc58e58482d6f74a18",
+            "bytes": 89052
+          }
+        ],
+        "GREEN ALT": [
+          {
+            "hash": "cd91d5001bfac163354a8da04967490e064fc0f8b517ebb278726d93bc4ccb79",
+            "bytes": 35977
+          }
+        ],
+        "GREEN EVENING": [
+          {
+            "hash": "78ebbf4cb080798223aec34aaf275deee843f8476987b91310e807911a583d58",
+            "bytes": 119764
+          }
+        ],
+        "GREEN EVENING SATURDAY": [
+          {
+            "hash": "be480e779d266aaf764e608961d6fb154d220f4b751b6f9786b4e7dcc9a71541",
+            "bytes": 78772
+          }
+        ],
+        "GREEN LATE NIGHT": [
+          {
+            "hash": "24a968fcebeb092fbf9cdb4b0d1890c1de8c499ca1477221b2747233b11a5fb1",
+            "bytes": 33597
+          }
+        ],
+        "GREEN LATE NIGHT SATURDAY": [
+          {
+            "hash": "5f2332dab33210aa8af0d52cbfd3aad85b0b106bffb54392ec1845a76a0c3c22",
+            "bytes": 22965
+          }
+        ],
+        "GREEN LATE NIGHT SUNDAY": [
+          {
+            "hash": "8ae8bc72fea95ab6b5df2f609d7ba6507b3558765a72ddb9c490f1d3385f44ff",
+            "bytes": 25178
+          }
+        ],
+        "GREEN SATURDAY": [
+          {
+            "hash": "e28adca4c342102131eec987eb2a460455d2acee3411c6958871e458da5d8844",
+            "bytes": 70347
+          },
+          {
+            "hash": "83992923dd35eba6d58d645fb95e50549ef6b30f2744df45d280417775e6b5ca",
+            "bytes": 114569
+          }
+        ],
+        "GREEN SUNDAY": [
+          {
+            "hash": "ce3771e98feba8feacce9c1d0abb962d75873bd302d5e28defd5f2a7f198f860",
+            "bytes": 110629
+          }
+        ],
+        "GREENHOPPER": [
+          {
+            "hash": "98f9da85adc03ac0196901cf1f1142feafe94feb2e06585a406544c6847f89c4",
+            "bytes": 89313
+          },
+          {
+            "hash": "02040c04cd17c32fbac78736c023a29949ec57634696152092f306cd62b0c3a3",
+            "bytes": 98475
+          }
+        ],
+        "GREENHOPPER EVENING": [
+          {
+            "hash": "f70ee0043924294e3806cd4566a5106c827553e2322f7224f7562354e13e6a0b",
+            "bytes": 73571
+          }
+        ],
+        "GREENHOPPER EVENING SATURDAY": [
+          {
+            "hash": "dd9acdddecd1626d59e1a6b3d6543fec06edfe870e1e1905a6d7bda700199039",
+            "bytes": 47754
+          }
+        ],
+        "GREY": [
+          {
+            "hash": "5927337523b253f513e90dac00a61ce95b5aed66d1e6c0647e14a5ab7f00d6ea",
+            "bytes": 118405
+          },
+          {
+            "hash": "9acc8dacad46ff5ab8148eaf1163488d79abd1d3d224d679aa80ddf9d33487c8",
+            "bytes": 122846
+          }
+        ],
+        "GREY ALT": [
+          {
+            "hash": "42de3f4153ade08594a8d7c1c55412443557ed6076d7eb034c4dc6f758806bb2",
+            "bytes": 43031
+          }
+        ],
+        "GREY EVENING": [
+          {
+            "hash": "eee3dc56a0d9f533f6e0ec40a9304178dee508b0db78bd4186c81f9cf03234de",
+            "bytes": 128335
+          }
+        ],
+        "GREY EVENING SATURDAY": [
+          {
+            "hash": "84e58e525dc3f7e13f39b2a9550a02ff442b5c680b399f745d537aad7c1540e8",
+            "bytes": 63597
+          }
+        ],
+        "GREY SATURDAY": [
+          {
+            "hash": "3772ae7379f95d6ba7340d8c702e5a465ee8f33b24ab47f0d36dcf9c08fa2669",
+            "bytes": 111636
+          },
+          {
+            "hash": "a515cf69d4016ea08f3b30ea4b9b497d839d2c58549c90dbc5f8b5f66b98b06b",
+            "bytes": 91781
+          }
+        ],
+        "GREY SUNDAY": [
+          {
+            "hash": "d7f15f14746f456b59c5d0d718f813c5222f93cf442bf0f7c36fe1e81c7ff24d",
+            "bytes": 121313
+          }
+        ],
+        "ILLINI": [
+          {
+            "hash": "1ccedbc51df67ffebb29ca12ee48b116854b14db0ff932c65e29055fca2e5228",
+            "bytes": 86326
+          },
+          {
+            "hash": "89ffc56dec64bc96e3355dd5d61fe132a7b7095c932c05c4bed0bbac8f4587c7",
+            "bytes": 85559
+          },
+          {
+            "hash": "9103a43e5270b0ddcb47154bfd7aa32aa4585ed83352f18922ce246c000cc7db",
+            "bytes": 73498
+          },
+          {
+            "hash": "f23ca562e4856c4c942ab750b5f31654d7b91b1c50bdf1185a712969b4805c21",
+            "bytes": 80399
+          }
+        ],
+        "ILLINI EVENING": [
+          {
+            "hash": "337041fbd9455e29b94ac151a5d558e53cfcdcd2b80f60bc55b4b8e02db41c45",
+            "bytes": 86118
+          },
+          {
+            "hash": "693dfb9137e0934a8e739fa73be1aa27c9596644d2aa707e5387941203abd5e5",
+            "bytes": 99468
+          },
+          {
+            "hash": "f4f7273975d606a2a71651cd5a9665198a3e14f6dca99e09a0de8e72c074a728",
+            "bytes": 90293
+          },
+          {
+            "hash": "fa257055e2aa891433b2f31242fa91cd914cb1c2383eebf4af4dd533eb3ef7da",
+            "bytes": 83921
+          }
+        ],
+        "ILLINI EVENING SATURDAY": [
+          {
+            "hash": "f1cb9d565c24718a1840594cdcd65edee2536df7398d49c16cb9b21d5cfa0088",
+            "bytes": 84714
+          },
+          {
+            "hash": "4397677f07105585b2f52ae9779dae0babd7af4583d0c7be732199940ca19683",
+            "bytes": 79157
+          }
+        ],
+        "ILLINI EVENING SUNDAY": [
+          {
+            "hash": "c7245650adae0b162c5a02f392a64ba57302b0eca4ac5ccfc7d9ef4f5d58bd06",
+            "bytes": 63201
+          },
+          {
+            "hash": "a1f42d5905a805a7ce6b9d6ed11615b187332c5afa6fbbe394aee9455ad9fe14",
+            "bytes": 70561
+          }
+        ],
+        "ILLINI LIMITED": [
+          {
+            "hash": "e55618633aebc692afc54e1144e332a736a7ba59c84729f71790d8f5794e933a",
+            "bytes": 56275
+          }
+        ],
+        "ILLINI LIMITED EVENING": [
+          {
+            "hash": "cf83d70d2f6fb52722538e9f1120430d88a4aee9e01dd3687c7511f7eb22a541",
+            "bytes": 22934
+          }
+        ],
+        "ILLINI LIMITED EVENING SATURDAY": [
+          {
+            "hash": "21500e41d8288fd86131c9d0db47f229b2e46f22639e7cbdf7de7e8fe79b568c",
+            "bytes": 25107
+          }
+        ],
+        "ILLINI LIMITED SATURDAY": [
+          {
+            "hash": "4d173012863ebc5ebe6b7f2daed719eb014159ae022c6ad077e65d306ec92ecb",
+            "bytes": 97757
+          }
+        ],
+        "ILLINI LIMITED SUNDAY": [
+          {
+            "hash": "72dc9480324437539df89600367db4e367fa9858ed6da1e9ce51d1d109ba8197",
+            "bytes": 41482
+          }
+        ],
+        "LAVENDER": [
+          {
+            "hash": "3e5db117905fe4b7eb9e48ebb6b26440d6aa161f6c32459c42ed8a5d8e4a0f53",
+            "bytes": 78595
+          },
+          {
+            "hash": "a1399fc3bb9d0494a82cbec550ec1e29a59b88b60750379cac78489ad78e2b34",
+            "bytes": 73297
+          }
+        ],
+        "LAVENDER ALT": [
+          {
+            "hash": "b77c63e8bbdb245736282d4df780e825a5a4ca4e39bab3b6d7e0cc487684a367",
+            "bytes": 23925
+          }
+        ],
+        "LAVENDER SATURDAY": [
+          {
+            "hash": "e2a3fcf652d08fb6d894e57a27ff63755dcccb299d251e7624a9391ae266716b",
+            "bytes": 80568
+          }
+        ],
+        "LAVENDER SUNDAY": [
+          {
+            "hash": "57e428bdd3f520689802d7fa78b646f36ed9a636216b8c42126ab8dad72afb46",
+            "bytes": 66001
+          }
+        ],
+        "LIME EVENING": [
+          {
+            "hash": "1308f560868bf50b810bf12f7f3cfd420de2fc4077dd47defe2107f6dbc1a3d3",
+            "bytes": 34046
+          }
+        ],
+        "LIME EVENING SATURDAY": [
+          {
+            "hash": "1dab6f885358e60c72d80e413dfa8416607e291a604c03d355e54b3de8b07260",
+            "bytes": 31346
+          }
+        ],
+        "LIME SATURDAY": [
+          {
+            "hash": "e4bfa26990dd57c76026e2b69762f7498688c36510c55e2166fa1af5cc8b2db7",
+            "bytes": 84295
+          }
+        ],
+        "LIME SUNDAY": [
+          {
+            "hash": "c698e666b9d0e436dbfee4192824ad6aef7640d7a03bcf4ba9862a8cdbbf42ce",
+            "bytes": 62960
+          }
+        ],
+        "LINK": [
+          {
+            "hash": "2138acd432a90c4516aa26e9619f62811f8dcb6009204c2ea9e543c689801ca3",
+            "bytes": 74557
+          }
+        ],
+        "NAVY": [
+          {
+            "hash": "6c254912db036a207830b75ee5dc73ddd24b35733ab3f57acc969cc7e3eb02c1",
+            "bytes": 74374
+          }
+        ],
+        "ORANGE": [
+          {
+            "hash": "726d097135859bd384c333b31b1162edca2439c56f70348f4aaed79b04d68f52",
+            "bytes": 115598
+          }
+        ],
+        "ORANGE ALT": [
+          {
+            "hash": "de3e0e6b4c3453e6692183f3fc03a4df33f13e7e1f3231b722157ecadeebac58",
+            "bytes": 16636
+          }
+        ],
+        "ORANGEHOPPER": [
+          {
+            "hash": "7a6fa2c735003841a7d4e705c2c242dac62dabfa9fe55366b1950db920e41b70",
+            "bytes": 44175
+          }
+        ],
+        "PINK": [
+          {
+            "hash": "a9769ccc54f430e8986878b1e205ea9ac22992d1b065d1cee1ebff41e379d947",
+            "bytes": 127240
+          }
+        ],
+        "PINK ALT": [
+          {
+            "hash": "3453992d5aa44cf17e43533b983c600b7200cb5f24582d4fcbfe5acedb650bb2",
+            "bytes": 13715
+          }
+        ],
+        "RAVEN": [
+          {
+            "hash": "a9da1a63dd46bf649009838f8cd3b7bde0ea2108f42beaf8bcdfe8d1df78761a",
+            "bytes": 22466
+          }
+        ],
+        "RED": [
+          {
+            "hash": "15a741a5efee79d4ac505069185948b58cd103b3057d145ff1bc2d62994962c8",
+            "bytes": 92844
+          },
+          {
+            "hash": "6a8486089dacf4c9eed28c4fa08ebdfac1839afe3abf8b4c3db35f6506acd215",
+            "bytes": 92737
+          }
+        ],
+        "RED SATURDAY": [
+          {
+            "hash": "cdf459ff9297d59a38f2a5c7752e520262cb871a3d67745f55a5a6e4a61e8c87",
+            "bytes": 91321
+          }
+        ],
+        "RUBY EVENING": [
+          {
+            "hash": "f1961102b702bc7797a616f3c5fcf51400063ea2286beec72f17a1a24be7f0bf",
+            "bytes": 14375
+          }
+        ],
+        "RUBY EVENING SATURDAY": [
+          {
+            "hash": "524063500d1e0ce351611e5e283dc3c35df110fe627ed6004d010914fff85002",
+            "bytes": 11954
+          }
+        ],
+        "RUBY SATURDAY": [
+          {
+            "hash": "a3fdaa441695d1025d1915f533c10b261f54a4350f506d02255c3550a8e3ed9a",
+            "bytes": 38457
+          }
+        ],
+        "RUBY SUNDAY": [
+          {
+            "hash": "8369295d777498291527904543614f507928b93f1eafc9f6b9eb9bb894c7eca5",
+            "bytes": 29897
+          }
+        ],
+        "SILVER": [
+          {
+            "hash": "01168bc4333596dcbf76f0796ad8dfb14a2d6bd1d391f995f27363555a411acb",
+            "bytes": 120982
+          },
+          {
+            "hash": "a3d7f1c25ffdfff43b32dabdb93c2b4fc04b62b963119eb8c9ca533bc0f62bbf",
+            "bytes": 117620
+          }
+        ],
+        "SILVER EVENING": [
+          {
+            "hash": "1357ebea074b13e7702915d6f11dbebb026f4315b2ca2791e9a30b9f67f9c8d7",
+            "bytes": 60540
+          }
+        ],
+        "SILVER EVENING SATURDAY": [
+          {
+            "hash": "f7c73f7c2bcabece987f94539b5c371a0111f0df1d45b2790862b47c7919a9ec",
+            "bytes": 42795
+          }
+        ],
+        "SILVER EVENING SUNDAY": [
+          {
+            "hash": "66592cd4e44bef39b49b13bbad94651e6ba6f63e6d901aa6e8d8d461962ef23f",
+            "bytes": 35383
+          }
+        ],
+        "SILVER LATE NIGHT": [
+          {
+            "hash": "4f09c703d29686eb196b710f21c6026d9b1c40253876d4aa24c0ecb876b2a6bc",
+            "bytes": 51111
+          }
+        ],
+        "SILVER LIMITED EVENING": [
+          {
+            "hash": "59e22cb393af69c79650546fa7e4779930b6ad5f0ac89414e466711baacd1353",
+            "bytes": 14394
+          }
+        ],
+        "SILVER LIMITED EVENING SATURDAY": [
+          {
+            "hash": "a440eca0466bc33427b85b8f9aed7e6e08eb97a30dc9475b50ed46a63cdaaf76",
+            "bytes": 14296
+          }
+        ],
+        "SILVER LIMITED SATURDAY": [
+          {
+            "hash": "70e41953e7b98bf4addbd1c3af934c359eb5fce18f9c6a7298c56f0beda305cc",
+            "bytes": 30152
+          }
+        ],
+        "SILVER LIMITED SUNDAY": [
+          {
+            "hash": "1ee3c4a037914076dfb7348e582757e3e7f9882bad04a4d5a5a237b17c118cb8",
+            "bytes": 22274
+          }
+        ],
+        "SILVER SATURDAY": [
+          {
+            "hash": "075c31ed1b0e1a1a2332428dc681005141c6a212c1269f7c984210cede779f24",
+            "bytes": 48745
+          }
+        ],
+        "SILVER SUNDAY": [
+          {
+            "hash": "920356ff623501a6b899cad3da90f0437f3960a7bfb9287a3b7794ac36b90d80",
+            "bytes": 43006
+          }
+        ],
+        "TEAL": [
+          {
+            "hash": "35fbcfd05c805623461c184aabb671428419676f737d4cf51400e13ca705e89f",
+            "bytes": 88237
+          },
+          {
+            "hash": "edec47a150ec1821340752045d22e97a46cb4794522e8f766371a462f8630bd4",
+            "bytes": 92861
+          }
+        ],
+        "TEAL EVENING": [
+          {
+            "hash": "72023a184de3f8399dfec3d950a4d66c784a65699a9ef695b8531cc95acf3616",
+            "bytes": 63265
+          }
+        ],
+        "TEAL EVENING SATURDAY": [
+          {
+            "hash": "04410396d175d4b9e11a8c2adc5de2f6b23b3c530c54eb87ef4f3b554658f348",
+            "bytes": 48645
+          }
+        ],
+        "TEAL LATE NIGHT": [
+          {
+            "hash": "057c80a5640bce02cca5ef640d3ccf8e04c0c444e07f804298e7957d63c2ee83",
+            "bytes": 21407
+          }
+        ],
+        "TEAL LATE NIGHT SATURDAY": [
+          {
+            "hash": "0ceeb79cbaeed2da9f86b24b3eb28671656be1b0b925703305d0a969cd308e5f",
+            "bytes": 13328
+          }
+        ],
+        "TEAL LATE NIGHT SUNDAY": [
+          {
+            "hash": "8882ebdaa6ef8f76520ac5d9ada74b61fa8e495585fa501463fc2343a717d89c",
+            "bytes": 43960
+          }
+        ],
+        "TEAL SATURDAY": [
+          {
+            "hash": "774d85a9c88ad3fc3838ff6718f305267fac377e6041d9bcf6f07b406b0fbe03",
+            "bytes": 115771
+          }
+        ],
+        "TEAL SUNDAY": [
+          {
+            "hash": "ea1ff1e615a6cb4e2c76ac0f022bc5f62714c1e8e166b943a26c4b1806375e11",
+            "bytes": 41873
+          }
+        ],
+        "YELLOW": [
+          {
+            "hash": "69b33e6a06252008f93c79ff76e98b404be16833f0c0dc5ede85a23ebc4fe67a",
+            "bytes": 94962
+          },
+          {
+            "hash": "5c76d3c5a3efec5179dcebd8024a9f3c060e082ad7a48703521e9795ec97aa89",
+            "bytes": 97516
+          }
+        ],
+        "YELLOW ALT": [
+          {
+            "hash": "38f0ec4583d2b2f673a0eda85f6b65fa16bcd476d838a2f7c33c6caf80ea3948",
+            "bytes": 18064
+          }
+        ],
+        "YELLOW EVENING": [
+          {
+            "hash": "8c8fd64a2e21d715e233a45c32ec9f28d7e5de48697de8a2be6896138d7d18ad",
+            "bytes": 84349
+          }
+        ],
+        "YELLOW EVENING SATURDAY": [
+          {
+            "hash": "4da5991097ed5103d76b1d30660f55d0122da4d8148ce108b2f577c7482f702c",
+            "bytes": 90091
+          }
+        ],
+        "YELLOW LATE NIGHT": [
+          {
+            "hash": "551ee4396d1d2932ea170cf809dc927019aa95ee904e7cc5987f852523b3e03e",
+            "bytes": 22951
+          }
+        ],
+        "YELLOW LATE NIGHT SATURDAY": [
+          {
+            "hash": "db710fa5ef9f52aef495a41a36372f5547b44737baeb1068ac7bc21ce6fd7fa1",
+            "bytes": 20717
+          }
+        ],
+        "YELLOW LATE NIGHT SUNDAY": [
+          {
+            "hash": "046289fa8344ef39a522b720fd91aed44011a7f8cf07eb637d0ca3d11a307ee3",
+            "bytes": 44207
+          }
+        ],
+        "YELLOW SATURDAY": [
+          {
+            "hash": "4cc723770ae43c4624c6b4d2a31e69ccbbdaa824ed245c30eb92192ca4a55806",
+            "bytes": 87283
+          },
+          {
+            "hash": "a0541fae6c90ab0c6b73ccd84ecf87cea8ba65b9fa7038c12db9a09a843d8df3",
+            "bytes": 84760
+          }
+        ],
+        "YELLOW SUNDAY": [
+          {
+            "hash": "0a2d083e9d1b8c037fd33c3ee71f5e87743f44ad9f65e864c55ea3d990e275d4",
+            "bytes": 94296
+          }
+        ],
+        "YELLOWHOPPER": [
+          {
+            "hash": "b45208fd3d53fb120b333ef0b281d6e4cdc5a90a8f4365507542403400103edd",
+            "bytes": 50180
+          }
+        ]
+      }
+    },
     "cobblinc": {
       "sourceHash": "bdd1d66fa58b571ce7061201f9ba2f562c12766bb142b201e4b4e6f57844a40f",
+      "serviceDates": {
+        "from": "20261020",
+        "to": "20270327"
+      },
       "routes": {
         "10": [
           {
@@ -100,6 +737,10 @@
     },
     "culver-citybus": {
       "sourceHash": "130ae0ac7d4b15fe4d57a33c232289cb40fb55cf158be616427cfd5efac66081",
+      "serviceDates": {
+        "from": "20260713",
+        "to": "20261213"
+      },
       "routes": {
         "1": [
           {
@@ -321,6 +962,10 @@
     },
     "exo": {
       "sourceHash": "572973ecdde66a37801b4d11bc1c690e2aaf4323dfe74d923f0505ec2942cddd",
+      "serviceDates": {
+        "from": "20261026",
+        "to": "20270103"
+      },
       "routes": {
         "citcrc:104": [
           {
@@ -2316,6 +2961,10 @@
     },
     "fairfax-connector": {
       "sourceHash": "4319be459eca97c2177e0ba480c23f36d78f2aefbd56666db07a69b04d26cf20",
+      "serviceDates": {
+        "from": "20261114",
+        "to": "20280930"
+      },
       "routes": {
         "101": [
           {
@@ -3073,6 +3722,10 @@
     },
     "goapex": {
       "sourceHash": "ba5c0a8460f83d5a5f4d1237edd85c301d33d2d3bd588dedd6711664bb986021",
+      "serviceDates": {
+        "from": "20261107",
+        "to": "20270827"
+      },
       "routes": {
         "GA1": [
           {
@@ -3088,6 +3741,10 @@
     },
     "pasadena-transit": {
       "sourceHash": "8c95473d32fc742896603caac51d1178cc1b65665c7ec5c160c32edb8e559ee4",
+      "serviceDates": {
+        "from": "20261127",
+        "to": "20271231"
+      },
       "routes": {
         "10": [
           {
@@ -3185,6 +3842,10 @@
     },
     "rmwb": {
       "sourceHash": "e5d86d669e7dee7dd10d5e42f3bde95085faf8c9b2cb28789f466eff15d8a33a",
+      "serviceDates": {
+        "from": "20260821",
+        "to": "20261210"
+      },
       "routes": {
         "100_WWAM": [
           {
@@ -3446,6 +4107,10 @@
     },
     "rtl": {
       "sourceHash": "5bf4162dd6ee424b37c8b59ea4b6997fc1ab7b2fd6b8e6990e92bb41bd0a986f",
+      "serviceDates": {
+        "from": "20261016",
+        "to": "20270103"
+      },
       "routes": {
         "1": [
           {
@@ -6071,6 +6736,10 @@
     },
     "samtrans": {
       "sourceHash": "5b420e7ce20cec3ea4a75dfa3826521310bff775d9e7e82ed76bc24b2d67eb40",
+      "serviceDates": {
+        "from": "20260920",
+        "to": "20270109"
+      },
       "routes": {
         "10": [
           {
@@ -6906,6 +7575,10 @@
     },
     "tri-rail": {
       "sourceHash": "bb4c84498eb8dd525982d0939939db39c5f21fbd373f7bb3ac48675e1b3e8559",
+      "serviceDates": {
+        "from": "20240812",
+        "to": "20271231"
+      },
       "routes": {
         "1": [
           {
@@ -6923,6 +7596,10 @@
     },
     "wego": {
       "sourceHash": "2d09a7d93339db6443665e48922e083a646a301cfca98e7bf6ac0ad15d9fc6e5",
+      "serviceDates": {
+        "from": "20261004",
+        "to": "20270102"
+      },
       "routes": {
         "3": [
           {

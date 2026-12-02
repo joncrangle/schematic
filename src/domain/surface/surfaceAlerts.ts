@@ -218,6 +218,24 @@ function bayNumberStarts(text: string): ReadonlySet<number> {
   return starts;
 }
 
+// Capitals mark where a word is glued on ("RedExpress", "toRed").
+const GLUED_WORD = /(?<=[\p{Ll}\p{N}])(?=\p{Lu})/gu;
+
+// Word-like ids ("RED") sit inside ordinary words, so only a word that is, pluralises or folds
+// to one counts; a possessive already splits into its own word.
+function namesRouteWord(text: string, routeId: string, normalization: RouteIdNormalization) {
+  const wanted = routeId.toUpperCase();
+  const words = [text, text.replace(GLUED_WORD, " ")].flatMap(
+    (value) => value.match(/[\p{L}\p{N}]+/gu) ?? [],
+  );
+  return words.some((word) => {
+    const upper = word.toUpperCase();
+    return [upper, upper.replace(/S$/, ""), upper.replace(/ES$/, "")].some(
+      (form) => normalizeRouteId(form, normalization).toUpperCase() === wanted,
+    );
+  });
+}
+
 // Whole route tokens: never part of a longer number ("9" in "95"), a street
 // ordinal, or another prefixed route ("M1" in "SIM1"). Letters may otherwise
 // touch a token that has a digit, as operators glue branches and words onto ids.
@@ -356,7 +374,8 @@ function matchRouteAlerts(
     }
 
     // A line break keeps a title's last word from labelling the description's first number.
-    const text = `${alert.title}\n${alert.description || ""}`.toLowerCase();
+    const published = `${alert.title}\n${alert.description || ""}`;
+    const text = published.toLowerCase();
 
     // Secondary text safety check for elevator/escalator outages
     if (
@@ -364,6 +383,11 @@ function matchRouteAlerts(
       text.includes("escalator") ||
       text.includes("accessibility alert")
     ) {
+      continue;
+    }
+
+    if (routeIdNormalization?.wholeWordRouteIds) {
+      if (namesRouteWord(published, routeNum, routeIdNormalization)) matching.push(alert);
       continue;
     }
 

@@ -303,6 +303,17 @@ export function fetchAgencyAlerts(
       supplements.every(
         ({ source }) => "retireWhileFailed" in source && source.retireWhileFailed === true,
       );
+    // Empty is the only fault: every source answered, and nothing is published.
+    const emptyBoard =
+      !missingRequiredSource &&
+      !readIncomplete &&
+      combined.alerts.length === 0 &&
+      results.every(
+        (result) =>
+          result.status === "fulfilled" &&
+          result.source.type === "gtfs-rt" &&
+          result.source.emptyIsStale === true,
+      );
     const snapshot = interpretSnapshot(combined, {
       agencyId: options.agencyId,
       now,
@@ -321,7 +332,9 @@ export function fetchAgencyAlerts(
             partialRead: true,
             partialCoverage: absenceProvable ? true : undefined,
           }
-        : snapshot,
+        : emptyBoard
+          ? { ...snapshot, emptyBoard }
+          : snapshot,
     );
   });
 }
@@ -489,6 +502,9 @@ function alertFeedContext(
     agencyLocale: options.manifest?.locale ?? DEFAULT_UI_LOCALE,
     now: options.now,
     timeZone: options.timeZone,
+    inclusiveEndTimeZone: options.manifest?.alertInterpretation?.inclusiveEndDates
+      ? options.timeZone
+      : undefined,
     getSecret: options.getSecret,
     devProxyOrigin: options.devProxyOrigin,
     getRoutesForTrips: options.getRoutesForTrips,

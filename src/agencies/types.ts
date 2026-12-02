@@ -1179,7 +1179,21 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * call, for a feed with no positions or comparable timetable. Opt-in.
      */
     scheduleOnlyPredictions: Schema.optional(Schema.Literals(["drop", "drop-undelayed-trips"])),
-  }),
+    /**
+     * With `drop`, a call outside the published schedule dates needs a tracked vehicle, a
+     * stated delay or a feed-published offset. It hides unproven live calls too. Opt-in.
+     */
+    dropOutsideScheduleDates: Schema.optional(Schema.Literal(true)),
+  }).check(
+    Schema.makeFilter((feed) =>
+      feed.dropOutsideScheduleDates === true && feed.scheduleOnlyPredictions !== "drop"
+        ? {
+            path: ["dropOutsideScheduleDates"],
+            issue: 'requires scheduleOnlyPredictions "drop"',
+          }
+        : undefined,
+    ),
+  ),
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
@@ -1328,6 +1342,8 @@ export const RouteIdNormalizationSchema = Schema.Struct({
   stripPrefix: Schema.optional(NonBlankStringSchema),
   /** Regex source with exactly one capture group; the group is the normalized id. */
   extractPattern: Schema.optional(NonBlankStringSchema),
+  /** For single-word ids that are ordinary words: only a whole word in alert text names one. */
+  wholeWordRouteIds: Schema.optional(Schema.Boolean),
 }).check(
   Schema.makeFilter((config) => {
     if (config.extractPattern === undefined) return undefined;
@@ -1446,6 +1462,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   preserveFeedPeriods: Schema.optional(Schema.Boolean),
   /** Exact publisher timestamp used to mean an unknown retirement. */
   openEndedEndTimestamp: Schema.optional(FiniteNumberSchema),
+  /** A GTFS-RT period ending at local midnight names its last day, so it lasts through it. */
+  inclusiveEndDates: Schema.optional(Schema.Boolean),
   /** Reconcile untimed web copies only against a unique matching timed incident. */
   reconcileUntimedNotices: Schema.optional(Schema.Boolean),
   /** One capture containing a feed stop ID in an explicitly published stop-scoped notice. */
@@ -1457,6 +1475,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   /** Published route names used only when an alert carries no explicit route scope, on any transport. */
   routeNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
   rules: Schema.optional(Schema.Array(AlertInterpretationRuleSchema)),
+  /** No wording, effect or platform reading rates this agency's notices lower. */
+  minimumSeverity: Schema.optional(Schema.Literal("severe")),
   routeIdNormalization: Schema.optional(RouteIdNormalizationSchema),
   /** Ignore a leading `Line N:` segment when comparing duplicate alert titles. */
   stripLinePrefixFromTitle: Schema.optional(Schema.Boolean),
@@ -2450,6 +2470,11 @@ export function snapshotSchema(alert: typeof AgencyAlertSchema) {
      * so a long absence may retire a delivery.
      */
     partialCoverage: Schema.optional(Schema.Boolean),
+    /**
+     * Set on a stale snapshot whose only gap is an empty board from a source that
+     * declares empty as stale. Nothing recovers, but a returning notice is new.
+     */
+    emptyBoard: Schema.optional(Schema.Boolean),
     alerts: Schema.Array(alert),
     /** Wire form of each alert's copy scopes, in a key that older pages ignore. */
     copyStationScopes: Schema.optional(

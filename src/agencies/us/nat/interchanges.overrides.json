@@ -1,5 +1,5 @@
 {
-  "boardingIdentityAgencyIds": ["fairfax-connector", "lynx"],
+  "boardingIdentityAgencyIds": ["champaign-urbana-mtd", "fairfax-connector", "lynx"],
   "hubs": [
     {
       "id": "amtrak-fairfax-connector-burkecentre",
@@ -241,6 +241,29 @@
           "feedStopIds": ["331059", "331100", "331601", "331615", "331616"]
         }
       ]
+    },
+    {
+      "id": "amtrak-flixbus-us-champaignurbana",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationId": "champaign-urbana",
+          "stationName": "Champaign–Urbana"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Champaign Intermodal Trans Ctr",
+          "feedStopIds": ["f1b66338-7ec5-40b9-8b65-e0d9a2c98895"]
+        },
+        {
+          "agencyId": "champaign-urbana-mtd",
+          "stationId": "illinois-terminal",
+          "stationName": "Illinois Terminal"
+        }
+      ],
+      "badgeOffsets": {
+        "champaign-urbana-mtd": { "dx": -120, "dy": -30 }
+      }
     }
   ],
   "exclusions": [

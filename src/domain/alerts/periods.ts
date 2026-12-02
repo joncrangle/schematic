@@ -149,3 +149,27 @@ export function alertPeriodsSignature(periods: readonly AlertPeriod[]): string {
     .map(({ startsAt, endsAt }) => `${startsAt ?? "-inf"}:${endsAt ?? "+inf"}`)
     .join(",");
 }
+
+const localClocks = new Map<string, Intl.DateTimeFormat>();
+function localClock(timestamp: number, timeZone: string): string {
+  let clock = localClocks.get(timeZone);
+  if (!clock) {
+    clock = new Intl.DateTimeFormat("en-GB", { timeZone, timeStyle: "medium", hourCycle: "h23" });
+    localClocks.set(timeZone, clock);
+  }
+  return clock.format(timestamp);
+}
+
+/**
+ * Moves an end at local midnight, which names the last day, to the end of that day. Apply before
+ * folding, or a one-day period reads as empty and is dropped.
+ */
+export function throughNamedEndDay(period: AlertPeriod, timeZone: string | undefined): AlertPeriod {
+  const end = period.endsAt;
+  if (!timeZone || end === undefined || localClock(end, timeZone) !== "00:00:00") return period;
+  const next = end + 86_400_000;
+  // A clock change makes the day an hour shorter or longer.
+  const clock = localClock(next, timeZone);
+  const shift = clock.startsWith("23") ? 3_600_000 : clock.startsWith("01") ? -3_600_000 : 0;
+  return { ...period, endsAt: next + shift };
+}

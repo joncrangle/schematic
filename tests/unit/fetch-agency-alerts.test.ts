@@ -248,6 +248,7 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
 
     expect(snapshot.freshness).toBe("stale");
     expect(snapshot.partialRead).toBeUndefined();
+    expect(snapshot.emptyBoard).toBeUndefined();
   });
 
   it.each(["cloudflare", "self-hosted"] as const)(
@@ -1645,8 +1646,51 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
       }),
     );
 
-    expect(snapshot.freshness).toBe("stale");
-    expect(snapshot.alerts).toEqual([]);
+    expect(snapshot).toMatchObject({ freshness: "stale", emptyBoard: true, alerts: [] });
+  });
+
+  it.each<[string, Partial<Extract<AlertSource, { type: "gtfs-rt" }>>[], number]>([
+    ["a standing-alert feed lists a notice", [{ emptyIsStale: true }], 1],
+    ["an ordinary feed is empty", [{}], 0],
+    ["an ordinary feed is empty beside a standing one", [{ emptyIsStale: true }, {}], 0],
+    [
+      "a required source is not provisioned",
+      [{ emptyIsStale: true }, { baseUrlSecretName: "MISSING", requiredForCompleteness: true }],
+      0,
+    ],
+    [
+      "another standing source fails",
+      [{ emptyIsStale: true }, { emptyIsStale: true, url: "https://example.test/down" }],
+      0,
+    ],
+    [
+      "the empty source declares partial coverage",
+      [{ emptyIsStale: true, coverage: "partial" }],
+      0,
+    ],
+  ])("does not report an empty board when %s", async (_, settings, notices) => {
+    const entities = Array.from({ length: notices }, () =>
+      encodeAlertEntity({ id: "notice", effect: 1, selectors: [{ routeId: "41" }] }),
+    );
+    const snapshot = await Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "fictional-transit",
+        sources: settings.map((setting, index) => ({
+          type: "gtfs-rt" as const,
+          url: `https://example.test/${index}`,
+          ...setting,
+        })),
+        fetch: async (input) =>
+          String(input).endsWith("/down")
+            ? new Response(null, { status: 500 })
+            : new Response(new Uint8Array(encodeFeed(NOW / 1_000, entities))),
+        now: () => NOW,
+        timeZone: "UTC",
+        hostingTarget: "cloudflare",
+      }),
+    );
+
+    expect(snapshot.emptyBoard).toBeUndefined();
   });
 
   it.each([200, 204])(
