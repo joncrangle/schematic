@@ -609,9 +609,12 @@ function decodeAlert(
   const rawRouteIds: string[] = [];
   const stopIds: string[] = [];
   const tripIds: string[] = [];
+  const routedTripIds = new Set<string>();
   let originalSelectorCount = 0;
   let selectorCount = 0;
   let tripSelectorCount = 0;
+  let agencySelector = false;
+  let namesTrip = false;
   const targets: GenericAlertTarget[] = [];
 
   while (reader.hasMore()) {
@@ -647,6 +650,7 @@ function decodeAlert(
       let stopId: string | undefined;
       let tripRouteId: string | undefined;
       let tripId: string | undefined;
+      let hasTrip = false;
       while (sub.hasMore()) {
         const sTag = sub.readTag();
         if (!sTag) break;
@@ -664,6 +668,7 @@ function decodeAlert(
             options.tripRoutes,
             options.idNamespace,
           );
+          hasTrip = true;
           tripId = trip.tripId;
           tripRouteId = trip.routeId;
         } else if (sField === 5 && sWire === 2) {
@@ -690,14 +695,19 @@ function decodeAlert(
         continue;
       }
       selectorCount += 1;
+      namesTrip ||= hasTrip;
+      agencySelector ||= !routeId && !stopId && !hasTrip;
       // A stop qualifies the affected portion of a trip, never broadens its scope.
       if (tripId) tripSelectorCount += 1;
       if (tripId) tripIds.push(tripId);
       // A route named by the selector itself wins over one resolved from a trip.
+      const routeFromTrip = !routeId && tripRouteId !== undefined;
       routeId ??= tripRouteId;
+      if (tripId && routeId) routedTripIds.add(tripId);
       if (routeId) rawRouteIds.push(routeId);
       if (stopId) stopIds.push(stopId);
-      if (routeId || stopId) targets.push({ routeId, stopId });
+      if (routeId || stopId)
+        targets.push({ routeId, stopId, ...(routeFromTrip ? { routeFromTrip } : {}) });
     } else if (fieldNum === 6 && wireType === 0) {
       cause = GTFS_RT_CAUSE_NAMES[reader.readVarint()];
     } else if (fieldNum === 7 && wireType === 0) {
@@ -808,6 +818,9 @@ function decodeAlert(
     // Only when every selector is trip-level: an alert that also names a whole
     // route or stop is about more than those trips.
     tripScoped: selectorCount > 0 && tripSelectorCount === selectorCount ? true : undefined,
+    unresolvedTrips: affectedTrips.some((id) => !routedTripIds.has(id)) ? true : undefined,
+    // A trip beside it must not narrow an agency-wide selector to the trip's route.
+    agencyWide: agencySelector && namesTrip ? true : undefined,
     affectedStations: affectedStations.length > 0 ? affectedStations : undefined,
     equipmentOutages: undefined,
     effect,
@@ -826,13 +839,13 @@ function decodeAlert(
 
 /** One target per route and stop pair, so a route named by many trips appears once. */
 function uniqueTargets(targets: readonly GenericAlertTarget[]): GenericAlertTarget[] {
-  const seen = new Set<string>();
-  return targets.filter((target) => {
+  const unique = new Map<string, GenericAlertTarget>();
+  for (const target of targets) {
     const key = `${target.routeId ?? ""}|${target.stopId ?? ""}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+    // A trip's reading of a pair narrows no station, so it outlasts a published repeat.
+    if (!unique.has(key) || target.routeFromTrip) unique.set(key, target);
+  }
+  return [...unique.values()];
 }
 
 const GTFS_RT_CAUSE_NAMES: Record<number, string> = {

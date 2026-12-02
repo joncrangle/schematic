@@ -1,3 +1,4 @@
+import { hasUnroutedTrip } from "./unroutedTrips";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { stripHtml } from "./stripHtml";
 import * as Schema from "effect/Schema";
@@ -99,6 +100,7 @@ export function normalizeRenderedAdvisoryBoard(payload: unknown) {
           entities.flatMap((entity) => (entity.tripId?.trim() ? [entity.tripId.trim()] : [])),
         ),
       ];
+      const unresolvedTrips = hasUnroutedTrip(entities);
       const periods = notice.alertPeriods.length
         ? notice.alertPeriods
         : [{ startDateTime: null, endDateTime: null }];
@@ -117,6 +119,7 @@ export function normalizeRenderedAdvisoryBoard(payload: unknown) {
           ...(notice.effectText ? { category: notice.effectText } : {}),
           tripScoped:
             entities.length > 0 && entities.every((entity) => Boolean(entity.tripId?.trim())),
+          ...(unresolvedTrips ? { unresolvedTrips: true } : {}),
           ...(notice.renderedAlert ? { effect: notice.renderedAlert.effect.token } : {}),
           activePeriod: { ...(start ? { start } : {}), ...(end ? { end } : {}) },
         };

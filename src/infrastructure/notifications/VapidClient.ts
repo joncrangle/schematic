@@ -7,6 +7,7 @@ import { getVapidConfig } from "~/infrastructure/env/ServerEnv";
 import { isAllowedPushEndpoint } from "~/infrastructure/notifications/PushEndpoint";
 import { InvocationBudgetExceeded } from "~/infrastructure/http/InvocationIo";
 import { logger } from "~/infrastructure/logging/logger";
+import { PUSH_REQUEST_TIMEOUT_MS } from "~/domain/notifications/cron";
 import { parsePushRetryAfterAt } from "~/domain/notifications/pushRetryPolicy";
 
 export class VapidError extends Data.TaggedError("VapidError")<{
@@ -462,7 +463,7 @@ export function createVapidClientLayer(
               method: "POST",
               headers,
               body: encrypted.body,
-              signal: AbortSignal.timeout(10_000),
+              signal: AbortSignal.timeout(PUSH_REQUEST_TIMEOUT_MS),
               redirect: "error",
             });
 

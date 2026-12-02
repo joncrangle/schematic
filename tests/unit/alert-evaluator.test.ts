@@ -1,6 +1,6 @@
 import { createCloudflareInvocationIo } from "~/infrastructure/http/InvocationIo";
 import { describe, expect, it, vi } from "vitest";
-import { Effect, Layer } from "effect";
+import { Effect, Layer, Schema } from "effect";
 import {
   isScheduleActive,
   doesAlertMatchSubscription,
@@ -9,6 +9,9 @@ import {
   incidentKeyForAlert,
 } from "~/services/notifications/AlertEvaluatorService";
 import type { AgencyAlert, AgencySnapshot, AlertSource } from "~/agencies/types";
+import { interpretSnapshot } from "~/domain/interpretSnapshot";
+import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
+import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import type { CommuteSchedule } from "~/domain/preferences/UserPreferences";
 import type {
@@ -495,6 +498,34 @@ describe("Alert Matching to Subscriptions (doesAlertMatchSubscription)", () => {
     const result = doesAlertMatchSubscription(attributedElsewhere, baseSub, "ttc");
     expect(result.matches).toBe(true);
     expect(result.routeId).toBe("504");
+  });
+
+  it.each([
+    ["the attributed route", "Route C suspended", "C", true],
+    ["a letter inside the word suspended", "Route C suspended", "D", false],
+    ["a letter inside the word Buses", "Buses cancelled", "B", false],
+    ["a genuine mention beside a wrong attribution", "Route D suspended", "D", true],
+    ["a route in a slashed pair", "D/E trains suspended", "E", true],
+  ])("reaches a letter-route rider by %s", (_label, title, followed, reaches) => {
+    const alert: AgencyAlert = {
+      id: "alert_letter_route",
+      kind: "suspension",
+      severity: "severe",
+      lifecycle: "active",
+      affectedRouteIds: ["C"],
+      scope: "route",
+      title,
+      startsAt: fixedNow,
+      updatedAt: fixedNow,
+    };
+    const rider = {
+      ...baseSub,
+      favouriteLines: [],
+      favouriteStations: [],
+      favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: followed }],
+    };
+
+    expect(doesAlertMatchSubscription(alert, rider, "fictional").matches).toBe(reaches);
   });
 });
 
@@ -3495,6 +3526,49 @@ describe("notification recovery regressions", () => {
     },
   );
 
+  it.each([
+    ["a held notice naming the route in Han text", "地铁D线暂停", 0, "cleared_silent"],
+    ["a notice that only has the letter inside a word", "Route C suspended", 1, "cleared_sent"],
+  ])("gates a route all-clear on %s", async (_label, title, cleared, status) => {
+    const { sent, layer } = evaluatorHarness();
+    const held: AgencyAlert = {
+      ...lineASuspension,
+      id: "held-alert",
+      scope: "route",
+      affectedLineIds: undefined,
+      affectedRouteIds: ["C"],
+      title,
+    };
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const evaluator = yield* AlertEvaluatorService;
+        yield* repo.upsertSubscription({
+          ...makeSubscription("route-d-rider"),
+          favouriteLines: [],
+          favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: "D" }],
+        });
+        yield* repo.recordDelivery({
+          ...makeDelivery("route-d-rider"),
+          lineId: undefined,
+          routeId: "D",
+        });
+
+        const summary = yield* evaluator.evaluateAndDispatch(
+          { ...emptyLiveSnapshot, alerts: [held] },
+          now,
+        );
+
+        expect(summary.clearedPushesSent).toBe(cleared);
+        expect((yield* repo.getDelivery("fictional", "ended-alert", "route-d-rider"))?.status).toBe(
+          status,
+        );
+      }).pipe(Effect.provide(layer)),
+    );
+    expect(sent.some((payload) => payload.data?.alertId === "held-alert")).toBe(cleared === 0);
+  });
+
   it("keeps recovery for legacy line-tagged station matches while station favourites remain", async () => {
     const sent: PushPayload[] = [];
     const dependencies = Layer.merge(
@@ -3712,5 +3786,111 @@ describe("recipient work selection", () => {
       }),
     );
     expect(summary.subscriptionsChecked).toBe(2);
+  });
+});
+
+describe("same-ID copies that split into their own ids", () => {
+  const now = Date.parse("2026-10-14T12:00:00Z");
+  const TICK = 10 * 60_000;
+  const schedule: CommuteSchedule = {
+    id: "all-day",
+    label: "All day",
+    enabled: true,
+    days: [0, 1, 2, 3, 4, 5, 6],
+    start: "00:00",
+    end: "23:59",
+  };
+  const rider: PushSubscriptionRecord = {
+    id: "rider",
+    endpoint: "https://push.example.test/rider",
+    p256dh: "fictional-key",
+    auth: "fictional-auth",
+    locale: "en-CA",
+    timezone: "UTC",
+    favouriteLines: [{ agencyId: "fictional", lineId: "1" }],
+    favouriteStations: [],
+    favouriteSurfaceRoutes: [],
+    commuteSchedules: [schedule],
+    createdAt: now,
+    updatedAt: now,
+  };
+  const copy = (direction: number, effect: string): GenericAlert => ({
+    id: "shared",
+    title: "Route 1 service notice",
+    routeIds: ["1"],
+    effect,
+    startsAt: now - 3_600_000,
+    endsAt: now + 86_400_000,
+    updatedAt: now,
+    targets: [{ routeId: "1", directionId: direction }],
+  });
+  const severe = (direction: number) => copy(direction, "NO_SERVICE");
+  const mild = (direction: number) => copy(direction, "SIGNIFICANT_DELAYS");
+
+  // Reads each feed in turn and returns the pushes it sent per read: [active, all-clear].
+  async function replay(reads: readonly (readonly GenericAlert[])[]) {
+    const dependencies = Layer.merge(
+      createMemorySubscriptionRepository({ now: () => now }),
+      createMockVapidClient(async () => ({ success: true, statusCode: 201, expired: false })),
+    );
+    const layer = Layer.merge(
+      dependencies,
+      createLiveAlertEvaluatorService().pipe(Layer.provide(dependencies)),
+    );
+    return Effect.runPromise(
+      Effect.gen(function* () {
+        yield* (yield* SubscriptionRepository).upsertSubscription(rider);
+        const evaluator = yield* AlertEvaluatorService;
+        const sent: [number, number][] = [];
+        for (const [tick, alerts] of reads.entries()) {
+          const at = now + tick * TICK;
+          // The read is validated as the feed read validates it, so a bad one never evaluates.
+          const snapshot = Schema.decodeUnknownSync(ServerAgencySnapshotSchema)(
+            interpretSnapshot(
+              {
+                header: { version: "2.0", timestamp: at },
+                tripUpdates: [],
+                vehiclePositions: [],
+                alerts: alerts.map((alert) => ({ ...alert, updatedAt: at })),
+              },
+              { agencyId: "fictional", now: at, lineIds: ["1"] },
+            ),
+          );
+          const summary = yield* evaluator.evaluateAndDispatch(snapshot, at);
+          sent.push([summary.activePushesSent, summary.clearedPushesSent]);
+        }
+        return sent;
+      }).pipe(Effect.provide(layer)),
+    );
+  }
+
+  it("sends no second push for copies that split from a notice already pushed, and one all-clear", async () => {
+    const sent = await replay([
+      [severe(0)],
+      [severe(0), severe(1), severe(2)],
+      [severe(1), severe(2)],
+      [severe(2)],
+      [],
+      [],
+    ]);
+
+    expect(sent).toEqual([
+      [1, 0],
+      [0, 0],
+      [0, 0],
+      [0, 0],
+      [0, 1],
+      [0, 0],
+    ]);
+  });
+
+  it.each([
+    ["the first copy", [mild(0), severe(1), mild(2)], [severe(1), mild(2)]],
+    ["a milder copy", [mild(0), severe(1), mild(2)], [mild(0), severe(1)]],
+  ])("holds the all-clear while a severe copy stays when %s leaves", async (_, both, after) => {
+    const sent = await replay([[mild(0)], both, after, after, [], []]);
+
+    // The severe copy ends the read it leaves, so the rider is told only then.
+    expect(sent.map(([, cleared]) => cleared)).toEqual([0, 0, 0, 0, 1, 0]);
   });
 });

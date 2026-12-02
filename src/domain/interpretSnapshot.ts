@@ -112,36 +112,46 @@ function structuredEffect(effect: string | number | undefined): AlertClassificat
 }
 
 const indexedPlatforms = new WeakMap<readonly SchematicStationIndexEntry[], ReadonlySet<string>>();
-function isPartialPlatformClosure(
+/** The multi-platform stations an alert closes only part of, when that is all it selects. */
+function partiallyClosedStations(
   alertStops: readonly string[] | undefined,
-  alertRoutes: readonly string[],
   stationIndex: readonly SchematicStationIndexEntry[] | undefined,
-): boolean {
+): readonly SchematicStationIndexEntry[] | undefined {
   if (!alertStops || alertStops.length === 0 || !stationIndex || stationIndex.length === 0) {
-    return false;
+    return undefined;
   }
   let platformIds = indexedPlatforms.get(stationIndex);
   if (!platformIds) {
     platformIds = new Set(stationIndex.flatMap((station) => station.platformIds));
     indexedPlatforms.set(stationIndex, platformIds);
   }
-  if (alertStops.some((stopId) => !platformIds.has(stopId))) return false;
+  if (alertStops.some((stopId) => !platformIds.has(stopId))) return undefined;
   const matchedStations = stationIndex.filter((station) =>
     station.platformIds.some((platformId) => alertStops.includes(platformId)),
   );
-  if (matchedStations.length === 0) return false;
-  return matchedStations.every((station) => {
-    // Unaffected routes may own the remaining platforms, so they cannot prove partial service.
-    const stationRoutes = station.departureRouteIds ?? station.lines;
-    if (alertRoutes.length > 0 && stationRoutes.some((routeId) => !alertRoutes.includes(routeId))) {
-      return false;
-    }
+  const partly = matchedStations.every((station) => {
     if (station.platformIds.length <= 1) return false;
     const closedPlatforms = station.platformIds.filter((platformId) =>
       alertStops.includes(platformId),
     );
     return closedPlatforms.length < station.platformIds.length;
   });
+  return partly && matchedStations.length > 0 ? matchedStations : undefined;
+}
+
+/** Unaffected routes may own the remaining platforms, so they cannot prove partial service. */
+function routesCoverStations(
+  alertRoutes: readonly string[],
+  stations: readonly SchematicStationIndexEntry[],
+): boolean {
+  return (
+    alertRoutes.length === 0 ||
+    stations.every((station) =>
+      (station.departureRouteIds ?? station.lines).every((routeId) =>
+        alertRoutes.includes(routeId),
+      ),
+    )
+  );
 }
 
 function interpretationRules(
@@ -233,20 +243,34 @@ function classifyAlert(
   // When an alert only closes a subset of platforms at multi-platform stations
   // (and other platforms remain open), it is a platform relocation or partial closure.
   // A published non-suspension effect already states the alert's meaning.
-  const partialClosure =
-    (!structured || structured.kind === "suspension") &&
-    isPartialPlatformClosure(
-      alert.affectedStations,
-      [...(alert.routeIds ?? []), ...(alert.lineId ? [alert.lineId] : [])],
-      options.stationIndex,
-    );
-  const partialImpact: AlertClassification = { kind: "delay", severity: "degraded" };
-  if (partialClosure && alert.stopScoped !== false) return partialImpact;
-
+  const partialStations =
+    !structured || structured.kind === "suspension"
+      ? partiallyClosedStations(alert.affectedStations, options.stationIndex)
+      : undefined;
+  if (!partialStations) return classifyStatement(alert, options, baselineRules, structured);
+  const softens = routesCoverStations(
+    [...(alert.routeIds ?? []), ...(alert.lineId ? [alert.lineId] : [])],
+    partialStations,
+  );
   const stated = classifyStatement(alert, options, baselineRules, structured);
+  const partialImpact: AlertClassification = {
+    kind: "delay",
+    severity: "degraded",
+    // A raised detour notice keeps its label.
+    ...(!structured && stated.serviceChange ? { serviceChange: stated.serviceChange } : {}),
+  };
+  if (softens && alert.stopScoped !== false) return partialImpact;
+
   // A source that denies stop scope means more than the platforms another copy
   // selects, so it may read worse than a partial closure but never better.
-  return partialClosure && stated.severity !== "severe" ? partialImpact : stated;
+  if (softens) return stated.severity !== "severe" ? partialImpact : stated;
+  // A trip never suspends a route, so route coverage has no suspension to guard on one.
+  if (alert.tripScoped && stated.kind === "suspension") return partialImpact;
+  // Whatever routes it names, an unrated partial closure never reads as normal service.
+  // Station cards list an accessibility notice by its kind, so that one keeps it.
+  const unratedNormal =
+    !structured && stated.severity === "normal" && stated.kind !== "accessibility";
+  return unratedNormal ? partialImpact : stated;
 }
 
 /** What an alert's rules, effect and wording state, apart from the platforms it selects. */
@@ -301,6 +325,19 @@ function classifyStatement(
   return { kind: "information", severity: "normal" };
 }
 
+function isWorse(reading: AlertClassification, than: AlertClassification): boolean {
+  return SEVERITY_RANK[reading.severity] > SEVERITY_RANK[than.severity];
+}
+
+/** Route rows, station cards and line status sort by kind, so accessibility can't switch. */
+function withReading(
+  current: AlertClassification,
+  reading: AlertClassification,
+): AlertClassification {
+  const kind = [current.kind, reading.kind].includes("accessibility") ? current.kind : reading.kind;
+  return { ...current, ...reading, kind };
+}
+
 /** The alert's own classification, worsened by any raising effect that reads worse. */
 function classifyReadings(
   alert: GenericAlert,
@@ -312,10 +349,8 @@ function classifyReadings(
       if (worst.kind === "upcoming") return worst;
       const reading = classifyAlert({ ...alert, effect }, options, baselineRules);
       const silent = worst.severity === "normal" && !worst.serviceChange;
-      if (!silent && SEVERITY_RANK[reading.severity] <= SEVERITY_RANK[worst.severity]) return worst;
-      // Route rows, station cards and line status sort by this kind, so a reading can't switch it.
-      const kind = [worst.kind, reading.kind].includes("accessibility") ? worst.kind : reading.kind;
-      return { ...worst, ...reading, kind };
+      if (!silent && !isWorse(reading, worst)) return worst;
+      return withReading(worst, reading);
     },
     classifyAlert(alert, options, baselineRules),
   );
@@ -608,6 +643,8 @@ type PreparedAlert = GenericAlert & {
   readonly sourceTargets?: GenericAlert["targets"];
   /** Merged copies that bound no station, so each one's own station scope survives the merge. */
   readonly untargetedCopies?: readonly GenericAlert[];
+  /** Every record behind a merge, since the merged text drops what some of them state. */
+  readonly sourceCopies?: readonly GenericAlert[];
 };
 
 type TextTest = (text: string | undefined, pattern: AlertStopClosurePattern) => boolean;
@@ -653,10 +690,18 @@ function wordingOf({ title, description, mergedWording }: PreparedAlert): AlertW
 
 /** Whether any copy's sentence says every route or the whole system loses service. */
 function statesNetworkLoss(alert: PreparedAlert): boolean {
-  return [
+  const texts = [
     ...wordingOf(alert).flatMap(({ title, description }) => [title, description ?? ""]),
     ...(alert.sourceTranslations ?? []).map((translation) => translation.text),
-  ]
+  ].filter((text) => text && !isPlaceholderTitle(text, false));
+  // Other words anywhere in the notice may qualify a denial, so every text must be one.
+  const onlyDenials = texts
+    .map(normalizeText)
+    .every((text) =>
+      ALERT_LANGUAGE_DATA.networkLossPatterns.some(({ denial }) => denial.test(text)),
+    );
+  if (onlyDenials) return false;
+  return texts
     .flatMap((text) => text.split(/[.!?;](?=\s|$)|[\r\n\u2028\u2029]/u))
     .map(normalizeText)
     .some((sentence) =>
@@ -672,6 +717,7 @@ function alertScope(
   affectedLineIds: readonly string[] | undefined,
   isStation: StationNameTest,
 ): AlertScope {
+  if (alert.agencyWide) return "network";
   // Stops qualify a trip restriction; they never broaden it to station service.
   if (alert.tripScoped) return "trip";
   if (alert.stopScoped) return "station";
@@ -764,13 +810,22 @@ function companionImpact(
     : undefined;
 }
 
+/** Distinct trips on one route at which a trip notice counts as lost route service. */
+const ROUTE_LOSS_TRIP_COUNT = 3;
+
 /**
- * Cancelled departures are not a suspended route. A trip-scoped verdict is never
- * a suspension and never severe, whatever the effect says, so the line and its
- * route chips are not marked down by a few cancelled trips. This is the one place
- * the cap lives; line status only needs its station and segment cap.
+ * One or two cancelled departures are not a suspended route, so a trip-scoped
+ * verdict stays below suspension and severe until enough trips could share a
+ * route. This is the one place the cap lives; line status only needs its station
+ * and segment cap.
  */
-function capTripScope(classification: AlertClassification): AlertClassification {
+function capTripScope(
+  classification: AlertClassification,
+  { tripIds, routeIds }: Pick<GenericAlert, "tripIds" | "routeIds">,
+): AlertClassification {
+  // Trips aren't paired with routes here, so give one route every trip the others can spare.
+  const otherRoutes = Math.max((routeIds?.length ?? 0) - 1, 0);
+  if (new Set(tripIds).size - otherRoutes >= ROUTE_LOSS_TRIP_COUNT) return classification;
   return {
     ...classification,
     kind: classification.kind === "suspension" ? "information" : classification.kind,
@@ -783,6 +838,8 @@ function toAgencyAlert(
   now: number,
   options: InterpretSnapshotOptions,
   stationCandidates: readonly StationTextCandidate[],
+  /** Collects notices whose merged copies state more than the shown text does. */
+  keptOpen?: Set<string>,
 ): AgencyAlert {
   const config = interpretationConfig(options);
   // Agency interpretation at the Core seam: raw decoder route ids are
@@ -858,7 +915,21 @@ function toAgencyAlert(
       endpointStations !== undefined &&
       !alert.fromStationId &&
       !alert.toStationId);
-  const networkLoss = boundedByStops && statesNetworkLoss(normalizedAlert);
+  const readCopyDate = copyDateReader(config.titleDateTimezone);
+  // Per-trip records repeat exactly, and reading a copy is not free.
+  const records = new Map((alert.sourceCopies ?? []).map((copy) => [JSON.stringify(copy), copy]));
+  const prepared = [...records.values()].map((source) => {
+    const copy = prepareAlertEvidence(source, config, stationCandidates, options);
+    const ownDate = readCopyDate(copy);
+    const ownPeriods = ownDate ? { ...ownDate, activePeriods: [ownDate] } : copy;
+    return { copy, ownDate, isCurrent: lifecycleFor(ownPeriods, now) === "active" };
+  });
+  // A planned or ended shown title states nothing live once a current copy dates the notice.
+  const isShownStale =
+    titlePeriod !== undefined &&
+    lifecycleFor(normalizedAlert, now) !== "active" &&
+    prepared.some(({ isCurrent }) => isCurrent);
+  const networkLoss = boundedByStops && !isShownStale && statesNetworkLoss(normalizedAlert);
   const scope = networkLoss ? "network" : boundedScope;
   // Selected bays can't cap a loss that reaches past them.
   const classified = classifyReadings(
@@ -877,8 +948,76 @@ function toAgencyAlert(
           options,
         )
       : [];
-  const interpretation = scope === "trip" ? capTripScope(classified) : classified;
-  const lifecycle = lifecycleFor(normalizedAlert, now);
+  const shownReading: AlertClassification = isShownStale
+    ? { kind: "information", severity: "normal" }
+    : scope === "trip"
+      ? capTripScope(classified, normalizedAlert)
+      : classified;
+  // Each copy is also read alone, and a worse one rates the whole notice.
+  const copies = prepared.map(({ copy, ownDate, isCurrent }) => {
+    // Targets alone show no open platforms, so one heading's copies share the merged list.
+    const splitsSelection =
+      !copy.affectedStations?.length &&
+      namesStops(copy) &&
+      (!statesOwnText(copy) ||
+        normalizedAlertTitle(copy.title) === normalizedAlertTitle(normalizedAlert.title));
+    const selected = splitsSelection
+      ? {
+          ...copy,
+          // Raw IDs, so platforms of one station stay distinct.
+          affectedStations: normalizedAlert.affectedStations && [
+            ...new Set([
+              ...normalizedAlert.affectedStations,
+              ...(copy.targets ?? []).flatMap((target) => target.stopId ?? []),
+            ]),
+          ],
+          lineId: normalizedAlert.lineId,
+          routeIds,
+        }
+      : copy;
+    const read = classifyReadings(
+      denied || networkLoss ? { ...selected, stopScoped: false } : selected,
+      options,
+      ALERT_LANGUAGE_DATA.baselineRules,
+    );
+    const reading = scope === "trip" || copy.tripScoped ? capTripScope(read, copy) : read;
+    return { copy, reading, splitsSelection, ownDate, isCurrent };
+  });
+  // A planned or ended copy rates nothing, or it would silence all-clears for no live closure.
+  const interpretation = copies.reduce(
+    (worst, { reading, isCurrent }) =>
+      isCurrent && isWorse(reading, worst) ? withReading(worst, reading) : worst,
+    shownReading,
+  );
+  // Each live severe copy read whole, since the merged notice may not reach all it does.
+  const severeReadings = copies
+    // A split selection can rate a copy below how it reads alone.
+    .filter(
+      ({ reading, splitsSelection, isCurrent }) =>
+        isCurrent && (reading.severity === "severe" || splitsSelection),
+    )
+    .map(({ copy }) =>
+      toAgencyAlert(
+        denied ? { ...copy, stopScoped: false } : copy,
+        now,
+        options,
+        stationCandidates,
+      ),
+    );
+  const severeCopies = severeCopyEvidence(severeReadings);
+  // A severe system-wide copy keeps its reach, whatever the other copies select.
+  const isSystemwide = severeCopies?.some((copy) => copy.scope === "network") === true;
+  // A milder text-free copy dates the notice only when it rates it.
+  const datingCopies = copies.filter(
+    ({ copy, reading }) =>
+      reading.severity === "severe" ||
+      isWorse(reading, shownReading) ||
+      (reading.severity !== "normal" && statesOwnText(copy)),
+  );
+  const timedAlert = config.titleDateTimezone
+    ? withCopyPeriods(normalizedAlert, datingCopies, titlePeriod !== undefined)
+    : normalizedAlert;
+  const lifecycle = lifecycleFor(timedAlert, now);
   const kind = lifecycle === "upcoming" ? "upcoming" : interpretation.kind;
   const severity = kind === "upcoming" ? "normal" : interpretation.severity;
   // Stop codes and label flags mark adapters that put a published label in the stop ID slot.
@@ -911,7 +1050,15 @@ function toAgencyAlert(
       : undefined;
     const station = target.stopId ? resolveStation(target.stopId) : undefined;
     return routeId || station
-      ? [{ routeId, station, directionId: target.directionId, directionText: target.directionText }]
+      ? [
+          {
+            routeId,
+            station,
+            directionId: target.directionId,
+            directionText: target.directionText,
+            ...(target.routeFromTrip ? { routeFromTrip: target.routeFromTrip } : {}),
+          },
+        ]
       : [];
   });
   const resolvedTargets = targets && targets.length > 0 ? targets : undefined;
@@ -946,7 +1093,9 @@ function toAgencyAlert(
         : affectedStations,
     fromStation: fromStationId ? resolveStation(fromStationId) : undefined,
     toStation: toStationId ? resolveStation(toStationId) : undefined,
-    scope,
+    scope: isSystemwide ? "network" : scope,
+    // Absent rather than empty, so an unmerged alert keeps the client contract.
+    ...(severeCopies && { severeCopies }),
     serviceChange: interpretation.serviceChange,
     equipmentOutages: equipmentOutages?.map((outage) => {
       const location =
@@ -959,18 +1108,37 @@ function toAgencyAlert(
     }),
     title: readableAlertTitle(normalizedAlert),
     description: normalizedAlert.description,
-    startsAt: normalizedAlert.startsAt,
-    endsAt: normalizedAlert.endsAt,
-    activePeriods: normalizedAlert.activePeriods,
-    impactPeriods: normalizedAlert.impactPeriods,
+    startsAt: timedAlert.startsAt,
+    endsAt: timedAlert.endsAt,
+    activePeriods: timedAlert.activePeriods,
+    impactPeriods: timedAlert.impactPeriods,
     updatedAt: normalizedAlert.updatedAt,
     partialSourceOnly: normalizedAlert.partialSourceOnly,
     mergedAlertIds: normalizedAlert.mergedAlertIds,
+    unresolvedTrips: scope === "trip" ? normalizedAlert.unresolvedTrips : undefined,
   };
+  const wording = (copy: GenericAlert) =>
+    normalizedAlertText(`${copy.title}\n${copy.description ?? ""}`);
+  // A restoration answers the shown text, so it must not end what only a copy states.
+  if (
+    interpretation !== shownReading ||
+    alertPeriodsSignature(periodsForAlert(timedAlert)) !==
+      alertPeriodsSignature(periodsForAlert(normalizedAlert)) ||
+    copies.some(
+      ({ copy, reading }) =>
+        reading.severity !== "normal" &&
+        statesOwnText(copy) &&
+        wording(copy) !== wording(normalizedAlert),
+    )
+  )
+    keptOpen?.add(interpreted.id);
   const copyStationScopes = unreadCopyScopes(
     interpreted,
     equipmentStations.length
-      ? [...(alert.untargetedCopies ?? []), { ...alert, affectedStations: equipmentStations }]
+      ? [
+          ...(alert.untargetedCopies ?? []),
+          { ...alert, affectedStations: equipmentStations, equipmentTitle: true },
+        ]
       : alert.untargetedCopies,
     config,
     resolveStation,
@@ -978,10 +1146,79 @@ function toAgencyAlert(
   return copyStationScopes ? { ...interpreted, copyStationScopes } : interpreted;
 }
 
+function severeCopyEvidence(readings: readonly AgencyAlert[]): AgencyAlert["severeCopies"] {
+  const evidence = readings
+    .filter((reading) => reading.severity === "severe" && reading.lifecycle === "active")
+    .map((reading) => ({
+      kind: reading.kind,
+      scope: reading.scope,
+      title: reading.title,
+      description: reading.description,
+      affectedLineIds: reading.affectedLineIds,
+      affectedRouteIds: reading.affectedRouteIds,
+      targets: reading.targets,
+      affectedStations: reading.affectedStations,
+      fromStation: reading.fromStation,
+      toStation: reading.toStation,
+      copyStationScopes: reading.copyStationScopes,
+      unresolvedTrips: reading.unresolvedTrips,
+    }));
+  const unique = new Map(evidence.map((copy) => [JSON.stringify(copy), copy]));
+  return unique.size > 0 ? [...unique.values()] : undefined;
+}
+
+/** Reads a copy's title date; per-stop copies repeat one text, so each is read once. */
+function copyDateReader(timeZone: string | undefined) {
+  const dates = new Map<string, ReturnType<typeof publishedImpactPeriod>>();
+  return (copy: GenericAlert): ReturnType<typeof publishedImpactPeriod> => {
+    if (!timeZone) return undefined;
+    const { title, description, sourceTranslations, startsAt, updatedAt, impactPeriods } = copy;
+    const key = JSON.stringify([
+      title,
+      description,
+      sourceTranslations,
+      startsAt,
+      updatedAt,
+      impactPeriods,
+    ]);
+    if (!dates.has(key)) {
+      // An unknown start can't date a publication, so the update stands in.
+      const published = startsAt ? copy : { ...copy, startsAt: updatedAt };
+      dates.set(key, publishedImpactPeriod(published, timeZone));
+    }
+    return dates.get(key);
+  };
+}
+
+/** A title date times only the copy stating it, so other disruptive copies keep their dates. */
+function withCopyPeriods(
+  alert: PreparedAlert,
+  copies: readonly {
+    readonly copy: GenericAlert;
+    readonly ownDate: ReturnType<typeof publishedImpactPeriod>;
+  }[],
+  isTitleDated: boolean,
+): PreparedAlert {
+  // A merged title date replaced the feed times, which an undated copy still needs.
+  const added = copies.flatMap(
+    ({ copy, ownDate }) => ownDate ?? (isTitleDated ? periodsForAlert(copy) : []),
+  );
+  if (added.length === 0) return alert;
+  const periods = foldAlertPeriods([...periodsForAlert(alert), ...added]);
+  const { startsAt, endsAt } = summarizeAlertPeriods(periods, alert.startsAt);
+  return {
+    ...alert,
+    startsAt,
+    endsAt,
+    activePeriods: periods,
+    impactPeriods: foldAlertPeriods([...(alert.impactPeriods ?? []), ...added]),
+  };
+}
+
 /** What each merged copy said about its stations that the combined alert would not read there. */
 function unreadCopyScopes(
   alert: AgencyAlert,
-  copies: readonly GenericAlert[] | undefined,
+  copies: readonly (GenericAlert & { readonly equipmentTitle?: true })[] | undefined,
   config: AlertInterpretationConfig,
   resolveStation: (station: string) => AgencyStationReference | undefined,
 ): AgencyAlert["copyStationScopes"] {
@@ -1011,7 +1248,13 @@ function unreadCopyScopes(
         (combined.routeIds.length === 0 ||
           (routeIds.length > 0 && routeIds.every((id) => combined.routeIds.includes(id))));
       if (alreadyRead) return [];
-      return [{ station, routeIds: routeIds.length > 0 ? routeIds : undefined }];
+      return [
+        {
+          station,
+          routeIds: routeIds.length > 0 ? routeIds : undefined,
+          equipmentTitle: copy.equipmentTitle,
+        },
+      ];
     });
   });
   const unique = new Map(scopes.map((scope) => [JSON.stringify(scope), scope]));
@@ -1168,8 +1411,9 @@ export function interpretSnapshot(
         options.schematic,
         config.stripLinePrefixFromTitle ?? false,
       );
-  const interpretedAlerts = finalAlerts.map((alert) =>
-    toAgencyAlert(alert, now, options, stationCandidates),
+  const keptOpen = new Set<string>();
+  const interpretedAlerts = withUniqueIds(finalAlerts).map((alert) =>
+    toAgencyAlert(alert, now, options, stationCandidates, keptOpen),
   );
   return {
     agencyId: options.agencyId,
@@ -1177,9 +1421,59 @@ export function interpretSnapshot(
     generatedAt: now,
     freshness: freshnessFromReceipt(feed.header.timestamp, options.feedIsStale),
     alerts: interpretationConfig(options).reconcilePublishedRestorations
-      ? reconcilePublishedRestorations(interpretedAlerts, now)
+      ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
       : interpretedAlerts,
   };
+}
+
+/**
+ * Gives each later copy that still shares an id its own id, so the snapshot stays valid
+ * and every copy is listed. The first keeps its id, as it would if it stood alone. Each
+ * new id comes from the copy's own content, so it holds across reads while the copies do.
+ */
+function withUniqueIds(alerts: readonly GenericAlert[]): readonly GenericAlert[] {
+  const seen = new Set<string>();
+  let renamed: GenericAlert[] | undefined;
+  alerts.forEach((alert, index) => {
+    if (!seen.has(alert.id)) {
+      seen.add(alert.id);
+      return;
+    }
+    renamed ??= [...alerts];
+    const id = unusedCopyId(alert, seen);
+    seen.add(id);
+    renamed[index] = { ...alert, id };
+  });
+  return renamed ?? alerts;
+}
+
+/** Widens what the id is built from until it no longer matches an id in use. */
+function unusedCopyId(alert: GenericAlert, used: ReadonlySet<string>): string {
+  const base = {
+    activePeriods: periodsForAlert(alert),
+    title: normalizedAlertTitle(alert.title),
+    routeIds: [...(alert.routeIds ?? [])].sort(),
+    incident: alert.incidentIdentity?.value,
+  };
+  const scope = {
+    ...base,
+    targets: (alert.targets ?? []).map((target) => JSON.stringify(target)).sort(),
+    affectedStations: [...(alert.affectedStations ?? [])].sort(),
+    fromStationId: alert.fromStationId,
+    toStationId: alert.toStationId,
+    tripIds: [...(alert.tripIds ?? [])].sort(),
+    effect: alert.effect,
+    stopScoped: alert.stopScoped,
+  };
+  const idFor = (content: unknown) => stableAlertFallbackId("alert-window", alert.id, content);
+  for (const content of [scope, { ...scope, description: alert.description?.trim() }]) {
+    const id = idFor(content);
+    if (!used.has(id)) return id;
+  }
+  for (let place = 2; ; place++) {
+    const id = idFor({ ...scope, description: alert.description?.trim(), place });
+    if (!used.has(id)) return id;
+  }
 }
 
 function readableAlertTitle(alert: GenericAlert): string {
@@ -1384,6 +1678,7 @@ function reconcileUntimedNotices(
       mergedWording: mergedWording(precise, notice),
       sourceTargets: mergedSourceTargets(precise, notice),
       untargetedCopies: mergedUntargetedCopies(precise, notice, options),
+      sourceCopies: mergedSourceCopies(precise, notice),
       partialSourceOnly: mergedPartialSourceOnly(precise, notice),
       mergedAlertIds: mergedAlertIds(precise, notice),
       title: notice.title,
@@ -1458,7 +1753,11 @@ function mergedStationList(
 
 /** A denial of stop scope from any copy wins. */
 function mergedStopScopeDenial(first: PreparedAlert, second: PreparedAlert): true | undefined {
-  return [first, second].some((copy) => copy.stopScopeDenied || copy.stopScoped === false)
+  const copies = [first, second];
+  // An agency-wide copy naming no stop is wider than any stop another copy selects.
+  const widerThanStops =
+    copies.some((copy) => copy.agencyWide && !namesStops(copy)) && copies.some(namesStops);
+  return widerThanStops || copies.some((copy) => copy.stopScopeDenied || copy.stopScoped === false)
     ? true
     : undefined;
 }
@@ -1527,14 +1826,22 @@ function mergedUntargetedCopies(
   return copies.length > 0 ? copies : undefined;
 }
 
+/** A text-free machine copy states no impact of its own. */
+function statesOwnText({ title, description }: AlertWording): boolean {
+  return Boolean(description) || !isPlaceholderTitle(title, false);
+}
+
 function mergedWording(first: PreparedAlert, second: PreparedAlert): readonly AlertWording[] {
   const wording = new Map(
     [...wordingOf(first), ...wordingOf(second)]
-      // A text-free machine copy states no impact of its own.
-      .filter(({ title, description }) => description || !isPlaceholderTitle(title, false))
+      .filter(statesOwnText)
       .map((entry) => [JSON.stringify([entry.title, entry.description ?? ""]), entry]),
   );
   return [...wording.values()];
+}
+
+function mergedSourceCopies(first: PreparedAlert, second: PreparedAlert): readonly GenericAlert[] {
+  return [...(first.sourceCopies ?? [first]), ...(second.sourceCopies ?? [second])];
 }
 
 function mergeDecodedAlerts(
@@ -1546,7 +1853,8 @@ function mergeDecodedAlerts(
   const mergedPeriods = mergeAlertPeriods(first, second);
   const periodSummary = summarizeAlertPeriods(
     mergedPeriods,
-    Math.min(first.startsAt, second.startsAt),
+    // A copy with no start leaves it unknown (0); NaN would fail the whole read.
+    Math.min(first.startsAt ?? 0, second.startsAt ?? 0),
   );
   const activePeriods =
     first.activePeriods !== undefined ||
@@ -1581,8 +1889,12 @@ function mergeDecodedAlerts(
     targets: mergeAlertTargets(first.targets, second.targets),
     sourceTargets: mergedSourceTargets(first, second),
     untargetedCopies: mergedUntargetedCopies(first, second, options),
+    sourceCopies: mergedSourceCopies(first, second),
     tripIds: mergedTripIds(first.tripIds, second.tripIds),
     tripScoped: first.tripScoped === true && second.tripScoped === true ? true : undefined,
+    // A trip one copy cannot place stays unplaced, whatever another copy resolved.
+    unresolvedTrips: first.unresolvedTrips || second.unresolvedTrips,
+    agencyWide: first.agencyWide || second.agencyWide,
     stopScoped: first.stopScoped ?? second.stopScoped,
     stopScopeDenied: mergedStopScopeDenial(first, second),
     mergedWording: mergedWording(first, second),
@@ -1645,13 +1957,12 @@ function mergeAlertTargets(
 ): GenericAlert["targets"] {
   const targets = [...(first ?? []), ...(second ?? [])];
   if (targets.length === 0) return undefined;
-  const seen = new Set<string>();
-  return targets.filter((target) => {
+  const unique = new Map<string, (typeof targets)[number]>();
+  for (const target of targets) {
     const key = `${target.routeId ?? ""}|${target.stopId ?? ""}|${target.directionId ?? target.directionText ?? ""}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+    if (!unique.has(key) || target.routeFromTrip) unique.set(key, target);
+  }
+  return [...unique.values()];
 }
 
 function normalizedAlertText(value: string | undefined): string {

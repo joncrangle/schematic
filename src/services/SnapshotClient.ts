@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 import type { AgencySnapshot } from "~/agencies/types";
-import { AgencySnapshotSchema } from "~/agencies/types";
+import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import {
   createSnapshotCache,
   type SnapshotCache,
@@ -23,7 +23,7 @@ export class UnknownAgencyError extends Error {
 }
 
 function validateSnapshot(snapshot: AgencySnapshot): AgencySnapshot {
-  return Schema.decodeUnknownSync(AgencySnapshotSchema)(snapshot) as AgencySnapshot;
+  return Schema.decodeUnknownSync(ServerAgencySnapshotSchema)(snapshot) as AgencySnapshot;
 }
 
 function providerSnapshotGetter(agencyId: string): SnapshotGetter {

@@ -529,11 +529,20 @@
       <p>
         This runs
         <code>bun run deploy:check &amp;&amp; bun run build &amp;&amp;
-          bun run check:worker-functions &amp;&amp; wrangler deploy</code> — the
+          bun run check:worker-functions &amp;&amp; bun run check:worker-startup &amp;&amp;
+          wrangler deploy</code> — the
         readiness check ensures no placeholder D1 IDs remain in <code>wrangler.jsonc</code> before
         anything uploads. After the configured build, <code>check:worker-functions</code> sends a
         local RPC probe to confirm that the built Worker recognizes a client-advertised server
-        function. The worker is named <code>schematic</code>, so it first goes live at
+        function. <code>check:worker-startup</code> profiles the built Worker's module evaluation
+        and fails above half of Cloudflare's one-second startup limit, so a slow start surfaces
+        before Cloudflare rejects the deploy with error 10021. Agencies now decode on first use, so
+        a malformed agency fails at the first request in an isolate rather than at import. The
+        <code>deploy:check</code> step also reads every agency, so <code>bun run deploy</code> and CI
+        catch it first. Bare <code>wrangler deploy</code>, dashboard builds, and Docker images skip it, so run
+        <code>bun run deploy:check</code> and <code>bun run agency:check</code> before using them. The
+        worker is named
+        <code>schematic</code>, so it first goes live at
         <code>https://schematic.&lt;your-subdomain&gt;.workers.dev</code>. Expect the deploy output
         to list both D1 bindings and the minute fast-alert and fifteen-minute slow-alert crons.
         Workers do not execute GTFS refresh.

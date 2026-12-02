@@ -1052,9 +1052,28 @@ describe("gtfsRealtimeDecoder (Core, D1)", () => {
 
       expect(decoded.alerts[0]).toMatchObject({
         routeIds: ["A"],
-        targets: [{ routeId: "A", stopId: "S" }],
+        targets: [{ routeId: "A", stopId: "S", routeFromTrip: true }],
       });
     });
+
+    it.each([
+      { selectors: [{ agency_id: "a" }, { trip: { trip_id: "t1" } }], agencyWide: true },
+      { selectors: [{ trip: { trip_id: "t1" } }, {}], agencyWide: true },
+      { selectors: [{ route_id: "A" }, { trip: { trip_id: "t1" } }], agencyWide: undefined },
+      { selectors: [{ agency_id: "a" }, { route_id: "A" }], agencyWide: undefined },
+    ])(
+      "marks a JSON alert agency-wide only beside a trip: $selectors",
+      async ({ selectors, agencyWide }) => {
+        const decoded = await Effect.runPromise(
+          decodeGtfsRealtimeJsonAlertFeed(
+            jsonFeed({ informed_entity: selectors }),
+            1_700_000_000_000,
+          ),
+        );
+
+        expect(decoded.alerts[0]?.agencyWide).toBe(agencyWide);
+      },
+    );
 
     it("builds stable source-scoped ids when a JSON alert entity has no id", async () => {
       const payload = jsonFeed(
@@ -1759,7 +1778,10 @@ describe("gtfsRealtimeDecoder trip-scoped alerts", () => {
     ).alerts;
     expect(alert?.tripIds).toEqual(["t1", "t2", "t3"]);
     expect(alert?.routeIds).toEqual(["7", "11"]);
-    expect(alert?.targets).toEqual([{ routeId: "7" }, { routeId: "11" }]);
+    expect(alert?.targets).toEqual([
+      { routeId: "7", routeFromTrip: true },
+      { routeId: "11", routeFromTrip: true },
+    ]);
     expect(alert?.tripScoped).toBe(true);
   });
 

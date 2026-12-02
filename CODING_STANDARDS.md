@@ -29,6 +29,16 @@ server-only `*Server.ts` modules behind the `server-only` boundary; shared
 argument inside the server body. Process static transit geometry and large GTFS
 feeds on the server to keep them out of client bundles.
 
+Keep Worker module evaluation cheap. Cloudflare rejects a deploy whose startup
+CPU passes one second, and `bun run check:worker-startup` fails above half of
+that. Decoding catalogs, building large tables, and compiling pattern sets
+belong behind a memoized first-use initializer, not at module scope.
+
+The agency registry follows this rule, so a malformed agency fails at the first
+registry read in an isolate, not at import. `deploy:check` (which `bun run deploy`
+runs) and CI's `agency:check` read every agency, and they must run before any
+deploy. Bare `wrangler deploy`, dashboard builds, and Docker images skip them.
+
 ## Agencies and live service
 
 Every registered agency must declare and support:

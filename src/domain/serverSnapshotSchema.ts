@@ -1,0 +1,37 @@
+/**
+ * The snapshot contract between Core's feed reads and its push evaluator. Kept apart
+ * from `types.ts` so fields no client may receive stay out of client bundles.
+ */
+import * as Schema from "effect/Schema";
+import {
+  AgencyAlertTargetSchema,
+  AgencyStationReferenceSchema,
+  AlertKindSchema,
+  AlertScopeSchema,
+  CopyStationScopesSchema,
+  NonBlankStringSchema,
+  closedAlertSchema,
+  snapshotSchema,
+} from "~/agencies/types";
+
+const SevereCopiesSchema = Schema.Array(
+  Schema.Struct({
+    kind: AlertKindSchema,
+    scope: AlertScopeSchema,
+    title: NonBlankStringSchema,
+    description: Schema.optional(NonBlankStringSchema),
+    affectedLineIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+    affectedRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+    targets: Schema.optional(Schema.Array(AgencyAlertTargetSchema)),
+    affectedStations: Schema.optional(Schema.Array(AgencyStationReferenceSchema)),
+    fromStation: Schema.optional(AgencyStationReferenceSchema),
+    toStation: Schema.optional(AgencyStationReferenceSchema),
+    copyStationScopes: Schema.optional(CopyStationScopesSchema),
+    /** A trip-only copy with a trip on no known route: it holds every all-clear. */
+    unresolvedTrips: Schema.optional(Schema.Literal(true)),
+  }),
+);
+
+export const ServerAgencySnapshotSchema = snapshotSchema(
+  closedAlertSchema({ severeCopies: Schema.optional(SevereCopiesSchema) }),
+);

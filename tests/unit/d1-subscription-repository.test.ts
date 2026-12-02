@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { logger } from "~/infrastructure/logging/logger";
 import { Effect } from "effect";
+import { TARGET_DEBT_PREFIX } from "~/domain/notifications/targetDebt";
 import {
   SubscriptionRepository,
   createD1SubscriptionRepository,
@@ -751,13 +752,13 @@ describe("owed push retention", () => {
 });
 
 describe("outstanding notification agency selection", () => {
-  it("reads outstanding targets through a covering partial index instead of cleared history", async () => {
+  it("reads outstanding targets through a partial index instead of cleared history", async () => {
     const { createMemoryD1 } = await import("../helpers/memoryD1");
     const db = await createMemoryD1();
     const prepare = db.prepare;
     let outstandingQuery = "";
     db.prepare = (query) => {
-      if (query.includes("SELECT DISTINCT delivery.agency_id")) outstandingQuery = query;
+      if (query.includes("AS debt_only")) outstandingQuery = query;
       return prepare(query);
     };
     const repository = makeD1SubscriptionRepositoryService(db, {
@@ -769,9 +770,36 @@ describe("outstanding notification agency selection", () => {
       .prepare(`EXPLAIN QUERY PLAN ${outstandingQuery}`)
       .all<{ detail: string }>();
     expect(plan.results?.map((row) => row.detail).join("\n")).toContain(
-      "USING COVERING INDEX idx_alert_deliveries_outstanding",
+      "USING INDEX idx_alert_deliveries_outstanding",
     );
     expect(plan.results?.map((row) => row.detail).join("\n")).not.toContain("USE TEMP B-TREE");
+  });
+
+  it("finds station rows through the alert-ID index instead of every outstanding row", async () => {
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const db = await createMemoryD1();
+    const prepare = db.prepare;
+    const stationQueries: string[] = [];
+    db.prepare = (query) => {
+      if (query.includes("-title")) stationQueries.push(query);
+      return prepare(query);
+    };
+    const repository = makeD1SubscriptionRepositoryService(db, {
+      fallbackTimezone: "America/Toronto",
+    });
+    await Effect.runPromise(repository.getStationDeliveries("fictional"));
+    await Effect.runPromise(repository.retireStrandedStationDeliveries(0));
+
+    expect(stationQueries).toHaveLength(2);
+    for (const query of stationQueries) {
+      const marks = (query.match(/\?/g) ?? []).length;
+      const plan = await prepare(`EXPLAIN QUERY PLAN ${query}`)
+        .bind(...Array.from({ length: marks }, () => "title:"))
+        .all<{ detail: string }>();
+      const details = plan.results!.map((row) => row.detail).join("\n");
+      expect(details).toMatch(/SEARCH alert_deliveries USING INDEX .*alert_id>\? AND alert_id<\?/);
+      expect(details).not.toMatch(/SCAN alert_deliveries/);
+    }
   });
 
   it("reads a recipient batch's history through a partial index", async () => {
@@ -841,4 +869,227 @@ describe("outstanding notification agency selection", () => {
       );
     },
   );
+});
+
+describe.each(["memory", "sqlite"] as const)("push backoff (%s)", (adapter) => {
+  it.each([
+    { send: "an extra station", incidentKey: "v1-lift-title", remaining: 1 },
+    { send: "another", incidentKey: "v1-route", remaining: 0 },
+  ])(
+    "keeps $remaining failures after $send send is accepted",
+    async ({ incidentKey, remaining }) => {
+      const { createMemorySubscriptionRepository } =
+        await import("~/infrastructure/storage/SubscriptionRepository");
+      const { createMemoryD1 } = await import("../helpers/memoryD1");
+      const layer =
+        adapter === "memory"
+          ? createMemorySubscriptionRepository()
+          : createD1SubscriptionRepository(await createMemoryD1(), {
+              fallbackTimezone: "America/Toronto",
+            });
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const now = Date.now();
+          const sub = { ...makeRecord(), createdAt: now, updatedAt: now };
+          yield* repo.upsertSubscription(sub);
+          const claim = (key: string, claimedAt: number) => ({
+            agencyId: "fictional",
+            alertId: key,
+            incidentKey: key,
+            subscriptionId: sub.id,
+            locale: "en-CA" as const,
+            localeScope: "en-CA",
+            ownerToken: key,
+            claimedAt,
+            expiresAt: claimedAt + 30_000,
+            phase: "active" as const,
+          });
+          const rejected = claim("v1-rejected", now);
+          expect(yield* repo.claimDelivery(rejected)).toBe(true);
+          yield* repo.recordPushFailure(rejected, { attemptedAt: now, hardFailure: false });
+          yield* repo.releaseDeliveryClaim(rejected);
+
+          // Claimed after the backoff has passed.
+          const later = claim(incidentKey, now + 24 * 60 * 60 * 1000);
+          expect(yield* repo.claimDelivery(later)).toBe(true);
+          yield* repo.completeDeliveryClaim(later, {
+            id: incidentKey,
+            agencyId: "fictional",
+            alertId: incidentKey,
+            incidentKey,
+            subscriptionId: sub.id,
+            locale: "en-CA",
+            status: "active_sent",
+            deliveredAt: now,
+          });
+
+          const [saved] = yield* repo.getActiveSubscriptions();
+          expect(saved?.pushRetryCount ?? 0).toBe(remaining);
+        }).pipe(Effect.provide(layer)),
+      );
+    },
+  );
+});
+
+describe.each(["memory", "sqlite"] as const)("a hold on station sends (%s)", (adapter) => {
+  it("refuses only that recipient's station claims, and leaves their retry state", async () => {
+    const { createMemorySubscriptionRepository } =
+      await import("~/infrastructure/storage/SubscriptionRepository");
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const layer =
+      adapter === "memory"
+        ? createMemorySubscriptionRepository()
+        : createD1SubscriptionRepository(await createMemoryD1(), {
+            fallbackTimezone: "America/Toronto",
+          });
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const now = Date.now();
+        const sub = { ...makeRecord(), createdAt: now, updatedAt: now };
+        const other = { ...sub, id: "other", endpoint: "https://push.example.com/sub/2" };
+        yield* repo.upsertSubscription(sub);
+        yield* repo.upsertSubscription(other);
+        const claim = (subscriptionId: string, key: string, claimedAt: number) => ({
+          agencyId: "fictional",
+          alertId: key,
+          incidentKey: key,
+          subscriptionId,
+          locale: "en-CA" as const,
+          localeScope: "en-CA",
+          ownerToken: `${subscriptionId}${key}${claimedAt}`,
+          claimedAt,
+          expiresAt: claimedAt + 30_000,
+          phase: "active" as const,
+        });
+        const station = (subscriptionId: string, at: number) =>
+          claim(subscriptionId, "v1-lift-title", at);
+
+        const rejected = station(sub.id, now);
+        expect(yield* repo.claimDelivery(rejected)).toBe(true);
+        yield* repo.holdStationSends(rejected, now + 120_000);
+        yield* repo.releaseDeliveryClaim(rejected);
+
+        expect(yield* repo.claimDelivery(station(sub.id, now + 60_000))).toBe(false);
+        expect(yield* repo.claimDelivery(claim(sub.id, "v1-route", now + 60_000))).toBe(true);
+        expect(yield* repo.claimDelivery(station(other.id, now + 60_000))).toBe(true);
+        expect(yield* repo.claimDelivery(station(sub.id, now + 121_000))).toBe(true);
+
+        const saved = (yield* repo.getActiveSubscriptions()).find(({ id }) => id === sub.id);
+        expect(saved?.pushRetryCount ?? 0).toBe(0);
+        expect(saved?.pushHardFailureCount ?? 0).toBe(0);
+        expect(saved?.pushRetryAt ?? 0).toBe(0);
+      }).pipe(Effect.provide(layer)),
+    );
+  });
+});
+
+describe.each(["memory", "sqlite"] as const)("outstanding debt-only pairs (%s)", (adapter) => {
+  it("flags a recipient whose only rows in an agency are earlier-target debts", async () => {
+    const { createMemorySubscriptionRepository } =
+      await import("~/infrastructure/storage/SubscriptionRepository");
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const layer =
+      adapter === "memory"
+        ? createMemorySubscriptionRepository()
+        : createD1SubscriptionRepository(await createMemoryD1(), { fallbackTimezone: "UTC" });
+    const debtKey = `${TARGET_DEBT_PREFIX}route:15\u001fnotice\u001f`;
+    const now = Date.now();
+    const targets = await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        yield* repo.upsertSubscription({
+          id: "rider",
+          endpoint: "https://push.example.test/rider",
+          p256dh: "key",
+          auth: "auth",
+          timezone: "UTC",
+          favouriteLines: [],
+          favouriteStations: [],
+          favouriteSurfaceRoutes: [],
+          commuteSchedules: [],
+          createdAt: now,
+          updatedAt: now,
+        });
+        for (const [agencyId, alertId, incidentKey] of [
+          ["owing", debtKey, debtKey],
+          ["mixed", debtKey, debtKey],
+          ["mixed", "notice", "v1-notice"],
+          ["plain", "notice", "v1-notice"],
+        ] as const)
+          yield* repo.recordDelivery({
+            id: `${agencyId}-${incidentKey}`,
+            agencyId,
+            alertId,
+            incidentKey,
+            subscriptionId: "rider",
+            status: "active_sent",
+            deliveredAt: now,
+          });
+        return yield* repo.getOutstandingDeliveryTargets();
+      }).pipe(Effect.provide(layer)),
+    );
+
+    expect(targets.filter((target) => target.isDebtOnly).map((target) => target.agencyId)).toEqual([
+      "owing",
+    ]);
+    expect(targets).toHaveLength(3);
+  });
+});
+
+describe.each(["memory", "sqlite"] as const)("a trips-only delivery (%s)", (adapter) => {
+  it("never takes over the notice's row of another kind", async () => {
+    const { createMemorySubscriptionRepository } =
+      await import("~/infrastructure/storage/SubscriptionRepository");
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const layer =
+      adapter === "memory"
+        ? createMemorySubscriptionRepository()
+        : createD1SubscriptionRepository(await createMemoryD1(), {
+            fallbackTimezone: "America/Toronto",
+          });
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        const sub = makeRecord();
+        yield* repo.upsertSubscription(sub);
+        const deliver = (incidentKey: string, routeId: string, at: number) =>
+          Effect.gen(function* () {
+            const claim = {
+              agencyId: "fictional",
+              alertId: "notice",
+              incidentKey,
+              subscriptionId: sub.id,
+              locale: "en-CA" as const,
+              localeScope: "en-CA",
+              ownerToken: incidentKey,
+              claimedAt: at,
+              expiresAt: at + 30_000,
+              phase: "active" as const,
+            };
+            expect(yield* repo.claimDelivery(claim)).toBe(true);
+            return yield* repo.completeDeliveryClaim(claim, {
+              id: incidentKey,
+              agencyId: "fictional",
+              alertId: "notice",
+              incidentKey,
+              subscriptionId: sub.id,
+              locale: "en-CA",
+              routeId,
+              status: "active_sent",
+              deliveredAt: at,
+            });
+          });
+        const now = Date.now();
+
+        expect(yield* deliver("v1-route", "A", now)).toBe(true);
+        expect(yield* deliver("v1-trips-t", "B", now + 1)).toBe(false);
+
+        expect(yield* repo.getDeliveriesForSubscriptions("fictional", [sub.id])).toMatchObject([
+          { incidentKey: "v1-route", routeId: "A" },
+        ]);
+      }).pipe(Effect.provide(layer)),
+    );
+  });
 });

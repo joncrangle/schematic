@@ -220,9 +220,18 @@ function bayNumberStarts(text: string): ReadonlySet<number> {
 
 // Whole route tokens: never part of a longer number ("9" in "95"), a street
 // ordinal, or another prefixed route ("M1" in "SIM1"). Letters may otherwise
-// touch the token, as operators glue branches and words onto ids.
-// Route ids are a small finite set, so hot loops never recompile.
+// touch a token that has a digit, as operators glue branches and words onto ids.
+// Ids with no digit are whole words; unspaced scripts glue particles on, so they end one.
+const UNSPACED = String.raw`\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}\p{sc=Thai}\p{sc=Lao}\p{sc=Khmer}\p{sc=Myanmar}`;
+const WORD_CHAR = String.raw`(?![${UNSPACED}])[\p{L}\p{N}]`;
+// "don't", "it's" and "we'd" end in no route; French "l'S" does, as its stem is one letter.
+const CONTRACTION_ENDING = /^(?:t|s|d|m|ll|re|ve)$/i;
+const ENGLISH_STEM = String.raw`(?<!\p{L})(?:i|\p{L}{2,}(?<!qu))['’]`;
 const routeTokenPattern = createPatternCache((key) => {
+  if (!/\d/.test(key) && /^\p{L}/u.test(key) && /\p{L}$/u.test(key)) {
+    const afterContraction = CONTRACTION_ENDING.test(key) ? `(?<!${ENGLISH_STEM})` : "";
+    return new RegExp(`(?<!${WORD_CHAR})${afterContraction}${key}(?!${WORD_CHAR})`, "gimu");
+  }
   const start = /^\d/.test(key)
     ? // A clock hour after "bay" ("Thunder Bay 2:30") is not a route.
       `(?<!\\d)(?!(?<=\\bbays?[ \\t]+)${key}:[0-5]\\d)`

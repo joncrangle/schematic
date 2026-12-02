@@ -3,7 +3,7 @@ vi.mock("~/agencies/agencyCatalog", async () => {
   return { agencyCatalog: testAgencyCatalog };
 });
 // @vitest-environment happy-dom
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createSignal, flush } from "solid-js";
 import { render, cleanup, waitFor, screen, fireEvent } from "@solidjs/testing-library";
 import type { JSX } from "@solidjs/web";
@@ -169,6 +169,13 @@ function setPanelData(data: Partial<typeof panelData> = {}) {
   panelData.isOutsideServiceArea = data.isOutsideServiceArea ?? false;
   panelData.isOutsideCoverage = data.isOutsideCoverage ?? false;
 }
+
+// Each case imports the panel on demand. Load it once up front so the first
+// case is not timed against a cold module graph, which exceeds the 1s
+// `waitFor` window under CPU load (#678).
+beforeAll(async () => {
+  await import("~/components/nearby/NearbyPanel");
+}, 30_000);
 
 beforeEach(() => {
   mocks.isDevBuild = true;

@@ -1,5 +1,6 @@
 import { Schema } from "effect";
 import { AgencySnapshotSchema, type SchematicStationId } from "~/agencies/types";
+import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import {
   makeStationSchematic,
   makeTestProvider,
@@ -18,6 +19,9 @@ import {
   incidentKeyForAlert,
 } from "~/services/notifications/AlertEvaluatorService";
 import { filterStationAlerts, getStationOverallStatus } from "~/domain/stationAlerts";
+import { classifySurfaceAlert } from "~/domain/surface/surfaceAlerts";
+import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
+import { encodeAlertEntity, encodeFeed } from "../helpers/gtfs-rt-binary";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import type { DecodedFeed, GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import type { AgencyAlert, AgencyManifest, Schematic } from "~/agencies/types";
@@ -943,6 +947,8 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     "Fare payment is suspended system-wide",
     "All bus fares are cancelled for election day",
     "We are suspending all fares system-wide",
+    "Nous ne suspendons pas le service sur l’ensemble du réseau",
+    "All stops on these bus routes are cancelled",
   ])("keeps a stop-marked notice without a service loss at the station: '%s'", (description) => {
     const snapshot = interpretRecords([
       { title: "Stop notice", description, stopScoped: true, effect: "NO_SERVICE" },
@@ -965,12 +971,109 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     "We have suspended all bus fares and all routes",
     "All routes suspended fares will be refunded",
     "We are suspending fare payments and all routes",
+    "All routes & fares are suspended",
+    "We are suspending fares & all routes",
+    "All services suspended fares will be refunded",
+    "All buses suspended fares will be refunded",
+    "All trips suspended fares will be refunded",
+    "All lines suspended fares will be refunded",
+    "All trains suspended fares will be refunded",
+    "All ferries are now suspended fares refunded",
+    "Every route is suspended fares will be refunded",
+    "All routes are suspended fares will be refunded",
+    "All routes have been suspended fares will be refunded",
+    "All routes will be suspended fares refunded",
+    "All service temporarily suspended fares will be refunded",
+    "All transit suspended fares refunded",
+    "All of our transit has been suspended fares refunded",
+    "All service was suspended fares refunded",
+    "All routes were suspended fares refunded",
+    "All service remains suspended fares refunded",
+    "All routes remained suspended fares refunded",
+    "All routes are being suspended fares refunded",
+    "All routes are currently suspended fares refunded",
+    "All routes are also suspended fares refunded",
+    "System-wide suspended fares refunded",
+    "No services are cancelled, but all routes are suspended",
+    "Aucun service n’est annulé, mais tous les circuits sont suspendus",
+    "Tous les services et les tarifs sont suspendus",
+    "Tous les services et la perception des tarifs sont suspendus",
+    "Les tarifs sont suspendus et tous les circuits aussi",
+    "Les tarifs sont suspendus sur tout le réseau, tout comme le service",
+    "Tous les circuits sont annulés, les tarifs sont suspendus",
+    "Les tarifs sont suspendus sur tout le réseau. Le service aussi.",
+    "Les tarifs sont suspendus sur tout le réseau; le service aussi",
+    "Le service et\nles tarifs sont suspendus sur tout le réseau",
   ])("widens a stop-marked notice that still states a loss: '%s'", (description) => {
     const snapshot = interpretRecords([
       { title: "Stop notice", description, stopScoped: true, effect: "NO_SERVICE" },
     ]);
 
     expect(snapshot.alerts[0]?.scope).toBe("network");
+  });
+
+  it.each<Partial<GenericAlert>>([
+    { title: "No service is suspended system-wide" },
+    { title: "Transit Alert", description: "No transit services have been cancelled." },
+    { title: "No services are cancelled on all routes" },
+    { title: "No bus service will be suspended system-wide today" },
+    { title: "On all routes, no trip has been canceled tonight!" },
+    { title: "Aucun service n’est annulé sur l’ensemble du réseau" },
+    { title: "Aucune ligne ne sera suspendue sur tout le réseau aujourd’hui" },
+    {
+      title: "No service is suspended system-wide",
+      sourceTranslations: [
+        { field: "title", text: "Aucun service n’est suspendu sur tout le réseau" },
+      ],
+    },
+  ])("keeps a notice that only denies a loss at the station: %j", (alert) => {
+    const snapshot = interpretRecords([{ ...alert, stopScoped: true, effect: "NO_SERVICE" }]);
+
+    expect(snapshot.alerts[0]?.scope).toBe("station");
+  });
+
+  it.each([
+    "No trips are cancelled except on all rural routes",
+    "No buses are cancelled except on all rural routes",
+    "No routes are suspended other than all school routes",
+    "No trains are cancelled apart from all trains on Line 2",
+    "No service is cancelled, but all routes are on hold",
+    "Aucun service n’est annulé sauf sur tous les circuits ruraux",
+    "Aucun circuit n’est suspendu à l’exception de tous les circuits scolaires",
+    "No trips are cancelled - all routes are stopped",
+    "No services are cancelled on all routes. Rural ones excepted.",
+    "No services are cancelled on all routes\nexcept rural ones",
+    "Except on all rural routes, no trips are cancelled",
+    "No service is suspended system-wide?",
+  ])("widens a lone notice whose denial is qualified: '%s'", (title) => {
+    const snapshot = interpretRecords([{ title, stopScoped: true, effect: "NO_SERVICE" }]);
+
+    expect(snapshot.alerts[0]?.scope).toBe("network");
+  });
+
+  it.each<[string, Partial<GenericAlert>[]]>([
+    ["a heading", [{ title: "Stop notice", description: "No service is suspended system-wide" }]],
+    [
+      "a description",
+      [{ title: "No services are cancelled on all routes", description: "Rural ones excepted" }],
+    ],
+    [
+      "a translation",
+      [
+        {
+          title: "No service is suspended system-wide",
+          sourceTranslations: [{ field: "title", text: "Sauf les circuits ruraux" }],
+        },
+      ],
+    ],
+    [
+      "a merged copy",
+      [{ title: "No service is suspended system-wide" }, { title: "Rural routes excepted" }],
+    ],
+  ])("widens a denial that %s may qualify", (_, records) => {
+    const snapshot = interpretRecords(records.map((record) => ({ ...record, stopScoped: true })));
+
+    expect(snapshot.alerts.map((alert) => alert.scope)).toEqual(["network"]);
   });
 
   it("widens a stop notice when only a translation says all routes are suspended", () => {
@@ -2572,6 +2675,54 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     });
   });
 
+  // The feed contract requires a start, so an absent one needs a cast.
+  const undated = (record: Omit<GenericAlert, "startsAt" | "updatedAt">) =>
+    ({ ...record, updatedAt: NOW }) as GenericAlert;
+  const interpretTitleDated = (alerts: readonly GenericAlert[]) =>
+    interpretSnapshot(feed(alerts), {
+      agencyId: "sample",
+      now: NOW,
+      interpretation: { titleDateTimezone: "America/Toronto" },
+    });
+
+  it("merges two same-id notices that have no start time", () => {
+    const snapshot = interpretTitleDated([
+      undated({ id: "shared", title: "Route 1 service suspended", routeIds: ["1"] }),
+      undated({ id: "shared", title: "Route 2 detour", routeIds: ["2"] }),
+      {
+        id: "other",
+        title: "Route 3 detour",
+        routeIds: ["3"],
+        startsAt: NOW - 1_000,
+        updatedAt: NOW,
+      },
+    ]);
+
+    expect(snapshot.alerts).toMatchObject([
+      {
+        id: "shared",
+        lifecycle: "active",
+        severity: "severe",
+        startsAt: 0,
+        affectedRouteIds: ["1", "2"],
+      },
+      { id: "other", affectedRouteIds: ["3"] },
+    ]);
+    expect(() => Schema.decodeUnknownSync(ServerAgencySnapshotSchema)(snapshot)).not.toThrow();
+  });
+
+  it("keeps a notice current when its same-id copy starts later and it has no start", () => {
+    const title = "Service suspended";
+    const snapshot = interpretTitleDated([
+      undated({ id: "shared", title }),
+      { id: "shared", title, startsAt: NOW + 60_000, updatedAt: NOW },
+    ]);
+
+    expect(snapshot.alerts).toMatchObject([
+      { lifecycle: "active", severity: "severe", startsAt: 0 },
+    ]);
+  });
+
   it("uses active-period timing instead of planned wording for an already active alert", () => {
     const snapshot = interpretSnapshot(
       feed([
@@ -3157,24 +3308,47 @@ describe("trip-scoped and placeholder-titled alerts", () => {
   const run = (alerts: GenericAlert[]) =>
     interpretSnapshot(feed(alerts), { agencyId: "sample", now: NOW }).alerts;
 
-  it.each([
-    ["a severe suspension", { effect: "NO_SERVICE" }, undefined],
-    [
-      "a degraded suspension",
-      { effect: "OTHER_EFFECT" },
-      [
-        {
-          match: { effects: ["OTHER_EFFECT"] },
-          result: { kind: "suspension" as const, severity: "degraded" as const },
-        },
-      ],
-    ],
-  ])("never lets cancelled trips become a suspension: %s", (_label, fields, rules) => {
+  it("never lets one cancelled trip read as a degraded suspension", () => {
     const [alert] = interpretSnapshot(
-      feed([base({ id: "cancel", routeIds: ["7"], tripIds: ["t1"], tripScoped: true, ...fields })]),
-      { agencyId: "sample", now: NOW, rules },
+      feed([
+        base({
+          id: "cancel",
+          routeIds: ["7"],
+          tripIds: ["t1"],
+          tripScoped: true,
+          effect: "OTHER_EFFECT",
+        }),
+      ]),
+      {
+        agencyId: "sample",
+        now: NOW,
+        rules: [
+          {
+            match: { effects: ["OTHER_EFFECT"] },
+            result: { kind: "suspension", severity: "degraded" },
+          },
+        ],
+      },
     ).alerts;
     expect(alert).toMatchObject({ scope: "trip", kind: "information", severity: "degraded" });
+  });
+
+  it("keeps a severe trip copy's unplaced trips in the copies that hold all-clears", () => {
+    const [alert] = run([
+      base({ id: "merged", title: "Service notice", routeIds: ["7"], effect: "MODIFIED_SERVICE" }),
+      base({
+        id: "merged",
+        title: "Service notice",
+        routeIds: ["7"],
+        tripIds: ["t1", "t2", "t3"],
+        tripScoped: true,
+        unresolvedTrips: true,
+        effect: "NO_SERVICE",
+      }),
+    ]);
+    expect(alert?.severeCopies).toEqual([
+      expect.objectContaining({ scope: "trip", unresolvedTrips: true }),
+    ]);
   });
 
   it("keeps the route's severity when the alert also names the whole route", () => {
@@ -3510,20 +3684,42 @@ describe("published advisory impact captions", () => {
     },
   );
 
-  it("rejects a contradictory explicit caption instead of claiming a fresh all-clear", () => {
-    expect(() =>
-      interpretSnapshot(
-        feed([
+  it.each([
+    ["Detour | December 20, 2026 – January 5, 2026", ""],
+    ["Detour | June 31", ""],
+    ["Detour | February 29, 2027", ""],
+    ["Detour: June 28 - June 31", ""],
+    ["Monday, June 31, there will be no transit service", ""],
+    ["Detour", "Route 1 detour on June 31"],
+    ["Detour", "There is no bus service on June 31"],
+    ["Holiday service", "No buses on June 31"],
+    ["Jour du Souvenir", "Aucun autobus le 31 juin"],
+    ["Detour | June 5, 1960", ""],
+  ])("keeps feed times when a date can't be read: %s %s", (title, description) => {
+    const now = Date.parse("2027-06-15T12:00:00-04:00");
+    const times = { startsAt: now - 60_000, updatedAt: now - 30_000 };
+    const snapshot = interpretSnapshot(
+      feed(
+        [
           {
-            id: "invalid",
-            title: "Detour | December 20, 2026 – January 5, 2026",
-            startsAt: NOW,
-            updatedAt: NOW,
+            id: "bad-date",
+            title,
+            description: description || undefined,
+            effect: "NO_SERVICE",
+            ...times,
           },
-        ]),
-        { agencyId: "sample", now: NOW, interpretation: { titleDateTimezone: "America/Toronto" } },
+          { id: "other", title: "Route 2 detour", ...times },
+        ],
+        now,
       ),
-    ).toThrow(/impact period/);
+      { agencyId: "sample", now, interpretation: { titleDateTimezone: "America/Toronto" } },
+    );
+
+    expect(snapshot.alerts).toMatchObject([
+      { id: "bad-date", lifecycle: "active", severity: "severe", startsAt: times.startsAt },
+      { id: "other" },
+    ]);
+    expect(() => Schema.decodeUnknownSync(AgencySnapshotSchema)(snapshot)).not.toThrow();
   });
 
   it("attributes coordinated published route names to both fictional routes", () => {
@@ -3550,6 +3746,295 @@ describe("published advisory impact captions", () => {
       affectedRouteIds: ["A", "B"],
       affectedLineIds: ["A", "B"],
     });
+  });
+});
+
+describe("same-ID copies", () => {
+  const lineIds = ["1", "2"];
+  const copy = (record: Partial<GenericAlert>): GenericAlert => ({
+    id: "shared",
+    title: "Route 1 detour",
+    startsAt: NOW - 60_000,
+    updatedAt: NOW,
+    routeIds: ["1"],
+    ...record,
+  });
+  const suspension = copy({ title: "Route 2 suspended", routeIds: ["2"] });
+  const interpret = (alerts: readonly GenericAlert[], now = NOW, titleDateTimezone?: string) =>
+    interpretSnapshot(feed(alerts, now), {
+      agencyId: "sample",
+      now,
+      lineIds,
+      interpretation: { titleDateTimezone },
+    });
+
+  it.each<[string, GenericAlert[]]>([
+    ["a later text", [copy({}), suspension]],
+    ["an earlier text", [suspension, copy({})]],
+    [
+      "a later effect",
+      [copy({ effect: "DETOUR" }), copy({ effect: "NO_SERVICE", routeIds: ["2"] })],
+    ],
+  ])("rates the merged notice from %s", (_, records) => {
+    const snapshot = interpret(records);
+
+    expect(snapshot.alerts).toMatchObject([
+      { id: "shared", kind: "suspension", severity: "severe" },
+    ]);
+    expect([...snapshot.alerts[0]!.affectedRouteIds!].sort()).toEqual(["1", "2"]);
+    expect(deriveLineStatuses(snapshot.alerts, lineIds)["2"]?.severity).toBe("severe");
+  });
+
+  it("keeps the rating of an untimed copy merged into its timed notice", () => {
+    const body = { title: "Elm work", description: "Crews on site.", affectedStations: ["Elm"] };
+    const snapshot = interpretSnapshot(
+      feed([
+        copy({ ...body, id: "timed", effect: "DETOUR", endsAt: NOW + 60_000 }),
+        copy({ ...body, id: "untimed", effect: "NO_SERVICE", startsAt: 0 }),
+      ]),
+      { agencyId: "sample", now: NOW, interpretation: { reconcileUntimedNotices: true } },
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ id: "timed", severity: "severe" }]);
+  });
+
+  const bayTargets = { targets: [{ stopId: "bay-1" }] };
+  it.each<[string, Partial<GenericAlert>, string]>([
+    ["targets a bay under the shown title", { title: "Bay work", ...bayTargets }, "degraded"],
+    ["targets a bay under its own title", { title: "Route 1 suspended", ...bayTargets }, "severe"],
+    ["lists its own bays", { title: "Bay work", affectedStations: ["bay-1"] }, "severe"],
+  ])("judges a copy that %s", (_, record, severity) => {
+    const snapshot = interpretSnapshot(
+      feed([
+        copy({ title: "Bay work", affectedStations: ["bay-1", "bay-2"], routeIds: ["1", "2"] }),
+        copy({ description: "Closed stops: bay 1", effect: "NO_SERVICE", ...record }),
+      ]),
+      {
+        agencyId: "sample",
+        now: NOW,
+        stationIndex: [
+          {
+            id: "hub",
+            schematicId: "hub" as SchematicStationId,
+            name: "Hub",
+            lines: ["1", "2"],
+            platformIds: ["bay-1", "bay-2", "bay-3"],
+            lat: 43.5,
+            lon: -79.5,
+          },
+        ],
+      },
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ severity }]);
+  });
+
+  it("caps a trips-only copy as it would read alone", () => {
+    const snapshot = interpret([
+      copy({ effect: "DETOUR" }),
+      copy({ effect: "NO_SERVICE", tripScoped: true }),
+    ]);
+
+    expect(snapshot.alerts).toMatchObject([{ severity: "degraded", scope: "line" }]);
+  });
+
+  it("keeps an equipment notice's kind when a worse copy raises it", () => {
+    const snapshot = interpret([copy({ effect: "ACCESSIBILITY_ISSUE" }), suspension]);
+
+    expect(snapshot.alerts).toMatchObject([{ kind: "accessibility", severity: "severe" }]);
+  });
+
+  it.each([
+    ["2027-06-05T12:00:00-04:00"],
+    ["2027-06-10T12:00:00-04:00"],
+    ["2027-06-01T12:00:00-04:00"],
+  ])("keeps an undated worse copy current beside a dated one at %s", (time) => {
+    const startsAt = Date.parse("2027-05-30T12:00:00-04:00");
+    const snapshot = interpret(
+      [
+        copy({ title: "June 5: Route 1 detour", startsAt, updatedAt: startsAt }),
+        { ...suspension, startsAt, updatedAt: startsAt },
+      ],
+      Date.parse(time),
+      "America/Toronto",
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ lifecycle: "active", severity: "severe" }]);
+  });
+
+  it("keeps a stale shown title's system-wide loss from widening a stop notice", () => {
+    const startsAt = Date.parse("2027-05-30T12:00:00-04:00");
+    const stop = { affectedStations: ["Elm"], startsAt, updatedAt: startsAt };
+    const snapshot = interpret(
+      [
+        { ...stop, id: "shared", title: "June 10: All routes are suspended", effect: "NO_SERVICE" },
+        { ...stop, id: "shared", title: "Delays at Elm", effect: "SIGNIFICANT_DELAYS" },
+      ],
+      Date.parse("2027-06-03T12:00:00-04:00"),
+      "America/Toronto",
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ scope: "station", severity: "degraded" }]);
+  });
+
+  it.each([
+    ["a worse copy", "June 5: Route 1 detour", "June 10: Route 2 suspended", "severe"],
+    // The June 5 suspension is over, so only the delays copy rates the notice.
+    ["a milder copy", "June 5: Route 1 suspended", "June 10: Route 2 delays", "degraded"],
+  ])("keeps the own date of %s", (_, first, second, severity) => {
+    const startsAt = Date.parse("2027-05-30T12:00:00-04:00");
+    const snapshot = interpret(
+      [
+        copy({ title: first, startsAt, updatedAt: startsAt }),
+        {
+          ...suspension,
+          title: second,
+          effect: "SIGNIFICANT_DELAYS",
+          startsAt,
+          updatedAt: startsAt,
+        },
+      ],
+      Date.parse("2027-06-10T12:00:00-04:00"),
+      "America/Toronto",
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ lifecycle: "active", severity }]);
+  });
+});
+
+describe("same-ID copies that cannot merge", () => {
+  const DAY = 86_400_000;
+  const copy = (record: Partial<GenericAlert>): GenericAlert => ({
+    id: "shared",
+    title: "Route 1 closure",
+    startsAt: NOW - 60_000,
+    endsAt: NOW + DAY,
+    updatedAt: NOW,
+    routeIds: ["1"],
+    ...record,
+  });
+  const interpret = (alerts: readonly GenericAlert[], now = NOW) =>
+    interpretSnapshot(feed(alerts, now), { agencyId: "sample", now, lineIds: ["1", "2"] });
+  const decode = (snapshot: ReturnType<typeof interpret>) =>
+    Schema.decodeUnknownSync(ServerAgencySnapshotSchema)(snapshot);
+  const later = { startsAt: NOW + 3 * DAY, endsAt: NOW + 4 * DAY };
+
+  const toward = (directionId: number, record: Partial<GenericAlert> = {}) =>
+    copy({ targets: [{ routeId: "1", directionId }], ...record });
+
+  it.each<[string, GenericAlert[], number]>([
+    ["two directions", [toward(0), toward(1)], 2],
+    ["three directions", [toward(0), toward(1), toward(2)], 3],
+    ["five directions", [0, 1, 2, 3, 4].map((direction) => toward(direction)), 5],
+    [
+      "directions listed in another order",
+      [toward(2), toward(0, { description: "Crews." }), toward(1)],
+      3,
+    ],
+    [
+      // The merge rules still join the two stop copies.
+      "stop and route scopes that differ",
+      [
+        copy({ targets: [{ routeId: "1", stopId: "a" }], stopScoped: true }),
+        copy({ targets: [{ routeId: "1", stopId: "b" }], stopScoped: true }),
+        copy({ targets: [{ routeId: "1" }] }),
+      ],
+      2,
+    ],
+  ])("lists every copy once for %s", (_, records, listed) => {
+    const snapshot = interpret(records);
+
+    expect(snapshot.alerts).toHaveLength(listed);
+    expect(new Set(snapshot.alerts.map((alert) => alert.id)).size).toBe(listed);
+    expect(() => decode(snapshot)).not.toThrow();
+  });
+
+  it("lists a copy whose window never overlaps the others", () => {
+    const snapshot = interpret([toward(0), toward(1), toward(2, later)]);
+
+    expect(snapshot.alerts).toHaveLength(3);
+    expect(() => decode(snapshot)).not.toThrow();
+  });
+
+  it("keeps the first copy's own id and the same ids on every read", () => {
+    const records = [toward(0), toward(1), toward(2)];
+    const first = interpret(records);
+    const again = interpret(records, NOW + 1_000);
+
+    expect(first.alerts.map((alert) => alert.id)[0]).toBe("shared");
+    expect(again.alerts.map((alert) => alert.id)).toEqual(first.alerts.map((alert) => alert.id));
+  });
+
+  it("does not change an ID that main already kept unique", () => {
+    const snapshot = interpret([copy({ id: "other" }), toward(0), toward(1)]);
+    const again = interpret([toward(0), toward(1)]);
+
+    expect(snapshot.alerts.map((alert) => alert.id).sort()).toEqual(
+      ["other", ...again.alerts.map((alert) => alert.id)].sort(),
+    );
+  });
+
+  it("keeps each copy's own lifecycle and rating", () => {
+    const snapshot = interpret([
+      copy({ title: "Route 1 delays", effect: "SIGNIFICANT_DELAYS" }),
+      copy({ title: "Route 1 delays", effect: "NO_SERVICE", ...later }),
+    ]);
+
+    expect(snapshot.alerts.map(({ lifecycle, severity }) => `${lifecycle}:${severity}`)).toEqual([
+      "active:degraded",
+      "upcoming:normal",
+    ]);
+  });
+});
+
+describe("a rule limited to one notice's title and sentence", () => {
+  const sentence = "Buses will use the Central terminal instead.";
+  const rules = [
+    {
+      priority: 500,
+      match: { titleIncludes: ["Harbour Closure"], textIncludes: ["suspended", "no service"] },
+      result: { kind: "suspension" as const, severity: "severe" as const },
+    },
+    {
+      priority: 400,
+      match: { titleIncludes: ["Harbour Closure"], textIncludes: ["terminal instead"] },
+      result: { kind: "delay" as const, severity: "degraded" as const },
+    },
+  ];
+  const read = (record: Partial<GenericAlert>) =>
+    interpretSnapshot(
+      feed([
+        {
+          id: "harbour",
+          title: "Harbour Closure",
+          description: sentence,
+          effect: "NO_SERVICE",
+          startsAt: NOW - 1_000,
+          updatedAt: NOW,
+          ...record,
+        },
+      ]),
+      { agencyId: "sample", now: NOW, interpretation: { rules } },
+    ).alerts[0];
+
+  it("reads the closure it names as degraded, whatever its feed effect", () => {
+    expect(read({})).toMatchObject({ kind: "delay", severity: "degraded" });
+  });
+
+  it.each<[string, Partial<GenericAlert>]>([
+    ["another title with the sentence", { title: "No service on Route 32" }],
+    [
+      "suspension wording without the title",
+      { title: "Route 31 service suspended", effect: undefined },
+    ],
+    ["an agency-wide suspension", { title: "All service suspended" }],
+    [
+      "the title with other suspension wording",
+      { description: `Route 5 service suspended. ${sentence}` },
+    ],
+    ["the title and a no-service line", { description: `No service on Route 5. ${sentence}` }],
+  ])("keeps %s severe", (_, record) => {
+    expect(read(record)).toMatchObject({ severity: "severe" });
   });
 });
 
@@ -3592,6 +4077,58 @@ describe("published restoration chronology", () => {
     });
     expect(deriveLineStatuses(snapshot.alerts, ["A"]).A?.severity).toBe("normal");
     expect(() => Schema.decodeUnknownSync(AgencySnapshotSchema)(snapshot)).not.toThrow();
+  });
+  const unruled = { ...options, interpretation: { ...options.interpretation, rules: [] } };
+  it.each<[string, GenericAlert[], InterpretSnapshotOptions]>([
+    [
+      "that a later copy raised",
+      [
+        { ...cancellation, effect: "SIGNIFICANT_DELAYS" },
+        { ...cancellation, effect: "NO_SERVICE" },
+      ],
+      unruled,
+    ],
+    [
+      "with another suspension under its ID",
+      [
+        cancellation,
+        {
+          ...cancellation,
+          title: "Westport route suspended | September 11, 2026",
+          effect: "NO_SERVICE",
+        },
+      ],
+      options,
+    ],
+  ])("keeps a cancellation open %s", (_, copies, readAs) => {
+    const snapshot = interpretSnapshot(feed([...copies, restoration]), readAs);
+    expect(snapshot.alerts.find((a) => a.id === "cancel")).toMatchObject({
+      lifecycle: "active",
+      severity: "severe",
+    });
+  });
+  it("drops the severe copies of a cancellation it retires", () => {
+    const snapshot = interpretSnapshot(feed([cancellation, cancellation, restoration]), options);
+    const retired = snapshot.alerts.find((a) => a.id === "cancel");
+    expect(retired?.lifecycle).toBe("expired");
+    expect(retired?.severeCopies).toBeUndefined();
+  });
+  it("keeps a relocation open while an undated severe copy extends it", () => {
+    const move: GenericAlert = {
+      ...cancellation,
+      id: "move",
+      title: "Eastport stop relocation | September 11, 2026",
+      description: "Buses stop at Harbour Hub.",
+    };
+    const snapshot = interpretSnapshot(
+      feed([
+        move,
+        { ...move, title: "Transit Alert", description: undefined, effect: "NO_SERVICE" },
+        { ...restoration, description: "Eastport buses have moved back to Harbour Hub." },
+      ]),
+      unruled,
+    );
+    expect(snapshot.alerts.find((a) => a.id === "move")?.lifecycle).toBe("active");
   });
   it.each([
     { ...restoration, updatedAt: cancellation.updatedAt },
@@ -3803,6 +4340,293 @@ it.each([
     },
   );
   expect(snapshot.alerts[0]).toMatchObject({ kind: "delay", severity: "degraded" });
+});
+
+/** One platform of a two-platform hub drawn on line R, which route X also serves. */
+function interpretSharedHubAlert(
+  alert: Partial<GenericAlert>,
+  interpretation?: InterpretSnapshotOptions["interpretation"],
+) {
+  const schematic = makeStationSchematic(["Hub"], "R");
+  const stationIndex = [
+    {
+      id: "hub",
+      schematicId: "hub",
+      name: "Hub",
+      lat: 0,
+      lon: 0,
+      lines: ["R"],
+      platformIds: ["a", "b"],
+      departureRouteIds: ["R", "X"],
+    },
+  ];
+  const snapshot = interpretSnapshot(
+    feed([
+      {
+        id: "platform",
+        title: "Temporary stop relocation",
+        startsAt: NOW - 1000,
+        updatedAt: NOW,
+        affectedStations: ["a"],
+        ...alert,
+      },
+    ]),
+    { agencyId: "sample", now: NOW, lineIds: ["R"], schematic, stationIndex, interpretation },
+  );
+  const stationId = "hub" as SchematicStationId;
+  const topology = buildMapModel(schematic);
+  const shown = filterStationAlerts(snapshot.alerts, stationId, "Hub", ["R"]);
+  return {
+    alert: snapshot.alerts[0],
+    line: deriveLineStatuses(snapshot.alerts, ["R"])["R"].severity,
+    station: getStationOverallStatus(shown, ["R"], stationId, "Hub").text,
+    marker: deriveMapProjection(snapshot, topology).stationSeverities.get(stationId),
+    shown: shown.length,
+  };
+}
+
+it.each([undefined, 0, "NO_EFFECT", "STOP_MOVED"])(
+  "keeps an unrated platform alert degraded when its route covers only part of the station: %s",
+  (effect) => {
+    expect(
+      interpretSharedHubAlert({
+        effect,
+        routeIds: ["R"],
+        targets: [{ routeId: "R", stopId: "a" }],
+      }),
+    ).toMatchObject({
+      alert: { kind: "delay", severity: "degraded" },
+      line: "degraded",
+      station: "Service Delay",
+      marker: "degraded",
+    });
+  },
+);
+
+it.each([
+  [undefined, "Temporary stop relocation"],
+  [undefined, "No service"],
+  ["STOP_MOVED", "Temporary stop relocation"],
+  ["NO_SERVICE", "Temporary stop relocation"],
+])("shows a trip-resolved platform alert as a delay at its station: %s, %s", (effect, title) => {
+  expect(
+    interpretSharedHubAlert({
+      effect,
+      title,
+      routeIds: ["X"],
+      targets: [{ routeId: "X", stopId: "a", routeFromTrip: true }],
+      tripIds: ["trip"],
+      tripScoped: true,
+    }),
+  ).toMatchObject({
+    alert: { scope: "trip", kind: "delay", severity: "degraded" },
+    station: "Service Delay",
+    marker: "degraded",
+  });
+});
+
+it("keeps a platform suspension severe when its route covers only part of the station", () => {
+  expect(
+    interpretSharedHubAlert({
+      effect: "NO_SERVICE",
+      routeIds: ["R"],
+      targets: [{ routeId: "R", stopId: "a" }],
+    }).alert,
+  ).toMatchObject({ kind: "suspension", severity: "severe" });
+});
+
+it("keeps a foreign-route accessibility notice for part of a station on its card", () => {
+  expect(
+    interpretSharedHubAlert(
+      { title: "Elevator notice", routeIds: ["X"], targets: [{ routeId: "X", stopId: "a" }] },
+      {
+        rules: [
+          {
+            match: { textIncludes: ["elevator"] },
+            result: { kind: "accessibility", severity: "normal" },
+          },
+        ],
+      },
+    ),
+  ).toMatchObject({ alert: { kind: "accessibility" }, shown: 1 });
+});
+
+it("keeps stronger wording severe on an unrated platform alert for part of the station", () => {
+  expect(interpretSharedHubAlert({ title: "No service", routeIds: ["R"] }).alert).toMatchObject({
+    severity: "severe",
+  });
+});
+
+/** Decodes selectors for a two-platform station, where trip "t" resolves to the undrawn route X. */
+function interpretStopSelectors(
+  selectors: Parameters<typeof encodeAlertEntity>[0]["selectors"],
+  { effect = 1, lines = ["R"] } = {},
+) {
+  const decoded = decodeGtfsRealtimeSync(
+    encodeFeed(NOW / 1000, [encodeAlertEntity({ id: "mixed", selectors, effect })]),
+    { tripRoutes: new Map([["t", { routeId: "X", directionId: 0 }]]) },
+  );
+  const schematic = makeStationSchematic(["Hub"], "R");
+  const stationIndex = [
+    {
+      id: "hub",
+      schematicId: "hub",
+      name: "Hub",
+      lat: 0,
+      lon: 0,
+      lines,
+      platformIds: ["a", "b"],
+      departureRouteIds: ["R"],
+    },
+  ];
+  const snapshot = interpretSnapshot(decoded, {
+    agencyId: "sample",
+    now: NOW,
+    lineIds: ["R", "S"],
+    schematic,
+    stationIndex,
+  });
+  const topology = buildMapModel({
+    ...schematic,
+    stations: schematic.stations.map((station) => ({ ...station, lines })),
+  });
+  const stationId = "hub" as SchematicStationId;
+  const shown = filterStationAlerts(snapshot.alerts, stationId, "Hub", lines);
+  return {
+    alert: snapshot.alerts[0],
+    statuses: deriveLineStatuses(snapshot.alerts, ["R", "S"]),
+    shown: shown.length,
+    station: getStationOverallStatus(shown, lines, stationId, "Hub").text,
+    marker: deriveMapProjection(snapshot, topology).stationSeverities.get(stationId),
+  };
+}
+
+it.each([
+  { shape: "a drawn route", route: "R", effect: 1, station: "Service Delay", marker: "degraded" },
+  { shape: "a drawn route", route: "R", effect: 0, station: "Service Delay", marker: "degraded" },
+  { shape: "another route", route: "Q", effect: 1, station: "No Service", marker: "severe" },
+  { shape: "another route", route: "Q", effect: 0, station: "Service Delay", marker: "degraded" },
+])(
+  "keeps a station marked when $shape sits beside a trip at its stop (effect $effect)",
+  ({ route, effect, station, marker }) => {
+    expect(
+      interpretStopSelectors([{ routeId: route }, { tripId: "t", stopId: "a" }], { effect }),
+    ).toMatchObject({ shown: 1, station, marker });
+  },
+);
+
+it("keeps a station named only in the text on its card beside a trip's undrawn route", () => {
+  const stationId = "hub" as SchematicStationId;
+  const decoded = decodeGtfsRealtimeSync(
+    encodeFeed(NOW / 1000, [
+      encodeAlertEntity({ id: "named", selectors: [{ tripId: "t" }], effect: 1 }),
+    ]),
+    { tripRoutes: new Map([["t", { routeId: "X", directionId: 0 }]]) },
+  );
+  const snapshot = interpretSnapshot(
+    { ...decoded, alerts: [{ ...decoded.alerts[0]!, fromStationId: "Hub", toStationId: "End" }] },
+    { agencyId: "sample", now: NOW, schematic: makeStationSchematic(["Hub", "End"], "R") },
+  );
+
+  expect(filterStationAlerts(snapshot.alerts, stationId, "Hub", ["R"])).toHaveLength(1);
+});
+
+it("closes a two-line station for a trip's stop, whatever route the trip resolves to", () => {
+  expect(
+    interpretStopSelectors([{ routeId: "Q" }, { tripId: "t", stopId: "a" }], {
+      lines: ["R", "S"],
+    }),
+  ).toMatchObject({ shown: 1, station: "No Service", marker: "severe" });
+});
+
+it("shows an undrawn route's stop notice at a station a drawn route also reaches", () => {
+  expect(interpretStopSelectors([{ routeId: "R" }, { routeId: "Q", stopId: "a" }])).toMatchObject({
+    shown: 1,
+    marker: "degraded",
+  });
+});
+
+it.each([
+  { effect: 1, selectors: [{ agencyId: "sample" }, { tripId: "t" }] },
+  { effect: 1, selectors: [{ tripId: "t" }, { agencyId: "sample" }] },
+  { effect: 1, selectors: [{ agencyId: "sample" }, { tripId: "t", stopId: "a" }] },
+])("keeps an agency-wide closure network-wide beside a trip: %o", ({ selectors, effect }) => {
+  const { alert, statuses } = interpretStopSelectors(selectors, { effect });
+
+  expect(alert).toMatchObject({ scope: "network", severity: "severe", affectedRouteIds: ["X"] });
+  expect(statuses["S"].severity).toBe("severe");
+  expect(
+    doesAlertMatchSubscription(
+      alert,
+      {
+        favouriteLines: [{ agencyId: "sample", lineId: "S" }],
+        favouriteStations: [],
+        favouriteSurfaceRoutes: [],
+      } as unknown as PushSubscriptionRecord,
+      "sample",
+    ).matches,
+  ).toBe(true);
+});
+
+it("shows an agency-wide closure as no service at a two-line station its trip does not serve", () => {
+  expect(
+    interpretStopSelectors([{ agencyId: "sample" }, { tripId: "t", stopId: "a" }], {
+      lines: ["R", "S"],
+    }),
+  ).toMatchObject({ station: "No Service", marker: "severe" });
+});
+
+it("keeps an agency-wide closure severe beside a same-worded stop notice", () => {
+  const decoded = decodeGtfsRealtimeSync(
+    encodeFeed(NOW / 1000, [
+      encodeAlertEntity({
+        id: "stop",
+        selectors: [
+          { routeId: "X", stopId: "a" },
+          { tripId: "t", stopId: "a" },
+        ],
+        effect: 0,
+      }),
+      encodeAlertEntity({
+        id: "agency",
+        selectors: [{ agencyId: "sample" }, { tripId: "t" }],
+        effect: 0,
+      }),
+    ]),
+    { tripRoutes: new Map([["t", { routeId: "X", directionId: 0 }]]) },
+  );
+  const snapshot = interpretSnapshot(
+    { ...decoded, alerts: decoded.alerts.map((alert) => ({ ...alert, title: "No service" })) },
+    {
+      agencyId: "sample",
+      now: NOW,
+      stationIndex: [{ ...twoBayHub, lines: ["X"], platformIds: ["a", "b"] }],
+    },
+  );
+
+  expect(snapshot.alerts).toMatchObject([
+    { scope: "network", severity: "severe", affectedStations: [{ stationId: "hub" }] },
+  ]);
+});
+
+it.each([
+  { coverage: "cover", routeIds: ["R", "X"] },
+  { coverage: "miss part of", routeIds: ["Q"] },
+])("labels a raised detour as a detour when its routes $coverage the station", ({ routeIds }) => {
+  const { alert } = interpretSharedHubAlert(
+    { title: "Sample detour", routeIds },
+    {
+      rules: [
+        {
+          match: { textIncludes: ["detour"] },
+          result: { kind: "information", severity: "normal", serviceChange: "detour" },
+        },
+      ],
+    },
+  );
+
+  expect(alert).toMatchObject({ severity: "degraded", serviceChange: "detour" });
+  expect(classifySurfaceAlert(alert).label).toBe("Detour");
 });
 
 it("removes only the publisher-declared open-ended retirement sentinel", () => {

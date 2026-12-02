@@ -1606,6 +1606,37 @@ describe("NearbyTransit route alert and fallback paths", () => {
     expect(tracking.alerts).toHaveLength(1);
   });
 
+  const serverAlert = makeAgencyAlert({
+    id: "alert_97_closed",
+    title: "97 Yonge: Service suspended",
+    mergedAlertIds: ["alert_97_copy"],
+    severeCopies: [{ kind: "suspension", scope: "route", title: "97 Yonge: Service suspended" }],
+  });
+  const surfaceOptions: StubOverrides = {
+    routes: new Map([["97", route97]]),
+    snapshot: { ...emptySnapshot, alerts: [serverAlert] },
+  };
+  const surfaceStops = [item(makeStop("s-97", 43.6709, ["97"]), 100)];
+
+  it.each([
+    ["nearby", () => getNearby(surfaceStops, surfaceOptions)],
+    [
+      "saved",
+      () =>
+        getSaved(
+          { favouriteRoutes: ["97"], lat: 43.6709, lon: -79.3857 },
+          { ...surfaceOptions, stopsForRoutes: surfaceStops.map(({ stop }) => stop) },
+        ),
+    ],
+    ["tracking", async () => Option.getOrThrow(await getTracking("97", 0, surfaceOptions))],
+  ])("keeps server-only alert fields off the %s result", async (_, read) => {
+    const payload = JSON.stringify(await read());
+
+    expect(payload).toContain("alert_97_closed");
+    expect(payload).not.toContain("severeCopies");
+    expect(payload).not.toContain("mergedAlertIds");
+  });
+
   it("returns route stops on the fallback path regardless of distance from Toronto", async () => {
     const farStop: SurfaceStop = {
       ...makeStop("s-990", 44, ["990"]),

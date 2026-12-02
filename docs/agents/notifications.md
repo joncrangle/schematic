@@ -114,7 +114,9 @@ incidents, then evaluate only current-window favourites and outstanding
 recovery recipients for each agency. Self-hosted evaluation applies the same
 recipient prefilter while continuing to poll every registered agency.
 Commute windows do not restrict this selection: a removed favourite still needs
-a complete live snapshot to record silent recovery. With no validated
+a complete live snapshot to record silent recovery. A recipient whose only
+outstanding rows in an agency are debt rows is the exception: those rows add no
+agency, locale, recipient place or ledger read to a Worker run. With no validated
 subscriptions, no feeds are fetched. Repository read errors fail the invocation.
 Current favourites with a closed commute window still keep their agency in the
 Worker polling set, but do not incur delivery-history reads until their window
@@ -124,11 +126,14 @@ Workers persist one recipient cursor per scheduled cadence in the notification
 database. A bounded page of at most 50 candidates starts at that cursor, and
 the first candidate's agency runs alone before the remaining agencies run concurrently. Within each agency, locales follow the selected recipient order so a fixed locale order cannot consume every tick's budget. Each invocation advances the cursor
 by the number of recipients that finish evaluation, with a one-position
-fallback when none finish. This keeps repeated fully deferred runs moving
-through the recipient order. Outstanding `active_sent` deliveries for selected
-recipients are loaded in one agency-scoped batch query rather than one query
-per recipient. Terminal history remains available to diagnostics for 30 days
-after recovery.
+fallback when none finish. For a day after the oldest was delivered, a recipient
+selected only for outstanding trips-only rows, outside a commute window, fills a
+page slot nobody else needs and does not count toward the cursor. After that
+they take turns like any other candidate, so those rows are still closed. This
+keeps repeated fully deferred runs moving through the recipient order.
+Outstanding `active_sent` deliveries for selected recipients are loaded in one
+agency-scoped batch query rather than one query per recipient. Terminal history
+remains available to diagnostics for 30 days after recovery.
 
 `getActiveSubscriptions` prunes registrations whose `updated_at` is older than
 365 days, tombstones whose `deleted_at` is older than 365 days, expired claims,
@@ -142,10 +147,11 @@ lacks and one to drop a replaced trigger.
 These bootstrap statements are charged to the same invocation budget. A
 returning client recreates its row on its next registration sync.
 
-The outstanding-target query uses a covering partial index on
+The outstanding-target query uses a partial index on
 `(agency_id, subscription_id)` restricted to `active_sent`, so cleared history
-does not contribute to its scan. The delivery-history read uses another on the
-same columns, restricted to `active_sent` and `push_owed`. A further partial
+does not contribute to its scan. It also reads each row's incident key, to tell
+a pair holding only debt rows. The delivery-history read uses another index on
+the same columns, restricted to `active_sent` and `push_owed`. A further partial
 index covers terminal delivery timestamps for pruning. Lazy bootstrap adds these indexes and the
 `terminal_at` column to existing databases; successful and concurrent bootstrap
 is shared per binding identity, and failed initialization is retried. Building
@@ -165,7 +171,9 @@ incident review and replay while bounding cleared-row storage. Active incidents
 have no age limit because they still suppress duplicate pushes, or owe a held
 all-clear, and may need a silent recovery after the next complete snapshot. Two
 things retire one: a sustained absence from partial reads, and eight days as a
-held row for a rider whose schedules can never open. A `push_owed` row is closed
+held row for a rider whose schedules can never open. Station rows
+([policy checks](#policy-and-transport-checks)) have a third: their rider
+follows no station of that agency. A `push_owed` row is closed
 eight days after it was recorded, by the daily cleanup or an evaluation. Eight
 days outlasts a weekly commute window, and none of these send an all-clear. The first cleanup after
 rollout may remove a backlog of old terminal rows; those deletions and index
@@ -278,7 +286,8 @@ fast run fails at once. Taking and releasing the lease each write one row, at
 most 3,072 rows a day for 1,440 fast and 96 slow runs, besides the cursor row
 the advance already wrote, and refused slow attempts add at most 864. A
 self-hosted process takes no lease because its overlapping ticks already share
-one cycle in flight. Delivery claims still guard each send.
+one cycle in flight, outside which only trips-only sends run. Delivery claims
+still guard each send.
 
 **Commute windows after a wait.** A window counts as open if it was open when the
 tick fired or when the agency is evaluated, so waiting for the lease or for a
@@ -296,9 +305,9 @@ over a period to see how often ticks are lost; a state that begins and ends
 between two evaluated ticks is never sent. Push requests time out after ten
 seconds and are sent one at a time within an agency, so a push service that
 stops answering can hold a run well past a minute and make following fast ticks
-skip until sends stop at four minutes. A fast tick also skips when a waiting
-slow run keeps priority past its 35 seconds. A slow tick outwaits any lease
-while storage answers.
+skip until sends stop at four minutes. Trips-only sends stop far sooner, as
+described below. A fast tick also skips when a waiting slow run keeps priority
+past its 35 seconds. A slow tick outwaits any lease while storage answers.
 
 ## Policy and transport checks
 
@@ -314,6 +323,122 @@ favourite line, station, or route in that agency. Each incident sends one push p
 subscriber whatever the number of favourites or lines, records no line or route,
 and uses the generic target. These sends spend the same query budget as any
 other, so a large recipient set drains over successive ticks.
+
+**Trips-only notices give way.** A notice that names only trips has an incident
+key ending `-t`. Its rows are therefore recognisable, and it never deduplicates
+a route's own notice. Its pushes, all-clears and ledger writes are queued until
+every agency in the run has finished its other sends and bookkeeping. They then
+go one per recipient in turn. On Workers they spend only what is left of the
+query and subrequest budgets. A self-hosted process has no budget or lease, so
+it runs them apart from the evaluation cycle: the next tick starts on time, and
+once that cycle begins the older one starts no more of them. A send already
+waiting for an answer finishes, within its ten-second timeout. They are never
+owed: a later read tries again while the notice is still severe, and a notice
+that leaves first is never sent. A rejected one backs its recipient off only on
+a 429 or a `Retry-After`, which also delays that recipient's other pushes. One
+that gets no answer instead holds just that recipient's trips-only sends for two
+minutes. The wait never grows and holds nothing else. It never counts toward
+pruning, and ends that recipient's trips-only sends for the run. A queued
+all-clear's row is recorded as held until it is sent. When one target has both
+kinds of row ending, the other kind sends the all-clear.
+
+**Trips-only sends end before the next tick.** A Workers run starts none 45
+seconds after its scheduled tick (`TARGET_DEBT_START_LIMIT_MS`, the limit earlier-target
+all-clears use too, so the phases never add up past it): the 60-second
+tick, less the ten-second push timeout and five seconds for the ledger writes
+and the lease release. Unanswered ones therefore do not make the next tick of the
+same cron join the run or wait for its lease. The limit counts from the tick, so
+a run that starts late or waits for the lease has less time, or none. At a tick
+where the slow cron also fires (`isSlowTick`: every quarter hour) a run starts
+none at all. The two runs compete for the lease there, and a slow run that has
+waited claims priority over the next fast tick, which then reads the feed late
+and can lose a short suspension. Trips-only sends resume at the next tick. A run
+whose other work or ledger writes take longer can still overlap the next tick.
+
+A recipient keeps one row per notice ID. One whose active row for that ID is
+from before the notice named only trips gets no trips-only push under it, so
+the older line or route still gets its all-clear. The store also refuses to
+replace such a row with a trips-only one.
+
+Trips-only rows stay apart from earlier-target debts and station rows. A push that
+replaces a trips-only row leaves no debt for its target. A trips-only all-clear
+pays no debt, and no debt's or station row's all-clear closes a queued trips-only
+row. Debts and station rows never wait on a trips-only row's notice, and it never
+waits on theirs.
+
+A followed surface route matches a notice through the route IDs it names. When
+those name only other routes, the route ID in the title or description still
+matches, so a mis-attributed severe notice reaches its riders. Push targeting,
+route chips and all-clear gating (`alertReachesTarget`) share this matcher.
+
+An ID with no digit, such as `D` or `red`, matches only as a whole word. A
+letter or digit on either side makes it part of another word or ID: "suspended"
+for `D`, "Station" for `ion`, "D2", and glued CamelCase such as "RedLine" for
+`red`. Hyphens, slashes, brackets and other punctuation bound it ("D-Line",
+"D/E", "(D)"), and "D's" still names `D`. Han, kana, Hangul, Thai, Lao, Khmer
+and Myanmar text has no spaces, so it bounds an ID too ("地铁D线暂停").
+
+An English contraction ending is no route, so "don't" never names `T` and
+"it's" never `S`. French elision before an ID still matches ("l'S"). Matching
+ignores case, so a plain "a" or "I" still matches routes `A` and `I`.
+
+A severe equipment notice whose source denies stop scope and lists no stop also
+matches a followed station its title names, while that station's card reads "No
+Service" with the notice on it. The card is read from the snapshot's current
+notices and the agency's drawn stations, so an agency without a map sends no such
+push, and a card reading "Service Delay" sends none. A rider whose other
+favourites match the notice gets only that usual push.
+
+This push is additive and records the notice's first line. Its ledger row stores
+the alert ID as `title:<id>` under an incident key ending `-title`, so it never
+replaces or suppresses another row, and never holds or closes another row's
+all-clear. The usual holds still apply to its own all-clear. It is never owed: a
+later read tries again while the card still reads "No Service".
+
+A rejected station send reaches the rider's other pushes only through a push
+service's `Retry-After`, which delays all of them as for any push. Any other
+failure, whether a 5xx, a 429 without one or no answer, holds just that rider's
+station sends for two minutes and ends them for the run. The wait never grows,
+and it changes neither the rider's retry count nor their count toward removal.
+A 404 or 410 still removes the subscription, as for any push.
+
+**Station pushes spend only what is left.** Their pushes, all-clears and ledger
+writes wait until every agency in the run has finished its sends, bookkeeping and
+absence observations, and on Workers until the run has released its evaluation
+lease. Holding it would make the other cron's run wait, and its waiting claim
+refuse the next tick, at the quarter-hours when both crons fire. Nothing here
+needs the lease: a send is claimed by owner token, a ledger row is written by
+revision, an absence mark by its previous value, and the cleanup is one idempotent
+statement. A spent query or subrequest budget drops what remains, and a later
+read tries again. These rows also do not count as outstanding
+deliveries, so alone they add no agency or recipient place: a recipient holding
+only station rows is evaluated while a commute window is open. An incident that
+ends outside it therefore sends its all-clear at the next window instead of
+closing silently, and one that returns first is not pushed again. An accepted
+station push or all-clear leaves the recipient's push backoff in place.
+
+No station send, all-clear, row write or sweep starts 45 seconds or more after the
+run's tick, on Workers or self-hosted, so a last send that waits out its
+ten-second timeout still ends before the next tick. Where a run's other work
+regularly takes that long, station pushes wait and station rows are not retired
+until a quicker run.
+
+Two paths retire the station rows no recipient evaluation would, both silently
+and from leftover budget, so a spent budget leaves them to a later run:
+
+- A partial read that is partial by coverage, or that shows a merge, reads every
+  station row of its agency in the read's language, whoever holds it, and those
+  of recipients now using that language. A long
+  absence then retires one as it does any row. Only agencies with drawn stations
+  spend this query.
+- Each scheduler run ends with one statement that closes the station rows whose
+  recipient follows no station of that agency, and those delivered, or held,
+  eight days or more ago for a recipient whose schedules can never open.
+
+Both reads seek station rows alone: their alert IDs share a prefix, so the
+alert-ID index finds them, and neither reads the rest of the ledger. A read's cost
+follows the station rows (cleared ones count until the daily cleanup removes
+them), not the outstanding rows of every other push.
 
 A complete live read holds a delivered row, sending no all-clear and keeping it
 `active_sent`, while any of these applies:
@@ -332,10 +457,12 @@ A complete live read holds a delivered row, sending no all-clear and keeping it
   row whose upstream ID is still severe, is held with it.
 - A severe or held notice still reaches the row's line or route, and no other
   outstanding row for that target can send the all-clear. A held network-scope
-  notice reaches every target, and so does a held trip-only notice that names no
-  route or line. A row with no line or route waits for every held row.
-- A severe notice reaches a station the row speaks for, whatever lines or routes
-  it names. See below.
+  notice reaches every target. So does a severe or held trip-only notice, or a
+  severe copy of one, with a trip on no known route, whether or not its other
+  trips resolved, because nothing rules the target out. A row with no line or
+  route waits for every held row and every such notice.
+- A severe notice or severe copy reaches a station the row speaks for, whatever
+  lines or routes it names. See below.
 
 A favourited line or route speaks for every station the agency's station data
 lists on it, by drawn line, boarding route, or the line the manifest's
@@ -354,12 +481,83 @@ A stop notice that names no route, at a stop the station data does not list, is
 not placed on any route, so a route all-clear does not wait for it unless the
 recipient follows that stop by name.
 
+One row holds one target per upstream ID. When a push of a notice replaces its
+row under another line or route, the evaluator keeps the earlier target in a
+debt row. Its `alert_id` is `debt:<target>` and the upstream ID, separated and
+prefixed by the control character U+001F, which no feed ID carries. Its
+`incident_key` adds the replaced row's key after another U+001F, left empty when
+the push reused that key. None is written for a target the rider no longer
+follows.
+
+A debt row is a held row: it suppresses no push and every hold above applies to
+it. Its own notice, under any of its IDs, holds it only while that notice still
+reaches the earlier line or route or one of its stations, or names no line or
+route at all. For a row with neither line nor route, reaching means matching any
+favourite. So the earlier target's all-clear can go out while the notice remains
+published under another target. It follows a rider to another language while the
+new feed lists its notice, and it retires like any held row.
+
+A debt also waits while any current disruption, degraded ones included, may
+still affect its target by the all-clear wording rule below. The rows closed in
+favour of the replaced one are gone, so no hold remembers their notices. A debt
+therefore reports its target resumed or sends nothing, and never uses the
+"delays may remain" wording.
+
+Debts stay out of other rows' decisions. No other row waits on a debt, closes in
+its favour or closes it that way, so another row can report a target resumed
+while its debt still waits, and the debt reports it again later. Debts hold each
+other and never close in another debt's favour, because a closed debt's notice
+would stop holding. Debts of one target released together send one all-clear:
+the others stay open until the push service accepts it, and are then closed. A
+debt's all-clear takes the earlier alert's notification tag, so it replaces that
+notification, unless the push reused the key or an alert pushed in this read,
+still severe or still outstanding has it.
+
+Debts spend only what other work leaves. Debt rows alone hold no query during
+dispatch. A debt is saved in the read's batched write when that write has other
+rows. Otherwise, on Workers, it is written once every agency's absence and
+bookkeeping work is done, and if no query is left that earlier all-clear is
+lost. Under the scheduler, writes and absence marks that concern only debts,
+then debt all-clears, run in that same last place, and the agency's `complete`
+diagnostic does not count those sends. A merged copy recorded for a debt is part
+of that write, which lands before the debt's all-clear is claimed, so a copy is
+kept whether or not the send goes out.
+
+**Debts never delay the next tick.** On both hosts the scheduler starts no debt
+all-clear, and no evaluation made only for debts, more than 45 seconds after its
+tick (on Workers, the time the cron was scheduled for, so a run that starts late
+gets less), which leaves a push that times out ten seconds later and the writes after
+it to finish within the minute. A feed read only for a debt is abandoned at the
+same time. What is left waits for a later tick. On Workers it starts none at all
+on a tick the slow cadence shares, every fifteenth minute: a slow run is then
+waiting for the lease, and a fast run still holding it past its first retries
+would make that run claim priority over the next fast tick. Debt writes and
+absence marks still run.
+
+A recipient whose only outstanding rows in an agency are debts is not part of
+that agency's Worker run unless an open commute window and a favourite select
+them, as they would without the debt. After all the work above, the scheduler
+evaluates whoever that left unread, fetching an agency or language no run
+needed, and rotates them by tick. A feed that already answered or failed in this
+run is not fetched again. Their reads, feed requests and sends use what remains
+of the invocation, and a spent budget leaves them for a later tick. Self-hosted
+evaluation has no budget and reads them with everyone else. On both hosts, a
+recipient read only for a debt has only debt rows changed: nothing else is sent
+to them, and their owed pushes are neither recorded, closed nor marked.
+
 A complete read in the row's language records in `merged_absent_since` when it
 first lacks a merged ID. A later complete read at least five minutes after that
 drops the ID, and any read that lists it again clears the mark, so an older
 evaluation that finishes late cannot drop an ID a newer read still lists. A row
 keeps at most 32 merged IDs. A full list cannot say which copies it left out, so
 it is never trimmed and the row holds while any notice in the feed is ongoing.
+
+A merged notice shows one reading, so it also lists in `severeCopies` each copy
+that is current and severe on its own. A row waits, as for a severe notice, while
+such a copy reaches its line or route, or, for a row with neither, matches the
+recipient. These copies send no push of their own. A severe equipment notice
+holds rows the same way for the routes and lines it names, although route
+matching otherwise skips equipment.
 
 Normal recovery applies on the first complete read where nothing holds the row.
 A notice the operator edits to say service resumed, but leaves published under
@@ -372,21 +570,22 @@ disruptions that silence other rows, and sends it afterwards.
 
 A severe push that backoff, a rejection, a refused claim or an exhausted query
 budget kept from a recipient inside the commute window is recorded as
-`push_owed`. Its `alert_id` reads `owed:<incident key>:<upstream ID>`. A later
-read sends it, after every recipient's current severe alerts and once any
-backoff has passed, while its notice is still published, even if it no longer
-rates severe. A partial read sends it too when it lists the notice from a source
-that can push. The text is the notice's current wording if that still reaches
-the recipient's line, route or favourites, and otherwise only names the target.
-Such a late push is recorded as held, and its claim is refused if the incident
-was delivered since it became owed. The row closes as `cleared_silent` once the
-incident is delivered, the rider receives newer wording of that notice, the
-favourite is removed, or the notice leaves a complete read. A partial read
-closes it only when the notice is missing and the row is at least a day old. A
-recipient with no favourite and no `active_sent` row for the agency is not
-evaluated, so that row waits for the eight-day cleanup, and restoring the
-favourite first can still send it. A notice that leaves before the backoff ends
-is never sent. Owed notices block all-clears like held rows.
+`push_owed`, unless its notice names only trips. Its `alert_id` reads
+`owed:<incident key>:<upstream ID>`. A later read sends it, after every
+recipient's current severe alerts and once any backoff has passed, while its
+notice is still published, even if it no longer rates severe. A partial read
+sends it too when it lists the notice from a source that can push. The text is
+the notice's current wording if that still reaches the recipient's line, route
+or favourites, and otherwise only names the target. Such a late push is
+recorded as held, and its claim is refused if the incident was delivered since
+it became owed. The row closes as `cleared_silent` once the incident is
+delivered, the rider receives newer wording of that notice, the favourite is
+removed, or the notice leaves a complete read. A partial read closes it only
+when the notice is missing and the row is at least a day old. A recipient with
+no favourite and no `active_sent` row for the agency is not evaluated, so that
+row waits for the eight-day cleanup, and restoring the favourite first can
+still send it. A notice that leaves before the backoff ends is never sent. Owed
+notices block all-clears like held rows.
 
 The batched write never reopens a closed row or replaces a newer delivery. Each
 row carries the `revision` it was read at. If the stored row has been written
@@ -503,26 +702,27 @@ recorded as held, so the earlier wording can notify again if it returns.
 
 After a language change, a row whose upstream ID the new feed still lists moves
 to the new language instead of being retired, and sends its all-clear there. So
-does a held row while a severe notice still reaches one of its stations. Any
-other row in the previous language closes silently once its incident leaves the
+does a row whose incident ended while a severe copy or a severe equipment notice
+still reaches it, and a held row while a severe notice or copy still reaches one
+of its stations. Any other row in the previous language closes silently once its
+incident leaves the
 rider's feed, even if it had closed other rows for the same target, so no
 all-clear may follow. That includes a station hold that ends on the first
 complete read in the new language. A previous-language row kept because a severe
 notice still reaches its target is recorded as held once its own incident ends,
-so it cannot suppress that incident when it returns. Sending the same notice
-again under another line or route replaces its row, and the earlier target then
-gets no all-clear.
+so it cannot suppress that incident when it returns.
 
 Push rejection state lives in `push_subscription_retry_state`, separate from
 accepted delivery history. Each subscription has a consecutive retry count, a
-consecutive hard-failure count, and a `retry_at` time. Every rejected send adds to
-the retry count and, with one exception below, waits: two minutes after the first
-failure, doubling to a one-hour cap. A `Retry-After` header on any rejected
-status, 503 included, can only lengthen that wait, up to 24 hours. An accepted
-push clears the retry state. Responses 429 and 5xx, plus network errors and
-408/425, retry with backoff and reset the hard-failure streak. A 413 backs off the
-request but does not count toward subscription pruning because it only proves that
-this payload was too large.
+consecutive hard-failure count, and a `retry_at` time. A rejected trips-only
+send counts here only on a 429 or a `Retry-After` (see above). Every other
+rejected send adds to the retry count and, with the exception below, waits: two
+minutes after the first failure, doubling to a one-hour cap. A `Retry-After`
+header on any rejected status, 503 included, can only lengthen that wait, up to
+24 hours. An accepted push clears the retry state. Responses 429 and 5xx, plus
+network errors and 408/425, retry with backoff and reset the hard-failure
+streak. A 413 backs off the request but does not count toward subscription
+pruning because it only proves that this payload was too large.
 
 The exception applies to a late `push_owed` send, a repeat of an incident the
 recipient already has a row for, and a held all-clear. When one of those is the

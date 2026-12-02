@@ -176,7 +176,7 @@ function upcomingSegment(alert: AgencyAlert, presentation: ServiceAlertPresentat
   // A route or line notice is not network-wide, so its chip stands alone.
   const attributed =
     alert.affectedLineIds?.length || alert.affectedRouteIds?.length || alert.targets?.length;
-  return attributed ? "" : (presentation.network ?? "Transit Network");
+  return attributed && alert.scope !== "network" ? "" : (presentation.network ?? "Transit Network");
 }
 
 /** Name and colour for an alert's chip; `fallbackName` covers a notice with no line or route. */
@@ -220,9 +220,12 @@ export function toServiceAlerts(
         ? (presentation.stopClosure ?? "Stop closure")
         : (presentation.serviceAlert ?? "Service alert")
       : cleanAlertTitle(alert.title);
+    // A stop notice widened to the network still names its stops when it has no text.
     const description =
       (alert.description || (placeholder ? "" : alert.title) || "").trim() ||
-      (alert.scope === "station" ? riderStationNames(alert.affectedStations).join(", ") : "");
+      (alert.scope === "station" || alert.scope === "network"
+        ? riderStationNames(alert.affectedStations).join(", ")
+        : "");
     return {
       id: alert.id,
       lineId,

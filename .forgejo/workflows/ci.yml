@@ -113,7 +113,15 @@ jobs:
       - name: Check agency health
         run: bun run agency:check
       - name: Build
-        run: bun run build
+        # Without wrangler.jsonc the build emits no Worker for the startup check.
+        run: |
+          cp wrangler.sample.jsonc wrangler.jsonc
+          bun run build
+      - name: Check Worker startup CPU
+        env:
+          # Runners measure about 60 ms; 400 ms leaves wide headroom under Cloudflare's 1000 ms limit.
+          WORKER_STARTUP_BUDGET_MS: "400"
+        run: bun run check:worker-startup
 
   alert-daemon:
     name: Alert daemon (Rust)

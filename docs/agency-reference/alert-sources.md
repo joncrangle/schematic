@@ -112,8 +112,14 @@ the route rows and station cards its unstated reading gives it.
 trip; it doesn't widen the notice to the whole stop. Core resolves each trip's
 route from seeded trips, so the alert reaches only that route's chips and
 subscribers. If the lookup fails, the alert stays in the list but can't attach to
-a route by a number in its prose. Trip-scoped alerts cap at degraded, because a
-cancelled trip isn't a suspended route.
+a route by a number in its prose.
+
+A trip-scoped alert caps at degraded, because a cancelled departure isn't a
+suspended route. The cap lifts once three or more of its distinct trips could
+share a route. The effect or manifest rules then decide, so `NO_SERVICE` reads
+severe and pushes to the alert's routes. The alert doesn't pair its trips with its
+routes, so Core assumes each other route holds only one trip and gives the rest to
+one route. A two-and-two split therefore lifts the cap for both routes.
 
 **Merging.** A description-less `NO_SERVICE` twin of a placeholder-titled text
 alert folds into it only when period and full scope match, and lends its effect.
@@ -702,6 +708,15 @@ current cancellations and emergency detours still affect the map.
 
 These run after decoding, for direct and daemon sources alike:
 
+- **Merged copies** show one title and description, but each copy's text and
+  effect are also read, and the worst reading of a copy current on its own dates
+  rates the notice. A planned or ended copy raises nothing. A copy that names
+  stops only as targets, under the shown title or with no text, is read against
+  the merged stops and routes plus its own targets, so a split selection can
+  still read as partial bays. A trips-only copy keeps its trip cap, and an
+  equipment notice keeps its kind. A current severe copy that reads system-wide
+  on its own gives the notice network scope. All-clears also wait while any copy
+  that is current and severe on its own reaches the rider.
 - A title reading `No service at` followed by `this stop`, `this station`,
   `stop 12` or `stop #12`, a platform, or a published station name or alias is
   station-scoped even when the feed carries no stop selector, but only when
@@ -721,16 +736,22 @@ These run after decoding, for direct and daemon sources alike:
   span on the map. A denial wins when copies merge. It also blocks
   `stopIdPattern`, but not equipment titles: when the notice lists no stop, a
   station an equipment title names gets the notice on its card and map dot,
-  without being listed as affected, so the notice stays wide.
+  without being listed as affected, so the notice stays wide. While that card
+  reads "No Service" with a severe notice on it, the notice also pushes to that
+  station's favourite.
 - **Network-wide suspension wording** widens a notice that its stops alone would
   bound, whether a source mark, a stop selector, or two listed stations tie them.
   One sentence of any title, description, translation, or merged copy must name
   every route or the whole system (`all routes`, `system-wide`,
   `transit service`) and a loss (`suspended`, `cancelled`, `not running`), in
-  English or French. Negated losses (`no cancellations`, `not suspended`) and
-  suspended fares don't count. The notice takes network scope, keeps its stops,
-  and isn't capped by selected bays. Trip scope and published spans stay as they
-  are.
+  English or French. Phrases such as `no cancellations`, `not suspended` and the
+  English `fare payment is suspended` don't count. A denial such as
+  `no service is suspended` is skipped only when every text of the notice says
+  just that, with at most `system-wide` or `on all routes` and `today` or
+  `tonight` (in French, `sur tout le réseau` or `sur l'ensemble du réseau` and
+  `aujourd'hui`). Other fare wording, including French, can still widen. The
+  notice takes network scope, keeps its stops, and isn't capped by selected
+  bays. Trip scope and published spans stay as they are.
 - **Partial-bay selections.** An alert whose effect is `NO_SERVICE` or one Core
   does not map (unstated, `UNKNOWN_EFFECT`, `OTHER_EFFECT`, `NO_EFFECT`,
   `STOP_MOVED`) reads degraded, whatever its wording or rules say, when it
@@ -767,8 +788,12 @@ These run after decoding, for direct and daemon sources alike:
   impact. Core reads a leading dated title, a full date caption after `|` or
   `:`, an explicit weekend title, a holiday's `which occurs on <date>`, or a
   `transit detour on <date>` clause. Single dates last the local service day;
-  ranges include their last date. Operator impact periods win, unrelated prose
-  dates are ignored, and contradictory captions fail the read.
+  ranges include their last date. Operator impact periods win and unrelated
+  prose dates are ignored. A notice whose date can't be read (`June 31`,
+  29 February outside a leap year, a range that ends before it starts, or a date
+  before 1970) keeps its feed times. A title date times only the copy stating
+  it: merged copies that are severe, read worse, or state a disruption in their
+  own text add their own dates, or their feed times.
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.
@@ -779,7 +804,8 @@ These run after decoding, for direct and daemon sources alike:
 - **`reconcilePublishedRestorations`** for boards that post separate
   restoration notices. Use it only when title stems, route scope, impact
   windows, and an explicit resolved cause establish the link. Core requires a
-  strictly later publication and keeps ambiguous cancellations.
+  strictly later publication and keeps ambiguous cancellations. A merged notice
+  whose copies state more than its shown text stays open.
 
 HTML text recovery drops tags, scripts, and stylesheets.
 

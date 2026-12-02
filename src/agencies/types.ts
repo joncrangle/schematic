@@ -10,7 +10,7 @@ import { lookupLocaleTag, type UiLocale } from "~/domain/locale";
 import type { RequestScopedEffectCache } from "~/domain/requestScopedEffectCache";
 import type { HostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
 
-const NonBlankStringSchema = Schema.String.check(
+export const NonBlankStringSchema = Schema.String.check(
   Schema.makeFilter((value) =>
     value.trim().length > 0 ? undefined : "must contain at least one non-whitespace character",
   ),
@@ -25,10 +25,15 @@ const LocaleSchema = NonBlankStringSchema.check(
     }
   }),
 );
+// Constructing an Intl.DateTimeFormat is the dearest step of manifest
+// validation, and a manifest repeats a handful of zones hundreds of times.
+const validTimeZones = new Set<string>();
 const TimeZoneSchema = NonBlankStringSchema.check(
   Schema.makeFilter((value) => {
+    if (validTimeZones.has(value)) return undefined;
     try {
       new Intl.DateTimeFormat("en-US", { timeZone: value }).format();
+      validTimeZones.add(value);
       return undefined;
     } catch {
       return "must be a valid IANA time zone";
@@ -1389,7 +1394,7 @@ export const AlertScopeSchema = Schema.Union([
   Schema.Literal("segment"),
   Schema.Literal("station"),
   Schema.Literal("route"),
-  /** Named trips only, such as a cancelled departure. Never a whole line. */
+  /** Named trips only, such as a cancelled departure. */
   Schema.Literal("trip"),
 ]);
 export type AlertScope = Schema.Schema.Type<typeof AlertScopeSchema>;
@@ -2151,6 +2156,8 @@ export const GenericAlertTargetSchema = Schema.Struct({
   stopId: Schema.optional(NonBlankStringSchema),
   /** The stop ID slot holds an authored stop label, which is safe to display. */
   publishedStopLabel: Schema.optional(Schema.Literal(true)),
+  /** The route came from the selector's trip, so it never narrows a station to that route. */
+  routeFromTrip: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((target) =>
     target.routeId !== undefined || target.stopId !== undefined
@@ -2210,6 +2217,10 @@ export const GenericAlertSchema = Schema.Struct({
   tripIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /** True when every informed_entity selector is trip-level, so the alert reaches those trips only. */
   tripScoped: Schema.optional(Schema.Literal(true)),
+  /** Set when some named trip has no known route, so the routes listed may not be all. */
+  unresolvedTrips: Schema.optional(Schema.Literal(true)),
+  /** True when a selector naming no route, trip or stop sits beside a trip: the whole agency. */
+  agencyWide: Schema.optional(Schema.Literal(true)),
   /** True for a published stop restriction, even without a stop identity; false forbids stop scope. */
   stopScoped: Schema.optional(Schema.Boolean),
   lineId: Schema.optional(NonBlankStringSchema),
@@ -2306,6 +2317,7 @@ export const AgencyAlertTargetSchema = Schema.Struct({
   directionId: Schema.optional(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))),
   routeId: Schema.optional(NonBlankStringSchema),
   station: Schema.optional(AgencyStationReferenceSchema),
+  routeFromTrip: Schema.optional(Schema.Literal(true)),
 }).check(
   Schema.makeFilter((target) =>
     target.routeId !== undefined || target.station !== undefined
@@ -2316,10 +2328,12 @@ export const AgencyAlertTargetSchema = Schema.Struct({
 export type AgencyAlertTarget = Schema.Schema.Type<typeof AgencyAlertTargetSchema>;
 
 /** Station scope a merged copy stated beyond the combined targets; no routes means all of it. */
-const CopyStationScopesSchema = Schema.Array(
+export const CopyStationScopesSchema = Schema.Array(
   Schema.Struct({
     station: AgencyStationReferenceSchema,
     routeIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+    /** Read from an equipment title, so its station pushes only while its card reads No Service. */
+    equipmentTitle: Schema.optional(Schema.Literal(true)),
   }),
 );
 
@@ -2355,38 +2369,63 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   updatedAt: NonNegativeFiniteNumberSchema,
   /** Every copy comes from a partial-coverage source, so a partial read only displays it. */
   partialSourceOnly: Schema.optional(Schema.Literal(true)),
-  /** Source IDs merged into this alert; the snapshot wire drops them. */
+  /** Source IDs merged into this alert; surfaces drop them. */
   mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
-}).check(
-  Schema.makeFilter((alert) =>
-    alert.endsAt === undefined || alert.endsAt >= alert.startsAt
-      ? undefined
-      : { path: ["endsAt"], issue: "must be greater than or equal to startsAt" },
-  ),
-);
-
-const AgencyAlertKnownKeys = new Set(Object.keys(AgencyAlertFieldsSchema.fields));
+  /** A trips-only alert with a trip on no known route; the snapshot wire drops it. */
+  unresolvedTrips: Schema.optional(Schema.Literal(true)),
+});
 
 /** AgencyAlert is a closed contract: removed station fields must fail, not strip. */
-const StrictAgencyAlertSchema = Schema.StructWithRest(AgencyAlertFieldsSchema, [
-  Schema.Record(Schema.String, Schema.Unknown),
-]).check(
-  Schema.makeFilter<
-    Schema.Schema.Type<typeof AgencyAlertFieldsSchema> & Readonly<Record<string, unknown>>
-  >((alert) => {
-    const unexpectedKeys = Object.keys(alert).filter((key) => !AgencyAlertKnownKeys.has(key));
-    return unexpectedKeys.length === 0
-      ? undefined
-      : unexpectedKeys.map((key) => ({ path: [key], issue: "unexpected AgencyAlert field" }));
-  }),
-);
+export function closedAlertSchema(serverFields: Schema.Struct.Fields = {}) {
+  const fields = Schema.Struct({ ...AgencyAlertFieldsSchema.fields, ...serverFields }).check(
+    Schema.makeFilter((alert) => {
+      const { startsAt, endsAt } = alert as { readonly startsAt: number; readonly endsAt?: number };
+      return endsAt === undefined || endsAt >= startsAt
+        ? undefined
+        : { path: ["endsAt"], issue: "must be greater than or equal to startsAt" };
+    }),
+  );
+  const knownKeys = new Set([
+    ...Object.keys(AgencyAlertFieldsSchema.fields),
+    ...Object.keys(serverFields),
+  ]);
+  const strict = Schema.StructWithRest(fields, [
+    Schema.Record(Schema.String, Schema.Unknown),
+  ]).check(
+    Schema.makeFilter((alert) => {
+      const unexpectedKeys = Object.keys(alert).filter((key) => !knownKeys.has(key));
+      return unexpectedKeys.length === 0
+        ? undefined
+        : unexpectedKeys.map((key) => ({ path: [key], issue: "unexpected AgencyAlert field" }));
+    }),
+  );
+  // StructWithRest lets the closed-contract check observe excess input keys;
+  // valid output has no excess keys, so expose the field schema's exact type.
+  return strict as unknown as typeof AgencyAlertFieldsSchema;
+}
 
-// StructWithRest lets the closed-contract check observe excess input keys;
-// valid output has no excess keys, so expose the same exact type as the field
-// schema to callers.
-export const AgencyAlertSchema =
-  StrictAgencyAlertSchema as unknown as typeof AgencyAlertFieldsSchema;
-export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema>;
+export const AgencyAlertSchema = closedAlertSchema();
+
+/** What a merged copy that is severe on its own says it reaches. */
+export type SevereAlertCopy = Pick<
+  Schema.Schema.Type<typeof AgencyAlertSchema>,
+  | "kind"
+  | "scope"
+  | "title"
+  | "description"
+  | "affectedLineIds"
+  | "affectedRouteIds"
+  | "targets"
+  | "affectedStations"
+  | "fromStation"
+  | "toStation"
+  | "copyStationScopes"
+  | "unresolvedTrips"
+>;
+export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
+  /** Current severe copies as each reads alone, which hold all-clears; surfaces drop them. */
+  readonly severeCopies?: readonly SevereAlertCopy[];
+};
 
 /**
  * The alert-centric snapshot a provider ports to Core: point-in-time
@@ -2394,36 +2433,44 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema>;
  * status is never stored here; schematic-bearing agencies derive it via
  * deriveLineStatuses (~/domain/interpretSnapshot).
  */
-export const AgencySnapshotSchema = Schema.Struct({
-  agencyId: NonBlankStringSchema,
-  /** Epoch milliseconds reported by the upstream feed header, for diagnostics only. */
-  sourceUpdatedAt: Schema.optional(NonNegativeFiniteNumberSchema),
-  generatedAt: NonNegativeFiniteNumberSchema,
-  freshness: FreshnessStateSchema,
-  /**
-   * Set on a stale snapshot whose sources all answered but cover only part of the
-   * agency. Its alerts are current, but a missing one proves nothing.
-   */
-  partialRead: Schema.optional(Schema.Boolean),
-  /**
-   * Set on a partial read whose only gap is a source declaring partial coverage,
-   * so a long absence may retire a delivery.
-   */
-  partialCoverage: Schema.optional(Schema.Boolean),
-  alerts: Schema.Array(AgencyAlertSchema),
-  /** Wire form of each alert's copy scopes, in a key that older pages ignore. */
-  copyStationScopes: Schema.optional(
-    Schema.Array(Schema.Struct({ alertId: NonBlankStringSchema, scopes: CopyStationScopesSchema })),
-  ),
-}).check(
-  Schema.makeFilter((snapshot) =>
-    duplicateIssue(
-      ["alerts"],
-      snapshot.alerts.map((alert) => alert.id),
+export function snapshotSchema(alert: typeof AgencyAlertSchema) {
+  return Schema.Struct({
+    agencyId: NonBlankStringSchema,
+    /** Epoch milliseconds reported by the upstream feed header, for diagnostics only. */
+    sourceUpdatedAt: Schema.optional(NonNegativeFiniteNumberSchema),
+    generatedAt: NonNegativeFiniteNumberSchema,
+    freshness: FreshnessStateSchema,
+    /**
+     * Set on a stale snapshot whose sources all answered but cover only part of the
+     * agency. Its alerts are current, but a missing one proves nothing.
+     */
+    partialRead: Schema.optional(Schema.Boolean),
+    /**
+     * Set on a partial read whose only gap is a source declaring partial coverage,
+     * so a long absence may retire a delivery.
+     */
+    partialCoverage: Schema.optional(Schema.Boolean),
+    alerts: Schema.Array(alert),
+    /** Wire form of each alert's copy scopes, in a key that older pages ignore. */
+    copyStationScopes: Schema.optional(
+      Schema.Array(
+        Schema.Struct({ alertId: NonBlankStringSchema, scopes: CopyStationScopesSchema }),
+      ),
     ),
-  ),
-);
-export type AgencySnapshot = Schema.Schema.Type<typeof AgencySnapshotSchema>;
+  }).check(
+    Schema.makeFilter((snapshot) =>
+      duplicateIssue(
+        ["alerts"],
+        snapshot.alerts.map((alert) => alert.id),
+      ),
+    ),
+  );
+}
+
+export const AgencySnapshotSchema = snapshotSchema(AgencyAlertSchema);
+export type AgencySnapshot = Omit<Schema.Schema.Type<typeof AgencySnapshotSchema>, "alerts"> & {
+  readonly alerts: readonly AgencyAlert[];
+};
 
 // D1 core seams, re-exported for agency authors (Q2/Q17).
 export type {
