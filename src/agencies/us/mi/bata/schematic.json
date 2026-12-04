@@ -7,9 +7,9 @@
       "name": "01 Downtown to GT Mall",
       "color": "#098040",
       "points": [
-        { "x": 640, "y": 640 },
-        { "x": 560, "y": 720 },
-        { "x": 480, "y": 800 }
+        { "x": 520, "y": 440 },
+        { "x": 520, "y": 660 },
+        { "x": 440, "y": 740 }
       ]
     },
     {
@@ -17,8 +17,9 @@
       "name": "02 Downtown to LaFranier Transfer",
       "color": "#7C297E",
       "points": [
-        { "x": 640, "y": 640 },
-        { "x": 640, "y": 880 }
+        { "x": 520, "y": 440 },
+        { "x": 640, "y": 560 },
+        { "x": 640, "y": 800 }
       ]
     },
     {
@@ -26,8 +27,8 @@
       "name": "10 Traverse City to Suttons Bay",
       "color": "#6F6E6E",
       "points": [
-        { "x": 640, "y": 640 },
-        { "x": 640, "y": 240 }
+        { "x": 520, "y": 440 },
+        { "x": 520, "y": 140 }
       ]
     },
     {
@@ -35,11 +36,14 @@
       "name": "14 Traverse City to Acme",
       "color": "#6F6E6E",
       "points": [
-        { "x": 640, "y": 640 },
-        { "x": 720, "y": 560 },
-        { "x": 800, "y": 480 },
-        { "x": 960, "y": 480 },
-        { "x": 1080, "y": 360 }
+        { "x": 520, "y": 440 },
+        { "x": 536, "y": 456 },
+        { "x": 744, "y": 456 },
+        { "x": 800, "y": 512 },
+        { "x": 800, "y": 640 },
+        { "x": 1000, "y": 640 },
+        { "x": 1080, "y": 560 },
+        { "x": 1180, "y": 460 }
       ]
     },
     {
@@ -47,8 +51,12 @@
       "name": "Bayline",
       "color": "#33A1FF",
       "points": [
-        { "x": 240, "y": 640 },
-        { "x": 1000, "y": 640 }
+        { "x": 360, "y": 600 },
+        { "x": 360, "y": 490 },
+        { "x": 410, "y": 440 },
+        { "x": 760, "y": 440 },
+        { "x": 880, "y": 560 },
+        { "x": 1080, "y": 560 }
       ]
     }
   ],
@@ -56,135 +64,135 @@
     {
       "id": "hall-st",
       "name": "Hall St. Transfer Station",
-      "x": 640,
-      "y": 640,
+      "x": 520,
+      "y": 440,
       "lines": ["01", "02", "10", "14", "Bayline"],
-      "label": { "x": 664, "y": 664, "anchor": "start" }
+      "label": { "x": 544, "y": 408, "anchor": "start" }
     },
     {
       "id": "munson-hospital",
       "name": "Munson Hospital",
-      "x": 480,
-      "y": 640,
+      "x": 410,
+      "y": 440,
       "lines": ["Bayline"],
-      "label": { "x": 480, "y": 606, "anchor": "middle" }
+      "label": { "x": 410, "y": 408, "anchor": "middle" }
     },
     {
       "id": "grand-traverse-commons",
       "name": "Grand Traverse Commons",
       "x": 360,
-      "y": 640,
+      "y": 510,
       "lines": ["Bayline"],
-      "label": { "x": 360, "y": 606, "anchor": "middle" }
+      "label": { "x": 336, "y": 510, "anchor": "end" }
     },
     {
       "id": "meijer-park-and-ride",
       "name": "Meijer Park and Ride",
-      "x": 240,
-      "y": 640,
+      "x": 360,
+      "y": 600,
       "lines": ["Bayline"],
-      "label": { "x": 215, "y": 640, "anchor": "end" },
+      "label": { "x": 336, "y": 600, "anchor": "end" },
       "terminal": true
     },
     {
       "id": "munson-ave-8th-st",
       "name": "Munson Ave at 8th St",
-      "x": 760,
-      "y": 640,
+      "x": 840,
+      "y": 520,
       "lines": ["Bayline"],
-      "label": { "x": 760, "y": 606, "anchor": "middle" }
+      "label": { "x": 864, "y": 508, "anchor": "start" }
     },
     {
       "id": "us-31-state-park",
       "name": "US-31 at State Park",
-      "x": 880,
-      "y": 640,
+      "x": 940,
+      "y": 560,
       "lines": ["Bayline"],
-      "label": { "x": 880, "y": 606, "anchor": "middle" }
+      "label": { "x": 940, "y": 530, "anchor": "middle" }
     },
     {
       "id": "east-bay-park-and-ride",
       "name": "East Bay Park-N-Ride",
-      "x": 1000,
-      "y": 640,
-      "lines": ["Bayline"],
-      "label": { "x": 1025, "y": 640, "anchor": "start" },
+      "x": 1080,
+      "y": 560,
+      "lines": ["14", "Bayline"],
+      "label": { "x": 1104, "y": 576, "anchor": "start" },
       "terminal": true
     },
     {
       "id": "veterans-14th-st",
       "name": "14th St at Veterans Dr",
-      "x": 560,
-      "y": 720,
+      "x": 520,
+      "y": 560,
       "lines": ["01"],
-      "label": { "x": 535, "y": 720, "anchor": "end" }
+      "label": { "x": 496, "y": 560, "anchor": "end" }
     },
     {
       "id": "grand-traverse-mall",
       "name": "Grand Traverse Mall",
-      "x": 480,
-      "y": 800,
+      "x": 440,
+      "y": 740,
       "lines": ["01"],
-      "label": { "x": 455, "y": 800, "anchor": "end" },
+      "label": { "x": 416, "y": 740, "anchor": "end" },
       "terminal": true
     },
     {
       "id": "barlow-carver",
       "name": "Barlow St at Carver St",
       "x": 640,
-      "y": 760,
+      "y": 700,
       "lines": ["02"],
-      "label": { "x": 664, "y": 760, "anchor": "start" }
+      "label": { "x": 664, "y": 700, "anchor": "start" }
     },
     {
       "id": "lafranier-transfer",
       "name": "LaFranier Transfer",
       "x": 640,
-      "y": 880,
+      "y": 800,
       "lines": ["02"],
-      "label": { "x": 664, "y": 880, "anchor": "start" },
+      "label": { "x": 664, "y": 800, "anchor": "start" },
       "terminal": true
     },
     {
       "id": "m-22-discovery-pier",
       "name": "M-22 at Discovery Pier",
-      "x": 640,
-      "y": 480,
+      "x": 520,
+      "y": 300,
       "lines": ["10"],
-      "label": { "x": 615, "y": 480, "anchor": "end" }
+      "label": { "x": 496, "y": 300, "anchor": "end" }
     },
     {
       "id": "leelanau-sands-casino",
       "name": "Leelanau Sands Casino",
-      "x": 640,
-      "y": 240,
+      "x": 520,
+      "y": 140,
       "lines": ["10"],
-      "label": { "x": 664, "y": 240, "anchor": "start" },
+      "label": { "x": 544, "y": 140, "anchor": "start" },
       "terminal": true
     },
     {
       "id": "cherryland-center",
       "name": "Cherryland Center",
       "x": 800,
-      "y": 480,
+      "y": 640,
       "lines": ["14"],
-      "label": { "x": 800, "y": 446, "anchor": "middle" }
+      "label": { "x": 800, "y": 672, "anchor": "middle" }
     },
     {
       "id": "cherry-capital-airport",
       "name": "Cherry Capital Airport",
-      "x": 960,
-      "y": 480,
+      "x": 920,
+      "y": 640,
       "lines": ["14"],
-      "label": { "x": 960, "y": 446, "anchor": "middle" }
+      "label": { "x": 920, "y": 610, "anchor": "middle" }
     },
     {
       "id": "acme-meijer",
       "name": "MDOT Park-n-Ride at Acme Meijer",
-      "x": 1080,
-      "y": 360,
+      "x": 1180,
+      "y": 460,
       "lines": ["14"],
-      "label": { "x": 1104, "y": 360, "anchor": "start" },
+      "label": { "x": 1180, "y": 428, "anchor": "end" },
       "terminal": true
     }
   ],
@@ -192,7 +200,13 @@
     "01": ["hall-st", "veterans-14th-st", "grand-traverse-mall"],
     "02": ["hall-st", "barlow-carver", "lafranier-transfer"],
     "10": ["hall-st", "m-22-discovery-pier", "leelanau-sands-casino"],
-    "14": ["hall-st", "cherryland-center", "cherry-capital-airport", "acme-meijer"],
+    "14": [
+      "hall-st",
+      "cherryland-center",
+      "cherry-capital-airport",
+      "east-bay-park-and-ride",
+      "acme-meijer"
+    ],
     "Bayline": [
       "meijer-park-and-ride",
       "grand-traverse-commons",
@@ -230,36 +244,54 @@
     "Leelanau Sands Casino": "leelanau-sands-casino",
     "Cherryland Center at TC Curling": "cherryland-center",
     "Cherry Capital Airport": "cherry-capital-airport",
-    "MDOT Park -n-Ride at Acme Meijer": "acme-meijer"
+    "MDOT Park -n-Ride at Acme Meijer": "acme-meijer",
+    "Hall St. Transfer Station - Rt 11 Leelanau Flex": "hall-st",
+    "Hall St Transfer Station- Route 16": "hall-st",
+    "Hall St. Transfer Station- WEST": "hall-st",
+    "Hall St. Transfer Station- Route 31 Drop Off": "hall-st",
+    "Rt 5 - LaFranier Transfer - Park-N-Ride": "lafranier-transfer",
+    "Rt 7 - LaFranier Transfer - Park-N-Ride": "lafranier-transfer",
+    "Rt 13 - LaFranier Transfer - Park-N-Ride": "lafranier-transfer",
+    "Rt 14 - LaFranier Transfer - Park-N-Ride": "lafranier-transfer",
+    "Rt 16 - LaFranier Transfer - Park-N-Ride": "lafranier-transfer",
+    "Rt 31 - LaFranier Transfer - Park-N-Ride": "lafranier-transfer",
+    "NMC at Discovery Pier Campus (1004)": "m-22-discovery-pier",
+    "Munson Ave at 8th St (MCHC)": "munson-ave-8th-st",
+    "Traverse Health Clinic": "cherryland-center"
   },
   "badges": [
-    { "line": "01", "num": "01", "x": 544, "y": 784, "color": "#098040", "textColor": "#FFFFFF" },
-    { "line": "02", "num": "02", "x": 672, "y": 800, "color": "#7C297E", "textColor": "#FFFFFF" },
-    { "line": "10", "num": "10", "x": 672, "y": 380, "color": "#6F6E6E", "textColor": "#FFFFFF" },
-    { "line": "14", "num": "14", "x": 880, "y": 514, "color": "#6F6E6E", "textColor": "#FFFFFF" },
+    { "line": "01", "num": "01", "x": 552, "y": 620, "color": "#098040", "textColor": "#FFFFFF" },
+    { "line": "02", "num": "02", "x": 672, "y": 750, "color": "#7C297E", "textColor": "#FFFFFF" },
+    { "line": "10", "num": "10", "x": 552, "y": 220, "color": "#6F6E6E", "textColor": "#FFFFFF" },
+    { "line": "14", "num": "14", "x": 960, "y": 672, "color": "#6F6E6E", "textColor": "#FFFFFF" },
     {
       "line": "Bayline",
       "num": "BL",
-      "x": 560,
-      "y": 674,
+      "x": 465,
+      "y": 472,
       "color": "#33A1FF",
       "textColor": "#000000"
     }
   ],
   "viewport": {
-    "bounds": { "minX": 120, "maxX": 1160, "minY": 180, "maxY": 920 },
+    "bounds": {
+      "minX": 120,
+      "maxX": 1250,
+      "minY": 90,
+      "maxY": 860
+    },
     "minZoom": 0.6,
     "maxZoom": 5
   },
   "geoProjection": {
-    "refLonWest": -85.644,
-    "refLonEast": -85.5279,
-    "refXWest": 240,
-    "refXEast": 1000,
-    "refLatNorth": 44.7652,
-    "refLatSouth": 44.718,
-    "refYNorth": 640,
-    "refYSouth": 880
+    "refLonWest": -85.628313,
+    "refLonEast": -85.527827,
+    "refXWest": 520,
+    "refXEast": 1080,
+    "refLatNorth": 44.765229,
+    "refLatSouth": 44.71842,
+    "refYNorth": 440,
+    "refYSouth": 800
   },
   "stationIndex": [
     {
@@ -299,7 +331,7 @@
       "lat": 44.736169,
       "lon": -85.59641,
       "lines": ["14"],
-      "platformIds": ["10178778"],
+      "platformIds": ["10178778", "8450057"],
       "departureRouteIds": ["05", "14"]
     },
     {
@@ -308,7 +340,7 @@
       "name": "East Bay Park-N-Ride",
       "lat": 44.745914,
       "lon": -85.527827,
-      "lines": ["Bayline"],
+      "lines": ["14", "Bayline"],
       "platformIds": ["12220997"],
       "departureRouteIds": ["14", "Bayline"]
     },
@@ -348,9 +380,14 @@
         "8479107",
         "8479114",
         "8480151",
-        "8490101"
+        "8481158",
+        "8490101",
+        "8551213",
+        "9104452",
+        "9107400",
+        "9683047"
       ],
-      "departureRouteIds": ["01", "02", "10", "12", "13", "14", "31", "Bayline"]
+      "departureRouteIds": ["01", "02", "10", "11", "12", "13", "14", "16", "31", "Bayline", "West"]
     },
     {
       "id": "10917017",
@@ -359,8 +396,16 @@
       "lat": 44.71842,
       "lon": -85.60497,
       "lines": ["02"],
-      "platformIds": ["10917017"],
-      "departureRouteIds": ["02"]
+      "platformIds": [
+        "10917017",
+        "10927929",
+        "10928601",
+        "10941348",
+        "10942888",
+        "10945024",
+        "11415991"
+      ],
+      "departureRouteIds": ["02", "05", "07", "13", "14", "16", "31"]
     },
     {
       "id": "8442790",
@@ -376,10 +421,10 @@
       "id": "11411825",
       "schematicId": "m-22-discovery-pier",
       "name": "M-22 at Discovery Pier",
-      "lat": 44.786937,
-      "lon": -85.637756,
+      "lat": 44.786787,
+      "lon": -85.637838,
       "lines": ["10"],
-      "platformIds": ["11411825"],
+      "platformIds": ["11411821", "11411825"],
       "departureRouteIds": ["10"]
     },
     {
@@ -406,10 +451,10 @@
       "id": "8439952",
       "schematicId": "munson-ave-8th-st",
       "name": "Munson Ave at 8th St",
-      "lat": 44.759028,
-      "lon": -85.579535,
+      "lat": 44.757602,
+      "lon": -85.577438,
       "lines": ["Bayline"],
-      "platformIds": ["8439952"],
+      "platformIds": ["8414576", "8439952"],
       "departureRouteIds": ["Bayline"]
     },
     {

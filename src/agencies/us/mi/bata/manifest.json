@@ -3,7 +3,7 @@
   "name": "Bay Area Transportation Authority",
   "shortName": "BATA",
   "serviceArea": "Traverse City and the Grand Traverse region",
-  "brandColor": "#333333",
+  "brandColor": "#1DAFEC",
   "locale": "en-US",
   "timezone": "America/New_York",
   "status": "experimental",
@@ -60,12 +60,12 @@
     "feeds": [
       {
         "name": "BATA GTFS",
-        "url": "https://files.mobilitydatabase.org/mdb-2254/latest.zip",
+        "url": "https://batabustracker.com/gtfs",
         "cacheFileName": "bata-gtfs.zip"
       }
     ],
-    "defaultColor": "#333333",
-    "defaultTextColor": "#FFFFFF"
+    "defaultColor": "#1DAFEC",
+    "defaultTextColor": "#000000"
   },
   "realtime": {
     "feeds": [
@@ -81,7 +81,6 @@
         "url": "https://batabustracker.com/gtfs-rt/tripupdates",
         "format": "protobuf",
         "tripDirectionSource": "static",
-        "scheduleOnlyPredictions": "drop",
         "pollIntervalSeconds": 30
       }
     ]
