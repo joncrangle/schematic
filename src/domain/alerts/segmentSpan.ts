@@ -21,7 +21,7 @@ type SegmentAlert = Pick<
 type SpanScope = NonNullable<AgencyAlert["copyStationScopes"]>[number];
 
 export interface SegmentSpan {
-  /** The stations the notice runs through without naming them. */
+  /** The stations the notice runs through, and any end its routes alone would leave unread. */
   readonly scopes: readonly SpanScope[];
   /** Routes of a stated span that nothing draws, so it may lie anywhere along them. */
   readonly wholeRouteIds: readonly string[];
@@ -31,6 +31,32 @@ const lineKeys = (routes: readonly string[], naming: RouteNaming | undefined) =>
   ...new Set(routes.map((id) => canonicalAlertRouteId(id, naming))),
 ];
 
+/** The stations on any shortest way between two, however many tie. */
+function shortestWays(
+  sequences: readonly (readonly string[])[],
+  from: string,
+  to: string,
+): readonly string[] {
+  const neighbours = new Map<string, string[]>();
+  for (const sequence of sequences)
+    for (const [index, id] of sequence.entries()) {
+      const adjacent = neighbours.get(id) ?? [];
+      adjacent.push(...sequence.slice(Math.max(index - 1, 0), index + 2));
+      neighbours.set(id, adjacent);
+    }
+  if (!neighbours.has(from) || !neighbours.has(to)) return [];
+  const stepsFrom = (start: string) => {
+    const steps = new Map([[start, 0]]);
+    // A map visits the entries added while it is walked, which makes this breadth first.
+    for (const [id, count] of steps)
+      for (const next of neighbours.get(id) ?? []) if (!steps.has(next)) steps.set(next, count + 1);
+    return steps;
+  };
+  const [out, back] = [stepsFrom(from), stepsFrom(to)];
+  const length = out.get(to);
+  return [...out].flatMap(([id, count]) => (count + (back.get(id) ?? NaN) === length ? [id] : []));
+}
+
 /** Every way through the span: parallel branches each hold stations the others skip. */
 function stationsBetween(
   sequences: readonly (readonly string[])[],
@@ -38,7 +64,7 @@ function stationsBetween(
   to: string,
 ): readonly string[] {
   const covered = new Set([
-    ...sequenceBetween(sequences, from, to),
+    ...shortestWays(sequences, from, to),
     ...sequences.flatMap((sequence) => sequenceBetween([sequence], from, to)),
   ]);
   let size: number;
@@ -155,16 +181,22 @@ export function segmentSpan(
     : [];
   if (undrawn.length > 0) placeServing(undrawn);
 
-  const scopes = schematic.stations.flatMap((station) => {
+  const scopes = schematic.stations.flatMap((station): readonly SpanScope[] => {
+    const at = { stationId: station.id as SchematicStationId, stationName: station.name };
     const routeIds = linesAt.get(station.id);
-    if (!routeIds || station.id === from || station.id === to) return [];
-    return [
-      {
-        station: { stationId: station.id as SchematicStationId, stationName: station.name },
-        routeIds: [...new Set(routeIds)],
-        span: true as const,
-      },
-    ];
+    if (station.id === from || station.id === to) {
+      // Two listed stops stay as listed: no source states that anything runs between them.
+      if (!isStated) return [];
+      // Only a span's own scope says which lines one naming no route runs along at its end.
+      if (routes.length === 0)
+        return routeIds ? [{ station: at, routeIds: [...new Set(routeIds)], span: true }] : [];
+      // An end none of the routes serve would otherwise read as untouched.
+      const entries = stationIndex?.filter((entry) => entry.schematicId === station.id);
+      return servesAny(stationRoutes(station, entries, naming), routes)
+        ? []
+        : [{ station: at, span: true }];
+    }
+    return routeIds ? [{ station: at, routeIds: [...new Set(routeIds)], span: true }] : [];
   });
   return { scopes, wholeRouteIds: undrawn };
 }

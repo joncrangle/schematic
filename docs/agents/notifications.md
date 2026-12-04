@@ -568,22 +568,26 @@ line or route speaks for every favourite. A followed station is matched by its
 references or, as for a push, by name in the text; other stations only by their
 references. References include the stations inside a segment notice's span,
 derived from the agency's sequences, so their followers also get its pushes. A
-follower matched only by a span has the push recorded under the line or route the
-span runs along at that station, after any surface route they follow, so its
-all-clear waits on that target. The hold reads the
-current notices alone, so it ends on the first complete read where no severe
-notice reaches any of those stations, and rows for one target then send one
-all-clear. It never closes a row, and it keeps no row past its notice: the
+follower matched only by a span has the push recorded under a surface route they
+follow that runs along it there, else under the line or route it runs along, so
+its all-clear waits on that target. A span naming no route also affects the lines
+it runs along: their followers get its push, and their all-clears wait on it. The
+hold reads the current notices alone, so it ends on the first complete read where
+no severe notice reaches any of those stations, and rows for one target then send
+one all-clear. It never closes a row, and it keeps no row past its notice: the
 eight-day close-out for recipients who can never be notified still applies.
 
 **Linked boards stay card-only.** A notice a card reads only from another board at
 its interchange, another agency's or a stop off the station, neither pushes to the
-station's followers nor holds their all-clears, and the map draws no dot for it.
-This is intended. A follow names one agency's station and the routes its data lists
-there; the other boards are context for someone opening the card, which reads them
-at most as "Service Delay". Pushing from them would also need a recipient's run to
-read other agencies' feeds and stops within the same query budget. So an all-clear
-can arrive while the card still reads a delay from a linked board.
+station's followers nor holds their all-clears, and the map draws no dot for it. A
+followed line or route it names still pushes and holds as usual. This is intended.
+A follow names one agency's station and the routes its data lists there; the other
+boards are context for someone opening the card, which reads them at most as
+"Service Delay". Reading them from a push run would also need the hub's stop list,
+and other agencies' feeds, within the same query budget. So an all-clear can arrive
+while the card still reads a delay from a linked board. One naming a line or route
+speaks only for it. One naming neither answers the station's own notice, though it
+reads "Transit service".
 
 A stop notice that names no route, at a stop the station data does not list, is
 not placed on any route, so a route all-clear does not wait for it unless the

@@ -845,6 +845,12 @@ describe("StationPopover stations inside a segment notice", () => {
     expect(screen.getByText(status)).toBeDefined();
   });
 
+  it("reads a segment at an end its routes do not serve", () => {
+    renderSegment({ fromStationId: "West End", toStationId: "Sample Station", routeIds: ["90"] });
+
+    expect(screen.getByText("No Service")).toBeDefined();
+  });
+
   it("reads a segment at an end its own stop selector leaves out", () => {
     renderSegment(
       {

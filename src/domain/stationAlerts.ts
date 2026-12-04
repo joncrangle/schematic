@@ -314,6 +314,29 @@ export function alertNamedRoutes(
   ];
 }
 
+/** The lines and routes a segment notice that names none runs along. */
+function unnamedSpanRoutes(
+  alert: Pick<
+    AgencyAlert,
+    "kind" | "scope" | "affectedLineIds" | "affectedRouteIds" | "targets" | "copyStationScopes"
+  >,
+): readonly string[] {
+  if (alert.scope !== "segment" || alert.kind === "accessibility") return [];
+  if (alertNamedRoutes(alert).length > 0) return [];
+  return [
+    ...new Set(
+      (alert.copyStationScopes ?? []).flatMap((scope) =>
+        scope.span ? (scope.routeIds ?? []) : [],
+      ),
+    ),
+  ];
+}
+
+/** The lines a notice affects: those it names, or those its span runs along where it names none. */
+export function alertRunLines(alert: Parameters<typeof unnamedSpanRoutes>[0]): readonly string[] {
+  return [...(alert.affectedLineIds ?? []), ...unnamedSpanRoutes(alert)];
+}
+
 /** Routes stated on their own, by a selector, a merged copy, or an undrawn span. */
 export function wholeRoutes(
   alert: Pick<AgencyAlert, "targets" | "wholeRouteIds">,
