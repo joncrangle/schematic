@@ -13,12 +13,6 @@
   },
   "bounds": [
     {
-      "minLat": 28.1861,
-      "maxLat": 28.39,
-      "minLon": -82.7395,
-      "maxLon": -82.1845
-    },
-    {
       "minLat": 28.1414,
       "maxLat": 28.47,
       "minLon": -82.7583,
@@ -76,7 +70,8 @@
         "kind": "trip_updates",
         "url": "https://gtfs-rt.myavail.cloud/GtfsProtoBuf?FeedLabel=GoPasco&FeedType=TripUpdates",
         "format": "protobuf",
-        "scheduleOnlyPredictions": "drop",
+        "scheduleOnlyPredictions": "drop-untracked",
+        "stopSequenceZero": "published",
         "pollIntervalSeconds": 30
       }
     ]
@@ -117,12 +112,33 @@
             "suspended",
             "suspension",
             "route cancelled",
+            "route canceled",
             "routes cancelled",
+            "routes canceled",
             "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
             "not running",
+            "will not be running",
             "not operating",
             "will not run",
             "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 190,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\broutes?\\s+\\d{1,3}[a-z]?\\b[^.]{0,40}\\bnot in service\\b",
+            "\\bno\\s+(?:bus|gopasco|fixed[\\s-]route)(?:\\s+(?:bus|transit))?\\s+service\\b"
           ]
         },
         "result": {
