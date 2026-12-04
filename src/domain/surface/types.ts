@@ -472,5 +472,11 @@ export interface NearbyStationArrival {
   readonly arrivalsStale?: boolean;
 }
 
+/** An arrivals card of an interchange board, which no map station lists the routes of. */
+export interface BoardStationArrival extends NearbyStationArrival {
+  /** Every feed route at the board's stops, with departures or not. */
+  readonly boardRouteIds?: readonly string[];
+}
+
 /** Route-metadata requests cost one database read per id, so each is bounded. */
 export const MAX_ROUTES_METADATA_IDS = 100;

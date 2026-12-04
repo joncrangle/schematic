@@ -185,6 +185,8 @@ it("renders Regional bus departures alongside Local routes in Campus's card", as
   );
   const groups = await getter({ agencyId: "regional", stationId: sections[1]!.stationId });
   expect(groups.map((group) => group.lineIds)).toEqual([["22"], ["56"]]);
+  // The interchange card matches route notices against the board's own feed routes.
+  expect(groups[0]?.boardRouteIds).toEqual(["22", "56"]);
   expect(groups.flatMap((group) => group.arrivals.flatMap((row) => row.times))).toEqual([
     now + 22 * 60_000,
     now + 56 * 60_000,

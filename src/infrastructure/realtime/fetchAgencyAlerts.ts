@@ -6,7 +6,6 @@ import type {
   AgencyManifest,
   AgencySnapshot,
   AlertSource,
-  Schematic,
   SchematicStationIndexEntry,
 } from "~/agencies/types";
 import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
@@ -18,6 +17,7 @@ import {
   alertImpact,
   deduplicateDecodedAlerts,
   interpretSnapshot,
+  type InterpretationSchematic,
 } from "~/domain/interpretSnapshot";
 import { omitRepublishedNotices } from "./republishedNotices";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
@@ -62,7 +62,7 @@ export interface FetchAgencyAlertsOptions {
   /** Rider locale is validated at this public Core boundary. */
   readonly locale?: unknown;
   readonly stationIndex?: readonly SchematicStationIndexEntry[];
-  readonly schematic?: Pick<Schematic, "stations" | "stationAliases">;
+  readonly schematic?: InterpretationSchematic;
   readonly getSecret?: (name: string) => string | undefined;
   readonly devProxyOrigin?: string;
   /** Resolves the route of a trip an alert names, from the seeded trips. */

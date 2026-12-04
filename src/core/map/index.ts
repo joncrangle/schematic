@@ -26,7 +26,9 @@ import {
   alertStationKey,
   alertStationRouteImpact,
   isOffStationLines,
+  servesAny,
   stationRoutes,
+  type StationRoutes,
 } from "~/domain/stationAlerts";
 import type { RouteNaming } from "~/domain/riderNames";
 
@@ -204,6 +206,7 @@ export interface MapAlert {
   readonly affectedRouteIds?: readonly string[];
   readonly targets?: readonly AgencyAlertTarget[];
   readonly copyStationScopes?: AgencyAlert["copyStationScopes"];
+  readonly wholeRouteIds?: AgencyAlert["wholeRouteIds"];
   readonly affectedStations?: readonly AgencyStationReference[];
   readonly fromStation?: AgencyStationReference;
   readonly toStation?: AgencyStationReference;
@@ -919,6 +922,21 @@ function referencedStations(
   );
 }
 
+function servedRoutes(
+  topology: MapModel,
+  naming: RouteNaming | undefined,
+): readonly (readonly [SchematicStationId, StationRoutes])[] {
+  // Grouped once, since a large agency's index is long to rescan for every station.
+  const entries = new Map<string, NonNullable<MapModel["stationIndex"]>[number][]>();
+  for (const entry of topology.stationIndex ?? []) {
+    if (!entry.schematicId) continue;
+    entries.set(entry.schematicId, [...(entries.get(entry.schematicId) ?? []), entry]);
+  }
+  return [...topology.stationsById.values()].map(
+    (station) => [station.id, stationRoutes(station, entries.get(station.id), naming)] as const,
+  );
+}
+
 export function deriveMapProjection(
   snapshot: MapSnapshot | null,
   topology: MapModel,
@@ -929,6 +947,12 @@ export function deriveMapProjection(
   const statusOverlaySegments: StatusOverlaySegment[] = [];
   if (!snapshot) return { statusOverlaySegments, stationSeverities, stationAccessibilityOutages };
   statusOverlaySegments.push(...networkOverlaySegments(snapshot.alerts, topology));
+  const markStation = (id: SchematicStationId, severity: "degraded" | "severe") => {
+    const existing = stationSeverities.get(id);
+    if (!existing || SEVERITY_RANK[severity] > SEVERITY_RANK[existing])
+      stationSeverities.set(id, severity);
+  };
+  let served: readonly (readonly [SchematicStationId, StationRoutes])[] | undefined;
   for (const alert of snapshot.alerts) {
     if (alert.lifecycle === "expired") continue;
     if (alert.kind === "accessibility") {
@@ -957,10 +981,13 @@ export function deriveMapProjection(
         ) {
           continue;
         }
-        const existing = stationSeverities.get(stationId);
-        if (!existing || SEVERITY_RANK[severity] > SEVERITY_RANK[existing]) {
-          stationSeverities.set(stationId, severity);
-        }
+        markStation(stationId, severity);
+      }
+      // A route stated whole beside other stops reaches stations the notice never names.
+      if (alert.wholeRouteIds) {
+        served ??= servedRoutes(topology, naming);
+        for (const [stationId, routes] of served)
+          if (servesAny(routes, alert.wholeRouteIds)) markStation(stationId, severity);
       }
     }
     if (alert.severity === "normal") continue;

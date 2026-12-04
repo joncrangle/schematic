@@ -528,6 +528,13 @@ describe("StationPopover routes serving a station", () => {
       ],
     },
     {
+      copies: "two merged copies, one stating only the route",
+      alerts: [
+        { title: "Detour", effect: delay, routeIds: ["70"] },
+        { title: "Detour", effect: delay, routeIds: ["70"], affectedStations: ["Terminus"] },
+      ],
+    },
+    {
       copies: "a route selector beside a separate stop selector",
       alerts: [
         {
@@ -546,15 +553,44 @@ describe("StationPopover routes serving a station", () => {
     expect(screen.getByText("Detour")).toBeDefined();
   });
 
-  it("reads a route-wide suspension a merged copy also pins to another stop", () => {
+  it("marks the map station of a route a merged copy states beside another stop", () => {
+    const detour = { title: "Detour", effect: delay, routeIds: ["70"], startsAt: 0, updatedAt: 0 };
+    const index = stationIndex(["1", "70"]);
+    const { alerts } = interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: Date.now() },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          { ...detour, id: "whole" },
+          { ...detour, id: "stop", affectedStations: ["Terminus"] },
+        ],
+      },
+      { agencyId: "sample", manifest: naming, schematic: railSchematic, stationIndex: index },
+    );
+
+    const model = buildMapModel({ ...railSchematic, stationIndex: index });
+    const { stationSeverities } = deriveMapProjection({ alerts }, model, naming);
+
+    expect(stationSeverities.get(station.id)).toBe("degraded");
+  });
+
+  const whole = [{ routeId: "1" }, { routeId: "70" }];
+
+  it.each([
+    {
+      copy: "also pins to another stop",
+      routeWide: { targets: whole },
+      stopped: { targets: whole.map((target) => ({ ...target, stopId: "Terminus" })) },
+    },
+    { copy: "states beside a stop closure", routeWide: {}, stopped: {} },
+  ])("reads a route-wide suspension a merged copy $copy", ({ routeWide, stopped }) => {
     const suspension = { title: "Suspended", effect: closed, routeIds: ["1", "70"] };
-    const whole = [{ routeId: "1" }, { routeId: "70" }];
-    const atTerminus = whole.map((target) => ({ ...target, stopId: "Terminus" }));
 
     renderCard(
       [
-        { ...suspension, targets: whole },
-        { ...suspension, affectedStations: ["Terminus"], targets: atTerminus },
+        { ...suspension, ...routeWide },
+        { ...suspension, ...stopped, affectedStations: ["Terminus"] },
       ],
       ["70"],
     );
@@ -638,5 +674,159 @@ describe("StationPopover routes serving a station", () => {
     expect(deriveMapProjection({ alerts }, model, naming).stationSeverities.get(station.id)).toBe(
       "severe",
     );
+  });
+});
+
+describe("StationPopover stations inside a segment notice", () => {
+  function renderSegment(
+    alert: Partial<GenericAlert>,
+    {
+      line = ["West End", "Sample Station", "Terminus"],
+      served,
+      sequences,
+      copy,
+    }: {
+      line?: readonly string[];
+      served?: readonly string[];
+      sequences?: readonly (readonly string[])[];
+      copy?: Partial<GenericAlert>;
+    } = {},
+  ) {
+    const drawn = makeStationSchematic(line);
+    const schematic = sequences
+      ? {
+          ...drawn,
+          sequences: { "1": sequences[0]! },
+          branchSequences: { "1": sequences.slice(1) },
+        }
+      : drawn;
+    const stationIndex = schematic.stationIndex!.map((entry) =>
+      served && entry.schematicId === "sample-station"
+        ? { ...entry, departureRouteIds: served }
+        : entry,
+    );
+    const manifest = makeTestProvider({ alertInterpretation: { lineIds: ["1"] } }).manifest;
+    const snapshot = interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: Date.now() },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [alert, ...(copy ? [{ ...alert, ...copy }] : [])].map((notice, index) => ({
+          id: `segment-${index}`,
+          title: "Bulletin",
+          effect: "NO_SERVICE",
+          routeIds: ["1"],
+          startsAt: 0,
+          updatedAt: 0,
+          ...notice,
+        })),
+      },
+      { agencyId: "sample", manifest, schematic, stationIndex },
+    );
+    renderPopover(snapshot.alerts, station, { stationIndex, routeNaming: manifest });
+  }
+
+  const ends = { fromStationId: "West End", toStationId: "Terminus" };
+
+  it.each([
+    { stated: "by its ends", alert: ends },
+    { stated: "as two listed stops", alert: { affectedStations: ["West End", "Terminus"] } },
+    { stated: "in its title", alert: { title: "No service between West End and Terminus" } },
+    {
+      stated: "to an end the map does not know",
+      alert: { fromStationId: "West End", toStationId: "Depot Road" },
+    },
+  ])("reads a suspension stated $stated", ({ alert }) => {
+    renderSegment(alert);
+
+    expect(screen.getByText("No Service")).toBeDefined();
+  });
+
+  it("reads a span on a route the map does not draw at each station it serves", () => {
+    renderSegment({ ...ends, routeIds: ["70"] }, { served: ["1", "70"] });
+
+    expect(screen.getByText("Service Delay")).toBeDefined();
+    expect(screen.getByText("Bulletin")).toBeDefined();
+  });
+
+  const beyond = ["West End", "Terminus", "Sample Station"];
+
+  it.each([
+    { place: "beyond the span", line: beyond, alert: ends },
+    {
+      place: "beyond a span that also selects its route",
+      line: beyond,
+      alert: { ...ends, targets: [{ routeId: "1" }] },
+    },
+    {
+      place: "between two listed stops no line orders",
+      line: undefined,
+      alert: { affectedStations: ["West End", "Terminus"], routeIds: ["70"] },
+    },
+  ])("stays in normal service at a station $place", ({ line, alert }) => {
+    renderSegment(alert, { line, served: ["1", "70"] });
+
+    expect(screen.getByText("Normal Service")).toBeDefined();
+  });
+
+  const inside = ["West End", "Sample Station", "Terminus"];
+  const atEnd = ["Sample Station", "Middle", "Terminus"];
+
+  it.each([
+    { place: "inside it, beside a copy naming a stop", line: inside, from: "West End" },
+    { place: "at its end, beside a copy naming a stop", line: atEnd, from: "Sample Station" },
+  ])("reads a span a merged copy states in its title at a station $place", ({ line, from }) => {
+    renderSegment(
+      { title: `No service between ${from} and Terminus` },
+      { line, copy: { affectedStations: ["Depot Road"] } },
+    );
+
+    expect(screen.getByText("No Service")).toBeDefined();
+  });
+
+  it("reads a segment at an end its own stop selector leaves out", () => {
+    renderSegment(
+      {
+        fromStationId: "Sample Station",
+        toStationId: "Terminus",
+        targets: [{ routeId: "1", stopId: "Middle" }],
+      },
+      { line: atEnd },
+    );
+
+    expect(screen.getByText("No Service")).toBeDefined();
+  });
+
+  const branched = ["West End", "Mall", "Fork", "Join", "Terminus", "Sample Station"];
+
+  it.each([
+    {
+      way: "a branch ordering both ends",
+      sequences: [
+        ["west-end", "mall", "terminus"],
+        ["west-end", "sample-station", "terminus"],
+      ],
+    },
+    {
+      way: "a branch leaving and rejoining it",
+      sequences: [
+        ["west-end", "fork", "mall", "join", "terminus"],
+        ["fork", "sample-station", "join"],
+      ],
+    },
+  ])("reads a span at a station on $way", ({ sequences }) => {
+    renderSegment(ends, { line: branched, sequences });
+
+    expect(screen.getByText("No Service")).toBeDefined();
+  });
+
+  it("reads a span's undrawn route at a station outside its drawn part", () => {
+    renderSegment(
+      { ...ends, routeIds: ["1", "70"] },
+      { line: ["West End", "Terminus", "Sample Station"], served: ["1", "70"] },
+    );
+
+    expect(screen.getByText("Bulletin")).toBeDefined();
+    expect(screen.queryByText("Normal Service")).toBeNull();
   });
 });

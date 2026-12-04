@@ -171,7 +171,7 @@ describe("HEAD /api/snapshot/:agencyId", () => {
   });
 });
 
-describe("snapshots carrying merged copy station scope", () => {
+describe("snapshots carrying merged copy scope", () => {
   const station = { stationId: "hub", stationName: "Hub" };
   const closure = {
     kind: "suspension",
@@ -185,7 +185,12 @@ describe("snapshots carrying merged copy station scope", () => {
   const scoped: AgencySnapshot = {
     ...fixture("sample"),
     alerts: [
-      { ...closure, id: "merged", copyStationScopes: [{ station, routeIds: ["2"] }] },
+      {
+        ...closure,
+        id: "merged",
+        copyStationScopes: [{ station, routeIds: ["2"] }],
+        wholeRouteIds: ["70"],
+      },
       { ...closure, id: "new-closure" },
     ],
   };

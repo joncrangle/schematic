@@ -24,43 +24,47 @@ export interface StationEndpoint {
   readonly stationName?: string;
 }
 
+/** One boarding place of one agency among the hubs of a selected station. */
+export interface StationBoard {
+  readonly agencyId: string;
+  readonly stationName: string;
+  readonly stationIds: readonly string[];
+  readonly feedStopIds: readonly string[];
+  /** The identity departures are read under. */
+  readonly departureId: string;
+}
+
 /**
- * Pure hub resolution: which (agencyId, stationId) pairs supply departures
- * for the selected station. The selected pair comes first, then hub siblings
- * with their own pairs. Siblings are only discoverable through the hub
- * dataset: linked ids and names can differ entirely across agencies
- * (Danforth on one side, Main Street on the other), so nothing is derived.
- * Boards with seeded boarding stops use a hub identity. Overlapping boards
- * share one request, while distinct nearby stations keep their own sections.
- * Endpoints without either identity are skipped because departures are id-keyed,
- * and so is every agency the predicate reports as sourceless: subscribing
- * for one can only fail (503), which would paint an honest empty as a feed
- * outage. A station in no hub resolves to itself alone.
+ * Pure hub resolution: the boards of every hub holding the selected station, the selected
+ * pair first. Siblings are only discoverable through the hub dataset: linked ids and names
+ * can differ entirely across agencies (Danforth on one side, Main Street on the other), so
+ * nothing is derived. Boards with seeded boarding stops use a hub identity. Overlapping
+ * boards share one identity, while distinct nearby stations stay apart. Endpoints without
+ * either identity are skipped, and so is every agency the predicate rejects.
  */
-export function resolveStationEndpoints(
+export function resolveStationBoards(
   agencyId: string,
   stationId: string,
   hubs: InterchangeDataset,
-  hasDeparturesSource: (agencyId: string) => boolean,
-): readonly StationEndpoint[] {
+  includes: (agencyId: string) => boolean,
+): readonly StationBoard[] {
   const selected = stationId.trim();
   if (!selected) return [];
   type Board = {
     agencyId: string;
-    stationName?: string;
+    stationName: string;
     stationIds: Set<string>;
     stopIds: Set<string>;
     hubIds: Set<string>;
   };
   const boards: Board[] = [];
-  const matches = hubs.filter((hub) =>
-    hub.endpoints.some(
-      (endpoint) => endpoint.agencyId === agencyId && endpoint.stationId === selected,
-    ),
-  );
-  const candidates = matches.flatMap((hub) =>
-    hub.endpoints.map((endpoint) => ({ endpoint, hubId: hub.id })),
-  );
+  const candidates = hubs
+    .filter((hub) =>
+      hub.endpoints.some(
+        (endpoint) => endpoint.agencyId === agencyId && endpoint.stationId === selected,
+      ),
+    )
+    .flatMap((hub) => hub.endpoints.map((endpoint) => ({ endpoint, hubId: hub.id })));
   // Resolve the selected station first, even when its augmented board appears in a later hub.
   candidates.sort(
     (a, b) =>
@@ -68,10 +72,7 @@ export function resolveStationEndpoints(
       Number(a.endpoint.agencyId === agencyId && a.endpoint.stationId === selected),
   );
   for (const { endpoint, hubId } of candidates) {
-    if (
-      !hasDeparturesSource(endpoint.agencyId) ||
-      (!endpoint.stationId && !endpoint.feedStopIds?.length)
-    )
+    if (!includes(endpoint.agencyId) || (!endpoint.stationId && !endpoint.feedStopIds?.length))
       continue;
     const overlapping = boards.filter(
       (board) =>
@@ -97,12 +98,40 @@ export function resolveStationEndpoints(
     for (const id of endpoint.feedStopIds ?? []) board.stopIds.add(id);
     if (endpoint.feedStopIds?.length) board.hubIds.add(hubId);
   }
-  if (matches.length === 0 && hasDeparturesSource(agencyId))
-    return [{ agencyId, stationId: selected }];
   return boards.map((board) => ({
     agencyId: board.agencyId,
-    stationId:
+    stationName: board.stationName,
+    stationIds: [...board.stationIds],
+    feedStopIds: [...board.stopIds],
+    departureId:
       board.hubIds.size > 0 ? interchangeDepartureId([...board.hubIds]) : [...board.stationIds][0]!,
+  }));
+}
+
+/**
+ * Which (agencyId, stationId) pairs supply departures for the selected station. Every agency
+ * the predicate reports as sourceless is skipped: subscribing for one can only fail (503),
+ * which would paint an honest empty as a feed outage. A station in no hub resolves to
+ * itself alone.
+ */
+export function resolveStationEndpoints(
+  agencyId: string,
+  stationId: string,
+  hubs: InterchangeDataset,
+  hasDeparturesSource: (agencyId: string) => boolean,
+): readonly StationEndpoint[] {
+  const selected = stationId.trim();
+  if (!selected) return [];
+  const isHubStation = hubs.some((hub) =>
+    hub.endpoints.some(
+      (endpoint) => endpoint.agencyId === agencyId && endpoint.stationId === selected,
+    ),
+  );
+  if (!isHubStation)
+    return hasDeparturesSource(agencyId) ? [{ agencyId, stationId: selected }] : [];
+  return resolveStationBoards(agencyId, selected, hubs, hasDeparturesSource).map((board) => ({
+    agencyId: board.agencyId,
+    stationId: board.departureId,
     ...(board.stationName ? { stationName: board.stationName } : {}),
   }));
 }

@@ -1,0 +1,134 @@
+import type { AgencyAlert, Schematic, SchematicStationId } from "~/agencies/types";
+import { sequenceBetween, stationMembershipSequences } from "~/domain/map/stationSequence";
+import { canonicalAlertRouteId, type RouteNaming } from "~/domain/riderNames";
+import { alertNamedRoutes, servesAny, stationRoutes } from "~/domain/stationAlerts";
+
+export type SegmentSchematic = Pick<Schematic, "stations" | "sequences" | "branchSequences">;
+
+interface SegmentNetwork {
+  readonly schematic: SegmentSchematic;
+  readonly stationIndex?: Schematic["stationIndex"];
+  readonly naming?: RouteNaming;
+  /** The source states a span, rather than listing two stops. */
+  readonly isStated: boolean;
+}
+
+type SegmentAlert = Pick<
+  AgencyAlert,
+  "affectedLineIds" | "affectedRouteIds" | "targets" | "fromStation" | "toStation"
+>;
+
+type SpanScope = NonNullable<AgencyAlert["copyStationScopes"]>[number];
+
+export interface SegmentSpan {
+  /** The stations the notice runs through without naming them. */
+  readonly scopes: readonly SpanScope[];
+  /** Routes of a stated span that nothing draws, so it may lie anywhere along them. */
+  readonly wholeRouteIds: readonly string[];
+}
+
+const lineKeys = (routes: readonly string[], naming: RouteNaming | undefined) => [
+  ...new Set(routes.map((id) => canonicalAlertRouteId(id, naming))),
+];
+
+/** Every way through the span: parallel branches each hold stations the others skip. */
+function stationsBetween(
+  sequences: readonly (readonly string[])[],
+  from: string,
+  to: string,
+): readonly string[] {
+  const covered = new Set([
+    ...sequenceBetween(sequences, from, to),
+    ...sequences.flatMap((sequence) => sequenceBetween([sequence], from, to)),
+  ]);
+  let size: number;
+  do {
+    size = covered.size;
+    // A branch leaving and rejoining the covered stations is another way through.
+    for (const sequence of sequences) {
+      const held = sequence.flatMap((id, index) => (covered.has(id) ? [index] : []));
+      if (held.length < 2) continue;
+      for (const id of sequence.slice(held[0], held.at(-1)! + 1)) covered.add(id);
+    }
+  } while (covered.size > size);
+  return [...covered];
+}
+
+/** The ends of a segment as scopes, for readings that would not otherwise name them. */
+export function segmentEndScopes(alert: SegmentAlert, naming?: RouteNaming): readonly SpanScope[] {
+  const lines = lineKeys(alertNamedRoutes(alert), naming);
+  return [alert.fromStation, alert.toStation].flatMap((station) =>
+    station
+      ? [{ station, routeIds: lines.length > 0 ? lines : undefined, span: true as const }]
+      : [],
+  );
+}
+
+/**
+ * The reach of a segment notice beyond the stations it names. A stated span that no
+ * sequence orders covers every station of its lines, since any of them may lie inside it.
+ */
+export function segmentSpan(
+  alert: SegmentAlert,
+  { schematic, stationIndex, naming, isStated }: SegmentNetwork,
+): SegmentSpan {
+  const { fromStation, toStation } = alert;
+  if (!fromStation || !toStation) return { scopes: [], wholeRouteIds: [] };
+  const from = fromStation.stationId;
+  const to = toStation.stationId;
+  const routes = [...new Set(alertNamedRoutes(alert))];
+  const members = stationMembershipSequences(schematic);
+  const lines = routes.length > 0 ? lineKeys(routes, naming) : Object.keys(members);
+  const linesAt = new Map<string, string[]>();
+  const place = (line: string, ids: readonly string[]) => {
+    for (const id of ids) linesAt.set(id, [...(linesAt.get(id) ?? []), line]);
+  };
+
+  let isOrdered = false;
+  if (from && to) {
+    for (const line of lines) {
+      const path = stationsBetween(
+        [schematic.sequences?.[line] ?? [], ...(schematic.branchSequences?.[line] ?? [])],
+        from,
+        to,
+      );
+      if (path.length === 0) continue;
+      isOrdered = true;
+      place(line, path);
+    }
+  }
+  if (!isOrdered && isStated && routes.length > 0) {
+    for (const line of lines) if (members[line]) place(line, members[line]);
+  }
+  // An undrawn route orders nothing, so one known end puts the span somewhere along it.
+  const undrawn =
+    isStated && (from || to)
+      ? routes.filter((id) => !members[canonicalAlertRouteId(id, naming)])
+      : [];
+  if (undrawn.length > 0) {
+    // Grouped once, since a large agency's index is long to rescan for every station.
+    const entries = new Map<string, NonNullable<typeof stationIndex>[number][]>();
+    for (const entry of stationIndex ?? []) {
+      if (!entry.schematicId) continue;
+      entries.set(entry.schematicId, [...(entries.get(entry.schematicId) ?? []), entry]);
+    }
+    for (const station of schematic.stations) {
+      const served = stationRoutes(station, entries.get(station.id), naming);
+      for (const route of undrawn)
+        if (servesAny(served, [route])) place(route, [station.id as string]);
+    }
+  }
+
+  const scopes = schematic.stations.flatMap((station) => {
+    const routeIds = linesAt.get(station.id);
+    if (!routeIds || station.id === from || station.id === to) return [];
+    return [
+      {
+        station: { stationId: station.id as SchematicStationId, stationName: station.name },
+        routeIds: [...new Set(routeIds)],
+        span: true as const,
+      },
+    ];
+  });
+  return { scopes, wholeRouteIds: undrawn };
+}
