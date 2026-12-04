@@ -1,0 +1,166 @@
+{
+  "id": "bata",
+  "name": "Bay Area Transportation Authority",
+  "shortName": "BATA",
+  "serviceArea": "Traverse City and the Grand Traverse region",
+  "brandColor": "#333333",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mi"
+  },
+  "bounds": [
+    {
+      "minLat": 44.6728,
+      "maxLat": 44.8501,
+      "minLon": -85.6894,
+      "maxLon": -85.5347
+    },
+    {
+      "minLat": 44.5831,
+      "maxLat": 45.03,
+      "minLon": -85.9857,
+      "maxLon": -85.4317
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Hall Street Transfer Station",
+      "lat": 44.765229,
+      "lon": -85.628313
+    },
+    {
+      "name": "Grand Traverse Mall",
+      "lat": 44.725946,
+      "lon": -85.640155
+    },
+    {
+      "name": "LaFranier Transfer Park-N-Ride",
+      "lat": 44.71842,
+      "lon": -85.60497
+    }
+  ],
+  "popularSurfaceRoutes": ["01", "02", "07", "10", "12", "14", "Bayline"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Bay Area Transportation Authority (BATA)",
+    "url": "https://www.bata.net/",
+    "license": "Published by BATA. No explicit licence or reuse terms were found in the GTFS data page or feeds, so attribution is best-effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "BATA GTFS",
+        "url": "https://files.mobilitydatabase.org/mdb-2254/latest.zip",
+        "cacheFileName": "bata-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#333333",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://batabustracker.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://batabustracker.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://batabustracker.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["01", "02", "10", "14", "Bayline"],
+    "routeLineMap": {
+      "5990": "01",
+      "5991": "02",
+      "5992": "10",
+      "5993": "13",
+      "5994": "12",
+      "5995": "14",
+      "5996": "Bayline",
+      "6003": "16",
+      "6013": "31",
+      "6107": "07",
+      "6234": "West",
+      "6451": "11",
+      "6901": "05"
+    },
+    "routeIdNormalization": {
+      "aliases": {
+        "5990": "01",
+        "5991": "02",
+        "5992": "10",
+        "5993": "13",
+        "5994": "12",
+        "5995": "14",
+        "5996": "Bayline",
+        "6003": "16",
+        "6013": "31",
+        "6107": "07",
+        "6234": "West",
+        "6451": "11",
+        "6901": "05"
+      }
+    },
+    "rules": [
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR", "REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

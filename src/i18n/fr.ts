@@ -300,6 +300,7 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   California: "Californie",
   Colorado: "Colorado",
   Arkansas: "Arkansas",
+  Michigan: "Michigan",
   "Service information": "Information sur le service",
   "Close service information": "Fermer l’information sur le service",
   "Transit networks": "Réseaux de transport",
