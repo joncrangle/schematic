@@ -48,6 +48,9 @@ struct FeedFile {
     route_names: PresentJsonValue,
     #[serde(default)]
     stop_names: PresentJsonValue,
+    // The static route IDs an InfoPoint message's routes are mapped onto.
+    #[serde(default)]
+    route_ids: PresentJsonValue,
     #[serde(default)]
     stop_code_map: Option<std::collections::BTreeMap<String, String>>,
     #[serde(default)]
@@ -139,6 +142,7 @@ enum ParserKind {
     RouteAccordionAlerts,
     OpencitiesNotices,
     DrupalAlertList,
+    InfopointPublicMessages,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -238,6 +242,10 @@ pub enum ConfiguredParser {
         time_zone: Zone,
     },
     DrupalAlertList,
+    InfoPointPublicMessages {
+        time_zone: Zone,
+        route_ids: std::collections::BTreeSet<String>,
+    },
     VendorJson {
         parser: String,
         body: Option<serde_json::Value>,
@@ -351,7 +359,12 @@ pub fn parse_registry_config_with_secrets(
                     .into(),
             );
         }
+        if feed.route_ids.0.is_some() && !matches!(feed.parser, ParserKind::InfopointPublicMessages)
+        {
+            return Err("routeIds requires infopoint-public-messages".into());
+        }
         let parser = match feed.parser {
+            ParserKind::InfopointPublicMessages => infopoint_config(&feed)?,
             ParserKind::TripsparkAdvisories => {
                 if feed.route_parser.0.is_some()
                     || feed.route_names.0.is_some()
@@ -845,6 +858,41 @@ fn header_safe(value: &str) -> bool {
             .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'.' | b'-'))
 }
 
+fn infopoint_config(feed: &FeedFile) -> Result<ConfiguredParser, String> {
+    if [
+        &feed.route_parser,
+        &feed.max_age_minutes,
+        &feed.operator_prefix,
+        &feed.profile,
+        &feed.stops,
+    ]
+    .iter()
+    .any(|value| value.0.is_some())
+    {
+        return Err(format!(
+            "feed {:?}: unsupported InfoPoint parser options",
+            feed.id
+        ));
+    }
+    let zone = decode_required_option::<String>(feed.time_zone.0.as_ref(), "timeZone", &feed.id)?;
+    let route_ids = decode_required_option::<std::collections::BTreeSet<String>>(
+        feed.route_ids.0.as_ref(),
+        "routeIds",
+        &feed.id,
+    )?;
+    if route_ids.is_empty() || route_ids.iter().any(|id| id.trim().is_empty()) {
+        return Err(format!(
+            "feed {:?}: routeIds must list nonblank route IDs",
+            feed.id
+        ));
+    }
+    Ok(ConfiguredParser::InfoPointPublicMessages {
+        time_zone: Zone::from_str(&zone)
+            .map_err(|_| format!("feed {:?}: invalid timeZone", feed.id))?,
+        route_ids,
+    })
+}
+
 /// `anyride-messages` polls `upstreamUrl` (the AnyRide API base) for each stop.
 fn anyride_config(feed: &FeedFile) -> Result<AnyRideMessagesConfig, String> {
     let operator_prefix = decode_required_option::<String>(
@@ -1296,6 +1344,36 @@ mod tests {
             assert!(
                 error.contains("only valid for ghd-news-service-advisories"),
                 "{error}"
+            );
+        }
+    }
+
+    #[test]
+    fn requires_a_zone_and_static_routes_for_infopoint_messages() {
+        let feed = |parser: &str, options: &str| {
+            format!(
+                r#"{{"feeds":[{{"id":"sample","parser":"{parser}","upstreamUrl":"https://sample.test/messages"{options}}}]}}"#
+            )
+        };
+        let valid = r#","timeZone":"America/Chicago","routeIds":["7"]"#;
+        assert!(
+            parse_registry_config(&feed("infopoint-public-messages", valid), None, None).is_ok()
+        );
+        for (parser, options) in [
+            ("infopoint-public-messages", r#","routeIds":["7"]"#),
+            (
+                "infopoint-public-messages",
+                r#","timeZone":"America/Chicago""#,
+            ),
+            (
+                "infopoint-public-messages",
+                r#","timeZone":"America/Chicago","routeIds":[]"#,
+            ),
+            ("generic-alert-feed", r#","routeIds":["7"]"#),
+        ] {
+            assert!(
+                parse_registry_config(&feed(parser, options), None, None).is_err(),
+                "{parser} {options}"
             );
         }
     }
