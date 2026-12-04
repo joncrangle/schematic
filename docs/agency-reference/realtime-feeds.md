@@ -349,9 +349,10 @@ Optional tenant settings:
 beside `vehicle_positions`, in place of `trip_updates`, when the tenant's GTFS-RT
 trip predictions stack calls seconds apart that the timetable spaces by minutes.
 Filtering those calls would hide buses the boards still list, with times of their
-own. On 2026-12-04, vehicle fixes confirmed 55 Razorback Transit arrivals whose
-trip prediction was stacked, and the boards listed 44 of those buses at that
-stop. Boards can still give neighbouring stops one time, but much less often.
+own. On 2026-12-04, vehicle fixes confirmed 24 Razorback Transit arrivals whose
+trip prediction was stacked in some read, and the boards listed 19 of those buses
+at that stop. Boards can still give neighbouring stops one time, but much less
+often.
 
 The feed declares the board `url`, the tenant's `userId` (the GTFS `agency_id`
 on the tenants checked) and `timeZone`. No pattern map is needed: each row's
