@@ -1,0 +1,1263 @@
+{
+  "viewBoxWidth": 1280,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "14",
+      "name": "Route 14",
+      "color": "#002395",
+      "points": [
+        {
+          "x": 205,
+          "y": 580
+        },
+        {
+          "x": 265,
+          "y": 520
+        },
+        {
+          "x": 281,
+          "y": 520
+        },
+        {
+          "x": 286,
+          "y": 515
+        },
+        {
+          "x": 377,
+          "y": 515
+        },
+        {
+          "x": 374,
+          "y": 512
+        },
+        {
+          "x": 374,
+          "y": 461
+        },
+        {
+          "x": 415,
+          "y": 420
+        },
+        {
+          "x": 415,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Route 16",
+      "color": "#58595b",
+      "points": [
+        {
+          "x": 309,
+          "y": 420
+        },
+        {
+          "x": 299,
+          "y": 430
+        },
+        {
+          "x": 299,
+          "y": 460
+        },
+        {
+          "x": 300,
+          "y": 461
+        },
+        {
+          "x": 374,
+          "y": 461
+        },
+        {
+          "x": 415,
+          "y": 420
+        },
+        {
+          "x": 415,
+          "y": 380
+        },
+        {
+          "x": 395,
+          "y": 360
+        },
+        {
+          "x": 327,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "Route 18",
+      "color": "#fb0407",
+      "points": [
+        {
+          "x": 205,
+          "y": 690
+        },
+        {
+          "x": 263,
+          "y": 632
+        },
+        {
+          "x": 263,
+          "y": 575
+        },
+        {
+          "x": 258,
+          "y": 580
+        },
+        {
+          "x": 205,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "Route 19",
+      "color": "#df7a00",
+      "points": [
+        {
+          "x": 255,
+          "y": 712
+        },
+        {
+          "x": 253,
+          "y": 710
+        },
+        {
+          "x": 253,
+          "y": 640
+        },
+        {
+          "x": 263,
+          "y": 630
+        },
+        {
+          "x": 263,
+          "y": 575
+        },
+        {
+          "x": 281,
+          "y": 557
+        },
+        {
+          "x": 281,
+          "y": 520
+        },
+        {
+          "x": 299,
+          "y": 502
+        },
+        {
+          "x": 299,
+          "y": 460
+        },
+        {
+          "x": 309,
+          "y": 450
+        },
+        {
+          "x": 309,
+          "y": 420
+        },
+        {
+          "x": 327,
+          "y": 402
+        },
+        {
+          "x": 327,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Route 21",
+      "color": "#843c0c",
+      "points": [
+        {
+          "x": 327,
+          "y": 360
+        },
+        {
+          "x": 321,
+          "y": 366
+        },
+        {
+          "x": 321,
+          "y": 396
+        },
+        {
+          "x": 385,
+          "y": 332
+        },
+        {
+          "x": 385,
+          "y": 245
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "Route 23",
+      "color": "#ec185a",
+      "points": [
+        {
+          "x": 430,
+          "y": 600
+        },
+        {
+          "x": 407,
+          "y": 623
+        },
+        {
+          "x": 407,
+          "y": 640
+        },
+        {
+          "x": 385,
+          "y": 618
+        },
+        {
+          "x": 385,
+          "y": 548
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "Route 24",
+      "color": "#921c1c",
+      "points": [
+        {
+          "x": 385,
+          "y": 548
+        },
+        {
+          "x": 377,
+          "y": 540
+        },
+        {
+          "x": 377,
+          "y": 515
+        },
+        {
+          "x": 374,
+          "y": 512
+        },
+        {
+          "x": 374,
+          "y": 461
+        },
+        {
+          "x": 437,
+          "y": 398
+        },
+        {
+          "x": 437,
+          "y": 326
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "Route 25",
+      "color": "#bf9000",
+      "points": [
+        {
+          "x": 309,
+          "y": 420
+        },
+        {
+          "x": 347,
+          "y": 420
+        },
+        {
+          "x": 415,
+          "y": 488
+        },
+        {
+          "x": 415,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Route 30",
+      "color": "#1d1622",
+      "points": [
+        {
+          "x": 1262,
+          "y": 544
+        },
+        {
+          "x": 1252,
+          "y": 534
+        },
+        {
+          "x": 1252,
+          "y": 304
+        },
+        {
+          "x": 1273,
+          "y": 283
+        },
+        {
+          "x": 1273,
+          "y": 142
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Route 31",
+      "color": "#c062c6",
+      "points": [
+        {
+          "x": 1252,
+          "y": 304
+        },
+        {
+          "x": 1249,
+          "y": 301
+        },
+        {
+          "x": 1249,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "name": "Route 35",
+      "color": "#a81f4f",
+      "points": [
+        {
+          "x": 1262,
+          "y": 544
+        },
+        {
+          "x": 1254,
+          "y": 552
+        },
+        {
+          "x": 1221,
+          "y": 552
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "Route 41",
+      "color": "#7c45bf",
+      "points": [
+        {
+          "x": 748,
+          "y": 645
+        },
+        {
+          "x": 697,
+          "y": 594
+        },
+        {
+          "x": 697,
+          "y": 422
+        }
+      ]
+    },
+    {
+      "id": "541",
+      "name": "Route 54W",
+      "color": "#5a8b3c",
+      "points": [
+        {
+          "x": 205,
+          "y": 580
+        },
+        {
+          "x": 253,
+          "y": 628
+        },
+        {
+          "x": 253,
+          "y": 640
+        },
+        {
+          "x": 293,
+          "y": 600
+        },
+        {
+          "x": 385,
+          "y": 600
+        },
+        {
+          "x": 430,
+          "y": 600
+        },
+        {
+          "x": 452,
+          "y": 622
+        },
+        {
+          "x": 960,
+          "y": 622
+        }
+      ]
+    },
+    {
+      "id": "542",
+      "name": "Route 54E",
+      "color": "#7dc054",
+      "points": [
+        {
+          "x": 960,
+          "y": 622
+        },
+        {
+          "x": 1030,
+          "y": 552
+        },
+        {
+          "x": 1221,
+          "y": 552
+        },
+        {
+          "x": 1229,
+          "y": 544
+        },
+        {
+          "x": 1262,
+          "y": 544
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "universal",
+      "name": "Universal Plaza",
+      "x": 205,
+      "y": 580,
+      "lines": ["14", "18", "541"],
+      "terminal": true,
+      "label": {
+        "x": 183,
+        "y": 585,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arfaras",
+      "name": "Arfaras St & Dodecanese Blvd",
+      "x": 205,
+      "y": 690,
+      "lines": ["18"],
+      "terminal": true,
+      "label": {
+        "x": 205,
+        "y": 716,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "us19-moog",
+      "name": "US 19 & Moog Rd",
+      "x": 253,
+      "y": 640,
+      "lines": ["19", "541"],
+      "label": {
+        "x": 231,
+        "y": 645,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "huey",
+      "name": "Huey Ave & Tarpon Ave",
+      "x": 255,
+      "y": 712,
+      "lines": ["19"],
+      "terminal": true,
+      "label": {
+        "x": 277,
+        "y": 717,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "us19-sr54",
+      "name": "US 19 & SR 54",
+      "x": 263,
+      "y": 575,
+      "lines": ["18", "19"],
+      "label": {
+        "x": 241,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "us19-south",
+      "name": "US 19 & South Rd",
+      "x": 281,
+      "y": 520,
+      "lines": ["14", "19"],
+      "label": {
+        "x": 259,
+        "y": 525,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "us19-ridge",
+      "name": "US 19 & Ridge Rd",
+      "x": 299,
+      "y": 460,
+      "lines": ["16", "19"],
+      "label": {
+        "x": 277,
+        "y": 465,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gulf-view",
+      "name": "US 19 & Gulf View Mall",
+      "x": 309,
+      "y": 420,
+      "lines": ["16", "19", "25"],
+      "terminal": true,
+      "label": {
+        "x": 287,
+        "y": 425,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "us19-sr52",
+      "name": "US 19 & SR 52",
+      "x": 321,
+      "y": 396,
+      "lines": ["21"],
+      "label": {
+        "x": 299,
+        "y": 401,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bayonet",
+      "name": "SR 52 & US 19 (Bayonet Point)",
+      "x": 327,
+      "y": 360,
+      "lines": ["16", "19", "21"],
+      "terminal": true,
+      "label": {
+        "x": 305,
+        "y": 365,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "embassy-crabtree",
+      "name": "Embassy Blvd & Crabtree Ln",
+      "x": 347,
+      "y": 420,
+      "lines": ["25"],
+      "label": {
+        "x": 347,
+        "y": 404,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ridge-little",
+      "name": "Ridge Rd & Little Rd (East)",
+      "x": 374,
+      "y": 461,
+      "lines": ["14", "16", "24"],
+      "label": {
+        "x": 396,
+        "y": 466,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "little-ross",
+      "name": "Little Rd & Ross Ln (VA Hospital)",
+      "x": 377,
+      "y": 515,
+      "lines": ["14", "24"],
+      "label": {
+        "x": 399,
+        "y": 520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald Beach S & US 19",
+      "x": 385,
+      "y": 245,
+      "lines": ["21"],
+      "terminal": true,
+      "label": {
+        "x": 407,
+        "y": 250,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gov",
+      "name": "West Pasco Government Center",
+      "x": 385,
+      "y": 548,
+      "lines": ["23", "24"],
+      "terminal": true,
+      "label": {
+        "x": 407,
+        "y": 553,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sr54-little",
+      "name": "SR 54 & Little Rd",
+      "x": 385,
+      "y": 600,
+      "lines": ["541"],
+      "label": {
+        "x": 385,
+        "y": 626,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "trinity-target",
+      "name": "Trinity Target",
+      "x": 407,
+      "y": 640,
+      "lines": ["23"],
+      "label": {
+        "x": 429,
+        "y": 645,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "phsc",
+      "name": "PHSC Campus West",
+      "x": 415,
+      "y": 380,
+      "lines": ["14", "16"],
+      "terminal": true,
+      "label": {
+        "x": 415,
+        "y": 364,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "churchill",
+      "name": "Churchill Pkwy & Chelsea Place",
+      "x": 415,
+      "y": 660,
+      "lines": ["25"],
+      "terminal": true,
+      "label": {
+        "x": 437,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "medical-trinity",
+      "name": "Medical Center of Trinity",
+      "x": 430,
+      "y": 600,
+      "lines": ["23", "541"],
+      "terminal": true,
+      "label": {
+        "x": 452,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "canton",
+      "name": "Canton Ave & Cricket St",
+      "x": 437,
+      "y": 326,
+      "lines": ["24"],
+      "terminal": true,
+      "label": {
+        "x": 459,
+        "y": 331,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "land-o-lakes",
+      "name": "Central Blvd & Land O Lakes Blvd",
+      "x": 697,
+      "y": 422,
+      "lines": ["41"],
+      "terminal": true,
+      "label": {
+        "x": 719,
+        "y": 427,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dale-mabry",
+      "name": "Dale Mabry Hwy & Walmart",
+      "x": 748,
+      "y": 645,
+      "lines": ["41"],
+      "terminal": true,
+      "label": {
+        "x": 770,
+        "y": 650,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wiregrass",
+      "name": "Wiregrass Park and Ride",
+      "x": 960,
+      "y": 622,
+      "lines": ["541", "542"],
+      "terminal": true,
+      "label": {
+        "x": 982,
+        "y": 627,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pure-water",
+      "name": "Pure Water Way & Allen Rd",
+      "x": 1221,
+      "y": 552,
+      "lines": ["35", "542"],
+      "terminal": true,
+      "label": {
+        "x": 1211,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "us301-sumner",
+      "name": "US 301 & Sumner Ave",
+      "x": 1249,
+      "y": 300,
+      "lines": ["31"],
+      "terminal": true,
+      "label": {
+        "x": 1227,
+        "y": 288,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dade",
+      "name": "Dade City Transfer",
+      "x": 1252,
+      "y": 304,
+      "lines": ["30", "31"],
+      "terminal": true,
+      "label": {
+        "x": 1230,
+        "y": 320,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "zephyrhills",
+      "name": "Zephyrhills Downtown Transfer Station",
+      "x": 1262,
+      "y": 544,
+      "lines": ["30", "35", "542"],
+      "terminal": true,
+      "label": {
+        "x": 1232,
+        "y": 574,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cummer",
+      "name": "Cummer Rd & Mudcat Grant Blvd",
+      "x": 1273,
+      "y": 142,
+      "lines": ["30"],
+      "terminal": true,
+      "label": {
+        "x": 1251,
+        "y": 147,
+        "anchor": "end"
+      }
+    }
+  ],
+  "badges": [
+    {
+      "line": "14",
+      "num": "14",
+      "x": 265,
+      "y": 554,
+      "color": "#002395",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 299,
+      "y": 464,
+      "color": "#58595b",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "18",
+      "num": "18",
+      "x": 263,
+      "y": 666,
+      "color": "#fb0407",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 253,
+      "y": 744,
+      "color": "#df7a00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 321,
+      "y": 400,
+      "color": "#843c0c",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "23",
+      "num": "23",
+      "x": 407,
+      "y": 657,
+      "color": "#ec185a",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "24",
+      "num": "24",
+      "x": 377,
+      "y": 574,
+      "color": "#921c1c",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 347,
+      "y": 454,
+      "color": "#bf9000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 1252,
+      "y": 568,
+      "color": "#1d1622",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 1249,
+      "y": 335,
+      "color": "#c062c6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "35",
+      "num": "35",
+      "x": 1254,
+      "y": 586,
+      "color": "#a81f4f",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "41",
+      "num": "41",
+      "x": 697,
+      "y": 628,
+      "color": "#7c45bf",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "541",
+      "num": "54W",
+      "x": 253,
+      "y": 662,
+      "color": "#5a8b3c",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "542",
+      "num": "54E",
+      "x": 1030,
+      "y": 586,
+      "color": "#7dc054",
+      "textColor": "#000000"
+    }
+  ],
+  "sequences": {
+    "14": ["universal", "us19-south", "little-ross", "ridge-little", "phsc"],
+    "16": ["gulf-view", "us19-ridge", "ridge-little", "phsc", "bayonet"],
+    "18": ["arfaras", "us19-sr54", "universal"],
+    "19": ["huey", "us19-moog", "us19-sr54", "us19-south", "us19-ridge", "gulf-view", "bayonet"],
+    "21": ["bayonet", "us19-sr52", "emerald"],
+    "23": ["medical-trinity", "trinity-target", "gov"],
+    "24": ["gov", "little-ross", "ridge-little", "canton"],
+    "25": ["gulf-view", "embassy-crabtree", "churchill"],
+    "30": ["zephyrhills", "dade", "cummer"],
+    "31": ["dade", "us301-sumner"],
+    "35": ["zephyrhills", "pure-water"],
+    "41": ["dale-mabry", "land-o-lakes"],
+    "541": ["universal", "us19-moog", "sr54-little", "medical-trinity", "wiregrass"],
+    "542": ["wiregrass", "pure-water", "zephyrhills"]
+  },
+  "stationAliases": {
+    "US 19 & Moog Rd. (North side)": "us19-moog",
+    "US 19 & Moog Rd. (South side)": "us19-moog",
+    "West Pasco Government Center (Front)": "gov",
+    "8700 Citizens Dr (West Pasco Government": "gov",
+    "SR 54 & Little Rd (Eastside, EB)": "sr54-little",
+    "SR 54 & Little Rd (Westside, EB)": "sr54-little",
+    "SR 54 & Little Rd": "sr54-little",
+    "5th St & Martin Luther King Blvd (Dade C": "dade",
+    "Canton Ave & Cricket St (Fivay HS)": "canton",
+    "Churchill Pkwy & Chelsea Place Shopping": "churchill"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1280,
+      "minY": 110,
+      "maxY": 730
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -82.8,
+    "refLonEast": -82.16,
+    "refXWest": 149.0,
+    "refXEast": 1301.000000000001,
+    "refLatNorth": 28.47,
+    "refLatSouth": 28.14,
+    "refYNorth": 120.0,
+    "refYSouth": 713.9999999999969
+  },
+  "stationIndex": [
+    {
+      "id": "1166",
+      "schematicId": "arfaras",
+      "name": "Arfaras St & Dodecanese Blvd",
+      "lat": 28.155128,
+      "lon": -82.758257,
+      "lines": ["18"],
+      "platformIds": ["1166"],
+      "departureRouteIds": ["18"]
+    },
+    {
+      "id": "1923",
+      "schematicId": "canton",
+      "name": "Canton Ave & Cricket St",
+      "lat": 28.334637,
+      "lon": -82.662109,
+      "lines": ["24"],
+      "platformIds": ["1923"],
+      "departureRouteIds": ["24"]
+    },
+    {
+      "id": "1746",
+      "schematicId": "land-o-lakes",
+      "name": "Central Blvd & Land O Lakes Blvd",
+      "lat": 28.3022696115,
+      "lon": -82.4952905645,
+      "lines": ["41"],
+      "platformIds": ["1746"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "1498",
+      "schematicId": "churchill",
+      "name": "Churchill Pkwy & Chelsea Place",
+      "lat": 28.17762,
+      "lon": -82.697861,
+      "lines": ["25"],
+      "platformIds": ["1498"],
+      "departureRouteIds": ["25"]
+    },
+    {
+      "id": "1628",
+      "schematicId": "cummer",
+      "name": "Cummer Rd & Mudcat Grant Blvd",
+      "lat": 28.457528,
+      "lon": -82.175386,
+      "lines": ["30"],
+      "platformIds": ["1628"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "1727",
+      "schematicId": "dade",
+      "name": "Dade City Transfer",
+      "lat": 28.3678030997,
+      "lon": -82.187440965,
+      "lines": ["30", "31"],
+      "platformIds": ["1727"],
+      "departureRouteIds": ["30", "31"]
+    },
+    {
+      "id": "1734",
+      "schematicId": "dale-mabry",
+      "name": "Dale Mabry Hwy & Walmart",
+      "lat": 28.178145517,
+      "lon": -82.4673240816,
+      "lines": ["41"],
+      "platformIds": ["1734"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "1539",
+      "schematicId": "embassy-crabtree",
+      "name": "Embassy Blvd & Crabtree Ln",
+      "lat": 28.293747,
+      "lon": -82.703194,
+      "lines": ["25"],
+      "platformIds": ["1539"],
+      "departureRouteIds": ["24", "25"]
+    },
+    {
+      "id": "1399",
+      "schematicId": "emerald",
+      "name": "Emerald Beach S & US 19",
+      "lat": 28.400626,
+      "lon": -82.661484,
+      "lines": ["21"],
+      "platformIds": ["1399"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "1333",
+      "schematicId": "huey",
+      "name": "Huey Ave & Tarpon Ave",
+      "lat": 28.144859,
+      "lon": -82.744247,
+      "lines": ["19"],
+      "platformIds": ["1333"],
+      "departureRouteIds": ["19"]
+    },
+    {
+      "id": "1963",
+      "schematicId": "little-ross",
+      "name": "Little Rd & Ross Ln (VA Hospital)",
+      "lat": 28.2724385683,
+      "lon": -82.6742618601,
+      "lines": ["14", "24"],
+      "platformIds": ["1963"],
+      "departureRouteIds": ["14", "24"]
+    },
+    {
+      "id": "1838",
+      "schematicId": "medical-trinity",
+      "name": "Medical Center of Trinity",
+      "lat": 28.2052841804,
+      "lon": -82.6612197288,
+      "lines": ["23", "541"],
+      "platformIds": ["1838"],
+      "departureRouteIds": ["23", "541"]
+    },
+    {
+      "id": "1069",
+      "schematicId": "phsc",
+      "name": "PHSC Campus West",
+      "lat": 28.276610683,
+      "lon": -82.6475754135,
+      "lines": ["14", "16"],
+      "platformIds": ["1069"],
+      "departureRouteIds": ["14", "16"]
+    },
+    {
+      "id": "pure-water",
+      "schematicId": "pure-water",
+      "name": "Pure Water Way & Allen Rd",
+      "lat": 28.23015,
+      "lon": -82.204422,
+      "lines": ["35", "542"],
+      "platformIds": ["1761", "1879"],
+      "departureRouteIds": ["35", "542"]
+    },
+    {
+      "id": "1064",
+      "schematicId": "ridge-little",
+      "name": "Ridge Rd & Little Rd (East)",
+      "lat": 28.280394,
+      "lon": -82.675125,
+      "lines": ["14", "16", "24"],
+      "platformIds": ["1064"],
+      "departureRouteIds": ["14", "16"]
+    },
+    {
+      "id": "1278",
+      "schematicId": "bayonet",
+      "name": "SR 52 & US 19 (Bayonet Point)",
+      "lat": 28.331286,
+      "lon": -82.700913,
+      "lines": ["16", "19", "21"],
+      "platformIds": ["1278"],
+      "departureRouteIds": ["16", "19", "21"]
+    },
+    {
+      "id": "sr54-little",
+      "schematicId": "sr54-little",
+      "name": "SR 54 & Little Rd",
+      "lat": 28.206177,
+      "lon": -82.666908,
+      "lines": ["541"],
+      "platformIds": ["1797", "1836", "1837"],
+      "departureRouteIds": ["23", "541"]
+    },
+    {
+      "id": "1987",
+      "schematicId": "trinity-target",
+      "name": "Trinity Target",
+      "lat": 28.20030055,
+      "lon": -82.66476943,
+      "lines": ["23"],
+      "platformIds": ["1987"],
+      "departureRouteIds": ["23", "541"]
+    },
+    {
+      "id": "1818",
+      "schematicId": "universal",
+      "name": "Universal Plaza",
+      "lat": 28.2098694542,
+      "lon": -82.7406605687,
+      "lines": ["14", "18", "541"],
+      "platformIds": ["1818"],
+      "departureRouteIds": ["14", "18", "541"]
+    },
+    {
+      "id": "1291",
+      "schematicId": "gulf-view",
+      "name": "US 19 & Gulf View Mall",
+      "lat": 28.2942316279,
+      "lon": -82.7113881865,
+      "lines": ["16", "19", "25"],
+      "platformIds": ["1291"],
+      "departureRouteIds": ["16", "19", "24", "25"]
+    },
+    {
+      "id": "us19-moog",
+      "schematicId": "us19-moog",
+      "name": "US 19 & Moog Rd",
+      "lat": 28.2104312723,
+      "lon": -82.7392542712,
+      "lines": ["19", "541"],
+      "platformIds": ["1243", "1315", "1316"],
+      "departureRouteIds": ["18", "19", "541"]
+    },
+    {
+      "id": "1263",
+      "schematicId": "us19-ridge",
+      "name": "US 19 & Ridge Rd",
+      "lat": 28.281322,
+      "lon": -82.716572,
+      "lines": ["16", "19"],
+      "platformIds": ["1263"],
+      "departureRouteIds": ["16", "19"]
+    },
+    {
+      "id": "us19-south",
+      "schematicId": "us19-south",
+      "name": "US 19 & South Rd",
+      "lat": 28.2458880706,
+      "lon": -82.7275348368,
+      "lines": ["14", "19"],
+      "platformIds": ["1253", "1304"],
+      "departureRouteIds": ["14", "19"]
+    },
+    {
+      "id": "us19-sr52",
+      "schematicId": "us19-sr52",
+      "name": "US 19 & SR 52",
+      "lat": 28.328819,
+      "lon": -82.6995,
+      "lines": ["21"],
+      "platformIds": ["1279", "1370"],
+      "departureRouteIds": ["19", "21"]
+    },
+    {
+      "id": "us19-sr54",
+      "schematicId": "us19-sr54",
+      "name": "US 19 & SR 54",
+      "lat": 28.2191046763,
+      "lon": -82.7360442393,
+      "lines": ["18", "19"],
+      "platformIds": ["1245", "1312", "1313"],
+      "departureRouteIds": ["18", "19", "541"]
+    },
+    {
+      "id": "1658",
+      "schematicId": "us301-sumner",
+      "name": "US 301 & Sumner Ave",
+      "lat": 28.370174,
+      "lon": -82.189164,
+      "lines": ["31"],
+      "platformIds": ["1658"],
+      "departureRouteIds": ["30", "31"]
+    },
+    {
+      "id": "gov",
+      "schematicId": "gov",
+      "name": "West Pasco Government Center",
+      "lat": 28.2683200187,
+      "lon": -82.6705398687,
+      "lines": ["23", "24"],
+      "platformIds": ["2108", "2200"],
+      "departureRouteIds": ["23", "24"]
+    },
+    {
+      "id": "1907",
+      "schematicId": "wiregrass",
+      "name": "Wiregrass Park and Ride",
+      "lat": 28.191127,
+      "lon": -82.349387,
+      "lines": ["541", "542"],
+      "platformIds": ["1907"],
+      "departureRouteIds": ["541", "542"]
+    },
+    {
+      "id": "1991",
+      "schematicId": "zephyrhills",
+      "name": "Zephyrhills Downtown Transfer Station",
+      "lat": 28.2346873507,
+      "lon": -82.1817870208,
+      "lines": ["30", "35", "542"],
+      "platformIds": ["1991"],
+      "departureRouteIds": ["30", "35", "542"]
+    }
+  ]
+}

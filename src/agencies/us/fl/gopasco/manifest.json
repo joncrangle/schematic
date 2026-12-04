@@ -1,0 +1,170 @@
+{
+  "id": "gopasco",
+  "name": "GoPasco",
+  "shortName": "GoPasco",
+  "serviceArea": "Pasco County, Florida",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 28.1861,
+      "maxLat": 28.39,
+      "minLon": -82.7395,
+      "maxLon": -82.1845
+    },
+    {
+      "minLat": 28.1414,
+      "maxLat": 28.47,
+      "minLon": -82.7583,
+      "maxLon": -82.165
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "GoPasco, Pasco County Public Transportation",
+    "url": "https://www.pascocountyfl.net/services/gopasco/guide_to_ride/index.php",
+    "license": "No explicit transit data licence or reuse refusal was found for GoPasco's static GTFS, real-time feeds or service alerts. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Universal Plaza",
+      "lat": 28.2098694542,
+      "lon": -82.7406605687
+    },
+    {
+      "name": "Zephyrhills Downtown Transfer Station",
+      "lat": 28.2346873507,
+      "lon": -82.1817870208
+    }
+  ],
+  "popularSurfaceRoutes": ["14", "19", "23", "24", "30", "541"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "GoPasco GTFS",
+        "url": "https://gopasco.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "gopasco-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004C97",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "541": "54W",
+    "542": "54E"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfs-rt.myavail.cloud/GtfsProtoBuf?FeedLabel=GoPasco&FeedType=VehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfs-rt.myavail.cloud/GtfsProtoBuf?FeedLabel=GoPasco&FeedType=TripUpdates",
+        "format": "protobuf",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfs-rt.myavail.cloud/GtfsProtoBuf?FeedLabel=GoPasco&FeedType=Alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "14",
+      "16",
+      "18",
+      "19",
+      "21",
+      "23",
+      "24",
+      "25",
+      "30",
+      "31",
+      "35",
+      "41",
+      "541",
+      "542"
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "routes cancelled",
+            "service cancelled",
+            "not running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
