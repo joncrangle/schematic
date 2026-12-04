@@ -29,6 +29,7 @@ import {
   servesAny,
   stationRoutes,
   type StationRoutes,
+  wholeRoutes,
 } from "~/domain/stationAlerts";
 import type { RouteNaming } from "~/domain/riderNames";
 
@@ -984,10 +985,11 @@ export function deriveMapProjection(
         markStation(stationId, severity);
       }
       // A route stated whole beside other stops reaches stations the notice never names.
-      if (alert.wholeRouteIds) {
+      const whole = alert.scope === "station" ? wholeRoutes(alert) : (alert.wholeRouteIds ?? []);
+      if (whole.length > 0) {
         served ??= servedRoutes(topology, naming);
         for (const [stationId, routes] of served)
-          if (servesAny(routes, alert.wholeRouteIds)) markStation(stationId, severity);
+          if (servesAny(routes, whole)) markStation(stationId, severity);
       }
     }
     if (alert.severity === "normal") continue;

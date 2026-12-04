@@ -171,6 +171,18 @@ export function alertTargetRoutes(
   return [...(alert.affectedLineIds ?? []), ...(alert.affectedRouteIds ?? [])];
 }
 
+/** The stations a notice names itself, leaving out those only a span runs through. */
+export function alertNamedStationReferences(
+  alert: Pick<AgencyAlert, "affectedStations" | "fromStation" | "toStation" | "targets">,
+): readonly AgencyStationReference[] {
+  return [
+    ...(alert.fromStation ? [alert.fromStation] : []),
+    ...(alert.toStation ? [alert.toStation] : []),
+    ...(alert.affectedStations ?? []),
+    ...(alert.targets ?? []).flatMap((target) => (target.station ? [target.station] : [])),
+  ];
+}
+
 export function alertStationReferences(
   alert: Pick<
     AgencyAlert,
@@ -178,10 +190,7 @@ export function alertStationReferences(
   >,
 ): readonly AgencyStationReference[] {
   return [
-    ...(alert.fromStation ? [alert.fromStation] : []),
-    ...(alert.toStation ? [alert.toStation] : []),
-    ...(alert.affectedStations ?? []),
-    ...(alert.targets ?? []).flatMap((target) => (target.station ? [target.station] : [])),
+    ...alertNamedStationReferences(alert),
     ...(alert.copyStationScopes ?? []).flatMap((scope) => (scope.span ? [scope.station] : [])),
   ];
 }
@@ -305,8 +314,33 @@ export function alertNamedRoutes(
   ];
 }
 
+/** The lines and routes a segment notice that names none runs along. */
+function unnamedSpanRoutes(
+  alert: Pick<
+    AgencyAlert,
+    "kind" | "scope" | "affectedLineIds" | "affectedRouteIds" | "targets" | "copyStationScopes"
+  >,
+): readonly string[] {
+  if (alert.scope !== "segment" || alert.kind === "accessibility") return [];
+  if (alertNamedRoutes(alert).length > 0) return [];
+  return [
+    ...new Set(
+      (alert.copyStationScopes ?? []).flatMap((scope) =>
+        scope.span ? (scope.routeIds ?? []) : [],
+      ),
+    ),
+  ];
+}
+
+/** The lines a notice affects: those it names, or those its span runs along where it names none. */
+export function alertRunLines(alert: Parameters<typeof unnamedSpanRoutes>[0]): readonly string[] {
+  return [...(alert.affectedLineIds ?? []), ...unnamedSpanRoutes(alert)];
+}
+
 /** Routes stated on their own, by a selector, a merged copy, or an undrawn span. */
-function wholeRoutes(alert: Pick<AgencyAlert, "targets" | "wholeRouteIds">): readonly string[] {
+export function wholeRoutes(
+  alert: Pick<AgencyAlert, "targets" | "wholeRouteIds">,
+): readonly string[] {
   return [
     ...(alert.targets ?? []).flatMap((target) => (target.station ? [] : (target.routeId ?? []))),
     ...(alert.wholeRouteIds ?? []),

@@ -19,7 +19,9 @@ import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import {
   alertDisplayStationReferences,
   alertStationKey,
-  alertStationReferences,
+  alertNamedRoutes,
+  alertNamedStationReferences,
+  alertRunLines,
   closedStationCard,
   equipmentTitleClosures,
   routeWideRoutes,
@@ -504,8 +506,10 @@ export function doesAlertMatchSubscription(
   sub: PushSubscriptionRecord,
   agencyId: string,
   routeIdNormalization?: RouteIdNormalization,
+  naming?: RouteNaming,
+  drawnLineNames?: ReadonlyMap<string, string>,
 ): AlertMatchResult {
-  const lineId = alert.affectedLineIds?.find((id) =>
+  const lineId = alertRunLines(alert).find((id) =>
     sub.favouriteLines.some(
       (favourite) => favourite.agencyId === agencyId && favourite.lineId === id,
     ),
@@ -526,9 +530,25 @@ export function doesAlertMatchSubscription(
     return { matches: true, lineId };
   }
 
+  const spanMatch = (favourites: PushSubscriptionRecord["favouriteStations"]) =>
+    matchSpanStations(alert, sub, favourites, {
+      agencyId,
+      routeIdNormalization,
+      naming,
+      drawnLineNames,
+    });
+  // A station a notice naming no route names is recorded under the line its span runs along there.
+  const namedMatch = (
+    favourite: PushSubscriptionRecord["favouriteStations"][number],
+  ): AlertMatchResult =>
+    (alertNamedRoutes(alert).length === 0 ? spanMatch([favourite]) : undefined) ?? {
+      matches: true,
+      lineId: firstAffectedLineId,
+    };
+
   // 2. Match station references or explicit station mentions in prose.
   if (sub.favouriteStations.length > 0) {
-    const stationReferences = alertStationReferences(alert);
+    const stationReferences = alertNamedStationReferences(alert);
     // Fully resolved station identities are authoritative. Only unresolved or
     // absent references need prose recovery, such as a JSON header prefix.
     const hasCanonicalStationTargets =
@@ -536,17 +556,23 @@ export function doesAlertMatchSubscription(
     for (const favourite of sub.favouriteStations) {
       if (favourite.agencyId !== agencyId) continue;
       if (stationReferences.some((station) => station.stationName === favourite.stationName)) {
-        return { matches: true, lineId: lineId ?? firstAffectedLineId };
+        return namedMatch(favourite);
       }
       if (hasCanonicalStationTargets) continue;
       const regex = stationPattern(favourite.stationName);
       if (regex.test(alert.title) || (alert.description && regex.test(alert.description))) {
-        return { matches: true, lineId: lineId ?? firstAffectedLineId };
+        return namedMatch(favourite);
       }
     }
   }
 
-  // 3. Surface route match
+  // 3. Stations a span only runs through, ahead of routes the span may not run along there.
+  const through = spanMatch(
+    sub.favouriteStations.filter((favourite) => favourite.agencyId === agencyId),
+  );
+  if (through) return through;
+
+  // 4. Surface route match
   if (sub.favouriteSurfaceRoutes.length > 0) {
     for (const favourite of sub.favouriteSurfaceRoutes) {
       if (favourite.agencyId !== agencyId) continue;
@@ -562,6 +588,63 @@ export function doesAlertMatchSubscription(
   }
 
   return { matches: false };
+}
+
+/**
+ * Followers of stations a span runs through, recorded under a surface route they follow that
+ * runs along it there, else under the line or route the span itself runs along.
+ */
+function matchSpanStations(
+  alert: AgencyAlert,
+  sub: PushSubscriptionRecord,
+  favourites: PushSubscriptionRecord["favouriteStations"],
+  {
+    agencyId,
+    routeIdNormalization,
+    naming,
+    drawnLineNames,
+  }: {
+    readonly agencyId: string;
+    readonly routeIdNormalization: RouteIdNormalization | undefined;
+    readonly naming: RouteNaming | undefined;
+    readonly drawnLineNames: ReadonlyMap<string, string> | undefined;
+  },
+): AlertMatchResult | undefined {
+  const through = favourites.flatMap(({ stationName }) => {
+    const scopes = (alert.copyStationScopes ?? []).filter(
+      (scope) => scope.span && scope.station.stationName === stationName,
+    );
+    return scopes.length > 0 ? [scopes.flatMap((scope) => scope.routeIds ?? [])] : [];
+  });
+  if (through.length === 0) return undefined;
+  const along = through.flat();
+  const isAlong = (routes: readonly string[], id: string) => {
+    const key = canonicalAlertRouteId(id, naming);
+    return routes.some((route) => route === id || canonicalAlertRouteId(route, naming) === key);
+  };
+  const named = alertNamedRoutes(alert);
+  const followed = sub.favouriteSurfaceRoutes.find(
+    (favourite) =>
+      favourite.agencyId === agencyId &&
+      (named.length === 0
+        ? along.includes(favourite.routeId)
+        : isAlong(along, favourite.routeId) &&
+          matchAlertsForSubscribedRoute(favourite.routeId, [alert], routeIdNormalization).length >
+            0),
+  );
+  if (followed) return { matches: true, routeId: followed.routeId };
+  const first = through.find((routes) => routes.length > 0) ?? [];
+  if (named.length === 0) {
+    const [target] = first;
+    if (!target) return { matches: true };
+    return drawnLineNames?.has(target) === false
+      ? { matches: true, routeId: target }
+      : { matches: true, lineId: target };
+  }
+  const lineId = alert.affectedLineIds?.find((id) => isAlong(first, id));
+  if (lineId) return { matches: true, lineId };
+  const routeId = named.find((id) => isAlong(first, id));
+  return routeId ? { matches: true, routeId } : { matches: true };
 }
 
 /** The lines and routes each reading of a notice leaves unbounded by a stop. */
@@ -592,8 +675,16 @@ function matchRiderAlert(
   routeIdNormalization: RouteIdNormalization | undefined,
   naming: RouteNaming | undefined,
   placement: () => ReturnType<typeof placeStations>,
+  drawnLineNames: ReadonlyMap<string, string> | undefined,
 ): AlertMatchResult {
-  const named = doesAlertMatchSubscription(alert, sub, agencyId, routeIdNormalization);
+  const named = doesAlertMatchSubscription(
+    alert,
+    sub,
+    agencyId,
+    routeIdNormalization,
+    naming,
+    drawnLineNames,
+  );
   if (named.matches) return named;
   const followed = sub.favouriteStations.filter((favourite) => favourite.agencyId === agencyId);
   if (followed.length === 0) return named;
@@ -681,7 +772,7 @@ function deliveryTargetStillPresent(
     if (delivery.lineId) {
       const lineId = normalizeIncidentId(delivery.lineId);
       if (
-        alert.affectedLineIds?.some((candidate) => normalizeIncidentId(candidate) === lineId) ||
+        alertRunLines(alert).some((candidate) => normalizeIncidentId(candidate) === lineId) ||
         (match.lineId !== undefined && normalizeIncidentId(match.lineId) === lineId)
       ) {
         return true;
@@ -719,7 +810,7 @@ function alertReachesTarget(
   if (alert.scope === "network" && alert.kind !== "accessibility") return true;
   const names = (ids: readonly string[] | undefined, id: string) =>
     ids?.some((candidate) => normalizeIncidentId(candidate) === normalizeIncidentId(id)) === true;
-  if (lineId) return names(alert.affectedLineIds, lineId);
+  if (lineId) return names(alertRunLines(alert), lineId);
   if (!routeId) return false;
   if (names(alert.affectedRouteIds, routeId)) return true;
   // A held notice may be upcoming, which the route matcher would otherwise skip.
@@ -1635,6 +1726,7 @@ export function createLiveAlertEvaluatorService(
                 evaluationOptions.routeIdNormalization,
                 evaluationOptions.routeNaming,
                 placement,
+                evaluationOptions.drawnLineNames,
               );
             // A route row may come from a followed station, so one on the route keeps it.
             const isStillFollowed = (row: AlertDeliveryRecord, sub: PushSubscriptionRecord) =>
