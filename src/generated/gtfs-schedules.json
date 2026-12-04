@@ -10576,7 +10576,7 @@
       }
     },
     "stanislaus-regional-transit": {
-      "sourceHash": "b9e324e876093ca0ec0dfef5fdbbdb80a86f0a6d27b2ca98e63aef186a063959",
+      "sourceHash": "d937999782f1a49457ecf0928747f865285f8b858f91b98592c7bee2e107af08",
       "serviceDates": {
         "from": "20261125",
         "to": "20270630"
@@ -10926,6 +10926,12 @@
           {
             "hash": "c3f8b16de028bf524bf19c6f5ea57bb7197cf35d20380cfb7ce37b4e244f986f",
             "bytes": 14164
+          }
+        ],
+        "100": [
+          {
+            "hash": "11b63e1d4ac7be32e6458855e1e0ce8341971dfb9594a722abccccd3b0f54b1d",
+            "bytes": 4126
           }
         ],
         "290": [
