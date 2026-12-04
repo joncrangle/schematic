@@ -121,11 +121,10 @@
   },
   "alerts": [
     {
-      "type": "gtfs-rt",
-      "url": "https://stanrta.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
-      "format": "protobuf",
-      "language": "en",
-      "emptyIsStale": true
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://stanrta.rideralerts.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en"
     }
   ],
   "alertInterpretation": {
