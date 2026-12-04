@@ -83,11 +83,10 @@
   },
   "alerts": [
     {
-      "type": "gtfs-rt",
-      "url": "https://gtfs-rt.myavail.cloud/GtfsProtoBuf?FeedLabel=GoPasco&FeedType=Alerts",
-      "format": "protobuf",
-      "language": "en",
-      "emptyIsStale": true
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://gopasco.rideralerts.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en"
     }
   ],
   "alertInterpretation": {
