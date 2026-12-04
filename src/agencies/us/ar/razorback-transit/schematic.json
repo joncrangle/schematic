@@ -9,11 +9,11 @@
       "points": [
         {
           "x": 640,
-          "y": 450
+          "y": 520
         },
         {
           "x": 640,
-          "y": 150
+          "y": 240
         }
       ]
     },
@@ -24,15 +24,15 @@
       "points": [
         {
           "x": 640,
-          "y": 450
+          "y": 520
         },
         {
-          "x": 1000,
-          "y": 450
+          "x": 860,
+          "y": 520
         },
         {
-          "x": 1000,
-          "y": 200
+          "x": 860,
+          "y": 160
         }
       ]
     },
@@ -42,20 +42,20 @@
       "color": "#E53935",
       "points": [
         {
-          "x": 760,
-          "y": 650
+          "x": 740,
+          "y": 620
         },
         {
-          "x": 1040,
-          "y": 650
+          "x": 920,
+          "y": 620
         },
         {
-          "x": 1040,
-          "y": 200
+          "x": 920,
+          "y": 220
         },
         {
-          "x": 1000,
-          "y": 200
+          "x": 860,
+          "y": 160
         }
       ]
     },
@@ -66,11 +66,11 @@
       "points": [
         {
           "x": 640,
-          "y": 450
+          "y": 520
         },
         {
-          "x": 300,
-          "y": 450
+          "x": 480,
+          "y": 360
         }
       ]
     },
@@ -81,15 +81,19 @@
       "points": [
         {
           "x": 640,
-          "y": 450
+          "y": 520
         },
         {
-          "x": 500,
-          "y": 590
+          "x": 420,
+          "y": 520
         },
         {
-          "x": 260,
-          "y": 590
+          "x": 300,
+          "y": 400
+        },
+        {
+          "x": 220,
+          "y": 400
         }
       ]
     },
@@ -100,11 +104,11 @@
       "points": [
         {
           "x": 640,
-          "y": 450
+          "y": 520
         },
         {
-          "x": 640,
-          "y": 800
+          "x": 440,
+          "y": 720
         }
       ]
     }
@@ -114,11 +118,11 @@
       "id": "union-station",
       "name": "Union Station",
       "x": 640,
-      "y": 450,
+      "y": 520,
       "lines": ["5239", "5240", "5241", "5242", "5243"],
       "label": {
-        "x": 658,
-        "y": 418,
+        "x": 660,
+        "y": 492,
         "anchor": "start"
       }
     },
@@ -126,11 +130,11 @@
       "id": "fair-park",
       "name": "Fair Park",
       "x": 640,
-      "y": 150,
+      "y": 240,
       "lines": ["5239"],
       "label": {
         "x": 665,
-        "y": 150,
+        "y": 240,
         "anchor": "start"
       },
       "terminal": true
@@ -138,12 +142,12 @@
     {
       "id": "nwa-mall",
       "name": "NWA Mall",
-      "x": 1000,
-      "y": 200,
+      "x": 860,
+      "y": 160,
       "lines": ["5240", "9387"],
       "label": {
-        "x": 1000,
-        "y": 170,
+        "x": 860,
+        "y": 130,
         "anchor": "middle"
       },
       "terminal": true
@@ -151,12 +155,12 @@
     {
       "id": "harmon-garage",
       "name": "Harmon Garage",
-      "x": 760,
-      "y": 650,
+      "x": 740,
+      "y": 620,
       "lines": ["9387"],
       "label": {
-        "x": 760,
-        "y": 620,
+        "x": 740,
+        "y": 652,
         "anchor": "middle"
       },
       "terminal": true
@@ -164,12 +168,12 @@
     {
       "id": "porter-deane",
       "name": "Porter & Deane",
-      "x": 300,
-      "y": 450,
+      "x": 480,
+      "y": 360,
       "lines": ["5241"],
       "label": {
-        "x": 300,
-        "y": 420,
+        "x": 480,
+        "y": 330,
         "anchor": "middle"
       },
       "terminal": true
@@ -177,12 +181,12 @@
     {
       "id": "the-links",
       "name": "The Links",
-      "x": 260,
-      "y": 590,
+      "x": 220,
+      "y": 400,
       "lines": ["5242"],
       "label": {
-        "x": 260,
-        "y": 625,
+        "x": 220,
+        "y": 370,
         "anchor": "middle"
       },
       "terminal": true
@@ -190,13 +194,13 @@
     {
       "id": "walmart-mlk",
       "name": "Walmart (MLK)",
-      "x": 640,
-      "y": 800,
+      "x": 440,
+      "y": 720,
       "lines": ["5243"],
       "label": {
-        "x": 665,
-        "y": 800,
-        "anchor": "start"
+        "x": 415,
+        "y": 720,
+        "anchor": "end"
       },
       "terminal": true
     }
@@ -212,13 +216,62 @@
   "stationAliases": {
     "Harmon Garage- Harmon Ave Entrance": "harmon-garage"
   },
-  "badges": [],
+  "badges": [
+    {
+      "line": "5239",
+      "num": "21",
+      "x": 672,
+      "y": 380,
+      "color": "#6BAED6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5240",
+      "num": "26",
+      "x": 828,
+      "y": 330,
+      "color": "#AD0101",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9387",
+      "num": "27",
+      "x": 953,
+      "y": 420,
+      "color": "#E53935",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5241",
+      "num": "33",
+      "x": 583,
+      "y": 417,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5242",
+      "num": "35",
+      "x": 510,
+      "y": 553,
+      "color": "#AB7F57",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5243",
+      "num": "44",
+      "x": 563,
+      "y": 643,
+      "color": "#8A2BE2",
+      "textColor": "#FFFFFF"
+    }
+  ],
   "viewport": {
     "bounds": {
-      "minX": 180,
-      "maxX": 1100,
+      "minX": 150,
+      "maxX": 1000,
       "minY": 100,
-      "maxY": 850
+      "maxY": 780
     },
     "minZoom": 0.6,
     "maxZoom": 5
@@ -226,12 +279,12 @@
   "geoProjection": {
     "refLonWest": -94.2148,
     "refLonEast": -94.1487,
-    "refXWest": 260,
-    "refXEast": 1000,
+    "refXWest": 282,
+    "refXEast": 911,
     "refLatNorth": 36.1275,
     "refLatSouth": 36.0508,
-    "refYNorth": 200,
-    "refYSouth": 800
+    "refYNorth": 91,
+    "refYSouth": 678
   },
   "stationIndex": [
     {
@@ -242,7 +295,7 @@
       "lon": -94.180678,
       "lines": ["5239"],
       "platformIds": ["149494"],
-      "departureRouteIds": ["5239"]
+      "departureRouteIds": ["5239", "5986"]
     },
     {
       "id": "149520",
@@ -252,7 +305,7 @@
       "lon": -94.172579075,
       "lines": ["9387"],
       "platformIds": ["149520"],
-      "departureRouteIds": ["5694", "6014", "9386", "9387"]
+      "departureRouteIds": ["5694", "6010", "6014", "9386", "9387"]
     },
     {
       "id": "149585",
@@ -262,7 +315,7 @@
       "lon": -94.148739,
       "lines": ["5240", "9387"],
       "platformIds": ["149585"],
-      "departureRouteIds": ["5240", "9386", "9387"]
+      "departureRouteIds": ["5240", "5987", "9386", "9387"]
     },
     {
       "id": "151184",
@@ -272,7 +325,7 @@
       "lon": -94.19285,
       "lines": ["5241"],
       "platformIds": ["151184"],
-      "departureRouteIds": ["5241"]
+      "departureRouteIds": ["5241", "5988"]
     },
     {
       "id": "149611",
@@ -282,7 +335,7 @@
       "lon": -94.214792,
       "lines": ["5242"],
       "platformIds": ["149611"],
-      "departureRouteIds": ["5242"]
+      "departureRouteIds": ["5242", "5989"]
     },
     {
       "id": "149617",
@@ -300,6 +353,13 @@
         "5242",
         "5243",
         "5244",
+        "5978",
+        "5986",
+        "5987",
+        "5988",
+        "5989",
+        "5991",
+        "6010",
         "6014",
         "7343",
         "8007",
@@ -314,7 +374,7 @@
       "lon": -94.20303,
       "lines": ["5243"],
       "platformIds": ["149624"],
-      "departureRouteIds": ["5243", "8007"]
+      "departureRouteIds": ["5243", "5978", "8007"]
     }
   ]
 }
