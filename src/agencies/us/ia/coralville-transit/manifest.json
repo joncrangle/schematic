@@ -1,0 +1,181 @@
+{
+  "id": "coralville-transit",
+  "name": "Coralville Transit",
+  "shortName": "CVT",
+  "serviceArea": "Coralville, Iowa",
+  "brandColor": "#0172B2",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ia"
+  },
+  "bounds": [
+    {
+      "minLat": 41.66,
+      "maxLat": 41.7,
+      "minLon": -91.615,
+      "maxLon": -91.534
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Coralville Transit (City of Coralville)",
+    "url": "https://www.coralville.org/80/Transit-Parking",
+    "license": "No explicit open-data licence or reuse terms were found for the City of Coralville's GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Interchange",
+      "lat": 41.660401,
+      "lon": -91.534688
+    },
+    {
+      "name": "Coral Ridge Mall",
+      "lat": 41.690131,
+      "lon": -91.600564
+    }
+  ],
+  "popularSurfaceRoutes": ["4938", "4934", "4932", "4939"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Coralville Transit GTFS",
+        "url": "https://cvtransit.syncromatics.com/gtfs",
+        "cacheFileName": "coralville-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0172B2",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "4932": "23",
+    "4934": "20",
+    "4938": "21",
+    "4939": "24",
+    "5018": "25"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://cvtransit.syncromatics.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://cvtransit.syncromatics.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "scheduleOnlyPredictions": "drop-untracked",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://cvtransit.syncromatics.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["20", "21", "23", "24"],
+    "routeLineMap": {
+      "4934": "20",
+      "4938": "21",
+      "4932": "23",
+      "4939": "24",
+      "5018": "24"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

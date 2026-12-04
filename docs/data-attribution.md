@@ -30,6 +30,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | CobbLinc | [CobbLinc (Cobb County, GA)](<https://www.cobbcounty.gov/transportation/cobblinc>) | Published by CobbLinc (Cobb County, GA). No explicit open-data licence was found. |
 | Codiac Transpo | [Codiac Transpo / City of Moncton](<https://www.codiactranspo.ca/>) | Official City transit data and TripSpark MyRide. No explicit reuse licence was found for the live API; attribution is provided on a best-effort basis. |
 | BC Transit Comox Valley | [BC Transit Comox Valley](<https://www.bctransit.com/comox-valley/>) | BC Transit Open Data Terms of Use |
+| Coralville Transit | [Coralville Transit (City of Coralville)](<https://www.coralville.org/80/Transit-Parking>) | No explicit open-data licence or reuse terms were found for the City of Coralville's GTFS and real-time feeds. |
 | Cornwall Transit | [Cornwall Transit / City of Cornwall](<https://www.cornwall.ca/en/government-council/opendata/>) | Contains information licensed under the Open Government Licence – City of Cornwall. |
 | BC Transit Cowichan Valley | [BC Transit Cowichan Valley](<https://www.bctransit.com/cowichan-valley/>) | BC Transit Open Data Terms of Use |
 | BC Transit Creston Valley | [BC Transit Creston Valley](<https://www.bctransit.com/creston-valley/>) | BC Transit Open Data Terms of Use |
