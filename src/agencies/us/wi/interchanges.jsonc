@@ -9,9 +9,7 @@
       {
         "agencyId": "ryde-racine",
         "stationName": "Amtrak Station",
-        "feedStopIds": [
-          "7300"
-        ]
+        "stationId": "amtrak-station"
       },
       {
         "agencyId": "amtrak",

@@ -14,32 +14,38 @@
     {
       "minLat": 42.6914,
       "maxLat": 42.7653,
-      "minLon": -87.8643,
-      "maxLon": -87.7837
+      "minLon": -87.8715,
+      "maxLon": -87.7815
     },
     {
-      "minLat": 42.6818,
-      "maxLat": 42.7047,
-      "minLon": -87.9597,
-      "maxLon": -87.7818
+      "minLat": 42.7652,
+      "maxLat": 42.7869,
+      "minLon": -87.81,
+      "maxLon": -87.7815
     },
     {
-      "minLat": 42.7319,
-      "maxLat": 42.7864,
-      "minLon": -87.9597,
-      "maxLon": -87.7818
+      "minLat": 42.6815,
+      "maxLat": 42.6915,
+      "minLon": -87.8115,
+      "maxLon": -87.796
     },
     {
-      "minLat": 42.7048,
-      "maxLat": 42.7318,
-      "minLon": -87.9597,
-      "maxLon": -87.9247
+      "minLat": 42.6857,
+      "maxLat": 42.6915,
+      "minLon": -87.8426,
+      "maxLon": -87.8355
     },
     {
-      "minLat": 42.7048,
-      "maxLat": 42.7318,
-      "minLon": -87.8879,
-      "maxLon": -87.7818
+      "minLat": 42.7062,
+      "maxLat": 42.7215,
+      "minLon": -87.914,
+      "maxLon": -87.8714
+    },
+    {
+      "minLat": 42.7145,
+      "maxLat": 42.7274,
+      "minLon": -87.96,
+      "maxLon": -87.914
     }
   ],
   "cityPresets": [
@@ -49,7 +55,7 @@
       "lon": -87.797152
     }
   ],
-  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "7", "30", "86"],
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "7", "20", "30", "86"],
   "modes": ["bus"],
   "stationService": {
     "routeType": "bus"
@@ -78,12 +84,14 @@
         "kind": "vehicle_positions",
         "url": "https://racine.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
         "format": "protobuf",
+        "tripDirectionSource": "static",
         "pollIntervalSeconds": 30
       },
       {
         "kind": "trip_updates",
         "url": "https://racine.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
         "format": "protobuf",
+        "tripDirectionSource": "static",
         "scheduleOnlyPredictions": "drop",
         "pollIntervalSeconds": 30
       }
@@ -100,6 +108,6 @@
     }
   ],
   "alertInterpretation": {
-    "lineIds": ["1", "2", "3", "4", "5", "7", "30", "86"]
+    "lineIds": ["1", "2", "3", "4", "5", "7", "20", "27", "30", "86"]
   }
 }

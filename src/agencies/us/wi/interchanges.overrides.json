@@ -3,7 +3,11 @@
     {
       "id": "ryde-racine-amtrak-sturtevant",
       "endpoints": [
-        { "agencyId": "ryde-racine", "stationName": "Amtrak Station", "feedStopIds": ["7300"] },
+        {
+          "agencyId": "ryde-racine",
+          "stationId": "amtrak-station",
+          "stationName": "Amtrak Station"
+        },
         { "agencyId": "amtrak", "stationName": "Sturtevant Amtrak Station", "feedStopIds": ["SVT"] }
       ]
     }
