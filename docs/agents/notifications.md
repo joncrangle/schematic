@@ -352,6 +352,31 @@ subscriber whatever the number of favourites or lines, records no line or route,
 and uses the generic target. These sends spend the same query budget as any
 other, so a large recipient set drains over successive ticks.
 
+**Station follows hear route-wide notices.** A severe `line` or `route` notice,
+a severe merged copy of that scope, or a route a severe `station` notice selects
+without a stop, pushes to a rider following a station that one of those lines or
+routes serves, drawn or not. The station data must list it
+there as a drawn line or boarding route, directly or through the manifest's
+`routeLineMap`, and entries sharing a station ID count as one station. Stations
+such a notice names do not narrow it. Accessibility notices are excluded, and so
+is a notice whose title alone names a station's equipment, which pushes as that
+station's card reads (below). Other stop, segment and trips-only notices reach a
+station follow only as they did by name.
+A rider whose line, station reference or surface route already matches gets only
+that push. Otherwise the row records the first serving line, or else route, and
+the push dedupes, is owed, is held and clears as a line or route follower's does.
+A route row stays followed while the rider follows a station that may be on the
+route. A row with no line or route also waits, and is never closed silently for
+it, while such a notice is severe at a followed station, and counts a current one
+for its all-clear's wording. Rows with a line or route do not wait for another
+line's or route's notice at a followed station.
+
+**A closed card holds the all-clear.** While the card of a followed station a row
+speaks for reads "No Service", whatever notices close it, the row waits. It
+speaks for every followed station, unless its line or route is itself a
+favourite, which rules out a station the data lists apart from it.
+Trips-only and rule-raised rows do not wait this way.
+
 **Trips-only notices give way.** A notice that names only trips has an incident
 key ending `-t`. Its rows are therefore recognisable, and it never deduplicates
 a route's own notice. Its pushes, all-clears and ledger writes are queued until
@@ -457,7 +482,7 @@ the alert ID as `title:<id>` under an incident key ending `-title`, so it never
 replaces or suppresses another row, and never holds or closes another row's
 all-clear. The usual holds still apply to its own all-clear, which also waits
 while the card of any station the rider follows reads "No Service", whatever
-notices close it. It is never owed: a later read tries again while the card still
+line it records. It is never owed: a later read tries again while the card still
 reads "No Service".
 
 A rejected station send reaches the rider's other pushes only through a push
@@ -529,18 +554,20 @@ A complete live read holds a delivered row, sending no all-clear and keeping it
 - A severe notice or severe copy reaches a station the row speaks for, whatever
   lines or routes it names. See below.
 
-A favourited line or route speaks for every station the agency's station data
-lists on it, by drawn line, boarding route, or the line the manifest's
-`routeLineMap` gives a boarding route. A followed station counts unless
-that data lists both the station and the target, apart. It always counts for a
-row whose line or route is not itself a favourite, because such a row records
-only the first line its station notice named. A row with no line or route speaks
-for every favourite. A followed station is matched by its references or, as for a
-push, by name in the text; other stations only by their references. The hold
-reads the current notices alone, so it ends on the first complete read where no
-severe notice reaches any of those stations, and rows for one target then send
-one all-clear. It never closes a row, and it keeps no row past its notice: the
-eight-day close-out for recipients who can never be notified still applies.
+A row's line or route speaks for every station the agency's station data lists on
+it, by drawn line, boarding route, or the line the manifest's `routeLineMap`
+gives a boarding route, whether the rider follows it or only a station there. A
+station-title row's speaks for them only while it is a favourite. A followed
+station counts unless that data lists both the station and the target, apart. It
+always counts for a row whose line or route is not itself a favourite, because
+such a row may record only the first line its station notice named. A row with no
+line or route speaks for every favourite. A followed station is matched by its
+references or, as for a push, by name in the text; other stations only by their
+references. The hold reads the current notices alone, so it ends on the first
+complete read where no severe notice reaches any of those stations, and rows for
+one target then send one all-clear. It never closes a row, and it keeps no row
+past its notice: the eight-day close-out for recipients who can never be notified
+still applies.
 
 A stop notice that names no route, at a stop the station data does not list, is
 not placed on any route, so a route all-clear does not wait for it unless the
@@ -846,7 +873,8 @@ report status and timing only; the bounded credential check never logs response
 text.
 
 Recovery for a recorded line or route is silent when that target is no longer
-a favourite. Older station-matched deliveries may carry a line ID without the
+a favourite, except for a route row while the rider follows a station that may be
+on the route. Older station-matched deliveries may carry a line ID without the
 station that matched. While any station favourite remains in that agency, those
 line-only rows retain their prior recovery behavior because storage cannot
 identify which station originally matched. Generic rows without a recorded line

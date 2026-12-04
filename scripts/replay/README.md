@@ -90,9 +90,11 @@ Per profile, as tables and JSON (`--json`):
   `empty-source` read, any record published at that time) is severe, active and reaches
   the cleared target: by line or route, by a station placed on it (through boarding routes
   and the manifest's route-to-line map), or because the notice is network-wide, which
-  reaches every target. An all-clear for a line or route the rider no longer follows is
-  not judged, because the hold speaks only for what they follow; it is counted under its
-  own heading. Reported for main, head, and head only.
+  reaches every target. A line or route notice also reaches a target-less all-clear of a
+  rider following a station it serves. An all-clear for a line or route the rider follows
+  neither directly nor through such a station is not judged, because the hold speaks only
+  for what they follow; it is counted under its own heading. Reported for main, head, and
+  head only.
 - **Suspensions lost on head.** Main delivered a wording of a notice to a rider during a
   severe stretch and head never did. Each is filed under the first cause that fits. A
   cause counts only if it is head's own, for that rider and agency, and falls in the span
