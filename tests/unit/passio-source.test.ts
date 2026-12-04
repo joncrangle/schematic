@@ -1,4 +1,7 @@
+import { Effect } from "effect";
 import { describe, expect, it, vi } from "vitest";
+import { makeStationSchematic, makeTestProvider } from "../helpers/agency-fixtures";
+import { encodeFeed, encodeSurfaceVehiclePositionEntity } from "../helpers/gtfs-rt-binary";
 import {
   decodePassioEtas,
   fetchPassioArrivals,
@@ -84,5 +87,274 @@ describe("Passio stop reads", () => {
         { fetch, now: () => now },
       ),
     ).rejects.toThrow();
+  });
+});
+
+describe("Passio stop boards beside GTFS-RT vehicles", () => {
+  const depot = "platform-loop-depot";
+  const market = "platform-market";
+  const loop = makeStationSchematic(["Loop Depot", "Market"], "10");
+  const schematic = {
+    ...loop,
+    stationIndex: loop.stationIndex!.map((entry) => ({ ...entry, departureRouteIds: ["10"] })),
+  };
+  const boardRow = (
+    tripId: string,
+    stopId: string,
+    minutes: number,
+    patch: Record<string, unknown> = {},
+  ) => ({
+    busId: 8,
+    tripId,
+    routeId: "pattern",
+    routeGroupId: "10",
+    etaUtc: now / 1000 + minutes * 60,
+    etaR: String(minutes),
+    created: "2026-11-12 10:00:00",
+    outdated: 0,
+    OOS: 0,
+    error: null,
+    theStop: { stopId, position: 2 },
+    ...patch,
+  });
+  const topology = {
+    agencyId: "sample",
+    generatedAt: now,
+    routes: [
+      {
+        routeId: "10",
+        shortName: "10",
+        longName: "Loop",
+        color: "#123456",
+        textColor: "#ffffff",
+        routeType: "bus" as const,
+        polyline: "",
+        directionId: 0,
+        headsign: "Loop",
+        stops: [depot, market].map((id) => ({ id, code: id, name: id, lat: 43.5, lon: -79.5 })),
+      },
+    ],
+  };
+  const vehicles = encodeFeed(now / 1000, [
+    encodeSurfaceVehiclePositionEntity({
+      entityId: "v",
+      vehicleId: "8",
+      tripId: "a",
+      routeId: "10",
+      latitude: 43.5,
+      longitude: -79.5,
+      timestampSec: now / 1000,
+    }),
+  ]);
+  // Wire documents are cached process-wide, so every case reads its own host.
+  let hosts = 0;
+  function setup(board: unknown) {
+    const host = `https://boards-${++hosts}.example.test`;
+    const provider = makeTestProvider(
+      {
+        modes: ["bus"],
+        stationService: { routeType: "bus" },
+        realtime: {
+          feeds: [
+            { kind: "vehicle_positions", url: `${host}/vehicles`, format: "protobuf" },
+            {
+              kind: "passio_boards",
+              url: `${host}/board`,
+              format: "json",
+              userId: "77",
+              timeZone: "America/Toronto",
+            },
+          ],
+        },
+      },
+      schematic,
+    );
+    const fetch = vi.fn(async (input: string | URL | Request) =>
+      new URL(input instanceof Request ? input.url : input).pathname === "/vehicles"
+        ? new Response(new Uint8Array(vehicles))
+        : board instanceof Response
+          ? board.clone()
+          : new Response(typeof board === "string" ? board : JSON.stringify(board)),
+    );
+    const boardRequests = () =>
+      fetch.mock.calls
+        .map(([input]) => new URL(input instanceof Request ? input.url : input))
+        .filter((url) => url.pathname === "/board");
+    return { provider, fetch, boardRequests };
+  }
+  const stationCards = (
+    provider: ReturnType<typeof makeTestProvider>,
+    context: Parameters<NonNullable<typeof provider.createStationsSource>>[0],
+  ) =>
+    Effect.runPromise(
+      provider.createStationsSource!(context).fetchByIds({
+        stationIds: ["loop-depot", "market"],
+      }),
+    );
+  const times = (card: { arrivals: readonly { times: readonly number[] }[] }) =>
+    card.arrivals.flatMap((group) => group.times).sort();
+
+  it("fills every station card from one request, keeping each time the board prints", async () => {
+    const { provider, fetch, boardRequests } = setup({
+      ETAs: {
+        [depot]: [
+          boardRow("d", depot, 0, { etaUtc: now / 1000 - 5, etaR: 0 }),
+          boardRow("a", depot, 4, { error: ["dwell 4 min"] }),
+          boardRow("b", depot, 1, { etaR: "", eta: "--", error: ["route configuration issue"] }),
+          boardRow("c", depot, 2, { routeGroupId: "99" }),
+        ],
+        [market]: [boardRow("a", market, 6)],
+      },
+    });
+    const cards = await stationCards(provider, { fetch, now: () => now });
+    expect(cards.map((card) => [card.stationName, times(card), card.arrivalsStale])).toEqual([
+      ["Loop Depot", [now + 30000, now + 240000], undefined],
+      ["Market", [now + 360000], undefined],
+    ]);
+    expect(boardRequests().map((url) => url.searchParams.get("stopIds"))).toEqual([
+      `${depot},${market}`,
+    ]);
+  });
+
+  it("keeps a loop departure from its first call and drops the arrival ending a trip", async () => {
+    const { provider, fetch } = setup({
+      ETAs: {
+        [depot]: [
+          boardRow("a", depot, 3, { theStop: { stopId: depot, position: 1 } }),
+          boardRow("b", depot, 2, { theStop: { stopId: depot, position: 5 } }),
+        ],
+      },
+    });
+    const end = { stopId: depot, stopSequence: 5 };
+    const [card] = await stationCards(provider, {
+      fetch,
+      now: () => now,
+      getTripTerminals: () =>
+        Effect.succeed(
+          new Map([
+            ["a", end],
+            ["b", end],
+          ]),
+        ),
+    });
+    expect(times(card!)).toEqual([now + 180000]);
+  });
+
+  it("serves network arrivals from the board and vehicles from the GTFS-RT feed", async () => {
+    const { provider, fetch, boardRequests } = setup({
+      ETAs: {
+        [market]: [boardRow("a", market, 6), boardRow("c", market, 2, { routeGroupId: "99" })],
+      },
+    });
+    const source = provider.createRealtimeSource!({ fetch, now: () => now });
+    const tracking = await Effect.runPromise(
+      source.fetchRealtime(topology, { vehiclesOnly: true, routeIds: new Set(["10"]) }),
+    );
+    expect(boardRequests()).toHaveLength(0);
+    const network = await Effect.runPromise(source.fetchRealtime(topology));
+    expect(tracking.vehicles.map((vehicle) => vehicle.vehicleId)).toEqual(["8"]);
+    expect(network.partial).toBeUndefined();
+    expect(network.arrivals).toMatchObject([
+      { routeId: "10", stopId: market, tripId: "a", predictedTime: now + 360000 },
+    ]);
+  });
+
+  it.each([
+    {
+      name: "a board with no vehicles as an empty result",
+      board: { ETAs: { "0000": [{ eta: "no vehicles", routeId: "", busName: "" }] } },
+      partial: undefined,
+    },
+    {
+      name: "an old observation as a partial read",
+      board: { ETAs: { [market]: [boardRow("a", market, 6, { created: "2026-11-12 09:00:00" })] } },
+      partial: true,
+    },
+  ])("reports $name", async ({ board, partial }) => {
+    const { provider, fetch } = setup(board);
+    const snapshot = await Effect.runPromise(
+      provider.createRealtimeSource!({ fetch, now: () => now }).fetchRealtime(topology),
+    );
+    expect([snapshot.partial, snapshot.arrivals]).toEqual([partial, []]);
+  });
+
+  const readStop = (
+    source: ReturnType<NonNullable<ReturnType<typeof makeTestProvider>["createRealtimeSource"]>>,
+    stopId: string,
+  ) => Effect.runPromise(source.fetchRealtime(topology, { stopIds: new Set([stopId]) }));
+
+  it.each([
+    { name: "a challenge page", board: "<html></html>" },
+    { name: "an error status", board: new Response("busy", { status: 503 }) },
+    { name: "a response with no legible row", board: { ETAs: { [market]: [{ eta: "soon" }] } } },
+  ])("fails a stop read on $name, so callers keep their last departures", async ({ board }) => {
+    const { provider, fetch } = setup(board);
+    const source = provider.createRealtimeSource!({ fetch, now: () => now });
+    await expect(readStop(source, market)).rejects.toThrow(/Passio departure boards/);
+  });
+
+  it("leaves a board that answered with a challenge page alone for one poll", async () => {
+    const { provider, fetch, boardRequests } = setup("<html></html>");
+    let clock = now;
+    const source = provider.createRealtimeSource!({ fetch, now: () => clock });
+    await expect(readStop(source, market)).rejects.toThrow();
+    await expect(readStop(source, depot)).rejects.toThrow();
+    expect(boardRequests()).toHaveLength(1);
+    clock += 31000;
+    await expect(readStop(source, market)).rejects.toThrow();
+    expect(boardRequests()).toHaveLength(2);
+  });
+
+  it("shares one board request between reads of different stops", async () => {
+    const { provider, fetch, boardRequests } = setup({
+      ETAs: { [depot]: [boardRow("a", depot, 4)], [market]: [boardRow("a", market, 6)] },
+    });
+    const source = provider.createRealtimeSource!({
+      fetch,
+      now: () => now,
+      getNetworkStopIds: () => Effect.succeed([market, depot]),
+    });
+    const first = await readStop(source, depot);
+    const second = await readStop(source, market);
+    expect([first, second].map((read) => read.arrivals.map((call) => call.stopId))).toEqual([
+      [depot],
+      [market],
+    ]);
+    expect(boardRequests().map((url) => url.searchParams.get("stopIds"))).toEqual([
+      `${depot},${market}`,
+    ]);
+  });
+
+  it("keeps the legible rows of a board holding a malformed one", async () => {
+    const { provider, fetch } = setup({
+      ETAs: { [market]: [{ eta: "14 min", etaR: "14" }, boardRow("a", market, 6)] },
+    });
+    const read = await readStop(provider.createRealtimeSource!({ fetch, now: () => now }), market);
+    expect([read.partial, read.arrivals.map((call) => call.tripId)]).toEqual([true, ["a"]]);
+  });
+
+  it("joins a negatively signed board trip to its static trip", async () => {
+    const { provider, fetch } = setup({ ETAs: { [market]: [boardRow("-41", market, 6)] } });
+    const read = await readStop(provider.createRealtimeSource!({ fetch, now: () => now }), market);
+    expect(read.arrivals.map((call) => call.tripId)).toEqual(["41"]);
+  });
+
+  it("rejects trip predictions declared beside the board", () => {
+    expect(() =>
+      makeTestProvider({
+        realtime: {
+          feeds: [
+            { kind: "trip_updates", url: "https://example.test/trips", format: "protobuf" },
+            {
+              kind: "passio_boards",
+              url: "https://example.test/board",
+              format: "json",
+              userId: "77",
+              timeZone: "America/Toronto",
+            },
+          ],
+        },
+      }),
+    ).toThrow(/passio_boards/);
   });
 });
