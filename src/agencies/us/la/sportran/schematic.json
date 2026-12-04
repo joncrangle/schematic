@@ -8,8 +8,11 @@
       "color": "#0099CF",
       "points": [
         { "x": 420, "y": 460 },
-        { "x": 470, "y": 510 },
-        { "x": 596, "y": 636 },
+        { "x": 330, "y": 460 },
+        { "x": 300, "y": 490 },
+        { "x": 300, "y": 650 },
+        { "x": 330, "y": 680 },
+        { "x": 578, "y": 680 },
         { "x": 596, "y": 698 }
       ]
     },
@@ -18,20 +21,19 @@
       "name": "Dr. Martin Luther King Jr",
       "color": "#52BD00",
       "points": [
-        { "x": 131, "y": 283 },
-        { "x": 250, "y": 283 },
-        { "x": 330, "y": 370 },
+        { "x": 131, "y": 290 },
+        { "x": 250, "y": 290 },
         { "x": 420, "y": 460 }
       ]
     },
     {
       "id": "5",
       "name": "East Bossier",
-      "color": "#000000",
+      "color": "#6B7280",
       "points": [
         { "x": 932, "y": 262 },
-        { "x": 932, "y": 384 },
-        { "x": 500, "y": 384 }
+        { "x": 932, "y": 380 },
+        { "x": 500, "y": 380 }
       ]
     },
     {
@@ -41,7 +43,7 @@
       "points": [
         { "x": 420, "y": 460 },
         { "x": 540, "y": 460 },
-        { "x": 618, "y": 524 }
+        { "x": 604, "y": 524 }
       ]
     },
     {
@@ -51,8 +53,8 @@
       "points": [
         { "x": 420, "y": 460 },
         { "x": 420, "y": 560 },
-        { "x": 486, "y": 626 },
-        { "x": 486, "y": 757 }
+        { "x": 500, "y": 640 },
+        { "x": 500, "y": 757 }
       ]
     },
     {
@@ -63,7 +65,7 @@
         { "x": 420, "y": 460 },
         { "x": 360, "y": 520 },
         { "x": 360, "y": 620 },
-        { "x": 420, "y": 683 }
+        { "x": 420, "y": 680 }
       ]
     },
     {
@@ -71,7 +73,7 @@
       "name": "Bossier Hub Connector",
       "color": "#937BEA",
       "points": [
-        { "x": 500, "y": 384 },
+        { "x": 500, "y": 380 },
         { "x": 420, "y": 460 }
       ]
     }
@@ -83,15 +85,15 @@
       "x": 420,
       "y": 460,
       "lines": ["1", "3", "11", "14", "15", "41"],
-      "label": { "x": 395, "y": 460, "anchor": "end" }
+      "label": { "x": 420, "y": 420, "anchor": "middle" }
     },
     {
       "id": "bossier-transfer",
       "name": "Bossier Transfer Stop",
       "x": 500,
-      "y": 384,
+      "y": 380,
       "lines": ["5", "41"],
-      "label": { "x": 500, "y": 354, "anchor": "middle" }
+      "label": { "x": 500, "y": 350, "anchor": "middle" }
     },
     {
       "id": "louisiana-downs",
@@ -106,18 +108,18 @@
       "id": "mlk-david-raine",
       "name": "MLK & David Raines",
       "x": 131,
-      "y": 283,
+      "y": 290,
       "lines": ["3"],
-      "label": { "x": 131, "y": 253, "anchor": "middle" },
+      "label": { "x": 131, "y": 260, "anchor": "middle" },
       "terminal": true
     },
     {
       "id": "walmart-knight",
       "name": "Walmart @ Knight St",
-      "x": 618,
+      "x": 604,
       "y": 524,
       "lines": ["11"],
-      "label": { "x": 643, "y": 524, "anchor": "start" },
+      "label": { "x": 629, "y": 524, "anchor": "start" },
       "terminal": true
     },
     {
@@ -132,24 +134,24 @@
     {
       "id": "line-ave-millicent",
       "name": "Line Ave & Millicent Way",
-      "x": 486,
+      "x": 500,
       "y": 757,
       "lines": ["14"],
-      "label": { "x": 511, "y": 757, "anchor": "start" },
+      "label": { "x": 525, "y": 757, "anchor": "start" },
       "terminal": true
     },
     {
       "id": "sw-transfer-hub",
       "name": "SW Transfer Hub",
       "x": 420,
-      "y": 683,
-      "lines": ["15"],
-      "label": { "x": 395, "y": 683, "anchor": "end" },
+      "y": 680,
+      "lines": ["1", "15"],
+      "label": { "x": 420, "y": 712, "anchor": "middle" },
       "terminal": true
     }
   ],
   "sequences": {
-    "1": ["intermodal", "regal-jcpenney"],
+    "1": ["intermodal", "sw-transfer-hub", "regal-jcpenney"],
     "3": ["mlk-david-raine", "intermodal"],
     "5": ["louisiana-downs", "bossier-transfer"],
     "11": ["intermodal", "walmart-knight"],
@@ -169,13 +171,13 @@
     "SW Transfer Hub": "sw-transfer-hub"
   },
   "badges": [
-    { "line": "1", "num": "1", "x": 554, "y": 552, "color": "#0099CF", "textColor": "#FFFFFF" },
-    { "line": "3", "num": "3", "x": 190, "y": 313, "color": "#52BD00", "textColor": "#000000" },
-    { "line": "5", "num": "5", "x": 700, "y": 414, "color": "#000000", "textColor": "#FFFFFF" },
-    { "line": "11", "num": "11", "x": 500, "y": 430, "color": "#B56AFF", "textColor": "#000000" },
-    { "line": "14", "num": "14", "x": 516, "y": 690, "color": "#CB333B", "textColor": "#FFFFFF" },
-    { "line": "15", "num": "15", "x": 330, "y": 570, "color": "#003087", "textColor": "#FFFFFF" },
-    { "line": "41", "num": "41", "x": 439, "y": 401, "color": "#937BEA", "textColor": "#000000" }
+    { "line": "1", "num": "1", "x": 268, "y": 570, "color": "#0099CF", "textColor": "#000000" },
+    { "line": "3", "num": "3", "x": 190, "y": 320, "color": "#52BD00", "textColor": "#000000" },
+    { "line": "5", "num": "5", "x": 700, "y": 410, "color": "#6B7280", "textColor": "#FFFFFF" },
+    { "line": "11", "num": "11", "x": 500, "y": 492, "color": "#B56AFF", "textColor": "#000000" },
+    { "line": "14", "num": "14", "x": 532, "y": 718, "color": "#CB333B", "textColor": "#FFFFFF" },
+    { "line": "15", "num": "15", "x": 392, "y": 590, "color": "#003087", "textColor": "#FFFFFF" },
+    { "line": "41", "num": "41", "x": 452, "y": 382, "color": "#937BEA", "textColor": "#000000" }
   ],
   "viewport": {
     "bounds": { "minX": 40, "maxX": 1060, "minY": 180, "maxY": 800 },
@@ -281,7 +283,7 @@
       "name": "SW Transfer Hub",
       "lat": 32.443826,
       "lon": -93.758201,
-      "lines": ["15"],
+      "lines": ["1", "15"],
       "platformIds": ["7001"],
       "departureRouteIds": ["1", "15", "21", "22", "31", "32"]
     },
