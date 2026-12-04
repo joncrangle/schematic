@@ -287,6 +287,11 @@
           "agencyId": "champaign-urbana-mtd",
           "stationId": "illinois-terminal",
           "stationName": "Illinois Terminal"
+        },
+        {
+          "agencyId": "danville-mass-transit",
+          "stationId": "illinois-terminal",
+          "stationName": "Illinois Terminal"
         }
       ],
       "badgeOffsets": {

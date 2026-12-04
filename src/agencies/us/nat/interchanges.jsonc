@@ -227,6 +227,11 @@
           "IT:2",
           "IT:5"
         ]
+      },
+      {
+        "agencyId": "danville-mass-transit",
+        "stationName": "Illinois Terminal",
+        "stationId": "illinois-terminal"
       }
     ],
     "badgeOffsets": {
@@ -235,8 +240,13 @@
         "dy": -30
       },
       "amtrak": {
-        "dx": 49.65,
-        "dy": -28
+        "dx": -50,
+        "dy": 28,
+        "layout": "vertical"
+      },
+      "danville-mass-transit": {
+        "dx": 0,
+        "dy": 28
       }
     }
   },

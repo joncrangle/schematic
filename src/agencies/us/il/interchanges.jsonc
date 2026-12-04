@@ -4,58 +4,6 @@
 
 [
   {
-    "id": "champaign-urbana-mtd-danville-mass-transit-amtrak-flixbus-us-illinois-terminal",
-    "endpoints": [
-      {
-        "agencyId": "champaign-urbana-mtd",
-        "stationName": "Illinois Terminal",
-        "stationId": "illinois-terminal",
-        "feedStopIds": [
-          "IT:1",
-          "IT:2",
-          "IT:5"
-        ]
-      },
-      {
-        "agencyId": "danville-mass-transit",
-        "stationName": "Illinois Terminal",
-        "stationId": "illinois-terminal"
-      },
-      {
-        "agencyId": "amtrak",
-        "stationName": "Champaign-Urbana",
-        "stationId": "champaign-urbana",
-        "feedStopIds": [
-          "CHM"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Champaign Intermodal Trans Ctr",
-        "feedStopIds": [
-          "f1b66338-7ec5-40b9-8b65-e0d9a2c98895"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "champaign-urbana-mtd": {
-        "dx": -67,
-        "dy": -56,
-        "layout": "vertical"
-      },
-      "amtrak": {
-        "dx": -50,
-        "dy": 28,
-        "layout": "vertical"
-      },
-      "danville-mass-transit": {
-        "dx": 0,
-        "dy": 36,
-        "layout": "vertical"
-      }
-    }
-  },
-  {
     "id": "danville-mass-transit-flixbus-us-transferzone",
     "endpoints": [
       {
