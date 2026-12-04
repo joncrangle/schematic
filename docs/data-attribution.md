@@ -33,6 +33,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Cowichan Valley | [BC Transit Cowichan Valley](<https://www.bctransit.com/cowichan-valley/>) | BC Transit Open Data Terms of Use |
 | BC Transit Creston Valley | [BC Transit Creston Valley](<https://www.bctransit.com/creston-valley/>) | BC Transit Open Data Terms of Use |
 | Culver CityBus | [Culver CityBus (City of Culver City)](<https://www.culvercity.gov/City-Hall/City-Departments/IT/Download-GIS-Data>) | No explicit licence or reuse terms were found for these keyless feeds. |
+| Danville Mass Transit | [Danville Mass Transit (City of Danville)](<https://www.ridedmt.org/>) | Published by Danville Mass Transit (City of Danville). No explicit terms of reuse were found. |
 | BC Transit Dawson Creek | [BC Transit Dawson Creek](<https://www.bctransit.com/dawson-creek/>) | BC Transit Open Data Terms of Use |
 | Durham Region Transit | [Durham Region Transit / The Regional Municipality of Durham open data, adapted into this application](<https://www.durham.ca/regional-government/access-to-information/open-data/>) | Contains public sector information made available under The Regional Municipality of Durham's Open Data Licence |
 | BC Transit East Kootenay | [BC Transit East Kootenay](<https://www.bctransit.com/cranbrook/>) | BC Transit Open Data Terms of Use |

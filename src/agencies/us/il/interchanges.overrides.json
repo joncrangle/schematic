@@ -1,0 +1,10 @@
+{
+  "exclusions": [],
+  "hubs": [],
+  "isolated": [
+    {
+      "agencyId": "danville-mass-transit",
+      "stationName": "University & US IL 130"
+    }
+  ]
+}
