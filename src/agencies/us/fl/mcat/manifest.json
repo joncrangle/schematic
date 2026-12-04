@@ -1,0 +1,211 @@
+{
+  "id": "mcat",
+  "name": "Manatee County Area Transit",
+  "shortName": "MCAT",
+  "serviceArea": "Bradenton and Manatee County",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 27.3963,
+      "maxLat": 27.5311,
+      "minLon": -82.7074,
+      "maxLon": -82.5117
+    },
+    {
+      "minLat": 27.44,
+      "maxLat": 27.55,
+      "minLon": -82.76,
+      "maxLon": -82.7
+    },
+    {
+      "minLat": 27.42,
+      "maxLat": 27.6,
+      "minLon": -82.53,
+      "maxLon": -82.44
+    },
+    {
+      "minLat": 27.33,
+      "maxLat": 27.41,
+      "minLon": -82.58,
+      "maxLon": -82.53
+    },
+    {
+      "minLat": 27.53,
+      "maxLat": 27.59,
+      "minLon": -82.6,
+      "maxLon": -82.5
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Manatee County Area Transit",
+    "url": "https://www.mymanatee.org/departments/mcat",
+    "license": "Published by Manatee County Area Transit (Manatee County Government). No explicit terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Station",
+      "lat": 27.493946,
+      "lon": -82.574188
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "6", "99"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Manatee County Area Transit (GTFS)",
+        "url": "https://realtimemcat.availtec.com/InfoPoint/GTFS-Zip.ashx",
+        "cacheFileName": "mcat-gtfs.zip"
+      }
+    ],
+    "includedRouteIds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "12",
+      "13",
+      "16",
+      "75",
+      "99",
+      "201",
+      "203",
+      "304"
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtimemcat.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtimemcat.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://realtimemcat.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9",
+      "12",
+      "13",
+      "16",
+      "99",
+      "201",
+      "203",
+      "304"
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed",
+            "limited service",
+            "hourly service",
+            "running hourly",
+            "will be hourly",
+            "will not be running",
+            "will not be serviced"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

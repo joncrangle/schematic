@@ -4505,6 +4505,14 @@
         }
       }
     },
+    "mcat": {
+      "sourceHash": "72f3bc826dafdb33b1587ab75652aafca95fa619f27aa9354196edae8b24153e",
+      "generation": "a76f73d1df35cdfd7dc9d4ed8bdd9f45459b05777105a3a42ae298f0b3cf8462",
+      "scope": {
+        "hash": "24cfba7d0b556e555beb93bfcb2e78aaf9432edc09714b33bb19469ec449f454",
+        "bytes": 15101
+      }
+    },
     "medicine-hat-transit": {
       "sourceHash": "ad787b7021610ebdde92c804377ca2a7f6a0bf92e02b1bf37bc919bf8e7312f4",
       "generation": "482b7bc960b08b15a0c3a7f4e88a68e09157b844369c136f87129be2bcbff7d0",

@@ -3739,6 +3739,131 @@
         ]
       }
     },
+    "mcat": {
+      "sourceHash": "72f3bc826dafdb33b1587ab75652aafca95fa619f27aa9354196edae8b24153e",
+      "serviceDates": {
+        "from": "20260815",
+        "to": "20270604"
+      },
+      "routes": {
+        "1": [
+          {
+            "hash": "6b13ccd565bc395993d41819a642f00adb5031dd05c6585318efea3b3808eb07",
+            "bytes": 60063
+          }
+        ],
+        "2": [
+          {
+            "hash": "73009bcde96971f65e5032a50be4702fc003899afd97b091fbfcc3785c566118",
+            "bytes": 76984
+          }
+        ],
+        "3": [
+          {
+            "hash": "af3a3ab3e0cca9258d1980f163e13d7d2bc6625808d244cb5e421dac19bb0864",
+            "bytes": 115201
+          }
+        ],
+        "4": [
+          {
+            "hash": "7e23db33b5203ec9dd11ee4de86d61278e96122b3d395e7a73248293782825da",
+            "bytes": 82351
+          }
+        ],
+        "5": [
+          {
+            "hash": "e45867db5f12ff2372904eb3dd496984e8783015c2688456999e4951d6c3d140",
+            "bytes": 85914
+          },
+          {
+            "hash": "ed5bd1705fb413e4d6ae7ff48aa307de5b2a1b5f9e211babb3547c6d05588a44",
+            "bytes": 91248
+          },
+          {
+            "hash": "739a9d76451c60944341554c4351fcf9d5cad123e0b2e4183269eab3adf7dee2",
+            "bytes": 95434
+          },
+          {
+            "hash": "d679c4fe735f967813d14e6eca902882139dc3aabfe2a1785605fa4e95380dc3",
+            "bytes": 88002
+          }
+        ],
+        "6": [
+          {
+            "hash": "34ca1985ffc31d137e89e955787bcba11545c1781b266d30702b879877563372",
+            "bytes": 88188
+          },
+          {
+            "hash": "e0eb3a83923c6f4c8e6e10647c35e2147c389b8cd04e6c3d781a2bcf5be38e80",
+            "bytes": 88122
+          }
+        ],
+        "8": [
+          {
+            "hash": "6ab160a1dbb895a3baeb7eb76c7bc408e8762a7cfed32292c07460cced367f78",
+            "bytes": 58541
+          }
+        ],
+        "9": [
+          {
+            "hash": "3156815adfa2818db665dd13fcc5c229ba55c1c758c38920aabd3a6c5fe37967",
+            "bytes": 31203
+          }
+        ],
+        "12": [
+          {
+            "hash": "9afb3918e0ffdf84e471855ee928de67f409d609dbd53f0966769ab6443cacfb",
+            "bytes": 41544
+          }
+        ],
+        "13": [
+          {
+            "hash": "3a764ba603402b309d2d6fd5b4173ec732d5b11b6142715400288e26fc40adcd",
+            "bytes": 37406
+          }
+        ],
+        "16": [
+          {
+            "hash": "2a49036cf1b2a48fa9372daa1eb60e873092e746d407dcd21a0b8ef061e53611",
+            "bytes": 49568
+          }
+        ],
+        "75": [
+          {
+            "hash": "62db0e59556989612eb1ef594adad1d95e8d3070860943f307b1c86f4029b3e3",
+            "bytes": 10284
+          }
+        ],
+        "99": [
+          {
+            "hash": "e614969234d6fce53f01c037d7413a4d72938e8f881b0de63fd7a4011d1e29e8",
+            "bytes": 100699
+          },
+          {
+            "hash": "04a7d51a7fb8aa35ab322040d780f4acb60232bd262e455d131cf24a1f53059c",
+            "bytes": 100699
+          }
+        ],
+        "201": [
+          {
+            "hash": "ffdcb041333a419aa1f2959b1d7df13357b33a1cf944685aad7699c442063771",
+            "bytes": 18315
+          }
+        ],
+        "203": [
+          {
+            "hash": "afe73511795daf982f2cb62b399cdb33c38b2d6341f2769e1712b5cbfda57d92",
+            "bytes": 1324
+          }
+        ],
+        "304": [
+          {
+            "hash": "525a95526a4f0178f28dbd04d23927205fcd1384dec639cb9453d2d26643da20",
+            "bytes": 128003
+          }
+        ]
+      }
+    },
     "pasadena-transit": {
       "sourceHash": "8c95473d32fc742896603caac51d1178cc1b65665c7ec5c160c32edb8e559ee4",
       "serviceDates": {
