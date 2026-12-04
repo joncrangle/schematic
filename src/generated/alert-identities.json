@@ -9923,6 +9923,14 @@
         }
       }
     },
+    "stanislaus-regional-transit": {
+      "sourceHash": "d937999782f1a49457ecf0928747f865285f8b858f91b98592c7bee2e107af08",
+      "generation": "f34531f8e154fc8c07777e96564be0ba5ac5d615636b6f0ea9df4d17e33ffb45",
+      "scope": {
+        "hash": "f21b919d92e457a88a12d0ccc3ff5fcbb99114b33da4943165720c7d6ec2ff9d",
+        "bytes": 13437
+      }
+    },
     "stc-pierre-de-saurel": {
       "sourceHash": "2cd01d2d2bf49e02ca34b7e7b4044cd944f17dbe43bf558bf4f9c2068e9c6ffd",
       "generation": "87ce8ff6f497d5562eb601e49349d27acb3a2cb1f9f1bad25653dddf338b715f",

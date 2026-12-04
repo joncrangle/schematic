@@ -301,6 +301,18 @@
   ],
   "exclusions": [
     {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Turlock (Sinclair)",
+        "feedStopIds": ["c21dd70b-e38b-43dd-9d07-018118da3d5c"]
+      },
+      "right": {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "Turlock Transit Center",
+        "stationId": "turlock"
+      }
+    },
+    {
       "left": { "agencyId": "amtrak", "stationName": "Lorton Amtrak Auto Train Station" },
       "right": { "agencyId": "fairfax-connector", "stationName": "LORTON PARK AND RIDE" }
     },
