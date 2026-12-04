@@ -82,6 +82,7 @@
       "12",
       "13",
       "16",
+      "75",
       "99",
       "201",
       "203",
@@ -170,7 +171,11 @@
             "delays",
             "delayed",
             "limited service",
-            "hourly service"
+            "hourly service",
+            "running hourly",
+            "will be hourly",
+            "will not be running",
+            "will not be serviced"
           ]
         },
         "result": {

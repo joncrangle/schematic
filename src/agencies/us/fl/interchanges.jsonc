@@ -62,11 +62,9 @@
       },
       {
         "agencyId": "psta",
-        "stationName": "100TH WAY N + BILL YOUNG BLVD",
+        "stationName": "BAY PINES MEDICAL CENTER",
         "feedStopIds": [
-          "1797",
-          "1826",
-          "3538"
+          "3537"
         ]
       }
     ]

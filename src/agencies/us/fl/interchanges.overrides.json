@@ -1,18 +1,22 @@
 {
-  "hubs": [],
-  "exclusions": [
+  "hubs": [
     {
-      "left": {
-        "agencyId": "mcat",
-        "stationId": "bay-pines",
-        "stationName": "Bay Pines VA"
-      },
-      "right": {
-        "agencyId": "psta",
-        "stationName": "BAY PINES MEDICAL CENTER",
-        "feedStopIds": ["1797", "1826", "3537", "3538"]
-      }
-    },
+      "id": "mcat-psta-pinesva",
+      "endpoints": [
+        {
+          "agencyId": "mcat",
+          "stationId": "bay-pines",
+          "stationName": "Bay Pines VA"
+        },
+        {
+          "agencyId": "psta",
+          "stationName": "BAY PINES MEDICAL CENTER",
+          "feedStopIds": ["1797", "1826", "3537", "3538"]
+        }
+      ]
+    }
+  ],
+  "exclusions": [
     {
       "left": {
         "agencyId": "mcat",
