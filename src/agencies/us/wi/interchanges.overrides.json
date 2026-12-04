@@ -1,0 +1,22 @@
+{
+  "hubs": [
+    {
+      "id": "ryde-racine-amtrak-sturtevant",
+      "endpoints": [
+        {
+          "agencyId": "ryde-racine",
+          "stationId": "amtrak-station",
+          "stationName": "Amtrak Station"
+        },
+        { "agencyId": "amtrak", "stationName": "Sturtevant Amtrak Station", "feedStopIds": ["SVT"] }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "left": { "agencyId": "ryde-racine", "stationName": "1630 Enterprise Dr & Goodwill" },
+      "right": { "agencyId": "amtrak", "stationName": "Sturtevant Amtrak Station" }
+    }
+  ],
+  "isolated": []
+}
