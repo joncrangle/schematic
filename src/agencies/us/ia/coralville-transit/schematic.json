@@ -1,0 +1,706 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "20",
+      "name": "20 Iowa River Landing",
+      "color": "#0172B2",
+      "points": [
+        {
+          "x": 950.0,
+          "y": 759.0
+        },
+        {
+          "x": 850.0,
+          "y": 759.0
+        },
+        {
+          "x": 746.3,
+          "y": 759.0
+        },
+        {
+          "x": 641.0,
+          "y": 653.7
+        },
+        {
+          "x": 641.0,
+          "y": 546.3
+        },
+        {
+          "x": 743.6,
+          "y": 443.6
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "21 5th Street",
+      "color": "#FF9104",
+      "points": [
+        {
+          "x": 950.0,
+          "y": 753.0
+        },
+        {
+          "x": 850.0,
+          "y": 753.0
+        },
+        {
+          "x": 748.8,
+          "y": 753.0
+        },
+        {
+          "x": 647.0,
+          "y": 651.2
+        },
+        {
+          "x": 647.0,
+          "y": 553.0
+        },
+        {
+          "x": 547.0,
+          "y": 553.0
+        },
+        {
+          "x": 547.0,
+          "y": 453.0
+        },
+        {
+          "x": 448.8,
+          "y": 453.0
+        },
+        {
+          "x": 348.8,
+          "y": 353.0
+        },
+        {
+          "x": 247.0,
+          "y": 353.0
+        },
+        {
+          "x": 247.0,
+          "y": 251.2
+        },
+        {
+          "x": 147.9,
+          "y": 152.1
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "23 10th Street",
+      "color": "#5AA15F",
+      "points": [
+        {
+          "x": 950.0,
+          "y": 747.0
+        },
+        {
+          "x": 850.0,
+          "y": 747.0
+        },
+        {
+          "x": 751.2,
+          "y": 747.0
+        },
+        {
+          "x": 653.0,
+          "y": 648.8
+        },
+        {
+          "x": 653.0,
+          "y": 550.0
+        },
+        {
+          "x": 653.0,
+          "y": 448.8
+        },
+        {
+          "x": 551.2,
+          "y": 347.0
+        },
+        {
+          "x": 450.0,
+          "y": 347.0
+        },
+        {
+          "x": 350.0,
+          "y": 347.0
+        },
+        {
+          "x": 253.0,
+          "y": 347.0
+        },
+        {
+          "x": 253.0,
+          "y": 250.0
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "24 Night",
+      "color": "#3DB2BA",
+      "points": [
+        {
+          "x": 950.0,
+          "y": 741.0
+        },
+        {
+          "x": 850.0,
+          "y": 741.0
+        },
+        {
+          "x": 753.7,
+          "y": 741.0
+        },
+        {
+          "x": 659.0,
+          "y": 646.3
+        },
+        {
+          "x": 659.0,
+          "y": 550.0
+        },
+        {
+          "x": 768.0,
+          "y": 441.0
+        },
+        {
+          "x": 653.7,
+          "y": 441.0
+        },
+        {
+          "x": 553.7,
+          "y": 341.0
+        },
+        {
+          "x": 450.0,
+          "y": 341.0
+        },
+        {
+          "x": 350.0,
+          "y": 341.0
+        },
+        {
+          "x": 259.0,
+          "y": 341.0
+        },
+        {
+          "x": 259.0,
+          "y": 250.0
+        },
+        {
+          "x": 259.0,
+          "y": 341.0
+        },
+        {
+          "x": 350.0,
+          "y": 341.0
+        },
+        {
+          "x": 354.0,
+          "y": 341.0
+        },
+        {
+          "x": 454.0,
+          "y": 441.0
+        },
+        {
+          "x": 559.0,
+          "y": 441.0
+        },
+        {
+          "x": 559.0,
+          "y": 541.0
+        },
+        {
+          "x": 668.0,
+          "y": 541.0
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-interchange",
+      "name": "Downtown Interchange",
+      "x": 950,
+      "y": 750,
+      "lines": ["20", "21", "23", "24"],
+      "label": {
+        "x": 950,
+        "y": 720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "va-hospital",
+      "name": "VA Hospital",
+      "x": 850,
+      "y": 750,
+      "lines": ["20", "21", "23", "24"],
+      "label": {
+        "x": 850,
+        "y": 798,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "carver-hawkeye-arena",
+      "name": "Carver Hawkeye Arena",
+      "x": 750,
+      "y": 750,
+      "lines": ["20", "21", "23", "24"],
+      "label": {
+        "x": 724,
+        "y": 780,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "first-ave-highway-6",
+      "name": "1st Ave & Highway 6",
+      "x": 650,
+      "y": 650,
+      "lines": ["20", "21", "23", "24"],
+      "label": {
+        "x": 624,
+        "y": 656,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "first-ave-5th-st",
+      "name": "1st Ave & 5th St",
+      "x": 650,
+      "y": 550,
+      "lines": ["20", "21", "23", "24"],
+      "label": {
+        "x": 676,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "intermodal",
+      "name": "Intermodal",
+      "x": 750,
+      "y": 450,
+      "lines": ["20", "24"],
+      "terminal": true,
+      "label": {
+        "x": 792,
+        "y": 484,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sixth-st-first-ave",
+      "name": "6th St & 1st Ave",
+      "x": 650,
+      "y": 450,
+      "lines": ["23", "24"],
+      "label": {
+        "x": 668,
+        "y": 414,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seventh-st-seventh-ave",
+      "name": "7th St & 7th Ave",
+      "x": 550,
+      "y": 350,
+      "lines": ["23", "24"],
+      "label": {
+        "x": 550,
+        "y": 320,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fourteenth-ave-9th-st",
+      "name": "14th Ave & 9th St",
+      "x": 450,
+      "y": 350,
+      "lines": ["23", "24"],
+      "label": {
+        "x": 445,
+        "y": 320,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tenth-st-22nd-ave",
+      "name": "10th St & 22nd Ave",
+      "x": 350,
+      "y": 350,
+      "lines": ["21", "23", "24"],
+      "label": {
+        "x": 340,
+        "y": 390,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tenth-st-25th-ave",
+      "name": "10th St & 25th Ave",
+      "x": 250,
+      "y": 350,
+      "lines": ["21", "23", "24"],
+      "label": {
+        "x": 224,
+        "y": 356,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "coral-ridge-mall",
+      "name": "Coral Ridge Mall",
+      "x": 250,
+      "y": 250,
+      "lines": ["21", "23", "24"],
+      "terminal": true,
+      "label": {
+        "x": 276,
+        "y": 256,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fifth-st-eighth-ave",
+      "name": "5th St & 8th Ave",
+      "x": 550,
+      "y": 550,
+      "lines": ["21", "24"],
+      "label": {
+        "x": 524,
+        "y": 556,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fifth-st-18th-ave-coral-village",
+      "name": "5th St & 18th Ave",
+      "x": 550,
+      "y": 450,
+      "lines": ["21", "24"],
+      "label": {
+        "x": 585,
+        "y": 418,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "twentieth-ave-5th-st",
+      "name": "20th Ave & 5th St",
+      "x": 450,
+      "y": 450,
+      "lines": ["21", "24"],
+      "label": {
+        "x": 424,
+        "y": 456,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "heartland-dr-commercial-park",
+      "name": "Heartland Dr & Commercial Park",
+      "x": 150,
+      "y": 150,
+      "lines": ["21"],
+      "terminal": true,
+      "label": {
+        "x": 176,
+        "y": 156,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "20": [
+      "downtown-interchange",
+      "va-hospital",
+      "carver-hawkeye-arena",
+      "first-ave-highway-6",
+      "first-ave-5th-st",
+      "intermodal"
+    ],
+    "21": [
+      "downtown-interchange",
+      "va-hospital",
+      "carver-hawkeye-arena",
+      "first-ave-highway-6",
+      "first-ave-5th-st",
+      "fifth-st-eighth-ave",
+      "fifth-st-18th-ave-coral-village",
+      "twentieth-ave-5th-st",
+      "tenth-st-22nd-ave",
+      "tenth-st-25th-ave",
+      "coral-ridge-mall",
+      "heartland-dr-commercial-park"
+    ],
+    "23": [
+      "downtown-interchange",
+      "va-hospital",
+      "carver-hawkeye-arena",
+      "first-ave-highway-6",
+      "first-ave-5th-st",
+      "sixth-st-first-ave",
+      "seventh-st-seventh-ave",
+      "fourteenth-ave-9th-st",
+      "tenth-st-22nd-ave",
+      "tenth-st-25th-ave",
+      "coral-ridge-mall"
+    ],
+    "24": [
+      "downtown-interchange",
+      "va-hospital",
+      "carver-hawkeye-arena",
+      "first-ave-highway-6",
+      "first-ave-5th-st",
+      "intermodal",
+      "sixth-st-first-ave",
+      "seventh-st-seventh-ave",
+      "fourteenth-ave-9th-st",
+      "tenth-st-22nd-ave",
+      "tenth-st-25th-ave",
+      "coral-ridge-mall"
+    ]
+  },
+  "branchSequences": {
+    "24": [
+      [
+        "tenth-st-22nd-ave",
+        "twentieth-ave-5th-st",
+        "fifth-st-18th-ave-coral-village",
+        "fifth-st-eighth-ave",
+        "first-ave-5th-st"
+      ]
+    ]
+  },
+  "stationAliases": {
+    "6th St & 1st Ave - Scotch Pine": "sixth-st-first-ave",
+    "22nd Ave & 10th St": "tenth-st-22nd-ave",
+    "5th St & 18th Ave - Coral Village": "fifth-st-18th-ave-coral-village"
+  },
+  "badges": [
+    {
+      "line": "20",
+      "num": "20",
+      "x": 668.9,
+      "y": 731.1,
+      "color": "#0172B2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 517.5,
+      "y": 488.0,
+      "color": "#FF9104",
+      "textColor": "#000000"
+    },
+    {
+      "line": "23",
+      "num": "23",
+      "x": 619.0,
+      "y": 500.0,
+      "color": "#5AA15F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "24",
+      "num": "24",
+      "x": 716.0,
+      "y": 542.0,
+      "color": "#3DB2BA",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1040,
+      "minY": 60,
+      "maxY": 840
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -91.614,
+    "refLonEast": -91.534,
+    "refXWest": 150,
+    "refXEast": 950,
+    "refLatNorth": 41.699,
+    "refLatSouth": 41.66,
+    "refYNorth": 150,
+    "refYSouth": 750
+  },
+  "stationIndex": [
+    {
+      "id": "tenth-st-22nd-ave",
+      "schematicId": "tenth-st-22nd-ave",
+      "name": "10th St & 22nd Ave",
+      "lat": 41.688006,
+      "lon": -91.593608,
+      "lines": ["21", "23", "24"],
+      "platformIds": ["2533817", "2533818", "2566693"],
+      "departureRouteIds": ["4932", "4938", "4939", "5018"]
+    },
+    {
+      "id": "2533823",
+      "schematicId": "tenth-st-25th-ave",
+      "name": "10th St & 25th Ave",
+      "lat": 41.688,
+      "lon": -91.6032,
+      "lines": ["21", "23", "24"],
+      "platformIds": ["2533823"],
+      "departureRouteIds": ["4932", "4938", "4939", "5018"]
+    },
+    {
+      "id": "fourteenth-ave-9th-st",
+      "schematicId": "fourteenth-ave-9th-st",
+      "name": "14th Ave & 9th St",
+      "lat": 41.684183,
+      "lon": -91.582176,
+      "lines": ["23", "24"],
+      "platformIds": ["2533805", "2533806"],
+      "departureRouteIds": ["4932", "4939", "5018"]
+    },
+    {
+      "id": "first-ave-5th-st",
+      "schematicId": "first-ave-5th-st",
+      "name": "1st Ave & 5th St",
+      "lat": 41.673298,
+      "lon": -91.565489,
+      "lines": ["20", "21", "23", "24"],
+      "platformIds": ["2533784", "2533785"],
+      "departureRouteIds": ["4932", "4934", "4938", "4939", "5018"]
+    },
+    {
+      "id": "2566177",
+      "schematicId": "first-ave-highway-6",
+      "name": "1st Ave & Highway 6",
+      "lat": 41.669941,
+      "lon": -91.565327,
+      "lines": ["20", "21", "23", "24"],
+      "platformIds": ["2566177"],
+      "departureRouteIds": ["4932", "4934", "4938", "4939", "5018"]
+    },
+    {
+      "id": "twentieth-ave-5th-st",
+      "schematicId": "twentieth-ave-5th-st",
+      "name": "20th Ave & 5th St",
+      "lat": 41.6809,
+      "lon": -91.591,
+      "lines": ["21", "24"],
+      "platformIds": ["2533839", "2533840"],
+      "departureRouteIds": ["4938", "4939", "5018"]
+    },
+    {
+      "id": "fifth-st-18th-ave-coral-village",
+      "schematicId": "fifth-st-18th-ave-coral-village",
+      "name": "5th St & 18th Ave",
+      "lat": 41.679355,
+      "lon": -91.588139,
+      "lines": ["21", "24"],
+      "platformIds": ["2533841", "2533842"],
+      "departureRouteIds": ["4938", "4939", "5018"]
+    },
+    {
+      "id": "fifth-st-eighth-ave",
+      "schematicId": "fifth-st-eighth-ave",
+      "name": "5th St & 8th Ave",
+      "lat": 41.674583,
+      "lon": -91.5759,
+      "lines": ["21", "24"],
+      "platformIds": ["2533849", "2566171"],
+      "departureRouteIds": ["4938", "4939", "5018"]
+    },
+    {
+      "id": "sixth-st-first-ave",
+      "schematicId": "sixth-st-first-ave",
+      "name": "6th St & 1st Ave",
+      "lat": 41.67648,
+      "lon": -91.567408,
+      "lines": ["23", "24"],
+      "platformIds": ["2533786", "5962837"],
+      "departureRouteIds": ["4932", "4939", "5018"]
+    },
+    {
+      "id": "seventh-st-seventh-ave",
+      "schematicId": "seventh-st-seventh-ave",
+      "name": "7th St & 7th Ave",
+      "lat": 41.6781,
+      "lon": -91.5746,
+      "lines": ["23", "24"],
+      "platformIds": ["2533795", "2533796"],
+      "departureRouteIds": ["4932", "4939", "5018"]
+    },
+    {
+      "id": "2533760",
+      "schematicId": "carver-hawkeye-arena",
+      "name": "Carver Hawkeye Arena",
+      "lat": 41.66293,
+      "lon": -91.554203,
+      "lines": ["20", "21", "23", "24"],
+      "platformIds": ["2533760"],
+      "departureRouteIds": ["4932", "4934", "4938", "4939", "5018"]
+    },
+    {
+      "id": "2533824",
+      "schematicId": "coral-ridge-mall",
+      "name": "Coral Ridge Mall",
+      "lat": 41.690131,
+      "lon": -91.600564,
+      "lines": ["21", "23", "24"],
+      "platformIds": ["2533824"],
+      "departureRouteIds": ["4932", "4938", "4939", "5018"]
+    },
+    {
+      "id": "2533754",
+      "schematicId": "downtown-interchange",
+      "name": "Downtown Interchange",
+      "lat": 41.660401,
+      "lon": -91.534688,
+      "lines": ["20", "21", "23", "24"],
+      "platformIds": ["2533754"],
+      "departureRouteIds": ["4932", "4934", "4938", "4939", "5018"]
+    },
+    {
+      "id": "5962829",
+      "schematicId": "heartland-dr-commercial-park",
+      "name": "Heartland Dr & Commercial Park",
+      "lat": 41.698667,
+      "lon": -91.613661,
+      "lines": ["21"],
+      "platformIds": ["5962829"],
+      "departureRouteIds": ["4938"]
+    },
+    {
+      "id": "2559674",
+      "schematicId": "intermodal",
+      "name": "Intermodal",
+      "lat": 41.682744,
+      "lon": -91.560086,
+      "lines": ["20", "24"],
+      "platformIds": ["2559674"],
+      "departureRouteIds": ["4934", "4939", "5018"]
+    },
+    {
+      "id": "2533763",
+      "schematicId": "va-hospital",
+      "name": "VA Hospital",
+      "lat": 41.6627,
+      "lon": -91.5486,
+      "lines": ["20", "21", "23", "24"],
+      "platformIds": ["2533763"],
+      "departureRouteIds": ["4932", "4934", "4938", "4939", "5018"]
+    }
+  ]
+}
