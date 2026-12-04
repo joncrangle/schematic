@@ -67,8 +67,9 @@ export function readBoardCard(
       (worst, card) => worseStatus(worst, card.status.text),
       "Normal Service",
     ),
+    // The map also names the board's stops, so even stops off it wait for the map.
     isComplete:
-      (schematic !== undefined || stationIds.length === 0) &&
+      schematic !== undefined &&
       (feedStopIds.length === 0 ||
         boardRouteIds !== undefined ||
         !alerts.some(isRouteWideDisruption)),

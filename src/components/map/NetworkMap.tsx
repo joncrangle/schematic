@@ -744,7 +744,8 @@ function SchematicCanvas(props: SchematicCanvasProps) {
     }));
   });
 
-  // Linked agencies publish notices about this interchange that its own agency never repeats.
+  // Notices about this interchange that the station's own reading cannot reach: another
+  // agency's, and those at its own agency's stops off the station.
   const linkedStations = createMemo((): NonNullable<StationPopoverProps["linkedStations"]> => {
     const selected = selectedStation();
     if (!selected) return [];
@@ -754,7 +755,15 @@ function SchematicCanvas(props: SchematicCanvasProps) {
     return resolveStationBoards(agencyId, selected.station.id, interchanges, (id) =>
       Boolean(providerOf(id)?.hasLiveAlerts),
     )
-      .filter((board) => board.agencyId !== agencyId)
+      .map((board) =>
+        board.agencyId === agencyId
+          ? { ...board, stationIds: board.stationIds.filter((id) => id !== selected.station.id) }
+          : board,
+      )
+      .filter(
+        (board) =>
+          board.agencyId !== agencyId || board.stationIds.length + board.feedStopIds.length > 0,
+      )
       .map((board) => {
         const provider = providerOf(board.agencyId)!;
         return {

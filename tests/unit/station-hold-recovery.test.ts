@@ -1174,6 +1174,32 @@ describe.each(["memory", "SQL"] as const)("a station inside a closed segment (%s
     expect(pushes).toEqual([["alert segment"], [], ["clear R2"], []]);
   });
 
+  it("pushes a span a merged copy states in its title to a follower inside it", async () => {
+    const titled = { id: "titled", title: "No service between Sample West and Sample Park" };
+    const stopped = { ...titled, id: "stopped", affectedStations: ["stop-hill"] };
+    const merged = [titled, stopped].map((notice) => ({ ...notice, routeIds: ["2"] }));
+
+    const pushes = await replay([{ notices: merged }, { notices: [] }, { notices: [] }], {
+      rider: stationRider,
+      schematic: drawn,
+      store,
+    });
+
+    expect(pushes).toEqual([["alert titled"], ["clear R2"], []]);
+  });
+
+  it("pushes a span on an undrawn route to a follower on it, and clears once it ends", async () => {
+    const bus = { ...segment, routeIds: ["15"], toStationId: "Depot Road" };
+
+    const pushes = await replay([{ notices: [bus] }, { notices: [] }, { notices: [] }], {
+      rider: stationRider,
+      schematic: drawn,
+      store,
+    });
+
+    expect(pushes).toEqual([["alert segment"], ["clear service"], []]);
+  });
+
   it("holds an all-clear for another target serving that station", async () => {
     const detour = { ...lineNotice, routeIds: ["15"] };
 

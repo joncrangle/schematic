@@ -55,7 +55,7 @@ export interface StationPopoverProps {
    * as before.
    */
   departureSections?: readonly (StationEndpoint & { readonly header?: string })[];
-  /** Other agencies' boards at this interchange, whose notices the card reads too. */
+  /** Boards at this interchange beyond the station itself, whose notices the card reads too. */
   linkedStations?: readonly LinkedStation[];
 }
 
@@ -82,7 +82,7 @@ export function StationPopover(props: StationPopoverProps) {
 
   const groupedAccessibilityOutages = () => getGroupedStationOutages(relevantAlerts());
 
-  // The popover remounts per station, so its linked agencies never change.
+  // The popover remounts per station, so its linked boards never change.
   const linkedStations = untrack(() => props.linkedStations) ?? [];
   const linkedCards = useLinkedStationCards(linkedStations, () => userPrefs.preferences.locale);
 
@@ -91,7 +91,7 @@ export function StationPopover(props: StationPopoverProps) {
       props.alertsAvailable === false
         ? { text: "Normal Service", color: "text-live-400" }
         : card().status;
-    // Another agency's closure leaves this one running, so it never reads past a delay here.
+    // A closure at a linked board leaves this station running, so it reads at most a delay.
     const linked = linkedCards().reduce<StationStatusDisplay["text"]>(
       (worst, { status }) => worseStatus(worst, status === "No Service" ? "Service Delay" : status),
       "Normal Service",
@@ -104,6 +104,13 @@ export function StationPopover(props: StationPopoverProps) {
   const isStale = () =>
     (props.alertsAvailable !== false && props.alertsFreshness === "stale") ||
     linkedCards().some(({ evidence }) => evidence === "stale");
+
+  // The station's own agency may publish one notice for both the station and a linked board.
+  const linkedAlerts = (station: LinkedStation, index: number) => {
+    const { alerts } = linkedCards()[index]!;
+    if (station.agencyId !== props.agencyId) return alerts;
+    return alerts.filter((alert) => !relevantAlerts().some((own) => own.id === alert.id));
+  };
 
   const overallStatus = () => {
     const reported = reportedStatus();
@@ -226,10 +233,10 @@ export function StationPopover(props: StationPopoverProps) {
 
         <For each={linkedStations}>
           {(station, index) => (
-            <Show when={linkedCards()[index()]!.alerts.length > 0}>
+            <Show when={linkedAlerts(station, index()).length > 0}>
               <div class="flex flex-col gap-1 border-t border-border pt-2">
                 <p class="text-[11px] font-semibold text-muted-foreground">{station.header}</p>
-                <StationServiceAlertsSummary alerts={linkedCards()[index()]!.alerts} />
+                <StationServiceAlertsSummary alerts={linkedAlerts(station, index())} />
               </div>
             </Show>
           )}

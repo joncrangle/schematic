@@ -2482,7 +2482,7 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   targets: Schema.optional(Schema.Array(AgencyAlertTargetSchema)),
   /** The snapshot wire carries this beside the alerts, never inside one. */
   copyStationScopes: Schema.optional(CopyStationScopesSchema),
-  /** Routes a merged copy states with no stop beside another's stops; wired like copy scopes. */
+  /** Routes the notice reaches whole although stops bound it; wired like copy scopes. */
   wholeRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   affectedStations: Schema.optional(Schema.Array(AgencyStationReferenceSchema)),
   fromStation: Schema.optional(AgencyStationReferenceSchema),
@@ -2555,6 +2555,7 @@ export type SevereAlertCopy = Pick<
   | "fromStation"
   | "toStation"
   | "copyStationScopes"
+  | "wholeRouteIds"
   | "unresolvedTrips"
   | "raisedFrom"
 >;

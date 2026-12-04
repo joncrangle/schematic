@@ -8,7 +8,7 @@ import { useAgencySchematic } from "~/hooks/useAgencySchematic";
 import { useAgencySnapshot } from "~/hooks/useAgencySnapshot";
 import { useStationDepartures, type StationBoard } from "~/hooks/useStationDepartures";
 
-/** Another agency's board at the selected station's interchange. */
+/** A board at the selected station's interchange, of another agency or off the station. */
 export interface LinkedStation extends StationBoard {
   readonly header: string;
   readonly routeNaming: RouteNaming;
@@ -26,7 +26,7 @@ export interface LinkedStationCard {
 const NO_SCHEMATIC: Pick<Schematic, "stations" | "stationIndex"> = { stations: [] };
 
 /**
- * Reads what each linked agency says about its own boards. Subscriptions follow the list given
+ * Reads what each linked board's agency says about it. Subscriptions follow the list given
  * at setup, so a caller remounts for another station.
  */
 export function useLinkedStationCards(
@@ -65,9 +65,11 @@ export function useLinkedStationCards(
         alerts: snapshot?.alerts ?? [],
         schematic: station.hasSchematic ? agency.schematic() : NO_SCHEMATIC,
         naming: station.routeNaming,
-        boardRouteIds: groups?.every((group) => group.boardRouteIds)
-          ? groups.flatMap((group) => group.boardRouteIds ?? [])
-          : undefined,
+        // No group at all states no routes, so it never counts as knowing them.
+        boardRouteIds:
+          groups?.length && groups.every((group) => group.boardRouteIds)
+            ? groups.flatMap((group) => group.boardRouteIds ?? [])
+            : undefined,
       });
       const alerts = getUniqueServiceAlerts(card.alerts).filter(
         (alert) => !listed.has(`${station.agencyId}:${alert.id}`),

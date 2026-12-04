@@ -305,7 +305,7 @@ export function alertNamedRoutes(
   ];
 }
 
-/** Routes a selector or a merged copy states on their own, not paired with a stop. */
+/** Routes stated on their own, by a selector, a merged copy, or an undrawn span. */
 function wholeRoutes(alert: Pick<AgencyAlert, "targets" | "wholeRouteIds">): readonly string[] {
   return [
     ...(alert.targets ?? []).flatMap((target) => (target.station ? [] : (target.routeId ?? []))),
@@ -335,7 +335,7 @@ export function routeWideRoutes(
     return alertDisplayStationReferences(alert).length === 0 ? alertNamedRoutes(alert) : [];
   // A merged copy or a separate selector can name a whole route beside another's stops.
   if (alert.scope === "station") return wholeRoutes(alert);
-  // A span bounds its own route selector, so only a merged copy widens it.
+  // A span bounds its own route selector, so only routes stated whole widen it.
   return alert.scope === "segment" ? (alert.wholeRouteIds ?? []) : [];
 }
 

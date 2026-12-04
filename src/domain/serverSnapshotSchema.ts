@@ -28,6 +28,7 @@ const SevereCopiesSchema = Schema.Array(
     fromStation: Schema.optional(AgencyStationReferenceSchema),
     toStation: Schema.optional(AgencyStationReferenceSchema),
     copyStationScopes: Schema.optional(CopyStationScopesSchema),
+    wholeRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
     /** A trip-only copy with a trip on no known route: it holds every all-clear. */
     unresolvedTrips: Schema.optional(Schema.Literal(true)),
     raisedFrom: Schema.optional(SeveritySchema),

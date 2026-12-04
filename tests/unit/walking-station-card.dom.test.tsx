@@ -16,6 +16,9 @@ import { createMockAgencySession } from "../helpers/mockAgencySession";
 import { stubInitialResizeObserver } from "../helpers/resize-observer";
 import { queryClient } from "~/lib/queryClient";
 import { makeAlert } from "../helpers/fixtures";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
+import { interpretSnapshot } from "~/domain/interpretSnapshot";
+import { toWireSnapshot } from "~/domain/snapshotWire";
 import type { AgencySnapshot } from "~/agencies/types";
 
 vi.mock("~/agencies/browserRegistry", async () => {
@@ -50,6 +53,12 @@ vi.mock("~/agencies/browserRegistry", async () => {
           },
         ],
         badgeOffsets: { local: { dx: -190, dy: 80 }, regional: { dx: 0, dy: -24 } },
+      },
+      {
+        id: "own-bay-hub",
+        endpoints: [
+          { agencyId: "local", stationId: "east", stationName: "East", feedStopIds: ["bay-1"] },
+        ],
       },
       {
         id: "bus-loop-hub",
@@ -253,7 +262,7 @@ function stubInterchangeFeeds(
   );
 }
 
-async function openLocalCard(station: "Hub" | "West") {
+async function openLocalCard(station: "Hub" | "West" | "East") {
   const view = renderWalkingMap();
   flush();
   fireEvent.click(view.getByRole("button", { name: new RegExp(`^${station} station,`) }));
@@ -330,17 +339,74 @@ it.each([
   expect(getByText("West Loop · R")).toBeTruthy();
 });
 
-it("keeps an interchange from normal service while a linked stop's routes are unknown", async () => {
-  stubInterchangeFeeds(
-    () =>
-      snapshot("regional", {
-        alerts: [regionalNotice({ scope: "route", affectedRouteIds: ["70"] })],
-      }),
-    () => new Response("departures unavailable", { status: 503 }),
+it.each([
+  { routes: "fail to load", departures: () => new Response("unavailable", { status: 503 }) },
+  { routes: "come with no group", departures: () => Response.json([]) },
+])(
+  "keeps an interchange from normal service while a linked stop's routes $routes",
+  async ({ departures }) => {
+    stubInterchangeFeeds(
+      () =>
+        snapshot("regional", {
+          alerts: [regionalNotice({ scope: "route", affectedRouteIds: ["70"] })],
+        }),
+      departures,
+    );
+
+    const { getByText, queryByText } = await openLocalCard("West");
+
+    await vi.waitFor(() => expect(getByText("Status unavailable")).toBeTruthy());
+    expect(queryByText("Normal Service")).toBeNull();
+  },
+);
+
+it("reads a linked off-map stop's delay from a span on a route its map does not draw", async () => {
+  const schematic = makeStationSchematic(["North", "Terminus"], "R");
+  const interpreted = interpretSnapshot(
+    {
+      header: { version: "2.0", timestamp: Date.now() },
+      tripUpdates: [],
+      vehiclePositions: [],
+      alerts: [
+        {
+          id: "span",
+          title: "Regional disruption",
+          effect: "SIGNIFICANT_DELAYS",
+          routeIds: ["70"],
+          fromStationId: "North",
+          toStationId: "Depot Road",
+          startsAt: 0,
+          updatedAt: 0,
+        },
+      ],
+    },
+    { agencyId: "regional", schematic, stationIndex: schematic.stationIndex },
+  );
+  stubInterchangeFeeds(() => Response.json(toWireSnapshot(interpreted)));
+
+  const { getByText } = await openLocalCard("West");
+
+  await vi.waitFor(() => expect(getByText("Service Delay")).toBeTruthy());
+  expect(getByText("West Loop · R")).toBeTruthy();
+});
+
+it("reads its own agency's delay at a stop off the station", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (input: RequestInfo | URL) =>
+      String(input).startsWith("/api/departures/")
+        ? Response.json([{ lineIds: ["70"], arrivals: [], boardRouteIds: ["70"] }])
+        : snapshot("local", {
+            alerts: [
+              regionalNotice({ title: "Bay detour", scope: "route", affectedRouteIds: ["70"] }),
+            ],
+          }),
+    ),
   );
 
-  const { getByText, queryByText } = await openLocalCard("West");
+  const { getByText } = await openLocalCard("East");
 
-  await vi.waitFor(() => expect(getByText("Status unavailable")).toBeTruthy());
-  expect(queryByText("Normal Service")).toBeNull();
+  await vi.waitFor(() => expect(getByText("Service Delay")).toBeTruthy());
+  expect(getByText("East · L")).toBeTruthy();
+  expect(getByText("Bay detour")).toBeTruthy();
 });
