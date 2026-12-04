@@ -89,7 +89,9 @@ against a live capture before enabling this.
 **`tripDirectionSource: "static"`** for feeds with unreliable trip directions.
 Core joins ordinary and modified trip IDs to seeded trips before tracking and
 arrival filtering. Known static directions win; unknown trips keep their
-descriptor values.
+descriptor values. Declare it on both feeds when they omit `route_id` too:
+otherwise Core joins only modified trips, so ordinary predictions and fixes have
+no route, and station cards stay empty while the feed is live.
 
 **`duplicateVehicleFixes: "collapse-by-trip"`** for a feed that reports one bus
 under two vehicle IDs. Confirm first: same trip and route, positions within
