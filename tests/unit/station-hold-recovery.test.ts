@@ -554,6 +554,24 @@ describe.each(["memory", "SQL"] as const)(
       expect(pushes).toEqual([[], ["alert lift", "alert mall"]]);
     });
 
+    it("pushes once route suspensions close the drawn line beside its undrawn route", async () => {
+      const bus = { ...lift("Hill"), routeIds: ["70"] };
+      const drawnLine = { ...lineNotice, id: "r1", title: "No service: R1", routeIds: ["1"] };
+      const boarding: StationNetwork = {
+        ...mapped,
+        stationIndex: [station("hill", "Sample Hill", ["R1"], ["1", "70"])],
+      };
+
+      const pushes = await replay([{ notices: [bus] }, { notices: [bus, drawnLine] }], {
+        rider: following("Hill"),
+        store,
+        stationNetwork: boarding,
+        schematic: mapped,
+      });
+
+      expect(pushes).toEqual([[], ["alert lift"]]);
+    });
+
     it.each([
       { card: "reads Service Delay", rider: following("Mall"), notice: lift("Mall") },
       { card: "is off the notice's line", rider: following("Hill"), notice: lift("Hill") },

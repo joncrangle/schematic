@@ -1445,6 +1445,8 @@ export function createLiveAlertEvaluatorService(
             const titleClosures = equipmentTitleClosures(
               snapshot.alerts,
               evaluationOptions.stationNetwork?.stations ?? [],
+              evaluationOptions.stationNetwork?.stationIndex,
+              evaluationOptions.routeNaming,
             );
             const currentSevereIncidentKeys = new Set(severeByKey.keys());
             const listedAlerts = listedAlertsById(snapshot.alerts);

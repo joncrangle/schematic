@@ -448,8 +448,9 @@ public route IDs alone, and every other ID keeps the matching above.
 A severe equipment notice whose source denies stop scope and lists no stop also
 matches a followed station its title names, while that station's card reads "No
 Service" with the notice on it. The card is read from the snapshot's current
-notices and the agency's drawn stations, so an agency without a map sends no such
-push, and a card reading "Service Delay" sends none. A rider whose other
+notices and the agency's drawn stations, over every route serving each, so an
+agency without a map sends no such push, and a card reading "Service Delay" sends
+none. A rider whose other
 favourites match the notice gets only that usual push.
 
 This push is additive and records the notice's first line. Its ledger row stores
