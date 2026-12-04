@@ -1,0 +1,245 @@
+{
+  "id": "iowa-city-transit",
+  "name": "Iowa City Transit",
+  "shortName": "ICT",
+  "serviceArea": "Iowa City, Iowa",
+  "brandColor": "#128020",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ia"
+  },
+  "bounds": [
+    {
+      "minLat": 41.6385,
+      "maxLat": 41.6672,
+      "minLon": -91.5478,
+      "maxLon": -91.48
+    },
+    {
+      "minLat": 41.643,
+      "maxLat": 41.6692,
+      "minLon": -91.49,
+      "maxLon": -91.4675
+    },
+    {
+      "minLat": 41.629,
+      "maxLat": 41.6386,
+      "minLon": -91.523,
+      "maxLon": -91.479
+    },
+    {
+      "minLat": 41.6268,
+      "maxLat": 41.6386,
+      "minLon": -91.5425,
+      "maxLon": -91.523
+    },
+    {
+      "minLat": 41.637,
+      "maxLat": 41.6612,
+      "minLon": -91.5825,
+      "maxLon": -91.5477
+    },
+    {
+      "minLat": 41.6425,
+      "maxLat": 41.651,
+      "minLon": -91.601,
+      "maxLon": -91.5825
+    },
+    {
+      "minLat": 41.66,
+      "maxLat": 41.665,
+      "minLon": -91.5555,
+      "maxLon": -91.5477
+    },
+    {
+      "minLat": 41.6671,
+      "maxLat": 41.676,
+      "minLon": -91.5345,
+      "maxLon": -91.5315
+    },
+    {
+      "minLat": 41.6755,
+      "maxLat": 41.6852,
+      "minLon": -91.558,
+      "maxLon": -91.5345
+    },
+    {
+      "minLat": 41.6671,
+      "maxLat": 41.684,
+      "minLon": -91.528,
+      "maxLon": -91.5
+    },
+    {
+      "minLat": 41.679,
+      "maxLat": 41.69,
+      "minLon": -91.5105,
+      "maxLon": -91.493
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Iowa City transit data (GMV Syncromatics GTFS)",
+    "url": "https://www.icgov.org/government/departments-and-divisions/transportation/transit",
+    "license": "Published by the City of Iowa City through GMV Syncromatics. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Interchange",
+      "lat": 41.660096,
+      "lon": -91.535159
+    },
+    {
+      "name": "Court Street Transportation Center",
+      "lat": 41.656629,
+      "lon": -91.53349
+    }
+  ],
+  "popularSurfaceRoutes": ["5271", "5290", "5272", "5286", "5237", "5292"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Iowa City Transit GTFS",
+        "url": "https://ictransit.syncromatics.com/gtfs",
+        "cacheFileName": "iowa-city-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#128020",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "5287": "3A"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ictransit.syncromatics.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ictransit.syncromatics.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "scheduleOnlyPredictions": "drop-untracked",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ictransit.syncromatics.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3A", "3P", "5", "6", "7", "8", "9", "10", "11", "12", "13"],
+    "routeLineMap": {
+      "5237": "1",
+      "5271": "2",
+      "5287": "3A",
+      "5288": "3P",
+      "5272": "5",
+      "5274": "6",
+      "5291": "7",
+      "5290": "8",
+      "5286": "9",
+      "5273": "10",
+      "5292": "11",
+      "5276": "12",
+      "5275": "13"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

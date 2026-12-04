@@ -54,6 +54,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Halifax Transit | [Halifax Transit / Halifax Regional Municipality](<https://data-hrm.hub.arcgis.com/pages/open-data-licence>) | Contains information licensed under the Open Government Licence - Halifax. |
 | Hamilton Street Railway | [City of Hamilton Open Data](<https://opendata.hamilton.ca/GTFS-Static/>) | Contains public sector Data made available under the City of Hamilton’s Open Data Licence |
 | MRC du Haut-Saint-Laurent | [MRC du Haut-Saint-Laurent / Hubup](<https://mrchsl.com/services/transport>) | Aucune condition de réutilisation explicite trouvée pour les données de transport publiées. |
+| Iowa City Transit | [City of Iowa City transit data (GMV Syncromatics GTFS)](<https://www.icgov.org/government/departments-and-divisions/transportation/transit>) | Published by the City of Iowa City through GMV Syncromatics. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds. |
 | BC Transit Kamloops | [BC Transit Kamloops](<https://www.bctransit.com/kamloops/>) | BC Transit Open Data Terms of Use |
 | Kasper Transportation | [Kasper Transportation (Kasper Bus Lines), live bus status board](<https://gokasper.com/>) | Best-effort attribution; no explicit data reuse terms found. Times are estimates only. Kasper does not guarantee arrival/departure times. |
 | BC Transit Kelowna | [BC Transit Kelowna](<https://www.bctransit.com/kelowna/>) | BC Transit Open Data Terms of Use |
