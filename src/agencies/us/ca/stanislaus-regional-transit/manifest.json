@@ -1,0 +1,227 @@
+{
+  "id": "stanislaus-regional-transit",
+  "name": "Stanislaus Regional Transit",
+  "shortName": "The S",
+  "serviceArea": "Modesto, Ceres and Stanislaus County",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.5795,
+      "maxLat": 37.735,
+      "minLon": -121.09,
+      "maxLon": -120.9
+    },
+    {
+      "minLat": 37.5948,
+      "maxLat": 37.7736,
+      "minLon": -120.9,
+      "maxLon": -120.7494
+    },
+    {
+      "minLat": 37.492,
+      "maxLat": 37.5794,
+      "minLon": -120.9944,
+      "maxLon": -120.858
+    },
+    {
+      "minLat": 37.3111,
+      "maxLat": 37.5618,
+      "minLon": -121.2019,
+      "maxLon": -121.0103
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "StanRTA / The S",
+    "url": "http://www.stanrta.org",
+    "license": "Published by Stanislaus Regional Transit Authority. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Modesto Transit Center",
+      "lat": 37.639402,
+      "lon": -121.001297
+    }
+  ],
+  "popularSurfaceRoutes": ["10", "22", "25", "42", "60"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "StanRTA GTFS",
+        "url": "https://stanrta.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "stanislaus-regional-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00427A",
+    "defaultTextColor": "#FFFFFF",
+    "includedRouteIds": [
+      "10",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "29",
+      "290",
+      "30",
+      "31",
+      "32",
+      "33",
+      "37",
+      "38",
+      "40",
+      "42",
+      "45",
+      "47",
+      "48",
+      "50",
+      "60",
+      "61",
+      "70",
+      "80",
+      "90"
+    ]
+  },
+  "routeShortNames": {
+    "290": "29T",
+    "70": "ACE 70",
+    "80": "Stockton 80",
+    "90": "BART Modesto 90"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://stanrta.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://stanrta.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://stanrta.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "10",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "29",
+      "290",
+      "30",
+      "31",
+      "32",
+      "33",
+      "37",
+      "38",
+      "40",
+      "42",
+      "45",
+      "47",
+      "48",
+      "50",
+      "60",
+      "61"
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

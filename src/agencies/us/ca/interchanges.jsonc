@@ -258,6 +258,23 @@
     }
   },
   {
+    "id": "bart-stanislaus-regional-transit-dublinpleasanton",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Dublin / Pleasanton",
+        "stationId": "dublin-pleasanton"
+      },
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "BART Dublin Station",
+        "feedStopIds": [
+          "802"
+        ]
+      }
+    ]
+  },
+  {
     "id": "caltrain-samtrans-bayshore",
     "endpoints": [
       {
@@ -583,6 +600,23 @@
         "stationName": "Los Angeles (West LA - Expo/Sepulveda)",
         "feedStopIds": [
           "9a276b46-8e43-4ce0-9705-2c605c31f165"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-stanislaus-modesto",
+    "endpoints": [
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "Modesto Transit Center",
+        "stationId": "mtc"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Modesto Bus Stop",
+        "feedStopIds": [
+          "daa4c43f-1db5-4dab-bd2b-57ed621766f6"
         ]
       }
     ]

@@ -45,6 +45,21 @@
           "dy": 0
         }
       }
+    },
+    {
+      "id": "flixbus-stanislaus-modesto",
+      "endpoints": [
+        {
+          "agencyId": "stanislaus-regional-transit",
+          "stationId": "mtc",
+          "stationName": "Modesto Transit Center"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Modesto Bus Stop",
+          "feedStopIds": ["daa4c43f-1db5-4dab-bd2b-57ed621766f6"]
+        }
+      ]
     }
   ],
   "exclusions": [

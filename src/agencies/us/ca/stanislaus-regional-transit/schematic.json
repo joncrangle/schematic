@@ -1,0 +1,1628 @@
+{
+  "viewBoxWidth": 1280,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "10",
+      "name": "Route 10",
+      "color": "#EC008C",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 1000,
+          "y": 860
+        },
+        {
+          "x": 1080,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Route 21",
+      "color": "#D7D30E",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 530,
+          "y": 610
+        },
+        {
+          "x": 300,
+          "y": 610
+        },
+        {
+          "x": 410,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Route 22",
+      "color": "#CE6733",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 460
+        },
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 560,
+          "y": 220
+        },
+        {
+          "x": 380,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "Route 23",
+      "color": "#00A9A3",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 460
+        },
+        {
+          "x": 600,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "Route 24",
+      "color": "#19733A",
+      "points": [
+        {
+          "x": 1080,
+          "y": 640
+        },
+        {
+          "x": 980,
+          "y": 540
+        },
+        {
+          "x": 980,
+          "y": 480
+        },
+        {
+          "x": 1100,
+          "y": 360
+        },
+        {
+          "x": 1150,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "Route 25",
+      "color": "#A83493",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 480
+        },
+        {
+          "x": 980,
+          "y": 480
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 430,
+          "y": 400
+        },
+        {
+          "x": 380,
+          "y": 350
+        },
+        {
+          "x": 380,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "name": "Route 26",
+      "color": "#005496",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 530,
+          "y": 610
+        },
+        {
+          "x": 300,
+          "y": 610
+        },
+        {
+          "x": 220,
+          "y": 530
+        },
+        {
+          "x": 220,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "name": "Route 29",
+      "color": "#AB1E23",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 800
+        },
+        {
+          "x": 630,
+          "y": 790
+        },
+        {
+          "x": 840,
+          "y": 790
+        }
+      ]
+    },
+    {
+      "id": "290",
+      "name": "Route 29T",
+      "color": "#035B58",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 800
+        },
+        {
+          "x": 630,
+          "y": 790
+        },
+        {
+          "x": 840,
+          "y": 790
+        },
+        {
+          "x": 910,
+          "y": 860
+        },
+        {
+          "x": 1080,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Route 30",
+      "color": "#BD8CBF",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 240
+        },
+        {
+          "x": 380,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Route 31",
+      "color": "#0083CA",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 240
+        },
+        {
+          "x": 380,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "Route 32",
+      "color": "#649A41",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 720,
+          "y": 420
+        },
+        {
+          "x": 800,
+          "y": 420
+        },
+        {
+          "x": 880,
+          "y": 340
+        },
+        {
+          "x": 880,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "name": "Route 33",
+      "color": "#740809",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 540,
+          "y": 480
+        },
+        {
+          "x": 220,
+          "y": 480
+        },
+        {
+          "x": 330,
+          "y": 370
+        },
+        {
+          "x": 330,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "name": "Route 37",
+      "color": "#E7B40D",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 720,
+          "y": 420
+        },
+        {
+          "x": 800,
+          "y": 420
+        },
+        {
+          "x": 710,
+          "y": 330
+        },
+        {
+          "x": 600,
+          "y": 330
+        },
+        {
+          "x": 490,
+          "y": 220
+        },
+        {
+          "x": 380,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "name": "Route 38",
+      "color": "#602D91",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 720
+        },
+        {
+          "x": 640,
+          "y": 660
+        },
+        {
+          "x": 640,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Route 40",
+      "color": "#6D775B",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 430,
+          "y": 710
+        },
+        {
+          "x": 430,
+          "y": 820
+        },
+        {
+          "x": 490,
+          "y": 880
+        },
+        {
+          "x": 760,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "Route 42",
+      "color": "#00AEEF",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 430,
+          "y": 710
+        },
+        {
+          "x": 430,
+          "y": 820
+        },
+        {
+          "x": 460,
+          "y": 790
+        },
+        {
+          "x": 840,
+          "y": 790
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "name": "Route 45",
+      "color": "#A06D4A",
+      "points": [
+        {
+          "x": 1080,
+          "y": 860
+        },
+        {
+          "x": 1060,
+          "y": 880
+        },
+        {
+          "x": 300,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "name": "Route 47",
+      "color": "#7D7E81",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 460,
+          "y": 600
+        },
+        {
+          "x": 460,
+          "y": 720
+        },
+        {
+          "x": 530,
+          "y": 790
+        },
+        {
+          "x": 840,
+          "y": 790
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "name": "Route 48",
+      "color": "#4D2162",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 540,
+          "y": 400
+        },
+        {
+          "x": 430,
+          "y": 400
+        },
+        {
+          "x": 380,
+          "y": 350
+        },
+        {
+          "x": 380,
+          "y": 220
+        },
+        {
+          "x": 270,
+          "y": 110
+        },
+        {
+          "x": 210,
+          "y": 110
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "Route 50",
+      "color": "#0082C9",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 720
+        },
+        {
+          "x": 780,
+          "y": 640
+        },
+        {
+          "x": 1190,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "Route 60",
+      "color": "#00427A",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 720,
+          "y": 420
+        },
+        {
+          "x": 800,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 320
+        },
+        {
+          "x": 960,
+          "y": 320
+        },
+        {
+          "x": 1000,
+          "y": 360
+        },
+        {
+          "x": 1150,
+          "y": 360
+        },
+        {
+          "x": 1200,
+          "y": 410
+        },
+        {
+          "x": 1200,
+          "y": 470
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "name": "Route 61",
+      "color": "#ED1C24",
+      "points": [
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 740,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 860,
+          "y": 700
+        },
+        {
+          "x": 1000,
+          "y": 700
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mtc",
+      "name": "Modesto Transit Center",
+      "x": 640,
+      "y": 500,
+      "lines": [
+        "10",
+        "21",
+        "22",
+        "23",
+        "25",
+        "26",
+        "29",
+        "290",
+        "30",
+        "31",
+        "32",
+        "33",
+        "37",
+        "38",
+        "40",
+        "42",
+        "47",
+        "48",
+        "50",
+        "60",
+        "61"
+      ],
+      "label": {
+        "x": 666,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "i-7th",
+      "name": "I St & 7th St",
+      "x": 560,
+      "y": 500,
+      "lines": ["33", "47"],
+      "label": {
+        "x": 534,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "h-4th",
+      "name": "H St & 4th St",
+      "x": 500,
+      "y": 610,
+      "lines": ["21", "26"],
+      "label": {
+        "x": 500,
+        "y": 642,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "paradise-sutter",
+      "name": "Paradise Rd & Sutter Ave",
+      "x": 300,
+      "y": 610,
+      "lines": ["21", "26"],
+      "label": {
+        "x": 274,
+        "y": 610,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "carpenter-elm",
+      "name": "Carpenter Rd & Elm Ave",
+      "x": 220,
+      "y": 480,
+      "lines": ["26", "33"],
+      "label": {
+        "x": 220,
+        "y": 450,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mjc-east",
+      "name": "MJC East",
+      "x": 330,
+      "y": 360,
+      "lines": ["33"],
+      "label": {
+        "x": 304,
+        "y": 360,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mall",
+      "name": "Vintage Faire Mall",
+      "x": 380,
+      "y": 220,
+      "lines": ["22", "25", "30", "31", "37", "48"],
+      "label": {
+        "x": 354,
+        "y": 220,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "elm-broadway",
+      "name": "Elm St & Broadway Ave",
+      "x": 210,
+      "y": 110,
+      "lines": ["48"],
+      "label": {
+        "x": 210,
+        "y": 80,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mchenry-floyd",
+      "name": "McHenry Ave & Floyd Ave",
+      "x": 600,
+      "y": 330,
+      "lines": ["22", "23", "37"],
+      "label": {
+        "x": 574,
+        "y": 330,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mchenry-rumble",
+      "name": "McHenry Ave & Rumble Rd",
+      "x": 600,
+      "y": 260,
+      "lines": ["22", "23"],
+      "label": {
+        "x": 626,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mchenry-kiernan",
+      "name": "Kiernan Ave & McHenry Ave",
+      "x": 600,
+      "y": 180,
+      "lines": ["23"],
+      "label": {
+        "x": 574,
+        "y": 180,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "orangeburg-evergreen",
+      "name": "Orangeburg Ave & Evergreen Ave",
+      "x": 430,
+      "y": 400,
+      "lines": ["25", "48"],
+      "label": {
+        "x": 430,
+        "y": 432,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "scenic-bodem",
+      "name": "Scenic Dr & Bodem St",
+      "x": 800,
+      "y": 420,
+      "lines": ["32", "37", "60"],
+      "label": {
+        "x": 800,
+        "y": 452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mable-palmwood",
+      "name": "Mable Ave & Palmwood MHP",
+      "x": 880,
+      "y": 180,
+      "lines": ["32"],
+      "label": {
+        "x": 906,
+        "y": 180,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "floyd-coffee",
+      "name": "Floyd Ave & Coffee Rd",
+      "x": 960,
+      "y": 320,
+      "lines": ["60"],
+      "label": {
+        "x": 986,
+        "y": 320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oakdale-freddi",
+      "name": "Oakdale Rd & Freddi Ln",
+      "x": 1150,
+      "y": 360,
+      "lines": ["24", "60"],
+      "label": {
+        "x": 1150,
+        "y": 330,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "maag-f",
+      "name": "Maag Rd & F St",
+      "x": 1200,
+      "y": 470,
+      "lines": ["60"],
+      "label": {
+        "x": 1200,
+        "y": 502,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "johansen-claus",
+      "name": "Johansen HS - Creekwood Dr & Claus Rd",
+      "x": 980,
+      "y": 480,
+      "lines": ["24", "25"],
+      "label": {
+        "x": 1006,
+        "y": 480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yosemite-abbie",
+      "name": "Yosemite Blvd & Abbie St",
+      "x": 1080,
+      "y": 640,
+      "lines": ["24", "50"],
+      "label": {
+        "x": 1080,
+        "y": 610,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "i-lake",
+      "name": "I Street & Lake Rd",
+      "x": 1190,
+      "y": 640,
+      "lines": ["50"],
+      "label": {
+        "x": 1190,
+        "y": 610,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "d-yosemite",
+      "name": "D St & Yosemite Blvd",
+      "x": 700,
+      "y": 720,
+      "lines": ["38", "50"],
+      "label": {
+        "x": 700,
+        "y": 752,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "richland-nadine",
+      "name": "Richland Ave & Nadine Ave",
+      "x": 620,
+      "y": 800,
+      "lines": ["29", "290"],
+      "label": {
+        "x": 594,
+        "y": 800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hatch-richland",
+      "name": "Hatch Rd & Richland Ave",
+      "x": 460,
+      "y": 720,
+      "lines": ["47"],
+      "label": {
+        "x": 434,
+        "y": 720,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "community-services",
+      "name": "Community Services Agency",
+      "x": 430,
+      "y": 820,
+      "lines": ["40", "42"],
+      "label": {
+        "x": 404,
+        "y": 820,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mitchell",
+      "name": "Service Rd & Mitchell Rd",
+      "x": 840,
+      "y": 790,
+      "lines": ["29", "290", "42", "47"],
+      "label": {
+        "x": 866,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mitchell-don-pedro",
+      "name": "Mitchell Rd & Don Pedro Rd",
+      "x": 760,
+      "y": 600,
+      "lines": ["61"],
+      "label": {
+        "x": 786,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "whitmore-charles",
+      "name": "Whitmore Ave & Charles St",
+      "x": 1000,
+      "y": 700,
+      "lines": ["61"],
+      "label": {
+        "x": 1026,
+        "y": 700,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "turlock",
+      "name": "Turlock Transit Center",
+      "x": 1080,
+      "y": 860,
+      "lines": ["10", "290", "45"],
+      "label": {
+        "x": 1080,
+        "y": 830,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ward-mackilhaffy",
+      "name": "Ward Ave & Mackilhaffy Dr",
+      "x": 760,
+      "y": 880,
+      "lines": ["40", "45"],
+      "label": {
+        "x": 760,
+        "y": 850,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "driskell-amy",
+      "name": "Driskell Ave & Amy Dr",
+      "x": 300,
+      "y": 880,
+      "lines": ["45"],
+      "label": {
+        "x": 300,
+        "y": 850,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "10": ["mtc", "turlock"],
+    "21": ["mtc", "h-4th", "paradise-sutter"],
+    "22": ["mtc", "mchenry-floyd", "mchenry-rumble", "mall"],
+    "23": ["mtc", "mchenry-floyd", "mchenry-rumble", "mchenry-kiernan"],
+    "24": ["yosemite-abbie", "johansen-claus", "oakdale-freddi"],
+    "25": ["mtc", "johansen-claus", "orangeburg-evergreen", "mall"],
+    "26": ["mtc", "h-4th", "paradise-sutter", "carpenter-elm"],
+    "29": ["mtc", "richland-nadine", "mitchell"],
+    "290": ["mtc", "richland-nadine", "mitchell", "turlock"],
+    "30": ["mtc", "mall"],
+    "31": ["mtc", "mall"],
+    "32": ["mtc", "scenic-bodem", "mable-palmwood"],
+    "33": ["mtc", "i-7th", "carpenter-elm", "mjc-east"],
+    "37": ["mtc", "scenic-bodem", "mchenry-floyd", "mall"],
+    "38": ["mtc", "d-yosemite"],
+    "40": ["mtc", "community-services", "ward-mackilhaffy"],
+    "42": ["mtc", "community-services", "mitchell"],
+    "45": ["turlock", "ward-mackilhaffy", "driskell-amy"],
+    "47": ["mtc", "i-7th", "hatch-richland", "mitchell"],
+    "48": ["mtc", "orangeburg-evergreen", "mall", "elm-broadway"],
+    "50": ["mtc", "d-yosemite", "yosemite-abbie", "i-lake"],
+    "60": ["mtc", "scenic-bodem", "floyd-coffee", "oakdale-freddi", "maag-f"],
+    "61": ["mtc", "mitchell-don-pedro", "whitmore-charles"]
+  },
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 796,
+      "y": 704,
+      "color": "#EC008C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 415,
+      "y": 576,
+      "color": "#D7D30E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 634,
+      "y": 360,
+      "color": "#CE6733",
+      "textColor": "#000000"
+    },
+    {
+      "line": "23",
+      "num": "23",
+      "x": 634,
+      "y": 320,
+      "color": "#00A9A3",
+      "textColor": "#000000"
+    },
+    {
+      "line": "24",
+      "num": "24",
+      "x": 1064,
+      "y": 444,
+      "color": "#19733A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 665,
+      "y": 366,
+      "color": "#A83493",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "26",
+      "num": "26",
+      "x": 415,
+      "y": 576,
+      "color": "#005496",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "29",
+      "num": "29",
+      "x": 586,
+      "y": 660,
+      "color": "#AB1E23",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "290",
+      "num": "29T",
+      "x": 586,
+      "y": 660,
+      "color": "#035B58",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 534,
+      "y": 346,
+      "color": "#BD8CBF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 534,
+      "y": 346,
+      "color": "#0083CA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 914,
+      "y": 260,
+      "color": "#649A41",
+      "textColor": "#000000"
+    },
+    {
+      "line": "33",
+      "num": "33",
+      "x": 380,
+      "y": 446,
+      "color": "#740809",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "37",
+      "num": "37",
+      "x": 569,
+      "y": 251,
+      "color": "#E7B40D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "38",
+      "num": "38",
+      "x": 666,
+      "y": 640,
+      "color": "#602D91",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 511,
+      "y": 581,
+      "color": "#6D775B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "42",
+      "num": "42",
+      "x": 650,
+      "y": 824,
+      "color": "#00AEEF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "45",
+      "num": "45",
+      "x": 680,
+      "y": 846,
+      "color": "#A06D4A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "47",
+      "num": "47",
+      "x": 685,
+      "y": 824,
+      "color": "#7D7E81",
+      "textColor": "#000000"
+    },
+    {
+      "line": "48",
+      "num": "48",
+      "x": 349,
+      "y": 141,
+      "color": "#4D2162",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 985,
+      "y": 674,
+      "color": "#0082C9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 1075,
+      "y": 394,
+      "color": "#00427A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "61",
+      "num": "61",
+      "x": 666,
+      "y": 574,
+      "color": "#ED1C24",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "stationAliases": {
+    "Bay A - Modesto Transit Center - Exit on": "mtc",
+    "Bay B - Modesto Transit Center - 1st exi": "mtc",
+    "Bay C - Modesto Transit Center - 2nd exi": "mtc",
+    "Bay D - Modesto Transit Center - exit on": "mtc",
+    "MJC East - Tully between Coldwell Ave &": "mjc-east",
+    "Mall Back Entrance": "mall",
+    "Mall Park & Ride": "mall"
+  },
+  "geoProjection": {
+    "refLonWest": -121.2019,
+    "refLonEast": -120.7494,
+    "refXWest": 20,
+    "refXEast": 1418,
+    "refLatNorth": 37.7736,
+    "refLatSouth": 37.3111,
+    "refYNorth": 135,
+    "refYSouth": 1392
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1260,
+      "minY": 60,
+      "maxY": 920
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "stationIndex": [
+    {
+      "id": "44",
+      "schematicId": "carpenter-elm",
+      "name": "Carpenter Rd & Elm Ave",
+      "lat": 37.643564,
+      "lon": -121.030104,
+      "lines": ["26", "33"],
+      "platformIds": ["44"],
+      "departureRouteIds": ["26", "33"]
+    },
+    {
+      "id": "429",
+      "schematicId": "community-services",
+      "name": "Community Services Agency",
+      "lat": 37.587745,
+      "lon": -120.991862,
+      "lines": ["40", "42"],
+      "platformIds": ["429"],
+      "departureRouteIds": ["40", "42"]
+    },
+    {
+      "id": "268",
+      "schematicId": "d-yosemite",
+      "name": "D St & Yosemite Blvd",
+      "lat": 37.637129,
+      "lon": -120.990157,
+      "lines": ["38", "50"],
+      "platformIds": ["268"],
+      "departureRouteIds": ["38", "50"]
+    },
+    {
+      "id": "1039",
+      "schematicId": "driskell-amy",
+      "name": "Driskell Ave & Amy Dr",
+      "lat": 37.31828,
+      "lon": -121.016927,
+      "lines": ["45"],
+      "platformIds": ["1039"],
+      "departureRouteIds": ["45"]
+    },
+    {
+      "id": "568",
+      "schematicId": "elm-broadway",
+      "name": "Elm St & Broadway Ave",
+      "lat": 37.706822,
+      "lon": -121.083208,
+      "lines": ["48"],
+      "platformIds": ["568"],
+      "departureRouteIds": ["48"]
+    },
+    {
+      "id": "1161",
+      "schematicId": "floyd-coffee",
+      "name": "Floyd Ave & Coffee Rd",
+      "lat": 37.677978,
+      "lon": -120.977036,
+      "lines": ["60"],
+      "platformIds": ["1161"],
+      "departureRouteIds": ["37", "60"]
+    },
+    {
+      "id": "3",
+      "schematicId": "h-4th",
+      "name": "H St & 4th St",
+      "lat": 37.633993,
+      "lon": -121.004156,
+      "lines": ["21", "26"],
+      "platformIds": ["3"],
+      "departureRouteIds": ["21", "26", "47"]
+    },
+    {
+      "id": "hatch-richland",
+      "schematicId": "hatch-richland",
+      "name": "Hatch Rd & Richland Ave",
+      "lat": 37.609142,
+      "lon": -120.965132,
+      "lines": ["47"],
+      "platformIds": ["907", "941"],
+      "departureRouteIds": ["29", "47"]
+    },
+    {
+      "id": "2",
+      "schematicId": "i-7th",
+      "name": "I St & 7th St",
+      "lat": 37.637147,
+      "lon": -121.002469,
+      "lines": ["33", "47"],
+      "platformIds": ["2"],
+      "departureRouteIds": ["21", "26", "33", "47"]
+    },
+    {
+      "id": "1066",
+      "schematicId": "i-lake",
+      "name": "I Street & Lake Rd",
+      "lat": 37.622243,
+      "lon": -120.749415,
+      "lines": ["50"],
+      "platformIds": ["1066"],
+      "departureRouteIds": ["50"]
+    },
+    {
+      "id": "johansen-claus",
+      "schematicId": "johansen-claus",
+      "name": "Johansen HS - Creekwood Dr & Claus Rd",
+      "lat": 37.649865,
+      "lon": -120.92229,
+      "lines": ["24", "25"],
+      "platformIds": ["674", "741"],
+      "departureRouteIds": ["24", "25"]
+    },
+    {
+      "id": "83",
+      "schematicId": "mchenry-kiernan",
+      "name": "Kiernan Ave & McHenry Ave",
+      "lat": 37.710943,
+      "lon": -120.996293,
+      "lines": ["23"],
+      "platformIds": ["83"],
+      "departureRouteIds": ["23"]
+    },
+    {
+      "id": "1057",
+      "schematicId": "maag-f",
+      "name": "Maag Rd & F St",
+      "lat": 37.773557,
+      "lon": -120.831901,
+      "lines": ["60"],
+      "platformIds": ["1057"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "594",
+      "schematicId": "mable-palmwood",
+      "name": "Mable Ave & Palmwood MHP",
+      "lat": 37.696156,
+      "lon": -120.962069,
+      "lines": ["32"],
+      "platformIds": ["594"],
+      "departureRouteIds": ["32"]
+    },
+    {
+      "id": "mchenry-floyd",
+      "schematicId": "mchenry-floyd",
+      "name": "McHenry Ave & Floyd Ave",
+      "lat": 37.678844,
+      "lon": -120.994007,
+      "lines": ["22", "23", "37"],
+      "platformIds": ["69", "92"],
+      "departureRouteIds": ["22", "23", "37"]
+    },
+    {
+      "id": "mchenry-rumble",
+      "schematicId": "mchenry-rumble",
+      "name": "McHenry Ave & Rumble Rd",
+      "lat": 37.682264,
+      "lon": -120.994095,
+      "lines": ["22", "23"],
+      "platformIds": ["70", "91"],
+      "departureRouteIds": ["22", "23", "37"]
+    },
+    {
+      "id": "mitchell-don-pedro",
+      "schematicId": "mitchell-don-pedro",
+      "name": "Mitchell Rd & Don Pedro Rd",
+      "lat": 37.5837,
+      "lon": -120.938699,
+      "lines": ["61"],
+      "platformIds": ["1071", "1218"],
+      "departureRouteIds": ["290", "61"]
+    },
+    {
+      "id": "554",
+      "schematicId": "mjc-east",
+      "name": "MJC East",
+      "lat": 37.650801,
+      "lon": -121.012099,
+      "lines": ["33"],
+      "platformIds": ["554"],
+      "departureRouteIds": ["31", "33"]
+    },
+    {
+      "id": "mtc",
+      "schematicId": "mtc",
+      "name": "Modesto Transit Center",
+      "lat": 37.639402,
+      "lon": -121.001297,
+      "lines": [
+        "10",
+        "21",
+        "22",
+        "23",
+        "25",
+        "26",
+        "29",
+        "290",
+        "30",
+        "31",
+        "32",
+        "33",
+        "37",
+        "38",
+        "40",
+        "42",
+        "47",
+        "48",
+        "50",
+        "60",
+        "61"
+      ],
+      "platformIds": ["1300", "1301", "1302", "1303"],
+      "departureRouteIds": [
+        "10",
+        "21",
+        "22",
+        "23",
+        "25",
+        "26",
+        "29",
+        "290",
+        "30",
+        "31",
+        "32",
+        "33",
+        "37",
+        "38",
+        "40",
+        "42",
+        "47",
+        "48",
+        "50",
+        "60",
+        "61",
+        "70",
+        "80",
+        "90"
+      ]
+    },
+    {
+      "id": "oakdale-freddi",
+      "schematicId": "oakdale-freddi",
+      "name": "Oakdale Rd & Freddi Ln",
+      "lat": 37.71371,
+      "lon": -120.958255,
+      "lines": ["24", "60"],
+      "platformIds": ["1042", "1061"],
+      "departureRouteIds": ["24", "60"]
+    },
+    {
+      "id": "orangeburg-evergreen",
+      "schematicId": "orangeburg-evergreen",
+      "name": "Orangeburg Ave & Evergreen Ave",
+      "lat": 37.667251,
+      "lon": -121.030213,
+      "lines": ["25", "48"],
+      "platformIds": ["711", "712"],
+      "departureRouteIds": ["25", "48"]
+    },
+    {
+      "id": "paradise-sutter",
+      "schematicId": "paradise-sutter",
+      "name": "Paradise Rd & Sutter Ave",
+      "lat": 37.627328,
+      "lon": -121.012377,
+      "lines": ["21", "26"],
+      "platformIds": ["23", "780"],
+      "departureRouteIds": ["21", "26"]
+    },
+    {
+      "id": "182",
+      "schematicId": "richland-nadine",
+      "name": "Richland Ave & Nadine Ave",
+      "lat": 37.612896,
+      "lon": -120.966932,
+      "lines": ["29", "290"],
+      "platformIds": ["182"],
+      "departureRouteIds": ["29", "290"]
+    },
+    {
+      "id": "scenic-bodem",
+      "schematicId": "scenic-bodem",
+      "name": "Scenic Dr & Bodem St",
+      "lat": 37.646665,
+      "lon": -120.985909,
+      "lines": ["32", "37", "60"],
+      "platformIds": ["160", "215"],
+      "departureRouteIds": ["32", "37", "60"]
+    },
+    {
+      "id": "mitchell",
+      "schematicId": "mitchell",
+      "name": "Service Rd & Mitchell Rd",
+      "lat": 37.580121,
+      "lon": -120.938171,
+      "lines": ["29", "290", "42", "47"],
+      "platformIds": ["1070", "1084", "1100"],
+      "departureRouteIds": ["29", "290", "42", "47"]
+    },
+    {
+      "id": "986",
+      "schematicId": "turlock",
+      "name": "Turlock Transit Center",
+      "lat": 37.506861,
+      "lon": -120.858872,
+      "lines": ["10", "290", "45"],
+      "platformIds": ["986"],
+      "departureRouteIds": ["10", "290", "45"]
+    },
+    {
+      "id": "mall",
+      "schematicId": "mall",
+      "name": "Vintage Faire Mall",
+      "lat": 37.689457,
+      "lon": -121.053813,
+      "lines": ["22", "25", "30", "31", "37", "48"],
+      "platformIds": ["293", "805"],
+      "departureRouteIds": ["22", "25", "30", "31", "37", "70", "80", "90"]
+    },
+    {
+      "id": "1176",
+      "schematicId": "ward-mackilhaffy",
+      "name": "Ward Ave & Mackilhaffy Dr",
+      "lat": 37.461237,
+      "lon": -121.140943,
+      "lines": ["40", "45"],
+      "platformIds": ["1176"],
+      "departureRouteIds": ["40", "45"]
+    },
+    {
+      "id": "1268",
+      "schematicId": "whitmore-charles",
+      "name": "Whitmore Ave & Charles St",
+      "lat": 37.594845,
+      "lon": -120.864701,
+      "lines": ["61"],
+      "platformIds": ["1268"],
+      "departureRouteIds": ["61"]
+    },
+    {
+      "id": "1063",
+      "schematicId": "yosemite-abbie",
+      "name": "Yosemite Blvd & Abbie St",
+      "lat": 37.638242,
+      "lon": -120.900167,
+      "lines": ["24", "50"],
+      "platformIds": ["1063"],
+      "departureRouteIds": ["24", "50"]
+    }
+  ]
+}
