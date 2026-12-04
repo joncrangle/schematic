@@ -27,18 +27,25 @@ export interface InfoPointNoticeOptions {
 }
 
 /**
- * The first instant of the published calendar day, or of the day after it.
- * Undefined for a value that states no usable day.
+ * The first instant of the published calendar day, or of the day after it. Null
+ * for a bound the publisher left open, undefined for a value that can't be read.
  */
-function dayBoundary(value: unknown, timeZone: string, dayAfter: boolean): number | undefined {
+function dayBoundary(
+  value: unknown,
+  timeZone: string,
+  dayAfter: boolean,
+): number | null | undefined {
+  if (value === undefined || value === null) return null;
   const match = typeof value === "string" ? DOTNET_DATE.exec(value) : null;
   if (!match) return undefined;
   const [, epoch, sign, hours, minutes] = match;
   if (Number(hours) > 14 || Number(minutes) > 59) return undefined;
   const offset = (Number(hours) * 60 + Number(minutes)) * (sign === "-" ? -60_000 : 60_000);
   const local = new Date(Number(epoch) + offset);
-  // .NET's minimum and maximum dates are placeholders rather than a stated day.
-  if (!(local.getUTCFullYear() >= 2000 && local.getUTCFullYear() <= 9998)) return undefined;
+  const year = local.getUTCFullYear();
+  // .NET's minimum and maximum dates, shifted by an offset, stand for no bound.
+  if (year === 0 || year === 1 || year === 9999 || year === 10_000) return null;
+  if (!(year >= 2000 && year < 9999)) return undefined;
   if (dayAfter) local.setUTCDate(local.getUTCDate() + 1);
   try {
     return parseWallClock(`${local.toISOString().slice(0, 10)} 00:00:00`, timeZone);
@@ -49,17 +56,13 @@ function dayBoundary(value: unknown, timeZone: string, dayAfter: boolean): numbe
 
 /** Whole days, so a daily clock or a date-only end never retires a running notice early. */
 function period(message: Message, timeZone: string) {
-  const stated = (value: unknown) => value !== undefined && value !== null;
   const start = dayBoundary(message.FromDate, timeZone, false);
   const end = dayBoundary(message.ToDate, timeZone, true);
-  const reversed = start !== undefined && end !== undefined && end <= start;
+  const reversed = typeof start === "number" && typeof end === "number" && end <= start;
   return {
-    start: reversed ? undefined : start,
-    end: reversed ? undefined : end,
-    unreadable:
-      reversed ||
-      (stated(message.FromDate) && start === undefined) ||
-      (stated(message.ToDate) && end === undefined),
+    start: reversed ? undefined : (start ?? undefined),
+    end: reversed ? undefined : (end ?? undefined),
+    unreadable: reversed || start === undefined || end === undefined,
   };
 }
 

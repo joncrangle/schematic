@@ -1,5 +1,5 @@
 //! Twin of the Core InfoPoint `PublicMessages` normalizer. Serves Core's generic notices.
-use super::strip_html::strip_html;
+use super::strip_html::{is_js_space, strip_html};
 use crate::agencies::ScrapeOutcome;
 use crate::util::zone::Zone;
 use bytes::Bytes;
@@ -37,7 +37,9 @@ fn integer(value: &Value) -> Option<i64> {
 
 fn token(value: &Value) -> Option<String> {
     match value {
-        Value::String(text) => Some(text.trim().to_owned()).filter(|text| !text.is_empty()),
+        Value::String(text) => {
+            Some(text.trim_matches(is_js_space).to_owned()).filter(|text| !text.is_empty())
+        }
         _ => integer(value).map(|number| number.to_string()),
     }
 }
@@ -46,13 +48,26 @@ fn token(value: &Value) -> Option<String> {
 fn text<'a>(message: &'a Map<String, Value>, key: &str) -> Result<&'a str, io::Error> {
     match message.get(key) {
         None | Some(Value::Null) => Ok(""),
-        Some(Value::String(text)) => Ok(text.trim()),
+        Some(Value::String(text)) => Ok(text.trim_matches(is_js_space)),
         Some(_) => Err(invalid()),
     }
 }
 
+enum Bound {
+    At(i64),
+    Open,
+    Unreadable,
+}
+
 /// The first instant of the published calendar day, or of the day after it.
-fn day_boundary(value: &Value, zone: Zone, day_after: bool) -> Option<i64> {
+fn day_boundary(value: Option<&Value>, zone: Zone, day_after: bool) -> Bound {
+    match value {
+        None | Some(Value::Null) => Bound::Open,
+        Some(value) => stated_day(value, zone, day_after).unwrap_or(Bound::Unreadable),
+    }
+}
+
+fn stated_day(value: &Value, zone: Zone, day_after: bool) -> Option<Bound> {
     let found = DOTNET_DATE.captures(value.as_str()?)?;
     let epoch: i64 = found[1].parse().ok()?;
     let (hours, minutes): (i64, i64) = (found[3].parse().ok()?, found[4].parse().ok()?);
@@ -61,8 +76,11 @@ fn day_boundary(value: &Value, zone: Zone, day_after: bool) -> Option<i64> {
     }
     let sign = if &found[2] == "-" { -1 } else { 1 };
     let local = DateTime::from_timestamp_millis(epoch + sign * (hours * 60 + minutes) * 60_000)?;
-    // .NET's minimum and maximum dates are placeholders rather than a stated day.
-    if !(2000..=9998).contains(&local.year()) {
+    // .NET's minimum and maximum dates, shifted by an offset, stand for no bound.
+    if matches!(local.year(), 0 | 1 | 9999 | 10_000) {
+        return Some(Bound::Open);
+    }
+    if !(2000..9999).contains(&local.year()) {
         return None;
     }
     let mut date = local.date_naive();
@@ -71,7 +89,7 @@ fn day_boundary(value: &Value, zone: Zone, day_after: bool) -> Option<i64> {
     }
     zone.from_local_datetime(&date.and_hms_opt(0, 0, 0)?)
         .earliest()
-        .map(|instant| instant.timestamp_millis())
+        .map(|instant| Bound::At(instant.timestamp_millis()))
 }
 
 fn rfc3339(millis: i64) -> Result<String, io::Error> {
@@ -148,13 +166,11 @@ pub fn normalize(
             .filter(|part| !part.is_empty())
             .collect::<Vec<_>>()
             .join("\n\n");
-        let stated = |key| message.get(key).filter(|value: &&Value| !value.is_null());
-        let (from, to) = (stated("FromDate"), stated("ToDate"));
-        let start = from.and_then(|value| day_boundary(value, zone, false));
-        let end = to.and_then(|value| day_boundary(value, zone, true));
-        let reversed = matches!((start, end), (Some(start), Some(end)) if end <= start);
+        let start = day_boundary(message.get("FromDate"), zone, false);
+        let end = day_boundary(message.get("ToDate"), zone, true);
+        let reversed = matches!((&start, &end), (Bound::At(start), Bound::At(end)) if end <= start);
         let unreadable =
-            reversed || (from.is_some() && start.is_none()) || (to.is_some() && end.is_none());
+            reversed || matches!(start, Bound::Unreadable) || matches!(end, Bound::Unreadable);
         let routes = mapped_routes(listed, route_ids);
         // Without static routes, a routed notice is wider than published until a later read.
         partial |= unreadable || (route_ids.is_none() && !listed.is_empty());
@@ -166,10 +182,14 @@ pub fn normalize(
         if let Some(effect) = message.get("Effect").and_then(integer) {
             alert["effect"] = json!(effect);
         }
-        if let Some(start) = start.filter(|_| !reversed) {
+        if let Bound::At(start) = start
+            && !reversed
+        {
             alert["start_time"] = json!(rfc3339(start)?);
         }
-        if let Some(end) = end.filter(|_| !reversed) {
+        if let Bound::At(end) = end
+            && !reversed
+        {
             alert["expires_at"] = json!(rfc3339(end)?);
         }
         match routes {
@@ -198,7 +218,9 @@ pub async fn scrape(
         .error_for_status()?
         .bytes()
         .await?;
-    let (document, partial) = serde_json::from_slice(&bytes)
+    // Core's text decoding drops a byte-order mark and replaces invalid UTF-8.
+    let text = String::from_utf8_lossy(&bytes);
+    let (document, partial) = serde_json::from_str(text.strip_prefix('\u{feff}').unwrap_or(&text))
         .map_err(io::Error::from)
         .and_then(|payload| normalize(&payload, zone, Some(route_ids)))
         .map_err(|_| crate::upstream::Failure::Decode)?;
@@ -248,6 +270,7 @@ mod tests {
     async fn fails_or_marks_partial_every_read_that_proves_nothing() {
         let truncated = r#"[{"MessageId":1,"Header":"Fictional"#;
         let notice = r#"[{"MessageId":1,"Header":"Fictional notice","Routes":[7],"ToDate":"/Date(1899957600000-0600)/"}]"#;
+        let marked = format!("\u{feff}{notice}");
         for (status, body, expected) in [
             ("503 Service Unavailable", notice, None),
             ("200 OK", truncated, None),
@@ -255,16 +278,18 @@ mod tests {
             ("200 OK", "<html></html>", None),
             ("200 OK", "[]", Some(true)),
             ("200 OK", notice, Some(false)),
+            ("200 OK", marked.as_str(), Some(false)),
         ] {
             let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
             let address = listener.local_addr().unwrap();
+            let sent = body.to_owned();
             let server = tokio::spawn(async move {
                 let (mut socket, _) = listener.accept().await.unwrap();
                 let mut request = [0; 2048];
                 let _ = socket.read(&mut request).await.unwrap();
                 let response = format!(
-                    "HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
-                    body.len()
+                    "HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{sent}",
+                    sent.len()
                 );
                 socket.write_all(response.as_bytes()).await.unwrap();
             });

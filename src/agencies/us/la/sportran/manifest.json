@@ -121,11 +121,17 @@
         "match": {
           "textPatterns": [
             "\\bsuspen(d|ds|ded|ding|sion|sions)\\b",
-            "\\bno(\\s+[a-z-]+){0,2}\\s+service\\b",
-            "\\b(routes?|service|buses|bus|trips?)(\\s+[a-z0-9-]+){0,3}\\s+(cancell?ed|discontinued|halted)\\b",
-            "\\bcancell?(ed|ation|ations)(\\s+of)?(\\s+[a-z0-9-]+){0,2}\\s+(routes?|service|trips?)\\b",
-            "(\\bnot|n['’]t)(\\s+be)?\\s+(run|running|operate|operating)\\b",
-            "\\bout of service\\b"
+            "\\bno(?!\\s+(?:(?:changes?|impacts?|interruptions?|disruptions?|effects?|delays?)|longer\\s+in)\\b)(?:\\s+[a-z-]+){0,2}\\s+service\\b(?!\\s+(?:changes?|impacts?)\\b)",
+            "\\bno(?:(?:\\s*[,&/]\\s*|\\s+)(?:routes?|bus(?:es)?|trips?|fixed(?:[\\s-]routes?)?|paratransit|transit|lift|microtransit|monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekday|weekend|holiday|evening|night|morning|regular|scheduled|and|or|nor|\\d{1,3}))+\\s+services?\\b(?!\\s+(?:changes?|impacts?)\\b)",
+            "\\bno\\s+routes?\\s+\\d{1,3}(?:\\s+(?!(?:changes?|impacts?)\\b)[a-z-]+){1,4}\\s+service\\b",
+            "\\bno\\s+buses\\b(?!\\s+(?:will\\s+(?:serve|use|travel|stop)\\b|at\\b|(?:on|along|down)\\s+(?:(?!(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|christmas|thanksgiving|new|holidays?|any|all|icy|flooded|and|or|until|due|from|for|because|while|when|routes?)\\b)(?:(?:[nsew]|dr|st|mt|jr)\\.|[a-z0-9'’-]+)\\s+){0,4}?(?:st|street|ave?|avenue|rd|road|dr|drive|blvd|boulevard|way|ln|lane|hwy|highway|pkwy|parkway|loop|circle|ct|court|pl|place)\\b))",
+            "\\b(?:routes?|service|buses|bus(?!\\s+stops?\\b)|trips?)(?:\\s+(?!(?:detour(?:s|ed|ing)?|closures?|construction|roadwork|work|fares?|meetings?)\\b)(?!stops?\\s+(?:at|on|#|\\d))[a-z0-9-]+){0,6}\\s+(?:cancell?ed|discontinued|halted)\\b",
+            "\\broutes?\\s+\\d{1,3}(?:(?:\\s*[,&/]\\s*|\\s+(?:and|or)\\s+)(?:(?:and\\s+|or\\s+|&\\s*))?(?:routes?\\s+)?\\d{1,3})*(?:\\s*[,:-])?(?:\\s+(?!(?:detours?|closures?|fares?|stops?)\\b)[a-z-]+){0,5}\\s+(?:cancell?ed|discontinued|halted)\\b",
+            "\\bcancell?(?:ed|ation|ations)(?:\\s*[:-])?(?:\\s+of)?(?:\\s+(?!(?:detours?|closures?)\\b)[a-z0-9-]+){0,2}\\s+(?:routes?|service|trips?)\\b",
+            "\\b(?:routes?(?:\\s+\\d{1,3})?|trips?|service)\\s+cancell?ations?\\b",
+            "(?:\\bnot|n['’]t|\\bwont)(?:\\s+be)?\\s+(?:run|running|operate|operating)\\b(?!\\s+(?:on|along|down)\\s+(?:(?!(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|christmas|thanksgiving|new|holidays?|any|all|icy|flooded|and|or|until|due|from|for|because|while|when|routes?)\\b)(?:(?:[nsew]|dr|st|mt|jr)\\.|[a-z0-9'’-]+)\\s+){0,4}?(?:st|street|ave?|avenue|rd|road|dr|drive|blvd|boulevard|way|ln|lane|hwy|highway|pkwy|parkway|loop|circle|ct|court|pl|place)\\b)",
+            "(?<!\\bstops?(?:\\s*#?\\s*\\d+[a-z]?)?(?:\\s+(?:at|on)(?:\\s+(?!routes?\\b)[a-z0-9'’&@-]+){1,5}?)?(?:\\s+(?:is|are|will|be|was|were|has|have|been|being|temporarily|now|currently))*\\s*)(?:\\bout of|\\bno longer in|(?:\\bnot|n['’]t)(?:\\s+be)?\\s+in)\\s+service\\b",
+            "\\b(?:routes?(?:\\s+\\d{1,3})?|services?|system|buses|transit|sportran)(?:\\s+(?:is|are|will|be|has|have|been|being|remains?|temporarily|now))*\\s+shut(?:s|ting)?[\\s-]?downs?\\b"
           ]
         },
         "result": {

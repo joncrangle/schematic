@@ -378,6 +378,127 @@
       }
     },
     {
+      "name": ".NET minimum and maximum dates as open bounds",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 530,
+          "Header": "Fictional notice 530",
+          "Message": "Fictional notice 530",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(253402300799999-0600)/"
+        },
+        {
+          "MessageId": 531,
+          "Header": "Fictional notice 531",
+          "Message": "Fictional notice 531",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(-62135596800000-0600)/"
+        },
+        {
+          "MessageId": 532,
+          "Header": "Fictional notice 532",
+          "Message": "Fictional notice 532",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(253402300799999+0200)/"
+        },
+        {
+          "MessageId": 533,
+          "Header": "Fictional notice 533",
+          "Message": "Fictional notice 533",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(-62135575200000-0600)/",
+          "ToDate": "/Date(253402300799999+0000)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "530",
+            "title": "Fictional notice 530",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "531",
+            "title": "Fictional notice 531",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "532",
+            "title": "Fictional notice 532",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "533",
+            "title": "Fictional notice 533",
+            "effect": 8,
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a placeholder-like year that is neither bound as unreadable",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 534,
+          "Header": "Fictional notice 534",
+          "Message": "Fictional notice 534",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(-2208967200000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "534",
+            "title": "Fictional notice 534",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
       "name": "an unreadable end date as still running and incomplete",
       "timeZone": "America/Chicago",
       "routeIds": [
@@ -394,15 +515,6 @@
           "Routes": [],
           "FromDate": "/Date(1898834400000-0600)/",
           "ToDate": "next week"
-        },
-        {
-          "MessageId": 513,
-          "Header": "Fictional notice 513",
-          "Message": "Fictional notice 513",
-          "Effect": 8,
-          "Routes": [],
-          "FromDate": "/Date(1898834400000-0600)/",
-          "ToDate": "/Date(-62135596800000-0600)/"
         }
       ],
       "expected": {
@@ -410,15 +522,6 @@
           {
             "id": "512",
             "title": "Fictional notice 512",
-            "effect": 8,
-            "stopScoped": false,
-            "start_time": "2030-03-04T06:00:00.000Z",
-            "affectsAllRoutes": true,
-            "agencyWide": true
-          },
-          {
-            "id": "513",
-            "title": "Fictional notice 513",
             "effect": 8,
             "stopScoped": false,
             "start_time": "2030-03-04T06:00:00.000Z",
@@ -572,6 +675,64 @@
       "expected": {
         "alerts": [],
         "partial": true
+      }
+    },
+    {
+      "name": "byte-order marks trimmed as whitespace and next-line characters kept",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": "\ufeff535",
+          "Header": "\ufeffFictional notice 535\ufeff",
+          "Message": "Fictional notice 535",
+          "Effect": 8,
+          "Routes": [
+            "\ufeff7"
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/",
+          "URL": "\ufeff"
+        },
+        {
+          "MessageId": 536,
+          "Header": "Fictional notice 536\u0085",
+          "Message": "Fictional notice 536\u0085",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "535",
+            "title": "Fictional notice 535",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "536",
+            "title": "Fictional notice 536\u0085",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true,
+            "expires_at": "2030-03-09T06:00:00.000Z"
+          }
+        ],
+        "partial": false
       }
     }
   ],

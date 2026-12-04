@@ -268,8 +268,11 @@ station.
 
 A notice runs from the start of its `FromDate` day through the end of its
 `ToDate` day in the agency timezone. Daily clocks and `DaysOfWeek` are ignored,
-so a notice can show for longer than its hours. An unreadable or reversed date
-leaves it open and the read stale.
+so a notice can show for longer than its hours. A missing date, or .NET's
+minimum or maximum date, leaves that end open. An unreadable or reversed date
+also leaves it open but reads the whole list stale, so the source sends no push
+or all-clear while that notice is listed. A stale read for unreadable static
+routes holds pushes the same way.
 
 An empty list reads stale, never clear: no verified capture shows how a quiet
 board answers. A body that isn't a message list, or a message without an
