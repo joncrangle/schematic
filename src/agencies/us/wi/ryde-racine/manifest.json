@@ -1,0 +1,105 @@
+{
+  "id": "ryde-racine",
+  "name": "RYDE Racine",
+  "serviceArea": "Racine, Wisconsin",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.6914,
+      "maxLat": 42.7653,
+      "minLon": -87.8643,
+      "maxLon": -87.7837
+    },
+    {
+      "minLat": 42.6818,
+      "maxLat": 42.7047,
+      "minLon": -87.9597,
+      "maxLon": -87.7818
+    },
+    {
+      "minLat": 42.7319,
+      "maxLat": 42.7864,
+      "minLon": -87.9597,
+      "maxLon": -87.7818
+    },
+    {
+      "minLat": 42.7048,
+      "maxLat": 42.7318,
+      "minLon": -87.9597,
+      "maxLon": -87.9247
+    },
+    {
+      "minLat": 42.7048,
+      "maxLat": 42.7318,
+      "minLon": -87.8879,
+      "maxLon": -87.7818
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Transit Center E",
+      "lat": 42.730966,
+      "lon": -87.797152
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "7", "30", "86"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "RYDE Racine (City of Racine) and Connexionz",
+    "url": "https://www.ryderacine.com/",
+    "license": "Published by RYDE Racine (City of Racine) and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RYDE Racine GTFS",
+        "url": "https://racine.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "ryde-racine-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E79",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://racine.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://racine.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://racine.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "7", "30", "86"]
+  }
+}
