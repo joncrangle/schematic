@@ -1,0 +1,203 @@
+{
+  "id": "cape-girardeau-transit",
+  "name": "Cape Girardeau County Transit Authority",
+  "shortName": "CGCTA",
+  "serviceArea": "Cape Girardeau and the SEMO campus",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mo"
+  },
+  "bounds": [
+    {
+      "minLat": 37.288,
+      "maxLat": 37.328,
+      "minLon": -89.587,
+      "maxLon": -89.512
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Cape Girardeau County Transit Authority",
+    "url": "https://www.cgcta.com/fixed-route-bus-service",
+    "license": "Published by Cape Girardeau County Transit Authority (TripShot feeds). No explicit terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Towers",
+      "lat": 37.3151319515274,
+      "lon": -89.5277868545616
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+    "d1dead9f-7418-45a8-a6a8-56b3f506c7bc",
+    "5f57b664-b579-4348-b0a8-d65552af5465"
+  ],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Cape Girardeau County Transit Authority (TripShot GTFS)",
+        "url": "https://cgcta.tripshot.com/v1/gtfs/feed/cgcta",
+        "cacheFileName": "cape-girardeau-transit-gtfs.zip"
+      }
+    ],
+    "includedRouteIds": [
+      "3ac803e1-a719-4509-a444-eae785ec1fdc",
+      "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+      "5f57b664-b579-4348-b0a8-d65552af5465",
+      "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+    ]
+  },
+  "routeShortNames": {
+    "3ac803e1-a719-4509-a444-eae785ec1fdc": "Saturday",
+    "5ddc8f28-1220-42ae-a861-1d75b9c463cf": "Blue",
+    "5f57b664-b579-4348-b0a8-d65552af5465": "City",
+    "d1dead9f-7418-45a8-a6a8-56b3f506c7bc": "Green"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://cgcta.tripshot.com/v1/gtfs/realtime/feed/cgcta?types=VehiclePosition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://cgcta.tripshot.com/v1/gtfs/realtime/feed/cgcta?types=TripUpdate",
+        "format": "protobuf",
+        "scheduleOnlyPredictions": "drop",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://cgcta.tripshot.com/v1/gtfs/realtime/feed/cgcta?types=Alert",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["blue", "green", "city"],
+    "routeLineMap": {
+      "3ac803e1-a719-4509-a444-eae785ec1fdc": "blue",
+      "5ddc8f28-1220-42ae-a861-1d75b9c463cf": "blue",
+      "d1dead9f-7418-45a8-a6a8-56b3f506c7bc": "green",
+      "5f57b664-b579-4348-b0a8-d65552af5465": "city"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "route canceled",
+            "route is cancelled",
+            "route is canceled",
+            "routes cancelled",
+            "routes canceled",
+            "routes are cancelled",
+            "routes are canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 190,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\bno\\s+(?:(?:fixed[\\s-]?route|bus|shuttle|transit|cgcta)\\s+){1,2}service\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\b(?:running|runs?)\\s+(?:[a-z0-9-]+\\s+){0,3}(?:late|behind)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

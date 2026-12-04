@@ -1,6 +1,39 @@
 {
   "version": 1,
   "agencies": {
+    "cape-girardeau-transit": {
+      "sourceHash": "4f894a3576badbcf910c9b19d5e9c60f6e405095627cfb58bec45766d4d657ee",
+      "serviceDates": {
+        "from": "20250707",
+        "to": "20271118"
+      },
+      "routes": {
+        "3ac803e1-a719-4509-a444-eae785ec1fdc": [
+          {
+            "hash": "53fe6341b65d313d6bb383c631984492483fa861212ae1db01f0c6dca2aabf88",
+            "bytes": 18618
+          }
+        ],
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf": [
+          {
+            "hash": "fb0bbe6d9300bef96dc6cf10b21c73236ab4358ce905b8cd9e1c8da3ff2d63f1",
+            "bytes": 81826
+          }
+        ],
+        "5f57b664-b579-4348-b0a8-d65552af5465": [
+          {
+            "hash": "271fe848d5ffdc39fd12537f0af86011c58b084a275ed8f32b1fb98cd509b019",
+            "bytes": 21628
+          }
+        ],
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc": [
+          {
+            "hash": "30a9df67d5c63755dc62d18aab87894eaceeea0dcd01be30aa98c180aeadf671",
+            "bytes": 75731
+          }
+        ]
+      }
+    },
     "champaign-urbana-mtd": {
       "sourceHash": "d94f0f6df51f4179ce946c8efb47dea69206b3d711192633e5f13b058f6261ee",
       "serviceDates": {

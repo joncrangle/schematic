@@ -1,0 +1,1406 @@
+{
+  "viewBoxWidth": 1970,
+  "viewBoxHeight": 1970,
+  "lines": [
+    {
+      "id": "blue",
+      "name": "Blue",
+      "color": "#3B4CF0",
+      "points": [
+        {
+          "x": 1226.0,
+          "y": 720.0
+        },
+        {
+          "x": 1226.0,
+          "y": 872.49
+        },
+        {
+          "x": 1120.0,
+          "y": 970.0
+        },
+        {
+          "x": 1110.0,
+          "y": 980.0
+        },
+        {
+          "x": 860.0,
+          "y": 980.0
+        },
+        {
+          "x": 1050.0,
+          "y": 1170.0
+        },
+        {
+          "x": 1050.0,
+          "y": 1240.0
+        },
+        {
+          "x": 1080.0,
+          "y": 1270.0
+        },
+        {
+          "x": 1350.0,
+          "y": 1270.0
+        },
+        {
+          "x": 1380.0,
+          "y": 1300.0
+        },
+        {
+          "x": 1540.0,
+          "y": 1300.0
+        },
+        {
+          "x": 1510.0,
+          "y": 1330.0
+        },
+        {
+          "x": 1510.0,
+          "y": 1640.0
+        },
+        {
+          "x": 1420.0,
+          "y": 1550.0
+        },
+        {
+          "x": 1320.0,
+          "y": 1550.0
+        },
+        {
+          "x": 850.0,
+          "y": 1080.0
+        },
+        {
+          "x": 751.51,
+          "y": 1080.0
+        },
+        {
+          "x": 774.0,
+          "y": 1057.51
+        },
+        {
+          "x": 774.0,
+          "y": 996.0
+        },
+        {
+          "x": 860.0,
+          "y": 910.0
+        },
+        {
+          "x": 860.0,
+          "y": 851.51
+        },
+        {
+          "x": 864.0,
+          "y": 847.51
+        },
+        {
+          "x": 864.0,
+          "y": 677.51
+        },
+        {
+          "x": 937.51,
+          "y": 604.0
+        },
+        {
+          "x": 947.51,
+          "y": 604.0
+        },
+        {
+          "x": 987.51,
+          "y": 564.0
+        },
+        {
+          "x": 1105.51,
+          "y": 564.0
+        },
+        {
+          "x": 1034.0,
+          "y": 492.49
+        },
+        {
+          "x": 1034.0,
+          "y": 385.51
+        },
+        {
+          "x": 1112.49,
+          "y": 464.0
+        },
+        {
+          "x": 1374.49,
+          "y": 464.0
+        },
+        {
+          "x": 1226.0,
+          "y": 612.49
+        },
+        {
+          "x": 1226.0,
+          "y": 720.0
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "name": "Green",
+      "color": "#0EE139",
+      "points": [
+        {
+          "x": 1214.0,
+          "y": 720.0
+        },
+        {
+          "x": 1214.0,
+          "y": 867.51
+        },
+        {
+          "x": 1120.0,
+          "y": 970.0
+        },
+        {
+          "x": 950.0,
+          "y": 1140.0
+        },
+        {
+          "x": 950.0,
+          "y": 1160.0
+        },
+        {
+          "x": 870.0,
+          "y": 1080.0
+        },
+        {
+          "x": 768.49,
+          "y": 1080.0
+        },
+        {
+          "x": 786.0,
+          "y": 1062.49
+        },
+        {
+          "x": 786.0,
+          "y": 984.0
+        },
+        {
+          "x": 790.0,
+          "y": 980.0
+        },
+        {
+          "x": 860.0,
+          "y": 980.0
+        },
+        {
+          "x": 950.0,
+          "y": 1070.0
+        },
+        {
+          "x": 960.0,
+          "y": 1070.0
+        },
+        {
+          "x": 1020.0,
+          "y": 1070.0
+        },
+        {
+          "x": 1120.0,
+          "y": 970.0
+        },
+        {
+          "x": 970.0,
+          "y": 970.0
+        },
+        {
+          "x": 864.24,
+          "y": 864.24
+        },
+        {
+          "x": 876.0,
+          "y": 852.49
+        },
+        {
+          "x": 876.0,
+          "y": 682.49
+        },
+        {
+          "x": 942.49,
+          "y": 616.0
+        },
+        {
+          "x": 952.49,
+          "y": 616.0
+        },
+        {
+          "x": 992.49,
+          "y": 576.0
+        },
+        {
+          "x": 1134.49,
+          "y": 576.0
+        },
+        {
+          "x": 1046.0,
+          "y": 487.51
+        },
+        {
+          "x": 1046.0,
+          "y": 394.0
+        },
+        {
+          "x": 1130.0,
+          "y": 310.0
+        },
+        {
+          "x": 1330.0,
+          "y": 310.0
+        },
+        {
+          "x": 1360.0,
+          "y": 340.0
+        },
+        {
+          "x": 1360.0,
+          "y": 461.51
+        },
+        {
+          "x": 1214.0,
+          "y": 607.51
+        },
+        {
+          "x": 1214.0,
+          "y": 720.0
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "name": "City",
+      "color": "#EB0F0F",
+      "points": [
+        {
+          "x": 680.0,
+          "y": 940.0
+        },
+        {
+          "x": 1130.0,
+          "y": 490.0
+        },
+        {
+          "x": 1130.0,
+          "y": 120.0
+        },
+        {
+          "x": 1140.0,
+          "y": 130.0
+        },
+        {
+          "x": 1790.0,
+          "y": 130.0
+        },
+        {
+          "x": 1780.0,
+          "y": 140.0
+        },
+        {
+          "x": 1500.0,
+          "y": 140.0
+        },
+        {
+          "x": 1240.0,
+          "y": 400.0
+        },
+        {
+          "x": 1040.0,
+          "y": 400.0
+        },
+        {
+          "x": 1110.0,
+          "y": 470.0
+        },
+        {
+          "x": 1360.0,
+          "y": 470.0
+        },
+        {
+          "x": 1310.0,
+          "y": 520.0
+        },
+        {
+          "x": 1310.0,
+          "y": 1150.0
+        },
+        {
+          "x": 1570.0,
+          "y": 890.0
+        },
+        {
+          "x": 1660.0,
+          "y": 890.0
+        },
+        {
+          "x": 1630.0,
+          "y": 920.0
+        },
+        {
+          "x": 1630.0,
+          "y": 1290.0
+        },
+        {
+          "x": 1470.0,
+          "y": 1450.0
+        },
+        {
+          "x": 1250.0,
+          "y": 1450.0
+        },
+        {
+          "x": 1180.0,
+          "y": 1520.0
+        },
+        {
+          "x": 1180.0,
+          "y": 1720.0
+        },
+        {
+          "x": 1000.0,
+          "y": 1900.0
+        },
+        {
+          "x": 680.0,
+          "y": 1900.0
+        },
+        {
+          "x": 730.0,
+          "y": 1850.0
+        },
+        {
+          "x": 730.0,
+          "y": 1750.0
+        },
+        {
+          "x": 520.0,
+          "y": 1540.0
+        },
+        {
+          "x": 520.0,
+          "y": 1370.0
+        },
+        {
+          "x": 330.0,
+          "y": 1180.0
+        },
+        {
+          "x": 330.0,
+          "y": 1000.0
+        },
+        {
+          "x": 90.0,
+          "y": 1240.0
+        },
+        {
+          "x": 90.0,
+          "y": 1480.0
+        },
+        {
+          "x": 150.0,
+          "y": 1540.0
+        },
+        {
+          "x": 270.0,
+          "y": 1540.0
+        },
+        {
+          "x": 290.0,
+          "y": 1560.0
+        },
+        {
+          "x": 340.0,
+          "y": 1560.0
+        },
+        {
+          "x": 400.0,
+          "y": 1500.0
+        },
+        {
+          "x": 520.0,
+          "y": 1500.0
+        },
+        {
+          "x": 680.0,
+          "y": 1340.0
+        },
+        {
+          "x": 680.0,
+          "y": 940.0
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "towers",
+      "name": "Towers",
+      "x": 1220,
+      "y": 720,
+      "lines": ["blue", "green"],
+      "label": {
+        "x": 1244,
+        "y": 725,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grauel",
+      "name": "Grauel",
+      "x": 1120,
+      "y": 970,
+      "lines": ["blue", "green"],
+      "label": {
+        "x": 1144,
+        "y": 975,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wehking",
+      "name": "Wehking Alumni/Houck",
+      "x": 950,
+      "y": 1160,
+      "lines": ["green"],
+      "label": {
+        "x": 934,
+        "y": 1187,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kent",
+      "name": "UC/AC/Kent Library",
+      "x": 860,
+      "y": 980,
+      "lines": ["blue", "green"],
+      "label": {
+        "x": 890,
+        "y": 956,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rear-kent",
+      "name": "Rear of Kent Library",
+      "x": 960,
+      "y": 1070,
+      "lines": ["green"],
+      "label": {
+        "x": 924,
+        "y": 1056,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "innovation",
+      "name": "Innovation Center",
+      "x": 1050,
+      "y": 1240,
+      "lines": ["blue"],
+      "label": {
+        "x": 1074,
+        "y": 1245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "catapult",
+      "name": "Catapult",
+      "x": 1350,
+      "y": 1270,
+      "lines": ["blue"],
+      "label": {
+        "x": 1374,
+        "y": 1275,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rust",
+      "name": "Rust Center for Mass Media",
+      "x": 1540,
+      "y": 1300,
+      "lines": ["blue"],
+      "label": {
+        "x": 1540,
+        "y": 1276,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "river-campus",
+      "name": "River Campus",
+      "x": 1510,
+      "y": 1640,
+      "lines": ["blue"],
+      "label": {
+        "x": 1534,
+        "y": 1645,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rc-art",
+      "name": "River Campus Art Building",
+      "x": 1320,
+      "y": 1550,
+      "lines": ["blue"],
+      "label": {
+        "x": 1320,
+        "y": 1584,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vandiver",
+      "name": "Vandiver/Merick",
+      "x": 760,
+      "y": 1080,
+      "lines": ["blue", "green"],
+      "label": {
+        "x": 760,
+        "y": 1114,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bookstore",
+      "name": "Bookstore",
+      "x": 780,
+      "y": 990,
+      "lines": ["blue", "green"],
+      "label": {
+        "x": 756,
+        "y": 995,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "memorial",
+      "name": "Memorial",
+      "x": 860,
+      "y": 860,
+      "lines": ["blue", "green"],
+      "label": {
+        "x": 884,
+        "y": 865,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "scully",
+      "name": "Scully/Parker",
+      "x": 870,
+      "y": 680,
+      "lines": ["blue", "green"],
+      "label": {
+        "x": 846,
+        "y": 685,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dempster",
+      "name": "Dempster",
+      "x": 950,
+      "y": 610,
+      "lines": ["blue", "green"],
+      "label": {
+        "x": 934,
+        "y": 593,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "polytech",
+      "name": "Polytech/Laferla",
+      "x": 1120,
+      "y": 570,
+      "lines": ["blue", "green"],
+      "label": {
+        "x": 1136,
+        "y": 553,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nexus",
+      "name": "Nexus-Transit Facility",
+      "x": 1040,
+      "y": 400,
+      "lines": ["blue", "green", "city"],
+      "label": {
+        "x": 1016,
+        "y": 405,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dps",
+      "name": "DPS/Greek Village",
+      "x": 1330,
+      "y": 310,
+      "lines": ["green"],
+      "label": {
+        "x": 1354,
+        "y": 315,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "intl-village",
+      "name": "International Village",
+      "x": 1360,
+      "y": 470,
+      "lines": ["blue", "green", "city"],
+      "label": {
+        "x": 1384,
+        "y": 475,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "normal-nw",
+      "name": "Normal & NW End Blvd",
+      "x": 680,
+      "y": 940,
+      "lines": ["city"],
+      "label": {
+        "x": 656,
+        "y": 945,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "redhawk",
+      "name": "Redhawk Commons",
+      "x": 1130,
+      "y": 120,
+      "lines": ["city"],
+      "label": {
+        "x": 1130,
+        "y": 96,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cape-meadows",
+      "name": "Cape Meadows",
+      "x": 1790,
+      "y": 130,
+      "lines": ["city"],
+      "label": {
+        "x": 1814,
+        "y": 135,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cape-trails",
+      "name": "Cape Trails",
+      "x": 1500,
+      "y": 140,
+      "lines": ["city"],
+      "label": {
+        "x": 1500,
+        "y": 116,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sprigg",
+      "name": "325 N Sprigg St",
+      "x": 1310,
+      "y": 1150,
+      "lines": ["city"],
+      "label": {
+        "x": 1334,
+        "y": 1155,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "century-casino",
+      "name": "Century Casino",
+      "x": 1660,
+      "y": 890,
+      "lines": ["city"],
+      "label": {
+        "x": 1684,
+        "y": 895,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broadway-main",
+      "name": "Broadway & Main",
+      "x": 1630,
+      "y": 1290,
+      "lines": ["city"],
+      "label": {
+        "x": 1654,
+        "y": 1295,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "save-a-lot",
+      "name": "Save-a-lot",
+      "x": 1250,
+      "y": 1450,
+      "lines": ["city"],
+      "label": {
+        "x": 1250,
+        "y": 1426,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "southern-gas",
+      "name": "Southern Gas Station",
+      "x": 1180,
+      "y": 1720,
+      "lines": ["city"],
+      "label": {
+        "x": 1204,
+        "y": 1725,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "linden",
+      "name": "1105 Linden",
+      "x": 680,
+      "y": 1900,
+      "lines": ["city"],
+      "label": {
+        "x": 656,
+        "y": 1905,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southside-village",
+      "name": "Southside Village",
+      "x": 730,
+      "y": 1750,
+      "lines": ["city"],
+      "label": {
+        "x": 754,
+        "y": 1755,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "town-plaza",
+      "name": "Town Plaza",
+      "x": 520,
+      "y": 1370,
+      "lines": ["city"],
+      "label": {
+        "x": 544,
+        "y": 1375,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "speedwash",
+      "name": "Speedwash",
+      "x": 330,
+      "y": 1000,
+      "lines": ["city"],
+      "label": {
+        "x": 354,
+        "y": 1005,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart Supercenter",
+      "x": 90,
+      "y": 1480,
+      "lines": ["city"],
+      "label": {
+        "x": 114,
+        "y": 1485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-park-mall",
+      "name": "West Park Mall",
+      "x": 270,
+      "y": 1540,
+      "lines": ["city"],
+      "label": {
+        "x": 270,
+        "y": 1516,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "goodwill",
+      "name": "Goodwill Parking Lot",
+      "x": 340,
+      "y": 1560,
+      "lines": ["city"],
+      "label": {
+        "x": 364,
+        "y": 1565,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "the-district",
+      "name": "The District",
+      "x": 520,
+      "y": 1500,
+      "lines": ["city"],
+      "label": {
+        "x": 544,
+        "y": 1505,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "blue": [
+      "towers",
+      "grauel",
+      "kent",
+      "innovation",
+      "catapult",
+      "rust",
+      "river-campus",
+      "rc-art",
+      "vandiver",
+      "bookstore",
+      "memorial",
+      "scully",
+      "dempster",
+      "polytech",
+      "nexus",
+      "intl-village"
+    ],
+    "green": [
+      "towers",
+      "grauel",
+      "wehking",
+      "vandiver",
+      "bookstore",
+      "kent",
+      "rear-kent",
+      "memorial",
+      "scully",
+      "dempster",
+      "polytech",
+      "nexus",
+      "dps",
+      "intl-village"
+    ],
+    "city": [
+      "normal-nw",
+      "redhawk",
+      "cape-meadows",
+      "cape-trails",
+      "nexus",
+      "intl-village",
+      "sprigg",
+      "century-casino",
+      "broadway-main",
+      "save-a-lot",
+      "southern-gas",
+      "linden",
+      "southside-village",
+      "town-plaza",
+      "speedwash",
+      "walmart",
+      "west-park-mall",
+      "goodwill",
+      "the-district"
+    ]
+  },
+  "badges": [
+    {
+      "line": "blue",
+      "num": "B",
+      "x": 1109,
+      "y": 1385,
+      "color": "#3B4CF0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "green",
+      "num": "G",
+      "x": 1230,
+      "y": 278,
+      "color": "#0EE139",
+      "textColor": "#000000"
+    },
+    {
+      "line": "city",
+      "num": "C",
+      "x": 1270,
+      "y": 98,
+      "color": "#EB0F0F",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 74,
+      "maxX": 1940,
+      "minY": 44,
+      "maxY": 1949
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -89.5852,
+    "refLonEast": -89.5136,
+    "refXWest": -213,
+    "refXEast": 1501,
+    "refLatNorth": 37.3269,
+    "refLatSouth": 37.2894,
+    "refYNorth": 146,
+    "refYSouth": 2057
+  },
+  "stationIndex": [
+    {
+      "id": "7d1b79bc-75fd-41b9-b229-6cc041f3021a",
+      "schematicId": "linden",
+      "name": "1105 Linden",
+      "lat": 37.2894012979834,
+      "lon": -89.5349756914364,
+      "lines": ["city"],
+      "platformIds": ["7d1b79bc-75fd-41b9-b229-6cc041f3021a"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "fcfe8ffa-700a-4c38-a723-1dbac19dbc14",
+      "schematicId": "sprigg",
+      "name": "325 N Sprigg St",
+      "lat": 37.3089975993615,
+      "lon": -89.5263940420257,
+      "lines": ["city"],
+      "platformIds": ["fcfe8ffa-700a-4c38-a723-1dbac19dbc14"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "9a2c46ee-6625-446f-9943-739b8af3cd46",
+      "schematicId": "bookstore",
+      "name": "Bookstore",
+      "lat": 37.3114645924846,
+      "lon": -89.5327572095077,
+      "lines": ["blue", "green"],
+      "platformIds": ["9a2c46ee-6625-446f-9943-739b8af3cd46"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+      ]
+    },
+    {
+      "id": "38a67ff5-b10f-4b1f-b30a-76725cb402d1",
+      "schematicId": "broadway-main",
+      "name": "Broadway & Main",
+      "lat": 37.3064181602758,
+      "lon": -89.5187412755325,
+      "lines": ["city"],
+      "platformIds": ["38a67ff5-b10f-4b1f-b30a-76725cb402d1"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "d950a8d6-c995-42cd-8e90-dc20ccab183b",
+      "schematicId": "cape-meadows",
+      "name": "Cape Meadows",
+      "lat": 37.3263950997881,
+      "lon": -89.5135988026993,
+      "lines": ["city"],
+      "platformIds": ["d950a8d6-c995-42cd-8e90-dc20ccab183b"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "f84f4c28-f475-4679-9043-16f3e0a606b9",
+      "schematicId": "cape-trails",
+      "name": "Cape Trails",
+      "lat": 37.326272173967,
+      "lon": -89.5223653779098,
+      "lines": ["city"],
+      "platformIds": ["f84f4c28-f475-4679-9043-16f3e0a606b9"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "d519d4eb-bdbf-4e3f-a32b-60637989bcd0",
+      "schematicId": "catapult",
+      "name": "Catapult",
+      "lat": 37.306712127176,
+      "lon": -89.5257032987766,
+      "lines": ["blue"],
+      "platformIds": ["d519d4eb-bdbf-4e3f-a32b-60637989bcd0"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf"
+      ]
+    },
+    {
+      "id": "c1de8c61-dd08-44a3-9e24-3dc0ba5ec9ad",
+      "schematicId": "century-casino",
+      "name": "Century Casino",
+      "lat": 37.3128563497157,
+      "lon": -89.5177596877999,
+      "lines": ["city"],
+      "platformIds": ["c1de8c61-dd08-44a3-9e24-3dc0ba5ec9ad"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "695ddd51-7240-41b1-8322-c8d88339006a",
+      "schematicId": "dempster",
+      "name": "Dempster",
+      "lat": 37.316607263826,
+      "lon": -89.5307581859449,
+      "lines": ["blue", "green"],
+      "platformIds": ["695ddd51-7240-41b1-8322-c8d88339006a"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+      ]
+    },
+    {
+      "id": "ed15923f-7c73-4a8c-b9ac-ad74fea0eeca",
+      "schematicId": "dps",
+      "name": "DPS/Greek Village",
+      "lat": 37.3207773359328,
+      "lon": -89.5260991083993,
+      "lines": ["green"],
+      "platformIds": ["ed15923f-7c73-4a8c-b9ac-ad74fea0eeca"],
+      "departureRouteIds": ["d1dead9f-7418-45a8-a6a8-56b3f506c7bc"]
+    },
+    {
+      "id": "361f805b-1c13-41d1-9feb-0ffe94b0007a",
+      "schematicId": "goodwill",
+      "name": "Goodwill Parking Lot",
+      "lat": 37.2984062377327,
+      "lon": -89.5664932903518,
+      "lines": ["city"],
+      "platformIds": ["361f805b-1c13-41d1-9feb-0ffe94b0007a"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "1361ce35-0a63-445d-8214-ed7e33b08dc6",
+      "schematicId": "grauel",
+      "name": "Grauel",
+      "lat": 37.3117479583589,
+      "lon": -89.5288726183647,
+      "lines": ["blue", "green"],
+      "platformIds": [
+        "1361ce35-0a63-445d-8214-ed7e33b08dc6",
+        "15791ef9-5870-4762-ae5b-409b672b47f9"
+      ],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+      ]
+    },
+    {
+      "id": "f94086d4-1ed2-4349-92cf-18ce22851ef7",
+      "schematicId": "innovation",
+      "name": "Innovation Center",
+      "lat": 37.3073033006572,
+      "lon": -89.529725748663,
+      "lines": ["blue"],
+      "platformIds": ["f94086d4-1ed2-4349-92cf-18ce22851ef7"],
+      "departureRouteIds": ["5ddc8f28-1220-42ae-a861-1d75b9c463cf"]
+    },
+    {
+      "id": "7b28c581-e695-4a3d-ba7b-f38b6c394469",
+      "schematicId": "intl-village",
+      "name": "International Village",
+      "lat": 37.3185978910595,
+      "lon": -89.5254624982517,
+      "lines": ["blue", "city", "green"],
+      "platformIds": ["7b28c581-e695-4a3d-ba7b-f38b6c394469"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+        "5f57b664-b579-4348-b0a8-d65552af5465",
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+      ]
+    },
+    {
+      "id": "c2519f7a-6792-4797-95e0-e58e0db9cd90",
+      "schematicId": "memorial",
+      "name": "Memorial",
+      "lat": 37.3132015046909,
+      "lon": -89.5318686895493,
+      "lines": ["blue", "green"],
+      "platformIds": ["c2519f7a-6792-4797-95e0-e58e0db9cd90"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+      ]
+    },
+    {
+      "id": "52edebbc-dbc1-4c93-b106-a720eb997e55",
+      "schematicId": "nexus",
+      "name": "Nexus-Transit Facility",
+      "lat": 37.3194822994149,
+      "lon": -89.5298343286846,
+      "lines": ["blue", "city", "green"],
+      "platformIds": ["52edebbc-dbc1-4c93-b106-a720eb997e55"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+        "5f57b664-b579-4348-b0a8-d65552af5465",
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+      ]
+    },
+    {
+      "id": "0a5368c6-7efd-43f5-b0c4-8d5eb7353b3e",
+      "schematicId": "normal-nw",
+      "name": "Normal & NW End Blvd",
+      "lat": 37.3122231576338,
+      "lon": -89.534937729328,
+      "lines": ["city"],
+      "platformIds": ["0a5368c6-7efd-43f5-b0c4-8d5eb7353b3e"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "50586c34-b985-4564-974f-8265a6b9d122",
+      "schematicId": "polytech",
+      "name": "Polytech/Laferla",
+      "lat": 37.3172265001536,
+      "lon": -89.5289343343559,
+      "lines": ["blue", "green"],
+      "platformIds": ["50586c34-b985-4564-974f-8265a6b9d122"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+      ]
+    },
+    {
+      "id": "a64eb27a-9f03-4e74-ba44-9c9ad40495dd",
+      "schematicId": "rear-kent",
+      "name": "Rear of Kent Library",
+      "lat": 37.3104082117453,
+      "lon": -89.5307366563689,
+      "lines": ["green"],
+      "platformIds": ["a64eb27a-9f03-4e74-ba44-9c9ad40495dd"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+      ]
+    },
+    {
+      "id": "632083f4-978d-4e32-9727-a6687e1c44b4",
+      "schematicId": "redhawk",
+      "name": "Redhawk Commons",
+      "lat": 37.3269228189788,
+      "lon": -89.528796498217,
+      "lines": ["city"],
+      "platformIds": ["632083f4-978d-4e32-9727-a6687e1c44b4"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "73437a6d-3b58-48b2-aa57-8e0812ef7a30",
+      "schematicId": "river-campus",
+      "name": "River Campus",
+      "lat": 37.2964220299431,
+      "lon": -89.5222929099953,
+      "lines": ["blue"],
+      "platformIds": ["73437a6d-3b58-48b2-aa57-8e0812ef7a30"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf"
+      ]
+    },
+    {
+      "id": "495ebaf0-e4df-4411-91a5-335489c604ac",
+      "schematicId": "rc-art",
+      "name": "River Campus Art Building",
+      "lat": 37.2988963007294,
+      "lon": -89.5262089233482,
+      "lines": ["blue"],
+      "platformIds": ["495ebaf0-e4df-4411-91a5-335489c604ac"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf"
+      ]
+    },
+    {
+      "id": "dda7ffb3-b3fa-4144-b5c1-f5701e1ace8a",
+      "schematicId": "rust",
+      "name": "Rust Center for Mass Media",
+      "lat": 37.306159438111,
+      "lon": -89.521427235582,
+      "lines": ["blue"],
+      "platformIds": ["dda7ffb3-b3fa-4144-b5c1-f5701e1ace8a"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf"
+      ]
+    },
+    {
+      "id": "58647ce3-916c-480c-8ff0-4161b7097f30",
+      "schematicId": "save-a-lot",
+      "name": "Save-a-lot",
+      "lat": 37.3018707355876,
+      "lon": -89.5274842325293,
+      "lines": ["city"],
+      "platformIds": ["58647ce3-916c-480c-8ff0-4161b7097f30"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "47a4534c-46a3-4ae3-a432-8004c723258b",
+      "schematicId": "scully",
+      "name": "Scully/Parker",
+      "lat": 37.3156795507731,
+      "lon": -89.5316656796463,
+      "lines": ["blue", "green"],
+      "platformIds": ["47a4534c-46a3-4ae3-a432-8004c723258b"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+      ]
+    },
+    {
+      "id": "bcd2ce0a-7ba1-4ab8-b2ac-05dfd6e1f49d",
+      "schematicId": "southern-gas",
+      "name": "Southern Gas Station",
+      "lat": 37.2943190111687,
+      "lon": -89.5282095026168,
+      "lines": ["city"],
+      "platformIds": ["bcd2ce0a-7ba1-4ab8-b2ac-05dfd6e1f49d"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "ad4c8e67-1a1e-470e-9264-0dc3829616de",
+      "schematicId": "southside-village",
+      "name": "Southside Village",
+      "lat": 37.2933945277002,
+      "lon": -89.5335424419653,
+      "lines": ["city"],
+      "platformIds": ["ad4c8e67-1a1e-470e-9264-0dc3829616de"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "3d150329-7a6c-4e08-ae1a-309af1507cde",
+      "schematicId": "speedwash",
+      "name": "Speedwash",
+      "lat": 37.3113721995158,
+      "lon": -89.566882635582,
+      "lines": ["city"],
+      "platformIds": ["3d150329-7a6c-4e08-ae1a-309af1507cde"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "923d98d2-ca43-4791-b429-83a788eacb68",
+      "schematicId": "the-district",
+      "name": "The District",
+      "lat": 37.3002414091775,
+      "lon": -89.5480346882217,
+      "lines": ["city"],
+      "platformIds": ["923d98d2-ca43-4791-b429-83a788eacb68"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "94c5f228-c0cf-416f-9a1d-d662513853a7",
+      "schematicId": "towers",
+      "name": "Towers",
+      "lat": 37.3151319515274,
+      "lon": -89.5277868545616,
+      "lines": ["blue", "green"],
+      "platformIds": ["94c5f228-c0cf-416f-9a1d-d662513853a7"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+      ]
+    },
+    {
+      "id": "c9194d42-b6b1-4977-97f6-071eafa15d3c",
+      "schematicId": "town-plaza",
+      "name": "Town Plaza",
+      "lat": 37.304131945503,
+      "lon": -89.5481763315994,
+      "lines": ["city"],
+      "platformIds": ["c9194d42-b6b1-4977-97f6-071eafa15d3c"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "c5b2f921-b168-4a5e-84dd-4bf5a4e5c4e6",
+      "schematicId": "kent",
+      "name": "UC/AC/Kent Library",
+      "lat": 37.3116279483142,
+      "lon": -89.531827301852,
+      "lines": ["blue", "green"],
+      "platformIds": ["c5b2f921-b168-4a5e-84dd-4bf5a4e5c4e6"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+      ]
+    },
+    {
+      "id": "f26f2ccc-98b4-424c-8523-574d6d8ebc2a",
+      "schematicId": "vandiver",
+      "name": "Vandiver/Merick",
+      "lat": 37.3103078667432,
+      "lon": -89.5328919945122,
+      "lines": ["blue", "green"],
+      "platformIds": ["f26f2ccc-98b4-424c-8523-574d6d8ebc2a"],
+      "departureRouteIds": [
+        "3ac803e1-a719-4509-a444-eae785ec1fdc",
+        "5ddc8f28-1220-42ae-a861-1d75b9c463cf",
+        "d1dead9f-7418-45a8-a6a8-56b3f506c7bc"
+      ]
+    },
+    {
+      "id": "8c4c1f1a-6156-4497-802d-ed0d97670889",
+      "schematicId": "walmart",
+      "name": "Walmart Supercenter",
+      "lat": 37.3009178298026,
+      "lon": -89.5852554992668,
+      "lines": ["city"],
+      "platformIds": ["8c4c1f1a-6156-4497-802d-ed0d97670889"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    },
+    {
+      "id": "6e6d8fc2-16c1-4493-9534-dc8695be723e",
+      "schematicId": "wehking",
+      "name": "Wehking Alumni/Houck",
+      "lat": 37.3088077601208,
+      "lon": -89.5307928681229,
+      "lines": ["green"],
+      "platformIds": ["6e6d8fc2-16c1-4493-9534-dc8695be723e"],
+      "departureRouteIds": ["d1dead9f-7418-45a8-a6a8-56b3f506c7bc"]
+    },
+    {
+      "id": "11b853f2-7516-4168-91c5-ced1acf664a0",
+      "schematicId": "west-park-mall",
+      "name": "West Park Mall",
+      "lat": 37.2990301637711,
+      "lon": -89.5719952840858,
+      "lines": ["city"],
+      "platformIds": ["11b853f2-7516-4168-91c5-ced1acf664a0"],
+      "departureRouteIds": ["5f57b664-b579-4348-b0a8-d65552af5465"]
+    }
+  ],
+  "stationAliases": {
+    "N Pacific St /Grauel": "grauel"
+  }
+}

@@ -1,5 +1,7 @@
 import mckinneyAvenueStreetcarManifestRaw from "./us/tx/mckinney-avenue-streetcar/manifest.json";
 import mckinneyAvenueStreetcarSchematicRaw from "./us/tx/mckinney-avenue-streetcar/schematic.json";
+import capeGirardeauTransitManifestRaw from "./us/mo/cape-girardeau-transit/manifest.json";
+import capeGirardeauTransitSchematicRaw from "./us/mo/cape-girardeau-transit/schematic.json";
 import razorbackTransitManifestRaw from "./us/ar/razorback-transit/manifest.json";
 import razorbackTransitSchematicRaw from "./us/ar/razorback-transit/schematic.json";
 import bataManifestRaw from "./us/mi/bata/manifest.json";
@@ -522,6 +524,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(southwestTransitManifestRaw, southwestTransitSchematicRaw),
   lazyDefinition(triRailManifestRaw, triRailSchematicRaw),
   lazyDefinition(cobblincManifestRaw, cobblincSchematicRaw),
+  lazyDefinition(capeGirardeauTransitManifestRaw, capeGirardeauTransitSchematicRaw),
   lazyDefinition(razorbackTransitManifestRaw, razorbackTransitSchematicRaw),
   lazyDefinition(pasadenaTransitManifestRaw, pasadenaTransitSchematicRaw),
   lazyDefinition(goapexManifestRaw, goapexSchematicRaw),
