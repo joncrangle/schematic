@@ -1143,7 +1143,8 @@ export function createLiveAlertEvaluatorService(
               return summary;
             };
             // An empty board from a source that must never be empty proves no end.
-            const isEmptyBoard = snapshot.emptyBoard === true && snapshot.alerts.length === 0;
+            const hasEmptySource = snapshot.emptyBoard === true && snapshot.freshness !== "live";
+            const isEmptyBoard = hasEmptySource && snapshot.alerts.length === 0;
             if (snapshot.freshness !== "live" && !isPartialRead) {
               emit({ stage: "skip", reason: "snapshot-not-live" });
               if (!isEmptyBoard) return completeUnevaluated();
@@ -1292,9 +1293,22 @@ export function createLiveAlertEvaluatorService(
                 ),
               ),
             );
-            // Nothing recovers on an empty board, but a notice published again is new, so
-            // the delivered rows are held like any row whose incident has left the feed.
-            if (isEmptyBoard && snapshot.freshness !== "live") {
+            // Nothing recovers beside an empty board, but a notice published again is new,
+            // so a delivered row whose incident is not listed severe is held like any row
+            // whose incident has left the feed.
+            const holdForEmptySource = (
+              row: AlertDeliveryRecord,
+              severeKeys: ReadonlySet<string>,
+            ): AlertDeliveryRecord =>
+              hasEmptySource &&
+              row.status === "active_sent" &&
+              row.lapsedSince === undefined &&
+              !isTitleRow(row) &&
+              !severeKeys.has(row.incidentKey)
+                ? { ...row, lapsedSince: now }
+                : row;
+            // With nothing to send, holding is all an empty board asks.
+            if (isEmptyBoard || (hasEmptySource && severeAlerts.length === 0 && !mayOweLatePush)) {
               const holdOutstanding = Effect.gen(function* () {
                 const outstanding = yield* findOutstandingIds;
                 if (outstanding.size === 0) return;
@@ -1305,15 +1319,17 @@ export function createLiveAlertEvaluatorService(
                   snapshot.agencyId,
                   recipients.map((sub) => sub.id),
                 );
-                const held = stored
-                  .filter(
-                    (row) =>
-                      row.status === "active_sent" &&
-                      row.lapsedSince === undefined &&
-                      !isTitleRow(row),
-                  )
-                  .map((row) => ({ ...row, lapsedSince: now }));
-                if (held.length > 0) yield* repository.recordDeliveries(held, now);
+                // A later complete read may no longer show a merge listed now.
+                const listed = listedAlertsById(snapshot.alerts);
+                const changed = stored.flatMap((row) => {
+                  const widened =
+                    row.status === "active_sent" && !isTitleRow(row)
+                      ? trackMergedIds(row, listed, new Map(), now, false)
+                      : row;
+                  const held = holdForEmptySource(widened, new Set());
+                  return held === row ? [] : [held];
+                });
+                if (changed.length > 0) yield* repository.recordDeliveries(changed, now);
               }).pipe(
                 Effect.catchTag("SubscriptionStorageError", () =>
                   Effect.sync(() =>
@@ -1324,6 +1340,7 @@ export function createLiveAlertEvaluatorService(
                 ),
               );
               yield* settleAbsence(holdOutstanding);
+              if (observesStationRows) yield* settleTitles(unlessTitleWorkOver(observeStationRows));
               return completeUnevaluated();
             }
             // With nothing to send, only rows that may retire, or that a merged notice
@@ -1481,6 +1498,7 @@ export function createLiveAlertEvaluatorService(
                   // Another language's feed may not reuse IDs, so only its own can drop one.
                   ownLocale && !isPartialRead,
                 );
+                delivery = holdForEmptySource(delivery, currentSevereIncidentKeys);
                 if (delivery !== stored) saveLater(delivery);
               }
               const rows = deliveriesBySubscription.get(delivery.subscriptionId) ?? [];
@@ -2048,7 +2066,9 @@ export function createLiveAlertEvaluatorService(
                       isSuperseded(owed) ||
                       isAged(owed.deliveredAt) ||
                       // Only a complete read, or a long run of partial ones, ends a notice.
+                      // An empty board ends none.
                       (!hasOwedNotice(owed) &&
+                        !hasEmptySource &&
                         (!isPartialRead ||
                           tickedAt - owed.deliveredAt >= OWED_PARTIAL_RETIREMENT_MS))
                     )

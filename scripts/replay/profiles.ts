@@ -26,6 +26,19 @@ defineProfile("partial", {
   traits: { partial: 0.06, coveragePartial: 0.04 },
 });
 
+defineProfile("empty-source", {
+  description:
+    "A standing-alert feed reads empty for stretches beside a source read in full; sends sometimes refused.",
+  traits: {
+    emptySource: 0.12,
+    refuse: 0.01,
+    retarget: 0.2,
+    station: 0.15,
+    followStation: 0.2,
+    network: 0.1,
+  },
+});
+
 defineProfile("budget", {
   description:
     "Workers runs limited to 8-49 queries, and to the production 50; some crowded sequences.",
@@ -110,6 +123,7 @@ export const STANDARD_PROFILES = [
   "rate-limited",
   "unanswered",
   "partial",
+  "empty-source",
   "budget",
   "language",
   "multi-agency",

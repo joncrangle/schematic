@@ -84,8 +84,14 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
 - **`emptyIsStale: true`** for an operator that always carries a standing alert,
   or whose board is never expected to be empty. Zero alerts then means a stub or
   failure and reports stale, while a feed with alerts still pushes and recovers.
-  An empty read sends no all-clear; a notice published again afterwards pushes
-  again.
+  An empty read sends no all-clear. Beside a source that answers and does not
+  declare `coverage: "partial"`, and with nothing else making the read stale, the
+  empty feed makes the read partial: that source's severe notices still push, and
+  nothing recovers or retires until the feed lists a notice again. A notice
+  published again after such a read pushes again, as it does after an empty board
+  from `emptyIsStale` sources alone, except on
+  [station rows](../agents/notifications.md). With only `coverage: "partial"`
+  sources beside it, the read is stale and nothing pushes or changes.
 - **`entityList: true`** for a bare JSON array of PascalCase alert entities with
   no feed header, declared with `format: "json"` and
   `jsonKeys: "pascal-case"`. Periods and effects are read as in any alert feed,

@@ -289,8 +289,21 @@ export function fetchAgencyAlerts(
     const supplements = unread.filter(
       ({ source }) => "partialOnFailure" in source && source.partialOnFailure === true,
     );
+    // So does an empty standing-alert feed, but only beside a source whose notices can push.
+    const isEmptyOnly = (result: (typeof results)[number]) =>
+      result.status === "fulfilled" && result.value.emptyOnly === true;
+    const emptyGaps = results.some(
+      (result) =>
+        result.status === "fulfilled" &&
+        !isEmptyOnly(result) &&
+        result.source.coverage !== "partial",
+    )
+      ? unread.filter(isEmptyOnly)
+      : [];
     const readFailed =
-      missingRequiredSource || stopScopeUnresolved || unread.length > supplements.length;
+      missingRequiredSource ||
+      stopScopeUnresolved ||
+      unread.length > supplements.length + emptyGaps.length;
     const declaredPartial = results.some(
       (result) => result.status === "fulfilled" && result.source.coverage === "partial",
     );
@@ -298,15 +311,17 @@ export function fetchAgencyAlerts(
     const droppedEntities = results.some(
       (result) => result.status === "fulfilled" && (result.value.droppedEntities ?? 0) > 0,
     );
-    const readIncomplete = declaredPartial || droppedEntities || supplements.length > 0;
+    const readIncomplete =
+      declaredPartial || droppedEntities || supplements.length > 0 || emptyGaps.length > 0;
     // An outage proves no absence unless the failed source says the others still do.
     const absenceProvable =
       !droppedEntities &&
+      emptyGaps.length === 0 &&
       supplements.every(
         ({ source }) => "retireWhileFailed" in source && source.retireWhileFailed === true,
       );
     // Empty is the only fault: every source answered, and nothing is published.
-    const emptyBoard =
+    const nothingPublished =
       !missingRequiredSource &&
       !readIncomplete &&
       combined.alerts.length === 0 &&
@@ -328,9 +343,10 @@ export function fetchAgencyAlerts(
             ...snapshot,
             partialRead: true,
             partialCoverage: absenceProvable ? true : undefined,
+            emptyBoard: emptyGaps.length > 0 ? true : undefined,
           }
-        : emptyBoard
-          ? { ...snapshot, emptyBoard }
+        : nothingPublished
+          ? { ...snapshot, emptyBoard: true }
           : snapshot,
     );
   });

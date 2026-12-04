@@ -77,7 +77,8 @@ export interface NetFault {
   retryAfterSec?: number;
 }
 
-export type ReadMode = "partial" | "coverage-partial" | "unavailable";
+/** `empty-source`: a standing-alert feed reads empty beside a source read in full. */
+export type ReadMode = "partial" | "coverage-partial" | "empty-source" | "unavailable";
 /** The agency's feed answers incompletely in [from, to). */
 export interface ReadFault {
   agencyId: string;

@@ -180,9 +180,10 @@ export class VirtualRuntime {
       const hash = createHash(name).update(new Uint8Array(data)).digest();
       return done(hash.buffer.slice(hash.byteOffset, hash.byteOffset + hash.byteLength));
     };
+    // Ledger row ids keep only the first block, so the count goes there.
     (crypto as unknown as Record<string, unknown>).randomUUID = () => {
-      const n = (rt.uuid++).toString(16).padStart(12, "0");
-      return `00000000-0000-4000-8000-${n}`;
+      const n = (rt.uuid++).toString(16).padStart(8, "0");
+      return `${n}-0000-4000-8000-000000000000`;
     };
     // A Workers isolate, for the hosting probe.
     Object.defineProperty(globalThis, "navigator", {

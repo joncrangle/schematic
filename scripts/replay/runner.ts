@@ -225,7 +225,9 @@ export async function runSequence(seq: Sequence, harness: Harness): Promise<Outc
           const t = rt.now;
           const read = snapshotAt(seq, agency.id, locale as Locale, t);
           outcome.reads.push({ t, agencyId: agency.id, locale: locale as Locale, mode: read.mode });
-          return read.snapshot as never;
+          if (read.mode !== "empty-source") return read.snapshot as never;
+          const flags = await isolate.emptySourceFlags(read.listed.length > 0);
+          return { ...read.snapshot, ...flags } as never;
         },
       });
     }
