@@ -978,6 +978,25 @@ describe("compass geometry at Toronto latitude", () => {
   ] as const)("classifies a true %i° bearing as %s", (bearing, expected) => {
     expect(directionSemanticForPath(pathAtBearing(bearing))).toBe(expected);
   });
+
+  it("gives no bearing to a loop that closes a few metres from its start", () => {
+    expect(
+      directionSemanticForPath([
+        [43.7, -79.4],
+        [43.71, -79.39],
+        [43.7, -79.40004],
+      ]),
+    ).toBeUndefined();
+  });
+
+  it("keeps the bearing of a path that ends a short walk from its start", () => {
+    expect(
+      directionSemanticForPath([
+        [43.7, -79.4],
+        [43.7, -79.3988],
+      ]),
+    ).toBe("eastbound");
+  });
 });
 
 describe("direction axis (agency directionInference policy)", () => {

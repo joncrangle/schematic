@@ -77,6 +77,9 @@ const OPPOSITE_DIRECTION_LABELS: Readonly<Record<string, string>> = {
   Westbound: "Eastbound",
 };
 
+/** About 25 m: a loop's shape rarely ends on the exact point it began. */
+const CLOSED_PATH_GAP_DEGREES = 25 / 111_320;
+
 /**
  * The compass label for a path's direction of travel, or "" when there is no
  * usable geometry.
@@ -101,11 +104,11 @@ export function directionSemanticForPath(
   const [lat1, lon1] = first;
   const [lat2, lon2] = last;
   if (![lat1, lon1, lat2, lon2].every(Number.isFinite)) return undefined;
-  // A path that returns near its origin has no net direction of travel.
-  if (Math.abs(lat2 - lat1) < 1e-5 && Math.abs(lon2 - lon1) < 1e-5) return undefined;
   const meanLatitude = ((lat1 + lat2) / 2) * (Math.PI / 180);
   const eastwardDistance = (lon2 - lon1) * Math.cos(meanLatitude);
   const northwardDistance = lat2 - lat1;
+  // A path that returns near its origin has no net direction of travel.
+  if (Math.hypot(eastwardDistance, northwardDistance) < CLOSED_PATH_GAP_DEGREES) return undefined;
   const degrees = (Math.atan2(eastwardDistance, northwardDistance) * 180) / Math.PI;
   const bearing = (degrees + 360) % 360;
   if (bearing < 45 || bearing >= 315) return "northbound";
