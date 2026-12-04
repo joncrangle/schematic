@@ -307,7 +307,20 @@ function wholeRouteSelectors(alert: Pick<AgencyAlert, "targets">): readonly stri
 }
 
 /** The routes no stop bounds, so the notice reaches every station they serve. */
-function routeWideRoutes(alert: AgencyAlert): readonly string[] {
+export function routeWideRoutes(
+  alert: Pick<
+    AgencyAlert,
+    | "kind"
+    | "scope"
+    | "affectedLineIds"
+    | "affectedRouteIds"
+    | "affectedStations"
+    | "fromStation"
+    | "toStation"
+    | "targets"
+    | "copyStationScopes"
+  >,
+): readonly string[] {
   if (alert.kind === "accessibility") return [];
   if (alert.scope === "line" || alert.scope === "route") return alertNamedRoutes(alert);
   if (alert.scope === "trip")

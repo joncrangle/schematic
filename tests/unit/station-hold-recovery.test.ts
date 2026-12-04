@@ -127,6 +127,22 @@ const following = (name: string) => ({
   favouriteStations: stations(`Sample ${name}`),
 });
 
+const drawn = (id: string, name: string, ...served: string[]) => ({
+  id: id as SchematicStationId,
+  name,
+  x: 0,
+  y: 0,
+  lines: served,
+});
+const mapped = makeTestSchematic({
+  stationIndex: [...network.stationIndex!],
+  stations: [
+    drawn("quay", "Sample Quay", "R2"),
+    drawn("park", "Sample Park", "R2"),
+    drawn("hill", "Sample Hill", "R1"),
+    drawn("mall", "Sample Mall", "R1", "R2"),
+  ],
+});
 interface Read {
   readonly notices: readonly Notice[];
   readonly rejected?: boolean;
@@ -406,6 +422,56 @@ describe.each(["memory", "SQL"] as const)(
       expect(pushes).toEqual([["alert network"], ["alert bus"], ["clear 15", "clear service"], []]);
     });
 
+    const closedRoutes = {
+      kind: "suspension",
+      severity: "severe",
+      lifecycle: "active",
+      title: "No service on some routes",
+      startsAt: START - MINUTE,
+      updatedAt: START,
+      affectedLineIds: ["R2"],
+      affectedRouteIds: ["2", "15"],
+    } as const;
+    const atPark = { stationId: "park" as SchematicStationId, stationName: "Sample Park" };
+    const selectingRoutes: AgencyAlert = {
+      ...closedRoutes,
+      id: "selectors",
+      scope: "station",
+      affectedStations: [atPark],
+      targets: [{ station: atPark }, { routeId: "R2" }, { routeId: "2" }, { routeId: "15" }],
+    };
+
+    it("pushes a station notice that also selects a whole route of the station", async () => {
+      const pushes = await replay([{ notices: [], extra: [selectingRoutes] }], {
+        rider: stationRider,
+        store,
+      });
+
+      expect(pushes).toEqual([["alert selectors"]]);
+    });
+
+    it.each([
+      { closedBy: "trips-only notice", closure: { ...closedRoutes, id: "trips", scope: "trip" } },
+      { closedBy: "notice selecting whole routes", closure: selectingRoutes },
+    ] as const)(
+      "holds an all-clear naming no line while a $closedBy closes the station card",
+      async ({ closure }) => {
+        const pushes = await replay(
+          [
+            { notices: [quay] },
+            { notices: [quay], extra: [closure] },
+            { notices: [], extra: [closure] },
+            { notices: [] },
+            { notices: [] },
+          ],
+          { rider: stationRider, store, stationNetwork: mapped, schematic: mapped },
+        );
+
+        expect(pushes[2]).not.toContain("clear service");
+        expect(pushes[3]).toContain("clear service");
+      },
+    );
+
     it("closes a route row silently once the rider follows no station on the route", async () => {
       let rows: readonly AlertDeliveryRecord[] = [];
 
@@ -664,22 +730,6 @@ describe("the stations an all-clear speaks for", () => {
 describe.each(["memory", "SQL"] as const)(
   "an equipment notice denying stop scope that closes its named station (%s)",
   (store) => {
-    const drawn = (id: string, name: string, ...served: string[]) => ({
-      id: id as SchematicStationId,
-      name,
-      x: 0,
-      y: 0,
-      lines: served,
-    });
-    const mapped = makeTestSchematic({
-      stationIndex: [...network.stationIndex!],
-      stations: [
-        drawn("quay", "Sample Quay", "R2"),
-        drawn("park", "Sample Park", "R2"),
-        drawn("hill", "Sample Hill", "R1"),
-        drawn("mall", "Sample Mall", "R1", "R2"),
-      ],
-    });
     const lift = (name: string): Notice => ({
       id: "lift",
       title: `Sample ${name} elevator closed`,
@@ -744,8 +794,14 @@ describe.each(["memory", "SQL"] as const)(
         },
       );
 
-      expect(pushes).toEqual([[], ["alert lift"], [], ["clear service"], []]);
-      expect(rows.map((row) => row.status)).toEqual(["cleared_sent"]);
+      expect(pushes).toEqual([
+        [],
+        ["alert lift", "alert r1"],
+        [],
+        ["clear R1", "clear service"],
+        [],
+      ]);
+      expect(rows.map((row) => row.status)).toEqual(["cleared_sent", "cleared_sent"]);
     });
 
     it("holds the equipment all-clear while route suspensions keep the card closed", async () => {
@@ -762,7 +818,12 @@ describe.each(["memory", "SQL"] as const)(
         },
       );
 
-      expect(pushes).toEqual([["alert lift"], [], ["clear service"], []]);
+      expect(pushes).toEqual([
+        ["alert lift", "alert r1"],
+        ["alert both"],
+        ["clear R1", "clear service"],
+        [],
+      ]);
     });
 
     it("reads a boarding route the map folds into a drawn line as that line", async () => {
@@ -772,15 +833,18 @@ describe.each(["memory", "SQL"] as const)(
       };
       const drawnLine = { ...lineNotice, id: "r1", title: "No service: R1", routeIds: ["1"] };
 
-      const pushes = await replay([{ notices: [{ ...lift("Hill"), routeIds: ["70"] }, drawnLine] }], {
-        rider: following("Hill"),
-        store,
-        stationNetwork: folded,
-        routeNaming: { alertInterpretation: { routeLineMap: { "501": "R1" } } },
-        schematic: mapped,
-      });
+      const pushes = await replay(
+        [{ notices: [{ ...lift("Hill"), routeIds: ["70"] }, drawnLine] }],
+        {
+          rider: following("Hill"),
+          store,
+          stationNetwork: folded,
+          routeNaming: { alertInterpretation: { routeLineMap: { "501": "R1" } } },
+          schematic: mapped,
+        },
+      );
 
-      expect(pushes).toEqual([["alert lift"]]);
+      expect(pushes).toEqual([["alert lift", "alert r1"]]);
     });
 
     it.each([

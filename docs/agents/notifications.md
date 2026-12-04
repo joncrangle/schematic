@@ -353,14 +353,15 @@ and uses the generic target. These sends spend the same query budget as any
 other, so a large recipient set drains over successive ticks.
 
 **Station follows hear route-wide notices.** A severe `line` or `route` notice,
-or a severe merged copy of that scope, pushes to a rider following a station that
-one of its lines or routes serves, drawn or not. The station data must list it
+a severe merged copy of that scope, or a route a severe `station` notice selects
+without a stop, pushes to a rider following a station that one of those lines or
+routes serves, drawn or not. The station data must list it
 there as a drawn line or boarding route, directly or through the manifest's
 `routeLineMap`, and entries sharing a station ID count as one station. Stations
 such a notice names do not narrow it. Accessibility notices are excluded, and so
 is a notice whose title alone names a station's equipment, which pushes as that
-station's card reads (below). Stop, segment and trips-only notices reach a station
-follow only as they did by name.
+station's card reads (below). Other stop, segment and trips-only notices reach a
+station follow only as they did by name.
 A rider whose line, station reference or surface route already matches gets only
 that push. Otherwise the row records the first serving line, or else route, and
 the push dedupes, is owed, is held and clears as a line or route follower's does.
@@ -369,6 +370,11 @@ route. A row with no line or route also waits, and is never closed silently for
 it, while such a notice is severe at a followed station, and counts a current one
 for its all-clear's wording. Rows with a line or route do not wait for another
 line's or route's notice at a followed station.
+
+**A closed card holds the all-clear.** While a followed station's card reads "No
+Service", whatever notices close it, a row with no line or route waits, and so
+does a row whose line or route serves that station. Trips-only and rule-raised
+rows do not.
 
 **Trips-only notices give way.** A notice that names only trips has an incident
 key ending `-t`. Its rows are therefore recognisable, and it never deduplicates
@@ -475,7 +481,7 @@ the alert ID as `title:<id>` under an incident key ending `-title`, so it never
 replaces or suppresses another row, and never holds or closes another row's
 all-clear. The usual holds still apply to its own all-clear, which also waits
 while the card of any station the rider follows reads "No Service", whatever
-notices close it. It is never owed: a later read tries again while the card still
+line it records. It is never owed: a later read tries again while the card still
 reads "No Service".
 
 A rejected station send reaches the rider's other pushes only through a push
