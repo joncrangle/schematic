@@ -1,0 +1,802 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#E8794A",
+      "points": [
+        {
+          "x": 840,
+          "y": 160
+        },
+        {
+          "x": 700,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Route 13",
+      "color": "#7D6A58",
+      "points": [
+        {
+          "x": 600,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "201",
+      "name": "Route 201",
+      "color": "#3A9BB8",
+      "points": [
+        {
+          "x": 520,
+          "y": 220
+        },
+        {
+          "x": 600,
+          "y": 300
+        },
+        {
+          "x": 700,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "203",
+      "name": "Route 203",
+      "color": "#5C5F86",
+      "points": [
+        {
+          "x": 300,
+          "y": 40
+        },
+        {
+          "x": 600,
+          "y": 40
+        },
+        {
+          "x": 600,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#D99A1E",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#3E9E6B",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 960,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "304",
+      "name": "Route 304",
+      "color": "#E01F28",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 440,
+          "y": 400
+        },
+        {
+          "x": 260,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Route 9",
+      "color": "#C0505E",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 480,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "99",
+      "name": "Route 99",
+      "color": "#2B92C7",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 480,
+          "y": 520
+        },
+        {
+          "x": 480,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 780
+        },
+        {
+          "x": 680,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#6BAA3A",
+      "points": [
+        {
+          "x": 120,
+          "y": 620
+        },
+        {
+          "x": 420,
+          "y": 620
+        },
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 600,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#E0530A",
+      "points": [
+        {
+          "x": 120,
+          "y": 240
+        },
+        {
+          "x": 120,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#777777",
+      "points": [
+        {
+          "x": 420,
+          "y": 620
+        },
+        {
+          "x": 520,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 720
+        },
+        {
+          "x": 840,
+          "y": 680
+        },
+        {
+          "x": 840,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8",
+      "color": "#4F66B0",
+      "points": [
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 840,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Route 12",
+      "color": "#A24FAE",
+      "points": [
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 840,
+          "y": 520
+        },
+        {
+          "x": 1080,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Route 16",
+      "color": "#D0479F",
+      "points": [
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 600,
+          "y": 680
+        },
+        {
+          "x": 760,
+          "y": 680
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ami-pier",
+      "name": "AMI Pier",
+      "x": 120,
+      "y": 240,
+      "lines": ["5"],
+      "label": {
+        "x": 145,
+        "y": 246,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "coquina",
+      "name": "Coquina Beach",
+      "x": 120,
+      "y": 620,
+      "lines": ["5", "6"],
+      "label": {
+        "x": 95,
+        "y": 626,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "manatee-beach",
+      "name": "Manatee Public Beach",
+      "x": 260,
+      "y": 400,
+      "lines": ["304"],
+      "label": {
+        "x": 260,
+        "y": 370,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "blake",
+      "name": "Blake Hospital",
+      "x": 420,
+      "y": 620,
+      "lines": ["4", "6"],
+      "label": {
+        "x": 420,
+        "y": 650,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "scf",
+      "name": "State College of Florida",
+      "x": 480,
+      "y": 520,
+      "lines": ["9", "99"],
+      "label": {
+        "x": 455,
+        "y": 526,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "desoto",
+      "name": "Desoto Station",
+      "x": 600,
+      "y": 520,
+      "lines": ["2", "6", "8", "12", "16", "99", "203"],
+      "label": {
+        "x": 575,
+        "y": 496,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "downtown",
+      "name": "Downtown Station",
+      "x": 600,
+      "y": 400,
+      "lines": ["1", "13", "201", "2", "3", "9", "99", "203", "304"],
+      "label": {
+        "x": 625,
+        "y": 378,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "palmetto",
+      "name": "Palmetto Station",
+      "x": 600,
+      "y": 300,
+      "lines": ["1", "13", "201", "203"],
+      "label": {
+        "x": 575,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "holy-cross",
+      "name": "Holy Cross",
+      "x": 520,
+      "y": 220,
+      "lines": ["201"],
+      "label": {
+        "x": 495,
+        "y": 226,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hasko",
+      "name": "Hasko Road Walmart",
+      "x": 700,
+      "y": 300,
+      "lines": ["1", "201"],
+      "label": {
+        "x": 725,
+        "y": 306,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ellenton",
+      "name": "Ellenton Outlet Mall",
+      "x": 840,
+      "y": 160,
+      "lines": ["1"],
+      "label": {
+        "x": 865,
+        "y": 166,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "grand-central",
+      "name": "Grand Central Station",
+      "x": 600,
+      "y": 40,
+      "lines": ["203"],
+      "label": {
+        "x": 625,
+        "y": 46,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bay-pines",
+      "name": "Bay Pines VA",
+      "x": 300,
+      "y": 40,
+      "lines": ["203"],
+      "label": {
+        "x": 300,
+        "y": 70,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cypress",
+      "name": "Cypress Creek Walmart",
+      "x": 960,
+      "y": 400,
+      "lines": ["3"],
+      "label": {
+        "x": 960,
+        "y": 370,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-30th",
+      "name": "30th St E Walmart",
+      "x": 840,
+      "y": 520,
+      "lines": ["4", "8", "12"],
+      "label": {
+        "x": 840,
+        "y": 490,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ranch-lake",
+      "name": "Ranch Lake Boulevard",
+      "x": 1080,
+      "y": 520,
+      "lines": ["12"],
+      "label": {
+        "x": 1080,
+        "y": 490,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tallevast",
+      "name": "US 41 Tallevast Road",
+      "x": 600,
+      "y": 680,
+      "lines": ["16", "99"],
+      "label": {
+        "x": 625,
+        "y": 708,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clyde-jones",
+      "name": "Clyde Jones Road",
+      "x": 760,
+      "y": 680,
+      "lines": ["16"],
+      "label": {
+        "x": 760,
+        "y": 650,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sarasota",
+      "name": "1st Street North Lemon Avenue",
+      "x": 680,
+      "y": 860,
+      "lines": ["99"],
+      "label": {
+        "x": 705,
+        "y": 866,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["ellenton", "hasko", "palmetto", "downtown"],
+    "13": ["palmetto", "downtown"],
+    "201": ["holy-cross", "palmetto", "hasko", "downtown"],
+    "203": ["bay-pines", "grand-central", "palmetto", "downtown", "desoto"],
+    "2": ["downtown", "desoto"],
+    "3": ["downtown", "cypress"],
+    "304": ["downtown", "manatee-beach"],
+    "9": ["downtown", "scf"],
+    "99": ["downtown", "desoto", "scf", "tallevast", "sarasota"],
+    "6": ["coquina", "blake", "desoto"],
+    "5": ["ami-pier", "coquina"],
+    "4": ["blake", "walmart-30th"],
+    "8": ["desoto", "walmart-30th"],
+    "12": ["desoto", "walmart-30th", "ranch-lake"],
+    "16": ["desoto", "tallevast", "clyde-jones"]
+  },
+  "stationAliases": {
+    "code:1026": "hasko",
+    "code:1338": "manatee-beach",
+    "code:1286": "blake",
+    "code:1400": "walmart-30th",
+    "code:2130": "scf",
+    "code:2717": "scf",
+    "code:2759": "tallevast",
+    "code:2632": "tallevast",
+    "code:2763": "clyde-jones",
+    "code:2467": "sarasota",
+    "code:2804": "holy-cross",
+    "code:2902": "bay-pines",
+    "code:2907": "grand-central",
+    "code:1205": "cypress",
+    "code:1822": "ranch-lake",
+    "code:1637": "ami-pier",
+    "code:1600": "coquina",
+    "code:1602": "coquina",
+    "code:1670": "coquina",
+    "code:7777": "desoto"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "minY": 0,
+      "maxX": 1160,
+      "maxY": 900
+    },
+    "minZoom": 0.8,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -82.8,
+    "refLonEast": -82.44,
+    "refXWest": 0,
+    "refXEast": 1200,
+    "refLatNorth": 27.84,
+    "refLatSouth": 27.33,
+    "refYNorth": 0,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "1600",
+      "schematicId": "coquina",
+      "name": "Coquina Beach",
+      "lat": 27.451124,
+      "lon": -82.692183,
+      "lines": ["5", "6"],
+      "platformIds": ["1600", "1602", "1670"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "1148",
+      "schematicId": "desoto",
+      "name": "Desoto Station",
+      "lat": 27.470319,
+      "lon": -82.568819,
+      "lines": ["12", "16", "2", "203", "6", "8", "99"],
+      "platformIds": ["1148", "7777"],
+      "departureRouteIds": ["12", "16", "2", "203", "6", "8", "99"]
+    },
+    {
+      "id": "1440",
+      "schematicId": "downtown",
+      "name": "Downtown Station",
+      "lat": 27.493946,
+      "lon": -82.574188,
+      "lines": ["1", "13", "2", "201", "203", "3", "304", "9", "99"],
+      "platformIds": ["1440"],
+      "departureRouteIds": ["1", "13", "2", "201", "203", "3", "304", "9", "99"]
+    },
+    {
+      "id": "1000",
+      "schematicId": "ellenton",
+      "name": "Ellenton Outlet Mall",
+      "lat": 27.537002,
+      "lon": -82.507961,
+      "lines": ["1"],
+      "platformIds": ["1000"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "1043",
+      "schematicId": "palmetto",
+      "name": "Palmetto Station",
+      "lat": 27.529943,
+      "lon": -82.572531,
+      "lines": ["1", "13", "201", "203"],
+      "platformIds": ["1043"],
+      "departureRouteIds": ["1", "13", "201", "203"]
+    },
+    {
+      "id": "2467",
+      "schematicId": "sarasota",
+      "name": "1st Street North Lemon Avenue",
+      "lat": 27.337576,
+      "lon": -82.540545,
+      "lines": ["99"],
+      "platformIds": ["2467"],
+      "departureRouteIds": ["99"]
+    },
+    {
+      "id": "1400",
+      "schematicId": "walmart-30th",
+      "name": "30th St E Walmart",
+      "lat": 27.448802,
+      "lon": -82.526101,
+      "lines": ["12", "4", "8"],
+      "platformIds": ["1400"],
+      "departureRouteIds": ["12", "4", "8"]
+    },
+    {
+      "id": "1637",
+      "schematicId": "ami-pier",
+      "name": "AMI Pier",
+      "lat": 27.532975,
+      "lon": -82.732016,
+      "lines": ["5"],
+      "platformIds": ["1637"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "2902",
+      "schematicId": "bay-pines",
+      "name": "Bay Pines VA",
+      "lat": 27.811741,
+      "lon": -82.780165,
+      "lines": ["203"],
+      "platformIds": ["2902"],
+      "departureRouteIds": ["203"]
+    },
+    {
+      "id": "1286",
+      "schematicId": "blake",
+      "name": "Blake Hospital",
+      "lat": 27.483391,
+      "lon": -82.623111,
+      "lines": ["4", "6"],
+      "platformIds": ["1286"],
+      "departureRouteIds": ["4", "6"]
+    },
+    {
+      "id": "2763",
+      "schematicId": "clyde-jones",
+      "name": "Clyde Jones Road",
+      "lat": 27.403617,
+      "lon": -82.547572,
+      "lines": ["16"],
+      "platformIds": ["2763"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "1205",
+      "schematicId": "cypress",
+      "name": "Cypress Creek Walmart",
+      "lat": 27.495353,
+      "lon": -82.483636,
+      "lines": ["3"],
+      "platformIds": ["1205"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "2907",
+      "schematicId": "grand-central",
+      "name": "Grand Central Station",
+      "lat": 27.7709,
+      "lon": -82.67779,
+      "lines": ["203"],
+      "platformIds": ["2907"],
+      "departureRouteIds": ["203"]
+    },
+    {
+      "id": "1026",
+      "schematicId": "hasko",
+      "name": "Hasko Road Walmart",
+      "lat": 27.52331,
+      "lon": -82.557772,
+      "lines": ["1", "201"],
+      "platformIds": ["1026"],
+      "departureRouteIds": ["1", "13", "201"]
+    },
+    {
+      "id": "2804",
+      "schematicId": "holy-cross",
+      "name": "Holy Cross",
+      "lat": 27.537288,
+      "lon": -82.568731,
+      "lines": ["201"],
+      "platformIds": ["2804"],
+      "departureRouteIds": ["201"]
+    },
+    {
+      "id": "1338",
+      "schematicId": "manatee-beach",
+      "name": "Manatee Public Beach",
+      "lat": 27.498267,
+      "lon": -82.712424,
+      "lines": ["304"],
+      "platformIds": ["1338"],
+      "departureRouteIds": ["304", "5"]
+    },
+    {
+      "id": "1822",
+      "schematicId": "ranch-lake",
+      "name": "Ranch Lake Boulevard",
+      "lat": 27.437821,
+      "lon": -82.452667,
+      "lines": ["12"],
+      "platformIds": ["1822"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "scf",
+      "schematicId": "scf",
+      "name": "State College of Florida",
+      "lat": 27.43804,
+      "lon": -82.587893,
+      "lines": ["9", "99"],
+      "platformIds": ["2130", "2717"],
+      "departureRouteIds": ["9", "99"]
+    },
+    {
+      "id": "tallevast",
+      "schematicId": "tallevast",
+      "name": "US 41 Tallevast Road",
+      "lat": 27.407121,
+      "lon": -82.569444,
+      "lines": ["16", "99"],
+      "platformIds": ["2632", "2759"],
+      "departureRouteIds": ["16", "99"]
+    }
+  ]
+}

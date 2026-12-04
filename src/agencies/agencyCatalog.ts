@@ -304,6 +304,8 @@ import owenSoundSchematicRaw from "./ca/on/owen-sound/schematic.json";
 
 import lynxManifestRaw from "./us/fl/lynx/manifest.json";
 import lynxSchematicRaw from "./us/fl/lynx/schematic.json";
+import mcatManifestRaw from "./us/fl/mcat/manifest.json";
+import mcatSchematicRaw from "./us/fl/mcat/schematic.json";
 import triRailManifestRaw from "./us/fl/tri-rail/manifest.json";
 import triRailSchematicRaw from "./us/fl/tri-rail/schematic.json";
 import cobblincManifestRaw from "./us/ga/cobblinc/manifest.json";
@@ -513,6 +515,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(lynxManifestRaw, lynxSchematicRaw),
   lazyDefinition(mckinneyAvenueStreetcarManifestRaw, mckinneyAvenueStreetcarSchematicRaw),
   lazyDefinition(pstaManifestRaw, pstaSchematicRaw),
+  lazyDefinition(mcatManifestRaw, mcatSchematicRaw),
   lazyDefinition(southwestTransitManifestRaw, southwestTransitSchematicRaw),
   lazyDefinition(triRailManifestRaw, triRailSchematicRaw),
   lazyDefinition(cobblincManifestRaw, cobblincSchematicRaw),

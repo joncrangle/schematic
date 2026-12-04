@@ -67,6 +67,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Long Island Rail Road | [Metropolitan Transportation Authority](<https://www.mta.info/developers>) | MTA Developer Data Terms and Conditions |
 | London Transit Commission | [London Transit Commission open data, adapted into this application](<https://www.londontransit.ca/open-data/ltcs-open-data-terms-of-use/>) | LTC Open Data Terms of Use |
 | LYNX | [LYNX (Central Florida Regional Transit Authority)](<http://www.golynx.com>) | LYNX publishes its GTFS data as is, with a warranty disclaimer. No explicit open-data licence was found. |
+| Manatee County Area Transit | [Manatee County Area Transit](<https://www.mymanatee.org/departments/mcat>) | Published by Manatee County Area Transit (Manatee County Government). No explicit terms of reuse were found. |
 | M-Line Trolley | [McKinney Avenue Transit Authority (M-Line Trolley), via TripShot GTFS and GTFS-RT](<https://www.mata.org/>) | No explicit data reuse licence or terms were found for these public feeds. |
 | Medicine Hat Transit | [Medicine Hat Transit / City of Medicine Hat](<https://www.medicinehat.ca/roads-parking-transportation/transit/>) | No explicit data reuse licence was found. Schedules and live data are attributed to the operator and its data publisher. |
 | BC Transit Merritt | [BC Transit Merritt](<https://www.bctransit.com/merritt/>) | BC Transit Open Data Terms of Use |

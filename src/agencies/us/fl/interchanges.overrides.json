@@ -1,0 +1,41 @@
+{
+  "hubs": [],
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "mcat",
+        "stationId": "bay-pines",
+        "stationName": "Bay Pines VA"
+      },
+      "right": {
+        "agencyId": "psta",
+        "stationName": "BAY PINES MEDICAL CENTER",
+        "feedStopIds": ["1797", "1826", "3537", "3538"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mcat",
+        "stationName": "34TH ST S/54TH AVE S",
+        "feedStopIds": ["2906"]
+      },
+      "right": {
+        "agencyId": "psta",
+        "stationId": "bay-pointe-plaza",
+        "stationName": "Bay Pointe Plaza"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mcat",
+        "stationName": "34TH ST S/50TH AVE S",
+        "feedStopIds": ["2905"]
+      },
+      "right": {
+        "agencyId": "psta",
+        "stationId": "bay-pointe-plaza",
+        "stationName": "Bay Pointe Plaza"
+      }
+    }
+  ]
+}
