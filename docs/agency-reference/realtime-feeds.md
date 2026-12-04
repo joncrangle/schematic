@@ -104,22 +104,31 @@ collapse runs per feed, so duplicates across two feeds survive.
 
 **`scheduleOnlyPredictions: "drop"`** on the `trip_updates` feed, for a feed
 that predicts every scheduled trip, tracked or not, by repeating the timetable.
-A timetable repeat is not a live departure. Core drops a stop-time prediction
-only when all of these hold:
+A timetable repeat is not a live departure. Core judges each trip as a whole, so
+a board never loses one call of a trip that keeps others. It drops a trip only
+when all of these hold:
 
-- No vehicle position in the same read names its trip.
-- Neither its arrival nor its departure shows a delay.
-- Its time is within 30 seconds of the scheduled time.
+- No vehicle position in the same read tracks it, as defined below.
+- No call states a delay on its arrival or departure.
+- No call's time is off the scheduled time, and at least one can be compared.
 
-Every prediction on a tracked trip stays, as does any prediction with a delay on
-either event. That keeps a layover departure whose arrival carries the incoming
-bus's delay.
+A time repeats the timetable when it is within 30 seconds of the scheduled time,
+or equals that time cut to the whole minute.
 
-A trip is tracked only by a positioned `vehicle_positions` fix that names its
-`trip_id` and is at most five minutes old (eight under `drop-untracked`). The vehicle needs a route, from the
-feed or from `tripDirectionSource: "static"`. When the vehicle feed is
-unavailable, stale, or undeclared, its trips count as untracked: timetable
-repeats drop and delayed predictions stay.
+One call of live evidence keeps every call of the trip, including those that
+match the timetable. That covers a layover departure whose arrival carries the
+incoming bus's delay, and the stops after it.
+
+**Tracked trips.** A positioned `vehicle_positions` fix tracks a trip when it
+names its `trip_id`, is at most five minutes old (eight under `drop-untracked`),
+and the trip has started or starts within 30 minutes. A vehicle named further
+ahead is only assigned, and its timetable times are not live. The trip counts as
+that near when any call in its update, or under `drop` its first scheduled
+departure, is past or at most 30 minutes ahead.
+
+The vehicle needs a route, from the feed or from `tripDirectionSource: "static"`.
+When the vehicle feed is unavailable, stale, or undeclared, its trips count as
+untracked: trips repeating the timetable drop and those with live evidence stay.
 
 A vehicle read that fails may have hidden tracked trips, so the result is
 partial. Station and interchange boards retry it like the trip read, show as
@@ -131,20 +140,21 @@ was read and none still lists the trip. Nearby route departures are marked
 partial and don't replace the last complete snapshot. Old fixes and an
 undeclared vehicle feed are not failures, so they mark nothing.
 
-A delay counts when either event states a nonzero `delay`, or its time is more
-than 30 seconds from its own `scheduled_time`. The timetable comparison uses
+A delay counts when either event states a nonzero `delay`, or its time is not a
+repeat of its own `scheduled_time`. The timetable comparison uses
 `StopTimeEvent.scheduled_time` when published. Otherwise Core reads the published
 [static schedules](topology.md#static-schedule-assets), which this setting
-requires. A missing resolver or unreadable asset fails the trip feed. A call the
-timetable cannot match (an added trip, an unknown stop sequence, or a trip from a
+requires. A missing resolver or unreadable asset fails the trip feed. A trip with
+no call the timetable can match (an added trip, unknown stop sequences, or a
 newer board than the published assets) stays, so reseed when the operator
-publishes a new board. Once the published calendars lapse, timetable repeats
-match nothing and stay too.
+publishes a new board. An unmatched call on a trip whose other calls all repeat
+the timetable drops with them. Once the published calendars lapse, timetable
+repeats match nothing and stay too.
 
 **`dropOutsideScheduleDates: true`**, beside `drop`, closes that gap for one
 feed. Publication records the first and last date any calendar runs. Outside
-them Core keeps only calls on tracked trips, with a stated delay, or off the
-feed's own `scheduled_time`, and drops the rest. A call is dated by its
+them Core keeps only trips that are tracked, state a delay, or miss the feed's
+own `scheduled_time`, and drops the rest. A call is dated by its
 `start_date`. Without one, a call past the last date's midnight still belongs to
 it when its trip matched a scheduled time within six hours, so after-midnight
 runs stay.
@@ -156,22 +166,25 @@ renumbered trip whose fix omits one is dropped as well. Declare it only after
 weighing that loss against showing repeats.
 
 The first date bounds it too. A board seeded before its first date drops
-unmatched calls dated earlier until that day, so seed it on its first day or
+unmatched trips dated earlier until that day, so seed it on its first day or
 accept that loss until then.
 
 To check, count delay-free predictions on trips without a fix and compare their
-times with `stop_times.txt`. On 2026-11-29 CobbLinc repeated the timetable on
-1,797 of 2,387 rows, and Core kept the other 590, including all 543 on tracked
-trips.
+times with `stop_times.txt`.
 
 **`scheduleOnlyPredictions: "drop-untracked"`** on the `trip_updates` feed, for
 a feed with positions whose repeats `drop` cannot match: calls state no
-`stop_sequence`, or run on a finer timetable than the published one. A call stays
-only when a current vehicle fix names its trip, as under `drop`, or it states a
-nonzero delay or misses its own `scheduled_time`. Core reads no timetable. With
-no fallback, a fix counts for eight minutes here, so a tracked trip survives a
-publisher that republishes every few minutes. An untracked trip is hidden even when it is running, so every station card says only
-tracked departures appear, and a failed vehicle read is partial as under `drop`.
+`stop_sequence`, or run on a finer timetable than the published one. A trip stays
+whole only when a current vehicle fix tracks it, as under `drop`, or some call
+states a nonzero delay or misses its own `scheduled_time`. Core reads no
+timetable, so only the listed calls show how near a tracked trip is. An underway
+trip whose next listed call is over 30 minutes ahead would read as assigned, so
+check the longest gap in `stop_times.txt` before declaring this.
+
+With no fallback, a fix counts for eight minutes here, so a tracked trip
+survives a publisher that republishes every few minutes. An untracked trip is
+hidden even when it is running, so every station card says only tracked
+departures appear, and a failed vehicle read is partial as under `drop`.
 
 **`scheduleOnlyPredictions: "drop-undelayed-trips"`** on the `trip_updates`
 feed, for a feed where nothing tells a tracked on-time trip from a timetable

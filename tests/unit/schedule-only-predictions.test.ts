@@ -47,8 +47,10 @@ interface Call {
   readonly arrival?: Pick<Call, "predicted" | "delay" | "published">;
   /** Predicted departure of a later visit by the same trip to the same stop. */
   readonly revisit?: number;
-  /** Delay the trip states at a later stop that no board asks for. */
-  readonly downlineDelay?: number;
+  /** A later call at a stop that no board asks for. */
+  readonly later?: Pick<Call, "predicted" | "scheduled" | "delay" | "published">;
+  /** First static departure of the trip, seconds from now, when it is not this call. */
+  readonly begins?: number;
 }
 
 const CALLS: readonly Call[] = [
@@ -81,7 +83,7 @@ function tripFeed(calls: readonly Call[]): Uint8Array {
   return encodeFeed(
     NOW_SEC,
     calls.map((call) => {
-      const { trip, arrival, revisit, downlineDelay } = call;
+      const { trip, arrival, revisit, later } = call;
       const withdrawn = call.withdrawn && { canceled: 3, deleted: 7 }[call.withdrawn];
       const update = concatBuffers(
         encodeMessage(
@@ -102,17 +104,14 @@ function tripFeed(calls: readonly Call[]): Uint8Array {
             ...(call.skipped ? [encodeVarintField(5, 1)] : []),
           ),
         ),
-        ...(downlineDelay === undefined
+        ...(later === undefined
           ? []
           : [
               encodeMessage(
                 2,
                 concatBuffers(
                   encodeVarintField(1, 12),
-                  encodeMessage(
-                    3,
-                    stopTimeEvent({ predicted: call.predicted! + 600, delay: downlineDelay }),
-                  ),
+                  encodeMessage(3, stopTimeEvent(later)),
                   encodeString(4, "platform-downline"),
                 ),
               ),
@@ -152,15 +151,19 @@ function timetable(calls: readonly Call[]): ScheduledStopLookup {
     Effect.succeed(
       new Map(
         requests.flatMap((request) => {
-          const scheduled = calls.find((call) => call.trip === request.tripId)?.scheduled;
-          return scheduled === undefined
-            ? []
-            : [
-                [
-                  scheduledStopKey(request),
-                  { stopId: STOP, departureTime: NOW + scheduled * 1000 },
-                ] as const,
-              ];
+          const call = calls.find((candidate) => candidate.trip === request.tripId);
+          const scheduled = request.stopSequence === 12 ? call?.later?.scheduled : call?.scheduled;
+          if (scheduled === undefined) return [];
+          return [
+            [
+              scheduledStopKey(request),
+              {
+                stopId: request.stopId!,
+                departureTime: NOW + scheduled * 1000,
+                tripStartTime: NOW + (call!.begins ?? call!.scheduled ?? scheduled) * 1000,
+              },
+            ] as const,
+          ];
         }),
       ),
     );
@@ -169,7 +172,7 @@ function timetable(calls: readonly Call[]): ScheduledStopLookup {
 interface Scenario {
   readonly calls?: readonly Call[];
   readonly optIn?: boolean;
-  readonly mode?: "drop-untracked" | "drop-undelayed-trips";
+  readonly mode?: "drop" | "drop-untracked" | "drop-undelayed-trips";
   readonly dropOutsideScheduleDates?: true;
   readonly vehicles?: "fresh" | "stale" | "unavailable" | "flaky";
   /** Age of the vehicle fix, when a test needs one between the thresholds. */
@@ -399,6 +402,88 @@ describe.each(Object.entries(paths))("schedule-only predictions in %s", (path, d
   });
 });
 
+describe.each(Object.entries(paths))("whole trips in %s", (_path, departures) => {
+  const repeat: Call = { trip: "echo", predicted: 240, scheduled: 240, delay: 0 };
+  const onTime: Call = { trip: "moved", predicted: 360, scheduled: 360, delay: 0 };
+
+  it.each([
+    {
+      evidence: "runs off the timetable",
+      mode: "drop",
+      later: { predicted: 960, scheduled: 840, delay: 0 },
+    },
+    {
+      evidence: "states a delay",
+      mode: "drop",
+      later: { predicted: 960, scheduled: 960, delay: 90 },
+    },
+    { evidence: "states a delay", mode: "drop-untracked", later: { predicted: 960, delay: 90 } },
+    {
+      evidence: "misses its published scheduled time",
+      mode: "drop-untracked",
+      later: { predicted: 960, published: 840 },
+    },
+  ] as const)(
+    "keeps an on-time call under $mode when a later call of the trip $evidence",
+    async ({ mode, later }) => {
+      const calls: readonly Call[] = [
+        { ...repeat, later: { predicted: 900, scheduled: 900, delay: 0 } },
+        { ...onTime, later },
+      ];
+      expect((await departures({ calls, mode })).trips).toEqual(["moved"]);
+    },
+  );
+
+  it("drops an unmatched call with a trip whose other calls repeat the timetable", async () => {
+    const calls: readonly Call[] = [
+      { trip: "echo", predicted: 240, later: { predicted: 900, scheduled: 900 } },
+      { trip: "unlisted", predicted: 360 },
+    ];
+    expect((await departures({ calls })).trips).toEqual(["unlisted"]);
+  });
+
+  it("treats a timetable time cut to the whole minute as a repeat", async () => {
+    const calls: readonly Call[] = [
+      { trip: "echo", predicted: 240, scheduled: 290 },
+      // Just as far early, but not on a whole minute.
+      { trip: "moved", predicted: 270, scheduled: 320 },
+    ];
+    expect((await departures({ calls })).trips).toEqual(["moved"]);
+  });
+});
+
+describe.each(Object.entries(paths))("vehicles assigned early in %s", (_path, departures) => {
+  const call = (minutes: number): Call => ({
+    trip: "tracked",
+    predicted: minutes * 60,
+    scheduled: minutes * 60,
+    published: minutes * 60,
+    delay: 0,
+  });
+
+  describe.each(["drop", "drop-untracked"] as const)("under %s", (mode) => {
+    it.each([
+      { start: "45 minutes out", calls: [call(45)], trips: [] },
+      { start: "20 minutes out", calls: [call(20)], trips: ["tracked"] },
+      {
+        start: "45 minutes out with a stated delay",
+        calls: [{ ...call(45), delay: 90 }],
+        trips: ["tracked"],
+      },
+    ])("judges a vehicle on a trip starting $start", async ({ calls, trips }) => {
+      expect((await departures({ calls, mode })).trips).toEqual(trips);
+    });
+  });
+
+  it.each([
+    { feed: "publishes no scheduled time", published: undefined },
+    { feed: "publishes its own scheduled time", published: 45 * 60 },
+  ])("tracks a started trip with a far next call when the feed $feed", async ({ published }) => {
+    const calls: readonly Call[] = [{ ...call(45), published, begins: -600 }];
+    expect((await departures({ calls })).trips).toEqual(["tracked"]);
+  });
+});
+
 describe.each(Object.entries(paths))("undelayed trips in %s", (_path, departures) => {
   // Each trip doubles as a route the board serves, so the ids are the shared fixture's.
   const calls: readonly Call[] = [
@@ -407,8 +492,8 @@ describe.each(Object.entries(paths))("undelayed trips in %s", (_path, departures
     { trip: "near", predicted: 480, delay: 0, arrival: { predicted: 470, delay: 45 } },
     { trip: "early", predicted: 600, delay: -60 },
     { trip: "late", predicted: 720, delay: 90 },
-    { trip: "moved", predicted: 840, delay: 0, downlineDelay: 30 },
-    { trip: "unlisted", predicted: 960, delay: 0, downlineDelay: 0 },
+    { trip: "moved", predicted: 840, delay: 0, later: { predicted: 1440, delay: 30 } },
+    { trip: "unlisted", predicted: 960, delay: 0, later: { predicted: 1560, delay: 0 } },
   ];
 
   it("keeps only trips stating a delay on some call, without a timetable", async () => {

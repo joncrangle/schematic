@@ -312,6 +312,7 @@ export function createGenericGtfsRealtimeSource(
             prepareScheduledPredictions(bytes, {
               ...feed,
               trackedTripIds,
+              readAt: now(),
               stopLocations: opts.stopLocations,
               routeInterpretation: opts.routeInterpretation,
               tripRoutes,

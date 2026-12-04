@@ -12,6 +12,8 @@ export interface ScheduledStopTime {
   readonly stopId: string;
   readonly arrivalTime?: number;
   readonly departureTime?: number;
+  /** First published time of the trip on this call's service day. */
+  readonly tripStartTime?: number;
 }
 export interface ScheduledStopLookup {
   (

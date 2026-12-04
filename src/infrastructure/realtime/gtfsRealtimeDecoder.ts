@@ -2,7 +2,7 @@ import { admitsAlertSelector } from "./alertSelectorScope";
 import {
   readLiveStopUpdate,
   liveStopPrediction,
-  statesDelay,
+  isScheduleOnlyTrip,
   canonicalFeedStopId,
   type PredictionIdentityOptions,
 } from "./scheduledPredictions";
@@ -321,8 +321,6 @@ function decodeTripUpdate(
   let canceled = false;
 
   const stopUpdates: ReturnType<typeof readLiveStopUpdate>[] = [];
-  // Judged over every call, including those no caller asked for.
-  let delayed = false;
   let tripDescriptor: ReturnType<typeof decodeTripDescriptor> | undefined;
 
   while (reader.hasMore()) {
@@ -343,16 +341,8 @@ function decodeTripUpdate(
       directionId = descriptor.directionId;
       canceled = descriptor.canceled;
     } else if (fieldNum === 2 && wireType === 2) {
-      const sub = reader.readSubReader();
-      const stop = readLiveStopUpdate(sub, options);
-      delayed ||= statesDelay(stop);
-      if (
-        options.completeTripUpdates ||
-        !options.stopIds ||
-        !stop.stopId ||
-        options.stopIds.has(stop.stopId)
-      )
-        stopUpdates.push(stop);
+      // Every call is kept, since the whole trip is judged; unrequested ones are not emitted.
+      stopUpdates.push(readLiveStopUpdate(reader.readSubReader(), options));
     } else if (fieldNum === 3 && wireType === 2) {
       const sub = reader.readSubReader();
       while (sub.hasMore()) {
@@ -380,7 +370,8 @@ function decodeTripUpdate(
   const complete = completeTripPattern(stopUpdates, normalizedRouteId, options);
   const resolvedDirectionId = directionId ?? complete?.directionId ?? 0;
 
-  const shown = options.dropUndelayedTrips && !delayed ? [] : stopUpdates;
+  const shown =
+    tripDescriptor && !isScheduleOnlyTrip(stopUpdates, tripDescriptor, options) ? stopUpdates : [];
   for (const [index, su] of shown.entries()) {
     const prediction = tripDescriptor && liveStopPrediction(su, tripDescriptor, options);
     if (

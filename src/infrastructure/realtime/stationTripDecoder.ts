@@ -1,7 +1,7 @@
 import {
   readLiveStopUpdate,
   liveStopPrediction,
-  statesDelay,
+  isScheduleOnlyTrip,
   type PredictionIdentityOptions,
 } from "./scheduledPredictions";
 import { completeTripPattern } from "./completeTripPattern";
@@ -171,7 +171,7 @@ function decodeTripUpdate(
   const normalizedTripId = tripId.trim();
   const normalizedRouteId = routeId.trim();
   if (canceled || !normalizedTripId || !normalizedRouteId) return;
-  if (options.dropUndelayedTrips && !stopUpdates.some(statesDelay)) return;
+  if (!descriptor || isScheduleOnlyTrip(stopUpdates, descriptor, options)) return;
 
   const complete = completeTripPattern(stopUpdates, normalizedRouteId, options);
   const resolvedDirectionId = directionId ?? complete?.directionId ?? 0;
@@ -184,7 +184,7 @@ function decodeTripUpdate(
   const directionInferred = directionId === undefined && !hasEntityDirection;
 
   for (const [index, stop] of stopUpdates.entries()) {
-    const prediction = descriptor && liveStopPrediction(stop, descriptor, options);
+    const prediction = liveStopPrediction(stop, descriptor, options);
     if (
       !prediction ||
       (relevantStopIds && (!prediction.stopId || !relevantStopIds.has(prediction.stopId)))

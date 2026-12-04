@@ -61,6 +61,7 @@ it("selects the active static board and respects exceptions and postmidnight ser
     stopId: "P",
     arrivalTime: Date.parse("2026-10-26T05:00:00Z"),
     departureTime: Date.parse("2026-10-26T05:01:00Z"),
+    tripStartTime: Date.parse("2026-10-26T05:01:00Z"),
   });
   expect(result.has(scheduledStopKey({ ...request, startDate: "20261026" }))).toBe(false);
 });
@@ -332,6 +333,7 @@ it.each([0, 1])(
             stopId: "P",
             arrivalTime: Date.parse("2026-10-25T12:07:00Z"),
             departureTime: Date.parse("2026-10-25T12:07:00Z"),
+            tripStartTime: Date.parse("2026-10-25T12:07:00Z"),
           }
         : undefined,
     );
@@ -452,6 +454,22 @@ it.each([
     decodeStationTripUpdates(bytes, new Set(["P"]), undefined, options),
   ])
     expect(trips.map((trip) => trip.tripId).sort()).toEqual(kept);
+});
+
+it("places a trip's start from a drop-off-only call without offering its times", async () => {
+  const board = {
+    ...files,
+    "stop_times.txt":
+      "trip_id,stop_id,stop_sequence,arrival_time,departure_time,pickup_type\n" +
+      "T,P,1,10:00:00,10:00:00,0\nT,Q,2,11:00:00,11:00:00,1\n",
+  };
+  const route = (await compileGtfsSchedules([gtfsZip(board)])).get("R")!;
+  const lookup = await lookupFor(route, "2026-10-27T14:10:00Z");
+  const request = { tripId: "T", routeId: "R", stopId: "Q", stopSequence: 2 };
+  const result = await Effect.runPromise(lookup([{ ...request, startDate: "20261027" }]));
+  expect([...result.values()]).toEqual([
+    { stopId: "Q", tripStartTime: Date.parse("2026-10-27T14:00:00Z") },
+  ]);
 });
 
 it("bounds each agency by its own published dates on a shared resolver", async () => {
