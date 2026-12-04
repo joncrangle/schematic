@@ -8949,6 +8949,14 @@
         }
       }
     },
+    "sportran": {
+      "sourceHash": "9a5b9012150218b385ffaa52d4c55bd0857b14ecb6a03b78eeafd7eeff3f613c",
+      "generation": "fd3121350deddce238eda3e5863ceda13186947865ce12eba905e5263118cde2",
+      "scope": {
+        "hash": "d2be7c0e541b2b367561264f5ae20dd698fbafe037eb25404118d9e2d3962c5b",
+        "bytes": 13731
+      }
+    },
     "spruce-grove-transit": {
       "sourceHash": "b36778ce2a9560d9fd0231c90d3e8ba01bed74186bdf6ade0de4c0b5c794965c",
       "generation": "a63006d34d1173820d6d99ce51b22dcc9b913848b904349f3df56297069162a3",

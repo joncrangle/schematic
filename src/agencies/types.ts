@@ -364,6 +364,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("keyed-service-notices"),
   Schema.Literal("bucketed-transit-alerts"),
   Schema.Literal("jsonapi-transit-notices"),
+  Schema.Literal("infopoint-public-messages"),
 ]);
 export type JsonAlertParser = Schema.Schema.Type<typeof JsonAlertParserSchema>;
 

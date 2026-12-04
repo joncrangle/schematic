@@ -239,6 +239,53 @@ readable, mark the read partial. There is no verified empty marker, so a page
 without panels fails, as does a panel with a missing title or body or a repeated
 identity. The daemon validates and forwards the original document.
 
+## InfoPoint public messages
+
+The `infopoint-public-messages` JSON parser reads an Availtec InfoPoint host's
+`rest/PublicMessages` lists. Prefer it to the same host's GTFS-RT alert feed,
+which can name fewer routes than a message lists. Declare
+`GetAllMessages`, which also holds the upcoming notices `GetCurrentMessages`
+leaves out:
+
+```json
+{
+  "type": "json",
+  "parser": "infopoint-public-messages",
+  "url": "https://operator.example/InfoPoint/rest/PublicMessages/GetAllMessages"
+}
+```
+
+`Header` is the title and `Message` the body, with any `URL` appended. `Effect`
+carries the GTFS-RT effect number. `Routes` holds InfoPoint route IDs, which
+must be the static feed's route IDs: before declaring the source, compare
+`rest/Routes/GetVisibleRoutes` with `routes.txt`. Seeding publishes the scope
+identity artifact the mapping reads.
+
+A message with no routes is systemwide, and so is one naming any route the
+static feed lacks. If the static routes can't be read, every routed message is
+systemwide and the read stale. Wording never narrows a notice to a route or
+station.
+
+A notice runs from the start of its `FromDate` day through the end of its
+`ToDate` day in the agency timezone. Daily clocks and `DaysOfWeek` are ignored,
+so a notice can show for longer than its hours. A missing date, or .NET's
+minimum or maximum date, leaves that end open. An unreadable or reversed date
+also leaves it open but reads the whole list stale, so the source sends no push
+or all-clear while that notice is listed. A stale read for unreadable static
+routes holds pushes the same way.
+
+An empty list reads stale, never clear: no verified capture shows how a quiet
+board answers. A body that isn't a message list, or a message without an
+identity or readable text, fails the source.
+
+Core's baseline rules rate "no service" and "suspended" wording severe, but any
+matching manifest rule, such as one for `DETOUR`, replaces that reading. Also
+declare a [`raisesOnly`](#interpretation) severe rule for service-loss wording.
+
+The daemon parser of the same name requires `timeZone` and `routeIds`, the
+static route IDs. It serves generic notices with `expires_at`, so a manifest
+reads its relay with `generic-alert-feed`.
+
 ## RSS sources
 
 RSS entries expire by publication age and must declare `maxAgeMinutes`. A

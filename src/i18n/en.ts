@@ -297,6 +297,7 @@ export const en = {
   California: "California",
   Colorado: "Colorado",
   Arkansas: "Arkansas",
+  Louisiana: "Louisiana",
   "Service information": "Service information",
   "Close service information": "Close service information",
   "Transit networks": "Transit networks",
