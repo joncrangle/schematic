@@ -159,6 +159,31 @@ export function riderAt(seq: Sequence, rider: string, t: number) {
   return spec;
 }
 
+/** Whether a line or route notice, which no stop bounds, covers one of the rider's followed stations. */
+function closesFollowedStation(
+  seq: Sequence,
+  listing: Pick<Listing, "agencyId" | "scope" | "lines" | "routes">,
+  rider: string,
+  t: number,
+): boolean {
+  if (listing.scope !== "line" && listing.scope !== "route") return false;
+  const agency = seq.agencies.find((a) => a.id === listing.agencyId);
+  if (!agency) return false;
+  const ids = [...(listing.lines ?? []), ...(listing.routes ?? [])];
+  const followed = riderAt(seq, rider, t).stations.filter((f) => f.agencyId === agency.id);
+  return agency.stations.some((station) => {
+    if (!followed.some((f) => f.stationName === station.name)) return false;
+    const served = [
+      ...station.lines,
+      ...station.boardingRoutes,
+      ...station.boardingRoutes.map((route) => agency.routeLineMap[route]),
+    ];
+    return ids.some(
+      (id) => served.includes(id) || station.lines.includes(agency.routeLineMap[id] ?? ""),
+    );
+  });
+}
+
 /** Whether a listed notice reaches what an all-clear speaks for. Own definitions, not the code under test's. */
 export function reaches(
   seq: Sequence,
@@ -188,6 +213,7 @@ export function reaches(
   }
   const favourites = riderAt(seq, rider, t);
   return (
+    closesFollowedStation(seq, listing, rider, t) ||
     favourites.lines.some((f) => f.agencyId === agency.id && hit("line", f.lineId)) ||
     favourites.routes.some((f) => f.agencyId === agency.id && hit("route", f.routeId)) ||
     favourites.stations.some(
@@ -309,9 +335,15 @@ export function targetFollowed(seq: Sequence, send: Send, t: number): boolean {
   if (send.target === "-") return true;
   const [kind, id] = send.target.split(":") as [string, string];
   const favourites = riderAt(seq, send.rider, t);
-  return kind === "line"
-    ? favourites.lines.some((f) => f.agencyId === send.agencyId && f.lineId === id)
-    : favourites.routes.some((f) => f.agencyId === send.agencyId && f.routeId === id);
+  const named =
+    kind === "line"
+      ? favourites.lines.some((f) => f.agencyId === send.agencyId && f.lineId === id)
+      : favourites.routes.some((f) => f.agencyId === send.agencyId && f.routeId === id);
+  const target =
+    kind === "line"
+      ? { scope: "line" as const, lines: [id] }
+      : { scope: "route" as const, routes: [id] };
+  return named || closesFollowedStation(seq, { agencyId: send.agencyId, ...target }, send.rider, t);
 }
 
 export const DAYS = (ms: number) => ms / DAY;

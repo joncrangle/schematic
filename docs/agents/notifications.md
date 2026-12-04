@@ -352,6 +352,24 @@ subscriber whatever the number of favourites or lines, records no line or route,
 and uses the generic target. These sends spend the same query budget as any
 other, so a large recipient set drains over successive ticks.
 
+**Station follows hear route-wide notices.** A severe `line` or `route` notice,
+or a severe merged copy of that scope, pushes to a rider following a station that
+one of its lines or routes serves, drawn or not. The station data must list it
+there as a drawn line or boarding route, directly or through the manifest's
+`routeLineMap`, and entries sharing a station ID count as one station. Stations
+such a notice names do not narrow it. Accessibility notices are excluded, and so
+is a notice whose title alone names a station's equipment, which pushes as that
+station's card reads (below). Stop, segment and trips-only notices reach a station
+follow only as they did by name.
+A rider whose line, station reference or surface route already matches gets only
+that push. Otherwise the row records the first serving line, or else route, and
+the push dedupes, is owed, is held and clears as a line or route follower's does.
+A route row stays followed while the rider follows a station that may be on the
+route. A row with no line or route also waits, and is never closed silently for
+it, while such a notice is severe at a followed station, and counts a current one
+for its all-clear's wording. Rows with a line or route do not wait for another
+line's or route's notice at a followed station.
+
 **Trips-only notices give way.** A notice that names only trips has an incident
 key ending `-t`. Its rows are therefore recognisable, and it never deduplicates
 a route's own notice. Its pushes, all-clears and ledger writes are queued until
@@ -846,7 +864,8 @@ report status and timing only; the bounded credential check never logs response
 text.
 
 Recovery for a recorded line or route is silent when that target is no longer
-a favourite. Older station-matched deliveries may carry a line ID without the
+a favourite, except for a route row while the rider follows a station that may be
+on the route. Older station-matched deliveries may carry a line ID without the
 station that matched. While any station favourite remains in that agency, those
 line-only rows retain their prior recovery behavior because storage cannot
 identify which station originally matched. Generic rows without a recorded line

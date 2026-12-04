@@ -122,10 +122,17 @@ const routeRider: PushSubscriptionRecord = {
   favouriteSurfaceRoutes: [{ agencyId: "sample", routeId: "15" }],
 };
 
+const following = (name: string) => ({
+  ...stationRider,
+  favouriteStations: stations(`Sample ${name}`),
+});
+
 interface Read {
   readonly notices: readonly Notice[];
   readonly rejected?: boolean;
   readonly locale?: UiLocale;
+  /** The rider's preferences from this read on, in place of the replay's. */
+  readonly rider?: PushSubscriptionRecord;
   /** The rider's commute window is not open for this read. */
   readonly closed?: boolean;
   /** One source covers only part of the agency, so the read cannot end an incident. */
@@ -202,7 +209,7 @@ async function replay(
         const hour = (new Date(now).getUTCHours() + 12) % 23;
         const clock = (value: number) => `${String(value).padStart(2, "0")}:00`;
         yield* repo.upsertSubscription({
-          ...rider,
+          ...(read.rider ?? rider),
           locale: read.locale ?? rider.locale,
           commuteSchedules: read.never
             ? []
@@ -249,6 +256,161 @@ async function replay(
     ),
   );
 }
+
+describe.each(["memory", "SQL"] as const)(
+  "a route-wide notice for station followers (%s)",
+  (store) => {
+    const bus: Notice = { id: "bus", title: "No service: route 15", routeIds: ["15"] };
+    const parkOnRoute = { ...park, routeIds: ["2"] };
+    const everywhere: Notice = { id: "network", title: "All service suspended", routeIds: [] };
+
+    it.each([
+      { route: "drawn", notice: lineNotice, cleared: "R2" },
+      { route: "undrawn", notice: bus, cleared: "15" },
+    ])(
+      "pushes once and clears once for a station on a $route route",
+      async ({ notice, cleared }) => {
+        const pushes = await replay(
+          [{ notices: [notice] }, { notices: [notice] }, { notices: [] }, { notices: [] }],
+          { rider: stationRider, store },
+        );
+
+        expect(pushes).toEqual([[`alert ${notice.id}`], [], [`clear ${cleared}`], []]);
+      },
+    );
+
+    it("sends a line and station follower one push and one all-clear per notice", async () => {
+      const both = { ...lineNotice, routeIds: ["2", "15"] };
+
+      const pushes = await replay(
+        [{ notices: [both] }, { notices: [both, bus] }, { notices: [] }, { notices: [] }],
+        { store },
+      );
+
+      expect(pushes).toEqual([["alert line"], ["alert bus"], ["clear 15", "clear R2"], []]);
+    });
+
+    it("pushes the route-wide notice but not a stop closure elsewhere on the route", async () => {
+      const pushes = await replay([{ notices: [lineNotice, parkOnRoute] }], {
+        rider: stationRider,
+        store,
+      });
+
+      expect(pushes).toEqual([["alert line"]]);
+    });
+
+    it("reaches a station through a route its manifest maps to the station's line", async () => {
+      const pushes = await replay([{ notices: [{ ...bus, routeIds: ["99"] }] }], {
+        rider: stationRider,
+        store,
+        routeNaming: { alertInterpretation: { routeLineMap: { "99": "R2" } } },
+      });
+
+      expect(pushes).toEqual([["alert bus"]]);
+    });
+
+    it("reaches a station through an entry sharing its ID under another name", async () => {
+      const renamed = {
+        ...station("terminal", "Quay Terminal", ["R2"], ["77"]),
+        schematicId: "quay",
+      };
+
+      const pushes = await replay([{ notices: [{ ...bus, routeIds: ["77"] }] }], {
+        rider: stationRider,
+        store,
+        stationNetwork: { stations: [], stationIndex: [...network.stationIndex!, renamed] },
+      });
+
+      expect(pushes).toEqual([["alert bus"]]);
+    });
+
+    const copied = (scope: "station" | "route"): AgencyAlert => ({
+      id: "merged",
+      kind: "suspension",
+      severity: "severe",
+      lifecycle: "active",
+      scope,
+      title: "Closed: Sample Park",
+      startsAt: START - MINUTE,
+      updatedAt: START,
+      affectedRouteIds: ["15"],
+      affectedStations: [{ stationId: "park" as SchematicStationId, stationName: "Sample Park" }],
+    });
+
+    it("reads a merged copy that bounds no stop as route-wide", async () => {
+      const merged: AgencyAlert = {
+        ...copied("station"),
+        severeCopies: [{ ...copied("route"), affectedStations: undefined }],
+      };
+
+      const pushes = await replay([{ notices: [], extra: [merged] }], {
+        rider: stationRider,
+        store,
+      });
+
+      expect(pushes).toEqual([["alert merged"]]);
+    });
+
+    it.each([
+      { notice: "on a route that skips the station", rider: following("Park"), alerts: [bus] },
+      {
+        notice: "scoped to another stop on its route",
+        rider: stationRider,
+        alerts: [parkOnRoute],
+      },
+    ])("sends nothing for a notice $notice", async ({ rider, alerts }) => {
+      const pushes = await replay([{ notices: alerts }], { rider, store });
+
+      expect(pushes).toEqual([[]]);
+    });
+
+    it("sends nothing for a route-wide equipment notice", async () => {
+      const equipment: AgencyAlert = {
+        ...copied("route"),
+        kind: "accessibility",
+        affectedStations: undefined,
+      };
+
+      const pushes = await replay([{ notices: [], extra: [equipment] }], {
+        rider: stationRider,
+        store,
+      });
+
+      expect(pushes).toEqual([[]]);
+    });
+
+    it("sends a rejected push later, and its all-clear once the notice ends", async () => {
+      const pushes = await replay(
+        [{ notices: [bus], rejected: true }, { notices: [eased(bus)] }, { notices: [] }],
+        { rider: stationRider, store },
+      );
+
+      expect(pushes).toEqual([[], ["alert bus"], ["clear 15"]]);
+    });
+
+    it("holds an all-clear naming no line, never closing it, while the route is closed", async () => {
+      const pushes = await replay(
+        [{ notices: [everywhere] }, { notices: [bus] }, { notices: [] }, { notices: [] }],
+        { rider: stationRider, store },
+      );
+
+      expect(pushes).toEqual([["alert network"], ["alert bus"], ["clear 15", "clear service"], []]);
+    });
+
+    it("closes a route row silently once the rider follows no station on the route", async () => {
+      let rows: readonly AlertDeliveryRecord[] = [];
+
+      const pushes = await replay([{ notices: [bus] }, { notices: [], rider: following("Park") }], {
+        rider: stationRider,
+        store,
+        onRows: (held) => (rows = held),
+      });
+
+      expect(pushes).toEqual([["alert bus"], []]);
+      expect(rows.filter((row) => row.status === "active_sent")).toEqual([]);
+    });
+  },
+);
 
 describe.each(["memory", "SQL"] as const)("a station closed on a cleared target (%s)", (store) => {
   it("holds the line all-clear until a followed station on it reopens", async () => {
@@ -514,10 +676,6 @@ describe.each(["memory", "SQL"] as const)(
       title: `Sample ${name} elevator closed`,
       stopScoped: false,
       routeIds: ["2"],
-    });
-    const following = (name: string) => ({
-      ...stationRider,
-      favouriteStations: stations(`Sample ${name}`),
     });
     const run = (
       reads: readonly Read[],

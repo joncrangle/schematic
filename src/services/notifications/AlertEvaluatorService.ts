@@ -109,6 +109,7 @@ function subscriptionStillFavouritesDeliveryTarget(
   delivery: AlertDeliveryRecord,
   subscription: PushSubscriptionRecord,
   agencyId: string,
+  followsStationOn: (routeId: string) => boolean,
 ): boolean {
   // Station matches historically recorded the first affected line, without
   // the station that matched. A remaining station favourite makes a line-only
@@ -126,9 +127,10 @@ function subscriptionStillFavouritesDeliveryTarget(
           (favourite) => favourite.agencyId === agencyId && favourite.lineId === delivery.lineId,
         )) ||
       (delivery.routeId !== undefined &&
-        subscription.favouriteSurfaceRoutes.some(
+        (subscription.favouriteSurfaceRoutes.some(
           (favourite) => favourite.agencyId === agencyId && favourite.routeId === delivery.routeId,
-        ))
+        ) ||
+          followsStationOn(delivery.routeId)))
     );
   }
 
@@ -561,6 +563,41 @@ export function doesAlertMatchSubscription(
   return { matches: false };
 }
 
+/** The readings of a notice that no stop bounds, so each reaches every station its routes serve. */
+function routeWideReadings(alert: AgencyAlert) {
+  return [alert, ...(alert.severeCopies ?? [])].filter(
+    (reading) =>
+      (reading.scope === "line" || reading.scope === "route") &&
+      reading.kind !== "accessibility" &&
+      // A title naming one station's equipment pushes only as that station's card reads.
+      !reading.copyStationScopes?.some((scope) => scope.equipmentTitle),
+  );
+}
+
+/**
+ * A rider's match on a notice: by a favourite it names, else by a followed station that one
+ * of its route-wide lines or routes serves, recorded under that line or route.
+ */
+function matchRiderAlert(
+  alert: AgencyAlert,
+  sub: PushSubscriptionRecord,
+  agencyId: string,
+  routeIdNormalization: RouteIdNormalization | undefined,
+  placement: () => ReturnType<typeof placeStations>,
+): AlertMatchResult {
+  const named = doesAlertMatchSubscription(alert, sub, agencyId, routeIdNormalization);
+  if (named.matches) return named;
+  const followed = sub.favouriteStations.filter((favourite) => favourite.agencyId === agencyId);
+  if (followed.length === 0) return named;
+  const readings = routeWideReadings(alert);
+  const serving = (ids: readonly string[]) =>
+    ids.find((id) => followed.some(({ stationName }) => placement().serves(stationName, id)));
+  const lineId = serving(readings.flatMap((reading) => reading.affectedLineIds ?? []));
+  if (lineId) return { matches: true, lineId };
+  const routeId = serving(readings.flatMap((reading) => reading.affectedRouteIds ?? []));
+  return routeId ? { matches: true, routeId } : named;
+}
+
 interface SevereSnapshotEvidence {
   readonly severeAlerts: readonly AgencyAlert[];
   readonly severeIncidentKeys: ReadonlySet<string>;
@@ -612,9 +649,7 @@ function rowAlertIds(
 function deliveryTargetStillPresent(
   delivery: AlertDeliveryRecord,
   evidence: SevereSnapshotEvidence,
-  subscription: PushSubscriptionRecord,
-  agencyId: string,
-  routeIdNormalization?: RouteIdNormalization,
+  matchRider: (alert: AgencyAlert) => AlertMatchResult,
 ): boolean {
   const { severeAlerts, severeIncidentKeys, severeAlertIds } = evidence;
   // A declared source identity is stronger than the old delivery target: the
@@ -633,7 +668,7 @@ function deliveryTargetStillPresent(
   }
 
   for (const alert of severeAlerts) {
-    const match = doesAlertMatchSubscription(alert, subscription, agencyId, routeIdNormalization);
+    const match = matchRider(alert);
     if (!match.matches) continue;
     if (delivery.lineId) {
       const lineId = normalizeIncidentId(delivery.lineId);
@@ -711,13 +746,14 @@ function mayStillDisrupt(
   agencyId: string,
   routeIdNormalization: RouteIdNormalization | undefined,
   anyLineAtStation: boolean,
+  matchRider: (alert: AgencyAlert) => AlertMatchResult,
 ): boolean {
   // A permanent reminder says nothing about whether the incident being cleared continues.
   if (alert.standing || !isCurrentDisruption(alert)) return false;
   const matches = (rider: PushSubscriptionRecord) =>
     doesAlertMatchSubscription(alert, rider, agencyId, routeIdNormalization).matches;
   // A row with no target may stand for any of the rider's favourites.
-  if (!delivery.lineId && !delivery.routeId) return matches(subscription);
+  if (!delivery.lineId && !delivery.routeId) return matchRider(alert).matches;
   return (
     isUnplacedTripNotice(alert) ||
     alertReachesTarget(alert, delivery, routeIdNormalization) ||
@@ -781,8 +817,25 @@ function placeStations(
     const key = routeKey(target);
     return stations.filter((station) => station.routes.has(key));
   };
+  const routesByName = new Map<string, ReadonlySet<string>>();
+  const routesAt = (stationName: string) => {
+    let routes = routesByName.get(stationName);
+    if (!routes) {
+      const nameKey = alertStationKey(stationName);
+      // Entries sharing a station ID are one station, whatever each is named.
+      const ids = new Set(stations.filter((s) => s.nameKey === nameKey).map((s) => s.id));
+      routes = new Set(stations.flatMap((s) => (ids.has(s.id) ? [...s.routes] : [])));
+      routesByName.set(stationName, routes);
+    }
+    return routes;
+  };
   return {
     on,
+    /** True only when the station data lists the line or route, or its mapped line, there. */
+    serves: (stationName: string, target: string) => {
+      const routes = routesAt(stationName);
+      return routes.has(routeKey(target)) || routes.has(mappedKey(target));
+    },
     /** False only when the data lists both the station and the target, apart. */
     mayServe: (stationName: string, target: string, isRoute: boolean) => {
       const nameKey = alertStationKey(stationName);
@@ -1529,6 +1582,35 @@ export function createLiveAlertEvaluatorService(
             }
 
             let stationPlacement: ReturnType<typeof placeStations> | undefined;
+            const placement = () =>
+              (stationPlacement ??= placeStations(
+                evaluationOptions.stationNetwork,
+                evaluationOptions.routeIdNormalization,
+                evaluationOptions.routeNaming?.alertInterpretation?.routeLineMap,
+              ));
+            const matchRider = (alert: AgencyAlert, sub: PushSubscriptionRecord) =>
+              matchRiderAlert(
+                alert,
+                sub,
+                snapshot.agencyId,
+                evaluationOptions.routeIdNormalization,
+                placement,
+              );
+            // A route row may come from a followed station, so one on the route keeps it.
+            const isStillFollowed = (row: AlertDeliveryRecord, sub: PushSubscriptionRecord) =>
+              subscriptionStillFavouritesDeliveryTarget(
+                row,
+                sub,
+                snapshot.agencyId,
+                (routeId) =>
+                  evaluationOptions.stationNetwork !== undefined &&
+                  sub.favouriteStations.some(
+                    ({ agencyId, stationName }) =>
+                      agencyId === snapshot.agencyId &&
+                      (placement().serves(stationName, routeId) ||
+                        placement().mayServe(stationName, routeId, true)),
+                  ),
+              );
             // Closures no severe notice shows to route matching: a merged copy's own reading,
             // or a severe equipment notice, which that matching skips. A row that is severe
             // without any rule raise reads a raised notice, or a raised copy, as no longer
@@ -1645,12 +1727,7 @@ export function createLiveAlertEvaluatorService(
               // push its query.
               return (evaluationOptions.onlyRaisedRows ? [] : statedAlerts).flatMap((alert) => {
                 if (alert.scope === "trip") return [];
-                const match = doesAlertMatchSubscription(
-                  alert,
-                  sub,
-                  snapshot.agencyId,
-                  evaluationOptions.routeIdNormalization,
-                );
+                const match = matchRider(alert, sub);
                 const incidentKey = incidentKeyForAlert(snapshot.agencyId, alert);
                 if (!match.matches || seen.has(incidentKey)) return [];
                 // Any merged source may be the one that stays published.
@@ -1879,28 +1956,20 @@ export function createLiveAlertEvaluatorService(
                 const isRewritten = (delivery: AlertDeliveryRecord) =>
                   isSevereAsPublished(delivery) &&
                   !currentSevereIncidentKeys.has(delivery.incidentKey);
-                const reachesStationOf = (delivery: AlertDeliveryRecord) => {
-                  stationPlacement ??= placeStations(
-                    evaluationOptions.stationNetwork,
-                    evaluationOptions.routeIdNormalization,
-                    evaluationOptions.routeNaming?.alertInterpretation?.routeLineMap,
-                  );
-                  return stationReachFor(delivery, sub, snapshot.agencyId, stationPlacement);
-                };
+                const reachesStationOf = (delivery: AlertDeliveryRecord) =>
+                  stationReachFor(delivery, sub, snapshot.agencyId, placement());
                 // A late push may only quote wording that still reaches the rider's target, and a
                 // debt waits only on such wording.
                 const reachesOwedTarget = (alert: AgencyAlert, owed: AlertDeliveryRecord) =>
                   owed.lineId || owed.routeId
                     ? alertReachesTarget(alert, owed, evaluationOptions.routeIdNormalization)
-                    : doesAlertMatchSubscription(
+                    : matchRider(
                         {
                           ...alert,
                           lifecycle: "active",
                           kind: alert.kind === "upcoming" ? "information" : alert.kind,
                         },
                         sub,
-                        snapshot.agencyId,
-                        evaluationOptions.routeIdNormalization,
                       ).matches;
                 // A debt's notice was re-sent elsewhere, so it holds only while it reaches this
                 // target or one of its stations, or names no line or route to rule it out.
@@ -1928,7 +1997,7 @@ export function createLiveAlertEvaluatorService(
                         hasFullIdList(delivery) ? snapshot.alerts : listedUnder(delivery),
                         now,
                       ) &&
-                      subscriptionStillFavouritesDeliveryTarget(delivery, sub, snapshot.agencyId),
+                      isStillFollowed(delivery, sub),
                   ),
                 );
                 // One all-clear closes every row of its key, so a key waits for all its listed
@@ -1976,6 +2045,14 @@ export function createLiveAlertEvaluatorService(
                     (favourite) =>
                       favourite.agencyId === snapshot.agencyId &&
                       isClosedStation(favourite.stationName),
+                  );
+                // A row with no target may stand for a followed station a route-wide notice closes.
+                // It only ever waits for one: closing it silently would lose its all-clear.
+                const isStationRouteClosed = (delivery: AlertDeliveryRecord) =>
+                  !delivery.lineId &&
+                  !delivery.routeId &&
+                  evidenceFor(delivery).hiddenClosures.some(
+                    (alert) => matchRider(alert, sub).matches,
                   );
                 // Rows this pass has already written, which a later release must not overwrite.
                 const settledDeliveries = new Set<AlertDeliveryRecord>();
@@ -2041,16 +2118,14 @@ export function createLiveAlertEvaluatorService(
                     // A row a closed station holds follows the rider to keep its all-clear.
                     (delivery.lapsedSince !== undefined &&
                       !isStillSevere(delivery) &&
-                      (isStationClosed(delivery) || isCardClosed(delivery)))
+                      (isStationClosed(delivery) ||
+                        isCardClosed(delivery) ||
+                        isStationRouteClosed(delivery)))
                   ) {
                     moveToLocale(delivery);
                   } else if (
-                    !deliveryTargetStillPresent(
-                      delivery,
-                      evidenceFor(delivery),
-                      sub,
-                      snapshot.agencyId,
-                      evaluationOptions.routeIdNormalization,
+                    !deliveryTargetStillPresent(delivery, evidenceFor(delivery), (alert) =>
+                      matchRider(alert, sub),
                     )
                   ) {
                     (isSevereById(delivery) ? moveToLocale : closeSilently)(delivery);
@@ -2092,7 +2167,7 @@ export function createLiveAlertEvaluatorService(
                   if (isForDebtsOnly(sub)) return;
                   for (const owed of owedDeliveries) {
                     if (
-                      !subscriptionStillFavouritesDeliveryTarget(owed, sub, snapshot.agencyId) ||
+                      !isStillFollowed(owed, sub) ||
                       isSuperseded(owed) ||
                       isAged(owed.deliveredAt) ||
                       // Only a complete read, or a long run of partial ones, ends a notice.
@@ -2295,7 +2370,7 @@ export function createLiveAlertEvaluatorService(
                     isRaisedRow(replaced) ||
                     isRaisedRow(sent) ||
                     deliveryTargetKey(replaced) === deliveryTargetKey(sent) ||
-                    !subscriptionStillFavouritesDeliveryTarget(replaced, sub, snapshot.agencyId)
+                    !isStillFollowed(replaced, sub)
                   )
                     return;
                   const debt = targetDebtRow(replaced, sent.incidentKey, subscriptionLocale, now);
@@ -2559,12 +2634,7 @@ export function createLiveAlertEvaluatorService(
                 // 1. Evaluate active severe alerts
                 for (const alert of isForDebtsOnly(sub) ? [] : severeAlerts) {
                   if (evaluationOptions.onlyRaisedRows && !alert.raisedFrom) continue;
-                  const match = doesAlertMatchSubscription(
-                    alert,
-                    sub,
-                    snapshot.agencyId,
-                    evaluationOptions.routeIdNormalization,
-                  );
+                  const match = matchRider(alert, sub);
                   if (!match.matches) {
                     emit({ stage: "skip", alertId: alert.id, reason: "favourites-unmatched" });
                     continue;
@@ -2649,17 +2719,9 @@ export function createLiveAlertEvaluatorService(
                       // The current alerts carry it, unless it is now severe only elsewhere.
                       severeByKey
                         .get(owed.incidentKey)
-                        ?.some(
-                          (alert) =>
-                            doesAlertMatchSubscription(
-                              alert,
-                              sub,
-                              snapshot.agencyId,
-                              evaluationOptions.routeIdNormalization,
-                            ).matches,
-                        ) ||
+                        ?.some((alert) => matchRider(alert, sub).matches) ||
                       isSuperseded(owed) ||
-                      !subscriptionStillFavouritesDeliveryTarget(owed, sub, snapshot.agencyId)
+                      !isStillFollowed(owed, sub)
                     )
                       continue;
                     yield* pushNotice(
@@ -2748,9 +2810,7 @@ export function createLiveAlertEvaluatorService(
                   const awaitingRaisedClear = new Map<string, AlertDeliveryRecord[]>();
                   // An owed notice, sent just now or still waiting, blocks like a held one.
                   const owedPublished = owedDeliveries.filter(
-                    (owed) =>
-                      hasOwedNotice(owed) &&
-                      subscriptionStillFavouritesDeliveryTarget(owed, sub, snapshot.agencyId),
+                    (owed) => hasOwedNotice(owed) && isStillFollowed(owed, sub),
                   );
                   // A row can stay severe under its own ID while a merged copy has only eased.
                   const stillPublished = [
@@ -2765,7 +2825,7 @@ export function createLiveAlertEvaluatorService(
                             !evidenceFor(delivery).severeAlertIds.has(id) &&
                             isStillPublished(delivery, listedAlerts.get(id) ?? [], now),
                         ) &&
-                        subscriptionStillFavouritesDeliveryTarget(delivery, sub, snapshot.agencyId),
+                        isStillFollowed(delivery, sub),
                     ),
                   ];
                   // A holds object is what rows still published say about their targets.
@@ -2854,7 +2914,7 @@ export function createLiveAlertEvaluatorService(
                             delivery,
                             evaluationOptions.routeIdNormalization,
                           )
-                        : reachesRider(alert),
+                        : matchRider(alert, sub).matches,
                     ) ||
                       isReachedBy(raisedClosures, delivery) ||
                       isStationClosed(delivery, raisedAlerts));
@@ -2924,11 +2984,7 @@ export function createLiveAlertEvaluatorService(
                     if (acceptedAlertIds.has(prevDelivery.alertId)) continue;
                     // An earlier row's all-clear covers every row of this incident.
                     if (attemptedRecoveryIncidentKeys.has(prevDelivery.incidentKey)) continue;
-                    const isFavourite = subscriptionStillFavouritesDeliveryTarget(
-                      prevDelivery,
-                      sub,
-                      snapshot.agencyId,
-                    );
+                    const isFavourite = isStillFollowed(prevDelivery, sub);
                     if (isFavourite && isHeld(prevDelivery)) {
                       keepLapsed(prevDelivery);
                       continue;
@@ -2959,6 +3015,7 @@ export function createLiveAlertEvaluatorService(
                     if (
                       isStationClosed(prevDelivery) ||
                       isCardClosed(prevDelivery) ||
+                      isStationRouteClosed(prevDelivery) ||
                       isAwaitingRaise(prevDelivery)
                     ) {
                       keepLapsed(prevDelivery);
@@ -2973,6 +3030,7 @@ export function createLiveAlertEvaluatorService(
                           snapshot.agencyId,
                           evaluationOptions.routeIdNormalization,
                           anyLineAtStation,
+                          (candidate) => matchRider(candidate, sub),
                         ),
                       );
                     // The rows it replaced are gone, so a debt only ever reports a clear target.
@@ -3302,12 +3360,7 @@ export function createLiveAlertEvaluatorService(
                           favourite.agencyId === snapshot.agencyId &&
                           closed.has(favourite.stationName),
                       ) ||
-                      doesAlertMatchSubscription(
-                        alert,
-                        sub,
-                        snapshot.agencyId,
-                        evaluationOptions.routeIdNormalization,
-                      ).matches
+                      matchRider(alert, sub).matches
                     )
                       continue;
                     const incidentKey = titleIncidentKey(
