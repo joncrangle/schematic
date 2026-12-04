@@ -54,6 +54,7 @@ export function networkDocumentFeed(feed: RealtimeFeedConfig): NetworkDocumentFe
     case "nextbus":
     case "fleet_integrations":
     case "tmix_anyride":
+    case "passio_boards":
       return undefined;
     default: {
       const unsupported: never = feed;

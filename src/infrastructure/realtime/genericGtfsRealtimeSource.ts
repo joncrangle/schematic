@@ -1,6 +1,6 @@
 import { createSamsaraRealtimeSource } from "./samsara/samsaraBoards";
 import { createCitywayRealtimeSource } from "./cityway/citywaySource";
-import { createPassioRealtimeSource } from "./passio/passioSource";
+import { createPassioRealtimeSource, fetchPassioBoardArrivals } from "./passio/passioSource";
 import { createHubupRealtimeSource } from "./hubup/hubupSource";
 import { createZenbusRealtimeSource } from "./zenbus/zenbusSource";
 import { createTripSparkRealtimeSource } from "./tripspark/tripsparkSource";
@@ -224,6 +224,37 @@ export function createGenericGtfsRealtimeSource(
   const tripFeeds = findFeeds(opts.feeds, "trip_updates");
   const nextBusFeeds = findFeeds(opts.feeds, "nextbus");
   const tmixFeeds = findFeeds(opts.feeds, "tmix_anyride");
+  const boardFeeds = findFeeds(opts.feeds, "passio_boards");
+
+  const fetchBoards = (topology: StaticSnapshot, options?: RealtimeFetchOptions) => {
+    // Only seeded routes may appear, so an unscoped read still names them.
+    const routeIds = expandRouteFilter(
+      options?.routeIds?.size
+        ? options.routeIds
+        : new Set(topology.routes.map((route) => route.routeId)),
+      opts.routeLineMap,
+    );
+    const stopIds = options?.stopIds?.size
+      ? options.stopIds
+      : new Set(topology.routes.flatMap((route) => route.stops.map((stop) => stop.id)));
+    return Effect.tryPromise({
+      try: () =>
+        Promise.all(
+          boardFeeds.map((feed) =>
+            fetchPassioBoardArrivals(feed, {
+              fetch: opts.fetch,
+              now,
+              devProxyOrigin: opts.devProxyOrigin,
+              maxSubrequests: options?.maxSubrequests,
+              routeIds,
+              stopIds,
+            }),
+          ),
+        ),
+      catch: (cause) =>
+        new RealtimeError({ agencyId, message: "Passio departure boards unavailable", cause }),
+    });
+  };
 
   const mapError =
     (feed: RealtimeFeedConfig, label: string) =>
@@ -337,7 +368,8 @@ export function createGenericGtfsRealtimeSource(
         if (
           (vehicleFeeds.length === 0 || tripFeeds.length === 0) &&
           nextBusFeeds.length === 0 &&
-          tmixFeeds.length === 0
+          tmixFeeds.length === 0 &&
+          boardFeeds.length === 0
         ) {
           return yield* Effect.fail(
             new RealtimeError({
@@ -404,6 +436,13 @@ export function createGenericGtfsRealtimeSource(
         const needsVehicles =
           options === undefined || options.stopIds === undefined || options.stopIds.size === 0;
         const needsArrivals = options === undefined || (options.stopIds?.size ?? 0) > 0;
+        const boardExit =
+          boardFeeds.length > 0 && needsArrivals && !options?.vehiclesOnly
+            ? yield* Effect.exit(fetchBoards(topology, options))
+            : undefined;
+        const boards = boardExit?._tag === "Success" ? boardExit.value : [];
+        const boardIncomplete =
+          boardExit?._tag === "Failure" || boards.some((board) => board.partial);
         const needsNextBusVehicles = needsVehicles && vehicleFeedsDecoded.length === 0;
         const needsNextBusArrivals = needsArrivals && tripFeedsDecoded.length === 0;
 
@@ -495,6 +534,7 @@ export function createGenericGtfsRealtimeSource(
           ),
           ...(nextBusSnapshot?.arrivals ?? []),
           ...(tmixSnapshot?.arrivals ?? []),
+          ...boards.flatMap((board) => board.arrivals),
         ];
 
         const vehiclesAvailable =
@@ -503,6 +543,7 @@ export function createGenericGtfsRealtimeSource(
           tmixSnapshot?.vehiclesAvailable === true;
         const arrivalsAvailable =
           tripFeedsDecoded.length > 0 ||
+          boardFeeds.length > 0 ||
           nextBusSnapshot?.arrivalsAvailable === true ||
           tmixSnapshot?.arrivalsAvailable === true;
 
@@ -540,6 +581,7 @@ export function createGenericGtfsRealtimeSource(
           (needsArrivals && tripError !== undefined) ||
           nextBusExit?._tag === "Failure" ||
           tmixExit?._tag === "Failure" ||
+          boardIncomplete ||
           tmixSnapshot?.partial === true
             ? { partial: true as const }
             : {}),
@@ -560,6 +602,7 @@ export function createGenericGtfsRealtimeSource(
             nextBusFailed: nextBusExit?._tag === "Failure",
             tmixFailed: tmixExit?._tag === "Failure",
             tmixPartial: tmixSnapshot?.partial === true,
+            boardIncomplete,
           });
         }
         return snapshot;

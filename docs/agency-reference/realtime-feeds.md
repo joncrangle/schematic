@@ -7,23 +7,24 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 
 ## Feed kinds
 
-| `kind`                 | Use                                                                                     |
-| ---------------------- | --------------------------------------------------------------------------------------- |
-| `vehicle_positions`    | GTFS-RT vehicle positions                                                               |
-| `trip_updates`         | GTFS-RT trip predictions, the default source for station arrivals                       |
-| `station_trip_updates` | A mode-specific GTFS-RT trip feed; station arrivals prefer it over `trip_updates`       |
-| `station_departures`   | An agency JSON departures endpoint; see [JSON departure boards](#json-departure-boards) |
-| `nextbus`              | NextBus/UmoIQ, used only when the GTFS-RT vehicle or arrival feed is unavailable        |
-| `tmix_anyride`         | Consat/Tmix AnyRide; see [Tmix AnyRide](#tmix-anyride)                                  |
-| `fleet_integrations`   | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)      |
-| `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                      |
-| `bustime`              | Clever Devices XML or JSON tracking; see [BusTime](#clever-devices-bustime)             |
-| `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                     |
-| `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                         |
-| `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                           |
+| `kind`                 | Use                                                                                                                    |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `vehicle_positions`    | GTFS-RT vehicle positions                                                                                              |
+| `trip_updates`         | GTFS-RT trip predictions, the default source for station arrivals                                                      |
+| `station_trip_updates` | A mode-specific GTFS-RT trip feed; station arrivals prefer it over `trip_updates`                                      |
+| `station_departures`   | An agency JSON departures endpoint; see [JSON departure boards](#json-departure-boards)                                |
+| `nextbus`              | NextBus/UmoIQ, used only when the GTFS-RT vehicle or arrival feed is unavailable                                       |
+| `tmix_anyride`         | Consat/Tmix AnyRide; see [Tmix AnyRide](#tmix-anyride)                                                                 |
+| `fleet_integrations`   | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)                                     |
+| `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
+| `bustime`              | Clever Devices XML or JSON tracking; see [BusTime](#clever-devices-bustime)                                            |
+| `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
+| `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                                                        |
+| `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                                                          |
 | `samsara_boards`       | Public shared-route ETAs and station-board vehicle observations; see [Samsara station boards](#samsara-station-boards) |
-| `station_timetables`   | Hub departure and arrival boards; see [station timetables](#station-timetables)         |
-| `ferry_sailing_boards` | Per-terminal JSON sailing boards; see [ferry sailing boards](#ferry-sailing-boards)     |
+| `station_timetables`   | Hub departure and arrival boards; see [station timetables](#station-timetables)                                        |
+| `ferry_sailing_boards` | Per-terminal JSON sailing boards; see [ferry sailing boards](#ferry-sailing-boards)                                    |
+| `passio_boards`        | PassioGo per-stop boards beside GTFS-RT vehicles; see [Passio stop boards](#passio-stop-boards)                        |
 
 `pollIntervalSeconds` records the publisher's intended cadence. It never
 permits polling faster than the publisher allows. `unreliableVehicleFields`
@@ -341,6 +342,35 @@ Optional tenant settings:
     `operatorPrefix`, `profile`, and `stops`) at `/<id>.json`. Declare a second
     source with `relay: "daemon-document"` when the upstream blocks Workers.
     Both pass `tests/fixtures/realtime/tmix/messages.contract.json`.
+
+## Passio stop boards
+
+`passio_boards` reads departures from a PassioGo tenant's stop boards. Declare it
+beside `vehicle_positions`, in place of `trip_updates`, when the tenant's GTFS-RT
+trip predictions stack calls seconds apart that the timetable spaces by minutes.
+Filtering those calls would hide buses the boards still list, with times of their
+own. On 2026-12-04, vehicle fixes confirmed 55 Razorback Transit arrivals whose
+trip prediction was stacked, and the boards listed 44 of those buses at that
+stop. Boards can still give neighbouring stops one time, but much less often.
+
+The feed declares the board `url`, the tenant's `userId` (the GTFS `agency_id`
+on the tenants checked) and `timeZone`. No pattern map is needed: each row's
+`routeGroupId` is the static `route_id`, and its `tripId` joins static trips.
+
+- A row with a time counts, whatever notice it carries (dwelling, route
+  configuration, no valid GPS). A row the board prints as `--` is skipped.
+- A bus still listed with a time under one poll interval away, or just past, is
+  shown as due in one interval, so a dwelling bus doesn't drop off the card.
+- Out-of-service, outdated, or more than three-minute-old rows are dropped and
+  mark the read partial, as does a failed request.
+- Boards list at most three buses per stop, so a busy hub can show fewer
+  departures than trip predictions would.
+- One request carries up to 200 stops. Station cards all ask for the same stop
+  set, so they share one read per poll. Passio publishes no rate limit, and a
+  burst of reads has returned HTML, so never fan out one request per stop.
+
+The sole-feed `passio` kind remains for tenants without GTFS: it maps patterns by
+hand and also reads vehicles from Passio.
 
 ## TSI mobile
 

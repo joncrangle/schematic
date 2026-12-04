@@ -281,6 +281,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("samsara_boards"),
   Schema.Literal("cityway"),
   Schema.Literal("passio"),
+  /** Passio per-stop departure boards, declared beside GTFS-RT vehicle positions. */
+  Schema.Literal("passio_boards"),
   Schema.Literal("hubup"),
   Schema.Literal("bustime"),
   Schema.Literal("tripspark"),
@@ -1067,6 +1069,14 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     timeZone: TimeZoneSchema,
     routeMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
     stopRoutes: Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("passio_boards"),
+    format: Schema.Literal("json"),
+    userId: NonBlankStringSchema,
+    timeZone: TimeZoneSchema,
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

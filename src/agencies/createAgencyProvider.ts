@@ -69,6 +69,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
         feed.kind !== "samsara_boards" &&
         feed.kind !== "cityway" &&
         feed.kind !== "passio" &&
+        feed.kind !== "passio_boards" &&
         feed.kind !== "hubup" &&
         feed.kind !== "transloc" &&
         feed.kind !== "bustime" &&
@@ -116,6 +117,15 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
     realtimeFeeds.filter((feed) => feed.kind !== "fleet_integrations").length !== 1
   ) {
     throw new Error(`Agency "${manifest.id}": a network document must be the sole realtime feed`);
+  }
+
+  if (
+    realtimeFeeds.some((feed) => feed.kind === "passio_boards") &&
+    realtimeFeeds.some(
+      (feed) => feed.kind === "trip_updates" || feed.kind === "station_trip_updates",
+    )
+  ) {
+    throw new Error(`Agency "${manifest.id}": passio_boards replaces trip prediction feeds`);
   }
 
   // A shared feed may only contribute trips proven to belong to the seeded routes.

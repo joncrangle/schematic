@@ -1,6 +1,6 @@
 import { fetchSamsaraBoards } from "./samsara/samsaraBoards";
 import { fetchCitywayArrivals } from "./cityway/citywaySource";
-import { fetchPassioArrivals } from "./passio/passioSource";
+import { fetchPassioArrivals, fetchPassioBoardArrivals } from "./passio/passioSource";
 import { fetchHubupArrivals } from "./hubup/hubupSource";
 import { createZenbusStationsSource } from "./zenbus/zenbusSource";
 import { fetchTripSparkArrivals } from "./tripspark/tripsparkSource";
@@ -591,6 +591,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   const samsara = opts.feeds.find((feed) => feed.kind === "samsara_boards");
   const cityway = opts.feeds.find((feed) => feed.kind === "cityway");
   const passio = opts.feeds.find((feed) => feed.kind === "passio");
+  const passioBoards = opts.feeds.find((feed) => feed.kind === "passio_boards");
   const hubup = opts.feeds.find((feed) => feed.kind === "hubup");
   const tripspark = opts.feeds.find((feed) => feed.kind === "tripspark");
   const bustime = opts.feeds.find((feed) => feed.kind === "bustime");
@@ -660,6 +661,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         samsara !== undefined ||
         cityway !== undefined ||
         passio !== undefined ||
+        passioBoards !== undefined ||
         hubup !== undefined ||
         transloc !== undefined
       ) {
@@ -1097,6 +1099,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         !samsara &&
         !cityway &&
         !passio &&
+        !passioBoards &&
         !hubup &&
         !swiftly &&
         !transloc &&
@@ -1124,6 +1127,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             samsara ||
             cityway ||
             passio ||
+            passioBoards ||
             hubup ||
             swiftly ||
             transloc ||
@@ -1141,15 +1145,22 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                 ? fetchCitywayArrivals(cityway, arrivalOptions)
                 : passio
                   ? fetchPassioArrivals(passio, arrivalOptions)
-                  : hubup
-                    ? fetchHubupArrivals(hubup, arrivalOptions)
-                    : tripspark
-                      ? fetchTripSparkArrivals(tripspark, arrivalOptions)
-                      : bustime
-                        ? fetchBusTimeArrivals(bustime, arrivalOptions)
-                        : transloc
-                          ? fetchTranslocArrivals(transloc, arrivalOptions)
-                          : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                  : passioBoards
+                    ? fetchPassioBoardArrivals(passioBoards, {
+                        ...arrivalOptions,
+                        stopIds: new Set(cardStopIds(station)),
+                        // Every card asks for the same stops, so they share one upstream read.
+                        requestStopIds: new Set(opts.stations.flatMap(cardStopIds)),
+                      })
+                    : hubup
+                      ? fetchHubupArrivals(hubup, arrivalOptions)
+                      : tripspark
+                        ? fetchTripSparkArrivals(tripspark, arrivalOptions)
+                        : bustime
+                          ? fetchBusTimeArrivals(bustime, arrivalOptions)
+                          : transloc
+                            ? fetchTranslocArrivals(transloc, arrivalOptions)
+                            : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];
