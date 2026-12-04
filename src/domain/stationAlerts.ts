@@ -274,7 +274,7 @@ export interface StationRoutes {
 
 export function stationRoutes(
   station: Pick<SchematicStation, "id" | "lines">,
-  stationIndex?: readonly SchematicStationIndexEntry[],
+  stationIndex?: readonly Pick<SchematicStationIndexEntry, "schematicId" | "departureRouteIds">[],
   naming?: RouteNaming,
 ): StationRoutes {
   const routeKey = (id: string) => canonicalAlertRouteId(id, naming);
@@ -301,11 +301,19 @@ function alertNamedRoutes(
   ];
 }
 
-/** No stop bounds this notice, so it reaches every station its routes serve. */
-function isRouteWide(alert: AgencyAlert): boolean {
-  if (alert.kind === "accessibility") return false;
-  if (alert.scope === "line" || alert.scope === "route") return true;
-  return alert.scope === "trip" && alertDisplayStationReferences(alert).length === 0;
+/** Routes selected on their own, not paired with a stop. */
+function wholeRouteSelectors(alert: Pick<AgencyAlert, "targets">): readonly string[] {
+  return (alert.targets ?? []).flatMap((target) => (target.station ? [] : (target.routeId ?? [])));
+}
+
+/** The routes no stop bounds, so the notice reaches every station they serve. */
+function routeWideRoutes(alert: AgencyAlert): readonly string[] {
+  if (alert.kind === "accessibility") return [];
+  if (alert.scope === "line" || alert.scope === "route") return alertNamedRoutes(alert);
+  if (alert.scope === "trip")
+    return alertDisplayStationReferences(alert).length === 0 ? alertNamedRoutes(alert) : [];
+  // A merged copy or a separate selector can name a whole route beside another's stops.
+  return alert.scope === "station" ? wholeRouteSelectors(alert) : [];
 }
 
 /**
@@ -345,7 +353,7 @@ export function isStationInAlertSpan(
   }
   // Degraded network notices stay off station cards: they describe no particular station.
   if (isSevereNetworkDisruption(alert)) return true;
-  if (routes && isRouteWide(alert) && servesAny(routes, alertNamedRoutes(alert))) return true;
+  if (routes && servesAny(routes, routeWideRoutes(alert))) return true;
   const key = alertStationKey(stationName);
   const references = alertDisplayStationReferences(alert);
   const stationMatches = references.some((station) =>
@@ -476,6 +484,18 @@ export function getGroupedStationOutages(
   return { escalators, elevators, others };
 }
 
+/** The station's card, only while it reads "No Service". */
+export function closedStationCard(
+  alerts: readonly AgencyAlert[],
+  station: Pick<SchematicStation, "id" | "name" | "lines">,
+  stationIndex?: readonly SchematicStationIndexEntry[],
+  naming?: RouteNaming,
+) {
+  const routes = stationRoutes(station, stationIndex, naming);
+  const card = readStationCard(alerts, station, station.name, routes);
+  return card.status.text === "No Service" ? card : undefined;
+}
+
 /**
  * By alert ID, the stations an equipment title names whose card reads "No Service" with
  * that severe notice on it. Their favourites push as the card reads, and no wider.
@@ -495,9 +515,8 @@ export function equipmentTitleClosures(
     const closed = stations.filter((station) => {
       const nameKey = alertStationKey(station.name);
       if (!titled.some((scope) => isSameStation(scope.station, station.id, nameKey))) return false;
-      const routes = stationRoutes(station, stationIndex, naming);
-      const card = readStationCard(alerts, station, station.name, routes);
-      return card.alerts.includes(alert) && card.status.text === "No Service";
+      const card = closedStationCard(alerts, station, stationIndex, naming);
+      return card?.alerts.includes(alert) === true;
     });
     if (closed.length > 0) closures.set(alert.id, new Set(closed.map((station) => station.name)));
   }
@@ -546,9 +565,11 @@ export function getStationOverallStatus(
     alertDisplayStationReferences(alert).some((station) =>
       isSameStation(station, stationId!, alertStationKey(stationName ?? "")),
     );
-  // A route-wide notice reaches a station it doesn't name through all its routes.
+  // A station the notice's own stops don't cover is still reached through its whole routes.
   const reachesByRoute = (alert: AgencyAlert) =>
-    routes !== undefined && isRouteWide(alert) && !namesStation(alert);
+    routes !== undefined &&
+    servesAny(routes, routeWideRoutes(alert)) &&
+    !(namesStation(alert) && alertStationRouteImpact(alert, stationId!, stationName).matched);
   const relevantAlerts = stationAlerts.filter((alert) => {
     if (alert.kind === "accessibility") return false;
     if (!stationId || isSevereNetworkDisruption(alert) || reachesByRoute(alert)) return true;
@@ -567,9 +588,12 @@ export function getStationOverallStatus(
         const alertRoutes = alertTargetRoutes(alert);
         if (!stationId) return alertRoutes;
         if (reachesByRoute(alert) && !isSevereNetworkDisruption(alert))
-          return alertNamedRoutes(alert);
+          return routeWideRoutes(alert);
         const impact = alertStationRouteImpact(alert, stationId, stationName);
-        if (!isSevereNetworkDisruption(alert)) return impact.routeIds;
+        if (!isSevereNetworkDisruption(alert))
+          return routes && impact.routeIds.length > 0
+            ? [...impact.routeIds, ...wholeRouteSelectors(alert)]
+            : impact.routeIds;
         if (!impact.matched) return alertRoutes;
         // Network scope must not lighten a station the notice names, so no routes stays station-wide.
         return alertRoutes.length === 0 || impact.routeIds.length === 0

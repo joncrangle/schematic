@@ -612,7 +612,11 @@ function SchematicCanvas(props: SchematicCanvasProps) {
     const selected = selectedStation();
     const snapshot = peerAlerts.snapshot();
     return selected && snapshot
-      ? deriveMapProjection(snapshot, props.topologyCache.topologyFor(selected.provider))
+      ? deriveMapProjection(
+          snapshot,
+          props.topologyCache.topologyFor(selected.provider),
+          selected.provider.manifest,
+        )
       : undefined;
   });
 

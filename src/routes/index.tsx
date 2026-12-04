@@ -171,7 +171,7 @@ function HomeContent(props: HomeProps) {
       const topology = activeTopology();
       const alerts = snapshotAlerts();
       return topology && alerts
-        ? deriveMapProjection({ alerts }, topology)
+        ? deriveMapProjection({ alerts }, topology, resolvedAgency()?.manifest)
         : {
             statusOverlaySegments: [],
             stationSeverities: new Map<SchematicStationId, "normal" | "degraded" | "severe">(),

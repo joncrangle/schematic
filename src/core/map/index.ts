@@ -26,7 +26,9 @@ import {
   alertStationKey,
   alertStationRouteImpact,
   isOffStationLines,
+  stationRoutes,
 } from "~/domain/stationAlerts";
+import type { RouteNaming } from "~/domain/riderNames";
 
 export {
   anchorKey,
@@ -187,6 +189,7 @@ export interface MapSchematic {
     readonly schematicId?: SchematicStationId;
     readonly lat: number;
     readonly lon: number;
+    readonly departureRouteIds?: readonly string[];
   }[];
 }
 
@@ -327,6 +330,8 @@ export interface CameraPort {
 }
 
 export interface MapModel {
+  /** Lists the routes boarding at each station, drawn or not. */
+  readonly stationIndex?: MapSchematic["stationIndex"];
   readonly viewBoxWidth: number;
   readonly viewBoxHeight: number;
   readonly minZoom: number;
@@ -539,6 +544,7 @@ export function buildMapModel(schematic: MapSchematic): MapModel {
     );
   };
   return {
+    stationIndex: schematic.stationIndex,
     viewBoxWidth: schematic.viewBoxWidth,
     viewBoxHeight: schematic.viewBoxHeight,
     minZoom: schematic.viewport.minZoom,
@@ -916,6 +922,7 @@ function referencedStations(
 export function deriveMapProjection(
   snapshot: MapSnapshot | null,
   topology: MapModel,
+  naming?: RouteNaming,
 ): MapProjection {
   const stationSeverities = new Map<SchematicStationId, "normal" | "degraded" | "severe">();
   const stationAccessibilityOutages = new Set<SchematicStationId>();
@@ -940,7 +947,13 @@ export function deriveMapProjection(
         if (
           stationInfo &&
           stationInfo.lines.length > 0 &&
-          isOffStationLines(alert, stationInfo.lines, stationImpact.routeIds)
+          isOffStationLines(alert, stationInfo.lines, stationImpact.routeIds) &&
+          isOffStationLines(
+            alert,
+            stationInfo.lines,
+            stationImpact.routeIds,
+            stationRoutes(stationInfo, topology.stationIndex, naming),
+          )
         ) {
           continue;
         }

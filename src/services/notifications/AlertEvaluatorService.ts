@@ -20,6 +20,7 @@ import {
   alertDisplayStationReferences,
   alertStationKey,
   alertStationReferences,
+  closedStationCard,
   equipmentTitleClosures,
 } from "~/domain/stationAlerts";
 import { normalizeRouteId } from "~/domain/routeId";
@@ -1448,6 +1449,25 @@ export function createLiveAlertEvaluatorService(
               evaluationOptions.stationNetwork?.stationIndex,
               evaluationOptions.routeNaming,
             );
+            const closedStations = new Map<string, boolean>();
+            const isClosedStation = (name: string) => {
+              let closed = closedStations.get(name);
+              if (closed === undefined) {
+                const network = evaluationOptions.stationNetwork;
+                closed = (network?.stations ?? []).some(
+                  (station) =>
+                    station.name === name &&
+                    closedStationCard(
+                      snapshot.alerts,
+                      station,
+                      network?.stationIndex,
+                      evaluationOptions.routeNaming,
+                    ) !== undefined,
+                );
+                closedStations.set(name, closed);
+              }
+              return closed;
+            };
             const currentSevereIncidentKeys = new Set(severeByKey.keys());
             const listedAlerts = listedAlertsById(snapshot.alerts);
 
@@ -1949,6 +1969,14 @@ export function createLiveAlertEvaluatorService(
                   if (alerts.length === 0) return false;
                   return alerts.some(reachesStationOf(delivery));
                 };
+                // A station row speaks for a followed station's card, so it waits while one is closed.
+                const isCardClosed = (delivery: AlertDeliveryRecord) =>
+                  isTitleRow(delivery) &&
+                  sub.favouriteStations.some(
+                    (favourite) =>
+                      favourite.agencyId === snapshot.agencyId &&
+                      isClosedStation(favourite.stationName),
+                  );
                 // Rows this pass has already written, which a later release must not overwrite.
                 const settledDeliveries = new Set<AlertDeliveryRecord>();
                 const closeSilently = (delivery: AlertDeliveryRecord) => {
@@ -2013,7 +2041,7 @@ export function createLiveAlertEvaluatorService(
                     // A row a closed station holds follows the rider to keep its all-clear.
                     (delivery.lapsedSince !== undefined &&
                       !isStillSevere(delivery) &&
-                      isStationClosed(delivery))
+                      (isStationClosed(delivery) || isCardClosed(delivery)))
                   ) {
                     moveToLocale(delivery);
                   } else if (
@@ -2928,7 +2956,11 @@ export function createLiveAlertEvaluatorService(
                       continue;
                     }
                     // Never closed here, even beside another row: only a delay is safe.
-                    if (isStationClosed(prevDelivery) || isAwaitingRaise(prevDelivery)) {
+                    if (
+                      isStationClosed(prevDelivery) ||
+                      isCardClosed(prevDelivery) ||
+                      isAwaitingRaise(prevDelivery)
+                    ) {
                       keepLapsed(prevDelivery);
                       continue;
                     }

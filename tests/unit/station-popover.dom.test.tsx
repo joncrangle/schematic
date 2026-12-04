@@ -514,6 +514,87 @@ describe("StationPopover routes serving a station", () => {
     expect(screen.getByText("No Service")).toBeDefined();
   });
 
+  const elsewhere = {
+    affectedStations: ["Terminus"],
+    targets: [{ routeId: "70", stopId: "Terminus" }],
+  };
+
+  it.each([
+    {
+      copies: "two merged copies, one naming no stop",
+      alerts: [
+        { title: "Detour", effect: delay, routeIds: ["70"], targets: [{ routeId: "70" }] },
+        { title: "Detour", effect: delay, routeIds: ["70"], ...elsewhere },
+      ],
+    },
+    {
+      copies: "a route selector beside a separate stop selector",
+      alerts: [
+        {
+          title: "Detour",
+          effect: delay,
+          routeIds: ["70"],
+          affectedStations: ["Terminus"],
+          targets: [{ routeId: "70" }, { stopId: "Terminus" }],
+        },
+      ],
+    },
+  ])("keeps a route's notice that $copies also bounds elsewhere", ({ alerts }) => {
+    renderCard(alerts);
+
+    expect(screen.getByText("Service Delay")).toBeDefined();
+    expect(screen.getByText("Detour")).toBeDefined();
+  });
+
+  it("reads a route-wide suspension a merged copy also pins to another stop", () => {
+    const suspension = { title: "Suspended", effect: closed, routeIds: ["1", "70"] };
+    const whole = [{ routeId: "1" }, { routeId: "70" }];
+    const atTerminus = whole.map((target) => ({ ...target, stopId: "Terminus" }));
+
+    renderCard(
+      [
+        { ...suspension, targets: whole },
+        { ...suspension, affectedStations: ["Terminus"], targets: atTerminus },
+      ],
+      ["70"],
+    );
+
+    expect(screen.getByText("No Service")).toBeDefined();
+    expect(screen.getByText("Suspended")).toBeDefined();
+  });
+
+  it("keeps a whole route suspended at a station the notice names for another", () => {
+    renderCard(
+      [
+        {
+          effect: closed,
+          routeIds: ["70", "1"],
+          affectedStations: ["Sample Station"],
+          targets: [{ routeId: "70" }, { routeId: "1", stopId: "Sample Station" }],
+        },
+      ],
+      ["70"],
+    );
+
+    expect(screen.getByText("No Service")).toBeDefined();
+  });
+
+  it("suspends no route that only a stop elsewhere bounds", () => {
+    renderCard(
+      [
+        {
+          effect: closed,
+          routeIds: ["70", "80"],
+          affectedStations: ["Terminus"],
+          targets: [{ routeId: "70" }, { routeId: "80", stopId: "Terminus" }],
+        },
+      ],
+      ["70", "80"],
+    );
+
+    expect(screen.getByText("Service Delay")).toBeDefined();
+  });
+
   it.each([
     {
       notice: "names only other stops",
@@ -528,5 +609,34 @@ describe("StationPopover routes serving a station", () => {
 
     expect(screen.getByText("Normal Service")).toBeDefined();
     expect(screen.queryByText("Bulletin 0")).toBeNull();
+  });
+
+  it("dots a station a notice names on a route the map does not draw", () => {
+    const index = stationIndex(["1", "70"]);
+    const { alerts } = interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: Date.now() },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          {
+            id: "stop",
+            title: "Bulletin",
+            effect: closed,
+            routeIds: ["70"],
+            affectedStations: ["Sample Station"],
+            startsAt: 0,
+            updatedAt: 0,
+          },
+        ],
+      },
+      { agencyId: "sample", manifest: naming, schematic: railSchematic, stationIndex: index },
+    );
+
+    const model = buildMapModel({ ...railSchematic, stationIndex: index });
+
+    expect(deriveMapProjection({ alerts }, model, naming).stationSeverities.get(station.id)).toBe(
+      "severe",
+    );
   });
 });
