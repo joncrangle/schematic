@@ -357,18 +357,26 @@ often.
 The feed declares the board `url`, the tenant's `userId` (the GTFS `agency_id`
 on the tenants checked) and `timeZone`. No pattern map is needed: each row's
 `routeGroupId` is the static `route_id`, and its `tripId` joins static trips.
+The boards sign some trip IDs negative; Core drops the sign, which leaves the
+static trip on the same route and stop position.
 
 - A row with a time counts, whatever notice it carries (dwelling, route
   configuration, no valid GPS). A row the board prints as `--` is skipped.
 - A bus still listed with a time under one poll interval away, or just past, is
   shown as due in one interval, so a dwelling bus doesn't drop off the card.
-- Out-of-service, outdated, or more than three-minute-old rows are dropped and
-  mark the read partial, as does a failed request.
+- Out-of-service, outdated, more than three-minute-old, or malformed rows are
+  dropped and mark the read partial.
+- A request that fails, returns something other than the board document (a
+  challenge page, say) or holds no legible row for the asked stops is no read.
+  If no request succeeds the source fails, so cards keep their last departures
+  as stale. After a failed request the board is left alone for one poll.
 - Boards list at most three buses per stop, so a busy hub can show fewer
-  departures than trip predictions would.
-- One request carries up to 200 stops. Station cards all ask for the same stop
-  set, so they share one read per poll. Passio publishes no rate limit, and a
-  burst of reads has returned HTML, so never fan out one request per stop.
+  departures than trip predictions would. A stop whose three rows are all
+  arrivals ending a trip, or rows without a time, shows no departures.
+- One request carries up to 200 stops. Station cards all ask for the same
+  card stop set, and nearby and saved reads all ask for every seeded stop, so
+  riders share reads within a poll. Passio publishes no rate limit, and a burst
+  of reads has returned HTML, so never fan out one request per stop.
 
 The sole-feed `passio` kind remains for tenants without GTFS: it maps patterns by
 hand and also reads vehicles from Passio.

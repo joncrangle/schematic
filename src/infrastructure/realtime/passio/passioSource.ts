@@ -15,27 +15,30 @@ type BoardFeed = Extract<RealtimeFeedConfig, { kind: "passio_boards" }>;
 /** One request answers many stops; keeping them together spares the publisher a burst. */
 const BOARD_STOPS_PER_REQUEST = 200;
 const identity = Schema.Union([Schema.String, Schema.Number]);
-const etaSchema = Schema.Struct({
-  ETAs: Schema.Record(
-    Schema.String,
-    Schema.Array(
-      Schema.Struct({
-        busId: Schema.Number,
-        tripId: identity,
-        routeId: identity,
-        routeGroupId: Schema.optional(identity),
-        etaUtc: Schema.Number,
-        etaR: Schema.optional(identity),
-        created: Schema.String,
-        outdated: identity,
-        OOS: identity,
-        error: Schema.Unknown,
-        theStop: Schema.Struct({ stopId: identity, position: Schema.optional(identity) }),
-      }),
-    ),
-  ),
+const etaRowSchema = Schema.Struct({
+  busId: Schema.Number,
+  tripId: identity,
+  routeId: identity,
+  routeGroupId: Schema.optional(identity),
+  etaUtc: Schema.Number,
+  etaR: Schema.optional(identity),
+  created: Schema.String,
+  outdated: identity,
+  OOS: identity,
+  error: Schema.Unknown,
+  theStop: Schema.Struct({ stopId: identity, position: Schema.optional(identity) }),
 });
-type EtaRow = (typeof etaSchema.Type)["ETAs"][string][number];
+const etaSchema = Schema.Struct({
+  ETAs: Schema.Record(Schema.String, Schema.Array(etaRowSchema)),
+});
+/** Board rows are decoded one at a time, so one malformed row cannot blank every stop. */
+const boardSchema = Schema.Struct({
+  ETAs: Schema.Record(Schema.String, Schema.Unknown),
+});
+const decodeEtaRow = Schema.decodeUnknownSync(etaRowSchema);
+type EtaRow = typeof etaRowSchema.Type;
+/** A refused or unreadable board is left alone for one poll, so callers don't retry into a throttle. */
+const refusedBoards = new WeakMap<BoardFeed, number>();
 function staleRow(row: EtaRow, timeZone: string, now: number): boolean {
   const updated = parseWallClock(row.created, timeZone);
   return (
@@ -90,14 +93,6 @@ export function decodePassioEtas(
     }
   return distinctArrivals(arrivals);
 }
-/** A network with no vehicles answers with one placeholder entry instead of stops. */
-function withoutPlaceholder(body: unknown): unknown {
-  const { ETAs } = Schema.decodeUnknownSync(
-    Schema.Struct({ ETAs: Schema.Record(Schema.String, Schema.Unknown) }),
-  )(body);
-  const { "0000": _, ...stops } = ETAs;
-  return { ETAs: stops };
-}
 /**
  * Departures exactly as the operator's boards print them: every row with a time counts, whatever
  * notice it carries, and routes join the static feed by the board's route group.
@@ -108,17 +103,23 @@ export async function fetchPassioBoardArrivals(
 ): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
   const wanted = options.stopIds ?? new Set<string>();
   const asked = [...new Set([...(options.requestStopIds ?? []), ...wanted])].sort();
+  // Chunks are cut from the whole request set so their URLs match across callers.
   const chunks = Array.from(
     { length: Math.ceil(asked.length / BOARD_STOPS_PER_REQUEST) },
     (_, index) =>
       asked.slice(index * BOARD_STOPS_PER_REQUEST, (index + 1) * BOARD_STOPS_PER_REQUEST),
-  );
+  ).filter((stops) => stops.some((stopId) => wanted.has(stopId)));
   const selected = chunks.slice(0, Math.max(0, Math.floor(options.maxSubrequests ?? 40)));
   const interval = (feed.pollIntervalSeconds ?? 30) * 1000;
+  const clock = options.now ?? Date.now;
   const arrivals: ArrivalPrediction[] = [];
-  let failed = 0,
-    incomplete = selected.length < chunks.length;
+  let read = 0,
+    incomplete = selected.length < chunks.length,
+    cause: unknown;
   for (const stops of selected) {
+    const refusedAt = refusedBoards.get(feed);
+    if (refusedAt !== undefined && clock() >= refusedAt && clock() - refusedAt < interval) break;
+    let boards: Readonly<Record<string, unknown>>;
     try {
       const url = new URL(feed.url);
       for (const [key, value] of Object.entries({
@@ -128,14 +129,23 @@ export async function fetchPassioBoardArrivals(
         userId: feed.userId,
       }))
         url.searchParams.set(key, value);
-      const body = await readVendorDocument(options, url.href, {
-        interval: interval / 1000,
-      });
-      const { ETAs } = Schema.decodeUnknownSync(etaSchema)(withoutPlaceholder(body));
-      const now = (options.now ?? Date.now)();
-      for (const [stopId, rows] of Object.entries(ETAs)) {
-        if (!wanted.has(stopId)) continue;
-        for (const row of rows) {
+      const body = await readVendorDocument(options, url.href, { interval: interval / 1000 });
+      boards = Schema.decodeUnknownSync(boardSchema)(body).ETAs;
+    } catch (error) {
+      cause = error;
+      refusedBoards.set(feed, clock());
+      continue;
+    }
+    const now = clock();
+    let rows = 0,
+      malformed = 0;
+    for (const [stopId, listed] of Object.entries(boards)) {
+      // A network with no vehicles answers with a placeholder under a stop id nobody asks for.
+      if (!wanted.has(stopId)) continue;
+      for (const value of Array.isArray(listed) ? listed : [listed]) {
+        rows++;
+        try {
+          const row = decodeEtaRow(value);
           // The board prints no time for this row, so it lists no departure.
           if (row.etaR === "") continue;
           const routeId = row.routeGroupId === undefined ? "" : String(row.routeGroupId);
@@ -149,18 +159,28 @@ export async function fetchPassioBoardArrivals(
           if (row.etaUtc * 1000 < now - interval) continue;
           // A bus the board still lists as arriving stays due, or a dwelling bus would vanish.
           const due = Math.max(row.etaUtc * 1000, now + interval);
-          arrivals.push(
-            toArrival(row, routeId, stopId, Number.isInteger(position) ? position : 0, due),
+          const arrival = toArrival(
+            row,
+            routeId,
+            stopId,
+            Number.isInteger(position) ? position : 0,
+            due,
           );
+          // The board signs some trip ids negative; the trip itself is the static one.
+          arrivals.push({ ...arrival, tripId: arrival.tripId.replace(/^-/, "") });
+        } catch (error) {
+          malformed++;
+          cause = error;
         }
       }
-    } catch {
-      failed++;
     }
+    if (malformed > 0) incomplete = true;
+    // A response with nothing legible for these stops is no read at all.
+    if (rows === 0 || malformed < rows) read++;
   }
-  if (selected.length && failed === selected.length)
-    throw new Error("Passio departure boards unavailable");
-  return { arrivals: distinctArrivals(arrivals), partial: failed > 0 || incomplete };
+  if (chunks.length > 0 && read === 0)
+    throw new Error("Passio departure boards unavailable", { cause });
+  return { arrivals: distinctArrivals(arrivals), partial: read < selected.length || incomplete };
 }
 export async function fetchPassioArrivals(
   feed: Feed,

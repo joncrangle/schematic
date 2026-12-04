@@ -172,7 +172,9 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     const fetch = vi.fn(async (input: string | URL | Request) =>
       new URL(input instanceof Request ? input.url : input).pathname === "/vehicles"
         ? new Response(new Uint8Array(vehicles))
-        : new Response(typeof board === "string" ? board : JSON.stringify(board)),
+        : board instanceof Response
+          ? board.clone()
+          : new Response(typeof board === "string" ? board : JSON.stringify(board)),
     );
     const boardRequests = () =>
       fetch.mock.calls
@@ -268,13 +270,73 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       board: { ETAs: { [market]: [boardRow("a", market, 6, { created: "2026-11-12 09:00:00" })] } },
       partial: true,
     },
-    { name: "a challenge page as a partial read", board: "<html></html>", partial: true },
   ])("reports $name", async ({ board, partial }) => {
     const { provider, fetch } = setup(board);
     const snapshot = await Effect.runPromise(
       provider.createRealtimeSource!({ fetch, now: () => now }).fetchRealtime(topology),
     );
     expect([snapshot.partial, snapshot.arrivals]).toEqual([partial, []]);
+  });
+
+  const readStop = (
+    source: ReturnType<NonNullable<ReturnType<typeof makeTestProvider>["createRealtimeSource"]>>,
+    stopId: string,
+  ) => Effect.runPromise(source.fetchRealtime(topology, { stopIds: new Set([stopId]) }));
+
+  it.each([
+    { name: "a challenge page", board: "<html></html>" },
+    { name: "an error status", board: new Response("busy", { status: 503 }) },
+    { name: "a response with no legible row", board: { ETAs: { [market]: [{ eta: "soon" }] } } },
+  ])("fails a stop read on $name, so callers keep their last departures", async ({ board }) => {
+    const { provider, fetch } = setup(board);
+    const source = provider.createRealtimeSource!({ fetch, now: () => now });
+    await expect(readStop(source, market)).rejects.toThrow(/Passio departure boards/);
+  });
+
+  it("leaves a board that answered with a challenge page alone for one poll", async () => {
+    const { provider, fetch, boardRequests } = setup("<html></html>");
+    let clock = now;
+    const source = provider.createRealtimeSource!({ fetch, now: () => clock });
+    await expect(readStop(source, market)).rejects.toThrow();
+    await expect(readStop(source, depot)).rejects.toThrow();
+    expect(boardRequests()).toHaveLength(1);
+    clock += 31000;
+    await expect(readStop(source, market)).rejects.toThrow();
+    expect(boardRequests()).toHaveLength(2);
+  });
+
+  it("shares one board request between reads of different stops", async () => {
+    const { provider, fetch, boardRequests } = setup({
+      ETAs: { [depot]: [boardRow("a", depot, 4)], [market]: [boardRow("a", market, 6)] },
+    });
+    const source = provider.createRealtimeSource!({
+      fetch,
+      now: () => now,
+      getNetworkStopIds: () => Effect.succeed([market, depot]),
+    });
+    const first = await readStop(source, depot);
+    const second = await readStop(source, market);
+    expect([first, second].map((read) => read.arrivals.map((call) => call.stopId))).toEqual([
+      [depot],
+      [market],
+    ]);
+    expect(boardRequests().map((url) => url.searchParams.get("stopIds"))).toEqual([
+      `${depot},${market}`,
+    ]);
+  });
+
+  it("keeps the legible rows of a board holding a malformed one", async () => {
+    const { provider, fetch } = setup({
+      ETAs: { [market]: [{ eta: "14 min", etaR: "14" }, boardRow("a", market, 6)] },
+    });
+    const read = await readStop(provider.createRealtimeSource!({ fetch, now: () => now }), market);
+    expect([read.partial, read.arrivals.map((call) => call.tripId)]).toEqual([true, ["a"]]);
+  });
+
+  it("joins a negatively signed board trip to its static trip", async () => {
+    const { provider, fetch } = setup({ ETAs: { [market]: [boardRow("-41", market, 6)] } });
+    const read = await readStop(provider.createRealtimeSource!({ fetch, now: () => now }), market);
+    expect(read.arrivals.map((call) => call.tripId)).toEqual(["41"]);
   });
 
   it("rejects trip predictions declared beside the board", () => {

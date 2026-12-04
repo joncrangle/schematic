@@ -43,6 +43,7 @@ import { logger } from "~/infrastructure/logging/logger";
 
 export interface GenericGtfsRealtimeSourceOptions {
   readonly stopLocations?: import("./scheduledPredictions").PredictionIdentityOptions["stopLocations"];
+  readonly getNetworkStopIds?: import("~/domain/surface/boarding").NetworkStopLookup;
   readonly vehicleOnlyRouteIds?: ReadonlySet<string>;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
@@ -226,7 +227,14 @@ export function createGenericGtfsRealtimeSource(
   const tmixFeeds = findFeeds(opts.feeds, "tmix_anyride");
   const boardFeeds = findFeeds(opts.feeds, "passio_boards");
 
-  const fetchBoards = (topology: StaticSnapshot, options?: RealtimeFetchOptions) => {
+  const networkStopIds: Effect.Effect<readonly string[]> =
+    opts.getNetworkStopIds?.().pipe(Effect.orElseSucceed(() => [])) ?? Effect.succeed([]);
+
+  const fetchBoards = (
+    topology: StaticSnapshot,
+    requestStopIds: ReadonlySet<string>,
+    options?: RealtimeFetchOptions,
+  ) => {
     // Only seeded routes may appear, so an unscoped read still names them.
     const routeIds = expandRouteFilter(
       options?.routeIds?.size
@@ -248,6 +256,7 @@ export function createGenericGtfsRealtimeSource(
               maxSubrequests: options?.maxSubrequests,
               routeIds,
               stopIds,
+              requestStopIds,
             }),
           ),
         ),
@@ -438,7 +447,12 @@ export function createGenericGtfsRealtimeSource(
         const needsArrivals = options === undefined || (options.stopIds?.size ?? 0) > 0;
         const boardExit =
           boardFeeds.length > 0 && needsArrivals && !options?.vehiclesOnly
-            ? yield* Effect.exit(fetchBoards(topology, options))
+            ? yield* Effect.exit(
+                // Asking for every stop lets reads of different places share one request.
+                Effect.flatMap(networkStopIds, (ids) =>
+                  fetchBoards(topology, new Set(ids), options),
+                ),
+              )
             : undefined;
         const boards = boardExit?._tag === "Success" ? boardExit.value : [];
         const boardIncomplete =
@@ -513,6 +527,14 @@ export function createGenericGtfsRealtimeSource(
                 cause: nextBusExit.cause,
               })
             : undefined;
+        const boardFailure =
+          boardExit?._tag === "Failure"
+            ? new RealtimeError({
+                agencyId,
+                message: `Passio departure boards unavailable: ${String(boardExit.cause)}`,
+                cause: boardExit.cause,
+              })
+            : undefined;
         const tmixSnapshot = tmixExit?._tag === "Success" ? tmixExit.value : undefined;
         const tmixFailure =
           tmixExit?._tag === "Failure"
@@ -543,7 +565,7 @@ export function createGenericGtfsRealtimeSource(
           tmixSnapshot?.vehiclesAvailable === true;
         const arrivalsAvailable =
           tripFeedsDecoded.length > 0 ||
-          boardFeeds.length > 0 ||
+          boardExit?._tag === "Success" ||
           nextBusSnapshot?.arrivalsAvailable === true ||
           tmixSnapshot?.arrivalsAvailable === true;
 
@@ -563,6 +585,7 @@ export function createGenericGtfsRealtimeSource(
             tripError ??
               nextBusFailure ??
               tmixFailure ??
+              boardFailure ??
               new RealtimeError({
                 agencyId,
                 message: `No usable trip_updates feed for ${agencyId}`,

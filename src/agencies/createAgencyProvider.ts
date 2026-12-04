@@ -227,6 +227,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
               getTripsByBlockStart: ctx.getTripsByBlockStart,
               getScheduledStopTimes: ctx.getScheduledStopTimes,
               getSourceAgencyScope: ctx.getSourceAgencyScope,
+              getNetworkStopIds: ctx.getNetworkStopIds,
               feeds: realtimeFeeds,
               fetch: pollingFetch(ctx, ctx.fetch),
               now: ctx.now,
