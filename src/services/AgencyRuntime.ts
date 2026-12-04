@@ -20,6 +20,7 @@ export class AgencyCapabilityError extends Data.TaggedError("AgencyCapabilityErr
 }> {}
 
 export interface AgencyRuntimeContext {
+  readonly getNetworkStopIds?: import("~/domain/surface/boarding").NetworkStopLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getRoutesForTrips?: TripRouteLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
@@ -155,6 +156,7 @@ export function createAgencyRuntime(
       getScheduledStopTimes: context.getScheduledStopTimes,
       getSourceAgencyScope: context.getSourceAgencyScope,
       getRoutesForTrips: context.getRoutesForTrips,
+      getNetworkStopIds: context.getNetworkStopIds,
       fetch: context.fetch,
       now: context.now,
       getSecret: context.getSecret,

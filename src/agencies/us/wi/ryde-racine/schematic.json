@@ -1,0 +1,1715 @@
+{
+  "viewBoxWidth": 2200,
+  "viewBoxHeight": 1180,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#ED0B6D",
+      "points": [
+        {
+          "x": 1544,
+          "y": 90
+        },
+        {
+          "x": 1544,
+          "y": 198
+        },
+        {
+          "x": 1632,
+          "y": 286
+        },
+        {
+          "x": 1632,
+          "y": 568
+        },
+        {
+          "x": 1992,
+          "y": 568
+        },
+        {
+          "x": 1992,
+          "y": 880
+        },
+        {
+          "x": 1952,
+          "y": 920
+        },
+        {
+          "x": 1070,
+          "y": 920
+        },
+        {
+          "x": 1070,
+          "y": 1090
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#82673A",
+      "points": [
+        {
+          "x": 2004,
+          "y": 170
+        },
+        {
+          "x": 2004,
+          "y": 560
+        },
+        {
+          "x": 1644,
+          "y": 560
+        },
+        {
+          "x": 1644,
+          "y": 890
+        },
+        {
+          "x": 1594,
+          "y": 940
+        },
+        {
+          "x": 1594,
+          "y": 1060
+        },
+        {
+          "x": 1634,
+          "y": 1100
+        },
+        {
+          "x": 1660,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#F2D11A",
+      "points": [
+        {
+          "x": 1280,
+          "y": 330
+        },
+        {
+          "x": 1526,
+          "y": 576
+        },
+        {
+          "x": 1948,
+          "y": 576
+        },
+        {
+          "x": 2016,
+          "y": 644
+        },
+        {
+          "x": 2016,
+          "y": 794
+        },
+        {
+          "x": 940,
+          "y": 794
+        },
+        {
+          "x": 880,
+          "y": 734
+        },
+        {
+          "x": 880,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#0199D8",
+      "points": [
+        {
+          "x": 2004,
+          "y": 176
+        },
+        {
+          "x": 1900,
+          "y": 176
+        },
+        {
+          "x": 1860,
+          "y": 216
+        },
+        {
+          "x": 1860,
+          "y": 436
+        },
+        {
+          "x": 1760,
+          "y": 536
+        },
+        {
+          "x": 1652,
+          "y": 536
+        },
+        {
+          "x": 1652,
+          "y": 708
+        },
+        {
+          "x": 1064,
+          "y": 708
+        },
+        {
+          "x": 1064,
+          "y": 984
+        },
+        {
+          "x": 1000,
+          "y": 920
+        },
+        {
+          "x": 980,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#D58F9E",
+      "points": [
+        {
+          "x": 1548,
+          "y": 90
+        },
+        {
+          "x": 1548,
+          "y": 212
+        },
+        {
+          "x": 1500,
+          "y": 260
+        },
+        {
+          "x": 1400,
+          "y": 260
+        },
+        {
+          "x": 1400,
+          "y": 340
+        },
+        {
+          "x": 1996,
+          "y": 340
+        },
+        {
+          "x": 1996,
+          "y": 456
+        },
+        {
+          "x": 1900,
+          "y": 552
+        },
+        {
+          "x": 1640,
+          "y": 552
+        },
+        {
+          "x": 1760,
+          "y": 672
+        },
+        {
+          "x": 1760,
+          "y": 890
+        },
+        {
+          "x": 1860,
+          "y": 990
+        },
+        {
+          "x": 1892,
+          "y": 990
+        },
+        {
+          "x": 1892,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7",
+      "color": "#7C75B7",
+      "points": [
+        {
+          "x": 1640,
+          "y": 572
+        },
+        {
+          "x": 2000,
+          "y": 572
+        },
+        {
+          "x": 2000,
+          "y": 670
+        },
+        {
+          "x": 1900,
+          "y": 770
+        },
+        {
+          "x": 1900,
+          "y": 990
+        },
+        {
+          "x": 860,
+          "y": 990
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Route 20",
+      "color": "#363896",
+      "points": [
+        {
+          "x": 1640,
+          "y": 560
+        },
+        {
+          "x": 1636,
+          "y": 564
+        },
+        {
+          "x": 1636,
+          "y": 692
+        },
+        {
+          "x": 120,
+          "y": 692
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "name": "Route 27",
+      "color": "#00683E",
+      "points": [
+        {
+          "x": 860,
+          "y": 998
+        },
+        {
+          "x": 1070,
+          "y": 998
+        },
+        {
+          "x": 940,
+          "y": 998
+        },
+        {
+          "x": 940,
+          "y": 708
+        },
+        {
+          "x": 240,
+          "y": 708
+        },
+        {
+          "x": 860,
+          "y": 708
+        },
+        {
+          "x": 860,
+          "y": 998
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Route 30",
+      "color": "#C00020",
+      "points": [
+        {
+          "x": 1852,
+          "y": 260
+        },
+        {
+          "x": 1852,
+          "y": 430
+        },
+        {
+          "x": 1738,
+          "y": 544
+        },
+        {
+          "x": 1640,
+          "y": 544
+        },
+        {
+          "x": 2008,
+          "y": 544
+        },
+        {
+          "x": 2008,
+          "y": 806
+        },
+        {
+          "x": 940,
+          "y": 806
+        },
+        {
+          "x": 880,
+          "y": 746
+        },
+        {
+          "x": 880,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "86",
+      "name": "Route 86",
+      "color": "#FF9300",
+      "points": [
+        {
+          "x": 1640,
+          "y": 544
+        },
+        {
+          "x": 1200,
+          "y": 544
+        },
+        {
+          "x": 1200,
+          "y": 990
+        },
+        {
+          "x": 1076,
+          "y": 990
+        },
+        {
+          "x": 1076,
+          "y": 776
+        },
+        {
+          "x": 1000,
+          "y": 700
+        },
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1096,
+          "y": 544
+        },
+        {
+          "x": 1200,
+          "y": 544
+        },
+        {
+          "x": 1640,
+          "y": 544
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 1640,
+      "y": 560,
+      "lines": ["1", "2", "3", "4", "5", "7", "20", "30", "86"],
+      "terminal": true,
+      "label": {
+        "x": 1618,
+        "y": 520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "greentree-center",
+      "name": "Greentree Center",
+      "x": 1546,
+      "y": 90,
+      "lines": ["1", "5"],
+      "terminal": true,
+      "label": {
+        "x": 1566,
+        "y": 90,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "douglas-ave-carlton-dr",
+      "name": "Douglas Ave & Carlton Dr",
+      "x": 1546,
+      "y": 190,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 1566,
+        "y": 190,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "douglas-ave-high-st",
+      "name": "Douglas Ave & High St",
+      "x": 1632,
+      "y": 420,
+      "lines": ["1"],
+      "label": {
+        "x": 1616,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "state-st-main-st",
+      "name": "State St & Main St",
+      "x": 2000,
+      "y": 560,
+      "lines": ["1", "2", "7", "30"],
+      "label": {
+        "x": 2032,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "monument-square",
+      "name": "Monument Square",
+      "x": 2004,
+      "y": 660,
+      "lines": ["1", "3", "7", "30"],
+      "label": {
+        "x": 2032,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "16th-st-wisconsin-ave",
+      "name": "16th St & Wisconsin Ave",
+      "x": 2004,
+      "y": 800,
+      "lines": ["1", "3", "30"],
+      "label": {
+        "x": 2030,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shorecrest-plaza",
+      "name": "Shorecrest Plaza",
+      "x": 2004,
+      "y": 173,
+      "lines": ["2", "4"],
+      "terminal": true,
+      "label": {
+        "x": 2022,
+        "y": 173,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "n-main-st-goold-st",
+      "name": "N Main St & Goold St",
+      "x": 2000,
+      "y": 340,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 2020,
+        "y": 340,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "n-main-st-high-st",
+      "name": "N Main St & High St",
+      "x": 2000,
+      "y": 420,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 2020,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-ave-phillips-ave",
+      "name": "Washington & Phillips",
+      "x": 1644,
+      "y": 700,
+      "lines": ["2", "4", "20"],
+      "label": {
+        "x": 1630,
+        "y": 730,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "workforce-development",
+      "name": "Workforce Development",
+      "x": 1644,
+      "y": 860,
+      "lines": ["2"],
+      "label": {
+        "x": 1630,
+        "y": 860,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "taylor-ave-gillen-st",
+      "name": "Taylor Ave & Gillen St",
+      "x": 1594,
+      "y": 1030,
+      "lines": ["2"],
+      "label": {
+        "x": 1580,
+        "y": 1032,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "olsen-industrial-park",
+      "name": "Olsen Industrial Park",
+      "x": 1660,
+      "y": 1100,
+      "lines": ["2"],
+      "terminal": true,
+      "label": {
+        "x": 1660,
+        "y": 1124,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "golf-ave-rapids-dr",
+      "name": "Golf Ave & Rapids Dr",
+      "x": 1280,
+      "y": 330,
+      "lines": ["3"],
+      "terminal": true,
+      "label": {
+        "x": 1280,
+        "y": 306,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northwestern-ave-hamilton-st",
+      "name": "Northwestern & Hamilton",
+      "x": 1420,
+      "y": 470,
+      "lines": ["3"],
+      "label": {
+        "x": 1404,
+        "y": 486,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "16th-st-racine-st",
+      "name": "16th St & Racine St",
+      "x": 1760,
+      "y": 800,
+      "lines": ["3", "5", "30"],
+      "label": {
+        "x": 1775,
+        "y": 774,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "16th-st-lathrop-ave",
+      "name": "16th St & Lathrop Ave",
+      "x": 1280,
+      "y": 800,
+      "lines": ["3", "30"],
+      "label": {
+        "x": 1280,
+        "y": 774,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "case-high-school",
+      "name": "Case High School",
+      "x": 880,
+      "y": 700,
+      "lines": ["3", "20", "27", "30"],
+      "terminal": true,
+      "label": {
+        "x": 880,
+        "y": 656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lasalle-st-sheraton-dr",
+      "name": "Lasalle St & Sheraton Dr",
+      "x": 1856,
+      "y": 260,
+      "lines": ["4", "30"],
+      "terminal": true,
+      "label": {
+        "x": 1838,
+        "y": 260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lasalle-st-high-st",
+      "name": "Lasalle St & High St",
+      "x": 1860,
+      "y": 420,
+      "lines": ["4"],
+      "label": {
+        "x": 1834,
+        "y": 404,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-ave-ohio-st",
+      "name": "Washington & Ohio",
+      "x": 1100,
+      "y": 708,
+      "lines": ["4"],
+      "label": {
+        "x": 1090,
+        "y": 732,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mienke-car-care",
+      "name": "Mienke Car Care",
+      "x": 980,
+      "y": 920,
+      "lines": ["4"],
+      "terminal": true,
+      "label": {
+        "x": 952,
+        "y": 898,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mt-pleasant-st-south-st",
+      "name": "Mt Pleasant St & South St",
+      "x": 1400,
+      "y": 260,
+      "lines": ["5"],
+      "label": {
+        "x": 1386,
+        "y": 242,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mt-pleasant-st-goold-st",
+      "name": "Mt Pleasant St & Goold St",
+      "x": 1400,
+      "y": 340,
+      "lines": ["5"],
+      "label": {
+        "x": 1414,
+        "y": 362,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hwy-32-durand-ave",
+      "name": "Hwy 32 & Durand Ave",
+      "x": 1896,
+      "y": 990,
+      "lines": ["5", "7"],
+      "label": {
+        "x": 1918,
+        "y": 990,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rcoc",
+      "name": "RCOC",
+      "x": 1892,
+      "y": 1100,
+      "lines": ["5"],
+      "terminal": true,
+      "label": {
+        "x": 1908,
+        "y": 1100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grand-ave-16th-st",
+      "name": "Grand Ave & 16th St",
+      "x": 1900,
+      "y": 860,
+      "lines": ["7"],
+      "label": {
+        "x": 1886,
+        "y": 860,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "durand-ave-lathrop-ave",
+      "name": "Durand & Lathrop",
+      "x": 1200,
+      "y": 990,
+      "lines": ["7", "86"],
+      "label": {
+        "x": 1200,
+        "y": 1018,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "target-durand-ave",
+      "name": "Target",
+      "x": 1070,
+      "y": 994,
+      "lines": ["1", "4", "7", "27", "86"],
+      "label": {
+        "x": 1090,
+        "y": 1024,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "regency-mall",
+      "name": "Regency Mall",
+      "x": 940,
+      "y": 994,
+      "lines": ["7", "27"],
+      "label": {
+        "x": 940,
+        "y": 1024,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "national-continental-walmart",
+      "name": "Walmart",
+      "x": 860,
+      "y": 994,
+      "lines": ["7", "27"],
+      "terminal": true,
+      "label": {
+        "x": 838,
+        "y": 994,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "meachem-rd-taylor-ave",
+      "name": "Meachem Rd & Taylor Ave",
+      "x": 1070,
+      "y": 1090,
+      "lines": ["1"],
+      "terminal": true,
+      "label": {
+        "x": 1086,
+        "y": 1090,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ascension-all-saints",
+      "name": "Ascension All Saints",
+      "x": 1200,
+      "y": 544,
+      "lines": ["86"],
+      "label": {
+        "x": 1196,
+        "y": 522,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "byrd-ave-ohio-st",
+      "name": "Byrd Ave & Ohio St",
+      "x": 1076,
+      "y": 840,
+      "lines": ["86"],
+      "label": {
+        "x": 1090,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-ave-hwy-31",
+      "name": "Washington & Hwy 31",
+      "x": 1000,
+      "y": 700,
+      "lines": ["20", "86"],
+      "label": {
+        "x": 1012,
+        "y": 672,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "waxdale",
+      "name": "Waxdale",
+      "x": 760,
+      "y": 700,
+      "lines": ["20", "27"],
+      "label": {
+        "x": 760,
+        "y": 672,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aurora-health-care",
+      "name": "Aurora Health Care",
+      "x": 660,
+      "y": 700,
+      "lines": ["20", "27"],
+      "label": {
+        "x": 660,
+        "y": 732,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dmv",
+      "name": "DMV",
+      "x": 560,
+      "y": 700,
+      "lines": ["20", "27"],
+      "label": {
+        "x": 560,
+        "y": 672,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "amtrak-station",
+      "name": "Amtrak Station",
+      "x": 460,
+      "y": 692,
+      "lines": ["20"],
+      "label": {
+        "x": 460,
+        "y": 668,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "renaissance-center",
+      "name": "Renaissance Center",
+      "x": 360,
+      "y": 700,
+      "lines": ["20", "27"],
+      "label": {
+        "x": 360,
+        "y": 732,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aurora-hospital",
+      "name": "Aurora Hospital",
+      "x": 240,
+      "y": 700,
+      "lines": ["20", "27"],
+      "label": {
+        "x": 240,
+        "y": 668,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grandview",
+      "name": "Grandview",
+      "x": 120,
+      "y": 692,
+      "lines": ["20"],
+      "terminal": true,
+      "label": {
+        "x": 120,
+        "y": 718,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "greentree-center",
+      "douglas-ave-carlton-dr",
+      "douglas-ave-high-st",
+      "transit-center",
+      "state-st-main-st",
+      "monument-square",
+      "16th-st-wisconsin-ave",
+      "target-durand-ave",
+      "meachem-rd-taylor-ave"
+    ],
+    "2": [
+      "shorecrest-plaza",
+      "n-main-st-goold-st",
+      "n-main-st-high-st",
+      "state-st-main-st",
+      "transit-center",
+      "washington-ave-phillips-ave",
+      "workforce-development",
+      "taylor-ave-gillen-st",
+      "olsen-industrial-park"
+    ],
+    "3": [
+      "golf-ave-rapids-dr",
+      "northwestern-ave-hamilton-st",
+      "transit-center",
+      "monument-square",
+      "16th-st-wisconsin-ave",
+      "16th-st-racine-st",
+      "16th-st-lathrop-ave",
+      "case-high-school"
+    ],
+    "4": [
+      "shorecrest-plaza",
+      "lasalle-st-sheraton-dr",
+      "lasalle-st-high-st",
+      "transit-center",
+      "washington-ave-phillips-ave",
+      "washington-ave-ohio-st",
+      "target-durand-ave",
+      "mienke-car-care"
+    ],
+    "5": [
+      "greentree-center",
+      "douglas-ave-carlton-dr",
+      "mt-pleasant-st-south-st",
+      "mt-pleasant-st-goold-st",
+      "n-main-st-goold-st",
+      "n-main-st-high-st",
+      "transit-center",
+      "16th-st-racine-st",
+      "hwy-32-durand-ave",
+      "rcoc"
+    ],
+    "7": [
+      "transit-center",
+      "state-st-main-st",
+      "monument-square",
+      "grand-ave-16th-st",
+      "hwy-32-durand-ave",
+      "durand-ave-lathrop-ave",
+      "target-durand-ave",
+      "regency-mall",
+      "national-continental-walmart"
+    ],
+    "20": [
+      "transit-center",
+      "washington-ave-phillips-ave",
+      "washington-ave-hwy-31",
+      "case-high-school",
+      "waxdale",
+      "aurora-health-care",
+      "dmv",
+      "amtrak-station",
+      "renaissance-center",
+      "aurora-hospital",
+      "grandview"
+    ],
+    "27": [
+      "national-continental-walmart",
+      "target-durand-ave",
+      "regency-mall",
+      "case-high-school",
+      "aurora-health-care",
+      "renaissance-center",
+      "aurora-hospital",
+      "dmv",
+      "waxdale"
+    ],
+    "30": [
+      "lasalle-st-sheraton-dr",
+      "transit-center",
+      "state-st-main-st",
+      "monument-square",
+      "16th-st-wisconsin-ave",
+      "16th-st-racine-st",
+      "16th-st-lathrop-ave",
+      "case-high-school"
+    ],
+    "86": [
+      "transit-center",
+      "ascension-all-saints",
+      "durand-ave-lathrop-ave",
+      "target-durand-ave",
+      "byrd-ave-ohio-st",
+      "washington-ave-hwy-31"
+    ]
+  },
+  "stationAliases": {
+    "id:7739": "transit-center",
+    "id:7740": "transit-center",
+    "id:7661": "greentree-center",
+    "id:7626": "douglas-ave-carlton-dr",
+    "id:7627": "douglas-ave-carlton-dr",
+    "id:7491": "douglas-ave-high-st",
+    "id:7506": "douglas-ave-high-st",
+    "id:7426": "state-st-main-st",
+    "id:7429": "state-st-main-st",
+    "id:7387": "monument-square",
+    "id:7397": "monument-square",
+    "id:7687": "monument-square",
+    "id:7248": "16th-st-wisconsin-ave",
+    "id:7255": "16th-st-wisconsin-ave",
+    "id:7217": "16th-st-wisconsin-ave",
+    "id:7640": "shorecrest-plaza",
+    "id:7641": "shorecrest-plaza",
+    "id:7524": "n-main-st-goold-st",
+    "id:7726": "n-main-st-goold-st",
+    "id:7545": "n-main-st-goold-st",
+    "id:7492": "n-main-st-high-st",
+    "id:7505": "n-main-st-high-st",
+    "id:7507": "n-main-st-high-st",
+    "id:7266": "washington-ave-phillips-ave",
+    "id:7270": "washington-ave-phillips-ave",
+    "id:7271": "washington-ave-phillips-ave",
+    "id:7272": "washington-ave-phillips-ave",
+    "id:7184": "workforce-development",
+    "id:7081": "taylor-ave-gillen-st",
+    "id:7082": "taylor-ave-gillen-st",
+    "id:7002": "olsen-industrial-park",
+    "id:7565": "golf-ave-rapids-dr",
+    "id:7443": "northwestern-ave-hamilton-st",
+    "id:7684": "northwestern-ave-hamilton-st",
+    "id:7209": "16th-st-racine-st",
+    "id:7239": "16th-st-racine-st",
+    "id:7258": "16th-st-racine-st",
+    "id:7730": "16th-st-racine-st",
+    "id:7213": "16th-st-lathrop-ave",
+    "id:7225": "16th-st-lathrop-ave",
+    "id:7286": "case-high-school",
+    "id:7624": "lasalle-st-sheraton-dr",
+    "id:7625": "lasalle-st-sheraton-dr",
+    "id:7490": "lasalle-st-high-st",
+    "id:7508": "lasalle-st-high-st",
+    "id:7301": "washington-ave-ohio-st",
+    "id:7311": "washington-ave-ohio-st",
+    "id:7742": "mienke-car-care",
+    "id:7594": "mt-pleasant-st-south-st",
+    "id:7596": "mt-pleasant-st-south-st",
+    "id:7535": "mt-pleasant-st-goold-st",
+    "id:7720": "mt-pleasant-st-goold-st",
+    "id:7065": "hwy-32-durand-ave",
+    "id:7079": "hwy-32-durand-ave",
+    "id:6991": "rcoc",
+    "id:7700": "rcoc",
+    "id:7220": "grand-ave-16th-st",
+    "id:7257": "grand-ave-16th-st",
+    "id:7039": "durand-ave-lathrop-ave",
+    "id:7057": "durand-ave-lathrop-ave",
+    "id:7084": "target-durand-ave",
+    "id:7085": "target-durand-ave",
+    "id:7078": "regency-mall",
+    "id:7032": "national-continental-walmart",
+    "id:7010": "meachem-rd-taylor-ave",
+    "id:7413": "ascension-all-saints",
+    "id:7434": "ascension-all-saints",
+    "id:7188": "byrd-ave-ohio-st",
+    "id:7323": "washington-ave-hwy-31",
+    "id:7337": "washington-ave-hwy-31",
+    "id:7152": "waxdale",
+    "id:7351": "aurora-health-care",
+    "id:7275": "dmv",
+    "id:7682": "dmv",
+    "id:7683": "dmv",
+    "id:7741": "dmv",
+    "id:7300": "amtrak-station",
+    "id:7260": "renaissance-center",
+    "id:7679": "renaissance-center",
+    "id:7727": "renaissance-center",
+    "id:7758": "aurora-hospital",
+    "id:7288": "grandview"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1038,
+      "y": 1052,
+      "color": "#ED0B6D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 2036,
+      "y": 255,
+      "color": "#82673A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1315,
+      "y": 420,
+      "color": "#F2D11A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1240,
+      "y": 740,
+      "color": "#0199D8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 1470,
+      "y": 300,
+      "color": "#D58F9E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 1740,
+      "y": 1022,
+      "color": "#7C75B7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 168,
+      "y": 664,
+      "color": "#363896",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "27",
+      "num": "27",
+      "x": 828,
+      "y": 860,
+      "color": "#00683E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 1820,
+      "y": 300,
+      "color": "#C00020",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "86",
+      "num": "86",
+      "x": 1025,
+      "y": 569,
+      "color": "#FF9300",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 2170,
+      "minY": 50,
+      "maxY": 1150
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -87.96,
+    "refLonEast": -87.783,
+    "refXWest": 120,
+    "refXEast": 2000,
+    "refLatNorth": 42.787,
+    "refLatSouth": 42.682,
+    "refYNorth": 90,
+    "refYSouth": 1100
+  },
+  "cornerInsertions": [
+    {
+      "lineId": "27",
+      "stationId": "target-durand-ave",
+      "before": {
+        "x": 1040,
+        "y": 998
+      },
+      "after": {
+        "x": 1040,
+        "y": 998
+      }
+    },
+    {
+      "lineId": "27",
+      "stationId": "aurora-hospital",
+      "before": {
+        "x": 270,
+        "y": 708
+      },
+      "after": {
+        "x": 270,
+        "y": 708
+      }
+    },
+    {
+      "lineId": "30",
+      "stationId": "transit-center",
+      "before": {
+        "x": 1670,
+        "y": 544
+      },
+      "after": {
+        "x": 1670,
+        "y": 544
+      }
+    }
+  ],
+  "stationIndex": [
+    {
+      "id": "16th-st-lathrop-ave",
+      "schematicId": "16th-st-lathrop-ave",
+      "name": "16th St & Lathrop Ave",
+      "lat": 42.712343,
+      "lon": -87.825493,
+      "lines": ["3", "30"],
+      "platformIds": ["7213", "7225"],
+      "departureRouteIds": ["20", "3", "30"]
+    },
+    {
+      "id": "16th-st-racine-st",
+      "schematicId": "16th-st-racine-st",
+      "name": "16th St & Racine St",
+      "lat": 42.712205,
+      "lon": -87.793895,
+      "lines": ["3", "30", "5"],
+      "platformIds": ["7209", "7239", "7258", "7730"],
+      "departureRouteIds": ["20", "3", "30", "5"]
+    },
+    {
+      "id": "16th-st-wisconsin-ave",
+      "schematicId": "16th-st-wisconsin-ave",
+      "name": "16th St & Wisconsin Ave",
+      "lat": 42.712358,
+      "lon": -87.783707,
+      "lines": ["1", "3", "30"],
+      "platformIds": ["7217", "7248", "7255"],
+      "departureRouteIds": ["1", "20", "3", "30"]
+    },
+    {
+      "id": "7300",
+      "schematicId": "amtrak-station",
+      "name": "Amtrak Station",
+      "lat": 42.718062,
+      "lon": -87.906161,
+      "lines": ["20"],
+      "platformIds": ["7300"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "ascension-all-saints",
+      "schematicId": "ascension-all-saints",
+      "name": "Ascension All Saints",
+      "lat": 42.730657,
+      "lon": -87.825594,
+      "lines": ["86"],
+      "platformIds": ["7413", "7434"],
+      "departureRouteIds": ["86"]
+    },
+    {
+      "id": "7351",
+      "schematicId": "aurora-health-care",
+      "name": "Aurora Health Care",
+      "lat": 42.7202,
+      "lon": -87.888865,
+      "lines": ["20", "27"],
+      "platformIds": ["7351"],
+      "departureRouteIds": ["20", "27"]
+    },
+    {
+      "id": "7758",
+      "schematicId": "aurora-hospital",
+      "name": "Aurora Hospital",
+      "lat": 42.72695,
+      "lon": -87.94818,
+      "lines": ["20", "27"],
+      "platformIds": ["7758"],
+      "departureRouteIds": ["20", "27"]
+    },
+    {
+      "id": "7188",
+      "schematicId": "byrd-ave-ohio-st",
+      "name": "Byrd Ave & Ohio St",
+      "lat": 42.709549,
+      "lon": -87.837272,
+      "lines": ["86"],
+      "platformIds": ["7188"],
+      "departureRouteIds": ["86"]
+    },
+    {
+      "id": "7286",
+      "schematicId": "case-high-school",
+      "name": "Case High School",
+      "lat": 42.715908,
+      "lon": -87.870508,
+      "lines": ["20", "27", "3", "30"],
+      "platformIds": ["7286"],
+      "departureRouteIds": ["20", "27", "3", "30"]
+    },
+    {
+      "id": "dmv",
+      "schematicId": "dmv",
+      "name": "DMV",
+      "lat": 42.71543,
+      "lon": -87.902148,
+      "lines": ["20", "27"],
+      "platformIds": ["7275", "7682", "7683", "7741"],
+      "departureRouteIds": ["20", "27"]
+    },
+    {
+      "id": "douglas-ave-carlton-dr",
+      "schematicId": "douglas-ave-carlton-dr",
+      "name": "Douglas Ave & Carlton Dr",
+      "lat": 42.765137,
+      "lon": -87.802303,
+      "lines": ["1", "5"],
+      "platformIds": ["7626", "7627"],
+      "departureRouteIds": ["1", "5"]
+    },
+    {
+      "id": "douglas-ave-high-st",
+      "schematicId": "douglas-ave-high-st",
+      "name": "Douglas Ave & High St",
+      "lat": 42.74215,
+      "lon": -87.795362,
+      "lines": ["1"],
+      "platformIds": ["7491", "7506"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "durand-ave-lathrop-ave",
+      "schematicId": "durand-ave-lathrop-ave",
+      "name": "Durand & Lathrop",
+      "lat": 42.696767,
+      "lon": -87.826556,
+      "lines": ["7", "86"],
+      "platformIds": ["7039", "7057"],
+      "departureRouteIds": ["7", "86"]
+    },
+    {
+      "id": "7565",
+      "schematicId": "golf-ave-rapids-dr",
+      "name": "Golf Ave & Rapids Dr",
+      "lat": 42.750292,
+      "lon": -87.816517,
+      "lines": ["3"],
+      "platformIds": ["7565"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "grand-ave-16th-st",
+      "schematicId": "grand-ave-16th-st",
+      "name": "Grand Ave & 16th St",
+      "lat": 42.712376,
+      "lon": -87.788192,
+      "lines": ["7"],
+      "platformIds": ["7220", "7257"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "7288",
+      "schematicId": "grandview",
+      "name": "Grandview",
+      "lat": 42.716054,
+      "lon": -87.959541,
+      "lines": ["20"],
+      "platformIds": ["7288"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "7661",
+      "schematicId": "greentree-center",
+      "name": "Greentree Center",
+      "lat": 42.786374,
+      "lon": -87.80763,
+      "lines": ["1", "5"],
+      "platformIds": ["7661"],
+      "departureRouteIds": ["1", "5"]
+    },
+    {
+      "id": "hwy-32-durand-ave",
+      "schematicId": "hwy-32-durand-ave",
+      "name": "Hwy 32 & Durand Ave",
+      "lat": 42.697097,
+      "lon": -87.798139,
+      "lines": ["5", "7"],
+      "platformIds": ["7065", "7079"],
+      "departureRouteIds": ["5", "7"]
+    },
+    {
+      "id": "lasalle-st-high-st",
+      "schematicId": "lasalle-st-high-st",
+      "name": "Lasalle St & High St",
+      "lat": 42.742139,
+      "lon": -87.791809,
+      "lines": ["4"],
+      "platformIds": ["7490", "7508"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "lasalle-st-sheraton-dr",
+      "schematicId": "lasalle-st-sheraton-dr",
+      "name": "Lasalle St & Sheraton Dr",
+      "lat": 42.765259,
+      "lon": -87.791957,
+      "lines": ["30", "4"],
+      "platformIds": ["7624", "7625"],
+      "departureRouteIds": ["30", "4"]
+    },
+    {
+      "id": "7010",
+      "schematicId": "meachem-rd-taylor-ave",
+      "name": "Meachem Rd & Taylor Ave",
+      "lat": 42.689342,
+      "lon": -87.835947,
+      "lines": ["1"],
+      "platformIds": ["7010"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "7742",
+      "schematicId": "mienke-car-care",
+      "name": "Mienke Car Care",
+      "lat": 42.705319,
+      "lon": -87.853321,
+      "lines": ["4"],
+      "platformIds": ["7742"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "monument-square",
+      "schematicId": "monument-square",
+      "name": "Monument Square",
+      "lat": 42.725777,
+      "lon": -87.782656,
+      "lines": ["1", "3", "30", "7"],
+      "platformIds": ["7387", "7397", "7687"],
+      "departureRouteIds": ["1", "20", "3", "30", "7"]
+    },
+    {
+      "id": "mt-pleasant-st-goold-st",
+      "schematicId": "mt-pleasant-st-goold-st",
+      "name": "Mt Pleasant St & Goold St",
+      "lat": 42.747731,
+      "lon": -87.806376,
+      "lines": ["5"],
+      "platformIds": ["7535", "7720"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "mt-pleasant-st-south-st",
+      "schematicId": "mt-pleasant-st-south-st",
+      "name": "Mt Pleasant St & South St",
+      "lat": 42.758376,
+      "lon": -87.806235,
+      "lines": ["5"],
+      "platformIds": ["7594", "7596"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "n-main-st-goold-st",
+      "schematicId": "n-main-st-goold-st",
+      "name": "N Main St & Goold St",
+      "lat": 42.74755,
+      "lon": -87.784989,
+      "lines": ["2", "5"],
+      "platformIds": ["7524", "7545", "7726"],
+      "departureRouteIds": ["2", "4", "5"]
+    },
+    {
+      "id": "n-main-st-high-st",
+      "schematicId": "n-main-st-high-st",
+      "name": "N Main St & High St",
+      "lat": 42.742214,
+      "lon": -87.784934,
+      "lines": ["2", "5"],
+      "platformIds": ["7492", "7505", "7507"],
+      "departureRouteIds": ["2", "4", "5"]
+    },
+    {
+      "id": "northwestern-ave-hamilton-st",
+      "schematicId": "northwestern-ave-hamilton-st",
+      "name": "Northwestern & Hamilton",
+      "lat": 42.735195,
+      "lon": -87.804475,
+      "lines": ["3"],
+      "platformIds": ["7443", "7684"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "7002",
+      "schematicId": "olsen-industrial-park",
+      "name": "Olsen Industrial Park",
+      "lat": 42.686769,
+      "lon": -87.809503,
+      "lines": ["2"],
+      "platformIds": ["7002"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "rcoc",
+      "schematicId": "rcoc",
+      "name": "RCOC",
+      "lat": 42.681852,
+      "lon": -87.801599,
+      "lines": ["5"],
+      "platformIds": ["6991", "7700"],
+      "departureRouteIds": ["30", "5", "7"]
+    },
+    {
+      "id": "7078",
+      "schematicId": "regency-mall",
+      "name": "Regency Mall",
+      "lat": 42.700048,
+      "lon": -87.846474,
+      "lines": ["27", "7"],
+      "platformIds": ["7078"],
+      "departureRouteIds": ["27", "7"]
+    },
+    {
+      "id": "renaissance-center",
+      "schematicId": "renaissance-center",
+      "name": "Renaissance Center",
+      "lat": 42.713406,
+      "lon": -87.908168,
+      "lines": ["20", "27"],
+      "platformIds": ["7260", "7679", "7727"],
+      "departureRouteIds": ["20", "27"]
+    },
+    {
+      "id": "shorecrest-plaza",
+      "schematicId": "shorecrest-plaza",
+      "name": "Shorecrest Plaza",
+      "lat": 42.769563,
+      "lon": -87.786842,
+      "lines": ["2", "4"],
+      "platformIds": ["7640", "7641"],
+      "departureRouteIds": ["2", "4"]
+    },
+    {
+      "id": "state-st-main-st",
+      "schematicId": "state-st-main-st",
+      "name": "State St & Main St",
+      "lat": 42.73161,
+      "lon": -87.784251,
+      "lines": ["1", "2", "30", "7"],
+      "platformIds": ["7426", "7429"],
+      "departureRouteIds": ["1", "2", "30", "7"]
+    },
+    {
+      "id": "target-durand-ave",
+      "schematicId": "target-durand-ave",
+      "name": "Target",
+      "lat": 42.698737,
+      "lon": -87.843137,
+      "lines": ["1", "27", "4", "7", "86"],
+      "platformIds": ["7084", "7085"],
+      "departureRouteIds": ["1", "27", "4", "7", "86"]
+    },
+    {
+      "id": "taylor-ave-gillen-st",
+      "schematicId": "taylor-ave-gillen-st",
+      "name": "Taylor Ave & Gillen St",
+      "lat": 42.698513,
+      "lon": -87.815811,
+      "lines": ["2"],
+      "platformIds": ["7081", "7082"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "-7739",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 42.730962,
+      "lon": -87.797325,
+      "lines": ["1", "2", "20", "3", "30", "4", "5", "7", "86"],
+      "platformIds": ["7739", "7740"],
+      "departureRouteIds": ["1", "2", "20", "3", "30", "4", "5", "7", "86"]
+    },
+    {
+      "id": "7032",
+      "schematicId": "national-continental-walmart",
+      "name": "Walmart",
+      "lat": 42.696413,
+      "lon": -87.866943,
+      "lines": ["27", "7"],
+      "platformIds": ["7032"],
+      "departureRouteIds": ["27", "7"]
+    },
+    {
+      "id": "7323",
+      "schematicId": "washington-ave-hwy-31",
+      "name": "Washington & Hwy 31",
+      "lat": 42.718694,
+      "lon": -87.844837,
+      "lines": ["20", "86"],
+      "platformIds": ["7323", "7337"],
+      "departureRouteIds": ["20", "27", "3", "86"]
+    },
+    {
+      "id": "washington-ave-ohio-st",
+      "schematicId": "washington-ave-ohio-st",
+      "name": "Washington & Ohio",
+      "lat": 42.718227,
+      "lon": -87.836172,
+      "lines": ["4"],
+      "platformIds": ["7301", "7311"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "washington-ave-phillips-ave",
+      "schematicId": "washington-ave-phillips-ave",
+      "name": "Washington & Phillips",
+      "lat": 42.714209,
+      "lon": -87.802125,
+      "lines": ["2", "20", "4"],
+      "platformIds": ["7266", "7270", "7271", "7272"],
+      "departureRouteIds": ["2", "20", "4"]
+    },
+    {
+      "id": "7152",
+      "schematicId": "waxdale",
+      "name": "Waxdale",
+      "lat": 42.706533,
+      "lon": -87.879809,
+      "lines": ["20", "27"],
+      "platformIds": ["7152"],
+      "departureRouteIds": ["20", "27"]
+    },
+    {
+      "id": "7184",
+      "schematicId": "workforce-development",
+      "name": "Workforce Development",
+      "lat": 42.709322,
+      "lon": -87.804815,
+      "lines": ["2"],
+      "platformIds": ["7184"],
+      "departureRouteIds": ["2"]
+    }
+  ]
+}

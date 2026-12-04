@@ -326,6 +326,10 @@ import caltrainManifestRaw from "./us/ca/caltrain/manifest.json";
 import caltrainSchematicRaw from "./us/ca/caltrain/schematic.json";
 import rtdDenverManifestRaw from "./us/co/rtd-denver/manifest.json";
 import rtdDenverSchematicRaw from "./us/co/rtd-denver/schematic.json";
+import rydeRacineManifestRaw from "./us/wi/ryde-racine/manifest.json";
+import rydeRacineSchematicRaw from "./us/wi/ryde-racine/schematic.json";
+import sportranManifestRaw from "./us/la/sportran/manifest.json";
+import sportranSchematicRaw from "./us/la/sportran/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -519,5 +523,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(bartManifestRaw, bartSchematicRaw),
   lazyDefinition(caltrainManifestRaw, caltrainSchematicRaw),
   lazyDefinition(rtdDenverManifestRaw, rtdDenverSchematicRaw),
+  lazyDefinition(rydeRacineManifestRaw, rydeRacineSchematicRaw),
+  lazyDefinition(sportranManifestRaw, sportranSchematicRaw),
   lazyDefinition(bataManifestRaw, bataSchematicRaw),
 ];

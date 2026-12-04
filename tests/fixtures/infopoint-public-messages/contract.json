@@ -1,0 +1,873 @@
+{
+  "valid": [
+    {
+      "name": "every listed route, with the headline and body kept apart",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 501,
+          "Header": "Sample bridge detour",
+          "Message": "<p>Buses use Sample Street.</p>",
+          "Effect": 4,
+          "Routes": [
+            7,
+            13,
+            "108"
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/",
+          "URL": "https://sample.test/detour"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "501",
+            "title": "Sample bridge detour",
+            "effect": 4,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "description": "<p>Buses use Sample Street.</p>\n\nhttps://sample.test/detour",
+            "routes": [
+              "7",
+              "13",
+              "108"
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a message without routes as systemwide",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 502,
+          "Header": "Fictional notice 502",
+          "Message": "Fictional notice 502",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        },
+        {
+          "MessageId": 503,
+          "Header": null,
+          "Message": "Fictional notice 503",
+          "Effect": 8,
+          "Routes": null,
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        },
+        {
+          "MessageId": 504,
+          "Header": "Fictional notice 504",
+          "Message": "  ",
+          "Effect": 8,
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "502",
+            "title": "Fictional notice 502",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "503",
+            "title": "Fictional notice 503",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "504",
+            "title": "Fictional notice 504",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an unmappable route as systemwide",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 505,
+          "Header": "Fictional notice 505",
+          "Message": "Fictional notice 505",
+          "Effect": 8,
+          "Routes": [
+            7,
+            999
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        },
+        {
+          "MessageId": 506,
+          "Header": "Fictional notice 506",
+          "Message": "Fictional notice 506",
+          "Effect": 8,
+          "Routes": [
+            null
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        },
+        {
+          "MessageId": 507,
+          "Header": "Fictional notice 507",
+          "Message": "Fictional notice 507",
+          "Effect": 8,
+          "Routes": [
+            {
+              "RouteId": 7
+            }
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "505",
+            "title": "Fictional notice 505",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "506",
+            "title": "Fictional notice 506",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "507",
+            "title": "Fictional notice 507",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a midnight end date through that whole day, across a clock change",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 508,
+          "Header": "Fictional notice 508",
+          "Message": "Fictional notice 508",
+          "Effect": 8,
+          "Routes": [
+            7
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899352800000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "508",
+            "title": "Fictional notice 508",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-11T05:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an end clock earlier than the day's end through that whole day",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 509,
+          "Header": "Fictional notice 509",
+          "Message": "Fictional notice 509",
+          "Effect": 8,
+          "Routes": [
+            7
+          ],
+          "FromDate": "/Date(1898874000000-0600)/",
+          "ToDate": "/Date(1899214200000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "509",
+            "title": "Fictional notice 509",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "missing dates and effect as open ended",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": "text-id",
+          "Message": "Fictional notice text"
+        },
+        {
+          "MessageId": 510,
+          "Header": "Fictional notice 510",
+          "Message": "Fictional notice 510",
+          "Effect": null,
+          "Routes": [],
+          "FromDate": null,
+          "ToDate": null
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "text-id",
+            "title": "Fictional notice text",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "510",
+            "title": "Fictional notice 510",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a repeated identity as two notices",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 511,
+          "Header": "Fictional notice 511",
+          "Message": "Fictional notice 511",
+          "Effect": 8,
+          "Routes": [
+            7
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        },
+        {
+          "MessageId": 511,
+          "Header": "Fictional notice 511",
+          "Message": "Fictional notice 511",
+          "Effect": 8,
+          "Routes": [
+            13
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "511",
+            "title": "Fictional notice 511",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "511#2",
+            "title": "Fictional notice 511",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "routes": [
+              "13"
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": ".NET minimum and maximum dates as open bounds",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 530,
+          "Header": "Fictional notice 530",
+          "Message": "Fictional notice 530",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(253402300799999-0600)/"
+        },
+        {
+          "MessageId": 531,
+          "Header": "Fictional notice 531",
+          "Message": "Fictional notice 531",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(-62135596800000-0600)/"
+        },
+        {
+          "MessageId": 532,
+          "Header": "Fictional notice 532",
+          "Message": "Fictional notice 532",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(253402300799999+0200)/"
+        },
+        {
+          "MessageId": 533,
+          "Header": "Fictional notice 533",
+          "Message": "Fictional notice 533",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(-62135575200000-0600)/",
+          "ToDate": "/Date(253402300799999+0000)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "530",
+            "title": "Fictional notice 530",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "531",
+            "title": "Fictional notice 531",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "532",
+            "title": "Fictional notice 532",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "533",
+            "title": "Fictional notice 533",
+            "effect": 8,
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a placeholder-like year that is neither bound as unreadable",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 534,
+          "Header": "Fictional notice 534",
+          "Message": "Fictional notice 534",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(-2208967200000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "534",
+            "title": "Fictional notice 534",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "an unreadable end date as still running and incomplete",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 512,
+          "Header": "Fictional notice 512",
+          "Message": "Fictional notice 512",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "next week"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "512",
+            "title": "Fictional notice 512",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "an unreadable start date without dropping the end",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 514,
+          "Header": "Fictional notice 514",
+          "Message": "Fictional notice 514",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "514",
+            "title": "Fictional notice 514",
+            "effect": 8,
+            "stopScoped": false,
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "a reversed period as open ended and incomplete",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": 515,
+          "Header": "Fictional notice 515",
+          "Message": "Fictional notice 515",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1900216800000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "515",
+            "title": "Fictional notice 515",
+            "effect": 8,
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "routed notices as systemwide and incomplete without static routes",
+      "timeZone": "America/Chicago",
+      "routeIds": null,
+      "payload": [
+        {
+          "MessageId": 516,
+          "Header": "Fictional notice 516",
+          "Message": "Fictional notice 516",
+          "Effect": 8,
+          "Routes": [
+            7
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "516",
+            "title": "Fictional notice 516",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "a systemwide notice without static routes as complete",
+      "timeZone": "America/Chicago",
+      "routeIds": null,
+      "payload": [
+        {
+          "MessageId": 517,
+          "Header": "Fictional notice 517",
+          "Message": "Fictional notice 517",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "517",
+            "title": "Fictional notice 517",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an empty list as an unconfirmed board",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [],
+      "expected": {
+        "alerts": [],
+        "partial": true
+      }
+    },
+    {
+      "name": "byte-order marks trimmed as whitespace and next-line characters kept",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "payload": [
+        {
+          "MessageId": "\ufeff535",
+          "Header": "\ufeffFictional notice 535\ufeff",
+          "Message": "Fictional notice 535",
+          "Effect": 8,
+          "Routes": [
+            "\ufeff7"
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/",
+          "URL": "\ufeff"
+        },
+        {
+          "MessageId": 536,
+          "Header": "Fictional notice 536\u0085",
+          "Message": "Fictional notice 536\u0085",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "535",
+            "title": "Fictional notice 535",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "536",
+            "title": "Fictional notice 536\u0085",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true,
+            "expires_at": "2030-03-09T06:00:00.000Z"
+          }
+        ],
+        "partial": false
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "an error object",
+      "payload": {
+        "Message": "An error has occurred."
+      },
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ]
+    },
+    {
+      "name": "a null document",
+      "payload": null,
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ]
+    },
+    {
+      "name": "a null message",
+      "payload": [
+        null
+      ],
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ]
+    },
+    {
+      "name": "a message without an identity",
+      "payload": [
+        {
+          "Header": "Fictional notice"
+        }
+      ],
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ]
+    },
+    {
+      "name": "a blank identity",
+      "payload": [
+        {
+          "MessageId": " ",
+          "Header": "Fictional notice"
+        }
+      ],
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ]
+    },
+    {
+      "name": "a message without readable text",
+      "payload": [
+        {
+          "MessageId": 520,
+          "Header": "Fictional notice 520",
+          "Message": "Fictional notice 520",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        },
+        {
+          "MessageId": 521,
+          "Header": "<p> </p>",
+          "Message": null,
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ]
+    },
+    {
+      "name": "a numeric headline",
+      "payload": [
+        {
+          "MessageId": 522,
+          "Header": 5,
+          "Message": "Fictional notice 522",
+          "Effect": 8,
+          "Routes": [],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ]
+    },
+    {
+      "name": "routes that are not a list",
+      "payload": [
+        {
+          "MessageId": 523,
+          "Header": "Fictional notice 523",
+          "Message": "Fictional notice 523",
+          "Effect": 8,
+          "Routes": "7",
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ]
+    }
+  ]
+}

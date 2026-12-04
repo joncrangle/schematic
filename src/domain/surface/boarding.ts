@@ -94,3 +94,6 @@ export type SourceAgencyScopeLookup = () => Effect.Effect<
   Omit<SourceAgencyScope, "agencyIds" | "includedRouteIds" | "excludedRouteIds">,
   unknown
 >;
+
+/** Every stop id the agency has seeded. */
+export type NetworkStopLookup = () => Effect.Effect<readonly string[], unknown>;

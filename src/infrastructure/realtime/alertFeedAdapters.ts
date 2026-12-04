@@ -37,6 +37,7 @@ import {
   decodeValidatedGtfsRealtimeJsonAlerts,
 } from "./gtfsRealtimeJsonDecoder";
 import { normalizeVendorJsonAlerts } from "./vendorJsonAlerts";
+import { normalizeInfoPointPublicMessages } from "./infoPointPublicMessages";
 import { decodeGenericJsonAlertFeed } from "./genericJsonAlertDecoder";
 import { decodeRssAlertFeed } from "./rssAlertDecoder";
 import { logger } from "~/infrastructure/logging/logger";
@@ -534,6 +535,22 @@ function reuseJsonResponse(document: JsonAlertDocument, now: number): JsonAlertD
   return { ...document, feed: refreshReusedFeed(document.feed, now) };
 }
 
+/** Seeded route IDs, or undefined so a caller widens notices rather than dropping them. */
+function staticRouteIds(ctx: AlertFeedContext) {
+  if (!ctx.getSourceAgencyScope) return Effect.succeed(undefined);
+  return ctx.getSourceAgencyScope().pipe(
+    Effect.map((scope): ReadonlySet<string> | undefined => scope.routeIds),
+    Effect.catch((cause) =>
+      Effect.sync(() => {
+        logger.warn(`${ctx.agencyId} alert routes unavailable`, {
+          cause: cause instanceof Error ? cause.message : String(cause),
+        });
+        return undefined;
+      }),
+    ),
+  );
+}
+
 const jsonAdapter = (
   source: AlertSource,
   ctx: AlertFeedContext,
@@ -667,6 +684,33 @@ const jsonAdapter = (
         ),
     });
   }
+  if (source.parser === "infopoint-public-messages") {
+    return fetchOneAlertFeed(ctx, {
+      url,
+      auth: source.auth,
+      devProxyPrefix: source.devProxyPrefix,
+      format: "json",
+      validateCached: isJsonAlertDocument,
+      onResponse: applyJsonResponse,
+      onNotModified: reuseJsonResponse,
+      decode: (bytes) =>
+        Effect.gen(function* () {
+          const payload: unknown = yield* Effect.try(() => JSON.parse(decodeAlertText(bytes)));
+          const routeIds = yield* staticRouteIds(ctx);
+          const notices = yield* Effect.try(() =>
+            normalizeInfoPointPublicMessages(payload, { timeZone: ctx.timeZone, routeIds }),
+          );
+          const feed = yield* decodeGenericJsonAlertFeed(notices.alerts, ctx.now(), {
+            language: source.language ?? ctx.agencyLocale ?? ctx.locale,
+            sourceScope: source.url,
+          });
+          return { feed, incomplete: notices.partial };
+        }).pipe(
+          Effect.mapError((cause) => alertError(ctx, url, "Invalid InfoPoint messages", cause)),
+        ),
+      source: url,
+    }).pipe(Effect.map((document) => document.feed));
+  }
   return fetchOneAlertFeed(ctx, {
     url,
     auth: source.auth,
@@ -763,12 +807,19 @@ const rssAdapter = (
   });
 };
 
+/** Sources whose zero-alert read proves nothing, so it never reads as a clear board. */
+export function readsEmptyAsStale(source: AlertSource): boolean {
+  return source.type === "json"
+    ? source.parser === "infopoint-public-messages"
+    : source.type === "gtfs-rt" && source.emptyIsStale === true;
+}
+
 /**
  * A source that declares `emptyIsStale` always publishes a standing alert, so a
  * feed with none is a stub or a failure and the board is stale, never clear.
  */
 function applyEmptyFeedFreshness(feed: DecodedFeed, source: AlertSource): DecodedFeed {
-  return source.type === "gtfs-rt" && source.emptyIsStale === true && feed.alerts.length === 0
+  return readsEmptyAsStale(source) && feed.alerts.length === 0
     ? { ...feed, partial: true, stale: true }
     : feed;
 }

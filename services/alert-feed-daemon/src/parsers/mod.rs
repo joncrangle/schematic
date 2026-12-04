@@ -7,6 +7,7 @@ pub mod generic_json;
 pub mod ghd_news;
 pub mod gtfs_relay;
 pub mod heading_notices;
+pub mod infopoint_messages;
 pub mod news_flash_notices;
 pub mod opencities_notices;
 pub mod route_accordion_alerts;

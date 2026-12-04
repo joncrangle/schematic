@@ -7791,6 +7791,140 @@
         }
       }
     },
+    "ryde-racine": {
+      "sourceHash": "e510da7629f0975eff2fd0e18e554296ad5aca43dd20f0afcb535ae005f47c55",
+      "generation": "4ab78ce35024be4e1ed89ba05e612c86095a62500262aefe419f3461a7dbecde",
+      "trips": {
+        "0": {
+          "hash": "a3261114347233f612f6a35a269c97f38d48782923cbca0bf39dc10a97bf9089",
+          "bytes": 277
+        },
+        "1": {
+          "hash": "46027bfccdc9f02e0a72a06edb14fdca1276922eba20ad78f2b692c17df5e513",
+          "bytes": 235
+        },
+        "2": {
+          "hash": "3e2b502951d25479011a2a6470a4bc209444356bdf5fb434b43fd0c3bcdcef0b",
+          "bytes": 300
+        },
+        "3": {
+          "hash": "09bc7dfde0743f111c2995b10732746140d3711800fd1fd378d1343f55994d6c",
+          "bytes": 304
+        },
+        "4": {
+          "hash": "340b6a64991d4c1b3c06690fe237e3de1e3757f2af549c1abf7c959c97790be7",
+          "bytes": 233
+        },
+        "5": {
+          "hash": "f49fd39e70d20a330f9c85a7bc2e91390c725d6bd64602aab5310d54f909f367",
+          "bytes": 287
+        },
+        "6": {
+          "hash": "563c3542c0e3da95daf085dd452671b2a31a47c4c96b5445f54b3c41a75aaad8",
+          "bytes": 258
+        },
+        "7": {
+          "hash": "67a1a0132d7cc2f141df65dcfdb8fea555ff78a0fd7236ccc527a948f97d9acc",
+          "bytes": 271
+        },
+        "8": {
+          "hash": "44287e7d64a9bf3390978a12296a13ff6d084088c84c42b83d7ff1cc8034b700",
+          "bytes": 279
+        },
+        "9": {
+          "hash": "1053d0ea7e5e97f2c1164accecf1b30a90cbbd647b586f0e2d3eef034621ad67",
+          "bytes": 282
+        },
+        "10": {
+          "hash": "772363d865615265640eceaa3430c7847ae988838b18570e72d7e27f27d237b3",
+          "bytes": 241
+        },
+        "11": {
+          "hash": "66121f82ecf4a35b0145a2ee86b6494356b4b11676db7758fb15a44c71c6a6cf",
+          "bytes": 220
+        },
+        "12": {
+          "hash": "deb05f9f4eb62b2f32dc83ba99eaa9651c28798fd474981bb02b824ecbd6f22e",
+          "bytes": 305
+        },
+        "13": {
+          "hash": "3266ac1616ce697076abb979fa3fa19fb589a2b4ae5d33de7cbff5df4ed37db0",
+          "bytes": 273
+        },
+        "14": {
+          "hash": "b62d0a074e6704ceeef2f1c812b43d83fb2d2f5f356fdfdb0041282ecb32ae54",
+          "bytes": 257
+        },
+        "15": {
+          "hash": "8effa50cd7b9345846279bcbb999a42c670d99f187da3628050dd84098ae5c47",
+          "bytes": 259
+        },
+        "16": {
+          "hash": "60f31697864a5f1b15f0039110b975fe2a80f232a2628b6ce27c98825b632b3d",
+          "bytes": 294
+        },
+        "17": {
+          "hash": "d4195e7507f3b14c02ed5c0e3d8e703f917653c57e34d843d61b95c01ef66b1e",
+          "bytes": 222
+        },
+        "18": {
+          "hash": "3f3157e475040f8b0d5304d44ceecbc7721dadd04c93b5e39b56c73bfd9cff51",
+          "bytes": 278
+        },
+        "19": {
+          "hash": "377aab629fe9c74c4b1b1a56a424f9610efe967decf6ec364b9464ab2b2a376d",
+          "bytes": 278
+        },
+        "20": {
+          "hash": "7ab80682cf4d7c3c245b073365c9c529fad9eaa6de7a0e827f9d63814c55a529",
+          "bytes": 273
+        },
+        "21": {
+          "hash": "ef671cd44fee6123d68d28d8ee7aa08069edc976cff22712a70445df6f502c75",
+          "bytes": 291
+        },
+        "22": {
+          "hash": "c3328aec5b322fb0c89acf2a9a8d16a83f54b0830a1f25522d061adc48b9d84e",
+          "bytes": 272
+        },
+        "23": {
+          "hash": "a8c908a1b44b9aed6b419f7c88a3456204ede93c9b52bd38b86ab55581c9a472",
+          "bytes": 244
+        },
+        "24": {
+          "hash": "0a1e5b80d0f8abc7a18ee657a4088b05d7da13d0e1cdb5663850f437dd232f22",
+          "bytes": 220
+        },
+        "25": {
+          "hash": "02fb288694b629f482d239a704bbc94ed4fb07aefd8246fa92a00b13500ed239",
+          "bytes": 249
+        },
+        "26": {
+          "hash": "ae6885534366550aa640d21dc7fb770e04d50ff45754fae69817d24ecbac8919",
+          "bytes": 263
+        },
+        "27": {
+          "hash": "8f2c765daed0d4cd89b7c555a2ab3609b2f85ff2417a006ce3a004cab982cb3a",
+          "bytes": 280
+        },
+        "28": {
+          "hash": "abf4dba9d86c647dd919319828b525ac5fc7c539da8446448baf9c98ba8ab820",
+          "bytes": 267
+        },
+        "29": {
+          "hash": "365efcc56bd373fb9803d71431deb79d428fc6eb0a04f511ea1c82b6fe8b5807",
+          "bytes": 241
+        },
+        "30": {
+          "hash": "022e1ddc28faf56c350560470198a0017838506e50075b9a431a58b703ce40a0",
+          "bytes": 221
+        },
+        "31": {
+          "hash": "b8fe9f5009760321ab75b8492a1d5620eef10910d45de807c4544e6b7f1552c9",
+          "bytes": 304
+        }
+      }
+    },
     "saguenay": {
       "sourceHash": "40ac9000433c54d0b61ef711794eba895d68251d17326e70e830c958b68093d9",
       "generation": "5f85dfac8c59e308a00bd6642b03c97fa1b4450adf158c30776922e6caf1cd1b",
@@ -8947,6 +9081,14 @@
           "hash": "88b49d42b5de61c244db435948aeb22d6caea5a0178d59ca6a0fe7d32e813630",
           "bytes": 161
         }
+      }
+    },
+    "sportran": {
+      "sourceHash": "9a5b9012150218b385ffaa52d4c55bd0857b14ecb6a03b78eeafd7eeff3f613c",
+      "generation": "fd3121350deddce238eda3e5863ceda13186947865ce12eba905e5263118cde2",
+      "scope": {
+        "hash": "d2be7c0e541b2b367561264f5ae20dd698fbafe037eb25404118d9e2d3962c5b",
+        "bytes": 13731
       }
     },
     "spruce-grove-transit": {

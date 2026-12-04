@@ -1,8 +1,10 @@
 import { readFileSync, statSync } from "node:fs";
 import * as Effect from "effect/Effect";
 import { agencyCatalog } from "../src/agencies/agencyCatalog";
+import { createStaticAlertIdentityResolver } from "../src/infrastructure/alerts/staticAlertIdentities";
 import { isAlertSourceActive } from "../src/infrastructure/realtime/alertSourceActivity";
 import { fetchAgencyAlerts } from "../src/infrastructure/realtime/fetchAgencyAlerts";
+import catalog from "../src/generated/alert-identities.json";
 import { replayNotificationEvaluation } from "../src/services/notifications/NotificationDiagnostics";
 
 const USAGE = `Usage: bun run notifications:diagnose --subscription preferences.json --now <ISO time with offset>
@@ -97,6 +99,12 @@ async function main(): Promise<void> {
       if (url !== source.url) throw new Error("Capture does not cover this request.");
       return response.clone();
     };
+    // The checkout's generated identities, so routed notices map as they do when deployed.
+    const identities = createStaticAlertIdentityResolver({
+      catalog,
+      readAsset: async (path) =>
+        new Response(new Uint8Array(readFileSync(new URL(`../public${path}`, import.meta.url)))),
+    })(agency.manifest.id);
     snapshot = await Effect.runPromise(
       fetchAgencyAlerts({
         agencyId: agency.manifest.id,
@@ -107,6 +115,7 @@ async function main(): Promise<void> {
         manifest: agency.manifest,
         schematic: agency.schematic,
         stationIndex: agency.schematic?.stationIndex,
+        getSourceAgencyScope: identities.getSourceAgencyScope,
         hostingTarget: hosting,
       }),
     );

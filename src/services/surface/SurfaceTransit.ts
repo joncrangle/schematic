@@ -110,6 +110,13 @@ export function makeLiveSurfaceTransitLayer(
             createServerAgencyRuntime(provider, {
               fetch: ((...args: Parameters<typeof fetch>) =>
                 globalThis.fetch(...args)) as typeof fetch,
+              getNetworkStopIds: () =>
+                store.getAllRoutes().pipe(
+                  Effect.flatMap((routes) =>
+                    store.getStopsForRoutes(routes.map((route) => route.id)),
+                  ),
+                  Effect.map((stops) => stops.map((stop) => stop.id)),
+                ),
               // Static trips avoid D1's agency-wide trip expansion when the deployment carries them.
               getTripsByBlockStart: tripLookups.getTripsByBlockStart,
               getRoutesForTrips:

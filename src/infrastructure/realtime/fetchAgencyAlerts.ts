@@ -35,6 +35,7 @@ import {
   alertFeedAdapters,
   AlertFetchError,
   combineAlertFeeds,
+  readsEmptyAsStale,
   type AlertFeedContext,
 } from "./alertFeedAdapters";
 import { detectHostingTarget, type HostingTarget } from "~/infrastructure/env/hostingTarget";
@@ -309,12 +310,7 @@ export function fetchAgencyAlerts(
       !missingRequiredSource &&
       !readIncomplete &&
       combined.alerts.length === 0 &&
-      results.every(
-        (result) =>
-          result.status === "fulfilled" &&
-          result.source.type === "gtfs-rt" &&
-          result.source.emptyIsStale === true,
-      );
+      results.every((result) => result.status === "fulfilled" && readsEmptyAsStale(result.source));
     const snapshot = interpretSnapshot(combined, {
       agencyId: options.agencyId,
       now,

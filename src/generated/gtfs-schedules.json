@@ -9588,6 +9588,91 @@
         ]
       }
     },
+    "ryde-racine": {
+      "sourceHash": "e510da7629f0975eff2fd0e18e554296ad5aca43dd20f0afcb535ae005f47c55",
+      "serviceDates": {
+        "from": "20260906",
+        "to": "20271231"
+      },
+      "routes": {
+        "1": [
+          {
+            "hash": "cc19afe845ebb6563a395bf0106232bc8e0b25dff92052a5aff394cd910922e2",
+            "bytes": 91986
+          },
+          {
+            "hash": "94d4ba30d29ac2d908b8e2bae0d1e8229228c143393c4397d7fb43b62521be56",
+            "bytes": 97786
+          }
+        ],
+        "2": [
+          {
+            "hash": "aabdbe0f4bdff3fba8e7548ddb27336b95bf4e64556cd8d8b2abc0e1b353d8f9",
+            "bytes": 64194
+          }
+        ],
+        "3": [
+          {
+            "hash": "5bcb070e170c367efd67b1f902d2bfee5a23120b97a523694d77f1078248ef75",
+            "bytes": 80771
+          },
+          {
+            "hash": "43c418658fa48a42650869440cbd104f7350bad04f275b41d835076dbfa6950c",
+            "bytes": 83816
+          }
+        ],
+        "4": [
+          {
+            "hash": "a0b84311cfc643057781002c9923358f637130b30898a5d141eab1102d4e4c82",
+            "bytes": 71593
+          },
+          {
+            "hash": "6a0c311a841d057551145ffeef2e37d8e0133d24e2130fe450d059dd8cf5ee73",
+            "bytes": 70432
+          }
+        ],
+        "5": [
+          {
+            "hash": "050c78624c7a23818abdb51b9eee114d153433510c73c10d2e57c70dd6bfa8de",
+            "bytes": 67506
+          }
+        ],
+        "7": [
+          {
+            "hash": "7174dd50f7ef3982873e0c3ba75626d35bdaed5b562dc3e8afd82721961dfc7f",
+            "bytes": 70285
+          },
+          {
+            "hash": "7c58775f7203347c86e8b5c00e5acf2a3b34e7d96786f5c563306d2f08dfd597",
+            "bytes": 72909
+          }
+        ],
+        "20": [
+          {
+            "hash": "8b3bb3d0436079719c27da08dd839eb13b0567a9f9efbfca772512423b2a3a1a",
+            "bytes": 6525
+          }
+        ],
+        "27": [
+          {
+            "hash": "c863240fd61c765e3e419b9af124f3028224823a7d39253e6aebd52cf2cdf468",
+            "bytes": 11486
+          }
+        ],
+        "30": [
+          {
+            "hash": "835cde661883a13c958b4b75d8b15b7d3499bcd628353170eadf04ebcaa0277f",
+            "bytes": 7001
+          }
+        ],
+        "86": [
+          {
+            "hash": "317c5726df7b20f001feb59e0ccc802ddc505bbc8484d2a0a3fa7426a4bf3d94",
+            "bytes": 120562
+          }
+        ]
+      }
+    },
     "samtrans": {
       "sourceHash": "5b420e7ce20cec3ea4a75dfa3826521310bff775d9e7e82ed76bc24b2d67eb40",
       "serviceDates": {

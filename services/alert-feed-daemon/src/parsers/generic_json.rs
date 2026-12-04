@@ -62,6 +62,7 @@ fn alert_valid(value: &Value) -> bool {
         && alert.get("tripScoped").is_none_or(Value::is_boolean)
         && alert.get("unresolvedTrips").is_none_or(Value::is_boolean)
         && alert.get("stopScoped").is_none_or(Value::is_boolean)
+        && alert.get("agencyWide").is_none_or(Value::is_boolean)
         && alert.get("tripIds").is_none_or(|value| {
             value.as_array().is_some_and(|ids| {
                 ids.iter()

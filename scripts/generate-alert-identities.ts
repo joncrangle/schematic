@@ -32,7 +32,11 @@ export function alertIdentityNeeds(
       alerts.some(
         (source) => source.type === "gtfs-rt" && source.stopIdAliases === "static-code",
       ) ||
-      alerts.some((source) => source.type === "json" && source.parser === "i3-service-status") ||
+      alerts.some(
+        (source) =>
+          source.type === "json" &&
+          (source.parser === "i3-service-status" || source.parser === "infopoint-public-messages"),
+      ) ||
       (alerts.length > 0 && shared),
     // The JSON mapping resolves trips only to scope a shared feed.
     trips: alerts.some(

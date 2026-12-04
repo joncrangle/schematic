@@ -1,0 +1,129 @@
+{
+  "id": "ryde-racine",
+  "name": "RYDE Racine",
+  "shortName": "RYDE",
+  "serviceArea": "Racine, Wisconsin",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.6914,
+      "maxLat": 42.7653,
+      "minLon": -87.8715,
+      "maxLon": -87.7815
+    },
+    {
+      "minLat": 42.7652,
+      "maxLat": 42.7869,
+      "minLon": -87.81,
+      "maxLon": -87.7815
+    },
+    {
+      "minLat": 42.6815,
+      "maxLat": 42.6915,
+      "minLon": -87.8115,
+      "maxLon": -87.796
+    },
+    {
+      "minLat": 42.6857,
+      "maxLat": 42.6915,
+      "minLon": -87.8426,
+      "maxLon": -87.8355
+    },
+    {
+      "minLat": 42.7062,
+      "maxLat": 42.7215,
+      "minLon": -87.914,
+      "maxLon": -87.8714
+    },
+    {
+      "minLat": 42.7145,
+      "maxLat": 42.7274,
+      "minLon": -87.96,
+      "maxLon": -87.914
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Transit Center E",
+      "lat": 42.730966,
+      "lon": -87.797152
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "7", "20", "30", "86"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "RYDE Racine (City of Racine) and Connexionz",
+    "url": "https://www.ryderacine.com/",
+    "license": "Published by RYDE Racine (City of Racine) and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RYDE Racine GTFS",
+        "url": "https://racine.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "ryde-racine-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E79",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://racine.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://racine.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://racine.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://racine.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "7", "20", "27", "30", "86"],
+    "rules": [
+      {
+        "priority": 500,
+        "match": { "sourceField": "category", "sourceValue": "Service calendar" },
+        "result": { "kind": "suspension", "severity": "severe" }
+      }
+    ]
+  }
+}

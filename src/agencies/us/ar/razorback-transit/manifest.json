@@ -113,10 +113,11 @@
         "pollIntervalSeconds": 30
       },
       {
-        "kind": "trip_updates",
-        "url": "https://passio3.com/UofArkansas/passioTransit/gtfs/realtime/tripUpdates",
-        "format": "protobuf",
-        "scheduleOnlyPredictions": "drop-untracked",
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "3778",
+        "timeZone": "America/Chicago",
         "pollIntervalSeconds": 30
       }
     ]
