@@ -139,9 +139,6 @@
         "match": {
           "excludeEffects": ["ACCESSIBILITY_ISSUE"],
           "textIncludes": [
-            "suspended",
-            "suspension",
-            "suspensions",
             "route cancelled",
             "route canceled",
             "routes cancelled",
@@ -173,7 +170,8 @@
             "\\bno\\s+service\\b(?!\\s+(?:behind|along|between|(?:at|to)(?!\\s+all\\b)))",
             "\\bno\\s+(?:bus(?:es)?|stanrta|fixed[\\s-]route)(?:\\s+(?:bus|transit))?\\s+service\\b(?!\\s+(?:behind|along|between|(?:at|to)(?!\\s+all\\b)))",
             "\\broutes?\\s+\\d{1,3}[a-z]?(?:\\s*(?:,|and|&)\\s*\\d{1,3}[a-z]?)*\\s+(?:is|are|has\\s+been|have\\s+been|will\\s+be)\\s+(?:canceled|cancelled)\\b",
-            "\\broutes?\\s+\\d{1,3}[a-z]?(?:\\s*(?:,|and|&)\\s*\\d{1,3}[a-z]?)*\\s+(?:(?:is|are|will\\s+be|will)\\s+)?not\\s+(?:be\\s+)?in\\s+service\\b"
+            "\\broutes?\\s+\\d{1,3}[a-z]?(?:\\s*(?:,|and|&)\\s*\\d{1,3}[a-z]?)*\\s+(?:(?:is|are|will\\s+be|will)\\s+)?not\\s+(?:be\\s+)?in\\s+service\\b",
+            "(?<!\\bstops?\\b(?:(?!\\broutes?\\b|\\bservice\\b)[^.]){0,60})\\bsuspen(?:ded|sions?)\\b"
           ]
         },
         "result": {
@@ -238,7 +236,13 @@
         "priority": 30,
         "match": {
           "excludeEffects": ["NO_SERVICE"],
-          "textIncludes": ["no service", "no bus service", "reduced service"]
+          "textIncludes": [
+            "no service",
+            "no bus service",
+            "reduced service",
+            "suspended",
+            "suspension"
+          ]
         },
         "result": {
           "kind": "delay",
