@@ -3693,6 +3693,140 @@
         }
       }
     },
+    "iowa-city-transit": {
+      "sourceHash": "8086564cf6a8072bef1db61db5cffe2f99d38fb84ed2060fdb22cccae13e7bd8",
+      "generation": "b309c2c93514911abf0727d8ef3abbfbc068a3138ce421f6c233dbd36c2a1632",
+      "trips": {
+        "0": {
+          "hash": "fcecceeb6211e7a11a8b65579c43a59683ffc8f50bd00dc0ccbd4ecd1c78a254",
+          "bytes": 312
+        },
+        "1": {
+          "hash": "66564bf70234ddcb25ebaa5b71af4805bd2307f5a78f4a92d653387942a09690",
+          "bytes": 250
+        },
+        "2": {
+          "hash": "f64bb29f83075752fa448fa5ffd547a3da7369c27ae0874f170980851004fe52",
+          "bytes": 269
+        },
+        "3": {
+          "hash": "747c2d16d50f26b484d1a0aca82e7e184110f4e37c65e507b7abe574a4471632",
+          "bytes": 295
+        },
+        "4": {
+          "hash": "22d6265bfbec6d91c97733025b88bcd36873e08c2083f77589382df73085fc7b",
+          "bytes": 257
+        },
+        "5": {
+          "hash": "f43d7fcf8397eccdb1bd82e6836a148a3e05a6d7e99092748912b01595aa94b0",
+          "bytes": 317
+        },
+        "6": {
+          "hash": "bcf163de0f9620fb554f889f2f89bbabf52f6cfc0356d1ad5890b21e5b88422f",
+          "bytes": 330
+        },
+        "7": {
+          "hash": "b41832c75bcb3ef7895a9a9f29a622f1dd4816501b16e4dea7988d8d12e36c0f",
+          "bytes": 313
+        },
+        "8": {
+          "hash": "94c3f49797d4c4293f7939fc685fdb029d13a8d10b7437315b59af09c5b6a799",
+          "bytes": 237
+        },
+        "9": {
+          "hash": "be574af79706d2ef6ee5fb089940d7aa01c296943c9261aac59220eb1d6f1425",
+          "bytes": 244
+        },
+        "10": {
+          "hash": "88fe873bc9fad0e3fb09d0b1791caf518c28bfc20f933783b117a3eee225d90f",
+          "bytes": 278
+        },
+        "11": {
+          "hash": "7ba243e4cfe2e270d77a741b608e8c29aba5335f36a71cc4900ca35022dea7fe",
+          "bytes": 271
+        },
+        "12": {
+          "hash": "f1af19662755971e545ab39c7cc7e959ef3b2b12b1c9d02920b86607f699d020",
+          "bytes": 332
+        },
+        "13": {
+          "hash": "d29852c9bd9815f97fff8f4c3c40191e3111709262d31bd19c9eaa1b7f8e7378",
+          "bytes": 231
+        },
+        "14": {
+          "hash": "c22927d78ec6033db8cfafcafd91238d19571609ccfdcbd4bfbb369b3407058b",
+          "bytes": 264
+        },
+        "15": {
+          "hash": "b15a2c0815520a802ff88eed53049d807ceb52e71d348f7d3db90da0e61657c8",
+          "bytes": 291
+        },
+        "16": {
+          "hash": "0e1d995d9090c17d6d5b5a459fc46607d581804c01a5520719e8bd9894586f29",
+          "bytes": 257
+        },
+        "17": {
+          "hash": "56098a9fabb25d175eb91d8c487103e4e8baee38b585dca5cf398150354c4820",
+          "bytes": 281
+        },
+        "18": {
+          "hash": "0fcde2135ce97aac41ede71bf93f395856c5478abf42c43d2a31edde226e6cb2",
+          "bytes": 312
+        },
+        "19": {
+          "hash": "933371970706f71938d44e3cc474633aec9a28df7f5883d64066a4a240811358",
+          "bytes": 368
+        },
+        "20": {
+          "hash": "44e5b8723502c7188973a075fddccf86d62f5ac9ace4871c807a1261f87dc01d",
+          "bytes": 271
+        },
+        "21": {
+          "hash": "207e5c118b2096faf2eac14d26f8e59780dd1cd9330d1888e0e709eb3beb8398",
+          "bytes": 271
+        },
+        "22": {
+          "hash": "952a38611d20f354b793bc69a9ff98827aa70331ab894e0dee2d099b02b163bc",
+          "bytes": 271
+        },
+        "23": {
+          "hash": "cb40d9b243a336beddcf86616c121814457aa84303220cd6d45952198b0c05d4",
+          "bytes": 277
+        },
+        "24": {
+          "hash": "9f44d01a80cfc6cd016ebef394ab1bb2d008d0c7db364004b3e6659c7c193179",
+          "bytes": 245
+        },
+        "25": {
+          "hash": "49c6c5f0cea4676703d5b1651bcf9b607755207feb172ea959659116f14c1085",
+          "bytes": 344
+        },
+        "26": {
+          "hash": "97c960d87293f4ebe24c57458b3fecd56db56b6207fb2c8161397f3e5f89658b",
+          "bytes": 224
+        },
+        "27": {
+          "hash": "cd7920a0e635264f2402f5162db20a600808533504ad29cdcdada4d270b7e960",
+          "bytes": 218
+        },
+        "28": {
+          "hash": "cdf480133145d496095def34a8b9ccaf6da8368cf17897de36c5956681527391",
+          "bytes": 310
+        },
+        "29": {
+          "hash": "2e1e3affb0875916d8c20bc5c7d90f96e8ba212f049df12987cafb8549f758da",
+          "bytes": 298
+        },
+        "30": {
+          "hash": "6c8050c67e5581792afdda34b90c6672bd63ca2150355665e0ff669f1c846803",
+          "bytes": 299
+        },
+        "31": {
+          "hash": "29ad818ac71e20fa32c484d7366a7e02b2c965850a389054be825953a231c073",
+          "bytes": 321
+        }
+      }
+    },
     "kelowna": {
       "sourceHash": "68f3f011a6a68c8a81616eb86a9ab3cb3ae9b0e6020b8618af4219d19cfc2a6e",
       "generation": "9fcb13dbae7d46bd3376a53105112e17a302c26a516b515a0bf88f20dfb7e30f",

@@ -1,0 +1,1423 @@
+{
+  "viewBoxWidth": 2000,
+  "viewBoxHeight": 1300,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 South Iowa City",
+      "color": "#EFFF14",
+      "points": [
+        {
+          "x": 800,
+          "y": 596
+        },
+        {
+          "x": 804,
+          "y": 596
+        },
+        {
+          "x": 894,
+          "y": 686
+        },
+        {
+          "x": 960,
+          "y": 752
+        },
+        {
+          "x": 960,
+          "y": 1000
+        },
+        {
+          "x": 1040,
+          "y": 1080
+        },
+        {
+          "x": 1500,
+          "y": 1080
+        },
+        {
+          "x": 1540,
+          "y": 1040
+        },
+        {
+          "x": 1600,
+          "y": 1040
+        },
+        {
+          "x": 1640,
+          "y": 1080
+        },
+        {
+          "x": 1600,
+          "y": 1120
+        },
+        {
+          "x": 1540,
+          "y": 1120
+        },
+        {
+          "x": 1500,
+          "y": 1080
+        },
+        {
+          "x": 1040,
+          "y": 1080
+        },
+        {
+          "x": 960,
+          "y": 1000
+        },
+        {
+          "x": 960,
+          "y": 752
+        },
+        {
+          "x": 894,
+          "y": 686
+        },
+        {
+          "x": 804,
+          "y": 596
+        },
+        {
+          "x": 800,
+          "y": 596
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Court Street",
+      "color": "#9E674F",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 1640,
+          "y": 600
+        },
+        {
+          "x": 1680,
+          "y": 560
+        },
+        {
+          "x": 1760,
+          "y": 560
+        },
+        {
+          "x": 1800,
+          "y": 600
+        },
+        {
+          "x": 1760,
+          "y": 640
+        },
+        {
+          "x": 1680,
+          "y": 640
+        },
+        {
+          "x": 1640,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "3A",
+      "name": "3A Eastside Loop",
+      "color": "#5C1737",
+      "points": [
+        {
+          "x": 1170,
+          "y": 880
+        },
+        {
+          "x": 1170,
+          "y": 670
+        },
+        {
+          "x": 1400,
+          "y": 440
+        },
+        {
+          "x": 1480,
+          "y": 440
+        },
+        {
+          "x": 1540,
+          "y": 500
+        },
+        {
+          "x": 1540,
+          "y": 692
+        },
+        {
+          "x": 1480,
+          "y": 752
+        },
+        {
+          "x": 1298,
+          "y": 752
+        },
+        {
+          "x": 1170,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "3P",
+      "name": "3P Eastside Loop",
+      "color": "#5C1737",
+      "points": [
+        {
+          "x": 1400,
+          "y": 440
+        },
+        {
+          "x": 1300,
+          "y": 540
+        },
+        {
+          "x": 1300,
+          "y": 800
+        },
+        {
+          "x": 1340,
+          "y": 840
+        },
+        {
+          "x": 1480,
+          "y": 840
+        },
+        {
+          "x": 1540,
+          "y": 780
+        },
+        {
+          "x": 1540,
+          "y": 500
+        },
+        {
+          "x": 1480,
+          "y": 440
+        },
+        {
+          "x": 1400,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Lower Muscatine",
+      "color": "#FF3D51",
+      "points": [
+        {
+          "x": 800,
+          "y": 604
+        },
+        {
+          "x": 886,
+          "y": 690
+        },
+        {
+          "x": 1076,
+          "y": 880
+        },
+        {
+          "x": 1250,
+          "y": 880
+        },
+        {
+          "x": 1310,
+          "y": 940
+        },
+        {
+          "x": 1350,
+          "y": 940
+        },
+        {
+          "x": 1380,
+          "y": 970
+        },
+        {
+          "x": 1350,
+          "y": 1000
+        },
+        {
+          "x": 1310,
+          "y": 1000
+        },
+        {
+          "x": 1280,
+          "y": 970
+        },
+        {
+          "x": 1310,
+          "y": 940
+        },
+        {
+          "x": 1250,
+          "y": 880
+        },
+        {
+          "x": 1076,
+          "y": 880
+        },
+        {
+          "x": 886,
+          "y": 690
+        },
+        {
+          "x": 800,
+          "y": 604
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Peninsula",
+      "color": "#DBA7D8",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 250
+        },
+        {
+          "x": 750,
+          "y": 200
+        },
+        {
+          "x": 560,
+          "y": 200
+        },
+        {
+          "x": 520,
+          "y": 160
+        },
+        {
+          "x": 480,
+          "y": 160
+        },
+        {
+          "x": 440,
+          "y": 200
+        },
+        {
+          "x": 480,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 240
+        },
+        {
+          "x": 560,
+          "y": 200
+        },
+        {
+          "x": 750,
+          "y": 200
+        },
+        {
+          "x": 800,
+          "y": 250
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7 North Dodge",
+      "color": "#06992B",
+      "points": [
+        {
+          "x": 808,
+          "y": 600
+        },
+        {
+          "x": 808,
+          "y": 480
+        },
+        {
+          "x": 1088,
+          "y": 200
+        },
+        {
+          "x": 1260,
+          "y": 200
+        },
+        {
+          "x": 1300,
+          "y": 160
+        },
+        {
+          "x": 1340,
+          "y": 160
+        },
+        {
+          "x": 1380,
+          "y": 200
+        },
+        {
+          "x": 1340,
+          "y": 240
+        },
+        {
+          "x": 1300,
+          "y": 240
+        },
+        {
+          "x": 1260,
+          "y": 200
+        },
+        {
+          "x": 1088,
+          "y": 200
+        },
+        {
+          "x": 808,
+          "y": 480
+        },
+        {
+          "x": 808,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 Oakcrest",
+      "color": "#CC0029",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 580,
+          "y": 660
+        },
+        {
+          "x": 500,
+          "y": 660
+        },
+        {
+          "x": 470,
+          "y": 690
+        },
+        {
+          "x": 500,
+          "y": 720
+        },
+        {
+          "x": 580,
+          "y": 720
+        },
+        {
+          "x": 610,
+          "y": 690
+        },
+        {
+          "x": 580,
+          "y": 660
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9 Towncrest",
+      "color": "#F2371B",
+      "points": [
+        {
+          "x": 800,
+          "y": 612
+        },
+        {
+          "x": 1060,
+          "y": 612
+        },
+        {
+          "x": 1208,
+          "y": 760
+        },
+        {
+          "x": 1580,
+          "y": 760
+        },
+        {
+          "x": 1620,
+          "y": 720
+        },
+        {
+          "x": 1680,
+          "y": 720
+        },
+        {
+          "x": 1720,
+          "y": 760
+        },
+        {
+          "x": 1680,
+          "y": 800
+        },
+        {
+          "x": 1620,
+          "y": 800
+        },
+        {
+          "x": 1580,
+          "y": 760
+        },
+        {
+          "x": 1208,
+          "y": 760
+        },
+        {
+          "x": 1060,
+          "y": 612
+        },
+        {
+          "x": 800,
+          "y": 612
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10 West Iowa City",
+      "color": "#FFA319",
+      "points": [
+        {
+          "x": 800,
+          "y": 588
+        },
+        {
+          "x": 740,
+          "y": 588
+        },
+        {
+          "x": 612,
+          "y": 460
+        },
+        {
+          "x": 240,
+          "y": 460
+        },
+        {
+          "x": 180,
+          "y": 520
+        },
+        {
+          "x": 180,
+          "y": 640
+        },
+        {
+          "x": 240,
+          "y": 700
+        },
+        {
+          "x": 130,
+          "y": 810
+        },
+        {
+          "x": 100,
+          "y": 810
+        },
+        {
+          "x": 60,
+          "y": 850
+        },
+        {
+          "x": 60,
+          "y": 890
+        },
+        {
+          "x": 100,
+          "y": 930
+        },
+        {
+          "x": 130,
+          "y": 930
+        },
+        {
+          "x": 170,
+          "y": 890
+        },
+        {
+          "x": 170,
+          "y": 850
+        },
+        {
+          "x": 130,
+          "y": 810
+        },
+        {
+          "x": 240,
+          "y": 700
+        },
+        {
+          "x": 180,
+          "y": 640
+        },
+        {
+          "x": 180,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 460
+        },
+        {
+          "x": 612,
+          "y": 460
+        },
+        {
+          "x": 740,
+          "y": 588
+        },
+        {
+          "x": 800,
+          "y": 588
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "11 Rochester",
+      "color": "#9C775F",
+      "points": [
+        {
+          "x": 800,
+          "y": 592
+        },
+        {
+          "x": 900,
+          "y": 592
+        },
+        {
+          "x": 1052,
+          "y": 440
+        },
+        {
+          "x": 1520,
+          "y": 440
+        },
+        {
+          "x": 1560,
+          "y": 400
+        },
+        {
+          "x": 1680,
+          "y": 400
+        },
+        {
+          "x": 1720,
+          "y": 440
+        },
+        {
+          "x": 1680,
+          "y": 480
+        },
+        {
+          "x": 1560,
+          "y": 480
+        },
+        {
+          "x": 1520,
+          "y": 440
+        },
+        {
+          "x": 1052,
+          "y": 440
+        },
+        {
+          "x": 900,
+          "y": 592
+        },
+        {
+          "x": 800,
+          "y": 592
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 Highway 1",
+      "color": "#128020",
+      "points": [
+        {
+          "x": 794,
+          "y": 600
+        },
+        {
+          "x": 794,
+          "y": 660
+        },
+        {
+          "x": 654,
+          "y": 800
+        },
+        {
+          "x": 500,
+          "y": 800
+        },
+        {
+          "x": 460,
+          "y": 800
+        },
+        {
+          "x": 420,
+          "y": 760
+        },
+        {
+          "x": 420,
+          "y": 600
+        },
+        {
+          "x": 380,
+          "y": 560
+        },
+        {
+          "x": 280,
+          "y": 560
+        },
+        {
+          "x": 240,
+          "y": 600
+        },
+        {
+          "x": 240,
+          "y": 760
+        },
+        {
+          "x": 280,
+          "y": 800
+        },
+        {
+          "x": 500,
+          "y": 800
+        },
+        {
+          "x": 654,
+          "y": 800
+        },
+        {
+          "x": 794,
+          "y": 660
+        },
+        {
+          "x": 794,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "13 South Gilbert",
+      "color": "#454545",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 1100
+        },
+        {
+          "x": 760,
+          "y": 1140
+        },
+        {
+          "x": 800,
+          "y": 1180
+        },
+        {
+          "x": 840,
+          "y": 1140
+        },
+        {
+          "x": 800,
+          "y": 1100
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-interchange",
+      "name": "Downtown Interchange",
+      "x": 800,
+      "y": 600,
+      "lines": ["1", "2", "5", "6", "13", "12", "9", "8", "7", "11", "10"],
+      "label": {
+        "x": 778,
+        "y": 630,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "court-street-transportation-center",
+      "name": "Court Street Transportation Center",
+      "x": 890,
+      "y": 690,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 908,
+        "y": 690,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walker-circle",
+      "name": "Walker Circle & Moses Bloom Ln",
+      "x": 440,
+      "y": 200,
+      "lines": ["6"],
+      "label": {
+        "x": 422,
+        "y": 200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "highlander-hotel",
+      "name": "The Highlander Hotel",
+      "x": 1380,
+      "y": 200,
+      "lines": ["7"],
+      "label": {
+        "x": 1398,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rochester-ave-regina",
+      "name": "Regina Education Center",
+      "x": 1400,
+      "y": 440,
+      "lines": ["11", "3A", "3P"],
+      "label": {
+        "x": 1390,
+        "y": 412,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "scott-blvd-washington-st",
+      "name": "Scott Blvd & Washington St",
+      "x": 1720,
+      "y": 440,
+      "lines": ["11"],
+      "label": {
+        "x": 1738,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "iowa-city-high-school",
+      "name": "Iowa City High School",
+      "x": 1300,
+      "y": 540,
+      "lines": ["3A", "3P"],
+      "label": {
+        "x": 1280,
+        "y": 538,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "court-st-trail",
+      "name": "Court St @ Court St Trail",
+      "x": 1540,
+      "y": 600,
+      "lines": ["2", "3A", "3P"],
+      "label": {
+        "x": 1522,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ashford-york",
+      "name": "Ashford Place & York Place",
+      "x": 1800,
+      "y": 600,
+      "lines": ["2"],
+      "label": {
+        "x": 1818,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "william-st-towncrest",
+      "name": "Towncrest Medical Offices",
+      "x": 1300,
+      "y": 760,
+      "lines": ["9", "3A", "3P"],
+      "label": {
+        "x": 1318,
+        "y": 792,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "village-green-muscatine",
+      "name": "Village Green Blvd & Muscatine Ave",
+      "x": 1720,
+      "y": 760,
+      "lines": ["9"],
+      "label": {
+        "x": 1738,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "iowa-city-marketplace",
+      "name": "Iowa City Marketplace",
+      "x": 1170,
+      "y": 880,
+      "lines": ["5", "3A"],
+      "label": {
+        "x": 1170,
+        "y": 910,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fairmeadows-hollywood",
+      "name": "Fairmeadows Blvd & Hollywood Blvd",
+      "x": 1350,
+      "y": 1000,
+      "lines": ["5"],
+      "label": {
+        "x": 1350,
+        "y": 1030,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "heinz-rd-scott-blvd",
+      "name": "Heinz Rd & Scott Blvd",
+      "x": 1640,
+      "y": 1080,
+      "lines": ["1"],
+      "label": {
+        "x": 1658,
+        "y": 1080,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mccollister-riverside",
+      "name": "McCollister Blvd & Riverside Dr",
+      "x": 800,
+      "y": 1180,
+      "lines": ["13"],
+      "label": {
+        "x": 800,
+        "y": 1210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 580,
+      "y": 800,
+      "lines": ["12"],
+      "label": {
+        "x": 580,
+        "y": 826,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westwinds-melrose",
+      "name": "Westwinds Dr & Melrose Ave",
+      "x": 420,
+      "y": 600,
+      "lines": ["12"],
+      "label": {
+        "x": 438,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walden-plaza",
+      "name": "Walden Plaza",
+      "x": 240,
+      "y": 700,
+      "lines": ["10", "12"],
+      "label": {
+        "x": 258,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodside-greenwood",
+      "name": "Woodside Pl & Greenwood Dr",
+      "x": 470,
+      "y": 690,
+      "lines": ["8"],
+      "label": {
+        "x": 540,
+        "y": 746,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ui-main-hospital",
+      "name": "UI Main Hospital",
+      "x": 480,
+      "y": 460,
+      "lines": ["10"],
+      "label": {
+        "x": 480,
+        "y": 434,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wild-prairie-el-paso",
+      "name": "Wild Prairie Dr & El Paso Dr",
+      "x": 100,
+      "y": 930,
+      "lines": ["10"],
+      "label": {
+        "x": 130,
+        "y": 956,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["downtown-interchange", "heinz-rd-scott-blvd", "court-street-transportation-center"],
+    "2": ["downtown-interchange", "court-st-trail", "ashford-york"],
+    "3A": [
+      "iowa-city-marketplace",
+      "iowa-city-high-school",
+      "rochester-ave-regina",
+      "court-st-trail",
+      "william-st-towncrest"
+    ],
+    "3P": [
+      "rochester-ave-regina",
+      "iowa-city-high-school",
+      "william-st-towncrest",
+      "court-st-trail"
+    ],
+    "5": [
+      "downtown-interchange",
+      "court-street-transportation-center",
+      "iowa-city-marketplace",
+      "fairmeadows-hollywood"
+    ],
+    "6": ["downtown-interchange", "walker-circle"],
+    "7": ["downtown-interchange", "highlander-hotel"],
+    "8": ["downtown-interchange", "woodside-greenwood"],
+    "9": ["downtown-interchange", "william-st-towncrest", "village-green-muscatine"],
+    "10": ["downtown-interchange", "ui-main-hospital", "walden-plaza", "wild-prairie-el-paso"],
+    "11": ["downtown-interchange", "rochester-ave-regina", "scott-blvd-washington-st"],
+    "12": ["downtown-interchange", "walmart", "westwinds-melrose", "walden-plaza"],
+    "13": ["downtown-interchange", "mccollister-riverside"]
+  },
+  "stationAliases": {
+    "Court St & Dubuque St": "court-street-transportation-center",
+    "Lower Muscatine Ave @ Iowa City Marketplace": "iowa-city-marketplace",
+    "Sycamore St @ Sycamore Mall Entrance": "iowa-city-marketplace",
+    "Hollywood Blvd & Fairmeadows Blvd": "fairmeadows-hollywood",
+    "Mormon Trek Blvd & Cameron Way": "walden-plaza",
+    "Mormon Trek Blvd & Cameron Way @ Walden Plaza": "walden-plaza",
+    "Hawkins Dr @ UI Main Hospital, Kinnick Stadium": "ui-main-hospital",
+    "William St @ Towncrest Medical Offices": "william-st-towncrest",
+    "Rochester Ave @ Regina Education Center": "rochester-ave-regina"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 928,
+      "y": 900,
+      "color": "#EFFF14",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1080,
+      "y": 568,
+      "color": "#9E674F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3A",
+      "num": "3A",
+      "x": 1138,
+      "y": 790,
+      "color": "#5C1737",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3P",
+      "num": "3P",
+      "x": 1410,
+      "y": 870,
+      "color": "#5C1737",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 1042,
+      "y": 806,
+      "color": "#FF3D51",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 768,
+      "y": 400,
+      "color": "#DBA7D8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 974,
+      "y": 362,
+      "color": "#06992B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 560,
+      "y": 630,
+      "color": "#CC0029",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 1112,
+      "y": 710,
+      "color": "#F2371B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 300,
+      "y": 428,
+      "color": "#FFA319",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 1130,
+      "y": 470,
+      "color": "#9C775F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 702,
+      "y": 708,
+      "color": "#128020",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 768,
+      "y": 950,
+      "color": "#454545",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1990,
+      "minY": 110,
+      "maxY": 1240
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -91.5988,
+    "refLonEast": -91.4689,
+    "refXWest": 100,
+    "refXEast": 1800,
+    "refLatNorth": 41.6891,
+    "refLatSouth": 41.628,
+    "refYNorth": 150,
+    "refYSouth": 1180
+  },
+  "stationIndex": [
+    {
+      "id": "2534281",
+      "schematicId": "ashford-york",
+      "name": "Ashford Place & York Place",
+      "lat": 41.662209,
+      "lon": -91.468853,
+      "lines": ["2"],
+      "platformIds": ["2534281"],
+      "departureRouteIds": ["5271"]
+    },
+    {
+      "id": "court-st-trail",
+      "schematicId": "court-st-trail",
+      "name": "Court St @ Court St Trail",
+      "lat": 41.656968,
+      "lon": -91.476535,
+      "lines": ["2", "3A", "3P"],
+      "platformIds": ["6532172", "6532175"],
+      "departureRouteIds": ["5271", "5287", "5288"]
+    },
+    {
+      "id": "court-street-transportation-center",
+      "schematicId": "court-street-transportation-center",
+      "name": "Court Street Transportation Center",
+      "lat": 41.65659,
+      "lon": -91.533533,
+      "lines": ["1", "5"],
+      "platformIds": ["2534055", "2534056", "2534057"],
+      "departureRouteIds": ["5237", "5272"]
+    },
+    {
+      "id": "downtown-interchange",
+      "schematicId": "downtown-interchange",
+      "name": "Downtown Interchange",
+      "lat": 41.660146,
+      "lon": -91.53556,
+      "lines": ["1", "10", "11", "12", "13", "2", "5", "6", "7", "8", "9"],
+      "platformIds": ["2534044", "2534045"],
+      "departureRouteIds": [
+        "5237",
+        "5271",
+        "5272",
+        "5273",
+        "5274",
+        "5275",
+        "5276",
+        "5286",
+        "5290",
+        "5291",
+        "5292"
+      ]
+    },
+    {
+      "id": "fairmeadows-hollywood",
+      "schematicId": "fairmeadows-hollywood",
+      "name": "Fairmeadows Blvd & Hollywood Blvd",
+      "lat": 41.638275,
+      "lon": -91.503863,
+      "lines": ["5"],
+      "platformIds": ["2534594", "6775066"],
+      "departureRouteIds": ["5272"]
+    },
+    {
+      "id": "2534172",
+      "schematicId": "heinz-rd-scott-blvd",
+      "name": "Heinz Rd & Scott Blvd",
+      "lat": 41.636438,
+      "lon": -91.483296,
+      "lines": ["1"],
+      "platformIds": ["2534172"],
+      "departureRouteIds": ["5237"]
+    },
+    {
+      "id": "iowa-city-high-school",
+      "schematicId": "iowa-city-high-school",
+      "name": "Iowa City High School",
+      "lat": 41.659058007828435,
+      "lon": -91.50863213988112,
+      "lines": ["3A", "3P"],
+      "platformIds": ["2534388", "2580442"],
+      "departureRouteIds": ["5287", "5288"]
+    },
+    {
+      "id": "iowa-city-marketplace",
+      "schematicId": "iowa-city-marketplace",
+      "name": "Iowa City Marketplace",
+      "lat": 41.642966,
+      "lon": -91.511583,
+      "lines": ["3A", "5"],
+      "platformIds": ["2534114", "2534163", "2534175"],
+      "departureRouteIds": ["5272", "5287"]
+    },
+    {
+      "id": "6532332",
+      "schematicId": "mccollister-riverside",
+      "name": "McCollister Blvd & Riverside Dr",
+      "lat": 41.629788,
+      "lon": -91.540529,
+      "lines": ["13"],
+      "platformIds": ["6532332"],
+      "departureRouteIds": ["5275"]
+    },
+    {
+      "id": "rochester-ave-regina",
+      "schematicId": "rochester-ave-regina",
+      "name": "Regina Education Center",
+      "lat": 41.665952,
+      "lon": -91.50323,
+      "lines": ["11", "3A", "3P"],
+      "platformIds": ["2534309", "2534310"],
+      "departureRouteIds": ["5287", "5288", "5292"]
+    },
+    {
+      "id": "6606919",
+      "schematicId": "scott-blvd-washington-st",
+      "name": "Scott Blvd & Washington St",
+      "lat": 41.660381,
+      "lon": -91.482117,
+      "lines": ["11"],
+      "platformIds": ["6606919"],
+      "departureRouteIds": ["5292"]
+    },
+    {
+      "id": "8312546",
+      "schematicId": "highlander-hotel",
+      "name": "The Highlander Hotel",
+      "lat": 41.688119,
+      "lon": -91.495984,
+      "lines": ["7"],
+      "platformIds": ["8312546"],
+      "departureRouteIds": ["5291"]
+    },
+    {
+      "id": "2534235",
+      "schematicId": "william-st-towncrest",
+      "name": "Towncrest Medical Offices",
+      "lat": 41.648439,
+      "lon": -91.49878,
+      "lines": ["3A", "3P", "9"],
+      "platformIds": ["2534235"],
+      "departureRouteIds": ["5286", "5287", "5288"]
+    },
+    {
+      "id": "2534498",
+      "schematicId": "ui-main-hospital",
+      "name": "UI Main Hospital",
+      "lat": 41.659648,
+      "lon": -91.550026,
+      "lines": ["10"],
+      "platformIds": ["2534498"],
+      "departureRouteIds": ["5273"]
+    },
+    {
+      "id": "6532301",
+      "schematicId": "village-green-muscatine",
+      "name": "Village Green Blvd & Muscatine Ave",
+      "lat": 41.649638,
+      "lon": -91.487456,
+      "lines": ["9"],
+      "platformIds": ["6532301"],
+      "departureRouteIds": ["5286"]
+    },
+    {
+      "id": "walden-plaza",
+      "schematicId": "walden-plaza",
+      "name": "Walden Plaza",
+      "lat": 41.651772,
+      "lon": -91.574105,
+      "lines": ["10", "12"],
+      "platformIds": ["2534522", "6535937"],
+      "departureRouteIds": ["5273", "5276"]
+    },
+    {
+      "id": "2534463",
+      "schematicId": "walker-circle",
+      "name": "Walker Circle & Moses Bloom Ln",
+      "lat": 41.676289,
+      "lon": -91.556519,
+      "lines": ["6"],
+      "platformIds": ["2534463"],
+      "departureRouteIds": ["5274"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 41.644874,
+      "lon": -91.550962,
+      "lines": ["12"],
+      "platformIds": ["10972120", "2534413"],
+      "departureRouteIds": ["5276"]
+    },
+    {
+      "id": "2534516",
+      "schematicId": "westwinds-melrose",
+      "name": "Westwinds Dr & Melrose Ave",
+      "lat": 41.656869,
+      "lon": -91.577568,
+      "lines": ["12"],
+      "platformIds": ["2534516"],
+      "departureRouteIds": ["5276"]
+    },
+    {
+      "id": "6543419",
+      "schematicId": "wild-prairie-el-paso",
+      "name": "Wild Prairie Dr & El Paso Dr",
+      "lat": 41.645522,
+      "lon": -91.598817,
+      "lines": ["10"],
+      "platformIds": ["6543419"],
+      "departureRouteIds": ["5273"]
+    },
+    {
+      "id": "2534484",
+      "schematicId": "woodside-greenwood",
+      "name": "Woodside Pl & Greenwood Dr",
+      "lat": 41.652331,
+      "lon": -91.548663,
+      "lines": ["8"],
+      "platformIds": ["2534484"],
+      "departureRouteIds": ["5290"]
+    }
+  ]
+}

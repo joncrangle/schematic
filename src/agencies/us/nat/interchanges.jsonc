@@ -1568,6 +1568,23 @@
     ]
   },
   {
+    "id": "flixbus-us-iowa-city-transit-courtstreettransportationcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Iowa City",
+        "feedStopIds": [
+          "84f1d68c-5a02-4163-b117-0d55a49f3802"
+        ]
+      },
+      {
+        "agencyId": "iowa-city-transit",
+        "stationName": "Court Street Transportation Center",
+        "stationId": "court-street-transportation-center"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-metro-north-whiteplains",
     "endpoints": [
       {
