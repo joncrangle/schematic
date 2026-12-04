@@ -116,6 +116,8 @@ export interface StationDepartureGroup {
   readonly lineName?: string;
   readonly arrivals: readonly NearbyStationArrivalGroup[];
   readonly arrivalsStale?: boolean;
+  /** Every feed route at an interchange board's stops, with departures or not. */
+  readonly boardRouteIds?: readonly string[];
 }
 
 function isDepartureGroup(value: unknown): value is StationDepartureGroup {
@@ -125,6 +127,12 @@ function isDepartureGroup(value: unknown): value is StationDepartureGroup {
     return false;
   }
   if (record.lineName !== undefined && typeof record.lineName !== "string") return false;
+  const { boardRouteIds } = record;
+  if (
+    boardRouteIds !== undefined &&
+    !(Array.isArray(boardRouteIds) && boardRouteIds.every((id) => typeof id === "string"))
+  )
+    return false;
   if (record.livePredictionsOnly !== undefined && typeof record.livePredictionsOnly !== "boolean")
     return false;
   if (!Array.isArray(record.arrivals)) return false;

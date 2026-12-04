@@ -1145,3 +1145,43 @@ describe.each(["memory", "SQL"] as const)(
     );
   },
 );
+
+describe.each(["memory", "SQL"] as const)("a station inside a closed segment (%s)", (store) => {
+  const drawn = makeTestSchematic({
+    stations: ["West", "Quay", "Park"].map((name, index) => ({
+      id: name.toLowerCase(),
+      name: `Sample ${name}`,
+      x: 100 + index * 100,
+      y: 100,
+      lines: ["R2"],
+    })),
+    sequences: { R2: ["west", "quay", "park"] },
+  });
+  const segment: Notice = {
+    id: "segment",
+    title: "No service",
+    routeIds: ["2"],
+    fromStationId: "Sample West",
+    toStationId: "Sample Park",
+  };
+
+  it("pushes to its follower once and clears once the segment reopens", async () => {
+    const pushes = await replay(
+      [{ notices: [segment] }, { notices: [segment] }, { notices: [] }, { notices: [] }],
+      { rider: stationRider, schematic: drawn, store },
+    );
+
+    expect(pushes).toEqual([["alert segment"], [], ["clear R2"], []]);
+  });
+
+  it("holds an all-clear for another target serving that station", async () => {
+    const detour = { ...lineNotice, routeIds: ["15"] };
+
+    const pushes = await replay(
+      [{ notices: [detour] }, { notices: [segment] }, { notices: [] }, { notices: [] }],
+      { rider: routeRider, schematic: drawn, store },
+    );
+
+    expect(pushes).toEqual([["alert line"], [], ["clear 15"], []]);
+  });
+});

@@ -80,7 +80,11 @@ const StopDetailsPopover = lazy(() =>
 );
 import { RouteControls } from "./RouteControls";
 import { TargetedRouteOverlay } from "./TargetedRouteOverlay";
-import { prefetchStationDepartures, resolveStationEndpoints } from "~/hooks/useStationDepartures";
+import {
+  prefetchStationDepartures,
+  resolveStationBoards,
+  resolveStationEndpoints,
+} from "~/hooks/useStationDepartures";
 import { useAgencySnapshot } from "~/hooks/useAgencySnapshot";
 import { useI18n } from "~/i18n/I18nContext";
 
@@ -740,6 +744,29 @@ function SchematicCanvas(props: SchematicCanvasProps) {
     }));
   });
 
+  // Linked agencies publish notices about this interchange that its own agency never repeats.
+  const linkedStations = createMemo((): NonNullable<StationPopoverProps["linkedStations"]> => {
+    const selected = selectedStation();
+    if (!selected) return [];
+    const agencyId = selected.provider.manifest.id;
+    const providerOf = (id: string) =>
+      allProviders().find((provider) => provider.manifest.id === id);
+    return resolveStationBoards(agencyId, selected.station.id, interchanges, (id) =>
+      Boolean(providerOf(id)?.hasLiveAlerts),
+    )
+      .filter((board) => board.agencyId !== agencyId)
+      .map((board) => {
+        const provider = providerOf(board.agencyId)!;
+        return {
+          ...board,
+          header: `${board.stationName} · ${agencyShortName(board.agencyId)}`,
+          routeNaming: provider.manifest,
+          hasSchematic: Boolean(provider.light),
+          hasDeparturesSource: hasDeparturesSource(board.agencyId),
+        };
+      });
+  });
+
   onSettled(() => () => {
     forgetStationElements();
   });
@@ -1106,6 +1133,7 @@ function SchematicCanvas(props: SchematicCanvasProps) {
                 setRef={setPopoverElement}
                 linesById={selected.linesById}
                 departureSections={departureSections()}
+                linkedStations={linkedStations()}
               />
             )}
           </Show>

@@ -9,7 +9,7 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import type { NearbyStationArrival } from "~/domain/surface/types";
+import type { BoardStationArrival, NearbyStationArrival } from "~/domain/surface/types";
 import type { NearbyRpcInput } from "~/services/nearby/rpcInput";
 import type { StationsSource as StationsSourceApi } from "~/domain/surface/stationsSource";
 import { StationsError } from "~/domain/surface/stationsSource";
@@ -207,7 +207,7 @@ export async function handleFetchStationDepartures(
 /** Departure-only interchange stops use the agency-scoped seeded topology. */
 export async function handleFetchFeedStationDepartures(
   input: FeedStationDeparturesInput,
-): Promise<readonly NearbyStationArrival[]> {
+): Promise<readonly BoardStationArrival[]> {
   try {
     const provider = getAgencyById(input.agencyId);
     if (!provider) throw new Error(`Unknown agency "${input.agencyId}"`);

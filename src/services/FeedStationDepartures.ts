@@ -3,7 +3,7 @@ import * as Option from "effect/Option";
 import type { AgencyProvider } from "~/agencies";
 import { StationsError } from "~/domain/surface/stationsSource";
 import { selectStationTripLookups } from "~/services/stationTripLookups";
-import type { NearbyStationArrival } from "~/domain/surface/types";
+import type { BoardStationArrival } from "~/domain/surface/types";
 import type { AlertIdentityLookups } from "~/infrastructure/alerts/staticAlertIdentities";
 import type { SurfaceDataStoreService } from "~/infrastructure/storage/SurfaceDataStore";
 
@@ -28,7 +28,7 @@ export function fetchFeedStationDepartures(
     readonly devProxyOrigin?: string;
     readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   },
-): Effect.Effect<readonly NearbyStationArrival[], StationsError> {
+): Effect.Effect<readonly BoardStationArrival[], StationsError> {
   const { provider, store } = dependencies;
   const tripLookups = selectStationTripLookups(
     input.agencyId,
@@ -112,7 +112,7 @@ export function fetchFeedStationDepartures(
         return source.fetchByIds({ stationIds: [input.stationId] });
       }),
     );
-    return cards.flat();
+    return cards.flat().map((card) => ({ ...card, boardRouteIds: routeIds }));
   }).pipe(
     Effect.mapError((cause) =>
       cause instanceof StationsError

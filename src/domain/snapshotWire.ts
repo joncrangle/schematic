@@ -16,37 +16,64 @@ export function toClientAlert({
 
 /**
  * An open page keeps the schema it was built with, which rejects unknown alert
- * keys, so copy scopes travel beside the alerts in a key it drops instead.
+ * keys, so newer alert fields travel beside the alerts in keys it drops instead.
  */
 export function toWireSnapshot(snapshot: AgencySnapshot): AgencySnapshot {
   const copyStationScopes = snapshot.alerts.flatMap(({ id, copyStationScopes: scopes }) =>
     scopes ? [{ alertId: id, scopes }] : [],
   );
+  const wholeRouteIds = snapshot.alerts.flatMap(({ id, wholeRouteIds: routeIds }) =>
+    routeIds ? [{ alertId: id, routeIds }] : [],
+  );
+  const hasSideKeys = copyStationScopes.length > 0 || wholeRouteIds.length > 0;
   const hasServerFields = snapshot.alerts.some(
     (alert) =>
       alert.mergedAlertIds || alert.severeCopies || alert.unresolvedTrips || alert.raisedFrom,
   );
-  if (copyStationScopes.length === 0 && !hasServerFields) return snapshot;
+  if (!hasSideKeys && !hasServerFields) return snapshot;
   return {
     ...snapshot,
-    alerts: snapshot.alerts.map(({ copyStationScopes: _scopes, ...alert }) => toClientAlert(alert)),
+    alerts: snapshot.alerts.map(
+      ({ copyStationScopes: _scopes, wholeRouteIds: _routes, ...alert }) => toClientAlert(alert),
+    ),
     ...(copyStationScopes.length > 0 ? { copyStationScopes } : {}),
+    ...(wholeRouteIds.length > 0 ? { wholeRouteIds } : {}),
   };
+}
+
+function valuesByAlert<Value>(
+  entries: readonly { readonly alertId: string; readonly values: readonly Value[] }[],
+): ReadonlyMap<string, readonly Value[]> {
+  const byAlert = new Map<string, Value[]>();
+  for (const { alertId, values } of entries)
+    byAlert.set(alertId, [...(byAlert.get(alertId) ?? []), ...values]);
+  return byAlert;
 }
 
 export function fromWireSnapshot({
   copyStationScopes,
+  wholeRouteIds,
   ...snapshot
 }: AgencySnapshot): AgencySnapshot {
-  if (!copyStationScopes) return snapshot;
-  const byAlert = new Map<string, NonNullable<AgencyAlert["copyStationScopes"]>>();
-  for (const { alertId, scopes } of copyStationScopes)
-    byAlert.set(alertId, [...(byAlert.get(alertId) ?? []), ...scopes]);
+  if (!copyStationScopes && !wholeRouteIds) return snapshot;
+  const scopesByAlert = valuesByAlert(
+    (copyStationScopes ?? []).map(({ alertId, scopes }) => ({ alertId, values: scopes })),
+  );
+  const routesByAlert = valuesByAlert(
+    (wholeRouteIds ?? []).map(({ alertId, routeIds }) => ({ alertId, values: routeIds })),
+  );
   return {
     ...snapshot,
     alerts: snapshot.alerts.map((alert) => {
-      const scopes = byAlert.get(alert.id);
-      return scopes ? { ...alert, copyStationScopes: scopes } : alert;
+      const scopes = scopesByAlert.get(alert.id);
+      const routeIds = routesByAlert.get(alert.id);
+      return scopes || routeIds
+        ? {
+            ...alert,
+            ...(scopes ? { copyStationScopes: scopes } : {}),
+            ...(routeIds ? { wholeRouteIds: routeIds } : {}),
+          }
+        : alert;
     }),
   };
 }

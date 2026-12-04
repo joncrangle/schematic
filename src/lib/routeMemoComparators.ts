@@ -112,6 +112,7 @@ export function isAgencyAlertContentEqual(a: AgencyAlert, b: AgencyAlert): boole
   if (!stationRefEqual(a.toStation, b.toStation)) return false;
   if (!targetListEqual(a.targets ?? [], b.targets ?? [])) return false;
   if (!copyScopeListEqual(a.copyStationScopes ?? [], b.copyStationScopes ?? [])) return false;
+  if (!stringListEqual(a.wholeRouteIds ?? [], b.wholeRouteIds ?? [])) return false;
   if (!outageListEqual(a.equipmentOutages ?? [], b.equipmentOutages ?? [])) return false;
   return true;
 }

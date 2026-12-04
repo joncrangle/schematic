@@ -1,4 +1,4 @@
-import type { NearbyStationArrival } from "~/domain/surface/types";
+import type { BoardStationArrival } from "~/domain/surface/types";
 import type { StationDepartureGroup } from "~/services/StationsClient";
 import type { UiLocale } from "~/domain/locale";
 import { parseOptionalUiLocale } from "~/services/nearby/rpcInput";
@@ -64,13 +64,14 @@ export type StationDeparturesGetter = (input: {
   readonly locale?: UiLocale;
 }) => Promise<readonly StationDepartureGroup[]>;
 
-function toDepartureGroup(card: NearbyStationArrival): StationDepartureGroup {
+function toDepartureGroup(card: BoardStationArrival): StationDepartureGroup {
   return {
     lineIds: [...card.lineIds],
     ...(card.lineName === undefined ? {} : { lineName: card.lineName }),
     arrivals: [...card.arrivals],
     ...(card.arrivalsStale === true ? { arrivalsStale: true as const } : {}),
     ...(card.livePredictionsOnly === true ? { livePredictionsOnly: true as const } : {}),
+    ...(card.boardRouteIds === undefined ? {} : { boardRouteIds: [...card.boardRouteIds] }),
   };
 }
 

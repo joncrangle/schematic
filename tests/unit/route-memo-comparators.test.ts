@@ -70,6 +70,11 @@ describe("merged copy station scope", () => {
   });
 });
 
+it("breaks equality when a merged copy adds a whole route", () => {
+  const base = makeAlert({ id: "a1" });
+  expect(isAgencyAlertContentEqual(base, { ...base, wholeRouteIds: ["70"] })).toBe(false);
+});
+
 describe("areAgencyAlertsEqual", () => {
   it("treats fresh-but-content-identical payloads as equal despite new stamps", () => {
     const prev = [makeAlert({ id: "a1", updatedAt: 100 }), makeAlert({ id: "a2", updatedAt: 100 })];

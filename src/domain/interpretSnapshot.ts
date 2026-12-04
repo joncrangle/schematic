@@ -45,13 +45,19 @@ import {
   alertStationKey,
   alertStationReferences,
   alertStationRouteImpact,
+  alertTargetRoutes,
   resolveAgencyStationReference,
   type StationReferenceResolutionOptions,
 } from "~/domain/stationAlerts";
 import { normalizeRouteIdList } from "~/domain/routeId";
-import { riderStationName } from "~/domain/riderNames";
+import { riderStationName, type RouteNaming } from "~/domain/riderNames";
+import { segmentSpanScopes } from "~/domain/alerts/segmentSpan";
 import { createPatternCache } from "~/domain/surface/surfaceAlerts";
 import { isNetworkDisruption } from "~/domain/networkAlerts";
+
+/** Station names resolve spans' ends, and sequences order the stations between them. */
+export type InterpretationSchematic = Pick<Schematic, "stations" | "stationAliases"> &
+  Partial<Pick<Schematic, "sequences" | "branchSequences">>;
 
 export interface InterpretSnapshotOptions {
   readonly agencyId: string;
@@ -69,7 +75,7 @@ export interface InterpretSnapshotOptions {
   /** Provider-owned station identity index used to canonicalize feed stop ids. */
   readonly stationIndex?: readonly SchematicStationIndexEntry[];
   /** Optional schematic station names and aliases used for bounded name resolution. */
-  readonly schematic?: Pick<Schematic, "stations" | "stationAliases">;
+  readonly schematic?: InterpretationSchematic;
   /** A successfully fetched but partially degraded feed remains stale. */
   readonly feedIsStale?: boolean;
 }
@@ -1096,6 +1102,8 @@ function toAgencyAlert(
   const { shownReading, copies } = isRaised ? raisedRating : stated;
   const raisedFrom = isRaised ? stated.interpretation.severity : undefined;
   const interpretation = isRaised ? raisedRating.interpretation : stated.interpretation;
+  const readAlone = (copy: GenericAlert) =>
+    toAgencyAlert(denied ? { ...copy, stopScoped: false } : copy, now, options, stationCandidates);
   // Each live severe copy read whole, since the merged notice may not reach all it does.
   const severeReadings = copies
     // A split selection can rate a copy below how it reads alone.
@@ -1103,14 +1111,7 @@ function toAgencyAlert(
       ({ reading, splitsSelection, isCurrent }) =>
         isCurrent && (reading.severity === "severe" || splitsSelection),
     )
-    .map(({ copy }) =>
-      toAgencyAlert(
-        denied ? { ...copy, stopScoped: false } : copy,
-        now,
-        options,
-        stationCandidates,
-      ),
-    );
+    .map(({ copy }) => readAlone(copy));
   const severeCopies = severeCopyEvidence(severeReadings);
   // A severe system-wide copy keeps its reach, whatever the other copies select.
   const isSystemwide = severeCopies?.some((copy) => copy.scope === "network") === true;
@@ -1244,18 +1245,78 @@ function toAgencyAlert(
     )
   )
     keptOpen?.add(interpreted.id);
-  const copyStationScopes = unreadCopyScopes(
-    interpreted,
-    equipmentStations.length
-      ? [
-          ...(alert.untargetedCopies ?? []),
-          { ...alert, affectedStations: equipmentStations, equipmentTitle: true },
-        ]
-      : alert.untargetedCopies,
-    config,
-    resolveStation,
+  // Merged copies can state routes and spans that the combined stops would bound.
+  const liveCopies =
+    alert.sourceCopies && !isRouteWide(interpreted.scope)
+      ? copies.flatMap(({ copy, reading, isCurrent }) =>
+          isCurrent && reading.severity !== "normal" ? [copy] : [],
+        )
+      : [];
+  const wholeRouteIds = unboundedCopyRoutes(
+    liveCopies.filter((copy) => copyStations(copy).length === 0),
+    readAlone,
   );
-  return copyStationScopes ? { ...interpreted, copyStationScopes } : interpreted;
+  const copyStationScopes = distinctScopes([
+    ...(unreadCopyScopes(
+      interpreted,
+      equipmentStations.length
+        ? [
+            ...(alert.untargetedCopies ?? []),
+            { ...alert, affectedStations: equipmentStations, equipmentTitle: true },
+          ]
+        : alert.untargetedCopies,
+      config,
+      resolveStation,
+    ) ?? []),
+    ...spanScopes(interpreted, options, {
+      naming: { alertInterpretation: config },
+      isStated: Boolean(
+        (alert.fromStationId && alert.toStationId) || inferredStationSpan || companion?.span,
+      ),
+    }),
+    ...liveCopies
+      .filter(
+        (copy) => (copy.fromStationId && copy.toStationId) || copy.affectedStations?.length === 2,
+      )
+      .flatMap((copy) => readAlone(copy).copyStationScopes?.filter((scope) => scope.span) ?? []),
+  ]);
+  return {
+    ...interpreted,
+    ...(copyStationScopes ? { copyStationScopes } : {}),
+    ...(wholeRouteIds ? { wholeRouteIds } : {}),
+  };
+}
+
+function spanScopes(
+  alert: AgencyAlert,
+  { schematic, stationIndex }: InterpretSnapshotOptions,
+  { naming, isStated }: { readonly naming: RouteNaming; readonly isStated: boolean },
+): NonNullable<AgencyAlert["copyStationScopes"]> {
+  if (alert.scope !== "segment" || alert.kind === "accessibility" || !schematic) return [];
+  return segmentSpanScopes(alert, {
+    schematic: { ...schematic, sequences: schematic.sequences ?? {} },
+    stationIndex,
+    naming,
+    isStated,
+  });
+}
+
+function isRouteWide(scope: AlertScope): boolean {
+  return scope === "line" || scope === "route" || scope === "network";
+}
+
+/** The routes of merged copies that read route-wide alone, which another's stops would bound. */
+function unboundedCopyRoutes(
+  copies: readonly GenericAlert[],
+  readAlone: (copy: GenericAlert) => AgencyAlert,
+): AgencyAlert["wholeRouteIds"] {
+  const routes = new Set(
+    copies.flatMap((copy) => {
+      const alone = readAlone(copy);
+      return alone.scope === "line" || alone.scope === "route" ? alertTargetRoutes(alone) : [];
+    }),
+  );
+  return routes.size > 0 ? [...routes] : undefined;
 }
 
 function severeCopyEvidence(readings: readonly AgencyAlert[]): AgencyAlert["severeCopies"] {
@@ -1370,6 +1431,12 @@ function unreadCopyScopes(
       ];
     });
   });
+  return distinctScopes(scopes);
+}
+
+function distinctScopes(
+  scopes: NonNullable<AgencyAlert["copyStationScopes"]>,
+): AgencyAlert["copyStationScopes"] {
   const unique = new Map(scopes.map((scope) => [JSON.stringify(scope), scope]));
   return unique.size > 0 ? [...unique.values()] : undefined;
 }
@@ -2209,7 +2276,7 @@ function differingBoardNotices(first: GenericAlert, second: GenericAlert): boole
 export function deduplicateDecodedAlerts(
   alerts: readonly GenericAlert[],
   stationIndex?: readonly SchematicStationIndexEntry[],
-  schematic?: Pick<Schematic, "stations" | "stationAliases">,
+  schematic?: InterpretationSchematic,
   stripLinePrefixFromTitle = false,
 ): readonly GenericAlert[] {
   const options = stationResolutionOptions({ stationIndex, schematic });

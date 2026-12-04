@@ -563,11 +563,14 @@ always counts for a row whose line or route is not itself a favourite, because
 such a row may record only the first line its station notice named. A row with no
 line or route speaks for every favourite. A followed station is matched by its
 references or, as for a push, by name in the text; other stations only by their
-references. The hold reads the current notices alone, so it ends on the first
-complete read where no severe notice reaches any of those stations, and rows for
-one target then send one all-clear. It never closes a row, and it keeps no row
-past its notice: the eight-day close-out for recipients who can never be notified
-still applies.
+references. References include the stations inside a segment notice's span,
+derived from the agency's sequences, so their followers also get its pushes. A
+notice a card reads only from another agency at its interchange neither pushes to
+the card agency's followers nor holds their all-clears. The hold reads the
+current notices alone, so it ends on the first complete read where no severe
+notice reaches any of those stations, and rows for one target then send one
+all-clear. It never closes a row, and it keeps no row past its notice: the
+eight-day close-out for recipients who can never be notified still applies.
 
 A stop notice that names no route, at a stop the station data does not list, is
 not placed on any route, so a route all-clear does not wait for it unless the

@@ -2451,13 +2451,15 @@ export const AgencyAlertTargetSchema = Schema.Struct({
 );
 export type AgencyAlertTarget = Schema.Schema.Type<typeof AgencyAlertTargetSchema>;
 
-/** Station scope a merged copy stated beyond the combined targets; no routes means all of it. */
+/** Station scope read beyond the combined targets; no routes means all of the station. */
 export const CopyStationScopesSchema = Schema.Array(
   Schema.Struct({
     station: AgencyStationReferenceSchema,
     routeIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
     /** Read from an equipment title, so its station pushes only while its card reads No Service. */
     equipmentTitle: Schema.optional(Schema.Literal(true)),
+    /** Inside a segment the notice states by its ends, so pushes read it as named. */
+    span: Schema.optional(Schema.Literal(true)),
   }),
 );
 
@@ -2480,6 +2482,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   targets: Schema.optional(Schema.Array(AgencyAlertTargetSchema)),
   /** The snapshot wire carries this beside the alerts, never inside one. */
   copyStationScopes: Schema.optional(CopyStationScopesSchema),
+  /** Routes a merged copy states with no stop beside another's stops; wired like copy scopes. */
+  wholeRouteIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   affectedStations: Schema.optional(Schema.Array(AgencyStationReferenceSchema)),
   fromStation: Schema.optional(AgencyStationReferenceSchema),
   toStation: Schema.optional(AgencyStationReferenceSchema),
@@ -2594,6 +2598,15 @@ export function snapshotSchema(alert: typeof AgencyAlertSchema) {
     copyStationScopes: Schema.optional(
       Schema.Array(
         Schema.Struct({ alertId: NonBlankStringSchema, scopes: CopyStationScopesSchema }),
+      ),
+    ),
+    /** Wire form of each alert's whole routes, in a key that older pages ignore. */
+    wholeRouteIds: Schema.optional(
+      Schema.Array(
+        Schema.Struct({
+          alertId: NonBlankStringSchema,
+          routeIds: Schema.Array(NonBlankStringSchema),
+        }),
       ),
     ),
   }).check(
