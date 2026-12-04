@@ -21,6 +21,8 @@ const alert = (id: string, effect: number, routeId: string, headline?: string) =
 const severeFloor = () =>
   makeTestProvider({ alertInterpretation: { minimumSeverity: "severe" } }).manifest;
 const standing = alert("standing", 7, "9");
+const STANDING_URL = "https://transit.example.test/alerts";
+const BESIDE_URL = "https://transit.example.test/calendar";
 
 /** What one rider on a favourite route (41 by default) receives as each successive read is evaluated. */
 function deliver(
@@ -28,13 +30,30 @@ function deliver(
   options: Partial<Parameters<typeof fetchAgencyAlerts>[0]> & {
     routeId?: string;
     routeIdNormalization?: RouteIdNormalization;
+    /** What a second, ordinary source lists on each read. */
+    beside?: readonly Uint8Array[][];
+    besideSource?: { coverage: "partial" };
+    /** Minutes after the first read at which each read is taken. */
+    minutes?: readonly number[];
+    refusedFirstRead?: boolean;
   } = {},
 ) {
-  const { routeId = "41", routeIdNormalization, ...fetchOptions } = options;
+  const {
+    routeId = "41",
+    routeIdNormalization,
+    beside,
+    besideSource,
+    minutes,
+    refusedFirstRead,
+    ...fetchOptions
+  } = options;
   let pushed: (string | undefined)[] = [];
+  let index = 0;
   const dependencies = Layer.merge(
     createMemorySubscriptionRepository({ now: () => NOW }),
     createMockVapidClient(async (_subscription, payload) => {
+      if (refusedFirstRead && index === 0)
+        return { success: false, statusCode: 503, expired: false };
       pushed.push(payload.data?.alertId);
       return { success: true, statusCode: 201, expired: false };
     }),
@@ -71,18 +90,24 @@ function deliver(
         updatedAt: NOW,
       });
       const ticks: { pushed: (string | undefined)[]; cleared: number; freshness: string }[] = [];
-      for (const entities of reads) {
+      for (const [read, entities] of reads.entries()) {
+        index = read;
+        const at = NOW + (minutes?.[read] ?? 0) * 60_000;
         const snapshot = yield* fetchAgencyAlerts({
           agencyId: "sample",
           sources: [
-            { type: "gtfs-rt", url: "https://transit.example.test/alerts", emptyIsStale: true },
+            { type: "gtfs-rt", url: STANDING_URL, emptyIsStale: true },
+            ...(beside ? [{ type: "gtfs-rt" as const, url: BESIDE_URL, ...besideSource }] : []),
           ],
-          fetch: async () => new Response(new Uint8Array(encodeFeed(NOW / 1000, entities))),
-          now: () => NOW,
+          fetch: async (input) => {
+            const listed = String(input) === BESIDE_URL ? (beside?.[read] ?? []) : entities;
+            return new Response(new Uint8Array(encodeFeed(at / 1000, listed)));
+          },
+          now: () => at,
           timeZone: "UTC",
           ...fetchOptions,
         });
-        const summary = yield* evaluator.evaluateAndDispatch(snapshot, NOW, {
+        const summary = yield* evaluator.evaluateAndDispatch(snapshot, at, {
           routeIdNormalization,
         });
         ticks.push({ pushed, cleared: summary.clearedPushesSent, freshness: snapshot.freshness });
@@ -102,6 +127,69 @@ it("pushes and recovers from a standing-alert feed, and never clears on an empty
     { pushed: [], cleared: 0, freshness: "stale" },
     { pushed: ["closure"], cleared: 1, freshness: "live" },
   ]);
+});
+
+describe("an empty standing-alert feed beside a source that is read in full", () => {
+  const closure = alert("closure", 1, "41", "No service on Quarry Road");
+  const other = alert("other", 1, "41", "Orchard platform closed");
+  const received = (ticks: Awaited<ReturnType<typeof deliver>>) =>
+    ticks.map(({ pushed, cleared }) => ({ closure: pushed.includes("closure"), cleared }));
+
+  it("pushes the other source's notice, and clears nothing until the feed lists again", async () => {
+    const ticks = await deliver([[], [], [standing]], { beside: [[closure], [], []] });
+
+    expect(ticks).toEqual([
+      { pushed: ["closure"], cleared: 0, freshness: "stale" },
+      { pushed: [], cleared: 0, freshness: "stale" },
+      { pushed: ["closure"], cleared: 1, freshness: "live" },
+    ]);
+  });
+
+  it.each([
+    ["nothing", []],
+    ["another notice", [other]],
+  ])("pushes its notice again after a gap in which it lists %s", async (_, meanwhile) => {
+    const ticks = await deliver([[], [], []], { beside: [[closure], meanwhile, [closure]] });
+
+    expect(received(ticks)).toEqual([
+      { closure: true, cleared: 0 },
+      { closure: false, cleared: 0 },
+      { closure: true, cleared: 0 },
+    ]);
+  });
+
+  it("pushes the standing feed's own notice again once the feed lists it again", async () => {
+    const ticks = await deliver([[closure], [], [closure]], {
+      beside: [[other], [other], [other]],
+    });
+
+    expect(received(ticks)).toEqual([
+      { closure: true, cleared: 0 },
+      { closure: false, cleared: 0 },
+      { closure: true, cleared: 0 },
+    ]);
+  });
+
+  it("keeps a push still owed after a day in which the feed that listed it stays empty", async () => {
+    const eased = alert("closure", 3, "41", "No service on Quarry Road");
+
+    const ticks = await deliver([[closure], [], [eased]], {
+      beside: [[other], [other], [other]],
+      minutes: [0, 25 * 60, 25 * 60 + 1],
+      refusedFirstRead: true,
+    });
+
+    expect(ticks[2]?.pushed).toContain("closure");
+  });
+
+  it("never pushes a notice from a source that declares partial coverage", async () => {
+    const ticks = await deliver([[]], {
+      beside: [[closure]],
+      besideSource: { coverage: "partial" },
+    });
+
+    expect(ticks).toEqual([{ pushed: [], cleared: 0, freshness: "stale" }]);
+  });
 });
 
 it("sends no all-clear when a pushed notice is reworded under a minimum severity", async () => {

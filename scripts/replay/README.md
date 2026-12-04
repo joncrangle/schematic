@@ -68,6 +68,7 @@ Options: `--base`, `--head` (any ref, or `WORKTREE`), `--profile a,b|all`, `--se
 | `rate-limited` | 429, half with `Retry-After`                                                                           |
 | `unanswered`   | a quarter of endpoints never answer (10 s timeouts)                                                    |
 | `partial`      | partial and coverage-partial reads                                                                     |
+| `empty-source` | a standing-alert feed that reads empty for stretches beside a source read in full                      |
 | `budget`       | 8-49 queries per Workers run, and the production 50; some crowded sequences                            |
 | `language`     | riders switch language mid-sequence                                                                    |
 | `multi-agency` | two or three agencies sharing a run's budget                                                           |
@@ -199,7 +200,7 @@ title dates, merged IDs; no target makes it network-wide), `netFault` (`503`, `4
 ## Limits
 
 - The interpretation layer (feed decoding, severity rules per manifest) is outside the
-  seam. Use the snapshot-level scripts here for evaluator and scheduler changes, and the
+  seam, except that each side's Core flags an `empty-source` read. Use the snapshot-level scripts here for evaluator and scheduler changes, and the
   existing agency tests for interpretation.
 - Trip-only and equipment notices are not modelled; network, line, route and station
   notices are.

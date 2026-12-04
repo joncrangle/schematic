@@ -31,6 +31,8 @@ export interface Traits {
   /** Per agency and minute: the read is partial, or partial with declared coverage. */
   partial: number;
   coveragePartial: number;
+  /** Per agency and minute: a standing-alert feed holding half the notices starts reading empty. */
+  emptySource: number;
   /** Queries per Workers run: a range, or the production limit. */
   budget: "production" | "tight" | "mixed";
   /** Share of riders who change language mid-sequence. */
@@ -75,6 +77,7 @@ export const DEFAULT_TRAITS: Traits = {
   unanswered: 0,
   partial: 0,
   coveragePartial: 0,
+  emptySource: 0,
   budget: "production",
   languageSwitch: 0,
   french: 0.15,
@@ -255,6 +258,19 @@ export function generate(profile: string, seed: number, index: number): Sequence
         const omit = rng.sample(ids, Math.ceil(ids.length / 2));
         b.readFault(agency.id, m, m + rng.int(1, 4), mode as ReadMode, omit);
       }
+    }
+  }
+  for (const agency of t.emptySource > 0 ? agencies : []) {
+    // One feed holds the same notices throughout, and omits them all while it reads empty.
+    const listings = b.seq.listings.filter((l) => l.agencyId === agency.id);
+    const notices = [...new Set(listings.map((l) => l.notice))];
+    const standing = new Set(rng.sample(notices, Math.floor(notices.length / 2)));
+    const omit = listings.filter((l) => standing.has(l.notice)).map((l) => l.id);
+    for (let m = 0; m < minutes; m++) {
+      if (!rng.chance(t.emptySource)) continue;
+      const to = Math.min(minutes, m + rng.int(1, 15));
+      b.readFault(agency.id, m, to, "empty-source", omit);
+      m = to;
     }
   }
   if (t.overlap) {

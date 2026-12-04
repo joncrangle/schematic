@@ -80,17 +80,11 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     },
     {
       order: "with an entity of the wrong wire type",
-      body: concatBuffers(
-        encodeFeed(NOW / 1000, [readableAlert]),
-        new Uint8Array([0x10, 0x01]),
-      ),
+      body: concatBuffers(encodeFeed(NOW / 1000, [readableAlert]), new Uint8Array([0x10, 0x01])),
     },
     {
       order: "with an alert of the wrong wire type",
-      body: encodeFeed(NOW / 1000, [
-        readableAlert,
-        encodeMessage(2, new Uint8Array([0x28, 0x01])),
-      ]),
+      body: encodeFeed(NOW / 1000, [readableAlert, encodeMessage(2, new Uint8Array([0x28, 0x01]))]),
     },
   ])(
     "reads a feed with a dropped entity $order as partial until it recovers",
@@ -208,7 +202,7 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
       sources: [notices("https://sample.test/read"), notices("https://sample.test/down")],
     },
     {
-      cause: "a standing-alert feed comes back empty",
+      cause: "a standing-alert feed comes back empty beside only partial coverage",
       sources: [
         notices("https://sample.test/read"),
         { type: "gtfs-rt", url: "https://sample.test/empty", emptyIsStale: true },
@@ -225,11 +219,22 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
         },
       ],
     },
+    {
+      cause: "an empty standing-alert feed is a proxy's last good copy",
+      sources: [
+        { type: "json", parser: "generic-alert-feed", url: "https://sample.test/read" },
+        { type: "gtfs-rt", url: "https://sample.test/empty-relayed", emptyIsStale: true },
+      ],
+    },
   ])("does not read a snapshot as merely partial when $cause", async ({ sources }) => {
     const fetchFeed = vi.fn<typeof fetch>(async (input) => {
       const url = String(input);
       if (url.endsWith("/down")) return new Response(null, { status: 500 });
       if (url.endsWith("/empty")) return new Response(new Uint8Array(encodeFeed(NOW / 1000, [])));
+      if (url.endsWith("/empty-relayed"))
+        return new Response(new Uint8Array(encodeFeed(NOW / 1000, [])), {
+          headers: { Warning: '110 - "Response is Stale"' },
+        });
       return new Response(
         JSON.stringify([{ id: "known", title: "Route 41 detour", route: "41" }]),
         url.endsWith("/relayed") ? { headers: { Warning: '110 - "Response is Stale"' } } : {},
@@ -250,6 +255,48 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(snapshot.partialRead).toBeUndefined();
     expect(snapshot.emptyBoard).toBeUndefined();
   });
+
+  it.each<[string, number]>([
+    ["lists a notice", 1],
+    ["lists nothing", 0],
+  ])(
+    "reads an empty standing-alert feed as a gap beside a fully read source that %s",
+    async (_, notices) => {
+      const snapshot = await Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources: [
+            { type: "gtfs-rt", url: "https://sample.test/standing", emptyIsStale: true },
+            { type: "gtfs-rt", url: "https://sample.test/read" },
+          ],
+          fetch: async (input) =>
+            new Response(
+              new Uint8Array(
+                encodeFeed(
+                  NOW / 1000,
+                  notices && String(input).endsWith("/read")
+                    ? [
+                        encodeAlertEntity({
+                          id: "notice",
+                          effect: 1,
+                          selectors: [{ routeId: "41" }],
+                        }),
+                      ]
+                    : [],
+                ),
+              ),
+            ),
+          now: () => NOW,
+          timeZone: "UTC",
+        }),
+      );
+
+      expect(snapshot).toMatchObject({ freshness: "stale", partialRead: true, emptyBoard: true });
+      expect(snapshot.alerts).toHaveLength(notices);
+      // Silence from the empty feed proves nothing, so no absence may retire a delivery.
+      expect(snapshot.partialCoverage).toBeUndefined();
+    },
+  );
 
   it.each(["cloudflare", "self-hosted"] as const)(
     "keeps a successfully read empty TransLoc announcements board live on %s",
@@ -1652,7 +1699,6 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
   it.each<[string, Partial<Extract<AlertSource, { type: "gtfs-rt" }>>[], number]>([
     ["a standing-alert feed lists a notice", [{ emptyIsStale: true }], 1],
     ["an ordinary feed is empty", [{}], 0],
-    ["an ordinary feed is empty beside a standing one", [{ emptyIsStale: true }, {}], 0],
     [
       "a required source is not provisioned",
       [{ emptyIsStale: true }, { baseUrlSecretName: "MISSING", requiredForCompleteness: true }],

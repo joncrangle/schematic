@@ -644,7 +644,8 @@ recorded as held, and its claim is refused if the incident was delivered since
 it became owed. The row closes as `cleared_silent` once the incident is
 delivered, the rider receives newer wording of that notice, the favourite is
 removed, or the notice leaves a complete read. A partial read closes it only
-when the notice is missing and the row is at least a day old. A recipient with
+when the notice is missing and the row is at least a day old, and never while an
+`emptyIsStale` feed reads empty. A recipient with
 no favourite and no `active_sent` row for the agency is not evaluated, so that
 row waits for the eight-day cleanup, and restoring the favourite first can
 still send it. A notice that leaves before the backoff ends is never sent. Owed
@@ -698,11 +699,21 @@ changes whether or when an all-clear is sent.
 
 Recovery requires a complete live snapshot. A partial read means coverage is
 incomplete: a source declares `coverage: "partial"`, a feed dropped malformed
-entities, a `drupal-alert-list` page held content it could not read whole, or a
-source declaring `partialOnFailure` failed. Every other source answered. The app
-shows it as stale. The snapshot also carries `partialRead`, and the evaluator
+entities, a `drupal-alert-list` page held content it could not read whole, a
+source declaring `partialOnFailure` failed, or an `emptyIsStale` feed read empty
+beside a source that answered and does not declare `coverage: "partial"`. Every
+other source answered. The app shows it as stale. The snapshot also carries `partialRead`, and the evaluator
 sends and records its active severe alerts from complete sources with the normal
 dedupe. It logs `partial-read-no-recovery` and sends no recovery or all-clear.
+
+A partial read with an empty `emptyIsStale` feed carries `emptyBoard`. The other
+sources' severe notices push, but that feed's silence ends nothing: the read
+sends no all-clear, marks no absence, and closes no owed push for a missing
+notice. It holds each delivered row whose incident is not listed severe, so a
+notice published again pushes again and its row keeps the all-clear. A row pushed
+from the other source therefore waits for a complete read, which needs the empty
+feed to list a notice, however long that takes. Beside only `coverage: "partial"`
+sources, an empty feed leaves the read stale.
 
 Notices from a source declaring `coverage: "partial"` are display-only, because
 such sources may rate every notice severe, news posts included. They carry
@@ -732,8 +743,9 @@ and send it again.
 Any other incomplete read is stale: `snapshot-not-live` means no sends or ledger
 changes. Causes include a failed or unprovisioned source or advisory page
 without `partialOnFailure`, a proxy's `Warning` for a last good copy, an
-outdated board, an empty feed that should never be empty, and partial output
-from a source that does not declare partial coverage. Check for these when the
+outdated board, an empty feed that should never be empty with no source beside it
+that can push, and partial output from a source that does not declare partial
+coverage. Check for these when the
 app has alerts but the evaluator suppresses the snapshot.
 
 The one ledger change on a stale read is an empty board from `emptyIsStale`

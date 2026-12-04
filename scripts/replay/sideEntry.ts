@@ -4,6 +4,7 @@
  */
 import * as Effect from "effect/Effect";
 import { createAgencyProvider } from "~/agencies/createAgencyProvider";
+import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import { dangerouslyRegisterProvider, dangerouslyResetProviders } from "~/agencies/registry";
 import type { AgencyProvider, AgencySnapshot } from "~/agencies/types";
 import { resetHostingTargetProbeForTesting } from "~/infrastructure/env/hostingTarget";
@@ -48,6 +49,35 @@ export function registerAgency(definition: {
     snapshot: { get: (context) => definition.snapshot(context.locale ?? "en-CA") },
   };
   dangerouslyRegisterProvider(provider);
+}
+
+/** A GTFS-RT message holding only its header. */
+const EMPTY_FEED = new Uint8Array([0x0a, 0x05, 0x0a, 0x03, 0x32, 0x2e, 0x30]);
+
+/**
+ * The flags this tree's own Core gives a read in which a standing-alert feed is empty
+ * beside a source read in full, so each side judges that read as it would in production.
+ */
+export async function emptySourceFlags(listsNotices: boolean) {
+  const { freshness, partialRead, partialCoverage, emptyBoard } = await Effect.runPromise(
+    fetchAgencyAlerts({
+      agencyId: "replay-empty-source",
+      sources: [
+        { type: "gtfs-rt", url: "https://example.test/standing", emptyIsStale: true },
+        { type: "json", parser: "generic-alert-feed", url: "https://example.test/full" },
+      ],
+      fetch: (async (input: unknown) =>
+        new Response(
+          String(input).endsWith("/standing")
+            ? EMPTY_FEED
+            : JSON.stringify(listsNotices ? [{ id: "notice", title: "Notice" }] : []),
+        )) as typeof fetch,
+      now: () => Date.now(),
+      timeZone: "UTC",
+      hostingTarget: "self-hosted",
+    }),
+  );
+  return { freshness, partialRead, partialCoverage, emptyBoard };
 }
 
 /** Stores a rider through this side's own repository, as the registration path would. */
