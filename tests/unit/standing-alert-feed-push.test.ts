@@ -171,7 +171,7 @@ describe("an empty standing-alert feed beside a source that is read in full", ()
   });
 
   it("keeps a push still owed after a day in which the feed that listed it stays empty", async () => {
-    const eased = alert("closure", 3, "41", "No service on Quarry Road");
+    const eased = alert("closure", 3, "41", "Late departures from Quarry Road");
 
     const ticks = await deliver([[closure], [], [eased]], {
       beside: [[other], [other], [other]],
