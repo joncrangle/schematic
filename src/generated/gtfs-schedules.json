@@ -960,6 +960,99 @@
         ]
       }
     },
+    "danville-mass-transit": {
+      "sourceHash": "929064e549936fe346b8b6556dd4e2cd4f9566cbabcc042aef55914cbbfaef2c",
+      "serviceDates": {
+        "from": "20260729",
+        "to": "20271103"
+      },
+      "routes": {
+        "049895e7-8885-4794-94cd-262b1fc25427": [
+          {
+            "hash": "b90e9405f2e3014ad2916ff41cd04e0ace17606eb4459c916d13ac94734405b7",
+            "bytes": 34675
+          }
+        ],
+        "0f857245-dc12-402a-b878-9248419d09a4": [
+          {
+            "hash": "1bc45bef3ca7eccbfbe03d4804c23cecd05887cbf94438d7f367b9f84b076c24",
+            "bytes": 20134
+          }
+        ],
+        "2d5632d4-654d-4cec-8109-3def4582df81": [
+          {
+            "hash": "7780197bde4adfa8fe5aa8a9a7cd19a2b66aa6784457d56f21f77137893b176c",
+            "bytes": 25471
+          }
+        ],
+        "4e8bb4f5-d224-4b3f-887c-c89fc34c5a44": [
+          {
+            "hash": "d0e582911e382d9e1900dc98e01b55966409eaac87c3da68f6f70111678301d0",
+            "bytes": 36050
+          }
+        ],
+        "611f05d3-2fc3-4c57-8c66-3e141a99a23a": [
+          {
+            "hash": "a6f9a98126ab97234497b4f2e67691e9fb9ada6794346651e8b013a5d74c8c35",
+            "bytes": 43815
+          }
+        ],
+        "69c68479-84d4-47d5-9d8f-abf5529c5789": [
+          {
+            "hash": "9e7f059f029bf549bf6f48c171011837e13499c68fb72b9f1ec2a8df7efd9243",
+            "bytes": 83350
+          }
+        ],
+        "86610123-5b4a-427e-ac53-c5ab3d01f356": [
+          {
+            "hash": "d7ef41a5a467c07fdb10ce902887499ba473c3b7fe4d209cb8edbb46a8c98f97",
+            "bytes": 35683
+          }
+        ],
+        "8ae277e4-e178-4fa9-bffd-5d76010b39aa": [
+          {
+            "hash": "e0a7566326952e322397c994845d1fba0bf15c0b7ab1a438fe4877e19fc09c57",
+            "bytes": 69591
+          }
+        ],
+        "8ed3e7df-7599-40e8-8360-60579896c8be": [
+          {
+            "hash": "5293c7eb9d359b79cd12bcebecd5dc470797463e8f68a247e40fb8848c3a0985",
+            "bytes": 13713
+          }
+        ],
+        "91b0da1c-babc-493b-b58d-15763246ddd1": [
+          {
+            "hash": "9d4457dc1342eb31de4ea4f0292f6b9a03c73915ed3496e6e3840b2cb6183ae6",
+            "bytes": 9067
+          }
+        ],
+        "ae8f9cdb-d4f8-400f-8b14-39bd775c1020": [
+          {
+            "hash": "1d942b6a8ac752369513b49a8c152d9d74312c65e4cd71ce1f064eba1949c957",
+            "bytes": 40291
+          }
+        ],
+        "c6f6bc7c-9641-4e94-bcc9-904626f4bd5a": [
+          {
+            "hash": "809d3a549b4fc2bd3a28b8eee7b3d36804f52063b208acfac09951a28025dcba",
+            "bytes": 10763
+          }
+        ],
+        "e656cfc5-3322-4d40-9d14-f87ceb01442e": [
+          {
+            "hash": "f085cfeda35cd237d52bf6578271f5c5bae74e1e3dd30d573ce78daee0b695d6",
+            "bytes": 13533
+          }
+        ],
+        "f6186f11-8566-4f4f-9c89-032784885985": [
+          {
+            "hash": "b7181c9d3dcda6e8b3a3c5c0310d37d73588dcea32566dcdaee23cc990389ccb",
+            "bytes": 7579
+          }
+        ]
+      }
+    },
     "exo": {
       "sourceHash": "572973ecdde66a37801b4d11bc1c690e2aaf4323dfe74d923f0505ec2942cddd",
       "serviceDates": {

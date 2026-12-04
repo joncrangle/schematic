@@ -1,0 +1,201 @@
+{
+  "id": "danville-mass-transit",
+  "name": "Danville Mass Transit",
+  "shortName": "DMT",
+  "serviceArea": "Danville, Illinois",
+  "brandColor": "#1B4F72",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "il"
+  },
+  "bounds": [
+    {
+      "minLat": 40.0301,
+      "maxLat": 40.175,
+      "minLon": -87.6536,
+      "maxLon": -87.581
+    },
+    {
+      "minLat": 39.9745,
+      "maxLat": 40.2036,
+      "minLon": -88.241,
+      "maxLon": -87.5397
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Danville Mass Transit (City of Danville)",
+    "url": "https://www.ridedmt.org/",
+    "license": "Published by Danville Mass Transit (City of Danville). No explicit terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Transfer Zone",
+      "lat": 40.126686,
+      "lon": -87.628052
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "69c68479-84d4-47d5-9d8f-abf5529c5789",
+    "8ae277e4-e178-4fa9-bffd-5d76010b39aa",
+    "86610123-5b4a-427e-ac53-c5ab3d01f356",
+    "0f857245-dc12-402a-b878-9248419d09a4",
+    "4e8bb4f5-d224-4b3f-887c-c89fc34c5a44"
+  ],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Danville Mass Transit (TripShot GTFS)",
+        "url": "https://danvillemasstransit.tripshot.com/v1/gtfs.zip",
+        "cacheFileName": "danville-mass-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1B4F72",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "2d5632d4-654d-4cec-8109-3def4582df81": "01 Grant / Logan",
+    "8ae277e4-e178-4fa9-bffd-5d76010b39aa": "02 Gilbert",
+    "86610123-5b4a-427e-ac53-c5ab3d01f356": "03 Vermilion",
+    "69c68479-84d4-47d5-9d8f-abf5529c5789": "04 Bowman",
+    "0f857245-dc12-402a-b878-9248419d09a4": "05 Fairchild",
+    "4e8bb4f5-d224-4b3f-887c-c89fc34c5a44": "06 Main / Fairchild",
+    "049895e7-8885-4794-94cd-262b1fc25427": "07 Williams / Main",
+    "8ed3e7df-7599-40e8-8360-60579896c8be": "08 Douglas Park",
+    "e656cfc5-3322-4d40-9d14-f87ceb01442e": "09 Georgetown",
+    "91b0da1c-babc-493b-b58d-15763246ddd1": "10 Danville / Champaign",
+    "ae8f9cdb-d4f8-400f-8b14-39bd775c1020": "11 Vermillion",
+    "f6186f11-8566-4f4f-9c89-032784885985": "12 Heights / South Danville",
+    "c6f6bc7c-9641-4e94-bcc9-904626f4bd5a": "13 Tilton",
+    "611f05d3-2fc3-4c57-8c66-3e141a99a23a": "14 Lynch"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://danvillemasstransit.tripshot.com/v1/gtfs/realtime/vehiclePosition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://danvillemasstransit.tripshot.com/v1/gtfs/realtime/tripUpdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://danvillemasstransit.tripshot.com/v1/gtfs/realtime/serviceAlert",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"],
+    "routeLineMap": {
+      "2d5632d4-654d-4cec-8109-3def4582df81": "01",
+      "8ae277e4-e178-4fa9-bffd-5d76010b39aa": "02",
+      "86610123-5b4a-427e-ac53-c5ab3d01f356": "03",
+      "69c68479-84d4-47d5-9d8f-abf5529c5789": "04",
+      "0f857245-dc12-402a-b878-9248419d09a4": "05",
+      "4e8bb4f5-d224-4b3f-887c-c89fc34c5a44": "06",
+      "049895e7-8885-4794-94cd-262b1fc25427": "07",
+      "8ed3e7df-7599-40e8-8360-60579896c8be": "08",
+      "e656cfc5-3322-4d40-9d14-f87ceb01442e": "09",
+      "91b0da1c-babc-493b-b58d-15763246ddd1": "10",
+      "ae8f9cdb-d4f8-400f-8b14-39bd775c1020": "11",
+      "f6186f11-8566-4f4f-9c89-032784885985": "12",
+      "c6f6bc7c-9641-4e94-bcc9-904626f4bd5a": "13",
+      "611f05d3-2fc3-4c57-8c66-3e141a99a23a": "14"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "service cancelled",
+            "not running",
+            "not operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

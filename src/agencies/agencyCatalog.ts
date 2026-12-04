@@ -320,6 +320,8 @@ import bartManifestRaw from "./us/ca/bart/manifest.json";
 import bartSchematicRaw from "./us/ca/bart/schematic.json";
 import champaignUrbanaMtdManifestRaw from "./us/il/champaign-urbana-mtd/manifest.json";
 import champaignUrbanaMtdSchematicRaw from "./us/il/champaign-urbana-mtd/schematic.json";
+import danvilleMassTransitManifestRaw from "./us/il/danville-mass-transit/manifest.json";
+import danvilleMassTransitSchematicRaw from "./us/il/danville-mass-transit/schematic.json";
 import samtransManifestRaw from "./us/ca/samtrans/manifest.json";
 import samtransSchematicRaw from "./us/ca/samtrans/schematic.json";
 import caltrainManifestRaw from "./us/ca/caltrain/manifest.json";
@@ -522,6 +524,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(fairfaxConnectorManifestRaw, fairfaxConnectorSchematicRaw),
   lazyDefinition(samtransManifestRaw, samtransSchematicRaw),
   lazyDefinition(champaignUrbanaMtdManifestRaw, champaignUrbanaMtdSchematicRaw),
+  lazyDefinition(danvilleMassTransitManifestRaw, danvilleMassTransitSchematicRaw),
   lazyDefinition(bartManifestRaw, bartSchematicRaw),
   lazyDefinition(caltrainManifestRaw, caltrainSchematicRaw),
   lazyDefinition(rtdDenverManifestRaw, rtdDenverSchematicRaw),
