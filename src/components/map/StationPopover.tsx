@@ -3,10 +3,10 @@ import type { Accessor } from "solid-js";
 import { cn } from "~/lib/utils";
 import type { AgencyAlert, FreshnessState } from "~/agencies/types";
 import {
-  filterStationAlerts,
   getGroupedStationOutages,
-  getStationOverallStatus,
   getUniqueServiceAlerts,
+  readStationCard,
+  stationRoutes,
 } from "~/domain/stationAlerts";
 import { WheelchairIcon } from "~/components/icons/WheelchairIcon";
 import { AlertIcon } from "~/components/icons/AlertIcon";
@@ -20,12 +20,17 @@ import type { StationEndpoint } from "~/hooks/useStationDepartures";
 import type { LineInfo, Point, StationInfo } from "~/core/map";
 import { useUserPreferences } from "~/context/UserPreferencesContext";
 import { isFavouriteStation } from "~/domain/preferences/UserPreferences";
+import type { SchematicStationIndexEntry } from "~/agencies/types";
+import type { RouteNaming } from "~/domain/riderNames";
 import { useI18n } from "~/i18n/I18nContext";
 
 export interface StationPopoverProps {
   agencyId: string;
   name?: string;
   station: StationInfo;
+  /** The schematic's station index, which lists the routes boarding here, drawn or not. */
+  stationIndex?: readonly SchematicStationIndexEntry[];
+  routeNaming?: RouteNaming;
   coords: Point | null | undefined;
   containerSize?: { width: number; height: number };
   hoveredLineId?: Accessor<string | null>;
@@ -58,16 +63,21 @@ export function StationPopover(props: StationPopoverProps) {
   const isFavourited = () =>
     isFavouriteStation(userPrefs.preferences, props.agencyId, stationName());
 
-  const relevantAlerts = createMemo(() =>
-    filterStationAlerts(props.alerts, props.station.id, stationName(), props.station.lines),
+  const card = createMemo(() =>
+    readStationCard(
+      props.alerts,
+      props.station,
+      stationName(),
+      stationRoutes(props.station, props.stationIndex, props.routeNaming),
+    ),
   );
+  const relevantAlerts = () => card().alerts;
 
   const uniqueServiceAlerts = createMemo(() => getUniqueServiceAlerts(relevantAlerts()));
 
   const groupedAccessibilityOutages = () => getGroupedStationOutages(relevantAlerts());
 
-  const reportedStatus = () =>
-    getStationOverallStatus(relevantAlerts(), props.station.lines, props.station.id, stationName());
+  const reportedStatus = () => card().status;
 
   // Stale evidence may report a disruption, never an all-clear.
   const staleWithoutDisruption = () =>

@@ -519,8 +519,11 @@ describe.each(["memory", "SQL"] as const)(
       ...stationRider,
       favouriteStations: stations(`Sample ${name}`),
     });
-    const run = (reads: readonly Read[], rider: PushSubscriptionRecord) =>
-      replay(reads, { rider, store, stationNetwork: mapped, schematic: mapped });
+    const run = (
+      reads: readonly Read[],
+      rider: PushSubscriptionRecord,
+      stationNetwork: StationNetwork = mapped,
+    ) => replay(reads, { rider, store, stationNetwork, schematic: mapped });
 
     it("pushes to the station favourite", async () => {
       const pushes = await run([{ notices: [lift("Quay")] }], following("Quay"));
@@ -552,6 +555,65 @@ describe.each(["memory", "SQL"] as const)(
       );
 
       expect(pushes).toEqual([[], ["alert lift", "alert mall"]]);
+    });
+
+    it("pushes and clears once as route suspensions close then reopen a station", async () => {
+      const bus = { ...lift("Hill"), routeIds: ["70"] };
+      const drawnLine = { ...lineNotice, id: "r1", title: "No service: R1", routeIds: ["1"] };
+      const boarding: StationNetwork = {
+        ...mapped,
+        stationIndex: [station("hill", "Sample Hill", ["R1"], ["1", "70"])],
+      };
+      let rows: readonly AlertDeliveryRecord[] = [];
+
+      const pushes = await replay(
+        [[bus], [bus, drawnLine], [bus], [], []].map((notices) => ({ notices })),
+        {
+          rider: following("Hill"),
+          store,
+          stationNetwork: boarding,
+          schematic: mapped,
+          onRows: (held) => (rows = held),
+        },
+      );
+
+      expect(pushes).toEqual([[], ["alert lift"], [], ["clear service"], []]);
+      expect(rows.map((row) => row.status)).toEqual(["cleared_sent"]);
+    });
+
+    it("holds the equipment all-clear while route suspensions keep the card closed", async () => {
+      const bus = { ...lift("Hill"), routeIds: ["70"] };
+      const drawnLine = { ...lineNotice, id: "r1", title: "No service: R1", routeIds: ["1"] };
+      const both = { ...lineNotice, id: "both", title: "No service", routeIds: ["1", "70"] };
+
+      const pushes = await run(
+        [{ notices: [bus, drawnLine] }, { notices: [both] }, { notices: [] }, { notices: [] }],
+        following("Hill"),
+        {
+          ...mapped,
+          stationIndex: [station("hill", "Sample Hill", ["R1"], ["1", "70"])],
+        },
+      );
+
+      expect(pushes).toEqual([["alert lift"], [], ["clear service"], []]);
+    });
+
+    it("reads a boarding route the map folds into a drawn line as that line", async () => {
+      const folded: StationNetwork = {
+        ...mapped,
+        stationIndex: [station("hill", "Sample Hill", ["R1"], ["501", "70"])],
+      };
+      const drawnLine = { ...lineNotice, id: "r1", title: "No service: R1", routeIds: ["1"] };
+
+      const pushes = await replay([{ notices: [{ ...lift("Hill"), routeIds: ["70"] }, drawnLine] }], {
+        rider: following("Hill"),
+        store,
+        stationNetwork: folded,
+        routeNaming: { alertInterpretation: { routeLineMap: { "501": "R1" } } },
+        schematic: mapped,
+      });
+
+      expect(pushes).toEqual([["alert lift"]]);
     });
 
     it.each([

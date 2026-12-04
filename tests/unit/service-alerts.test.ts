@@ -44,8 +44,19 @@ const formatClosures = (alerts: readonly AgencyAlert[], schematic: Schematic = d
 
 describe("toServiceAlerts", () => {
   it("keeps distinct stop-only placeholder incidents visible", () => {
-    const alerts = formatAlerts(["Elm", "Oak"].map(name => makeAgencyAlert({id: name, title: "Transit Alert", description: undefined, scope: "station", kind: "suspension", affectedStations: [{stationName: name}]})));
-    expect(alerts.map(alert => alert.description)).toEqual(["Elm", "Oak"]);
+    const alerts = formatAlerts(
+      ["Elm", "Oak"].map((name) =>
+        makeAgencyAlert({
+          id: name,
+          title: "Transit Alert",
+          description: undefined,
+          scope: "station",
+          kind: "suspension",
+          affectedStations: [{ stationName: name }],
+        }),
+      ),
+    );
+    expect(alerts.map((alert) => alert.description)).toEqual(["Elm", "Oak"]);
   });
   it("names the stops of a textless placeholder notice widened to the network", () => {
     const [alert] = formatAlerts([
@@ -60,8 +71,19 @@ describe("toServiceAlerts", () => {
     expect(alert).toMatchObject({ title: "Service alert", description: "Elm" });
   });
   it("does not label an unattributed stop closure as systemwide", () => {
-    const alerts = formatAlerts([makeAgencyAlert({ scope: "station", affectedLineIds: [], affectedRouteIds: [], affectedStations: [{stationName: "Elm at Main"}], title: "Transit Alert", description: undefined, kind: "suspension", severity: "severe" })]);
-    expect(alerts[0]?.lineName).not.toBe("Systemwide");
+    const alerts = formatAlerts([
+      makeAgencyAlert({
+        scope: "station",
+        affectedLineIds: [],
+        affectedRouteIds: [],
+        affectedStations: [{ stationName: "Elm at Main" }],
+        title: "Transit Alert",
+        description: undefined,
+        kind: "suspension",
+        severity: "severe",
+      }),
+    ]);
+    expect(alerts[0]?.badges[0]?.name).not.toBe("Systemwide");
     expect(alerts[0]?.title).not.toBe("Transit Alert");
   });
   it("keeps only active, non-upcoming alerts", () => {
@@ -93,7 +115,13 @@ describe("toServiceAlerts", () => {
     });
 
     expect(toServiceAlerts([notice], light)).toMatchObject([
-      { id: "route-slow", lineId: "36", scope: "line", lineName: "36", kind: "slow-service" },
+      {
+        id: "route-slow",
+        lineId: "36",
+        scope: "line",
+        badges: [{ name: "36" }],
+        kind: "slow-service",
+      },
     ]);
     expect(toUpcomingClosures([notice], light)).toEqual([]);
   });
@@ -154,7 +182,7 @@ describe("toServiceAlerts", () => {
     ["unattributed systemwide", { affectedLineIds: undefined, kind: "delay" }, "Systemwide"],
   ] as const)("%s alert renders line name %s", (_label, overrides, expectedLineName) => {
     const [formatted] = formatAlerts([makeAgencyAlert({ title: "Advisory", ...overrides })]);
-    expect(formatted?.lineName).toBe(expectedLineName);
+    expect(formatted?.badges[0]?.name).toBe(expectedLineName);
   });
 
   it("cleans leading dashes and punctuation from alert titles", () => {
@@ -176,11 +204,11 @@ describe("toServiceAlerts", () => {
     // Keep systemwide alerts from inheriting a line's identity or color.
     expect(systemwide?.scope).toBe("systemwide");
     expect(systemwide?.lineId).toBeUndefined();
-    expect(systemwide?.lineColor).toBeUndefined();
+    expect(systemwide?.badges[0]?.color).toBeUndefined();
 
     expect(attributed?.scope).toBe("line");
     expect(attributed?.lineId).toBe("1");
-    expect(attributed?.lineColor).toBeDefined();
+    expect(attributed?.badges[0]?.color).toBeDefined();
   });
 
   it("falls back to the title when no description ships", () => {
@@ -265,12 +293,12 @@ describe("toUpcomingClosures", () => {
     const networkWide = closures.find((c) => c.id === "network-wide");
 
     expect(attributed?.lineId).toBe("2");
-    expect(attributed?.lineName).toBe("Bravo Line");
-    expect(attributed?.lineColor).toBe("#bb1111");
+    expect(attributed?.badges[0]?.name).toBe("Bravo Line");
+    expect(attributed?.badges[0]?.color).toBe("#bb1111");
 
     expect(networkWide?.lineId).toBeUndefined();
-    expect(networkWide?.lineName).toBe("Planned Work");
-    expect(networkWide?.lineColor).toBeUndefined();
+    expect(networkWide?.badges[0]?.name).toBe("Planned Work");
+    expect(networkWide?.badges[0]?.color).toBeUndefined();
   });
 
   it("formats the actual effective time range for upcoming closures", () => {
@@ -384,15 +412,15 @@ describe("toUpcomingClosures", () => {
       [makeAgencyAlert({ id: "go-alert", affectedLineIds: ["LW"] })],
       schematic,
     );
-    expect(alert?.lineName).toBe("Lakeshore West");
-    expect(alert?.lineColor).toBe("#8D0134");
+    expect(alert?.badges[0]?.name).toBe("Lakeshore West");
+    expect(alert?.badges[0]?.color).toBe("#8D0134");
 
     const [closure] = formatClosures(
       [makeAgencyAlert({ id: "go-upcoming", lifecycle: "upcoming", affectedLineIds: ["LW"] })],
       schematic,
     );
-    expect(closure?.lineName).toBe("Lakeshore West");
-    expect(closure?.lineColor).toBe("#8D0134");
+    expect(closure?.badges[0]?.name).toBe("Lakeshore West");
+    expect(closure?.badges[0]?.color).toBe("#8D0134");
   });
 
   it.each([
@@ -457,8 +485,8 @@ describe("toUpcomingClosures", () => {
       makeAgencyAlert({ lifecycle: "upcoming", affectedRouteIds: ["2"] }),
     ]);
 
-    expect(closure?.lineName).toBe("Bravo Line");
-    expect(closure?.lineColor).toBe("#bb1111");
+    expect(closure?.badges[0]?.name).toBe("Bravo Line");
+    expect(closure?.badges[0]?.color).toBe("#bb1111");
   });
 
   it("labels a line-attributed accessibility notice as planned work", () => {
@@ -468,7 +496,7 @@ describe("toUpcomingClosures", () => {
       { line: (id) => `Line ${id}` },
     );
 
-    expect(closure?.lineName).toBe("Planned Work");
+    expect(closure?.badges[0]?.name).toBe("Planned Work");
   });
 });
 

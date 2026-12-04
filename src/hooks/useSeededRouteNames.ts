@@ -6,14 +6,16 @@ import { useSettledQueryData } from "~/hooks/useSettledQueryData";
 import { queryClient } from "~/lib/queryClient";
 import { fetchAllRoutesCatalogViaHttp, type RouteMeta } from "~/services/surface/SurfaceClient";
 
-/** Seeded short names for route-only alert chips, which never wait for the catalog. */
+/** Seeded short names for alert chips of routes outside a notice's drawn lines. */
 export function useSeededRouteNames(
   agencyId: Accessor<string | undefined>,
   alerts: Accessor<readonly AgencyAlert[] | undefined>,
 ): Accessor<SeededShortName> {
   const needed = createMemo(() =>
     Boolean(
-      alerts()?.some((alert) => alert.affectedRouteIds?.length && !alert.affectedLineIds?.length),
+      alerts()?.some((alert) =>
+        alert.affectedRouteIds?.some((id) => !alert.affectedLineIds?.includes(id)),
+      ),
     ),
   );
   const queryKey = () => ["routes-catalog", agencyId() ?? ""] as const;

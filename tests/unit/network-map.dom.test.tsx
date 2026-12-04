@@ -36,6 +36,7 @@ vi.mock("~/components/nearby/NearbyFloatingPill", () => ({
   ),
 }));
 import { makeTestNetwork, makeTestProvider } from "../helpers/agency-fixtures";
+import { makeAlert } from "../helpers/fixtures";
 
 import {
   deriveMapProjection,
@@ -324,6 +325,46 @@ describe("NetworkMap station status evidence", () => {
       expect(marker.textContent).not.toContain("Live alerts unavailable");
     },
   );
+});
+
+describe("NetworkMap station card routes", () => {
+  it("reads a notice on an undrawn route the station index and manifest place there", async () => {
+    const network = makeTestNetwork();
+    const provider = makeTestProvider(
+      { id: "boarding", alertInterpretation: { routeLineMap: { "901": "70" } } },
+      {
+        ...network,
+        stationIndex: network.stationIndex!.map((entry) =>
+          entry.schematicId === "west" ? { ...entry, departureRouteIds: ["901"] } : entry,
+        ),
+      },
+    );
+    stubElementRect();
+    const ui = render(() => (
+      <UserPreferencesProvider>
+        <AgencySessionProvider session={createMockAgencySession({ agencyId: "boarding" })}>
+          <NearbyCoordinationProvider value={makeCoordination()}>
+            <NetworkMap
+              provider={{ ...provider, hasLiveAlerts: true }}
+              projection={deriveMapProjection(null, sampleTopology)}
+              alerts={[
+                makeAlert({ title: "Bus detour", scope: "route", affectedRouteIds: ["70"] }),
+              ]}
+              alertsFreshness="live"
+              interchangeBadgeVisibility={fullInterchangeBadgeVisibility}
+              onTemporaryAgencyView={() => {}}
+            />
+          </NearbyCoordinationProvider>
+        </AgencySessionProvider>
+      </UserPreferencesProvider>
+    ));
+
+    fireEvent.click(ui.getByRole("button", { name: /^West station,/ }));
+    const card = await ui.findByRole("dialog", { name: "West station details" });
+
+    expect(within(card).getByText("Bus detour")).toBeDefined();
+    expect(within(card).queryByText("Normal Service")).toBeNull();
+  });
 });
 
 describe("Subway Map Geometry & Component Logic", () => {

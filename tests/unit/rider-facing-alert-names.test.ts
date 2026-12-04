@@ -35,7 +35,7 @@ describe("rider-facing route names", () => {
       presentation,
     );
 
-    expect([active?.lineName, upcoming?.lineName]).toEqual([expected, expected]);
+    expect([active?.badges[0]?.name, upcoming?.badges[0]?.name]).toEqual([expected, expected]);
     expect(active?.id).toBe(alert.id);
   });
 
@@ -48,7 +48,7 @@ describe("rider-facing route names", () => {
       presentation,
     );
 
-    expect(active?.lineName).toBe("Harbour Line");
+    expect(active?.badges[0]?.name).toBe("Harbour Line");
   });
 
   it("lets the route map win over a seeded name that repeats the ID", () => {
@@ -59,7 +59,7 @@ describe("rider-facing route names", () => {
       seededShortName: (id) => id,
     });
 
-    expect(active?.lineName).toBe("7");
+    expect(active?.badges[0]?.name).toBe("7");
   });
 
   it("names an undrawn attributed line by its short name", () => {
@@ -70,7 +70,7 @@ describe("rider-facing route names", () => {
       line: (name) => `Line ${name}`,
     });
 
-    expect(active?.lineName).toBe("Line 7");
+    expect(active?.badges[0]?.name).toBe("Line 7");
   });
 });
 

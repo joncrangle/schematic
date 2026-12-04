@@ -4,7 +4,7 @@ import { CheckCircleIcon } from "./icons/CheckCircleIcon";
 import { useUserPreferences } from "~/context/UserPreferencesContext";
 import { useI18n } from "~/i18n/I18nContext";
 import { compareByFavouriteLine, type UpcomingClosure } from "~/domain/serviceAlerts";
-import { lineChipStyle } from "~/components/nearby/LineBadgeCircle";
+import { AlertBadgeList } from "~/components/AlertBadgeList";
 import { keyListById } from "~/lib/keyedList";
 import type { FreshnessState } from "~/agencies/types";
 import { ServiceAvailabilityNotice } from "./ServiceAvailabilityNotice";
@@ -74,21 +74,10 @@ export function UpcomingPanel(props: UpcomingPanelProps) {
                 {(item) => (
                   <div class={cn("rounded-xl border border-border bg-card p-3.5 shadow-md")}>
                     <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-                      <Show
-                        when={item().lineColor}
-                        fallback={
-                          <span class="rounded bg-muted px-2.5 py-0.5 text-xs font-bold text-muted-foreground">
-                            {item().lineName}
-                          </span>
-                        }
-                      >
-                        <span
-                          class={cn("rounded px-2.5 py-0.5 text-xs font-bold")}
-                          style={lineChipStyle(item().lineColor)}
-                        >
-                          {item().lineName}
-                        </span>
-                      </Show>
+                      <AlertBadgeList
+                        badges={item().badges}
+                        class="rounded px-2.5 text-xs font-bold"
+                      />
                       <span class="text-xs font-medium text-muted-foreground bg-accent px-2.5 py-0.5 rounded border border-border">
                         {item().dateRange}
                       </span>

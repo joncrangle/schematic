@@ -612,7 +612,11 @@ function SchematicCanvas(props: SchematicCanvasProps) {
     const selected = selectedStation();
     const snapshot = peerAlerts.snapshot();
     return selected && snapshot
-      ? deriveMapProjection(snapshot, props.topologyCache.topologyFor(selected.provider))
+      ? deriveMapProjection(
+          snapshot,
+          props.topologyCache.topologyFor(selected.provider),
+          selected.provider.manifest,
+        )
       : undefined;
   });
 
@@ -1070,6 +1074,8 @@ function SchematicCanvas(props: SchematicCanvasProps) {
                 agencyId={selected.provider.manifest.id}
                 name={selected.name}
                 station={selected.station}
+                stationIndex={peekSchematic(selected.provider.manifest.id)?.stationIndex}
+                routeNaming={selected.provider.manifest}
                 coords={activeStationCoords() || null}
                 containerSize={viewport.containerSize()}
                 alerts={

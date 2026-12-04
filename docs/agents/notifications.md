@@ -448,15 +448,17 @@ public route IDs alone, and every other ID keeps the matching above.
 A severe equipment notice whose source denies stop scope and lists no stop also
 matches a followed station its title names, while that station's card reads "No
 Service" with the notice on it. The card is read from the snapshot's current
-notices and the agency's drawn stations, so an agency without a map sends no such
-push, and a card reading "Service Delay" sends none. A rider whose other
-favourites match the notice gets only that usual push.
+notices and the agency's drawn stations, over every route serving each, so an
+agency without a map sends no such push, and a card reading "Service Delay" sends
+none. A rider whose other favourites match the notice gets only that usual push.
 
 This push is additive and records the notice's first line. Its ledger row stores
 the alert ID as `title:<id>` under an incident key ending `-title`, so it never
 replaces or suppresses another row, and never holds or closes another row's
-all-clear. The usual holds still apply to its own all-clear. It is never owed: a
-later read tries again while the card still reads "No Service".
+all-clear. The usual holds still apply to its own all-clear, which also waits
+while the card of any station the rider follows reads "No Service", whatever
+notices close it. It is never owed: a later read tries again while the card still
+reads "No Service".
 
 A rejected station send reaches the rider's other pushes only through a push
 service's `Retry-After`, which delays all of them as for any push. Any other

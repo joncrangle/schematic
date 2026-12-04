@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@solidjs/testing-library";
-import { StationPopover } from "~/components/map/StationPopover";
+import { StationPopover, type StationPopoverProps } from "~/components/map/StationPopover";
 import { BaseMapPopover } from "~/components/map/popovers/BaseMapPopover";
 import { makeStationSchematic, makeTestProvider } from "../helpers/agency-fixtures";
 import type { AgencyAlert } from "~/agencies/types";
@@ -43,7 +43,11 @@ function makeAccessibilityAlert(copy: { title: string; description?: string }): 
   };
 }
 
-function renderPopover(alerts: readonly AgencyAlert[], shown = station) {
+function renderPopover(
+  alerts: readonly AgencyAlert[],
+  shown = station,
+  served: Pick<StationPopoverProps, "stationIndex" | "routeNaming"> = {},
+) {
   return render(() => (
     <UserPreferencesProvider storage={createMemoryPreferencesStorage()}>
       <StationPopover
@@ -54,6 +58,8 @@ function renderPopover(alerts: readonly AgencyAlert[], shown = station) {
         onClose={() => {}}
         setRef={() => {}}
         alerts={alerts}
+        stationIndex={served.stationIndex}
+        routeNaming={served.routeNaming}
         linesById={railMap.linesById}
       />
     </UserPreferencesProvider>
@@ -412,5 +418,225 @@ describe("StationPopover name-only targets", () => {
     const projection = deriveMapProjection({ alerts: [closure] }, railMap);
 
     expect(projection.stationSeverities.get(station.id)).toBe("severe");
+  });
+});
+
+describe("StationPopover routes serving a station", () => {
+  // Line 1 is drawn; the bus routes board here without being drawn.
+  const naming = makeTestProvider({
+    alertInterpretation: { lineIds: ["1"], routeLineMap: { "501": "1" } },
+  }).manifest;
+  const stationIndex = (served: readonly string[]) =>
+    railSchematic.stationIndex!.map((entry) =>
+      entry.schematicId === "sample-station" ? { ...entry, departureRouteIds: served } : entry,
+    );
+
+  function renderCard(
+    alerts: readonly Omit<GenericAlert, "id" | "title" | "startsAt" | "updatedAt">[],
+    served: readonly string[] = ["1", "70", "80"],
+  ) {
+    const index = stationIndex(served);
+    const snapshot = interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: Date.now() },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: alerts.map((alert, position) => ({
+          id: `notice-${position}`,
+          title: `Bulletin ${position}`,
+          startsAt: 0,
+          updatedAt: 0,
+          ...alert,
+        })),
+      },
+      { agencyId: "sample", manifest: naming, schematic: railSchematic, stationIndex: index },
+    );
+    renderPopover(snapshot.alerts, station, { stationIndex: index, routeNaming: naming });
+  }
+
+  const delay = "SIGNIFICANT_DELAYS";
+  const closed = "NO_SERVICE";
+
+  it.each([
+    { notice: "delays an undrawn route", alerts: [{ effect: delay, routeIds: ["70"] }] },
+    { notice: "delays the drawn line", alerts: [{ effect: delay, routeIds: ["1"] }] },
+    { notice: "suspends one undrawn route", alerts: [{ effect: closed, routeIds: ["70"] }] },
+    { notice: "suspends only the drawn line", alerts: [{ effect: closed, routeIds: ["1"] }] },
+    {
+      notice: "cancels trips on an undrawn route",
+      alerts: [{ effect: delay, routeIds: ["70"], tripScoped: true as const }],
+    },
+    {
+      notice: "names the station on an undrawn route",
+      alerts: [{ effect: closed, routeIds: ["70"], affectedStations: ["Sample Station"] }],
+    },
+  ])("reads a delay and lists the notice that $notice", ({ alerts }) => {
+    renderCard(alerts);
+
+    expect(screen.getByText("Service Delay")).toBeDefined();
+    expect(screen.getByText("Bulletin 0")).toBeDefined();
+  });
+
+  it.each([
+    {
+      loss: "one notice covering them all",
+      alerts: [{ effect: closed, routeIds: ["1", "70", "80"] }],
+    },
+    {
+      loss: "separate notices",
+      alerts: [
+        { effect: closed, routeIds: ["1"] },
+        { effect: closed, routeIds: ["70", "80"] },
+      ],
+    },
+    {
+      loss: "a stop closure beside route suspensions",
+      alerts: [
+        { effect: closed, routeIds: ["1"], affectedStations: ["Sample Station"] },
+        { effect: closed, routeIds: ["70", "80"] },
+      ],
+    },
+  ])("reports no service once every serving route is suspended by $loss", ({ alerts }) => {
+    renderCard(alerts);
+
+    expect(screen.getByText("No Service")).toBeDefined();
+  });
+
+  it("reads a route the map folds into the drawn line as that line", () => {
+    renderCard([{ effect: closed, routeIds: ["501"] }], ["501"]);
+
+    expect(screen.getByText("No Service")).toBeDefined();
+  });
+
+  it("keeps a drawn line's stop closure at no service while an undrawn route runs", () => {
+    renderCard([{ effect: closed, routeIds: ["1"], affectedStations: ["Sample Station"] }]);
+
+    expect(screen.getByText("No Service")).toBeDefined();
+  });
+
+  const elsewhere = {
+    affectedStations: ["Terminus"],
+    targets: [{ routeId: "70", stopId: "Terminus" }],
+  };
+
+  it.each([
+    {
+      copies: "two merged copies, one naming no stop",
+      alerts: [
+        { title: "Detour", effect: delay, routeIds: ["70"], targets: [{ routeId: "70" }] },
+        { title: "Detour", effect: delay, routeIds: ["70"], ...elsewhere },
+      ],
+    },
+    {
+      copies: "a route selector beside a separate stop selector",
+      alerts: [
+        {
+          title: "Detour",
+          effect: delay,
+          routeIds: ["70"],
+          affectedStations: ["Terminus"],
+          targets: [{ routeId: "70" }, { stopId: "Terminus" }],
+        },
+      ],
+    },
+  ])("keeps a route's notice that $copies also bounds elsewhere", ({ alerts }) => {
+    renderCard(alerts);
+
+    expect(screen.getByText("Service Delay")).toBeDefined();
+    expect(screen.getByText("Detour")).toBeDefined();
+  });
+
+  it("reads a route-wide suspension a merged copy also pins to another stop", () => {
+    const suspension = { title: "Suspended", effect: closed, routeIds: ["1", "70"] };
+    const whole = [{ routeId: "1" }, { routeId: "70" }];
+    const atTerminus = whole.map((target) => ({ ...target, stopId: "Terminus" }));
+
+    renderCard(
+      [
+        { ...suspension, targets: whole },
+        { ...suspension, affectedStations: ["Terminus"], targets: atTerminus },
+      ],
+      ["70"],
+    );
+
+    expect(screen.getByText("No Service")).toBeDefined();
+    expect(screen.getByText("Suspended")).toBeDefined();
+  });
+
+  it("keeps a whole route suspended at a station the notice names for another", () => {
+    renderCard(
+      [
+        {
+          effect: closed,
+          routeIds: ["70", "1"],
+          affectedStations: ["Sample Station"],
+          targets: [{ routeId: "70" }, { routeId: "1", stopId: "Sample Station" }],
+        },
+      ],
+      ["70"],
+    );
+
+    expect(screen.getByText("No Service")).toBeDefined();
+  });
+
+  it("suspends no route that only a stop elsewhere bounds", () => {
+    renderCard(
+      [
+        {
+          effect: closed,
+          routeIds: ["70", "80"],
+          affectedStations: ["Terminus"],
+          targets: [{ routeId: "70" }, { routeId: "80", stopId: "Terminus" }],
+        },
+      ],
+      ["70", "80"],
+    );
+
+    expect(screen.getByText("Service Delay")).toBeDefined();
+  });
+
+  it.each([
+    {
+      notice: "names only other stops",
+      alerts: [{ effect: closed, routeIds: ["70"], affectedStations: ["Terminus"] }],
+    },
+    {
+      notice: "covers a route that does not serve it",
+      alerts: [{ effect: closed, routeIds: ["90"] }],
+    },
+  ])("stays in normal service when a notice $notice", ({ alerts }) => {
+    renderCard(alerts);
+
+    expect(screen.getByText("Normal Service")).toBeDefined();
+    expect(screen.queryByText("Bulletin 0")).toBeNull();
+  });
+
+  it("dots a station a notice names on a route the map does not draw", () => {
+    const index = stationIndex(["1", "70"]);
+    const { alerts } = interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: Date.now() },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          {
+            id: "stop",
+            title: "Bulletin",
+            effect: closed,
+            routeIds: ["70"],
+            affectedStations: ["Sample Station"],
+            startsAt: 0,
+            updatedAt: 0,
+          },
+        ],
+      },
+      { agencyId: "sample", manifest: naming, schematic: railSchematic, stationIndex: index },
+    );
+
+    const model = buildMapModel({ ...railSchematic, stationIndex: index });
+
+    expect(deriveMapProjection({ alerts }, model, naming).stationSeverities.get(station.id)).toBe(
+      "severe",
+    );
   });
 });
