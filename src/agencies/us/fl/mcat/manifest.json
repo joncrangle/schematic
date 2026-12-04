@@ -107,11 +107,10 @@
   },
   "alerts": [
     {
-      "type": "gtfs-rt",
-      "url": "https://realtimemcat.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
-      "format": "protobuf",
-      "language": "en",
-      "emptyIsStale": true
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://realtimemcat.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en"
     }
   ],
   "alertInterpretation": {
