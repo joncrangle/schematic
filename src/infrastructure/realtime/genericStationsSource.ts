@@ -741,6 +741,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                       prepareScheduledPredictions(bytes, {
                         ...tripFeed,
                         trackedTripIds,
+                        readAt: now(),
                         stopLocations: tripFeed.completeTripUpdates
                           ? new Map(
                               opts.stations.flatMap((station) =>

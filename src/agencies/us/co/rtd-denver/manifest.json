@@ -126,6 +126,7 @@
         "format": "protobuf",
         "tripDirectionSource": "static",
         "scheduleOnlyPredictions": "drop",
+        "scheduleEchoLateSeconds": 60,
         "pollIntervalSeconds": 30
       }
     ]

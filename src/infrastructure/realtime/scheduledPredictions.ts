@@ -24,16 +24,22 @@ export interface PredictionIdentityOptions {
   readonly idNamespace?: string;
   readonly stopAliases?: ReadonlyMap<string, string>;
   readonly scheduledStops?: ReadonlyMap<string, ScheduledStopTime>;
-  /** Present only for a feed that drops unproven calls on trips absent from this set. */
+  /** Present only for a feed that drops unproven trips absent from this set. */
   readonly trackedTripIds?: ReadonlySet<string>;
+  /** When the feeds were read, to tell a vehicle working a trip from one assigned early. */
+  readonly readAt?: number;
+  /** How far after the timetable a time still repeats it, for a publisher that pads its echoes. */
+  readonly scheduleEchoLateSeconds?: number;
   readonly coversServiceDate?: ScheduledStopLookup["coversServiceDate"];
-  /** Present only for a feed whose unproven calls drop without a timetable comparison. */
+  /** Present only for a feed whose unproven trips drop without a timetable comparison. */
   readonly dropUntrackedCalls?: true;
   /** Present only for a feed whose trips need a stated delay to count as live. */
   readonly dropUndelayedTrips?: true;
 }
 /** Producers round an echoed timetable time, so exact equality would miss some. */
 const SCHEDULE_ECHO_TOLERANCE_MS = 30_000;
+/** A vehicle named on a trip starting later than this is assigned to it, not yet working it. */
+const TRACKING_LEAD_MS = 30 * 60_000;
 export function statesDelay(stop: ReturnType<typeof readLiveStopUpdate>): boolean {
   return Boolean(stop.arrival?.statedDelaySeconds || stop.departure?.statedDelaySeconds);
 }
@@ -76,56 +82,116 @@ function absoluteEvent(stop: ReturnType<typeof readLiveStopUpdate>) {
       ? stop.arrival
       : undefined;
 }
+/** Within rounding or declared padding of the timetable, or that time cut to the whole minute. */
+function repeatsTime(predicted: number, scheduled: number, options: PredictionIdentityOptions) {
+  const offset = predicted - scheduled;
+  const lateTolerance =
+    options.scheduleEchoLateSeconds === undefined
+      ? SCHEDULE_ECHO_TOLERANCE_MS
+      : options.scheduleEchoLateSeconds * 1000;
+  return (
+    (offset >= -SCHEDULE_ECHO_TOLERANCE_MS && offset <= lateTolerance) ||
+    predicted === scheduled - (scheduled % 60_000)
+  );
+}
 /** A time off the feed's own scheduled time shows a delay as surely as the delay field. */
-function missesPublishedSchedule(event: ReturnType<typeof readLiveStopUpdate>["arrival"]) {
+function missesPublishedSchedule(
+  event: ReturnType<typeof readLiveStopUpdate>["arrival"],
+  options: PredictionIdentityOptions,
+) {
   return (
     event?.predictedTime !== undefined &&
     event.scheduledTime !== undefined &&
-    Math.abs(event.predictedTime - event.scheduledTime) > SCHEDULE_ECHO_TOLERANCE_MS
+    !repeatsTime(event.predictedTime, event.scheduledTime, options)
   );
 }
-/** Neither a vehicle nor either event's delay shows that this call is live. */
-function lacksLiveEvidence(
+/** The feed itself shows this call is live, with no vehicle or timetable. */
+function statesLiveEvidence(
   stop: ReturnType<typeof readLiveStopUpdate>,
-  tripId: string | undefined,
   options: PredictionIdentityOptions,
 ): boolean {
-  return (
-    options.trackedTripIds !== undefined &&
-    !(tripId && options.trackedTripIds.has(tripId)) &&
-    !statesDelay(stop) &&
-    !missesPublishedSchedule(stop.arrival) &&
-    !missesPublishedSchedule(stop.departure)
+  if (stop.relationship !== "SCHEDULED") return false;
+  const shows = (event: typeof stop.arrival) =>
+    Boolean(event?.statedDelaySeconds) || missesPublishedSchedule(event, options);
+  // Once a call has departed, how its vehicle arrived says nothing about the calls ahead.
+  const departed =
+    options.readAt !== undefined &&
+    stop.departure?.predictedTime !== undefined &&
+    stop.departure.predictedTime < options.readAt;
+  return shows(stop.departure) || (!departed && shows(stop.arrival));
+}
+function scheduledCall(
+  stop: ReturnType<typeof readLiveStopUpdate>,
+  trip: ReturnType<typeof decodeTripDescriptor>,
+  options: PredictionIdentityOptions,
+): ScheduledStopTime | undefined {
+  if (!trip.tripId || !trip.routeId) return undefined;
+  return options.scheduledStops?.get(
+    scheduledStopKey({
+      ...trip,
+      tripId: trip.tripId,
+      routeId: trip.routeId,
+      stopSequence: stop.stopSequence,
+      stopId: stop.stopId,
+    }),
   );
 }
-/** True for a repeat of the timetable, or a call no published timetable could rule one out for. */
-function mayRepeatTimetable(
-  stop: ReturnType<typeof readLiveStopUpdate>,
-  event: NonNullable<ReturnType<typeof absoluteEvent>>,
+/** Feeds drop calls already made, so any listed call or the published start can show nearness. */
+function isTracked(
+  stops: readonly ReturnType<typeof readLiveStopUpdate>[],
   trip: ReturnType<typeof decodeTripDescriptor>,
   options: PredictionIdentityOptions,
 ): boolean {
-  let scheduledTime = event.scheduledTime;
-  if (scheduledTime === undefined && trip.tripId && trip.routeId) {
-    const scheduled = options.scheduledStops?.get(
-      scheduledStopKey({
-        ...trip,
-        tripId: trip.tripId,
-        routeId: trip.routeId,
-        stopSequence: stop.stopSequence,
-        stopId: stop.stopId,
-      }),
+  if (!trip.tripId || !options.trackedTripIds?.has(trip.tripId)) return false;
+  if (options.readAt === undefined) return true;
+  const times = stops.flatMap((stop) => {
+    const scheduled = scheduledCall(stop, trip, options);
+    return [absoluteEvent(stop)?.predictedTime, scheduled?.tripStartTime].filter(
+      (time) => time !== undefined,
     );
+  });
+  const latestStart = options.readAt + TRACKING_LEAD_MS;
+  return times.length === 0 || times.some((time) => time <= latestStart);
+}
+/** How one call without live evidence of its own compares with the timetable. */
+function compareWithTimetable(
+  stop: ReturnType<typeof readLiveStopUpdate>,
+  trip: ReturnType<typeof decodeTripDescriptor>,
+  options: PredictionIdentityOptions,
+): "repeats" | "moved" | "unknown" {
+  const event = absoluteEvent(stop);
+  // A zero delay without a time is the timetable by definition.
+  if (!event) return stop.arrival?.hasDelay || stop.departure?.hasDelay ? "repeats" : "unknown";
+  let scheduledTime = event.scheduledTime;
+  if (scheduledTime === undefined) {
+    const scheduled = scheduledCall(stop, trip, options);
     scheduledTime =
       event === stop.departure
         ? (scheduled?.departureTime ?? scheduled?.arrivalTime)
         : (scheduled?.arrivalTime ?? scheduled?.departureTime);
   }
-  return (
-    options.coversServiceDate?.(event.predictedTime!, trip.startDate, scheduledTime) === false ||
-    (scheduledTime !== undefined &&
-      Math.abs(event.predictedTime! - scheduledTime) <= SCHEDULE_ECHO_TOLERANCE_MS)
-  );
+  // No published timetable could rule out a repeat on a date none covers.
+  if (options.coversServiceDate?.(event.predictedTime!, trip.startDate, scheduledTime) === false)
+    return "repeats";
+  if (scheduledTime === undefined) return "unknown";
+  return repeatsTime(event.predictedTime!, scheduledTime, options) ? "repeats" : "moved";
+}
+/** Judged over the whole update, so no board loses a call of a kept trip and skips the next bus. */
+export function isScheduleOnlyTrip(
+  stops: readonly ReturnType<typeof readLiveStopUpdate>[],
+  trip: ReturnType<typeof decodeTripDescriptor>,
+  options: PredictionIdentityOptions,
+): boolean {
+  if (options.dropUndelayedTrips) return !stops.some(statesDelay);
+  if (options.trackedTripIds === undefined) return false;
+  if (stops.some((stop) => statesLiveEvidence(stop, options)) || isTracked(stops, trip, options))
+    return false;
+  if (options.dropUntrackedCalls) return true;
+  const compared = stops
+    .filter((stop) => stop.relationship === "SCHEDULED")
+    .map((stop) => compareWithTimetable(stop, trip, options));
+  // A trip no call of which can be compared stays, as nothing shows it repeats the timetable.
+  return compared.includes("repeats") && !compared.includes("moved");
 }
 export function liveStopPrediction(
   stop: ReturnType<typeof readLiveStopUpdate>,
@@ -138,30 +204,14 @@ export function liveStopPrediction(
       ? { statedZeroSequence: true as const }
       : {};
   const absolute = absoluteEvent(stop);
-  if (absolute) {
-    if (
-      lacksLiveEvidence(stop, trip.tripId, options) &&
-      (options.dropUntrackedCalls || mayRepeatTimetable(stop, absolute, trip, options))
-    )
-      return undefined;
+  if (absolute)
     return {
       predictedTime: absolute.predictedTime!,
       delaySeconds: absolute.delaySeconds,
       stopId: stop.stopId,
       ...origin,
     };
-  }
-  if (!trip.tripId || !trip.routeId || lacksLiveEvidence(stop, trip.tripId, options))
-    return undefined;
-  const scheduled = options.scheduledStops?.get(
-    scheduledStopKey({
-      ...trip,
-      tripId: trip.tripId,
-      routeId: trip.routeId,
-      stopSequence: stop.stopSequence,
-      stopId: stop.stopId,
-    }),
-  );
+  const scheduled = scheduledCall(stop, trip, options);
   if (!scheduled || (stop.stopId && scheduled.stopId !== stop.stopId)) return undefined;
   const event =
     stop.departure?.hasDelay && scheduled.departureTime !== undefined
@@ -248,6 +298,8 @@ export function prepareScheduledPredictions(
       stopAliases,
       tripDirectionExtension: options.tripDirectionExtension,
       trackedTripIds: options.trackedTripIds,
+      readAt: options.readAt,
+      scheduleEchoLateSeconds: options.scheduleEchoLateSeconds,
       coversServiceDate: options.dropOutsideScheduleDates
         ? options.getScheduledStopTimes?.coversServiceDate
         : undefined,
@@ -303,16 +355,25 @@ export function prepareScheduledPredictions(
               )
             )
               continue;
+            const requested = (stop: ReturnType<typeof readLiveStopUpdate>) =>
+              !options.stopIds || !stop.stopId || options.stopIds.has(stop.stopId);
+            // Only a trip nothing else vouches for needs its calls, at any stop, compared.
+            const judged =
+              comparesTimetable &&
+              stops.some(requested) &&
+              !stops.some((stop) => statesLiveEvidence(stop, identity)) &&
+              !isTracked(stops, trip, identity);
+            // A vehicle named on a far call needs the published start, whatever the feed states.
+            const needsStart = judged && options.trackedTripIds?.has(trip.tripId);
             for (const stop of stops) {
               if (stop.relationship !== "SCHEDULED") continue;
               const absolute = absoluteEvent(stop);
               const needsTimetable = absolute
-                ? comparesTimetable &&
-                  absolute.scheduledTime === undefined &&
-                  lacksLiveEvidence(stop, trip.tripId, identity)
-                : delayOnly && (stop.arrival?.hasDelay || stop.departure?.hasDelay);
+                ? needsStart || (judged && absolute.scheduledTime === undefined)
+                : delayOnly &&
+                  requested(stop) &&
+                  (stop.arrival?.hasDelay || stop.departure?.hasDelay);
               if (!needsTimetable) continue;
-              if (options.stopIds && stop.stopId && !options.stopIds.has(stop.stopId)) continue;
               pending.push({
                 ...trip,
                 tripId: trip.tripId,

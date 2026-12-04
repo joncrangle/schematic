@@ -116,6 +116,13 @@ export function createStaticScheduleResolver(options: {
   const catalog = Schema.decodeUnknownSync(ScheduleCatalogSchema)(options.catalog);
   const windows = new Map<string, ReturnType<typeof publishedWindow>>();
   return (agencyId, timezone, now) => {
+    // Whole trips resolve many calls on one date, and each epoch costs several formatter passes.
+    const epochs = new Map<string, number>();
+    const epochOf = (date: string) => {
+      const epoch = epochs.get(date) ?? serviceEpoch(date, timezone);
+      epochs.set(date, epoch);
+      return epoch;
+    };
     const lookup: ScheduledStopLookup = (requests) =>
       Effect.tryPromise(async () => {
         const agency = catalog.agencies[agencyId];
@@ -125,7 +132,7 @@ export function createStaticScheduleResolver(options: {
         day.setUTCDate(day.getUTCDate() - 1);
         const defaults = [today, dateId(day)];
         // Every raw route behind a request votes, so only a single active call resolves it.
-        const found = new Map<string, ScheduledStopTime[]>();
+        const found = new Map<string, (ScheduledStopTime & { boardable?: true })[]>();
         // Group reads so one feed cannot start an unbounded number of asset operations.
         const groups = new Map<
           string,
@@ -184,24 +191,30 @@ export function createStaticScheduleResolver(options: {
                     (c) =>
                       c[0] === request.stopSequence && (!request.stopId || c[1] === request.stopId),
                   );
-                  if (!call || !call[4]) continue;
+                  if (!call) continue;
                   for (const date of request.startDate ? [request.startDate] : defaults) {
                     if (
                       !data.services[variant.service] ||
                       !serviceRunsOn(data.services[variant.service], date)
                     )
                       continue;
-                    const epoch = serviceEpoch(date, timezone);
+                    const epoch = epochOf(date);
                     const arrivalTime =
                       call[2] === null ? undefined : epoch + (call[2] + offset) * 1000;
                     const departureTime =
                       call[3] === null ? undefined : epoch + (call[3] + offset) * 1000;
+                    const first = variant.calls[0]![3] ?? variant.calls[0]![2];
                     if (
                       !request.startDate &&
                       Math.abs((departureTime ?? arrivalTime ?? 0) - now()) > 12 * 3600000
                     )
                       continue;
-                    matches.push({ stopId: call[1], arrivalTime, departureTime });
+                    matches.push({
+                      stopId: call[1],
+                      // A drop-off-only call offers no departure, but still places the trip's start.
+                      ...(call[4] ? { arrivalTime, departureTime, boardable: true } : {}),
+                      ...(first === null ? {} : { tripStartTime: epoch + (first + offset) * 1000 }),
+                    });
                   }
                 }
               }
@@ -209,9 +222,13 @@ export function createStaticScheduleResolver(options: {
           }),
         );
         return new Map(
-          [...found].flatMap(([key, matches]) =>
-            matches.length === 1 ? [[key, matches[0]!] as const] : [],
-          ),
+          [...found].flatMap(([key, matches]) => {
+            const boardable = matches.filter((match) => match.boardable);
+            const candidates = boardable.length ? boardable : matches;
+            if (candidates.length !== 1) return [];
+            const { boardable: _, ...time } = candidates[0]!;
+            return [[key, time] as const];
+          }),
         );
       });
     return Object.assign(lookup, {

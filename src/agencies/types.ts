@@ -1207,29 +1207,35 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...gtfsRtFeedFields,
     kind: Schema.Literal("trip_updates"),
     /**
-     * `drop` removes timetable repeats on trips that no vehicle position tracks.
+     * `drop` removes trips that only repeat the timetable and that no vehicle tracks.
      * `drop-undelayed-trips` removes every trip stating no nonzero delay on any
      * call, for a feed with no positions or comparable timetable. `drop-untracked`
-     * removes calls that show no delay on trips without a position, reading no
+     * removes untracked trips that show no delay on any call, reading no
      * timetable. Opt-in.
      */
     scheduleOnlyPredictions: Schema.optional(
       Schema.Literals(["drop", "drop-untracked", "drop-undelayed-trips"]),
     ),
     /**
-     * With `drop`, a call outside the published schedule dates needs a tracked vehicle, a
-     * stated delay or a feed-published offset. It hides unproven live calls too. Opt-in.
+     * With `drop`, a trip outside the published schedule dates needs a tracked vehicle, a
+     * stated delay or a feed-published offset. It hides unproven live trips too. Opt-in.
      */
     dropOutsideScheduleDates: Schema.optional(Schema.Literal(true)),
-  }).check(
-    Schema.makeFilter((feed) =>
-      feed.dropOutsideScheduleDates === true && feed.scheduleOnlyPredictions !== "drop"
-        ? {
-            path: ["dropOutsideScheduleDates"],
-            issue: 'requires scheduleOnlyPredictions "drop"',
-          }
-        : undefined,
+    /**
+     * With `drop`, a time up to this many seconds after the timetable still repeats it, for
+     * a publisher that pads some departures without observing a vehicle. Opt-in.
+     */
+    scheduleEchoLateSeconds: Schema.optional(
+      Schema.Int.check(Schema.isBetween({ minimum: 31, maximum: 120 })),
     ),
+  }).check(
+    Schema.makeFilter((feed) => {
+      if (feed.scheduleOnlyPredictions === "drop") return undefined;
+      const field = (["dropOutsideScheduleDates", "scheduleEchoLateSeconds"] as const).find(
+        (name) => feed[name] !== undefined,
+      );
+      return field && { path: [field], issue: 'requires scheduleOnlyPredictions "drop"' };
+    }),
   ),
   Schema.Struct({
     ...realtimeFeedCommonFields,
