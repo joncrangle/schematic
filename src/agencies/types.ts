@@ -1221,15 +1221,21 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * stated delay or a feed-published offset. It hides unproven live trips too. Opt-in.
      */
     dropOutsideScheduleDates: Schema.optional(Schema.Literal(true)),
-  }).check(
-    Schema.makeFilter((feed) =>
-      feed.dropOutsideScheduleDates === true && feed.scheduleOnlyPredictions !== "drop"
-        ? {
-            path: ["dropOutsideScheduleDates"],
-            issue: 'requires scheduleOnlyPredictions "drop"',
-          }
-        : undefined,
+    /**
+     * With `drop`, a time up to this many seconds after the timetable still repeats it, for
+     * a publisher that pads some departures without observing a vehicle. Opt-in.
+     */
+    scheduleEchoLateSeconds: Schema.optional(
+      Schema.Int.check(Schema.isBetween({ minimum: 31, maximum: 120 })),
     ),
+  }).check(
+    Schema.makeFilter((feed) => {
+      if (feed.scheduleOnlyPredictions === "drop") return undefined;
+      const field = (["dropOutsideScheduleDates", "scheduleEchoLateSeconds"] as const).find(
+        (name) => feed[name] !== undefined,
+      );
+      return field && { path: [field], issue: 'requires scheduleOnlyPredictions "drop"' };
+    }),
   ),
   Schema.Struct({
     ...realtimeFeedCommonFields,

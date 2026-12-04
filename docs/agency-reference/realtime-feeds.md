@@ -115,16 +115,28 @@ when all of these hold:
 A time repeats the timetable when it is within 30 seconds of the scheduled time,
 or equals that time cut to the whole minute.
 
+**`scheduleEchoLateSeconds`**, beside `drop`, widens the late side for a
+publisher that pads some departures without observing a vehicle, for instance by
+holding a departure a fixed minute after an on-time arrival at certain bays. Set
+it to the padding, from 31 to 120 seconds. The cost is that an untracked trip
+running no later than that, and stating no delay, is hidden. To check, compare
+the first departure of untracked and tracked trips with the timetable: padding
+shows as one repeated offset at the same bays, often easing back to zero by the
+next timepoint.
+
 One call of live evidence keeps every call of the trip, including those that
 match the timetable. That covers a layover departure whose arrival carries the
-incoming bus's delay, and the stops after it.
+incoming bus's delay, and the stops after it. Once that call's departure time
+passes, its arrival delay stops counting, so a trip whose bus never showed up
+doesn't stay on the timetable.
 
 **Tracked trips.** A positioned `vehicle_positions` fix tracks a trip when it
 names its `trip_id`, is at most five minutes old (eight under `drop-untracked`),
 and the trip has started or starts within 30 minutes. A vehicle named further
 ahead is only assigned, and its timetable times are not live. The trip counts as
 that near when any call in its update, or under `drop` its first scheduled
-departure, is past or at most 30 minutes ahead.
+departure, is past or at most 30 minutes ahead. With neither time to read, it
+counts as near.
 
 The vehicle needs a route, from the feed or from `tripDirectionSource: "static"`.
 When the vehicle feed is unavailable, stale, or undeclared, its trips count as
@@ -201,14 +213,17 @@ active departures". To check, compare delay-free times across reads and against
 trips that have not started.
 
 RTD Denver sometimes stops refreshing a light rail fix mid-trip, so after five
-minutes Core drops that trip's on-time rows too. In samples from 10:36 to 11:53
-UTC on 2026-11-30, 10 of 30 observations of started D, E, R and W trips were
-stale, across 4 of 8 trips. E Line trip 116058614 had its 5 to 6 upcoming
-non-terminal rows hidden from 04:34 to 04:38 MST. The C and T Lines and daytime
-light rail are unverified, so check them in service hours before promoting the
-agency. RTD keeps `drop`, because a timetable repeat is not a live departure. Its
-first published schedules end on 2027-01-02: reseed before then and whenever trip
-IDs change, or Core keeps the unmatched untracked repeats and shows them as live.
+minutes Core drops that trip too, unless it shows live evidence of its own. In
+samples from 10:36 to 11:53 UTC on 2026-11-30, 10 of 30 observations of started
+D, E, R and W trips were stale, across 4 of 8 trips. E Line trip 116058614 had its
+5 to 6 upcoming non-terminal rows hidden from 04:34 to 04:38 MST. The C and T Lines and
+daytime light rail are unverified, so check them in service hours before
+promoting the agency. RTD keeps `drop`, because a timetable repeat is not a live
+departure. It also declares `scheduleEchoLateSeconds: 60`: on 2026-12-04 many
+untracked trips left certain bays exactly a minute after an on-time arrival, with
+the rest of the trip on the timetable. Its first published schedules end on
+2027-01-02: reseed before then and whenever trip IDs change, or Core keeps the
+unmatched untracked repeats and shows them as live.
 
 **`cancelledTripsFrom`** on the `trip_updates` feed, set to the GTFS-RT alerts
 URL, for a trip feed that still predicts trips its alerts cancelled. To check,

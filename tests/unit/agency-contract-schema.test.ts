@@ -331,6 +331,23 @@ describe("agency contract schemas", () => {
       expect(Schema.is(RealtimeFeedConfigSchema)(feed)).toBe(accepted);
     },
   );
+  it.each([
+    { scheduleOnlyPredictions: "drop-untracked", seconds: 60, accepted: false },
+    { scheduleOnlyPredictions: "drop", seconds: 30, accepted: false },
+    { scheduleOnlyPredictions: "drop", seconds: 60, accepted: true },
+  ])(
+    "accepts a late echo of $seconds seconds under $scheduleOnlyPredictions: $accepted",
+    ({ scheduleOnlyPredictions, seconds, accepted }) => {
+      const feed = {
+        kind: "trip_updates" as const,
+        url: "https://feeds.example.test/trip-updates",
+        format: "protobuf" as const,
+        scheduleOnlyPredictions,
+        scheduleEchoLateSeconds: seconds,
+      };
+      expect(Schema.is(RealtimeFeedConfigSchema)(feed)).toBe(accepted);
+    },
+  );
   const overrideFeed = (stopIdOverrides: Record<string, string>) => ({
     kind: "trip_updates" as const,
     url: "https://feeds.example.test/gtfs-rt",

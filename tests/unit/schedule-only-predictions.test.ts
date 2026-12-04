@@ -174,6 +174,7 @@ interface Scenario {
   readonly optIn?: boolean;
   readonly mode?: "drop" | "drop-untracked" | "drop-undelayed-trips";
   readonly dropOutsideScheduleDates?: true;
+  readonly scheduleEchoLateSeconds?: number;
   readonly vehicles?: "fresh" | "stale" | "unavailable" | "flaky";
   /** Age of the vehicle fix, when a test needs one between the thresholds. */
   readonly fixAgeSeconds?: number;
@@ -200,6 +201,9 @@ function setup(scenario: Scenario) {
         : { scheduleOnlyPredictions: scenario.mode ?? ("drop" as const) }),
       ...(scenario.staticWithDelay ? { predictionTimeSource: "static-with-delay" as const } : {}),
       ...(scenario.dropOutsideScheduleDates ? { dropOutsideScheduleDates: true as const } : {}),
+      ...(scenario.scheduleEchoLateSeconds
+        ? { scheduleEchoLateSeconds: scenario.scheduleEchoLateSeconds }
+        : {}),
       cancelledTripsFrom: "https://example.test/alerts",
     },
     ...(scenario.otherTrips
@@ -440,6 +444,42 @@ describe.each(Object.entries(paths))("whole trips in %s", (_path, departures) =>
       { trip: "unlisted", predicted: 360 },
     ];
     expect((await departures({ calls })).trips).toEqual(["unlisted"]);
+  });
+
+  it.each([
+    { padding: undefined, trips: ["echo", "moved"] },
+    { padding: 60, trips: ["moved"] },
+  ])(
+    "judges a departure padded past the timetable with $padding seconds declared",
+    async ({ padding, trips }) => {
+      const later = { predicted: 900, scheduled: 900 };
+      const calls: readonly Call[] = [
+        { trip: "echo", predicted: 300, scheduled: 240, later },
+        { trip: "moved", predicted: 421, scheduled: 360, later },
+      ];
+      const result = await departures({ calls, scheduleEchoLateSeconds: padding });
+      expect(result.trips).toEqual(trips);
+    },
+  );
+
+  describe.each(["drop", "drop-untracked"] as const)("under %s", (mode) => {
+    it.each([
+      { departs: "has departed", at: -60, trips: [] },
+      { departs: "is still due", at: 60, trips: ["late"] },
+    ])("judges an arrival delay on a call that $departs", async ({ at, trips }) => {
+      const calls: readonly Call[] = [
+        {
+          trip: "late",
+          predicted: at,
+          scheduled: at,
+          delay: 0,
+          arrival: { predicted: -900, delay: -800 },
+          later: { predicted: 900, scheduled: 900, delay: 0 },
+        },
+      ];
+      // Boards at the first stop show nothing once it departs, so judge by the whole read.
+      expect((await departures({ calls, mode })).trips).toEqual(trips);
+    });
   });
 
   it("treats a timetable time cut to the whole minute as a repeat", async () => {
