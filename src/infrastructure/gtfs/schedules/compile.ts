@@ -1,6 +1,7 @@
 import { readGtfsArchive, processArchiveCsv } from "../archive";
 import type { FeedIdentity } from "../feedIdentity";
-import { gtfsRouteScope, type GtfsRouteScope } from "../routeScope";
+import { gtfsRouteScope, gtfsTopologyRouteId, type GtfsRouteScope } from "../routeScope";
+import type { GtfsProjectionConfig } from "../config";
 import {
   gtfsSeconds,
   type ScheduleArtifact,
@@ -44,6 +45,31 @@ export async function readServiceCalendars(
       },
     );
   return services;
+}
+
+/** The raw route ids behind each topology id that differs from them, since schedules stay raw. */
+export async function compileRouteAliases(
+  bytes: readonly Uint8Array[],
+  identities: readonly FeedIdentity[] | undefined,
+  routeIdField: GtfsProjectionConfig["routeIdField"],
+  published: ReadonlySet<string>,
+): Promise<Record<string, string[]>> {
+  const aliases = new Map<string, Set<string>>();
+  for (const [source, buffer] of bytes.entries())
+    await processArchiveCsv(
+      readGtfsArchive(buffer, identities?.[source]),
+      "routes.txt",
+      ["route_id"],
+      (get) => {
+        const rawId = get("route_id"),
+          id = gtfsTopologyRouteId(get, routeIdField);
+        if (id !== rawId && published.has(rawId))
+          aliases.set(id, (aliases.get(id) ?? new Set()).add(rawId));
+      },
+    );
+  return Object.fromEntries(
+    [...aliases].sort(([a], [b]) => a.localeCompare(b)).map(([id, raw]) => [id, [...raw].sort()]),
+  );
 }
 
 /** Compiles calendar variants without putting stop_times in a database. */

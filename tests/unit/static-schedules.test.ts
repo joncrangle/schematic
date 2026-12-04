@@ -198,7 +198,7 @@ it("publishes deterministic schedules and retires obsolete assets without removi
         agencyId,
         sourceHash: "same-board",
         archives: [gtfsZip(files)],
-        scope: { routeTypes: new Set([3]) },
+        scope: { routeTypes: new Set([3]), routeIdField: "id" },
         catalogFile,
         publicDir,
         eligible: (id) => eligible.has(id),
@@ -239,7 +239,7 @@ it.each([
           "stop_times.txt": files["stop_times.txt"] + "X,P,1,08:00:00,08:00:00\n",
         }),
       ],
-      scope: { routeTypes: new Set([3]), ...scope },
+      scope: { routeTypes: new Set([3]), routeIdField: "id", ...scope },
       catalogFile,
       publicDir,
       eligible: () => true,
@@ -585,3 +585,118 @@ it.each([
 ])("judges %s by its service day", async (_, board, predicted, call, expected) => {
   expect(await shown({ ...board, predicted, ...call })).toBe(expected);
 });
+
+// Topology folds route 901 into its short name, and a second board versions it as 902.
+const shortNamed = (rawId: string, trip: string) => ({
+  ...files,
+  "routes.txt": `route_id,route_short_name,route_type\n${rawId},A1,3\n`,
+  "trips.txt": `route_id,service_id,trip_id\n${rawId},S,${trip}-echo\n${rawId},S,${trip}-moved\n`,
+  "stop_times.txt":
+    "trip_id,stop_id,stop_sequence,arrival_time,departure_time\n" +
+    `${trip}-echo,P,1,12:00:00,12:00:00\n${trip}-moved,P,1,12:00:00,12:00:00\n`,
+  "calendar_dates.txt": "service_id,date,exception_type\n",
+});
+const NOON = Date.parse("2026-10-26T16:00:00Z");
+
+/** Untracked on-time calls: repeats of the timetable, calls off it, and one stating a delay. */
+function shortNameFeed(routeId: string | undefined) {
+  const calls = ["old", "new"].flatMap((board) => [
+    { trip: `${board}-echo`, time: NOON, delay: 0 },
+    { trip: `${board}-moved`, time: NOON + 300_000, delay: 0 },
+  ]);
+  return encodeFeed(
+    NOON / 1000,
+    [...calls, { trip: "stated", time: NOON, delay: 90 }].map(({ trip, time, delay }) => {
+      const descriptor = concatBuffers(
+        encodeString(1, trip),
+        encodeString(3, "20261026"),
+        ...(routeId ? [encodeString(5, routeId)] : []),
+      );
+      const stop = concatBuffers(
+        encodeVarintField(1, 1),
+        encodeMessage(
+          3,
+          concatBuffers(encodeSignedVarintField(1, delay), encodeVarintField(2, time / 1000)),
+        ),
+        encodeString(4, "P"),
+      );
+      const update = concatBuffers(encodeMessage(1, descriptor), encodeMessage(2, stop));
+      return encodeMessage(2, concatBuffers(encodeString(1, trip), encodeMessage(3, update)));
+    }),
+  );
+}
+
+async function publishedLookup(archives: readonly Uint8Array[]) {
+  const root = mkdtempSync(join(tmpdir(), "schedule-publication-"));
+  const catalogFile = join(root, "catalog.json");
+  await publishSchedules({
+    agencyId: "sample",
+    sourceHash: "board",
+    archives,
+    scope: { routeTypes: new Set([3]), routeIdField: "short_name" },
+    catalogFile,
+    publicDir: root,
+    eligible: () => true,
+  });
+  const lookup = createStaticScheduleResolver({
+    catalog: JSON.parse(readFileSync(catalogFile, "utf8")),
+    cache: createVersionedAssetCache({
+      readAsset: async (path) => new Response(readFileSync(join(root, path))),
+    }),
+  })("sample", "America/Toronto", () => NOON);
+  return { lookup, dispose: () => rmSync(root, { recursive: true, force: true }) };
+}
+
+const REPEATS_DROPPED = ["new-moved", "old-moved", "stated"];
+
+it.each([
+  { mode: "drop", names: "its short name", routeId: "A1", kept: REPEATS_DROPPED },
+  {
+    mode: "drop",
+    names: "a raw GTFS route id",
+    routeId: "901",
+    kept: ["new-echo", ...REPEATS_DROPPED],
+  },
+  {
+    mode: "drop",
+    names: "no route, joined from topology",
+    routeId: undefined,
+    kept: REPEATS_DROPPED,
+  },
+  { mode: "drop-untracked", names: "its short name", routeId: "A1", kept: ["stated"] },
+  { mode: "drop-undelayed-trips", names: "its short name", routeId: "A1", kept: ["stated"] },
+] as const)(
+  "applies $mode on a short-name feed that publishes $names",
+  async ({ mode, routeId, kept }) => {
+    const { lookup, dispose } = await publishedLookup([
+      gtfsZip(shortNamed("901", "old")),
+      gtfsZip(shortNamed("902", "new")),
+    ]);
+    try {
+      const bytes = shortNameFeed(routeId);
+      const tripRoutes = routeId
+        ? undefined
+        : new Map(
+            ["old-echo", "old-moved", "new-echo", "new-moved", "stated"].map((trip) => [
+              trip,
+              { routeId: "A1", directionId: 0 },
+            ]),
+          );
+      const options = await Effect.runPromise(
+        prepareScheduledPredictions(bytes, {
+          scheduleOnlyPredictions: mode,
+          trackedTripIds: mode === "drop-undelayed-trips" ? undefined : new Set(),
+          tripRoutes,
+          getScheduledStopTimes: lookup,
+        }),
+      );
+      for (const trips of [
+        decodeGtfsRealtimeSync(bytes, { ...options, tripRoutes }).tripUpdates,
+        decodeStationTripUpdates(bytes, new Set(["P"]), tripRoutes, options),
+      ])
+        expect(trips.map((trip) => trip.tripId).sort()).toEqual(kept);
+    } finally {
+      dispose();
+    }
+  },
+);

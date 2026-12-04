@@ -28,6 +28,9 @@ for (const id of eligible)
 for (const [agency, entry] of Object.entries(catalog.agencies)) {
   if (!eligible.has(agency)) throw new Error(`Remove obsolete schedule generation for ${agency}`);
   const calendars: ServiceCalendar[] = [];
+  for (const rawIds of Object.values(entry.routeAliases ?? {}))
+    if (!rawIds.every((id) => Object.hasOwn(entry.routes, id)))
+      throw new Error(`Invalid schedule route alias for ${agency}`);
   for (const [route, refs] of Object.entries(entry.routes)) {
     if (!refs.length || (refs.length & (refs.length - 1)) !== 0)
       throw new Error("Invalid schedule partition count");

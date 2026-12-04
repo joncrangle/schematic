@@ -252,6 +252,9 @@ timetable at request time. Manual SQLite seeding then publishes
 Publication covers the same routes as topology seeding, so routes outside the
 agency's `modes`, `sourceAgencyIds`, `includedRouteIds`, or `excludedRouteIds`
 get no shard.
+Shards stay keyed by raw `route_id`. Under
+[`routeIdField: "short_name"`](#static-topology-options) the catalog also lists the raw
+ids behind each short name, so a trip feed can name a route either way.
 These assets use the same bounded cache and read permits as alert identity assets
 and never query D1.
 

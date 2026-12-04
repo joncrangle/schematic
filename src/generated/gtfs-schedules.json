@@ -733,6 +733,10 @@
             "bytes": 85682
           }
         ]
+      },
+      "routeAliases": {
+        "BLU": ["16"],
+        "R10": ["11"]
       }
     },
     "culver-citybus": {
