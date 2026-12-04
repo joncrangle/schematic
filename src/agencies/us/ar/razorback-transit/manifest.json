@@ -1,0 +1,138 @@
+{
+  "id": "razorback-transit",
+  "name": "Razorback Transit",
+  "shortName": "Razorback",
+  "serviceArea": "Fayetteville and the University of Arkansas",
+  "brandColor": "#AD0101",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ar"
+  },
+  "bounds": [
+    {
+      "minLat": 36.0534,
+      "maxLat": 36.1146,
+      "minLon": -94.2054,
+      "maxLon": -94.1485
+    },
+    {
+      "minLat": 36.0485,
+      "maxLat": 36.1275,
+      "minLon": -94.218,
+      "maxLon": -94.138
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Razorback Transit (University of Arkansas)",
+    "url": "https://parking.uark.edu/transit/",
+    "license": "Published by Razorback Transit (University of Arkansas). No explicit terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Union Station",
+      "lat": 36.067945,
+      "lon": -94.175927
+    }
+  ],
+  "popularSurfaceRoutes": ["5240", "9387", "5244", "5243", "5218"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Razorback Transit (Passio GTFS)",
+        "url": "https://passio3.com/UofArkansas/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "razorback-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#AD0101",
+    "defaultTextColor": "#FFFFFF",
+    "includedRouteIds": [
+      "5218",
+      "5238",
+      "5239",
+      "5240",
+      "5241",
+      "5242",
+      "5243",
+      "5244",
+      "5694",
+      "6014",
+      "7343",
+      "8007",
+      "8009",
+      "9386",
+      "9387"
+    ]
+  },
+  "routeShortNames": {
+    "5218": "11 Peak",
+    "5238": "17 Peak",
+    "5239": "21 Peak",
+    "5240": "26 Peak",
+    "5241": "33 Peak",
+    "5242": "35 Peak",
+    "5243": "44 Peak",
+    "5244": "48 Peak",
+    "5694": "13 Peak",
+    "6014": "14 Peak",
+    "7343": "500 Express",
+    "8007": "45 Peak",
+    "8009": "46 Peak",
+    "9386": "27 Non Peak",
+    "9387": "27 Peak"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/UofArkansas/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/UofArkansas/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "scheduleOnlyPredictions": "drop-untracked",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/UofArkansas/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["5239", "5240", "5241", "5242", "5243", "9387"],
+    "routeLineMap": {
+      "9386": "9387"
+    },
+    "rules": [
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

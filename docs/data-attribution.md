@@ -97,6 +97,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Prince Rupert | [BC Transit Prince Rupert](<https://www.bctransit.com/prince-rupert/>) | BC Transit Open Data Terms of Use |
 | Pinellas Suncoast Transit Authority | [Pinellas Suncoast Transit Authority (PSTA)](<https://psta.net/>) | No explicit reuse terms were found for PSTA's static GTFS, rider predictions, or detour notices. |
 | BC Transit Quesnel | [BC Transit Quesnel](<https://www.bctransit.com/quesnel/>) | BC Transit Open Data Terms of Use |
+| Razorback Transit | [Razorback Transit (University of Arkansas)](<https://parking.uark.edu/transit/>) | Published by Razorback Transit (University of Arkansas). No explicit terms of reuse were found. |
 | Red Deer Transit | [City of Red Deer Transit / MyBus](<https://data.reddeer.ca/datasets/gtfsdatafeed/>) | Contains information licensed under the Open Government Licence - The City of Red Deer. No explicit reuse licence was found for the MyBus realtime API. |
 | Regina Transit | [Regina Transit / City of Regina](<https://opengis.regina.ca/reginagtfs/google_transit.zip>) | No explicit data reuse licence was found. Schedules are attributed to the City of Regina; live data is published for Regina Transit by TransitLive. |
 | BC Transit Revelstoke | [BC Transit Revelstoke](<https://www.bctransit.com/revelstoke/>) | BC Transit Open Data Terms of Use |

@@ -1,0 +1,320 @@
+{
+  "viewBoxWidth": 1280,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "5239",
+      "name": "Route 21",
+      "color": "#6BAED6",
+      "points": [
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 640,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "5240",
+      "name": "Route 26",
+      "color": "#AD0101",
+      "points": [
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 1000,
+          "y": 450
+        },
+        {
+          "x": 1000,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "9387",
+      "name": "Route 27",
+      "color": "#E53935",
+      "points": [
+        {
+          "x": 760,
+          "y": 650
+        },
+        {
+          "x": 1040,
+          "y": 650
+        },
+        {
+          "x": 1040,
+          "y": 200
+        },
+        {
+          "x": 1000,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "5241",
+      "name": "Route 33",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 300,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "5242",
+      "name": "Route 35",
+      "color": "#AB7F57",
+      "points": [
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 500,
+          "y": 590
+        },
+        {
+          "x": 260,
+          "y": 590
+        }
+      ]
+    },
+    {
+      "id": "5243",
+      "name": "Route 44",
+      "color": "#8A2BE2",
+      "points": [
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 640,
+          "y": 800
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 640,
+      "y": 450,
+      "lines": ["5239", "5240", "5241", "5242", "5243"],
+      "label": {
+        "x": 658,
+        "y": 418,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fair-park",
+      "name": "Fair Park",
+      "x": 640,
+      "y": 150,
+      "lines": ["5239"],
+      "label": {
+        "x": 665,
+        "y": 150,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nwa-mall",
+      "name": "NWA Mall",
+      "x": 1000,
+      "y": 200,
+      "lines": ["5240", "9387"],
+      "label": {
+        "x": 1000,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harmon-garage",
+      "name": "Harmon Garage",
+      "x": 760,
+      "y": 650,
+      "lines": ["9387"],
+      "label": {
+        "x": 760,
+        "y": 620,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "porter-deane",
+      "name": "Porter & Deane",
+      "x": 300,
+      "y": 450,
+      "lines": ["5241"],
+      "label": {
+        "x": 300,
+        "y": 420,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "the-links",
+      "name": "The Links",
+      "x": 260,
+      "y": 590,
+      "lines": ["5242"],
+      "label": {
+        "x": 260,
+        "y": 625,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-mlk",
+      "name": "Walmart (MLK)",
+      "x": 640,
+      "y": 800,
+      "lines": ["5243"],
+      "label": {
+        "x": 665,
+        "y": 800,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "5239": ["union-station", "fair-park"],
+    "5240": ["union-station", "nwa-mall"],
+    "9387": ["harmon-garage", "nwa-mall"],
+    "5241": ["union-station", "porter-deane"],
+    "5242": ["union-station", "the-links"],
+    "5243": ["union-station", "walmart-mlk"]
+  },
+  "stationAliases": {
+    "Harmon Garage- Harmon Ave Entrance": "harmon-garage"
+  },
+  "badges": [],
+  "viewport": {
+    "bounds": {
+      "minX": 180,
+      "maxX": 1100,
+      "minY": 100,
+      "maxY": 850
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -94.2148,
+    "refLonEast": -94.1487,
+    "refXWest": 260,
+    "refXEast": 1000,
+    "refLatNorth": 36.1275,
+    "refLatSouth": 36.0508,
+    "refYNorth": 200,
+    "refYSouth": 800
+  },
+  "stationIndex": [
+    {
+      "id": "149494",
+      "schematicId": "fair-park",
+      "name": "Fair Park",
+      "lat": 36.100116,
+      "lon": -94.180678,
+      "lines": ["5239"],
+      "platformIds": ["149494"],
+      "departureRouteIds": ["5239"]
+    },
+    {
+      "id": "149520",
+      "schematicId": "harmon-garage",
+      "name": "Harmon Garage",
+      "lat": 36.064977155,
+      "lon": -94.172579075,
+      "lines": ["9387"],
+      "platformIds": ["149520"],
+      "departureRouteIds": ["5694", "6014", "9386", "9387"]
+    },
+    {
+      "id": "149585",
+      "schematicId": "nwa-mall",
+      "name": "NWA Mall",
+      "lat": 36.127464,
+      "lon": -94.148739,
+      "lines": ["5240", "9387"],
+      "platformIds": ["149585"],
+      "departureRouteIds": ["5240", "9386", "9387"]
+    },
+    {
+      "id": "151184",
+      "schematicId": "porter-deane",
+      "name": "Porter & Deane",
+      "lat": 36.085976,
+      "lon": -94.19285,
+      "lines": ["5241"],
+      "platformIds": ["151184"],
+      "departureRouteIds": ["5241"]
+    },
+    {
+      "id": "149611",
+      "schematicId": "the-links",
+      "name": "The Links",
+      "lat": 36.083969,
+      "lon": -94.214792,
+      "lines": ["5242"],
+      "platformIds": ["149611"],
+      "departureRouteIds": ["5242"]
+    },
+    {
+      "id": "149617",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 36.067945,
+      "lon": -94.175927,
+      "lines": ["5239", "5240", "5241", "5242", "5243"],
+      "platformIds": ["149617"],
+      "departureRouteIds": [
+        "5218",
+        "5239",
+        "5240",
+        "5241",
+        "5242",
+        "5243",
+        "5244",
+        "6014",
+        "7343",
+        "8007",
+        "8009"
+      ]
+    },
+    {
+      "id": "149624",
+      "schematicId": "walmart-mlk",
+      "name": "Walmart (MLK)",
+      "lat": 36.050829,
+      "lon": -94.20303,
+      "lines": ["5243"],
+      "platformIds": ["149624"],
+      "departureRouteIds": ["5243", "8007"]
+    }
+  ]
+}
