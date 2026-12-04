@@ -10,7 +10,7 @@ import { useUserPreferences } from "~/context/UserPreferencesContext";
 import { useI18n } from "~/i18n/I18nContext";
 import { bucketForKind, compareByFavouriteLine, type ServiceAlert } from "~/domain/serviceAlerts";
 import { SEVERITY_RANK } from "~/domain/severity";
-import { lineChipStyle } from "~/components/nearby/LineBadgeCircle";
+import { AlertBadgeList } from "~/components/AlertBadgeList";
 import { keyListById } from "~/lib/keyedList";
 
 // Single definition home is the domain formatting module; re-exported here
@@ -220,22 +220,8 @@ export function AlertsPanel(props: AlertsPanelProps) {
                           />
 
                           <div class="min-w-0 flex-1">
-                            <div class="flex items-center justify-between gap-2">
-                              <Show
-                                when={currentAlert().lineColor}
-                                fallback={
-                                  <span class="inline-flex rounded-md bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
-                                    {currentAlert().lineName}
-                                  </span>
-                                }
-                              >
-                                <span
-                                  class="inline-flex rounded-md px-2 py-0.5 text-[11px] font-semibold"
-                                  style={lineChipStyle(currentAlert().lineColor)}
-                                >
-                                  {currentAlert().lineName}
-                                </span>
-                              </Show>
+                            <div class="flex items-start justify-between gap-2">
+                              <AlertBadgeList badges={currentAlert().badges} />
 
                               <time
                                 class="shrink-0 text-[10px] text-muted-foreground/70"

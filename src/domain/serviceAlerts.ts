@@ -20,12 +20,17 @@ interface LightLines {
   readonly lines: readonly { readonly id: string; readonly name: string; readonly color: string }[];
 }
 
+/** One line or route chip on an alert card, or the label standing in for none. */
+export interface AlertBadge {
+  readonly name: string;
+  readonly color?: string;
+}
+
 export interface ServiceAlert {
   id: string;
   lineId?: string;
   scope: "line" | "station" | "systemwide";
-  lineName: string;
-  lineColor?: string;
+  badges: readonly AlertBadge[];
   title: string;
   description: string;
   severity: Severity;
@@ -45,8 +50,7 @@ export function bucketForKind(kind: AlertKind): AlertBucket {
 export interface UpcomingClosure {
   id: string;
   lineId?: string;
-  lineName: string;
-  lineColor?: string;
+  badges: readonly AlertBadge[];
   dateRange: string;
   startsAt?: number;
   endsAt?: number;
@@ -179,28 +183,44 @@ function upcomingSegment(alert: AgencyAlert, presentation: ServiceAlertPresentat
   return attributed && alert.scope !== "network" ? "" : (presentation.network ?? "Transit Network");
 }
 
-/** Name and colour for an alert's chip; `fallbackName` covers a notice with no line or route. */
-function lineDetails(
-  alert: AgencyAlert,
-  lineId: string | undefined,
+function lineBadge(
+  id: string,
+  isDrawnLine: boolean,
   schematic: LightLines | undefined,
-  fallbackName: string,
   { line: lineLabel, routeNaming, seededShortName }: ServiceAlertPresentation,
-) {
-  if (!lineId) return { lineName: fallbackName, lineColor: undefined };
-  const attributedLine = Boolean(alert.affectedLineIds?.length);
-  const drawnId = attributedLine ? lineId : canonicalAlertRouteId(lineId, routeNaming);
+): AlertBadge {
+  const drawnId = isDrawnLine ? id : canonicalAlertRouteId(id, routeNaming);
   const line = schematic?.lines.find((candidate) => candidate.id === drawnId);
   let name = line?.name;
-  if (!name && attributedLine) {
+  if (!name && isDrawnLine) {
     // Seeded names load for route-only notices, so a line label must not depend on them.
-    const shortName = riderLineName(lineId, routeNaming);
+    const shortName = riderLineName(id, routeNaming);
     name = lineLabel?.(shortName) ?? shortName;
   }
   return {
-    lineName: name ?? riderRouteName(lineId, routeNaming, seededShortName),
-    lineColor: line?.color ?? lineColorFor(drawnId, schematic?.lines),
+    name: name ?? riderRouteName(id, routeNaming, seededShortName),
+    color: line?.color ?? lineColorFor(drawnId, schematic?.lines),
   };
+}
+
+/** A chip for every line and route the notice covers; `fallbackName` stands in for none. */
+function alertBadges(
+  alert: AgencyAlert,
+  schematic: LightLines | undefined,
+  fallbackName: string,
+  presentation: ServiceAlertPresentation,
+): readonly AlertBadge[] {
+  if (!lineIdForAlert(alert)) return [{ name: fallbackName }];
+  const lineIds = alert.affectedLineIds ?? [];
+  // A route the map folds into a listed line is already covered by that line's chip.
+  const routeIds = (alert.affectedRouteIds ?? []).filter(
+    (id) => !lineIds.includes(canonicalAlertRouteId(id, presentation.routeNaming)),
+  );
+  const badges = [
+    ...lineIds.map((id) => lineBadge(id, true, schematic, presentation)),
+    ...routeIds.map((id) => lineBadge(id, false, schematic, presentation)),
+  ];
+  return [...new Map(badges.map((badge) => [badge.name, badge])).values()];
 }
 
 export function toServiceAlerts(
@@ -230,9 +250,8 @@ export function toServiceAlerts(
       id: alert.id,
       lineId,
       scope: lineId ? "line" : alert.scope === "station" ? "station" : "systemwide",
-      ...lineDetails(
+      badges: alertBadges(
         alert,
-        lineId,
         schematic,
         alert.kind === "accessibility"
           ? (presentation.accessibility ?? "Accessibility")
@@ -276,9 +295,8 @@ export function toUpcomingClosures(
       return {
         id: alert.id,
         lineId,
-        ...lineDetails(
+        badges: alertBadges(
           alert,
-          lineId,
           schematic,
           presentation.plannedWork ?? "Planned Work",
           presentation,

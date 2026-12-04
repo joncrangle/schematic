@@ -33,8 +33,8 @@ it("updates memoized alert copy and dates when a dictionary arrives after the fe
     return (
       <>
         <button onClick={() => setFrench(true)}>Load French dictionary</button>
-        <output>{alerts()[0]?.lineName}</output>
-        <output>{closures()[0]?.lineName}</output>
+        <output>{alerts()[0]?.badges[0]?.name}</output>
+        <output>{closures()[0]?.badges[0]?.name}</output>
         <output data-testid="alert-time">{alerts()[0]?.updatedAtLabel}</output>
         <output data-testid="planned-date">{closures()[0]?.dateRange}</output>
       </>

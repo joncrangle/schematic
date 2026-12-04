@@ -4,7 +4,7 @@ import type {
   AgencyAlertTarget,
   EquipmentOutage,
 } from "~/agencies/types";
-import type { ServiceAlert, UpcomingClosure } from "~/domain/serviceAlerts";
+import type { AlertBadge, ServiceAlert, UpcomingClosure } from "~/domain/serviceAlerts";
 
 function areArraysEqual<T>(
   prev: readonly T[],
@@ -116,6 +116,10 @@ export function isAgencyAlertContentEqual(a: AgencyAlert, b: AgencyAlert): boole
   return true;
 }
 
+function areBadgesEqual(prev: readonly AlertBadge[], next: readonly AlertBadge[]): boolean {
+  return areArraysEqual(prev, next, (a, b) => a.name === b.name && a.color === b.color);
+}
+
 export function areServiceAlertsEqual(
   prev: readonly ServiceAlert[],
   next: readonly ServiceAlert[],
@@ -127,8 +131,7 @@ export function areServiceAlertsEqual(
       a.id === b.id &&
       a.lineId === b.lineId &&
       a.scope === b.scope &&
-      a.lineName === b.lineName &&
-      a.lineColor === b.lineColor &&
+      areBadgesEqual(a.badges, b.badges) &&
       a.title === b.title &&
       a.description === b.description &&
       a.severity === b.severity &&
@@ -148,8 +151,7 @@ export function areUpcomingClosuresEqual(
     (a, b) =>
       a.id === b.id &&
       a.lineId === b.lineId &&
-      a.lineName === b.lineName &&
-      a.lineColor === b.lineColor &&
+      areBadgesEqual(a.badges, b.badges) &&
       a.dateRange === b.dateRange &&
       a.startsAt === b.startsAt &&
       a.endsAt === b.endsAt &&

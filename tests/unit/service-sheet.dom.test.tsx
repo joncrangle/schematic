@@ -135,7 +135,7 @@ describe("ServiceSheetModal notices hidden by filters", () => {
   const hiddenNotice = (id: string, kind: "slow-service" | "accessibility"): ServiceAlert => ({
     id,
     scope: "line",
-    lineName: "Line A",
+    badges: [{ name: "Line A" }],
     title: `Notice ${id}`,
     description: "",
     kind,
@@ -212,7 +212,7 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
             {
               id: "lift",
               scope: "station",
-              lineName: "Line A",
+              badges: [{ name: "Line A" }],
               title: "Central elevator outage",
               description: "Use the other entrance.",
               kind: "accessibility",
