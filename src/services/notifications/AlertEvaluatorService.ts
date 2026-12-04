@@ -825,13 +825,16 @@ function placeStations(
     const key = routeKey(target);
     return stations.filter((station) => station.routes.has(key));
   };
+  // Entries sharing a station ID are one station, whatever each is named.
+  const idsOf = (stationName: string): ReadonlySet<string> => {
+    const nameKey = alertStationKey(stationName);
+    return new Set(stations.filter((s) => s.nameKey === nameKey).map((s) => s.id));
+  };
   const routesByName = new Map<string, ReadonlySet<string>>();
   const routesAt = (stationName: string) => {
     let routes = routesByName.get(stationName);
     if (!routes) {
-      const nameKey = alertStationKey(stationName);
-      // Entries sharing a station ID are one station, whatever each is named.
-      const ids = new Set(stations.filter((s) => s.nameKey === nameKey).map((s) => s.id));
+      const ids = idsOf(stationName);
       routes = new Set(stations.flatMap((s) => (ids.has(s.id) ? [...s.routes] : [])));
       routesByName.set(stationName, routes);
     }
@@ -839,6 +842,7 @@ function placeStations(
   };
   return {
     on,
+    idsOf,
     /** True only when the station data lists the line or route, or its mapped line, there. */
     serves: (stationName: string, target: string) => {
       const routes = routesAt(stationName);
@@ -860,8 +864,37 @@ function placeStations(
 }
 
 /**
+ * The followed stations a row speaks for: every one, unless its line or route is itself a
+ * favourite, which rules out a station the data lists apart from it.
+ */
+function stationsSpokenFor(
+  { lineId, routeId }: AlertDeliveryRecord,
+  subscription: PushSubscriptionRecord,
+  agencyId: string,
+  placement: ReturnType<typeof placeStations>,
+) {
+  const target = lineId || routeId;
+  const favourites = lineId
+    ? subscription.favouriteLines.flatMap((f) => (f.agencyId === agencyId ? [f.lineId] : []))
+    : subscription.favouriteSurfaceRoutes.flatMap((f) =>
+        f.agencyId === agencyId ? [f.routeId] : [],
+      );
+  // A line row from a station favourite records only the first line its station notice named.
+  const favouriteTarget =
+    target && favourites.some((id) => normalizeIncidentId(id) === normalizeIncidentId(target))
+      ? target
+      : undefined;
+  const followed = subscription.favouriteStations.filter(
+    (favourite) =>
+      favourite.agencyId === agencyId &&
+      (!favouriteTarget || placement.mayServe(favourite.stationName, favouriteTarget, !lineId)),
+  );
+  return { favouriteTarget, followed };
+}
+
+/**
  * Matches notices reaching a station that a row's all-clear speaks for: any station on its
- * line or route, and each followed station that may be on it. A row with no target speaks
+ * line or route, and each followed station it speaks for. A row with no target speaks
  * for every favourite.
  */
 function stationReachFor(
@@ -878,21 +911,16 @@ function stationReachFor(
     favourite.agencyId === agencyId ? [favourite.routeId] : [],
   );
   const target = lineId || routeId;
-  // A line row from a station favourite records only the first line its notice named.
-  const favouriteTarget =
-    target &&
-    (lineId ? lines : routes).some((id) => normalizeIncidentId(id) === normalizeIncidentId(target))
-      ? target
-      : undefined;
+  const { favouriteTarget, followed } = stationsSpokenFor(
+    delivery,
+    subscription,
+    agencyId,
+    placement,
+  );
   // A station follower's row names its line or route as a favourite's does, except a title
   // row, which only speaks for its card.
   const spoken = favouriteTarget ?? (isTitleRow(delivery) ? undefined : target);
   const covered = (target ? (spoken ? [spoken] : []) : [...lines, ...routes]).flatMap(placement.on);
-  const followed = subscription.favouriteStations.filter(
-    (favourite) =>
-      favourite.agencyId === agencyId &&
-      (!favouriteTarget || placement.mayServe(favourite.stationName, favouriteTarget, !lineId)),
-  );
   const ids = new Set<string>(covered.map((station) => station.id));
   const names = new Set(covered.map((station) => station.nameKey));
   const followedNames = new Set(followed.map((station) => alertStationKey(station.stationName)));
@@ -1512,25 +1540,6 @@ export function createLiveAlertEvaluatorService(
               evaluationOptions.stationNetwork?.stationIndex,
               evaluationOptions.routeNaming,
             );
-            const closedStations = new Map<string, boolean>();
-            const isClosedStation = (name: string) => {
-              let closed = closedStations.get(name);
-              if (closed === undefined) {
-                const network = evaluationOptions.stationNetwork;
-                closed = (network?.stations ?? []).some(
-                  (station) =>
-                    station.name === name &&
-                    closedStationCard(
-                      snapshot.alerts,
-                      station,
-                      network?.stationIndex,
-                      evaluationOptions.routeNaming,
-                    ) !== undefined,
-                );
-                closedStations.set(name, closed);
-              }
-              return closed;
-            };
             const currentSevereIncidentKeys = new Set(severeByKey.keys());
             const listedAlerts = listedAlertsById(snapshot.alerts);
 
@@ -1598,6 +1607,26 @@ export function createLiveAlertEvaluatorService(
                 evaluationOptions.routeIdNormalization,
                 evaluationOptions.routeNaming?.alertInterpretation?.routeLineMap,
               ));
+            const closedStations = new Map<string, boolean>();
+            const isClosedStation = (name: string) => {
+              let closed = closedStations.get(name);
+              if (closed === undefined) {
+                const network = evaluationOptions.stationNetwork;
+                const ids = placement().idsOf(name);
+                closed = (network?.stations ?? []).some(
+                  (station) =>
+                    ids.has(station.id) &&
+                    closedStationCard(
+                      snapshot.alerts,
+                      station,
+                      network?.stationIndex,
+                      evaluationOptions.routeNaming,
+                    ) !== undefined,
+                );
+                closedStations.set(name, closed);
+              }
+              return closed;
+            };
             const matchRider = (alert: AgencyAlert, sub: PushSubscriptionRecord) =>
               matchRiderAlert(
                 alert,
@@ -2049,19 +2078,14 @@ export function createLiveAlertEvaluatorService(
                   if (alerts.length === 0) return false;
                   return alerts.some(reachesStationOf(delivery));
                 };
-                // A row that may speak for a followed station waits while that station's card is
-                // closed. A station row speaks for every card, and so does a row with no target.
+                // A row waits while the card of a followed station it speaks for is closed. A
+                // station-title row speaks for every card.
                 const isCardClosed = (delivery: AlertDeliveryRecord) => {
                   if (isTripRow(delivery) || isRaisedRow(delivery)) return false;
-                  const target = isTitleRow(delivery)
-                    ? undefined
-                    : delivery.lineId || delivery.routeId;
-                  return sub.favouriteStations.some(
-                    ({ agencyId, stationName }) =>
-                      agencyId === snapshot.agencyId &&
-                      (!target || placement().serves(stationName, target)) &&
-                      isClosedStation(stationName),
-                  );
+                  const followed = isTitleRow(delivery)
+                    ? sub.favouriteStations.filter((f) => f.agencyId === snapshot.agencyId)
+                    : stationsSpokenFor(delivery, sub, snapshot.agencyId, placement()).followed;
+                  return followed.some(({ stationName }) => isClosedStation(stationName));
                 };
                 // A row with no target may stand for a followed station a route-wide notice closes.
                 // It only ever waits for one: closing it silently would lose its all-clear.
@@ -2924,7 +2948,7 @@ export function createLiveAlertEvaluatorService(
                     !isTitleRow(delivery) &&
                     !isTargetDebt(delivery) &&
                     (raisedAlerts.length > 0 || raisedClosures.length > 0) &&
-                    (raisedAlerts.some((alert) =>
+                    ([...raisedAlerts, ...raisedClosures].some((alert) =>
                       delivery.lineId || delivery.routeId
                         ? alertReachesTarget(
                             alert,
@@ -2933,7 +2957,6 @@ export function createLiveAlertEvaluatorService(
                           )
                         : matchRider(alert, sub).matches,
                     ) ||
-                      isReachedBy(raisedClosures, delivery) ||
                       isStationClosed(delivery, raisedAlerts));
                   // Whether another outstanding row will send this target's all-clear later.
                   // A debt carries no row and is never carried: only an accepted send pays it.

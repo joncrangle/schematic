@@ -371,10 +371,11 @@ it, while such a notice is severe at a followed station, and counts a current on
 for its all-clear's wording. Rows with a line or route do not wait for another
 line's or route's notice at a followed station.
 
-**A closed card holds the all-clear.** While a followed station's card reads "No
-Service", whatever notices close it, a row with no line or route waits, and so
-does a row whose line or route serves that station. Trips-only and rule-raised
-rows do not.
+**A closed card holds the all-clear.** While the card of a followed station a row
+speaks for reads "No Service", whatever notices close it, the row waits. It
+speaks for every followed station, unless its line or route is itself a
+favourite, which rules out a station the data lists apart from it.
+Trips-only and rule-raised rows do not wait this way.
 
 **Trips-only notices give way.** A notice that names only trips has an incident
 key ending `-t`. Its rows are therefore recognisable, and it never deduplicates

@@ -472,6 +472,73 @@ describe.each(["memory", "SQL"] as const)(
       },
     );
 
+    it("holds a station follower's line all-clear while a station it may speak for is closed", async () => {
+      const bothStations = {
+        id: "both",
+        title: "Closed: Park and Hill",
+        affectedStations: ["stop-park", "stop-hill"],
+        routeIds: ["1", "2"],
+      };
+
+      const pushes = await replay(
+        [
+          { notices: [bothStations] },
+          { notices: [bothStations, lineNotice] },
+          { notices: [lineNotice] },
+          { notices: [] },
+          { notices: [] },
+        ],
+        { rider: following("Park"), store, stationNetwork: mapped, schematic: mapped },
+      );
+
+      expect(pushes).toEqual([["alert both"], ["alert line"], [], ["clear R1", "clear R2"], []]);
+    });
+
+    it("holds an all-clear for a station followed under its station data name", async () => {
+      const renamed: StationNetwork = {
+        ...mapped,
+        stationIndex: [station("quay", "Quay Interchange", ["R2"], ["2", "15"])],
+      };
+      const trips: AgencyAlert = { ...closedRoutes, id: "trips", scope: "trip" };
+
+      const pushes = await replay(
+        [
+          { notices: [everywhere] },
+          { notices: [], extra: [trips] },
+          { notices: [] },
+          { notices: [] },
+        ],
+        {
+          rider: { ...stationRider, favouriteStations: stations("Quay Interchange") },
+          store,
+          stationNetwork: renamed,
+          schematic: mapped,
+        },
+      );
+
+      expect(pushes).toEqual([["alert network"], [], ["clear service"], []]);
+    });
+
+    it("holds an all-clear naming no line while a raised copy covers a followed station's route", async () => {
+      const raised: AgencyAlert = {
+        ...copied("station"),
+        severity: "degraded",
+        severeCopies: [{ ...copied("route"), affectedStations: undefined, raisedFrom: "degraded" }],
+      };
+
+      const pushes = await replay(
+        [
+          { notices: [everywhere] },
+          { notices: [], extra: [raised] },
+          { notices: [] },
+          { notices: [] },
+        ],
+        { rider: stationRider, store },
+      );
+
+      expect(pushes).toEqual([["alert network"], [], ["clear service"], []]);
+    });
+
     it("closes a route row silently once the rider follows no station on the route", async () => {
       let rows: readonly AlertDeliveryRecord[] = [];
 
