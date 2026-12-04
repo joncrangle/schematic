@@ -1197,8 +1197,121 @@ describe.each(["memory", "SQL"] as const)("a station inside a closed segment (%s
       store,
     });
 
-    expect(pushes).toEqual([["alert segment"], ["clear service"], []]);
+    expect(pushes).toEqual([["alert segment"], ["clear 15"], []]);
   });
+
+  const detoured = { ...segment, routeIds: ["15"], toStationId: "Depot Road" };
+  const elsewhere = { id: "r1", title: "No service: R1", routeIds: ["1"] };
+  const surfaceAndStations = (routeId: string, ...names: string[]) => ({
+    ...lineRider,
+    favouriteLines: lines("R1"),
+    favouriteStations: stations(...names),
+    favouriteSurfaceRoutes: [{ agencyId: "sample", routeId }],
+  });
+
+  it.each([
+    {
+      rider: "a surface route and a station",
+      follows: surfaceAndStations("15", "Sample Quay"),
+      span: detoured,
+      cleared: "clear 15",
+    },
+    {
+      rider: "a surface route and two stations",
+      follows: surfaceAndStations("15", "Sample Quay", "Sample Hill"),
+      span: detoured,
+      cleared: "clear 15",
+    },
+  ])(
+    "sends the all-clear of $rider while another line stays closed",
+    async ({ follows, span, cleared }) => {
+      const reads = [{ notices: [span, elsewhere] }, { notices: [elsewhere] }, { notices: [] }];
+
+      expect(await replay(reads, { rider: follows, schematic: drawn, store })).toEqual([
+        ["alert r1", "alert segment"],
+        [cleared],
+        ["clear R1"],
+      ]);
+    },
+  );
+
+  it.each([
+    { rider: "a station follower", follows: stationRider, cleared: "clear R2" },
+    {
+      rider: "a follower of the surface route the span names second",
+      follows: { ...surfaceAndStations("2", "Sample Quay"), favouriteLines: [] },
+      cleared: "clear 2",
+    },
+  ])("records the span's own line or route for $rider", async ({ follows, cleared }) => {
+    const span = { ...segment, routeIds: ["1", "2"] };
+    const reads = [{ notices: [span, elsewhere] }, { notices: [elsewhere] }];
+
+    const pushes = await replay(reads, { rider: follows, schematic: drawn, store });
+
+    expect(pushes).toEqual([["alert segment"], [cleared]]);
+  });
+
+  it.each([
+    {
+      span: "on an undrawn route with neither end on the map",
+      notice: { ...segment, routeIds: ["15"], fromStationId: "Depot Road", toStationId: "Loop" },
+      clear: "clear 15",
+    },
+    {
+      span: "naming no route, from a station on the map to an end off it",
+      notice: {
+        ...segment,
+        routeIds: undefined,
+        fromStationId: "Sample Park",
+        toStationId: "Loop",
+      },
+      clear: "clear service",
+    },
+  ])("pushes a span $span to a follower it may reach", async ({ notice, clear }) => {
+    const pushes = await replay([{ notices: [notice] }, { notices: [] }], {
+      rider: stationRider,
+      schematic: drawn,
+      store,
+    });
+
+    expect(pushes).toEqual([["alert segment"], [clear]]);
+  });
+
+  it("pushes a span naming no route to a follower between two lines", async () => {
+    const crossing = makeTestSchematic({
+      stations: ["West", "Quay", "Hill"].map((name, index) => ({
+        id: name.toLowerCase(),
+        name: `Sample ${name}`,
+        x: 100 + index * 100,
+        y: 100,
+        lines: name === "Quay" ? ["R2", "R1"] : [name === "West" ? "R2" : "R1"],
+      })),
+      sequences: { R2: ["west", "quay"], R1: ["quay", "hill"] },
+    });
+    const across = { ...segment, routeIds: undefined, toStationId: "Sample Hill" };
+
+    const pushes = await replay([{ notices: [across] }, { notices: [] }], {
+      rider: stationRider,
+      schematic: crossing,
+      store,
+    });
+
+    expect(pushes).toEqual([["alert segment"], ["clear service"]]);
+  });
+
+  it.each([
+    { follower: "line", rider: lineRider },
+    { follower: "station", rider: stationRider },
+  ])(
+    "pushes a $follower follower of the second line of merged copies stating only lines",
+    async ({ rider }) => {
+      const copies = ["R1", "R2"].map((lineId) => ({ id: "both", lineId }));
+
+      const pushes = await replay([{ notices: copies }, { notices: [] }], { rider, store });
+
+      expect(pushes).toEqual([["alert both"], ["clear R2"]]);
+    },
+  );
 
   it("holds an all-clear for another target serving that station", async () => {
     const detour = { ...lineNotice, routeIds: ["15"] };

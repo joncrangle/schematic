@@ -622,7 +622,7 @@ function namedRouteIds(
 }
 
 function affectedLines(
-  alert: GenericAlert,
+  alert: PreparedAlert,
   config: AlertInterpretationConfig,
 ): readonly string[] | undefined {
   // A raw route id is not a line id. Bus-only agencies commonly use the same
@@ -659,6 +659,8 @@ function affectedLines(
       if (declared.has(normalizedRouteId)) add(normalizedRouteId);
     }
   }
+  // A merge keeps one copy's line field, so each copy's own is read too.
+  for (const copy of alert.sourceCopies ?? []) add(copy.lineId);
 
   return result.length > 0 ? result : undefined;
 }
@@ -1258,7 +1260,7 @@ function toAgencyAlert(
   const liveCopies =
     alert.sourceCopies && !reachesRoutesWhole(interpreted)
       ? copies.flatMap(({ copy, reading, isCurrent }) =>
-          isCurrent && reading.severity !== "normal" ? [{ copy, alone: readAlone(copy) }] : [],
+          isCurrent && reading.severity !== "normal" ? [{ alone: readAlone(copy) }] : [],
         )
       : [];
   const naming: RouteNaming = { alertInterpretation: config };
@@ -1347,12 +1349,10 @@ function reachesRoutesWhole(alert: AgencyAlert): boolean {
 
 /** The routes of merged copies that read route-wide alone, which another's stops would bound. */
 function unboundedCopyRoutes(
-  copies: readonly { readonly copy: GenericAlert; readonly alone: AgencyAlert }[],
+  copies: readonly { readonly alone: AgencyAlert }[],
 ): readonly string[] {
-  return copies.flatMap(({ copy, alone }) =>
-    copyStations(copy).length === 0 && (alone.scope === "line" || alone.scope === "route")
-      ? alertTargetRoutes(alone)
-      : [],
+  return copies.flatMap(({ alone }) =>
+    alone.scope === "line" || alone.scope === "route" ? alertTargetRoutes(alone) : [],
   );
 }
 

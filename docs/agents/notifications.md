@@ -358,7 +358,7 @@ beside its stops, pushes to a rider following a station that one of those lines
 or routes serves, drawn or not. A `station` notice reaches a route whole when it
 selects it without a stop. So does a merged copy that reads route-wide on its
 own, even a degraded copy of a severe notice, and an undrawn route of a stated
-segment span with one known end. The station data must list it
+segment span. The station data must list it
 there as a drawn line or boarding route, directly or through the manifest's
 `routeLineMap`, and entries sharing a station ID count as one station. Stations
 such a notice names do not narrow it. Accessibility notices are excluded, and so
@@ -568,13 +568,22 @@ line or route speaks for every favourite. A followed station is matched by its
 references or, as for a push, by name in the text; other stations only by their
 references. References include the stations inside a segment notice's span,
 derived from the agency's sequences, so their followers also get its pushes. A
-notice a card reads only from another board at its interchange, another agency's
-or a stop off the station, neither pushes to the station's followers nor holds
-their all-clears. The hold reads the
+follower matched only by a span has the push recorded under the line or route the
+span runs along at that station, after any surface route they follow, so its
+all-clear waits on that target. The hold reads the
 current notices alone, so it ends on the first complete read where no severe
 notice reaches any of those stations, and rows for one target then send one
 all-clear. It never closes a row, and it keeps no row past its notice: the
 eight-day close-out for recipients who can never be notified still applies.
+
+**Linked boards stay card-only.** A notice a card reads only from another board at
+its interchange, another agency's or a stop off the station, neither pushes to the
+station's followers nor holds their all-clears, and the map draws no dot for it.
+This is intended. A follow names one agency's station and the routes its data lists
+there; the other boards are context for someone opening the card, which reads them
+at most as "Service Delay". Pushing from them would also need a recipient's run to
+read other agencies' feeds and stops within the same query budget. So an all-clear
+can arrive while the card still reads a delay from a linked board.
 
 A stop notice that names no route, at a stop the station data does not list, is
 not placed on any route, so a route all-clear does not wait for it unless the
