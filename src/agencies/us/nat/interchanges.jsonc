@@ -245,7 +245,7 @@
         "layout": "vertical"
       },
       "danville-mass-transit": {
-        "dx": 0,
+        "dx": 28,
         "dy": 28
       }
     }

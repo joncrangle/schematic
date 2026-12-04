@@ -20,10 +20,28 @@
       "maxLon": -87.581
     },
     {
-      "minLat": 39.9745,
-      "maxLat": 40.2036,
-      "minLon": -88.241,
-      "maxLon": -87.5397
+      "minLat": 40.09,
+      "maxLat": 40.13,
+      "minLon": -88.242,
+      "maxLon": -87.6536
+    },
+    {
+      "minLat": 40.175,
+      "maxLat": 40.205,
+      "minLon": -87.64,
+      "maxLon": -87.62
+    },
+    {
+      "minLat": 39.973,
+      "maxLat": 40.0301,
+      "minLon": -87.642,
+      "maxLon": -87.625
+    },
+    {
+      "minLat": 40.108,
+      "maxLat": 40.15,
+      "minLon": -87.581,
+      "maxLon": -87.538
     }
   ],
   "modes": ["bus"],
@@ -92,7 +110,7 @@
         "url": "https://danvillemasstransit.tripshot.com/v1/gtfs/realtime/tripUpdate",
         "format": "protobuf",
         "tripDirectionSource": "static",
-        "scheduleOnlyPredictions": "drop",
+        "scheduleOnlyPredictions": "drop-untracked",
         "pollIntervalSeconds": 30
       }
     ]

@@ -1,6 +1,6 @@
 {
-  "viewBoxWidth": 1600,
-  "viewBoxHeight": 1100,
+  "viewBoxWidth": 1760,
+  "viewBoxHeight": 1320,
   "lines": [
     {
       "id": "01",
@@ -8,51 +8,63 @@
       "color": "#ED7D31",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 900,
+          "y": 700
         },
         {
-          "x": 736,
-          "y": 520
+          "x": 700,
+          "y": 500
         },
         {
-          "x": 672,
-          "y": 456
+          "x": 640,
+          "y": 500
         },
         {
-          "x": 672,
-          "y": 453
+          "x": 640,
+          "y": 440
         },
         {
-          "x": 633,
-          "y": 414
+          "x": 700,
+          "y": 440
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 900,
+          "y": 700
         }
       ]
     },
     {
       "id": "02",
       "name": "02 Gilbert",
-      "color": "#010201",
+      "color": "#C9CED6",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 888,
+          "y": 700
         },
         {
-          "x": 777,
-          "y": 520
+          "x": 888,
+          "y": 620
         },
         {
-          "x": 726,
-          "y": 469
+          "x": 808,
+          "y": 540
         },
         {
-          "x": 726,
-          "y": 336
+          "x": 808,
+          "y": 352
         },
         {
-          "x": 725,
-          "y": 335
+          "x": 892,
+          "y": 268
+        },
+        {
+          "x": 892,
+          "y": 120
         }
       ]
     },
@@ -62,32 +74,16 @@
       "color": "#D30091",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 896,
+          "y": 700
         },
         {
-          "x": 800,
-          "y": 519
+          "x": 896,
+          "y": 260
         },
         {
-          "x": 781,
-          "y": 500
-        },
-        {
-          "x": 781,
-          "y": 338
-        },
-        {
-          "x": 778,
-          "y": 335
-        },
-        {
-          "x": 778,
-          "y": 130
-        },
-        {
-          "x": 810,
-          "y": 98
+          "x": 896,
+          "y": 700
         }
       ]
     },
@@ -97,32 +93,32 @@
       "color": "#753C1C",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 900,
+          "y": 682
         },
         {
-          "x": 932,
-          "y": 520
+          "x": 1160,
+          "y": 682
         },
         {
-          "x": 963,
-          "y": 489
+          "x": 1200,
+          "y": 642
         },
         {
-          "x": 963,
-          "y": 425
+          "x": 1200,
+          "y": 360
         },
         {
-          "x": 962,
-          "y": 424
+          "x": 1100,
+          "y": 260
         },
         {
-          "x": 982,
-          "y": 424
+          "x": 908,
+          "y": 260
         },
         {
-          "x": 1051,
-          "y": 355
+          "x": 908,
+          "y": 120
         }
       ]
     },
@@ -132,32 +128,48 @@
       "color": "#DB93BF",
       "points": [
         {
-          "x": 800,
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 1060,
+          "y": 540
+        },
+        {
+          "x": 1080,
           "y": 520
         },
         {
-          "x": 910,
+          "x": 1340,
           "y": 520
         },
         {
-          "x": 979,
-          "y": 451
+          "x": 1360,
+          "y": 540
         },
         {
-          "x": 1151,
-          "y": 451
+          "x": 1340,
+          "y": 560
         },
         {
-          "x": 1153,
-          "y": 449
+          "x": 1140,
+          "y": 560
         },
         {
-          "x": 1105,
-          "y": 449
+          "x": 1100,
+          "y": 520
         },
         {
-          "x": 1085,
-          "y": 429
+          "x": 1080,
+          "y": 520
+        },
+        {
+          "x": 1060,
+          "y": 540
+        },
+        {
+          "x": 900,
+          "y": 700
         }
       ]
     },
@@ -167,32 +179,36 @@
       "color": "#00A54D",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 900,
+          "y": 694
         },
         {
-          "x": 922,
-          "y": 520
+          "x": 1560,
+          "y": 694
         },
         {
-          "x": 930,
-          "y": 528
+          "x": 1600,
+          "y": 654
         },
         {
-          "x": 1160,
-          "y": 528
+          "x": 1600,
+          "y": 480
         },
         {
-          "x": 1197,
-          "y": 491
+          "x": 1560,
+          "y": 440
         },
         {
-          "x": 1254,
-          "y": 491
+          "x": 1172,
+          "y": 440
         },
         {
-          "x": 1272,
-          "y": 473
+          "x": 918,
+          "y": 694
+        },
+        {
+          "x": 900,
+          "y": 694
         }
       ]
     },
@@ -202,24 +218,32 @@
       "color": "#D91E3D",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 900,
+          "y": 706
         },
         {
-          "x": 887,
-          "y": 520
+          "x": 1540,
+          "y": 706
         },
         {
-          "x": 926,
-          "y": 481
+          "x": 1600,
+          "y": 706
         },
         {
-          "x": 1194,
-          "y": 481
+          "x": 1600,
+          "y": 766
         },
         {
-          "x": 1195,
-          "y": 482
+          "x": 1540,
+          "y": 766
+        },
+        {
+          "x": 1540,
+          "y": 706
+        },
+        {
+          "x": 900,
+          "y": 706
         }
       ]
     },
@@ -229,24 +253,32 @@
       "color": "#989090",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 900,
+          "y": 700
         },
         {
-          "x": 807,
-          "y": 520
+          "x": 1080,
+          "y": 880
         },
         {
-          "x": 830,
-          "y": 543
+          "x": 1140,
+          "y": 880
         },
         {
-          "x": 890,
-          "y": 543
+          "x": 1140,
+          "y": 940
         },
         {
-          "x": 940,
-          "y": 593
+          "x": 1080,
+          "y": 940
+        },
+        {
+          "x": 1080,
+          "y": 880
+        },
+        {
+          "x": 900,
+          "y": 700
         }
       ]
     },
@@ -256,32 +288,32 @@
       "color": "#00AACD",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 900,
+          "y": 700
         },
         {
-          "x": 756,
-          "y": 520
+          "x": 900,
+          "y": 1160
         },
         {
-          "x": 718,
-          "y": 558
+          "x": 860,
+          "y": 1200
         },
         {
-          "x": 718,
-          "y": 682
+          "x": 900,
+          "y": 1240
         },
         {
-          "x": 728,
-          "y": 692
+          "x": 940,
+          "y": 1200
         },
         {
-          "x": 728,
-          "y": 955
+          "x": 900,
+          "y": 1160
         },
         {
-          "x": 693,
-          "y": 990
+          "x": 900,
+          "y": 700
         }
       ]
     },
@@ -291,28 +323,12 @@
       "color": "#834399",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 900,
+          "y": 688
         },
         {
-          "x": 728,
-          "y": 520
-        },
-        {
-          "x": 716,
-          "y": 532
-        },
-        {
-          "x": 262,
-          "y": 532
-        },
-        {
-          "x": 250,
-          "y": 520
-        },
-        {
-          "x": 90,
-          "y": 520
+          "x": 120,
+          "y": 688
         }
       ]
     },
@@ -322,24 +338,16 @@
       "color": "#C43C96",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 904,
+          "y": 700
         },
         {
-          "x": 800,
-          "y": 398
+          "x": 904,
+          "y": 260
         },
         {
-          "x": 779,
-          "y": 377
-        },
-        {
-          "x": 779,
-          "y": 303
-        },
-        {
-          "x": 776,
-          "y": 300
+          "x": 904,
+          "y": 700
         }
       ]
     },
@@ -349,24 +357,56 @@
       "color": "#2E358F",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 900,
+          "y": 712
         },
         {
-          "x": 624,
-          "y": 520
+          "x": 780,
+          "y": 712
         },
         {
-          "x": 617,
-          "y": 527
+          "x": 700,
+          "y": 792
         },
         {
-          "x": 666,
-          "y": 527
+          "x": 640,
+          "y": 792
         },
         {
-          "x": 717,
-          "y": 578
+          "x": 610,
+          "y": 762
+        },
+        {
+          "x": 580,
+          "y": 762
+        },
+        {
+          "x": 550,
+          "y": 792
+        },
+        {
+          "x": 580,
+          "y": 822
+        },
+        {
+          "x": 610,
+          "y": 822
+        },
+        {
+          "x": 640,
+          "y": 792
+        },
+        {
+          "x": 700,
+          "y": 792
+        },
+        {
+          "x": 780,
+          "y": 712
+        },
+        {
+          "x": 900,
+          "y": 712
         }
       ]
     },
@@ -376,24 +416,32 @@
       "color": "#77AD42",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 900,
+          "y": 700
         },
         {
-          "x": 800,
-          "y": 585
+          "x": 700,
+          "y": 900
         },
         {
-          "x": 712,
-          "y": 673
+          "x": 640,
+          "y": 900
         },
         {
-          "x": 488,
-          "y": 673
+          "x": 640,
+          "y": 960
         },
         {
-          "x": 480,
-          "y": 665
+          "x": 700,
+          "y": 960
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 700
         }
       ]
     },
@@ -403,24 +451,72 @@
       "color": "#CAB645",
       "points": [
         {
-          "x": 800,
-          "y": 520
+          "x": 894,
+          "y": 694
         },
         {
-          "x": 800,
-          "y": 462
+          "x": 1054,
+          "y": 534
         },
         {
-          "x": 806,
-          "y": 456
+          "x": 1074,
+          "y": 514
         },
         {
-          "x": 1246,
-          "y": 456
+          "x": 1380,
+          "y": 514
         },
         {
-          "x": 1271,
-          "y": 481
+          "x": 1480,
+          "y": 614
+        },
+        {
+          "x": 1480,
+          "y": 780
+        },
+        {
+          "x": 1560,
+          "y": 860
+        },
+        {
+          "x": 1620,
+          "y": 860
+        },
+        {
+          "x": 1620,
+          "y": 920
+        },
+        {
+          "x": 1560,
+          "y": 920
+        },
+        {
+          "x": 1560,
+          "y": 860
+        },
+        {
+          "x": 1480,
+          "y": 780
+        },
+        {
+          "x": 1480,
+          "y": 614
+        },
+        {
+          "x": 1380,
+          "y": 514
+        },
+        {
+          "x": 1074,
+          "y": 514
+        },
+        {
+          "x": 1054,
+          "y": 534
+        },
+        {
+          "x": 894,
+          "y": 694
         }
       ]
     }
@@ -429,635 +525,360 @@
     {
       "id": "transfer-zone",
       "name": "Transfer Zone",
-      "x": 800,
-      "y": 520,
+      "x": 900,
+      "y": 700,
       "lines": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"],
       "label": {
-        "x": 830,
-        "y": 514,
+        "x": 848,
+        "y": 668,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "WalMart",
+      "x": 900,
+      "y": 120,
+      "lines": ["02", "04"],
+      "terminal": true,
+      "label": {
+        "x": 928,
+        "y": 120,
         "anchor": "start"
       }
     },
     {
-      "id": "grant-and-fairchild",
-      "name": "Grant & Fairchild",
-      "x": 672,
-      "y": 456,
-      "lines": ["01"],
+      "id": "village-mall",
+      "name": "Village Mall",
+      "x": 900,
+      "y": 260,
+      "lines": ["02", "03", "04", "11"],
       "label": {
-        "x": 652,
-        "y": 456,
+        "x": 876,
+        "y": 236,
         "anchor": "end"
       }
     },
     {
       "id": "voorhees-and-logan",
       "name": "Voorhees & Logan",
-      "x": 633,
-      "y": 414,
+      "x": 640,
+      "y": 440,
       "lines": ["01"],
       "label": {
-        "x": 653,
-        "y": 414,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "gilbert-and-clay-nb",
-      "name": "Gilbert & Clay NB",
-      "x": 726,
-      "y": 469,
-      "lines": ["02"],
-      "label": {
-        "x": 746,
-        "y": 469,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "gilbert-and-winter",
-      "name": "Gilbert & Winter",
-      "x": 725,
-      "y": 335,
-      "lines": ["02"],
-      "label": {
-        "x": 705,
-        "y": 335,
+        "x": 620,
+        "y": 440,
         "anchor": "end"
       }
     },
     {
-      "id": "vermilion-and-seminary",
-      "name": "Vermilion & Seminary",
-      "x": 781,
-      "y": 500,
-      "lines": ["03"],
+      "id": "danville-high-school",
+      "name": "Danville High School",
+      "x": 1080,
+      "y": 520,
+      "lines": ["05", "06", "14"],
       "label": {
-        "x": 761,
-        "y": 500,
+        "x": 1060,
+        "y": 492,
         "anchor": "end"
-      }
-    },
-    {
-      "id": "vermilion-and-winter-nb",
-      "name": "Vermilion & Winter NB",
-      "x": 778,
-      "y": 335,
-      "lines": ["03"],
-      "label": {
-        "x": 798,
-        "y": 335,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "walmart",
-      "name": "WalMart",
-      "x": 810,
-      "y": 98,
-      "lines": ["03"],
-      "label": {
-        "x": 830,
-        "y": 98,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "bowman-and-clarence",
-      "name": "Bowman & Clarence",
-      "x": 963,
-      "y": 489,
-      "lines": ["04"],
-      "label": {
-        "x": 983,
-        "y": 489,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "bowman-and-brook-nb",
-      "name": "Bowman & Brook NB",
-      "x": 962,
-      "y": 424,
-      "lines": ["04"],
-      "label": {
-        "x": 942,
-        "y": 424,
-        "anchor": "end"
-      }
-    },
-    {
-      "id": "bowman-at-arcadia-care-north",
-      "name": "Bowman @ Arcadia Care North",
-      "x": 1051,
-      "y": 355,
-      "lines": ["04"],
-      "label": {
-        "x": 1071,
-        "y": 355,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "fairchild-and-pries",
-      "name": "Fairchild & Pries",
-      "x": 979,
-      "y": 451,
-      "lines": ["05"],
-      "label": {
-        "x": 999,
-        "y": 451,
-        "anchor": "start"
       }
     },
     {
       "id": "fairchild-and-fowler",
       "name": "Fairchild & Fowler",
-      "x": 1153,
-      "y": 449,
-      "lines": ["05"],
+      "x": 1340,
+      "y": 520,
+      "lines": ["05", "14"],
       "label": {
-        "x": 1173,
-        "y": 449,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "english-and-lorraine",
-      "name": "English & Lorraine",
-      "x": 1085,
-      "y": 429,
-      "lines": ["05"],
-      "label": {
-        "x": 1085,
-        "y": 401,
+        "x": 1330,
+        "y": 490,
         "anchor": "middle"
-      }
-    },
-    {
-      "id": "main-and-kimball",
-      "name": "Main & Kimball",
-      "x": 930,
-      "y": 528,
-      "lines": ["06"],
-      "label": {
-        "x": 950,
-        "y": 528,
-        "anchor": "start"
       }
     },
     {
       "id": "main-and-indiana",
       "name": "Main & Indiana",
-      "x": 1197,
-      "y": 491,
-      "lines": ["06"],
+      "x": 1480,
+      "y": 700,
+      "lines": ["06", "07", "14"],
       "label": {
-        "x": 1197,
-        "y": 525,
-        "anchor": "middle"
+        "x": 1458,
+        "y": 672,
+        "anchor": "end"
       }
     },
     {
-      "id": "oregon-and-cannon-nb",
-      "name": "Oregon & Cannon NB",
-      "x": 1272,
-      "y": 473,
-      "lines": ["06"],
+      "id": "fiberteq",
+      "name": "Fiberteq",
+      "x": 1620,
+      "y": 920,
+      "lines": ["14"],
       "label": {
-        "x": 1292,
-        "y": 473,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "williams-and-kimball",
-      "name": "Williams & Kimball",
-      "x": 926,
-      "y": 481,
-      "lines": ["07"],
-      "label": {
-        "x": 946,
-        "y": 481,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "williams-and-indiana",
-      "name": "Williams & Indiana",
-      "x": 1195,
-      "y": 482,
-      "lines": ["07"],
-      "label": {
-        "x": 1215,
-        "y": 482,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "south-and-college",
-      "name": "South & College",
-      "x": 830,
-      "y": 543,
-      "lines": ["08"],
-      "label": {
-        "x": 850,
-        "y": 543,
+        "x": 1640,
+        "y": 920,
         "anchor": "start"
       }
     },
     {
       "id": "perrysville-and-holland",
       "name": "Perrysville & Holland",
-      "x": 940,
-      "y": 593,
+      "x": 1140,
+      "y": 940,
       "lines": ["08"],
       "label": {
-        "x": 960,
-        "y": 593,
+        "x": 1160,
+        "y": 940,
         "anchor": "start"
       }
     },
     {
-      "id": "gilbert-and-bluff",
-      "name": "Gilbert & Bluff",
-      "x": 718,
-      "y": 558,
+      "id": "2nd-and-walnut",
+      "name": "2nd & Walnut",
+      "x": 900,
+      "y": 1240,
       "lines": ["09"],
       "label": {
-        "x": 698,
-        "y": 558,
+        "x": 920,
+        "y": 1240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southwest-school",
+      "name": "Southwest School",
+      "x": 640,
+      "y": 960,
+      "lines": ["13"],
+      "label": {
+        "x": 620,
+        "y": 960,
         "anchor": "end"
-      }
-    },
-    {
-      "id": "rt-1-and-southgate",
-      "name": "Rt 1 & Southgate",
-      "x": 728,
-      "y": 692,
-      "lines": ["09"],
-      "label": {
-        "x": 748,
-        "y": 692,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "rt-1-and-main-street",
-      "name": "Rt 1 & Main Street",
-      "x": 693,
-      "y": 990,
-      "lines": ["09"],
-      "label": {
-        "x": 713,
-        "y": 990,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "main-and-logan-wb",
-      "name": "Main & Logan WB",
-      "x": 716,
-      "y": 532,
-      "lines": ["10"],
-      "label": {
-        "x": 736,
-        "y": 532,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "university-and-us-il-130",
-      "name": "University & US IL 130",
-      "x": 250,
-      "y": 520,
-      "lines": ["10"],
-      "label": {
-        "x": 270,
-        "y": 520,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "illinois-terminal",
-      "name": "Illinois Terminal",
-      "x": 90,
-      "y": 520,
-      "lines": ["10"],
-      "label": {
-        "x": 110,
-        "y": 520,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "vermilion-and-roselawn-nb",
-      "name": "Vermilion & Roselawn NB",
-      "x": 779,
-      "y": 377,
-      "lines": ["11"],
-      "label": {
-        "x": 799,
-        "y": 377,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "vermilion-and-newell",
-      "name": "Vermilion & Newell",
-      "x": 776,
-      "y": 300,
-      "lines": ["11"],
-      "label": {
-        "x": 796,
-        "y": 300,
-        "anchor": "start"
       }
     },
     {
       "id": "warrington-and-avenue-a",
       "name": "Warrington & Avenue A",
-      "x": 617,
-      "y": 527,
+      "x": 550,
+      "y": 792,
       "lines": ["12"],
       "label": {
-        "x": 597,
-        "y": 527,
+        "x": 532,
+        "y": 792,
         "anchor": "end"
       }
     },
     {
-      "id": "gilbert-and-first",
-      "name": "Gilbert & First",
-      "x": 717,
-      "y": 578,
-      "lines": ["12"],
+      "id": "university-and-us-il-130",
+      "name": "University & US IL 130",
+      "x": 320,
+      "y": 688,
+      "lines": ["10"],
       "label": {
-        "x": 737,
-        "y": 578,
-        "anchor": "start"
+        "x": 320,
+        "y": 660,
+        "anchor": "middle"
       }
     },
     {
-      "id": "ramp-rd-and-lane",
-      "name": "Ramp Rd & Lane",
-      "x": 712,
-      "y": 673,
-      "lines": ["13"],
+      "id": "illinois-terminal",
+      "name": "Illinois Terminal",
+      "x": 120,
+      "y": 688,
+      "lines": ["10"],
+      "terminal": true,
       "label": {
-        "x": 692,
-        "y": 673,
-        "anchor": "end"
-      }
-    },
-    {
-      "id": "vase",
-      "name": "VASE",
-      "x": 480,
-      "y": 665,
-      "lines": ["13"],
-      "label": {
-        "x": 500,
-        "y": 665,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "danville-high-school-at-circle-dr",
-      "name": "Danville High School at Circle Dr",
-      "x": 806,
-      "y": 456,
-      "lines": ["14"],
-      "label": {
-        "x": 826,
-        "y": 456,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "oregon-and-williams-sb",
-      "name": "Oregon & Williams SB",
-      "x": 1271,
-      "y": 481,
-      "lines": ["14"],
-      "label": {
-        "x": 1291,
-        "y": 481,
-        "anchor": "start"
+        "x": 120,
+        "y": 660,
+        "anchor": "middle"
       }
     }
   ],
   "sequences": {
-    "01": ["transfer-zone", "grant-and-fairchild", "voorhees-and-logan"],
-    "02": ["transfer-zone", "gilbert-and-clay-nb", "gilbert-and-winter"],
-    "03": ["transfer-zone", "vermilion-and-seminary", "vermilion-and-winter-nb", "walmart"],
-    "04": [
+    "01": ["transfer-zone", "voorhees-and-logan"],
+    "02": ["transfer-zone", "village-mall", "walmart"],
+    "03": ["transfer-zone", "village-mall"],
+    "04": ["transfer-zone", "village-mall", "walmart"],
+    "05": ["transfer-zone", "danville-high-school", "fairchild-and-fowler"],
+    "06": ["transfer-zone", "main-and-indiana", "danville-high-school"],
+    "07": ["transfer-zone", "main-and-indiana"],
+    "08": ["transfer-zone", "perrysville-and-holland"],
+    "09": ["transfer-zone", "2nd-and-walnut"],
+    "10": ["transfer-zone", "university-and-us-il-130", "illinois-terminal"],
+    "11": ["transfer-zone", "village-mall"],
+    "12": ["transfer-zone", "warrington-and-avenue-a"],
+    "13": ["transfer-zone", "southwest-school"],
+    "14": [
       "transfer-zone",
-      "bowman-and-clarence",
-      "bowman-and-brook-nb",
-      "bowman-at-arcadia-care-north"
-    ],
-    "05": ["transfer-zone", "fairchild-and-pries", "fairchild-and-fowler", "english-and-lorraine"],
-    "06": ["transfer-zone", "main-and-kimball", "main-and-indiana", "oregon-and-cannon-nb"],
-    "07": ["transfer-zone", "williams-and-kimball", "williams-and-indiana"],
-    "08": ["transfer-zone", "south-and-college", "perrysville-and-holland"],
-    "09": ["transfer-zone", "gilbert-and-bluff", "rt-1-and-southgate", "rt-1-and-main-street"],
-    "10": ["transfer-zone", "main-and-logan-wb", "university-and-us-il-130", "illinois-terminal"],
-    "11": ["transfer-zone", "vermilion-and-roselawn-nb", "vermilion-and-newell"],
-    "12": ["transfer-zone", "warrington-and-avenue-a", "gilbert-and-first"],
-    "13": ["transfer-zone", "ramp-rd-and-lane", "vase"],
-    "14": ["transfer-zone", "danville-high-school-at-circle-dr", "oregon-and-williams-sb"]
+      "danville-high-school",
+      "fairchild-and-fowler",
+      "main-and-indiana",
+      "fiberteq"
+    ]
   },
-  "stationAliases": {},
+  "stationAliases": {
+    "Village Mall North": "village-mall",
+    "Village Mall South": "village-mall",
+    "Village Mall West": "village-mall",
+    "Danville High School at Circle Dr": "danville-high-school",
+    "Fairchild & Washington at Danville High School": "danville-high-school"
+  },
   "badges": [
     {
       "line": "01",
       "num": "01",
-      "x": 633,
-      "y": 374,
+      "x": 758,
+      "y": 602,
       "color": "#ED7D31",
       "textColor": "#000000"
     },
     {
       "line": "02",
       "num": "02",
-      "x": 725,
-      "y": 295,
-      "color": "#010201",
-      "textColor": "#FFFFFF"
+      "x": 776,
+      "y": 440,
+      "color": "#C9CED6",
+      "textColor": "#000000"
     },
     {
       "line": "03",
       "num": "03",
-      "x": 810,
-      "y": 58,
+      "x": 866,
+      "y": 380,
       "color": "#D30091",
       "textColor": "#FFFFFF"
     },
     {
       "line": "04",
       "num": "04",
-      "x": 1051,
-      "y": 315,
+      "x": 1230,
+      "y": 390,
       "color": "#753C1C",
       "textColor": "#FFFFFF"
     },
     {
       "line": "05",
       "num": "05",
-      "x": 1085,
-      "y": 389,
+      "x": 1240,
+      "y": 592,
       "color": "#DB93BF",
       "textColor": "#000000"
     },
     {
       "line": "06",
       "num": "06",
-      "x": 1272,
-      "y": 433,
+      "x": 1420,
+      "y": 408,
       "color": "#00A54D",
       "textColor": "#000000"
     },
     {
       "line": "07",
       "num": "07",
-      "x": 1195,
-      "y": 442,
+      "x": 1340,
+      "y": 738,
       "color": "#D91E3D",
       "textColor": "#FFFFFF"
     },
     {
       "line": "08",
       "num": "08",
-      "x": 940,
-      "y": 553,
+      "x": 1024,
+      "y": 776,
       "color": "#989090",
       "textColor": "#000000"
     },
     {
       "line": "09",
       "num": "09",
-      "x": 693,
-      "y": 950,
+      "x": 868,
+      "y": 1000,
       "color": "#00AACD",
       "textColor": "#000000"
     },
     {
       "line": "10",
       "num": "10",
-      "x": 90,
-      "y": 480,
+      "x": 620,
+      "y": 656,
       "color": "#834399",
       "textColor": "#FFFFFF"
     },
     {
       "line": "11",
       "num": "11",
-      "x": 776,
-      "y": 260,
+      "x": 936,
+      "y": 380,
       "color": "#C43C96",
       "textColor": "#FFFFFF"
     },
     {
       "line": "12",
       "num": "12",
-      "x": 717,
-      "y": 538,
+      "x": 704,
+      "y": 732,
       "color": "#2E358F",
       "textColor": "#FFFFFF"
     },
     {
       "line": "13",
       "num": "13",
-      "x": 480,
-      "y": 625,
+      "x": 804,
+      "y": 844,
       "color": "#77AD42",
       "textColor": "#000000"
     },
     {
       "line": "14",
       "num": "14",
-      "x": 1271,
-      "y": 441,
+      "x": 1496,
+      "y": 846,
       "color": "#CAB645",
       "textColor": "#000000"
     }
   ],
   "viewport": {
     "bounds": {
-      "minX": 380,
-      "maxX": 1420,
-      "minY": 60,
-      "maxY": 1080
+      "minX": 50,
+      "maxX": 1720,
+      "minY": 80,
+      "maxY": 1280
     },
-    "minZoom": 0.6,
+    "minZoom": 0.4,
     "maxZoom": 5
   },
   "geoProjection": {
     "refLonWest": -87.6536,
     "refLonEast": -87.5808,
-    "refXWest": 545,
-    "refXEast": 1273,
+    "refXWest": 700,
+    "refXEast": 1270,
     "refLatNorth": 40.2036,
     "refLatSouth": 40.0301,
-    "refYNorth": 89,
-    "refYSouth": 1061
+    "refYNorth": 130,
+    "refYSouth": 1430
   },
   "stationIndex": [
     {
-      "id": "270366",
-      "schematicId": "bowman-at-arcadia-care-north",
-      "name": "Bowman @ Arcadia Care North",
-      "lat": 40.1561698913574,
-      "lon": -87.6029968261719,
-      "lines": ["04"],
-      "platformIds": ["270366"],
-      "departureRouteIds": ["69c68479-84d4-47d5-9d8f-abf5529c5789"]
+      "id": "270491",
+      "schematicId": "2nd-and-walnut",
+      "name": "2nd & Walnut",
+      "lat": 39.9745216369629,
+      "lon": -87.6345443725586,
+      "lines": ["09"],
+      "platformIds": ["270491"],
+      "departureRouteIds": ["e656cfc5-3322-4d40-9d14-f87ceb01442e"]
     },
     {
-      "id": "270641",
-      "schematicId": "bowman-and-brook-nb",
-      "name": "Bowman & Brook NB",
-      "lat": 40.1437921777239,
-      "lon": -87.6118017592356,
-      "lines": ["04"],
-      "platformIds": ["270641"],
-      "departureRouteIds": ["69c68479-84d4-47d5-9d8f-abf5529c5789"]
-    },
-    {
-      "id": "270636",
-      "schematicId": "bowman-and-clarence",
-      "name": "Bowman & Clarence",
-      "lat": 40.1322364807129,
-      "lon": -87.6117401123047,
-      "lines": ["04"],
-      "platformIds": ["270636"],
-      "departureRouteIds": ["69c68479-84d4-47d5-9d8f-abf5529c5789"]
-    },
-    {
-      "id": "270241",
-      "schematicId": "danville-high-school-at-circle-dr",
-      "name": "Danville High School at Circle Dr",
+      "id": "danville-high-school",
+      "schematicId": "danville-high-school",
+      "name": "Danville High School",
       "lat": 40.1380358458225,
       "lon": -87.6274118721485,
-      "lines": ["14"],
-      "platformIds": ["270241"],
+      "lines": ["05", "06", "14"],
+      "platformIds": ["270241", "270261"],
       "departureRouteIds": [
         "0f857245-dc12-402a-b878-9248419d09a4",
+        "4e8bb4f5-d224-4b3f-887c-c89fc34c5a44",
         "611f05d3-2fc3-4c57-8c66-3e141a99a23a"
-      ]
-    },
-    {
-      "id": "270255",
-      "schematicId": "english-and-lorraine",
-      "name": "English & Lorraine",
-      "lat": 40.1429672241211,
-      "lon": -87.5995483398438,
-      "lines": ["05"],
-      "platformIds": ["270255"],
-      "departureRouteIds": [
-        "0f857245-dc12-402a-b878-9248419d09a4",
-        "4e8bb4f5-d224-4b3f-887c-c89fc34c5a44"
       ]
     },
     {
@@ -1066,7 +887,7 @@
       "name": "Fairchild & Fowler",
       "lat": 40.1393699645996,
       "lon": -87.5927429199219,
-      "lines": ["05"],
+      "lines": ["05", "14"],
       "platformIds": ["270250"],
       "departureRouteIds": [
         "0f857245-dc12-402a-b878-9248419d09a4",
@@ -1074,75 +895,14 @@
       ]
     },
     {
-      "id": "270245",
-      "schematicId": "fairchild-and-pries",
-      "name": "Fairchild & Pries",
-      "lat": 40.1389541625977,
-      "lon": -87.6101455688477,
-      "lines": ["05"],
-      "platformIds": ["270245"],
-      "departureRouteIds": [
-        "0f857245-dc12-402a-b878-9248419d09a4",
-        "611f05d3-2fc3-4c57-8c66-3e141a99a23a"
-      ]
-    },
-    {
-      "id": "270453",
-      "schematicId": "gilbert-and-bluff",
-      "name": "Gilbert & Bluff",
-      "lat": 40.1199684143066,
-      "lon": -87.6362991333008,
-      "lines": ["09"],
-      "platformIds": ["270453"],
-      "departureRouteIds": [
-        "c6f6bc7c-9641-4e94-bcc9-904626f4bd5a",
-        "e656cfc5-3322-4d40-9d14-f87ceb01442e",
-        "f6186f11-8566-4f4f-9c89-032784885985"
-      ]
-    },
-    {
-      "id": "270574",
-      "schematicId": "gilbert-and-clay-nb",
-      "name": "Gilbert & Clay NB",
-      "lat": 40.1357879638672,
-      "lon": -87.6354370117188,
-      "lines": ["02"],
-      "platformIds": ["270574"],
-      "departureRouteIds": ["8ae277e4-e178-4fa9-bffd-5d76010b39aa"]
-    },
-    {
-      "id": "270454",
-      "schematicId": "gilbert-and-first",
-      "name": "Gilbert & First",
-      "lat": 40.1163520812988,
-      "lon": -87.636360168457,
-      "lines": ["12"],
-      "platformIds": ["270454"],
-      "departureRouteIds": [
-        "c6f6bc7c-9641-4e94-bcc9-904626f4bd5a",
-        "e656cfc5-3322-4d40-9d14-f87ceb01442e",
-        "f6186f11-8566-4f4f-9c89-032784885985"
-      ]
-    },
-    {
-      "id": "270584",
-      "schematicId": "gilbert-and-winter",
-      "name": "Gilbert & Winter",
-      "lat": 40.1597480773926,
-      "lon": -87.6355361938477,
-      "lines": ["02"],
-      "platformIds": ["270584"],
-      "departureRouteIds": ["8ae277e4-e178-4fa9-bffd-5d76010b39aa"]
-    },
-    {
-      "id": "270553",
-      "schematicId": "grant-and-fairchild",
-      "name": "Grant & Fairchild",
-      "lat": 40.1381683349609,
-      "lon": -87.6408157348633,
-      "lines": ["01"],
-      "platformIds": ["270553"],
-      "departureRouteIds": ["2d5632d4-654d-4cec-8109-3def4582df81"]
+      "id": "23598",
+      "schematicId": "fiberteq",
+      "name": "Fiberteq",
+      "lat": 40.1096801757812,
+      "lon": -87.5397338867188,
+      "lines": ["14"],
+      "platformIds": ["23598"],
+      "departureRouteIds": ["611f05d3-2fc3-4c57-8c66-3e141a99a23a"]
     },
     {
       "id": "270471",
@@ -1160,56 +920,13 @@
       "name": "Main & Indiana",
       "lat": 40.1318435668945,
       "lon": -87.5883560180664,
-      "lines": ["06"],
+      "lines": ["06", "07", "14"],
       "platformIds": ["270279"],
       "departureRouteIds": [
         "049895e7-8885-4794-94cd-262b1fc25427",
         "4e8bb4f5-d224-4b3f-887c-c89fc34c5a44",
         "611f05d3-2fc3-4c57-8c66-3e141a99a23a"
       ]
-    },
-    {
-      "id": "270271",
-      "schematicId": "main-and-kimball",
-      "name": "Main & Kimball",
-      "lat": 40.1251792907715,
-      "lon": -87.6150970458984,
-      "lines": ["06"],
-      "platformIds": ["270271"],
-      "departureRouteIds": ["4e8bb4f5-d224-4b3f-887c-c89fc34c5a44"]
-    },
-    {
-      "id": "270465",
-      "schematicId": "main-and-logan-wb",
-      "name": "Main & Logan WB",
-      "lat": 40.1245002746582,
-      "lon": -87.6364517211914,
-      "lines": ["10"],
-      "platformIds": ["270465"],
-      "departureRouteIds": [
-        "91b0da1c-babc-493b-b58d-15763246ddd1",
-        "f6186f11-8566-4f4f-9c89-032784885985"
-      ]
-    },
-    {
-      "id": "270282",
-      "schematicId": "oregon-and-cannon-nb",
-      "name": "Oregon & Cannon NB",
-      "lat": 40.1350288391113,
-      "lon": -87.5808181762695,
-      "lines": ["06"],
-      "platformIds": ["270282"],
-      "departureRouteIds": ["4e8bb4f5-d224-4b3f-887c-c89fc34c5a44"]
-    },
-    {
-      "id": "23612",
-      "schematicId": "oregon-and-williams-sb",
-      "name": "Oregon & Williams SB",
-      "lat": 40.1337203979492,
-      "lon": -87.5809478759766,
-      "lines": ["14"],
-      "platformIds": ["23612"],
-      "departureRouteIds": ["611f05d3-2fc3-4c57-8c66-3e141a99a23a"]
     },
     {
       "id": "270341",
@@ -1222,50 +939,14 @@
       "departureRouteIds": ["8ed3e7df-7599-40e8-8360-60579896c8be"]
     },
     {
-      "id": "23588",
-      "schematicId": "ramp-rd-and-lane",
-      "name": "Ramp Rd & Lane",
-      "lat": 40.0992851257324,
-      "lon": -87.6368408203125,
+      "id": "270663",
+      "schematicId": "southwest-school",
+      "name": "Southwest School",
+      "lat": 40.0963516235352,
+      "lon": -87.6646957397461,
       "lines": ["13"],
-      "platformIds": ["23588"],
-      "departureRouteIds": [
-        "c6f6bc7c-9641-4e94-bcc9-904626f4bd5a",
-        "e656cfc5-3322-4d40-9d14-f87ceb01442e"
-      ]
-    },
-    {
-      "id": "270535",
-      "schematicId": "rt-1-and-main-street",
-      "name": "Rt 1 & Main Street",
-      "lat": 40.0427207946777,
-      "lon": -87.638801574707,
-      "lines": ["09"],
-      "platformIds": ["270535"],
-      "departureRouteIds": ["e656cfc5-3322-4d40-9d14-f87ceb01442e"]
-    },
-    {
-      "id": "270518",
-      "schematicId": "rt-1-and-southgate",
-      "name": "Rt 1 & Southgate",
-      "lat": 40.0959739685059,
-      "lon": -87.6352767944336,
-      "lines": ["09"],
-      "platformIds": ["270518"],
-      "departureRouteIds": [
-        "c6f6bc7c-9641-4e94-bcc9-904626f4bd5a",
-        "e656cfc5-3322-4d40-9d14-f87ceb01442e"
-      ]
-    },
-    {
-      "id": "270330",
-      "schematicId": "south-and-college",
-      "name": "South & College",
-      "lat": 40.1225395202637,
-      "lon": -87.6250076293945,
-      "lines": ["08"],
-      "platformIds": ["270330"],
-      "departureRouteIds": ["8ed3e7df-7599-40e8-8360-60579896c8be"]
+      "platformIds": ["270663"],
+      "departureRouteIds": ["c6f6bc7c-9641-4e94-bcc9-904626f4bd5a"]
     },
     {
       "id": "d28cc8e4-9e4c-4aca-b386-66c9b5e39ab6",
@@ -1303,65 +984,17 @@
       "departureRouteIds": ["91b0da1c-babc-493b-b58d-15763246ddd1"]
     },
     {
-      "id": "270661",
-      "schematicId": "vase",
-      "name": "VASE",
-      "lat": 40.100772857666,
-      "lon": -87.6600952148438,
-      "lines": ["13"],
-      "platformIds": ["270661"],
-      "departureRouteIds": ["c6f6bc7c-9641-4e94-bcc9-904626f4bd5a"]
-    },
-    {
-      "id": "270303",
-      "schematicId": "vermilion-and-newell",
-      "name": "Vermilion & Newell",
-      "lat": 40.1659469604492,
-      "lon": -87.6304702758789,
-      "lines": ["11"],
-      "platformIds": ["270303"],
+      "id": "village-mall",
+      "schematicId": "village-mall",
+      "name": "Village Mall",
+      "lat": 40.1713027954102,
+      "lon": -87.6293563842773,
+      "lines": ["02", "03", "04", "11"],
+      "platformIds": ["270306", "270307", "270450"],
       "departureRouteIds": [
+        "69c68479-84d4-47d5-9d8f-abf5529c5789",
         "86610123-5b4a-427e-ac53-c5ab3d01f356",
         "8ae277e4-e178-4fa9-bffd-5d76010b39aa",
-        "ae8f9cdb-d4f8-400f-8b14-39bd775c1020"
-      ]
-    },
-    {
-      "id": "270297",
-      "schematicId": "vermilion-and-roselawn-nb",
-      "name": "Vermilion & Roselawn NB",
-      "lat": 40.1522407531738,
-      "lon": -87.6301803588867,
-      "lines": ["11"],
-      "platformIds": ["270297"],
-      "departureRouteIds": [
-        "86610123-5b4a-427e-ac53-c5ab3d01f356",
-        "ae8f9cdb-d4f8-400f-8b14-39bd775c1020"
-      ]
-    },
-    {
-      "id": "270287",
-      "schematicId": "vermilion-and-seminary",
-      "name": "Vermilion & Seminary",
-      "lat": 40.1302337646484,
-      "lon": -87.6299285888672,
-      "lines": ["03"],
-      "platformIds": ["270287"],
-      "departureRouteIds": [
-        "86610123-5b4a-427e-ac53-c5ab3d01f356",
-        "ae8f9cdb-d4f8-400f-8b14-39bd775c1020"
-      ]
-    },
-    {
-      "id": "270300",
-      "schematicId": "vermilion-and-winter-nb",
-      "name": "Vermilion & Winter NB",
-      "lat": 40.1597595214844,
-      "lon": -87.6302947998047,
-      "lines": ["03"],
-      "platformIds": ["270300"],
-      "departureRouteIds": [
-        "86610123-5b4a-427e-ac53-c5ab3d01f356",
         "ae8f9cdb-d4f8-400f-8b14-39bd775c1020"
       ]
     },
@@ -1381,7 +1014,7 @@
       "name": "WalMart",
       "lat": 40.202075958252,
       "lon": -87.6270599365234,
-      "lines": ["03"],
+      "lines": ["02", "04"],
       "platformIds": ["270596"],
       "departureRouteIds": [
         "69c68479-84d4-47d5-9d8f-abf5529c5789",
@@ -1397,26 +1030,6 @@
       "lines": ["12"],
       "platformIds": ["270469"],
       "departureRouteIds": ["f6186f11-8566-4f4f-9c89-032784885985"]
-    },
-    {
-      "id": "270449",
-      "schematicId": "williams-and-indiana",
-      "name": "Williams & Indiana",
-      "lat": 40.1334991455078,
-      "lon": -87.5885543823242,
-      "lines": ["07"],
-      "platformIds": ["270449"],
-      "departureRouteIds": ["049895e7-8885-4794-94cd-262b1fc25427"]
-    },
-    {
-      "id": "270440",
-      "schematicId": "williams-and-kimball",
-      "name": "Williams & Kimball",
-      "lat": 40.1335868835449,
-      "lon": -87.6154098510742,
-      "lines": ["07"],
-      "platformIds": ["270440"],
-      "departureRouteIds": ["049895e7-8885-4794-94cd-262b1fc25427"]
     }
   ]
 }
