@@ -51,12 +51,16 @@
           "y": 753.0
         },
         {
-          "x": 647.9,
-          "y": 652.1
+          "x": 647.0,
+          "y": 651.2
+        },
+        {
+          "x": 647.0,
+          "y": 553.0
         },
         {
           "x": 547.0,
-          "y": 551.2
+          "y": 553.0
         },
         {
           "x": 547.0,
@@ -158,10 +162,10 @@
         },
         {
           "x": 659.0,
-          "y": 553.7
+          "y": 550.0
         },
         {
-          "x": 771.7,
+          "x": 768.0,
           "y": 441.0
         },
         {
@@ -187,6 +191,34 @@
         {
           "x": 259.0,
           "y": 250.0
+        },
+        {
+          "x": 259.0,
+          "y": 341.0
+        },
+        {
+          "x": 350.0,
+          "y": 341.0
+        },
+        {
+          "x": 354.0,
+          "y": 341.0
+        },
+        {
+          "x": 454.0,
+          "y": 441.0
+        },
+        {
+          "x": 559.0,
+          "y": 441.0
+        },
+        {
+          "x": 559.0,
+          "y": 541.0
+        },
+        {
+          "x": 668.0,
+          "y": 541.0
         }
       ]
     }
@@ -245,7 +277,7 @@
       "name": "1st Ave & 5th St",
       "x": 650,
       "y": 550,
-      "lines": ["20", "23", "24"],
+      "lines": ["20", "21", "23", "24"],
       "label": {
         "x": 676,
         "y": 580,
@@ -296,9 +328,9 @@
       "y": 350,
       "lines": ["23", "24"],
       "label": {
-        "x": 392,
-        "y": 378,
-        "anchor": "start"
+        "x": 445,
+        "y": 320,
+        "anchor": "middle"
       }
     },
     {
@@ -343,7 +375,7 @@
       "name": "5th St & 8th Ave",
       "x": 550,
       "y": 550,
-      "lines": ["21"],
+      "lines": ["21", "24"],
       "label": {
         "x": 524,
         "y": 556,
@@ -355,7 +387,7 @@
       "name": "5th St & 18th Ave",
       "x": 550,
       "y": 450,
-      "lines": ["21"],
+      "lines": ["21", "24"],
       "label": {
         "x": 585,
         "y": 418,
@@ -367,7 +399,7 @@
       "name": "20th Ave & 5th St",
       "x": 450,
       "y": 450,
-      "lines": ["21"],
+      "lines": ["21", "24"],
       "label": {
         "x": 424,
         "y": 456,
@@ -402,6 +434,7 @@
       "va-hospital",
       "carver-hawkeye-arena",
       "first-ave-highway-6",
+      "first-ave-5th-st",
       "fifth-st-eighth-ave",
       "fifth-st-18th-ave-coral-village",
       "twentieth-ave-5th-st",
@@ -438,6 +471,17 @@
       "coral-ridge-mall"
     ]
   },
+  "branchSequences": {
+    "24": [
+      [
+        "tenth-st-22nd-ave",
+        "twentieth-ave-5th-st",
+        "fifth-st-18th-ave-coral-village",
+        "fifth-st-eighth-ave",
+        "first-ave-5th-st"
+      ]
+    ]
+  },
   "stationAliases": {
     "6th St & 1st Ave - Scotch Pine": "sixth-st-first-ave",
     "22nd Ave & 10th St": "tenth-st-22nd-ave",
@@ -463,16 +507,16 @@
     {
       "line": "23",
       "num": "23",
-      "x": 618.0,
-      "y": 519.6,
+      "x": 619.0,
+      "y": 500.0,
       "color": "#5AA15F",
       "textColor": "#000000"
     },
     {
       "line": "24",
       "num": "24",
-      "x": 717.6,
-      "y": 544.6,
+      "x": 716.0,
+      "y": 542.0,
       "color": "#3DB2BA",
       "textColor": "#000000"
     }
@@ -534,7 +578,7 @@
       "name": "1st Ave & 5th St",
       "lat": 41.673298,
       "lon": -91.565489,
-      "lines": ["20", "23", "24"],
+      "lines": ["20", "21", "23", "24"],
       "platformIds": ["2533784", "2533785"],
       "departureRouteIds": ["4932", "4934", "4938", "4939", "5018"]
     },
@@ -554,7 +598,7 @@
       "name": "20th Ave & 5th St",
       "lat": 41.6809,
       "lon": -91.591,
-      "lines": ["21"],
+      "lines": ["21", "24"],
       "platformIds": ["2533839", "2533840"],
       "departureRouteIds": ["4938", "4939", "5018"]
     },
@@ -564,7 +608,7 @@
       "name": "5th St & 18th Ave",
       "lat": 41.679355,
       "lon": -91.588139,
-      "lines": ["21"],
+      "lines": ["21", "24"],
       "platformIds": ["2533841", "2533842"],
       "departureRouteIds": ["4938", "4939", "5018"]
     },
@@ -574,7 +618,7 @@
       "name": "5th St & 8th Ave",
       "lat": 41.674583,
       "lon": -91.5759,
-      "lines": ["21"],
+      "lines": ["21", "24"],
       "platformIds": ["2533849", "2566171"],
       "departureRouteIds": ["4938", "4939", "5018"]
     },

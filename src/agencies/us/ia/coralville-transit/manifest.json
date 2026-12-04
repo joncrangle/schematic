@@ -77,7 +77,6 @@
         "format": "protobuf",
         "tripDirectionSource": "static",
         "stopSequenceZero": "published",
-        "scheduleOnlyPredictions": "drop-untracked",
         "pollIntervalSeconds": 30
       }
     ]
@@ -93,13 +92,13 @@
     }
   ],
   "alertInterpretation": {
-    "lineIds": ["20", "21", "23", "24"],
+    "lineIds": ["20", "21", "23", "24", "25"],
     "routeLineMap": {
       "4934": "20",
       "4938": "21",
       "4932": "23",
       "4939": "24",
-      "5018": "24"
+      "5018": "25"
     },
     "rules": [
       {
