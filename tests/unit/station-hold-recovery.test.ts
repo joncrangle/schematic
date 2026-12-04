@@ -554,22 +554,28 @@ describe.each(["memory", "SQL"] as const)(
       expect(pushes).toEqual([[], ["alert lift", "alert mall"]]);
     });
 
-    it("pushes once route suspensions close the drawn line beside its undrawn route", async () => {
+    it("pushes and clears once as route suspensions close then reopen a station", async () => {
       const bus = { ...lift("Hill"), routeIds: ["70"] };
       const drawnLine = { ...lineNotice, id: "r1", title: "No service: R1", routeIds: ["1"] };
       const boarding: StationNetwork = {
         ...mapped,
         stationIndex: [station("hill", "Sample Hill", ["R1"], ["1", "70"])],
       };
+      let rows: readonly AlertDeliveryRecord[] = [];
 
-      const pushes = await replay([{ notices: [bus] }, { notices: [bus, drawnLine] }], {
-        rider: following("Hill"),
-        store,
-        stationNetwork: boarding,
-        schematic: mapped,
-      });
+      const pushes = await replay(
+        [[bus], [bus, drawnLine], [bus], [], []].map((notices) => ({ notices })),
+        {
+          rider: following("Hill"),
+          store,
+          stationNetwork: boarding,
+          schematic: mapped,
+          onRows: (held) => (rows = held),
+        },
+      );
 
-      expect(pushes).toEqual([[], ["alert lift"]]);
+      expect(pushes).toEqual([[], ["alert lift"], [], ["clear service"], []]);
+      expect(rows.map((row) => row.status)).toEqual(["cleared_sent"]);
     });
 
     it.each([
