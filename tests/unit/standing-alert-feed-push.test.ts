@@ -132,6 +132,14 @@ it("pushes and recovers from a standing-alert feed, and never clears on an empty
 describe("an empty standing-alert feed beside a source that is read in full", () => {
   const closure = alert("closure", 1, "41", "No service on Quarry Road");
   const other = alert("other", 1, "41", "Orchard platform closed");
+  const ended = encodeAlertEntity({
+    id: "ended",
+    effect: 1,
+    selectors: [{ routeId: "41" }],
+    headline: "Morning closure",
+    startSec: NOW / 1000 - 7200,
+    endSec: NOW / 1000 - 3600,
+  });
   const received = (ticks: Awaited<ReturnType<typeof deliver>>) =>
     ticks.map(({ pushed, cleared }) => ({ closure: pushed.includes("closure"), cleared }));
 
@@ -145,9 +153,20 @@ describe("an empty standing-alert feed beside a source that is read in full", ()
     ]);
   });
 
+  it("does not push a notice again while it stays listed beside the empty feed", async () => {
+    const ticks = await deliver([[], [], []], { beside: [[closure], [closure], [closure]] });
+
+    expect(received(ticks)).toEqual([
+      { closure: true, cleared: 0 },
+      { closure: false, cleared: 0 },
+      { closure: false, cleared: 0 },
+    ]);
+  });
+
   it.each([
     ["nothing", []],
     ["another notice", [other]],
+    ["only an ended notice", [ended]],
   ])("pushes its notice again after a gap in which it lists %s", async (_, meanwhile) => {
     const ticks = await deliver([[], [], []], { beside: [[closure], meanwhile, [closure]] });
 

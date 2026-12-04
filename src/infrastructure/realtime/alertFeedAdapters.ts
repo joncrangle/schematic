@@ -817,7 +817,7 @@ export function readsEmptyAsStale(source: AlertSource): boolean {
 /**
  * A source that declares `emptyIsStale` always publishes a standing alert, so a
  * feed with none is a stub or a failure and the board is stale, never clear.
- * `emptyOnly` marks a read with no other fault.
+ * `emptyOnly` marks an empty read that was not otherwise partial or stale.
  */
 function applyEmptyFeedFreshness(feed: DecodedFeed, source: AlertSource): DecodedFeed {
   const isEmpty = readsEmptyAsStale(source) && feed.alerts.length === 0;

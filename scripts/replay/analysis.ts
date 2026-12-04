@@ -204,8 +204,12 @@ export function isFalseAllClear(seq: Sequence, facts: SideFacts, send: Send): bo
   if (!targetFollowed(seq, send, send.t)) return false;
   const read = facts.readBefore(send.agencyId, localeAt(seq, send.rider, send.t), send.t);
   if (!read) return false;
-  const { listed } = snapshotAt(seq, send.agencyId, read.locale, read.t);
-  return listed.some(
+  // An empty-source read omits what the standing feed still publishes, so judge the timeline.
+  const published =
+    read.mode === "empty-source"
+      ? listedAt(seq, send.agencyId, read.t)
+      : snapshotAt(seq, send.agencyId, read.locale, read.t).listed;
+  return published.some(
     (l) =>
       l.severity === "severe" &&
       l.lifecycle === "active" &&

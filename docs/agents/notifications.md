@@ -709,11 +709,11 @@ dedupe. It logs `partial-read-no-recovery` and sends no recovery or all-clear.
 A partial read with an empty `emptyIsStale` feed carries `emptyBoard`. The other
 sources' severe notices push, but that feed's silence ends nothing: the read
 sends no all-clear, marks no absence, and closes no owed push for a missing
-notice. It holds each delivered row whose incident is not listed severe, so a
-notice published again pushes again and its row keeps the all-clear. A row pushed
-from the other source therefore waits for a complete read, which needs the empty
-feed to list a notice, however long that takes. Beside only `coverage: "partial"`
-sources, an empty feed leaves the read stale.
+notice. It holds each delivered row, station rows aside, whose incident is not
+listed severe, so a notice published again pushes again and its row keeps the
+all-clear. A row pushed from the other source therefore waits for a complete
+read, which needs the empty feed to list a notice, however long that takes.
+Beside only `coverage: "partial"` sources, an empty feed leaves the read stale.
 
 Notices from a source declaring `coverage: "partial"` are display-only, because
 such sources may rate every notice severe, news posts included. They carry
@@ -734,11 +734,11 @@ failed source without that option, change no markers and retire nothing. Only
 these transitions write markers. A scheduled cycle runs this bookkeeping after
 every agency has dispatched, with whatever query budget remains. A partial read
 with no severe alert and no ongoing notice from a source that can push reads
-subscriptions or deliveries only for this bookkeeping, or because it shows a
-merged notice. It then records the copies on the rows that lack them, in the
-same deferred step and even when temporarily partial, since a later read may
-show them apart. A dropped entity can also change a merged alert's content key
-and send it again.
+subscriptions or deliveries only for this bookkeeping, because it shows a merged
+notice, or, carrying `emptyBoard`, to hold rows. It then records the copies on
+the rows that lack them, in the same deferred step and even when temporarily
+partial, since a later read may show them apart. A dropped entity can also
+change a merged alert's content key and send it again.
 
 Any other incomplete read is stale: `snapshot-not-live` means no sends or ledger
 changes. Causes include a failed or unprovisioned source or advisory page
@@ -749,12 +749,12 @@ coverage. Check for these when the
 app has alerts but the evaluator suppresses the snapshot.
 
 The one ledger change on a stale read is an empty board from `emptyIsStale`
-sources that all answered. It sends nothing and holds each delivered row by
-recording `lapsed_since`, as for a notice that has left the feed. A notice
-published again then pushes again, and the held rows keep their all-clears, which
-go out once no published notice reaches their target. A notice that stays gone
-recovers on the next live read, even if it returned under a new ID and then moved
-to another line. A second empty read rewrites nothing.
+sources that all answered. It sends nothing and holds each delivered row,
+station rows aside, by recording `lapsed_since`, as for a notice that has left
+the feed. A notice published again then pushes again, and the held rows keep
+their all-clears, which go out once no published notice reaches their target. A
+notice that stays gone recovers on the next live read, even if it returned under
+a new ID and then moved to another line. A second empty read rewrites nothing.
 
 An accepted request has a 60-second TTL. If the device is unreachable until after
 that lifetime, the message may expire despite an `active_sent` ledger row. HTTP

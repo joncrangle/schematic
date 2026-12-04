@@ -86,12 +86,13 @@ Options: `--base`, `--head` (any ref, or `WORKTREE`), `--profile a,b|all`, `--se
 
 Per profile, as tables and JSON (`--json`):
 
-- **False all-clears.** An all-clear sent while a record in the read it came from is
-  severe, active and reaches the cleared target: by line or route, by a station placed on
-  it (through boarding routes and the manifest's route-to-line map), or because the notice
-  is network-wide, which reaches every target. An all-clear for a line or route the rider
-  no longer follows is not judged, because the hold speaks only for what they follow; it is
-  counted under its own heading. Reported for main, head, and head only.
+- **False all-clears.** An all-clear sent while a record in the read it came from (for an
+  `empty-source` read, any record published at that time) is severe, active and reaches
+  the cleared target: by line or route, by a station placed on it (through boarding routes
+  and the manifest's route-to-line map), or because the notice is network-wide, which
+  reaches every target. An all-clear for a line or route the rider no longer follows is
+  not judged, because the hold speaks only for what they follow; it is counted under its
+  own heading. Reported for main, head, and head only.
 - **Suspensions lost on head.** Main delivered a wording of a notice to a rider during a
   severe stretch and head never did. Each is filed under the first cause that fits. A
   cause counts only if it is head's own, for that rider and agency, and falls in the span
@@ -194,8 +195,9 @@ bun run replay -- --scenarios my-case.ts --profile eased-then-retargeted --seque
 
 Builder calls: `host`, `agency`, `rider`, `notice` (ease, revise, churn, retarget, copies,
 title dates, merged IDs; no target makes it network-wide), `netFault` (`503`, `429`,
-`429-after`, `hang`, `410`), `readFault` (`partial`, `coverage-partial`), `slowFeed`,
-`riderChange`, `tick`, `ticks`. Runs that load `--scenarios` files never use the cache.
+`429-after`, `hang`, `410`), `readFault` (`partial`, `coverage-partial`, `empty-source`),
+`slowFeed`, `riderChange`, `tick`, `ticks`. Runs that load `--scenarios` files never use
+the cache.
 
 ## Limits
 

@@ -1,6 +1,6 @@
 /**
  * Bundled once per source tree (see trees.ts). It touches only the surface the
- * scheduler and evaluator expose in production, so one entry fits every ref.
+ * scheduler, evaluator and alert fetch expose in production, so one entry fits every ref.
  */
 import * as Effect from "effect/Effect";
 import { createAgencyProvider } from "~/agencies/createAgencyProvider";

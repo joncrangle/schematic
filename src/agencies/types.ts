@@ -2399,7 +2399,7 @@ export const GenericDecodedFeedSchema = Schema.Struct({
    * last good copy. Such a read is never merely partial.
    */
   stale: Schema.optional(Schema.Boolean),
-  /** A board that is never empty read empty, with no other fault. Set per response. */
+  /** A board that is never empty read empty and was not otherwise partial or stale. Set per response. */
   emptyOnly: Schema.optional(Schema.Boolean),
   /**
    * A shared-feed trip-only selector was dropped because the trip lookup failed,
@@ -2584,9 +2584,9 @@ export function snapshotSchema(alert: typeof AgencyAlertSchema) {
     partialCoverage: Schema.optional(Schema.Boolean),
     /**
      * Set on a stale snapshot with an empty board from a source that declares empty
-     * as stale: on a partial read beside a source that can push, otherwise only when
-     * nothing else is wrong or published. Nothing recovers or retires on that
-     * board's silence, and a returning notice is new.
+     * as stale: on a partial read when an `emptyIsStale` feed is empty beside a source
+     * that can push, otherwise only when nothing else is wrong or published. Nothing
+     * recovers or retires on that board's silence, and a returning notice is new.
      */
     emptyBoard: Schema.optional(Schema.Boolean),
     alerts: Schema.Array(alert),
