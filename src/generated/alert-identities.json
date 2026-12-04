@@ -3157,6 +3157,14 @@
         "bytes": 983
       }
     },
+    "gopasco": {
+      "sourceHash": "d42934f0ac097af58f2d9e00433224e6b37c8826bade7ef52df66a2f04bea4f9",
+      "generation": "d7358e94894e253a3532cde3d4aa99f0a6afb5658663930386cbac0afca7a2fe",
+      "scope": {
+        "hash": "7a50853d3352e326a8e56f409936fee37bc7465b5a3e2b43e9f245ca0767ef71",
+        "bytes": 15364
+      }
+    },
     "gova": {
       "sourceHash": "3738eb5db916b752223b66ced65c6788804ab4b3a734f3d29972654026f8d1f5",
       "generation": "0e7fd983d384cce7a31341458bfa37d4a7e2e1a5c5063f60a433a03c8a9137fb",

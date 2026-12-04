@@ -4,6 +4,53 @@
 
 [
   {
+    "id": "gopasco-psta-arfarasstdodecaneseblvd",
+    "endpoints": [
+      {
+        "agencyId": "gopasco",
+        "stationName": "Arfaras St & Dodecanese Blvd",
+        "stationId": "arfaras"
+      },
+      {
+        "agencyId": "psta",
+        "stationName": "ARFARAS BLVD + DODECANESE BLVD",
+        "feedStopIds": [
+          "1426",
+          "1427",
+          "1428",
+          "1442"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gopasco-psta-hueyavetarponave",
+    "endpoints": [
+      {
+        "agencyId": "gopasco",
+        "stationName": "Huey Ave & Tarpon Ave",
+        "stationId": "huey",
+        "feedStopIds": [
+          "1332",
+          "1333",
+          "1334"
+        ]
+      },
+      {
+        "agencyId": "psta",
+        "stationName": "TARPON AVE E + HUEY AVE S",
+        "feedStopIds": [
+          "10293",
+          "1409",
+          "1410",
+          "1411",
+          "1412",
+          "1413"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mcat-psta-grandcentral",
     "endpoints": [
       {
