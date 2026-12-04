@@ -1,5 +1,5 @@
 {
-  "viewBoxWidth": 1960,
+  "viewBoxWidth": 2200,
   "viewBoxHeight": 1180,
   "lines": [
     {
@@ -8,31 +8,31 @@
       "color": "#ED0B6D",
       "points": [
         {
-          "x": 1304,
+          "x": 1544,
           "y": 90
         },
         {
-          "x": 1304,
+          "x": 1544,
           "y": 198
         },
         {
-          "x": 1392,
+          "x": 1632,
           "y": 286
         },
         {
-          "x": 1392,
+          "x": 1632,
           "y": 568
         },
         {
-          "x": 1752,
+          "x": 1992,
           "y": 568
         },
         {
-          "x": 1752,
+          "x": 1992,
           "y": 880
         },
         {
-          "x": 1712,
+          "x": 1952,
           "y": 920
         },
         {
@@ -51,35 +51,35 @@
       "color": "#82673A",
       "points": [
         {
-          "x": 1764,
+          "x": 2004,
           "y": 170
         },
         {
-          "x": 1764,
+          "x": 2004,
           "y": 560
         },
         {
-          "x": 1404,
+          "x": 1644,
           "y": 560
         },
         {
-          "x": 1404,
+          "x": 1644,
           "y": 890
         },
         {
-          "x": 1354,
+          "x": 1594,
           "y": 940
         },
         {
-          "x": 1354,
+          "x": 1594,
           "y": 1060
         },
         {
-          "x": 1394,
+          "x": 1634,
           "y": 1100
         },
         {
-          "x": 1420,
+          "x": 1660,
           "y": 1100
         }
       ]
@@ -90,23 +90,23 @@
       "color": "#F2D11A",
       "points": [
         {
-          "x": 880,
-          "y": 340
+          "x": 1280,
+          "y": 330
         },
         {
-          "x": 1116,
+          "x": 1526,
           "y": 576
         },
         {
-          "x": 1708,
+          "x": 1948,
           "y": 576
         },
         {
-          "x": 1776,
+          "x": 2016,
           "y": 644
         },
         {
-          "x": 1776,
+          "x": 2016,
           "y": 794
         },
         {
@@ -129,31 +129,31 @@
       "color": "#0199D8",
       "points": [
         {
-          "x": 1764,
+          "x": 2004,
           "y": 176
         },
         {
-          "x": 1660,
+          "x": 1900,
           "y": 176
         },
         {
-          "x": 1620,
+          "x": 1860,
           "y": 216
         },
         {
-          "x": 1620,
+          "x": 1860,
           "y": 436
         },
         {
-          "x": 1520,
+          "x": 1760,
           "y": 536
         },
         {
-          "x": 1412,
+          "x": 1652,
           "y": 536
         },
         {
-          "x": 1412,
+          "x": 1652,
           "y": 708
         },
         {
@@ -180,59 +180,59 @@
       "color": "#D58F9E",
       "points": [
         {
-          "x": 1308,
+          "x": 1548,
           "y": 90
         },
         {
-          "x": 1308,
+          "x": 1548,
           "y": 212
         },
         {
-          "x": 1260,
+          "x": 1500,
           "y": 260
-        },
-        {
-          "x": 1100,
-          "y": 260
-        },
-        {
-          "x": 1100,
-          "y": 340
-        },
-        {
-          "x": 1756,
-          "y": 340
-        },
-        {
-          "x": 1756,
-          "y": 456
-        },
-        {
-          "x": 1660,
-          "y": 552
         },
         {
           "x": 1400,
+          "y": 260
+        },
+        {
+          "x": 1400,
+          "y": 340
+        },
+        {
+          "x": 1996,
+          "y": 340
+        },
+        {
+          "x": 1996,
+          "y": 456
+        },
+        {
+          "x": 1900,
           "y": 552
         },
         {
-          "x": 1520,
+          "x": 1640,
+          "y": 552
+        },
+        {
+          "x": 1760,
           "y": 672
         },
         {
-          "x": 1520,
+          "x": 1760,
           "y": 890
         },
         {
-          "x": 1620,
+          "x": 1860,
           "y": 990
         },
         {
-          "x": 1652,
+          "x": 1892,
           "y": 990
         },
         {
-          "x": 1652,
+          "x": 1892,
           "y": 1100
         }
       ]
@@ -243,23 +243,23 @@
       "color": "#7C75B7",
       "points": [
         {
-          "x": 1400,
+          "x": 1640,
           "y": 572
         },
         {
-          "x": 1760,
+          "x": 2000,
           "y": 572
         },
         {
-          "x": 1760,
+          "x": 2000,
           "y": 670
         },
         {
-          "x": 1660,
+          "x": 1900,
           "y": 770
         },
         {
-          "x": 1660,
+          "x": 1900,
           "y": 990
         },
         {
@@ -274,15 +274,15 @@
       "color": "#363896",
       "points": [
         {
-          "x": 1400,
+          "x": 1640,
           "y": 560
         },
         {
-          "x": 1396,
+          "x": 1636,
           "y": 564
         },
         {
-          "x": 1396,
+          "x": 1636,
           "y": 692
         },
         {
@@ -332,27 +332,27 @@
       "color": "#C00020",
       "points": [
         {
-          "x": 1612,
+          "x": 1852,
           "y": 260
         },
         {
-          "x": 1612,
+          "x": 1852,
           "y": 430
         },
         {
-          "x": 1498,
+          "x": 1738,
           "y": 544
         },
         {
-          "x": 1400,
+          "x": 1640,
           "y": 544
         },
         {
-          "x": 1768,
+          "x": 2008,
           "y": 544
         },
         {
-          "x": 1768,
+          "x": 2008,
           "y": 806
         },
         {
@@ -375,7 +375,7 @@
       "color": "#FF9300",
       "points": [
         {
-          "x": 1400,
+          "x": 1640,
           "y": 544
         },
         {
@@ -411,7 +411,7 @@
           "y": 544
         },
         {
-          "x": 1400,
+          "x": 1640,
           "y": 544
         }
       ]
@@ -421,12 +421,12 @@
     {
       "id": "transit-center",
       "name": "Transit Center",
-      "x": 1400,
+      "x": 1640,
       "y": 560,
       "lines": ["1", "2", "3", "4", "5", "7", "20", "30", "86"],
       "terminal": true,
       "label": {
-        "x": 1378,
+        "x": 1618,
         "y": 520,
         "anchor": "end"
       }
@@ -434,12 +434,12 @@
     {
       "id": "greentree-center",
       "name": "Greentree Center",
-      "x": 1306,
+      "x": 1546,
       "y": 90,
       "lines": ["1", "5"],
       "terminal": true,
       "label": {
-        "x": 1326,
+        "x": 1566,
         "y": 90,
         "anchor": "start"
       }
@@ -447,11 +447,11 @@
     {
       "id": "douglas-ave-carlton-dr",
       "name": "Douglas Ave & Carlton Dr",
-      "x": 1306,
+      "x": 1546,
       "y": 190,
       "lines": ["1", "5"],
       "label": {
-        "x": 1326,
+        "x": 1566,
         "y": 190,
         "anchor": "start"
       }
@@ -459,11 +459,11 @@
     {
       "id": "douglas-ave-high-st",
       "name": "Douglas Ave & High St",
-      "x": 1392,
+      "x": 1632,
       "y": 420,
       "lines": ["1"],
       "label": {
-        "x": 1376,
+        "x": 1616,
         "y": 420,
         "anchor": "end"
       }
@@ -471,11 +471,11 @@
     {
       "id": "state-st-main-st",
       "name": "State St & Main St",
-      "x": 1760,
+      "x": 2000,
       "y": 560,
       "lines": ["1", "2", "7", "30"],
       "label": {
-        "x": 1792,
+        "x": 2032,
         "y": 560,
         "anchor": "start"
       }
@@ -483,11 +483,11 @@
     {
       "id": "monument-square",
       "name": "Monument Square",
-      "x": 1764,
+      "x": 2004,
       "y": 660,
       "lines": ["1", "3", "7", "30"],
       "label": {
-        "x": 1792,
+        "x": 2032,
         "y": 660,
         "anchor": "start"
       }
@@ -495,11 +495,11 @@
     {
       "id": "16th-st-wisconsin-ave",
       "name": "16th St & Wisconsin Ave",
-      "x": 1764,
+      "x": 2004,
       "y": 800,
       "lines": ["1", "3", "30"],
       "label": {
-        "x": 1790,
+        "x": 2030,
         "y": 800,
         "anchor": "start"
       }
@@ -507,12 +507,12 @@
     {
       "id": "shorecrest-plaza",
       "name": "Shorecrest Plaza",
-      "x": 1764,
+      "x": 2004,
       "y": 173,
       "lines": ["2", "4"],
       "terminal": true,
       "label": {
-        "x": 1782,
+        "x": 2022,
         "y": 173,
         "anchor": "start"
       }
@@ -520,11 +520,11 @@
     {
       "id": "n-main-st-goold-st",
       "name": "N Main St & Goold St",
-      "x": 1760,
+      "x": 2000,
       "y": 340,
       "lines": ["2", "5"],
       "label": {
-        "x": 1780,
+        "x": 2020,
         "y": 340,
         "anchor": "start"
       }
@@ -532,11 +532,11 @@
     {
       "id": "n-main-st-high-st",
       "name": "N Main St & High St",
-      "x": 1760,
+      "x": 2000,
       "y": 420,
       "lines": ["2", "5"],
       "label": {
-        "x": 1780,
+        "x": 2020,
         "y": 420,
         "anchor": "start"
       }
@@ -544,11 +544,11 @@
     {
       "id": "washington-ave-phillips-ave",
       "name": "Washington & Phillips",
-      "x": 1404,
+      "x": 1644,
       "y": 700,
       "lines": ["2", "4", "20"],
       "label": {
-        "x": 1390,
+        "x": 1630,
         "y": 730,
         "anchor": "end"
       }
@@ -556,11 +556,11 @@
     {
       "id": "workforce-development",
       "name": "Workforce Development",
-      "x": 1404,
+      "x": 1644,
       "y": 860,
       "lines": ["2"],
       "label": {
-        "x": 1390,
+        "x": 1630,
         "y": 860,
         "anchor": "end"
       }
@@ -568,11 +568,11 @@
     {
       "id": "taylor-ave-gillen-st",
       "name": "Taylor Ave & Gillen St",
-      "x": 1354,
+      "x": 1594,
       "y": 1030,
       "lines": ["2"],
       "label": {
-        "x": 1340,
+        "x": 1580,
         "y": 1032,
         "anchor": "end"
       }
@@ -580,12 +580,12 @@
     {
       "id": "olsen-industrial-park",
       "name": "Olsen Industrial Park",
-      "x": 1420,
+      "x": 1660,
       "y": 1100,
       "lines": ["2"],
       "terminal": true,
       "label": {
-        "x": 1420,
+        "x": 1660,
         "y": 1124,
         "anchor": "middle"
       }
@@ -593,24 +593,24 @@
     {
       "id": "golf-ave-rapids-dr",
       "name": "Golf Ave & Rapids Dr",
-      "x": 880,
-      "y": 340,
+      "x": 1280,
+      "y": 330,
       "lines": ["3"],
       "terminal": true,
       "label": {
-        "x": 880,
-        "y": 316,
+        "x": 1280,
+        "y": 306,
         "anchor": "middle"
       }
     },
     {
       "id": "northwestern-ave-hamilton-st",
       "name": "Northwestern & Hamilton",
-      "x": 1020,
-      "y": 480,
+      "x": 1420,
+      "y": 470,
       "lines": ["3"],
       "label": {
-        "x": 1004,
+        "x": 1404,
         "y": 486,
         "anchor": "end"
       }
@@ -618,11 +618,11 @@
     {
       "id": "16th-st-racine-st",
       "name": "16th St & Racine St",
-      "x": 1520,
+      "x": 1760,
       "y": 800,
       "lines": ["3", "5", "30"],
       "label": {
-        "x": 1535,
+        "x": 1775,
         "y": 774,
         "anchor": "start"
       }
@@ -655,12 +655,12 @@
     {
       "id": "lasalle-st-sheraton-dr",
       "name": "Lasalle St & Sheraton Dr",
-      "x": 1616,
+      "x": 1856,
       "y": 260,
       "lines": ["4", "30"],
       "terminal": true,
       "label": {
-        "x": 1598,
+        "x": 1838,
         "y": 260,
         "anchor": "end"
       }
@@ -668,11 +668,11 @@
     {
       "id": "lasalle-st-high-st",
       "name": "Lasalle St & High St",
-      "x": 1620,
+      "x": 1860,
       "y": 420,
       "lines": ["4"],
       "label": {
-        "x": 1594,
+        "x": 1834,
         "y": 404,
         "anchor": "end"
       }
@@ -705,11 +705,11 @@
     {
       "id": "mt-pleasant-st-south-st",
       "name": "Mt Pleasant St & South St",
-      "x": 1100,
+      "x": 1400,
       "y": 260,
       "lines": ["5"],
       "label": {
-        "x": 1086,
+        "x": 1386,
         "y": 242,
         "anchor": "end"
       }
@@ -717,11 +717,11 @@
     {
       "id": "mt-pleasant-st-goold-st",
       "name": "Mt Pleasant St & Goold St",
-      "x": 1100,
+      "x": 1400,
       "y": 340,
       "lines": ["5"],
       "label": {
-        "x": 1114,
+        "x": 1414,
         "y": 362,
         "anchor": "start"
       }
@@ -729,11 +729,11 @@
     {
       "id": "hwy-32-durand-ave",
       "name": "Hwy 32 & Durand Ave",
-      "x": 1656,
+      "x": 1896,
       "y": 990,
       "lines": ["5", "7"],
       "label": {
-        "x": 1678,
+        "x": 1918,
         "y": 990,
         "anchor": "start"
       }
@@ -741,12 +741,12 @@
     {
       "id": "rcoc",
       "name": "RCOC",
-      "x": 1652,
+      "x": 1892,
       "y": 1100,
       "lines": ["5"],
       "terminal": true,
       "label": {
-        "x": 1668,
+        "x": 1908,
         "y": 1100,
         "anchor": "start"
       }
@@ -754,11 +754,11 @@
     {
       "id": "grand-ave-16th-st",
       "name": "Grand Ave & 16th St",
-      "x": 1660,
+      "x": 1900,
       "y": 860,
       "lines": ["7"],
       "label": {
-        "x": 1646,
+        "x": 1886,
         "y": 860,
         "anchor": "end"
       }
@@ -1071,10 +1071,12 @@
     "id:7687": "monument-square",
     "id:7248": "16th-st-wisconsin-ave",
     "id:7255": "16th-st-wisconsin-ave",
+    "id:7217": "16th-st-wisconsin-ave",
     "id:7640": "shorecrest-plaza",
     "id:7641": "shorecrest-plaza",
     "id:7524": "n-main-st-goold-st",
     "id:7726": "n-main-st-goold-st",
+    "id:7545": "n-main-st-goold-st",
     "id:7492": "n-main-st-high-st",
     "id:7505": "n-main-st-high-st",
     "id:7507": "n-main-st-high-st",
@@ -1124,6 +1126,7 @@
     "id:7434": "ascension-all-saints",
     "id:7188": "byrd-ave-ohio-st",
     "id:7323": "washington-ave-hwy-31",
+    "id:7337": "washington-ave-hwy-31",
     "id:7152": "waxdale",
     "id:7351": "aurora-health-care",
     "id:7275": "dmv",
@@ -1149,7 +1152,7 @@
     {
       "line": "2",
       "num": "2",
-      "x": 1796,
+      "x": 2036,
       "y": 255,
       "color": "#82673A",
       "textColor": "#FFFFFF"
@@ -1157,8 +1160,8 @@
     {
       "line": "3",
       "num": "3",
-      "x": 926,
-      "y": 434,
+      "x": 1315,
+      "y": 420,
       "color": "#F2D11A",
       "textColor": "#000000"
     },
@@ -1173,15 +1176,15 @@
     {
       "line": "5",
       "num": "5",
-      "x": 1230,
-      "y": 308,
+      "x": 1470,
+      "y": 300,
       "color": "#D58F9E",
       "textColor": "#000000"
     },
     {
       "line": "7",
       "num": "7",
-      "x": 1500,
+      "x": 1740,
       "y": 1022,
       "color": "#7C75B7",
       "textColor": "#000000"
@@ -1205,7 +1208,7 @@
     {
       "line": "30",
       "num": "30",
-      "x": 1580,
+      "x": 1820,
       "y": 300,
       "color": "#C00020",
       "textColor": "#FFFFFF"
@@ -1222,7 +1225,7 @@
   "viewport": {
     "bounds": {
       "minX": 60,
-      "maxX": 1930,
+      "maxX": 2170,
       "minY": 50,
       "maxY": 1150
     },
@@ -1233,7 +1236,7 @@
     "refLonWest": -87.96,
     "refLonEast": -87.783,
     "refXWest": 120,
-    "refXEast": 1760,
+    "refXEast": 2000,
     "refLatNorth": 42.787,
     "refLatSouth": 42.682,
     "refYNorth": 90,
@@ -1268,11 +1271,11 @@
       "lineId": "30",
       "stationId": "transit-center",
       "before": {
-        "x": 1430,
+        "x": 1670,
         "y": 544
       },
       "after": {
-        "x": 1430,
+        "x": 1670,
         "y": 544
       }
     }
@@ -1302,10 +1305,10 @@
       "id": "16th-st-wisconsin-ave",
       "schematicId": "16th-st-wisconsin-ave",
       "name": "16th St & Wisconsin Ave",
-      "lat": 42.712551,
-      "lon": -87.783403,
+      "lat": 42.712358,
+      "lon": -87.783707,
       "lines": ["1", "3", "30"],
-      "platformIds": ["7248", "7255"],
+      "platformIds": ["7217", "7248", "7255"],
       "departureRouteIds": ["1", "20", "3", "30"]
     },
     {
@@ -1535,8 +1538,8 @@
       "lat": 42.74755,
       "lon": -87.784989,
       "lines": ["2", "5"],
-      "platformIds": ["7524", "7726"],
-      "departureRouteIds": ["2", "5"]
+      "platformIds": ["7524", "7545", "7726"],
+      "departureRouteIds": ["2", "4", "5"]
     },
     {
       "id": "n-main-st-high-st",
@@ -1665,8 +1668,8 @@
       "lat": 42.718694,
       "lon": -87.844837,
       "lines": ["20", "86"],
-      "platformIds": ["7323"],
-      "departureRouteIds": ["20", "86"]
+      "platformIds": ["7323", "7337"],
+      "departureRouteIds": ["20", "27", "3", "86"]
     },
     {
       "id": "washington-ave-ohio-st",

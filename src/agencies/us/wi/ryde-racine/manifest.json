@@ -1,6 +1,7 @@
 {
   "id": "ryde-racine",
   "name": "RYDE Racine",
+  "shortName": "RYDE",
   "serviceArea": "Racine, Wisconsin",
   "locale": "en-US",
   "timezone": "America/Chicago",
@@ -105,9 +106,24 @@
       "emptyIsStale": true,
       "language": "en",
       "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://racine.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
     }
   ],
   "alertInterpretation": {
-    "lineIds": ["1", "2", "3", "4", "5", "7", "20", "27", "30", "86"]
+    "lineIds": ["1", "2", "3", "4", "5", "7", "20", "27", "30", "86"],
+    "rules": [
+      {
+        "priority": 500,
+        "match": { "sourceField": "category", "sourceValue": "Service calendar" },
+        "result": { "kind": "suspension", "severity": "severe" }
+      }
+    ]
   }
 }
