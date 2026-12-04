@@ -13,7 +13,7 @@ import { encodePolyline } from "~/domain/map/MapGeometry";
 import { simplifyRdp, type CoordPair } from "./geometry";
 import { assertGtfsArchiveSize, processArchiveCsv, readGtfsArchive } from "./archive";
 import { logger } from "~/infrastructure/logging/logger";
-import { gtfsRouteScope } from "./routeScope";
+import { gtfsRouteScope, gtfsTopologyRouteId } from "./routeScope";
 
 /**
  * The most trip ids one route_direction_trips row may carry.
@@ -274,7 +274,7 @@ export async function projectGtfsTopology(
       if (!inScope(get)) return;
       const type = Number.parseInt(get("route_type"), 10);
       const rawId = get("route_id");
-      const id = config.routeIdField === "short_name" ? get("route_short_name") || rawId : rawId;
+      const id = gtfsTopologyRouteId(get, config.routeIdField);
       if (!rawId || !id) throw new Error("Empty GTFS route id");
       rawRoutes.set(scopedKey(source, rawId), id);
       if (!routes.has(id))

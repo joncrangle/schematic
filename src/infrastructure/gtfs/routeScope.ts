@@ -1,5 +1,14 @@
 import type { GtfsProjectionConfig } from "./config";
 
+/** The id topology files a `routes.txt` row under; every published static product must agree. */
+export function gtfsTopologyRouteId(
+  get: (field: string) => string,
+  routeIdField: GtfsProjectionConfig["routeIdField"],
+): string {
+  const rawId = get("route_id");
+  return routeIdField === "short_name" ? get("route_short_name") || rawId : rawId;
+}
+
 export type GtfsRouteScope = Pick<
   GtfsProjectionConfig,
   "routeTypes" | "sourceAgencyIds" | "includedRouteIds" | "excludedRouteIds"

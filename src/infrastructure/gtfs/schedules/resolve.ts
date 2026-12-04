@@ -16,6 +16,7 @@ import {
   serviceDate,
   serviceRunsOn,
   type ScheduleVariant,
+  type ScheduleCatalog,
 } from "./artifacts";
 import type { VersionedAssetCache } from "../../staticAssets/versionedAssetCache";
 
@@ -98,6 +99,16 @@ function frequencyOffset(
     ? start - first
     : undefined;
 }
+/** A feed names a route by its raw GTFS id or by a topology id covering several raw ones. */
+function rawRouteIds(
+  agency: ScheduleCatalog["agencies"][string],
+  routeId: string,
+): readonly string[] {
+  const aliases = agency.routeAliases;
+  const raw = aliases && Object.hasOwn(aliases, routeId) ? aliases[routeId] : [];
+  return Object.hasOwn(agency.routes, routeId) ? [routeId, ...raw] : raw;
+}
+
 export function createStaticScheduleResolver(options: {
   catalog: unknown;
   cache: VersionedAssetCache;
@@ -113,7 +124,8 @@ export function createStaticScheduleResolver(options: {
         const day = serviceDate(today)!;
         day.setUTCDate(day.getUTCDate() - 1);
         const defaults = [today, dateId(day)];
-        const result = new Map<string, ScheduledStopTime>();
+        // Every raw route behind a request votes, so only a single active call resolves it.
+        const found = new Map<string, ScheduledStopTime[]>();
         // Group reads so one feed cannot start an unbounded number of asset operations.
         const groups = new Map<
           string,
@@ -124,21 +136,23 @@ export function createStaticScheduleResolver(options: {
             requests: ScheduledStopRequest[];
           }
         >();
-        for (const request of requests) {
-          if (!Object.hasOwn(agency.routes, request.routeId)) continue;
-          const refs = agency.routes[request.routeId];
-          if (!refs?.length) continue;
-          const bucket = scheduleBucket(request.tripId, refs.length),
-            ref = refs[bucket],
-            path = scheduleAssetPath(agencyId, ref.hash);
-          const group = groups.get(path) ?? {
-            ref,
-            route: request.routeId,
-            bucket,
-            requests: [] as ScheduledStopRequest[],
-          };
-          group.requests.push(request);
-          groups.set(path, group);
+        // A repeated request would count its own call twice and read as ambiguous.
+        for (const request of new Map(requests.map((r) => [scheduledStopKey(r), r])).values()) {
+          for (const route of rawRouteIds(agency, request.routeId)) {
+            const refs = agency.routes[route];
+            if (!refs?.length) continue;
+            const bucket = scheduleBucket(request.tripId, refs.length),
+              ref = refs[bucket],
+              path = scheduleAssetPath(agencyId, ref.hash);
+            const group = groups.get(path) ?? {
+              ref,
+              route,
+              bucket,
+              requests: [] as ScheduledStopRequest[],
+            };
+            group.requests.push(request);
+            groups.set(path, group);
+          }
         }
         const pending = [...groups.entries()];
         // Asset binding reads share the internal-services budget, separate from upstream HTTP fetches.
@@ -158,7 +172,9 @@ export function createStaticScheduleResolver(options: {
                 return artifact;
               });
               for (const request of group.requests) {
-                const matches: ScheduledStopTime[] = [];
+                const key = scheduledStopKey(request);
+                const matches = found.get(key) ?? [];
+                found.set(key, matches);
                 for (const variant of Object.hasOwn(data.trips, request.tripId)
                   ? data.trips[request.tripId]
                   : []) {
@@ -188,12 +204,15 @@ export function createStaticScheduleResolver(options: {
                     matches.push({ stopId: call[1], arrivalTime, departureTime });
                   }
                 }
-                if (matches.length === 1) result.set(scheduledStopKey(request), matches[0]);
               }
             }
           }),
         );
-        return result;
+        return new Map(
+          [...found].flatMap(([key, matches]) =>
+            matches.length === 1 ? [[key, matches[0]!] as const] : [],
+          ),
+        );
       });
     return Object.assign(lookup, {
       coversServiceDate: (time: number, startDate?: string, scheduledTime?: number) => {

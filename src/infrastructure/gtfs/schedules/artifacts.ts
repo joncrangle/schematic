@@ -39,6 +39,8 @@ export const ScheduleCatalogSchema = Schema.Struct({
       /** First and last date any published calendar runs; outside them nothing can be matched. */
       serviceDates: Schema.Struct({ from: DateId, to: DateId }),
       routes: Schema.Record(Id, Schema.Array(VersionedAssetReferenceSchema)),
+      /** Topology route ids a trip feed may name, each with its raw ids in `routes`. */
+      routeAliases: Schema.optional(Schema.Record(Id, Schema.Array(Id))),
     }),
   ),
 });

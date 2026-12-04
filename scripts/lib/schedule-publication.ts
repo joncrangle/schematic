@@ -10,7 +10,7 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import * as Schema from "effect/Schema";
-import { compileGtfsSchedules } from "~/infrastructure/gtfs/schedules/compile";
+import { compileGtfsSchedules, compileRouteAliases } from "~/infrastructure/gtfs/schedules/compile";
 import {
   ScheduleCatalogSchema,
   ScheduleArtifactSchema,
@@ -24,6 +24,7 @@ import {
 
 import type { FeedIdentity } from "~/infrastructure/gtfs/feedIdentity";
 import type { GtfsRouteScope } from "~/infrastructure/gtfs/routeScope";
+import type { GtfsProjectionConfig } from "~/infrastructure/gtfs/config";
 
 /** Write immutable shards, atomically publish their catalog, then prune obsolete files. */
 export async function publishSchedules(options: {
@@ -31,7 +32,7 @@ export async function publishSchedules(options: {
   sourceHash: string;
   archives: readonly Uint8Array[];
   identities?: readonly FeedIdentity[];
-  scope: GtfsRouteScope;
+  scope: GtfsRouteScope & Pick<GtfsProjectionConfig, "routeIdField">;
   catalogFile: string;
   publicDir: string;
   eligible: (id: string) => boolean;
@@ -88,9 +89,20 @@ export async function publishSchedules(options: {
     [...compiled.values()].flatMap((data) => Object.values(data.services)),
   );
   if (!serviceDates) throw new Error("Static schedules publish no service dates");
+  const routeAliases = await compileRouteAliases(
+    options.archives,
+    options.identities,
+    options.scope.routeIdField,
+    new Set(compiled.keys()),
+  );
   const agencies = {
     ...old.agencies,
-    [options.agencyId]: { sourceHash: options.sourceHash, serviceDates, routes },
+    [options.agencyId]: {
+      sourceHash: options.sourceHash,
+      serviceDates,
+      routes,
+      ...(Object.keys(routeAliases).length ? { routeAliases } : {}),
+    },
   };
   const catalog = Schema.decodeUnknownSync(ScheduleCatalogSchema)({
     version: 1,
