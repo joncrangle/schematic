@@ -1,0 +1,615 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 West",
+      "color": "#FD0046",
+      "points": [
+        {
+          "x": 600.0,
+          "y": 590.0
+        },
+        {
+          "x": 450.0,
+          "y": 590.0
+        },
+        {
+          "x": 400.0,
+          "y": 540.0
+        },
+        {
+          "x": 400.0,
+          "y": 660.0
+        },
+        {
+          "x": 450.0,
+          "y": 610.0
+        },
+        {
+          "x": 600.0,
+          "y": 610.0
+        },
+        {
+          "x": 600.0,
+          "y": 590.0
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Walmart",
+      "color": "#004EFD",
+      "points": [
+        {
+          "x": 600.0,
+          "y": 610.0
+        },
+        {
+          "x": 750.0,
+          "y": 610.0
+        },
+        {
+          "x": 800.0,
+          "y": 660.0
+        },
+        {
+          "x": 800.0,
+          "y": 540.0
+        },
+        {
+          "x": 750.0,
+          "y": 590.0
+        },
+        {
+          "x": 600.0,
+          "y": 590.0
+        },
+        {
+          "x": 600.0,
+          "y": 610.0
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 East",
+      "color": "#1D9B0A",
+      "points": [
+        {
+          "x": 607.1,
+          "y": 607.1
+        },
+        {
+          "x": 713.1,
+          "y": 501.0
+        },
+        {
+          "x": 783.8,
+          "y": 501.0
+        },
+        {
+          "x": 699.0,
+          "y": 416.2
+        },
+        {
+          "x": 699.0,
+          "y": 486.9
+        },
+        {
+          "x": 592.9,
+          "y": 592.9
+        },
+        {
+          "x": 607.1,
+          "y": 607.1
+        }
+      ]
+    },
+    {
+      "id": "BJE",
+      "name": "BJE Beloit-Janesville Express",
+      "color": "#906249",
+      "points": [
+        {
+          "x": 610.0,
+          "y": 600.0
+        },
+        {
+          "x": 610.0,
+          "y": 450.0
+        },
+        {
+          "x": 660.0,
+          "y": 400.0
+        },
+        {
+          "x": 540.0,
+          "y": 400.0
+        },
+        {
+          "x": 590.0,
+          "y": 450.0
+        },
+        {
+          "x": 590.0,
+          "y": 600.0
+        },
+        {
+          "x": 610.0,
+          "y": 600.0
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Crosstown",
+      "color": "#FDAA00",
+      "points": [
+        {
+          "x": 607.1,
+          "y": 592.9
+        },
+        {
+          "x": 501.0,
+          "y": 486.9
+        },
+        {
+          "x": 501.0,
+          "y": 416.2
+        },
+        {
+          "x": 416.2,
+          "y": 501.0
+        },
+        {
+          "x": 486.9,
+          "y": 501.0
+        },
+        {
+          "x": 592.9,
+          "y": 607.1
+        },
+        {
+          "x": 607.1,
+          "y": 592.9
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Clinic Loop",
+      "color": "#FD00E5",
+      "points": [
+        {
+          "x": 890,
+          "y": 210
+        },
+        {
+          "x": 930,
+          "y": 170
+        },
+        {
+          "x": 1010,
+          "y": 170
+        },
+        {
+          "x": 1050,
+          "y": 210
+        },
+        {
+          "x": 1050,
+          "y": 290
+        },
+        {
+          "x": 1010,
+          "y": 330
+        },
+        {
+          "x": 930,
+          "y": 330
+        },
+        {
+          "x": 890,
+          "y": 290
+        },
+        {
+          "x": 890,
+          "y": 210
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 School Service Loop",
+      "color": "#C4EA09",
+      "points": [
+        {
+          "x": 780,
+          "y": 780
+        },
+        {
+          "x": 820,
+          "y": 740
+        },
+        {
+          "x": 900,
+          "y": 740
+        },
+        {
+          "x": 940,
+          "y": 780
+        },
+        {
+          "x": 940,
+          "y": 860
+        },
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 820,
+          "y": 900
+        },
+        {
+          "x": 780,
+          "y": 860
+        },
+        {
+          "x": 780,
+          "y": 780
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "beloit-transfer-center",
+      "name": "Beloit Transfer Center",
+      "x": 600.0,
+      "y": 600.0,
+      "lines": ["1", "3", "2", "BJE", "6"],
+      "label": {
+        "x": 600,
+        "y": 645,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodmans",
+      "name": "Woodman's",
+      "x": 400.0,
+      "y": 600.0,
+      "lines": ["1"],
+      "label": {
+        "x": 370.0,
+        "y": 600.0,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 800.0,
+      "y": 600.0,
+      "lines": ["3"],
+      "label": {
+        "x": 830.0,
+        "y": 600.0,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eclipse-center",
+      "name": "Eclipse Center",
+      "x": 741.4,
+      "y": 458.6,
+      "lines": ["2"],
+      "label": {
+        "x": 762.6,
+        "y": 437.4,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eclipse-riverside",
+      "name": "Riverside and Eclipse",
+      "x": 600.0,
+      "y": 400.0,
+      "lines": ["BJE"],
+      "label": {
+        "x": 600.0,
+        "y": 370.0,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "the-rock",
+      "name": "The Rock",
+      "x": 458.6,
+      "y": 458.6,
+      "lines": ["6"],
+      "label": {
+        "x": 437.4,
+        "y": 437.4,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beloit-clinic",
+      "name": "Beloit Clinic (canopy)",
+      "x": 890,
+      "y": 290,
+      "lines": ["4"],
+      "label": {
+        "x": 860,
+        "y": 295,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beloit-mercy-health",
+      "name": "Beloit Mercy Health",
+      "x": 1010,
+      "y": 170,
+      "lines": ["4"],
+      "label": {
+        "x": 1040,
+        "y": 175,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "caritas",
+      "name": "Caritas",
+      "x": 930,
+      "y": 330,
+      "lines": ["4"],
+      "label": {
+        "x": 930,
+        "y": 365,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "beloit-memorial-high",
+      "name": "Beloit Memorial High School",
+      "x": 780,
+      "y": 780,
+      "lines": ["5"],
+      "label": {
+        "x": 750,
+        "y": 785,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fruzen-intermediate",
+      "name": "Fruzen Intermediate School",
+      "x": 940,
+      "y": 860,
+      "lines": ["5"],
+      "label": {
+        "x": 970,
+        "y": 865,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["beloit-transfer-center", "woodmans"],
+    "3": ["beloit-transfer-center", "walmart"],
+    "2": ["beloit-transfer-center", "eclipse-center"],
+    "BJE": ["beloit-transfer-center", "eclipse-riverside"],
+    "6": ["beloit-transfer-center", "the-rock"],
+    "4": ["beloit-clinic", "beloit-mercy-health", "caritas"],
+    "5": ["beloit-memorial-high", "fruzen-intermediate"]
+  },
+  "stationAliases": {
+    "id:146413": "beloit-transfer-center",
+    "id:146523": "beloit-transfer-center",
+    "id:146524": "beloit-transfer-center",
+    "id:146331": "woodmans",
+    "id:146457": "walmart",
+    "id:146447": "eclipse-center",
+    "id:146321": "eclipse-riverside",
+    "id:146525": "the-rock",
+    "id:146439": "beloit-clinic",
+    "id:186316": "beloit-mercy-health",
+    "id:146377": "caritas",
+    "id:206745": "beloit-memorial-high",
+    "id:206714": "fruzen-intermediate"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 500.0,
+      "y": 560.0,
+      "color": "#FD0046",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 700.0,
+      "y": 640.0,
+      "color": "#004EFD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 699.0,
+      "y": 557.6,
+      "color": "#1D9B0A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "BJE",
+      "num": "BJE",
+      "x": 640.0,
+      "y": 500.0,
+      "color": "#906249",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 557.6,
+      "y": 501.0,
+      "color": "#FDAA00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 900,
+      "y": 120,
+      "color": "#FD00E5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 860,
+      "y": 960,
+      "color": "#C4EA09",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1140,
+      "minY": 60,
+      "maxY": 980
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -89.0689,
+    "refLonEast": -88.985,
+    "refXWest": 400,
+    "refXEast": 800,
+    "refLatNorth": 42.55,
+    "refLatSouth": 42.4974,
+    "refYNorth": 150,
+    "refYSouth": 600
+  },
+  "stationIndex": [
+    {
+      "id": "146439",
+      "schematicId": "beloit-clinic",
+      "name": "Beloit Clinic (canopy)",
+      "lat": 42.550186,
+      "lon": -89.010308,
+      "lines": ["4"],
+      "platformIds": ["146439"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "206745",
+      "schematicId": "beloit-memorial-high",
+      "name": "Beloit Memorial High School",
+      "lat": 42.513787,
+      "lon": -89.040373,
+      "lines": ["5"],
+      "platformIds": ["206745"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "186316",
+      "schematicId": "beloit-mercy-health",
+      "name": "Beloit Mercy Health",
+      "lat": 42.548651293,
+      "lon": -89.011313164,
+      "lines": ["4"],
+      "platformIds": ["186316"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "beloit-transfer-center",
+      "schematicId": "beloit-transfer-center",
+      "name": "Beloit Transfer Center",
+      "lat": 42.497385,
+      "lon": -89.039171,
+      "lines": ["1", "2", "3", "6", "BJE"],
+      "platformIds": ["146413", "146523", "146524"],
+      "departureRouteIds": ["1", "2", "3", "6", "BJE"]
+    },
+    {
+      "id": "146377",
+      "schematicId": "caritas",
+      "name": "Caritas",
+      "lat": 42.550863891,
+      "lon": -89.013414381,
+      "lines": ["4"],
+      "platformIds": ["146377"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "146447",
+      "schematicId": "eclipse-center",
+      "name": "Eclipse Center",
+      "lat": 42.519398569,
+      "lon": -89.030769163,
+      "lines": ["2"],
+      "platformIds": ["146447"],
+      "departureRouteIds": ["2", "6"]
+    },
+    {
+      "id": "206714",
+      "schematicId": "fruzen-intermediate",
+      "name": "Fruzen Intermediate School",
+      "lat": 42.520488,
+      "lon": -88.992938,
+      "lines": ["5"],
+      "platformIds": ["206714"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "146321",
+      "schematicId": "eclipse-riverside",
+      "name": "Riverside and Eclipse",
+      "lat": 42.518714,
+      "lon": -89.033423,
+      "lines": ["BJE"],
+      "platformIds": ["146321"],
+      "departureRouteIds": ["6", "BJE"]
+    },
+    {
+      "id": "146525",
+      "schematicId": "the-rock",
+      "name": "The Rock",
+      "lat": 42.51962889,
+      "lon": -89.039259686,
+      "lines": ["6"],
+      "platformIds": ["146525"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "146457",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 42.526197,
+      "lon": -88.98527,
+      "lines": ["3"],
+      "platformIds": ["146457"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "146331",
+      "schematicId": "woodmans",
+      "name": "Woodman's",
+      "lat": 42.524429805,
+      "lon": -89.068893524,
+      "lines": ["1"],
+      "platformIds": ["146331"],
+      "departureRouteIds": ["1", "6"]
+    }
+  ]
+}

@@ -1,6 +1,57 @@
 {
   "version": 1,
   "agencies": {
+    "beloit-transit": {
+      "sourceHash": "72daf49a5e5a1018ae2f9071dceb0a6d5c6e61d772758d50aabdaea92b1b2b4f",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20271231"
+      },
+      "routes": {
+        "5112": [
+          {
+            "hash": "42d44022bf2bfadfa0b794c549ffe6b1fa138b682599f657a205c7ce828bfd50",
+            "bytes": 28523
+          }
+        ],
+        "5113": [
+          {
+            "hash": "0c973bddf13c3d2eacbee2ee118334c1b744392f62b1a5786d5d5b3ebcf8ebbf",
+            "bytes": 23923
+          }
+        ],
+        "5114": [
+          {
+            "hash": "362843392e014d8498af065e957bd7c5e40878ad7319a1c0d187c4a32ded62ee",
+            "bytes": 16936
+          }
+        ],
+        "5115": [
+          {
+            "hash": "7ad476db9e09730348136314efd9a0052e2094a47fe96964da3706e7b5c7ad10",
+            "bytes": 25198
+          }
+        ],
+        "5116": [
+          {
+            "hash": "d206ed5a76bbb46fe4dc06784126366ce71b3b55dcd14c1197ff0d713921359f",
+            "bytes": 10818
+          }
+        ],
+        "5117": [
+          {
+            "hash": "f6cdd4f325a0a45713f86bfb9658f1c7c891be76d7bcfe9159b43b1ee03ac31f",
+            "bytes": 22733
+          }
+        ],
+        "5118": [
+          {
+            "hash": "d1936135c19d06042253fe2c8b4f9e6b35a30113f4aa7ee500920e4b9863e670",
+            "bytes": 19533
+          }
+        ]
+      }
+    },
     "champaign-urbana-mtd": {
       "sourceHash": "d94f0f6df51f4179ce946c8efb47dea69206b3d711192633e5f13b058f6261ee",
       "serviceDates": {
