@@ -547,18 +547,20 @@ A complete live read holds a delivered row, sending no all-clear and keeping it
 - A severe notice or severe copy reaches a station the row speaks for, whatever
   lines or routes it names. See below.
 
-A favourited line or route speaks for every station the agency's station data
-lists on it, by drawn line, boarding route, or the line the manifest's
-`routeLineMap` gives a boarding route. A followed station counts unless
-that data lists both the station and the target, apart. It always counts for a
-row whose line or route is not itself a favourite, because such a row records
-only the first line its station notice named. A row with no line or route speaks
-for every favourite. A followed station is matched by its references or, as for a
-push, by name in the text; other stations only by their references. The hold
-reads the current notices alone, so it ends on the first complete read where no
-severe notice reaches any of those stations, and rows for one target then send
-one all-clear. It never closes a row, and it keeps no row past its notice: the
-eight-day close-out for recipients who can never be notified still applies.
+A row's line or route speaks for every station the agency's station data lists on
+it, by drawn line, boarding route, or the line the manifest's `routeLineMap`
+gives a boarding route, whether the rider follows it or only a station there. A
+station-title row's speaks for them only while it is a favourite. A followed
+station counts unless that data lists both the station and the target, apart. It
+always counts for a row whose line or route is not itself a favourite, because
+such a row may record only the first line its station notice named. A row with no
+line or route speaks for every favourite. A followed station is matched by its
+references or, as for a push, by name in the text; other stations only by their
+references. The hold reads the current notices alone, so it ends on the first
+complete read where no severe notice reaches any of those stations, and rows for
+one target then send one all-clear. It never closes a row, and it keeps no row
+past its notice: the eight-day close-out for recipients who can never be notified
+still applies.
 
 A stop notice that names no route, at a stop the station data does not list, is
 not placed on any route, so a route all-clear does not wait for it unless the

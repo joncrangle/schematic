@@ -388,6 +388,15 @@ describe.each(["memory", "SQL"] as const)(
       expect(pushes).toEqual([[], ["alert bus"], ["clear 15"]]);
     });
 
+    it("holds a station follower's line all-clear while another stop on the line is closed", async () => {
+      const pushes = await replay(
+        [{ notices: [lineNotice] }, { notices: [park] }, { notices: [] }, { notices: [] }],
+        { rider: stationRider, store },
+      );
+
+      expect(pushes).toEqual([["alert line"], [], ["clear R2"], []]);
+    });
+
     it("holds an all-clear naming no line, never closing it, while the route is closed", async () => {
       const pushes = await replay(
         [{ notices: [everywhere] }, { notices: [bus] }, { notices: [] }, { notices: [] }],

@@ -852,16 +852,17 @@ function placeStations(
 }
 
 /**
- * Matches notices reaching a station that a row's all-clear speaks for: any station on a
- * favourited line or route, and each followed station that may be on it. A row with no
- * target speaks for every favourite.
+ * Matches notices reaching a station that a row's all-clear speaks for: any station on its
+ * line or route, and each followed station that may be on it. A row with no target speaks
+ * for every favourite.
  */
 function stationReachFor(
-  { lineId, routeId }: AlertDeliveryRecord,
+  delivery: AlertDeliveryRecord,
   subscription: PushSubscriptionRecord,
   agencyId: string,
   placement: ReturnType<typeof placeStations>,
 ): (alert: AgencyAlert) => boolean {
+  const { lineId, routeId } = delivery;
   const lines = subscription.favouriteLines.flatMap((favourite) =>
     favourite.agencyId === agencyId ? [favourite.lineId] : [],
   );
@@ -875,9 +876,10 @@ function stationReachFor(
     (lineId ? lines : routes).some((id) => normalizeIncidentId(id) === normalizeIncidentId(target))
       ? target
       : undefined;
-  const covered = (
-    target ? (favouriteTarget ? [favouriteTarget] : []) : [...lines, ...routes]
-  ).flatMap(placement.on);
+  // A station follower's row names its line or route as a favourite's does, except a title
+  // row, which only speaks for its card.
+  const spoken = favouriteTarget ?? (isTitleRow(delivery) ? undefined : target);
+  const covered = (target ? (spoken ? [spoken] : []) : [...lines, ...routes]).flatMap(placement.on);
   const followed = subscription.favouriteStations.filter(
     (favourite) =>
       favourite.agencyId === agencyId &&
