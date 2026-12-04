@@ -1,0 +1,91 @@
+{
+  "id": "beloit-transit",
+  "name": "Beloit Transit",
+  "serviceArea": "Beloit, Wisconsin",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.496,
+      "maxLat": 42.729,
+      "minLon": -89.0712,
+      "maxLon": -88.9698
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Beloit Transfer Center",
+      "lat": 42.497385,
+      "lon": -89.039171
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "6", "BJE"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Beloit Transit",
+    "url": "https://www.beloittransit.com/",
+    "license": "Published by Beloit Transit. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Beloit Transit GTFS",
+        "url": "https://passio3.com/beloit/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "beloit-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E79",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/beloit/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/beloit/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/beloit/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "BJE"],
+    "routeLineMap": {
+      "5112": "1",
+      "5113": "2",
+      "5114": "3",
+      "5115": "4",
+      "5116": "5",
+      "5117": "6",
+      "5118": "BJE"
+    }
+  }
+}
