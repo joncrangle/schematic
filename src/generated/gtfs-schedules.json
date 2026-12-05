@@ -2,7 +2,7 @@
   "version": 1,
   "agencies": {
     "cape-girardeau-transit": {
-      "sourceHash": "4f894a3576badbcf910c9b19d5e9c60f6e405095627cfb58bec45766d4d657ee",
+      "sourceHash": "3ad47c568607421dd8fa4cef07f0dee539e72cb3b0d46c02680d6e039b52a856",
       "serviceDates": {
         "from": "20250707",
         "to": "20271118"
