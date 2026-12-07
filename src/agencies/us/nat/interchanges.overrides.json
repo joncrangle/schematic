@@ -3,10 +3,26 @@
     "cata",
     "champaign-urbana-mtd",
     "fairfax-connector",
+    "golden-empire-transit",
     "lynx",
     "rtd-denver"
   ],
   "hubs": [
+    {
+      "id": "flixbus-us-golden-empire-transit-mckee",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Bakersfield (McKee Park & Ride)",
+          "feedStopIds": ["befe6ebf-6b18-4bb4-9d5e-cf0677733340"]
+        },
+        {
+          "agencyId": "golden-empire-transit",
+          "stationName": "McKee @ Kern Delta Park & Ride",
+          "feedStopIds": ["1004"]
+        }
+      ]
+    },
     {
       "id": "amtrak-fairfax-connector-burkecentre",
       "endpoints": [

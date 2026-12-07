@@ -1,0 +1,942 @@
+{
+  "viewBoxWidth": 2200,
+  "viewBoxHeight": 1500,
+  "lines": [
+    {
+      "id": "21",
+      "name": "21 CSUB/Bakersfield College",
+      "color": "#06ADE7",
+      "points": [
+        {
+          "x": 640,
+          "y": 860
+        },
+        {
+          "x": 740,
+          "y": 860
+        },
+        {
+          "x": 880,
+          "y": 720
+        },
+        {
+          "x": 1760,
+          "y": 720
+        },
+        {
+          "x": 1866,
+          "y": 614
+        },
+        {
+          "x": 1866,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "22 CSUB/Oildale",
+      "color": "#006C40",
+      "points": [
+        {
+          "x": 1380,
+          "y": 200
+        },
+        {
+          "x": 1380,
+          "y": 948
+        },
+        {
+          "x": 740,
+          "y": 948
+        },
+        {
+          "x": 640,
+          "y": 848
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "42 Walmart Panama/Westchester",
+      "color": "#007CB5",
+      "points": [
+        {
+          "x": 1380,
+          "y": 630
+        },
+        {
+          "x": 1210,
+          "y": 800
+        },
+        {
+          "x": 1210,
+          "y": 972
+        },
+        {
+          "x": 1380,
+          "y": 972
+        },
+        {
+          "x": 1380,
+          "y": 1330
+        },
+        {
+          "x": 1285,
+          "y": 1330
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "name": "43 Truxtun/Bakersfield College",
+      "color": "#A34E33",
+      "points": [
+        {
+          "x": 980,
+          "y": 800
+        },
+        {
+          "x": 1040,
+          "y": 800
+        },
+        {
+          "x": 1204,
+          "y": 636
+        },
+        {
+          "x": 1380,
+          "y": 636
+        },
+        {
+          "x": 1556,
+          "y": 460
+        },
+        {
+          "x": 1730,
+          "y": 460
+        },
+        {
+          "x": 1860,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "name": "44 White Lane/Bakersfield College",
+      "color": "#F43742",
+      "points": [
+        {
+          "x": 430,
+          "y": 1090
+        },
+        {
+          "x": 500,
+          "y": 1160
+        },
+        {
+          "x": 1210,
+          "y": 1160
+        },
+        {
+          "x": 1210,
+          "y": 960
+        },
+        {
+          "x": 1600,
+          "y": 960
+        },
+        {
+          "x": 1600,
+          "y": 640
+        },
+        {
+          "x": 1680,
+          "y": 560
+        },
+        {
+          "x": 1854,
+          "y": 560
+        },
+        {
+          "x": 1854,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "name": "61 Stine Harris/Bakersfield College",
+      "color": "#462B88",
+      "points": [
+        {
+          "x": 1860,
+          "y": 330
+        },
+        {
+          "x": 760,
+          "y": 330
+        },
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 640,
+          "y": 1240
+        },
+        {
+          "x": 738,
+          "y": 1338
+        },
+        {
+          "x": 1039,
+          "y": 1338
+        }
+      ]
+    },
+    {
+      "id": "82",
+      "name": "82 CSUB/Downtown",
+      "color": "#BD1D74",
+      "points": [
+        {
+          "x": 640,
+          "y": 872
+        },
+        {
+          "x": 440,
+          "y": 872
+        },
+        {
+          "x": 340,
+          "y": 772
+        },
+        {
+          "x": 340,
+          "y": 700
+        },
+        {
+          "x": 416,
+          "y": 624
+        },
+        {
+          "x": 1380,
+          "y": 624
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "n-chester-china-grade",
+      "name": "N Chester & China Grade",
+      "x": 1380,
+      "y": 200,
+      "lines": ["22"],
+      "label": {
+        "x": 1380,
+        "y": 168,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "n-chester-roberts",
+      "name": "N Chester & Roberts",
+      "x": 1380,
+      "y": 415,
+      "lines": ["22"],
+      "label": {
+        "x": 1405,
+        "y": 415,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "x": 1380,
+      "y": 630,
+      "lines": ["22", "42", "43", "82"],
+      "label": {
+        "x": 1405,
+        "y": 670,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southwest-transit-center",
+      "name": "Southwest Transit Center",
+      "x": 1210,
+      "y": 960,
+      "lines": ["22", "42", "44"],
+      "label": {
+        "x": 1185,
+        "y": 925,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ming-south-chester",
+      "name": "Ming & S Chester",
+      "x": 1380,
+      "y": 960,
+      "lines": ["22", "42", "44"],
+      "label": {
+        "x": 1405,
+        "y": 930,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "csub",
+      "name": "CSUB",
+      "x": 640,
+      "y": 860,
+      "lines": ["21", "22", "61", "82"],
+      "label": {
+        "x": 676,
+        "y": 826,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bakersfield-college",
+      "name": "Bakersfield College",
+      "x": 1860,
+      "y": 330,
+      "lines": ["21", "43", "44", "61"],
+      "label": {
+        "x": 1860,
+        "y": 285,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mount-vernon-columbus",
+      "name": "Mt Vernon & Columbus",
+      "x": 1860,
+      "y": 450,
+      "lines": ["21", "44"],
+      "label": {
+        "x": 1895,
+        "y": 450,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "social-security-office",
+      "name": "Social Security Office",
+      "x": 980,
+      "y": 800,
+      "lines": ["43"],
+      "label": {
+        "x": 980,
+        "y": 835,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-panama",
+      "name": "Walmart Panama",
+      "x": 1285,
+      "y": 1330,
+      "lines": ["42"],
+      "label": {
+        "x": 1258,
+        "y": 1330,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "white-lane-stockdale-high",
+      "name": "Stockdale High",
+      "x": 430,
+      "y": 1090,
+      "lines": ["44"],
+      "label": {
+        "x": 405,
+        "y": 1090,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stine-maybrook",
+      "name": "Stine & Maybrook",
+      "x": 1039,
+      "y": 1338,
+      "lines": ["61"],
+      "label": {
+        "x": 1039,
+        "y": 1373,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-nw-promenade",
+      "name": "Walmart NW Promenade",
+      "x": 640,
+      "y": 624,
+      "lines": ["61", "82"],
+      "label": {
+        "x": 662,
+        "y": 598,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vista-west-high",
+      "name": "Vista West High",
+      "x": 900,
+      "y": 624,
+      "lines": ["82"],
+      "label": {
+        "x": 900,
+        "y": 590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "olive-towne-center",
+      "name": "Olive Towne Center",
+      "x": 1000,
+      "y": 330,
+      "lines": ["61"],
+      "label": {
+        "x": 1000,
+        "y": 295,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "coffee-hageman",
+      "name": "Coffee & Hageman",
+      "x": 640,
+      "y": 500,
+      "lines": ["61"],
+      "label": {
+        "x": 615,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gosford-village",
+      "name": "Gosford Village",
+      "x": 640,
+      "y": 1180,
+      "lines": ["61"],
+      "label": {
+        "x": 615,
+        "y": 1180,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "memorial-hospital",
+      "name": "Memorial Hospital",
+      "x": 1640,
+      "y": 460,
+      "lines": ["43"],
+      "label": {
+        "x": 1640,
+        "y": 495,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kern-medical",
+      "name": "Kern Medical",
+      "x": 1760,
+      "y": 560,
+      "lines": ["44"],
+      "label": {
+        "x": 1760,
+        "y": 595,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "union-east-17th",
+      "name": "Union & E 17th",
+      "x": 1600,
+      "y": 800,
+      "lines": ["44"],
+      "label": {
+        "x": 1625,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "california-business-center",
+      "name": "California & Business Ctr",
+      "x": 1000,
+      "y": 720,
+      "lines": ["21"],
+      "label": {
+        "x": 1000,
+        "y": 685,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "white-lane-akers",
+      "name": "White Lane & Akers",
+      "x": 900,
+      "y": 1160,
+      "lines": ["44"],
+      "label": {
+        "x": 900,
+        "y": 1195,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oak-palm",
+      "name": "Oak & Palm",
+      "x": 1210,
+      "y": 880,
+      "lines": ["42"],
+      "label": {
+        "x": 1185,
+        "y": 880,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "panama-monitor",
+      "name": "Panama & Monitor",
+      "x": 1380,
+      "y": 1330,
+      "lines": ["42"],
+      "label": {
+        "x": 1405,
+        "y": 1330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ming-new-stine",
+      "name": "Ming & New Stine",
+      "x": 980,
+      "y": 948,
+      "lines": ["22"],
+      "label": {
+        "x": 980,
+        "y": 983,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "21": ["csub", "california-business-center", "mount-vernon-columbus", "bakersfield-college"],
+    "22": [
+      "n-chester-china-grade",
+      "n-chester-roberts",
+      "downtown-transit-center",
+      "ming-south-chester",
+      "southwest-transit-center",
+      "ming-new-stine",
+      "csub"
+    ],
+    "42": [
+      "downtown-transit-center",
+      "oak-palm",
+      "southwest-transit-center",
+      "ming-south-chester",
+      "panama-monitor",
+      "walmart-panama"
+    ],
+    "43": [
+      "social-security-office",
+      "downtown-transit-center",
+      "memorial-hospital",
+      "bakersfield-college"
+    ],
+    "44": [
+      "white-lane-stockdale-high",
+      "white-lane-akers",
+      "southwest-transit-center",
+      "ming-south-chester",
+      "union-east-17th",
+      "kern-medical",
+      "mount-vernon-columbus",
+      "bakersfield-college"
+    ],
+    "61": [
+      "bakersfield-college",
+      "olive-towne-center",
+      "coffee-hageman",
+      "walmart-nw-promenade",
+      "csub",
+      "gosford-village",
+      "stine-maybrook"
+    ],
+    "82": ["csub", "walmart-nw-promenade", "vista-west-high", "downtown-transit-center"]
+  },
+  "stationAliases": {
+    "North Chester & China Grade Loop": "n-chester-china-grade",
+    "North Chester & Roberts": "n-chester-roberts",
+    "Downtown Transit Center": "downtown-transit-center",
+    "Southwest Transit Center": "southwest-transit-center",
+    "Wible @ Southwest Transit Center": "southwest-transit-center",
+    "Ming & South Chester": "ming-south-chester",
+    "CSUB": "csub",
+    "Bakersfield College": "bakersfield-college",
+    "Mount Vernon & Columbus": "mount-vernon-columbus",
+    "Office Park Drive @ Social Security Office": "social-security-office",
+    "Walmart @ Panama": "walmart-panama",
+    "White Lane @ Stockdale High School": "white-lane-stockdale-high",
+    "Stine & Maybrook-Panama": "stine-maybrook",
+    "Walmart @ NW Promenade": "walmart-nw-promenade",
+    "Rosedale @ Vista West High School": "vista-west-high",
+    "Olive @ Olive Drive Towne Center": "olive-towne-center",
+    "Coffee & Hageman": "coffee-hageman",
+    "Gosford @ Gosford Village": "gosford-village",
+    "Memorial Hospital": "memorial-hospital",
+    "Flower @ Kern Medical": "kern-medical",
+    "Union & East 17th": "union-east-17th",
+    "California & Business Center Drive": "california-business-center",
+    "White Lane & Akers": "white-lane-akers",
+    "Oak & Palm": "oak-palm",
+    "Panama Lane & Monitor": "panama-monitor",
+    "Ming & New Stine": "ming-new-stine"
+  },
+  "badges": [
+    {
+      "line": "21",
+      "num": "21",
+      "x": 1480,
+      "y": 750,
+      "color": "#06ADE7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 1414,
+      "y": 520,
+      "color": "#006C40",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "42",
+      "num": "42",
+      "x": 1345,
+      "y": 1150,
+      "color": "#007CB5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "43",
+      "num": "43",
+      "x": 1690,
+      "y": 425,
+      "color": "#A34E33",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "44",
+      "num": "44",
+      "x": 1635,
+      "y": 880,
+      "color": "#F43742",
+      "textColor": "#000000"
+    },
+    {
+      "line": "61",
+      "num": "61",
+      "x": 1200,
+      "y": 297,
+      "color": "#462B88",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "82",
+      "num": "82",
+      "x": 1000,
+      "y": 590,
+      "color": "#BD1D74",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 240,
+      "maxX": 2000,
+      "minY": 120,
+      "maxY": 1440
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -119.1043,
+    "refXWest": 640,
+    "refLonEast": -118.9718,
+    "refXEast": 1860,
+    "refLatNorth": 35.4271,
+    "refYNorth": 200,
+    "refLatSouth": 35.2977,
+    "refYSouth": 1330
+  },
+  "stationIndex": [
+    {
+      "id": "1041",
+      "schematicId": "bakersfield-college",
+      "name": "Bakersfield College",
+      "lat": 35.411414,
+      "lon": -118.971773,
+      "lines": ["21", "43", "44", "61"],
+      "platformIds": ["1041"],
+      "departureRouteIds": ["21", "41", "43", "44", "61", "81"]
+    },
+    {
+      "id": "92",
+      "schematicId": "california-business-center",
+      "name": "California & Business Ctr",
+      "lat": 35.355587,
+      "lon": -119.060938,
+      "lines": ["21"],
+      "platformIds": ["92"],
+      "departureRouteIds": ["21", "47"]
+    },
+    {
+      "id": "coffee-hageman",
+      "schematicId": "coffee-hageman",
+      "name": "Coffee & Hageman",
+      "lat": 35.400652,
+      "lon": -119.092401,
+      "lines": ["61"],
+      "platformIds": ["346", "472"],
+      "departureRouteIds": ["61"]
+    },
+    {
+      "id": "csub",
+      "schematicId": "csub",
+      "name": "CSUB",
+      "lat": 35.352173,
+      "lon": -119.104327,
+      "lines": ["21", "22", "61", "82"],
+      "platformIds": ["1205", "839"],
+      "departureRouteIds": ["21", "22", "61", "82"]
+    },
+    {
+      "id": "downtown-transit-center",
+      "schematicId": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "lat": 35.379009,
+      "lon": -119.019329,
+      "lines": ["22", "42", "43", "82"],
+      "platformIds": ["1113", "1114", "1115", "1116"],
+      "departureRouteIds": ["22", "42", "43", "45", "81", "82", "84"]
+    },
+    {
+      "id": "gosford-village",
+      "schematicId": "gosford-village",
+      "name": "Gosford Village",
+      "lat": 35.3087,
+      "lon": -119.092328,
+      "lines": ["61"],
+      "platformIds": ["383", "395"],
+      "departureRouteIds": ["61"]
+    },
+    {
+      "id": "kern-medical",
+      "schematicId": "kern-medical",
+      "name": "Kern Medical",
+      "lat": 35.382279,
+      "lon": -118.972674,
+      "lines": ["44"],
+      "platformIds": ["928", "974"],
+      "departureRouteIds": ["44"]
+    },
+    {
+      "id": "memorial-hospital",
+      "schematicId": "memorial-hospital",
+      "name": "Memorial Hospital",
+      "lat": 35.390389,
+      "lon": -119.006852,
+      "lines": ["43"],
+      "platformIds": ["736", "777"],
+      "departureRouteIds": ["43"]
+    },
+    {
+      "id": "ming-new-stine",
+      "schematicId": "ming-new-stine",
+      "name": "Ming & New Stine",
+      "lat": 35.338388,
+      "lon": -119.059912,
+      "lines": ["22"],
+      "platformIds": ["158", "220"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "ming-south-chester",
+      "schematicId": "ming-south-chester",
+      "name": "Ming & S Chester",
+      "lat": 35.33933,
+      "lon": -119.017769,
+      "lines": ["22", "42", "44"],
+      "platformIds": ["160", "665"],
+      "departureRouteIds": ["22", "42", "44"]
+    },
+    {
+      "id": "mount-vernon-columbus",
+      "schematicId": "mount-vernon-columbus",
+      "name": "Mt Vernon & Columbus",
+      "lat": 35.398045,
+      "lon": -118.967395,
+      "lines": ["21", "44"],
+      "platformIds": ["752", "815"],
+      "departureRouteIds": ["21", "44"]
+    },
+    {
+      "id": "410",
+      "schematicId": "n-chester-china-grade",
+      "name": "N Chester & China Grade",
+      "lat": 35.427137,
+      "lon": -119.021414,
+      "lines": ["22"],
+      "platformIds": ["410"],
+      "departureRouteIds": ["22", "45"]
+    },
+    {
+      "id": "n-chester-roberts",
+      "schematicId": "n-chester-roberts",
+      "name": "N Chester & Roberts",
+      "lat": 35.408195,
+      "lon": -119.021167,
+      "lines": ["22"],
+      "platformIds": ["332", "704"],
+      "departureRouteIds": ["22", "61"]
+    },
+    {
+      "id": "oak-palm",
+      "schematicId": "oak-palm",
+      "name": "Oak & Palm",
+      "lat": 35.360825,
+      "lon": -119.038979,
+      "lines": ["42"],
+      "platformIds": ["1013", "959"],
+      "departureRouteIds": ["42"]
+    },
+    {
+      "id": "olive-towne-center",
+      "schematicId": "olive-towne-center",
+      "name": "Olive Towne Center",
+      "lat": 35.412403,
+      "lon": -119.045072,
+      "lines": ["61"],
+      "platformIds": ["193", "300"],
+      "departureRouteIds": ["61"]
+    },
+    {
+      "id": "panama-monitor",
+      "schematicId": "panama-monitor",
+      "name": "Panama & Monitor",
+      "lat": 35.295829,
+      "lon": -119.010473,
+      "lines": ["42"],
+      "platformIds": ["1101", "270", "990"],
+      "departureRouteIds": ["41", "42", "62"]
+    },
+    {
+      "id": "social-security-office",
+      "schematicId": "social-security-office",
+      "name": "Social Security Office",
+      "lat": 35.365783,
+      "lon": -119.061459,
+      "lines": ["43"],
+      "platformIds": ["315", "751"],
+      "departureRouteIds": ["43", "47"]
+    },
+    {
+      "id": "southwest-transit-center",
+      "schematicId": "southwest-transit-center",
+      "name": "Southwest Transit Center",
+      "lat": 35.337399,
+      "lon": -119.038338,
+      "lines": ["22", "42", "44"],
+      "platformIds": ["1003", "1067", "1169"],
+      "departureRouteIds": ["22", "41", "42", "44", "62", "81", "83"]
+    },
+    {
+      "id": "417",
+      "schematicId": "stine-maybrook",
+      "name": "Stine & Maybrook",
+      "lat": 35.297072,
+      "lon": -119.056512,
+      "lines": ["61"],
+      "platformIds": ["417"],
+      "departureRouteIds": ["47", "61", "62"]
+    },
+    {
+      "id": "1209",
+      "schematicId": "white-lane-stockdale-high",
+      "name": "Stockdale High",
+      "lat": 35.325344,
+      "lon": -119.126406,
+      "lines": ["44"],
+      "platformIds": ["1209"],
+      "departureRouteIds": ["44"]
+    },
+    {
+      "id": "174",
+      "schematicId": "union-east-17th",
+      "name": "Union & E 17th",
+      "lat": 35.374121,
+      "lon": -119.002754,
+      "lines": ["44"],
+      "platformIds": ["174"],
+      "departureRouteIds": ["44"]
+    },
+    {
+      "id": "285",
+      "schematicId": "vista-west-high",
+      "name": "Vista West High",
+      "lat": 35.383257,
+      "lon": -119.083652,
+      "lines": ["82"],
+      "platformIds": ["285"],
+      "departureRouteIds": ["82", "84"]
+    },
+    {
+      "id": "986",
+      "schematicId": "walmart-nw-promenade",
+      "name": "Walmart NW Promenade",
+      "lat": 35.385724,
+      "lon": -119.097055,
+      "lines": ["61", "82"],
+      "platformIds": ["986"],
+      "departureRouteIds": ["61", "82", "84"]
+    },
+    {
+      "id": "989",
+      "schematicId": "walmart-panama",
+      "name": "Walmart Panama",
+      "lat": 35.297712,
+      "lon": -119.030465,
+      "lines": ["42"],
+      "platformIds": ["989"],
+      "departureRouteIds": ["41", "42", "47", "62"]
+    },
+    {
+      "id": "white-lane-akers",
+      "schematicId": "white-lane-akers",
+      "name": "White Lane & Akers",
+      "lat": 35.317866,
+      "lon": -119.048648,
+      "lines": ["44"],
+      "platformIds": ["642", "643"],
+      "departureRouteIds": ["44"]
+    }
+  ]
+}
