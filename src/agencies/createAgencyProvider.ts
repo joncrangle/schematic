@@ -259,6 +259,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       getScheduledStopTimes: ctx.getScheduledStopTimes,
                       getSourceAgencyScope: ctx.getSourceAgencyScope,
                       getTripTerminals: ctx.getTripTerminals,
+                      getNetworkStopIds: ctx.getNetworkStopIds,
                       getDirectionsForTrips: ctx.getDirectionsForTrips,
                       staticRouteIdField: staticTopology.routeIdField,
                       stations: schematic?.stationIndex ?? [],

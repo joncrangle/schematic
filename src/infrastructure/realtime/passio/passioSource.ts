@@ -93,9 +93,24 @@ export function decodePassioEtas(
     }
   return distinctArrivals(arrivals);
 }
+/** Times this close at adjacent pattern positions are one estimate printed twice. */
+const STACKED_SECONDS = 2;
+/** One bus's board times by pattern position. */
+type BusTimes = Map<number, number[]>;
+/** One board row that passed the freshness checks, whether or not a card asked for its stop. */
+interface BoardCall {
+  readonly arrival: ArrivalPrediction;
+  readonly wanted: boolean;
+  readonly firstCall: boolean;
+  /** The same stop, bus and pattern position, whichever read listed it. */
+  readonly call: string;
+  readonly bus: string;
+  readonly position: number;
+  readonly time: number;
+}
 /**
- * Departures exactly as the operator's boards print them: every row with a time counts, whatever
- * notice it carries, and routes join the static feed by the board's route group.
+ * Departures as the operator's boards print them: a row with a time counts, whatever notice it
+ * carries, and routes join the static feed by the board's route group.
  */
 export async function fetchPassioBoardArrivals(
   feed: BoardFeed,
@@ -108,18 +123,32 @@ export async function fetchPassioBoardArrivals(
     { length: Math.ceil(asked.length / BOARD_STOPS_PER_REQUEST) },
     (_, index) =>
       asked.slice(index * BOARD_STOPS_PER_REQUEST, (index + 1) * BOARD_STOPS_PER_REQUEST),
-  ).filter((stops) => stops.some((stopId) => wanted.has(stopId)));
-  const selected = chunks.slice(0, Math.max(0, Math.floor(options.maxSubrequests ?? 40)));
+  );
+  const holdingWanted = chunks.filter((stops) => stops.some((stopId) => wanted.has(stopId)));
+  const read = (stops: string[], firstCalls: boolean) => ({ stops, firstCalls });
+  // A stack shows only beside its neighbour's row, which can sit in a chunk no card asked for.
+  // Those chunks come last, so a refusal there cannot cost the cards their own board.
+  const neighbours =
+    feed.collapseStackedCalls && holdingWanted.length > 0
+      ? chunks.filter((stops) => !holdingWanted.includes(stops))
+      : [];
+  const reads = [
+    ...holdingWanted.map((stops) => read(stops, false)),
+    ...(feed.readFirstCalls ? holdingWanted.map((stops) => read(stops, true)) : []),
+    ...neighbours.map((stops) => read(stops, false)),
+  ];
+  const selected = reads.slice(0, Math.max(0, Math.floor(options.maxSubrequests ?? 40)));
   const interval = (feed.pollIntervalSeconds ?? 30) * 1000;
   const clock = options.now ?? Date.now;
-  const arrivals: ArrivalPrediction[] = [];
-  let read = 0,
-    incomplete = selected.length < chunks.length,
+  const calls: BoardCall[] = [];
+  let reached = 0,
+    boardsRead = 0,
+    incomplete = selected.length < reads.length,
     cause: unknown;
-  for (const stops of selected) {
+  for (const { stops, firstCalls } of selected) {
     const refusedAt = refusedBoards.get(feed);
     if (refusedAt !== undefined && clock() >= refusedAt && clock() - refusedAt < interval) break;
-    let boards: Readonly<Record<string, unknown>>;
+    let document: Readonly<Record<string, unknown>>;
     try {
       const url = new URL(feed.url);
       for (const [key, value] of Object.entries({
@@ -127,36 +156,41 @@ export async function fetchPassioBoardArrivals(
         deviceId: "0",
         stopIds: stops.join(","),
         userId: feed.userId,
+        // Asking for pattern position 1 lists departures where the plain board omits them.
+        ...(firstCalls ? { position: "1" } : {}),
       }))
         url.searchParams.set(key, value);
       const body = await readVendorDocument(options, url.href, { interval: interval / 1000 });
-      boards = Schema.decodeUnknownSync(boardSchema)(body).ETAs;
+      document = Schema.decodeUnknownSync(boardSchema)(body).ETAs;
     } catch (error) {
       cause = error;
       refusedBoards.set(feed, clock());
       continue;
     }
     const now = clock();
+    const requested = new Set(stops);
     let rows = 0,
       malformed = 0;
-    for (const [stopId, listed] of Object.entries(boards)) {
+    for (const [stopId, listed] of Object.entries(document)) {
       // A network with no vehicles answers with a placeholder under a stop id nobody asks for.
-      if (!wanted.has(stopId)) continue;
+      if (!requested.has(stopId)) continue;
+      const asksFor = wanted.has(stopId);
       for (const value of Array.isArray(listed) ? listed : [listed]) {
-        rows++;
+        if (asksFor) rows++;
         try {
           const row = decodeEtaRow(value);
           // The board prints no time for this row, so it lists no departure.
           if (row.etaR === "") continue;
           const routeId = row.routeGroupId === undefined ? "" : String(row.routeGroupId);
-          if (routeId && options.routeIds?.size && !options.routeIds.has(routeId)) continue;
+          if (asksFor && routeId && options.routeIds?.size && !options.routeIds.has(routeId))
+            continue;
           if (!routeId || staleRow(row, feed.timeZone, now)) {
-            incomplete = true;
+            if (asksFor) incomplete = true;
             continue;
           }
           // The pattern position tells a loop's first call from the arrival that ends it.
           const position = Number(row.theStop.position);
-          if (row.etaUtc * 1000 < now - interval) continue;
+          if (asksFor && row.etaUtc * 1000 < now - interval) continue;
           // A bus the board still lists as arriving stays due, or a dwelling bus would vanish.
           const due = Math.max(row.etaUtc * 1000, now + interval);
           const arrival = toArrival(
@@ -166,9 +200,19 @@ export async function fetchPassioBoardArrivals(
             Number.isInteger(position) ? position : 0,
             due,
           );
-          // The board signs some trip ids negative; the trip itself is the static one.
-          arrivals.push({ ...arrival, tripId: arrival.tripId.replace(/^-/, "") });
+          const bus = `${row.busId}|${routeId}`;
+          calls.push({
+            // The board signs some trip ids negative; the trip itself is the static one.
+            arrival: { ...arrival, tripId: arrival.tripId.replace(/^-/, "") },
+            wanted: asksFor,
+            firstCall: firstCalls,
+            call: `${stopId}|${bus}|${position}`,
+            bus,
+            position,
+            time: row.etaUtc,
+          });
         } catch (error) {
+          if (!asksFor) continue;
           malformed++;
           cause = error;
         }
@@ -176,11 +220,35 @@ export async function fetchPassioBoardArrivals(
     }
     if (malformed > 0) incomplete = true;
     // A response with nothing legible for these stops is no read at all.
-    if (rows === 0 || malformed < rows) read++;
+    if (rows === 0 || malformed < rows) {
+      reached++;
+      if (!firstCalls) boardsRead++;
+    }
   }
-  if (chunks.length > 0 && read === 0)
+  if (holdingWanted.length > 0 && boardsRead === 0)
     throw new Error("Passio departure boards unavailable", { cause });
-  return { arrivals: distinctArrivals(arrivals), partial: read < selected.length || incomplete };
+  // The two reads can sign one call with different trip ids, so the first-call read replaces it.
+  const firstCallRead = new Set(calls.filter((row) => row.firstCall).map((row) => row.call));
+  const times = new Map<string, BusTimes>();
+  for (const row of calls) {
+    if (!Number.isInteger(row.position)) continue;
+    const bus = times.get(row.bus) ?? new Map<number, number[]>();
+    bus.set(row.position, [...(bus.get(row.position) ?? []), row.time]);
+    times.set(row.bus, bus);
+  }
+  // The first call of a stack is the estimate; the stops behind it repeat that time.
+  const stackedBehind = (row: BoardCall) =>
+    feed.collapseStackedCalls === true &&
+    times
+      .get(row.bus)
+      ?.get(row.position - 1)
+      ?.some((time) => Math.abs(time - row.time) <= STACKED_SECONDS) === true;
+  const arrivals = calls
+    .filter(
+      (row) => row.wanted && (row.firstCall || !firstCallRead.has(row.call)) && !stackedBehind(row),
+    )
+    .map((row) => row.arrival);
+  return { arrivals: distinctArrivals(arrivals), partial: reached < selected.length || incomplete };
 }
 export async function fetchPassioArrivals(
   feed: Feed,

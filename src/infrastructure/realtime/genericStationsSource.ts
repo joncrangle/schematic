@@ -75,6 +75,8 @@ export interface GenericStationsSourceOptions {
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getTripTerminals?: TripTerminalLookup;
   readonly getDirectionsForTrips?: TripDirectionLookup;
+  /** Every seeded stop, so a board read can see the neighbours of a card's stops. */
+  readonly getNetworkStopIds?: import("~/domain/surface/boarding").NetworkStopLookup;
   readonly agencyId: string;
   readonly stations: readonly SchematicStationIndexEntry[];
   readonly feeds: readonly RealtimeFeedConfig[];
@@ -110,6 +112,25 @@ export interface GenericStationsSourceOptions {
  * An interval of 12s ensures client polls always revalidate with fresh data.
  */
 /** Every feed stop whose departures the station's card lists, platforms first. */
+/** The seeded stop list changes with a reseed, so each isolate keeps its answer for a while. */
+const NETWORK_STOPS_TTL_MS = 10 * 60 * 1000;
+const networkStopMemo = new WeakMap<
+  NonNullable<GenericStationsSourceOptions["getNetworkStopIds"]>,
+  { readonly at: number; readonly stops: Promise<readonly string[]> }
+>();
+async function networkStopIds(
+  lookup: GenericStationsSourceOptions["getNetworkStopIds"],
+  now: () => number,
+): Promise<readonly string[]> {
+  if (!lookup) return [];
+  const known = networkStopMemo.get(lookup);
+  if (known && now() - known.at < NETWORK_STOPS_TTL_MS) return known.stops;
+  const stops = Effect.runPromise(lookup());
+  networkStopMemo.set(lookup, { at: now(), stops });
+  // A failed lookup is retried on the next read instead of being kept.
+  stops.catch(() => networkStopMemo.delete(lookup));
+  return stops;
+}
 function cardStopIds(station: SchematicStationIndexEntry): readonly string[] {
   return station.departureStopIds
     ? [...station.platformIds, ...station.departureStopIds]
@@ -1151,7 +1172,12 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                         ...arrivalOptions,
                         stopIds: new Set(cardStopIds(station)),
                         // Every card asks for the same stops, so they share one upstream read.
-                        requestStopIds: new Set(opts.stations.flatMap(cardStopIds)),
+                        requestStopIds: new Set([
+                          ...opts.stations.flatMap(cardStopIds),
+                          ...(passioBoards.collapseStackedCalls
+                            ? await networkStopIds(opts.getNetworkStopIds, opts.now ?? Date.now)
+                            : []),
+                        ]),
                       })
                     : hubup
                       ? fetchHubupArrivals(hubup, arrivalOptions)
