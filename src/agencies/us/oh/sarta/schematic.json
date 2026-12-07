@@ -121,7 +121,7 @@
       "y": 380,
       "lines": ["081", "105", "125"],
       "terminal": true,
-      "label": { "x": 420, "y": 420, "anchor": "middle" }
+      "label": { "x": 400, "y": 420, "anchor": "middle" }
     },
     {
       "id": "akron-canton-airport",
@@ -248,7 +248,7 @@
     { "line": "105", "num": "105", "x": 563, "y": 417, "color": "#8E57EB", "textColor": "#000000" },
     { "line": "114", "num": "114", "x": 634, "y": 612, "color": "#5D69D9", "textColor": "#FFFFFF" },
     { "line": "125", "num": "125", "x": 145, "y": 520, "color": "#E7E581", "textColor": "#000000" },
-    { "line": "139", "num": "139", "x": 850, "y": 528, "color": "#F4CEA1", "textColor": "#000000" }
+    { "line": "139", "num": "139", "x": 880, "y": 592, "color": "#F4CEA1", "textColor": "#000000" }
   ],
   "viewport": {
     "bounds": { "minX": 60, "maxX": 1180, "minY": 0, "maxY": 840 },
@@ -274,7 +274,7 @@
       "lon": -81.522501,
       "lines": ["081"],
       "platformIds": ["5011"],
-      "departureRouteIds": ["081"]
+      "departureRouteIds": ["81"]
     },
     {
       "id": "5009",
@@ -284,7 +284,7 @@
       "lon": -81.435625,
       "lines": ["081"],
       "platformIds": ["5009"],
-      "departureRouteIds": ["081"]
+      "departureRouteIds": ["81"]
     },
     {
       "id": "5004",
@@ -314,7 +314,7 @@
       "lon": -81.491593,
       "lines": ["081"],
       "platformIds": ["5010"],
-      "departureRouteIds": ["081"]
+      "departureRouteIds": ["81"]
     },
     {
       "id": "5003",
@@ -324,7 +324,7 @@
       "lon": -81.422633,
       "lines": ["081", "105", "125"],
       "platformIds": ["5003"],
-      "departureRouteIds": ["045", "081", "105", "106", "121", "125"]
+      "departureRouteIds": ["105", "106", "121", "125", "45", "81"]
     },
     {
       "id": "5122",
@@ -345,7 +345,6 @@
       "lines": ["081", "101", "102", "105", "114", "139"],
       "platformIds": ["5001"],
       "departureRouteIds": [
-        "081",
         "101",
         "102",
         "103",
@@ -360,7 +359,8 @@
         "117",
         "118",
         "119",
-        "139"
+        "139",
+        "81"
       ]
     },
     {

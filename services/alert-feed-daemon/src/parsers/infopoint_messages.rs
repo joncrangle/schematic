@@ -98,50 +98,13 @@ fn rfc3339(millis: i64) -> Result<String, io::Error> {
         .ok_or_else(invalid)
 }
 
-/// A purely numeric route ID without its leading zeros, so `045` and `45` read as one route.
-fn numeric_route_key(id: &str) -> Option<String> {
-    (!id.is_empty() && id.bytes().all(|byte| byte.is_ascii_digit()))
-        .then(|| id.trim_start_matches('0'))
-        .map(|digits| if digits.is_empty() { "0" } else { digits }.to_owned())
-}
-
-/// The seeded route IDs sharing each number, for an InfoPoint ID that drops a zero padding.
-fn routes_by_number(known: &BTreeSet<String>) -> BTreeMap<String, Vec<&String>> {
-    let mut by_number: BTreeMap<String, Vec<&String>> = BTreeMap::new();
-    for id in known {
-        if let Some(key) = numeric_route_key(id) {
-            by_number.entry(key).or_default().push(id);
-        }
-    }
-    by_number
-}
-
-/// The seeded ID for a listed route: an exact match, else the one ID with the same number.
-fn seeded_route(
-    route: String,
-    known: &BTreeSet<String>,
-    by_number: &BTreeMap<String, Vec<&String>>,
-) -> Option<String> {
-    if known.contains(&route) {
-        return Some(route);
-    }
-    match by_number.get(&numeric_route_key(&route)?)?.as_slice() {
-        [only] => Some((*only).clone()),
-        _ => None,
-    }
-}
-
 /// Every listed route, or `None` for the whole system: a message listing none,
 /// or any route the static feed lacks, is never narrowed to the rest.
-fn mapped_routes(
-    listed: &[Value],
-    known: Option<&BTreeSet<String>>,
-    by_number: &BTreeMap<String, Vec<&String>>,
-) -> Option<Vec<String>> {
+fn mapped_routes(listed: &[Value], known: Option<&BTreeSet<String>>) -> Option<Vec<String>> {
     let known = known?;
     let mut routes: Vec<String> = Vec::new();
     for value in listed {
-        let route = token(value).and_then(|route| seeded_route(route, known, by_number))?;
+        let route = token(value).filter(|route| known.contains(route))?;
         if !routes.contains(&route) {
             routes.push(route);
         }
@@ -159,7 +122,6 @@ pub fn normalize(
     // No capture shows how a quiet board answers, so an empty list never proves one.
     let mut partial = messages.is_empty();
     let mut seen: BTreeMap<String, usize> = BTreeMap::new();
-    let by_number = route_ids.map(routes_by_number).unwrap_or_default();
     let mut alerts = Vec::new();
     for message in messages {
         let message = message.as_object().ok_or_else(invalid)?;
@@ -209,7 +171,7 @@ pub fn normalize(
         let reversed = matches!((&start, &end), (Bound::At(start), Bound::At(end)) if end <= start);
         let unreadable =
             reversed || matches!(start, Bound::Unreadable) || matches!(end, Bound::Unreadable);
-        let routes = mapped_routes(listed, route_ids, &by_number);
+        let routes = mapped_routes(listed, route_ids);
         // Without static routes, a routed notice is wider than published until a later read.
         partial |= unreadable || (route_ids.is_none() && !listed.is_empty());
         // Messages select no stops, so wording never bounds one to a station.
