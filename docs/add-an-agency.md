@@ -177,12 +177,21 @@ Check `routes.txt` before choosing `routeIdField`, and audit stop coverage
 against your bounds once the seed lands. See
 [topology and seeding](agency-reference/topology.md).
 
+If the operator changes its stop-ID format (for example `0:1005` for `1-1005`),
+declare `stopIdRewrite` on the static feed instead of reseeding under new IDs.
+It rewrites stop IDs and parent stations at ingest, so stored IDs, the station
+index and interchanges stay stable. RTC is the worked example. See
+[multiple feeds and versioned identifiers](agency-reference/topology.md#multiple-feeds-and-versioned-identifiers).
+
 ### 5. Wire realtime feeds
 
 Declare vehicle and trip feeds in `realtime.feeds`. Core owns decoding. Check
 [realtime feeds](agency-reference/realtime-feeds.md) for the opt-in quirk
 settings (duplicate fixes, cancelled trips, static directions) and only declare
-one after a live capture shows the problem.
+one after a live capture shows the problem. A trip-updates feed that writes
+`stop_sequence` 0 on a trip's first call declares
+`stopSequenceZero: "published"`, as Barrie does. See
+[GTFS-RT quirks](agency-reference/realtime-feeds.md#gtfs-rt-quirks).
 
 ### 6. Wire alert sources
 

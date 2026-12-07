@@ -249,7 +249,11 @@ the first match only, and never touches `stop_code`. A seed fails when two
 platforms rewrite to one ID, and a parent station that rewrites to its own
 platform's ID is stored as no parent. Realtime stop IDs are not rewritten, so
 use it only for agencies without trip-updates feeds, or pair it with
-`stopIdOverrides`. `routeDirectionIds` supplies explicit direction IDs
+`stopIdOverrides`. RTC has no trip-updates feed, so its station-departure
+requests accept either ID form through `requestStopIdPattern`
+([local-time and stop-code boards](realtime-feeds.md#local-time-and-stop-code-boards)).
+Declare `stopIdRewrite` for a feed's changed stop-ID format rather than reseeding
+under new IDs. `routeDirectionIds` supplies explicit direction IDs
 for raw routes when the static feed has direction-specific routes but omits
 `direction_id` from trips. `additionalRouteTypes` admits published extended GTFS
 route types alongside the agency's declared modes.
