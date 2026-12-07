@@ -1782,6 +1782,23 @@
     ]
   },
   {
+    "id": "flixbus-us-sarta-akronmetrotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Akron Bus Station",
+        "feedStopIds": [
+          "b5504d1a-efcf-47d6-8363-e52fd67da03c"
+        ]
+      },
+      {
+        "agencyId": "sarta",
+        "stationName": "Akron METRO Transit Center",
+        "stationId": "akron-metro-tc"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-tri-rail-bocaraton",
     "endpoints": [
       {

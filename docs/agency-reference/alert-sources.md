@@ -263,8 +263,10 @@ leaves out:
 
 `Header` is the title and `Message` the body, with any `URL` appended. `Effect`
 carries the GTFS-RT effect number. `Routes` holds InfoPoint route IDs, which
-must be the static feed's route IDs: before declaring the source, compare
-`rest/Routes/GetVisibleRoutes` with `routes.txt`. Seeding publishes the scope
+must be the static feed's route IDs, or the same numbers without a zero
+padding (`45` for a seeded `045`) when exactly one seeded ID has that number:
+before declaring the source, compare `rest/Routes/GetVisibleRoutes` with
+`routes.txt`. Seeding publishes the scope
 identity artifact the mapping reads.
 
 A message with no routes is systemwide, and so is one naming any route the

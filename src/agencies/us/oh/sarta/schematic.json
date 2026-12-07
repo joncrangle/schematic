@@ -1,0 +1,437 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "081",
+      "name": "Downtown Canton / Akron Express",
+      "color": "#A64269",
+      "points": [
+        { "x": 600, "y": 560 },
+        { "x": 600, "y": 500 },
+        { "x": 480, "y": 380 },
+        { "x": 420, "y": 380 },
+        { "x": 420, "y": 230 },
+        { "x": 360, "y": 170 },
+        { "x": 360, "y": 60 }
+      ]
+    },
+    {
+      "id": "101",
+      "name": "Harmont Walmart - Downtown Canton",
+      "color": "#FF9D00",
+      "points": [
+        { "x": 600, "y": 560 },
+        { "x": 740, "y": 420 }
+      ]
+    },
+    {
+      "id": "102",
+      "name": "Downtown Canton / Downtown Massillon",
+      "color": "#CC6600",
+      "points": [
+        { "x": 180, "y": 560 },
+        { "x": 600, "y": 560 }
+      ]
+    },
+    {
+      "id": "105",
+      "name": "Belden Village - Downtown Canton",
+      "color": "#8E57EB",
+      "points": [
+        { "x": 600, "y": 560 },
+        { "x": 600, "y": 500 },
+        { "x": 480, "y": 380 },
+        { "x": 420, "y": 380 }
+      ]
+    },
+    {
+      "id": "114",
+      "name": "Southgate - Downtown Canton",
+      "color": "#5D69D9",
+      "points": [
+        { "x": 600, "y": 560 },
+        { "x": 600, "y": 670 },
+        { "x": 540, "y": 730 },
+        { "x": 540, "y": 790 }
+      ]
+    },
+    {
+      "id": "125",
+      "name": "Downtown Massillon - Belden Village",
+      "color": "#E7E581",
+      "points": [
+        { "x": 180, "y": 560 },
+        { "x": 180, "y": 480 },
+        { "x": 280, "y": 380 },
+        { "x": 420, "y": 380 }
+      ]
+    },
+    {
+      "id": "139",
+      "name": "Downtown Canton / Louisville / Alliance",
+      "color": "#F4CEA1",
+      "points": [
+        { "x": 600, "y": 560 },
+        { "x": 880, "y": 560 },
+        { "x": 960, "y": 480 },
+        { "x": 1080, "y": 480 }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "cornerstone",
+      "name": "Cornerstone Transit Center",
+      "x": 600,
+      "y": 560,
+      "lines": ["081", "101", "102", "105", "114", "139"],
+      "terminal": true,
+      "label": { "x": 570, "y": 600, "anchor": "end" }
+    },
+    {
+      "id": "canton-centre",
+      "name": "Canton Centre",
+      "x": 400,
+      "y": 560,
+      "lines": ["102"],
+      "label": { "x": 400, "y": 530, "anchor": "middle" }
+    },
+    {
+      "id": "massillon-tc",
+      "name": "Massillon Transit Center",
+      "x": 180,
+      "y": 560,
+      "lines": ["102", "125"],
+      "terminal": true,
+      "label": { "x": 180, "y": 600, "anchor": "middle" }
+    },
+    {
+      "id": "fulton-rd-meijer",
+      "name": "Fulton Rd Meijer",
+      "x": 340,
+      "y": 380,
+      "lines": ["125"],
+      "label": { "x": 340, "y": 350, "anchor": "middle" }
+    },
+    {
+      "id": "belden-village-tc",
+      "name": "Belden Village Transit Center",
+      "x": 420,
+      "y": 380,
+      "lines": ["081", "105", "125"],
+      "terminal": true,
+      "label": { "x": 420, "y": 420, "anchor": "middle" }
+    },
+    {
+      "id": "akron-canton-airport",
+      "name": "Akron-Canton Airport",
+      "x": 420,
+      "y": 300,
+      "lines": ["081"],
+      "label": { "x": 450, "y": 300, "anchor": "start" }
+    },
+    {
+      "id": "arlington-rd-akron",
+      "name": "Arlington Road",
+      "x": 360,
+      "y": 125,
+      "lines": ["081"],
+      "label": { "x": 390, "y": 125, "anchor": "start" }
+    },
+    {
+      "id": "akron-metro-tc",
+      "name": "Akron METRO Transit Center",
+      "x": 360,
+      "y": 60,
+      "lines": ["081"],
+      "terminal": true,
+      "label": { "x": 390, "y": 60, "anchor": "start" }
+    },
+    {
+      "id": "ne-community-center",
+      "name": "Northeast Community Center",
+      "x": 680,
+      "y": 480,
+      "lines": ["101"],
+      "label": { "x": 710, "y": 505, "anchor": "start" }
+    },
+    {
+      "id": "harmont-walmart",
+      "name": "Harmont Walmart",
+      "x": 740,
+      "y": 420,
+      "lines": ["101"],
+      "terminal": true,
+      "label": { "x": 770, "y": 420, "anchor": "start" }
+    },
+    {
+      "id": "southgate-plaza",
+      "name": "Southgate Plaza",
+      "x": 600,
+      "y": 650,
+      "lines": ["114"],
+      "label": { "x": 630, "y": 650, "anchor": "start" }
+    },
+    {
+      "id": "greentree-ave",
+      "name": "Greentree Ave SW",
+      "x": 540,
+      "y": 790,
+      "lines": ["114"],
+      "terminal": true,
+      "label": { "x": 570, "y": 790, "anchor": "start" }
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "x": 700,
+      "y": 560,
+      "lines": ["139"],
+      "label": { "x": 700, "y": 590, "anchor": "middle" }
+    },
+    {
+      "id": "louisville",
+      "name": "Louisville",
+      "x": 800,
+      "y": 560,
+      "lines": ["139"],
+      "label": { "x": 800, "y": 590, "anchor": "middle" }
+    },
+    {
+      "id": "alliance-tc",
+      "name": "Alliance Transit Center",
+      "x": 1080,
+      "y": 480,
+      "lines": ["139"],
+      "terminal": true,
+      "label": { "x": 1080, "y": 445, "anchor": "middle" }
+    }
+  ],
+  "sequences": {
+    "081": [
+      "cornerstone",
+      "belden-village-tc",
+      "akron-canton-airport",
+      "arlington-rd-akron",
+      "akron-metro-tc"
+    ],
+    "101": ["cornerstone", "ne-community-center", "harmont-walmart"],
+    "102": ["massillon-tc", "canton-centre", "cornerstone"],
+    "105": ["cornerstone", "belden-village-tc"],
+    "114": ["cornerstone", "southgate-plaza", "greentree-ave"],
+    "125": ["massillon-tc", "fulton-rd-meijer", "belden-village-tc"],
+    "139": ["cornerstone", "amazon", "louisville", "alliance-tc"]
+  },
+  "stationAliases": {
+    "CORNERSTONE TRANSIT CENTER": "cornerstone",
+    "CANTON CENTRE": "canton-centre",
+    "MASSILLON TRANSIT CENTER": "massillon-tc",
+    "FULTON RD MEIJER": "fulton-rd-meijer",
+    "BELDEN VILLAGE TRANSIT CENTER": "belden-village-tc",
+    "AKRON / CANTON AIRPORT": "akron-canton-airport",
+    "ARLINGTON ROAD AKRON OHIO": "arlington-rd-akron",
+    "METRO TRANSIT CENTER AKRON OHIO": "akron-metro-tc",
+    "NORTHEAST COMMUNITY CENTER ON 25TH ST NE": "ne-community-center",
+    "NE COMMUNITY CENTER": "ne-community-center",
+    "HARMONT AND 35TH ST NE - WALMART": "harmont-walmart",
+    "SOUTHGATE PLAZA": "southgate-plaza",
+    "GREENTREE AVE SW": "greentree-ave",
+    "AMAZON": "amazon",
+    "N CHAPEL ST AND W MAIN ST": "louisville",
+    "ALLIANCE TRANSIT CENTER": "alliance-tc"
+  },
+  "badges": [
+    { "line": "081", "num": "81", "x": 385, "y": 300, "color": "#A64269", "textColor": "#FFFFFF" },
+    { "line": "101", "num": "101", "x": 687, "y": 427, "color": "#FF9D00", "textColor": "#000000" },
+    { "line": "102", "num": "102", "x": 500, "y": 528, "color": "#CC6600", "textColor": "#FFFFFF" },
+    { "line": "105", "num": "105", "x": 563, "y": 417, "color": "#8E57EB", "textColor": "#FFFFFF" },
+    { "line": "114", "num": "114", "x": 634, "y": 612, "color": "#5D69D9", "textColor": "#FFFFFF" },
+    { "line": "125", "num": "125", "x": 145, "y": 520, "color": "#E7E581", "textColor": "#000000" },
+    { "line": "139", "num": "139", "x": 850, "y": 528, "color": "#F4CEA1", "textColor": "#000000" }
+  ],
+  "viewport": {
+    "bounds": { "minX": 60, "maxX": 1180, "minY": 0, "maxY": 840 },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -81.5278,
+    "refLonEast": -81.2609,
+    "refXWest": 180,
+    "refXEast": 800,
+    "refLatNorth": 41.0706,
+    "refLatSouth": 40.7973,
+    "refYNorth": 60,
+    "refYSouth": 560
+  },
+  "stationIndex": [
+    {
+      "id": "5011",
+      "schematicId": "akron-metro-tc",
+      "name": "Akron METRO Transit Center",
+      "lat": 41.070599,
+      "lon": -81.522501,
+      "lines": ["081"],
+      "platformIds": ["5011"],
+      "departureRouteIds": ["081"]
+    },
+    {
+      "id": "5009",
+      "schematicId": "akron-canton-airport",
+      "name": "Akron-Canton Airport",
+      "lat": 40.915392,
+      "lon": -81.435625,
+      "lines": ["081"],
+      "platformIds": ["5009"],
+      "departureRouteIds": ["081"]
+    },
+    {
+      "id": "5004",
+      "schematicId": "alliance-tc",
+      "name": "Alliance Transit Center",
+      "lat": 40.923005,
+      "lon": -81.105209,
+      "lines": ["139"],
+      "platformIds": ["5004"],
+      "departureRouteIds": ["130", "131", "139"]
+    },
+    {
+      "id": "6757",
+      "schematicId": "amazon",
+      "name": "Amazon",
+      "lat": 40.846928,
+      "lon": -81.312373,
+      "lines": ["139"],
+      "platformIds": ["6757"],
+      "departureRouteIds": ["111", "139"]
+    },
+    {
+      "id": "5010",
+      "schematicId": "arlington-rd-akron",
+      "name": "Arlington Road",
+      "lat": 40.990872,
+      "lon": -81.491593,
+      "lines": ["081"],
+      "platformIds": ["5010"],
+      "departureRouteIds": ["081"]
+    },
+    {
+      "id": "5003",
+      "schematicId": "belden-village-tc",
+      "name": "Belden Village Transit Center",
+      "lat": 40.851247,
+      "lon": -81.422633,
+      "lines": ["081", "105", "125"],
+      "platformIds": ["5003"],
+      "departureRouteIds": ["045", "081", "105", "106", "121", "125"]
+    },
+    {
+      "id": "5122",
+      "schematicId": "canton-centre",
+      "name": "Canton Centre",
+      "lat": 40.796567,
+      "lon": -81.423215,
+      "lines": ["102"],
+      "platformIds": ["5122"],
+      "departureRouteIds": ["102"]
+    },
+    {
+      "id": "5001",
+      "schematicId": "cornerstone",
+      "name": "Cornerstone Transit Center",
+      "lat": 40.79727,
+      "lon": -81.370859,
+      "lines": ["081", "101", "102", "105", "114", "139"],
+      "platformIds": ["5001"],
+      "departureRouteIds": [
+        "081",
+        "101",
+        "102",
+        "103",
+        "105",
+        "106",
+        "107",
+        "108",
+        "110",
+        "111",
+        "113",
+        "114",
+        "117",
+        "118",
+        "119",
+        "139"
+      ]
+    },
+    {
+      "id": "fulton-rd-meijer",
+      "schematicId": "fulton-rd-meijer",
+      "name": "Fulton Rd Meijer",
+      "lat": 40.845818,
+      "lon": -81.441006,
+      "lines": ["125"],
+      "platformIds": ["6136", "6148"],
+      "departureRouteIds": ["125"]
+    },
+    {
+      "id": "6766",
+      "schematicId": "greentree-ave",
+      "name": "Greentree Ave SW",
+      "lat": 40.754677,
+      "lon": -81.402578,
+      "lines": ["114"],
+      "platformIds": ["6766"],
+      "departureRouteIds": ["114"]
+    },
+    {
+      "id": "5013",
+      "schematicId": "harmont-walmart",
+      "name": "Harmont Walmart",
+      "lat": 40.835253,
+      "lon": -81.327355,
+      "lines": ["101"],
+      "platformIds": ["5013"],
+      "departureRouteIds": ["101", "111"]
+    },
+    {
+      "id": "6496",
+      "schematicId": "louisville",
+      "name": "Louisville",
+      "lat": 40.837722,
+      "lon": -81.260861,
+      "lines": ["139"],
+      "platformIds": ["6496"],
+      "departureRouteIds": ["139"]
+    },
+    {
+      "id": "5002",
+      "schematicId": "massillon-tc",
+      "name": "Massillon Transit Center",
+      "lat": 40.797151,
+      "lon": -81.527763,
+      "lines": ["102", "125"],
+      "platformIds": ["5002"],
+      "departureRouteIds": ["102", "124", "125", "126", "128"]
+    },
+    {
+      "id": "ne-community-center",
+      "schematicId": "ne-community-center",
+      "name": "Northeast Community Center",
+      "lat": 40.822847,
+      "lon": -81.339604,
+      "lines": ["101"],
+      "platformIds": ["5028", "6602"],
+      "departureRouteIds": ["101"]
+    },
+    {
+      "id": "5753",
+      "schematicId": "southgate-plaza",
+      "name": "Southgate Plaza",
+      "lat": 40.76464,
+      "lon": -81.381551,
+      "lines": ["114"],
+      "platformIds": ["5753"],
+      "departureRouteIds": ["114"]
+    }
+  ]
+}

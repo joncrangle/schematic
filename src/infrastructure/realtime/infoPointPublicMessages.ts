@@ -71,6 +71,33 @@ function routeToken(value: unknown): string | undefined {
   return Number.isSafeInteger(value) ? String(value) : undefined;
 }
 
+/** A purely numeric route ID without its leading zeros, so `045` and `45` read as one route. */
+function numericRouteKey(id: string): string | undefined {
+  return /^\d+$/.test(id) ? id.replace(/^0+(?=\d)/, "") : undefined;
+}
+
+/** The seeded route IDs sharing each number, for an InfoPoint ID that drops a zero padding. */
+function routesByNumber(known: ReadonlySet<string>): ReadonlyMap<string, readonly string[]> {
+  const byNumber = new Map<string, string[]>();
+  for (const id of known) {
+    const key = numericRouteKey(id);
+    if (key !== undefined) byNumber.set(key, [...(byNumber.get(key) ?? []), id]);
+  }
+  return byNumber;
+}
+
+/** The seeded ID for a listed route: an exact match, else the one ID with the same number. */
+function seededRoute(
+  token: string | undefined,
+  known: ReadonlySet<string>,
+  byNumber: ReadonlyMap<string, readonly string[]>,
+): string | undefined {
+  if (token === undefined || known.has(token)) return token;
+  const key = numericRouteKey(token);
+  const sameNumber = key === undefined ? undefined : byNumber.get(key);
+  return sameNumber?.length === 1 ? sameNumber[0] : undefined;
+}
+
 /**
  * Every listed route, or undefined for the whole system: a message listing none,
  * or any route the static feed lacks, is never narrowed to the rest.
@@ -78,10 +105,11 @@ function routeToken(value: unknown): string | undefined {
 function mappedRoutes(
   listed: Message["Routes"],
   known: ReadonlySet<string> | undefined,
+  byNumber: ReadonlyMap<string, readonly string[]>,
 ): string[] | undefined {
   if (!listed?.length || !known) return undefined;
-  const routes = listed.map(routeToken);
-  return routes.every((route): route is string => route !== undefined && known.has(route))
+  const routes = listed.map((route) => seededRoute(routeToken(route), known, byNumber));
+  return routes.every((route): route is string => route !== undefined)
     ? [...new Set(routes)]
     : undefined;
 }
@@ -98,6 +126,7 @@ export function normalizeInfoPointPublicMessages(
   // No capture shows how a quiet board answers, so an empty list never proves one.
   let partial = messages.length === 0;
   const seen = new Map<string, number>();
+  const byNumber = routesByNumber(options.routeIds ?? new Set());
   const alerts = messages.map((message) => {
     const identity = String(message.MessageId).trim();
     if (!identity) throw new Error("InfoPoint message has no identity");
@@ -112,7 +141,7 @@ export function normalizeInfoPointPublicMessages(
     const detail = body && stripHtml(body) !== stripHtml(title) ? body : "";
     const description = [detail, message.URL?.trim()].filter(Boolean).join("\n\n");
     const { start, end, unreadable } = period(message, options.timeZone);
-    const routes = mappedRoutes(message.Routes, options.routeIds);
+    const routes = mappedRoutes(message.Routes, options.routeIds, byNumber);
     // Without static routes, a routed notice is wider than published until a later read.
     partial ||= unreadable || (!options.routeIds && !!message.Routes?.length);
     return {

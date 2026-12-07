@@ -352,6 +352,8 @@ import iowaCityTransitManifestRaw from "./us/ia/iowa-city-transit/manifest.json"
 import iowaCityTransitSchematicRaw from "./us/ia/iowa-city-transit/schematic.json";
 import coralvilleTransitManifestRaw from "./us/ia/coralville-transit/manifest.json";
 import coralvilleTransitSchematicRaw from "./us/ia/coralville-transit/schematic.json";
+import sartaManifestRaw from "./us/oh/sarta/manifest.json";
+import sartaSchematicRaw from "./us/oh/sarta/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -559,4 +561,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(coralvilleTransitManifestRaw, coralvilleTransitSchematicRaw),
   lazyDefinition(beloitTransitManifestRaw, beloitTransitSchematicRaw),
   lazyDefinition(fresnoAreaExpressManifestRaw, fresnoAreaExpressSchematicRaw),
+  lazyDefinition(sartaManifestRaw, sartaSchematicRaw),
 ];
