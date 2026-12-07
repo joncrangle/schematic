@@ -1,0 +1,190 @@
+{
+  "id": "sarta",
+  "name": "SARTA",
+  "shortName": "SARTA",
+  "serviceArea": "Canton, Massillon, Alliance and Stark County",
+  "brandColor": "#0073A8",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "oh"
+  },
+  "bounds": [
+    {
+      "minLat": 40.745,
+      "maxLat": 40.92,
+      "minLon": -81.5,
+      "maxLon": -81.15
+    },
+    {
+      "minLat": 40.75,
+      "maxLat": 40.84,
+      "minLon": -81.57,
+      "maxLon": -81.49
+    },
+    {
+      "minLat": 40.715,
+      "maxLat": 40.765,
+      "minLon": -81.53,
+      "maxLon": -81.49
+    },
+    {
+      "minLat": 40.885,
+      "maxLat": 40.945,
+      "minLon": -81.17,
+      "maxLon": -81.08
+    },
+    {
+      "minLat": 40.98,
+      "maxLat": 41.0,
+      "minLon": -81.505,
+      "maxLon": -81.48
+    },
+    {
+      "minLat": 41.06,
+      "maxLat": 41.08,
+      "minLon": -81.535,
+      "maxLon": -81.51
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Cornerstone Transit Center",
+      "lat": 40.79727,
+      "lon": -81.370859
+    },
+    {
+      "name": "Belden Village Transit Center",
+      "lat": 40.851247,
+      "lon": -81.422633
+    },
+    {
+      "name": "Massillon Transit Center",
+      "lat": 40.797151,
+      "lon": -81.527763
+    },
+    {
+      "name": "Alliance Transit Center",
+      "lat": 40.923005,
+      "lon": -81.105209
+    },
+    {
+      "name": "Akron METRO Transit Center",
+      "lat": 41.070599,
+      "lon": -81.522501
+    }
+  ],
+  "routeShortNames": {
+    "45": "45",
+    "81": "81"
+  },
+  "popularSurfaceRoutes": ["102", "110", "105", "107", "139", "81"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Stark Area Regional Transit Authority (SARTA)",
+    "url": "https://www.sartaonline.com/",
+    "license": "Published by SARTA. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "SARTA GTFS",
+        "url": "https://pinpoint.sartaonline.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "sarta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0073A8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://pinpoint.sartaonline.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://pinpoint.sartaonline.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "scheduleOnlyPredictions": "drop-untracked",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://pinpoint.sartaonline.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["081", "101", "102", "105", "114", "125", "139"],
+    "routeLineMap": {
+      "81": "081"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bsuspen(d|ds|ded|ding|sion|sions)\\b",
+            "\\bno(?!\\s+(?:(?:changes?|impacts?|interruptions?|disruptions?|effects?|delays?)|longer\\s+in)\\b)(?:\\s+[a-z-]+){0,2}\\s+service\\b(?!\\s+(?:changes?|impacts?)\\b)",
+            "\\bno(?:(?:\\s*[,&/]\\s*|\\s+)(?:(?:routes?|rte?s?\\.?)|bus(?:es)?|trips?|fixed(?:[\\s-](?:routes?|rte?s?\\.?))?|paratransit|transit|lift|microtransit|monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekday|weekend|holiday|evening|night|morning|regular|scheduled|and|or|nor|\\d{1,3}))+\\s+services?\\b(?!\\s+(?:changes?|impacts?)\\b)",
+            "\\bno\\s+(?:routes?|rte?s?\\.?)\\s+\\d{1,3}(?:\\s+(?!(?:changes?|impacts?)\\b)[a-z-]+){1,4}\\s+service\\b",
+            "\\bno\\s+buses\\b(?!\\s+(?:will\\s+(?:serve|use|travel|stop)\\b|at\\b|(?:on|along|down)\\s+(?:(?!(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|christmas|thanksgiving|new|holidays?|any|all|icy|flooded|and|or|until|due|from|for|because|while|when|routes?)\\b)(?:(?:[nsew]|dr|st|mt|jr)\\.|[a-z0-9'’-]+)\\s+){0,4}?(?:st|street|ave?|avenue|rd|road|dr|drive|blvd|boulevard|way|ln|lane|hwy|highway|pkwy|parkway|loop|circle|ct|court|pl|place)\\b))",
+            "\\b(?:(?:routes?|rte?s?\\.?)|service|buses|bus(?!\\s+stops?\\b)|trips?)(?:\\s+(?!(?:detour(?:s|ed|ing)?|closures?|construction|roadwork|work|fares?|meetings?)\\b)(?!stops?\\s+(?:at|on|#|\\d))[a-z0-9-]+){0,6}\\s+(?:cancell?ed|discontinued|halted)\\b",
+            "\\b(?:routes?|rte?s?\\.?)\\s+\\d{1,3}(?:(?:\\s*[,&/]\\s*|\\s+(?:and|or)\\s+)(?:(?:and\\s+|or\\s+|&\\s*))?(?:(?:routes?|rte?s?\\.?)\\s+)?\\d{1,3})*(?:\\s*[,:-])?(?:\\s+(?!(?:detours?|closures?|fares?|stops?)\\b)[a-z-]+){0,5}\\s+(?:cancell?ed|discontinued|halted)\\b",
+            "\\bcancell?(?:ed|ation|ations)(?:\\s*[:-])?(?:\\s+of)?(?:\\s+(?!(?:detours?|closures?)\\b)[a-z0-9-]+){0,2}\\s+(?:(?:routes?|rte?s?\\.?)|service|trips?)\\b",
+            "\\b(?:(?:routes?|rte?s?\\.?)(?:\\s+\\d{1,3})?|trips?|service)\\s+cancell?ations?\\b",
+            "(?:\\bnot|n['’]t|\\bwont)(?:\\s+be)?\\s+(?:run|running|operate|operating)\\b(?!\\s+(?:on|along|down)\\s+(?:(?!(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|christmas|thanksgiving|new|holidays?|any|all|icy|flooded|and|or|until|due|from|for|because|while|when|routes?)\\b)(?:(?:[nsew]|dr|st|mt|jr)\\.|[a-z0-9'’-]+)\\s+){0,4}?(?:st|street|ave?|avenue|rd|road|dr|drive|blvd|boulevard|way|ln|lane|hwy|highway|pkwy|parkway|loop|circle|ct|court|pl|place)\\b)",
+            "(?<!\\bstops?(?:\\s*#?\\s*\\d+[a-z]?)?(?:\\s+(?:at|on)(?:\\s+(?!routes?\\b)[a-z0-9'’&@-]+){1,5}?)?(?:\\s+(?:is|are|will|be|was|were|has|have|been|being|temporarily|now|currently))*\\s*)(?:\\bout of|\\bno longer in|(?:\\bnot|n['’]t)(?:\\s+be)?\\s+in)\\s+service\\b",
+            "\\b(?:(?:routes?|rte?s?\\.?)(?:\\s+\\d{1,3})?|services?|system|buses|transit|sarta)(?:\\s+(?:is|are|will|be|has|have|been|being|remains?|temporarily|now))*\\s+shut(?:s|ting)?[\\s-]?downs?\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

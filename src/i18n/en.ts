@@ -301,6 +301,7 @@ export const en = {
   Michigan: "Michigan",
   Iowa: "Iowa",
   Missouri: "Missouri",
+  Ohio: "Ohio",
   "Service information": "Service information",
   "Close service information": "Close service information",
   "Transit networks": "Transit networks",

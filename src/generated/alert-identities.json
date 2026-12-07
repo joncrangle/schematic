@@ -9419,6 +9419,14 @@
         }
       }
     },
+    "sarta": {
+      "sourceHash": "35bfcb943ab0bca38e21a2c87aaea5f0e99e0f4454701cd35c2db65b07b91dc0",
+      "generation": "09b24a1da8bed9b39f127d80f857d1219c75145536b5162d1a990d9107abfaab",
+      "scope": {
+        "hash": "97ff5e0beefb8298c57773b74d4f94bd35e082eb88ad52ea06d2dd7c62e81988",
+        "bytes": 22338
+      }
+    },
     "saskatoon-transit": {
       "sourceHash": "708615afb2136dc02fbaad5b5b99f30fcbd1d181b72918ce25a6d289d76e4c22",
       "generation": "56a9dda07d674a8012be31980d3d332d31527b07df6e5288d7c81bd0c6ca1f1c",

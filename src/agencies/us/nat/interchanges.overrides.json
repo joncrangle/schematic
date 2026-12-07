@@ -449,6 +449,7 @@
     }
   ],
   "isolated": [
+    { "agencyId": "amtrak", "stationName": "Alliance Amtrak" },
     { "agencyId": "flixbus-us", "stationName": "Orlando (The Florida Mall)" },
     { "agencyId": "flixbus-us", "stationName": "Orlando", "stationId": "orlando" },
     {
