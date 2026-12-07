@@ -1,0 +1,165 @@
+{
+  "id": "corvallis-transit",
+  "name": "Corvallis Transit System",
+  "shortName": "CTS",
+  "serviceArea": "Corvallis, Oregon",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 44.5299,
+      "maxLat": 44.565,
+      "minLon": -123.3257,
+      "maxLon": -123.2334
+    },
+    {
+      "minLat": 44.5652,
+      "maxLat": 44.6159,
+      "minLon": -123.3257,
+      "maxLon": -123.2334
+    },
+    {
+      "minLat": 44.565,
+      "maxLat": 44.5652,
+      "minLon": -123.3257,
+      "maxLon": -123.2736
+    },
+    {
+      "minLat": 44.565,
+      "maxLat": 44.5652,
+      "minLon": -123.2734,
+      "maxLon": -123.2334
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Center",
+      "lat": 44.564985,
+      "lon": -123.264056
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "6", "7", "8"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Corvallis Transit System (City of Corvallis) and Connexionz",
+    "url": "https://www.corvallisoregon.gov/cts",
+    "license": "Published by the City of Corvallis (Corvallis Transit System) and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Corvallis Transit System GTFS",
+        "url": "https://www.corvallistransit.com/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "corvallis-transit-gtfs.zip"
+      }
+    ],
+    "excludedRouteIds": ["9"],
+    "defaultColor": "#1C4295",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www.corvallistransit.com/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://www.corvallistransit.com/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www.corvallistransit.com/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.corvallistransit.com/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "8"],
+    "rules": [
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

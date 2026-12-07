@@ -772,6 +772,75 @@
         "R10": ["11"]
       }
     },
+    "corvallis-transit": {
+      "sourceHash": "038ffaf3409a95e105b1d5dcf6f698e9c222a3bd5dbbadb5d10e8f998d49d061",
+      "serviceDates": {
+        "from": "20260921",
+        "to": "20271231"
+      },
+      "routes": {
+        "1": [
+          {
+            "hash": "dafa266e52e9ef16e92cc70aded242b1f54a65fe17141d47e200e9e6e41e8565",
+            "bytes": 58400
+          }
+        ],
+        "2": [
+          {
+            "hash": "e20df3b20e53793264a112cd66e55df9093d71778f7b5738286ec695d2fd35e5",
+            "bytes": 51348
+          }
+        ],
+        "3": [
+          {
+            "hash": "70737ce224b7e64d0c36344f3db2be638c233ff37d62932c718c45b068560279",
+            "bytes": 59092
+          }
+        ],
+        "4": [
+          {
+            "hash": "96cd191a6d6850ce63941bed9157e406ec9aa72ec52cbd1a4fb38ffce4c7626d",
+            "bytes": 47445
+          }
+        ],
+        "5": [
+          {
+            "hash": "c77343720822b8ff946c9afd43172513e398d517e54d645e7cd45f71ee1ebf87",
+            "bytes": 58935
+          }
+        ],
+        "6": [
+          {
+            "hash": "6869d9d43219341ce28651579d8dfd33d581261cc0648a7e9e55194b365c66bf",
+            "bytes": 60690
+          }
+        ],
+        "7": [
+          {
+            "hash": "5bdf0556314396db4f21b2e1f5afb38dbbe79bc6f79b6f3ad1696d250afea8f3",
+            "bytes": 46009
+          }
+        ],
+        "8": [
+          {
+            "hash": "d40de35b488acaa7bcda614098c26883908a13b245a9531a37a3a7da233d52da",
+            "bytes": 33371
+          }
+        ],
+        "50": [
+          {
+            "hash": "1e040d70f8e33a3d324b0cd3849e3be645e210cea0a9b6320c85ffdaae2e93fc",
+            "bytes": 2711
+          }
+        ],
+        "PK1": [
+          {
+            "hash": "2c7e57b3c1d9976bfb7eeff13809ba6cd344fe9480a04de0f14f3e83500fb52c",
+            "bytes": 15568
+          }
+        ]
+      }
+    },
     "culver-citybus": {
       "sourceHash": "130ae0ac7d4b15fe4d57a33c232289cb40fb55cf158be616427cfd5efac66081",
       "serviceDates": {

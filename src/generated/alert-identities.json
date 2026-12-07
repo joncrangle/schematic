@@ -2137,6 +2137,140 @@
         }
       }
     },
+    "corvallis-transit": {
+      "sourceHash": "038ffaf3409a95e105b1d5dcf6f698e9c222a3bd5dbbadb5d10e8f998d49d061",
+      "generation": "087941026b91879040ee4f6bdf307f33e0ac30df620cba015fc95ab455265477",
+      "trips": {
+        "0": {
+          "hash": "5a257f3d009a819ed59174bf2737a846144edec301be6190728c7e178eeb4ad5",
+          "bytes": 185
+        },
+        "1": {
+          "hash": "4a5c8d50a7fc3f04304bb37ffdea1193a28a0c8c6efaf0961fe23c5f80b462d3",
+          "bytes": 203
+        },
+        "2": {
+          "hash": "d5689d272b4566ade00a5f4b0d9b2f6e502e04ee92056ebf83616915ca812f3e",
+          "bytes": 225
+        },
+        "3": {
+          "hash": "a8d5f637f0c7a1bcef47901193855436a8aa5b389fccf11aa2607ad365235ab4",
+          "bytes": 217
+        },
+        "4": {
+          "hash": "0992509fe460b5bf1dd6673249783f58b26f796f9eaddf2efc3706b9fbeb214a",
+          "bytes": 161
+        },
+        "5": {
+          "hash": "7a64fae099202f98a8caed283ee9d62901a4395366e8f7e96c2e12166f4fb539",
+          "bytes": 209
+        },
+        "6": {
+          "hash": "12c8daf5126f14ea9896c3921e7adb3ea045251df7f0f73905bff4c52263cbd1",
+          "bytes": 161
+        },
+        "7": {
+          "hash": "af66e436826d66085cfe04414724805e46c297b6aeb17bad22071974e131b74a",
+          "bytes": 170
+        },
+        "8": {
+          "hash": "537fda45d4e2aec2e9f9144fce95d1547fca04a40b57fc628d17bae938e20bda",
+          "bytes": 203
+        },
+        "9": {
+          "hash": "9b84b65af89c7b26f0377ba0ffa13190812c8ed519828e628fdb9087a0526f4e",
+          "bytes": 217
+        },
+        "10": {
+          "hash": "77e7aaf91a578f4f2c35c42cec9352d03148f8f23c0a48357b32b4f72eda50c9",
+          "bytes": 197
+        },
+        "11": {
+          "hash": "fd871896bc4d6326d6e62f7e3bb778919dfe44a91e0cd8222f42028b798d0552",
+          "bytes": 186
+        },
+        "12": {
+          "hash": "00351ab8e6a2c5d3ed883bf4820831432494a8088553d1aa31c94f1ef439cfc5",
+          "bytes": 208
+        },
+        "13": {
+          "hash": "b17320bbd562f56adf682e828744b571e49bfd889cae471042c664841ba7b6aa",
+          "bytes": 167
+        },
+        "14": {
+          "hash": "aa48d704841d420a7026def8ec46e03760e4bd43b79709f4e53835fbb1ef2c77",
+          "bytes": 179
+        },
+        "15": {
+          "hash": "0c53b9204cf6ea3d07e49f6bef97942434513739f1bb1275e82c0ea335943748",
+          "bytes": 212
+        },
+        "16": {
+          "hash": "6bd0de0cfbad3f2475d807a281431d5fd85736962d5e311ed07b30642fb37f99",
+          "bytes": 229
+        },
+        "17": {
+          "hash": "f88d643ed731d11443bdf8d338f30ba74ec57e0bf74d3c8566d8406fedd076fc",
+          "bytes": 246
+        },
+        "18": {
+          "hash": "7eaa4379a325c27c7fad1c6cd896d04b88622f4d5d55a3a5267cddce5feba993",
+          "bytes": 205
+        },
+        "19": {
+          "hash": "6273cfe5939184aa54f6253af0f30093e3d611e9b3f30f83e449ff2939c26e8d",
+          "bytes": 207
+        },
+        "20": {
+          "hash": "a9c6df6ec3ff148d2c0efbb6735df16a9b6084a8a81ec90ce8435d33600616f6",
+          "bytes": 193
+        },
+        "21": {
+          "hash": "e986f9cf1c047b63bda608dfb7dca5f8323388e1acc9ef3384702edf69767fa3",
+          "bytes": 213
+        },
+        "22": {
+          "hash": "c74f2e44cae310c531e4ffa658b434a76938cf3852165da348dd3f8525cc3cfc",
+          "bytes": 197
+        },
+        "23": {
+          "hash": "6a5c77cc2f02adbc9b4d23224a3c581bc31146ee9561e740beed13d4b136f4fa",
+          "bytes": 178
+        },
+        "24": {
+          "hash": "01ebb07a1a25876ca210a1b5af821feda79d95bdf48da7ecd932a3ef972e7c38",
+          "bytes": 164
+        },
+        "25": {
+          "hash": "7088f4cb321bd6a9c8f6471f2c7db83f6493b93ad7391c21a5c74791094db7c1",
+          "bytes": 184
+        },
+        "26": {
+          "hash": "67abeb68f987b18afcd2d14c596f1ad7daf70f1805bf972aa625fd7c528414cd",
+          "bytes": 190
+        },
+        "27": {
+          "hash": "c48d43da33674708c33d7b8f59faf463ca8bff318f43ee63c538fbee44df7f32",
+          "bytes": 189
+        },
+        "28": {
+          "hash": "eed71caaf01416ba950099fdb45b91e2e0d147d09027053f97682e4df3c7b20c",
+          "bytes": 226
+        },
+        "29": {
+          "hash": "e827be1307bb08859e8125285d0703bbe1f82eef52402b108faa5f9282318c52",
+          "bytes": 209
+        },
+        "30": {
+          "hash": "c314607ee13d719f41851f8f9400949ce02f352ea0971d8828655fb7cee6a733",
+          "bytes": 191
+        },
+        "31": {
+          "hash": "1daa656724e6168dc0c15b66d9c370d68af3690647e64f6ce000734070d63522",
+          "bytes": 215
+        }
+      }
+    },
     "cowichan-valley": {
       "sourceHash": "15fa155c91bd4c59ecc0225f0e540f935f91eed6ba562283866e7bf61b6a8d2d",
       "generation": "c7f90491271c7bafe4aa9dfd687b90fcf67e9933a7d29987603dd087a67571e6",

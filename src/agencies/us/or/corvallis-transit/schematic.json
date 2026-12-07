@@ -1,0 +1,1454 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1400,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#04ADEC",
+      "points": [
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 620,
+          "y": 760
+        },
+        {
+          "x": 620,
+          "y": 680
+        },
+        {
+          "x": 480,
+          "y": 680
+        },
+        {
+          "x": 480,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 480,
+          "y": 440
+        },
+        {
+          "x": 480,
+          "y": 680
+        },
+        {
+          "x": 620,
+          "y": 680
+        },
+        {
+          "x": 620,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#8B2994",
+      "points": [
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 920,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 1040,
+          "y": 720
+        },
+        {
+          "x": 1040,
+          "y": 340
+        },
+        {
+          "x": 1100,
+          "y": 340
+        },
+        {
+          "x": 1040,
+          "y": 340
+        },
+        {
+          "x": 1040,
+          "y": 720
+        },
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 920,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#F46623",
+      "points": [
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 820,
+          "y": 760
+        },
+        {
+          "x": 820,
+          "y": 860
+        },
+        {
+          "x": 620,
+          "y": 860
+        },
+        {
+          "x": 480,
+          "y": 860
+        },
+        {
+          "x": 400,
+          "y": 940
+        },
+        {
+          "x": 320,
+          "y": 1020
+        },
+        {
+          "x": 200,
+          "y": 1020
+        },
+        {
+          "x": 320,
+          "y": 1020
+        },
+        {
+          "x": 400,
+          "y": 940
+        },
+        {
+          "x": 480,
+          "y": 860
+        },
+        {
+          "x": 620,
+          "y": 860
+        },
+        {
+          "x": 620,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#8DC53F",
+      "points": [
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 960,
+          "y": 720
+        },
+        {
+          "x": 960,
+          "y": 420
+        },
+        {
+          "x": 1200,
+          "y": 420
+        },
+        {
+          "x": 1200,
+          "y": 340
+        },
+        {
+          "x": 960,
+          "y": 340
+        },
+        {
+          "x": 960,
+          "y": 420
+        },
+        {
+          "x": 960,
+          "y": 720
+        },
+        {
+          "x": 1000,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#BB56A4",
+      "points": [
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 720,
+          "y": 760
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 840,
+          "y": 440
+        },
+        {
+          "x": 840,
+          "y": 540
+        },
+        {
+          "x": 720,
+          "y": 540
+        },
+        {
+          "x": 720,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#1C4295",
+      "points": [
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 1160
+        },
+        {
+          "x": 1040,
+          "y": 1200
+        },
+        {
+          "x": 1100,
+          "y": 1200
+        },
+        {
+          "x": 1100,
+          "y": 900
+        },
+        {
+          "x": 1060,
+          "y": 860
+        },
+        {
+          "x": 820,
+          "y": 860
+        },
+        {
+          "x": 820,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7",
+      "color": "#D41A24",
+      "points": [
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 620,
+          "y": 760
+        },
+        {
+          "x": 620,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 540
+        },
+        {
+          "x": 1140,
+          "y": 540
+        },
+        {
+          "x": 720,
+          "y": 540
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 620,
+          "y": 440
+        },
+        {
+          "x": 620,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8",
+      "color": "#048643",
+      "points": [
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 820,
+          "y": 760
+        },
+        {
+          "x": 820,
+          "y": 860
+        },
+        {
+          "x": 620,
+          "y": 860
+        },
+        {
+          "x": 480,
+          "y": 860
+        },
+        {
+          "x": 400,
+          "y": 940
+        },
+        {
+          "x": 320,
+          "y": 1020
+        },
+        {
+          "x": 260,
+          "y": 960
+        },
+        {
+          "x": 260,
+          "y": 900
+        },
+        {
+          "x": 260,
+          "y": 960
+        },
+        {
+          "x": 320,
+          "y": 1020
+        },
+        {
+          "x": 400,
+          "y": 940
+        },
+        {
+          "x": 480,
+          "y": 860
+        },
+        {
+          "x": 620,
+          "y": 860
+        },
+        {
+          "x": 620,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 760
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "x": 1000,
+      "y": 760,
+      "lines": ["1", "2", "3", "4", "5", "6", "7", "8"],
+      "label": {
+        "x": 1030,
+        "y": 764,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jefferson-ave-8th-st",
+      "name": "Jefferson Ave & 8th St",
+      "x": 920,
+      "y": 760,
+      "lines": ["1", "2", "3", "5", "6", "7", "8"],
+      "label": {
+        "x": 920,
+        "y": 794,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "osu-15th-st",
+      "name": "OSU · 15th St",
+      "x": 820,
+      "y": 760,
+      "lines": ["3", "6", "8"],
+      "label": {
+        "x": 820,
+        "y": 730,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "monroe-ave-kings-blvd",
+      "name": "Monroe Ave & Kings Blvd",
+      "x": 720,
+      "y": 760,
+      "lines": ["1", "3", "5", "7", "8"],
+      "label": {
+        "x": 720,
+        "y": 794,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "osu-26th-st",
+      "name": "OSU · 26th St",
+      "x": 620,
+      "y": 760,
+      "lines": ["1", "3", "7", "8"],
+      "label": {
+        "x": 590,
+        "y": 764,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "harrison-blvd-circle-blvd",
+      "name": "Harrison Blvd & Circle Blvd",
+      "x": 480,
+      "y": 680,
+      "lines": ["1"],
+      "label": {
+        "x": 450,
+        "y": 684,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "the-domain",
+      "name": "The Domain",
+      "x": 480,
+      "y": 600,
+      "lines": ["1"],
+      "label": {
+        "x": 450,
+        "y": 604,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "witham-hill-dr-circle-blvd",
+      "name": "Witham Hill Dr & Circle Blvd",
+      "x": 480,
+      "y": 520,
+      "lines": ["1"],
+      "label": {
+        "x": 450,
+        "y": 524,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walnut-blvd-witham-hill-dr",
+      "name": "Walnut Blvd & Witham Hill Dr",
+      "x": 480,
+      "y": 440,
+      "lines": ["1"],
+      "label": {
+        "x": 450,
+        "y": 444,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walnut-blvd-29th-st",
+      "name": "Walnut & 29th St",
+      "x": 620,
+      "y": 440,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 620,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "timberhill-shopping-center",
+      "name": "Timberhill Shopping Center",
+      "x": 720,
+      "y": 440,
+      "lines": ["1", "5", "7"],
+      "label": {
+        "x": 740,
+        "y": 408,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "29th-st-circle-blvd",
+      "name": "29th & Circle",
+      "x": 620,
+      "y": 560,
+      "lines": ["7"],
+      "label": {
+        "x": 590,
+        "y": 564,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kings-blvd-circle-blvd",
+      "name": "Kings & Circle",
+      "x": 720,
+      "y": 540,
+      "lines": ["5", "7"],
+      "label": {
+        "x": 735,
+        "y": 574,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "circle-blvd-17th-st",
+      "name": "Circle & 17th",
+      "x": 840,
+      "y": 540,
+      "lines": ["5", "7"],
+      "label": {
+        "x": 850,
+        "y": 510,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "highland-dr-circle-blvd",
+      "name": "Highland & Circle",
+      "x": 960,
+      "y": 540,
+      "lines": ["4", "7"],
+      "label": {
+        "x": 940,
+        "y": 574,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "9th-st-circle-blvd",
+      "name": "9th & Circle",
+      "x": 1040,
+      "y": 540,
+      "lines": ["2", "7"],
+      "label": {
+        "x": 1070,
+        "y": 574,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hewlett-packard",
+      "name": "Hewlett-Packard",
+      "x": 1140,
+      "y": 540,
+      "lines": ["7"],
+      "label": {
+        "x": 1170,
+        "y": 544,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "5th-st-buchanan-ave",
+      "name": "5th St & Buchanan Ave",
+      "x": 960,
+      "y": 640,
+      "lines": ["4"],
+      "label": {
+        "x": 930,
+        "y": 644,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "9th-st-buchanan-ave",
+      "name": "9th St & Buchanan Ave",
+      "x": 1040,
+      "y": 640,
+      "lines": ["2"],
+      "label": {
+        "x": 1070,
+        "y": 644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "9th-st-walnut-blvd",
+      "name": "9th St & Walnut Blvd",
+      "x": 1040,
+      "y": 420,
+      "lines": ["2", "4"],
+      "label": {
+        "x": 1070,
+        "y": 454,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "conifer-blvd",
+      "name": "Conifer Blvd",
+      "x": 1200,
+      "y": 420,
+      "lines": ["4"],
+      "label": {
+        "x": 1230,
+        "y": 424,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "samaritan-hospital",
+      "name": "Samaritan Hospital",
+      "x": 1100,
+      "y": 340,
+      "lines": ["2", "4"],
+      "label": {
+        "x": 1100,
+        "y": 310,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "4th-st-western-blvd",
+      "name": "4th St & Western Blvd",
+      "x": 1000,
+      "y": 860,
+      "lines": ["6"],
+      "label": {
+        "x": 970,
+        "y": 834,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "3rd-st-richland-ave",
+      "name": "3rd St & Richland Ave",
+      "x": 1000,
+      "y": 1000,
+      "lines": ["6"],
+      "label": {
+        "x": 970,
+        "y": 1004,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "goodnight-ave-glenn-st",
+      "name": "Goodnight Ave & Glenn St",
+      "x": 1000,
+      "y": 1100,
+      "lines": ["6"],
+      "label": {
+        "x": 970,
+        "y": 1104,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "midvale-dr-rivergreen-ave",
+      "name": "Midvale Dr & Rivergreen Ave",
+      "x": 1100,
+      "y": 1200,
+      "lines": ["6"],
+      "label": {
+        "x": 1130,
+        "y": 1204,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ryan-st-powell-ave",
+      "name": "Ryan St & Powell Ave",
+      "x": 1100,
+      "y": 1050,
+      "lines": ["6"],
+      "label": {
+        "x": 1130,
+        "y": 1054,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bethel-st-lilly-ave",
+      "name": "Bethel St & Lilly Ave",
+      "x": 1100,
+      "y": 950,
+      "lines": ["6"],
+      "label": {
+        "x": 1130,
+        "y": 954,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "15th-st-western-blvd",
+      "name": "15th St & Western Blvd",
+      "x": 820,
+      "y": 860,
+      "lines": ["3", "6", "8"],
+      "label": {
+        "x": 820,
+        "y": 894,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "western-blvd-26th-st",
+      "name": "Western Blvd & 26th St",
+      "x": 620,
+      "y": 860,
+      "lines": ["3", "8"],
+      "label": {
+        "x": 620,
+        "y": 894,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "western-blvd-35th-st",
+      "name": "Western Blvd & 35th St",
+      "x": 480,
+      "y": 860,
+      "lines": ["3", "8"],
+      "label": {
+        "x": 480,
+        "y": 826,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "technology-loop-research-way",
+      "name": "Technology Loop",
+      "x": 400,
+      "y": 940,
+      "lines": ["3", "8"],
+      "label": {
+        "x": 370,
+        "y": 944,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "philomath-blvd-53rd-st",
+      "name": "Philomath Blvd & 53rd St",
+      "x": 320,
+      "y": 1020,
+      "lines": ["3", "8"],
+      "label": {
+        "x": 335,
+        "y": 1054,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bimart",
+      "name": "BiMart",
+      "x": 200,
+      "y": 1020,
+      "lines": ["3"],
+      "label": {
+        "x": 200,
+        "y": 1054,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grand-oaks",
+      "name": "Grand Oaks",
+      "x": 260,
+      "y": 900,
+      "lines": ["8"],
+      "label": {
+        "x": 230,
+        "y": 904,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "downtown-transit-center",
+      "jefferson-ave-8th-st",
+      "monroe-ave-kings-blvd",
+      "osu-26th-st",
+      "harrison-blvd-circle-blvd",
+      "the-domain",
+      "witham-hill-dr-circle-blvd",
+      "walnut-blvd-witham-hill-dr",
+      "walnut-blvd-29th-st",
+      "timberhill-shopping-center"
+    ],
+    "2": [
+      "downtown-transit-center",
+      "jefferson-ave-8th-st",
+      "9th-st-buchanan-ave",
+      "9th-st-circle-blvd",
+      "9th-st-walnut-blvd",
+      "samaritan-hospital"
+    ],
+    "3": [
+      "downtown-transit-center",
+      "jefferson-ave-8th-st",
+      "osu-15th-st",
+      "15th-st-western-blvd",
+      "western-blvd-26th-st",
+      "western-blvd-35th-st",
+      "technology-loop-research-way",
+      "philomath-blvd-53rd-st",
+      "bimart",
+      "osu-26th-st",
+      "monroe-ave-kings-blvd"
+    ],
+    "4": [
+      "downtown-transit-center",
+      "5th-st-buchanan-ave",
+      "highland-dr-circle-blvd",
+      "9th-st-walnut-blvd",
+      "conifer-blvd",
+      "samaritan-hospital"
+    ],
+    "5": [
+      "downtown-transit-center",
+      "jefferson-ave-8th-st",
+      "monroe-ave-kings-blvd",
+      "kings-blvd-circle-blvd",
+      "timberhill-shopping-center",
+      "circle-blvd-17th-st"
+    ],
+    "6": [
+      "downtown-transit-center",
+      "4th-st-western-blvd",
+      "3rd-st-richland-ave",
+      "goodnight-ave-glenn-st",
+      "midvale-dr-rivergreen-ave",
+      "ryan-st-powell-ave",
+      "bethel-st-lilly-ave",
+      "15th-st-western-blvd",
+      "osu-15th-st",
+      "jefferson-ave-8th-st"
+    ],
+    "7": [
+      "downtown-transit-center",
+      "jefferson-ave-8th-st",
+      "monroe-ave-kings-blvd",
+      "osu-26th-st",
+      "29th-st-circle-blvd",
+      "walnut-blvd-29th-st",
+      "timberhill-shopping-center",
+      "kings-blvd-circle-blvd",
+      "circle-blvd-17th-st",
+      "highland-dr-circle-blvd",
+      "9th-st-circle-blvd",
+      "hewlett-packard"
+    ],
+    "8": [
+      "downtown-transit-center",
+      "jefferson-ave-8th-st",
+      "osu-15th-st",
+      "15th-st-western-blvd",
+      "western-blvd-26th-st",
+      "western-blvd-35th-st",
+      "technology-loop-research-way",
+      "philomath-blvd-53rd-st",
+      "grand-oaks",
+      "osu-26th-st",
+      "monroe-ave-kings-blvd"
+    ]
+  },
+  "stationAliases": {
+    "id:359": "downtown-transit-center",
+    "id:317": "downtown-transit-center",
+    "id:418": "downtown-transit-center",
+    "id:419": "downtown-transit-center",
+    "id:189": "jefferson-ave-8th-st",
+    "id:13": "jefferson-ave-8th-st",
+    "id:193": "osu-15th-st",
+    "id:192": "osu-15th-st",
+    "id:277": "monroe-ave-kings-blvd",
+    "id:311": "monroe-ave-kings-blvd",
+    "id:335": "monroe-ave-kings-blvd",
+    "id:278": "osu-26th-st",
+    "id:310": "osu-26th-st",
+    "id:309": "osu-26th-st",
+    "id:96": "osu-26th-st",
+    "id:285": "harrison-blvd-circle-blvd",
+    "id:442": "harrison-blvd-circle-blvd",
+    "id:420": "the-domain",
+    "id:391": "the-domain",
+    "id:339": "witham-hill-dr-circle-blvd",
+    "id:390": "witham-hill-dr-circle-blvd",
+    "id:33": "walnut-blvd-witham-hill-dr",
+    "id:245": "walnut-blvd-witham-hill-dr",
+    "id:39": "walnut-blvd-29th-st",
+    "id:29": "walnut-blvd-29th-st",
+    "id:319": "timberhill-shopping-center",
+    "id:318": "timberhill-shopping-center",
+    "id:41": "timberhill-shopping-center",
+    "id:372": "timberhill-shopping-center",
+    "id:371": "timberhill-shopping-center",
+    "id:399": "29th-st-circle-blvd",
+    "id:86": "29th-st-circle-blvd",
+    "id:397": "29th-st-circle-blvd",
+    "id:334": "kings-blvd-circle-blvd",
+    "id:320": "kings-blvd-circle-blvd",
+    "id:82": "kings-blvd-circle-blvd",
+    "id:77": "circle-blvd-17th-st",
+    "id:83": "circle-blvd-17th-st",
+    "id:49": "highland-dr-circle-blvd",
+    "id:66": "highland-dr-circle-blvd",
+    "id:247": "9th-st-circle-blvd",
+    "id:7": "9th-st-circle-blvd",
+    "id:73": "9th-st-circle-blvd",
+    "id:105": "hewlett-packard",
+    "id:354": "hewlett-packard",
+    "id:210": "5th-st-buchanan-ave",
+    "id:115": "5th-st-buchanan-ave",
+    "id:114": "5th-st-buchanan-ave",
+    "id:113": "5th-st-buchanan-ave",
+    "id:11": "9th-st-buchanan-ave",
+    "id:249": "9th-st-walnut-blvd",
+    "id:21": "9th-st-walnut-blvd",
+    "id:46": "9th-st-walnut-blvd",
+    "id:252": "conifer-blvd",
+    "id:257": "samaritan-hospital",
+    "id:259": "samaritan-hospital",
+    "id:182": "samaritan-hospital",
+    "id:250": "samaritan-hospital",
+    "id:5": "samaritan-hospital",
+    "id:176": "samaritan-hospital",
+    "id:181": "samaritan-hospital",
+    "id:121": "4th-st-western-blvd",
+    "id:149": "4th-st-western-blvd",
+    "id:128": "3rd-st-richland-ave",
+    "id:138": "goodnight-ave-glenn-st",
+    "id:133": "midvale-dr-rivergreen-ave",
+    "id:130": "midvale-dr-rivergreen-ave",
+    "id:141": "ryan-st-powell-ave",
+    "id:145": "bethel-st-lilly-ave",
+    "id:196": "15th-st-western-blvd",
+    "id:152": "15th-st-western-blvd",
+    "id:153": "western-blvd-26th-st",
+    "id:93": "western-blvd-26th-st",
+    "id:157": "western-blvd-35th-st",
+    "id:167": "western-blvd-35th-st",
+    "id:201": "technology-loop-research-way",
+    "id:384": "technology-loop-research-way",
+    "id:199": "philomath-blvd-53rd-st",
+    "id:200": "philomath-blvd-53rd-st",
+    "id:304": "bimart",
+    "id:237": "grand-oaks",
+    "id:234": "grand-oaks",
+    "id:235": "grand-oaks",
+    "id:236": "grand-oaks"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 445,
+      "y": 560,
+      "color": "#04ADEC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1075,
+      "y": 690,
+      "color": "#8B2994",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 260,
+      "y": 1058,
+      "color": "#F46623",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 925,
+      "y": 690,
+      "color": "#8DC53F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 755,
+      "y": 650,
+      "color": "#BB56A4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 965,
+      "y": 1050,
+      "color": "#1C4295",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 655,
+      "y": 620,
+      "color": "#D41A24",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 222,
+      "y": 945,
+      "color": "#048643",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 120,
+      "maxX": 1330,
+      "minY": 260,
+      "maxY": 1260
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -123.3119,
+    "refLonEast": -123.2437,
+    "refXWest": 200,
+    "refXEast": 1140,
+    "refLatNorth": 44.6033,
+    "refLatSouth": 44.5332,
+    "refYNorth": 340,
+    "refYSouth": 1200
+  },
+  "stationIndex": [
+    {
+      "id": "15th-st-western-blvd",
+      "schematicId": "15th-st-western-blvd",
+      "name": "15th St & Western Blvd",
+      "lat": 44.559789,
+      "lon": -123.275398,
+      "lines": ["3", "6", "8"],
+      "platformIds": ["152", "196"],
+      "departureRouteIds": ["3", "6", "8"]
+    },
+    {
+      "id": "29th-st-circle-blvd",
+      "schematicId": "29th-st-circle-blvd",
+      "name": "29th & Circle",
+      "lat": 44.588637,
+      "lon": -123.283135,
+      "lines": ["7"],
+      "platformIds": ["397", "399", "86"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "128",
+      "schematicId": "3rd-st-richland-ave",
+      "name": "3rd St & Richland Ave",
+      "lat": 44.541733,
+      "lon": -123.266311,
+      "lines": ["6"],
+      "platformIds": ["128"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "4th-st-western-blvd",
+      "schematicId": "4th-st-western-blvd",
+      "name": "4th St & Western Blvd",
+      "lat": 44.559444,
+      "lon": -123.26472,
+      "lines": ["6"],
+      "platformIds": ["121", "149"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "5th-st-buchanan-ave",
+      "schematicId": "5th-st-buchanan-ave",
+      "name": "5th St & Buchanan Ave",
+      "lat": 44.5753,
+      "lon": -123.261317,
+      "lines": ["4"],
+      "platformIds": ["113", "114", "115", "210"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "9th-st-circle-blvd",
+      "schematicId": "9th-st-circle-blvd",
+      "name": "9th & Circle",
+      "lat": 44.589122,
+      "lon": -123.254595,
+      "lines": ["2", "7"],
+      "platformIds": ["247", "7", "73"],
+      "departureRouteIds": ["2", "7"]
+    },
+    {
+      "id": "11",
+      "schematicId": "9th-st-buchanan-ave",
+      "name": "9th St & Buchanan Ave",
+      "lat": 44.574996,
+      "lon": -123.262682,
+      "lines": ["2"],
+      "platformIds": ["11"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "9th-st-walnut-blvd",
+      "schematicId": "9th-st-walnut-blvd",
+      "name": "9th St & Walnut Blvd",
+      "lat": 44.593688,
+      "lon": -123.252329,
+      "lines": ["2", "4"],
+      "platformIds": ["21", "249", "46"],
+      "departureRouteIds": ["2", "4"]
+    },
+    {
+      "id": "145",
+      "schematicId": "bethel-st-lilly-ave",
+      "name": "Bethel St & Lilly Ave",
+      "lat": 44.548035,
+      "lon": -123.258625,
+      "lines": ["6"],
+      "platformIds": ["145"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "304",
+      "schematicId": "bimart",
+      "name": "BiMart",
+      "lat": 44.55003,
+      "lon": -123.311904,
+      "lines": ["3"],
+      "platformIds": ["304"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "circle-blvd-17th-st",
+      "schematicId": "circle-blvd-17th-st",
+      "name": "Circle & 17th",
+      "lat": 44.587508,
+      "lon": -123.27276,
+      "lines": ["5", "7"],
+      "platformIds": ["77", "83"],
+      "departureRouteIds": ["5", "7"]
+    },
+    {
+      "id": "252",
+      "schematicId": "conifer-blvd",
+      "name": "Conifer Blvd",
+      "lat": 44.598296,
+      "lon": -123.246118,
+      "lines": ["4"],
+      "platformIds": ["252"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "-314",
+      "schematicId": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "lat": 44.564985,
+      "lon": -123.264056,
+      "lines": ["1", "2", "3", "4", "5", "6", "7", "8"],
+      "platformIds": ["314", "317", "359", "418", "419", "451"],
+      "departureRouteIds": ["1", "2", "3", "4", "5", "50", "6", "7", "8", "PK1"]
+    },
+    {
+      "id": "138",
+      "schematicId": "goodnight-ave-glenn-st",
+      "name": "Goodnight Ave & Glenn St",
+      "lat": 44.536666,
+      "lon": -123.264981,
+      "lines": ["6"],
+      "platformIds": ["138"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "grand-oaks",
+      "schematicId": "grand-oaks",
+      "name": "Grand Oaks",
+      "lat": 44.558729,
+      "lon": -123.319284,
+      "lines": ["8"],
+      "platformIds": ["234", "235", "236", "237"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "harrison-blvd-circle-blvd",
+      "schematicId": "harrison-blvd-circle-blvd",
+      "name": "Harrison Blvd & Circle Blvd",
+      "lat": 44.571829,
+      "lon": -123.294831,
+      "lines": ["1"],
+      "platformIds": ["285", "442"],
+      "departureRouteIds": ["1", "PK1"]
+    },
+    {
+      "id": "hewlett-packard",
+      "schematicId": "hewlett-packard",
+      "name": "Hewlett-Packard",
+      "lat": 44.584998,
+      "lon": -123.243677,
+      "lines": ["7"],
+      "platformIds": ["105", "354"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "highland-dr-circle-blvd",
+      "schematicId": "highland-dr-circle-blvd",
+      "name": "Highland & Circle",
+      "lat": 44.58905,
+      "lon": -123.262478,
+      "lines": ["4", "7"],
+      "platformIds": ["49", "66"],
+      "departureRouteIds": ["4", "50", "7"]
+    },
+    {
+      "id": "jefferson-ave-8th-st",
+      "schematicId": "jefferson-ave-8th-st",
+      "name": "Jefferson Ave & 8th St",
+      "lat": 44.565197,
+      "lon": -123.267608,
+      "lines": ["1", "2", "3", "5", "6", "7", "8"],
+      "platformIds": ["13", "189"],
+      "departureRouteIds": ["1", "2", "3", "5", "50", "6", "7", "8", "PK1"]
+    },
+    {
+      "id": "kings-blvd-circle-blvd",
+      "schematicId": "kings-blvd-circle-blvd",
+      "name": "Kings & Circle",
+      "lat": 44.585587,
+      "lon": -123.276106,
+      "lines": ["5", "7"],
+      "platformIds": ["320", "334", "82"],
+      "departureRouteIds": ["5", "7"]
+    },
+    {
+      "id": "midvale-dr-rivergreen-ave",
+      "schematicId": "midvale-dr-rivergreen-ave",
+      "name": "Midvale Dr & Rivergreen Ave",
+      "lat": 44.530912,
+      "lon": -123.258879,
+      "lines": ["6"],
+      "platformIds": ["130", "133"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "monroe-ave-kings-blvd",
+      "schematicId": "monroe-ave-kings-blvd",
+      "name": "Monroe Ave & Kings Blvd",
+      "lat": 44.567959,
+      "lon": -123.27494,
+      "lines": ["1", "3", "5", "7", "8"],
+      "platformIds": ["277", "311", "335"],
+      "departureRouteIds": ["1", "3", "5", "50", "7", "8", "PK1"]
+    },
+    {
+      "id": "osu-15th-st",
+      "schematicId": "osu-15th-st",
+      "name": "OSU · 15th St",
+      "lat": 44.563867,
+      "lon": -123.274069,
+      "lines": ["3", "6", "8"],
+      "platformIds": ["192", "193"],
+      "departureRouteIds": ["3", "6", "8"]
+    },
+    {
+      "id": "osu-26th-st",
+      "schematicId": "osu-26th-st",
+      "name": "OSU · 26th St",
+      "lat": 44.568626,
+      "lon": -123.277901,
+      "lines": ["1", "3", "7", "8"],
+      "platformIds": ["278", "309", "310", "96"],
+      "departureRouteIds": ["1", "3", "7", "8", "PK1"]
+    },
+    {
+      "id": "philomath-blvd-53rd-st",
+      "schematicId": "philomath-blvd-53rd-st",
+      "name": "Philomath Blvd & 53rd St",
+      "lat": 44.550999,
+      "lon": -123.311274,
+      "lines": ["3", "8"],
+      "platformIds": ["199", "200"],
+      "departureRouteIds": ["3", "8"]
+    },
+    {
+      "id": "141",
+      "schematicId": "ryan-st-powell-ave",
+      "name": "Ryan St & Powell Ave",
+      "lat": 44.540802,
+      "lon": -123.258551,
+      "lines": ["6"],
+      "platformIds": ["141"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "samaritan-hospital",
+      "schematicId": "samaritan-hospital",
+      "name": "Samaritan Hospital",
+      "lat": 44.601313,
+      "lon": -123.254593,
+      "lines": ["2", "4"],
+      "platformIds": ["176", "181", "182", "250", "257", "259", "5"],
+      "departureRouteIds": ["2", "4"]
+    },
+    {
+      "id": "technology-loop-research-way",
+      "schematicId": "technology-loop-research-way",
+      "name": "Technology Loop",
+      "lat": 44.551868,
+      "lon": -123.306587,
+      "lines": ["3", "8"],
+      "platformIds": ["201", "384"],
+      "departureRouteIds": ["3", "8"]
+    },
+    {
+      "id": "the-domain",
+      "schematicId": "the-domain",
+      "name": "The Domain",
+      "lat": 44.576488,
+      "lon": -123.29842,
+      "lines": ["1"],
+      "platformIds": ["391", "420"],
+      "departureRouteIds": ["1", "PK1"]
+    },
+    {
+      "id": "timberhill-shopping-center",
+      "schematicId": "timberhill-shopping-center",
+      "name": "Timberhill Shopping Center",
+      "lat": 44.587697,
+      "lon": -123.27594,
+      "lines": ["1", "5", "7"],
+      "platformIds": ["318", "319", "371", "372", "41"],
+      "departureRouteIds": ["1", "5", "7", "PK1"]
+    },
+    {
+      "id": "walnut-blvd-29th-st",
+      "schematicId": "walnut-blvd-29th-st",
+      "name": "Walnut & 29th St",
+      "lat": 44.593356,
+      "lon": -123.285585,
+      "lines": ["1", "7"],
+      "platformIds": ["29", "39"],
+      "departureRouteIds": ["1", "7", "PK1"]
+    },
+    {
+      "id": "walnut-blvd-witham-hill-dr",
+      "schematicId": "walnut-blvd-witham-hill-dr",
+      "name": "Walnut Blvd & Witham Hill Dr",
+      "lat": 44.593449,
+      "lon": -123.302281,
+      "lines": ["1"],
+      "platformIds": ["245", "33"],
+      "departureRouteIds": ["1", "PK1"]
+    },
+    {
+      "id": "western-blvd-26th-st",
+      "schematicId": "western-blvd-26th-st",
+      "name": "Western Blvd & 26th St",
+      "lat": 44.558459,
+      "lon": -123.27878,
+      "lines": ["3", "8"],
+      "platformIds": ["153", "93"],
+      "departureRouteIds": ["3", "8"]
+    },
+    {
+      "id": "western-blvd-35th-st",
+      "schematicId": "western-blvd-35th-st",
+      "name": "Western Blvd & 35th St",
+      "lat": 44.557009,
+      "lon": -123.290309,
+      "lines": ["3", "8"],
+      "platformIds": ["157", "167"],
+      "departureRouteIds": ["3", "8"]
+    },
+    {
+      "id": "witham-hill-dr-circle-blvd",
+      "schematicId": "witham-hill-dr-circle-blvd",
+      "name": "Witham Hill Dr & Circle Blvd",
+      "lat": 44.581688,
+      "lon": -123.295524,
+      "lines": ["1"],
+      "platformIds": ["339", "390"],
+      "departureRouteIds": ["1", "PK1"]
+    }
+  ]
+}
