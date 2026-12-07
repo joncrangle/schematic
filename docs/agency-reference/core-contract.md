@@ -77,9 +77,9 @@ Product rules every agency inherits (vocabulary in `GLOSSARY.md`):
   endpoints, Core reads `between X and Y` prose against exact names and aliases
   in the schematic. Structured references always win. Don't extend this with
   agency vocabulary.
-- **Line status** is never stored. Core derives it with
-  `deriveLineStatuses(alerts, declaredLineIds)` (`~/domain/interpretSnapshot`),
-  so `affectedLineIds` must use schematic line ids.
+- **Line status** is never stored. The map, station cards and notifications
+  read alert attribution directly, so `affectedLineIds` must use schematic line
+  ids.
 - **Accessibility.** `normalizeWheelchairBoarding`
   (`~/domain/surface/accessibility`) maps GTFS `wheelchair_boarding` codes to
   booleans.
@@ -106,7 +106,7 @@ separately, so one bad page loses that page's advisories and flags the feed
 returns an unavailable empty snapshot.
 
 Mapless agencies use this snapshot as their whole product. Map-bearing bus
-agencies derive line status for their drawn lines the same way rail agencies do.
+agencies draw their lines from the same alert attribution as rail agencies.
 
 Reference: `src/infrastructure/realtime/fetchAgencyAlerts.ts`.
 
