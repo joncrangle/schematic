@@ -730,8 +730,9 @@ function monotoneSpanParams(
 }
 
 interface SpanReading {
-  readonly points: Point[];
-  readonly length: number;
+  /** Each leg's points from its first station up to, not including, its last. */
+  readonly legs: readonly (readonly Point[])[];
+  readonly end: Point;
 }
 
 function drawnLength(points: readonly Point[]): number {
@@ -742,6 +743,14 @@ function drawnLength(points: readonly Point[]): number {
       0,
     );
 }
+
+const legLength = (leg: readonly Point[], end: Point): number => drawnLength([...leg, end]);
+
+const readingLength = (reading: SpanReading): number =>
+  reading.legs.reduce(
+    (sum, leg, index) => sum + legLength(leg, reading.legs[index + 1]?.[0] ?? reading.end),
+    0,
+  );
 
 /**
  * The points a station-to-station span is drawn through, following the line's
@@ -761,11 +770,12 @@ function drawnLength(points: readonly Point[]): number {
  * a caller can fall back rather than draw a shape the schematic never declared.
  *
  * A station the line passes twice is read at its nearest pass first. A
- * different reading of the span (another pass, or the other direction) replaces
- * it when it is under half the drawn length, because that is a loop skipped
- * rather than a bend followed. `laneReach` also admits a pass on a neighbouring
- * lane, within that many map units of the station, as a pass to read; zero
- * admits only passes tied for nearest.
+ * different reading of a leg between consecutive stations (another pass, or the
+ * other direction) replaces it when it is under half that leg's drawn length,
+ * because that is a loop skipped rather than a bend followed. Each leg is judged
+ * alone, so a detour inside a longer span is cut. `laneReach` also admits a
+ * pass on a neighbouring lane, within that many map units of the station, as a
+ * pass to read; zero admits only passes tied for nearest.
  */
 export function polylineSpanPoints(
   polyline: readonly Point[],
@@ -790,54 +800,56 @@ export function polylineSpanPoints(
     }
     return points;
   }
-  const readingsFor = (candidates: readonly (readonly number[])[]): SpanReading[] => {
+  const readingsFor = (stops: readonly Point[], reach: number): readonly SpanReading[] => {
+    const candidates = stops.map((anchor) => polylineParamsFor(polyline, anchor, reach));
     const readings: SpanReading[] = [];
     for (const forward of [true, false]) {
       for (const start of candidates[0]) {
         const params = monotoneSpanParams(candidates, start, forward);
         if (!params) continue;
-        const points: Point[] = [];
-        anchors.forEach((anchor, index) => {
-          points.push(anchor);
+        const legs = stops.slice(0, -1).map((stop, index) => {
+          const leg: Point[] = [stop];
           const next = params[index + 1];
-          if (next === undefined) return;
           if (forward) {
             for (let i = Math.floor(params[index]) + 1; i < Math.ceil(next); i += 1) {
-              if (i > 0 && i < polyline.length - 1) points.push(polyline[i]);
+              if (i > 0 && i < polyline.length - 1) leg.push(polyline[i]);
             }
-            return;
+          } else {
+            for (let i = Math.ceil(params[index]) - 1; i > Math.floor(next); i -= 1) {
+              if (i > 0 && i < polyline.length - 1) leg.push(polyline[i]);
+            }
           }
-          for (let i = Math.ceil(params[index]) - 1; i > Math.floor(next); i -= 1) {
-            if (i > 0 && i < polyline.length - 1) points.push(polyline[i]);
-          }
+          return leg;
         });
-        readings.push({ points, length: drawnLength(points) });
+        readings.push({ legs, end: stops[stops.length - 1] });
       }
     }
     return readings;
   };
   const shortestOf = (readings: readonly SpanReading[]): SpanReading | undefined =>
     readings.reduce<SpanReading | undefined>(
-      (best, reading) => (!best || reading.length < best.length ? reading : best),
+      (best, reading) => (!best || readingLength(reading) < readingLength(best) ? reading : best),
       undefined,
     );
+  const pointsOf = (reading: SpanReading): Point[] => [...reading.legs.flat(), reading.end];
 
   // The nearest-pass reading is the span's reading: the first coherent one, or
   // the shortest when the drawn line branches.
-  const nearestReadings = readingsFor(
-    anchors.map((anchor) => polylineParamsFor(polyline, anchor, 0)),
-  );
+  const nearestReadings = readingsFor(anchors, 0);
   const nearestReading = branching ? shortestOf(nearestReadings) : nearestReadings[0];
-  // A return to the station on a neighbouring lane replaces that reading only
-  // when it is a real shortcut around a loop. A spike or bend along the same
-  // stretch saves little drawn length and stays as drawn.
-  const revisitReading = shortestOf(
-    readingsFor(anchors.map((anchor) => polylineParamsFor(polyline, anchor, laneReach))),
-  );
-  if (revisitReading && (!nearestReading || revisitReading.length < nearestReading.length / 2)) {
-    return revisitReading.points;
+  if (!nearestReading) {
+    const revisit = shortestOf(readingsFor(anchors, laneReach));
+    return revisit && pointsOf(revisit);
   }
-  return nearestReading?.points;
+  // Judged per leg so a long span cannot hide a loop; a spike or bend saves little and stays.
+  return pointsOf({
+    end: nearestReading.end,
+    legs: nearestReading.legs.map((leg, index) => {
+      const nearestLength = legLength(leg, anchors[index + 1]);
+      const shortcut = shortestOf(readingsFor([anchors[index], anchors[index + 1]], laneReach));
+      return shortcut && readingLength(shortcut) < nearestLength / 2 ? shortcut.legs[0] : leg;
+    }),
+  });
 }
 
 /**
