@@ -326,9 +326,20 @@ export function fetchAgencyAlerts(
       !readIncomplete &&
       combined.alerts.length === 0 &&
       results.every((result) => result.status === "fulfilled" && readsEmptyAsStale(result.source));
+    // A detour's temporary stops are told from an undrawn real stop by the static feed's list.
+    const namesStops = combined.alerts.some(
+      (alert) =>
+        alert.stopScoped !== false &&
+        (alert.affectedStations?.length || alert.targets?.some((target) => target.stopId)),
+    );
+    const staticScope =
+      namesStops && options.getSourceAgencyScope
+        ? yield* options.getSourceAgencyScope().pipe(Effect.catch(() => Effect.succeed(undefined)))
+        : undefined;
     const snapshot = interpretSnapshot(combined, {
       agencyId: options.agencyId,
       now,
+      knownStopIds: staticScope?.stopIds,
       manifest: options.manifest,
       locale,
       stationIndex: options.stationIndex,

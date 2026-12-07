@@ -149,6 +149,12 @@ export const RAISE_EXEMPT_CLAUSES: readonly RegExp[] = [
     String.raw`(?<=^|[.!?]\s*)cancell?ed\s*[-:]?\s+(?:the\s+)?(?:stop closure|detour)\b`,
     "gu",
   ),
+  // "buses will not be running past Oak Street stop": the stop's own wording, never the route's.
+  // A time, day or unnamed place leaves it open to raise, so only a stop cue exempts it.
+  new RegExp(
+    String.raw`\b(?:(?:will\s+)?not\s+(?:be\s+)?(?:running|operating)|will\s+not\s+(?:run|operate)|(?:buses|trips)\s+do\s+not\s+run)\s+(?:past|beyond)\s+(?!\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\b|o.?clock)|\d{1,2}:\d{2}|(?:the\s+)?(?:noon|midnight|tonight|today|tomorrow|[a-z]+day\b))(?:the\s+)?[^.;!?\n]{0,60}?(?:\b(?:stops?|stations?|cent(?:er|re)|terminal|mall|plaza|st|street|ave|avenue|rd|road|blvd|boulevard|dr|drive|ln|lane|way|hwy|highway|pkwy)\b|[&/])`,
+    "gu",
+  ),
 ];
 
 const NETWORK_LOSS_EN: AlertNetworkLossPattern = {
