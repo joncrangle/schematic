@@ -4,6 +4,7 @@
     "src/agencies/**/*.jsonc",
     "src/components/network-coverage/generated/**/*.ts",
     "src/components/network-coverage/generated/**/*.json",
+    "src/generated/**/*.json",
     "docs/data-attribution.md"
   ]
 }

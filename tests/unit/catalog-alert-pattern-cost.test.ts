@@ -1,0 +1,42 @@
+import { expect, it } from "vitest";
+import { allProviders } from "~/agencies/registry";
+import { interpretSnapshot } from "~/domain/interpretSnapshot";
+
+const NOW = Date.parse("2026-03-03T12:00:00Z");
+/** Long enough that a pattern which can split one phrase two ways takes minutes. */
+const REPEATS = 30;
+/** Matching linear text takes milliseconds, so this leaves room for a slow runner. */
+const BUDGET_MS = 2_000;
+
+const ADVERSARIAL = [
+  ["fixed route", "fixed rte.", "fixed routes", "route", "rte", "bus", "trip", "service"].map(
+    (phrase) => `no ${`${phrase} `.repeat(REPEATS)}!`,
+  ),
+  ["no", "route", "service", "cancelled", "not running"].map((word) => `${`${word} `.repeat(500)}!`),
+].flat();
+
+it("reads long repetitive notices in bounded time under every declared text pattern", () => {
+  const slowest = allProviders().flatMap(({ manifest, schematic }) => {
+    const started = performance.now();
+    interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: NOW },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: ADVERSARIAL.map((title, index) => ({
+          id: `notice-${index}`,
+          title,
+          description: title,
+          routeIds: ["route-1"],
+          startsAt: NOW - 1_000,
+          updatedAt: NOW,
+        })),
+      },
+      { agencyId: manifest.id, manifest, now: NOW, schematic, stationIndex: schematic?.stationIndex },
+    );
+    const elapsed = performance.now() - started;
+    return elapsed > BUDGET_MS ? [`${manifest.id}: ${Math.round(elapsed)}ms`] : [];
+  });
+
+  expect(slowest).toEqual([]);
+});

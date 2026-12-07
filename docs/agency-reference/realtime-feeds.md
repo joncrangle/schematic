@@ -188,13 +188,16 @@ To check, count delay-free predictions on trips without a fix and compare their
 times with `stop_times.txt`.
 
 **`scheduleOnlyPredictions: "drop-untracked"`** on the `trip_updates` feed, for
-a feed with positions whose repeats `drop` cannot match: calls state no
-`stop_sequence`, or run on a finer timetable than the published one. A trip stays
-whole only when a current vehicle fix tracks it, as under `drop`, or some call
-states a nonzero delay or misses its own `scheduled_time`. Core reads no
-timetable, so only the listed calls show how near a tracked trip is. An underway
-trip whose next listed call is over 30 minutes ahead would read as assigned, so
-check the longest gap in `stop_times.txt` before declaring this.
+a feed with positions whose repeats `drop` cannot match to the timetable, for
+instance when calls state no `stop_sequence` or run on a finer timetable than
+the published one. This mode never reads a timetable, so it cannot tell a repeat
+from a live time. It hides every trip without live evidence. A trip stays whole
+only when a current vehicle fix tracks it, as under `drop`, or some call states
+a nonzero delay or misses its own `scheduled_time`. Once a call's departure has
+passed, its arrival no longer counts as evidence. Only the listed calls show how
+near a tracked trip is, so an underway trip whose next listed call is over 30
+minutes ahead would read as assigned. Check the longest gap in `stop_times.txt`
+before declaring this.
 
 With no fallback, a fix counts for eight minutes here, so a tracked trip
 survives a publisher that republishes every few minutes. An untracked trip is
