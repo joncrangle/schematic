@@ -117,6 +117,10 @@ that path from the incoming and outgoing legs given as `before` and `after`.
 Validation checks only that the line exists and the station lists it. Set
 `before` and `after` to the incoming and outgoing legs of the reversal.
 
+An issue or PR records the feed version and service dates seen when it was
+written. `direction_id`, route ids, and headsigns drift, so trust the feed you
+downloaded over the record.
+
 ## Stations a line serves twice
 
 A trip can call at one station twice, such as a loop that passes a stop on the
@@ -133,10 +137,6 @@ cards, departures, and alerts attach to the station, not to a pass.
   marker sits on both. A line overlapping itself there is intended.
 - When the two passes use different feed stops, map every stop to the station in
   `stationAliases` so departures and alerts from either pass land on its card.
-
-An issue or PR records the feed version and service dates seen when it was
-written. `direction_id`, route ids, and headsigns drift, so trust the feed you
-downloaded over the record.
 
 ## Cartography rules
 
