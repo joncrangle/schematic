@@ -94,6 +94,7 @@ export function makeLiveSurfaceTransitLayer(
       provider.staticTopology.vehicleOnlyRoutes?.map((route) => route.id),
     ),
     routeIdNormalization: manifest.alertInterpretation?.routeIdNormalization,
+    routeLineMap: manifest.alertInterpretation?.routeLineMap,
     ...(realtimeMaxSubrequestsWhenAlertsFetch === undefined
       ? {}
       : { realtimeMaxSubrequestsWhenAlertsFetch }),

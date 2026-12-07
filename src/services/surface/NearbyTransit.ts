@@ -392,6 +392,8 @@ export interface AgencyOperationalDefaults {
   readonly focus: { lat: number; lon: number };
   readonly fallbackBounds: BoundingBox;
   readonly routeIdNormalization?: RouteIdNormalization;
+  /** Maps a feed route to the map line it is drawn as. */
+  readonly routeLineMap?: Readonly<Record<string, string>>;
   /** Lower ceiling while an uncached AnyRide alert snapshot is polled. */
   readonly realtimeMaxSubrequestsWhenAlertsFetch?: number;
   readonly vehicleOnlyRouteIds?: ReadonlySet<string>;
@@ -881,6 +883,7 @@ export const NearbyTransitLive = Layer.effect(
               routeId,
               snapshot.alerts,
               agencyDefaults.routeIdNormalization,
+              agencyDefaults.routeLineMap,
             );
 
             const detailsByDirForLabels = new Map<number, { shape: { headsign: string } }>(
@@ -1379,6 +1382,7 @@ export const NearbyTransitLive = Layer.effect(
             routeId,
             snapshotAlerts,
             agencyDefaults.routeIdNormalization,
+            agencyDefaults.routeLineMap,
           );
 
           const declaredDirectionIds = yield* readRouteDirectionIds(routeId);

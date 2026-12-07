@@ -1,6 +1,6 @@
 import { Effect, Layer } from "effect";
 import { describe, expect, it } from "vitest";
-import { interpretSnapshot } from "~/domain/interpretSnapshot";
+import { deriveLineStatuses, interpretSnapshot } from "~/domain/interpretSnapshot";
 import type { UiLocale } from "~/domain/locale";
 import type { AlertDeliveryRecord, PushSubscriptionRecord } from "~/domain/notifications/types";
 import type { RouteNaming } from "~/domain/riderNames";
@@ -1372,6 +1372,29 @@ describe.each(["memory", "SQL"] as const)("a station inside a closed segment (%s
 
     expect(pushes).toEqual([["alert line", "alert segment"], [], ["clear R2"]]);
   });
+
+  it.each([
+    { reads: "a severe span until it ends", span: [unnamed, unnamed, undefined] },
+    { reads: "a span that eases before it ends", span: [unnamed, eased(unnamed), undefined] },
+  ])(
+    "sends the line all-clear only once the line card reads normal for $reads",
+    async ({ span }) => {
+      const reads = span.map((notice) => ({ notices: notice ? [notice] : [] }));
+      // Each read is evaluated 90 minutes after the last, as the replay does.
+      const cards = reads.map(
+        ({ notices }, index) =>
+          deriveLineStatuses(
+            snapshotOf(notices, START + (index + 1) * 90 * MINUTE, drawn).alerts,
+            ["R1", "R2"],
+          ).R2!.severity,
+      );
+
+      const pushes = await replay(reads, { rider: lineRider, schematic: drawn, store });
+
+      expect(cards).toEqual(["degraded", "degraded", "normal"]);
+      expect(pushes.map((sent) => sent.includes("clear R2"))).toEqual([false, false, true]);
+    },
+  );
 
   it.each([
     {

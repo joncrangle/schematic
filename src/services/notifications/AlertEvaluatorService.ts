@@ -15,13 +15,12 @@ import {
   type UiLocale,
 } from "~/domain/locale";
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
+import { alertNamedRoutes, alertRunLines } from "~/domain/alerts/runLines";
 import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import {
   alertDisplayStationReferences,
   alertStationKey,
-  alertNamedRoutes,
   alertNamedStationReferences,
-  alertRunLines,
   closedStationCard,
   equipmentTitleClosures,
   routeWideRoutes,

@@ -46,11 +46,11 @@ import {
   alertStationKey,
   alertStationReferences,
   alertStationRouteImpact,
-  alertTargetRoutes,
   resolveAgencyStationReference,
   type StationReferenceResolutionOptions,
 } from "~/domain/stationAlerts";
 import { normalizeRouteIdList } from "~/domain/routeId";
+import { alertRunLines, alertTargetRoutes } from "~/domain/alerts/runLines";
 import { riderStationName, type RouteNaming } from "~/domain/riderNames";
 import { segmentEndScopes, segmentSpan, type SegmentSpan } from "~/domain/alerts/segmentSpan";
 import { createPatternCache } from "~/domain/surface/surfaceAlerts";
@@ -2554,7 +2554,8 @@ function foldPlaceholderTwins(
 
 /**
  * Derives schematic line status from the same interpreted alerts. A disruption
- * of network scope covers every line; other unattributed notices attach to none.
+ * of network scope covers every line, and a span naming no route covers the lines
+ * it runs along; other unattributed notices attach to none.
  */
 export function deriveLineStatuses(
   alerts: readonly AgencyAlert[],
@@ -2563,7 +2564,7 @@ export function deriveLineStatuses(
   const alertsByLine = new Map<string, AgencyAlert[]>(lineIds.map((lineId) => [lineId, []]));
   for (const alert of alerts) {
     if (alert.lifecycle !== "active" || alert.kind === "upcoming") continue;
-    const coveredLineIds = isNetworkDisruption(alert) ? lineIds : (alert.affectedLineIds ?? []);
+    const coveredLineIds = isNetworkDisruption(alert) ? lineIds : alertRunLines(alert);
     for (const lineId of coveredLineIds) {
       const lineAlerts = alertsByLine.get(lineId);
       if (lineAlerts) lineAlerts.push(alert);
