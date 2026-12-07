@@ -124,13 +124,17 @@ export function writeAlertIdentityArtifacts(options: {
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, contents);
   }
+  const generation = createHash("sha256").update(JSON.stringify(reference)).digest("hex");
+  const published = options.catalog.agencies[options.agencyId];
   return {
     version: 1,
     agencies: {
       ...options.catalog.agencies,
       [options.agencyId]: {
-        sourceHash: options.sourceHash,
-        generation: createHash("sha256").update(JSON.stringify(reference)).digest("hex"),
+        // Keep the hash that produced these identities; a repackaged zip alone must not move it.
+        sourceHash:
+          published?.generation === generation ? published.sourceHash : options.sourceHash,
+        generation,
         ...reference,
       },
     },
