@@ -597,8 +597,8 @@ so an empty page never reads as no service impact. The daemon accepts the same
 Reads WordPress Elementor post listings. Each post is an `e-loop-item` holding one
 `time` (a full month name, such as `March 3, 2027`), one `elementor-heading-title`
 and one `elementor-button-link`, and each becomes one notice from its title and
-link. Notices carry no routes, so a route comes only from `alertInterpretation`
-rules. A loop item with neither a date nor a heading is skipped only when it is a
+link. Notices carry no routes, so a route comes only from
+`alertInterpretation.routeNames` matched in the title. A loop item with neither a date nor a heading is skipped only when it is a
 lone link into a `/category/` listing; any other such item fails. A listing carries
 no body or end date, so a post stays active while listed unless `maxAgeMinutes`
 ages it out by its calendar date. Posts that are not service notices, such as job

@@ -1,6 +1,6 @@
 //! Twin of `elementorPostLoopParser.ts` for WordPress Elementor post loops.
 use super::news_flash_notices::{is_complete, rfc3339};
-use super::strip_html::{collapse_line, strip_html};
+use super::strip_html::{collapse_line, is_js_space, strip_html};
 use chrono::NaiveDate;
 use regex::Regex;
 use reqwest::Url;
@@ -70,7 +70,7 @@ pub fn decode(
     );
     let items: Vec<_> = document.select(&item_selector).filter(live).collect();
     let base = Url::parse(source).map_err(io::Error::other)?;
-    let post_date = Regex::new(r"^([A-Z][a-z]+) ([1-9][0-9]?), ([0-9]{4})$").unwrap();
+    let post_date = Regex::new(r"^([A-Z][a-z]+) ([1-9][0-9]?), ([1-9][0-9]{3})$").unwrap();
     let mut posted_dates: Vec<i64> = Vec::new();
     let mut alerts: Vec<(String, Post)> = Vec::new();
     for item in items {
@@ -87,7 +87,7 @@ pub fn decode(
                 && anchors[0]
                     .value()
                     .attr("href")
-                    .map(str::trim)
+                    .map(|href| href.trim_matches(is_js_space))
                     .filter(|href| !href.is_empty())
                     .and_then(|href| base.join(href).ok())
                     .and_then(|link| {
@@ -105,7 +105,11 @@ pub fn decode(
         }
         let date = plain(dates[0]);
         let title = plain(headings[0]);
-        let href = anchors[0].value().attr("href").unwrap_or("").trim();
+        let href = anchors[0]
+            .value()
+            .attr("href")
+            .unwrap_or("")
+            .trim_matches(is_js_space);
         if title.is_empty() || href.is_empty() {
             return Err(io::Error::other("Incomplete post"));
         }
@@ -157,7 +161,7 @@ pub fn decode(
                 && node
                     .value()
                     .attr("data-next-page")
-                    .is_some_and(|url| !url.trim().is_empty())
+                    .is_some_and(|url| !url.trim_matches(is_js_space).is_empty())
         });
     if !reads_to_limit && more_pages {
         return Err(io::Error::other("Listing continues past the first page"));

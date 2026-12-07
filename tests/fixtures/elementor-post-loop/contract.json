@@ -169,6 +169,29 @@
       "maxAgeMinutes": 14400,
       "html": "<!doctype html><html><head><link rel=\"next\" href=\"https://example.test/news/page/2/\"></head><body><main><div class=\"e-loop-item\"><time>January 5, 2027</time><h3 class=\"elementor-heading-title\">Route 7 detour ends</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/route-7-detour\">read more</a></div><div class=\"e-loop-item\"><time>March 3, 2027</time><h3 class=\"elementor-heading-title\">Harbour Road closure</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/harbour-road\">read more</a></div><div class=\"e-loop-item\"><time>January 4, 2027</time><h3 class=\"elementor-heading-title\">Pier closure ends</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/pier-closure\">read more</a></div></main></body></html>",
       "error": true
+    },
+    {
+      "name": "fails a year below 1000",
+      "html": "<!doctype html><html><head></head><body><main><div class=\"e-loop-item\"><time>March 3, 0099</time><h3 class=\"elementor-heading-title\">Harbour Road closure</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/harbour-road\">read more</a></div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a load-more anchor whose next page is a non-breaking space",
+      "html": "<!doctype html><html><head></head><body><main><div class=\"e-loop-item\"><time>March 3, 2027</time><h3 class=\"elementor-heading-title\">Harbour Road closure</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/harbour-road\">read more</a></div></main><div class=\"e-load-more-anchor\" data-next-page=\"&#x85;\"></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "accepts a leap day",
+      "html": "<!doctype html><html><head></head><body><main><div class=\"e-loop-item\"><time>February 29, 2028</time><h3 class=\"elementor-heading-title\">Harbour Road closure</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/harbour-road\">read more</a></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/news/harbour-road",
+          "title": "Harbour Road closure",
+          "description": "Posted February 29, 2028.\n[Notice](https://example.test/news/harbour-road)",
+          "routeIds": [],
+          "startsAt": 0
+        }
+      ]
     }
   ]
 }

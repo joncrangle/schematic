@@ -9,8 +9,8 @@ type Element = DefaultTreeAdapterTypes.Element;
 /** HTML splits class lists on ASCII whitespace only. */
 const CLASS_SPACE = /[\t\n\f\r ]+/;
 // No `u` flag: the daemon twin matches the same ASCII pattern.
-const POST_DATE = /^[A-Z][a-z]+ [1-9][0-9]?, [0-9]{4}$/;
-const POST_DATE_PARTS = /^([A-Z][a-z]+) ([1-9][0-9]?), ([0-9]{4})$/;
+const POST_DATE = /^[A-Z][a-z]+ [1-9][0-9]?, [1-9][0-9]{3}$/;
+const POST_DATE_PARTS = /^([A-Z][a-z]+) ([1-9][0-9]?), ([1-9][0-9]{3})$/;
 const MONTHS = [
   "January",
   "February",
