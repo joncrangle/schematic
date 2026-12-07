@@ -1108,6 +1108,57 @@ describe("live overlay span over a revisited station", () => {
   });
 });
 
+describe("live overlay span with a detour inside a longer span", () => {
+  // Depot is a long run before the loop, so skipping the loop saves well under
+  // half of the whole span, yet it is most of the harbour-to-terrace leg.
+  const longerSchematic = makeTestSchematic({
+    stations: [
+      { id: "depot", name: "Depot", x: -1000, y: 10, lines: ["L1"] },
+      { id: "harbour", name: "Harbour", x: 10, y: 10, lines: ["L1"] },
+      { id: "terrace", name: "Terrace", x: 70, y: 18, lines: ["L1"] },
+    ],
+    lines: [
+      {
+        id: "L1",
+        name: "Loop",
+        color: "#123456",
+        points: [
+          { x: -1000, y: 10 },
+          { x: 110, y: 10 },
+          { x: 110, y: 110 },
+          { x: 10, y: 110 },
+          { x: 10, y: 14 },
+          { x: 70, y: 14 },
+        ],
+      },
+    ],
+    sequences: { L1: ["depot", "harbour", "terrace"] },
+  });
+  const spanPath = (from: string, to: string): string | undefined =>
+    deriveMapProjection(
+      snapshotWithAlert({
+        affectedLineIds: ["L1"],
+        fromStation: { stationId: from, stationName: from },
+        toStation: { stationId: to, stationName: to },
+      }),
+      buildMapModel(longerSchematic),
+    ).statusOverlaySegments.find((segment) => segment.lineId === "L1")?.pathD;
+
+  it("cuts the loop on the leg that has one and keeps every station on the span", () => {
+    expect(spanPath("depot", "terrace")).toBe(
+      buildSmoothPathD([
+        { x: -1000, y: 10 },
+        { x: 10, y: 10 },
+        { x: 70, y: 18 },
+      ]),
+    );
+  });
+
+  it("draws the same span whichever endpoint the alert names first", () => {
+    expect(spanPath("terrace", "depot")).toBe(spanPath("depot", "terrace"));
+  });
+});
+
 describe("live overlay span over a station the line passes twice at once", () => {
   // Terrace sits exactly on the line at the start of the loop and again where
   // the closing run crosses it, so both passes are equally near.
