@@ -8,6 +8,21 @@ use scraper::{ElementRef, Html, Selector};
 use serde_json::{Value, json};
 use std::io;
 
+const MONTHS: [&str; 12] = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+];
+
 struct Post {
     title: String,
     description: String,
@@ -17,11 +32,15 @@ fn plain(element: ElementRef<'_>) -> String {
     collapse_line(&strip_html(&element.html()))
 }
 
-/// Returns the alerts a post listing yields, in page order. A loop item with neither a
-/// date nor a heading is skipped only when it is a lone link into a `/category/` listing.
-/// A page without posts, a post or tile missing a part, or a page cut short fails. A
-/// listing that links a next page fails unless a listed post is already past the age
-/// limit, because posts on the unread page could still be current.
+/// The HTML parser the TypeScript twin uses keeps `<template>` content out of the tree.
+fn live(element: &ElementRef<'_>) -> bool {
+    !element
+        .ancestors()
+        .filter_map(ElementRef::wrap)
+        .any(|ancestor| ancestor.value().name() == "template")
+}
+
+/// Decodes an Elementor post loop; an odd item, an unread page or no posts fails the read.
 pub fn decode(
     html: &str,
     source: &str,
@@ -33,23 +52,36 @@ pub fn decode(
     }
     let document = Html::parse_document(html);
     let selector = |name: &str| Selector::parse(name).unwrap();
-    let (item_selector, time_selector, heading_selector, anchor_selector, next_selector) = (
+    let (
+        item_selector,
+        time_selector,
+        heading_selector,
+        anchor_selector,
+        next_selector,
+        more_selector,
+    ) = (
         selector(".e-loop-item"),
         selector("time"),
         selector(".elementor-heading-title"),
         selector("a.elementor-button-link"),
-        selector("link[rel~=\"next\" i], a[rel~=\"next\" i]"),
+        // Yoast's rel=next and Elementor's pager links; its load-more anchor is read below.
+        selector("link[rel~=\"next\" i], a[rel~=\"next\" i], a.page-numbers"),
+        selector(".e-load-more-anchor"),
     );
-    let items: Vec<_> = document.select(&item_selector).collect();
+    let items: Vec<_> = document.select(&item_selector).filter(live).collect();
     let base = Url::parse(source).map_err(io::Error::other)?;
-    let post_date = Regex::new(r"^[A-Z][a-z]+ [1-9][0-9]?, [0-9]{4}$").unwrap();
-    let mut posts = 0;
-    let mut aged_out = 0;
+    let post_date = Regex::new(r"^([A-Z][a-z]+) ([1-9][0-9]?), ([0-9]{4})$").unwrap();
+    let mut posted_dates: Vec<i64> = Vec::new();
     let mut alerts: Vec<(String, Post)> = Vec::new();
     for item in items {
-        let dates: Vec<_> = item.select(&time_selector).collect();
-        let headings: Vec<_> = item.select(&heading_selector).collect();
-        let anchors: Vec<_> = item.select(&anchor_selector).collect();
+        let within = |selector: &Selector| -> Vec<ElementRef<'_>> {
+            item.select(selector).filter(live).collect()
+        };
+        let (dates, headings, anchors) = (
+            within(&time_selector),
+            within(&heading_selector),
+            within(&anchor_selector),
+        );
         if dates.is_empty() && headings.is_empty() {
             let is_tile = anchors.len() == 1
                 && anchors[0]
@@ -74,19 +106,29 @@ pub fn decode(
         let date = plain(dates[0]);
         let title = plain(headings[0]);
         let href = anchors[0].value().attr("href").unwrap_or("").trim();
-        if !post_date.is_match(&date) || title.is_empty() || href.is_empty() {
+        if title.is_empty() || href.is_empty() {
             return Err(io::Error::other("Incomplete post"));
         }
-        posts += 1;
-        // The listing gives a calendar day only. Day-level precision is enough for an age limit.
-        let posted_at = NaiveDate::parse_from_str(&date, "%B %e, %Y")
-            .map_err(io::Error::other)?
-            .and_hms_opt(0, 0, 0)
-            .ok_or_else(|| io::Error::other("Incomplete post"))?
-            .and_utc()
-            .timestamp_millis();
-        if max_age_minutes.is_some_and(|minutes| (now - posted_at) as f64 > minutes * 60_000.0) {
-            aged_out += 1;
+        let incomplete = || io::Error::other("Incomplete post");
+        let parts = post_date.captures(&date).ok_or_else(incomplete)?;
+        let month = MONTHS
+            .iter()
+            .position(|name| *name == &parts[1])
+            .ok_or_else(incomplete)?;
+        // The listing gives a calendar day only, which is enough for an age limit.
+        let posted_at = NaiveDate::from_ymd_opt(
+            parts[3].parse().map_err(|_| incomplete())?,
+            month as u32 + 1,
+            parts[2].parse().map_err(|_| incomplete())?,
+        )
+        .and_then(|day| day.and_hms_opt(0, 0, 0))
+        .ok_or_else(incomplete)?
+        .and_utc()
+        .timestamp_millis();
+        posted_dates.push(posted_at);
+        let past_limit =
+            |at: i64| max_age_minutes.is_some_and(|m| (now - at) as f64 > m * 60_000.0);
+        if past_limit(posted_at) {
             continue;
         }
         let link = base.join(href).map_err(io::Error::other)?;
@@ -103,10 +145,21 @@ pub fn decode(
         }
         alerts.push((id, Post { title, description }));
     }
-    if posts == 0 {
+    let Some(&oldest) = posted_dates.last() else {
         return Err(io::Error::other("No posts; recovery is unconfirmed"));
-    }
-    if aged_out == 0 && document.select(&next_selector).next().is_some() {
+    };
+    // Unread pages are safe only when the listing runs newest first and ends past the age limit.
+    let reads_to_limit = max_age_minutes.is_some_and(|m| (now - oldest) as f64 > m * 60_000.0)
+        && posted_dates.windows(2).all(|pair| pair[1] <= pair[0]);
+    let more_pages = document.select(&next_selector).any(|node| live(&node))
+        || document.select(&more_selector).any(|node| {
+            live(&node)
+                && node
+                    .value()
+                    .attr("data-next-page")
+                    .is_some_and(|url| !url.trim().is_empty())
+        });
+    if !reads_to_limit && more_pages {
         return Err(io::Error::other("Listing continues past the first page"));
     }
     Ok(Value::Array(

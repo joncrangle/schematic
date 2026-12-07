@@ -37,22 +37,17 @@ const attr = (node: Element, name: string) =>
   node.attrs.find((entry) => entry.name === name)?.value.trim() ?? "";
 const plain = (node: Element) => stripHtml(serializeOuter(node)).replace(/\s+/gu, " ").trim();
 
-const hasRelNext = (node: Element) =>
-  (node.tagName === "link" || node.tagName === "a") &&
-  node.attrs.some(
-    (attr) => attr.name === "rel" && attr.value.toLowerCase().split(CLASS_SPACE).includes("next"),
-  );
+// Any sign of a further page: Yoast's rel=next, Elementor's pager links or its load-more anchor.
+const linksNextPage = (node: Element) =>
+  ((node.tagName === "link" || node.tagName === "a") &&
+    node.attrs.some(
+      (entry) =>
+        entry.name === "rel" && entry.value.toLowerCase().split(CLASS_SPACE).includes("next"),
+    )) ||
+  (node.tagName === "a" && hasClass(node, "page-numbers")) ||
+  (hasClass(node, "e-load-more-anchor") && attr(node, "data-next-page") !== "");
 
-/**
- * Reads a WordPress Elementor post loop: one `e-loop-item` per post, holding one
- * `time`, one `elementor-heading-title` and one `elementor-button-link`. A loop item
- * with neither a date nor a heading is skipped only when it is a lone link into a
- * `/category/` listing. Listings carry no body or end date, so a post stays active
- * while listed. A page without posts, a post or tile missing a part, or a page cut
- * short fails: none of that proves service is unaffected. A listing that links a next
- * page fails unless a listed post is already past `maxAgeMinutes`, because posts on
- * the unread page could still be current.
- */
+/** Decodes an Elementor post loop; an odd item, an unread page or no posts fails the read. */
 export function decodeElementorPostLoop(
   html: string,
   source: string,
@@ -63,8 +58,7 @@ export function decodeElementorPostLoop(
   const nodes = elements(parse(html));
   const items = nodes.filter((node) => hasClass(node, "e-loop-item"));
   const alerts = new Map<string, GenericAlert>();
-  let posts = 0;
-  let agedOut = 0;
+  const postedDates: number[] = [];
   for (const item of items) {
     const within = elements(item);
     const dates = within.filter((node) => node.tagName === "time");
@@ -84,16 +78,15 @@ export function decodeElementorPostLoop(
     const title = plain(headings[0]);
     const href = attr(anchors[0], "href");
     if (!POST_DATE.test(date) || !title || !href) throw new Error("Incomplete post");
-    posts += 1;
     const [, monthName, day, year] = POST_DATE_PARTS.exec(date) ?? [];
     const month = MONTHS.indexOf(monthName ?? "");
-    if (month < 0) throw new Error("Incomplete post");
-    // The listing gives a calendar day only. Day-level precision is enough for an age limit.
+    // The listing gives a calendar day only, which is enough for an age limit.
     const postedAt = Date.UTC(Number(year), month, Number(day));
-    if (maxAgeMinutes !== undefined && now - postedAt > maxAgeMinutes * 60_000) {
-      agedOut += 1;
-      continue;
-    }
+    const posted = new Date(postedAt);
+    if (month < 0 || posted.getUTCMonth() !== month || posted.getUTCDate() !== Number(day))
+      throw new Error("Incomplete post");
+    postedDates.push(postedAt);
+    if (maxAgeMinutes !== undefined && now - postedAt > maxAgeMinutes * 60_000) continue;
     const link = new URL(href, source);
     if (link.protocol !== "https:" && link.protocol !== "http:")
       throw new Error("Unsupported post link");
@@ -113,8 +106,14 @@ export function decodeElementorPostLoop(
       updatedAt: now,
     });
   }
-  if (!posts) throw new Error("No posts; recovery is unconfirmed");
-  if (nodes.some(hasRelNext) && !agedOut) throw new Error("Listing continues past the first page");
+  if (!postedDates.length) throw new Error("No posts; recovery is unconfirmed");
+  // Unread pages are safe only when the listing runs newest first and ends past the age limit.
+  const readsToLimit =
+    maxAgeMinutes !== undefined &&
+    now - postedDates[postedDates.length - 1]! > maxAgeMinutes * 60_000 &&
+    postedDates.every((at, index) => index === 0 || at <= postedDates[index - 1]!);
+  if (nodes.some(linksNextPage) && !readsToLimit)
+    throw new Error("Listing continues past the first page");
   return {
     header: { version: "elementor-post-loop", timestamp: now },
     tripUpdates: [],

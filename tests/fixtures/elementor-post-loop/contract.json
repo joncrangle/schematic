@@ -117,6 +117,58 @@
           "startsAt": 0
         }
       ]
+    },
+    {
+      "name": "fails an abbreviated month",
+      "html": "<!doctype html><html><head></head><body><main><div class=\"e-loop-item\"><time>Mar 3, 2027</time><h3 class=\"elementor-heading-title\">Harbour Road closure</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/harbour-road\">read more</a></div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a date that does not exist",
+      "html": "<!doctype html><html><head></head><body><main><div class=\"e-loop-item\"><time>February 30, 2027</time><h3 class=\"elementor-heading-title\">Harbour Road closure</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/harbour-road\">read more</a></div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "ignores post markup and next links inside a template",
+      "html": "<!doctype html><html><head></head><body><main><div class=\"e-loop-item\"><time>March 3, 2027</time><h3 class=\"elementor-heading-title\">Harbour Road closure</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/harbour-road\">read more</a></div><template><div class=\"e-loop-item\"><h3 class=\"elementor-heading-title\">Unrendered</h3></div><link rel=\"next\" href=\"https://example.test/news/page/2/\"></template></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/news/harbour-road",
+          "title": "Harbour Road closure",
+          "description": "Posted March 3, 2027.\n[Notice](https://example.test/news/harbour-road)",
+          "routeIds": [],
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "fails a listing with an Elementor pager link",
+      "html": "<!doctype html><html><head></head><body><main><div class=\"e-loop-item\"><time>March 3, 2027</time><h3 class=\"elementor-heading-title\">Harbour Road closure</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/harbour-road\">read more</a></div></main><nav class=\"elementor-pagination\"><span class=\"page-numbers current\">1</span><a class=\"page-numbers\" href=\"https://example.test/news/page/2/\">2</a></nav></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a listing whose load-more anchor names a next page",
+      "html": "<!doctype html><html><head></head><body><main><div class=\"e-loop-item\"><time>March 3, 2027</time><h3 class=\"elementor-heading-title\">Harbour Road closure</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/harbour-road\">read more</a></div></main><div class=\"e-load-more-anchor\" data-page=\"1\" data-next-page=\"https://example.test/news/page/2/\"></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "accepts a load-more anchor that names no next page",
+      "html": "<!doctype html><html><head></head><body><main><div class=\"e-loop-item\"><time>March 3, 2027</time><h3 class=\"elementor-heading-title\">Harbour Road closure</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/harbour-road\">read more</a></div></main><div class=\"e-load-more-anchor\" data-page=\"1\" data-next-page=\"\"></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/news/harbour-road",
+          "title": "Harbour Road closure",
+          "description": "Posted March 3, 2027.\n[Notice](https://example.test/news/harbour-road)",
+          "routeIds": [],
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "fails a next-page listing that does not run newest first",
+      "maxAgeMinutes": 14400,
+      "html": "<!doctype html><html><head><link rel=\"next\" href=\"https://example.test/news/page/2/\"></head><body><main><div class=\"e-loop-item\"><time>January 5, 2027</time><h3 class=\"elementor-heading-title\">Route 7 detour ends</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/route-7-detour\">read more</a></div><div class=\"e-loop-item\"><time>March 3, 2027</time><h3 class=\"elementor-heading-title\">Harbour Road closure</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/harbour-road\">read more</a></div><div class=\"e-loop-item\"><time>January 4, 2027</time><h3 class=\"elementor-heading-title\">Pier closure ends</h3><a class=\"elementor-button-link\" href=\"https://example.test/news/pier-closure\">read more</a></div></main></body></html>",
+      "error": true
     }
   ]
 }
