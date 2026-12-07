@@ -365,6 +365,29 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     expect([read.arrivals.length, read.partial, boardRequests().length]).toEqual([1, true, 2]);
   });
 
+  it("lets a station card see the stack head at a stop no card lists, asking the lookup once", async () => {
+    const { provider, fetch } = setup(stackBoard([2, 3]), { collapseStackedCalls: true });
+    const lookup = vi.fn(() => Effect.succeed([market, "neighbour-2"]));
+    const context = { fetch, now: () => now, getNetworkStopIds: lookup };
+    const first = await stationCards(provider, context);
+    const second = await stationCards(provider, context);
+    expect([...first, ...second].map((card) => times(card).length)).toEqual([0, 0, 0, 0]);
+    expect(lookup).toHaveBeenCalledTimes(1);
+  });
+
+  it("still fills station cards when the seeded stop lookup fails, showing the stack", async () => {
+    const { provider, fetch } = setup(stackBoard([2, 3]), { collapseStackedCalls: true });
+    const cards = await stationCards(provider, {
+      fetch,
+      now: () => now,
+      getNetworkStopIds: () => Effect.fail(new Error("store unavailable")),
+    });
+    expect(cards.map((card) => [card.stationName, times(card).length])).toEqual([
+      ["Loop Depot", 0],
+      ["Market", 1],
+    ]);
+  });
+
   it("serves network arrivals from the board and vehicles from the GTFS-RT feed", async () => {
     const { provider, fetch, boardRequests } = setup({
       ETAs: {

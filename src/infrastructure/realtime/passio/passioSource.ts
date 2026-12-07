@@ -229,8 +229,9 @@ export async function fetchPassioBoardArrivals(
     throw new Error("Passio departure boards unavailable", { cause });
   // The two reads can sign one call with different trip ids, so the first-call read replaces it.
   const firstCallRead = new Set(calls.filter((row) => row.firstCall).map((row) => row.call));
+  const kept = calls.filter((row) => row.firstCall || !firstCallRead.has(row.call));
   const times = new Map<string, BusTimes>();
-  for (const row of calls) {
+  for (const row of kept) {
     if (!Number.isInteger(row.position)) continue;
     const bus = times.get(row.bus) ?? new Map<number, number[]>();
     bus.set(row.position, [...(bus.get(row.position) ?? []), row.time]);
@@ -243,10 +244,8 @@ export async function fetchPassioBoardArrivals(
       .get(row.bus)
       ?.get(row.position - 1)
       ?.some((time) => Math.abs(time - row.time) <= STACKED_SECONDS) === true;
-  const arrivals = calls
-    .filter(
-      (row) => row.wanted && (row.firstCall || !firstCallRead.has(row.call)) && !stackedBehind(row),
-    )
+  const arrivals = kept
+    .filter((row) => row.wanted && !stackedBehind(row))
     .map((row) => row.arrival);
   return { arrivals: distinctArrivals(arrivals), partial: reached < selected.length || incomplete };
 }

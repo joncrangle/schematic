@@ -111,7 +111,6 @@ export interface GenericStationsSourceOptions {
  * Keep a decoded station snapshot across the 15-second client poll cadence.
  * An interval of 12s ensures client polls always revalidate with fresh data.
  */
-/** Every feed stop whose departures the station's card lists, platforms first. */
 /** The seeded stop list changes with a reseed, so each isolate keeps its answer for a while. */
 const NETWORK_STOPS_TTL_MS = 10 * 60 * 1000;
 const networkStopMemo = new WeakMap<
@@ -131,6 +130,7 @@ async function networkStopIds(
   stops.catch(() => networkStopMemo.delete(lookup));
   return stops;
 }
+/** Every feed stop whose departures the station's card lists, platforms first. */
 function cardStopIds(station: SchematicStationIndexEntry): readonly string[] {
   return station.departureStopIds
     ? [...station.platformIds, ...station.departureStopIds]
@@ -1175,7 +1175,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                         requestStopIds: new Set([
                           ...opts.stations.flatMap(cardStopIds),
                           ...(passioBoards.collapseStackedCalls
-                            ? await networkStopIds(opts.getNetworkStopIds, opts.now ?? Date.now)
+                            ? // Without the neighbours a stack stays visible; the cards still read.
+                              await networkStopIds(
+                                opts.getNetworkStopIds,
+                                opts.now ?? Date.now,
+                              ).catch(() => [])
                             : []),
                         ]),
                       })
