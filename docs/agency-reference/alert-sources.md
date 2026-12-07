@@ -592,6 +592,17 @@ without its closing tag, or a card missing its label, description or start fails
 so an empty page never reads as no service impact. The daemon accepts the same
 `routeNames` and requires `timeZone`.
 
+### `elementor-post-loop`
+
+Reads WordPress Elementor post listings. Each post is an `e-loop-item` holding one
+`time`, one `elementor-heading-title` and one `elementor-button-link`, and each
+becomes one notice from its title and link. Loop items with neither a date nor a
+heading are category tiles and are skipped. A listing carries no body or end date,
+so a post stays active while listed unless `maxAgeMinutes` ages it out by its
+calendar date. Declare `excludedTitleIncludes` for non-service posts that the same
+channel carries, such as job listings. A page without posts, a post missing a part,
+or a page cut short fails.
+
 ### `news-flash-notices`
 
 Reads CivicPlus News Flash widgets (`widgetNewsFlash`) on a municipal page. Each
