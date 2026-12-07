@@ -241,7 +241,10 @@ vehicle identities before matching them. Public stop codes remain unchanged.
 Patterns are anchored Unicode regular expressions. For example,
 `^\p{L}+[0-9]{2}` handles letter month abbreviations followed by every two-digit
 year. Calendar service IDs retain their board prefix, so two boards' calendars
-cannot accidentally merge. `routeDirectionIds` supplies explicit direction IDs
+cannot accidentally merge. `stopIdRewrite` (`pattern`, `replacement`) rewrites
+only stop IDs and parent stations at ingest, so an operator renumbering such as
+`0:1005` for `1-1005` keeps the stored IDs, station index and interchanges stable
+without a full reseed. `routeDirectionIds` supplies explicit direction IDs
 for raw routes when the static feed has direction-specific routes but omits
 `direction_id` from trips. `additionalRouteTypes` admits published extended GTFS
 route types alongside the agency's declared modes.

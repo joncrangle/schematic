@@ -1281,6 +1281,10 @@ export type RealtimeFeedConfig = Schema.Schema.Type<typeof RealtimeFeedConfigSch
 export const StaticGtfsFeedSchema = Schema.Struct({
   idNamespace: Schema.optional(FeedNamespaceSchema),
   stripIdPrefixPattern: Schema.optional(IdPrefixPatternSchema),
+  /** Rewrites this feed's stop ids and parent stations at ingest, so an operator renumbering keeps stored ids. */
+  stopIdRewrite: Schema.optional(
+    Schema.Struct({ pattern: IdPrefixPatternSchema, replacement: NonBlankStringSchema }),
+  ),
   name: Schema.optional(NonBlankStringSchema),
   url: HttpUrlSchema,
   cacheFileName: Schema.optional(NonBlankStringSchema),
