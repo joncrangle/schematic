@@ -2,6 +2,7 @@
   "id": "beloit-transit",
   "name": "Beloit Transit",
   "serviceArea": "Beloit, Wisconsin",
+  "brandColor": "#002D62",
   "locale": "en-US",
   "timezone": "America/Chicago",
   "status": "experimental",
@@ -12,12 +13,52 @@
   },
   "bounds": [
     {
-      "minLat": 42.496,
-      "maxLat": 42.729,
-      "minLon": -89.0712,
-      "maxLon": -88.9698
+      "minLat": 42.4955,
+      "maxLat": 42.5565,
+      "minLon": -89.0725,
+      "maxLon": -88.9695
+    },
+    {
+      "minLat": 42.556,
+      "maxLat": 42.609,
+      "minLon": -89.0325,
+      "maxLon": -89.0115
+    },
+    {
+      "minLat": 42.6305,
+      "maxLat": 42.649,
+      "minLon": -89.0325,
+      "maxLon": -89.0295
+    },
+    {
+      "minLat": 42.649,
+      "maxLat": 42.6685,
+      "minLon": -89.0575,
+      "maxLon": -89.0235
+    },
+    {
+      "minLat": 42.6685,
+      "maxLat": 42.705,
+      "minLon": -89.033,
+      "maxLon": -89.022
+    },
+    {
+      "minLat": 42.705,
+      "maxLat": 42.7195,
+      "minLon": -89.011,
+      "maxLon": -89.001
+    },
+    {
+      "minLat": 42.7235,
+      "maxLat": 42.7295,
+      "minLon": -89.033,
+      "maxLon": -89.0275
     }
   ],
+  "focus": {
+    "lat": 42.497385,
+    "lon": -89.039171
+  },
   "cityPresets": [
     {
       "name": "Beloit Transfer Center",
@@ -25,7 +66,7 @@
       "lon": -89.039171
     }
   ],
-  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "6", "BJE"],
+  "popularSurfaceRoutes": ["5112", "5113", "5114", "5115", "5116", "5117", "5118"],
   "modes": ["bus"],
   "stationService": {
     "routeType": "bus"
@@ -38,7 +79,6 @@
   },
   "staticTopology": {
     "source": "seed",
-    "routeIdField": "short_name",
     "feeds": [
       {
         "name": "Beloit Transit GTFS",
@@ -46,7 +86,7 @@
         "cacheFileName": "beloit-transit-gtfs.zip"
       }
     ],
-    "defaultColor": "#1F4E79",
+    "defaultColor": "#002D62",
     "defaultTextColor": "#FFFFFF"
   },
   "realtime": {
@@ -58,10 +98,13 @@
         "pollIntervalSeconds": 30
       },
       {
-        "kind": "trip_updates",
-        "url": "https://passio3.com/beloit/passioTransit/gtfs/realtime/tripUpdates",
-        "format": "protobuf",
-        "scheduleOnlyPredictions": "drop",
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "3655",
+        "timeZone": "America/Chicago",
+        "readFirstCalls": true,
+        "collapseStackedCalls": true,
         "pollIntervalSeconds": 30
       }
     ]
