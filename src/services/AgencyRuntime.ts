@@ -171,6 +171,7 @@ export function createAgencyRuntime(
       throw missingCapability(provider, "stations", "does not provide a stations capability");
     }
     stations = provider.createStationsSource!({
+      getNetworkStopIds: context.getNetworkStopIds,
       getTripsByBlockStart: context.getTripsByBlockStart,
       getScheduledStopTimes: context.getScheduledStopTimes,
       getSourceAgencyScope: context.getSourceAgencyScope,

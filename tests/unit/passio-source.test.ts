@@ -148,7 +148,10 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
   ]);
   // Wire documents are cached process-wide, so every case reads its own host.
   let hosts = 0;
-  function setup(board: unknown) {
+  function setup(
+    board: unknown,
+    options: { readFirstCalls?: boolean; collapseStackedCalls?: boolean } = {},
+  ) {
     const host = `https://boards-${++hosts}.example.test`;
     const provider = makeTestProvider(
       {
@@ -163,19 +166,21 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
               format: "json",
               userId: "77",
               timeZone: "America/Toronto",
+              ...options,
             },
           ],
         },
       },
       schematic,
     );
-    const fetch = vi.fn(async (input: string | URL | Request) =>
-      new URL(input instanceof Request ? input.url : input).pathname === "/vehicles"
-        ? new Response(new Uint8Array(vehicles))
-        : board instanceof Response
-          ? board.clone()
-          : new Response(typeof board === "string" ? board : JSON.stringify(board)),
-    );
+    const fetch = vi.fn(async (input: string | URL | Request) => {
+      const url = new URL(input instanceof Request ? input.url : input);
+      if (url.pathname === "/vehicles") return new Response(new Uint8Array(vehicles));
+      const body = typeof board === "function" ? board(url.searchParams) : board;
+      return body instanceof Response
+        ? body.clone()
+        : new Response(typeof body === "string" ? body : JSON.stringify(body));
+    });
     const boardRequests = () =>
       fetch.mock.calls
         .map(([input]) => new URL(input instanceof Request ? input.url : input))
@@ -238,6 +243,149 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
         ),
     });
     expect(times(card!)).toEqual([now + 180000]);
+  });
+
+  const at = (stopId: string, position: number) => ({ theStop: { stopId, position } });
+  // The plain board lists the arrival ending trip "a" and no departure for that bus.
+  const hubBoard = (firstCalls: unknown) => (query: URLSearchParams) =>
+    query.get("position") === "1"
+      ? firstCalls
+      : {
+          ETAs: {
+            [depot]: [
+              boardRow("a", depot, 1, at(depot, 5)),
+              boardRow("plain-id", depot, 8, { busId: 9, ...at(depot, 1) }),
+            ],
+          },
+        };
+
+  it("adds the departures a first-call read lists, replacing the plain row for one call", async () => {
+    const { provider, fetch, boardRequests } = setup(
+      hubBoard({
+        ETAs: {
+          [depot]: [
+            boardRow("b", depot, 3, at(depot, 1)),
+            boardRow("other-id", depot, 9, { busId: 9, ...at(depot, 1) }),
+          ],
+        },
+      }),
+      { readFirstCalls: true },
+    );
+    const [card] = await stationCards(provider, {
+      fetch,
+      now: () => now,
+      getTripTerminals: () => Effect.succeed(new Map([["a", { stopId: depot, stopSequence: 5 }]])),
+    });
+    expect([times(card!), card!.arrivalsStale]).toEqual([[now + 180000, now + 540000], undefined]);
+    expect(boardRequests().map((url) => url.searchParams.get("position"))).toEqual([null, "1"]);
+  });
+
+  it("keeps the plain departures when the first-call read fails", async () => {
+    const { provider, fetch } = setup(hubBoard(new Response("busy", { status: 503 })), {
+      readFirstCalls: true,
+    });
+    const read = await readStop(provider.createRealtimeSource!({ fetch, now: () => now }), depot);
+    expect([read.partial, read.arrivals.map((call) => call.tripId)]).toEqual([
+      true,
+      ["a", "plain-id"],
+    ]);
+  });
+
+  // One bus, listed at adjacent pattern positions; the market stop is position 3.
+  const stackBoard = (
+    positions: readonly number[],
+    patch: (position: number) => object = () => ({}),
+  ) => ({
+    ETAs: Object.fromEntries(
+      positions.map((position) => {
+        const stopId = position === 3 ? market : `neighbour-${position}`;
+        return [
+          stopId,
+          [boardRow("a", stopId, 6, { ...at(stopId, position), ...patch(position) })],
+        ];
+      }),
+    ),
+  });
+  const readMarket = async (
+    board: unknown,
+    options: { collapseStackedCalls?: boolean } = { collapseStackedCalls: true },
+  ) => {
+    const { provider, fetch } = setup(board, options);
+    const source = provider.createRealtimeSource!({
+      fetch,
+      now: () => now,
+      getNetworkStopIds: () =>
+        Effect.succeed([market, ...[1, 2, 4, 5].map((position) => `neighbour-${position}`)]),
+    });
+    return readStop(source, market);
+  };
+
+  it.each([
+    { name: "hides the stop behind a stacked call", positions: [2, 3], kept: 0 },
+    { name: "hides every stop in a longer stack but the first", positions: [1, 2, 3], kept: 0 },
+    { name: "keeps the first call of a stack", positions: [3, 4, 5], kept: 1 },
+    { name: "keeps a time shared across a gap", positions: [1, 3], kept: 1 },
+  ])("$name", async ({ positions, kept }) => {
+    const read = await readMarket(stackBoard(positions));
+    expect([read.arrivals.length, read.partial]).toEqual([kept, undefined]);
+  });
+
+  it("keeps a call whose neighbour is more than two seconds apart", async () => {
+    const read = await readMarket(
+      stackBoard([2, 3], (position) => (position === 2 ? { etaUtc: now / 1000 + 6 * 60 - 5 } : {})),
+    );
+    expect(read.arrivals).toHaveLength(1);
+  });
+
+  it("keeps a call that another bus's time matches", async () => {
+    const board = stackBoard([2, 3], (position) => (position === 2 ? { busId: 9 } : {}));
+    expect((await readMarket(board)).arrivals).toHaveLength(1);
+  });
+
+  it("keeps stacked calls unless the feed declares them placeholders", async () => {
+    const read = await readMarket(stackBoard([2, 3]), {});
+    expect(read.arrivals).toHaveLength(1);
+  });
+
+  it("reads the chunk holding a neighbour no card asked for, and marks a failed one partial", async () => {
+    const { provider, fetch, boardRequests } = setup(
+      (query: URLSearchParams) =>
+        query.get("stopIds")!.includes(market)
+          ? stackBoard([3])
+          : new Response("busy", { status: 503 }),
+      { collapseStackedCalls: true },
+    );
+    const crowd = Array.from({ length: 200 }, (_, index) => `a-neighbour-${index}`);
+    const source = provider.createRealtimeSource!({
+      fetch,
+      now: () => now,
+      getNetworkStopIds: () => Effect.succeed([...crowd, market]),
+    });
+    const read = await readStop(source, market);
+    expect([read.arrivals.length, read.partial, boardRequests().length]).toEqual([1, true, 2]);
+  });
+
+  it("lets a station card see the stack head at a stop no card lists, asking the lookup once", async () => {
+    const { provider, fetch } = setup(stackBoard([2, 3]), { collapseStackedCalls: true });
+    const lookup = vi.fn(() => Effect.succeed([market, "neighbour-2"]));
+    const context = { fetch, now: () => now, getNetworkStopIds: lookup };
+    const first = await stationCards(provider, context);
+    const second = await stationCards(provider, context);
+    expect([...first, ...second].map((card) => times(card).length)).toEqual([0, 0, 0, 0]);
+    expect(lookup).toHaveBeenCalledTimes(1);
+  });
+
+  it("still fills station cards when the seeded stop lookup fails, showing the stack", async () => {
+    const { provider, fetch } = setup(stackBoard([2, 3]), { collapseStackedCalls: true });
+    const cards = await stationCards(provider, {
+      fetch,
+      now: () => now,
+      getNetworkStopIds: () => Effect.fail(new Error("store unavailable")),
+    });
+    expect(cards.map((card) => [card.stationName, times(card).length])).toEqual([
+      ["Loop Depot", 0],
+      ["Market", 1],
+    ]);
   });
 
   it("serves network arrivals from the board and vehicles from the GTFS-RT feed", async () => {

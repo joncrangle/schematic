@@ -1078,6 +1078,10 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     format: Schema.Literal("json"),
     userId: NonBlankStringSchema,
     timeZone: TimeZoneSchema,
+    /** Also reads each pattern's first call, which a capped loop-hub board can omit. */
+    readFirstCalls: Schema.optional(Schema.Boolean),
+    /** Hides a call whose bus has the same time one stop earlier on its pattern. */
+    collapseStackedCalls: Schema.optional(Schema.Boolean),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
@@ -2677,6 +2681,7 @@ export interface RealtimeSourceContext {
  * independently so station and nearby boards share the same boarding facts.
  */
 export interface StationsSourceContext {
+  readonly getNetworkStopIds?: import("~/domain/surface/boarding").NetworkStopLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;

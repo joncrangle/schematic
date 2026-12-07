@@ -312,6 +312,8 @@ import mcatManifestRaw from "./us/fl/mcat/manifest.json";
 import mcatSchematicRaw from "./us/fl/mcat/schematic.json";
 import triRailManifestRaw from "./us/fl/tri-rail/manifest.json";
 import triRailSchematicRaw from "./us/fl/tri-rail/schematic.json";
+import beloitTransitManifestRaw from "./us/wi/beloit-transit/manifest.json";
+import beloitTransitSchematicRaw from "./us/wi/beloit-transit/schematic.json";
 import cobblincManifestRaw from "./us/ga/cobblinc/manifest.json";
 import cobblincSchematicRaw from "./us/ga/cobblinc/schematic.json";
 import goapexManifestRaw from "./us/nc/goapex/manifest.json";
@@ -547,4 +549,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(bataManifestRaw, bataSchematicRaw),
   lazyDefinition(iowaCityTransitManifestRaw, iowaCityTransitSchematicRaw),
   lazyDefinition(coralvilleTransitManifestRaw, coralvilleTransitSchematicRaw),
+  lazyDefinition(beloitTransitManifestRaw, beloitTransitSchematicRaw),
 ];

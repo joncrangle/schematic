@@ -1,0 +1,134 @@
+{
+  "id": "beloit-transit",
+  "name": "Beloit Transit",
+  "serviceArea": "Beloit, Wisconsin",
+  "brandColor": "#002D62",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.4955,
+      "maxLat": 42.5565,
+      "minLon": -89.0725,
+      "maxLon": -88.9695
+    },
+    {
+      "minLat": 42.556,
+      "maxLat": 42.609,
+      "minLon": -89.0325,
+      "maxLon": -89.0115
+    },
+    {
+      "minLat": 42.6305,
+      "maxLat": 42.649,
+      "minLon": -89.0325,
+      "maxLon": -89.0295
+    },
+    {
+      "minLat": 42.649,
+      "maxLat": 42.6685,
+      "minLon": -89.0575,
+      "maxLon": -89.0235
+    },
+    {
+      "minLat": 42.6685,
+      "maxLat": 42.705,
+      "minLon": -89.033,
+      "maxLon": -89.022
+    },
+    {
+      "minLat": 42.705,
+      "maxLat": 42.7195,
+      "minLon": -89.011,
+      "maxLon": -89.001
+    },
+    {
+      "minLat": 42.7235,
+      "maxLat": 42.7295,
+      "minLon": -89.033,
+      "maxLon": -89.0275
+    }
+  ],
+  "focus": {
+    "lat": 42.497385,
+    "lon": -89.039171
+  },
+  "cityPresets": [
+    {
+      "name": "Beloit Transfer Center",
+      "lat": 42.497385,
+      "lon": -89.039171
+    }
+  ],
+  "popularSurfaceRoutes": ["5112", "5113", "5114", "5115", "5116", "5117", "5118"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Beloit Transit",
+    "url": "https://www.beloittransit.com/",
+    "license": "Published by Beloit Transit. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Beloit Transit GTFS",
+        "url": "https://passio3.com/beloit/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "beloit-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#002D62",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/beloit/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "3655",
+        "timeZone": "America/Chicago",
+        "readFirstCalls": true,
+        "collapseStackedCalls": true,
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/beloit/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "BJE"],
+    "routeLineMap": {
+      "5112": "1",
+      "5113": "2",
+      "5114": "3",
+      "5115": "4",
+      "5116": "5",
+      "5117": "6",
+      "5118": "BJE"
+    }
+  }
+}

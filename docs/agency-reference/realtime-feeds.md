@@ -401,6 +401,21 @@ static trip on the same route and stop position.
 - Boards list at most three buses per stop, so a busy hub can show fewer
   departures than trip predictions would. A stop whose three rows are all
   arrivals ending a trip, or rows without a time, shows no departures.
+- **`readFirstCalls: true`** also asks the same stops for `position=1`, which
+  lists each pattern's first call, and that row replaces the plain read's row for
+  the same bus, stop and position. Declare it when a loop hub's capped board
+  fills with arrivals that end a trip, so buses waiting to leave never show. It
+  doubles the requests, and a failed one marks the read partial. Check it against
+  a live capture of the hub: the parameter is Passio's, not documented by it.
+- **`collapseStackedCalls: true`** hides a call whose bus has a time within 2
+  seconds of its own call one pattern position earlier. The tenant's estimate
+  stacks neighbouring stops onto one time (several stops of one route sharing a
+  minute, where the timetable spaces them by up to two minutes), so the later
+  calls of a stack repeat the first call's time instead of giving their own. A
+  neighbour's row can sit in a chunk no card asked for, so this reads every
+  seeded stop. Station cards take them from `getNetworkStopIds`; if that lookup
+  fails the cards still read, with stacks left visible. A neighbour chunk that
+  fails marks the read partial.
 - One request carries up to 200 stops. Station cards all ask for the same
   card stop set, and nearby and saved reads all ask for every seeded stop, so
   riders share reads within a poll. Passio publishes no rate limit, and a burst

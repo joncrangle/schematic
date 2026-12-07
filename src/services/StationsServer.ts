@@ -74,6 +74,15 @@ export function buildStationsSourceLayer(
   const getStore = lazyAgencySurfaceStore(id, provider.schematic?.stationIndex);
   const runtime = createServerAgencyRuntime(provider, {
     ...selectStationTripLookups(id, getAlertIdentityLookups(id), getStore),
+    getNetworkStopIds: () =>
+      getStore.pipe(
+        Effect.flatMap((store) =>
+          store.getAllRoutes().pipe(
+            Effect.flatMap((routes) => store.getStopsForRoutes(routes.map((route) => route.id))),
+            Effect.map((stops) => stops.map((stop) => stop.id)),
+          ),
+        ),
+      ),
     fetch: workerFetch,
     locale: resolveContentLocale(locale, provider.manifest.locale),
   });
