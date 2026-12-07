@@ -1248,20 +1248,33 @@ describe.each(["memory", "SQL"] as const)("a station inside a closed segment (%s
   );
 
   it.each([
-    { rider: "a station follower", follows: stationRider, cleared: "clear R2" },
+    { rider: "a station follower", follows: stationRider, cleared: "clear R2", row: "line" },
     {
       rider: "a follower of the surface route the span names second",
       follows: { ...surfaceAndStations("2", "Sample Quay"), favouriteLines: [] },
       cleared: "clear 2",
+      row: "route",
     },
-  ])("records the span's own line or route for $rider", async ({ follows, cleared }) => {
+  ])("records the span's own line or route for $rider", async ({ follows, cleared, row }) => {
     const span = { ...segment, routeIds: ["1", "2"] };
     const reads = [{ notices: [span, elsewhere] }, { notices: [elsewhere] }];
     const routeNaming = { alertInterpretation: { routeLineMap: { "1": "R1", "2": "R2" } } };
 
-    const pushes = await replay(reads, { rider: follows, schematic: drawn, routeNaming, store });
+    let kinds: string[] = [];
+
+    const pushes = await replay(reads, {
+      rider: follows,
+      schematic: drawn,
+      routeNaming,
+      onRows: (rows) =>
+        (kinds = rows
+          .filter(({ alertId }) => alertId === "segment")
+          .map(({ lineId, routeId }) => (lineId ? "line" : routeId ? "route" : "none"))),
+      store,
+    });
 
     expect(pushes).toEqual([["alert segment"], [cleared]]);
+    expect(kinds).toEqual([row]);
   });
 
   it.each([
@@ -1420,6 +1433,73 @@ describe.each(["memory", "SQL"] as const)("a station inside a closed segment (%s
 
     expect(pushes).toEqual([["alert segment"], ["clear 15"]]);
     expect(targets).toEqual([{ lineId: undefined, routeId: "15" }]);
+  });
+
+  describe("a span naming no route, from an end on no drawn line", () => {
+    const depot = { id: "depot", name: "Sample Depot", x: 400, y: 100, lines: [] };
+    const schematic = makeTestSchematic({
+      stations: [...drawn.stations, depot],
+      sequences: { R2: ["west", "quay", "park"] },
+    });
+    const stationIndex = [...network.stationIndex!, station("depot", "Sample Depot", [], ["15"])];
+    const span = { ...unnamed, fromStationId: "Sample Depot", toStationId: "Loop" };
+    const options = {
+      schematic,
+      stationNetwork: { stations: [], stationIndex },
+      interpretedIndex: stationIndex,
+      drawnLineNames: new Map([["R2", "R2"]]),
+      store,
+    };
+
+    it("sends the notice's own wording when a refused push is owed after it eases", async () => {
+      const pushes = await replay(
+        [{ notices: [span], rejected: true }, { notices: [eased(span)] }, { notices: [] }],
+        { ...options, rider: stationRider },
+      );
+
+      expect(pushes).toEqual([[], ["alert segment"], ["clear 15"]]);
+    });
+
+    it("pushes a follower of the boarding route and clears once", async () => {
+      const pushes = await replay([{ notices: [span] }, { notices: [span] }, { notices: [] }], {
+        ...options,
+        rider: { ...routeRider, favouriteStations: [] },
+      });
+
+      expect(pushes).toEqual([["alert segment"], [], ["clear 15"]]);
+    });
+  });
+
+  it("pushes nobody beyond the ends of a span naming no route across two lines", async () => {
+    const station = (id: string, name: string, ...served: string[]) => ({
+      id,
+      name: `Sample ${name}`,
+      x: 100,
+      y: 100,
+      lines: served,
+    });
+    const crossing = makeTestSchematic({
+      stations: [
+        station("west", "West", "R2"),
+        station("quay", "Quay", "R2", "R1"),
+        station("hill", "Hill", "R1"),
+        station("mall", "Mall", "R1"),
+      ],
+      sequences: { R2: ["west", "quay"], R1: ["quay", "hill", "mall"] },
+    });
+    const across = { ...unnamed, toStationId: "Sample Hill" };
+
+    const pushes = await Promise.all(
+      ["Sample Quay", "Sample Mall"].map((name) =>
+        replay([{ notices: [across] }], {
+          rider: { ...stationRider, favouriteStations: stations(name) },
+          schematic: crossing,
+          store,
+        }),
+      ),
+    );
+
+    expect(pushes).toEqual([[["alert segment"]], [[]]]);
   });
 
   it("pushes a follower on either of two ways between the ends of a span naming no route", async () => {

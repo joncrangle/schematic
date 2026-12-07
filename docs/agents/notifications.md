@@ -571,7 +571,8 @@ derived from the agency's sequences, so their followers also get its pushes. A
 follower matched only by a span has the push recorded under a surface route they
 follow that runs along it there, else under the line or route it runs along, so
 its all-clear waits on that target. A span naming no route also affects the lines
-it runs along: their followers get its push, and their all-clears wait on it. The
+and boarding routes it runs along: their followers get its push, and their
+all-clears wait on it. The
 hold reads the current notices alone, so it ends on the first complete read where
 no severe notice reaches any of those stations, and rows for one target then send
 one all-clear. It never closes a row, and it keeps no row past its notice: the

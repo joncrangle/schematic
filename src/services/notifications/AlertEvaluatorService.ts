@@ -572,10 +572,19 @@ export function doesAlertMatchSubscription(
   );
   if (through) return through;
 
-  // 4. Surface route match
+  // 4. Surface route match, or a route a span naming none runs along
   if (sub.favouriteSurfaceRoutes.length > 0) {
+    const runRoutes = spanOnlyRoutes(alert);
     for (const favourite of sub.favouriteSurfaceRoutes) {
       if (favourite.agencyId !== agencyId) continue;
+      if (
+        runRoutes.some(
+          (id) =>
+            canonicalAlertRouteId(id, naming) === canonicalAlertRouteId(favourite.routeId, naming),
+        )
+      ) {
+        return { matches: true, routeId: favourite.routeId };
+      }
       const matched = matchAlertsForSubscribedRoute(
         favourite.routeId,
         [alert],
@@ -782,7 +791,7 @@ function deliveryTargetStillPresent(
     if (delivery.routeId) {
       const routeId = normalizeIncidentId(delivery.routeId);
       if (
-        alert.affectedRouteIds?.some((candidate) => normalizeIncidentId(candidate) === routeId) ||
+        alertRunRoutes(alert).some((candidate) => normalizeIncidentId(candidate) === routeId) ||
         (match.routeId !== undefined && normalizeIncidentId(match.routeId) === routeId)
       ) {
         return true;
@@ -791,6 +800,16 @@ function deliveryTargetStillPresent(
     }
   }
   return false;
+}
+
+/** The routes a notice names, and those a span naming none runs along, as a row may record. */
+function alertRunRoutes(alert: AgencyAlert): readonly string[] {
+  return [...(alert.affectedRouteIds ?? []), ...spanOnlyRoutes(alert)];
+}
+
+/** The ids a span naming no route runs along, which are not lines the notice names. */
+function spanOnlyRoutes(alert: AgencyAlert): readonly string[] {
+  return alertRunLines(alert).filter((id) => !alert.affectedLineIds?.includes(id));
 }
 
 /** The line or route a row's all-clear names; rows with neither share the generic one. */
@@ -812,7 +831,7 @@ function alertReachesTarget(
     ids?.some((candidate) => normalizeIncidentId(candidate) === normalizeIncidentId(id)) === true;
   if (lineId) return names(alertRunLines(alert), lineId);
   if (!routeId) return false;
-  if (names(alert.affectedRouteIds, routeId)) return true;
+  if (names(alertRunRoutes(alert), routeId)) return true;
   // A held notice may be upcoming, which the route matcher would otherwise skip.
   const current: AgencyAlert = {
     ...alert,
