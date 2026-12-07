@@ -233,6 +233,14 @@ lat/lon point to replace the derived centre. For a drawn map, also set schematic
 `fallbackBounds` keeps deriving from the union, which suits a single national
 static feed.
 
+**Shared stations.** A regional agency whose box covers a non-local station
+wins Automatic there whatever the box sizes, so a tight station box does not
+help the national operator. Where a regional agency would otherwise take over
+an intercity station, split its boxes so none covers the station coordinate
+(a small pocket), and declare the shared station as a
+[regional interchange](interchanges.md). Keep the pocket clear of the regional
+agency's own stops, and check every stop still resolves to its agency.
+
 ## Route types and directions
 
 ### Mapping feed routes to schematic lines

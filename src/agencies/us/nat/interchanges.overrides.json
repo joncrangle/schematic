@@ -1,5 +1,11 @@
 {
-  "boardingIdentityAgencyIds": ["champaign-urbana-mtd", "fairfax-connector", "lynx", "rtd-denver"],
+  "boardingIdentityAgencyIds": [
+    "cata",
+    "champaign-urbana-mtd",
+    "fairfax-connector",
+    "lynx",
+    "rtd-denver"
+  ],
   "hubs": [
     {
       "id": "amtrak-fairfax-connector-burkecentre",

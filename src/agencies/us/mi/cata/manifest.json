@@ -1,0 +1,302 @@
+{
+  "id": "cata",
+  "name": "Capital Area Transportation Authority",
+  "shortName": "CATA",
+  "serviceArea": "Lansing and East Lansing, Michigan",
+  "locale": "en-US",
+  "timezone": "America/Detroit",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.6631,
+      "maxLat": 42.718631,
+      "minLon": -84.6018,
+      "maxLon": -84.4106
+    },
+    {
+      "minLat": 42.718831,
+      "maxLat": 42.7612,
+      "minLon": -84.6018,
+      "maxLon": -84.4106
+    },
+    {
+      "minLat": 42.718631,
+      "maxLat": 42.718831,
+      "minLon": -84.6018,
+      "maxLon": -84.496062
+    },
+    {
+      "minLat": 42.718631,
+      "maxLat": 42.718831,
+      "minLon": -84.495862,
+      "maxLon": -84.4106
+    },
+    {
+      "minLat": 42.567,
+      "maxLat": 42.718631,
+      "minLon": -84.6307,
+      "maxLon": -84.17
+    },
+    {
+      "minLat": 42.718831,
+      "maxLat": 42.776,
+      "minLon": -84.6307,
+      "maxLon": -84.17
+    },
+    {
+      "minLat": 42.718631,
+      "maxLat": 42.718831,
+      "minLon": -84.6307,
+      "maxLon": -84.496062
+    },
+    {
+      "minLat": 42.718631,
+      "maxLat": 42.718831,
+      "minLon": -84.495862,
+      "maxLon": -84.17
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "CATA Trans Center",
+      "lat": 42.729312,
+      "lon": -84.551109
+    },
+    {
+      "name": "Meridian Mall",
+      "lat": 42.724417,
+      "lon": -84.420595
+    },
+    {
+      "name": "Capital Area Multimodal Gateway",
+      "lat": 42.718878,
+      "lon": -84.496399
+    }
+  ],
+  "popularSurfaceRoutes": ["01", "02", "03", "14", "16", "18"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Capital Area Transportation Authority (CATA)",
+    "url": "https://www.cata.org/",
+    "license": "Published by CATA. No explicit licence or reuse terms were found in the GTFS or GTFS-RT feeds, so attribution is best-effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "CATA GTFS",
+        "url": "https://files.mobilitydatabase.org/mdb-402/latest.zip",
+        "cacheFileName": "cata-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "http://developers.cata.org/gtfsrt/vehicle/vehiclepositions.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "http://developers.cata.org/gtfsrt/tripupdate/tripupdates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://developers.cata.org/gtfsrt/alert/alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["01", "02", "03", "14", "16", "18"],
+    "routeLineMap": {
+      "12547": "01",
+      "12548": "02",
+      "12549": "03",
+      "12551": "05",
+      "12552": "06",
+      "12553": "07",
+      "12554": "08",
+      "12555": "09",
+      "12556": "10",
+      "12557": "11",
+      "12558": "12",
+      "12559": "13",
+      "12560": "14",
+      "12561": "15",
+      "12562": "16",
+      "12564": "18",
+      "12565": "20",
+      "12566": "22",
+      "12567": "23",
+      "12568": "24",
+      "12569": "25",
+      "12570": "26",
+      "12572": "30",
+      "12573": "31",
+      "12574": "32",
+      "12575": "33",
+      "12576": "34",
+      "12577": "35",
+      "12578": "36",
+      "12579": "39",
+      "12580": "46",
+      "12581": "48",
+      "12593": "01",
+      "12594": "02",
+      "12595": "03",
+      "12596": "05",
+      "12597": "06",
+      "12598": "07",
+      "12599": "08",
+      "12600": "09",
+      "12601": "10",
+      "12602": "11",
+      "12603": "12",
+      "12604": "13",
+      "12605": "14",
+      "12606": "15",
+      "12607": "16",
+      "12608": "18",
+      "12609": "20",
+      "12610": "22",
+      "12611": "23",
+      "12612": "24",
+      "12613": "25",
+      "12614": "26",
+      "12615": "30",
+      "12616": "31",
+      "12617": "32",
+      "12618": "33",
+      "12619": "34",
+      "12620": "35",
+      "12621": "36",
+      "12622": "39",
+      "12623": "46",
+      "12624": "48"
+    },
+    "routeIdNormalization": {
+      "aliases": {
+        "12547": "01",
+        "12548": "02",
+        "12549": "03",
+        "12551": "05",
+        "12552": "06",
+        "12553": "07",
+        "12554": "08",
+        "12555": "09",
+        "12556": "10",
+        "12557": "11",
+        "12558": "12",
+        "12559": "13",
+        "12560": "14",
+        "12561": "15",
+        "12562": "16",
+        "12564": "18",
+        "12565": "20",
+        "12566": "22",
+        "12567": "23",
+        "12568": "24",
+        "12569": "25",
+        "12570": "26",
+        "12572": "30",
+        "12573": "31",
+        "12574": "32",
+        "12575": "33",
+        "12576": "34",
+        "12577": "35",
+        "12578": "36",
+        "12579": "39",
+        "12580": "46",
+        "12581": "48",
+        "12593": "01",
+        "12594": "02",
+        "12595": "03",
+        "12596": "05",
+        "12597": "06",
+        "12598": "07",
+        "12599": "08",
+        "12600": "09",
+        "12601": "10",
+        "12602": "11",
+        "12603": "12",
+        "12604": "13",
+        "12605": "14",
+        "12606": "15",
+        "12607": "16",
+        "12608": "18",
+        "12609": "20",
+        "12610": "22",
+        "12611": "23",
+        "12612": "24",
+        "12613": "25",
+        "12614": "26",
+        "12615": "30",
+        "12616": "31",
+        "12617": "32",
+        "12618": "33",
+        "12619": "34",
+        "12620": "35",
+        "12621": "36",
+        "12622": "39",
+        "12623": "46",
+        "12624": "48"
+      }
+    },
+    "rules": [
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR", "REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
