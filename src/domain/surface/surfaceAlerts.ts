@@ -4,8 +4,10 @@ import {
   type AlertDirectionalScope,
   type AlertDirectionalScopePattern,
 } from "~/domain/alerts/rules";
+import { unnamedSpanRoutes } from "~/domain/alerts/runLines";
 import { isNetworkDisruption } from "~/domain/networkAlerts";
 import { normalizeRouteId } from "~/domain/routeId";
+import { translateRawRouteId } from "~/domain/surface/routeIds";
 import { SEVERITY_RANK } from "~/domain/severity";
 
 /**
@@ -287,7 +289,8 @@ const caseSensitiveWordPattern = createPatternCache(
  * title/description. Accessibility and station equipment outage alerts
  * (elevators, escalators) are excluded either way so Surface Transit cards only
  * display direct SurfaceAlert disruptions (see GLOSSARY.md "SurfaceAlert"
- * taxonomy). A network disruption matches every route.
+ * taxonomy). A network disruption matches every route, and a segment notice
+ * naming no route matches each route its span runs along.
  *
  * For favourite/notification matching use matchAlertsForSubscribedRoute,
  * which trades some of this precision for recall.
@@ -296,8 +299,9 @@ export function matchAlertsForRoute(
   routeId: string,
   alerts: readonly AgencyAlert[],
   routeIdNormalization?: RouteIdNormalization,
+  routeLineMap?: Readonly<Record<string, string>>,
 ): readonly AgencyAlert[] {
-  return matchRouteAlerts(routeId, alerts, false, routeIdNormalization);
+  return matchRouteAlerts(routeId, alerts, false, routeIdNormalization, routeLineMap);
 }
 
 /**
@@ -332,10 +336,15 @@ function matchRouteAlerts(
   alerts: readonly AgencyAlert[],
   rescueAttributionMiss: boolean,
   routeIdNormalization?: RouteIdNormalization,
+  routeLineMap?: Readonly<Record<string, string>>,
 ): readonly AgencyAlert[] {
   const matching: AgencyAlert[] = [];
   const routeNum = normalizeRouteId(routeId, routeIdNormalization);
   if (!routeNum) return matching;
+  // A span's routes are canonical, so the route is read as the map's own line before comparing.
+  const canonical = (id: string) =>
+    translateRawRouteId(normalizeRouteId(id, routeIdNormalization), routeLineMap);
+  const wanted = canonical(routeId);
 
   const routeToken = routeTokenPattern(routeNum);
 
@@ -352,6 +361,12 @@ function matchRouteAlerts(
     }
 
     if (isNetworkDisruption(alert)) {
+      matching.push(alert);
+      continue;
+    }
+
+    // A span naming no route reaches the routes it runs along, which no attribution lists.
+    if (unnamedSpanRoutes(alert).some((id) => canonical(id) === wanted)) {
       matching.push(alert);
       continue;
     }

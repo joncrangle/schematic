@@ -573,9 +573,10 @@ follow that runs along it there, else under the line or route it runs along, so
 its all-clear waits on that target. A span naming no route also affects the lines
 and boarding routes it runs along: their followers get its push, and their
 all-clears wait on it. Each drawn line it runs along reads as disrupted on its line
-status, and the map marks every way the span takes along it, so no line card reads
-normal while its all-clear waits. A boarding route that nothing draws has neither,
-and its route card lists the notice only where the text names the route. The hold reads the current notices alone, so it ends on the
+status, and the map marks every way the span takes along it, so no line status
+reads normal while its all-clear waits. Route cards list the notice for each route
+it runs along, drawn or not; a boarding route that nothing draws has no line status
+or map mark to set. The hold reads the current notices alone, so it ends on the
 first complete read where no severe notice reaches any of those stations, and rows
 for one target then send one all-clear. It never closes a row, and it keeps no row past its notice: the
 eight-day close-out for recipients who can never be notified still applies.

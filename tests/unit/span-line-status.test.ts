@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Schematic, SchematicStationId } from "~/agencies/types";
 import { buildMapModel, deriveMapProjection } from "~/core/map";
 import { deriveLineStatuses, interpretSnapshot } from "~/domain/interpretSnapshot";
+import { matchAlertsForRoute } from "~/domain/surface/surfaceAlerts";
 import { makeTestSchematic } from "../helpers/agency-fixtures";
 
 const NOW = Date.UTC(2026, 11, 7, 12);
@@ -53,6 +54,7 @@ function read(schematic: Schematic, from: string, to: string, effect = "NO_SERVI
   );
   const projection = deriveMapProjection(snapshot, buildMapModel(schematic));
   return {
+    alerts: snapshot.alerts,
     marked: Object.values(statuses)
       .filter(({ severity }) => severity !== "normal")
       .map(({ lineId }) => lineId)
@@ -81,14 +83,16 @@ describe("a segment notice naming no route", () => {
       sequences: { R2: ["west", "quay", "park"] },
     });
 
-    expect(read(along, "West", "Park")).toEqual({
+    const { alerts: _alerts, ...surfaces } = read(along, "West", "Park");
+    expect(surfaces).toEqual({
       marked: ["R2"],
       segments: ["R2: Sample West to Sample Park"],
     });
   });
 
   it("marks each of two lines it runs across, and no line beyond its ends", () => {
-    expect(read(crossing, "West", "Hill")).toEqual({
+    const { alerts: _alerts, ...surfaces } = read(crossing, "West", "Hill");
+    expect(surfaces).toEqual({
       marked: ["R1", "R2"],
       segments: ["R1: Sample Quay to Sample Hill", "R2: Sample West to Sample Quay"],
     });
@@ -137,7 +141,35 @@ describe("a segment notice naming no route", () => {
     const { marked, segments } = read(parallel, "West", "Park");
 
     expect(marked).toEqual(["R2"]);
-    expect(segments).toHaveLength(2);
+    expect(segments).toEqual(["R2: Sample West to Sample Park", "R2: Sample West to Sample Park"]);
+  });
+
+  it("marks each run of a branched line separately", () => {
+    const [west, quay, hill, mall] = [
+      at("west", 100, 100, "R2"),
+      at("quay", 200, 100, "R2"),
+      at("hill", 300, 50, "R2"),
+      at("mall", 300, 150, "R2"),
+    ] as const;
+    const branched = makeTestSchematic({
+      stations: [west, quay, hill, mall],
+      lines: [lineThrough("R2", [west, quay, hill])],
+      sequences: { R2: ["west", "quay", "hill"] },
+      branchSequences: { R2: [["quay", "mall"]] },
+    });
+
+    expect(read(branched, "West", "Mall").segments).toEqual([
+      "R2: Sample Quay to Sample Mall",
+      "R2: Sample West to Sample Quay",
+    ]);
+  });
+
+  it("lists the notice on the card of each route it runs along, however the feed names it", () => {
+    const { alerts } = read(crossing, "West", "Quay");
+
+    expect(matchAlertsForRoute("R2", alerts)).toHaveLength(1);
+    expect(matchAlertsForRoute("2", alerts, undefined, { "2": "R2" })).toHaveLength(1);
+    expect(matchAlertsForRoute("R1", alerts, undefined, { "2": "R2" })).toHaveLength(0);
   });
 
   it("shows a degraded notice as degraded and leaves other lines normal", () => {

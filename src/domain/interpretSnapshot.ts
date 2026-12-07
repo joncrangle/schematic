@@ -43,15 +43,14 @@ import {
 } from "~/domain/alerts/rules";
 import {
   alertDisplayStationReferences,
-  alertRunLines,
   alertStationKey,
   alertStationReferences,
   alertStationRouteImpact,
-  alertTargetRoutes,
   resolveAgencyStationReference,
   type StationReferenceResolutionOptions,
 } from "~/domain/stationAlerts";
 import { normalizeRouteIdList } from "~/domain/routeId";
+import { alertRunLines, alertTargetRoutes } from "~/domain/alerts/runLines";
 import { riderStationName, type RouteNaming } from "~/domain/riderNames";
 import { segmentEndScopes, segmentSpan, type SegmentSpan } from "~/domain/alerts/segmentSpan";
 import { createPatternCache } from "~/domain/surface/surfaceAlerts";

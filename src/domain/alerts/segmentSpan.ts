@@ -1,7 +1,8 @@
 import type { AgencyAlert, Schematic, SchematicStationId } from "~/agencies/types";
 import { sequenceBetween, stationMembershipSequences } from "~/domain/map/stationSequence";
 import { canonicalAlertRouteId, type RouteNaming } from "~/domain/riderNames";
-import { alertNamedRoutes, servesAny, stationRoutes } from "~/domain/stationAlerts";
+import { alertNamedRoutes } from "~/domain/alerts/runLines";
+import { servesAny, stationRoutes } from "~/domain/stationAlerts";
 
 export type SegmentSchematic = Pick<Schematic, "stations" | "sequences" | "branchSequences">;
 

@@ -20,6 +20,7 @@ import type {
   WalkingInterchangeMarker,
 } from "~/domain/map/Interchange";
 import type { InterchangeBadgeVisibility } from "~/domain/preferences/UserPreferences";
+import { unnamedSpanRoutes } from "~/domain/alerts/runLines";
 import { isNetworkDisruption } from "~/domain/networkAlerts";
 import { SEVERITY_RANK } from "~/domain/severity";
 import {
@@ -30,7 +31,6 @@ import {
   servesAny,
   stationRoutes,
   type StationRoutes,
-  unnamedSpanRoutes,
   wholeRoutes,
 } from "~/domain/stationAlerts";
 import type { RouteNaming } from "~/domain/riderNames";
