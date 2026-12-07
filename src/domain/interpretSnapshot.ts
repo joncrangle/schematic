@@ -43,6 +43,7 @@ import {
 } from "~/domain/alerts/rules";
 import {
   alertDisplayStationReferences,
+  alertRunLines,
   alertStationKey,
   alertStationReferences,
   alertStationRouteImpact,
@@ -2554,7 +2555,8 @@ function foldPlaceholderTwins(
 
 /**
  * Derives schematic line status from the same interpreted alerts. A disruption
- * of network scope covers every line; other unattributed notices attach to none.
+ * of network scope covers every line, and a span naming no route covers the lines
+ * it runs along; other unattributed notices attach to none.
  */
 export function deriveLineStatuses(
   alerts: readonly AgencyAlert[],
@@ -2563,7 +2565,7 @@ export function deriveLineStatuses(
   const alertsByLine = new Map<string, AgencyAlert[]>(lineIds.map((lineId) => [lineId, []]));
   for (const alert of alerts) {
     if (alert.lifecycle !== "active" || alert.kind === "upcoming") continue;
-    const coveredLineIds = isNetworkDisruption(alert) ? lineIds : (alert.affectedLineIds ?? []);
+    const coveredLineIds = isNetworkDisruption(alert) ? lineIds : alertRunLines(alert);
     for (const lineId of coveredLineIds) {
       const lineAlerts = alertsByLine.get(lineId);
       if (lineAlerts) lineAlerts.push(alert);

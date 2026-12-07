@@ -315,11 +315,11 @@ export function alertNamedRoutes(
 }
 
 /** The lines and routes a segment notice that names none runs along. */
-function unnamedSpanRoutes(
+export function unnamedSpanRoutes(
   alert: Pick<
     AgencyAlert,
-    "kind" | "scope" | "affectedLineIds" | "affectedRouteIds" | "targets" | "copyStationScopes"
-  >,
+    "scope" | "affectedLineIds" | "affectedRouteIds" | "targets" | "copyStationScopes"
+  > & { readonly kind: string },
 ): readonly string[] {
   if (alert.scope !== "segment" || alert.kind === "accessibility") return [];
   if (alertNamedRoutes(alert).length > 0) return [];

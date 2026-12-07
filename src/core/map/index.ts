@@ -30,6 +30,7 @@ import {
   servesAny,
   stationRoutes,
   type StationRoutes,
+  unnamedSpanRoutes,
   wholeRoutes,
 } from "~/domain/stationAlerts";
 import type { RouteNaming } from "~/domain/riderNames";
@@ -352,6 +353,8 @@ export interface MapModel {
   readonly initialPan: Point;
   readonly initialCamera: MapCamera;
   readonly sequenceFor: (lineId: string) => readonly SchematicStationId[];
+  /** The line's main sequence and each branch. */
+  readonly sequencesFor: (lineId: string) => readonly (readonly SchematicStationId[])[];
   readonly sequenceBetween: (
     lineId: string,
     from: string,
@@ -477,6 +480,10 @@ export function buildMapModel(schematic: MapSchematic): MapModel {
   const anchorFor = (stationId: SchematicStationId): Point | undefined =>
     stationAnchorsById.get(stationId);
   const sequenceFor = (lineId: string): readonly SchematicStationId[] => sequences[lineId] ?? [];
+  const sequencesFor = (lineId: string) => [
+    sequenceFor(lineId),
+    ...(schematic.branchSequences?.[lineId] ?? []),
+  ];
   const cornerInsertion = (
     lineId: string,
     subSequence: readonly SchematicStationId[],
@@ -574,12 +581,8 @@ export function buildMapModel(schematic: MapSchematic): MapModel {
       pan: { ...initialPan },
     },
     sequenceFor,
-    sequenceBetween: (lineId, from, to) =>
-      sequenceBetween(
-        [sequences[lineId] ?? [], ...(schematic.branchSequences?.[lineId] ?? [])],
-        from,
-        to,
-      ),
+    sequencesFor,
+    sequenceBetween: (lineId, from, to) => sequenceBetween(sequencesFor(lineId), from, to),
     anchorFor,
     cornerInsertion,
     spanFor,
@@ -928,6 +931,34 @@ function referencedStations(
   );
 }
 
+/** The stretches of a line a span naming no route covers, one for each way through it. */
+function spanRuns(
+  topology: MapModel,
+  lineId: string,
+  alert: MapAlert,
+): readonly (readonly SchematicStationId[])[] {
+  const covered = new Set<string>(
+    [
+      ...(alert.copyStationScopes ?? []).flatMap((scope) =>
+        scope.span && scope.routeIds?.includes(lineId) ? [scope.station.stationId] : [],
+      ),
+      alert.fromStation?.stationId,
+      alert.toStation?.stationId,
+    ].flatMap((id) => id ?? []),
+  );
+  const runs = new Map<string, readonly SchematicStationId[]>();
+  for (const sequence of topology.sequencesFor(lineId)) {
+    let run: SchematicStationId[] = [];
+    for (const [index, id] of sequence.entries()) {
+      if (covered.has(id)) run.push(id);
+      if (covered.has(id) && index < sequence.length - 1) continue;
+      if (run.length > 1) runs.set(run.join("\u0000"), run);
+      run = [];
+    }
+  }
+  return [...runs.values()];
+}
+
 function servedRoutes(
   topology: MapModel,
   naming: RouteNaming | undefined,
@@ -1004,6 +1035,32 @@ export function deriveMapProjection(
     const toId = toStation?.stationId;
     const hasStationScope =
       Boolean(fromStation || toStation) || (alert.affectedStations?.length ?? 0) > 0;
+    const kind: StatusSegmentKind =
+      alert.severity === "severe" ? "severe" : alert.kind === "slow-service" ? "rsz" : "delay";
+    // A span naming no route marks the lines it runs along, on every way through them.
+    for (const lineId of unnamedSpanRoutes(alert)) {
+      const lineInfo = topology.linesById.get(lineId);
+      if (!lineInfo || !lineInfo.pathD) continue;
+      const runs = spanRuns(topology, lineId, alert);
+      for (const [index, run] of runs.entries()) {
+        const points = topology.spanFor(lineId, run);
+        if (points.length < 2) continue;
+        const nameOf = (id: SchematicStationId | undefined) =>
+          (id && topology.stationsById.get(id)?.name) || lineInfo.name;
+        statusOverlaySegments.push({
+          id: runs.length === 1 ? `${alert.id}:${lineId}` : `${alert.id}:${lineId}:${index}`,
+          kind,
+          lineId,
+          lineName: lineInfo.name,
+          lineColor: lineInfo.color,
+          fromStation: nameOf(run[0]),
+          toStation: nameOf(run.at(-1)),
+          note: alert.description || alert.title,
+          pathD: buildSmoothPathD(points),
+          midpoint: points[Math.floor(points.length / 2)] ?? { x: 0, y: 0 },
+        });
+      }
+    }
     const lineIds = alert.affectedLineIds ?? [];
     if (lineIds.length === 0) continue;
     for (const lineId of lineIds) {
@@ -1044,8 +1101,6 @@ export function deriveMapProjection(
         displayTo = lineInfo.name;
         midpoint = lineMidpoint(topology, sequenceIds);
       }
-      const kind: StatusSegmentKind =
-        alert.severity === "severe" ? "severe" : alert.kind === "slow-service" ? "rsz" : "delay";
       statusOverlaySegments.push({
         id: lineIds.length === 1 ? alert.id : `${alert.id}:${lineId}`,
         kind,
