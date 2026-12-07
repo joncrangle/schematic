@@ -19,7 +19,7 @@ import {
   doesAlertMatchSubscription,
   incidentKeyForAlert,
 } from "~/services/notifications/AlertEvaluatorService";
-import { filterStationAlerts, getStationOverallStatus } from "~/domain/stationAlerts";
+import { filterStationAlerts, getStationOverallStatus, stationRoutes } from "~/domain/stationAlerts";
 import { classifySurfaceAlert } from "~/domain/surface/surfaceAlerts";
 import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { encodeAlertEntity, encodeFeed } from "../helpers/gtfs-rt-binary";
@@ -98,6 +98,78 @@ function interpretFixtureAlert(
     schematic: railSchematic,
   });
 }
+
+describe("a detour onto temporary stops", () => {
+  const detour = (affectedStations: string[], overrides: Partial<GenericAlert> = {}) => ({
+    id: "detour",
+    title: "Route R1 detour",
+    description: "Buses use temporary stops.",
+    startsAt: NOW - 1000,
+    updatedAt: NOW,
+    effect: "DETOUR",
+    routeIds: ["R1"],
+    affectedStations,
+    ...overrides,
+  });
+  const interpretWithStaticStops = (alert: ReturnType<typeof detour>) =>
+    interpretSnapshot(feed([alert]), {
+      agencyId: "regional",
+      now: NOW,
+      manifest: railManifest as unknown as AgencyManifest,
+      stationIndex: railSchematic.stationIndex,
+      schematic: railSchematic,
+      knownStopIds: new Set(["feed-campus", "1700"]),
+    });
+  const cards = (alert: ReturnType<typeof detour>) => {
+    const [read] = interpretWithStaticStops(alert).alerts;
+    return railSchematic.stations.map((station) =>
+      filterStationAlerts(
+        [read!],
+        station.id,
+        station.name,
+        station.lines,
+        stationRoutes(station, railSchematic.stationIndex),
+      ).length,
+    );
+  };
+
+  it("reaches every station on its route when no named stop is in the static feed", () => {
+    const [read] = interpretWithStaticStops(detour(["9901", "9902"])).alerts;
+
+    expect(read).toMatchObject({ scope: "line", affectedLineIds: ["R1"] });
+    expect(cards(detour(["9901", "9902"]))).toEqual([1, 1, 1]);
+  });
+
+  it("stays at a named stop the static feed lists", () => {
+    expect(interpretWithStaticStops(detour(["feed-campus"])).alerts[0]).toMatchObject({
+      scope: "station",
+    });
+    expect(cards(detour(["feed-campus"]))).toEqual([0, 1, 0]);
+  });
+
+  it("keeps a closure of an unknown stop at that stop", () => {
+    const closure = detour(["9901"], { effect: "NO_SERVICE", title: "Stop closed" });
+
+    expect(interpretWithStaticStops(closure).alerts[0]?.scope).toBe("station");
+  });
+
+  it("stays at a real stop the schematic does not draw", () => {
+    expect(interpretWithStaticStops(detour(["1700"])).alerts[0]?.scope).toBe("station");
+  });
+
+  it("stays at its stops when the static feed's stops cannot be read", () => {
+    expect(interpretFixtureAlert([detour(["9901"])]).alerts[0]?.scope).toBe("station");
+  });
+  it("keeps a widened detour's incident key as when the static feed's stops cannot be read", () => {
+    const alert = detour(["9901", "9902"]);
+    const widened = interpretWithStaticStops(alert).alerts[0]!;
+    const unread = interpretFixtureAlert([alert]).alerts[0]!;
+
+    expect(widened.scope).toBe("line");
+    expect(unread.scope).not.toBe("line");
+    expect(incidentKeyForAlert("regional", widened)).toBe(incidentKeyForAlert("regional", unread));
+  });
+});
 
 describe("structured effect outranks prose", () => {
   it("drops blank affected station references", () => {
@@ -456,6 +528,8 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
         "no service",
         "closed",
         "not running",
+        "not be running",
+        "will not run",
         "stop closure",
         "paused",
         "halted",
@@ -511,6 +585,9 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     ["Update", "Trips were cancelled earlier; service now running."],
     ["Update", "Weather: buses are running, none paused or halted."],
     ["Update", "Stop 6451 closed earlier; service now running."],
+    ["Update", "Buses will not be running past Oak Street stop."],
+    ["Update", "Route 5 buses will not run beyond the Fictional Mall stop."],
+    ["Update", "Trips do not run past 5th & Main stop due to a water main break."],
   ])("does not raise a restored or denied loss: %s. %s", (title, description) => {
     expect(rated(title, description)).toMatchObject({ severity: "degraded" });
   });
@@ -533,6 +610,17 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     ["Update", "Trips were cancelled earlier; service on Route 5 is now cancelled."],
     ["Update", "Stop 6451 closed."],
     ["Update", "Stops 6451 is closed until further notice."],
+    ["Update", "Route 5 will not be running."],
+    ["Update", "Route 5 will not be running past 8 PM."],
+    ["Update", "Route 5 will not run past Friday."],
+    ["Update", "Route 5 will not run past December 24 at the Mall."],
+    ["Update", "Route 5 will not be running past 17h on Main Street."],
+    ["Update", "Route 5 will not be running past the terminal."],
+    ["Update", "Buses are not running past Sample Station."],
+    ["Update", "Buses will not run past the last stop; the line is closed."],
+    ["Update", "Buses will not be running past Dec 24 because service is suspended on Main Street."],
+    ["Update", "Buses will not be running past the weekend, all service cancelled at Main Street."],
+    ["Update", "Buses will not be running past Oak Street stop. Route 5 will not be running tomorrow."],
   ])("still raises a loss stated beside or without a denial: %s. %s", (title, description) => {
     expect(rated(title, description)).toMatchObject({
       severity: "severe",

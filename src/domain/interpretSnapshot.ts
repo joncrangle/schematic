@@ -79,6 +79,8 @@ export interface InterpretSnapshotOptions {
   readonly schematic?: InterpretationSchematic;
   /** A successfully fetched but partially degraded feed remains stale. */
   readonly feedIsStale?: boolean;
+  /** Every stop the static feed lists; a detour widens off its stops only when this is known. */
+  readonly knownStopIds?: ReadonlySet<string>;
 }
 
 export interface LineStatus {
@@ -1187,6 +1189,23 @@ function toAgencyAlert(
   const hasStationTargets = resolvedTargets?.some((target) => target.station?.stationId);
   const fromStationId = companion?.span?.from ?? normalizedAlert.fromStationId;
   const toStationId = companion?.span?.to ?? normalizedAlert.toStationId;
+  // A detour's temporary stops match no station, so the route it names carries the notice instead.
+  const namedStops = [
+    ...(affectedStations ?? []),
+    ...(resolvedTargets ?? []).flatMap((target) => target.station ?? []),
+  ];
+  const onlyTemporaryStops =
+    (scope === "station" || scope === "segment") &&
+    interpretation.serviceChange === "detour" &&
+    !alert.fromStationId &&
+    !alert.toStationId &&
+    !companion &&
+    namedStops.length > 0 &&
+    options.knownStopIds !== undefined &&
+    namedStops.every(
+      (station) => station.unresolvedStopId && !options.knownStopIds!.has(station.stationName),
+    ) &&
+    ((routeIds?.length ?? 0) > 0 || (affectedLineIds?.length ?? 0) > 0);
 
   const interpreted: AgencyAlert = {
     id: normalizedAlert.id,
@@ -1212,7 +1231,11 @@ function toAgencyAlert(
         : affectedStations,
     fromStation: fromStationId ? resolveStation(fromStationId) : undefined,
     toStation: toStationId ? resolveStation(toStationId) : undefined,
-    scope: isSystemwide ? "network" : scope,
+    scope: isSystemwide
+      ? "network"
+      : onlyTemporaryStops
+        ? routeWideScope(normalizedAlert, affectedLineIds)
+        : scope,
     // Absent rather than empty, so an unmerged alert keeps the client contract.
     ...(severeCopies && { severeCopies }),
     ...(isStandingNotice(normalizedAlert, config.standingNotices)

@@ -114,6 +114,9 @@ const LOSS_TERM =
 const RESUMED =
   "(?:resumed|restored|reopened|reinstated|running|operating|back in service|returned to service)";
 
+/** Words that end a stop's name early: a loss, a time or date, or the whole route. */
+const NOT_A_STOP_NAME = String.raw`(?:and|or|but|because|due|since|while|until|till|for|on|at|service|services|route|routes|line|lines|all|no|any|last|final|first|terminus|system|network|entire|whole|every|\p{L}*wide|suspended|suspension|cancel\p{L}*|clos\p{L}*|halted|paused|further|notice|end|week\p{L}*|month|(?:mon|tues|wednes|thurs|fri|satur|sun)day|night|today|tonight|tomorrow|noon|midnight|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|\d{1,2}(?:[ap]m|h)?)`;
+
 /**
  * Clauses of lowercased wording that deny a loss or report its end. A `raisesOnly` rule
  * reads a notice without them, so restoring service never raises it.
@@ -147,6 +150,12 @@ export const RAISE_EXEMPT_CLAUSES: readonly RegExp[] = [
   // "Cancelled: stop closure"
   new RegExp(
     String.raw`(?<=^|[.!?]\s*)cancell?ed\s*[-:]?\s+(?:the\s+)?(?:stop closure|detour)\b`,
+    "gu",
+  ),
+  // "buses will not be running past Oak Street stop": a stop's own wording, never the route's.
+  // Only a named stop exempts it; a terminal, street, date, loss word or whole-route word still raises.
+  new RegExp(
+    String.raw`\b(?:(?:will\s+)?not\s+(?:be\s+)?(?:running|operating)|will\s+not\s+(?:run|operate)|(?:buses|trips)\s+do\s+not\s+run)\s+(?:past|beyond)\s+(?:the\s+)?(?:(?!${NOT_A_STOP_NAME}\b)[\p{L}\p{N}'’&-]+\s+){0,4}?stops?\b`,
     "gu",
   ),
 ];

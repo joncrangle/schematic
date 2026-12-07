@@ -777,7 +777,12 @@ for each description, and its pushes give way to every other push. Its
 `textIncludes` and `textPatterns` read each field without the English clauses that
 deny a loss or report its end, such as "no buses are cancelled", "the detour has
 been cancelled", "back in service after being paused" or "suspended earlier but
-has resumed". Wording that states a loss beside them still raises.
+has resumed". It also skips a stop's own wording, "buses will not be running past
+Oak Street stop", where a short name ending in the word "stop" follows `past` or
+`beyond`. A terminal, station or street, a date or time, a loss word, a whole-route
+word such as "last", "all" or "line", and any other sentence in the notice still raise.
+Pair it with a rule rating that wording a degraded detour, so a skipped stop never reads
+as normal. Wording that states a loss beside them still raises.
 `titleIncludes` reads the whole headline.
 
 `textPatterns` lists regular expressions read against the same lowercased text.
@@ -852,6 +857,10 @@ These run after decoding, for direct and daemon sources alike:
   without being listed as affected, so the notice stays wide. While that card
   reads "No Service" with a severe notice on it, the notice also pushes to that
   station's favourite.
+- **A detour naming only unknown stops** has no card or dot to land on, so it
+  takes the scope of the routes it names instead and reaches every station they
+  serve. Temporary stops are the usual case. One known stop beside them, a
+  published span, or a notice that names no route keeps its stop scope.
 - **Network-wide suspension wording** widens a notice that its stops alone would
   bound, whether a source mark, a stop selector, or two listed stations tie them.
   One sentence of any title, description, translation, or merged copy must name

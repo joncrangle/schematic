@@ -1,5 +1,6 @@
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
+import type { SourceAgencyScopeLookup } from "~/domain/surface/boarding";
 import type { HostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
 
 import type {
@@ -205,6 +206,8 @@ export function fetchAgencyAlerts(
       })),
     );
     let stopScopeUnresolved = false;
+    let staticScope: Effect.Success<ReturnType<SourceAgencyScopeLookup>> | undefined;
+    let staticScopeRead = false;
     if (
       combined.alerts.some((alert) => alert.targets?.some((target) => target.stopCode)) &&
       options.getSourceAgencyScope
@@ -212,6 +215,8 @@ export function fetchAgencyAlerts(
       const scope = yield* options
         .getSourceAgencyScope()
         .pipe(Effect.catch(() => Effect.succeed(undefined)));
+      staticScope = scope;
+      staticScopeRead = true;
       stopScopeUnresolved = scope === undefined;
       combined = {
         ...combined,
@@ -326,9 +331,21 @@ export function fetchAgencyAlerts(
       !readIncomplete &&
       combined.alerts.length === 0 &&
       results.every((result) => result.status === "fulfilled" && readsEmptyAsStale(result.source));
+    // A detour's temporary stops are told from an undrawn real stop by the static feed's list.
+    const namesStops = combined.alerts.some(
+      (alert) =>
+        alert.stopScoped !== false &&
+        (alert.affectedStations?.length || alert.targets?.some((target) => target.stopId)),
+    );
+    if (!staticScopeRead && namesStops && options.getSourceAgencyScope) {
+      staticScope = yield* options
+        .getSourceAgencyScope()
+        .pipe(Effect.catch(() => Effect.succeed(undefined)));
+    }
     const snapshot = interpretSnapshot(combined, {
       agencyId: options.agencyId,
       now,
+      knownStopIds: staticScope?.stopIds,
       manifest: options.manifest,
       locale,
       stationIndex: options.stationIndex,

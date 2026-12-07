@@ -312,7 +312,9 @@ instead. It uses the drawn station holding the trip's last stop, such as
 from the seeded `route_trip_headsigns` table. A headsign that repeats the route
 number, states only a direction (`Sud`), or is a bare number names nothing and
 leaves the row times only. All-capitals headsigns are title-cased. Rows the
-feed already names, or that carry a direction word, are unchanged.
+feed already names, or that carry a direction word, are unchanged. A loop whose last stop is this
+station, such as a hub's circulator, uses its headsign too, unless that repeats the
+station's own name.
 
 Seeding groups trips by `direction_id`, so a row is one way to travel. A route
 with three northbound variants is one northbound row with the next times, not

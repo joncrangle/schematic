@@ -419,6 +419,63 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     },
   );
 
+  it.each([
+    { staticStops: ["S"], scope: "route" },
+    { staticStops: ["S", "T-9"], scope: "station" },
+  ])(
+    "reads a detour onto stop T-9 at scope $scope when the static feed lists $staticStops",
+    async ({ staticStops, scope }) => {
+      const bytes = encodeFeed(NOW / 1000, [
+        encodeAlertEntity({
+          id: "detour",
+          selectors: [{ routeId: "A", stopId: "T-9" }],
+          effect: 4,
+          headline: "Route A detour",
+        }),
+      ]);
+      const snapshot = await Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources: [{ type: "gtfs-rt", url: "https://sample.test/detour" }],
+          getSourceAgencyScope: () =>
+            Effect.succeed({ routeIds: new Set(["A"]), stopIds: new Set(staticStops) }),
+          fetch: vi.fn<typeof globalThis.fetch>(
+            async () => new Response(new Uint8Array(bytes)),
+          ),
+          now: () => NOW,
+          timeZone: "UTC",
+          hostingTarget: "cloudflare",
+        }),
+      );
+
+      expect(snapshot.alerts).toMatchObject([{ id: "detour", scope, affectedRouteIds: ["A"] }]);
+    },
+  );
+
+  it("keeps a detour onto stop T-9 at its stop when the static feed cannot be read", async () => {
+    const bytes = encodeFeed(NOW / 1000, [
+      encodeAlertEntity({
+        id: "detour",
+        selectors: [{ routeId: "A", stopId: "T-9" }],
+        effect: 4,
+        headline: "Route A detour",
+      }),
+    ]);
+    const snapshot = await Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "sample",
+        sources: [{ type: "gtfs-rt", url: "https://sample.test/detour" }],
+        getSourceAgencyScope: () => Effect.fail(new Error("Static asset unavailable")),
+        fetch: vi.fn<typeof globalThis.fetch>(async () => new Response(new Uint8Array(bytes))),
+        now: () => NOW,
+        timeZone: "UTC",
+        hostingTarget: "cloudflare",
+      }),
+    );
+
+    expect(snapshot.alerts).toMatchObject([{ id: "detour", scope: "station" }]);
+  });
+
   it("keeps a shared feed live when its unattributed selectors belong to another operator, across 304 revalidation", async () => {
     const fake = createFakeConditionalCache();
     const bytes = encodeFeed(NOW / 1000, [

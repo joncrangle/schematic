@@ -3265,6 +3265,7 @@ it("names an unlabelled row by its trip's terminal station, then its scheduled h
     call("to-uptown", 2),
     call("to-harbour", 4),
     call("loops-here", 6),
+    call("loops-here-styled", 7),
     call("unknown-trip", 8),
   ]);
   const source = createGenericStationsSource({
@@ -3279,6 +3280,7 @@ it("names an unlabelled row by its trip's terminal station, then its scheduled h
           ["to-uptown", { stopId: "uptown-kerb", stopSequence: 9, headsign: "Downtown" }],
           ["to-harbour", { stopId: "harbour-kerb", stopSequence: 9, headsign: "Harbour" }],
           ["loops-here", { stopId: "main-kerb", stopSequence: 9, headsign: "Main Street" }],
+          ["loops-here-styled", { stopId: "main-kerb", stopSequence: 9, headsign: "MAIN  STREET." }],
         ]),
       ),
   });
@@ -3288,8 +3290,44 @@ it("names an unlabelled row by its trip's terminal station, then its scheduled h
   expect(card?.arrivals.map((arrival) => [arrival.label, arrival.times.length])).toEqual([
     ["→ Uptown Terminal", 1],
     ["→ Harbour", 1],
-    ["", 2],
+    ["", 3],
   ]);
+});
+
+it("names a loop at its own hub by the loop's scheduled headsign", async () => {
+  const hub = {
+    id: "hub",
+    schematicId: "hub",
+    name: "Fictional Hub",
+    lat: 44,
+    lon: -76,
+    lines: ["4"],
+    platformIds: ["hub-bay"],
+  };
+  const bytes = encodeFeed(1_700_000_000, [
+    encodeSubwayTripUpdateEntity({
+      entityId: "loop",
+      routeId: "4",
+      stopId: "hub-bay",
+      stopSequence: 1,
+      arrivalTimeSec: 1_700_000_000 + 120,
+    }),
+  ]);
+  const source = createGenericStationsSource({
+    agencyId: "town",
+    stations: [hub],
+    feeds: [{ kind: "trip_updates", url: "https://example.test/town-trips", format: "protobuf" }],
+    fetch: vi.fn(async () => new Response(new Uint8Array(bytes))) as typeof fetch,
+    now: () => 1_700_000_000_000,
+    getTripTerminals: () =>
+      Effect.succeed(
+        new Map([["loop", { stopId: "hub-bay", stopSequence: 30, headsign: "Orchard, Mall, Hub" }]]),
+      ),
+  });
+
+  const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+
+  expect(card?.arrivals.map((arrival) => arrival.label)).toEqual(["→ Orchard, Mall, Hub"]);
 });
 
 it("uses each rail trip's scheduled destination ahead of the schematic endpoint", async () => {
