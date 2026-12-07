@@ -773,9 +773,9 @@ const readingLength = (reading: SpanReading): number =>
  * different reading of a leg between consecutive stations (another pass, or the
  * other direction) replaces it when it is under half that leg's drawn length,
  * because that is a loop skipped rather than a bend followed. Each leg is judged
- * alone, so a detour inside a longer span is cut. `laneReach` also admits a pass on a neighbouring
- * lane, within that many map units of the station, as a pass to read; zero
- * admits only passes tied for nearest.
+ * alone, so a detour inside a longer span is cut. `laneReach` also admits a
+ * pass on a neighbouring lane, within that many map units of the station, as a
+ * pass to read; zero admits only passes tied for nearest.
  */
 export function polylineSpanPoints(
   polyline: readonly Point[],
@@ -841,11 +841,7 @@ export function polylineSpanPoints(
     const revisit = shortestOf(readingsFor(anchors, laneReach));
     return revisit && pointsOf(revisit);
   }
-  // A return to a station on a neighbouring lane replaces a leg only when it is
-  // a real shortcut around a loop. A spike or bend along the same stretch saves
-  // little drawn length and stays as drawn. Each leg is judged alone, so a
-  // detour inside a longer span is cut without the rest of the span having to
-  // be shorter by half.
+  // Judged per leg so a long span cannot hide a loop; a spike or bend saves little and stays.
   return pointsOf({
     end: nearestReading.end,
     legs: nearestReading.legs.map((leg, index) => {
