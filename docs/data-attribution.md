@@ -34,6 +34,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Comox Valley | [BC Transit Comox Valley](<https://www.bctransit.com/comox-valley/>) | BC Transit Open Data Terms of Use |
 | Coralville Transit | [Coralville Transit (City of Coralville)](<https://www.coralville.org/80/Transit-Parking>) | No explicit open-data licence or reuse terms were found for the City of Coralville's GTFS and real-time feeds. |
 | Cornwall Transit | [Cornwall Transit / City of Cornwall](<https://www.cornwall.ca/en/government-council/opendata/>) | Contains information licensed under the Open Government Licence – City of Cornwall. |
+| Corvallis Transit System | [Corvallis Transit System (City of Corvallis) and Connexionz](<https://www.corvallisoregon.gov/cts>) | Published by the City of Corvallis (Corvallis Transit System) and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds. |
 | BC Transit Cowichan Valley | [BC Transit Cowichan Valley](<https://www.bctransit.com/cowichan-valley/>) | BC Transit Open Data Terms of Use |
 | BC Transit Creston Valley | [BC Transit Creston Valley](<https://www.bctransit.com/creston-valley/>) | BC Transit Open Data Terms of Use |
 | Culver CityBus | [Culver CityBus (City of Culver City)](<https://www.culvercity.gov/City-Hall/City-Departments/IT/Download-GIS-Data>) | No explicit licence or reuse terms were found for these keyless feeds. |
