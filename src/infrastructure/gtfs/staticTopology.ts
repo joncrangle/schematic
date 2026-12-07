@@ -647,7 +647,9 @@ export async function projectGtfsTopology(
     );
   }
   const stops = new Map<string, GtfsRow>();
-  for (const archive of sources) {
+  for (const [source, archive] of sources.entries()) {
+    const rewritten = Boolean(config.feedIdentities?.[source]?.stopIdRewrite);
+    const seenInArchive = new Set<string>();
     await processArchiveCsv(
       archive,
       "stops.txt",
@@ -657,6 +659,10 @@ export async function projectGtfsTopology(
         if (!membership.has(id)) return;
         const locationType = get("location_type") ? Number.parseInt(get("location_type"), 10) : 0;
         if (Number.isFinite(locationType) && locationType !== 0) return;
+        if (rewritten) {
+          if (seenInArchive.has(id)) throw new Error(`GTFS stop ids collide after rewrite: ${id}`);
+          seenInArchive.add(id);
+        }
         if (stops.has(id)) return;
         const lat = Number.parseFloat(get("stop_lat")),
           lon = Number.parseFloat(get("stop_lon"));
@@ -672,7 +678,8 @@ export async function projectGtfsTopology(
           wheelchair: normalizeWheelchairBoarding(
             Number.parseInt(get("wheelchair_boarding") || "0", 10),
           ),
-          parent_station: get("parent_station") || null,
+          // A rewrite can map a platform and its parent to one id; a stop is never its own parent.
+          parent_station: get("parent_station") === id ? null : get("parent_station") || null,
           routes_json: JSON.stringify([...(membership.get(id) ?? [])].sort()),
         });
       },

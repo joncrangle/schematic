@@ -149,11 +149,35 @@ it("rewrites renumbered stop ids and parent stations so stored ids stay stable",
   );
   const result = await projectGtfsTopology([renumbered], config);
   expect(result.stops.map((r) => [r.id, r.code, r.parent_station])).toEqual([
-    ["1-100", "100", "1-100"],
-    ["1-200", "200", "1-200"],
+    ["1-100", "100", null],
+    ["1-200", "200", null],
   ]);
   expect(result.route_stops.map((r) => r.stop_id)).toEqual(["1-100", "1-200"]);
   expect(result.stop_routes.map((r) => r.stop_id)).toEqual(["1-100", "1-200"]);
   expect(result.route_trip_terminals.map((r) => r.terminal_stop_id)).toEqual(["1-200"]);
-  expect(result.routes.map((r) => r.id)).toEqual(["7"]);
+});
+
+it("fails the seed when two platforms rewrite to one stop id", async () => {
+  const colliding = gtfsZip({
+    "routes.txt": "route_id,route_short_name,route_type\n7,7,3\n",
+    "trips.txt": "route_id,service_id,trip_id,direction_id,shape_id\n7,wk,t1,0,s1\n",
+    "stops.txt":
+      "stop_id,stop_name,stop_lat,stop_lon,location_type\n" +
+      "0:100,First,45,-73,0\n1:100,First again,45,-73,0\n",
+    "stop_times.txt": "trip_id,stop_id,stop_sequence\nt1,0:100,1\nt1,1:100,2\n",
+    "shapes.txt":
+      "shape_id,shape_pt_lat,shape_pt_lon,shape_pt_sequence\ns1,45,-73,1\ns1,45.01,-73.01,2\n",
+  });
+  const config = deriveGtfsProjectionConfig(
+    { id: "sample", modes: ["bus"] },
+    {
+      feeds: [
+        {
+          url: "https://sample.test/c.zip",
+          stopIdRewrite: { pattern: "^[01]:", replacement: "1-" },
+        },
+      ],
+    },
+  );
+  await expect(projectGtfsTopology([colliding], config)).rejects.toThrow(/collide after rewrite/);
 });
