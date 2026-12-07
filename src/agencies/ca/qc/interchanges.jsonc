@@ -1793,7 +1793,7 @@
     "endpoints": [
       {
         "agencyId": "plumobile",
-        "stationName": "2564 - Cégep Limoilou - Boul. des Capucins / ch. de la Canardière",
+        "stationName": "Cégep Limoilou Boul. des Capucins / ch. de la Canardière",
         "feedStopIds": [
           "zenbus:StopPoint:SP:550580006:LOC",
           "zenbus:StopPoint:SP:569700008:LOC",
@@ -1875,8 +1875,7 @@
         "stationId": "grand-theatre",
         "feedStopIds": [
           "zenbus:StopPoint:SP:4859761563533312:LOC",
-          "zenbus:StopPoint:SP:5308186415333376:LOC",
-          "zenbus:StopPoint:SP:5375217911201792:LOC"
+          "zenbus:StopPoint:SP:5308186415333376:LOC"
         ]
       },
       {
@@ -1940,9 +1939,10 @@
       },
       {
         "agencyId": "stlevis",
-        "stationName": "Station Stade Telus",
+        "stationName": "Station des Quatre-Bourgeois",
         "feedStopIds": [
-          "20585"
+          "20585",
+          "20595"
         ]
       }
     ]
@@ -1969,7 +1969,7 @@
       },
       {
         "agencyId": "stlevis",
-        "stationName": "Sainte-Foy / Marois",
+        "stationName": "Cégep Garneau",
         "feedStopIds": [
           "990109",
           "990110",
@@ -2029,8 +2029,8 @@
     ],
     "badgeOffsets": {
       "rtc": {
-        "dx": 67.05,
-        "dy": 28
+        "dx": -71.05,
+        "dy": -28
       },
       "stlevis": {
         "dx": -51.65,
@@ -2099,7 +2099,8 @@
           "zenbus:StopPoint:SP:265200003:LOC",
           "zenbus:StopPoint:SP:4716428853772288:LOC",
           "zenbus:StopPoint:SP:4777800144781312:LOC",
-          "zenbus:StopPoint:SP:5844782965325824:LOC"
+          "zenbus:StopPoint:SP:5844782965325824:LOC",
+          "zenbus:StopPoint:SP:6576467923173376:LOC"
         ]
       },
       {
@@ -2199,23 +2200,6 @@
     }
   },
   {
-    "id": "rtc-stlevis-cegepdesaintefoy",
-    "endpoints": [
-      {
-        "agencyId": "rtc",
-        "stationName": "Cégep de Sainte-Foy",
-        "stationId": "cegep-foy"
-      },
-      {
-        "agencyId": "stlevis",
-        "stationName": "Station des Quatre-Bourgeois",
-        "feedStopIds": [
-          "20595"
-        ]
-      }
-    ]
-  },
-  {
     "id": "rtc-stlevis-laurierquebec-2f5591da423f",
     "endpoints": [
       {
@@ -2264,23 +2248,7 @@
         "agencyId": "stlevis",
         "stationName": "Station Université Laval",
         "feedStopIds": [
-          "20580"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "rtc-stlevis-universitelavallaurier",
-    "endpoints": [
-      {
-        "agencyId": "rtc",
-        "stationName": "Université Laval / Laurier",
-        "stationId": "univ-laurier"
-      },
-      {
-        "agencyId": "stlevis",
-        "stationName": "Station Bibliothèques",
-        "feedStopIds": [
+          "20580",
           "20590"
         ]
       }
