@@ -121,6 +121,25 @@ An issue or PR records the feed version and service dates seen when it was
 written. `direction_id`, route ids, and headsigns drift, so trust the feed you
 downloaded over the record.
 
+## Stations a line serves twice
+
+A trip can call at one station twice, such as a loop that passes a stop on the
+way out and again on the way back. `sequences` and `branchSequences` can't
+repeat a station, and validation rejects it. Spans, alert resolution, and
+status overlays name a station by its id, so a repeated id would make "from A to
+B" ambiguous, and no alert text says which pass it means. Supporting repeats
+would touch every consumer of a sequence. The station itself loses nothing:
+cards, departures, and alerts attach to the station, not to a pass.
+
+- List the station once, at the pass where its node is drawn.
+- Draw the line through the node on both passes. Where the two passes run as
+  parallel lanes, pinch them onto one lane with 45° diagonals at the node so one
+  marker sits on both. A line overlapping itself there is intended.
+- When the two passes use different feed stops, map every stop to the station in
+  `stationAliases` (for example `"id:<stop_id>": "<station id>"`; see
+  [topology](topology.md)) so departures and alerts from either pass land on
+  its card, then reseed.
+
 ## Cartography rules
 
 Riders must be able to find stations, follow corridors, and see connections.
