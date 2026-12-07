@@ -57,12 +57,14 @@
         "kind": "vehicle_positions",
         "url": "https://gis4u.fresno.gov/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
         "format": "protobuf",
+        "tripDirectionSource": "static",
         "pollIntervalSeconds": 30
       },
       {
         "kind": "trip_updates",
         "url": "https://gis4u.fresno.gov/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
         "format": "protobuf",
+        "tripDirectionSource": "static",
         "scheduleOnlyPredictions": "drop",
         "pollIntervalSeconds": 120
       }
