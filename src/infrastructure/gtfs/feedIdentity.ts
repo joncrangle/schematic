@@ -1,6 +1,13 @@
+/** Rewrites stop ids and parent stations only, so an operator's renumbering keeps seeded ids stable. */
+export interface StopIdRewrite {
+  readonly pattern: string;
+  readonly replacement: string;
+}
+
 export interface FeedIdentity {
   readonly idNamespace?: string;
   readonly stripIdPrefixPattern?: string;
+  readonly stopIdRewrite?: StopIdRewrite;
 }
 
 export function namespaceFeedId(value: string, namespace?: string): string {
@@ -21,10 +28,17 @@ export function createStaticFeedIdentity(identity?: FeedIdentity) {
     "shape_id",
     "service_id",
   ]);
+  const rewrite = identity?.stopIdRewrite;
+  const rewritePattern = rewrite ? new RegExp(rewrite.pattern, "u") : undefined;
   return (field: string, value: string): string => {
     if (!value || !fields.has(field)) return value;
     const stripped = field === "service_id" ? value : pattern ? value.replace(pattern, "") : value;
     if (!stripped) throw new Error(`Empty transformed GTFS ${field}`);
-    return namespaceFeedId(stripped, identity?.idNamespace);
+    const namespaced = namespaceFeedId(stripped, identity?.idNamespace);
+    if (!rewrite || !rewritePattern || (field !== "stop_id" && field !== "parent_station"))
+      return namespaced;
+    const rewritten = namespaced.replace(rewritePattern, rewrite.replacement);
+    if (!rewritten) throw new Error(`Empty transformed GTFS ${field}`);
+    return rewritten;
   };
 }

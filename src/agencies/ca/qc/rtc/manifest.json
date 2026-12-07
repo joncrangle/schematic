@@ -59,7 +59,8 @@
       {
         "name": "RTC",
         "url": "https://cdn.rtcquebec.ca/Site_Internet/DonneesOuvertes/googletransit.zip",
-        "cacheFileName": "rtc-gtfs.zip"
+        "cacheFileName": "rtc-gtfs.zip",
+        "stopIdRewrite": { "pattern": "^[01]:", "replacement": "1-" }
       }
     ],
     "routeIdField": "short_name",

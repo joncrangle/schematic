@@ -55,13 +55,16 @@ export function deriveGtfsProjectionConfig(
     ...(topology.includedRouteIds ? { includedRouteIds: topology.includedRouteIds } : {}),
     ...(topology.excludedRouteIds?.length ? { excludedRouteIds: topology.excludedRouteIds } : {}),
     ...(manifest.routeShortNames ? { routeShortNames: manifest.routeShortNames } : {}),
-    ...(topology.feeds?.some((feed) => feed.idNamespace || feed.stripIdPrefixPattern)
+    ...(topology.feeds?.some(
+      (feed) => feed.idNamespace || feed.stripIdPrefixPattern || feed.stopIdRewrite,
+    )
       ? {
           feedIdentities: topology.feeds.map((feed) => ({
             ...(feed.idNamespace ? { idNamespace: feed.idNamespace } : {}),
             ...(feed.stripIdPrefixPattern
               ? { stripIdPrefixPattern: feed.stripIdPrefixPattern }
               : {}),
+            ...(feed.stopIdRewrite ? { stopIdRewrite: feed.stopIdRewrite } : {}),
           })),
         }
       : {}),
