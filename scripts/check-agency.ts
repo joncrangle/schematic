@@ -15,6 +15,7 @@ import type { AgencyProvider, BrowserAgency, FeedAuth } from "~/agencies/types";
 import { validateProvider } from "~/agencies/validateProvider";
 import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import { isFeedSecretName } from "~/infrastructure/env/feedSecretName";
+import { findOverlappingLines } from "./lib/agency-warnings";
 import {
   CYCLE_SUBREQUEST_BUDGET,
   coldPollingSubrequestsForCycle,
@@ -50,6 +51,8 @@ export interface AgencyCheckReport {
   /** Shared SQLite file used by the self-hosted runtime. */
   readonly sqlitePath: string;
   readonly issues: readonly AgencyCheckIssue[];
+  /** Findings that never fail the check, so existing agencies can be cleaned up over time. */
+  readonly warnings: readonly AgencyCheckIssue[];
 }
 
 export interface AgencyCheckResult {
@@ -100,7 +103,9 @@ export function parseAgencyCheckArgs(args: readonly string[]): ParsedAgencyCheck
 export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport {
   const agencyId = provider.manifest.id;
   const issues: AgencyCheckIssue[] = [];
+  const warnings: AgencyCheckIssue[] = [];
   const record = (check: string, detail: string) => issues.push({ check, detail });
+  const warn = (check: string, detail: string) => warnings.push({ check, detail });
 
   try {
     validateProvider(provider);
@@ -155,6 +160,22 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
     }
   }
 
+  const overlaps = provider.schematic ? findOverlappingLines(provider.schematic) : [];
+  if (overlaps.length > 0) {
+    const shown = overlaps
+      .slice(0, 5)
+      .map(
+        ({ lineIds, length, near }) =>
+          `"${lineIds[0]}" and "${lineIds[1]}" (~${Math.round(length)} units near ${Math.round(near.x)}, ${Math.round(near.y)})`,
+      );
+    const more =
+      overlaps.length > shown.length ? `; and ${overlaps.length - shown.length} more` : "";
+    warn(
+      "schematic-overlap",
+      `${overlaps.length} line pair${overlaps.length === 1 ? " hides" : "s hide"} each other over a run with no station both serve: ${shown.join("; ")}${more}`,
+    );
+  }
+
   if (provider.manifest.stationService && typeof provider.createStationsSource !== "function") {
     record("stations-source-port", "stationService agency declares no createStationsSource");
   }
@@ -179,6 +200,7 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
     bindingName: TRANSIT_BINDING_NAME,
     sqlitePath: "transit.db",
     issues,
+    warnings,
   };
 }
 
@@ -265,6 +287,9 @@ function printResult(result: AgencyCheckResult): void {
   }
 
   for (const report of result.reports) {
+    for (const warning of report.warnings) {
+      console.warn(`⚠ ${report.agencyId}/${warning.check}: ${warning.detail}`);
+    }
     if (report.issues.length === 0) {
       console.log(
         `✔ ${report.agencyId}: valid (D1 ${report.bindingName}; DATA_DIR/${report.sqlitePath})`,

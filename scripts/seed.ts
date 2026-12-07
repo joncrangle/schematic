@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 import { buildZenbusIndex, buildZenbusStopCodeMap } from "../src/infrastructure/gtfs/zenbusArchive";
-import { publishSchedules } from "./lib/schedule-publication";
+import { findHiddenLoopOrigins } from "./lib/agency-warnings";
+import { pruneObsoleteSchedules, publishSchedules } from "./lib/schedule-publication";
 import { generateAgencyAlertIdentities } from "./generate-alert-identities";
 import { readSeedFeedHash } from "./lib/gtfs-seeder-core";
 /**
@@ -48,6 +49,7 @@ import {
 import {
   compileInterchanges,
   decodeInterchangeOverrides,
+  rejectDuplicateOverrideHubs,
   stationsFromSeededTables,
   type InterchangeStation,
 } from "./lib/interchange-detection";
@@ -446,6 +448,13 @@ async function seedAgencyTargets(
     if (updated !== readFileSync(path, "utf8")) writeFileSync(path, updated);
   }
   await compileStaticStationIndex(config, zipBuffers, { topology });
+  const hiddenLoops = provider
+    ? await findHiddenLoopOrigins(zipBuffers, provider).catch(() => undefined)
+    : undefined;
+  if (hiddenLoops)
+    console.warn(
+      `[seed:${config.id}] ${hiddenLoops.tripCount} zero-based trips start and end at one stop (routes ${hiddenLoops.routeIds.slice(0, 8).join(", ")}${hiddenLoops.routeIds.length > 8 ? ", ..." : ""}), and realtime.feeds[${hiddenLoops.feedIndexes.join(", ")}] reads trip updates without stopSequenceZero. If a live capture shows stop_sequence 0 on those first calls, declare it, or the origin departures stay hidden.`,
+    );
 
   // SQLite is the source for both D1 paths, so every non-SQLite target implies it.
   let sqlitePath: string | undefined;
@@ -454,6 +463,10 @@ async function seedAgencyTargets(
     const sourceHash = readSeedFeedHash(sqlitePath, config.id);
     if (!sourceHash) throw new Error("Seeded GTFS hash missing");
     generateAgencyAlertIdentities(config.id, topology, sourceHash);
+    const eligibleForSchedules = (id: string) =>
+      allProviders()
+        .find((candidate) => candidate.manifest.id === id)
+        ?.realtime?.feeds.some(readsStaticSchedules) ?? false;
     if (provider?.realtime?.feeds.some(readsStaticSchedules))
       await publishSchedules({
         agencyId: config.id,
@@ -463,10 +476,13 @@ async function seedAgencyTargets(
         scope: config,
         catalogFile: resolve("src/generated/gtfs-schedules.json"),
         publicDir: resolve("public"),
-        eligible: (id) =>
-          allProviders()
-            .find((provider) => provider.manifest.id === id)
-            ?.realtime?.feeds.some(readsStaticSchedules) ?? false,
+        eligible: eligibleForSchedules,
+      });
+    else
+      pruneObsoleteSchedules({
+        catalogFile: resolve("src/generated/gtfs-schedules.json"),
+        publicDir: resolve("public"),
+        eligible: eligibleForSchedules,
       });
   }
 
@@ -616,6 +632,7 @@ function compileStaticInterchanges(
       provider.schematic ? [[provider.manifest.id, provider.schematic] as const] : [],
     ),
   );
+  rejectDuplicateOverrideHubs(regions);
   const overrides: InterchangeOverrides = {
     hubs: completeRegions.flatMap((region) => region.overrides.hubs),
     boardingIdentityAgencyIds: [

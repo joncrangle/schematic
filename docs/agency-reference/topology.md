@@ -256,7 +256,9 @@ timetable at request time. Manual SQLite seeding then publishes
 `bun run deploy:check` verifies completeness, hashes, byte limits, and scope.
 Publication covers the same routes as topology seeding, so routes outside the
 agency's `modes`, `sourceAgencyIds`, `includedRouteIds`, or `excludedRouteIds`
-get no shard.
+get no shard. Seeding an agency that no longer reads the timetable retires its
+catalog entry and shards, and only ever removes files under
+`public/generated/gtfs-schedules/`.
 Shards stay keyed by raw `route_id`. Under
 [`routeIdField: "short_name"`](#static-topology-options) the catalog also lists the raw
 ids behind each short name, so a trip feed can name a route either way.

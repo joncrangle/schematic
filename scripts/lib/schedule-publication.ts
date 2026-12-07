@@ -6,6 +6,7 @@ import {
   writeFileSync,
   renameSync,
   readdirSync,
+  rmdirSync,
   unlinkSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
@@ -37,11 +38,7 @@ export async function publishSchedules(options: {
   publicDir: string;
   eligible: (id: string) => boolean;
 }) {
-  const compiled = await compileGtfsSchedules(
-    options.archives,
-    options.identities,
-    options.scope,
-  );
+  const compiled = await compileGtfsSchedules(options.archives, options.identities, options.scope);
   const routes: Record<string, { hash: string; bytes: number }[]> = Object.create(null);
   for (const [routeId, data] of compiled) {
     let count = 1;
@@ -115,15 +112,65 @@ export async function publishSchedules(options: {
   mkdirSync(dirname(options.catalogFile), { recursive: true });
   writeFileSync(options.catalogFile + ".tmp", JSON.stringify(catalog, null, 2) + "\n");
   renameSync(options.catalogFile + ".tmp", options.catalogFile);
-  const root = join(options.publicDir, "generated/gtfs-schedules");
-  if (existsSync(root))
-    for (const id of readdirSync(root)) {
-      const keep = new Set(
-        Object.values(catalog.agencies[id]?.routes ?? {})
-          .flat()
-          .map((ref) => ref.hash + ".json"),
-      );
-      for (const file of readdirSync(join(root, id)))
-        if (!keep.has(file)) unlinkSync(join(root, id, file));
-    }
+  for (const file of unreferencedScheduleFiles(options.publicDir, catalog)) unlinkSync(file);
+}
+
+/** Shards are named by their content hash. */
+const SHARD_FILE = /^[0-9a-f]{64}\.json$/;
+
+/** Every generated shard the catalog no longer references, found only under the schedule asset directory. */
+function unreferencedScheduleFiles(publicDir: string, catalog: ScheduleCatalog): string[] {
+  const root = join(publicDir, "generated/gtfs-schedules");
+  if (!existsSync(root)) return [];
+  const stale: string[] = [];
+  // Entries are read without following links, so nothing outside the root can be reached.
+  for (const entry of readdirSync(root, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const directory = join(root, entry.name);
+    const keep = new Set(
+      Object.values(catalog.agencies[entry.name]?.routes ?? {})
+        .flat()
+        .map((ref) => ref.hash + ".json"),
+    );
+    for (const file of readdirSync(directory, { withFileTypes: true }))
+      if (file.isFile() && SHARD_FILE.test(file.name) && !keep.has(file.name))
+        stale.push(join(directory, file.name));
+  }
+  return stale;
+}
+
+/**
+ * Drops catalog entries and shards of agencies that no longer read static
+ * schedules, which seeding such an agency never reaches through a publish.
+ * `dryRun` reports what would go without touching anything.
+ */
+export function pruneObsoleteSchedules(options: {
+  catalogFile: string;
+  publicDir: string;
+  eligible: (id: string) => boolean;
+  dryRun?: boolean;
+}): { agencies: string[]; files: string[] } {
+  if (!existsSync(options.catalogFile)) return { agencies: [], files: [] };
+  const old = Schema.decodeUnknownSync(ScheduleCatalogSchema)(
+    JSON.parse(readFileSync(options.catalogFile, "utf8")),
+  );
+  const agencies = Object.keys(old.agencies).filter((id) => !options.eligible(id));
+  const catalog: ScheduleCatalog = {
+    version: 1,
+    agencies: Object.fromEntries(
+      Object.entries(old.agencies).filter(([id]) => options.eligible(id)),
+    ),
+  };
+  const files = unreferencedScheduleFiles(options.publicDir, catalog);
+  if (options.dryRun) return { agencies, files };
+  if (agencies.length > 0) {
+    writeFileSync(options.catalogFile + ".tmp", JSON.stringify(catalog, null, 2) + "\n");
+    renameSync(options.catalogFile + ".tmp", options.catalogFile);
+  }
+  for (const file of files) unlinkSync(file);
+  for (const id of agencies) {
+    const directory = join(options.publicDir, "generated/gtfs-schedules", id);
+    if (existsSync(directory) && readdirSync(directory).length === 0) rmdirSync(directory);
+  }
+  return { agencies, files };
 }

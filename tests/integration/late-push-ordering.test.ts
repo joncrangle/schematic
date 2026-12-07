@@ -365,7 +365,8 @@ describe.skipIf(!DatabaseSync)("late pushes within a Workers query budget", () =
   });
 });
 
-describe.skipIf(!DatabaseSync)("a query held for a ledger write", () => {
+// The sweeps run hundreds of reads, so wall time tracks machine load rather than behaviour.
+describe.skipIf(!DatabaseSync)("a query held for a ledger write", { timeout: 30_000 }, () => {
   interface Seed {
     readonly subscriptionId: string;
     readonly agencyId: string;

@@ -3,6 +3,8 @@ vi.mock("~/agencies/agencyCatalog", async () => {
   return { agencyCatalog: testAgencyCatalog };
 });
 import { describe, expect, it, vi } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
 import { Schema } from "effect";
 import { decodeInterchangeDataset, InterchangeHubSchema } from "~/domain/map/Interchange";
 import type { Schematic } from "~/agencies/types";
@@ -17,6 +19,7 @@ import {
   discoverInterchanges,
   mergeInterchanges,
   normalizeInterchangeName,
+  rejectDuplicateOverrideHubs,
   stationsFromSeededTables,
 } from "../../scripts/lib/interchange-detection";
 
@@ -1634,4 +1637,70 @@ it("strict facility matching: keeps canonical boarding platforms without relabel
     "north",
     "south",
   ]);
+});
+
+describe("duplicate hub overrides across region files", () => {
+  const hub = (id: string, stopIds?: readonly string[]) => ({
+    id,
+    endpoints: [
+      { agencyId: "alpha", stationId: "central", stationName: "Central" },
+      {
+        agencyId: "beta",
+        stationName: "Central Stop",
+        ...(stopIds ? { feedStopIds: stopIds } : {}),
+      },
+    ],
+  });
+  const region = (path: string, ...hubs: ReturnType<typeof hub>[]) => ({
+    path,
+    overrides: decodeInterchangeOverrides({ hubs, exclusions: [] }),
+  });
+
+  it("rejects one station declared under different IDs in two region files", () => {
+    expect(() =>
+      rejectDuplicateOverrideHubs([
+        region("ca/on", hub("alpha-beta-central")),
+        region("ca/nat", hub("beta-alpha-central")),
+      ]),
+    ).toThrow(/Duplicate hub overrides for one station/);
+  });
+
+  it("rejects a hub ID repeated across two region files", () => {
+    const visual = {
+      path: "ca/nat",
+      overrides: decodeInterchangeOverrides({ hubs: [{ id: "same" }], exclusions: [] }),
+    };
+    expect(() => rejectDuplicateOverrideHubs([region("ca/on", hub("same")), visual])).toThrow(
+      /"same" in ca\/on and "same" in ca\/nat/,
+    );
+  });
+
+  it("allows hubs that name different stops of one station name", () => {
+    expect(() =>
+      rejectDuplicateOverrideHubs([
+        region("ca/on", hub("north", ["n1"])),
+        region("ca/nat", hub("south", ["s1"])),
+      ]),
+    ).not.toThrow();
+  });
+
+  it("only warns for a repeat inside a single region file", () => {
+    const warn = vi.fn();
+    rejectDuplicateOverrideHubs([region("ca/on", hub("first"), hub("second"))], warn);
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0]![0]).toMatch(/Duplicate hub override for one station/);
+  });
+});
+
+it("finds no station declared twice across the registered region override files", () => {
+  const root = resolve(__dirname, "../../src/agencies");
+  const regions = readdirSync(root, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith("interchanges.overrides.json"))
+    .map((file) => ({
+      path: file,
+      overrides: decodeInterchangeOverrides(JSON.parse(readFileSync(resolve(root, file), "utf8"))),
+    }));
+
+  expect(regions.length).toBeGreaterThan(1);
+  expect(() => rejectDuplicateOverrideHubs(regions, () => undefined)).not.toThrow();
 });

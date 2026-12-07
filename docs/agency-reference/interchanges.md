@@ -21,6 +21,10 @@ to [interchangeCatalog.ts](../../src/agencies/interchangeCatalog.ts). Never
 register a region without an artifact. The browser loads that catalog directly;
 there is no merged generated file.
 
+Two override files never declare the same hub, whether by repeating its `id` or by
+listing the same endpoints; compilation rejects it. A repeat inside one file only
+warns.
+
 The browser reads only the generated `interchanges.jsonc`. Editing
 `interchanges.overrides.json` does nothing until you regenerate.
 

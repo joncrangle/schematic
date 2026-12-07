@@ -80,6 +80,9 @@ name stops separately and are not remapped.
 writes `stop_sequence` 0 on a trip's first call. Core otherwise reads 0 as no
 sequence, which hides the departure when a loop trip starts and ends at the same
 stop. Only a field present in the message counts; an omitted one stays unknown.
+Seeding warns when the static feed has zero-based trips that start and end at one
+stop and no trip-updates feed declares this or `completeTripUpdates`. Capture the
+live feed before declaring it.
 
 **`vehicleTripSource: "entity-trip-update"`** for a combined entity whose vehicle
 omits its route and uses a different trip identifier. Core joins it only to the

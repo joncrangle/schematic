@@ -5,6 +5,7 @@ import {
   type InterchangeEndpoint,
   type InterchangeExclusion,
   type InterchangeHub,
+  type InterchangeHubOverride,
   type InterchangeOverrides,
 } from "~/domain/map/Interchange";
 import { calculateHaversineMeters } from "~/domain/map/MapGeometry";
@@ -740,6 +741,59 @@ export function compileInterchanges(
 
 export function decodeInterchangeOverrides(raw: unknown): InterchangeOverrides {
   return Schema.decodeUnknownSync(InterchangeOverridesSchema)(raw);
+}
+
+export interface RegionInterchangeOverrides {
+  readonly path: string;
+  readonly overrides: InterchangeOverrides;
+}
+
+/** Declared stop lists that name different stops address different places. */
+function feedStopsOverlap(first: InterchangeEndpoint, second: InterchangeEndpoint): boolean {
+  if (!first.feedStopIds?.length || !second.feedStopIds?.length) return true;
+  const declared = new Set(first.feedStopIds);
+  return second.feedStopIds.some((id) => declared.has(id));
+}
+
+/** Two override hubs describe one place when they repeat an ID or list the same endpoints. */
+function declaresSameHub(first: InterchangeHubOverride, second: InterchangeHubOverride): boolean {
+  if (first.id !== undefined && first.id === second.id) return true;
+  const left = first.endpoints;
+  const right = second.endpoints;
+  if (!left || !right) return false;
+  const same = (a: InterchangeEndpoint, b: InterchangeEndpoint) =>
+    endpointsEqual(a, b) && feedStopsOverlap(a, b);
+  return (
+    left.every((a) => right.some((b) => same(a, b))) &&
+    right.every((b) => left.some((a) => same(a, b)))
+  );
+}
+
+/**
+ * Refuses a hub declared in two region override files, where the second would
+ * silently rename or replace the first. A repeat inside one file only warns, so
+ * existing files keep compiling until they are cleaned up.
+ */
+export function rejectDuplicateOverrideHubs(
+  regions: readonly RegionInterchangeOverrides[],
+  warn: (message: string) => void = console.warn,
+): void {
+  const declared = regions.flatMap(({ path, overrides }) =>
+    overrides.hubs.map((hub) => ({ hub, path })),
+  );
+  const label = ({ hub, path }: (typeof declared)[number]) =>
+    `"${hub.id ?? hub.endpoints?.map((endpoint) => endpoint.stationName).join(" + ")}" in ${path}`;
+  for (const [index, first] of declared.entries())
+    for (const second of declared.slice(index + 1)) {
+      if (!declaresSameHub(first.hub, second.hub)) continue;
+      if (first.path !== second.path)
+        throw new Error(
+          `[seed:interchanges] Duplicate hub overrides for one station: ${label(first)} and ${label(second)}`,
+        );
+      warn(
+        `[seed:interchanges] Duplicate hub override for one station: ${label(first)} and ${label(second)}`,
+      );
+    }
 }
 
 function parseRouteIds(value: unknown): readonly string[] {
