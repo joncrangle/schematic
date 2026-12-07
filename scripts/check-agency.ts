@@ -160,6 +160,23 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
     }
   }
 
+  // A reseed that changes stop-id form must not leave boards unable to build a request.
+  for (const [index, feed] of (provider.realtime?.feeds ?? []).entries()) {
+    if (feed.kind !== "station_departures" || !feed.requestStopIdPattern) continue;
+    const pattern = new RegExp(feed.requestStopIdPattern, "u");
+    const unmatched = (provider.schematic?.stationIndex ?? []).flatMap((station) =>
+      [...station.platformIds, ...(station.departureStopIds ?? [])].filter(
+        (stopId) => !pattern.test(stopId),
+      ),
+    );
+    if (unmatched.length > 0) {
+      record(
+        "request-stop-id-pattern",
+        `realtime.feeds[${index}].requestStopIdPattern rejects ${unmatched.length} station stop ids, such as "${unmatched[0]}"`,
+      );
+    }
+  }
+
   const overlaps = provider.schematic ? findOverlappingLines(provider.schematic) : [];
   if (overlaps.length > 0) {
     const shown = overlaps
