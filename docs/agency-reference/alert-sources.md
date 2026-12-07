@@ -1266,6 +1266,21 @@ Active cards require a same-origin detail read. Full update pages retain their
 labelled start/end dates, prose and declared route/stop names. A missing or
 unreadable detail makes the crawl incomplete, rather than returning an all-clear.
 
+## Simplify Transit rider alerts
+
+The `simplify-transit-alerts` JSON parser reads the public notice list behind a
+Simplify Transit rider alerts page, `/public/alerts/<agency key>`. It takes the
+English header and body, falling back to the first readable language, and keeps
+route, stop and trip targets and the severity level. Each active period is its
+own alert. The numeric `effect` becomes its GTFS-RT name, `STOP_MOVED` for a stop
+closure, which the shared numeric table leaves unnamed. A missing or unrecognised
+value becomes `UNKNOWN_EFFECT`, so a notice never reads as normal service.
+Closures usually name stops and no route, so they attach by stop. The endpoint
+lists the public notices, so a verified empty array is a quiet board. A notice
+without a readable header, or with a reversed, fractional, negative or
+past-year-9999 period, fails the read. The
+daemon has the same parser and shares the vendor JSON contract fixtures.
+
 ## Incident messages and component notices
 
 `everbridge-messages` reads timestamped incident arrays with `ebid`,
