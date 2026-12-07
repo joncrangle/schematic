@@ -99,6 +99,7 @@
         "kind": "trip_updates",
         "url": "https://www.myridebarrie.ca/gtfs/GTFS_TripUpdates.pb",
         "format": "protobuf",
+        "stopSequenceZero": "published",
         "pollIntervalSeconds": 30,
         "accept": "*/*"
       },
