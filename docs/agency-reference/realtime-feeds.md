@@ -410,8 +410,8 @@ static trip on the same route and stop position.
 - **`collapseStackedCalls: true`** hides a call whose bus has a time within 2
   seconds of its own call one pattern position earlier. The tenant's estimate
   stacks neighbouring stops onto one time (several stops of one route sharing a
-  minute, where the timetable spaces them by up to two minutes), and only the
-  first call of a stack is the estimate. A neighbour's row can sit in a chunk no
+  minute, where the timetable spaces them by up to two minutes), so the later
+  calls of a stack repeat the first call's time instead of giving their own. A neighbour's row can sit in a chunk no
   card asked for, so this reads every seeded stop. Station cards take them from
   `getNetworkStopIds`. A neighbour chunk that fails marks the read partial.
 - One request carries up to 200 stops. Station cards all ask for the same
