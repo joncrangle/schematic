@@ -1289,7 +1289,7 @@
       "name": "2 Av / E 28 St",
       "x": 4750,
       "y": 4450,
-      "lines": ["M34A+"],
+      "lines": ["M34A+", "M15+"],
       "label": {
         "x": 4690,
         "y": 4422,
@@ -1954,6 +1954,7 @@
     "M15+": [
       "m15-sbs-south-ferry-term-south-ferry-term",
       "m15-sbs-1-av-25-st",
+      "m34a-sbs-2-av-e-28-st",
       "m15-sbs-1-av-e-80-st",
       "m15-sbs-e-126-st-2-av"
     ],
@@ -2153,7 +2154,7 @@
       "name": "2 Av / E 28 St",
       "lat": 40.74081,
       "lon": -73.978848,
-      "lines": ["M34A+"],
+      "lines": ["M15+", "M34A+"],
       "platformIds": ["403525", "405336"],
       "departureRouteIds": ["M15", "M15+", "M34+", "M34A+", "M9"]
     },

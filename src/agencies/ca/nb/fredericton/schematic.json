@@ -337,7 +337,7 @@
       "name": "City Hall",
       "x": 750,
       "y": 500,
-      "lines": ["10N", "12N", "14N", "16N"],
+      "lines": ["10N", "12N", "13S", "14N", "16N"],
       "label": {
         "x": 720,
         "y": 500,
@@ -521,7 +521,7 @@
     "16N": ["corbett-centre", "unb", "kings-place", "city-hall", "marysville"],
     "300": ["unb", "kings-place", "regent-mall", "corbett-centre"],
     "11S": ["carlisle", "kings-place", "regent-mall"],
-    "13S": ["killarney", "kings-place", "regent-mall"],
+    "13S": ["killarney", "city-hall", "kings-place", "regent-mall"],
     "17S": ["marysville", "unb", "kings-place", "regent-mall"]
   },
   "stationAliases": {
@@ -583,7 +583,7 @@
       "name": "City Hall",
       "lat": 45.96331,
       "lon": -66.64367,
-      "lines": ["10N", "12N", "14N", "16N"],
+      "lines": ["10N", "12N", "13S", "14N", "16N"],
       "platformIds": ["1101"],
       "departureRouteIds": ["10N", "12N", "130", "13S", "14N", "16N", "200"]
     },

@@ -96,7 +96,7 @@
       "name": "Fairview at Appleby",
       "x": 940,
       "y": 440,
-      "lines": ["1", "11", "25"],
+      "lines": ["1", "11", "25", "4", "10"],
       "accessible": true,
       "label": { "x": 925, "y": 420, "rot": 0, "anchor": "end" }
     },
@@ -269,8 +269,8 @@
     ],
     "2": ["dundas-407-park-ride", "brant-plains", "burlington-go", "downtown-john-st"],
     "3": ["dundas-407-park-ride", "guelph-prospect", "downtown-john-st"],
-    "4": ["aldershot-go", "downtown-john-st", "walkers-new", "appleby-go"],
-    "10": ["burlington-go", "downtown-john-st", "walkers-new", "appleby-go"],
+    "4": ["aldershot-go", "downtown-john-st", "walkers-new", "fairview-appleby", "appleby-go"],
+    "10": ["burlington-go", "downtown-john-st", "walkers-new", "fairview-appleby", "appleby-go"],
     "11": [
       "appleby-go",
       "fairview-appleby",
@@ -374,7 +374,7 @@
       "name": "Fairview at Appleby",
       "lat": 43.372714,
       "lon": -79.761198,
-      "lines": ["1", "11", "25"],
+      "lines": ["1", "10", "11", "25", "4"],
       "platformIds": ["451", "453", "457", "473"],
       "departureRouteIds": ["1", "10", "11", "25", "4", "50", "80", "81"]
     },

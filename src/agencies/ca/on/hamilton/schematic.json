@@ -310,7 +310,7 @@
       "name": "King at Dundurn",
       "x": 280,
       "y": 260,
-      "lines": ["01"],
+      "lines": ["01", "05", "10"],
       "accessible": true,
       "label": {
         "x": 280,
@@ -742,6 +742,7 @@
       "frank-a-cooke-terminal",
       "king-at-john",
       "king-at-queen",
+      "king-at-dundurn",
       "main-at-longwood",
       "dundas-at-main",
       "head-street"
@@ -749,6 +750,7 @@
     "10": [
       "university-plaza",
       "main-at-longwood",
+      "king-at-dundurn",
       "king-at-queen",
       "king-at-john",
       "frank-a-cooke-terminal",
@@ -988,7 +990,7 @@
       "name": "King at Dundurn",
       "lat": 43.262186,
       "lon": -79.887696,
-      "lines": ["01"],
+      "lines": ["01", "05", "10"],
       "platformIds": ["1962"],
       "departureRouteIds": ["01", "05", "10", "51", "ANCFAIR", "ROCKTON"]
     },

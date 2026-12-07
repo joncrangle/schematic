@@ -159,6 +159,10 @@
           "y": 900
         },
         {
+          "x": 800,
+          "y": 1050
+        },
+        {
           "x": 500,
           "y": 1050
         },
@@ -241,12 +245,20 @@
           "y": 1250
         },
         {
-          "x": 1150,
+          "x": 900,
           "y": 1250
         },
         {
-          "x": 1250,
-          "y": 1150
+          "x": 950,
+          "y": 1200
+        },
+        {
+          "x": 950,
+          "y": 1050
+        },
+        {
+          "x": 1000,
+          "y": 1000
         },
         {
           "x": 1250,
@@ -444,7 +456,7 @@
       "name": "Belvédère",
       "x": 950,
       "y": 1050,
-      "lines": ["802", "805"],
+      "lines": ["802", "805", "807"],
       "label": {
         "x": 950,
         "y": 1018,
@@ -533,7 +545,7 @@
       "name": "Université Laval / Laurier",
       "x": 800,
       "y": 1050,
-      "lines": ["805"],
+      "lines": ["804", "805"],
       "label": {
         "x": 835,
         "y": 1082,
@@ -661,7 +673,7 @@
     "801": ["faune", "charlesbourg", "41e", "18e", "victoria", "youville", "parlement"],
     "802": ["beauport", "18e", "belvedere"],
     "803": ["saules", "galeries", "41e", "beauport"],
-    "804": ["emerson", "saules", "campus", "laurier", "wolfe"],
+    "804": ["emerson", "saules", "campus", "univ-laurier", "laurier", "wolfe"],
     "805": [
       "marly",
       "laurier",
@@ -672,7 +684,7 @@
       "youville",
       "victoria"
     ],
-    "807": ["marly", "cegep-foy", "univ-foy", "campus", "garneau", "youville"],
+    "807": ["marly", "cegep-foy", "univ-foy", "campus", "garneau", "belvedere", "youville"],
     "18": ["campus", "gare-palais"]
   },
   "stationAliases": {
@@ -760,7 +772,7 @@
       "name": "Belvédère",
       "lat": 46.7996263,
       "lon": -71.2426364,
-      "lines": ["802", "805"],
+      "lines": ["802", "805", "807"],
       "platformIds": ["1-1486", "1-1736", "1-1774", "1-1844"],
       "departureRouteIds": [
         "1",
@@ -1292,7 +1304,7 @@
       "name": "Université Laval / Laurier",
       "lat": 46.7793844,
       "lon": -71.2701198,
-      "lines": ["805"],
+      "lines": ["804", "805"],
       "platformIds": ["1-1561"],
       "departureRouteIds": ["804", "805", "904", "931"]
     },

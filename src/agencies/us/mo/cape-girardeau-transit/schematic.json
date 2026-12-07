@@ -490,7 +490,7 @@
       "name": "Rear of Kent Library",
       "x": 960,
       "y": 1070,
-      "lines": ["green"],
+      "lines": ["green", "blue"],
       "label": {
         "x": 924,
         "y": 1056,
@@ -875,6 +875,7 @@
       "towers",
       "grauel",
       "kent",
+      "rear-kent",
       "innovation",
       "catapult",
       "rust",
@@ -1196,7 +1197,7 @@
       "name": "Rear of Kent Library",
       "lat": 37.3104082117453,
       "lon": -89.5307366563689,
-      "lines": ["green"],
+      "lines": ["blue", "green"],
       "platformIds": ["a64eb27a-9f03-4e74-ba44-9c9ad40495dd"],
       "departureRouteIds": [
         "3ac803e1-a719-4509-a444-eae785ec1fdc",
