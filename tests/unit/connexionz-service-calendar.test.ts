@@ -29,7 +29,13 @@ const contract = JSON.parse(
   readonly cases: readonly Case[];
 };
 const decode = (html: string, routeNames?: Case["routeNames"]) =>
-  decodeConnexionzServiceCalendar(html, contract.source, contract.now, contract.timeZone, routeNames);
+  decodeConnexionzServiceCalendar(
+    html,
+    contract.source,
+    contract.now,
+    contract.timeZone,
+    routeNames,
+  );
 
 describe("Connexionz service calendar", () => {
   it.each(contract.cases.filter((entry) => !entry.error))("$name", (entry) => {
@@ -109,7 +115,6 @@ describe("service calendar notices rated by category", () => {
   it.each([
     { detail: "Rt 7 stop closure during construction", cell: "7", lines: ["7"] },
     { detail: "Detour for Routes 7 and 9", cell: "", lines: ["7", "9"] },
-    { detail: "Route 9 service suspended", cell: "", lines: ["9"] },
   ])("scopes '$detail' to the routes it names", ({ detail, cell, lines }) => {
     const alerts = toServiceAlerts(interpret(detail, cell, routeNames));
 
@@ -117,14 +122,17 @@ describe("service calendar notices rated by category", () => {
     expect(alerts.flatMap((alert) => alert.badges.map((badge) => badge.name))).toEqual(lines);
   });
 
-  it.each(["Holiday timetable", "Detour for all routes, including Route 9", "Route 40 detour"])(
-    "keeps '%s' network-wide beside declared route names",
-    (detail) => {
-      expect(toServiceAlerts(interpret(detail, "", routeNames))).toMatchObject([
-        { scope: "systemwide" },
-      ]);
-    },
-  );
+  it.each([
+    "Holiday timetable",
+    "Detour for all routes, including Route 9",
+    "Route 40 detour",
+    "Route 9 service suspended",
+    "No service except Route 9",
+  ])("keeps '%s' network-wide beside declared route names", (detail) => {
+    expect(toServiceAlerts(interpret(detail, "", routeNames))).toMatchObject([
+      { scope: "systemwide" },
+    ]);
+  });
 
   it("leaves a route named in the wording network-wide when the agency declares none", () => {
     expect(toServiceAlerts(interpret("Route 9 service suspended", ""))).toMatchObject([

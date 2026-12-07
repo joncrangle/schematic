@@ -51,7 +51,7 @@ static NEW_MARKER: LazyLock<Regex> =
 /// stopped, however it is phrased, counts here.
 static SERVICE_LOST: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"(?i)(?-u:\b)(?:no|not|never|without|cannot|unable|unavailable|[a-z]+n['’]t|cancel(?:l?ed|s|ing)?|cancellations?|suspen(?:d|ds|ded|ding|sions?)|clos(?:ed|es|ing|ures?)|(?:will|to|shall)\s+close|out[\s-]+of[\s-]+service|discontinu(?:e|es|ed|ing|ation)|shuts?[\s-]?down|shutting\s+down|halt(?:s|ed|ing)?|terminat(?:e|es|ed|ing|ion)|stopp(?:ed|ing\s+(?:service|running|operat(?:e|es|ed|ing)))|stops?\s+(?:service|running|operat(?:e|es|ed|ing))|(?:ends?|ended|ending)\s+(?:early|service|operations?)|(?:lines?|routes?|buses|service)\s+(?:stops?|ends?|ending|ended)|ceas(?:e|es|ed|ing)|paus(?:e|es|ed|ing)|on\s+hold|interrupt(?:ed|s|ion|ions)?|withdr(?:aw|awn|ew|aws|awal)|abandon(?:ed|s)?|curtail(?:ed|s|ment)?|inoperative|eliminat(?:e|es|ed|ion))(?-u:\b)",
+        r"(?i)(?-u:\b)(?:no|not|never|none|nothing|zero|nor|neither|without|cannot|unable|unavailable|lacks?|(?:won|don|doesn|didn|isn|aren|can|couldn|wouldn|shouldn|hasn|haven|wasn|weren)['’`]?t|cancel(?:l?ed|s|ing)?|cancellations?|suspen(?:d|ds|ded|ding|sions?)|clos(?:ed|es|ing|ures?)|(?:will|to|shall)\s+close|shut|out[\s-]+of[\s-]+(?:service|order)|discontinu(?:e|es|ed|ing|ation)|shuts?[\s-]?down|shutting\s+down|halt(?:s|ed|ing)?|terminat(?:e|es|ed|ing|ion)|stopp(?:ed|ing\s+(?:service|running|operat(?:e|es|ed|ing)))|stops?\s+(?:service|running|operat(?:e|es|ed|ing))|(?:ends?|ended|ending)\s+(?:early|service|operations?)|will\s+end|(?:lines?|routes?|buses|service|trips?)\s+(?:will\s+|is\s+|are\s+)?(?:stops?|ends?|ending|ended)|ceas(?:e|es|ed|ing)|paus(?:e|es|ed|ing)|on\s+hold|interrupt(?:ed|s|ion|ions)?|withdr(?:aw|awn|ew|aws|awal)|abandon(?:ed|s)?|curtail(?:ed|s|ment)?|inoperative|eliminat(?:e|es|ed|ion)|gone|missing|axed|called\s+off|on\s+strike|blocked|stranded|disrupt(?:ed|ion|ions)?|replac(?:ed|ement)|remov(?:ed|al)|dropped|scrapp?ed|scrubb?ed|pulled|deleted|resum(?:e|es|ed|ing|ption)|restor(?:e|ed|ation))(?-u:\b)",
     )
     .unwrap()
 });
@@ -71,15 +71,6 @@ static WHOLE_NETWORK: LazyLock<Regex> = LazyLock::new(|| {
 });
 static ROUTE_INTRODUCER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)(?-u:\b)(?:routes?|rts?)(?-u:\b)\.?").unwrap());
-/// A full stop after the introducer ("Rt. 5") belongs to it, not to a sentence end.
-static INTRODUCER_STOP: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)(?-u:\b)(rts?|routes?)\.").unwrap());
-/// Where one statement ends and the next begins. A route list is masked out first.
-const MASK: char = '\u{1}';
-static CLAUSE_END: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)[,;:.!?\n–—…]|\s-\s|(?-u:\b)(?:and|but|while|so|though|however|as)(?-u:\b)")
-        .unwrap()
-});
 /// A number or code the agency does not declare, or the start of one: more routes than were read.
 static ROUTE_LIKE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^[ \t#]*(?:\p{L}{0,3}[0-9]|\p{Lu}(?:[^\p{L}\p{N}]|$))").unwrap());
@@ -168,13 +159,11 @@ fn route_like(rest: &str) -> bool {
 
 /// Only an explicit `Route`/`Routes`/`Rt` list names routes, never a bare number in prose.
 /// A list this cannot read to its end names none, so the notice stays systemwide.
-fn read_route_lists(text: &str, tokens: &[RouteToken]) -> RouteLists {
+fn named_route_ids(text: &str, tokens: &[RouteToken]) -> Vec<String> {
     let mut ids = BTreeSet::new();
-    let mut spans = Vec::new();
     for introducer in ROUTE_INTRODUCER.find_iter(text) {
         let mut position = introducer.end();
         let mut listed = false;
-        let mut end = position;
         loop {
             position += text[position..]
                 .chars()
@@ -198,7 +187,7 @@ fn read_route_lists(text: &str, tokens: &[RouteToken]) -> RouteLists {
             }) else {
                 // A route after a joiner that is not declared leaves the list unread to its end.
                 if listed && route_like(rest) {
-                    return RouteLists::default();
+                    return Vec::new();
                 }
                 break;
             };
@@ -208,67 +197,23 @@ fn read_route_lists(text: &str, tokens: &[RouteToken]) -> RouteLists {
                 .take(token.text.chars().count())
                 .map(char::len_utf8)
                 .sum::<usize>();
-            end = position;
             listed = true;
             let Some(separator) = LIST_SEPARATOR.find(&text[position..]) else {
                 let tail = &text[position..];
                 if continues_as_range(tail) || route_like(tail) {
-                    return RouteLists::default();
+                    return Vec::new();
                 }
                 break;
             };
             position += separator.end();
         }
-        if listed {
-            spans.push((introducer.start(), end));
-        }
     }
-    RouteLists {
-        ids: ids.into_iter().collect(),
-        spans,
-    }
+    ids.into_iter().collect()
 }
 
 /// Service is lost: a detour or a closed stop beside it does not make the notice a detour.
 fn service_lost(text: &str) -> bool {
     SERVICE_LOST.is_match(&SERVICE_CHANGED.replace_all(text, " "))
-}
-
-/// A notice narrows to the routes it lists, unless some statement in it says service is
-/// lost without touching a list: that statement may concern every route.
-fn scoped_route_ids(text: &str, tokens: &[RouteToken]) -> Vec<String> {
-    let words = INTRODUCER_STOP.replace_all(text, "$1");
-    let RouteLists { ids, spans } = read_route_lists(&words, tokens);
-    if ids.is_empty() {
-        return ids;
-    }
-    let mut masked = String::with_capacity(words.len());
-    let mut copied = 0;
-    for (start, end) in spans {
-        masked.push_str(&words[copied..start]);
-        masked.extend(std::iter::repeat_n(MASK, end - start));
-        copied = end;
-    }
-    masked.push_str(&words[copied..]);
-    let mut from = 0;
-    let bounds = CLAUSE_END
-        .find_iter(&masked)
-        .map(|found| (found.start(), found.end()))
-        .chain(std::iter::once((words.len(), words.len())));
-    for (end, next) in bounds {
-        if service_lost(&words[from..end]) && !masked[from..end].contains(MASK) {
-            return Vec::new();
-        }
-        from = next;
-    }
-    ids
-}
-
-#[derive(Default)]
-struct RouteLists {
-    ids: Vec<String>,
-    /// Where each explicit list sits in the text, as byte offsets.
-    spans: Vec<(usize, usize)>,
 }
 
 fn failure(message: &str) -> io::Error {
@@ -426,13 +371,16 @@ pub fn decode(
             } else {
                 String::new()
             };
-            let routes = if reads && !WHOLE_NETWORK.is_match(&text) {
-                scoped_route_ids(&text, &tokens)
+            // Only a plain detour narrows. Wording that may say service is lost, or that says
+            // neither, stays systemwide and severe, however many routes it names.
+            let changed = reads && !service_lost(&text) && SERVICE_CHANGED.is_match(&text);
+            let routes = if changed && !WHOLE_NETWORK.is_match(&text) {
+                named_route_ids(&text, &tokens)
             } else {
                 Vec::new()
             };
             alert["routes"] = json!(routes);
-            if reads && !service_lost(&text) && SERVICE_CHANGED.is_match(&text) {
+            if changed {
                 alert["effect"] = json!("DETOUR");
             }
             alert["stopScoped"] = json!(false);

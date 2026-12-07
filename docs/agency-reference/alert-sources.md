@@ -588,40 +588,39 @@ period. Extension or "until further notice" wording also holds a notice open.
 An unreadable period, including a year before 2000, keeps the notice open and
 marks the read partial.
 
-An amendment row is never classified or scoped. A notice scopes only to routes
-its wording names in an explicit `Route`, `Routes` or `Rt` list, which includes
-the route cell Core repeats as `Routes: …`, and only when the source declares
-`routeNames`: every canonical route ID is its own name, and each value lists
-further published names, such as `{"PK1": ["PK1", "Peak 1"]}`. A list may join
-routes with commas, `&`, `/`, `+`, `;`, `and`, `or`, `plus`, `along with` or `as
-well as`. A route mentioned only in passing still counts, so a notice naming
-several routes scopes to all of them. A bare number, a time or full date (`7:30`,
-`12/10/2026`) and a one-letter ID in the wrong case name no route. Everything
-else stays systemwide, so a notice never narrows on a reading it cannot finish:
-a range (`7-12`, `7 – 12`, `7 through 12`, `A-C`), a list continuing with a
-number or code the source does not declare or with no joiner (`7 9`), a notice
-for `all`, `every` or `any` routes, lines, buses or services (a few words may sit
-between, as in `all other routes`), `the rest of the system`, `system-wide`, `network-wide`, `city-wide`,
-the `entire` or `whole` system or network, and a notice naming no declared route.
-A statement saying service is lost, such as `No service Thursday`, that sits
-outside every route list also keeps the notice systemwide, whatever routes
-another statement names. Commas, dashes, colons, sentence ends and `and`, `but`
-or `so` separate statements, except inside a route list. No stop is
-read from free text, so every notice sends `stopScoped: false` and Core keeps it
-off stations whatever stops it names.
+An amendment row is never classified or scoped. A notice read as a detour (below)
+scopes only to routes its wording names in an explicit `Route`, `Routes` or `Rt`
+list, which includes the route cell Core repeats as `Routes: …`, and only when
+the source declares `routeNames`: every canonical route ID is its own name, and
+each value lists further published names, such as `{"PK1": ["PK1", "Peak 1"]}`. A
+list may join routes with commas, `&`, `/`, `+`, `;`, `and`, `or`, `plus`, `along
+with` or `as well as`. A route mentioned only in passing still counts, so a
+notice naming several routes scopes to all of them. A bare number, a time or full
+date (`7:30`, `12/10/2026`) and a one-letter ID in the wrong case name no route.
+Everything else stays systemwide, so a notice never narrows on a reading it
+cannot finish: a range (`7-12`, `7 – 12`, `7 through 12`, `A-C`), a list
+continuing with a number or code the source does not declare or with no joiner
+(`7 9`), a notice for `all`, `every` or `any` routes, lines, buses or services (a
+few words may sit between, as in `all other routes`), `the rest of the system`,
+`system-wide`, `network-wide`, `city-wide`, the `entire` or `whole` system or
+network, and a notice naming no declared route. A notice that is not a detour
+never narrows, whatever routes it names, because the page cannot tell which
+routes lose service from wording such as `except Route 9` or `use Route 9`. No
+stop is read from free text, so every notice sends `stopScoped: false` and Core
+keeps it off stations whatever stops it names.
 
 Wording reading as a detour, reroute, construction or stop closure sends the
 `DETOUR` effect, unless it also says service is lost, which is read widely: any
-`no`, `not`, `never`, `without`, `cannot`, `unable` or `n't`, and cancelled,
-suspended, closed or closing, out of service, ending, stopped, halted, paused,
-withdrawn, interrupted or terminated. A closed stop or road closure beside a
-detour does not count as lost service; a closed route does. Every
-notice carries the category `Service calendar`. Rate that category as a severe
-suspension with `excludeEffects: ["DETOUR"]` and rate `DETOUR` as a degraded
-detour. This accepts over-alerting, such as a single closure on an unfamiliar form
-of words reading as a severe notice, in exchange for not understating a
-disruption. The daemon requires `timeZone`, accepts the same `routeNames` and
-emits `expires_at` for a stated end.
+`no`, `not`, `never`, `none`, `without`, `cannot`, `unable` or `n't`, and
+cancelled, suspended, closed or closing, out of service, ending, stopped, halted,
+paused, withdrawn, interrupted, replaced, blocked, resumed or terminated. A
+closed stop or road closure beside a detour does not count as lost service; a
+closed route does. Every notice carries the category `Service calendar`. Rate that
+category as a severe suspension with `excludeEffects: ["DETOUR"]` and rate
+`DETOUR` as a degraded detour. This accepts over-alerting, such as a single
+closure on an unfamiliar form of words reading as a severe notice, in exchange
+for not understating a disruption. The daemon requires `timeZone`, accepts the
+same `routeNames` and emits `expires_at` for a stated end.
 
 ### `route-alert-cards`
 
