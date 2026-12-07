@@ -67,6 +67,7 @@ function snapshotOf(
   now: number,
   schematic?: Schematic,
   stationIndex = network.stationIndex,
+  routeLineMap: Record<string, string> = { "1": "R1", "2": "R2" },
 ) {
   return interpretSnapshot(
     {
@@ -85,7 +86,7 @@ function snapshotOf(
       agencyId: "sample",
       now,
       lineIds: ["R1", "R2"],
-      routeLineMap: { "1": "R1", "2": "R2" },
+      routeLineMap,
       interpretation: { stopIdPattern: "Stop #(\\d+)" },
       stationIndex,
       schematic,
@@ -179,6 +180,7 @@ async function replay(
     schematic,
     drawnLineNames,
     interpretedIndex,
+    routeLineMap,
     onClear,
     onDeferred,
     onRows,
@@ -192,6 +194,8 @@ async function replay(
     drawnLineNames?: ReadonlyMap<string, string>;
     /** The station index notices are interpreted against, where the shared one lacks a station. */
     interpretedIndex?: Schematic["stationIndex"];
+    /** The feed route IDs the manifest maps to lines, where the shared map is not enough. */
+    routeLineMap?: Record<string, string>;
     /** Receives the notice each accepted all-clear names. */
     onClear?: (alertId: string) => void;
     /**
@@ -244,7 +248,7 @@ async function replay(
               ? [{ ...everyDay, start: clock(hour), end: clock(hour + 1) }]
               : rider.commuteSchedules,
         });
-        const interpreted = snapshotOf(read.notices, now, schematic, interpretedIndex);
+        const interpreted = snapshotOf(read.notices, now, schematic, interpretedIndex, routeLineMap);
         const snapshot = read.extra
           ? { ...interpreted, alerts: [...interpreted.alerts, ...read.extra] }
           : interpreted;
@@ -1455,6 +1459,21 @@ describe.each(["memory", "SQL"] as const)("a station inside a closed segment (%s
       const pushes = await replay(
         [{ notices: [span], rejected: true }, { notices: [eased(span)] }, { notices: [] }],
         { ...options, rider: stationRider },
+      );
+
+      expect(pushes).toEqual([[], ["alert segment"], ["clear 15"]]);
+    });
+
+    it("sends the notice's own wording to a route the manifest maps to a line", async () => {
+      const routeLineMap = { "1": "R1", "2": "R2", "15": "R3" };
+      const pushes = await replay(
+        [{ notices: [span], rejected: true }, { notices: [eased(span)] }, { notices: [] }],
+        {
+          ...options,
+          routeLineMap,
+          routeNaming: { alertInterpretation: { routeLineMap } },
+          rider: { ...routeRider, favouriteStations: [] },
+        },
       );
 
       expect(pushes).toEqual([[], ["alert segment"], ["clear 15"]]);

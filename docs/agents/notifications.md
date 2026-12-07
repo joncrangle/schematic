@@ -572,10 +572,9 @@ follower matched only by a span has the push recorded under a surface route they
 follow that runs along it there, else under the line or route it runs along, so
 its all-clear waits on that target. A span naming no route also affects the lines
 and boarding routes it runs along: their followers get its push, and their
-all-clears wait on it. The
-hold reads the current notices alone, so it ends on the first complete read where
-no severe notice reaches any of those stations, and rows for one target then send
-one all-clear. It never closes a row, and it keeps no row past its notice: the
+all-clears wait on it. The hold reads the current notices alone, so it ends on the
+first complete read where no severe notice reaches any of those stations, and rows
+for one target then send one all-clear. It never closes a row, and it keeps no row past its notice: the
 eight-day close-out for recipients who can never be notified still applies.
 
 **Linked boards stay card-only.** A notice a card reads only from another board at

@@ -791,7 +791,7 @@ function deliveryTargetStillPresent(
     if (delivery.routeId) {
       const routeId = normalizeIncidentId(delivery.routeId);
       if (
-        alertRunRoutes(alert).some((candidate) => normalizeIncidentId(candidate) === routeId) ||
+        alert.affectedRouteIds?.some((candidate) => normalizeIncidentId(candidate) === routeId) ||
         (match.routeId !== undefined && normalizeIncidentId(match.routeId) === routeId)
       ) {
         return true;
@@ -824,6 +824,7 @@ function alertReachesTarget(
   alert: AgencyAlert,
   { lineId, routeId }: AlertDeliveryRecord,
   routeIdNormalization?: RouteIdNormalization,
+  naming?: RouteNaming,
 ): boolean {
   // A severe network suspension silences rows earlier, so this covers a held notice.
   if (alert.scope === "network" && alert.kind !== "accessibility") return true;
@@ -831,7 +832,14 @@ function alertReachesTarget(
     ids?.some((candidate) => normalizeIncidentId(candidate) === normalizeIncidentId(id)) === true;
   if (lineId) return names(alertRunLines(alert), lineId);
   if (!routeId) return false;
-  if (names(alertRunRoutes(alert), routeId)) return true;
+  // A span's routes are canonical, and the row keeps the route as the rider follows it.
+  const canonical = canonicalAlertRouteId(routeId, naming);
+  if (
+    names(alertRunRoutes(alert), routeId) ||
+    alertRunRoutes(alert).some((id) => canonicalAlertRouteId(id, naming) === canonical)
+  ) {
+    return true;
+  }
   // A held notice may be upcoming, which the route matcher would otherwise skip.
   const current: AgencyAlert = {
     ...alert,
@@ -863,6 +871,7 @@ function mayStillDisrupt(
   subscription: PushSubscriptionRecord,
   agencyId: string,
   routeIdNormalization: RouteIdNormalization | undefined,
+  naming: RouteNaming | undefined,
   anyLineAtStation: boolean,
   matchRider: (alert: AgencyAlert) => AlertMatchResult,
 ): boolean {
@@ -874,7 +883,7 @@ function mayStillDisrupt(
   if (!delivery.lineId && !delivery.routeId) return matchRider(alert).matches;
   return (
     isUnplacedTripNotice(alert) ||
-    alertReachesTarget(alert, delivery, routeIdNormalization) ||
+    alertReachesTarget(alert, delivery, routeIdNormalization, naming) ||
     // A line row may come from a favourite station that a notice still names.
     (delivery.lineId !== undefined &&
       (anyLineAtStation || !alert.affectedLineIds?.length) &&
@@ -2113,7 +2122,12 @@ export function createLiveAlertEvaluatorService(
                 // debt waits only on such wording.
                 const reachesOwedTarget = (alert: AgencyAlert, owed: AlertDeliveryRecord) =>
                   owed.lineId || owed.routeId
-                    ? alertReachesTarget(alert, owed, evaluationOptions.routeIdNormalization)
+                    ? alertReachesTarget(
+                        alert,
+                        owed,
+                        evaluationOptions.routeIdNormalization,
+                        evaluationOptions.routeNaming,
+                      )
                     : matchRider(
                         {
                           ...alert,
@@ -2173,7 +2187,12 @@ export function createLiveAlertEvaluatorService(
                 ) =>
                   alerts.some((alert) =>
                     delivery.lineId || delivery.routeId
-                      ? alertReachesTarget(alert, delivery, evaluationOptions.routeIdNormalization)
+                      ? alertReachesTarget(
+                          alert,
+                          delivery,
+                          evaluationOptions.routeIdNormalization,
+                          evaluationOptions.routeNaming,
+                        )
                       : doesAlertMatchSubscription(
                           alert,
                           sub,
@@ -3031,7 +3050,12 @@ export function createLiveAlertEvaluatorService(
                           evidenceFor(delivery).hiddenClosures.some(isUnplacedTripNotice))
                       );
                     const reaches = (alert: AgencyAlert) =>
-                      alertReachesTarget(alert, delivery, evaluationOptions.routeIdNormalization);
+                      alertReachesTarget(
+                        alert,
+                        delivery,
+                        evaluationOptions.routeIdNormalization,
+                        evaluationOptions.routeNaming,
+                      );
                     // A trip notice with a trip on no known route can't be ruled out for any
                     // target, except for a station row, whose holds stay as they were.
                     const mayReach = (alert: AgencyAlert) =>
@@ -3065,6 +3089,7 @@ export function createLiveAlertEvaluatorService(
                             alert,
                             delivery,
                             evaluationOptions.routeIdNormalization,
+                            evaluationOptions.routeNaming,
                           )
                         : matchRider(alert, sub).matches,
                     ) ||
@@ -3180,6 +3205,7 @@ export function createLiveAlertEvaluatorService(
                           sub,
                           snapshot.agencyId,
                           evaluationOptions.routeIdNormalization,
+                          evaluationOptions.routeNaming,
                           anyLineAtStation,
                           (candidate) => matchRider(candidate, sub),
                         ),
