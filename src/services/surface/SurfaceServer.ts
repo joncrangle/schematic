@@ -7,7 +7,9 @@ import type { NearbyRpcInput } from "~/services/nearby/rpcInput";
 import { NearbyTransit } from "./NearbyTransit";
 import { SurfaceDataStore } from "~/infrastructure/storage/SurfaceDataStore";
 import { getSurfaceTransitContext, type GetSurfaceTransitContext } from "./SurfaceTransit";
+import { getAgencyById } from "~/agencies";
 import { runRpc } from "~/services/runRpc";
+import { expectsSeededTopology, failIfUnseeded } from "./unseededTopology";
 import type {
   ParsedRouteTrackingInput,
   ParsedRoutesMetadataInput,
@@ -137,6 +139,13 @@ export async function handleFetchAllRoutesCatalog(
       Effect.gen(function* () {
         const store = yield* SurfaceDataStore;
         const routes = yield* store.getAllRoutes();
+        if (routes.length === 0) {
+          yield* failIfUnseeded(
+            data.agencyId,
+            store,
+            expectsSeededTopology(getAgencyById(data.agencyId)?.staticTopology),
+          );
+        }
         return routes
           .filter((r) => r.routeType !== "subway")
           .map((r) => ({

@@ -2,6 +2,27 @@ vi.mock("~/agencies/agencyCatalog", async () => {
   const { testAgencyCatalog } = await import("../helpers/agency-fixtures");
   return { agencyCatalog: testAgencyCatalog };
 });
+// A seeded store keeps the unit tier database-free; an unseeded one would report stale cards.
+vi.mock("~/services/surface/agencyStore", async () => {
+  const { Effect } = await import("effect");
+  const { buildDataStoreService } = await import("~/infrastructure/storage/memorySurfaceDataStore");
+  const store = buildDataStoreService({
+    stops: [],
+    shapes: [],
+    routeStops: [],
+    routes: [
+      {
+        id: "1",
+        shortName: "1",
+        longName: "Line 1",
+        routeType: "bus",
+        color: "#123456",
+        textColor: "#ffffff",
+      },
+    ],
+  });
+  return { lazyAgencySurfaceStore: () => Effect.succeed(store) };
+});
 // @vitest-environment happy-dom
 import { describe, expect, it, vi } from "vitest";
 import { Context, Effect, Layer, Option } from "effect";

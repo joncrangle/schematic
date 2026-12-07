@@ -383,6 +383,21 @@ describe.skipIf(!sqliteAvailable)("surfaceStore D1 backend — read semantics", 
     expect(first.id).toBe("501");
     expect(await Effect.runPromise(svc.getStopsForRoutes(["501"]))).toMatchObject([{ id: "S1" }]);
   });
+
+  it("reports seeded topology per agency, becoming true as soon as rows land", async () => {
+    const db = await createNodeSqliteBinding(makeTempDbPath(), DatabaseSync!);
+    const hasTopology = (agencyId: string) =>
+      Effect.runPromise(makeD1SurfaceDataStoreService(db, { agencyId }).hasTopology!);
+    const waiting = makeD1SurfaceDataStoreService(db, { agencyId: "waiting" });
+
+    expect(await Effect.runPromise(waiting.hasTopology!)).toBe(false);
+    await reconcileDetails(db, DETAILS_2_NORTH, [STOP_C], "seeded");
+
+    expect(await hasTopology("seeded")).toBe(true);
+    expect(await Effect.runPromise(waiting.hasTopology!)).toBe(false);
+    await reconcileDetails(db, DETAILS_2_NORTH, [STOP_C], "waiting");
+    expect(await Effect.runPromise(waiting.hasTopology!)).toBe(true);
+  });
 });
 
 describe("surfaceStore D1 backend — failure semantics (fake binding, no SQLite engine)", () => {

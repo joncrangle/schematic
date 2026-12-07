@@ -79,6 +79,13 @@ export interface SurfaceDataStoreService {
 
   readonly getAllRoutes: () => Effect.Effect<readonly SurfaceRoute[], unknown>;
 
+  /**
+   * Whether this agency has any seeded topology. Absent when a store cannot
+   * tell, which callers treat as seeded. Distinguishes an empty read of a
+   * seeded agency, which is legitimate, from one of an agency never seeded.
+   */
+  readonly hasTopology?: Effect.Effect<boolean, unknown>;
+
   readonly getStopsForRoutes: (
     routeIds: readonly string[],
   ) => Effect.Effect<readonly SurfaceStop[], unknown>;
