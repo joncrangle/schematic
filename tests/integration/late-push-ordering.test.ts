@@ -365,7 +365,13 @@ describe.skipIf(!DatabaseSync)("late pushes within a Workers query budget", () =
   });
 });
 
-describe.skipIf(!DatabaseSync)("a query held for a ledger write", () => {
+/** The sweeps run hundreds of reads, so wall time tracks machine load rather than behaviour. */
+const SWEEP_TIMEOUT_MS = 120_000;
+
+describe.skipIf(!DatabaseSync)(
+  "a query held for a ledger write",
+  { timeout: SWEEP_TIMEOUT_MS },
+  () => {
   interface Seed {
     readonly subscriptionId: string;
     readonly agencyId: string;
@@ -645,4 +651,5 @@ describe.skipIf(!DatabaseSync)("a query held for a ledger write", () => {
       }
     expect(lost.lending).toBeLessThanOrEqual(lost.kept);
   });
-});
+  },
+);

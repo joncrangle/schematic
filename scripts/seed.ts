@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 import { buildZenbusIndex, buildZenbusStopCodeMap } from "../src/infrastructure/gtfs/zenbusArchive";
-import { publishSchedules } from "./lib/schedule-publication";
+import { pruneObsoleteSchedules, publishSchedules } from "./lib/schedule-publication";
 import { generateAgencyAlertIdentities } from "./generate-alert-identities";
 import { readSeedFeedHash } from "./lib/gtfs-seeder-core";
 /**
@@ -48,6 +48,7 @@ import {
 import {
   compileInterchanges,
   decodeInterchangeOverrides,
+  rejectDuplicateOverrideHubs,
   stationsFromSeededTables,
   type InterchangeStation,
 } from "./lib/interchange-detection";
@@ -454,6 +455,10 @@ async function seedAgencyTargets(
     const sourceHash = readSeedFeedHash(sqlitePath, config.id);
     if (!sourceHash) throw new Error("Seeded GTFS hash missing");
     generateAgencyAlertIdentities(config.id, topology, sourceHash);
+    const eligibleForSchedules = (id: string) =>
+      allProviders()
+        .find((candidate) => candidate.manifest.id === id)
+        ?.realtime?.feeds.some(readsStaticSchedules) ?? false;
     if (provider?.realtime?.feeds.some(readsStaticSchedules))
       await publishSchedules({
         agencyId: config.id,
@@ -463,10 +468,13 @@ async function seedAgencyTargets(
         scope: config,
         catalogFile: resolve("src/generated/gtfs-schedules.json"),
         publicDir: resolve("public"),
-        eligible: (id) =>
-          allProviders()
-            .find((provider) => provider.manifest.id === id)
-            ?.realtime?.feeds.some(readsStaticSchedules) ?? false,
+        eligible: eligibleForSchedules,
+      });
+    else
+      pruneObsoleteSchedules({
+        catalogFile: resolve("src/generated/gtfs-schedules.json"),
+        publicDir: resolve("public"),
+        eligible: eligibleForSchedules,
       });
   }
 
@@ -616,6 +624,7 @@ function compileStaticInterchanges(
       provider.schematic ? [[provider.manifest.id, provider.schematic] as const] : [],
     ),
   );
+  rejectDuplicateOverrideHubs(regions);
   const overrides: InterchangeOverrides = {
     hubs: completeRegions.flatMap((region) => region.overrides.hubs),
     boardingIdentityAgencyIds: [

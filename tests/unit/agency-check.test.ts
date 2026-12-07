@@ -114,4 +114,118 @@ describe("agency:check", () => {
     expect(result.unknownAgencyIds).toEqual(["not-registered"]);
     expect(result.reports).toEqual([]);
   });
+
+  describe("warnings", () => {
+    const station = (id: string, x: number, y: number, lines: string[]) => ({
+      id,
+      name: id,
+      x,
+      y,
+      lines,
+    });
+    const line = (id: string, points: [number, number][]) => ({
+      id,
+      name: `Line ${id}`,
+      color: "#123456",
+      points: points.map(([x, y]) => ({ x, y })),
+    });
+    const providerWith = (schematic: Partial<NonNullable<AgencyProvider["schematic"]>>) => {
+      const provider = getAgencyById("sample")!;
+      return { ...provider, schematic: { ...provider.schematic!, ...schematic } };
+    };
+    const warningsFor = (provider: AgencyProvider, check: string) =>
+      checkAgencyProvider(provider).warnings.filter((warning) => warning.check === check);
+
+    it("warns when two lines are drawn on top of each other between stations", () => {
+      const provider = providerWith({
+        lines: [
+          line("1", [
+            [0, 100],
+            [300, 100],
+          ]),
+          line("2", [
+            [100, 100],
+            [250, 100],
+            [250, 200],
+          ]),
+        ],
+        stations: [
+          station("a", 0, 100, ["1"]),
+          station("b", 300, 100, ["1"]),
+          station("c", 250, 200, ["2"]),
+        ],
+        sequences: {},
+      });
+
+      expect(warningsFor(provider, "schematic-overlap")).toEqual([
+        expect.objectContaining({ detail: expect.stringContaining('"1" and "2"') }),
+      ]);
+      expect(checkAgencyProvider(provider).issues.map((issue) => issue.check)).not.toContain(
+        "schematic-overlap",
+      );
+    });
+
+    it("does not warn for lines that cross or share only a station", () => {
+      const provider = providerWith({
+        lines: [
+          line("1", [
+            [0, 100],
+            [200, 100],
+            [200, 110],
+          ]),
+          line("2", [
+            [200, 110],
+            [200, 100],
+            [400, 100],
+          ]),
+          line("3", [
+            [100, 0],
+            [100, 200],
+          ]),
+        ],
+        stations: [station("hub", 200, 100, ["1", "2"])],
+        sequences: {},
+      });
+
+      expect(warningsFor(provider, "schematic-overlap")).toEqual([]);
+    });
+
+    it.each([
+      ["a circuit read without stopSequenceZero", undefined, true, 1],
+      ["a circuit read with stopSequenceZero", "published" as const, true, 0],
+      ["no circuit", undefined, false, 0],
+    ])("warns for hidden loop origins: %s", (_name, stopSequenceZero, circuit, expected) => {
+      const base = getAgencyById("sample")!;
+      const provider = {
+        ...providerWith({
+          lines: [
+            line(
+              "1",
+              circuit
+                ? [
+                    [0, 0],
+                    [100, 0],
+                    [100, 100],
+                    [0, 0],
+                  ]
+                : [
+                    [0, 0],
+                    [100, 0],
+                    [100, 100],
+                  ],
+            ),
+          ],
+          stations: [station("hub", 0, 0, ["1"])],
+          sequences: {},
+        }),
+        realtime: {
+          feeds: (base.realtime?.feeds ?? []).map((feed) =>
+            feed.kind === "trip_updates" && stopSequenceZero ? { ...feed, stopSequenceZero } : feed,
+          ),
+        },
+      };
+
+      expect(warningsFor(provider, "loop-origin-departures")).toHaveLength(expected);
+    });
+  });
 });

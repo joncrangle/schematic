@@ -184,10 +184,10 @@ it("never predicts from an empty stop-time event or from a trip start time", asy
   expect(decodeStationTripUpdates(bytes, undefined, undefined, options)).toEqual([]);
 });
 
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { publishSchedules } from "../../scripts/lib/schedule-publication";
+import { pruneObsoleteSchedules, publishSchedules } from "../../scripts/lib/schedule-publication";
 it("publishes deterministic schedules and retires obsolete assets without removing another agency", async () => {
   const root = mkdtempSync(join(tmpdir(), "schedule-publication-"));
   try {
@@ -215,6 +215,45 @@ it("publishes deterministic schedules and retires obsolete assets without removi
     expect(Object.keys(catalog.agencies)).toEqual(["south"]);
     expect(readdirSync(join(publicDir, "generated/gtfs-schedules/north"))).toEqual([]);
     expect(readdirSync(join(publicDir, "generated/gtfs-schedules/south"))).toHaveLength(1);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+it("retires an agency's schedules once it stops reading them, and touches nothing else", async () => {
+  const root = mkdtempSync(join(tmpdir(), "schedule-prune-"));
+  try {
+    const catalogFile = join(root, "catalog.json"),
+      publicDir = join(root, "public");
+    const eligible = new Set(["north", "south"]);
+    for (const agencyId of ["north", "south"])
+      await publishSchedules({
+        agencyId,
+        sourceHash: "board",
+        archives: [gtfsZip(files)],
+        scope: { routeTypes: new Set([3]), routeIdField: "id" },
+        catalogFile,
+        publicDir,
+        eligible: (id) => eligible.has(id),
+      });
+    const unrelated = join(publicDir, "unrelated.json");
+    writeFileSync(unrelated, "{}");
+    const options = { catalogFile, publicDir, eligible: (id: string) => eligible.has(id) };
+    eligible.delete("north");
+
+    const planned = pruneObsoleteSchedules({ ...options, dryRun: true });
+    expect(planned.agencies).toEqual(["north"]);
+    expect(planned.files).toHaveLength(1);
+    expect(existsSync(planned.files[0]!)).toBe(true);
+    expect(Object.keys(JSON.parse(readFileSync(catalogFile, "utf8")).agencies)).toEqual([
+      "north",
+      "south",
+    ]);
+
+    pruneObsoleteSchedules(options);
+    expect(Object.keys(JSON.parse(readFileSync(catalogFile, "utf8")).agencies)).toEqual(["south"]);
+    expect(existsSync(join(publicDir, "generated/gtfs-schedules/north"))).toBe(false);
+    expect(readdirSync(join(publicDir, "generated/gtfs-schedules/south"))).toHaveLength(1);
+    expect(readFileSync(unrelated, "utf8")).toBe("{}");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
