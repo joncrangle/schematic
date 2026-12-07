@@ -2576,9 +2576,8 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
 
 /**
  * The alert-centric snapshot a provider ports to Core: point-in-time
- * service state as data. Bus-only agencies emit alerts only, line-level
- * status is never stored here; schematic-bearing agencies derive it via
- * deriveLineStatuses (~/domain/interpretSnapshot).
+ * service state as data. Line-level status is never stored here; the map, station
+ * cards and notifications read alert attribution directly.
  */
 export function snapshotSchema(alert: typeof AgencyAlertSchema) {
   return Schema.Struct({

@@ -77,9 +77,9 @@ Product rules every agency inherits (vocabulary in `GLOSSARY.md`):
   endpoints, Core reads `between X and Y` prose against exact names and aliases
   in the schematic. Structured references always win. Don't extend this with
   agency vocabulary.
-- **Line status** is never stored. Core derives it with
-  `deriveLineStatuses(alerts, declaredLineIds)` (`~/domain/interpretSnapshot`),
-  so `affectedLineIds` must use schematic line ids.
+- **Line status** is never stored. The map, station cards and notifications
+  read alert attribution directly, so `affectedLineIds` must use schematic line
+  ids.
 - **Accessibility.** `normalizeWheelchairBoarding`
   (`~/domain/surface/accessibility`) maps GTFS `wheelchair_boarding` codes to
   booleans.

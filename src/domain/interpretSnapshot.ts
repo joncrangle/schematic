@@ -2556,6 +2556,9 @@ function foldPlaceholderTwins(
  * Derives schematic line status from the same interpreted alerts. A disruption
  * of network scope covers every line, and a span naming no route covers the lines
  * it runs along; other unattributed notices attach to none.
+ * No production code calls it: the map, station cards and notifications read
+ * alerts directly. The interpretation suites use it as their line-severity
+ * projection.
  */
 export function deriveLineStatuses(
   alerts: readonly AgencyAlert[],
