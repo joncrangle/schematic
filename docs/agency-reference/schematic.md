@@ -136,7 +136,9 @@ cards, departures, and alerts attach to the station, not to a pass.
   parallel lanes, pinch them onto one lane with 45° diagonals at the node so one
   marker sits on both. A line overlapping itself there is intended.
 - When the two passes use different feed stops, map every stop to the station in
-  `stationAliases` so departures and alerts from either pass land on its card.
+  `stationAliases` (`"id:<stop_id>": "<station id>"`) so departures and alerts
+  from either pass land on its card, then reseed. When both passes call the same
+  stop, no alias is needed.
 
 ## Cartography rules
 
