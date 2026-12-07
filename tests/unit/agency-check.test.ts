@@ -110,6 +110,53 @@ describe("agency:check", () => {
     );
   });
 
+  it("rejects station stop ids that a board request pattern cannot extract", () => {
+    const provider = getAgencyById("sample")!;
+    const station = provider.schematic!.stations[0]!;
+    const withPattern = (requestStopIdPattern: string): AgencyProvider => ({
+      ...provider,
+      schematic: {
+        ...provider.schematic!,
+        stationIndex: [
+          {
+            id: station.id,
+            schematicId: station.id,
+            name: station.name,
+            lines: station.lines,
+            platformIds: ["0:1001"],
+            lat: 46.8,
+            lon: -71.2,
+          },
+        ],
+      },
+      realtime: {
+        feeds: [
+          ...(provider.realtime?.feeds ?? []),
+          {
+            kind: "station_departures",
+            format: "json",
+            url: "https://example.test/board?stop={stopId}",
+            requestStopIdPattern,
+            pollIntervalSeconds: 60,
+            requestsPerMinute: 60,
+            responseMapping: {
+              routesPath: "$",
+              routeIdField: "route",
+              departuresField: "calls",
+              timeField: "at",
+            },
+          },
+        ],
+      },
+    });
+
+    const stale = checkAgencyProvider(withPattern("^1-(.+)$"));
+    const current = checkAgencyProvider(withPattern("^(?:0:|1-)(.+)$"));
+
+    expect(stale.issues.map((issue) => issue.check)).toContain("request-stop-id-pattern");
+    expect(current.issues.map((issue) => issue.check)).not.toContain("request-stop-id-pattern");
+  });
+
   it("reports an unknown agency id", () => {
     const result = checkRegisteredAgencies(["not-registered"]);
 

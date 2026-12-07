@@ -72,7 +72,7 @@
         "format": "json",
         "url": "https://api-iv.rtcquebec.ca/api/legacy/ListeBorneVirtuelle_Arret?noArret={stopId}&date={date}",
         "dateTimezone": "America/Toronto",
-        "requestStopIdPattern": "^1-(.+)$",
+        "requestStopIdPattern": "^(?:0:|1-)(.+)$",
         "pollIntervalSeconds": 60,
         "requestsPerMinute": 60,
         "emptyBoardIsError": true,

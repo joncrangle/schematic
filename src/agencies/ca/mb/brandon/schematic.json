@@ -318,28 +318,32 @@
           "y": 520
         },
         {
-          "x": 240,
-          "y": 520
-        },
-        {
-          "x": 140,
-          "y": 620
-        },
-        {
-          "x": 140,
-          "y": 700
-        },
-        {
-          "x": 240,
-          "y": 800
+          "x": 650,
+          "y": 630
         },
         {
           "x": 480,
           "y": 800
         },
         {
-          "x": 650,
-          "y": 630
+          "x": 380,
+          "y": 800
+        },
+        {
+          "x": 280,
+          "y": 900
+        },
+        {
+          "x": 140,
+          "y": 760
+        },
+        {
+          "x": 140,
+          "y": 620
+        },
+        {
+          "x": 240,
+          "y": 520
         },
         {
           "x": 650,
@@ -449,7 +453,7 @@
       "name": "26th Street / Victoria",
       "x": 280,
       "y": 900,
-      "lines": ["8"],
+      "lines": ["8", "22"],
       "label": {
         "x": 248,
         "y": 900,
@@ -585,7 +589,7 @@
     "14": ["downtown", "valleyview"],
     "15": ["downtown", "assiniboine"],
     "17": ["downtown", "university", "shoppers", "patricia"],
-    "22": ["downtown", "riverheights"],
+    "22": ["downtown", "victoria-26", "riverheights"],
     "23": ["downtown", "civic", "richmond-east"]
   },
   "stationAliases": {
@@ -702,7 +706,7 @@
       "name": "26th Street / Victoria",
       "lat": 49.8414948488173,
       "lon": -99.9732221647037,
-      "lines": ["8"],
+      "lines": ["22", "8"],
       "platformIds": ["1017"],
       "departureRouteIds": ["22", "8"]
     },
