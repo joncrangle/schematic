@@ -15,7 +15,7 @@ import type { AgencyProvider, BrowserAgency, FeedAuth } from "~/agencies/types";
 import { validateProvider } from "~/agencies/validateProvider";
 import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import { isFeedSecretName } from "~/infrastructure/env/feedSecretName";
-import { findHiddenLoopOrigins, findOverlappingLines } from "./lib/agency-warnings";
+import { findOverlappingLines } from "./lib/agency-warnings";
 import {
   CYCLE_SUBREQUEST_BUDGET,
   coldPollingSubrequestsForCycle,
@@ -160,12 +160,6 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
     }
   }
 
-  for (const { feedIndex, lineIds } of findHiddenLoopOrigins(provider)) {
-    warn(
-      "loop-origin-departures",
-      `realtime.feeds[${feedIndex}] reads trip updates without stopSequenceZero, and the schematic draws circuits (${lineIds.join(", ")}); a feed that writes stop_sequence 0 on a loop's first call hides its origin departures`,
-    );
-  }
   const overlaps = provider.schematic ? findOverlappingLines(provider.schematic) : [];
   if (overlaps.length > 0) {
     const shown = overlaps
@@ -178,7 +172,7 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
       overlaps.length > shown.length ? `; and ${overlaps.length - shown.length} more` : "";
     warn(
       "schematic-overlap",
-      `${overlaps.length} line pair${overlaps.length === 1 ? " is" : "s are"} drawn on top of each other: ${shown.join("; ")}${more}`,
+      `${overlaps.length} line pair${overlaps.length === 1 ? " hides" : "s hide"} each other over a run with no station both serve: ${shown.join("; ")}${more}`,
     );
   }
 

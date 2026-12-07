@@ -184,7 +184,16 @@ it("never predicts from an empty stop-time event or from a trip start time", asy
   expect(decodeStationTripUpdates(bytes, undefined, undefined, options)).toEqual([]);
 });
 
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pruneObsoleteSchedules, publishSchedules } from "../../scripts/lib/schedule-publication";
@@ -254,6 +263,29 @@ it("retires an agency's schedules once it stops reading them, and touches nothin
     expect(existsSync(join(publicDir, "generated/gtfs-schedules/north"))).toBe(false);
     expect(readdirSync(join(publicDir, "generated/gtfs-schedules/south"))).toHaveLength(1);
     expect(readFileSync(unrelated, "utf8")).toBe("{}");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+it("never follows a link out of the schedule directory or removes a file that is not a shard", () => {
+  const root = mkdtempSync(join(tmpdir(), "schedule-prune-links-"));
+  try {
+    const catalogFile = join(root, "catalog.json"),
+      publicDir = join(root, "public"),
+      schedules = join(publicDir, "generated/gtfs-schedules"),
+      outside = join(root, "outside");
+    mkdirSync(join(schedules, "kept"), { recursive: true });
+    mkdirSync(outside);
+    writeFileSync(catalogFile, JSON.stringify({ version: 1, agencies: {} }));
+    writeFileSync(join(outside, `${"a".repeat(64)}.json`), "{}");
+    symlinkSync(outside, join(schedules, "linked"));
+    writeFileSync(join(schedules, "kept", "notes.txt"), "keep");
+    writeFileSync(join(schedules, "kept", `${"b".repeat(64)}.json`), "{}");
+
+    pruneObsoleteSchedules({ catalogFile, publicDir, eligible: () => false });
+
+    expect(readdirSync(outside)).toHaveLength(1);
+    expect(readdirSync(join(schedules, "kept"))).toEqual(["notes.txt"]);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

@@ -3,6 +3,8 @@ vi.mock("~/agencies/agencyCatalog", async () => {
   return { agencyCatalog: testAgencyCatalog };
 });
 import { describe, expect, it, vi } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
 import { Schema } from "effect";
 import { decodeInterchangeDataset, InterchangeHubSchema } from "~/domain/map/Interchange";
 import type { Schematic } from "~/agencies/types";
@@ -1688,4 +1690,17 @@ describe("duplicate hub overrides across region files", () => {
     expect(warn).toHaveBeenCalledTimes(1);
     expect(warn.mock.calls[0]![0]).toMatch(/Duplicate hub override for one station/);
   });
+});
+
+it("finds no station declared twice across the registered region override files", () => {
+  const root = resolve(__dirname, "../../src/agencies");
+  const regions = readdirSync(root, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith("interchanges.overrides.json"))
+    .map((file) => ({
+      path: file,
+      overrides: decodeInterchangeOverrides(JSON.parse(readFileSync(resolve(root, file), "utf8"))),
+    }));
+
+  expect(regions.length).toBeGreaterThan(1);
+  expect(() => rejectDuplicateOverrideHubs(regions, () => undefined)).not.toThrow();
 });

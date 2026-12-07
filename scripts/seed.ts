@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import { buildZenbusIndex, buildZenbusStopCodeMap } from "../src/infrastructure/gtfs/zenbusArchive";
+import { findHiddenLoopOrigins } from "./lib/agency-warnings";
 import { pruneObsoleteSchedules, publishSchedules } from "./lib/schedule-publication";
 import { generateAgencyAlertIdentities } from "./generate-alert-identities";
 import { readSeedFeedHash } from "./lib/gtfs-seeder-core";
@@ -447,6 +448,13 @@ async function seedAgencyTargets(
     if (updated !== readFileSync(path, "utf8")) writeFileSync(path, updated);
   }
   await compileStaticStationIndex(config, zipBuffers, { topology });
+  const hiddenLoops = provider
+    ? await findHiddenLoopOrigins(zipBuffers, provider).catch(() => undefined)
+    : undefined;
+  if (hiddenLoops)
+    console.warn(
+      `[seed:${config.id}] ${hiddenLoops.tripCount} zero-based trips start and end at one stop (routes ${hiddenLoops.routeIds.slice(0, 8).join(", ")}${hiddenLoops.routeIds.length > 8 ? ", ..." : ""}), and realtime.feeds[${hiddenLoops.feedIndexes.join(", ")}] reads trip updates without stopSequenceZero. If a live capture shows stop_sequence 0 on those first calls, declare it, or the origin departures stay hidden.`,
+    );
 
   // SQLite is the source for both D1 paths, so every non-SQLite target implies it.
   let sqlitePath: string | undefined;

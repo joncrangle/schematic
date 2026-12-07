@@ -4,6 +4,8 @@ vi.mock("../../src/agencies/agencyCatalog", async () => {
 });
 import { describe, expect, it, vi } from "vitest";
 import { getAgencyById } from "../../src/agencies/registry";
+import { gtfsZip } from "../helpers/gtfsArchive";
+import { findHiddenLoopOrigins } from "../../scripts/lib/agency-warnings";
 import type { AgencyProvider } from "../../src/agencies/types";
 import {
   checkAgencyProvider,
@@ -191,41 +193,86 @@ describe("agency:check", () => {
     });
 
     it.each([
-      ["a circuit read without stopSequenceZero", undefined, true, 1],
-      ["a circuit read with stopSequenceZero", "published" as const, true, 0],
-      ["no circuit", undefined, false, 0],
-    ])("warns for hidden loop origins: %s", (_name, stopSequenceZero, circuit, expected) => {
-      const base = getAgencyById("sample")!;
-      const provider = {
-        ...providerWith({
-          lines: [
-            line(
-              "1",
-              circuit
-                ? [
-                    [0, 0],
-                    [100, 0],
-                    [100, 100],
-                    [0, 0],
-                  ]
-                : [
-                    [0, 0],
-                    [100, 0],
-                    [100, 100],
-                  ],
-            ),
-          ],
-          stations: [station("hub", 0, 0, ["1"])],
-          sequences: {},
-        }),
-        realtime: {
-          feeds: (base.realtime?.feeds ?? []).map((feed) =>
-            feed.kind === "trip_updates" && stopSequenceZero ? { ...feed, stopSequenceZero } : feed,
-          ),
-        },
-      };
+      ["a trunk between two stations both lines serve", [100, 250]],
+      ["a trunk with a shared station at one end", [100]],
+    ])("does not warn for %s", (_name, sharedAt) => {
+      const provider = providerWith({
+        lines: [
+          line("1", [
+            [0, 100],
+            [300, 100],
+          ]),
+          line("2", [
+            [100, 100],
+            [250, 100],
+            [250, 200],
+          ]),
+        ],
+        stations: [
+          station("a", 0, 100, ["1"]),
+          ...sharedAt.map((x) => station(`shared-${x}`, x, 100, ["1", "2"])),
+          station("c", 250, 200, ["2"]),
+        ],
+        sequences: {},
+      });
 
-      expect(warningsFor(provider, "loop-origin-departures")).toHaveLength(expected);
+      expect(warningsFor(provider, "schematic-overlap")).toEqual([]);
+    });
+
+    it("does not warn for a short run where two lines join", () => {
+      const provider = providerWith({
+        lines: [
+          line("1", [
+            [0, 100],
+            [40, 100],
+          ]),
+          line("2", [
+            [20, 100],
+            [60, 100],
+          ]),
+        ],
+        stations: [station("a", 0, 100, ["1"]), station("b", 60, 100, ["2"])],
+        sequences: {},
+      });
+
+      expect(warningsFor(provider, "schematic-overlap")).toEqual([]);
+    });
+  });
+
+  describe("hidden loop origins", () => {
+    const archive = (stopTimes: string) =>
+      gtfsZip({
+        "routes.txt": "route_id,route_type\nloop,3\nline,3\n",
+        "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\nA,A,44,-78\nB,B,44,-78.1\n",
+        "trips.txt": "route_id,service_id,trip_id\nloop,s,t1\nline,s,t2\n",
+        "stop_times.txt": `trip_id,stop_id,stop_sequence\n${stopTimes}`,
+      });
+    const feed = (extra: Record<string, unknown> = {}) => ({
+      realtime: {
+        feeds: [{ ...getAgencyById("sample")!.realtime!.feeds[0], kind: "trip_updates", ...extra }],
+      },
+    });
+    const zeroBasedLoop = "t1,A,0\nt1,B,1\nt1,A,2\nt2,A,0\nt2,B,1\n";
+
+    it("names the routes of zero-based trips that start and end at one stop", async () => {
+      await expect(
+        findHiddenLoopOrigins([archive(zeroBasedLoop)], feed() as never),
+      ).resolves.toEqual({ feedIndexes: [0], tripCount: 1, routeIds: ["loop"] });
+    });
+
+    it.each([
+      ["a one-based loop", "t1,A,1\nt1,B,2\nt1,A,3\n", {}],
+      [
+        "a loop whose feed declares stopSequenceZero",
+        zeroBasedLoop,
+        { stopSequenceZero: "published" },
+      ],
+      ["a loop whose feed lists every call", zeroBasedLoop, { completeTripUpdates: true }],
+      ["an out-and-back trip", "t1,A,0\nt1,B,1\n", {}],
+    ])("is quiet for %s", async (_name, stopTimes, extra) => {
+      await expect(
+        findHiddenLoopOrigins([archive(stopTimes)], feed(extra) as never),
+      ).resolves.toBeUndefined();
     });
   });
 });

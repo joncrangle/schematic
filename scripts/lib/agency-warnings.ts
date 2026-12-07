@@ -1,4 +1,5 @@
 import type { AgencyProvider, Schematic } from "~/agencies/types";
+import { processArchiveCsv, readGtfsArchive } from "~/infrastructure/gtfs/archive";
 
 interface Point {
   readonly x: number;
@@ -7,7 +8,7 @@ interface Point {
 
 export interface OverlappingLines {
   readonly lineIds: readonly [string, string];
-  /** Drawn length that lies on both lines, outside the markers of stations they share. */
+  /** Drawn length of the runs that no station both lines serve explains. */
   readonly length: number;
   readonly near: Point;
 }
@@ -15,115 +16,150 @@ export interface OverlappingLines {
 /** Strokes are 8 units wide, so lines this close hide each other. */
 const OVERLAP_DISTANCE = 4;
 /** Shorter shared runs are crossings and joins, not lines drawn on top of each other. */
-const OVERLAP_MIN_LENGTH = 6;
-/** A shared station's marker covers its own lines' strands this far from its centre. */
-const STATION_MARKER_REACH = 24;
+const OVERLAP_MIN_LENGTH = 60;
+/** A station both lines serve explains a run it sits on or within this reach of. */
+const SHARED_STATION_REACH = 26;
+const SAMPLE_STEP = 2;
+/** Parallel to about a degree, so the pair can only differ by a stroke over a run. */
+const PARALLEL_TOLERANCE = 0.02;
 
-type Interval = readonly [number, number];
+function distanceToSegment(p: Point, a: Point, b: Point): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const lengthSquared = dx * dx + dy * dy;
+  const t =
+    lengthSquared === 0
+      ? 0
+      : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / lengthSquared));
+  return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
+}
 
-function subtractIntervals(intervals: readonly Interval[], cut: Interval): Interval[] {
-  return intervals.flatMap(([lo, hi]): Interval[] => {
-    if (cut[1] <= lo || cut[0] >= hi) return [[lo, hi]];
-    return [
-      ...(cut[0] > lo ? ([[lo, cut[0]]] as Interval[]) : []),
-      ...(cut[1] < hi ? ([[cut[1], hi]] as Interval[]) : []),
-    ];
-  });
+function polylineSamples(points: readonly Point[]): { at: Point; ux: number; uy: number }[] {
+  const samples: { at: Point; ux: number; uy: number }[] = [];
+  for (let i = 0; i + 1 < points.length; i += 1) {
+    const a = points[i]!;
+    const b = points[i + 1]!;
+    const length = Math.hypot(b.x - a.x, b.y - a.y);
+    if (length === 0) continue;
+    const ux = (b.x - a.x) / length;
+    const uy = (b.y - a.y) / length;
+    for (let along = 0; along < length; along += SAMPLE_STEP)
+      samples.push({ at: { x: a.x + ux * along, y: a.y + uy * along }, ux, uy });
+  }
+  return samples;
 }
 
 /**
- * Lines drawn on top of each other. A run inside the marker of a station both
- * lines serve is the shared stop itself, so only runs outside one count.
+ * Lines drawn on top of each other. Lines that share a trunk between stations
+ * both serve are drawn that way on purpose, so a run only counts when no
+ * station both lines serve sits on it or at its ends: the line then hides
+ * another instead of sharing a stop with it.
  */
 export function findOverlappingLines(
   schematic: Pick<Schematic, "lines" | "stations">,
 ): readonly OverlappingLines[] {
-  const found = new Map<string, { length: number; near: Point }>();
   const { lines, stations } = schematic;
+  const found: OverlappingLines[] = [];
   for (const [leftIndex, left] of lines.entries()) {
+    const samples = polylineSamples(left.points);
     for (const right of lines.slice(leftIndex + 1)) {
       const shared = stations.filter(
         (station) => station.lines.includes(left.id) && station.lines.includes(right.id),
       );
-      for (let i = 0; i + 1 < left.points.length; i += 1) {
-        const a = left.points[i]!;
-        const b = left.points[i + 1]!;
-        const length = Math.hypot(b.x - a.x, b.y - a.y);
-        if (length === 0) continue;
-        const ux = (b.x - a.x) / length;
-        const uy = (b.y - a.y) / length;
-        for (let j = 0; j + 1 < right.points.length; j += 1) {
-          const c = right.points[j]!;
-          const d = right.points[j + 1]!;
-          const otherLength = Math.hypot(d.x - c.x, d.y - c.y);
-          if (otherLength === 0) continue;
-          // Parallel to about a degree, so the pair can only differ by a stroke over a run.
-          if (Math.abs(ux * ((d.y - c.y) / otherLength) - uy * ((d.x - c.x) / otherLength)) > 0.02)
-            continue;
-          const offset = Math.abs((c.x - a.x) * -uy + (c.y - a.y) * ux);
-          if (offset > OVERLAP_DISTANCE) continue;
-          const along = [(c.x - a.x) * ux + (c.y - a.y) * uy, (d.x - a.x) * ux + (d.y - a.y) * uy];
-          let runs: Interval[] = [
-            [Math.max(0, Math.min(...along)), Math.min(length, Math.max(...along))],
-          ];
-          if (runs[0]![1] <= runs[0]![0]) continue;
-          for (const station of shared) {
-            const t = (station.x - a.x) * ux + (station.y - a.y) * uy;
-            const gap = Math.abs((station.x - a.x) * -uy + (station.y - a.y) * ux);
-            if (gap >= STATION_MARKER_REACH) continue;
-            const reach = Math.sqrt(STATION_MARKER_REACH ** 2 - gap ** 2);
-            runs = subtractIntervals(runs, [t - reach, t + reach]);
-          }
-          const covered = runs.reduce((sum, [lo, hi]) => sum + (hi - lo), 0);
-          if (covered < OVERLAP_MIN_LENGTH) continue;
-          const key = `${left.id}\u0000${right.id}`;
-          const entry = found.get(key) ?? {
-            length: 0,
-            near: { x: a.x + ux * runs[0]![0], y: a.y + uy * runs[0]![0] },
-          };
-          found.set(key, { ...entry, length: entry.length + covered });
+      const covered = samples.map(({ at, ux, uy }) =>
+        right.points.slice(1).some((d, index) => {
+          const c = right.points[index]!;
+          const length = Math.hypot(d.x - c.x, d.y - c.y);
+          if (length === 0) return false;
+          const cross = ux * ((d.y - c.y) / length) - uy * ((d.x - c.x) / length);
+          return (
+            Math.abs(cross) <= PARALLEL_TOLERANCE && distanceToSegment(at, c, d) <= OVERLAP_DISTANCE
+          );
+        }),
+      );
+      let length = 0;
+      let near: Point | undefined;
+      for (let start = 0; start < samples.length; start += 1) {
+        if (!covered[start]) continue;
+        let end = start;
+        while (end + 1 < samples.length && covered[end + 1]) end += 1;
+        const run = samples.slice(start, end + 1);
+        const runLength = run.length * SAMPLE_STEP;
+        const explained = run.some(({ at }) =>
+          shared.some(
+            (station) => Math.hypot(station.x - at.x, station.y - at.y) <= SHARED_STATION_REACH,
+          ),
+        );
+        if (runLength >= OVERLAP_MIN_LENGTH && !explained) {
+          length += runLength;
+          near ??= run[0]!.at;
         }
+        start = end;
       }
+      if (near) found.push({ lineIds: [left.id, right.id], length, near });
     }
   }
-  return [...found.entries()].map(([key, value]) => {
-    const [first, second] = key.split("\u0000") as [string, string];
-    return { lineIds: [first, second], length: value.length, near: value.near };
-  });
+  return found;
 }
 
-/** A drawn line that returns to where it started is a circuit. */
-export function closedLineIds(schematic: Pick<Schematic, "lines">): readonly string[] {
-  return schematic.lines
-    .filter((line) => {
-      const first = line.points[0];
-      const last = line.points.at(-1);
-      return (
-        line.points.length > 2 &&
-        first !== undefined &&
-        last !== undefined &&
-        Math.hypot(first.x - last.x, first.y - last.y) < 0.5
-      );
-    })
-    .map((line) => line.id);
+export interface HiddenLoopOrigins {
+  readonly feedIndexes: readonly number[];
+  readonly tripCount: number;
+  readonly routeIds: readonly string[];
 }
 
 /**
- * Trip-update feeds that read a published stop_sequence of 0 as no sequence
- * hide the origin departure of a trip that starts and ends at one stop. The
- * check is offline, so it flags the agencies that draw a circuit and read
- * trip updates without declaring `stopSequenceZero`.
+ * A trip-updates feed that writes stop_sequence 0 on a trip's first call has it
+ * read as no sequence, which hides the departure when the trip starts and ends
+ * at one stop. The static feed shows the first half of that: a zero-based trip
+ * whose first and last stop are the same. Whether the live feed writes the 0
+ * still needs a capture, so this only names the feeds to capture.
  */
-export function findHiddenLoopOrigins(
-  provider: Pick<AgencyProvider, "realtime" | "schematic">,
-): readonly { readonly feedIndex: number; readonly lineIds: readonly string[] }[] {
-  if (!provider.schematic) return [];
-  const lineIds = closedLineIds(provider.schematic);
-  if (lineIds.length === 0) return [];
-  return (provider.realtime?.feeds ?? []).flatMap((feed, feedIndex) =>
+export async function findHiddenLoopOrigins(
+  archives: readonly Uint8Array[],
+  provider: Pick<AgencyProvider, "realtime">,
+): Promise<HiddenLoopOrigins | undefined> {
+  const feedIndexes = (provider.realtime?.feeds ?? []).flatMap((feed, index) =>
     (feed.kind === "trip_updates" || feed.kind === "station_trip_updates") &&
-    feed.stopSequenceZero !== "published"
-      ? [{ feedIndex, lineIds }]
+    feed.stopSequenceZero !== "published" &&
+    feed.completeTripUpdates !== true
+      ? [index]
       : [],
   );
+  if (feedIndexes.length === 0) return undefined;
+  const routeIds = new Set<string>();
+  let tripCount = 0;
+  for (const bytes of archives) {
+    const archive = readGtfsArchive(bytes);
+    const routeByTrip = new Map<string, string>();
+    await processArchiveCsv(archive, "trips.txt", ["trip_id", "route_id"], (get) => {
+      routeByTrip.set(get("trip_id"), get("route_id"));
+    });
+    const calls = new Map<string, { first: number; origin: string; last: number; end: string }>();
+    await processArchiveCsv(
+      archive,
+      "stop_times.txt",
+      ["trip_id", "stop_id", "stop_sequence"],
+      (get) => {
+        const sequence = Number.parseInt(get("stop_sequence"), 10);
+        if (!Number.isFinite(sequence)) return;
+        const tripId = get("trip_id");
+        const stopId = get("stop_id");
+        const call = calls.get(tripId);
+        if (!call)
+          calls.set(tripId, { first: sequence, origin: stopId, last: sequence, end: stopId });
+        else {
+          if (sequence < call.first) Object.assign(call, { first: sequence, origin: stopId });
+          if (sequence > call.last) Object.assign(call, { last: sequence, end: stopId });
+        }
+      },
+    );
+    for (const [tripId, call] of calls) {
+      if (call.first !== 0 || call.last === 0 || call.origin !== call.end) continue;
+      tripCount += 1;
+      const routeId = routeByTrip.get(tripId);
+      if (routeId) routeIds.add(routeId);
+    }
+  }
+  return tripCount === 0 ? undefined : { feedIndexes, tripCount, routeIds: [...routeIds].sort() };
 }

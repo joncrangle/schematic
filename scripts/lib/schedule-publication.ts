@@ -7,7 +7,6 @@ import {
   renameSync,
   readdirSync,
   rmdirSync,
-  statSync,
   unlinkSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
@@ -116,20 +115,26 @@ export async function publishSchedules(options: {
   for (const file of unreferencedScheduleFiles(options.publicDir, catalog)) unlinkSync(file);
 }
 
+/** Shards are named by their content hash. */
+const SHARD_FILE = /^[0-9a-f]{64}\.json$/;
+
 /** Every generated shard the catalog no longer references, found only under the schedule asset directory. */
 function unreferencedScheduleFiles(publicDir: string, catalog: ScheduleCatalog): string[] {
   const root = join(publicDir, "generated/gtfs-schedules");
   if (!existsSync(root)) return [];
   const stale: string[] = [];
-  for (const id of readdirSync(root)) {
-    if (!statSync(join(root, id)).isDirectory()) continue;
+  // Entries are read without following links, so nothing outside the root can be reached.
+  for (const entry of readdirSync(root, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const directory = join(root, entry.name);
     const keep = new Set(
-      Object.values(catalog.agencies[id]?.routes ?? {})
+      Object.values(catalog.agencies[entry.name]?.routes ?? {})
         .flat()
         .map((ref) => ref.hash + ".json"),
     );
-    for (const file of readdirSync(join(root, id)))
-      if (!keep.has(file)) stale.push(join(root, id, file));
+    for (const file of readdirSync(directory, { withFileTypes: true }))
+      if (file.isFile() && SHARD_FILE.test(file.name) && !keep.has(file.name))
+        stale.push(join(directory, file.name));
   }
   return stale;
 }

@@ -275,9 +275,9 @@ bun run test
 `agency:check` is network-free. It validates the contract, compiles the
 schematic, checks required ports and both catalog projections, and exits
 non-zero with `agency is not registered` for an unknown id. It also warns, without
-failing, when schematic lines are drawn on top of each other or when a drawn
-circuit is read through trip updates that don't declare `stopSequenceZero`, which
-can hide a loop's origin departures. A new agency can
+failing, when a line is drawn over another along a run with no station both
+serve, which hides one of them. Lines that share a trunk between stations they
+both serve are fine. A new agency can
 break assertions elsewhere, so the full unit suite is part of this step.
 `lint` and `format` cover `src` only, so match the style of `tests/` and
 `scripts/` by hand.
