@@ -882,6 +882,110 @@
         ],
         "partial": false
       }
+    },
+    {
+      "name": "a padded listed route against an unpadded seeded one, zero routes, and a lettered route that keeps its padding",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "0",
+        "07B",
+        "13"
+      ],
+      "payload": [
+        {
+          "MessageId": 545,
+          "Header": "Fictional notice 545",
+          "Message": "Fictional notice 545",
+          "Effect": 8,
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/",
+          "Routes": [
+            "007"
+          ]
+        },
+        {
+          "MessageId": 546,
+          "Header": "Fictional notice 546",
+          "Message": "Fictional notice 546",
+          "Effect": 8,
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/",
+          "Routes": [
+            "00"
+          ]
+        },
+        {
+          "MessageId": 547,
+          "Header": "Fictional notice 547",
+          "Message": "Fictional notice 547",
+          "Effect": 8,
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/",
+          "Routes": [
+            "7B"
+          ]
+        },
+        {
+          "MessageId": 548,
+          "Header": "Fictional notice 548",
+          "Message": "Fictional notice 548",
+          "Effect": 8,
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/",
+          "Routes": [
+            " 7 "
+          ]
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "545",
+            "title": "Fictional notice 545",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "546",
+            "title": "Fictional notice 546",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "routes": [
+              "0"
+            ]
+          },
+          {
+            "id": "547",
+            "title": "Fictional notice 547",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "548",
+            "title": "Fictional notice 548",
+            "effect": 8,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          }
+        ],
+        "partial": false
+      }
     }
   ],
   "invalid": [

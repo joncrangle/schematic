@@ -244,8 +244,8 @@
   "badges": [
     { "line": "081", "num": "81", "x": 385, "y": 300, "color": "#A64269", "textColor": "#FFFFFF" },
     { "line": "101", "num": "101", "x": 687, "y": 427, "color": "#FF9D00", "textColor": "#000000" },
-    { "line": "102", "num": "102", "x": 500, "y": 528, "color": "#CC6600", "textColor": "#FFFFFF" },
-    { "line": "105", "num": "105", "x": 563, "y": 417, "color": "#8E57EB", "textColor": "#FFFFFF" },
+    { "line": "102", "num": "102", "x": 500, "y": 528, "color": "#CC6600", "textColor": "#000000" },
+    { "line": "105", "num": "105", "x": 563, "y": 417, "color": "#8E57EB", "textColor": "#000000" },
     { "line": "114", "num": "114", "x": 634, "y": 612, "color": "#5D69D9", "textColor": "#FFFFFF" },
     { "line": "125", "num": "125", "x": 145, "y": 520, "color": "#E7E581", "textColor": "#000000" },
     { "line": "139", "num": "139", "x": 850, "y": 528, "color": "#F4CEA1", "textColor": "#000000" }

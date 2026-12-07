@@ -38,10 +38,16 @@
       "maxLon": -81.08
     },
     {
-      "minLat": 40.985,
+      "minLat": 40.98,
+      "maxLat": 41.0,
+      "minLon": -81.505,
+      "maxLon": -81.48
+    },
+    {
+      "minLat": 41.06,
       "maxLat": 41.08,
       "minLon": -81.535,
-      "maxLon": -81.48
+      "maxLon": -81.51
     }
   ],
   "cityPresets": [
