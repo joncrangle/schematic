@@ -2428,7 +2428,7 @@ export type GenericDecodedFeed = Schema.Schema.Type<typeof GenericDecodedFeedSch
 
 // ---------------------------------------------------------------------------
 // Alert-centric snapshot contract. Core interprets decoded
-// feeds into these shapes and derives line status from affectedLineIds.
+// feeds into these shapes; surfaces read line attribution from affectedLineIds.
 // ---------------------------------------------------------------------------
 
 export const AlertLifecycleSchema = Schema.Union([
@@ -2576,8 +2576,8 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
 
 /**
  * The alert-centric snapshot a provider ports to Core: point-in-time
- * service state as data. Line-level status is never stored here; the map, station
- * cards and notifications read alert attribution directly.
+ * service state as data. Line-level status is never stored here; the map,
+ * station cards and notifications read alert attribution directly.
  */
 export function snapshotSchema(alert: typeof AgencyAlertSchema) {
   return Schema.Struct({

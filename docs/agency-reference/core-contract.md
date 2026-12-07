@@ -106,7 +106,7 @@ separately, so one bad page loses that page's advisories and flags the feed
 returns an unavailable empty snapshot.
 
 Mapless agencies use this snapshot as their whole product. Map-bearing bus
-agencies derive line status for their drawn lines the same way rail agencies do.
+agencies draw their lines from the same alert attribution as rail agencies.
 
 Reference: `src/infrastructure/realtime/fetchAgencyAlerts.ts`.
 
