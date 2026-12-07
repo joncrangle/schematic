@@ -2,6 +2,7 @@ import { sequenceBetween } from "~/domain/map/stationSequence";
 import {
   buildSmoothPathD,
   createMapGeometry,
+  deriveLaneReach,
   polylineSpanPoints,
   type SnapAttribution,
 } from "~/domain/map/MapGeometry";
@@ -521,6 +522,9 @@ export function buildMapModel(schematic: MapSchematic): MapModel {
     return points;
   };
   const linePointsById = new Map(schematic.lines.map((line) => [line.id, line.points]));
+  // A line revisiting a station within its own station-to-line tolerance is on
+  // that station's lane; anything further is another corridor.
+  const laneReach = deriveLaneReach(schematic.stations, schematic.lines);
   const spanFor = (
     lineId: string,
     subSequence: readonly SchematicStationId[],
@@ -544,6 +548,7 @@ export function buildMapModel(schematic: MapSchematic): MapModel {
         polyline,
         anchored,
         Boolean(schematic.branchSequences?.[lineId]?.length),
+        laneReach.get(lineId) ?? 0,
       ) ?? cornerInsertion(lineId, subSequence)
     );
   };
