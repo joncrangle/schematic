@@ -304,6 +304,15 @@ describe("agency contract schemas", () => {
         },
       },
       {
+        why: "partial coverage on a gtfs-rt source",
+        source: {
+          type: "gtfs-rt" as const,
+          url: board.url,
+          authoritative: true,
+          coverage: "partial" as const,
+        },
+      },
+      {
         why: "an empty-is-stale feed",
         source: {
           type: "gtfs-rt" as const,

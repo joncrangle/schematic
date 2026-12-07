@@ -46,10 +46,12 @@ static TABLE_CLOSE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)</table\
 /// The page script's "new" marker wraps an icon inside italics; it is not notice wording.
 static NEW_MARKER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*</i>").unwrap());
-/// Service is lost or ended: the notice keeps the category's severe rating.
+/// Service is lost or ended: the notice keeps the category's severe rating. Wide on
+/// purpose: a notice read as a detour stops pushing, so anything that may say service
+/// stopped, however it is phrased, counts here.
 static SERVICE_LOST: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"(?i)(?-u:\b)(?:cancel(?:l?ed|s)?|cancellations?|suspen(?:d|ds|ded|sions?)|no\s+(?:bus\s+)?service|no\s+buses|no\s+longer|unavailable|not\s+(?:be\s+)?(?:operat(?:e|ing)|running|serving|provided|serviced)|will\s+not\s+(?:run|operate|serve)|discontinu(?:e|ed|ation)|shut\s?down|(?:route|service|line)s?\s+(?:(?:is|are)\s+)?closed)(?-u:\b)",
+        r"(?i)(?-u:\b)(?:cancel(?:l?ed|s|ing)?|cancellations?|suspen(?:d|ds|ded|ding|sions?)|no[\s-]+(?:bus\s+)?service|no\s+buses|no\s+longer|unavailable|clos(?:ed|es|ing|ures?)|(?:will|to|shall)\s+close|out[\s-]+of[\s-]+service|not\s+in\s+service|discontinu(?:e|es|ed|ing|ation)|shuts?[\s-]?down|shutting\s+down|halt(?:s|ed|ing)?|terminat(?:e|es|ed|ing|ion)|stopp(?:ed|ing)\s+(?:service|running|operat(?:e|es|ed|ing))|stops?\s+(?:service|running|operat(?:e|es|ed|ing))|ends?\s+early|service\s+(?:ends?|ending|ended)|(?:will\s+not|not|(?:won|isn|aren|doesn|don|can|wasn|weren|didn|couldn|wouldn)['’]t|cannot|unable\s+to|fail(?:s|ed)?\s+to)\s+(?:be\s+)?(?:operat(?:e|es|ed|ing)|run(?:s|ning)?|serv(?:e|es|ed|ing|ice|iced)|provid(?:e|es|ed|ing)|available|in\s+service|offered|stop(?:s|ping)?))(?-u:\b)",
     )
     .unwrap()
 });
@@ -63,15 +65,23 @@ static SERVICE_CHANGED: LazyLock<Regex> = LazyLock::new(|| {
 /// A notice for the whole network keeps its published words over any route it also names.
 static WHOLE_NETWORK: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"(?i)(?-u:\b)(?:(?:all|every|any)\s+(?:routes?|lines?|buses|services?)|system[- ]?wide|network[- ]?wide|entire\s+(?:system|network))(?-u:\b)",
+        r"(?i)(?-u:\b)(?:(?:all|every|any)\s+(?:[a-z]+\s+)?(?:routes?|lines?|buses|services?)|system[- ]?wide|network[- ]?wide|city[- ]?wide|(?:entire|whole)\s+(?:system|network|fleet))(?-u:\b)",
     )
     .unwrap()
 });
 static ROUTE_INTRODUCER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)(?-u:\b)(?:routes?|rts?)(?-u:\b)\.?").unwrap());
+/// A full stop after the introducer ("Rt. 5") belongs to it, not to a sentence end.
+static INTRODUCER_STOP: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)(?-u:\b)(rts?|routes?)\.").unwrap());
+static SENTENCE_BREAK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[.!?;][ \t]+|\n+").unwrap());
+/// A comma before a new route list ends the clause: "No service Thursday, Route 9 runs Saturday".
+static CLAUSE_BREAK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r",[ \t]+").unwrap());
+static STARTS_ROUTE_LIST: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)^(?:routes?|rts?)(?-u:\b)").unwrap());
 static LIST_SEPARATOR: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"(?i)^[ \t]*(?:,|&|/|\+|and(?-u:\b)|or(?-u:\b))(?:[ \t]*(?:,|&|\+|and(?-u:\b)|or(?-u:\b)))*",
+        r"(?i)^[ \t]*(?:,|&|/|\+|;|and(?-u:\b)|or(?-u:\b)|plus(?-u:\b)|along\s+with(?-u:\b)|as\s+well\s+as(?-u:\b))(?:[ \t]*(?:,|&|/|\+|and(?-u:\b)|or(?-u:\b)|plus(?-u:\b)))*",
     )
     .unwrap()
 });
@@ -81,7 +91,8 @@ static CLOCK_OR_DATE: LazyLock<Regex> = LazyLock::new(|| {
 });
 /// "7-12", "7 to 12" and "7 through 12" name routes this reader cannot enumerate.
 static RANGE_MARK: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^[ \t]*(?:[-–—]|to(?-u:\b)|through(?-u:\b)|thru(?-u:\b))[ \t]*").unwrap()
+    Regex::new(r"(?i)^[ \t]*(?:[-\u{2010}-\u{2015}\u{2212}]|to(?-u:\b)|through(?-u:\b)|thru(?-u:\b))[ \t]*")
+        .unwrap()
 });
 static CLOSED_DOCUMENT: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)</html\s*>(?:\s|<!--(?s:.)*?-->)*$").unwrap());
@@ -130,11 +141,33 @@ fn continues_as_range(tail: &str) -> bool {
     };
     let rest = &tail[mark.end()..];
     let digits = rest.chars().take_while(char::is_ascii_digit).count();
-    if digits == 0 || digits > 3 {
+    let end = if (1..=3).contains(&digits) {
+        digits
+    } else if digits == 0 && rest.chars().next().is_some_and(char::is_uppercase) {
+        rest.chars().next().map_or(0, char::len_utf8)
+    } else {
         return false;
-    }
-    let after = &rest[digits..];
+    };
+    let after = &rest[end..];
     !after.chars().next().is_some_and(char::is_alphanumeric) && !CLOCK_OR_DATE.is_match(after)
+}
+
+/// A number or code the agency does not declare, or the start of one: more routes than were read.
+fn route_like(rest: &str) -> bool {
+    let mut chars = rest.trim_start_matches([' ', '\t', '#']).chars().peekable();
+    let mut letters = 0;
+    while letters < 3 && chars.next_if(|c| c.is_alphabetic()).is_some() {
+        letters += 1;
+    }
+    match chars.next() {
+        Some(c) if c.is_ascii_digit() => true,
+        // A lone letter: the remaining letters were consumed as a code, so re-read it.
+        _ => {
+            let mut lone = rest.trim_start_matches([' ', '\t', '#']).chars();
+            lone.next().is_some_and(char::is_uppercase)
+                && !lone.next().is_some_and(char::is_alphanumeric)
+        }
+    }
 }
 
 /// Only an explicit `Route`/`Routes`/`Rt` list names routes, never a bare number in prose.
@@ -143,6 +176,7 @@ fn named_route_ids(text: &str, tokens: &[RouteToken]) -> Vec<String> {
     let mut ids = BTreeSet::new();
     for introducer in ROUTE_INTRODUCER.find_iter(text) {
         let mut position = introducer.end();
+        let mut listed = false;
         loop {
             position += text[position..]
                 .chars()
@@ -164,6 +198,10 @@ fn named_route_ids(text: &str, tokens: &[RouteToken]) -> Vec<String> {
                 !after.chars().next().is_some_and(char::is_alphanumeric)
                     && !CLOCK_OR_DATE.is_match(after)
             }) else {
+                // A route after a joiner that is not declared leaves the list unread to its end.
+                if listed && route_like(rest) {
+                    return Vec::new();
+                }
                 break;
             };
             ids.extend(token.ids.iter().cloned());
@@ -172,8 +210,10 @@ fn named_route_ids(text: &str, tokens: &[RouteToken]) -> Vec<String> {
                 .take(token.text.chars().count())
                 .map(char::len_utf8)
                 .sum::<usize>();
+            listed = true;
             let Some(separator) = LIST_SEPARATOR.find(&text[position..]) else {
-                if continues_as_range(&text[position..]) {
+                let tail = &text[position..];
+                if continues_as_range(tail) || route_like(tail) {
                     return Vec::new();
                 }
                 break;
@@ -182,6 +222,40 @@ fn named_route_ids(text: &str, tokens: &[RouteToken]) -> Vec<String> {
         }
     }
     ids.into_iter().collect()
+}
+
+/// Service is lost: a detour or a closed stop beside it does not make the notice a detour.
+fn service_lost(text: &str) -> bool {
+    SERVICE_LOST.is_match(&SERVICE_CHANGED.replace_all(text, " "))
+}
+
+fn scoped_route_ids(text: &str, tokens: &[RouteToken]) -> Vec<String> {
+    let words = INTRODUCER_STOP.replace_all(text, "$1");
+    let ids = named_route_ids(&words, tokens);
+    if ids.is_empty() {
+        return ids;
+    }
+    let mut clauses: Vec<String> = Vec::new();
+    for sentence in SENTENCE_BREAK.split(&words) {
+        let mut clause: Option<String> = None;
+        for part in CLAUSE_BREAK.split(sentence) {
+            match clause.as_mut() {
+                Some(open) if !STARTS_ROUTE_LIST.is_match(part) => {
+                    open.push_str(", ");
+                    open.push_str(part);
+                }
+                _ => {
+                    clauses.extend(clause.take());
+                    clause = Some(part.to_owned());
+                }
+            }
+        }
+        clauses.extend(clause);
+    }
+    let unscoped = clauses
+        .iter()
+        .any(|clause| service_lost(clause) && named_route_ids(clause, tokens).is_empty());
+    if unscoped { Vec::new() } else { ids }
 }
 
 fn failure(message: &str) -> io::Error {
@@ -340,12 +414,12 @@ pub fn decode(
                 String::new()
             };
             let routes = if reads && !WHOLE_NETWORK.is_match(&text) {
-                named_route_ids(&text, &tokens)
+                scoped_route_ids(&text, &tokens)
             } else {
                 Vec::new()
             };
             alert["routes"] = json!(routes);
-            if reads && !SERVICE_LOST.is_match(&text) && SERVICE_CHANGED.is_match(&text) {
+            if reads && !service_lost(&text) && SERVICE_CHANGED.is_match(&text) {
                 alert["effect"] = json!("DETOUR");
             }
             alert["stopScoped"] = json!(false);

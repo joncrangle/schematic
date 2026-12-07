@@ -65,8 +65,10 @@ before, and so does any failure or proxied copy of the standing feed. When the
 standing feed lists a notice and then reads empty, the notice has ended as far
 as the authority shows, so it recovers. Do not declare it on a source with
 `coverage: "partial"` or an `emptyIsStale` feed; the manifest rejects both.
-Golden Empire Transit reads its permanently empty GTFS-RT stub this way, beside
-the Simplify Transit list.
+An authority that answers with a well-formed empty list is a quiet board, so the
+read goes live and sends all-clears: declare it only where an empty answer is
+trustworthy. Golden Empire Transit reads its permanently empty GTFS-RT stub this
+way, beside the Simplify Transit list.
 
 ## Advisory boards
 
@@ -591,18 +593,27 @@ its wording names in an explicit `Route`, `Routes` or `Rt` list, which includes
 the route cell Core repeats as `Routes: …`, and only when the source declares
 `routeNames`: every canonical route ID is its own name, and each value lists
 further published names, such as `{"PK1": ["PK1", "Peak 1"]}`. A list may join
-routes with commas, `&`, `/`, `+`, `and` or `or`. A route mentioned only in
-passing still counts, so a notice naming several routes scopes to all of them.
-A bare number, a time or full date (`7:30`, `12/10/2026`) and a one-letter ID in
-the wrong case name no route. A range (`7-12`, `7 through 12`), a notice for
-`all`, `every` or `any` routes, lines, buses or services, the `entire system` or
-`network`, and a notice naming no declared route all stay systemwide. No stop is
+routes with commas, `&`, `/`, `+`, `;`, `and`, `or`, `plus`, `along with` or `as
+well as`. A route mentioned only in passing still counts, so a notice naming
+several routes scopes to all of them. A bare number, a time or full date (`7:30`,
+`12/10/2026`) and a one-letter ID in the wrong case name no route. Everything
+else stays systemwide, so a notice never narrows on a reading it cannot finish:
+a range (`7-12`, `7 – 12`, `7 through 12`, `A-C`), a list continuing with a
+number or code the source does not declare or with no joiner (`7 9`), a notice
+for `all`, `every` or `any` routes, lines, buses or services (one word may sit
+between, as in `all other routes`), `system-wide`, `network-wide`, `city-wide`,
+the `entire` or `whole` system or network, and a notice naming no declared route.
+A clause saying service is lost, such as `No service Thursday`, that names no
+route also keeps the notice systemwide, whatever routes another clause names. No stop is
 read from free text, so every notice sends `stopScoped: false` and Core keeps it
 off stations whatever stops it names.
 
 Wording reading as a detour, reroute, construction or stop closure sends the
-`DETOUR` effect, unless it also says service is cancelled, suspended, closed, no
-longer running, not provided or unavailable, or that there is no service. Every
+`DETOUR` effect, unless it also says service is cancelled, suspended, closed or
+closing, out of service, ending early, halted, terminated, no longer running, not
+running, operating, provided or available (including `won't` and `can't`), or that
+there is no service. A closed stop or road closure beside a detour does not count
+as lost service; a closed route does. Every
 notice carries the category `Service calendar`. Rate that category as a severe
 suspension with `excludeEffects: ["DETOUR"]` and rate `DETOUR` as a degraded
 detour. This accepts over-alerting, such as a single closure on an unfamiliar form

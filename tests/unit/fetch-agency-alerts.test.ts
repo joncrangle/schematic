@@ -439,7 +439,9 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
           sources: [{ type: "gtfs-rt", url: "https://sample.test/detour" }],
           getSourceAgencyScope: () =>
             Effect.succeed({ routeIds: new Set(["A"]), stopIds: new Set(staticStops) }),
-          fetch: vi.fn<typeof globalThis.fetch>(async () => new Response(new Uint8Array(bytes))),
+          fetch: vi.fn<typeof globalThis.fetch>(
+            async () => new Response(new Uint8Array(bytes)),
+          ),
           now: () => NOW,
           timeZone: "UTC",
           hostingTarget: "cloudflare",
@@ -1893,6 +1895,12 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
         (url) =>
           url.endsWith("/other") ? down() : url.endsWith("/board") ? boardWith([]) : emptyStub(),
         [standing, { ...standing, url: "https://sample.test/other" }, board()],
+      ],
+      [
+        "a second authoritative board fails",
+        (url) =>
+          url.endsWith("/second") ? down() : url.endsWith("/board") ? boardWith([]) : emptyStub(),
+        [standing, board(), board({ url: "https://sample.test/second" })],
       ],
     ])("reads stale when %s", async (_, respond, sources) => {
       const snapshot = await read(sources, respond);
