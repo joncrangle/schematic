@@ -12,7 +12,6 @@ describe("decodeElementorPostLoop", () => {
       entry.html,
       contract.source,
       now,
-      optional<string[]>(entry, "excludedTitleIncludes", []),
       optional<number | undefined>(entry, "maxAgeMinutes", undefined),
     );
     expect(
@@ -27,6 +26,13 @@ describe("decodeElementorPostLoop", () => {
   });
 
   it.each(contract.cases.filter((entry) => "error" in entry))("$name", (entry) => {
-    expect(() => decodeElementorPostLoop(entry.html, contract.source, now)).toThrow();
+    expect(() =>
+      decodeElementorPostLoop(
+        entry.html,
+        contract.source,
+        now,
+        optional<number | undefined>(entry, "maxAgeMinutes", undefined),
+      ),
+    ).toThrow();
   });
 });

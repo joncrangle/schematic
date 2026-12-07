@@ -596,12 +596,15 @@ so an empty page never reads as no service impact. The daemon accepts the same
 
 Reads WordPress Elementor post listings. Each post is an `e-loop-item` holding one
 `time`, one `elementor-heading-title` and one `elementor-button-link`, and each
-becomes one notice from its title and link. Loop items with neither a date nor a
-heading are category tiles and are skipped. A listing carries no body or end date,
-so a post stays active while listed unless `maxAgeMinutes` ages it out by its
-calendar date. Declare `excludedTitleIncludes` for non-service posts that the same
-channel carries, such as job listings. A page without posts, a post missing a part,
-or a page cut short fails.
+becomes one notice from its title and link. A loop item with neither a date nor a
+heading is skipped only when it is a lone link into a `/category/` listing; any
+other such item fails. A listing carries no body or end date, so a post stays
+active while listed unless `maxAgeMinutes` ages it out by its calendar date. The
+parser reads the first page only. A listing that links a next page fails unless a
+listed post is already older than `maxAgeMinutes`, so declare `maxAgeMinutes` for a
+paginated listing. Posts that are not service notices, such as job listings, appear
+as notices while listed. A page without posts, a post missing a part, or a page cut
+short fails.
 
 ### `news-flash-notices`
 

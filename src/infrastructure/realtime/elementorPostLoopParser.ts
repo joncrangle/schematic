@@ -33,51 +33,67 @@ function elements(node: Node, found: Element[] = []): Element[] {
 }
 const hasClass = (node: Element, name: string) =>
   node.attrs.some((attr) => attr.name === "class" && attr.value.split(CLASS_SPACE).includes(name));
+const attr = (node: Element, name: string) =>
+  node.attrs.find((entry) => entry.name === name)?.value.trim() ?? "";
 const plain = (node: Element) => stripHtml(serializeOuter(node)).replace(/\s+/gu, " ").trim();
+
+const hasRelNext = (node: Element) =>
+  (node.tagName === "link" || node.tagName === "a") &&
+  node.attrs.some(
+    (attr) => attr.name === "rel" && attr.value.toLowerCase().split(CLASS_SPACE).includes("next"),
+  );
 
 /**
  * Reads a WordPress Elementor post loop: one `e-loop-item` per post, holding one
- * `time`, one `elementor-heading-title` and one `elementor-button-link`. Loop items
- * with neither a date nor a heading are category tiles, not posts. Listings carry
- * no body or end date, so a post stays active while listed. A title matching a
- * declared exclusion is not a service notice and is dropped. A page without posts,
- * a post missing a part, or a page cut short fails: none of that proves service is
- * unaffected.
+ * `time`, one `elementor-heading-title` and one `elementor-button-link`. A loop item
+ * with neither a date nor a heading is skipped only when it is a lone link into a
+ * `/category/` listing. Listings carry no body or end date, so a post stays active
+ * while listed. A page without posts, a post or tile missing a part, or a page cut
+ * short fails: none of that proves service is unaffected. A listing that links a next
+ * page fails unless a listed post is already past `maxAgeMinutes`, because posts on
+ * the unread page could still be current.
  */
 export function decodeElementorPostLoop(
   html: string,
   source: string,
   now: number,
-  excludedTitleIncludes: readonly string[] = [],
   maxAgeMinutes?: number,
 ): DecodedFeed {
   if (!COMPLETE_PAGE.test(html)) throw new Error("Truncated news page");
-  const excluded = excludedTitleIncludes.map((phrase) => phrase.toLowerCase());
-  const items = elements(parse(html)).filter((node) => hasClass(node, "e-loop-item"));
+  const nodes = elements(parse(html));
+  const items = nodes.filter((node) => hasClass(node, "e-loop-item"));
   const alerts = new Map<string, GenericAlert>();
   let posts = 0;
+  let agedOut = 0;
   for (const item of items) {
     const within = elements(item);
     const dates = within.filter((node) => node.tagName === "time");
     const headings = within.filter((node) => hasClass(node, "elementor-heading-title"));
-    if (!dates.length && !headings.length) continue;
     const anchors = within.filter(
       (node) => node.tagName === "a" && hasClass(node, "elementor-button-link"),
     );
+    if (!dates.length && !headings.length) {
+      const tile = anchors.length === 1 ? attr(anchors[0], "href") : "";
+      if (!tile || !new URL(tile, source).pathname.split("/").includes("category"))
+        throw new Error("Unrecognized post");
+      continue;
+    }
     if (dates.length !== 1 || headings.length !== 1 || anchors.length !== 1)
       throw new Error("Unrecognized post");
     const date = plain(dates[0]);
     const title = plain(headings[0]);
-    const href = anchors[0].attrs.find((attr) => attr.name === "href")?.value.trim() ?? "";
+    const href = attr(anchors[0], "href");
     if (!POST_DATE.test(date) || !title || !href) throw new Error("Incomplete post");
     posts += 1;
-    if (excluded.some((phrase) => title.toLowerCase().includes(phrase))) continue;
     const [, monthName, day, year] = POST_DATE_PARTS.exec(date) ?? [];
     const month = MONTHS.indexOf(monthName ?? "");
     if (month < 0) throw new Error("Incomplete post");
     // The listing gives a calendar day only. Day-level precision is enough for an age limit.
     const postedAt = Date.UTC(Number(year), month, Number(day));
-    if (maxAgeMinutes !== undefined && now - postedAt > maxAgeMinutes * 60_000) continue;
+    if (maxAgeMinutes !== undefined && now - postedAt > maxAgeMinutes * 60_000) {
+      agedOut += 1;
+      continue;
+    }
     const link = new URL(href, source);
     if (link.protocol !== "https:" && link.protocol !== "http:")
       throw new Error("Unsupported post link");
@@ -98,6 +114,7 @@ export function decodeElementorPostLoop(
     });
   }
   if (!posts) throw new Error("No posts; recovery is unconfirmed");
+  if (nodes.some(hasRelNext) && !agedOut) throw new Error("Listing continues past the first page");
   return {
     header: { version: "elementor-post-loop", timestamp: now },
     tripUpdates: [],

@@ -76,7 +76,6 @@
       "type": "web",
       "url": "https://etaelpaso.gov/news/",
       "parser": "elementor-post-loop",
-      "excludedTitleIncludes": ["is looking for", "Andale"],
       "maxAgeMinutes": 129600,
       "language": "en",
       "pollIntervalSeconds": 300

@@ -668,11 +668,6 @@ export const AlertSourceSchema = Schema.Union([
      * else, such as one time window or mode, stays unconfirmed.
      */
     clearStatementNames: Schema.optional(NonEmptyStringArraySchema),
-    /**
-     * Case-insensitive title phrases that mark a post as not a service notice, such
-     * as a job listing or a training session, in a news channel that mixes them in.
-     */
-    excludedTitleIncludes: Schema.optional(NonEmptyStringArraySchema),
     /** Bounded override for complete boards that fit the agency's Workers subrequest budget. */
     cloudflareMaxCrawlPages: Schema.optional(
       Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })),
@@ -701,8 +696,6 @@ export const AlertSourceSchema = Schema.Union([
         return { path: ["publicationReference"], issue: "requires heading-service-notices" };
       if (source.clearStatementNames !== undefined && source.parser !== "heading-service-notices")
         return { path: ["clearStatementNames"], issue: "requires heading-service-notices" };
-      if (source.excludedTitleIncludes !== undefined && source.parser !== "elementor-post-loop")
-        return { path: ["excludedTitleIncludes"], issue: "requires elementor-post-loop" };
       if (
         source.routeNames !== undefined &&
         ![

@@ -1074,7 +1074,6 @@ const webAdapter = (
                 decodeAlertText(bytes),
                 url,
                 ctx.now(),
-                source.excludedTitleIncludes ?? [],
                 source.maxAgeMinutes,
               ),
               pageUrls: [],
