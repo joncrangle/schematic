@@ -1578,6 +1578,56 @@
     ]
   },
   {
+    "id": "flixbus-us-fresno-area-express-fresno",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Fresno",
+        "stationId": "fresno"
+      },
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown-transit-center",
+        "feedStopIds": [
+          "1067",
+          "436",
+          "437",
+          "523",
+          "525",
+          "526"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "flixbus-us": {
+        "dx": 49.65,
+        "dy": -28
+      },
+      "fresno-area-express": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-fresno-area-express-shawcedar",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Fresno State University (Shaw and Cedar)",
+        "feedStopIds": [
+          "455d6fcf-d3b1-4f97-801c-791cec5962b4"
+        ]
+      },
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "Shaw & Cedar",
+        "stationId": "shaw-and-cedar"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-iowa-city-transit-courtstreettransportationcenter",
     "endpoints": [
       {
