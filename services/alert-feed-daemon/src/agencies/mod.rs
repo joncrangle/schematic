@@ -511,11 +511,15 @@ fn scrape_configured_feed(
                 )
                 .await
             }
-            registry::ConfiguredParser::ConnexionzServiceCalendar { time_zone } => {
+            registry::ConfiguredParser::ConnexionzServiceCalendar {
+                time_zone,
+                route_names,
+            } => {
                 crate::parsers::connexionz_service_calendar::scrape(
                     &client,
                     &feed.upstream_url,
                     *time_zone,
+                    route_names,
                 )
                 .await
             }

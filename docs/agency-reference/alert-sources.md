@@ -52,6 +52,19 @@ an hour's absence, and a repeat pushes again. No all-clear is sent. It requires
 `partialOnFailure`, and so `coverage: "partial"`: an agency that can read
 complete would lose all-clears to so short a window.
 
+### Authoritative sources
+
+Declare `authoritative: true` on a `gtfs-rt`, `json`, `rss` or `web` source that
+fails closed and lists every current rider notice, such as the operator's own
+rider alerts board. A standing-alert feed declared `emptyIsStale` that reads
+merely empty beside it, a stub, no longer makes the read partial, because the
+board is the reference. The feed still shows any notice it lists. An authority
+that fails, reads stale or partial, or drops entities leaves the read stale as
+before, and so does any failure or proxied copy of the standing feed. Do not
+declare it on a source with `coverage: "partial"` or `emptyIsStale`; the manifest
+rejects both. Golden Empire Transit reads its permanently empty GTFS-RT stub this
+way, beside the Simplify Transit list.
+
 ## Advisory boards
 
 Declare `advisoryBoard: true` on a `gtfs-rt` or `rss` source that relays rider
@@ -568,14 +581,26 @@ period. Extension or "until further notice" wording also holds a notice open.
 An unreadable period, including a year before 2000, keeps the notice open and
 marks the read partial.
 
-No row is classified by its wording, and no route or stop is read from free
-text. Every notice carries no routes or stops and sends `stopScoped: false`, so
-Core keeps it systemwide whatever stations it names. It also carries the
-category `Service calendar`; an alert row's route cell appears in the
-description. Rate that category as a severe suspension. This accepts
-over-alerting, such as a single stop closure reading as a severe systemwide
-notice, in exchange for not narrowing or understating a disruption. The daemon
-requires `timeZone` and emits `expires_at` for a stated end.
+An amendment row is never classified or scoped. A notice scopes only to routes
+its wording names in an explicit `Route`, `Routes` or `Rt` list, which includes
+the route cell Core repeats as `Routes: …`, and only when the source declares
+`routeNames`: every canonical route ID is its own name, and each value lists
+further published names, such as `{"PK1": ["PK1", "Peak 1"]}`. A bare number, a
+time or date (`7:30`, `12/10`) and a one-letter ID in the wrong case name no
+route. A notice for `all routes`, the `system`, or the `network`, or naming no
+declared route, stays systemwide. No stop is read from free text, so every
+notice sends `stopScoped: false` and Core keeps it off stations whatever stops
+it names.
+
+Wording reading as a detour, reroute, construction or stop closure sends the
+`DETOUR` effect, unless it also says service is cancelled, suspended, not
+running or not serving, or that there is no service. Every notice carries the
+category `Service calendar`. Rate that category as a severe suspension with
+`excludeEffects: ["DETOUR"]` and rate `DETOUR` as a degraded detour. This accepts
+over-alerting, such as a single closure on an unfamiliar form of words reading as
+a severe notice, in exchange for not understating a disruption. The daemon
+requires `timeZone`, accepts the same `routeNames` and emits `expires_at` for a
+stated end.
 
 ### `route-alert-cards`
 

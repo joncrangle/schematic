@@ -505,6 +505,20 @@ const partialOnFailureIssue = (source: {
     ? { path: ["partialOnFailure"], issue: "requires partial coverage" }
     : undefined;
 
+/**
+ * A fail-closed source that lists every current rider notice. An empty
+ * standing-alert feed beside it is expected rather than a gap, once the source
+ * reads cleanly. A partial source is no authority. Opt-in.
+ */
+const authoritativeField = { authoritative: Schema.optional(Schema.Literal(true)) };
+const authoritativeIssue = (source: {
+  readonly authoritative?: true;
+  readonly coverage?: string;
+}) =>
+  source.authoritative && source.coverage === "partial"
+    ? { path: ["authoritative"], issue: "excludes partial coverage" }
+    : undefined;
+
 /** A provider-selected upstream alert source. Core owns every adapter. */
 const FeedNamespaceSchema = Schema.String.check(Schema.isPattern(/^[a-z][a-z0-9-]*$/));
 export const AlertSourceSchema = Schema.Union([
@@ -542,11 +556,14 @@ export const AlertSourceSchema = Schema.Union([
      */
     entityList: Schema.optional(Schema.Literal(true)),
     ...advisoryBoardField,
+    ...authoritativeField,
   }).check(
     Schema.makeFilter((source) =>
       source.entityList && (source.format !== "json" || !source.jsonKeys)
         ? { path: ["entityList"], issue: "requires json format with pascal-case keys" }
-        : undefined,
+        : source.authoritative && source.emptyIsStale
+          ? { path: ["authoritative"], issue: "excludes emptyIsStale" }
+          : authoritativeIssue(source),
     ),
   ),
   Schema.Struct({
@@ -555,6 +572,7 @@ export const AlertSourceSchema = Schema.Union([
     type: Schema.Literal("json"),
     url: HttpUrlSchema,
     parser: JsonAlertParserSchema,
+    ...authoritativeField,
     /** Station aliases read from notice headlines, keyed by feed stop ID. */
     stopNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
     sessionTokenArgument: Schema.optional(
@@ -576,6 +594,8 @@ export const AlertSourceSchema = Schema.Union([
     body: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
   }).check(
     Schema.makeFilter((source) => {
+      const authoritative = authoritativeIssue(source);
+      if (authoritative) return authoritative;
       if (
         (source.sessionTokenArgument !== undefined || source.excludedNewsIds !== undefined) &&
         source.parser !== "tripspark-advisories"
@@ -621,9 +641,10 @@ export const AlertSourceSchema = Schema.Union([
     incidentIdentityPattern: Schema.optional(IncidentIdentityPatternSchema),
     ...advisoryBoardField,
     ...partialOnFailureField,
+    ...authoritativeField,
   }).check(
     Schema.makeFilter((source) => {
-      const partialOnFailure = partialOnFailureIssue(source);
+      const partialOnFailure = partialOnFailureIssue(source) ?? authoritativeIssue(source);
       if (partialOnFailure) return partialOnFailure;
       if (source.incidentIdentityPattern !== undefined && source.languageGroup === undefined) {
         return {
@@ -679,6 +700,7 @@ export const AlertSourceSchema = Schema.Union([
      */
     maxAgeMinutes: Schema.optional(RssMaxAgeMinutesSchema),
     ...partialOnFailureField,
+    ...authoritativeField,
     /**
      * While this source is failed, absent notices from the others still retire
      * silently, so a repeat pushes again. Opt-in.
@@ -687,7 +709,7 @@ export const AlertSourceSchema = Schema.Union([
     retireWhileFailed: Schema.optional(Schema.Literal(true)),
   }).check(
     Schema.makeFilter((source) => {
-      const partialOnFailure = partialOnFailureIssue(source);
+      const partialOnFailure = partialOnFailureIssue(source) ?? authoritativeIssue(source);
       if (partialOnFailure) return partialOnFailure;
       if (source.retireWhileFailed && !source.partialOnFailure)
         return { path: ["retireWhileFailed"], issue: "requires partialOnFailure" };
@@ -708,13 +730,14 @@ export const AlertSourceSchema = Schema.Union([
           "stop-closure-table",
           "route-station-advisories",
           "calendar-posting-advisories",
+          "connexionz-service-calendar",
           "route-alert-cards",
         ].includes(source.parser)
       ) {
         return {
           path: ["routeNames"],
           issue:
-            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, and route-alert-cards",
+            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, and route-alert-cards",
         };
       }
       return undefined;

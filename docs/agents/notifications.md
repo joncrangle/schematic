@@ -754,8 +754,9 @@ Recovery requires a complete live snapshot. A partial read means coverage is
 incomplete: a source declares `coverage: "partial"`, a feed dropped malformed
 entities, a `drupal-alert-list` page held content it could not read whole, a
 source declaring `partialOnFailure` failed, or an `emptyIsStale` feed read empty
-beside a source that answered and does not declare `coverage: "partial"`. Every
-other source answered. The app shows it as stale. The snapshot also carries `partialRead`, and the evaluator
+beside a source that answered and does not declare `coverage: "partial"`, unless
+an `authoritative` source read cleanly beside it. Every other source answered.
+The app shows it as stale. The snapshot also carries `partialRead`, and the evaluator
 sends and records its active severe alerts from complete sources with the normal
 dedupe. It logs `partial-read-no-recovery` and sends no recovery or all-clear.
 

@@ -260,6 +260,44 @@ describe("agency contract schemas", () => {
     ).toThrow();
   });
 
+  describe("an authoritative alert source", () => {
+    const board = {
+      type: "json" as const,
+      parser: "generic-alert-feed" as const,
+      url: "https://sample.test/board",
+      authoritative: true as const,
+    };
+
+    it.each([
+      board,
+      { ...board, type: "web" as const, parser: "current-advisory-accordion" as const },
+      { type: "gtfs-rt" as const, url: board.url, authoritative: true as const },
+      {
+        type: "rss" as const,
+        url: board.url,
+        expiryPolicy: "feed-presence" as const,
+        authoritative: true as const,
+      },
+    ])("keeps the declaration on a $type source", (source) => {
+      expect(Schema.decodeUnknownSync(AlertSourceSchema)(source)).toEqual(source);
+    });
+
+    it.each([
+      { why: "partial coverage", source: { ...board, coverage: "partial" as const } },
+      {
+        why: "an empty-is-stale feed",
+        source: {
+          type: "gtfs-rt" as const,
+          url: board.url,
+          authoritative: true,
+          emptyIsStale: true,
+        },
+      },
+    ])("rejects a source declaring $why", ({ source }) => {
+      expect(() => Schema.decodeUnknownSync(AlertSourceSchema)(source)).toThrow();
+    });
+  });
+
   it.each([
     ["vehicle_positions", "application/octet-stream"],
     ["vehicle_positions", "text/plain"],

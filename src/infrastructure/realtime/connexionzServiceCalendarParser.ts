@@ -26,6 +26,68 @@ const EFFECTIVE_MENTION = /\beffective\b/giu;
 const OUTLASTS_END = /\b(?:exten(?:d|s)|continu)|\buntil\s+further\s+notice\b/iu;
 /** The page script's "new" marker wraps an icon inside italics; it is not notice wording. */
 const NEW_MARKER = /<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*<\/i>/giu;
+/** Service is lost or ended: the notice keeps the category's severe rating. */
+const SERVICE_LOST =
+  /\b(?:cancel(?:l?ed|s)?|cancellations?|suspen(?:d|ds|ded|sions?)|no\s+(?:bus\s+)?service|no\s+buses|not\s+(?:be\s+)?(?:operat(?:e|ing)|running|serving)|will\s+not\s+(?:run|operate|serve)|discontinu(?:e|ed|ation)|shut\s?down)\b/iu;
+/** Service still runs, changed: a detour, construction or a closed stop. */
+const SERVICE_CHANGED =
+  /\b(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing)|construction|road\s?work|road\s+closures?|stop\s+closures?|closed\s+stops?|stops?\s+(?:(?:is|are)\s+)?(?:closed|out\s+of\s+service|relocated|moved)|out\s+of\s+service|nearest\s+(?:available\s+)?stop)\b/iu;
+/** A notice for the whole network keeps its published words over any route it also names. */
+const WHOLE_NETWORK =
+  /\b(?:(?:all|every|any)\s+(?:routes?|lines?|buses|services?)|system[- ]?wide|network[- ]?wide|entire\s+(?:system|network))\b/iu;
+const ROUTE_INTRODUCER = /\b(?:routes?|rts?)\b\.?/giu;
+const LIST_SEPARATOR = /^[ \t]*(?:,(?:[ \t]*and\b)?|&|\/|\+|and\b)/iu;
+/** A route token is no route when a time or date continues it. */
+const CLOCK_OR_DATE = /^(?:[:/.]\d|\s*[ap]\.?m\b)/iu;
+
+type RouteNames = Readonly<Record<string, readonly string[]>>;
+interface RouteToken {
+  readonly text: string;
+  readonly ids: readonly string[];
+  readonly exact: boolean;
+}
+
+/** Longest first, so "Peak 1" is read before "1". A one-letter token must match its own case. */
+function routeTokens(routeNames: RouteNames): readonly RouteToken[] {
+  const found = new Map<string, { text: string; ids: string[]; exact: boolean }>();
+  for (const [id, names] of Object.entries(routeNames)) {
+    for (const name of [id, ...names]) {
+      const text = name.trim().replace(/\s+/gu, " ");
+      if (!text) continue;
+      const exact = /^\p{L}$/u.test(text);
+      const key = exact ? text : text.toLowerCase();
+      const entry = found.get(key) ?? { text: key, ids: [], exact };
+      if (!entry.ids.includes(id)) entry.ids.push(id);
+      found.set(key, entry);
+    }
+  }
+  return [...found.values()].sort((a, b) => b.text.length - a.text.length);
+}
+
+/** Only an explicit `Route`/`Routes`/`Rt` list names routes, never a bare number in prose. */
+function namedRouteIds(text: string, tokens: readonly RouteToken[]): string[] {
+  const ids = new Set<string>();
+  for (const introducer of text.matchAll(ROUTE_INTRODUCER)) {
+    let position = introducer.index + introducer[0].length;
+    for (;;) {
+      while (/[ \t#:]/u.test(text[position] ?? "")) position += 1;
+      const rest = text.slice(position);
+      const token = tokens.find((candidate) => {
+        const head = rest.slice(0, candidate.text.length);
+        if ((candidate.exact ? head : head.toLowerCase()) !== candidate.text) return false;
+        const after = rest.slice(candidate.text.length);
+        return !/^[\p{L}\p{N}]/u.test(after) && !CLOCK_OR_DATE.test(after);
+      });
+      if (!token) break;
+      for (const id of token.ids) ids.add(id);
+      position += token.text.length;
+      const separator = LIST_SEPARATOR.exec(text.slice(position));
+      if (!separator) break;
+      position += separator[0].length;
+    }
+  }
+  return [...ids].sort();
+}
 
 function elements(node: Node, tagName: string, found: Element[] = []): Element[] {
   if ("tagName" in node && node.tagName === tagName) found.push(node);
@@ -94,14 +156,17 @@ function period(
 
 /**
  * Reads the amendment and alert tables of a Connexionz `ServiceCalendar.aspx` page.
- * Free text is never read for route or stop scope, so every notice stays systemwide.
+ * A notice is systemwide unless its wording names routes the agency declares in
+ * `routeNames` in an explicit route list. No stop is read from free text.
  */
 export function decodeConnexionzServiceCalendar(
   html: string,
   source: string,
   now: number,
   timeZone: string,
+  routeNames: RouteNames = {},
 ): DecodedFeed {
+  const tokens = routeTokens(routeNames);
   // A page cut off in transit lacks its closing tag and must not read as complete.
   if (!CLOSED_DOCUMENT.test(html)) throw new Error("Truncated service page");
   if (html.match(/<table\b/giu)?.length !== html.match(/<\/table\s*>/giu)?.length)
@@ -125,14 +190,20 @@ export function decodeConnexionzServiceCalendar(
   const add = (
     key: string,
     alert: Pick<GenericAlert, "title" | "description" | "startsAt" | "endsAt">,
+    reads = false,
   ) => {
     const count = (seen.get(key) ?? 0) + 1;
     seen.set(key, count);
     const id = `${source}#${key}${count > 1 ? `:${count}` : ""}`;
+    // A changed service day on the amendments table is a whole-network matter.
+    const text = reads ? `${alert.title}\n${alert.description ?? ""}` : "";
+    const routeIds = reads && !WHOLE_NETWORK.test(text) ? namedRouteIds(text, tokens) : [];
+    const changed = reads && !SERVICE_LOST.test(text) && SERVICE_CHANGED.test(text);
     alerts.push({
       ...alert,
       id,
-      routeIds: [],
+      routeIds,
+      ...(changed ? { effect: "DETOUR" } : {}),
       stopScoped: false,
       category: CALENDAR_CATEGORY,
       sourceFields: { category: CALENDAR_CATEGORY },
@@ -190,11 +261,15 @@ export function decodeConnexionzServiceCalendar(
       if (window?.endsAt !== undefined && OUTLASTS_END.test(wording)) window = undefined;
     }
     if (!window) partial = true;
-    add(`alert:${published}:${title}`, {
-      title,
-      ...(description ? { description } : {}),
-      ...(window ?? { startsAt: 0 }),
-    });
+    add(
+      `alert:${published}:${title}`,
+      {
+        title,
+        ...(description ? { description } : {}),
+        ...(window ?? { startsAt: 0 }),
+      },
+      true,
+    );
   }
 
   return {

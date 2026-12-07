@@ -100,6 +100,18 @@
       "type": "web",
       "url": "https://www.corvallistransit.com/rtt/public/ServiceCalendar.aspx",
       "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"],
+        "5": ["5"],
+        "6": ["6"],
+        "7": ["7"],
+        "8": ["8"],
+        "50": ["50"],
+        "PK1": ["PK1", "Peak 1"]
+      },
       "language": "en",
       "cloudflareMaxCrawlPages": 1,
       "pollIntervalSeconds": 300
@@ -113,7 +125,8 @@
         "priority": 500,
         "match": {
           "sourceField": "category",
-          "sourceValue": "Service calendar"
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
         },
         "result": {
           "kind": "suspension",

@@ -32,7 +32,7 @@ function deliver(
     routeIdNormalization?: RouteIdNormalization;
     /** What a second, ordinary source lists on each read. */
     beside?: readonly Uint8Array[][];
-    besideSource?: { coverage: "partial" };
+    besideSource?: { coverage?: "partial"; authoritative?: true };
     /** Minutes after the first read at which each read is taken. */
     minutes?: readonly number[];
     refusedFirstRead?: boolean;
@@ -208,6 +208,60 @@ describe("an empty standing-alert feed beside a source that is read in full", ()
     });
 
     expect(ticks).toEqual([{ pushed: [], cleared: 0, freshness: "stale" }]);
+  });
+});
+
+describe("an empty standing-alert feed beside an authoritative source", () => {
+  const closure = alert("closure", 1, "41", "No service on Quarry Road");
+  const besideSource = { authoritative: true as const };
+
+  it("pushes the authority's notice and sends the all-clear once it leaves", async () => {
+    const ticks = await deliver([[], [], []], {
+      beside: [[closure], [closure], []],
+      besideSource,
+    });
+
+    expect(ticks).toEqual([
+      { pushed: ["closure"], cleared: 0, freshness: "live" },
+      { pushed: [], cleared: 0, freshness: "live" },
+      { pushed: ["closure"], cleared: 1, freshness: "live" },
+    ]);
+  });
+
+  it("still shows and pushes a notice the standing feed lists itself", async () => {
+    const ticks = await deliver([[standing, closure], [standing], []], {
+      beside: [[], [], []],
+      besideSource,
+    });
+
+    expect(ticks.map(({ pushed, cleared }) => ({ pushed, cleared }))).toEqual([
+      { pushed: ["closure"], cleared: 0 },
+      { pushed: ["closure"], cleared: 1 },
+      { pushed: [], cleared: 0 },
+    ]);
+  });
+
+  it("sends no all-clear while the authority itself fails", async () => {
+    let reads = 0;
+    const ticks = await deliver([[], []], {
+      beside: [[closure], []],
+      besideSource,
+      fetch: async (input) => {
+        if (String(input) !== BESIDE_URL)
+          return new Response(new Uint8Array(encodeFeed(NOW / 1000, [])));
+        reads += 1;
+        return reads === 1
+          ? new Response(new Uint8Array(encodeFeed(NOW / 1000, [closure])))
+          : new Response(null, { status: 500 });
+      },
+    });
+
+    expect(ticks.map(({ pushed, cleared, freshness }) => ({ pushed, cleared, freshness }))).toEqual(
+      [
+        { pushed: ["closure"], cleared: 0, freshness: "live" },
+        { pushed: [], cleared: 0, freshness: "stale" },
+      ],
+    );
   });
 });
 

@@ -7,7 +7,12 @@ use chrono::{DateTime, Duration, NaiveDate, SecondsFormat, TimeZone};
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use serde_json::{Value, json};
-use std::{collections::BTreeMap, error::Error, io, sync::LazyLock};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    error::Error,
+    io,
+    sync::LazyLock,
+};
 
 /// Marks every calendar row so interpretation rules can address this source alone.
 const CALENDAR_CATEGORY: &str = "Service calendar";
@@ -41,8 +46,118 @@ static TABLE_CLOSE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)</table\
 /// The page script's "new" marker wraps an icon inside italics; it is not notice wording.
 static NEW_MARKER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*</i>").unwrap());
+/// Service is lost or ended: the notice keeps the category's severe rating.
+static SERVICE_LOST: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?i)(?-u:\b)(?:cancel(?:l?ed|s)?|cancellations?|suspen(?:d|ds|ded|sions?)|no\s+(?:bus\s+)?service|no\s+buses|not\s+(?:be\s+)?(?:operat(?:e|ing)|running|serving)|will\s+not\s+(?:run|operate|serve)|discontinu(?:e|ed|ation)|shut\s?down)(?-u:\b)",
+    )
+    .unwrap()
+});
+/// Service still runs, changed: a detour, construction or a closed stop.
+static SERVICE_CHANGED: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?i)(?-u:\b)(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing)|construction|road\s?work|road\s+closures?|stop\s+closures?|closed\s+stops?|stops?\s+(?:(?:is|are)\s+)?(?:closed|out\s+of\s+service|relocated|moved)|out\s+of\s+service|nearest\s+(?:available\s+)?stop)(?-u:\b)",
+    )
+    .unwrap()
+});
+/// A notice for the whole network keeps its published words over any route it also names.
+static WHOLE_NETWORK: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?i)(?-u:\b)(?:(?:all|every|any)\s+(?:routes?|lines?|buses|services?)|system[- ]?wide|network[- ]?wide|entire\s+(?:system|network))(?-u:\b)",
+    )
+    .unwrap()
+});
+static ROUTE_INTRODUCER: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)(?-u:\b)(?:routes?|rts?)(?-u:\b)\.?").unwrap());
+static LIST_SEPARATOR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^[ \t]*(?:,(?:[ \t]*and(?-u:\b))?|&|/|\+|and(?-u:\b))").unwrap()
+});
+/// A route token is no route when a time or date continues it.
+static CLOCK_OR_DATE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)^(?:[:/.][0-9]|\s*[ap]\.?m(?-u:\b))").unwrap());
 static CLOSED_DOCUMENT: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)</html\s*>(?:\s|<!--(?s:.)*?-->)*$").unwrap());
+
+/// The agency's route ids and the published names each may be written as.
+pub type RouteNames = BTreeMap<String, Vec<String>>;
+
+struct RouteToken {
+    text: String,
+    ids: Vec<String>,
+    exact: bool,
+}
+
+/// Longest first, so "Peak 1" is read before "1". A one-letter token must match its own case.
+fn route_tokens(route_names: &RouteNames) -> Vec<RouteToken> {
+    let mut found: Vec<RouteToken> = Vec::new();
+    for (id, names) in route_names {
+        for name in std::iter::once(id).chain(names.iter()) {
+            let text = collapse(name);
+            if text.is_empty() {
+                continue;
+            }
+            let exact = text.chars().count() == 1 && text.chars().all(char::is_alphabetic);
+            let key = if exact { text } else { text.to_lowercase() };
+            match found.iter_mut().find(|token| token.text == key) {
+                Some(token) => {
+                    if !token.ids.contains(id) {
+                        token.ids.push(id.clone());
+                    }
+                }
+                None => found.push(RouteToken {
+                    text: key,
+                    ids: vec![id.clone()],
+                    exact,
+                }),
+            }
+        }
+    }
+    found.sort_by_key(|token| std::cmp::Reverse(token.text.chars().count()));
+    found
+}
+
+/// Only an explicit `Route`/`Routes`/`Rt` list names routes, never a bare number in prose.
+fn named_route_ids(text: &str, tokens: &[RouteToken]) -> Vec<String> {
+    let mut ids = BTreeSet::new();
+    for introducer in ROUTE_INTRODUCER.find_iter(text) {
+        let mut position = introducer.end();
+        loop {
+            position += text[position..]
+                .chars()
+                .take_while(|c| matches!(c, ' ' | '\t' | '#' | ':'))
+                .count();
+            let rest = &text[position..];
+            let Some(token) = tokens.iter().find(|candidate| {
+                let length = candidate.text.chars().count();
+                let head: String = rest.chars().take(length).collect();
+                let same = if candidate.exact {
+                    head == candidate.text
+                } else {
+                    head.to_lowercase() == candidate.text
+                };
+                if !same {
+                    return false;
+                }
+                let after = &rest[head.len()..];
+                !after.chars().next().is_some_and(char::is_alphanumeric)
+                    && !CLOCK_OR_DATE.is_match(after)
+            }) else {
+                break;
+            };
+            ids.extend(token.ids.iter().cloned());
+            position += rest
+                .chars()
+                .take(token.text.chars().count())
+                .map(char::len_utf8)
+                .sum::<usize>();
+            let Some(separator) = LIST_SEPARATOR.find(&text[position..]) else {
+                break;
+            };
+            position += separator.end();
+        }
+    }
+    ids.into_iter().collect()
+}
 
 fn failure(message: &str) -> io::Error {
     io::Error::other(message.to_owned())
@@ -148,8 +263,15 @@ fn rfc3339(millis: i64) -> Result<String, io::Error> {
 }
 
 /// Returns the notices and whether an unreadable date left the read incomplete.
-/// Free text is never read for route or stop scope, so every notice stays systemwide.
-pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io::Error> {
+/// A notice is systemwide unless its wording names routes the agency declares in
+/// `route_names` in an explicit route list. No stop is read from free text.
+pub fn decode(
+    html: &str,
+    source: &str,
+    zone: Zone,
+    route_names: &RouteNames,
+) -> Result<(Value, bool), io::Error> {
+    let tokens = route_tokens(route_names);
     // A page cut off in transit lacks its closing tag and must not read as complete.
     if !CLOSED_DOCUMENT.is_match(html)
         || TABLE_OPEN.find_iter(html).count() != TABLE_CLOSE.find_iter(html).count()
@@ -172,25 +294,44 @@ pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io:
     let mut alerts = Vec::new();
     let mut seen: BTreeMap<String, usize> = BTreeMap::new();
     let mut partial = false;
-    let mut add = |key: String, window: Window, mut alert: Value| -> Result<(), io::Error> {
-        let count = seen.entry(key.clone()).or_default();
-        *count += 1;
-        let suffix = if *count > 1 {
-            format!(":{count}")
-        } else {
-            String::new()
+    let mut add =
+        |key: String, window: Window, mut alert: Value, reads: bool| -> Result<(), io::Error> {
+            let count = seen.entry(key.clone()).or_default();
+            *count += 1;
+            let suffix = if *count > 1 {
+                format!(":{count}")
+            } else {
+                String::new()
+            };
+            alert["id"] = json!(format!("{source}#{key}{suffix}"));
+            // A changed service day on the amendments table is a whole-network matter.
+            let text = if reads {
+                format!(
+                    "{}\n{}",
+                    alert["title"].as_str().unwrap_or_default(),
+                    alert["description"].as_str().unwrap_or_default()
+                )
+            } else {
+                String::new()
+            };
+            let routes = if reads && !WHOLE_NETWORK.is_match(&text) {
+                named_route_ids(&text, &tokens)
+            } else {
+                Vec::new()
+            };
+            alert["routes"] = json!(routes);
+            if reads && !SERVICE_LOST.is_match(&text) && SERVICE_CHANGED.is_match(&text) {
+                alert["effect"] = json!("DETOUR");
+            }
+            alert["stopScoped"] = json!(false);
+            alert["category"] = json!(CALENDAR_CATEGORY);
+            alert["start_time"] = json!(rfc3339(window.0)?);
+            if let Some(end) = window.1 {
+                alert["expires_at"] = json!(rfc3339(end)?);
+            }
+            alerts.push(alert);
+            Ok(())
         };
-        alert["id"] = json!(format!("{source}#{key}{suffix}"));
-        alert["routes"] = json!([]);
-        alert["stopScoped"] = json!(false);
-        alert["category"] = json!(CALENDAR_CATEGORY);
-        alert["start_time"] = json!(rfc3339(window.0)?);
-        if let Some(end) = window.1 {
-            alert["expires_at"] = json!(rfc3339(end)?);
-        }
-        alerts.push(alert);
-        Ok(())
-    };
 
     for row in amendments {
         let date = plain(row[0]);
@@ -215,6 +356,7 @@ pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io:
             format!("amendment:{date}:{service}"),
             window.unwrap_or((0, None)),
             alert,
+            false,
         )?;
     }
 
@@ -283,6 +425,7 @@ pub fn decode(html: &str, source: &str, zone: Zone) -> Result<(Value, bool), io:
             format!("alert:{published}:{title}"),
             window.unwrap_or((0, None)),
             alert,
+            true,
         )?;
     }
     Ok((Value::Array(alerts), partial))
@@ -292,6 +435,7 @@ pub async fn scrape(
     client: &crate::upstream::Client,
     url: &str,
     zone: Zone,
+    route_names: &RouteNames,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let html = client
         .get(url)
@@ -301,7 +445,7 @@ pub async fn scrape(
         .text()
         .await?;
     let (document, partial) =
-        decode(&html, url, zone).map_err(|_| crate::upstream::Failure::Decode)?;
+        decode(&html, url, zone, route_names).map_err(|_| crate::upstream::Failure::Decode)?;
     Ok(ScrapeOutcome {
         bytes: Bytes::from(serde_json::to_vec(&document)?),
         partial,
@@ -324,7 +468,7 @@ mod tests {
                 "stopScoped": notice["stopScoped"],
                 "start_time": time(&notice["startsAt"]),
             });
-            for key in ["description", "category"] {
+            for key in ["description", "category", "effect"] {
                 if let Some(value) = notice.get(key) {
                     alert[key] = value.clone();
                 }
@@ -345,10 +489,15 @@ mod tests {
         .unwrap();
         let zone = contract["timeZone"].as_str().unwrap().parse().unwrap();
         for entry in contract["cases"].as_array().unwrap() {
+            let route_names: super::RouteNames = entry
+                .get("routeNames")
+                .map(|names| serde_json::from_value(names.clone()).unwrap())
+                .unwrap_or_default();
             let result = super::decode(
                 entry["html"].as_str().unwrap(),
                 contract["source"].as_str().unwrap(),
                 zone,
+                &route_names,
             );
             if entry["error"] == true {
                 assert!(result.is_err(), "{}", entry["name"]);
