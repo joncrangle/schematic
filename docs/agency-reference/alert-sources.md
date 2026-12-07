@@ -1277,10 +1277,10 @@ closure, which the shared numeric table leaves unnamed. A missing or unrecognise
 value becomes `UNKNOWN_EFFECT`, so a notice never reads as normal service.
 Closures usually name stops and no route, so they attach by stop. A notice with
 no entities, or with any entity naming no route, stop or trip such as an
-agency-only selector, covers the whole operator, so no sibling entity narrows it. The endpoint
-lists the public notices, so a verified empty array is a quiet board. A notice
+agency-only selector, covers the whole operator, so no sibling entity narrows
+it. The endpoint lists the public notices, so a verified empty array is a quiet board. A notice
 without a readable header, or with a reversed, fractional, negative or
-past-year-9999 period, or an id or effect outside the exact integer range of a
+past-year-9999 period, or any integer field outside the exact integer range of a
 JavaScript number, fails the read, as does a struct written as an array. Ids and
 text trim JavaScript whitespace, including a byte order mark. The daemon has the
 same parser, selectable as `simplify-transit-alerts`, and shares the vendor JSON
