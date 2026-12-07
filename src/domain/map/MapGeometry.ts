@@ -371,6 +371,33 @@ export function deriveSnapDistanceRatio(
   return Math.min(MAX_SNAP_DISTANCE_RATIO, p90 * SNAP_HEADROOM);
 }
 
+/**
+ * How far off a station a drawn line may run and still be that station's own
+ * lane: the furthest any station is drawn from a line it serves, in map units.
+ *
+ * Interchanges and neighbouring lanes sit a few units off the centre of a line,
+ * and that spacing is the schematic's own, so it is read from the drawing
+ * rather than guessed. Unlike the snap cutoff this measures the station
+ * anchors, not their geography: a schematic that stylises hard still draws its
+ * stations on their lines, so a far-off pass is another corridor, not a lane.
+ * Returns 0 when no station resolves to a drawn line.
+ */
+export function deriveLaneReach(
+  stations: readonly (Point & { readonly lines: readonly string[] })[],
+  lines: readonly SchematicLineGeometry[],
+): number {
+  const drawnByLine = new Map(lines.map((line) => [line.id, line.points]));
+  let reach = 0;
+  for (const station of stations) {
+    for (const lineId of station.lines) {
+      const drawn = drawnByLine.get(lineId);
+      if (drawn && drawn.length >= 2)
+        reach = Math.max(reach, distancePointToPolyline(station, drawn));
+    }
+  }
+  return reach;
+}
+
 function roundToHundredth(value: number): number {
   return Math.round(value * 100) / 100;
 }
@@ -613,37 +640,58 @@ export function buildSmoothPathD(points: readonly Point[], cornerRadius = 18): s
 const PARAM_EPSILON = 1e-6;
 
 /**
- * Every parameter along `polyline` at which `target` sits, ascending. A vertex
- * and the two segments meeting it report the same parameter, so a station drawn
- * on a vertex yields one; a line that runs through a station twice (a spur, a
- * closed circuit) yields both, and the caller decides which one the service
- * actually stops at.
+ * Every parameter along `polyline` at which `target` is a pass of the line,
+ * ascending. The nearest pass always counts. A line that returns to the
+ * station on a neighbouring lane also counts when that pass lies within
+ * `laneReach` of the target and away along the line from the nearest pass. A
+ * bend or a stub next to the nearest pass is the same stretch of line, not a
+ * return.
  */
-function polylineParamsFor(polyline: readonly Point[], target: Point): number[] {
-  let nearest = Infinity;
-  const params: number[] = [];
-  const consider = (param: number, distance: number): void => {
-    if (distance < nearest - PARAM_EPSILON) {
-      nearest = distance;
-      params.length = 0;
-    }
-    if (distance <= nearest + PARAM_EPSILON) params.push(param);
-  };
+function polylineParamsFor(polyline: readonly Point[], target: Point, laneReach: number): number[] {
+  // Vertices and segment projections in ascending parameter order.
+  const samples: { param: number; distance: number }[] = [];
   polyline.forEach((point, index) => {
-    consider(index, Math.hypot(target.x - point.x, target.y - point.y));
-  });
-  for (let index = 0; index < polyline.length - 1; index += 1) {
-    const start = polyline[index];
+    samples.push({ param: index, distance: Math.hypot(target.x - point.x, target.y - point.y) });
+    if (index === polyline.length - 1) return;
     const end = polyline[index + 1];
-    const dx = end.x - start.x;
-    const dy = end.y - start.y;
+    const dx = end.x - point.x;
+    const dy = end.y - point.y;
     const lengthSquared = dx * dx + dy * dy;
-    if (lengthSquared === 0) continue;
-    const raw = ((target.x - start.x) * dx + (target.y - start.y) * dy) / lengthSquared;
+    if (lengthSquared === 0) return;
+    const raw = ((target.x - point.x) * dx + (target.y - point.y) * dy) / lengthSquared;
     const t = Math.max(0, Math.min(1, raw));
-    consider(index + t, Math.hypot(target.x - (start.x + t * dx), target.y - (start.y + t * dy)));
+    samples.push({
+      param: index + t,
+      distance: Math.hypot(target.x - (point.x + t * dx), target.y - (point.y + t * dy)),
+    });
+  });
+  // Samples at one distance form a run, so a flat stretch of line is one pass
+  // rather than one per vertex. A run is a pass only when the distance falls
+  // to it from both sides.
+  const runs: (typeof samples)[] = [];
+  for (const sample of samples) {
+    const run = runs.at(-1);
+    if (run && Math.abs(run[0].distance - sample.distance) <= PARAM_EPSILON) run.push(sample);
+    else runs.push([sample]);
   }
-  return [...new Set(params)].sort((first, second) => first - second);
+  const passes = runs.flatMap((run, index) => {
+    const distance = run[0].distance;
+    const before = runs[index - 1]?.[0].distance ?? Infinity;
+    const after = runs[index + 1]?.[0].distance ?? Infinity;
+    return distance < before - PARAM_EPSILON && distance < after - PARAM_EPSILON ? [run[0]] : [];
+  });
+  const nearest = Math.min(...passes.map((pass) => pass.distance));
+  const nearestParams = passes
+    .filter((pass) => pass.distance <= nearest + PARAM_EPSILON)
+    .map((pass) => pass.param);
+  return passes
+    .filter(
+      (pass) =>
+        nearestParams.includes(pass.param) ||
+        (pass.distance <= laneReach &&
+          nearestParams.every((param) => Math.abs(pass.param - param) > 1)),
+    )
+    .map((pass) => pass.param);
 }
 
 /**
@@ -675,6 +723,20 @@ function monotoneSpanParams(
   return chosen;
 }
 
+interface SpanReading {
+  readonly points: Point[];
+  readonly length: number;
+}
+
+function drawnLength(points: readonly Point[]): number {
+  return points
+    .slice(1)
+    .reduce(
+      (sum, point, index) => sum + Math.hypot(point.x - points[index].x, point.y - points[index].y),
+      0,
+    );
+}
+
 /**
  * The points a station-to-station span is drawn through, following the line's
  * own polyline between its endpoints.
@@ -691,11 +753,17 @@ function monotoneSpanParams(
  * a tie. Returns undefined when the drawing cannot support the span at all (no
  * polyline, an unplotted station, a declared order the line does not follow), so
  * a caller can fall back rather than draw a shape the schematic never declared.
+ *
+ * `laneReach` is how far off a station the line may pass and still be the
+ * station's own lane: the schematic's derived station-to-line tolerance, in map
+ * units. A line that revisits a station on a neighbouring lane within it can
+ * be read at either pass; zero reads only the nearest pass.
  */
 export function polylineSpanPoints(
   polyline: readonly Point[],
   stationAnchors: readonly (Point | undefined)[],
   branching = false,
+  laneReach = 0,
 ): Point[] | undefined {
   if (polyline.length < 2 || stationAnchors.length < 2) return undefined;
   if (stationAnchors.some((anchor) => !anchor)) return undefined;
@@ -703,49 +771,65 @@ export function polylineSpanPoints(
   if (branching && anchors.length > 2) {
     const points: Point[] = [];
     for (let index = 1; index < anchors.length; index += 1) {
-      const segment = polylineSpanPoints(polyline, [anchors[index - 1], anchors[index]], true);
+      const segment = polylineSpanPoints(
+        polyline,
+        [anchors[index - 1], anchors[index]],
+        true,
+        laneReach,
+      );
       if (!segment) return undefined;
       points.push(...(index === 1 ? segment : segment.slice(1)));
     }
     return points;
   }
-  const candidates = anchors.map((anchor) => polylineParamsFor(polyline, anchor));
-
-  let shortest: Point[] | undefined;
-  let shortestLength = Infinity;
-  for (const forward of [true, false]) {
-    for (const start of candidates[0]) {
-      const params = monotoneSpanParams(candidates, start, forward);
-      if (!params) continue;
-      const points: Point[] = [];
-      anchors.forEach((anchor, index) => {
-        points.push(anchor);
-        const next = params[index + 1];
-        if (next === undefined) return;
-        if (forward) {
-          for (let i = Math.floor(params[index]) + 1; i < Math.ceil(next); i += 1) {
+  const readingsFor = (candidates: readonly (readonly number[])[]): SpanReading[] => {
+    const readings: SpanReading[] = [];
+    for (const forward of [true, false]) {
+      for (const start of candidates[0]) {
+        const params = monotoneSpanParams(candidates, start, forward);
+        if (!params) continue;
+        const points: Point[] = [];
+        anchors.forEach((anchor, index) => {
+          points.push(anchor);
+          const next = params[index + 1];
+          if (next === undefined) return;
+          if (forward) {
+            for (let i = Math.floor(params[index]) + 1; i < Math.ceil(next); i += 1) {
+              if (i > 0 && i < polyline.length - 1) points.push(polyline[i]);
+            }
+            return;
+          }
+          for (let i = Math.ceil(params[index]) - 1; i > Math.floor(next); i -= 1) {
             if (i > 0 && i < polyline.length - 1) points.push(polyline[i]);
           }
-          return;
-        }
-        for (let i = Math.ceil(params[index]) - 1; i > Math.floor(next); i -= 1) {
-          if (i > 0 && i < polyline.length - 1) points.push(polyline[i]);
-        }
-      });
-      if (!branching) return points;
-      const length = points
-        .slice(1)
-        .reduce(
-          (sum, point, i) => sum + Math.hypot(point.x - points[i].x, point.y - points[i].y),
-          0,
-        );
-      if (length < shortestLength) {
-        shortest = points;
-        shortestLength = length;
+        });
+        readings.push({ points, length: drawnLength(points) });
       }
     }
+    return readings;
+  };
+  const shortestOf = (readings: readonly SpanReading[]): SpanReading | undefined =>
+    readings.reduce<SpanReading | undefined>(
+      (best, reading) => (!best || reading.length < best.length ? reading : best),
+      undefined,
+    );
+
+  // The nearest-pass reading is the span's reading: the first coherent one, or
+  // the shortest when the drawn line branches.
+  const nearestReadings = readingsFor(
+    anchors.map((anchor) => polylineParamsFor(polyline, anchor, 0)),
+  );
+  const nearestReading = branching ? shortestOf(nearestReadings) : nearestReadings[0];
+  // A return to the station on a neighbouring lane replaces that reading only
+  // when it is a real shortcut around a loop. A spike or bend along the same
+  // stretch saves little drawn length and stays as drawn.
+  const revisitReading = shortestOf(
+    readingsFor(anchors.map((anchor) => polylineParamsFor(polyline, anchor, laneReach))),
+  );
+  if (revisitReading && (!nearestReading || revisitReading.length < nearestReading.length / 2)) {
+    return revisitReading.points;
   }
-  return shortest;
+  return nearestReading?.points;
 }
 
 /**

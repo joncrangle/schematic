@@ -1039,3 +1039,71 @@ describe("station dots from name-only references", () => {
     ).toEqual([["north", "severe"]]);
   });
 });
+
+/**
+ * A line can pass a station twice: once on its own lane and again on a
+ * neighbouring lane a few units away. A span between that station and the next
+ * one on the declared sequence has to follow the stretch that joins them, not
+ * the loop the line draws back to the station. Terrace is drawn 4 units off its
+ * lane, so that is the schematic's own station-to-line tolerance.
+ */
+describe("live overlay span over a revisited station", () => {
+  const loopSchematic = (returnLaneY: number) =>
+    makeTestSchematic({
+      stations: [
+        { id: "harbour", name: "Harbour", x: 10, y: 10, lines: ["L1"] },
+        { id: "terrace", name: "Terrace", x: 70, y: returnLaneY + 4, lines: ["L1"] },
+      ],
+      lines: [
+        {
+          id: "L1",
+          name: "Loop",
+          color: "#123456",
+          points: [
+            { x: 10, y: 10 },
+            { x: 110, y: 10 },
+            { x: 110, y: 110 },
+            { x: 10, y: 110 },
+            { x: 10, y: returnLaneY },
+            { x: 70, y: returnLaneY },
+          ],
+        },
+      ],
+      sequences: { L1: ["harbour", "terrace"] },
+    });
+  const loopSpanPath = (returnLaneY: number, from: string, to: string): string | undefined =>
+    deriveMapProjection(
+      snapshotWithAlert({
+        affectedLineIds: ["L1"],
+        fromStation: { stationId: from, stationName: from },
+        toStation: { stationId: to, stationName: to },
+      }),
+      buildMapModel(loopSchematic(returnLaneY)),
+    ).statusOverlaySegments.find((segment) => segment.lineId === "L1")?.pathD;
+
+  it("joins the stations across the neighbouring lane instead of running around the loop", () => {
+    expect(loopSpanPath(14, "harbour", "terrace")).toBe(
+      buildSmoothPathD([
+        { x: 10, y: 10 },
+        { x: 70, y: 18 },
+      ]),
+    );
+  });
+
+  it("draws the same stretch whichever endpoint the alert names first", () => {
+    expect(loopSpanPath(14, "terrace", "harbour")).toBe(loopSpanPath(14, "harbour", "terrace"));
+  });
+
+  it("keeps the declared loop when the line returns beyond the station-to-line tolerance", () => {
+    expect(loopSpanPath(60, "harbour", "terrace")).toBe(
+      buildSmoothPathD([
+        { x: 10, y: 10 },
+        { x: 110, y: 10 },
+        { x: 110, y: 110 },
+        { x: 10, y: 110 },
+        { x: 10, y: 60 },
+        { x: 70, y: 64 },
+      ]),
+    );
+  });
+});
