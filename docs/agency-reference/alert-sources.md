@@ -600,20 +600,22 @@ several routes scopes to all of them. A bare number, a time or full date (`7:30`
 else stays systemwide, so a notice never narrows on a reading it cannot finish:
 a range (`7-12`, `7 – 12`, `7 through 12`, `A-C`), a list continuing with a
 number or code the source does not declare or with no joiner (`7 9`), a notice
-for `all`, `every` or `any` routes, lines, buses or services (one word may sit
-between, as in `all other routes`), `system-wide`, `network-wide`, `city-wide`,
+for `all`, `every` or `any` routes, lines, buses or services (a few words may sit
+between, as in `all other routes`), `the rest of the system`, `system-wide`, `network-wide`, `city-wide`,
 the `entire` or `whole` system or network, and a notice naming no declared route.
-A clause saying service is lost, such as `No service Thursday`, that names no
-route also keeps the notice systemwide, whatever routes another clause names. No stop is
+A statement saying service is lost, such as `No service Thursday`, that sits
+outside every route list also keeps the notice systemwide, whatever routes
+another statement names. Commas, dashes, colons, sentence ends and `and`, `but`
+or `so` separate statements, except inside a route list. No stop is
 read from free text, so every notice sends `stopScoped: false` and Core keeps it
 off stations whatever stops it names.
 
 Wording reading as a detour, reroute, construction or stop closure sends the
-`DETOUR` effect, unless it also says service is cancelled, suspended, closed or
-closing, out of service, ending early, halted, terminated, no longer running, not
-running, operating, provided or available (including `won't` and `can't`), or that
-there is no service. A closed stop or road closure beside a detour does not count
-as lost service; a closed route does. Every
+`DETOUR` effect, unless it also says service is lost, which is read widely: any
+`no`, `not`, `never`, `without`, `cannot`, `unable` or `n't`, and cancelled,
+suspended, closed or closing, out of service, ending, stopped, halted, paused,
+withdrawn, interrupted or terminated. A closed stop or road closure beside a
+detour does not count as lost service; a closed route does. Every
 notice carries the category `Service calendar`. Rate that category as a severe
 suspension with `excludeEffects: ["DETOUR"]` and rate `DETOUR` as a degraded
 detour. This accepts over-alerting, such as a single closure on an unfamiliar form

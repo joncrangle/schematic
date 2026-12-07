@@ -32,7 +32,7 @@ const NEW_MARKER = /<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*<\/i>/giu;
  * stopped, however it is phrased, counts here.
  */
 const SERVICE_LOST =
-  /\b(?:cancel(?:l?ed|s|ing)?|cancellations?|suspen(?:d|ds|ded|ding|sions?)|no[\s-]+(?:bus\s+)?service|no\s+buses|no\s+longer|unavailable|clos(?:ed|es|ing|ures?)|(?:will|to|shall)\s+close|out[\s-]+of[\s-]+service|not\s+in\s+service|discontinu(?:e|es|ed|ing|ation)|shuts?[\s-]?down|shutting\s+down|halt(?:s|ed|ing)?|terminat(?:e|es|ed|ing|ion)|stopp(?:ed|ing)\s+(?:service|running|operat(?:e|es|ed|ing))|stops?\s+(?:service|running|operat(?:e|es|ed|ing))|ends?\s+early|service\s+(?:ends?|ending|ended)|(?:will\s+not|not|(?:won|isn|aren|doesn|don|can|wasn|weren|didn|couldn|wouldn)['’]t|cannot|unable\s+to|fail(?:s|ed)?\s+to)\s+(?:be\s+)?(?:operat(?:e|es|ed|ing)|run(?:s|ning)?|serv(?:e|es|ed|ing|ice|iced)|provid(?:e|es|ed|ing)|available|in\s+service|offered|stop(?:s|ping)?))\b/iu;
+  /\b(?:no|not|never|without|cannot|unable|unavailable|[a-z]+n['’]t|cancel(?:l?ed|s|ing)?|cancellations?|suspen(?:d|ds|ded|ding|sions?)|clos(?:ed|es|ing|ures?)|(?:will|to|shall)\s+close|out[\s-]+of[\s-]+service|discontinu(?:e|es|ed|ing|ation)|shuts?[\s-]?down|shutting\s+down|halt(?:s|ed|ing)?|terminat(?:e|es|ed|ing|ion)|stopp(?:ed|ing\s+(?:service|running|operat(?:e|es|ed|ing)))|stops?\s+(?:service|running|operat(?:e|es|ed|ing))|(?:ends?|ended|ending)\s+(?:early|service|operations?)|(?:lines?|routes?|buses|service)\s+(?:stops?|ends?|ending|ended)|ceas(?:e|es|ed|ing)|paus(?:e|es|ed|ing)|on\s+hold|interrupt(?:ed|s|ion|ions)?|withdr(?:aw|awn|ew|aws|awal)|abandon(?:ed|s)?|curtail(?:ed|s|ment)?|inoperative|eliminat(?:e|es|ed|ion))\b/iu;
 /** Service still runs, changed: a detour, construction or a closed stop. */
 const SERVICE_CHANGED_SOURCE =
   "\\b(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing)|construction|road\\s?work|road\\s+closures?|stop\\s+closures?|closed\\s+stops?|stops?\\s+(?:(?:is|are)\\s+)?(?:closed|out\\s+of\\s+service|relocated|moved)|nearest\\s+(?:available\\s+)?stop)\\b";
@@ -40,14 +40,13 @@ const SERVICE_CHANGED = new RegExp(SERVICE_CHANGED_SOURCE, "iu");
 const SERVICE_CHANGED_ALL = new RegExp(SERVICE_CHANGED_SOURCE, "giu");
 /** A notice for the whole network keeps its published words over any route it also names. */
 const WHOLE_NETWORK =
-  /\b(?:(?:all|every|any)\s+(?:[a-z]+\s+)?(?:routes?|lines?|buses|services?)|system[- ]?wide|network[- ]?wide|city[- ]?wide|(?:entire|whole)\s+(?:system|network|fleet))\b/iu;
+  /\b(?:(?:all|every|any)\s+(?:[a-z'-]+\s+){0,3}(?:routes?|lines?|buses|bus|services?|trips|runs)|system[- ]?wide|network[- ]?wide|city[- ]?wide|(?:entire|whole)\s+(?:[a-z]+\s+)?(?:system|network|fleet|service)|rest\s+of\s+(?:the\s+)?(?:system|network|routes|lines|buses|service)|other\s+(?:routes?|lines?|buses|services?))\b/iu;
 const ROUTE_INTRODUCER = /\b(?:routes?|rts?)\b\.?/giu;
 /** A full stop after the introducer ("Rt. 5") belongs to it, not to a sentence end. */
 const INTRODUCER_STOP = /\b(rts?|routes?)\./giu;
-const SENTENCE_BREAK = /[.!?;][ \t]+|\n+/u;
-/** A comma before a new route list ends the clause: "No service Thursday, Route 9 runs Saturday". */
-const CLAUSE_BREAK = /,[ \t]+/u;
-const STARTS_ROUTE_LIST = /^(?:routes?|rts?)\b/iu;
+/** Where one statement ends and the next begins. A route list is masked out first. */
+const CLAUSE_END = /[,;:.!?\n–—…]|\s-\s|\b(?:and|but|while|so|though|however|as)\b/giu;
+const MASK = "\u0001";
 const LIST_SEPARATOR =
   /^[ \t]*(?:,|&|\/|\+|;|and\b|or\b|plus\b|along\s+with\b|as\s+well\s+as\b)(?:[ \t]*(?:,|&|\/|\+|and\b|or\b|plus\b))*/iu;
 /** A route token is no route when a time or a full date continues it. */
@@ -56,6 +55,8 @@ const CLOCK_OR_DATE = /^(?:[:.][0-9]|\/[0-9]{1,2}\/[0-9]|\s*[ap]\.?m\b)/iu;
 const RANGE_MARK = /^[ \t]*(?:[-\u2010-\u2015\u2212]|to\b|through\b|thru\b)[ \t]*/iu;
 /** A number or code the agency does not declare, or the start of one: more routes than were read. */
 const ROUTE_LIKE = /^[ \t#]*(?:\p{L}{0,3}[0-9]|\p{Lu}(?![\p{L}\p{N}]))/u;
+const ROUTE_FILLER = /^[ \t]*(?:the|also|both)\s+/iu;
+const routeLike = (rest: string) => ROUTE_LIKE.test(rest.replace(ROUTE_FILLER, ""));
 
 type RouteNames = Readonly<Record<string, readonly string[]>>;
 interface RouteToken {
@@ -91,16 +92,24 @@ function continuesAsRange(tail: string): boolean {
   return !/^[\p{L}\p{N}]/u.test(after) && !CLOCK_OR_DATE.test(after);
 }
 
+interface RouteLists {
+  readonly ids: string[];
+  /** Where each explicit list sits in the text, as start and end offsets. */
+  readonly spans: (readonly [number, number])[];
+}
+const UNREAD: RouteLists = { ids: [], spans: [] };
+
 /**
  * Only an explicit `Route`/`Routes`/`Rt` list names routes, never a bare number in prose.
  * A list this cannot read to its end names none, so the notice stays systemwide.
- * A sentence saying service is lost that names no route keeps the notice systemwide too.
  */
-function namedRouteIds(text: string, tokens: readonly RouteToken[]): string[] {
+function readRouteLists(text: string, tokens: readonly RouteToken[]): RouteLists {
   const ids = new Set<string>();
+  const spans: [number, number][] = [];
   for (const introducer of text.matchAll(ROUTE_INTRODUCER)) {
     let position = introducer.index + introducer[0].length;
     let listed = false;
+    let end = position;
     for (;;) {
       while (/[ \t#:]/u.test(text[position] ?? "")) position += 1;
       const rest = text.slice(position);
@@ -112,47 +121,50 @@ function namedRouteIds(text: string, tokens: readonly RouteToken[]): string[] {
       });
       if (!token) {
         // A route after a joiner that is not declared leaves the list unread to its end.
-        if (listed && ROUTE_LIKE.test(rest)) return [];
+        if (listed && routeLike(rest)) return UNREAD;
         break;
       }
       for (const id of token.ids) ids.add(id);
       position += token.text.length;
+      end = position;
       listed = true;
       const separator = LIST_SEPARATOR.exec(text.slice(position));
       if (!separator) {
         const tail = text.slice(position);
-        if (continuesAsRange(tail) || ROUTE_LIKE.test(tail)) return [];
+        if (continuesAsRange(tail) || routeLike(tail)) return UNREAD;
         break;
       }
       position += separator[0].length;
     }
+    if (listed) spans.push([introducer.index, end]);
   }
-  return [...ids].sort();
+  return { ids: [...ids].sort(), spans };
 }
 
 /** Service is lost: a detour or a closed stop beside it does not make the notice a detour. */
 const serviceLost = (text: string) => SERVICE_LOST.test(text.replace(SERVICE_CHANGED_ALL, " "));
 
+/**
+ * A notice narrows to the routes it lists, unless some statement in it says service is
+ * lost without touching a list: that statement may concern every route.
+ */
 function scopedRouteIds(text: string, tokens: readonly RouteToken[]): string[] {
   const words = text.replace(INTRODUCER_STOP, "$1");
-  const ids = namedRouteIds(words, tokens);
+  const { ids, spans } = readRouteLists(words, tokens);
   if (ids.length === 0) return ids;
-  const clauses: string[] = [];
-  for (const sentence of words.split(SENTENCE_BREAK)) {
-    let clause: string | undefined;
-    for (const part of sentence.split(CLAUSE_BREAK)) {
-      if (clause !== undefined && !STARTS_ROUTE_LIST.test(part)) clause += `, ${part}`;
-      else {
-        if (clause !== undefined) clauses.push(clause);
-        clause = part;
-      }
-    }
-    if (clause !== undefined) clauses.push(clause);
+  let masked = words;
+  for (const [start, end] of spans)
+    masked = masked.slice(0, start) + MASK.repeat(end - start) + masked.slice(end);
+  const bounds = [...masked.matchAll(CLAUSE_END)].map((found) => [
+    found.index,
+    found.index + found[0].length,
+  ]);
+  let from = 0;
+  for (const [end, next] of [...bounds, [words.length, words.length]] as [number, number][]) {
+    if (serviceLost(words.slice(from, end)) && !masked.slice(from, end).includes(MASK)) return [];
+    from = next;
   }
-  const unscoped = clauses.some(
-    (clause) => serviceLost(clause) && namedRouteIds(clause, tokens).length === 0,
-  );
-  return unscoped ? [] : ids;
+  return ids;
 }
 
 function elements(node: Node, tagName: string, found: Element[] = []): Element[] {
