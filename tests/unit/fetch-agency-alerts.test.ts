@@ -1796,6 +1796,119 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(snapshot.emptyBoard).toBeUndefined();
   });
 
+  describe("an empty standing-alert feed beside an authoritative board", () => {
+    const board = (extra: Partial<Extract<AlertSource, { type: "json" }>> = {}): AlertSource => ({
+      type: "json",
+      parser: "generic-alert-feed",
+      url: "https://sample.test/board",
+      authoritative: true,
+      ...extra,
+    });
+    const standing: AlertSource = {
+      type: "gtfs-rt",
+      url: "https://sample.test/standing",
+      emptyIsStale: true,
+    };
+    const read = (sources: AlertSource[], respond: (url: string) => Response) =>
+      Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources,
+          fetch: async (input) => respond(String(input)),
+          now: () => NOW,
+          timeZone: "UTC",
+          hostingTarget: "cloudflare",
+        }),
+      );
+    const stale = { headers: { Warning: '110 - "Response is Stale"' } };
+    const emptyStub = (init?: ResponseInit) =>
+      new Response(new Uint8Array(encodeFeed(NOW / 1_000, [])), init);
+    const boardWith = (listed: readonly unknown[], init?: ResponseInit) =>
+      new Response(JSON.stringify(listed), init);
+    const down = () => new Response(null, { status: 500 });
+    const at = (path: string, ok: Response, other: Response) => (url: string) =>
+      url.endsWith(path) ? ok : other;
+
+    it.each<[string, readonly unknown[]]>([
+      ["lists nothing", []],
+      ["lists a notice", [{ id: "known", title: "Route 41 detour", route: "41" }]],
+    ])("reads live when the board %s", async (_, listed) => {
+      const snapshot = await read([standing, board()], (url) =>
+        url.endsWith("/board") ? boardWith(listed) : emptyStub(),
+      );
+
+      expect(snapshot.freshness).toBe("live");
+      expect(snapshot.partialRead).toBeUndefined();
+      expect(snapshot.emptyBoard).toBeUndefined();
+      expect(snapshot.alerts).toHaveLength(listed.length);
+    });
+
+    it("still shows a notice the standing feed lists", async () => {
+      const entity = encodeAlertEntity({ id: "notice", effect: 1, selectors: [{ routeId: "41" }] });
+      const snapshot = await read([standing, board()], (url) =>
+        url.endsWith("/board")
+          ? boardWith([])
+          : new Response(new Uint8Array(encodeFeed(NOW / 1_000, [entity]))),
+      );
+
+      expect(snapshot.freshness).toBe("live");
+      expect(snapshot.alerts).toHaveLength(1);
+    });
+
+    it.each<[string, (url: string) => Response, AlertSource[]]>([
+      ["the board fails", at("/board", down(), emptyStub()), [standing, board()]],
+      [
+        "a proxy serves the board's last good copy",
+        at("/board", boardWith([], stale), emptyStub()),
+        [standing, board()],
+      ],
+      [
+        "the board drops an entity",
+        at(
+          "/board",
+          new Response(
+            JSON.stringify({
+              header: { version: "2.0", timestamp: NOW },
+              tripUpdates: [],
+              vehiclePositions: [],
+              alerts: [],
+              droppedEntities: 1,
+            }),
+          ),
+          emptyStub(),
+        ),
+        [standing, board({ parser: "normalized-alert-feed" })],
+      ],
+      ["the standing feed fails", at("/standing", down(), boardWith([])), [standing, board()]],
+      [
+        "a proxy serves the standing feed's last good copy",
+        at("/standing", emptyStub(stale), boardWith([])),
+        [standing, board()],
+      ],
+      [
+        "the board is not declared authoritative",
+        at("/board", boardWith([]), emptyStub()),
+        [standing, board({ authoritative: undefined })],
+      ],
+      [
+        "another standing feed beside it is down",
+        (url) =>
+          url.endsWith("/other") ? down() : url.endsWith("/board") ? boardWith([]) : emptyStub(),
+        [standing, { ...standing, url: "https://sample.test/other" }, board()],
+      ],
+      [
+        "a second authoritative board fails",
+        (url) =>
+          url.endsWith("/second") ? down() : url.endsWith("/board") ? boardWith([]) : emptyStub(),
+        [standing, board(), board({ url: "https://sample.test/second" })],
+      ],
+    ])("reads stale when %s", async (_, respond, sources) => {
+      const snapshot = await read(sources, respond);
+
+      expect(snapshot.freshness).toBe("stale");
+    });
+  });
+
   it.each([200, 204])(
     "treats a zero-byte GTFS-RT body on HTTP %i as a failed read",
     async (status) => {

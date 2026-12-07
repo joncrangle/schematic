@@ -284,19 +284,32 @@ export function fetchAgencyAlerts(
         }),
       };
     }
+    const isEmptyOnly = (result: (typeof results)[number]) =>
+      result.status === "fulfilled" && result.value.emptyOnly === true;
+    // A cleanly read authoritative board is the rider's reference, so a standing-alert
+    // feed that is merely empty beside it is expected. Any failure or gap still counts.
+    const authorityReadCleanly = results.some(
+      (result) =>
+        result.status === "fulfilled" &&
+        "authoritative" in result.source &&
+        result.source.authoritative === true &&
+        result.source.coverage !== "partial" &&
+        result.value.stale !== true &&
+        result.value.partial !== true &&
+        (result.value.droppedEntities ?? 0) === 0,
+    );
     const unread = results.filter(
       (result) =>
-        result.status === "rejected" ||
-        result.value.stale === true ||
-        (result.value.partial === true && result.source.coverage !== "partial"),
+        (result.status === "rejected" ||
+          result.value.stale === true ||
+          (result.value.partial === true && result.source.coverage !== "partial")) &&
+        !(authorityReadCleanly && isEmptyOnly(result)),
     );
     // A source that opted in only leaves a gap, so the others' notices stay current.
     const supplements = unread.filter(
       ({ source }) => "partialOnFailure" in source && source.partialOnFailure === true,
     );
     // So does an empty standing-alert feed, but only beside a source whose notices can push.
-    const isEmptyOnly = (result: (typeof results)[number]) =>
-      result.status === "fulfilled" && result.value.emptyOnly === true;
     const emptyGaps = results.some(
       (result) =>
         result.status === "fulfilled" &&

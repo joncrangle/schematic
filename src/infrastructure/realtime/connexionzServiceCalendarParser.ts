@@ -26,6 +26,107 @@ const EFFECTIVE_MENTION = /\beffective\b/giu;
 const OUTLASTS_END = /\b(?:exten(?:d|s)|continu)|\buntil\s+further\s+notice\b/iu;
 /** The page script's "new" marker wraps an icon inside italics; it is not notice wording. */
 const NEW_MARKER = /<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*<\/i>/giu;
+/**
+ * Service is lost or ended: the notice keeps the category's severe rating. Wide on
+ * purpose: a notice read as a detour stops pushing, so anything that may say service
+ * stopped, however it is phrased, counts here.
+ */
+const SERVICE_LOST =
+  /\b(?:no|not|never|none|nothing|zero|nor|neither|without|cannot|unable|unavailable|lacks?|(?:won|don|doesn|didn|isn|aren|can|couldn|wouldn|shouldn|hasn|haven|wasn|weren)['’`]?t|cancel(?:l?ed|s|ing)?|cancellations?|suspen(?:d|ds|ded|ding|sions?)|clos(?:ed|es|ing|ures?)|(?:will|to|shall)\s+close|shut|out[\s-]+of[\s-]+(?:service|order)|discontinu(?:e|es|ed|ing|ation)|shuts?[\s-]?down|shutting\s+down|halt(?:s|ed|ing)?|terminat(?:e|es|ed|ing|ion)|stopp(?:ed|ing\s+(?:service|running|operat(?:e|es|ed|ing)))|stops?\s+(?:service|running|operat(?:e|es|ed|ing))|(?:ends?|ended|ending)\s+(?:early|service|operations?)|will\s+end|(?:lines?|routes?|buses|service|trips?)\s+(?:will\s+|is\s+|are\s+)?(?:stops?|ends?|ending|ended)|ceas(?:e|es|ed|ing)|paus(?:e|es|ed|ing)|on\s+hold|interrupt(?:ed|s|ion|ions)?|withdr(?:aw|awn|ew|aws|awal)|abandon(?:ed|s)?|curtail(?:ed|s|ment)?|inoperative|eliminat(?:e|es|ed|ion)|gone|missing|axed|called\s+off|on\s+strike|blocked|stranded|disrupt(?:ed|ion|ions)?|replac(?:ed|ement)|remov(?:ed|al)|dropped|scrapp?ed|scrubb?ed|pulled|deleted|resum(?:e|es|ed|ing|ption)|restor(?:e|ed|ation))\b/iu;
+/** Service still runs, changed: a detour, construction or a closed stop. */
+const SERVICE_CHANGED_SOURCE =
+  "\\b(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing)|construction|road\\s?work|road\\s+closures?|stop\\s+closures?|closed\\s+stops?|stops?\\s+(?:(?:is|are)\\s+)?(?:closed|out\\s+of\\s+service|relocated|moved)|nearest\\s+(?:available\\s+)?stop)\\b";
+const SERVICE_CHANGED = new RegExp(SERVICE_CHANGED_SOURCE, "iu");
+const SERVICE_CHANGED_ALL = new RegExp(SERVICE_CHANGED_SOURCE, "giu");
+/** A notice for the whole network keeps its published words over any route it also names. */
+const WHOLE_NETWORK =
+  /\b(?:(?:all|every|any)\s+(?:[a-z'-]+\s+){0,3}(?:routes?|lines?|buses|bus|services?|trips|runs)|system[- ]?wide|network[- ]?wide|city[- ]?wide|(?:entire|whole)\s+(?:[a-z]+\s+)?(?:system|network|fleet|service)|rest\s+of\s+(?:the\s+)?(?:system|network|routes|lines|buses|service)|other\s+(?:routes?|lines?|buses|services?))\b/iu;
+const ROUTE_INTRODUCER = /\b(?:routes?|rts?)\b\.?/giu;
+const LIST_SEPARATOR =
+  /^[ \t]*(?:,|&|\/|\+|;|and\b|or\b|plus\b|along\s+with\b|as\s+well\s+as\b)(?:[ \t]*(?:,|&|\/|\+|and\b|or\b|plus\b))*/iu;
+/** A route token is no route when a time or a full date continues it. */
+const CLOCK_OR_DATE = /^(?:[:.][0-9]|\/[0-9]{1,2}\/[0-9]|\s*[ap]\.?m\b)/iu;
+/** "7-12", "7 to 12" and "7 through 12" name routes this reader cannot enumerate. */
+const RANGE_MARK = /^[ \t]*(?:[-\u2010-\u2015\u2212]|to\b|through\b|thru\b)[ \t]*/iu;
+/** A number or code the agency does not declare, or the start of one: more routes than were read. */
+const ROUTE_LIKE = /^[ \t#]*(?:\p{L}{0,3}[0-9]|\p{Lu}(?![\p{L}\p{N}]))/u;
+const ROUTE_FILLER = /^[ \t]*(?:the|also|both)\s+/iu;
+const routeLike = (rest: string) => ROUTE_LIKE.test(rest.replace(ROUTE_FILLER, ""));
+
+type RouteNames = Readonly<Record<string, readonly string[]>>;
+interface RouteToken {
+  readonly text: string;
+  readonly ids: readonly string[];
+  readonly exact: boolean;
+}
+
+/** Longest first, so "Peak 1" is read before "1". A one-letter token must match its own case. */
+function routeTokens(routeNames: RouteNames): readonly RouteToken[] {
+  const found = new Map<string, { text: string; ids: string[]; exact: boolean }>();
+  for (const [id, names] of Object.entries(routeNames)) {
+    for (const name of [id, ...names]) {
+      const text = name.trim().replace(/\s+/gu, " ");
+      if (!text) continue;
+      const exact = /^\p{L}$/u.test(text);
+      const key = exact ? text : text.toLowerCase();
+      const entry = found.get(key) ?? { text: key, ids: [], exact };
+      if (!entry.ids.includes(id)) entry.ids.push(id);
+      found.set(key, entry);
+    }
+  }
+  return [...found.values()].sort((a, b) => b.text.length - a.text.length);
+}
+
+function continuesAsRange(tail: string): boolean {
+  const mark = RANGE_MARK.exec(tail);
+  if (!mark) return false;
+  const target = tail.slice(mark[0].length);
+  const end = /^[0-9]{1,3}/u.exec(target) ?? /^\p{Lu}(?![\p{L}\p{N}])/u.exec(target);
+  if (!end) return false;
+  const after = target.slice(end[0].length);
+  return !/^[\p{L}\p{N}]/u.test(after) && !CLOCK_OR_DATE.test(after);
+}
+
+/**
+ * Only an explicit `Route`/`Routes`/`Rt` list names routes, never a bare number in prose.
+ * A list this cannot read to its end names none, so the notice stays systemwide.
+ */
+function namedRouteIds(text: string, tokens: readonly RouteToken[]): string[] {
+  const ids = new Set<string>();
+  for (const introducer of text.matchAll(ROUTE_INTRODUCER)) {
+    let position = introducer.index + introducer[0].length;
+    let listed = false;
+    for (;;) {
+      while (/[ \t#:]/u.test(text[position] ?? "")) position += 1;
+      const rest = text.slice(position);
+      const token = tokens.find((candidate) => {
+        const head = rest.slice(0, candidate.text.length);
+        if ((candidate.exact ? head : head.toLowerCase()) !== candidate.text) return false;
+        const after = rest.slice(candidate.text.length);
+        return !/^[\p{L}\p{N}]/u.test(after) && !CLOCK_OR_DATE.test(after);
+      });
+      if (!token) {
+        // A route after a joiner that is not declared leaves the list unread to its end.
+        if (listed && routeLike(rest)) return [];
+        break;
+      }
+      for (const id of token.ids) ids.add(id);
+      position += token.text.length;
+      listed = true;
+      const separator = LIST_SEPARATOR.exec(text.slice(position));
+      if (!separator) {
+        const tail = text.slice(position);
+        if (continuesAsRange(tail) || routeLike(tail)) return [];
+        break;
+      }
+      position += separator[0].length;
+    }
+  }
+  return [...ids].sort();
+}
+
+/** Service is lost: a detour or a closed stop beside it does not make the notice a detour. */
+const serviceLost = (text: string) => SERVICE_LOST.test(text.replace(SERVICE_CHANGED_ALL, " "));
 
 function elements(node: Node, tagName: string, found: Element[] = []): Element[] {
   if ("tagName" in node && node.tagName === tagName) found.push(node);
@@ -94,14 +195,17 @@ function period(
 
 /**
  * Reads the amendment and alert tables of a Connexionz `ServiceCalendar.aspx` page.
- * Free text is never read for route or stop scope, so every notice stays systemwide.
+ * A notice is systemwide unless its wording names routes the agency declares in
+ * `routeNames` in an explicit route list. No stop is read from free text.
  */
 export function decodeConnexionzServiceCalendar(
   html: string,
   source: string,
   now: number,
   timeZone: string,
+  routeNames: RouteNames = {},
 ): DecodedFeed {
+  const tokens = routeTokens(routeNames);
   // A page cut off in transit lacks its closing tag and must not read as complete.
   if (!CLOSED_DOCUMENT.test(html)) throw new Error("Truncated service page");
   if (html.match(/<table\b/giu)?.length !== html.match(/<\/table\s*>/giu)?.length)
@@ -125,14 +229,22 @@ export function decodeConnexionzServiceCalendar(
   const add = (
     key: string,
     alert: Pick<GenericAlert, "title" | "description" | "startsAt" | "endsAt">,
+    reads = false,
   ) => {
     const count = (seen.get(key) ?? 0) + 1;
     seen.set(key, count);
     const id = `${source}#${key}${count > 1 ? `:${count}` : ""}`;
+    // A changed service day on the amendments table is a whole-network matter.
+    const text = reads ? `${alert.title}\n${alert.description ?? ""}` : "";
+    // Only a plain detour narrows. Wording that may say service is lost, or that says
+    // neither, stays systemwide and severe, however many routes it names.
+    const changed = reads && !serviceLost(text) && SERVICE_CHANGED.test(text);
+    const routeIds = changed && !WHOLE_NETWORK.test(text) ? namedRouteIds(text, tokens) : [];
     alerts.push({
       ...alert,
       id,
-      routeIds: [],
+      routeIds,
+      ...(changed ? { effect: "DETOUR" } : {}),
       stopScoped: false,
       category: CALENDAR_CATEGORY,
       sourceFields: { category: CALENDAR_CATEGORY },
@@ -190,11 +302,15 @@ export function decodeConnexionzServiceCalendar(
       if (window?.endsAt !== undefined && OUTLASTS_END.test(wording)) window = undefined;
     }
     if (!window) partial = true;
-    add(`alert:${published}:${title}`, {
-      title,
-      ...(description ? { description } : {}),
-      ...(window ?? { startsAt: 0 }),
-    });
+    add(
+      `alert:${published}:${title}`,
+      {
+        title,
+        ...(description ? { description } : {}),
+        ...(window ?? { startsAt: 0 }),
+      },
+      true,
+    );
   }
 
   return {

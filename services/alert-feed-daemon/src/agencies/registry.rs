@@ -227,6 +227,7 @@ pub enum ConfiguredParser {
     },
     ConnexionzServiceCalendar {
         time_zone: Zone,
+        route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     RouteAlertCards {
         time_zone: Zone,
@@ -352,11 +353,12 @@ pub fn parse_registry_config_with_secrets(
                     | ParserKind::RouteStatusTable
                     | ParserKind::RouteStationAdvisories
                     | ParserKind::CalendarPostingAdvisories
+                    | ParserKind::ConnexionzServiceCalendar
                     | ParserKind::RouteAlertCards
             )
         {
             return Err(
-                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, and route-alert-cards"
+                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, and route-alert-cards"
                     .into(),
             );
         }
@@ -619,6 +621,7 @@ pub fn parse_registry_config_with_secrets(
                         | ParserKind::RouteStatusTable
                         | ParserKind::RouteStationAdvisories
                         | ParserKind::CalendarPostingAdvisories
+                        | ParserKind::ConnexionzServiceCalendar
                         | ParserKind::RouteAlertCards => {
                             let route_names: std::collections::BTreeMap<String, Vec<String>> =
                                 match feed.route_names.0.as_ref() {
@@ -649,6 +652,18 @@ pub fn parse_registry_config_with_secrets(
                                         &feed.id,
                                     )?;
                                     ConfiguredParser::CalendarPostingAdvisories {
+                                        time_zone: Zone::from_str(&zone)
+                                            .map_err(|_| "invalid timeZone")?,
+                                        route_names,
+                                    }
+                                }
+                                ParserKind::ConnexionzServiceCalendar => {
+                                    let zone = decode_required_option::<String>(
+                                        feed.time_zone.0.as_ref(),
+                                        "timeZone",
+                                        &feed.id,
+                                    )?;
+                                    ConfiguredParser::ConnexionzServiceCalendar {
                                         time_zone: Zone::from_str(&zone)
                                             .map_err(|_| "invalid timeZone")?,
                                         route_names,
@@ -717,16 +732,6 @@ pub fn parse_registry_config_with_secrets(
                                 &feed.id,
                             )?;
                             ConfiguredParser::NewsFlashNotices {
-                                time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
-                            }
-                        }
-                        ParserKind::ConnexionzServiceCalendar => {
-                            let zone = decode_required_option::<String>(
-                                feed.time_zone.0.as_ref(),
-                                "timeZone",
-                                &feed.id,
-                            )?;
-                            ConfiguredParser::ConnexionzServiceCalendar {
                                 time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
                             }
                         }

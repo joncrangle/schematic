@@ -111,6 +111,18 @@
       "type": "web",
       "url": "https://racine.connexionz.net/rtt/public/ServiceCalendar.aspx",
       "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"],
+        "5": ["5"],
+        "7": ["7"],
+        "20": ["20"],
+        "27": ["27"],
+        "30": ["30"],
+        "86": ["86"]
+      },
       "language": "en",
       "cloudflareMaxCrawlPages": 1,
       "pollIntervalSeconds": 300
@@ -121,8 +133,17 @@
     "rules": [
       {
         "priority": 500,
-        "match": { "sourceField": "category", "sourceValue": "Service calendar" },
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
         "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
+        "priority": 100,
+        "match": { "effects": ["DETOUR"] },
+        "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
       }
     ]
   }

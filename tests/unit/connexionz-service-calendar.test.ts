@@ -11,6 +11,7 @@ import { makeStationSchematic } from "../helpers/agency-fixtures";
 interface Case {
   readonly name: string;
   readonly html: string;
+  readonly routeNames?: Readonly<Record<string, readonly string[]>>;
   readonly partial?: boolean;
   readonly notices?: readonly Partial<GenericAlert>[];
   readonly error?: boolean;
@@ -27,12 +28,18 @@ const contract = JSON.parse(
   readonly now: number;
   readonly cases: readonly Case[];
 };
-const decode = (html: string) =>
-  decodeConnexionzServiceCalendar(html, contract.source, contract.now, contract.timeZone);
+const decode = (html: string, routeNames?: Case["routeNames"]) =>
+  decodeConnexionzServiceCalendar(
+    html,
+    contract.source,
+    contract.now,
+    contract.timeZone,
+    routeNames,
+  );
 
 describe("Connexionz service calendar", () => {
   it.each(contract.cases.filter((entry) => !entry.error))("$name", (entry) => {
-    const feed = decode(entry.html);
+    const feed = decode(entry.html, entry.routeNames);
 
     expect({ partial: feed.partial ?? false, alerts: feed.alerts }).toEqual({
       partial: entry.partial,
@@ -45,7 +52,7 @@ describe("Connexionz service calendar", () => {
   });
 
   it.each(contract.cases.filter((entry) => entry.error))("rejects: $name", (entry) => {
-    expect(() => decode(entry.html)).toThrow();
+    expect(() => decode(entry.html, entry.routeNames)).toThrow();
   });
 });
 
@@ -53,21 +60,30 @@ const board = (route: string, detail: string) =>
   `<!DOCTYPE html><html><body><table class="tableAmendment"><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan="2">No service amendments at present.</td></tr></tfoot></table><table class="tableAlert"><tr><th>Routes</th><th>Detail</th></tr><tr><td>${route}</td><td><b>${detail}</b></td></tr></table></body></html>`;
 
 describe("service calendar notices rated by category", () => {
-  const interpret = (detail: string, route = "9") =>
-    interpretSnapshot(decode(board(route, detail)), {
+  const routeNames = { "7": ["7"], "9": ["9"] };
+  const interpret = (detail: string, route = "9", names?: typeof routeNames) =>
+    interpretSnapshot(decode(board(route, detail), names), {
       agencyId: "sample",
       now: contract.now,
       lineIds: ["7", "9"],
       schematic: makeStationSchematic(["Cedar Park Station", "Elm Street Station"]),
       rules: [
         {
-          match: { sourceField: "category", sourceValue: "Service calendar" },
+          match: {
+            sourceField: "category",
+            sourceValue: "Service calendar",
+            excludeEffects: ["DETOUR"],
+          },
           result: { kind: "suspension", severity: "severe" },
+        },
+        {
+          match: { effects: ["DETOUR"] },
+          result: { kind: "delay", severity: "degraded", serviceChange: "detour" },
         },
       ],
     }).alerts;
 
-  it.each(["Buses will skip this stop", "Route 9 detour", "Holiday timetable"])(
+  it.each(["Buses will skip this stop", "Holiday timetable"])(
     "shows '%s' as a severe systemwide disruption",
     (detail) => {
       expect(toServiceAlerts(interpret(detail))).toMatchObject([
@@ -75,6 +91,54 @@ describe("service calendar notices rated by category", () => {
       ]);
     },
   );
+
+  it.each([
+    "Route 9 detour",
+    "Stop closed for construction",
+    "Buses rerouted via Sample Avenue",
+    "Route 9 stop closures during construction",
+  ])("rates '%s' as a degraded detour, not a suspension", (detail) => {
+    expect(toServiceAlerts(interpret(detail))).toMatchObject([
+      { severity: "degraded", kind: "delay" },
+    ]);
+  });
+
+  it.each([
+    "Route 9 detour: service suspended",
+    "Construction closes the route, trips cancelled",
+    "No service on Quarry Road during construction",
+    "Buses not running past Elm Street Station while the road is reconstructed",
+  ])("keeps '%s' severe", (detail) => {
+    expect(toServiceAlerts(interpret(detail))).toMatchObject([{ severity: "severe" }]);
+  });
+
+  it.each([
+    { detail: "Rt 7 stop closure during construction", cell: "7", lines: ["7"] },
+    { detail: "Detour for Routes 7 and 9", cell: "", lines: ["7", "9"] },
+  ])("scopes '$detail' to the routes it names", ({ detail, cell, lines }) => {
+    const alerts = toServiceAlerts(interpret(detail, cell, routeNames));
+
+    expect(alerts.map((alert) => alert.scope)).toEqual(["line"]);
+    expect(alerts.flatMap((alert) => alert.badges.map((badge) => badge.name))).toEqual(lines);
+  });
+
+  it.each([
+    "Holiday timetable",
+    "Detour for all routes, including Route 9",
+    "Route 40 detour",
+    "Route 9 service suspended",
+    "No service except Route 9",
+  ])("keeps '%s' network-wide beside declared route names", (detail) => {
+    expect(toServiceAlerts(interpret(detail, "", routeNames))).toMatchObject([
+      { scope: "systemwide" },
+    ]);
+  });
+
+  it("leaves a route named in the wording network-wide when the agency declares none", () => {
+    expect(toServiceAlerts(interpret("Route 9 service suspended", ""))).toMatchObject([
+      { scope: "systemwide", severity: "severe" },
+    ]);
+  });
 
   it.each([
     "No service between Cedar Park Station and Elm Street Station",
