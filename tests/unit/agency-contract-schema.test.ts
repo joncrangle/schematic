@@ -285,6 +285,25 @@ describe("agency contract schemas", () => {
     it.each([
       { why: "partial coverage", source: { ...board, coverage: "partial" as const } },
       {
+        why: "partial coverage on a web source",
+        source: {
+          ...board,
+          type: "web" as const,
+          parser: "current-advisory-accordion" as const,
+          coverage: "partial" as const,
+        },
+      },
+      {
+        why: "partial coverage on an rss source",
+        source: {
+          type: "rss" as const,
+          url: board.url,
+          expiryPolicy: "feed-presence" as const,
+          authoritative: true,
+          coverage: "partial" as const,
+        },
+      },
+      {
         why: "an empty-is-stale feed",
         source: {
           type: "gtfs-rt" as const,

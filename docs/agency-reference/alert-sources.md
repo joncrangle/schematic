@@ -55,15 +55,18 @@ complete would lose all-clears to so short a window.
 ### Authoritative sources
 
 Declare `authoritative: true` on a `gtfs-rt`, `json`, `rss` or `web` source that
-fails closed and lists every current rider notice, such as the operator's own
-rider alerts board. A standing-alert feed declared `emptyIsStale` that reads
-merely empty beside it, a stub, no longer makes the read partial, because the
-board is the reference. The feed still shows any notice it lists. An authority
-that fails, reads stale or partial, or drops entities leaves the read stale as
-before, and so does any failure or proxied copy of the standing feed. Do not
-declare it on a source with `coverage: "partial"` or `emptyIsStale`; the manifest
-rejects both. Golden Empire Transit reads its permanently empty GTFS-RT stub this
-way, beside the Simplify Transit list.
+fails closed and lists every current rider notice, including every notice the
+standing feed beside it could ever carry, such as the operator's own rider
+alerts board. A standing-alert feed declared `emptyIsStale` that reads merely
+empty beside it, a stub, no longer makes the read partial, because the board is
+the reference. The feed still shows any notice it lists. An authority that
+fails, reads stale or partial, or drops entities leaves the read stale as
+before, and so does any failure or proxied copy of the standing feed. When the
+standing feed lists a notice and then reads empty, the notice has ended as far
+as the authority shows, so it recovers. Do not declare it on a source with
+`coverage: "partial"` or an `emptyIsStale` feed; the manifest rejects both.
+Golden Empire Transit reads its permanently empty GTFS-RT stub this way, beside
+the Simplify Transit list.
 
 ## Advisory boards
 
@@ -105,6 +108,8 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
   from `emptyIsStale` sources alone, except on
   [station rows](../agents/notifications.md). With only `coverage: "partial"`
   sources beside it, the read is stale and nothing pushes or changes.
+  A cleanly read [authoritative](#authoritative-sources) source beside it excuses
+  the empty read instead.
 - **`entityList: true`** for a bare JSON array of PascalCase alert entities with
   no feed header, declared with `format: "json"` and
   `jsonKeys: "pascal-case"`. Periods and effects are read as in any alert feed,
@@ -585,22 +590,25 @@ An amendment row is never classified or scoped. A notice scopes only to routes
 its wording names in an explicit `Route`, `Routes` or `Rt` list, which includes
 the route cell Core repeats as `Routes: …`, and only when the source declares
 `routeNames`: every canonical route ID is its own name, and each value lists
-further published names, such as `{"PK1": ["PK1", "Peak 1"]}`. A bare number, a
-time or date (`7:30`, `12/10`) and a one-letter ID in the wrong case name no
-route. A notice for `all routes`, the `system`, or the `network`, or naming no
-declared route, stays systemwide. No stop is read from free text, so every
-notice sends `stopScoped: false` and Core keeps it off stations whatever stops
-it names.
+further published names, such as `{"PK1": ["PK1", "Peak 1"]}`. A list may join
+routes with commas, `&`, `/`, `+`, `and` or `or`. A route mentioned only in
+passing still counts, so a notice naming several routes scopes to all of them.
+A bare number, a time or full date (`7:30`, `12/10/2026`) and a one-letter ID in
+the wrong case name no route. A range (`7-12`, `7 through 12`), a notice for
+`all`, `every` or `any` routes, lines, buses or services, the `entire system` or
+`network`, and a notice naming no declared route all stay systemwide. No stop is
+read from free text, so every notice sends `stopScoped: false` and Core keeps it
+off stations whatever stops it names.
 
 Wording reading as a detour, reroute, construction or stop closure sends the
-`DETOUR` effect, unless it also says service is cancelled, suspended, not
-running or not serving, or that there is no service. Every notice carries the
-category `Service calendar`. Rate that category as a severe suspension with
-`excludeEffects: ["DETOUR"]` and rate `DETOUR` as a degraded detour. This accepts
-over-alerting, such as a single closure on an unfamiliar form of words reading as
-a severe notice, in exchange for not understating a disruption. The daemon
-requires `timeZone`, accepts the same `routeNames` and emits `expires_at` for a
-stated end.
+`DETOUR` effect, unless it also says service is cancelled, suspended, closed, no
+longer running, not provided or unavailable, or that there is no service. Every
+notice carries the category `Service calendar`. Rate that category as a severe
+suspension with `excludeEffects: ["DETOUR"]` and rate `DETOUR` as a degraded
+detour. This accepts over-alerting, such as a single closure on an unfamiliar form
+of words reading as a severe notice, in exchange for not understating a
+disruption. The daemon requires `timeZone`, accepts the same `routeNames` and
+emits `expires_at` for a stated end.
 
 ### `route-alert-cards`
 

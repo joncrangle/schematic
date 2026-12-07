@@ -49,14 +49,14 @@ static NEW_MARKER: LazyLock<Regex> =
 /// Service is lost or ended: the notice keeps the category's severe rating.
 static SERVICE_LOST: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"(?i)(?-u:\b)(?:cancel(?:l?ed|s)?|cancellations?|suspen(?:d|ds|ded|sions?)|no\s+(?:bus\s+)?service|no\s+buses|not\s+(?:be\s+)?(?:operat(?:e|ing)|running|serving)|will\s+not\s+(?:run|operate|serve)|discontinu(?:e|ed|ation)|shut\s?down)(?-u:\b)",
+        r"(?i)(?-u:\b)(?:cancel(?:l?ed|s)?|cancellations?|suspen(?:d|ds|ded|sions?)|no\s+(?:bus\s+)?service|no\s+buses|no\s+longer|unavailable|not\s+(?:be\s+)?(?:operat(?:e|ing)|running|serving|provided|serviced)|will\s+not\s+(?:run|operate|serve)|discontinu(?:e|ed|ation)|shut\s?down|(?:route|service|line)s?\s+(?:(?:is|are)\s+)?closed)(?-u:\b)",
     )
     .unwrap()
 });
 /// Service still runs, changed: a detour, construction or a closed stop.
 static SERVICE_CHANGED: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"(?i)(?-u:\b)(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing)|construction|road\s?work|road\s+closures?|stop\s+closures?|closed\s+stops?|stops?\s+(?:(?:is|are)\s+)?(?:closed|out\s+of\s+service|relocated|moved)|out\s+of\s+service|nearest\s+(?:available\s+)?stop)(?-u:\b)",
+        r"(?i)(?-u:\b)(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing)|construction|road\s?work|road\s+closures?|stop\s+closures?|closed\s+stops?|stops?\s+(?:(?:is|are)\s+)?(?:closed|out\s+of\s+service|relocated|moved)|nearest\s+(?:available\s+)?stop)(?-u:\b)",
     )
     .unwrap()
 });
@@ -70,11 +70,19 @@ static WHOLE_NETWORK: LazyLock<Regex> = LazyLock::new(|| {
 static ROUTE_INTRODUCER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)(?-u:\b)(?:routes?|rts?)(?-u:\b)\.?").unwrap());
 static LIST_SEPARATOR: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^[ \t]*(?:,(?:[ \t]*and(?-u:\b))?|&|/|\+|and(?-u:\b))").unwrap()
+    Regex::new(
+        r"(?i)^[ \t]*(?:,|&|/|\+|and(?-u:\b)|or(?-u:\b))(?:[ \t]*(?:,|&|\+|and(?-u:\b)|or(?-u:\b)))*",
+    )
+    .unwrap()
 });
-/// A route token is no route when a time or date continues it.
-static CLOCK_OR_DATE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)^(?:[:/.][0-9]|\s*[ap]\.?m(?-u:\b))").unwrap());
+/// A route token is no route when a time or a full date continues it.
+static CLOCK_OR_DATE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^(?:[:.][0-9]|/[0-9]{1,2}/[0-9]|\s*[ap]\.?m(?-u:\b))").unwrap()
+});
+/// "7-12", "7 to 12" and "7 through 12" name routes this reader cannot enumerate.
+static RANGE_MARK: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^[ \t]*(?:[-–—]|to(?-u:\b)|through(?-u:\b)|thru(?-u:\b))[ \t]*").unwrap()
+});
 static CLOSED_DOCUMENT: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)</html\s*>(?:\s|<!--(?s:.)*?-->)*$").unwrap());
 
@@ -116,7 +124,21 @@ fn route_tokens(route_names: &RouteNames) -> Vec<RouteToken> {
     found
 }
 
+fn continues_as_range(tail: &str) -> bool {
+    let Some(mark) = RANGE_MARK.find(tail) else {
+        return false;
+    };
+    let rest = &tail[mark.end()..];
+    let digits = rest.chars().take_while(char::is_ascii_digit).count();
+    if digits == 0 || digits > 3 {
+        return false;
+    }
+    let after = &rest[digits..];
+    !after.chars().next().is_some_and(char::is_alphanumeric) && !CLOCK_OR_DATE.is_match(after)
+}
+
 /// Only an explicit `Route`/`Routes`/`Rt` list names routes, never a bare number in prose.
+/// A list this cannot read to its end names none, so the notice stays systemwide.
 fn named_route_ids(text: &str, tokens: &[RouteToken]) -> Vec<String> {
     let mut ids = BTreeSet::new();
     for introducer in ROUTE_INTRODUCER.find_iter(text) {
@@ -151,6 +173,9 @@ fn named_route_ids(text: &str, tokens: &[RouteToken]) -> Vec<String> {
                 .map(char::len_utf8)
                 .sum::<usize>();
             let Some(separator) = LIST_SEPARATOR.find(&text[position..]) else {
+                if continues_as_range(&text[position..]) {
+                    return Vec::new();
+                }
                 break;
             };
             position += separator.end();

@@ -444,7 +444,7 @@
     },
     {
       "name": "a time, date or bare number names no route",
-      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td></td><td><span><b>Station closed 12/10 at 7:30 AM</b></span><br /><span>12 stops affected</span><br /><span>Effective immediately</span></td></tr><tr><td></td><td><span><b>Route 7, 9:30 AM start</b></span></td></tr><tr><td></td><td><span><b>Rt. 9 &amp; 12/10 closure</b></span></td></tr></table></div></body></html>",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td></td><td><span><b>Station closed 12/10 at 7:30 AM</b></span><br /><span>12 stops affected</span><br /><span>Effective immediately</span></td></tr><tr><td></td><td><span><b>Route 7, 9:30 AM start</b></span></td></tr><tr><td></td><td><span><b>Rt. 9 &amp; 12/10/2026 closure</b></span></td></tr></table></div></body></html>",
       "routeNames": {
         "7": [
           "Seven"
@@ -483,8 +483,8 @@
           "stopScoped": false
         },
         {
-          "id": "https://example.test/calendar#alert::Rt. 9 & 12/10 closure",
-          "title": "Rt. 9 & 12/10 closure",
+          "id": "https://example.test/calendar#alert::Rt. 9 & 12/10/2026 closure",
+          "title": "Rt. 9 & 12/10/2026 closure",
           "routeIds": [
             "9"
           ],
@@ -703,6 +703,201 @@
           "effect": "DETOUR",
           "startsAt": 0,
           "endsAt": 1796976000000,
+          "category": "Service calendar",
+          "stopScoped": false
+        }
+      ],
+      "partial": false
+    },
+    {
+      "name": "every joiner of a route list keeps each route",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td></td><td><span><b>Routes 7, 9, &amp; 12 detour</b></span></td></tr><tr><td></td><td><span><b>Routes 7 or 9 detour</b></span></td></tr><tr><td></td><td><span><b>Routes 7/9 and Route 12 detour</b></span></td></tr><tr><td>7/9</td><td><span><b>Route 12 detour</b></span></td></tr></table></div></body></html>",
+      "routeNames": {
+        "7": [
+          "Seven"
+        ],
+        "9": [
+          "9"
+        ],
+        "12": [
+          "12"
+        ],
+        "A": [
+          "A"
+        ],
+        "P2": [
+          "Peak 2"
+        ]
+      },
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert::Routes 7, 9, & 12 detour",
+          "title": "Routes 7, 9, & 12 detour",
+          "routeIds": [
+            "12",
+            "7",
+            "9"
+          ],
+          "effect": "DETOUR",
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert::Routes 7 or 9 detour",
+          "title": "Routes 7 or 9 detour",
+          "routeIds": [
+            "7",
+            "9"
+          ],
+          "effect": "DETOUR",
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert::Routes 7/9 and Route 12 detour",
+          "title": "Routes 7/9 and Route 12 detour",
+          "routeIds": [
+            "12",
+            "7",
+            "9"
+          ],
+          "effect": "DETOUR",
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert:7/9:Route 12 detour",
+          "title": "Route 12 detour",
+          "description": "Routes: 7/9",
+          "routeIds": [
+            "12",
+            "7",
+            "9"
+          ],
+          "effect": "DETOUR",
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        }
+      ],
+      "partial": false
+    },
+    {
+      "name": "a range of routes stays systemwide",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td></td><td><span><b>Routes 7-12 detour</b></span></td></tr><tr><td></td><td><span><b>Routes 7 through 9 detour</b></span></td></tr><tr><td></td><td><span><b>Route 9 to 12 detour</b></span></td></tr><tr><td></td><td><span><b>Route 9 - 7:30 AM detour</b></span></td></tr></table></div></body></html>",
+      "routeNames": {
+        "7": [
+          "Seven"
+        ],
+        "9": [
+          "9"
+        ],
+        "12": [
+          "12"
+        ],
+        "A": [
+          "A"
+        ],
+        "P2": [
+          "Peak 2"
+        ]
+      },
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert::Routes 7-12 detour",
+          "title": "Routes 7-12 detour",
+          "routeIds": [],
+          "effect": "DETOUR",
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert::Routes 7 through 9 detour",
+          "title": "Routes 7 through 9 detour",
+          "routeIds": [],
+          "effect": "DETOUR",
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert::Route 9 to 12 detour",
+          "title": "Route 9 to 12 detour",
+          "routeIds": [],
+          "effect": "DETOUR",
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert::Route 9 - 7:30 AM detour",
+          "title": "Route 9 - 7:30 AM detour",
+          "routeIds": [
+            "9"
+          ],
+          "effect": "DETOUR",
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        }
+      ],
+      "partial": false
+    },
+    {
+      "name": "a lost route is not a detour",
+      "html": "<!DOCTYPE html><html><body><h4>Service Amendments</h4><table class=\"tableGrid tableAmendment\"><col /><col /><tr><th>Date</th><th>Service</th></tr><tfoot><tr><td colspan=\"2\">No service amendments at present.</td></tr></tfoot></table><div class=\"divAlert\"><table class=\"tableGrid tableAlert\"><col /><col /><tr><th>Routes</th><th>Detail</th></tr><tr><td>9</td><td><span><b>Route 9 out of service</b></span></td></tr><tr><td>12</td><td><span><b>Route 12 will no longer operate during construction</b></span></td></tr><tr><td>7</td><td><span><b>Service will not be provided on Route 7 due to construction</b></span></td></tr></table></div></body></html>",
+      "routeNames": {
+        "7": [
+          "Seven"
+        ],
+        "9": [
+          "9"
+        ],
+        "12": [
+          "12"
+        ],
+        "A": [
+          "A"
+        ],
+        "P2": [
+          "Peak 2"
+        ]
+      },
+      "notices": [
+        {
+          "id": "https://example.test/calendar#alert:9:Route 9 out of service",
+          "title": "Route 9 out of service",
+          "description": "Routes: 9",
+          "routeIds": [
+            "9"
+          ],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert:12:Route 12 will no longer operate during construction",
+          "title": "Route 12 will no longer operate during construction",
+          "description": "Routes: 12",
+          "routeIds": [
+            "12"
+          ],
+          "startsAt": 0,
+          "category": "Service calendar",
+          "stopScoped": false
+        },
+        {
+          "id": "https://example.test/calendar#alert:7:Service will not be provided on Route 7 due to construction",
+          "title": "Service will not be provided on Route 7 due to construction",
+          "description": "Routes: 7",
+          "routeIds": [
+            "7"
+          ],
+          "startsAt": 0,
           "category": "Service calendar",
           "stopScoped": false
         }

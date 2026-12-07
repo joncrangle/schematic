@@ -798,7 +798,7 @@ Any other incomplete read is stale: `snapshot-not-live` means no sends or ledger
 changes. Causes include a failed or unprovisioned source or advisory page
 without `partialOnFailure`, a proxy's `Warning` for a last good copy, an
 outdated board, an empty feed that should never be empty with no source beside it
-that can push, and partial output from a source that does not declare partial
+that can push and no `authoritative` source that read cleanly, and partial output from a source that does not declare partial
 coverage. Check for these when the
 app has alerts but the evaluator suppresses the snapshot.
 

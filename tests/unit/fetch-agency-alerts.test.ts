@@ -1860,6 +1860,23 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
         at("/board", boardWith([], stale), emptyStub()),
         [standing, board()],
       ],
+      [
+        "the board drops an entity",
+        at(
+          "/board",
+          new Response(
+            JSON.stringify({
+              header: { version: "2.0", timestamp: NOW },
+              tripUpdates: [],
+              vehiclePositions: [],
+              alerts: [],
+              droppedEntities: 1,
+            }),
+          ),
+          emptyStub(),
+        ),
+        [standing, board({ parser: "normalized-alert-feed" })],
+      ],
       ["the standing feed fails", at("/standing", down(), boardWith([])), [standing, board()]],
       [
         "a proxy serves the standing feed's last good copy",

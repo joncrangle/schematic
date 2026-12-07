@@ -28,17 +28,19 @@ const OUTLASTS_END = /\b(?:exten(?:d|s)|continu)|\buntil\s+further\s+notice\b/iu
 const NEW_MARKER = /<i\b[^>]*>[^<]*<img\b[^>]*>[^<]*<\/i>/giu;
 /** Service is lost or ended: the notice keeps the category's severe rating. */
 const SERVICE_LOST =
-  /\b(?:cancel(?:l?ed|s)?|cancellations?|suspen(?:d|ds|ded|sions?)|no\s+(?:bus\s+)?service|no\s+buses|not\s+(?:be\s+)?(?:operat(?:e|ing)|running|serving)|will\s+not\s+(?:run|operate|serve)|discontinu(?:e|ed|ation)|shut\s?down)\b/iu;
+  /\b(?:cancel(?:l?ed|s)?|cancellations?|suspen(?:d|ds|ded|sions?)|no\s+(?:bus\s+)?service|no\s+buses|no\s+longer|unavailable|not\s+(?:be\s+)?(?:operat(?:e|ing)|running|serving|provided|serviced)|will\s+not\s+(?:run|operate|serve)|discontinu(?:e|ed|ation)|shut\s?down|(?:route|service|line)s?\s+(?:(?:is|are)\s+)?closed)\b/iu;
 /** Service still runs, changed: a detour, construction or a closed stop. */
 const SERVICE_CHANGED =
-  /\b(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing)|construction|road\s?work|road\s+closures?|stop\s+closures?|closed\s+stops?|stops?\s+(?:(?:is|are)\s+)?(?:closed|out\s+of\s+service|relocated|moved)|out\s+of\s+service|nearest\s+(?:available\s+)?stop)\b/iu;
+  /\b(?:detour(?:s|ed)?|re-?rout(?:e|es|ed|ing)|construction|road\s?work|road\s+closures?|stop\s+closures?|closed\s+stops?|stops?\s+(?:(?:is|are)\s+)?(?:closed|out\s+of\s+service|relocated|moved)|nearest\s+(?:available\s+)?stop)\b/iu;
 /** A notice for the whole network keeps its published words over any route it also names. */
 const WHOLE_NETWORK =
   /\b(?:(?:all|every|any)\s+(?:routes?|lines?|buses|services?)|system[- ]?wide|network[- ]?wide|entire\s+(?:system|network))\b/iu;
 const ROUTE_INTRODUCER = /\b(?:routes?|rts?)\b\.?/giu;
-const LIST_SEPARATOR = /^[ \t]*(?:,(?:[ \t]*and\b)?|&|\/|\+|and\b)/iu;
-/** A route token is no route when a time or date continues it. */
-const CLOCK_OR_DATE = /^(?:[:/.]\d|\s*[ap]\.?m\b)/iu;
+const LIST_SEPARATOR = /^[ \t]*(?:,|&|\/|\+|and\b|or\b)(?:[ \t]*(?:,|&|\+|and\b|or\b))*/iu;
+/** A route token is no route when a time or a full date continues it. */
+const CLOCK_OR_DATE = /^(?:[:.][0-9]|\/[0-9]{1,2}\/[0-9]|\s*[ap]\.?m\b)/iu;
+/** "7-12", "7 to 12" and "7 through 12" name routes this reader cannot enumerate. */
+const RANGE_MARK = /^[ \t]*(?:[-–—]|to\b|through\b|thru\b)[ \t]*/iu;
 
 type RouteNames = Readonly<Record<string, readonly string[]>>;
 interface RouteToken {
@@ -64,7 +66,18 @@ function routeTokens(routeNames: RouteNames): readonly RouteToken[] {
   return [...found.values()].sort((a, b) => b.text.length - a.text.length);
 }
 
-/** Only an explicit `Route`/`Routes`/`Rt` list names routes, never a bare number in prose. */
+function continuesAsRange(tail: string): boolean {
+  const mark = RANGE_MARK.exec(tail);
+  const number = mark ? /^[0-9]{1,3}/u.exec(tail.slice(mark[0].length)) : null;
+  if (!mark || !number) return false;
+  const after = tail.slice(mark[0].length + number[0].length);
+  return !/^[\p{L}\p{N}]/u.test(after) && !CLOCK_OR_DATE.test(after);
+}
+
+/**
+ * Only an explicit `Route`/`Routes`/`Rt` list names routes, never a bare number in prose.
+ * A list this cannot read to its end names none, so the notice stays systemwide.
+ */
 function namedRouteIds(text: string, tokens: readonly RouteToken[]): string[] {
   const ids = new Set<string>();
   for (const introducer of text.matchAll(ROUTE_INTRODUCER)) {
@@ -82,7 +95,10 @@ function namedRouteIds(text: string, tokens: readonly RouteToken[]): string[] {
       for (const id of token.ids) ids.add(id);
       position += token.text.length;
       const separator = LIST_SEPARATOR.exec(text.slice(position));
-      if (!separator) break;
+      if (!separator) {
+        if (continuesAsRange(text.slice(position))) return [];
+        break;
+      }
       position += separator[0].length;
     }
   }
