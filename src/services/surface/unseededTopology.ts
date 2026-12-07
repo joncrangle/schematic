@@ -1,7 +1,7 @@
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import type { StaticTopologySource } from "~/agencies/types";
-import { StationsError, type StationsSource } from "~/domain/surface/stationsSource";
+import type { StationsSource } from "~/domain/surface/stationsSource";
 import type { NearbyStationArrival } from "~/domain/surface/types";
 import type { SurfaceDataStoreService } from "~/infrastructure/storage/SurfaceDataStore";
 
@@ -24,9 +24,17 @@ export function expectsSeededTopology(staticTopology: StaticTopologySource | und
 export function isTopologyUnseeded(
   store: Pick<SurfaceDataStoreService, "hasTopology">,
   expectsSeed: boolean,
+  options: ProbeOptions = {},
 ): Effect.Effect<boolean, unknown> {
   if (!expectsSeed || !store.hasTopology) return Effect.succeed(false);
-  return Effect.map(store.hasTopology, (seeded) => !seeded);
+  const probe = Effect.map(store.hasTopology, (seeded) => !seeded);
+  // A probe error says nothing about seeding, so a board that was empty stays empty.
+  return options.assumeSeededOnError ? Effect.orElseSucceed(probe, () => false) : probe;
+}
+
+export interface ProbeOptions {
+  /** Treat a failed probe as seeded rather than failing the caller. */
+  readonly assumeSeededOnError?: boolean;
 }
 
 /** Fails with an unavailable error when an empty read came from an unseeded agency. */
@@ -34,8 +42,9 @@ export function failIfUnseeded(
   agencyId: string,
   store: Pick<SurfaceDataStoreService, "hasTopology">,
   expectsSeed: boolean,
+  options: ProbeOptions = {},
 ): Effect.Effect<void, unknown> {
-  return Effect.flatMap(isTopologyUnseeded(store, expectsSeed), (unseeded) =>
+  return Effect.flatMap(isTopologyUnseeded(store, expectsSeed, options), (unseeded) =>
     unseeded
       ? Effect.fail(
           new TopologyUnseededError({
@@ -54,15 +63,12 @@ export function failIfUnseeded(
  */
 export function markUnseededCardsStale<T extends NearbyStationArrival>(
   cards: readonly T[],
-  agencyId: string,
   options: UnseededStationGuard,
-): Effect.Effect<readonly T[], StationsError> {
+): Effect.Effect<readonly T[]> {
   const hasDepartures = (card: T) => card.arrivals.some((group) => group.times.length > 0);
   if (!options.expectsSeed || cards.every(hasDepartures)) return Effect.succeed(cards);
   return options.hasTopology.pipe(
-    Effect.mapError(
-      (cause) => new StationsError({ agencyId, message: "Topology seed state unavailable", cause }),
-    ),
+    Effect.orElseSucceed(() => true),
     Effect.map((seeded) =>
       seeded
         ? cards
@@ -79,21 +85,14 @@ export interface UnseededStationGuard {
 /** Wraps a stations port so unseeded agencies report stale cards instead of idle ones. */
 export function guardUnseededStations(
   source: StationsSource,
-  options: UnseededStationGuard & { readonly agencyId: string },
+  options: UnseededStationGuard,
 ): StationsSource {
-  const { agencyId } = options;
   return {
     fetchNearby: (query) =>
-      Effect.flatMap(source.fetchNearby(query), (cards) =>
-        markUnseededCardsStale(cards, agencyId, options),
-      ),
+      Effect.flatMap(source.fetchNearby(query), (cards) => markUnseededCardsStale(cards, options)),
     fetchSaved: (query) =>
-      Effect.flatMap(source.fetchSaved(query), (cards) =>
-        markUnseededCardsStale(cards, agencyId, options),
-      ),
+      Effect.flatMap(source.fetchSaved(query), (cards) => markUnseededCardsStale(cards, options)),
     fetchByIds: (query) =>
-      Effect.flatMap(source.fetchByIds(query), (cards) =>
-        markUnseededCardsStale(cards, agencyId, options),
-      ),
+      Effect.flatMap(source.fetchByIds(query), (cards) => markUnseededCardsStale(cards, options)),
   };
 }

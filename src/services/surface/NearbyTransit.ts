@@ -1240,7 +1240,9 @@ export const NearbyTransitLive = Layer.effect(
           const nearbyStops = yield* dataStore.findNearbyStops(input.lat, input.lon, radius);
 
           if (nearbyStops.length === 0) {
-            yield* failIfUnseeded(input.agencyId, dataStore, expectsSeed);
+            yield* failIfUnseeded(input.agencyId, dataStore, expectsSeed, {
+              assumeSeededOnError: true,
+            });
             logger.debug("NearbyTransit: no stops found within radius", {
               agencyId: input.agencyId,
               radius,
@@ -1269,7 +1271,9 @@ export const NearbyTransitLive = Layer.effect(
           const { favouriteRoutes, lat, lon } = input;
           const routeStops = yield* dataStore.getStopsForRoutes(favouriteRoutes);
           if (favouriteRoutes.length > 0 && routeStops.length === 0) {
-            yield* failIfUnseeded(input.agencyId, dataStore, expectsSeed);
+            yield* failIfUnseeded(input.agencyId, dataStore, expectsSeed, {
+              assumeSeededOnError: true,
+            });
           }
 
           const focus = agencyDefaults.focus;

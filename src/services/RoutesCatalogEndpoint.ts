@@ -43,7 +43,8 @@ const defaultCatalogGetter: RoutesCatalogGetter = (agencyId) =>
 /**
  * Core GET logic returning a Response. Unknown agencies are explicit 404s;
  * malformed ids are 400; store failures are 503. All three errors are
- * `no-store`. Successful 200 responses carry the long public cache.
+ * `no-store`. Successful 200 responses carry the long public cache, except an
+ * empty catalogue, which stays `no-store`.
  */
 export async function handleRoutesCatalogGet(
   agencyIdRaw: unknown,
@@ -62,6 +63,8 @@ export async function handleRoutesCatalogGet(
 
   try {
     const routes = await getCatalog(agencyId);
+    // An empty catalogue is transient (a seed is landing), so the edge must not pin it.
+    if (routes.length === 0) return noStoreJson(200, routes);
     return Response.json(routes, {
       status: 200,
       headers: {

@@ -92,7 +92,6 @@ export function buildStationsSourceLayer(
     StationsSource,
     runtime.hasStations
       ? guardUnseededStations(runtime.getStationsSource(), {
-          agencyId: id,
           expectsSeed: expectsSeededTopology(provider.staticTopology),
           hasTopology: getStore.pipe(
             Effect.flatMap((store) => store.hasTopology ?? Effect.succeed(true)),

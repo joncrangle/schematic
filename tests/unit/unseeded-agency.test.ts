@@ -101,6 +101,15 @@ describe("route catalogue of an agency with no seeded rows", () => {
   });
 });
 
+describe("an empty route catalogue response", () => {
+  it("is never cached, so a landing seed is not pinned at the edge", async () => {
+    const response = await handleRoutesCatalogGet("sample", () => Promise.resolve([]));
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+  });
+});
+
 describe("surface boards of an agency with no seeded rows", () => {
   it("rejects a nearby request instead of returning an empty board", async () => {
     const ctx = await contextFor("sample", unseeded);
@@ -156,7 +165,6 @@ function stationsSource(cards: readonly NearbyStationArrival[]): StationsSource 
 describe("station cards of an agency with no seeded rows", () => {
   const guard = (cards: readonly NearbyStationArrival[], hasTopology: boolean, expects = true) =>
     guardUnseededStations(stationsSource(cards), {
-      agencyId: "sample",
       expectsSeed: expects,
       hasTopology: Effect.succeed(hasTopology),
     });
@@ -185,10 +193,19 @@ describe("station cards of an agency with no seeded rows", () => {
     expect(cards[0]?.arrivalsStale).toBeUndefined();
   });
 
+  it("keeps an empty card unmarked when the seed check itself fails", async () => {
+    const source = guardUnseededStations(stationsSource([emptyCard]), {
+      expectsSeed: true,
+      hasTopology: Effect.fail(new Error("d1 unavailable")),
+    });
+    const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["feed-hub"] }));
+
+    expect(cards[0]?.arrivalsStale).toBeUndefined();
+  });
+
   it("does not ask the store about an agency that never seeds topology", async () => {
     const hasTopology = vi.fn(() => Effect.succeed(false));
     const source = guardUnseededStations(stationsSource([emptyCard]), {
-      agencyId: "sample",
       expectsSeed: false,
       hasTopology: Effect.suspend(hasTopology),
     });
@@ -201,7 +218,6 @@ describe("station cards of an agency with no seeded rows", () => {
   it("does not ask the store when every card has departures", async () => {
     const hasTopology = vi.fn(() => Effect.succeed(false));
     const source = guardUnseededStations(stationsSource([departingCard]), {
-      agencyId: "sample",
       expectsSeed: true,
       hasTopology: Effect.suspend(hasTopology),
     });
