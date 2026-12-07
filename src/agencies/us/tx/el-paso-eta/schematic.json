@@ -924,5 +924,55 @@
       "platformIds": ["151444"],
       "departureRouteIds": ["12928"]
     }
+  ],
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 88,
+      "y": 275,
+      "color": "#3D81EA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 872,
+      "y": 205,
+      "color": "#E31323",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 892,
+      "y": 820,
+      "color": "#7F582B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 470,
+      "y": 672,
+      "color": "#00C898",
+      "textColor": "#000000"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 388,
+      "y": 780,
+      "color": "#FAFA0F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 332,
+      "y": 865,
+      "color": "#9B34AF",
+      "textColor": "#FFFFFF"
+    }
   ]
 }
