@@ -1,0 +1,978 @@
+{
+  "viewBoxWidth": 1000,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "10",
+      "name": "10 WTC - Anthony/Canutillo",
+      "color": "#3D81EA",
+      "points": [
+        {
+          "x": 120,
+          "y": 500
+        },
+        {
+          "x": 120,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "20 UETC - Montana Vista",
+      "color": "#E31323",
+      "points": [
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 780,
+          "y": 360
+        },
+        {
+          "x": 840,
+          "y": 300
+        },
+        {
+          "x": 840,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "31 Socorro - Agua Dulce via Horizon City",
+      "color": "#7F582B",
+      "points": [
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 690,
+          "y": 720
+        },
+        {
+          "x": 770,
+          "y": 640
+        },
+        {
+          "x": 860,
+          "y": 640
+        },
+        {
+          "x": 860,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "32 MVTC/EPCC - Horizon City/Socorro Circulator",
+      "color": "#00C898",
+      "points": [
+        {
+          "x": 300,
+          "y": 640
+        },
+        {
+          "x": 770,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "40 MVTC - Fabens/Tornillo",
+      "color": "#FAFA0F",
+      "points": [
+        {
+          "x": 300,
+          "y": 640
+        },
+        {
+          "x": 420,
+          "y": 640
+        },
+        {
+          "x": 420,
+          "y": 880
+        },
+        {
+          "x": 500,
+          "y": 960
+        },
+        {
+          "x": 680,
+          "y": 960
+        },
+        {
+          "x": 760,
+          "y": 1040
+        },
+        {
+          "x": 820,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "50 MVTC - Mission Trail",
+      "color": "#9B34AF",
+      "points": [
+        {
+          "x": 300,
+          "y": 640
+        },
+        {
+          "x": 300,
+          "y": 1020
+        },
+        {
+          "x": 340,
+          "y": 1060
+        },
+        {
+          "x": 460,
+          "y": 1060
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "westside-transfer-center-bay-a-remcon-cir-behind-walmart",
+      "name": "Westside Transfer Center",
+      "x": 120,
+      "y": 500,
+      "lines": ["10"],
+      "terminal": true,
+      "label": {
+        "x": 120,
+        "y": 528,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "doniphan-dr-and-mcclintock-dr",
+      "name": "Doniphan Dr & Mcclintock Dr",
+      "x": 120,
+      "y": 410,
+      "lines": ["10"],
+      "label": {
+        "x": 138,
+        "y": 410,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "doniphan-dr-and-crystal-marie-rd",
+      "name": "Doniphan Dr. & Crystal Marie Rd.",
+      "x": 120,
+      "y": 320,
+      "lines": ["10"],
+      "label": {
+        "x": 138,
+        "y": 320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "doniphan-dr-and-la-mesa-ave",
+      "name": "Doniphan Dr. & La Mesa Ave.",
+      "x": 120,
+      "y": 230,
+      "lines": ["10"],
+      "label": {
+        "x": 138,
+        "y": 230,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westway-blvd-and-de-alva-dr",
+      "name": "Westway Blvd & De Alva Dr.",
+      "x": 120,
+      "y": 140,
+      "lines": ["10"],
+      "label": {
+        "x": 138,
+        "y": 140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "franklin-st-and-s-2nd-st",
+      "name": "Franklin St. & S 2nd St.",
+      "x": 120,
+      "y": 60,
+      "lines": ["10"],
+      "terminal": true,
+      "label": {
+        "x": 120,
+        "y": 32,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "upper-eastside-transit-center",
+      "name": "Upper Eastside Transit Center",
+      "x": 480,
+      "y": 360,
+      "lines": ["20"],
+      "terminal": true,
+      "label": {
+        "x": 480,
+        "y": 332,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "montana-ave-and-tierra-este-rd",
+      "name": "Montana Ave. & Tierra Este Rd.",
+      "x": 575,
+      "y": 360,
+      "lines": ["20"],
+      "label": {
+        "x": 575,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "montana-and-las-casitas-dr",
+      "name": "Montana & Las Casitas Dr.",
+      "x": 670,
+      "y": 360,
+      "lines": ["20"],
+      "label": {
+        "x": 670,
+        "y": 332,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stacey-anne-dr-and-mark-jason-dr",
+      "name": "Stacey Anne Dr. & Mark Jason Dr.",
+      "x": 765,
+      "y": 360,
+      "lines": ["20"],
+      "label": {
+        "x": 750,
+        "y": 390,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "desert-meadows-rd-and-montana-ave",
+      "name": "Desert Meadows Rd. & Montana Ave.",
+      "x": 840,
+      "y": 260,
+      "lines": ["20"],
+      "label": {
+        "x": 822,
+        "y": 260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "o-leary-dr-and-marsha-rd",
+      "name": "O'Leary Dr. & Marsha Rd.",
+      "x": 840,
+      "y": 150,
+      "lines": ["20"],
+      "terminal": true,
+      "label": {
+        "x": 840,
+        "y": 122,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alameda-ave-and-rio-vista-rd",
+      "name": "Alameda Ave & Rio Vista Rd",
+      "x": 420,
+      "y": 560,
+      "lines": ["31"],
+      "terminal": true,
+      "label": {
+        "x": 402,
+        "y": 560,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "horizon-blvd-and-north-loop-dr",
+      "name": "Horizon Blvd. & North Loop Dr.",
+      "x": 520,
+      "y": 640,
+      "lines": ["31", "32"],
+      "label": {
+        "x": 536,
+        "y": 608,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "horizon-blvd-and-nancy-dr",
+      "name": "Horizon Blvd. & Nancy Dr.",
+      "x": 645,
+      "y": 720,
+      "lines": ["31"],
+      "label": {
+        "x": 618,
+        "y": 748,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "horizon-blvd-at-walmart",
+      "name": "Horizon Blvd. At Walmart",
+      "x": 770,
+      "y": 640,
+      "lines": ["31", "32"],
+      "terminal": true,
+      "label": {
+        "x": 786,
+        "y": 608,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "darrington-and-desierto-lindo-ave",
+      "name": "Darrington & Desierto Lindo Ave.",
+      "x": 860,
+      "y": 780,
+      "lines": ["31"],
+      "label": {
+        "x": 842,
+        "y": 780,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "darrington-and-horizon-blvd",
+      "name": "Darrington & Horizon Blvd.",
+      "x": 860,
+      "y": 860,
+      "lines": ["31"],
+      "label": {
+        "x": 842,
+        "y": 860,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "agua-clara-st-and-el-rosio-ave",
+      "name": "Agua Clara St. & El Rosio Ave.",
+      "x": 860,
+      "y": 940,
+      "lines": ["31"],
+      "terminal": true,
+      "label": {
+        "x": 860,
+        "y": 968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mission-valley-transit-center",
+      "name": "Mission Valley Transit Center",
+      "x": 300,
+      "y": 640,
+      "lines": ["32", "40", "50"],
+      "terminal": true,
+      "label": {
+        "x": 272,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "alameda-ave-and-n-rio-vista-rd-socorro-h-s",
+      "name": "Socorro H.S.",
+      "x": 420,
+      "y": 640,
+      "lines": ["32", "40"],
+      "label": {
+        "x": 420,
+        "y": 612,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mission-del-paso-epcc",
+      "name": "Mission Del Paso @ EPCC",
+      "x": 645,
+      "y": 640,
+      "lines": ["32"],
+      "label": {
+        "x": 645,
+        "y": 668,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alameda-ave-and-horizon-blvd",
+      "name": "Alameda Ave & Horizon Blvd",
+      "x": 420,
+      "y": 745,
+      "lines": ["40"],
+      "label": {
+        "x": 438,
+        "y": 745,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alameda-ave-and-velasco-way",
+      "name": "Alameda Ave & Velasco Way",
+      "x": 420,
+      "y": 840,
+      "lines": ["40"],
+      "label": {
+        "x": 438,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fabens-st-and-san-eli-supermarket",
+      "name": "Fabens St & San Eli Supermarket",
+      "x": 590,
+      "y": 960,
+      "lines": ["40"],
+      "label": {
+        "x": 590,
+        "y": 988,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tornillo-and-ot-smith",
+      "name": "Tornillo & OT Smith",
+      "x": 820,
+      "y": 1040,
+      "lines": ["40"],
+      "terminal": true,
+      "label": {
+        "x": 820,
+        "y": 1068,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "socorro-rd-and-yaya-ln",
+      "name": "Socorro Rd & Yaya Ln",
+      "x": 300,
+      "y": 730,
+      "lines": ["50"],
+      "label": {
+        "x": 282,
+        "y": 730,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "socorro-rd-and-socorro-mission",
+      "name": "Socorro Rd & Socorro Mission",
+      "x": 300,
+      "y": 820,
+      "lines": ["50"],
+      "label": {
+        "x": 282,
+        "y": 820,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ysleta-del-sur-pueblo-recreation-and-wellness-center-11200-santos-sanchez-st-entertainment-center",
+      "name": "Ysleta Del Sur Pueblo Wellness Center",
+      "x": 300,
+      "y": 910,
+      "lines": ["50"],
+      "label": {
+        "x": 282,
+        "y": 910,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "licon-s-dairy-azaderos",
+      "name": "Licon's Dairy Azaderos",
+      "x": 300,
+      "y": 1000,
+      "lines": ["50"],
+      "label": {
+        "x": 282,
+        "y": 1000,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "clint-rd-and-alameda-ave",
+      "name": "Clint Rd & Alameda Ave",
+      "x": 460,
+      "y": 1060,
+      "lines": ["50"],
+      "terminal": true,
+      "label": {
+        "x": 460,
+        "y": 1088,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "stationAliases": {
+    "Licon's Dairy Azaderos, 11951 Glorietta Rd": "licon-s-dairy-azaderos",
+    "Westside Transfer Center Bay A - Remcon Cir (Behind Walmart)": "westside-transfer-center-bay-a-remcon-cir-behind-walmart",
+    "Ysleta Del Sur Pueblo Recreation & Wellness Center 11200 Santos Sanchez St (Entertainment Center)": "ysleta-del-sur-pueblo-recreation-and-wellness-center-11200-santos-sanchez-st-entertainment-center",
+    "Alameda Ave. & N Rio Vista Rd. (Socorro H.S.)": "alameda-ave-and-n-rio-vista-rd-socorro-h-s"
+  },
+  "sequences": {
+    "10": [
+      "westside-transfer-center-bay-a-remcon-cir-behind-walmart",
+      "doniphan-dr-and-mcclintock-dr",
+      "doniphan-dr-and-crystal-marie-rd",
+      "doniphan-dr-and-la-mesa-ave",
+      "westway-blvd-and-de-alva-dr",
+      "franklin-st-and-s-2nd-st"
+    ],
+    "20": [
+      "upper-eastside-transit-center",
+      "montana-ave-and-tierra-este-rd",
+      "montana-and-las-casitas-dr",
+      "stacey-anne-dr-and-mark-jason-dr",
+      "desert-meadows-rd-and-montana-ave",
+      "o-leary-dr-and-marsha-rd"
+    ],
+    "31": [
+      "alameda-ave-and-rio-vista-rd",
+      "horizon-blvd-and-north-loop-dr",
+      "horizon-blvd-and-nancy-dr",
+      "horizon-blvd-at-walmart",
+      "darrington-and-desierto-lindo-ave",
+      "darrington-and-horizon-blvd",
+      "agua-clara-st-and-el-rosio-ave"
+    ],
+    "32": [
+      "mission-valley-transit-center",
+      "alameda-ave-and-n-rio-vista-rd-socorro-h-s",
+      "horizon-blvd-and-north-loop-dr",
+      "mission-del-paso-epcc",
+      "horizon-blvd-at-walmart"
+    ],
+    "40": [
+      "mission-valley-transit-center",
+      "alameda-ave-and-n-rio-vista-rd-socorro-h-s",
+      "alameda-ave-and-horizon-blvd",
+      "alameda-ave-and-velasco-way",
+      "fabens-st-and-san-eli-supermarket",
+      "tornillo-and-ot-smith"
+    ],
+    "50": [
+      "mission-valley-transit-center",
+      "socorro-rd-and-yaya-ln",
+      "socorro-rd-and-socorro-mission",
+      "ysleta-del-sur-pueblo-recreation-and-wellness-center-11200-santos-sanchez-st-entertainment-center",
+      "licon-s-dairy-azaderos",
+      "clint-rd-and-alameda-ave"
+    ]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1000,
+      "minY": 0,
+      "maxY": 1200
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -106.61,
+    "refLonEast": -106.08,
+    "refXWest": 28.2,
+    "refXEast": 811.8,
+    "refLatNorth": 32,
+    "refLatSouth": 31.44,
+    "refYNorth": 31.5,
+    "refYSouth": 1181.2
+  },
+  "stationIndex": [
+    {
+      "id": "151332",
+      "schematicId": "agua-clara-st-and-el-rosio-ave",
+      "name": "Agua Clara St. & El Rosio Ave.",
+      "lat": 31.664662,
+      "lon": -106.144055,
+      "lines": ["31"],
+      "platformIds": ["151332"],
+      "departureRouteIds": ["12932"]
+    },
+    {
+      "id": "151967",
+      "schematicId": "alameda-ave-and-horizon-blvd",
+      "name": "Alameda Ave & Horizon Blvd",
+      "lat": 31.64910583,
+      "lon": -106.286070017336,
+      "lines": ["40"],
+      "platformIds": ["151967"],
+      "departureRouteIds": ["12933"]
+    },
+    {
+      "id": "154384",
+      "schematicId": "alameda-ave-and-rio-vista-rd",
+      "name": "Alameda Ave & Rio Vista Rd",
+      "lat": 31.653619,
+      "lon": -106.289625,
+      "lines": ["31"],
+      "platformIds": ["154384"],
+      "departureRouteIds": ["12932"]
+    },
+    {
+      "id": "151408",
+      "schematicId": "alameda-ave-and-velasco-way",
+      "name": "Alameda Ave & Velasco Way",
+      "lat": 31.5887770849555,
+      "lon": -106.234268096992,
+      "lines": ["40"],
+      "platformIds": ["151408"],
+      "departureRouteIds": ["12933"]
+    },
+    {
+      "id": "alameda-ave-and-n-rio-vista-rd-socorro-h-s",
+      "schematicId": "alameda-ave-and-n-rio-vista-rd-socorro-h-s",
+      "name": "Alameda Ave. & N Rio Vista Rd. (Socorro H.S.)",
+      "lat": 31.656577,
+      "lon": -106.292511,
+      "lines": ["32", "40"],
+      "platformIds": ["151400", "151404"],
+      "departureRouteIds": ["12933", "13141"]
+    },
+    {
+      "id": "151364",
+      "schematicId": "clint-rd-and-alameda-ave",
+      "name": "Clint Rd & Alameda Ave",
+      "lat": 31.58683,
+      "lon": -106.23164,
+      "lines": ["50"],
+      "platformIds": ["151364"],
+      "departureRouteIds": ["12928"]
+    },
+    {
+      "id": "151382",
+      "schematicId": "darrington-and-desierto-lindo-ave",
+      "name": "Darrington & Desierto Lindo Ave.",
+      "lat": 31.65907,
+      "lon": -106.182079,
+      "lines": ["31"],
+      "platformIds": ["151382"],
+      "departureRouteIds": ["12932"]
+    },
+    {
+      "id": "151958",
+      "schematicId": "darrington-and-horizon-blvd",
+      "name": "Darrington & Horizon Blvd.",
+      "lat": 31.68397,
+      "lon": -106.201058,
+      "lines": ["31"],
+      "platformIds": ["151958"],
+      "departureRouteIds": ["12932"]
+    },
+    {
+      "id": "151433",
+      "schematicId": "desert-meadows-rd-and-montana-ave",
+      "name": "Desert Meadows Rd. & Montana Ave.",
+      "lat": 31.818851,
+      "lon": -106.167479,
+      "lines": ["20"],
+      "platformIds": ["151433"],
+      "departureRouteIds": ["12930"]
+    },
+    {
+      "id": "doniphan-dr-and-mcclintock-dr",
+      "schematicId": "doniphan-dr-and-mcclintock-dr",
+      "name": "Doniphan Dr & Mcclintock Dr",
+      "lat": 31.843371,
+      "lon": -106.580449,
+      "lines": ["10"],
+      "platformIds": ["151388", "151908"],
+      "departureRouteIds": ["12929"]
+    },
+    {
+      "id": "doniphan-dr-and-crystal-marie-rd",
+      "schematicId": "doniphan-dr-and-crystal-marie-rd",
+      "name": "Doniphan Dr. & Crystal Marie Rd.",
+      "lat": 31.899208,
+      "lon": -106.599313,
+      "lines": ["10"],
+      "platformIds": ["151898", "151915"],
+      "departureRouteIds": ["12929"]
+    },
+    {
+      "id": "doniphan-dr-and-la-mesa-ave",
+      "schematicId": "doniphan-dr-and-la-mesa-ave",
+      "name": "Doniphan Dr. & La Mesa Ave.",
+      "lat": 31.915955,
+      "lon": -106.600405,
+      "lines": ["10"],
+      "platformIds": ["151369", "151458"],
+      "departureRouteIds": ["12929"]
+    },
+    {
+      "id": "151379",
+      "schematicId": "fabens-st-and-san-eli-supermarket",
+      "name": "Fabens St & San Eli Supermarket",
+      "lat": 31.510136,
+      "lon": -106.148253,
+      "lines": ["40"],
+      "platformIds": ["151379"],
+      "departureRouteIds": ["12933"]
+    },
+    {
+      "id": "151415",
+      "schematicId": "franklin-st-and-s-2nd-st",
+      "name": "Franklin St. & S 2nd St.",
+      "lat": 31.998719,
+      "lon": -106.60467,
+      "lines": ["10"],
+      "platformIds": ["151415"],
+      "departureRouteIds": ["12929"]
+    },
+    {
+      "id": "151350",
+      "schematicId": "horizon-blvd-and-nancy-dr",
+      "name": "Horizon Blvd. & Nancy Dr.",
+      "lat": 31.657971,
+      "lon": -106.243448,
+      "lines": ["31"],
+      "platformIds": ["151350"],
+      "departureRouteIds": ["12932"]
+    },
+    {
+      "id": "horizon-blvd-and-north-loop-dr",
+      "schematicId": "horizon-blvd-and-north-loop-dr",
+      "name": "Horizon Blvd. & North Loop Dr.",
+      "lat": 31.6513,
+      "lon": -106.268464,
+      "lines": ["31", "32"],
+      "platformIds": ["151416", "151949"],
+      "departureRouteIds": ["12932", "13141"]
+    },
+    {
+      "id": "151954",
+      "schematicId": "horizon-blvd-at-walmart",
+      "name": "Horizon Blvd. At Walmart",
+      "lat": 31.682539,
+      "lon": -106.201339,
+      "lines": ["31", "32"],
+      "platformIds": ["151954"],
+      "departureRouteIds": ["12932", "13141"]
+    },
+    {
+      "id": "151378",
+      "schematicId": "licon-s-dairy-azaderos",
+      "name": "Licon's Dairy Azaderos",
+      "lat": 31.601687,
+      "lon": -106.278874,
+      "lines": ["50"],
+      "platformIds": ["151378"],
+      "departureRouteIds": ["12928"]
+    },
+    {
+      "id": "151365",
+      "schematicId": "mission-del-paso-epcc",
+      "name": "Mission Del Paso @ EPCC",
+      "lat": 31.67684,
+      "lon": -106.26365,
+      "lines": ["32"],
+      "platformIds": ["151365"],
+      "departureRouteIds": ["13141"]
+    },
+    {
+      "id": "151406",
+      "schematicId": "mission-valley-transit-center",
+      "name": "Mission Valley Transit Center",
+      "lat": 31.6927325385811,
+      "lon": -106.328121328389,
+      "lines": ["32", "40", "50"],
+      "platformIds": ["151406"],
+      "departureRouteIds": ["12928", "12933", "13141"]
+    },
+    {
+      "id": "151423",
+      "schematicId": "montana-and-las-casitas-dr",
+      "name": "Montana & Las Casitas Dr.",
+      "lat": 31.816933,
+      "lon": -106.181222,
+      "lines": ["20"],
+      "platformIds": ["151423"],
+      "departureRouteIds": ["12930"]
+    },
+    {
+      "id": "151330",
+      "schematicId": "montana-ave-and-tierra-este-rd",
+      "name": "Montana Ave. & Tierra Este Rd.",
+      "lat": 31.80735,
+      "lon": -106.25952,
+      "lines": ["20"],
+      "platformIds": ["151330"],
+      "departureRouteIds": ["12930"]
+    },
+    {
+      "id": "151459",
+      "schematicId": "o-leary-dr-and-marsha-rd",
+      "name": "O'Leary Dr. & Marsha Rd.",
+      "lat": 31.85979,
+      "lon": -106.141198,
+      "lines": ["20"],
+      "platformIds": ["151459"],
+      "departureRouteIds": ["12930"]
+    },
+    {
+      "id": "151985",
+      "schematicId": "socorro-rd-and-socorro-mission",
+      "name": "Socorro Rd & Socorro Mission",
+      "lat": 31.6593854445234,
+      "lon": -106.304608215427,
+      "lines": ["50"],
+      "platformIds": ["151985"],
+      "departureRouteIds": ["12928"]
+    },
+    {
+      "id": "151435",
+      "schematicId": "socorro-rd-and-yaya-ln",
+      "name": "Socorro Rd & Yaya Ln",
+      "lat": 31.682041,
+      "lon": -106.318957,
+      "lines": ["50"],
+      "platformIds": ["151435"],
+      "departureRouteIds": ["12928"]
+    },
+    {
+      "id": "152009",
+      "schematicId": "stacey-anne-dr-and-mark-jason-dr",
+      "name": "Stacey Anne Dr. & Mark Jason Dr.",
+      "lat": 31.805069,
+      "lon": -106.165745,
+      "lines": ["20"],
+      "platformIds": ["152009"],
+      "departureRouteIds": ["12930"]
+    },
+    {
+      "id": "151409",
+      "schematicId": "tornillo-and-ot-smith",
+      "name": "Tornillo & OT Smith",
+      "lat": 31.446255,
+      "lon": -106.087688,
+      "lines": ["40"],
+      "platformIds": ["151409"],
+      "departureRouteIds": ["12933"]
+    },
+    {
+      "id": "151465",
+      "schematicId": "upper-eastside-transit-center",
+      "name": "Upper Eastside Transit Center",
+      "lat": 31.7966488894272,
+      "lon": -106.249661198769,
+      "lines": ["20"],
+      "platformIds": ["151465"],
+      "departureRouteIds": ["12930"]
+    },
+    {
+      "id": "151422",
+      "schematicId": "westside-transfer-center-bay-a-remcon-cir-behind-walmart",
+      "name": "Westside Transfer Center Bay A - Remcon Cir (Behind Walmart)",
+      "lat": 31.834867,
+      "lon": -106.564313,
+      "lines": ["10"],
+      "platformIds": ["151422"],
+      "departureRouteIds": ["12929"]
+    },
+    {
+      "id": "151338",
+      "schematicId": "westway-blvd-and-de-alva-dr",
+      "name": "Westway Blvd & De Alva Dr.",
+      "lat": 31.958043,
+      "lon": -106.577206,
+      "lines": ["10"],
+      "platformIds": ["151338"],
+      "departureRouteIds": ["12929"]
+    },
+    {
+      "id": "151444",
+      "schematicId": "ysleta-del-sur-pueblo-recreation-and-wellness-center-11200-santos-sanchez-st-entertainment-center",
+      "name": "Ysleta Del Sur Pueblo Recreation & Wellness Center 11200 Santos Sanchez St (Entertainment Center)",
+      "lat": 31.6207864948913,
+      "lon": -106.292822311888,
+      "lines": ["50"],
+      "platformIds": ["151444"],
+      "departureRouteIds": ["12928"]
+    }
+  ],
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 88,
+      "y": 275,
+      "color": "#3D81EA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 872,
+      "y": 205,
+      "color": "#E31323",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 892,
+      "y": 820,
+      "color": "#7F582B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 470,
+      "y": 672,
+      "color": "#00C898",
+      "textColor": "#000000"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 388,
+      "y": 780,
+      "color": "#FAFA0F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 332,
+      "y": 865,
+      "color": "#9B34AF",
+      "textColor": "#FFFFFF"
+    }
+  ]
+}

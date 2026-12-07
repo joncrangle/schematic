@@ -385,6 +385,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("route-accordion-alerts"),
   Schema.Literal("opencities-notices"),
   Schema.Literal("drupal-alert-list"),
+  Schema.Literal("elementor-post-loop"),
 ]);
 export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 

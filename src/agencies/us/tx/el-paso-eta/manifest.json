@@ -1,0 +1,103 @@
+{
+  "id": "el-paso-eta",
+  "name": "ETA paseo",
+  "serviceArea": "El Paso, Texas",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tx"
+  },
+  "bounds": [
+    {
+      "minLat": 31.44,
+      "maxLat": 32.0,
+      "minLon": -106.61,
+      "maxLon": -106.08
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Mission Valley Transit Center",
+      "lat": 31.692733,
+      "lon": -106.328121
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "El Paso Transportation Authority (ETA paseo)",
+    "url": "https://etaelpaso.gov/routes-and-passes/",
+    "license": "Published by the El Paso Transportation Authority for public use. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "El Paso Transportation Authority GTFS",
+        "url": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11511/GTFS_EPCT.zip",
+        "cacheFileName": "el-paso-eta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#3D81EA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://data.peaktransit.com/gtfsrt/193/VehiclePosition.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://data.peaktransit.com/gtfsrt/193/TripUpdate.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://data.peaktransit.com/gtfsrt/193/ServiceAlert.pb",
+      "format": "protobuf",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://etaelpaso.gov/news/",
+      "parser": "elementor-post-loop",
+      "maxAgeMinutes": 129600,
+      "language": "en",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["10", "20", "31", "32", "40", "50"],
+    "routeLineMap": {
+      "12929": "10",
+      "12930": "20",
+      "12932": "31",
+      "13141": "32",
+      "12933": "40",
+      "12928": "50"
+    },
+    "routeNames": {
+      "12929": ["Route 10"],
+      "12930": ["Route 20"],
+      "12932": ["Route 31"],
+      "13141": ["Route 32"],
+      "12933": ["Route 40"],
+      "12928": ["Route 50"]
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { fetchTripSparkAdvisories } from "./tripspark/tripsparkAdvisories";
 import { decodeStopClosureTable } from "./stopClosureTableParser";
 import { decodeCalendarPostingAdvisories } from "./calendarPostingAdvisoriesParser";
 import { decodeRouteAlertCards } from "./routeAlertCardsParser";
+import { decodeElementorPostLoop } from "./elementorPostLoopParser";
 import { decodeNewsFlashNotices } from "./newsFlashNoticesParser";
 import { decodeCurrentAdvisoryAccordion } from "./currentAdvisoryAccordionParser";
 import { decodeOpenCitiesNotices } from "./openCitiesNoticesParser";
@@ -1064,6 +1065,20 @@ const webAdapter = (
             }),
             catch: (cause) =>
               alertError(ctx, url, "OpenCities notices could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "elementor-post-loop") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeElementorPostLoop(
+                decodeAlertText(bytes),
+                url,
+                ctx.now(),
+                source.maxAgeMinutes,
+              ),
+              pageUrls: [],
+            }),
+            catch: (cause) => alertError(ctx, url, "Post list could not be decoded", cause),
           });
         }
         if (source.type === "web" && source.parser === "drupal-alert-list") {

@@ -592,6 +592,25 @@ without its closing tag, or a card missing its label, description or start fails
 so an empty page never reads as no service impact. The daemon accepts the same
 `routeNames` and requires `timeZone`.
 
+### `elementor-post-loop`
+
+Reads WordPress Elementor post listings. Each post is an `e-loop-item` holding one
+`time` (a full month name, such as `March 3, 2027`), one `elementor-heading-title`
+and one `elementor-button-link`, and each becomes one notice from its title and
+link. Notices carry no routes, so a route comes only from
+`alertInterpretation.routeNames` matched in the title. A loop item with neither a date nor a heading is skipped only when it is a
+lone link into a `/category/` listing; any other such item fails. A listing carries
+no body or end date, so a post stays active while listed unless `maxAgeMinutes`
+ages it out by its calendar date. Posts that are not service notices, such as job
+listings, appear as notices while listed.
+
+The parser reads the first page only. A listing that links another page (a
+`rel="next"` link, Elementor pager links, or a load-more anchor naming a next
+page) fails unless the listing runs newest first and its last post is already
+older than `maxAgeMinutes`, so declare `maxAgeMinutes` for a paginated listing.
+A page without posts, an unrecognized item or date, or a page cut short fails.
+The daemon twin decodes the same contract; no daemon proxy is wired for it.
+
 ### `news-flash-notices`
 
 Reads CivicPlus News Flash widgets (`widgetNewsFlash`) on a municipal page. Each
