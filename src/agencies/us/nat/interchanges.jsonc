@@ -55,6 +55,26 @@
     ]
   },
   {
+    "id": "amtrak-cata-eastlansingamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "East Lansing Amtrak Station",
+        "feedStopIds": [
+          "LNS"
+        ]
+      },
+      {
+        "agencyId": "cata",
+        "stationName": "Capital Area Multimodal Gateway",
+        "stationId": "multimodal-gateway",
+        "feedStopIds": [
+          "6042"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-exo-rtl-via-saintlambert",
     "endpoints": [
       {
