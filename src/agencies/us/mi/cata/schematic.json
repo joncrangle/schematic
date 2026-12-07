@@ -1,0 +1,688 @@
+{
+  "viewBoxWidth": 2000,
+  "viewBoxHeight": 1300,
+  "lines": [
+    {
+      "id": "01",
+      "name": "01 Downtown Lansing-Meridian Mall",
+      "color": "#7194E5",
+      "points": [
+        {
+          "x": 1000,
+          "y": 650
+        },
+        {
+          "x": 1560,
+          "y": 650
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "name": "02 South Washington-Pleasant Grove",
+      "color": "#F9C34E",
+      "points": [
+        {
+          "x": 1000,
+          "y": 650
+        },
+        {
+          "x": 1000,
+          "y": 800
+        },
+        {
+          "x": 880,
+          "y": 920
+        },
+        {
+          "x": 640,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "name": "03 Willow-Lansing Mall",
+      "color": "#FF61B0",
+      "points": [
+        {
+          "x": 1000,
+          "y": 650
+        },
+        {
+          "x": 600,
+          "y": 650
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "14 North Grand River-Old Town-Airport",
+      "color": "#2DBACD",
+      "points": [
+        {
+          "x": 1000,
+          "y": 650
+        },
+        {
+          "x": 1000,
+          "y": 450
+        },
+        {
+          "x": 800,
+          "y": 450
+        },
+        {
+          "x": 700,
+          "y": 350
+        },
+        {
+          "x": 560,
+          "y": 350
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "16 Old Town-W. Lake Lansing-Eastwood",
+      "color": "#FF52FF",
+      "points": [
+        {
+          "x": 1000,
+          "y": 650
+        },
+        {
+          "x": 1000,
+          "y": 450
+        },
+        {
+          "x": 1200,
+          "y": 450
+        },
+        {
+          "x": 1320,
+          "y": 330
+        },
+        {
+          "x": 1560,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "18 Capital City Crosstown",
+      "color": "#B0FFFF",
+      "points": [
+        {
+          "x": 1400,
+          "y": 820
+        },
+        {
+          "x": 1300,
+          "y": 920
+        },
+        {
+          "x": 1300,
+          "y": 1020
+        },
+        {
+          "x": 1000,
+          "y": 1020
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "cata-trans-center",
+      "name": "CATA Trans Center",
+      "x": 1000,
+      "y": 650,
+      "lines": ["01", "02", "03", "14", "16"],
+      "label": {
+        "x": 960,
+        "y": 615,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "frandor-center",
+      "name": "Frandor Center",
+      "x": 1200,
+      "y": 650,
+      "lines": ["01"],
+      "label": {
+        "x": 1200,
+        "y": 610,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "okemos-meijer",
+      "name": "Okemos Meijer",
+      "x": 1400,
+      "y": 650,
+      "lines": ["01"],
+      "label": {
+        "x": 1400,
+        "y": 690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meridian-mall",
+      "name": "Meridian Mall",
+      "x": 1560,
+      "y": 650,
+      "lines": ["01"],
+      "label": {
+        "x": 1585,
+        "y": 655,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lansing-mall",
+      "name": "Lansing Mall",
+      "x": 760,
+      "y": 650,
+      "lines": ["03"],
+      "label": {
+        "x": 760,
+        "y": 690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meijer-west-saginaw",
+      "name": "Meijer West Saginaw",
+      "x": 600,
+      "y": 650,
+      "lines": ["03"],
+      "label": {
+        "x": 570,
+        "y": 655,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "holmes-road",
+      "name": "W Holmes Road",
+      "x": 1000,
+      "y": 800,
+      "lines": ["02"],
+      "label": {
+        "x": 1025,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pleasant-grove",
+      "name": "Pleasant Grove",
+      "x": 880,
+      "y": 920,
+      "lines": ["02"],
+      "label": {
+        "x": 880,
+        "y": 960,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "burneway",
+      "name": "Burneway",
+      "x": 640,
+      "y": 920,
+      "lines": ["02"],
+      "label": {
+        "x": 610,
+        "y": 925,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "turner-cesar-chavez",
+      "name": "Turner & Cesar Chavez",
+      "x": 1000,
+      "y": 450,
+      "lines": ["14", "16"],
+      "label": {
+        "x": 1000,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "delta-grand-river",
+      "name": "Delta & Grand River",
+      "x": 800,
+      "y": 450,
+      "lines": ["14"],
+      "label": {
+        "x": 800,
+        "y": 490,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grand-river-waverly",
+      "name": "Grand River & Waverly",
+      "x": 560,
+      "y": 350,
+      "lines": ["14"],
+      "label": {
+        "x": 530,
+        "y": 355,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "high-cesar-chavez",
+      "name": "High & Cesar Chavez",
+      "x": 1200,
+      "y": 450,
+      "lines": ["16"],
+      "label": {
+        "x": 1200,
+        "y": 490,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lake-lansing-chamberlain",
+      "name": "Lake Lansing & Chamberlain",
+      "x": 1320,
+      "y": 330,
+      "lines": ["16"],
+      "label": {
+        "x": 1320,
+        "y": 290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meijer-lake-lansing",
+      "name": "Meijer Lake Lansing",
+      "x": 1560,
+      "y": 330,
+      "lines": ["16"],
+      "label": {
+        "x": 1590,
+        "y": 335,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "multimodal-gateway",
+      "name": "Capital Area Multimodal Gateway",
+      "x": 1400,
+      "y": 820,
+      "lines": ["18"],
+      "label": {
+        "x": 1430,
+        "y": 825,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harrison-road",
+      "name": "Harrison Road",
+      "x": 1300,
+      "y": 1020,
+      "lines": ["18"],
+      "label": {
+        "x": 1325,
+        "y": 1025,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mount-hope-washington",
+      "name": "Mount Hope & Washington",
+      "x": 1150,
+      "y": 1020,
+      "lines": ["18"],
+      "label": {
+        "x": 1150,
+        "y": 1060,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "boston-mount-hope",
+      "name": "Boston Blvd & Mount Hope",
+      "x": 1000,
+      "y": 1020,
+      "lines": ["18"],
+      "label": {
+        "x": 970,
+        "y": 1025,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "01": ["cata-trans-center", "frandor-center", "okemos-meijer", "meridian-mall"],
+    "02": ["cata-trans-center", "holmes-road", "pleasant-grove", "burneway"],
+    "03": ["cata-trans-center", "lansing-mall", "meijer-west-saginaw"],
+    "14": ["cata-trans-center", "turner-cesar-chavez", "delta-grand-river", "grand-river-waverly"],
+    "16": [
+      "cata-trans-center",
+      "turner-cesar-chavez",
+      "high-cesar-chavez",
+      "lake-lansing-chamberlain",
+      "meijer-lake-lansing"
+    ],
+    "18": ["multimodal-gateway", "harrison-road", "mount-hope-washington", "boston-mount-hope"]
+  },
+  "stationAliases": {
+    "Okemos Meijer": "okemos-meijer",
+    "Meridian Mall": "meridian-mall",
+    "Lansing Mall": "lansing-mall",
+    "Meijer W Saginaw by Gas Station": "meijer-west-saginaw",
+    "WBD Holmes @ 1809 W Holmes": "holmes-road",
+    "SBD Pleasant Grove past Holmes Rd": "pleasant-grove",
+    "EBD Burneway before Waverly": "burneway",
+    "EBD Cesar Chavez before Turner": "turner-cesar-chavez",
+    "WBD Delta River past N Grand Riv.": "delta-grand-river",
+    "EBD Grand River past Waverly": "grand-river-waverly",
+    "NBD High past Cesar Chavez": "high-cesar-chavez",
+    "EBD Lake Lansing before Chamberlain": "lake-lansing-chamberlain",
+    "Meijer Lake Lansing Boarding Center (East Side)": "meijer-lake-lansing",
+    "Capital Area Multimodal Gateway": "multimodal-gateway",
+    "SBD Harrison Rd @ Forest Acres CC": "harrison-road",
+    "WBD Mt. Hope past Washington": "mount-hope-washington",
+    "SBD Boston Blvd past Mount Hope": "boston-mount-hope",
+    "CATA Trans Center": "cata-trans-center",
+    "EBD Frandor Center": "frandor-center"
+  },
+  "badges": [
+    {
+      "line": "01",
+      "num": "1",
+      "x": 1480,
+      "y": 615,
+      "color": "#7194E5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "02",
+      "num": "2",
+      "x": 1034,
+      "y": 720,
+      "color": "#F9C34E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "03",
+      "num": "3",
+      "x": 700,
+      "y": 615,
+      "color": "#FF61B0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 860,
+      "y": 418,
+      "color": "#2DBACD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 1440,
+      "y": 362,
+      "color": "#FF52FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "18",
+      "num": "18",
+      "x": 1150,
+      "y": 988,
+      "color": "#B0FFFF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 280,
+      "maxX": 1820,
+      "minY": 180,
+      "maxY": 1120
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -84.7862,
+    "refLonEast": -84.3161,
+    "refXWest": 100,
+    "refXEast": 1900,
+    "refLatNorth": 42.8253,
+    "refLatSouth": 42.6276,
+    "refYNorth": 150,
+    "refYSouth": 1180
+  },
+  "stationIndex": [
+    {
+      "id": "5996",
+      "schematicId": "boston-mount-hope",
+      "name": "Boston Blvd & Mount Hope",
+      "lat": 42.711347,
+      "lon": -84.576053,
+      "lines": ["18"],
+      "platformIds": ["5996"],
+      "departureRouteIds": ["11", "18"]
+    },
+    {
+      "id": "15",
+      "schematicId": "burneway",
+      "name": "Burneway",
+      "lat": 42.686496,
+      "lon": -84.603542,
+      "lines": ["02"],
+      "platformIds": ["15"],
+      "departureRouteIds": ["02"]
+    },
+    {
+      "id": "6042",
+      "schematicId": "multimodal-gateway",
+      "name": "Capital Area Multimodal Gateway",
+      "lat": 42.718878,
+      "lon": -84.496399,
+      "lines": ["18"],
+      "platformIds": ["6042"],
+      "departureRouteIds": ["18", "20", "35"]
+    },
+    {
+      "id": "7",
+      "schematicId": "cata-trans-center",
+      "name": "CATA Trans Center",
+      "lat": 42.729312,
+      "lon": -84.551109,
+      "lines": ["01", "02", "03", "14", "16"],
+      "platformIds": ["7"],
+      "departureRouteIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "46",
+        "48"
+      ]
+    },
+    {
+      "id": "81",
+      "schematicId": "delta-grand-river",
+      "name": "Delta & Grand River",
+      "lat": 42.763325,
+      "lon": -84.580521,
+      "lines": ["14"],
+      "platformIds": ["81"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "3770",
+      "schematicId": "grand-river-waverly",
+      "name": "Grand River & Waverly",
+      "lat": 42.769127,
+      "lon": -84.599546,
+      "lines": ["14"],
+      "platformIds": ["3770"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "4749",
+      "schematicId": "harrison-road",
+      "name": "Harrison Road",
+      "lat": 42.710094,
+      "lon": -84.493991,
+      "lines": ["18"],
+      "platformIds": ["4749"],
+      "departureRouteIds": ["18", "20"]
+    },
+    {
+      "id": "2801",
+      "schematicId": "high-cesar-chavez",
+      "name": "High & Cesar Chavez",
+      "lat": 42.747885,
+      "lon": -84.538665,
+      "lines": ["16"],
+      "platformIds": ["2801"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "5736",
+      "schematicId": "lake-lansing-chamberlain",
+      "name": "Lake Lansing & Chamberlain",
+      "lat": 42.759595,
+      "lon": -84.531821,
+      "lines": ["16"],
+      "platformIds": ["5736"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "22",
+      "schematicId": "lansing-mall",
+      "name": "Lansing Mall",
+      "lat": 42.743508,
+      "lon": -84.625821,
+      "lines": ["03"],
+      "platformIds": ["22"],
+      "departureRouteIds": ["03"]
+    },
+    {
+      "id": "1669",
+      "schematicId": "meijer-lake-lansing",
+      "name": "Meijer Lake Lansing",
+      "lat": 42.762021,
+      "lon": -84.501896,
+      "lines": ["16"],
+      "platformIds": ["1669"],
+      "departureRouteIds": ["13", "15", "16"]
+    },
+    {
+      "id": "1850",
+      "schematicId": "meijer-west-saginaw",
+      "name": "Meijer West Saginaw",
+      "lat": 42.740244,
+      "lon": -84.625037,
+      "lines": ["03"],
+      "platformIds": ["1850"],
+      "departureRouteIds": ["03"]
+    },
+    {
+      "id": "1",
+      "schematicId": "meridian-mall",
+      "name": "Meridian Mall",
+      "lat": 42.724417,
+      "lon": -84.420595,
+      "lines": ["01"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["01", "22", "23", "48"]
+    },
+    {
+      "id": "6102",
+      "schematicId": "mount-hope-washington",
+      "name": "Mount Hope & Washington",
+      "lat": 42.712011,
+      "lon": -84.552906,
+      "lines": ["18"],
+      "platformIds": ["6102"],
+      "departureRouteIds": ["18"]
+    },
+    {
+      "id": "1706",
+      "schematicId": "okemos-meijer",
+      "name": "Okemos Meijer",
+      "lat": 42.719948,
+      "lon": -84.424669,
+      "lines": ["01"],
+      "platformIds": ["1706"],
+      "departureRouteIds": ["01", "23"]
+    },
+    {
+      "id": "1763",
+      "schematicId": "pleasant-grove",
+      "name": "Pleasant Grove",
+      "lat": 42.696927,
+      "lon": -84.582341,
+      "lines": ["02"],
+      "platformIds": ["1763"],
+      "departureRouteIds": ["02"]
+    },
+    {
+      "id": "3748",
+      "schematicId": "turner-cesar-chavez",
+      "name": "Turner & Cesar Chavez",
+      "lat": 42.747302,
+      "lon": -84.550619,
+      "lines": ["14", "16"],
+      "platformIds": ["3748"],
+      "departureRouteIds": ["14", "16"]
+    },
+    {
+      "id": "4501",
+      "schematicId": "holmes-road",
+      "name": "W Holmes Road",
+      "lat": 42.697591,
+      "lon": -84.576682,
+      "lines": ["02"],
+      "platformIds": ["4501"],
+      "departureRouteIds": ["02"]
+    },
+    {
+      "id": "9",
+      "schematicId": "frandor-center",
+      "name": "Frandor Center",
+      "lat": 42.737098,
+      "lon": -84.506301,
+      "lines": ["01"],
+      "platformIds": ["9"],
+      "departureRouteIds": ["01", "15"]
+    }
+  ]
+}
