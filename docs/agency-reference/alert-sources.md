@@ -778,9 +778,11 @@ for each description, and its pushes give way to every other push. Its
 deny a loss or report its end, such as "no buses are cancelled", "the detour has
 been cancelled", "back in service after being paused" or "suspended earlier but
 has resumed". It also skips a stop's own wording, "buses will not be running past
-Oak Street stop", where a stop, station, centre or street word follows `past` or
-`beyond`; a time, a day or a place with none of those still raises, as does any
-other sentence in the notice. Wording that states a loss beside them still raises.
+Oak Street stop", where a short name ending in the word "stop" follows `past` or
+`beyond`. A terminal, station or street, a date or time, a loss word, a whole-route
+word such as "last", "all" or "line", and any other sentence in the notice still raise.
+Pair it with a rule rating that wording a degraded detour, so a skipped stop never reads
+as normal. Wording that states a loss beside them still raises.
 `titleIncludes` reads the whole headline.
 
 `textPatterns` lists regular expressions read against the same lowercased text.

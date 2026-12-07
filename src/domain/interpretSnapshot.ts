@@ -1229,8 +1229,8 @@ function toAgencyAlert(
       !hasStationTargets && companionStations.length
         ? [...(affectedStations ?? []), ...companionStations]
         : affectedStations,
-    fromStation: fromStationId && !onlyTemporaryStops ? resolveStation(fromStationId) : undefined,
-    toStation: toStationId && !onlyTemporaryStops ? resolveStation(toStationId) : undefined,
+    fromStation: fromStationId ? resolveStation(fromStationId) : undefined,
+    toStation: toStationId ? resolveStation(toStationId) : undefined,
     scope: isSystemwide
       ? "network"
       : onlyTemporaryStops

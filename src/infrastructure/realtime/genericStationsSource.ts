@@ -1283,6 +1283,14 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     for (const stopId of station.platformIds)
       if (!stationByStop.has(stopId)) stationByStop.set(stopId, station);
   /** A trip's end as a rider names it: its terminal station, else its scheduled headsign. */
+  const foldName = (name: string) =>
+    name
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim();
+  const sameName = (a: string, b: string) => foldName(a) === foldName(b);
   const scheduledDestinationFor = (
     terminal: TripTerminal | undefined,
     station: SchematicStationIndexEntry,
@@ -1293,9 +1301,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     if (end && end.id !== station.id) return end.name;
     const headsign = scheduledHeadsignDestination(terminal.headsign, routeId);
     // A loop ends where it starts, so only its own headsign can name it; this station's name tells nothing.
-    return end && headsign?.trim().toLowerCase() === station.name.trim().toLowerCase()
-      ? undefined
-      : headsign;
+    return end && headsign && sameName(headsign, station.name) ? undefined : headsign;
   };
   const staticRouteId = (routeId: string): string => {
     if (canonicalDepartureRouteIds.has(routeId)) return routeId;

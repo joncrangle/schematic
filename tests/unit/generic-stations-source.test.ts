@@ -3265,6 +3265,7 @@ it("names an unlabelled row by its trip's terminal station, then its scheduled h
     call("to-uptown", 2),
     call("to-harbour", 4),
     call("loops-here", 6),
+    call("loops-here-styled", 7),
     call("unknown-trip", 8),
   ]);
   const source = createGenericStationsSource({
@@ -3279,6 +3280,7 @@ it("names an unlabelled row by its trip's terminal station, then its scheduled h
           ["to-uptown", { stopId: "uptown-kerb", stopSequence: 9, headsign: "Downtown" }],
           ["to-harbour", { stopId: "harbour-kerb", stopSequence: 9, headsign: "Harbour" }],
           ["loops-here", { stopId: "main-kerb", stopSequence: 9, headsign: "Main Street" }],
+          ["loops-here-styled", { stopId: "main-kerb", stopSequence: 9, headsign: "MAIN  STREET." }],
         ]),
       ),
   });
@@ -3288,7 +3290,7 @@ it("names an unlabelled row by its trip's terminal station, then its scheduled h
   expect(card?.arrivals.map((arrival) => [arrival.label, arrival.times.length])).toEqual([
     ["→ Uptown Terminal", 1],
     ["→ Harbour", 1],
-    ["", 2],
+    ["", 3],
   ]);
 });
 

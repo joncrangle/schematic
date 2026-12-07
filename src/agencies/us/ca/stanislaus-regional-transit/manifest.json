@@ -214,7 +214,7 @@
         "match": {
           "excludeEffects": ["NO_SERVICE"],
           "textPatterns": [
-            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate))\\s+(?:past|beyond)\\b"
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
           ]
         },
         "result": {
