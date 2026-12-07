@@ -1107,3 +1107,46 @@ describe("live overlay span over a revisited station", () => {
     );
   });
 });
+
+describe("live overlay span over a station the line passes twice at once", () => {
+  // Terrace sits exactly on the line at the start of the loop and again where
+  // the closing run crosses it, so both passes are equally near.
+  const crossingSchematic = makeTestSchematic({
+    stations: [
+      { id: "harbour", name: "Harbour", x: 10, y: 10, lines: ["L1"] },
+      { id: "terrace", name: "Terrace", x: 50, y: 10, lines: ["L1"] },
+    ],
+    lines: [
+      {
+        id: "L1",
+        name: "Loop",
+        color: "#123456",
+        points: [
+          { x: 50, y: 10 },
+          { x: 50, y: 110 },
+          { x: 110, y: 110 },
+          { x: 110, y: 10 },
+          { x: 10, y: 10 },
+        ],
+      },
+    ],
+    sequences: { L1: ["terrace", "harbour"] },
+  });
+
+  it("draws the short stretch between the stations rather than the whole loop", () => {
+    const segment = deriveMapProjection(
+      snapshotWithAlert({
+        affectedLineIds: ["L1"],
+        fromStation: { stationId: "terrace", stationName: "Terrace" },
+        toStation: { stationId: "harbour", stationName: "Harbour" },
+      }),
+      buildMapModel(crossingSchematic),
+    ).statusOverlaySegments.find((candidate) => candidate.lineId === "L1");
+    expect(segment?.pathD).toBe(
+      buildSmoothPathD([
+        { x: 50, y: 10 },
+        { x: 10, y: 10 },
+      ]),
+    );
+  });
+});

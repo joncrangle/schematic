@@ -373,26 +373,32 @@ export function deriveSnapDistanceRatio(
 
 /**
  * How far off a station a drawn line may run and still be that station's own
- * lane: the furthest any station is drawn from a line it serves, in map units.
+ * lane, per line: the furthest any station is drawn from that line, in map
+ * units.
  *
  * Interchanges and neighbouring lanes sit a few units off the centre of a line,
  * and that spacing is the schematic's own, so it is read from the drawing
  * rather than guessed. Unlike the snap cutoff this measures the station
  * anchors, not their geography: a schematic that stylises hard still draws its
  * stations on their lines, so a far-off pass is another corridor, not a lane.
- * Returns 0 when no station resolves to a drawn line.
+ * Each line keeps its own reach so one badly placed anchor cannot widen the
+ * lane on every other line. A line with no drawn station has no entry.
  */
 export function deriveLaneReach(
   stations: readonly (Point & { readonly lines: readonly string[] })[],
   lines: readonly SchematicLineGeometry[],
-): number {
+): ReadonlyMap<string, number> {
   const drawnByLine = new Map(lines.map((line) => [line.id, line.points]));
-  let reach = 0;
+  const reach = new Map<string, number>();
   for (const station of stations) {
     for (const lineId of station.lines) {
       const drawn = drawnByLine.get(lineId);
-      if (drawn && drawn.length >= 2)
-        reach = Math.max(reach, distancePointToPolyline(station, drawn));
+      if (drawn && drawn.length >= 2) {
+        reach.set(
+          lineId,
+          Math.max(reach.get(lineId) ?? 0, distancePointToPolyline(station, drawn)),
+        );
+      }
     }
   }
   return reach;
@@ -688,7 +694,7 @@ function polylineParamsFor(polyline: readonly Point[], target: Point, laneReach:
     .filter(
       (pass) =>
         nearestParams.includes(pass.param) ||
-        (pass.distance <= laneReach &&
+        (pass.distance <= laneReach + PARAM_EPSILON &&
           nearestParams.every((param) => Math.abs(pass.param - param) > 1)),
     )
     .map((pass) => pass.param);
@@ -754,10 +760,12 @@ function drawnLength(points: readonly Point[]): number {
  * polyline, an unplotted station, a declared order the line does not follow), so
  * a caller can fall back rather than draw a shape the schematic never declared.
  *
- * `laneReach` is how far off a station the line may pass and still be the
- * station's own lane: the schematic's derived station-to-line tolerance, in map
- * units. A line that revisits a station on a neighbouring lane within it can
- * be read at either pass; zero reads only the nearest pass.
+ * A station the line passes twice is read at its nearest pass first. A
+ * different reading of the span (another pass, or the other direction) replaces
+ * it when it is under half the drawn length, because that is a loop skipped
+ * rather than a bend followed. `laneReach` also admits a pass on a neighbouring
+ * lane, within that many map units of the station, as a pass to read; zero
+ * admits only passes tied for nearest.
  */
 export function polylineSpanPoints(
   polyline: readonly Point[],
