@@ -4,6 +4,7 @@ import {
   TRANSIT_BINDING_NAME,
 } from "~/infrastructure/storage/RuntimeBindings";
 import { lazyAgencySurfaceStore } from "~/services/surface/agencyStore";
+import { expectsSeededTopology, guardUnseededStations } from "~/services/surface/unseededTopology";
 import { makeD1SurfaceDataStoreService } from "~/infrastructure/storage/d1SurfaceDataStore";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -89,7 +90,15 @@ export function buildStationsSourceLayer(
 
   return Layer.succeed(
     StationsSource,
-    runtime.hasStations ? runtime.getStationsSource() : missingStationsSource(id),
+    runtime.hasStations
+      ? guardUnseededStations(runtime.getStationsSource(), {
+          agencyId: id,
+          expectsSeed: expectsSeededTopology(provider.staticTopology),
+          hasTopology: getStore.pipe(
+            Effect.flatMap((store) => store.hasTopology ?? Effect.succeed(true)),
+          ),
+        })
+      : missingStationsSource(id),
   );
 }
 

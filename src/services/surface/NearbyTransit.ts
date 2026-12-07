@@ -50,6 +50,7 @@ import type {
 import type { StaticSnapshot } from "~/domain/surface/topologySource";
 import { makeRequestScopedEffectCache } from "~/domain/requestScopedEffectCache";
 import type { RequestScopedEffectCache } from "~/domain/requestScopedEffectCache";
+import { failIfUnseeded } from "./unseededTopology";
 
 /**
  * NearbyTransit deep module (C1), single owner of selection→fetch→fuse→stale.
@@ -394,6 +395,8 @@ export interface AgencyOperationalDefaults {
   /** Lower ceiling while an uncached AnyRide alert snapshot is polled. */
   readonly realtimeMaxSubrequestsWhenAlertsFetch?: number;
   readonly vehicleOnlyRouteIds?: ReadonlySet<string>;
+  /** The manifest seeds this agency's topology, so an empty store means it was never seeded. */
+  readonly expectsSeededTopology?: boolean;
 }
 
 export class SurfaceAgencyDefaults extends Context.Service<
@@ -549,6 +552,7 @@ export const NearbyTransitLive = Layer.effect(
     const realtimeRepo = yield* NearbyRealtimeState;
     const snapshotSource = yield* NearbySnapshotSource;
     const agencyDefaults = yield* SurfaceAgencyDefaults;
+    const expectsSeed = agencyDefaults.expectsSeededTopology === true;
     // Keep one resolved alert snapshot per UI locale across requests. The
     // in-flight cache is created inside assembleRouteArrivals below.
     const cachedSnapshots = new Map<
@@ -1236,6 +1240,7 @@ export const NearbyTransitLive = Layer.effect(
           const nearbyStops = yield* dataStore.findNearbyStops(input.lat, input.lon, radius);
 
           if (nearbyStops.length === 0) {
+            yield* failIfUnseeded(input.agencyId, dataStore, expectsSeed);
             logger.debug("NearbyTransit: no stops found within radius", {
               agencyId: input.agencyId,
               radius,
@@ -1263,6 +1268,9 @@ export const NearbyTransitLive = Layer.effect(
           const locale = resolveContentLocale(input.locale, agencyDefaults.locale);
           const { favouriteRoutes, lat, lon } = input;
           const routeStops = yield* dataStore.getStopsForRoutes(favouriteRoutes);
+          if (favouriteRoutes.length > 0 && routeStops.length === 0) {
+            yield* failIfUnseeded(input.agencyId, dataStore, expectsSeed);
+          }
 
           const focus = agencyDefaults.focus;
           const refLat = lat ?? focus.lat;

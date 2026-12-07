@@ -200,6 +200,10 @@ hashes, so they can repair corruption.
 - Refresh never populates an empty store. It logs `needs-seed` and stops. Use
   the seed command for the first population, urgent updates, and repairs. An
   unchanged check doesn't advance `topology_meta.last_sync`.
+- Until the first seed lands, an agency's route catalogue and surface boards
+  answer unavailable (503 or a request error), and station cards without
+  departures report stale. They never serve a fresh empty list. A seeded agency
+  with nothing running keeps its normal empty state.
 
 Refresh doesn't rewrite the compiled `stationIndex` or `interchanges.jsonc`.
 When logs report moved stops, regenerate, review, commit, and deploy:

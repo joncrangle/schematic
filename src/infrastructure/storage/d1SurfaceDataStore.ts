@@ -90,6 +90,7 @@ export function makeD1SurfaceDataStoreService(
     getRouteDetails: kernel.getRouteDetails,
     getRoute: kernel.getRoute,
     getAllRoutes: kernel.getAllRoutes,
+    hasTopology: reads.readHasTopology,
     getStopsForRoutes: kernel.getStopsForRoutes,
     getStopsByIds: kernel.getStopsByIds,
   });

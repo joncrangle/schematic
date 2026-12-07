@@ -139,6 +139,7 @@ export function buildDataStoreService(
     getRouteDetails: kernel.getRouteDetails,
     getRoute: kernel.getRoute,
     getAllRoutes: kernel.getAllRoutes,
+    hasTopology: Effect.succeed(routesById.size > 0),
     getStopsForRoutes: kernel.getStopsForRoutes,
     getStopsByIds: kernel.getStopsByIds,
   });

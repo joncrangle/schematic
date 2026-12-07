@@ -548,6 +548,19 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
       return rows.map(mapRowToRoute);
     });
 
+  // Seeding never removes an agency's last route, so a positive answer holds for the isolate.
+  let seeded = false;
+  const readHasTopology = Effect.tryPromise(async () => {
+    if (seeded) return true;
+    await ensureSurfaceSchema(db);
+    const row = await db
+      .prepare("SELECT 1 AS present FROM routes WHERE agency_id = ? LIMIT 1")
+      .bind(agencyId)
+      .first<{ present: number }>();
+    seeded = row !== null;
+    return seeded;
+  });
+
   const readStopsForRoutes = (routeIds: readonly string[]) =>
     Effect.tryPromise(async () => {
       await ensureSurfaceSchema(db);
@@ -606,6 +619,7 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
     readCachedRouteDetails,
     readRouteRow,
     readAllRouteRows,
+    readHasTopology,
     readStopsForRoutes,
     readStopsByIds,
   };
