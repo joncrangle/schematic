@@ -1,0 +1,1038 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "01",
+      "name": "01 FAX Q",
+      "color": "#007DB0",
+      "points": [
+        {
+          "x": 350,
+          "y": 40
+        },
+        {
+          "x": 350,
+          "y": 620
+        },
+        {
+          "x": 470,
+          "y": 740
+        },
+        {
+          "x": 1280,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "name": "03 Herndon",
+      "color": "#402020",
+      "points": [
+        {
+          "x": 60,
+          "y": 120
+        },
+        {
+          "x": 1100,
+          "y": 120
+        },
+        {
+          "x": 1160,
+          "y": 60
+        },
+        {
+          "x": 1160,
+          "y": 40
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "name": "09 Shaw",
+      "color": "#9FCC3B",
+      "points": [
+        {
+          "x": 60,
+          "y": 200
+        },
+        {
+          "x": 1100,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "22 West/Tulare",
+      "color": "#008286",
+      "points": [
+        {
+          "x": 150,
+          "y": 200
+        },
+        {
+          "x": 150,
+          "y": 470
+        },
+        {
+          "x": 250,
+          "y": 470
+        },
+        {
+          "x": 300,
+          "y": 520
+        },
+        {
+          "x": 300,
+          "y": 560
+        },
+        {
+          "x": 1280,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "name": "38 Cedar",
+      "color": "#00B1EB",
+      "points": [
+        {
+          "x": 700,
+          "y": 40
+        },
+        {
+          "x": 700,
+          "y": 860
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "woodward",
+      "name": "Woodward Station",
+      "x": 350,
+      "y": 40,
+      "lines": ["01"],
+      "terminal": true,
+      "label": {
+        "x": 375,
+        "y": 44,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clovis-community-college",
+      "name": "Clovis Community College",
+      "x": 1160,
+      "y": 40,
+      "lines": ["03"],
+      "terminal": true,
+      "label": {
+        "x": 1185,
+        "y": 44,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cedar-and-nees",
+      "name": "Cedar & Nees",
+      "x": 700,
+      "y": 40,
+      "lines": ["38"],
+      "label": {
+        "x": 725,
+        "y": 44,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "riverside-and-el-paso",
+      "name": "Riverside & El Paso",
+      "x": 60,
+      "y": 120,
+      "lines": ["03"],
+      "terminal": true,
+      "label": {
+        "x": 85,
+        "y": 104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "herndon-and-west",
+      "name": "Herndon & West",
+      "x": 150,
+      "y": 120,
+      "lines": ["03"],
+      "label": {
+        "x": 150,
+        "y": 150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "herndon-and-blackstone",
+      "name": "Herndon & Blackstone",
+      "x": 350,
+      "y": 120,
+      "lines": ["01", "03"],
+      "label": {
+        "x": 375,
+        "y": 104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "herndon-and-fresno",
+      "name": "Herndon & Fresno",
+      "x": 500,
+      "y": 120,
+      "lines": ["03"],
+      "label": {
+        "x": 500,
+        "y": 146,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "herndon-and-cedar",
+      "name": "Herndon & Cedar",
+      "x": 700,
+      "y": 120,
+      "lines": ["03", "38"],
+      "label": {
+        "x": 725,
+        "y": 104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "herndon-and-maple",
+      "name": "Herndon & Maple",
+      "x": 900,
+      "y": 120,
+      "lines": ["03"],
+      "label": {
+        "x": 900,
+        "y": 96,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "herndon-and-willow",
+      "name": "Herndon & Willow",
+      "x": 1100,
+      "y": 120,
+      "lines": ["03"],
+      "label": {
+        "x": 1100,
+        "y": 150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brawley-walmart",
+      "name": "Brawley & Walmart",
+      "x": 60,
+      "y": 200,
+      "lines": ["09"],
+      "terminal": true,
+      "label": {
+        "x": 60,
+        "y": 178,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shaw-and-west",
+      "name": "Shaw & West",
+      "x": 150,
+      "y": 200,
+      "lines": ["09", "22"],
+      "label": {
+        "x": 125,
+        "y": 230,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "shaw-and-blackstone",
+      "name": "Shaw & Blackstone",
+      "x": 350,
+      "y": 200,
+      "lines": ["01", "09"],
+      "label": {
+        "x": 375,
+        "y": 184,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shaw-and-fresno",
+      "name": "Shaw & Fresno",
+      "x": 500,
+      "y": 200,
+      "lines": ["09"],
+      "label": {
+        "x": 500,
+        "y": 232,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shaw-and-cedar",
+      "name": "Shaw & Cedar",
+      "x": 700,
+      "y": 200,
+      "lines": ["09", "38"],
+      "label": {
+        "x": 725,
+        "y": 184,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shaw-and-maple",
+      "name": "Shaw & Maple",
+      "x": 900,
+      "y": 200,
+      "lines": ["09"],
+      "label": {
+        "x": 900,
+        "y": 172,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "willow-and-shaw",
+      "name": "Willow & Shaw",
+      "x": 1100,
+      "y": 200,
+      "lines": ["09"],
+      "terminal": true,
+      "label": {
+        "x": 1125,
+        "y": 204,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "manchester-transit-center",
+      "name": "Manchester Transit Center",
+      "x": 350,
+      "y": 300,
+      "lines": ["01"],
+      "label": {
+        "x": 375,
+        "y": 305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "olive-and-blackstone",
+      "name": "Olive & Blackstone",
+      "x": 350,
+      "y": 400,
+      "lines": ["01"],
+      "label": {
+        "x": 375,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "belmont-and-blackstone",
+      "name": "Belmont & Blackstone",
+      "x": 350,
+      "y": 500,
+      "lines": ["01"],
+      "label": {
+        "x": 375,
+        "y": 505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-ness",
+      "name": "Van Ness",
+      "x": 350,
+      "y": 620,
+      "lines": ["01"],
+      "label": {
+        "x": 325,
+        "y": 624,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "first-street",
+      "name": "First Street",
+      "x": 600,
+      "y": 740,
+      "lines": ["01"],
+      "label": {
+        "x": 600,
+        "y": 712,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cedar-and-ventura",
+      "name": "Cedar & Ventura",
+      "x": 700,
+      "y": 740,
+      "lines": ["01", "38"],
+      "label": {
+        "x": 725,
+        "y": 768,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maple-and-ventura",
+      "name": "Maple & Ventura",
+      "x": 900,
+      "y": 740,
+      "lines": ["01"],
+      "label": {
+        "x": 900,
+        "y": 712,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "willow-and-ventura",
+      "name": "Willow & Ventura",
+      "x": 1100,
+      "y": 740,
+      "lines": ["01"],
+      "label": {
+        "x": 1100,
+        "y": 712,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clovis-station",
+      "name": "Clovis Station",
+      "x": 1280,
+      "y": 740,
+      "lines": ["01"],
+      "terminal": true,
+      "label": {
+        "x": 1280,
+        "y": 712,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "olive-and-fruit",
+      "name": "Olive & Fruit",
+      "x": 150,
+      "y": 470,
+      "lines": ["22"],
+      "label": {
+        "x": 125,
+        "y": 474,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "olive-and-van-ness",
+      "name": "Olive & Van Ness",
+      "x": 250,
+      "y": 470,
+      "lines": ["22"],
+      "label": {
+        "x": 250,
+        "y": 442,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "x": 500,
+      "y": 560,
+      "lines": ["22"],
+      "label": {
+        "x": 500,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cedar-and-tulare",
+      "name": "Cedar & Tulare",
+      "x": 700,
+      "y": 560,
+      "lines": ["22", "38"],
+      "label": {
+        "x": 725,
+        "y": 545,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maple-and-tulare",
+      "name": "Maple & Tulare",
+      "x": 900,
+      "y": 560,
+      "lines": ["22"],
+      "label": {
+        "x": 900,
+        "y": 592,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kings-canyon-clovis",
+      "name": "Kings Canyon & Clovis",
+      "x": 1280,
+      "y": 560,
+      "lines": ["22"],
+      "terminal": true,
+      "label": {
+        "x": 1280,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cedar-and-jensen",
+      "name": "Cedar & Jensen",
+      "x": 700,
+      "y": 860,
+      "lines": ["38"],
+      "label": {
+        "x": 725,
+        "y": 864,
+        "anchor": "start"
+      }
+    }
+  ],
+  "badges": [
+    {
+      "line": "01",
+      "num": "01",
+      "x": 1000,
+      "y": 770,
+      "color": "#007DB0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "03",
+      "num": "03",
+      "x": 280,
+      "y": 85,
+      "color": "#402020",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "09",
+      "num": "09",
+      "x": 600,
+      "y": 230,
+      "color": "#9FCC3B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 120,
+      "y": 330,
+      "color": "#008286",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "38",
+      "num": "38",
+      "x": 730,
+      "y": 380,
+      "color": "#00B1EB",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 900
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -119.8265,
+    "refLonEast": -119.7294,
+    "refXWest": 150,
+    "refXEast": 1100,
+    "refLatNorth": 36.8885,
+    "refLatSouth": 36.7063,
+    "refYNorth": 40,
+    "refYSouth": 860
+  },
+  "sequences": {
+    "22": [
+      "shaw-and-west",
+      "olive-and-fruit",
+      "olive-and-van-ness",
+      "downtown-transit-center",
+      "cedar-and-tulare",
+      "maple-and-tulare",
+      "kings-canyon-clovis"
+    ],
+    "38": [
+      "cedar-and-nees",
+      "herndon-and-cedar",
+      "shaw-and-cedar",
+      "cedar-and-tulare",
+      "cedar-and-ventura",
+      "cedar-and-jensen"
+    ],
+    "01": [
+      "woodward",
+      "herndon-and-blackstone",
+      "shaw-and-blackstone",
+      "manchester-transit-center",
+      "olive-and-blackstone",
+      "belmont-and-blackstone",
+      "van-ness",
+      "first-street",
+      "cedar-and-ventura",
+      "maple-and-ventura",
+      "willow-and-ventura",
+      "clovis-station"
+    ],
+    "03": [
+      "riverside-and-el-paso",
+      "herndon-and-west",
+      "herndon-and-blackstone",
+      "herndon-and-fresno",
+      "herndon-and-cedar",
+      "herndon-and-maple",
+      "herndon-and-willow",
+      "clovis-community-college"
+    ],
+    "09": [
+      "brawley-walmart",
+      "shaw-and-west",
+      "shaw-and-blackstone",
+      "shaw-and-fresno",
+      "shaw-and-cedar",
+      "shaw-and-maple",
+      "willow-and-shaw"
+    ]
+  },
+  "stationAliases": {
+    "id:2222": "woodward",
+    "id:2400": "clovis-community-college",
+    "id:1489": "cedar-and-nees",
+    "id:1476": "cedar-and-nees",
+    "id:1961": "riverside-and-el-paso",
+    "id:1725": "herndon-and-west",
+    "id:1855": "herndon-and-west",
+    "id:95": "herndon-and-blackstone",
+    "id:2224": "herndon-and-blackstone",
+    "id:2289": "herndon-and-blackstone",
+    "id:2285": "herndon-and-blackstone",
+    "id:106": "herndon-and-fresno",
+    "id:1975": "herndon-and-fresno",
+    "id:179": "herndon-and-cedar",
+    "id:1494": "herndon-and-cedar",
+    "id:2290": "herndon-and-cedar",
+    "id:2284": "herndon-and-cedar",
+    "id:2283": "herndon-and-maple",
+    "id:2291": "herndon-and-maple",
+    "id:2045": "herndon-and-willow",
+    "id:2407": "herndon-and-willow",
+    "id:28": "brawley-walmart",
+    "id:7": "shaw-and-west",
+    "id:16": "shaw-and-west",
+    "id:43": "shaw-and-west",
+    "id:8": "shaw-and-blackstone",
+    "id:15": "shaw-and-blackstone",
+    "id:96": "shaw-and-blackstone",
+    "id:979": "shaw-and-blackstone",
+    "id:107": "shaw-and-fresno",
+    "id:265": "shaw-and-fresno",
+    "id:287": "shaw-and-fresno",
+    "id:10": "shaw-and-cedar",
+    "id:13": "shaw-and-cedar",
+    "id:167": "shaw-and-cedar",
+    "id:177": "shaw-and-cedar",
+    "id:281": "shaw-and-maple",
+    "id:925": "shaw-and-maple",
+    "id:11": "willow-and-shaw",
+    "id:83": "manchester-transit-center",
+    "id:89": "manchester-transit-center",
+    "id:377": "olive-and-blackstone",
+    "id:2228": "olive-and-blackstone",
+    "id:376": "belmont-and-blackstone",
+    "id:1028": "belmont-and-blackstone",
+    "id:2232": "van-ness",
+    "id:2239": "van-ness",
+    "id:862": "first-street",
+    "id:891": "first-street",
+    "id:84": "cedar-and-ventura",
+    "id:88": "cedar-and-ventura",
+    "id:169": "cedar-and-ventura",
+    "id:175": "cedar-and-ventura",
+    "id:854": "maple-and-ventura",
+    "id:912": "maple-and-ventura",
+    "id:1910": "willow-and-ventura",
+    "id:2240": "willow-and-ventura",
+    "id:2235": "clovis-station",
+    "id:1336": "olive-and-fruit",
+    "id:454": "olive-and-fruit",
+    "id:45": "olive-and-van-ness",
+    "id:436": "downtown-transit-center",
+    "id:437": "downtown-transit-center",
+    "id:525": "downtown-transit-center",
+    "id:526": "downtown-transit-center",
+    "id:48": "cedar-and-tulare",
+    "id:429": "cedar-and-tulare",
+    "id:1528": "cedar-and-tulare",
+    "id:427": "maple-and-tulare",
+    "id:535": "maple-and-tulare",
+    "id:51": "kings-canyon-clovis",
+    "id:2221": "cedar-and-jensen"
+  },
+  "stationIndex": [
+    {
+      "id": "belmont-and-blackstone",
+      "schematicId": "belmont-and-blackstone",
+      "name": "Belmont & Blackstone",
+      "lat": 36.749826,
+      "lon": -119.790643,
+      "lines": ["01"],
+      "platformIds": ["1028", "376"],
+      "departureRouteIds": ["4270"]
+    },
+    {
+      "id": "28",
+      "schematicId": "brawley-walmart",
+      "name": "Brawley & Walmart",
+      "lat": 36.810313,
+      "lon": -119.862542,
+      "lines": ["09"],
+      "platformIds": ["28"],
+      "departureRouteIds": ["4272", "4273", "4274"]
+    },
+    {
+      "id": "2221",
+      "schematicId": "cedar-and-jensen",
+      "name": "Cedar & Jensen",
+      "lat": 36.706309,
+      "lon": -119.754638,
+      "lines": ["38"],
+      "platformIds": ["2221"],
+      "departureRouteIds": ["4283"]
+    },
+    {
+      "id": "cedar-and-nees",
+      "schematicId": "cedar-and-nees",
+      "name": "Cedar & Nees",
+      "lat": 36.852056,
+      "lon": -119.757218,
+      "lines": ["38"],
+      "platformIds": ["1476", "1489"],
+      "departureRouteIds": ["4283"]
+    },
+    {
+      "id": "cedar-and-tulare",
+      "schematicId": "cedar-and-tulare",
+      "name": "Cedar & Tulare",
+      "lat": 36.742995,
+      "lon": -119.754491,
+      "lines": ["22", "38"],
+      "platformIds": ["1528", "429", "48"],
+      "departureRouteIds": ["4275", "4283"]
+    },
+    {
+      "id": "cedar-and-ventura",
+      "schematicId": "cedar-and-ventura",
+      "name": "Cedar & Ventura",
+      "lat": 36.735559,
+      "lon": -119.754581,
+      "lines": ["01", "38"],
+      "platformIds": ["169", "175", "84", "88"],
+      "departureRouteIds": ["4270", "4283"]
+    },
+    {
+      "id": "2400",
+      "schematicId": "clovis-community-college",
+      "name": "Clovis Community College",
+      "lat": 36.888538,
+      "lon": -119.733596,
+      "lines": ["03"],
+      "platformIds": ["2400"],
+      "departureRouteIds": ["4271"]
+    },
+    {
+      "id": "2235",
+      "schematicId": "clovis-station",
+      "name": "Clovis Station",
+      "lat": 36.736101,
+      "lon": -119.696305,
+      "lines": ["01"],
+      "platformIds": ["2235"],
+      "departureRouteIds": ["4270"]
+    },
+    {
+      "id": "downtown-transit-center",
+      "schematicId": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "lat": 36.740331,
+      "lon": -119.781289,
+      "lines": ["22"],
+      "platformIds": ["436", "437", "525", "526"],
+      "departureRouteIds": ["4275"]
+    },
+    {
+      "id": "first-street",
+      "schematicId": "first-street",
+      "name": "First Street",
+      "lat": 36.735986,
+      "lon": -119.773059,
+      "lines": ["01"],
+      "platformIds": ["862", "891"],
+      "departureRouteIds": ["4270"]
+    },
+    {
+      "id": "herndon-and-blackstone",
+      "schematicId": "herndon-and-blackstone",
+      "name": "Herndon & Blackstone",
+      "lat": 36.838765,
+      "lon": -119.790246,
+      "lines": ["01", "03"],
+      "platformIds": ["2224", "2285", "2289", "95"],
+      "departureRouteIds": ["4270", "4271"]
+    },
+    {
+      "id": "herndon-and-cedar",
+      "schematicId": "herndon-and-cedar",
+      "name": "Herndon & Cedar",
+      "lat": 36.836778,
+      "lon": -119.754229,
+      "lines": ["03", "38"],
+      "platformIds": ["1494", "179", "2284", "2290"],
+      "departureRouteIds": ["4271", "4283"]
+    },
+    {
+      "id": "herndon-and-fresno",
+      "schematicId": "herndon-and-fresno",
+      "name": "Herndon & Fresno",
+      "lat": 36.836195,
+      "lon": -119.781417,
+      "lines": ["03"],
+      "platformIds": ["106", "1975"],
+      "departureRouteIds": ["4271", "4279"]
+    },
+    {
+      "id": "herndon-and-maple",
+      "schematicId": "herndon-and-maple",
+      "name": "Herndon & Maple",
+      "lat": 36.837777,
+      "lon": -119.745708,
+      "lines": ["03"],
+      "platformIds": ["2283", "2291"],
+      "departureRouteIds": ["4271"]
+    },
+    {
+      "id": "herndon-and-west",
+      "schematicId": "herndon-and-west",
+      "name": "Herndon & West",
+      "lat": 36.837088,
+      "lon": -119.825897,
+      "lines": ["03"],
+      "platformIds": ["1725", "1855"],
+      "departureRouteIds": ["4271"]
+    },
+    {
+      "id": "herndon-and-willow",
+      "schematicId": "herndon-and-willow",
+      "name": "Herndon & Willow",
+      "lat": 36.83896,
+      "lon": -119.729354,
+      "lines": ["03"],
+      "platformIds": ["2045", "2407"],
+      "departureRouteIds": ["4271"]
+    },
+    {
+      "id": "51",
+      "schematicId": "kings-canyon-clovis",
+      "name": "Kings Canyon & Clovis",
+      "lat": 36.735985,
+      "lon": -119.697492,
+      "lines": ["22"],
+      "platformIds": ["51"],
+      "departureRouteIds": ["4275"]
+    },
+    {
+      "id": "manchester-transit-center",
+      "schematicId": "manchester-transit-center",
+      "name": "Manchester Transit Center",
+      "lat": 36.783667,
+      "lon": -119.790286,
+      "lines": ["01"],
+      "platformIds": ["83", "89"],
+      "departureRouteIds": ["4270"]
+    },
+    {
+      "id": "maple-and-tulare",
+      "schematicId": "maple-and-tulare",
+      "name": "Maple & Tulare",
+      "lat": 36.743289,
+      "lon": -119.745782,
+      "lines": ["22"],
+      "platformIds": ["427", "535"],
+      "departureRouteIds": ["4275"]
+    },
+    {
+      "id": "maple-and-ventura",
+      "schematicId": "maple-and-ventura",
+      "name": "Maple & Ventura",
+      "lat": 36.735995,
+      "lon": -119.74611,
+      "lines": ["01"],
+      "platformIds": ["854", "912"],
+      "departureRouteIds": ["4270"]
+    },
+    {
+      "id": "olive-and-blackstone",
+      "schematicId": "olive-and-blackstone",
+      "name": "Olive & Blackstone",
+      "lat": 36.757227,
+      "lon": -119.790568,
+      "lines": ["01"],
+      "platformIds": ["2228", "377"],
+      "departureRouteIds": ["4270"]
+    },
+    {
+      "id": "olive-and-fruit",
+      "schematicId": "olive-and-fruit",
+      "name": "Olive & Fruit",
+      "lat": 36.757506,
+      "lon": -119.816882,
+      "lines": ["22"],
+      "platformIds": ["1336", "454"],
+      "departureRouteIds": ["4275", "4282"]
+    },
+    {
+      "id": "45",
+      "schematicId": "olive-and-van-ness",
+      "name": "Olive & Van Ness",
+      "lat": 36.757616,
+      "lon": -119.798463,
+      "lines": ["22"],
+      "platformIds": ["45"],
+      "departureRouteIds": ["4275", "4282"]
+    },
+    {
+      "id": "1961",
+      "schematicId": "riverside-and-el-paso",
+      "name": "Riverside & El Paso",
+      "lat": 36.834005,
+      "lon": -119.908969,
+      "lines": ["03"],
+      "platformIds": ["1961"],
+      "departureRouteIds": ["4271", "4274"]
+    },
+    {
+      "id": "shaw-and-blackstone",
+      "schematicId": "shaw-and-blackstone",
+      "name": "Shaw & Blackstone",
+      "lat": 36.808541,
+      "lon": -119.790909,
+      "lines": ["01", "09"],
+      "platformIds": ["15", "8", "96", "979"],
+      "departureRouteIds": ["4270", "4272"]
+    },
+    {
+      "id": "shaw-and-cedar",
+      "schematicId": "shaw-and-cedar",
+      "name": "Shaw & Cedar",
+      "lat": 36.808565,
+      "lon": -119.753608,
+      "lines": ["09", "38"],
+      "platformIds": ["10", "13", "167", "177"],
+      "departureRouteIds": ["4272", "4283"]
+    },
+    {
+      "id": "shaw-and-fresno",
+      "schematicId": "shaw-and-fresno",
+      "name": "Shaw & Fresno",
+      "lat": 36.807765,
+      "lon": -119.781546,
+      "lines": ["09"],
+      "platformIds": ["107", "265", "287"],
+      "departureRouteIds": ["4272", "4279"]
+    },
+    {
+      "id": "shaw-and-maple",
+      "schematicId": "shaw-and-maple",
+      "name": "Shaw & Maple",
+      "lat": 36.808608,
+      "lon": -119.745553,
+      "lines": ["09"],
+      "platformIds": ["281", "925"],
+      "departureRouteIds": ["4272"]
+    },
+    {
+      "id": "shaw-and-west",
+      "schematicId": "shaw-and-west",
+      "name": "Shaw & West",
+      "lat": 36.808303,
+      "lon": -119.826841,
+      "lines": ["09", "22"],
+      "platformIds": ["16", "43", "7"],
+      "departureRouteIds": ["4272", "4275"]
+    },
+    {
+      "id": "van-ness",
+      "schematicId": "van-ness",
+      "name": "Van Ness",
+      "lat": 36.739295,
+      "lon": -119.792365,
+      "lines": ["01"],
+      "platformIds": ["2232", "2239"],
+      "departureRouteIds": ["4270"]
+    },
+    {
+      "id": "11",
+      "schematicId": "willow-and-shaw",
+      "name": "Willow & Shaw",
+      "lat": 36.807989,
+      "lon": -119.727404,
+      "lines": ["09"],
+      "platformIds": ["11"],
+      "departureRouteIds": ["4272"]
+    },
+    {
+      "id": "willow-and-ventura",
+      "schematicId": "willow-and-ventura",
+      "name": "Willow & Ventura",
+      "lat": 36.736004,
+      "lon": -119.72853,
+      "lines": ["01"],
+      "platformIds": ["1910", "2240"],
+      "departureRouteIds": ["4270"]
+    },
+    {
+      "id": "2222",
+      "schematicId": "woodward",
+      "name": "Woodward Station",
+      "lat": 36.857407,
+      "lon": -119.785065,
+      "lines": ["01"],
+      "platformIds": ["2222"],
+      "departureRouteIds": ["4270"]
+    }
+  ]
+}

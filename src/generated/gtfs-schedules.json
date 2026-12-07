@@ -3757,6 +3757,253 @@
         ]
       }
     },
+    "fresno-area-express": {
+      "sourceHash": "1dc0a1d408db897bd241ff9129fbe9c416a1cffe13371385bfb2b31fab0e5281",
+      "serviceDates": {
+        "from": "20261102",
+        "to": "20270110"
+      },
+      "routes": {
+        "4270": [
+          {
+            "hash": "eed1caddcb8f642ef4aeefef97567823a79771958d052b517b2939fc0f5ee49d",
+            "bytes": 78505
+          },
+          {
+            "hash": "99baaaca0c2dce6ba5fd666a594a1c2cd0e1028509e044cce6c246eab9002efb",
+            "bytes": 77952
+          },
+          {
+            "hash": "a9597350261b965f43bbeea5854982eb29a39664697abbaec6b0fb6b748382b7",
+            "bytes": 77759
+          },
+          {
+            "hash": "bac0676813d9acf9fa476b547e5dd0f0f5b8d43d06eb706c93cbc8f202972bd3",
+            "bytes": 77264
+          }
+        ],
+        "4271": [
+          {
+            "hash": "78360e7e10d32735934eb80571a43fb57801e719fcafb1706103f6b581a602b0",
+            "bytes": 129160
+          }
+        ],
+        "4272": [
+          {
+            "hash": "746abbc2ff3c06f028460d152f66f44b7f01dc657eed647db8270700751dc229",
+            "bytes": 67044
+          },
+          {
+            "hash": "3144a1cbb02b210a2ad6a202a64a3a9e646e841361d0c610e7cbac3862e7e5cd",
+            "bytes": 67215
+          },
+          {
+            "hash": "a50ad67c1482361de406012b4441163934f540beb6ef3d356aacb36a12157c50",
+            "bytes": 67044
+          },
+          {
+            "hash": "a6b65b415bdc6330fc8b7119b772e8530be0f681f57c06e620eb80d06f0236e0",
+            "bytes": 68239
+          }
+        ],
+        "4273": [
+          {
+            "hash": "a45c122e73a627eb9709b536b9fc8d11690363f06165953132218b8b6fd60e24",
+            "bytes": 120098
+          }
+        ],
+        "4274": [
+          {
+            "hash": "9cbd7f2420a03ea7ac476f8d6807483db5f070d51d6821a7efb886256dd64678",
+            "bytes": 123438
+          },
+          {
+            "hash": "2045534e0603b88b0a71a07516f0fc43c4e4f6c711c6ff012f9e3f811c4b1ada",
+            "bytes": 126342
+          }
+        ],
+        "4275": [
+          {
+            "hash": "12038693be8b7ce5035cd74db49ca97fb6ae4be390ace687b021f070928f9930",
+            "bytes": 75610
+          },
+          {
+            "hash": "fc1621338c885207834c72d78666c04f378f0f739cc88d9a910c646de51aa1b1",
+            "bytes": 75774
+          },
+          {
+            "hash": "e072870606ce15d7969650ad4f5fbc6a36631de4c4d1065e077d58232eb8c95b",
+            "bytes": 76430
+          },
+          {
+            "hash": "e6fea3f9e6c64e281ed553bd105ceba30b34ad56ecddde7d6e4b5d7b1f83a597",
+            "bytes": 77383
+          }
+        ],
+        "4276": [
+          {
+            "hash": "e863e0cb15bf6e30e345fa7cc437c0e5bff949e5fdaddca8277e44b95b5862ef",
+            "bytes": 79074
+          },
+          {
+            "hash": "101aefdb380d5612424f5d0cbdf9b962e3801804745dbe213d5b91e49501325e",
+            "bytes": 80557
+          },
+          {
+            "hash": "7f8f62655d0a0c6da7fb94ffc0f0656fcd8aa7cb5f1ad6b1cc601ff81da95186",
+            "bytes": 79932
+          },
+          {
+            "hash": "c698a91473201072719bffa7b71799319cfbf718413a10b3b88dbe7cca0142fd",
+            "bytes": 77234
+          }
+        ],
+        "4277": [
+          {
+            "hash": "ab7f04a8825c8377f1a06a9643208c81146b5eba11b98479001c5e90d4834806",
+            "bytes": 73376
+          },
+          {
+            "hash": "96d290fa21119186ec0b4b26e0078abc6553b08c7f3d6fa5b0e328534a911971",
+            "bytes": 78489
+          },
+          {
+            "hash": "63ec42f1b628a140605bdfced02657d62c58fb6e7d986e49c6dfd1e3748986b8",
+            "bytes": 77925
+          },
+          {
+            "hash": "c870147653bbdb3989289f982122990d91631cbaf14775989687e82df1ebc49b",
+            "bytes": 76000
+          }
+        ],
+        "4278": [
+          {
+            "hash": "d5c604e1418e93c3f9981e85ad7a453bbd6d9c0b5d8f97cce1d073ecf7250556",
+            "bytes": 127817
+          }
+        ],
+        "4279": [
+          {
+            "hash": "7b168e0df5d63a1a25bb7c0a82d4d834c7df21e5fecd0f84e9ddd692300a2dc4",
+            "bytes": 68946
+          },
+          {
+            "hash": "4d2aa02789571a378507018f56ebf2f535534682f25ee4b34370735d3e23db20",
+            "bytes": 69490
+          },
+          {
+            "hash": "6f0837e16b76b5b46d133927040aafbe04f329f213cf214bdd7f7d62c82a9a58",
+            "bytes": 70414
+          },
+          {
+            "hash": "abde86d9a96fb848320856f99f27673c77bbda4351078b3e25abeac5b7312486",
+            "bytes": 68424
+          }
+        ],
+        "4280": [
+          {
+            "hash": "1d1c3c7a40110ac2806299f52ddedb7e8910754fee911693865e00d43f4a9ba0",
+            "bytes": 81886
+          }
+        ],
+        "4281": [
+          {
+            "hash": "740dce8c988b2cbfd965683f0cb9736a9ef9deb8f201c1776691a8588b015428",
+            "bytes": 108375
+          },
+          {
+            "hash": "bb67b2b306e5966b25aa9df2d3b248aab8236a9326ba635c8024d093f97d6b89",
+            "bytes": 113090
+          },
+          {
+            "hash": "7189b896d360ca0da59c536cad4dc0054039b46df85f29076034d74f2de7276d",
+            "bytes": 115732
+          },
+          {
+            "hash": "f92622edd6c2a0bc82c3d2346c039b88d967036841cd17a1d44fdfb0f5e0b845",
+            "bytes": 113093
+          }
+        ],
+        "4282": [
+          {
+            "hash": "65318d0a2711c7236a3f6b889fbce31440bbdd342f81c36dca3f149baf182c36",
+            "bytes": 113996
+          },
+          {
+            "hash": "05bf2a43bdbce53627191f324e92f8bf8b786b4cb9bb4107974b209cde6ee7c5",
+            "bytes": 111192
+          }
+        ],
+        "4283": [
+          {
+            "hash": "ff55d0cd6d4c67ab618b82209d2a96bcdb66e93e585090aef0827a2b4fe03282",
+            "bytes": 125410
+          },
+          {
+            "hash": "fb4e984671d6d23fc49e5b19a4e7ea9cc71dd75abaf62cada0dacb3c5fcf491c",
+            "bytes": 125292
+          },
+          {
+            "hash": "7f44b8acde361364faf18a80f03d80736beeb43d5f0ccc6f2c2ff0c1f3a27321",
+            "bytes": 123766
+          },
+          {
+            "hash": "c84f3f4252c049ab056cc41fc680954277fb66bbf74997e03f42ce75b2767f97",
+            "bytes": 123736
+          }
+        ],
+        "4284": [
+          {
+            "hash": "d752c9b1d217ec096f9df8411a301f79fdbd5e7fd08af6884e06fd6224c21c4e",
+            "bytes": 112227
+          },
+          {
+            "hash": "c62c488a2c5d8571f4cd0cfa48f17334cdc1c8a945d1a37bf6032b126acdc1c4",
+            "bytes": 112335
+          }
+        ],
+        "4285": [
+          {
+            "hash": "3be01bc8be9add2175658aa784f8a5e33c5c4352a5c9c0297af815492755e2a8",
+            "bytes": 82089
+          },
+          {
+            "hash": "6c26e44b8476c93d280b4c40e927bce51675ebcb2a06bdd3908df7c9cfc9dcf8",
+            "bytes": 83202
+          },
+          {
+            "hash": "a7a153db7335e58bbcc60b32a804090ba67c4a6717cc448bd2ea589b33e6a1ee",
+            "bytes": 84040
+          },
+          {
+            "hash": "96faf7c91835ebabe72f6488cf3852df9779ec3c2aad572ad858f3b7d1ccc72c",
+            "bytes": 86665
+          }
+        ],
+        "4286": [
+          {
+            "hash": "671733bbc125fd6527b52691a14b4cfc27ae57d335839dd99e457c6ad4ebceed",
+            "bytes": 114902
+          },
+          {
+            "hash": "b4a7cba00a9d4a5f07d939d6f37af26e6b6604b10f9a30dbb6c3688ef52a52d7",
+            "bytes": 116543
+          }
+        ],
+        "4287": [
+          {
+            "hash": "25c167d3bc2b8e91ca51faaab7c37990fe6a9f8ab066f6d67b6aa0869fc42ea7",
+            "bytes": 27690
+          }
+        ],
+        "4288": [
+          {
+            "hash": "43909a0119dfeec8c6eee5384dabc3a3f95741bc909828fbd9a6e54150155b9e",
+            "bytes": 9418
+          }
+        ]
+      }
+    },
     "goapex": {
       "sourceHash": "ba5c0a8460f83d5a5f4d1237edd85c301d33d2d3bd588dedd6711664bb986021",
       "serviceDates": {

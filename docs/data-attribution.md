@@ -49,6 +49,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Fort St. John | [BC Transit Fort St. John](<https://www.bctransit.com/fort-st-john/>) | BC Transit Open Data Terms of Use |
 | BC Transit Fraser Valley | [BC Transit Fraser Valley](<https://www.bctransit.com/central-fraser-valley/>) | BC Transit Open Data Terms of Use |
 | Fredericton Transit | [Fredericton Transit / Consat Telematics AB](<https://www.fredericton.ca/resident-services/fredericton-transit>) | No explicit data reuse licence was found. Schedules and live data are attributed to the operator and its data publisher. |
+| Fresno Area Express | [Fresno Area Express (City of Fresno)](<https://www.fresno.gov/transportation/fax/>) | Published by the City of Fresno. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds. |
 | GO Transit | [Metrolinx Open Data](<https://www.metrolinx.com/en/about-us/open-data>) | Open Government Licence – Ontario |
 | GoApex | [GoApex service data published by GoCary](<https://www.apexnc.org/201/GoApex-and-Regional-Transit>) | No explicit data reuse licence or terms were found for these public feeds. |
 | GoPasco | [GoPasco, Pasco County Public Transportation](<https://www.pascocountyfl.net/services/gopasco/guide_to_ride/index.php>) | No explicit transit data licence or reuse refusal was found for GoPasco's static GTFS, real-time feeds or service alerts. Attributed on a best-effort basis. |

@@ -1,0 +1,168 @@
+{
+  "id": "fresno-area-express",
+  "name": "Fresno Area Express",
+  "shortName": "FAX",
+  "serviceArea": "Fresno, California",
+  "brandColor": "#007DB0",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    { "minLat": 36.677542, "maxLat": 36.738268, "minLon": -119.909469, "maxLon": -119.681409 },
+    { "minLat": 36.738268, "maxLat": 36.738806, "minLon": -119.909469, "maxLon": -119.783079 },
+    { "minLat": 36.738268, "maxLat": 36.738806, "minLon": -119.782407, "maxLon": -119.681409 },
+    { "minLat": 36.738806, "maxLat": 36.808589, "minLon": -119.909469, "maxLon": -119.681409 },
+    { "minLat": 36.808589, "maxLat": 36.808949, "minLon": -119.909469, "maxLon": -119.755759 },
+    { "minLat": 36.808589, "maxLat": 36.808949, "minLon": -119.755311, "maxLon": -119.681409 },
+    { "minLat": 36.808949, "maxLat": 36.889038, "minLon": -119.909469, "maxLon": -119.681409 }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Center",
+      "lat": 36.738875,
+      "lon": -119.783316
+    }
+  ],
+  "popularSurfaceRoutes": ["4270", "4271", "4272", "4275", "4283"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Fresno Area Express (City of Fresno)",
+    "url": "https://www.fresno.gov/transportation/fax/",
+    "license": "Published by the City of Fresno. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Fresno Area Express GTFS",
+        "url": "http://gis4u.fresno.gov/downloads/zip/fax_gtfs.zip",
+        "cacheFileName": "fresno-area-express-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#007DB0",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gis4u.fresno.gov/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gis4u.fresno.gov/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 120
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gis4u.fresno.gov/TMGTFSRealTimeWebService/Alert/Alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["01", "03", "09", "22", "38"],
+    "routeLineMap": {
+      "4270": "01",
+      "4271": "03",
+      "4272": "09",
+      "4275": "22",
+      "4283": "38"
+    },
+    "openEndedEndTimestamp": 32503708800000,
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
