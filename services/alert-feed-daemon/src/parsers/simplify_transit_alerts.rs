@@ -1,4 +1,5 @@
 //! Twin of the Core Simplify Transit advisory normalizer.
+use super::strip_html::is_js_space;
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use std::io;
@@ -48,6 +49,8 @@ const EFFECTS: [&str; 11] = [
 ];
 /// The last second of year 9999, which both runtimes print identically.
 const LAST_SECOND: i64 = 253_402_300_799;
+/// The largest integer a JavaScript number holds exactly.
+const MAX_SAFE: i64 = 9_007_199_254_740_991;
 
 fn invalid() -> io::Error {
     io::Error::other("Invalid Simplify Transit advisory")
@@ -60,9 +63,10 @@ fn int(value: &Option<Value>) -> Result<Option<i64>, io::Error> {
             .as_i64()
             .or_else(|| {
                 n.as_f64()
-                    .filter(|f| f.fract() == 0.0 && f.abs() < 9e15)
+                    .filter(|f| f.fract() == 0.0 && f.abs() <= MAX_SAFE as f64)
                     .map(|f| f as i64)
             })
+            .filter(|n| n.abs() <= MAX_SAFE)
             .map(Some)
             .ok_or_else(invalid),
         _ => Err(invalid()),
@@ -71,21 +75,25 @@ fn int(value: &Option<Value>) -> Result<Option<i64>, io::Error> {
 fn clean(value: &Option<Value>) -> Result<String, io::Error> {
     match value {
         None | Some(Value::Null) => Ok(String::new()),
-        Some(Value::String(s)) => Ok(s.trim().to_owned()),
+        Some(Value::String(s)) => Ok(s.trim_matches(is_js_space).to_owned()),
         Some(Value::Number(_)) => Ok(int(value)?.map(|n| n.to_string()).unwrap_or_default()),
         _ => Err(invalid()),
     }
 }
 /// English wins; any other readable language keeps a notice from reading as blank.
 fn pick(items: &[Text]) -> String {
-    let readable = |t: &&Text| t.text.as_deref().is_some_and(|s| !s.trim().is_empty());
+    let readable = |t: &&Text| {
+        t.text
+            .as_deref()
+            .is_some_and(|s| !s.trim_matches(is_js_space).is_empty())
+    };
     items
         .iter()
         .filter(readable)
         .find(|t| t.language.as_deref() == Some("en"))
         .or_else(|| items.iter().find(readable))
         .and_then(|t| t.text.as_deref())
-        .map(|s| s.trim().to_owned())
+        .map(|s| s.trim_matches(is_js_space).to_owned())
         .unwrap_or_default()
 }
 fn instant(seconds: Option<i64>) -> Result<Option<String>, io::Error> {
@@ -110,11 +118,33 @@ fn unique(items: impl Iterator<Item = String>) -> Vec<String> {
     seen
 }
 
+/// Structs must be JSON objects; serde would also read them as positional arrays.
+fn require_objects(payload: &Value) -> Result<(), io::Error> {
+    let notices = payload.as_array().ok_or_else(invalid)?;
+    for notice in notices {
+        let notice = notice.as_object().ok_or_else(invalid)?;
+        for key in [
+            "header_text",
+            "description_text",
+            "informed_entity",
+            "active_period",
+        ] {
+            if let Some(items) = notice.get(key).and_then(Value::as_array)
+                && !items.iter().all(Value::is_object)
+            {
+                return Err(invalid());
+            }
+        }
+    }
+    Ok(())
+}
+
 pub fn normalize(payload: Value) -> Result<Value, io::Error> {
+    require_objects(&payload)?;
     let notices: Vec<Notice> = serde_json::from_value(payload).map_err(|_| invalid())?;
     let mut alerts = Vec::new();
     for notice in notices {
-        let id = notice.uuid.trim();
+        let id = notice.uuid.trim_matches(is_js_space);
         let title = pick(&notice.header_text);
         if id.is_empty() || title.is_empty() {
             return Err(invalid());
@@ -132,13 +162,18 @@ pub fn normalize(payload: Value) -> Result<Value, io::Error> {
                 clean(&entity.trip_id)?,
             ));
         }
+        // An entity naming no route, stop or trip covers the whole operator.
+        let whole_operator = entities
+            .iter()
+            .any(|(route, stop, trip)| route.is_empty() && stop.is_empty() && trip.is_empty());
+        let scope: &[_] = if whole_operator { &[] } else { &entities };
         let routes = unique(
-            entities
+            scope
                 .iter()
                 .filter(|(route, _, _)| !route.is_empty())
                 .map(|(route, _, _)| route.clone()),
         );
-        let targets: Vec<Value> = entities
+        let targets: Vec<Value> = scope
             .iter()
             .filter(|(route, stop, _)| !route.is_empty() || !stop.is_empty())
             .map(|(route, stop, _)| {
@@ -153,15 +188,14 @@ pub fn normalize(payload: Value) -> Result<Value, io::Error> {
             })
             .collect();
         let trips = unique(
-            entities
+            scope
                 .iter()
                 .filter(|(_, _, trip)| !trip.is_empty())
                 .map(|(_, _, trip)| trip.clone()),
         );
-        let trip_scoped =
-            !entities.is_empty() && entities.iter().all(|(_, _, trip)| !trip.is_empty());
+        let trip_scoped = !scope.is_empty() && scope.iter().all(|(_, _, trip)| !trip.is_empty());
         let unresolved_trips = super::unrouted_trips::has_unrouted_trip(
-            entities
+            scope
                 .iter()
                 .map(|(route, _, trip)| (Some(trip.as_str()), Some(route.as_str()))),
         );

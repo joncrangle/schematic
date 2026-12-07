@@ -2176,7 +2176,7 @@
           "active_period": [
             {
               "id": 9,
-              "start": 1796669340,
+              "start": 1796600100,
               "end": null
             }
           ]
@@ -2202,7 +2202,7 @@
             "tripScoped": false,
             "effect": "STOP_MOVED",
             "activePeriod": {
-              "start": "2026-12-07T18:49:00.000Z"
+              "start": "2026-12-06T23:35:00.000Z"
             }
           }
         ],
@@ -2505,6 +2505,91 @@
             "activePeriod": {
               "end": "2026-12-08T03:20:00.000Z"
             }
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "Simplify trims JavaScript whitespace from ids, headers and tokens",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "\ufeffb\u00a0",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "\u3000Closed\ufeff",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [
+            {
+              "route_id": "\ufeff",
+              "stop_id": " S1 "
+            }
+          ],
+          "active_period": []
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "b",
+            "title": "Closed",
+            "routes": [],
+            "targets": [
+              {
+                "stopId": "S1"
+              }
+            ],
+            "tripIds": [],
+            "tripScoped": false,
+            "effect": "UNKNOWN_EFFECT",
+            "activePeriod": {}
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "Simplify entity naming nothing widens the notice to the whole operator",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "c",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Network notice",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [
+            {
+              "agency_id": "1"
+            },
+            {
+              "route_id": "7",
+              "stop_id": "S1",
+              "trip_id": "T1"
+            }
+          ],
+          "active_period": [],
+          "effect": 2
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "c",
+            "title": "Network notice",
+            "routes": [],
+            "targets": [],
+            "tripIds": [],
+            "tripScoped": false,
+            "effect": "REDUCED_SERVICE",
+            "activePeriod": {}
           }
         ],
         "partial": false
@@ -3394,6 +3479,64 @@
           "informed_entity": {
             "stop_id": "S1"
           },
+          "active_period": []
+        }
+      ]
+    },
+    {
+      "name": "Simplify header of only a byte order mark",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "a",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "\ufeff",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [],
+          "active_period": []
+        }
+      ]
+    },
+    {
+      "name": "Simplify token beyond the exact integer range",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "a",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Closed",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [
+            {
+              "route_id": 9007199254740993
+            }
+          ],
+          "active_period": []
+        }
+      ]
+    },
+    {
+      "name": "Simplify entity written as a positional array",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "a",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Closed",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [["7", "S1", "T1"]],
           "active_period": []
         }
       ]

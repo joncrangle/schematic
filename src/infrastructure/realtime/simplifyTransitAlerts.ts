@@ -72,11 +72,16 @@ export function normalizeSimplifyTransitAlerts(payload: unknown) {
     const title = pick(notice.header_text);
     if (!id || !title) throw new Error("Unreadable advisory");
     const description = pick(notice.description_text);
-    const entities = notice.informed_entity.map((entity) => ({
+    const published = notice.informed_entity.map((entity) => ({
       routeId: clean(entity.route_id),
       stopId: clean(entity.stop_id),
       tripId: clean(entity.trip_id),
     }));
+    // An entity naming no route, stop or trip covers the whole operator.
+    const wholeOperator = published.some(
+      (entity) => !entity.routeId && !entity.stopId && !entity.tripId,
+    );
+    const entities = wholeOperator ? [] : published;
     const routes = [
       ...new Set(entities.flatMap((entity) => (entity.routeId ? [entity.routeId] : []))),
     ];
