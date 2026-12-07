@@ -1648,6 +1648,43 @@
     ]
   },
   {
+    "id": "flixbus-us-golden-empire-transit-bakersfield",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Bakersfield",
+        "stationId": "bakersfield"
+      },
+      {
+        "agencyId": "golden-empire-transit",
+        "stationName": "Truxtun @ Amtrak",
+        "feedStopIds": [
+          "632",
+          "633"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-golden-empire-transit-mckee",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Bakersfield (McKee Park & Ride)",
+        "feedStopIds": [
+          "befe6ebf-6b18-4bb4-9d5e-cf0677733340"
+        ]
+      },
+      {
+        "agencyId": "golden-empire-transit",
+        "stationName": "McKee @ Kern Delta Park & Ride",
+        "feedStopIds": [
+          "1004"
+        ]
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-iowa-city-transit-courtstreettransportationcenter",
     "endpoints": [
       {

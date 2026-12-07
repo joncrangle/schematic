@@ -1,0 +1,220 @@
+{
+  "id": "golden-empire-transit",
+  "name": "Golden Empire Transit",
+  "shortName": "GET",
+  "serviceArea": "Bakersfield, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 35.2959,
+      "maxLat": 35.372029,
+      "minLon": -119.1206,
+      "maxLon": -118.9469
+    },
+    {
+      "minLat": 35.372029,
+      "maxLat": 35.372229,
+      "minLon": -119.1206,
+      "maxLon": -119.009954
+    },
+    {
+      "minLat": 35.372029,
+      "maxLat": 35.372229,
+      "minLon": -119.009754,
+      "maxLon": -118.9469
+    },
+    {
+      "minLat": 35.372229,
+      "maxLat": 35.4123,
+      "minLon": -119.1206,
+      "maxLon": -118.9469
+    },
+    {
+      "minLat": 35.2667,
+      "maxLat": 35.273915,
+      "minLon": -119.146,
+      "maxLon": -118.9138
+    },
+    {
+      "minLat": 35.273915,
+      "maxLat": 35.274115,
+      "minLon": -119.146,
+      "maxLon": -119.022932
+    },
+    {
+      "minLat": 35.273915,
+      "maxLat": 35.274115,
+      "minLon": -119.022732,
+      "maxLon": -118.9138
+    },
+    {
+      "minLat": 35.274115,
+      "maxLat": 35.372029,
+      "minLon": -119.146,
+      "maxLon": -118.9138
+    },
+    {
+      "minLat": 35.372029,
+      "maxLat": 35.372229,
+      "minLon": -119.146,
+      "maxLon": -119.009954
+    },
+    {
+      "minLat": 35.372029,
+      "maxLat": 35.372229,
+      "minLon": -119.009754,
+      "maxLon": -118.9138
+    },
+    {
+      "minLat": 35.372229,
+      "maxLat": 35.4471,
+      "minLon": -119.146,
+      "maxLon": -118.9138
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Center",
+      "lat": 35.378898,
+      "lon": -119.019915
+    },
+    {
+      "name": "Southwest Transit Center",
+      "lat": 35.337399,
+      "lon": -119.038338
+    },
+    {
+      "name": "Bakersfield College",
+      "lat": 35.411414,
+      "lon": -118.971773
+    }
+  ],
+  "popularSurfaceRoutes": ["21", "22", "41", "42", "43", "44", "45", "46"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Golden Empire Transit District",
+    "url": "https://www.getbus.org/",
+    "license": "Published by Golden Empire Transit District and delivered through Connexionz. The district's terms of use restrict automated extraction of its website; no open-data licence was found for its GTFS and real-time feeds, so attribution is best-effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "excludedRouteIds": ["99"],
+    "feeds": [
+      {
+        "name": "Golden Empire Transit GTFS",
+        "url": "https://get.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "golden-empire-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#006C40",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://get.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://get.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://get.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "json",
+      "url": "https://api.prod.simplifytransit.com/public/alerts/goldenempiretransit",
+      "parser": "simplify-transit-alerts",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://get.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["21", "22", "42", "43", "44", "61", "82"],
+    "rules": [
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "DETOUR",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE",
+            "STOP_MOVED"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

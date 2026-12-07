@@ -47,4 +47,6 @@ pub mod municipal_news;
 
 pub mod hubup_alerts;
 
+pub mod simplify_transit_alerts;
+
 pub mod incident_boards;

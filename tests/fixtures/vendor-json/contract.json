@@ -2101,6 +2101,499 @@
           }
         ]
       }
+    },
+    {
+      "name": "Simplify empty board",
+      "parser": "simplify-transit-alerts",
+      "payload": [],
+      "expected": {
+        "alerts": [],
+        "partial": false
+      }
+    },
+    {
+      "name": "Simplify stop closure prefers English and keeps an open period",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "00000000-0000-4000-8000-000000000001",
+          "severityLevel": 3,
+          "cause": 10,
+          "effect": 9,
+          "status": "active",
+          "timezone": "America/Los_Angeles",
+          "feedAgencyId": "1",
+          "url": [],
+          "images": [],
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Paradas cerradas",
+              "language": "es"
+            },
+            {
+              "id": 2,
+              "text": "Route 7 stops closed due to construction",
+              "language": "en"
+            }
+          ],
+          "description_text": [
+            {
+              "id": 3,
+              "text": "Paradas cerradas:\n- Parada 11",
+              "language": "es"
+            },
+            {
+              "id": 4,
+              "text": "The following stops are closed:\n- Stop 11\n- Stop 12\n",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [
+            {
+              "id": 1,
+              "agency_id": null,
+              "stop_id": "S11",
+              "route_id": null,
+              "trip_id": null,
+              "schedule_relationship": 0,
+              "stop_name": "Sample & First",
+              "stop_code": "11",
+              "routeIdsRelatedToStop": ["7"]
+            },
+            {
+              "id": 2,
+              "agency_id": null,
+              "stop_id": "S12",
+              "route_id": null,
+              "trip_id": null,
+              "schedule_relationship": 0,
+              "stop_name": "Sample & Second",
+              "stop_code": "12",
+              "routeIdsRelatedToStop": ["7"]
+            }
+          ],
+          "active_period": [
+            {
+              "id": 9,
+              "start": 1796600100,
+              "end": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "title": "Route 7 stops closed due to construction",
+            "description": "The following stops are closed:\n- Stop 11\n- Stop 12",
+            "routes": [],
+            "targets": [
+              {
+                "stopId": "S11"
+              },
+              {
+                "stopId": "S12"
+              }
+            ],
+            "tripIds": [],
+            "severity": "WARNING",
+            "tripScoped": false,
+            "effect": "STOP_MOVED",
+            "activePeriod": {
+              "start": "2026-12-06T23:35:00.000Z"
+            }
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "Simplify route detour falls back to the first readable language and splits periods",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "00000000-0000-4000-8000-000000000002",
+          "severityLevel": 4,
+          "effect": 4,
+          "header_text": [
+            {
+              "id": 5,
+              "text": "",
+              "language": "fr"
+            },
+            {
+              "id": 6,
+              "text": "Detour sample",
+              "language": "pa"
+            }
+          ],
+          "description_text": null,
+          "informed_entity": [
+            {
+              "route_id": "7",
+              "stop_id": null,
+              "trip_id": null
+            },
+            {
+              "route_id": 7,
+              "stop_id": null,
+              "trip_id": null
+            }
+          ],
+          "active_period": [
+            {
+              "start": 1796600000,
+              "end": 1796700000
+            },
+            {
+              "start": 1796800000,
+              "end": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "00000000-0000-4000-8000-000000000002:0",
+            "title": "Detour sample",
+            "routes": ["7"],
+            "targets": [
+              {
+                "routeId": "7"
+              },
+              {
+                "routeId": "7"
+              }
+            ],
+            "tripIds": [],
+            "severity": "SEVERE",
+            "tripScoped": false,
+            "effect": "DETOUR",
+            "activePeriod": {
+              "start": "2026-12-06T23:33:20.000Z",
+              "end": "2026-12-08T03:20:00.000Z"
+            }
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000002:1",
+            "title": "Detour sample",
+            "routes": ["7"],
+            "targets": [
+              {
+                "routeId": "7"
+              },
+              {
+                "routeId": "7"
+              }
+            ],
+            "tripIds": [],
+            "severity": "SEVERE",
+            "tripScoped": false,
+            "effect": "DETOUR",
+            "activePeriod": {
+              "start": "2026-12-09T07:06:40.000Z"
+            }
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "Simplify trip cancellation with no route is marked",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "00000000-0000-4000-8000-000000000003",
+          "severityLevel": 9,
+          "effect": 1,
+          "header_text": [
+            {
+              "id": 7,
+              "text": "Trip cancelled",
+              "language": "en"
+            }
+          ],
+          "description_text": [],
+          "informed_entity": [
+            {
+              "route_id": null,
+              "stop_id": null,
+              "trip_id": "T1"
+            }
+          ],
+          "active_period": []
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "00000000-0000-4000-8000-000000000003",
+            "title": "Trip cancelled",
+            "routes": [],
+            "targets": [],
+            "tripIds": ["T1"],
+            "tripScoped": true,
+            "unresolvedTrips": true,
+            "effect": "NO_SERVICE",
+            "activePeriod": {}
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "Simplify unset and unrecognised effects read as unknown",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "00000000-0000-4000-8000-000000000004",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Notice",
+              "language": "en"
+            }
+          ],
+          "description_text": [],
+          "informed_entity": [
+            {
+              "route_id": "7",
+              "stop_id": null,
+              "trip_id": null
+            }
+          ],
+          "active_period": []
+        },
+        {
+          "uuid": "00000000-0000-4000-8000-000000000005",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Notice",
+              "language": "en"
+            }
+          ],
+          "description_text": [],
+          "informed_entity": [
+            {
+              "route_id": "7",
+              "stop_id": null,
+              "trip_id": null
+            }
+          ],
+          "active_period": [],
+          "effect": 0
+        },
+        {
+          "uuid": "00000000-0000-4000-8000-000000000006",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Notice",
+              "language": "en"
+            }
+          ],
+          "description_text": [],
+          "informed_entity": [
+            {
+              "route_id": "7",
+              "stop_id": null,
+              "trip_id": null
+            }
+          ],
+          "active_period": [],
+          "effect": 12
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "00000000-0000-4000-8000-000000000004",
+            "title": "Notice",
+            "routes": ["7"],
+            "targets": [
+              {
+                "routeId": "7"
+              }
+            ],
+            "tripIds": [],
+            "tripScoped": false,
+            "effect": "UNKNOWN_EFFECT",
+            "activePeriod": {}
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "title": "Notice",
+            "routes": ["7"],
+            "targets": [
+              {
+                "routeId": "7"
+              }
+            ],
+            "tripIds": [],
+            "tripScoped": false,
+            "effect": "UNKNOWN_EFFECT",
+            "activePeriod": {}
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000006",
+            "title": "Notice",
+            "routes": ["7"],
+            "targets": [
+              {
+                "routeId": "7"
+              }
+            ],
+            "tripIds": [],
+            "tripScoped": false,
+            "effect": "UNKNOWN_EFFECT",
+            "activePeriod": {}
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "Simplify omitted period bounds and text keys read as open and blank",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "00000000-0000-4000-8000-000000000007",
+          "effect": 2,
+          "header_text": [
+            {
+              "language": "en",
+              "text": "Reduced service"
+            }
+          ],
+          "description_text": [
+            {
+              "language": "en"
+            }
+          ],
+          "informed_entity": [
+            {
+              "route_id": 7.0,
+              "stop_id": null,
+              "trip_id": null
+            }
+          ],
+          "active_period": [
+            {
+              "end": 1796700000
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "00000000-0000-4000-8000-000000000007",
+            "title": "Reduced service",
+            "routes": ["7"],
+            "targets": [
+              {
+                "routeId": "7"
+              }
+            ],
+            "tripIds": [],
+            "tripScoped": false,
+            "effect": "REDUCED_SERVICE",
+            "activePeriod": {
+              "end": "2026-12-08T03:20:00.000Z"
+            }
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "Simplify trims JavaScript whitespace from ids, headers and tokens",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "\ufeffb\u00a0",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "\u3000Closed\ufeff",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [
+            {
+              "route_id": "\ufeff",
+              "stop_id": " S1 "
+            }
+          ],
+          "active_period": []
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "b",
+            "title": "Closed",
+            "routes": [],
+            "targets": [
+              {
+                "stopId": "S1"
+              }
+            ],
+            "tripIds": [],
+            "tripScoped": false,
+            "effect": "UNKNOWN_EFFECT",
+            "activePeriod": {}
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "Simplify entity naming nothing widens the notice to the whole operator",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "c",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Network notice",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [
+            {
+              "agency_id": "1"
+            },
+            {
+              "route_id": "7",
+              "stop_id": "S1",
+              "trip_id": "T1"
+            }
+          ],
+          "active_period": [],
+          "effect": 2
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "c",
+            "title": "Network notice",
+            "routes": [],
+            "targets": [],
+            "tripIds": [],
+            "tripScoped": false,
+            "effect": "REDUCED_SERVICE",
+            "activePeriod": {}
+          }
+        ],
+        "partial": false
+      }
     }
   ],
   "invalid": [
@@ -2857,6 +3350,196 @@
       "payload": {
         "content": "<div class=\"collapsible-item panel\" id=\"Same\"><div class=\"collapsible-item-heading\"><h4 class=\"collapsible-item-title\"><a href=\"#c\"><span class=\"icon\">&nbsp;</span></a> <a href=\"#c\">One</a></h4></div><div class=\"collapsible-item-collapse\"><div class=\"collapsible-item-body\"><p>1</p></div></div></div><div class=\"collapsible-item panel\" id=\"Same\"><div class=\"collapsible-item-heading\"><h4 class=\"collapsible-item-title\"><a href=\"#c\"><span class=\"icon\">&nbsp;</span></a> <a href=\"#c\">Two</a></h4></div><div class=\"collapsible-item-collapse\"><div class=\"collapsible-item-body\"><p>2</p></div></div></div>"
       }
+    },
+    {
+      "name": "Simplify board is not an array",
+      "parser": "simplify-transit-alerts",
+      "payload": {
+        "alerts": []
+      }
+    },
+    {
+      "name": "Simplify notice without readable header",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "a",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "  ",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [],
+          "active_period": []
+        }
+      ]
+    },
+    {
+      "name": "Simplify notice without identity",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": " ",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Closed",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [],
+          "active_period": []
+        }
+      ]
+    },
+    {
+      "name": "Simplify reversed period",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "a",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Closed",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [],
+          "active_period": [
+            {
+              "start": 1796700000,
+              "end": 1796600000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Simplify fractional period",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "a",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Closed",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [],
+          "active_period": [
+            {
+              "start": 1796600000.5,
+              "end": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Simplify negative period",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "a",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Closed",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [],
+          "active_period": [
+            {
+              "start": -1,
+              "end": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Simplify entity without a notice list",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "a",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Closed",
+              "language": "en"
+            }
+          ],
+          "informed_entity": {
+            "stop_id": "S1"
+          },
+          "active_period": []
+        }
+      ]
+    },
+    {
+      "name": "Simplify header of only a byte order mark",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "a",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "\ufeff",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [],
+          "active_period": []
+        }
+      ]
+    },
+    {
+      "name": "Simplify token beyond the exact integer range",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "a",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Closed",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [
+            {
+              "route_id": 9007199254740993
+            }
+          ],
+          "active_period": []
+        }
+      ]
+    },
+    {
+      "name": "Simplify entity written as a positional array",
+      "parser": "simplify-transit-alerts",
+      "payload": [
+        {
+          "uuid": "a",
+          "header_text": [
+            {
+              "id": 1,
+              "text": "Closed",
+              "language": "en"
+            }
+          ],
+          "informed_entity": [["7", "S1", "T1"]],
+          "active_period": []
+        }
+      ]
     }
   ]
 }
