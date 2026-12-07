@@ -131,10 +131,9 @@ export function writeAlertIdentityArtifacts(options: {
     agencies: {
       ...options.catalog.agencies,
       [options.agencyId]: {
-        // A feed host can repackage the same content into different zip bytes, so
-        // the archive hash moves while the identities do not; keep the hash that
-        // produced these identities until they change.
-        sourceHash: published?.generation === generation ? published.sourceHash : options.sourceHash,
+        // Keep the hash that produced these identities; a repackaged zip alone must not move it.
+        sourceHash:
+          published?.generation === generation ? published.sourceHash : options.sourceHash,
         generation,
         ...reference,
       },
