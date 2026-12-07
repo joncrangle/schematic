@@ -458,9 +458,9 @@
       "y": 1050,
       "lines": ["802", "805", "807"],
       "label": {
-        "x": 950,
-        "y": 1082,
-        "anchor": "middle"
+        "x": 978,
+        "y": 1075,
+        "anchor": "start"
       },
       "terminal": true
     },
