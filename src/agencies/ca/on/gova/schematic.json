@@ -949,7 +949,8 @@
       "lon": -80.94659,
       "lines": ["11", "12", "1N", "20"],
       "platformIds": ["6935", "6940"],
-      "departureRouteIds": ["102", "103", "12", "1N", "20", "22", "23"]
+      "departureRouteIds": ["102", "103", "11", "12", "1N", "20", "22", "23"],
+      "departureStopIds": ["6590"]
     },
     {
       "id": "notre-dame-square",
@@ -991,5 +992,8 @@
       "platformIds": ["5830"],
       "departureRouteIds": ["14", "1S", "28", "29"]
     }
-  ]
+  ],
+  "departureStopAliases": {
+    "id:6590": "new-sudbury-hub"
+  }
 }

@@ -893,7 +893,8 @@
       "lon": -79.711695,
       "lines": ["14", "3"],
       "platformIds": ["488", "531", "723"],
-      "departureRouteIds": ["14", "14A"]
+      "departureRouteIds": ["14", "14A", "3"],
+      "departureStopIds": ["333"]
     },
     {
       "id": "358",
@@ -1183,5 +1184,8 @@
       "platformIds": ["1121", "1150", "635", "861"],
       "departureRouteIds": ["13", "3", "34", "71", "81A", "81B", "86"]
     }
-  ]
+  ],
+  "departureStopAliases": {
+    "id:333": "bronte-village"
+  }
 }

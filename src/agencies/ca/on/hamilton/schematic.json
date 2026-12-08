@@ -67,15 +67,15 @@
           "y": 160
         },
         {
-          "x": 760,
+          "x": 720,
           "y": 160
         },
         {
-          "x": 760,
-          "y": 260
+          "x": 720,
+          "y": 280
         },
         {
-          "x": 700,
+          "x": 680,
           "y": 320
         },
         {
@@ -110,7 +110,7 @@
           "y": 260
         },
         {
-          "x": 900,
+          "x": 620,
           "y": 260
         }
       ]
@@ -140,8 +140,12 @@
       "color": "#FF0000",
       "points": [
         {
-          "x": 480,
+          "x": 510,
           "y": 50
+        },
+        {
+          "x": 510,
+          "y": 290
         },
         {
           "x": 480,
@@ -399,7 +403,7 @@
       "name": "King at Wentworth",
       "x": 760,
       "y": 260,
-      "lines": ["01", "02", "05", "10"],
+      "lines": ["01", "10"],
       "accessible": true,
       "label": {
         "x": 785,
@@ -428,7 +432,7 @@
       "name": "Eastgate Square",
       "x": 900,
       "y": 260,
-      "lines": ["01", "05", "10", "55"],
+      "lines": ["01", "10", "55"],
       "accessible": true,
       "terminal": true,
       "label": {
@@ -498,13 +502,13 @@
     {
       "id": "pier-8",
       "name": "Pier 8",
-      "x": 480,
+      "x": 510,
       "y": 50,
       "lines": ["20"],
       "accessible": true,
       "terminal": true,
       "label": {
-        "x": 480,
+        "x": 510,
         "y": 30,
         "rot": 0,
         "anchor": "middle"
@@ -513,12 +517,12 @@
     {
       "id": "west-harbour-go",
       "name": "West Harbour GO Station",
-      "x": 480,
+      "x": 510,
       "y": 130,
       "lines": ["20"],
       "accessible": true,
       "label": {
-        "x": 500,
+        "x": 530,
         "y": 135,
         "rot": 0,
         "anchor": "start"
@@ -735,12 +739,10 @@
       "king-at-wentworth",
       "eastgate-square"
     ],
-    "02": ["bell-manor-loop", "king-at-wentworth", "james-at-jackson", "hamilton-go-centre"],
+    "02": ["bell-manor-loop", "james-at-jackson", "hamilton-go-centre"],
     "05": [
-      "eastgate-square",
-      "king-at-wentworth",
-      "frank-a-cooke-terminal",
       "king-at-john",
+      "frank-a-cooke-terminal",
       "king-at-queen",
       "king-at-dundurn",
       "main-at-longwood",
@@ -752,8 +754,8 @@
       "main-at-longwood",
       "king-at-dundurn",
       "king-at-queen",
-      "king-at-john",
       "frank-a-cooke-terminal",
+      "king-at-john",
       "king-at-wentworth",
       "eastgate-square"
     ],
@@ -1020,7 +1022,7 @@
       "name": "King at Wentworth",
       "lat": 43.252129,
       "lon": -79.848829,
-      "lines": ["01", "02", "05", "10"],
+      "lines": ["01", "10"],
       "platformIds": ["1951"],
       "departureRouteIds": ["01", "10"]
     },
@@ -1176,7 +1178,7 @@
       "name": "Eastgate Square",
       "lat": 43.2287392,
       "lon": -79.7656178,
-      "lines": ["01", "05", "10", "55"],
+      "lines": ["01", "10", "55"],
       "platformIds": ["1399", "1400", "1402", "1403", "1405", "2489"],
       "departureRouteIds": [
         "01",

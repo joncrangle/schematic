@@ -418,14 +418,14 @@
     {
       "id": "king-university",
       "name": "King/University",
-      "x": 546,
-      "y": 355,
+      "x": 586,
+      "y": 315,
       "lines": ["202"],
       "accessible": false,
       "terminal": false,
       "label": {
-        "x": 575,
-        "y": 355,
+        "x": 615,
+        "y": 315,
         "rot": 0,
         "anchor": "start"
       }
@@ -731,7 +731,9 @@
     "Sportsworld Station - Southbound": "sportsworld",
     "Sportsworld Station - Northbound": "sportsworld",
     "Cambridge Centre Station": "cambridge-centre",
-    "Ainslie Terminal": "ainslie-terminal"
+    "Ainslie Terminal": "ainslie-terminal",
+    "Central Station": "central",
+    "University Of Waterloo Station": "university-waterloo"
   },
   "stationIndex": [
     {
@@ -800,11 +802,11 @@
       "id": "central",
       "schematicId": "central",
       "name": "Central Station",
-      "lat": 43.452895387,
-      "lon": -80.49867507,
+      "lat": 43.453194,
+      "lon": -80.498148,
       "lines": ["8", "ion"],
-      "platformIds": ["6009", "6115"],
-      "departureRouteIds": ["301"]
+      "platformIds": ["1474", "1893", "1901", "3226", "6009", "6115"],
+      "departureRouteIds": ["20", "204", "301", "34", "35", "6", "7", "8", "91"]
     },
     {
       "id": "place_CCD",
@@ -1024,11 +1026,11 @@
       "id": "university-waterloo",
       "schematicId": "university-waterloo",
       "name": "University of Waterloo Station",
-      "lat": 43.473352503,
-      "lon": -80.54140163,
+      "lat": 43.47445,
+      "lon": -80.539427,
       "lines": ["201", "ion"],
-      "platformIds": ["6004", "6120"],
-      "departureRouteIds": ["301"]
+      "platformIds": ["1078", "1223", "1260", "1262", "1264", "6004", "6120"],
+      "departureRouteIds": ["13", "19", "201", "30", "301", "31", "9", "91"]
     },
     {
       "id": "university-college",
