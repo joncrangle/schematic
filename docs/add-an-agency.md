@@ -67,6 +67,23 @@ gate, and no agency is admitted that way today.
   server-side. Never disable TLS validation. When an upstream blocks Cloudflare
   egress, add its parser to the alert-feed daemon and proxy it (see
   [proxy-backed alert sources](agency-reference/alert-sources.md#proxy-backed-alert-sources)).
+- **Read-only POST.** A source that answers only to POST is admissible when
+  every condition holds:
+  - It is a read-only query, such as stop estimates, schedules, or advisories,
+    that the operator's public rider page sends for anonymous visitors. Never
+    use a request that creates or changes anything: feedback forms, accounts,
+    trip-planner profiles, or payments.
+  - It needs nothing beyond what any anonymous visitor receives. A session
+    cookie or anti-forgery token issued with the public page may be fetched per
+    session and held in memory only. Never sign in. Never solve, replay, or
+    route around a CAPTCHA, WAF, or bot challenge; when one appears, defer the
+    agency with dated evidence.
+  - The endpoint and body fields match what the rider page sends and are
+    recorded in the implementation issue. Session values are never logged,
+    committed, or written to disk.
+  - It is fetched server-side, cached, and polled no faster than an equivalent
+    GET feed.
+  - The operator's terms do not explicitly refuse automated use.
 - **Alerts.** Never show a false all-clear. When the operator publishes
   advisories on a channel Core can't decode, including a rider-facing web page,
   that agency's implementation issue builds the generic Core adapter. Reconcile
