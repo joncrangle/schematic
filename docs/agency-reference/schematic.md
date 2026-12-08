@@ -148,25 +148,23 @@ exhibits one, and keep the station's `lines` true to where the line stops.
 - **Shared corridor with pass-through lines.** Where loops or radial routes
   leave and return on one street, draw the lines on top of each other and list
   on each station only the lines that stop there. The rider reads the node as
-  a stop and the shared ink as the street. Separate lanes are worth drawing
-  only for one or two lines past a station they skip, which is what the
-  Kingston, Oakville and GRT redraws did. North Bay, Corvallis Transit and
-  Clearwater stay shared: every route runs the trunk, and a lane per route
+  a stop and the shared ink as the street. Give a line its own lane only when
+  one or two lines run past a station they skip. When lines share a run, order
+  `lines` so each one stays visible somewhere. North Bay, Corvallis Transit
+  and Clearwater stay shared: every route runs the trunk, and a lane per route
   would bury the stations they serve. `bun run agency:check` accepts this
   because a station both lines serve explains the run.
-- **Directions that visit adjacent stations in different orders.** A line has
-  one `sequences` entry, read as the same order in both directions, and its
-  stations follow its drawn path. A service that calls at B before A in one
-  direction and A before B in the other, as a downtown one-way loop does,
-  can't be shown without drawing the line twice. Fredericton 13S calls at
-  Kings Place before City Hall in both directions, so the trunk keeps the
-  order of the street, and both stations list the line. RYDE Racine 7 shows
-  Regency Mall and Target in outbound order for the same reason.
+- **Order that holds in both directions.** A line has one `sequences` entry,
+  read in either direction, and its stations follow its drawn path. A service
+  that calls at B before A in both directions, as a downtown one-way loop
+  does, can't be shown without drawing the line twice. Fredericton 13S calls
+  at Kings Place before City Hall both ways, so the trunk keeps the order of
+  the street, and both stations list the line. RYDE Racine 7 calls at Target
+  before Regency Mall both ways, and the trunk keeps the outbound order.
 - **Through-running branches.** A branch drawn to its junction (Metro-North
-  New Canaan, Danbury and Waterbury; the LIRR branches' city end) leaves the
-  shared trunk to the trunk's own line. The trunk's stations don't list the
-  branch, but their cards still show its departures through
-  `departureRouteIds`.
+  New Canaan and Danbury; the LIRR branches' city end) leaves the shared trunk
+  to the trunk's own line. The trunk's stations don't list the branch, but
+  their cards still show its departures through `departureRouteIds`.
 
 ## Cartography rules
 

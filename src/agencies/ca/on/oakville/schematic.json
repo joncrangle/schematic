@@ -460,8 +460,8 @@
       "lines": ["6", "13"],
       "accessible": true,
       "label": {
-        "x": 623.26,
-        "y": 988.7,
+        "x": 618,
+        "y": 1008,
         "rot": 0,
         "anchor": "end"
       }
