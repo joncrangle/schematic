@@ -32,11 +32,11 @@
           "y": 1170
         },
         {
-          "x": 1380,
+          "x": 1220,
           "y": 1170
         },
         {
-          "x": 1480,
+          "x": 1320,
           "y": 1270
         },
         {
@@ -306,8 +306,12 @@
           "y": 1028
         },
         {
-          "x": 910,
+          "x": 1042,
           "y": 1028
+        },
+        {
+          "x": 1130,
+          "y": 940
         },
         {
           "x": 1130,
@@ -542,12 +546,12 @@
       "name": "Floral Park",
       "x": 1130,
       "y": 940,
-      "lines": ["2"],
+      "lines": ["2", "10"],
       "label": {
-        "x": 1130,
-        "y": 905,
-        "anchor": "middle",
-        "rot": 0
+        "x": 1145,
+        "y": 968,
+        "rot": 0,
+        "anchor": "start"
       }
     },
     {
@@ -689,12 +693,12 @@
       "name": "Lynbrook",
       "x": 1320,
       "y": 1270,
-      "lines": ["6"],
+      "lines": ["1", "6"],
       "label": {
-        "x": 1320,
-        "y": 1235,
-        "anchor": "middle",
-        "rot": 0
+        "x": 1345,
+        "y": 1245,
+        "rot": 0,
+        "anchor": "start"
       }
     },
     {
@@ -718,10 +722,10 @@
       "y": 1270,
       "lines": ["1"],
       "label": {
-        "x": 1452,
-        "y": 1270,
-        "anchor": "end",
-        "rot": 0
+        "x": 1480,
+        "y": 1235,
+        "rot": 0,
+        "anchor": "middle"
       }
     },
     {
@@ -830,7 +834,7 @@
     {
       "line": "2",
       "num": "HEM",
-      "x": 1240,
+      "x": 1340,
       "y": 974,
       "color": "#CE8E00",
       "textColor": "#000000"
@@ -909,6 +913,7 @@
       "grand-central-madison",
       "forest-hills",
       "jamaica",
+      "lynbrook",
       "rockville-centre",
       "freeport",
       "babylon"
@@ -933,7 +938,15 @@
       "great-neck",
       "port-washington"
     ],
-    "10": ["jamaica", "mineola", "hicksville", "huntington", "stony-brook", "port-jefferson"],
+    "10": [
+      "jamaica",
+      "floral-park",
+      "mineola",
+      "hicksville",
+      "huntington",
+      "stony-brook",
+      "port-jefferson"
+    ],
     "12": ["atlantic-terminal", "nostrand-avenue", "east-new-york", "jamaica"]
   },
   "stationAliases": {
@@ -1038,7 +1051,7 @@
       "name": "Floral Park",
       "lat": 40.72463725,
       "lon": -73.70639714,
-      "lines": ["2"],
+      "lines": ["10", "2"],
       "platformIds": ["63"],
       "departureRouteIds": ["10", "2", "4"]
     },
@@ -1158,7 +1171,7 @@
       "name": "Lynbrook",
       "lat": 40.65605814,
       "lon": -73.67607083,
-      "lines": ["6"],
+      "lines": ["1", "6"],
       "platformIds": ["125"],
       "departureRouteIds": ["1", "6"]
     },

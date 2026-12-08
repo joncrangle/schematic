@@ -110,14 +110,6 @@
           "y": 736
         },
         {
-          "x": 330,
-          "y": 730
-        },
-        {
-          "x": 355,
-          "y": 730
-        },
-        {
           "x": 400,
           "y": 700
         },
@@ -330,36 +322,6 @@
       }
     },
     {
-      "id": "highway-407",
-      "name": "Highway 407",
-      "x": 330,
-      "y": 730,
-      "lines": ["orange"],
-      "accessible": true,
-      "terminal": false,
-      "label": {
-        "x": 330,
-        "y": 744,
-        "rot": 45,
-        "anchor": "start"
-      }
-    },
-    {
-      "id": "pioneer-village",
-      "name": "Pioneer Village",
-      "x": 355,
-      "y": 730,
-      "lines": ["orange"],
-      "accessible": true,
-      "terminal": false,
-      "label": {
-        "x": 355,
-        "y": 744,
-        "rot": 45,
-        "anchor": "start"
-      }
-    },
-    {
       "id": "keele",
       "name": "Keele",
       "x": 400,
@@ -422,13 +384,13 @@
     {
       "id": "cedarland",
       "name": "Cedarland",
-      "x": 660,
+      "x": 700,
       "y": 640,
       "lines": ["purple"],
       "accessible": true,
       "terminal": false,
       "label": {
-        "x": 660,
+        "x": 700,
         "y": 654,
         "rot": 45,
         "anchor": "start"
@@ -437,13 +399,13 @@
     {
       "id": "town-centre",
       "name": "Town Centre",
-      "x": 700,
+      "x": 660,
       "y": 640,
       "lines": ["purple"],
       "accessible": true,
       "terminal": false,
       "label": {
-        "x": 700,
+        "x": 660,
         "y": 654,
         "rot": 45,
         "anchor": "start"
@@ -467,13 +429,13 @@
     {
       "id": "unionville",
       "name": "Unionville",
-      "x": 750,
+      "x": 780,
       "y": 640,
       "lines": ["purple"],
       "accessible": true,
       "terminal": false,
       "label": {
-        "x": 750,
+        "x": 780,
         "y": 654,
         "rot": 45,
         "anchor": "start"
@@ -482,13 +444,13 @@
     {
       "id": "enterprise",
       "name": "Enterprise",
-      "x": 780,
+      "x": 750,
       "y": 640,
       "lines": ["purple"],
       "accessible": true,
       "terminal": false,
       "label": {
-        "x": 780,
+        "x": 750,
         "y": 654,
         "rot": 45,
         "anchor": "start"
@@ -507,21 +469,6 @@
         "y": 654,
         "rot": 45,
         "anchor": "start"
-      }
-    },
-    {
-      "id": "don-mills",
-      "name": "Don Mills",
-      "x": 830,
-      "y": 640,
-      "lines": ["purple"],
-      "accessible": true,
-      "terminal": false,
-      "label": {
-        "x": 830,
-        "y": 626,
-        "rot": 45,
-        "anchor": "end"
       }
     },
     {
@@ -655,20 +602,17 @@
     "purple": [
       "richmond-hill-centre",
       "bayview",
-      "cedarland",
       "town-centre",
+      "cedarland",
       "warden",
-      "unionville",
       "enterprise",
+      "unionville",
       "mccowan",
-      "don-mills",
       "markham",
       "cornell"
     ],
     "orange": [
       "vaughan-metropolitan-centre",
-      "highway-407",
-      "pioneer-village",
       "keele",
       "dufferin",
       "bathurst",
@@ -685,16 +629,13 @@
     "cornell bus terminal": "cornell",
     "davis dr / highway 404 park & ride": "highway-404",
     "davis dr / leslie st": "leslie",
-    "don mills station": "don-mills",
     "enterprise blvd / andre de grasse st": "enterprise",
     "enterprise blvd / warden av": "warden",
     "finch go bus terminal": "finch",
-    "highway 407 terminal platform 4": "highway-407",
     "highway 7 / keele st": "keele",
     "highway 7 / town centre": "town-centre",
     "highway 7 / warden av": "warden",
     "hwy 7 / bayview": "bayview",
-    "hwy 7 / leslie": "leslie",
     "hwy 7 / main markham": "markham",
     "hwy 7 / mccowan": "mccowan",
     "hwy 7 / wootten": "markham",
@@ -775,16 +716,6 @@
       "departureRouteIds": ["1", "14", "16", "18", "2", "25", "522", "603", "60301", "9"]
     },
     {
-      "id": "don-mills",
-      "schematicId": "don-mills",
-      "name": "Don Mills",
-      "lat": 43.775808,
-      "lon": -79.346338,
-      "lines": ["purple"],
-      "platformIds": ["7405"],
-      "departureRouteIds": ["24", "90", "9002"]
-    },
-    {
       "id": "dufferin",
       "schematicId": "dufferin",
       "name": "Dufferin",
@@ -854,16 +785,6 @@
       "departureRouteIds": ["25", "33", "55", "607"]
     },
     {
-      "id": "highway-407",
-      "schematicId": "highway-407",
-      "name": "Highway 407",
-      "lat": 43.782744,
-      "lon": -79.523259,
-      "lines": ["orange"],
-      "platformIds": ["7200", "7201", "7354"],
-      "departureRouteIds": ["20", "320", "361"]
-    },
-    {
       "id": "keele",
       "schematicId": "keele",
       "name": "Keele",
@@ -880,8 +801,8 @@
       "lat": 44.066012,
       "lon": -79.431627,
       "lines": ["yellow"],
-      "platformIds": ["2002", "9730", "9731", "9851", "9852"],
-      "departureRouteIds": ["33", "50", "55", "56", "603", "60301", "607"]
+      "platformIds": ["2002", "9851", "9852"],
+      "departureRouteIds": ["33", "50", "55", "56", "607"]
     },
     {
       "id": "markham",
@@ -959,16 +880,6 @@
       ]
     },
     {
-      "id": "pioneer-village",
-      "schematicId": "pioneer-village",
-      "name": "Pioneer Village",
-      "lat": 43.77902,
-      "lon": -79.512542,
-      "lines": ["orange"],
-      "platformIds": ["7195", "7196", "7197", "7198", "7199"],
-      "departureRouteIds": ["107", "10702", "165", "20", "3", "96"]
-    },
-    {
       "id": "richmond-hill-centre",
       "schematicId": "richmond-hill-centre",
       "name": "Richmond Hill Centre",
@@ -1023,7 +934,8 @@
       "lon": -79.313954,
       "lines": ["purple"],
       "platformIds": ["4171", "4172"],
-      "departureRouteIds": ["8"]
+      "departureRouteIds": ["60301", "8"],
+      "departureStopIds": ["9744", "9745"]
     },
     {
       "id": "vaughan-metropolitan-centre",
@@ -1055,5 +967,9 @@
       "platformIds": ["9802", "9803"],
       "departureRouteIds": ["601", "96", "98", "9899"]
     }
-  ]
+  ],
+  "departureStopAliases": {
+    "id:9744": "unionville",
+    "id:9745": "unionville"
+  }
 }
