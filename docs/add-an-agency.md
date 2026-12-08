@@ -64,9 +64,12 @@ gate, and no agency is admitted that way today.
 - **Credentials.** Keyed sources work through declared feed auth and deployment
   secrets.
 - **Transport.** Accept an officially published HTTP-only endpoint, fetched
-  server-side. Never disable TLS validation. When an upstream blocks Cloudflare
-  egress, add its parser to the alert-feed daemon and proxy it (see
+  server-side. Never disable TLS validation. When an alert upstream blocks
+  Cloudflare egress, add its parser to the alert-feed daemon and proxy it (see
   [proxy-backed alert sources](agency-reference/alert-sources.md#proxy-backed-alert-sources)).
+  The daemon serves alerts only. A live departure or vehicle feed that blocks
+  Cloudflare egress runs on the self-hosted runtime; record the Workers
+  limitation with dated evidence.
 - **Read-only POST.** A source that answers only to POST is admissible when
   every condition holds:
   - It is a read-only query, such as stop estimates, schedules, or advisories,
@@ -123,8 +126,9 @@ session needs to implement:
 8. `experimental` status.
 
 **Done when** live departures and any published vehicle positions work on
-Cloudflare and self-hosted runtimes (through the daemon when Cloudflare is
-blocked), alerts can't show a false all-clear, the stop-coverage audit passes
+Cloudflare and self-hosted runtimes (alerts go through the daemon when
+Cloudflare is blocked; live data that Cloudflare can't reach is recorded as a
+Workers limitation), alerts can't show a false all-clear, the stop-coverage audit passes
 with existing hubs unchanged, and the interchanges and schematic are in place.
 
 **Wave workflow.** Verify each candidate's live sources in a dated tracking
