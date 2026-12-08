@@ -145,7 +145,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
           fetchAgencyAlerts({
             agencyId: manifest.id,
             sources: alerts ?? [],
-            fetch: pollingFetch(ctx, ctx.fetch, ctx.alertConditionalCache ?? null),
+            fetch: pollingFetch(ctx, ctx.fetch, ctx.alertConditionalCache),
             now: ctx.now,
             locale: ctx.locale ?? manifest.locale,
             timeZone: manifest.timezone,

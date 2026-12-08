@@ -259,3 +259,23 @@ describe("transient upstream failures", () => {
     expect((await fetch("https://budget.test/trips?a=2")).status).toBe(200);
   });
 });
+
+it("reads the shared alert copy when this isolate's own alert fetch fails", async () => {
+  const global = createFakeConditionalCache();
+  vi.stubGlobal("caches", { default: global.cache });
+  const source = { type: "gtfs-rt", url: "https://edge-alerts.example.test/alerts", format: "protobuf", pollIntervalSeconds: 60 } as const;
+  const alertsOnly = async (fetch: typeof globalThis.fetch) => {
+    vi.resetModules();
+    const { makeTestProvider } = await import("../helpers/agency-fixtures");
+    return makeTestProvider({ alerts: [source] }).snapshot!.get({ fetch, now: Date.now });
+  };
+  try {
+    const healthy = vi.fn(async () => new Response(new Uint8Array([10, 5, 10, 3, 50, 46, 48])));
+    expect((await alertsOnly(healthy)).freshness).toBe("live");
+    const failing = vi.fn(async () => new Response("down", { status: 521 }));
+    expect((await alertsOnly(failing)).freshness).toBe("live");
+    expect(failing).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
