@@ -159,16 +159,18 @@ A delay counts when either event states a nonzero `delay`, or its time is not a
 repeat of its own `scheduled_time`. The timetable comparison uses
 `StopTimeEvent.scheduled_time` when published. Otherwise Core reads the published
 [static schedules](topology.md#static-schedule-assets), which this setting
-requires. A missing resolver or unreadable asset fails the trip feed. One
-lookup fetches at most eight schedule shards it does not already hold, because
-each fetch is a platform subrequest and a Workers Free invocation allows 50. A
-board that needs more fails the trip feed with `Static schedule shards are still
-loading` rather than judging only part of it, and the shards already read stay
-held, so the board completes within a few refreshes while the isolate lives.
-The shard cache holds 8 MB, so a board whose judged shards exceed that never
-completes; such a feed needs `scheduled_time` or another mode. A trip with
-no call the timetable can match (an added trip, unknown stop sequences, or a
-newer board than the published assets) stays, so reseed when the operator
+requires. A missing resolver or unreadable asset fails the trip feed. A lookup
+reads each schedule pack its trips need once, and an agency is a handful of
+packs, so a cold isolate judges a whole refresh. A lookup still fetches at most
+24 packs it does not already hold, because each fetch is a platform subrequest
+and a Workers Free invocation allows 50; `deploy:check` keeps every agency
+within that. Past it, the trip feed fails with `Static schedule packs are still
+loading` rather than judging only part of the board, and the packs already read
+stay held, so the board completes on a later refresh. The pack cache holds 8 MB,
+so an agency whose packs exceed that never completes; such a feed needs
+`scheduled_time` or another mode. A trip with no call the timetable can match
+(an added trip, unknown stop sequences, or a newer board than the published
+assets) stays, so reseed when the operator
 publishes a new board. An unmatched call on a trip whose other calls all repeat
 the timetable drops with them. Once the published calendars lapse, timetable
 repeats match nothing and stay too.

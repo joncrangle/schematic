@@ -1,7 +1,14 @@
 import { VersionedAssetReferenceSchema as ArtifactReferenceSchema } from "../staticAssets/versionedAssetReference";
 import * as Schema from "effect/Schema";
 
+/**
+ * Most trip partitions an agency publishes. An agency picks the fewest powers of two that keep
+ * each partition small, so a lookup of a whole feed reads few assets; because every count
+ * divides this one, a trip's partition under any count is its partition here modulo that count.
+ */
 export const ALERT_IDENTITY_BUCKETS = 32;
+/** A trip partition aims under this size, so the few a lookup reads stay cheap to decode. */
+export const ALERT_TRIP_TARGET_BYTES = 64 * 1024;
 export { MAX_STATIC_ASSET_BYTES as MAX_ALERT_IDENTITY_BYTES } from "../staticAssets/versionedAssetReference";
 export const ALERT_IDENTITY_ASSET_ROOT = "/generated/alert-identities";
 const Id = Schema.String.check(Schema.isMinLength(1));
@@ -21,6 +28,8 @@ export const AgencyIdentityArtifactsSchema = Schema.Struct({
       ArtifactReferenceSchema,
     ),
   ),
+  /** Trip partitions the trips fall into, 32 when unstated; empty partitions have no entry. */
+  tripBuckets: Schema.optional(Schema.Literals([1, 2, 4, 8, 16, 32])),
 });
 export const AlertIdentityCatalogSchema = Schema.Struct({
   version: Schema.Literal(1),
@@ -44,10 +53,10 @@ export const TripArtifactSchema = Schema.Struct({
 export type TripArtifact = Schema.Schema.Type<typeof TripArtifactSchema>;
 
 /** Stable partitioning makes a trip lookup read only the required static shards. */
-export function alertTripBucket(tripId: string): number {
+export function alertTripBucket(tripId: string, count: number = ALERT_IDENTITY_BUCKETS): number {
   let hash = 2166136261;
   for (let i = 0; i < tripId.length; i++) hash = Math.imul(hash ^ tripId.charCodeAt(i), 16777619);
-  return (hash >>> 0) % ALERT_IDENTITY_BUCKETS;
+  return (hash >>> 0) % count;
 }
 export function alertIdentityAssetPath(
   agencyId: string,

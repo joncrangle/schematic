@@ -4,7 +4,7 @@ import { gtfsRouteScope, gtfsTopologyRouteId, type GtfsRouteScope } from "../rou
 import type { GtfsProjectionConfig } from "../config";
 import {
   gtfsSeconds,
-  type ScheduleArtifact,
+  type CompiledRoute,
   type ScheduleVariant,
   type ServiceCalendar,
 } from "./artifacts";
@@ -41,7 +41,10 @@ export async function readServiceCalendars(
           type = Number(get("exception_type"));
         if (type !== 1 && type !== 2) throw new Error("Invalid calendar exception");
         const old = services[key] ?? { days: "0000000", exceptions: {} };
-        services[key] = { ...old, exceptions: { ...old.exceptions, [get("date")]: type } };
+        services[key] = {
+          ...old,
+          exceptions: { ...old.exceptions, [get("date")]: type },
+        };
       },
     );
   return services;
@@ -77,11 +80,14 @@ export async function compileGtfsSchedules(
   bytes: readonly Uint8Array[],
   identities?: readonly FeedIdentity[],
   scope?: GtfsRouteScope,
-): Promise<ReadonlyMap<string, ScheduleArtifact>> {
+): Promise<ReadonlyMap<string, CompiledRoute>> {
   const inScope = scope && gtfsRouteScope(scope);
   const routes = new Map<
     string,
-    { services: Record<string, ServiceCalendar>; trips: Record<string, ScheduleVariant[]> }
+    {
+      services: Record<string, ServiceCalendar>;
+      trips: Record<string, ScheduleVariant[]>;
+    }
   >();
   for (const [source, buffer] of bytes.entries()) {
     const archive = readGtfsArchive(buffer, identities?.[source]);
@@ -110,7 +116,10 @@ export async function compileGtfsSchedules(
       if (inScope && !scoped.has(route)) return;
       if (trips.has(id)) throw new Error("Duplicate trip identity within static board");
       if (!services[service]) return;
-      trips.set(id, { route, variant: { service, calls: [], frequencies: [] } });
+      trips.set(id, {
+        route,
+        variant: { service, calls: [], frequencies: [] },
+      });
     });
     await processArchiveCsv(
       archive,
@@ -160,12 +169,5 @@ export async function compileGtfsSchedules(
       routes.set(route, target);
     }
   }
-  return new Map(
-    [...routes]
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([routeId, data]) => [
-        routeId,
-        { version: 1 as const, agencyId: "pending", routeId, bucket: 0, ...data },
-      ]),
-  );
+  return new Map([...routes].sort(([a], [b]) => a.localeCompare(b)));
 }

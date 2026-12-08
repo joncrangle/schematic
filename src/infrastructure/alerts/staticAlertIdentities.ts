@@ -15,6 +15,7 @@ import {
   AlertIdentityCatalogSchema,
   ScopeArtifactSchema,
   TripArtifactSchema,
+  ALERT_IDENTITY_BUCKETS,
   alertIdentityAssetPath,
   alertTripBucket,
 } from "./alertIdentityArtifacts";
@@ -113,7 +114,8 @@ export function createStaticAlertIdentityResolver(options: {
       return Effect.gen(function* () {
         const result = new Map<string, TripRoute>();
         if (!ids.length) return result;
-        const buckets = new Set(ids.map(alertTripBucket));
+        const count = agency().tripBuckets ?? ALERT_IDENTITY_BUCKETS;
+        const buckets = new Set(ids.map((id) => alertTripBucket(id, count)));
         const shards = yield* Effect.forEach(
           [...buckets],
           (bucket) =>
@@ -130,7 +132,7 @@ export function createStaticAlertIdentityResolver(options: {
                   const trips = new Map<string, TripRoute>();
                   for (const [routeId, directionId, tripIds] of data.groups)
                     for (const tripId of tripIds) {
-                      if (alertTripBucket(tripId) !== bucket)
+                      if (alertTripBucket(tripId, count) !== bucket)
                         throw new Error("Invalid trip artifact partition");
                       const old = trips.get(tripId);
                       if (old && (old.routeId !== routeId || old.directionId !== directionId))
@@ -146,7 +148,7 @@ export function createStaticAlertIdentityResolver(options: {
         );
         const byBucket = new Map([...buckets].map((bucket, index) => [bucket, shards[index]!]));
         for (const id of ids) {
-          const trip = byBucket.get(alertTripBucket(id))?.get(id);
+          const trip = byBucket.get(alertTripBucket(id, count))?.get(id);
           if (trip) result.set(id, trip);
         }
         return result;

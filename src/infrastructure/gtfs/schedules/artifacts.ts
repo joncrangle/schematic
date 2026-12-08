@@ -1,7 +1,18 @@
 import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import { VersionedAssetReferenceSchema } from "../../staticAssets/versionedAssetReference";
-export const MAX_SCHEDULE_ASSET_BYTES = 128 * 1024;
+export const MAX_SCHEDULE_ASSET_BYTES = 384 * 1024;
+/**
+ * Most packs one lookup may read cold. Each read is a platform subrequest against the 50 a
+ * Workers Free invocation allows, and upstream fetches and cache operations spend the same.
+ */
+export const MAX_NEW_PACK_READS = 24;
+/**
+ * Most assets a cold refresh may read in all: an agency's schedule packs plus its alert trip
+ * partitions. Upstream fetches and cache operations spent 8 to 12 more of the 50 when measured,
+ * so this leaves room for them and for a second feed.
+ */
+export const MAX_REFRESH_ASSET_READS = 32;
 const Id = Schema.String.check(Schema.isMinLength(1));
 const Seconds = Schema.Int.check(
   Schema.isGreaterThanOrEqualTo(0),
@@ -14,31 +25,71 @@ export const CalendarSchema = Schema.Struct({
   days: Schema.String.check(Schema.isPattern(/^[01]{7}$/)),
   exceptions: Schema.Record(DateId, Schema.Literals([1, 2])),
 });
-export const ScheduleVariantSchema = Schema.Struct({
-  service: Id,
-  // sequence, stop id, arrival seconds, departure seconds, pickup permitted
-  calls: Schema.Array(
-    Schema.Tuple([Schema.Int, Id, Schema.NullOr(Seconds), Schema.NullOr(Seconds), Schema.Boolean]),
-  ),
-  frequencies: Schema.Array(Schema.Tuple([Seconds, Seconds, Seconds, Schema.Boolean])),
-});
-export const ScheduleArtifactSchema = Schema.Struct({
-  version: Schema.Literal(1),
+/** One trip's timetable as compiled from a feed, before it is packed for publication. */
+export interface ScheduleVariant {
+  readonly service: string;
+  /** sequence, stop id, arrival seconds, departure seconds, pickup permitted */
+  readonly calls: readonly (readonly [number, string, number | null, number | null, boolean])[];
+  /** from, to, headway seconds, exact times */
+  readonly frequencies: readonly (readonly [number, number, number, boolean])[];
+}
+/** What compiling one route yields: its trips and the calendars they run on. */
+export interface CompiledRoute {
+  readonly services: Record<string, ServiceCalendar>;
+  readonly trips: Record<string, ScheduleVariant[]>;
+}
+const Delta = Schema.Int.check(
+  Schema.isGreaterThanOrEqualTo(-604800),
+  Schema.isLessThanOrEqualTo(604800),
+);
+const Index = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0));
+/**
+ * Several routes' timetables in one asset. Stop lists and timings are shared tables, because
+ * trips of a route repeat a few patterns at different start times, so a pack reads in one
+ * asset what route shards needed dozens of reads to cover.
+ */
+export const SchedulePackSchema = Schema.Struct({
+  version: Schema.Literal(2),
   agencyId: Id,
-  routeId: Id,
-  bucket: Schema.Int,
-  services: Schema.Record(Id, CalendarSchema),
-  trips: Schema.Record(Id, Schema.Array(ScheduleVariantSchema)),
+  calendars: Schema.Array(CalendarSchema),
+  // sequence, stop id, pickup permitted (1) or not (0)
+  stops: Schema.Array(Schema.Array(Schema.Tuple([Schema.Int, Id, Schema.Literals([0, 1])]))),
+  timings: Schema.Array(
+    Schema.Struct({
+      /** Index of the stop list these times belong to. */
+      stops: Index,
+      /**
+       * Arrival then departure of each call, each as seconds after the last time before it
+       * (the first after the trip's base), or null where the feed publishes none.
+       */
+      times: Schema.Array(Schema.NullOr(Delta)),
+      /** from, to, headway seconds, exact times */
+      frequencies: Schema.Array(Schema.Tuple([Seconds, Seconds, Seconds, Schema.Boolean])),
+    }),
+  ),
+  routes: Schema.Array(
+    Schema.Struct({
+      route: Id,
+      /** The route's trips split by `scheduleBucket(trip, count)`, and the one held here. */
+      count: Index,
+      bucket: Index,
+      /** Trip id to each variant's calendar index, base seconds and timing index. */
+      trips: Schema.Record(Id, Schema.Array(Schema.Tuple([Index, Seconds, Index]))),
+    }),
+  ),
 });
 export const ScheduleCatalogSchema = Schema.Struct({
-  version: Schema.Literal(1),
+  version: Schema.Literal(2),
   agencies: Schema.Record(
     Id,
     Schema.Struct({
       sourceHash: Id,
       /** First and last date any published calendar runs; outside them nothing can be matched. */
       serviceDates: Schema.Struct({ from: DateId, to: DateId }),
-      routes: Schema.Record(Id, Schema.Array(VersionedAssetReferenceSchema)),
+      /** Packs in publication order; a refresh reads at most this many assets. */
+      packs: Schema.Array(VersionedAssetReferenceSchema),
+      /** Each raw route's pack index per trip bucket; the count of buckets is a power of two. */
+      routes: Schema.Record(Id, Schema.Array(Index)),
       /** Topology route ids a trip feed may name, each with its raw ids in `routes`. */
       routeAliases: Schema.optional(Schema.Record(Id, Schema.Array(Id))),
     }),
@@ -51,9 +102,8 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
     (feed.predictionTimeSource === "static-with-delay" || feed.scheduleOnlyPredictions === "drop")
   );
 }
-export type ScheduleArtifact = Schema.Schema.Type<typeof ScheduleArtifactSchema>;
+export type SchedulePackData = Schema.Schema.Type<typeof SchedulePackSchema>;
 export type ScheduleCatalog = Schema.Schema.Type<typeof ScheduleCatalogSchema>;
-export type ScheduleVariant = Schema.Schema.Type<typeof ScheduleVariantSchema>;
 export type ServiceCalendar = Schema.Schema.Type<typeof CalendarSchema>;
 export function scheduleBucket(tripId: string, count: number): number {
   let hash = 2166136261;

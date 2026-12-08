@@ -7,7 +7,7 @@ import {
   type ScheduledStopTime,
 } from "~/domain/surface/scheduledStopTimes";
 import {
-  ScheduleArtifactSchema,
+  MAX_NEW_PACK_READS,
   ScheduleCatalogSchema,
   scheduleAssetPath,
   scheduleBucket,
@@ -15,9 +15,9 @@ import {
   dateId,
   serviceDate,
   serviceRunsOn,
-  type ScheduleVariant,
   type ScheduleCatalog,
 } from "./artifacts";
+import { readSchedulePack, type PackVariant } from "./pack";
 import type { VersionedAssetCache } from "../../staticAssets/versionedAssetCache";
 
 /** GTFS service-day seconds use local noon minus twelve hours, including DST days. */
@@ -49,9 +49,6 @@ function serviceEpoch(id: string, timezone: string): number {
   }
   return noon - 12 * 3600000;
 }
-/** New shard fetches per lookup, each a subrequest against the 50 a Workers Free invocation allows. */
-const MAX_NEW_SHARD_READS = 8;
-
 /** A call this near its matched time belongs to that trip's service day, even past midnight. */
 const MATCHED_CALL_REACH_MS = 6 * 3600000;
 
@@ -87,15 +84,13 @@ function publishedWindow(dates: { from: string; to: string }, timezone: string) 
   };
 }
 
-function frequencyOffset(
-  variant: ScheduleVariant,
-  request: ScheduledStopRequest,
-): number | undefined {
-  if (!variant.frequencies.length) return 0;
+function frequencyOffset(variant: PackVariant, request: ScheduledStopRequest): number | undefined {
+  const { frequencies, first: relative } = variant.timing;
+  if (!frequencies.length) return 0;
   const start = request.startTime ? gtfsSeconds(request.startTime) : undefined;
-  const first = variant.calls[0]?.[3] ?? variant.calls[0]?.[2];
-  if (start === undefined || first === undefined || first === null) return undefined;
-  return variant.frequencies.some(
+  if (start === undefined || relative === null) return undefined;
+  const first = variant.base + relative;
+  return frequencies.some(
     ([from, to, step, exact]) =>
       start >= from && start < to && (!exact || (start - from) % step === 0),
   )
@@ -136,92 +131,83 @@ export function createStaticScheduleResolver(options: {
         const defaults = [today, dateId(day)];
         // Every raw route behind a request votes, so only a single active call resolves it.
         const found = new Map<string, (ScheduledStopTime & { boardable?: true })[]>();
-        // Group reads so one feed cannot start an unbounded number of asset operations.
+        // Group reads by pack, so each asset is read once however many routes and trips it serves.
         const groups = new Map<
           string,
           {
             ref: { hash: string; bytes: number };
-            route: string;
-            bucket: number;
-            requests: ScheduledStopRequest[];
+            scopes: Map<string, { route: string; bucket: number; count: number }>;
+            requests: { request: ScheduledStopRequest; route: string }[];
           }
         >();
         // A repeated request would count its own call twice and read as ambiguous.
         for (const request of new Map(requests.map((r) => [scheduledStopKey(r), r])).values()) {
           for (const route of rawRouteIds(agency, request.routeId)) {
-            const refs = agency.routes[route];
-            if (!refs?.length) continue;
-            const bucket = scheduleBucket(request.tripId, refs.length),
-              ref = refs[bucket],
-              path = scheduleAssetPath(agencyId, ref.hash);
+            const buckets = agency.routes[route];
+            if (!buckets?.length) continue;
+            const bucket = scheduleBucket(request.tripId, buckets.length),
+              ref = agency.packs[buckets[bucket]];
+            if (!ref) throw new Error("Static schedule scope mismatch");
+            const path = scheduleAssetPath(agencyId, ref.hash);
             const group = groups.get(path) ?? {
               ref,
-              route,
-              bucket,
-              requests: [] as ScheduledStopRequest[],
+              scopes: new Map<string, { route: string; bucket: number; count: number }>(),
+              requests: [] as { request: ScheduledStopRequest; route: string }[],
             };
-            group.requests.push(request);
+            group.scopes.set(`${route}\0${bucket}`, { route, bucket, count: buckets.length });
+            group.requests.push({ request, route });
             groups.set(path, group);
           }
         }
         const wanted = [...groups.entries()];
-        // Asset binding reads share the internal-services budget, separate from upstream HTTP fetches.
-        if (wanted.length > 256) throw new Error("Static schedule request exceeds shard budget");
         const held = wanted.filter(([path]) => options.cache.has(path));
         const fresh = wanted.filter(([path]) => !options.cache.has(path));
-        // The read lanes pop from the end, so held shards are touched before new loads can evict them.
-        const pending = [...fresh.slice(0, MAX_NEW_SHARD_READS), ...held];
-        const deferred = fresh.length - Math.min(fresh.length, MAX_NEW_SHARD_READS);
+        // The read lanes pop from the end, so held packs are touched before new loads can evict them.
+        const pending = [...fresh.slice(0, MAX_NEW_PACK_READS), ...held];
+        const deferred = fresh.length - Math.min(fresh.length, MAX_NEW_PACK_READS);
         await Promise.all(
           Array.from({ length: Math.min(4, pending.length) }, async () => {
             while (pending.length) {
               const [path, group] = pending.pop()!;
               const data = await options.cache.load(path, group.ref, (value) => {
-                const artifact = Schema.decodeUnknownSync(ScheduleArtifactSchema)(value);
-                if (
-                  artifact.agencyId !== agencyId ||
-                  artifact.routeId !== group.route ||
-                  artifact.bucket !== group.bucket
-                )
-                  throw new Error("Static schedule scope mismatch");
-                return artifact;
+                const pack = readSchedulePack(value, agencyId);
+                for (const { route, bucket, count } of group.scopes.values())
+                  if (!pack.has(route, bucket, count))
+                    throw new Error("Static schedule scope mismatch");
+                return pack;
               });
-              for (const request of group.requests) {
+              for (const { request, route } of group.requests) {
                 const key = scheduledStopKey(request);
                 const matches = found.get(key) ?? [];
                 found.set(key, matches);
-                for (const variant of Object.hasOwn(data.trips, request.tripId)
-                  ? data.trips[request.tripId]
-                  : []) {
+                for (const variant of data.variants(route, request.tripId)) {
                   const offset = frequencyOffset(variant, request);
                   if (offset === undefined) continue;
-                  const call = variant.calls.find(
+                  const call = variant.timing.calls.find(
                     (c) =>
-                      c[0] === request.stopSequence && (!request.stopId || c[1] === request.stopId),
+                      c.sequence === request.stopSequence &&
+                      (!request.stopId || c.stopId === request.stopId),
                   );
                   if (!call) continue;
+                  const { first } = variant.timing;
+                  const shifted = (time: number) => (variant.base + time + offset) * 1000;
                   for (const date of request.startDate ? [request.startDate] : defaults) {
-                    if (
-                      !data.services[variant.service] ||
-                      !serviceRunsOn(data.services[variant.service], date)
-                    )
-                      continue;
+                    if (!serviceRunsOn(variant.calendar, date)) continue;
                     const epoch = epochOf(date);
                     const arrivalTime =
-                      call[2] === null ? undefined : epoch + (call[2] + offset) * 1000;
+                      call.arrival === null ? undefined : epoch + shifted(call.arrival);
                     const departureTime =
-                      call[3] === null ? undefined : epoch + (call[3] + offset) * 1000;
-                    const first = variant.calls[0]![3] ?? variant.calls[0]![2];
+                      call.departure === null ? undefined : epoch + shifted(call.departure);
                     if (
                       !request.startDate &&
                       Math.abs((departureTime ?? arrivalTime ?? 0) - now()) > 12 * 3600000
                     )
                       continue;
                     matches.push({
-                      stopId: call[1],
+                      stopId: call.stopId,
                       // A drop-off-only call offers no departure, but still places the trip's start.
-                      ...(call[4] ? { arrivalTime, departureTime, boardable: true } : {}),
-                      ...(first === null ? {} : { tripStartTime: epoch + (first + offset) * 1000 }),
+                      ...(call.pickup ? { arrivalTime, departureTime, boardable: true } : {}),
+                      ...(first === null ? {} : { tripStartTime: epoch + shifted(first) }),
                     });
                   }
                 }
@@ -230,7 +216,7 @@ export function createStaticScheduleResolver(options: {
           }),
         );
         // A partial comparison would pass timetable repeats off as live, so fail and finish loading next time.
-        if (deferred > 0) throw new Error("Static schedule shards are still loading");
+        if (deferred > 0) throw new Error("Static schedule packs are still loading");
         return new Map(
           [...found].flatMap(([key, matches]) => {
             const boardable = matches.filter((match) => match.boardable);

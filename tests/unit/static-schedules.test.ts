@@ -16,26 +16,34 @@ const files = {
   "calendar_dates.txt": "service_id,date,exception_type\nS,20261026,2\n",
 };
 import {
+  MAX_NEW_PACK_READS,
+  SchedulePackSchema,
   publishedServiceDates,
-  type ScheduleArtifact,
+  type CompiledRoute,
 } from "~/infrastructure/gtfs/schedules/artifacts";
-async function lookupFor(route: ScheduleArtifact, now: string) {
-  const bytes = new TextEncoder().encode(JSON.stringify({ ...route, agencyId: "sample" }));
-  const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (x) =>
-    x.toString(16).padStart(2, "0"),
-  ).join("");
-  return createStaticScheduleResolver({
-    catalog: {
-      version: 1,
-      agencies: {
-        sample: {
-          sourceHash: "x",
-          serviceDates: publishedServiceDates(Object.values(route.services))!,
-          routes: { R: [{ hash, bytes: bytes.length }] },
-        },
-      },
+import { buildSchedulePacks } from "~/infrastructure/gtfs/schedules/packBuild";
+import * as Schema from "effect/Schema";
+/** A catalog entry and asset reader for compiled routes, each pack named by its content hash. */
+function packedAgency(agencyId: string, compiled: ReadonlyMap<string, CompiledRoute>) {
+  const { packs, routes } = buildSchedulePacks(agencyId, compiled);
+  const byPath = new Map(
+    packs.map((pack) => [`/generated/gtfs-schedules/${agencyId}/${pack.hash}.json`, pack.text]),
+  );
+  return {
+    entry: {
+      sourceHash: "x",
+      serviceDates: publishedServiceDates(packs.flatMap((pack) => pack.calendars))!,
+      packs: packs.map(({ hash, bytes }) => ({ hash, bytes })),
+      routes,
     },
-    cache: createVersionedAssetCache({ readAsset: async () => new Response(bytes) }),
+    readAsset: async (path: string) => new Response(byPath.get(path)),
+  };
+}
+async function lookupFor(route: CompiledRoute, now: string) {
+  const { entry, readAsset } = packedAgency("sample", new Map([["R", route]]));
+  return createStaticScheduleResolver({
+    catalog: { version: 2, agencies: { sample: entry } },
+    cache: createVersionedAssetCache({ readAsset }),
   })("sample", "America/Toronto", () => Date.parse(now));
 }
 it("selects the active static board and respects exceptions and postmidnight service days", async () => {
@@ -267,7 +275,7 @@ it("retires an agency's schedules once it stops reading them, and touches nothin
     rmSync(root, { recursive: true, force: true });
   }
 });
-it("never follows a link out of the schedule directory or removes a file that is not a shard", () => {
+it("never follows a link out of the schedule directory or removes a file that is not a pack", () => {
   const root = mkdtempSync(join(tmpdir(), "schedule-prune-links-"));
   try {
     const catalogFile = join(root, "catalog.json"),
@@ -276,7 +284,7 @@ it("never follows a link out of the schedule directory or removes a file that is
       outside = join(root, "outside");
     mkdirSync(join(schedules, "kept"), { recursive: true });
     mkdirSync(outside);
-    writeFileSync(catalogFile, JSON.stringify({ version: 1, agencies: {} }));
+    writeFileSync(catalogFile, JSON.stringify({ version: 2, agencies: {} }));
     writeFileSync(join(outside, `${"a".repeat(64)}.json`), "{}");
     symlinkSync(outside, join(schedules, "linked"));
     writeFileSync(join(schedules, "kept", "notes.txt"), "keep");
@@ -295,7 +303,7 @@ it.each([
   ["owned by another source agency", "excluded,3,partner", { sourceAgencyIds: ["mine"] }],
   ["of a mode the agency does not run", "excluded,2,mine", {}],
   ["outside the agency include list", "excluded,3,mine", { includedRouteIds: ["R"] }],
-])("publishes no shard or index entry for a route %s", async (_reason, outside, scope) => {
+])("publishes no pack or index entry for a route %s", async (_reason, outside, scope) => {
   const root = mkdtempSync(join(tmpdir(), "schedule-publication-"));
   try {
     const catalogFile = join(root, "catalog.json"),
@@ -318,8 +326,8 @@ it.each([
     });
     const catalog = JSON.parse(readFileSync(catalogFile, "utf8"));
     expect(Object.keys(catalog.agencies.north.routes)).toEqual(["R"]);
-    const shards = readdirSync(join(publicDir, "generated/gtfs-schedules/north"));
-    expect(shards).toEqual([`${catalog.agencies.north.routes.R[0].hash}.json`]);
+    const packs = readdirSync(join(publicDir, "generated/gtfs-schedules/north"));
+    expect(packs).toEqual([`${catalog.agencies.north.packs[0].hash}.json`]);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -546,7 +554,7 @@ it("places a trip's start from a drop-off-only call without offering its times",
 it("bounds each agency by its own published dates on a shared resolver", async () => {
   const resolver = createStaticScheduleResolver({
     catalog: {
-      version: 1,
+      version: 2,
       agencies: Object.fromEntries(
         (
           [
@@ -555,7 +563,7 @@ it("bounds each agency by its own published dates on a shared resolver", async (
           ] as const
         ).map(([id, from, to]) => [
           id,
-          { sourceHash: "x", serviceDates: { from, to }, routes: {} },
+          { sourceHash: "x", serviceDates: { from, to }, packs: [], routes: {} },
         ]),
       ),
     },
@@ -717,6 +725,8 @@ function shortNameFeed(routeId: string | undefined) {
 
 async function publishedLookup(archives: readonly Uint8Array[]) {
   const root = mkdtempSync(join(tmpdir(), "schedule-publication-"));
+  // Every asset read is a platform subrequest, so a cold isolate's reads are what to count.
+  let reads = 0;
   const catalogFile = join(root, "catalog.json");
   await publishSchedules({
     agencyId: "sample",
@@ -730,10 +740,17 @@ async function publishedLookup(archives: readonly Uint8Array[]) {
   const lookup = createStaticScheduleResolver({
     catalog: JSON.parse(readFileSync(catalogFile, "utf8")),
     cache: createVersionedAssetCache({
-      readAsset: async (path) => new Response(readFileSync(join(root, path))),
+      readAsset: async (path) => {
+        reads += 1;
+        return new Response(readFileSync(join(root, path)));
+      },
     }),
   })("sample", "America/Toronto", () => NOON);
-  return { lookup, dispose: () => rmSync(root, { recursive: true, force: true }) };
+  return {
+    lookup,
+    reads: () => reads,
+    dispose: () => rmSync(root, { recursive: true, force: true }),
+  };
 }
 
 const REPEATS_DROPPED = ["new-moved", "old-moved", "stated"];
@@ -790,62 +807,230 @@ it.each([
   },
 );
 
-it("bounds new shard reads per lookup and finishes the board once the earlier reads are held", async () => {
-  const routeCount = 40;
-  const ids = Array.from({ length: routeCount }, (_, index) => index);
-  const compiled = await compileGtfsSchedules([
-    gtfsZip({
+/** A large board: many routes, each with trips repeating one pattern at different start times. */
+function largeBoard(routeCount: number, tripsPerRoute = 6) {
+  const routes = Array.from({ length: routeCount }, (_, route) => `R${route}`);
+  const trips = routes.flatMap((route) =>
+    Array.from({ length: tripsPerRoute }, (_, trip) => `${route}-${trip}`),
+  );
+  const clock = (seconds: number) =>
+    [Math.floor(seconds / 3600), Math.floor((seconds % 3600) / 60), seconds % 60]
+      .map((part) => String(part).padStart(2, "0"))
+      .join(":");
+  return {
+    routes,
+    trips,
+    files: {
       ...files,
-      "routes.txt": `route_id,route_type\n${ids.map((i) => `R${i},3`).join("\n")}\n`,
-      "trips.txt": `route_id,service_id,trip_id\n${ids.map((i) => `R${i},S,T${i}`).join("\n")}\n`,
-      "stop_times.txt": `trip_id,stop_id,stop_sequence,arrival_time,departure_time\n${ids
-        .map((i) => `T${i},P,1,10:00:00,10:01:00`)
-        .join("\n")}\n`,
-    }),
-  ]);
-  const catalogRoutes: Record<string, { hash: string; bytes: number }[]> = {};
-  const byPath = new Map<string, Uint8Array>();
-  for (const i of ids) {
-    const bytes = new TextEncoder().encode(
-      JSON.stringify({ ...compiled.get(`R${i}`)!, agencyId: "sample" }),
+      "routes.txt": `route_id,route_type\n${routes.map((route) => `${route},3`).join("\n")}\n`,
+      "trips.txt": `route_id,service_id,trip_id\n${trips.map((trip) => `${trip.split("-")[0]},S,${trip}`).join("\n")}\n`,
+      "stop_times.txt":
+        "trip_id,stop_id,stop_sequence,arrival_time,departure_time\n" +
+        trips
+          .flatMap((trip, index) =>
+            [1, 2, 3].map(
+              (call) =>
+                `${trip},P${call},${call},${clock(8 * 3600 + index * 60 + call * 300)},${clock(8 * 3600 + index * 60 + call * 300 + 30)}`,
+            ),
+          )
+          .join("\n") +
+        "\n",
+      "calendar_dates.txt": "service_id,date,exception_type\n",
+    },
+  };
+}
+
+it("judges every call of a large board from a cold isolate within the subrequest budget", async () => {
+  // Enough routes that one asset per route and bucket would pass the 50 a Free invocation allows.
+  const board = largeBoard(80);
+  const { lookup, reads, dispose } = await publishedLookup([gtfsZip(board.files)]);
+  try {
+    const requests = board.trips.flatMap((trip) =>
+      [1, 2, 3].map((stopSequence) => ({
+        tripId: trip,
+        routeId: trip.split("-")[0],
+        stopId: `P${stopSequence}`,
+        stopSequence,
+        startDate: "20261026",
+      })),
     );
-    const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (x) =>
-      x.toString(16).padStart(2, "0"),
-    ).join("");
-    catalogRoutes[`R${i}`] = [{ hash, bytes: bytes.length }];
-    byPath.set(`/generated/gtfs-schedules/sample/${hash}.json`, bytes);
+
+    const resolved = await Effect.runPromise(lookup(requests));
+
+    expect(resolved.size).toBe(requests.length);
+    // Upstream fetches and cache operations spend the same 50, so leave most of it for them.
+    expect(reads()).toBeLessThanOrEqual(4);
+    const cold = reads();
+    await Effect.runPromise(lookup(requests));
+    expect(reads()).toBe(cold);
+  } finally {
+    dispose();
   }
+});
+
+it("keeps one board's times exact through the shared timing tables", async () => {
+  const { routes, trips, files: board } = largeBoard(3, 40);
+  const { lookup, dispose } = await publishedLookup([gtfsZip(board)]);
+  try {
+    const trip = trips[trips.length - 7]!;
+    const index = trips.indexOf(trip);
+    const result = await Effect.runPromise(
+      lookup([
+        {
+          tripId: trip,
+          routeId: routes[2]!,
+          stopId: "P2",
+          stopSequence: 2,
+          startDate: "20261026",
+        },
+      ]),
+    );
+    const seconds = 8 * 3600 + index * 60 + 2 * 300;
+    // Toronto is on daylight time until 2026-11-01, so local midnight is 04:00Z.
+    const midnight = Date.parse("2026-10-26T04:00:00Z");
+    expect([...result.values()]).toEqual([
+      {
+        stopId: "P2",
+        arrivalTime: midnight + seconds * 1000,
+        departureTime: midnight + (seconds + 30) * 1000,
+        tripStartTime: midnight + (8 * 3600 + index * 60 + 300 + 30) * 1000,
+      },
+    ]);
+  } finally {
+    dispose();
+  }
+});
+
+it("files a repeated trip pattern once and leaves blank times blank", async () => {
+  const board = {
+    ...files,
+    "trips.txt":
+      "route_id,service_id,trip_id\n" + ["A", "B", "C"].map((t) => `R,S,${t}`).join("\n") + "\n",
+    "stop_times.txt":
+      "trip_id,stop_id,stop_sequence,arrival_time,departure_time\n" +
+      ["A:08", "B:09", "C:10"]
+        .flatMap((trip) => {
+          const [id, hour] = trip.split(":");
+          return [
+            `${id},P,1,${hour}:00:00,${hour}:01:00`,
+            `${id},Q,2,,${hour}:10:00`,
+            `${id},X,3,${hour}:20:00,`,
+          ];
+        })
+        .join("\n") +
+      "\n",
+  };
+  const route = (await compileGtfsSchedules([gtfsZip(board)])).get("R")!;
+  const { packs } = buildSchedulePacks("sample", new Map([["R", route]]));
+  const pack = Schema.decodeUnknownSync(SchedulePackSchema)(JSON.parse(packs[0]!.text));
+  expect([pack.stops.length, pack.timings.length]).toEqual([1, 1]);
+
+  const lookup = await lookupFor(route, "2026-10-27T14:00:00Z");
+  const call = (tripId: string, stopSequence: number) => ({
+    tripId,
+    routeId: "R",
+    stopSequence,
+    startDate: "20261027",
+  });
+  const result = await Effect.runPromise(lookup([call("B", 1), call("B", 2), call("B", 3)]));
+  const at = (time: string) => Date.parse(`2026-10-27T${time}Z`);
+  expect([...result.values()]).toEqual([
+    {
+      stopId: "P",
+      arrivalTime: at("13:00:00"),
+      departureTime: at("13:01:00"),
+      tripStartTime: at("13:01:00"),
+    },
+    { stopId: "Q", departureTime: at("13:10:00"), tripStartTime: at("13:01:00") },
+    { stopId: "X", arrivalTime: at("13:20:00"), tripStartTime: at("13:01:00") },
+  ]);
+});
+
+it("fails honestly while packs beyond the read budget load, then finishes the board", async () => {
+  // One pack per route stands in for an agency larger than a cold refresh may read.
+  const packCount = MAX_NEW_PACK_READS + 16;
+  const board = largeBoard(packCount, 1);
+  const compiled = await compileGtfsSchedules([gtfsZip(board.files)]);
+  const packs = board.routes.map(
+    (route) => buildSchedulePacks("sample", new Map([[route, compiled.get(route)!]])).packs[0]!,
+  );
+  const byPath = new Map(
+    packs.map((pack) => [`/generated/gtfs-schedules/sample/${pack.hash}.json`, pack.text]),
+  );
   let reads = 0;
   const lookup = createStaticScheduleResolver({
     catalog: {
-      version: 1,
+      version: 2,
       agencies: {
         sample: {
           sourceHash: "x",
           serviceDates: { from: "20260101", to: "20261231" },
-          routes: catalogRoutes,
+          packs: packs.map(({ hash, bytes }) => ({ hash, bytes })),
+          routes: Object.fromEntries(board.routes.map((route, i) => [route, [i]])),
         },
       },
     },
     cache: createVersionedAssetCache({
       readAsset: async (path) => {
         reads += 1;
-        return new Response(new Blob([byPath.get(path) as BlobPart]));
+        return new Response(byPath.get(path));
       },
     }),
-  })("sample", "America/Toronto", () => Date.parse("2026-06-01T16:00:00Z"));
-  const requests = ids.map((i) => ({
-    tripId: `T${i}`,
-    routeId: `R${i}`,
-    stopId: "P",
+  })("sample", "America/Toronto", () => Date.parse("2026-10-26T16:00:00Z"));
+  const requests = board.trips.map((trip) => ({
+    tripId: trip,
+    routeId: trip.split("-")[0]!,
+    stopId: "P1",
     stopSequence: 1,
-    startDate: "20260601",
+    startDate: "20261026",
   }));
 
   await expect(Effect.runPromise(lookup(requests))).rejects.toThrow("still loading");
-  expect(reads).toBe(8);
+  expect(reads).toBe(MAX_NEW_PACK_READS);
 
-  const resolved = await Effect.runPromise(lookup(requests).pipe(Effect.retry({ times: 5 })));
-  expect(reads).toBe(routeCount);
-  expect(resolved.size).toBe(routeCount);
+  const resolved = await Effect.runPromise(lookup(requests).pipe(Effect.retry({ times: 3 })));
+  expect(reads).toBe(packCount);
+  expect(resolved.size).toBe(packCount);
+});
+
+it.each(["constructor", "__proto__"])(
+  "resolves the literal trip identity %s from a published pack",
+  async (tripId) => {
+    const { lookup, dispose } = await publishedLookup([
+      gtfsZip({
+        ...files,
+        "trips.txt": files["trips.txt"].replace(",T\n", "," + tripId + "\n"),
+        "stop_times.txt": files["stop_times.txt"].replace("T,P,", tripId + ",P,"),
+        "routes.txt": "route_id,route_short_name,route_type\nR,R,3\n",
+      }),
+    ]);
+    try {
+      const request = { tripId, routeId: "R", stopId: "P", stopSequence: 1, startDate: "20261027" };
+      const result = await Effect.runPromise(lookup([request, { ...request, tripId: "other" }]));
+      expect(result.size).toBe(1);
+      expect(result.get(scheduledStopKey(request))).toMatchObject({ stopId: "P" });
+    } finally {
+      dispose();
+    }
+  },
+);
+
+it("refuses a pack that belongs to another agency", async () => {
+  const route = (await compileGtfsSchedules([gtfsZip(files)])).get("R")!;
+  const foreign = packedAgency("elsewhere", new Map([["R", route]]));
+  const lookup = createStaticScheduleResolver({
+    catalog: { version: 2, agencies: { sample: foreign.entry } },
+    cache: createVersionedAssetCache({
+      readAsset: async () =>
+        foreign.readAsset(
+          `/generated/gtfs-schedules/elsewhere/${foreign.entry.packs[0]!.hash}.json`,
+        ),
+    }),
+  })("sample", "America/Toronto", () => Date.parse("2026-10-26T16:00:00Z"));
+
+  await expect(
+    Effect.runPromise(
+      lookup([{ tripId: "T", routeId: "R", stopId: "P", stopSequence: 1, startDate: "20261026" }]),
+    ),
+  ).rejects.toThrow("scope mismatch");
 });
