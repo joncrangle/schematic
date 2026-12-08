@@ -258,8 +258,7 @@ always applies without this option.
 when the standard `direction_id` is absent. Declare `fieldNumber`,
 `directionFieldNumber`, and `values` mapping wire enums to GTFS directions 0/1.
 Standard directions take precedence; an unknown enum stays inferred. The bulk
-and station departure decoders share the mapping. The daemon forwards these
-GTFS bytes unchanged, including unknown extension fields.
+and station departure decoders share the mapping.
 
 **Modified trips.** Core accepts `modified_trip.affected_trip_id` when the
 ordinary `trip_id` is absent, and fills a missing `route_id` from seeded trip
@@ -327,9 +326,10 @@ isolate fetched within the interval.
 
 Some origins answer 521 to certain Workers isolates for a minute or longer while
 answering others. A retry from the failing isolate may not recover, so the edge
-copy is what carries the read. A feed that stays dark needs off-Workers egress.
-The alert-feed daemon relays alert sources only; proxying a trip or vehicle feed
-needs a Worker-side source declaration first.
+copy is what carries the read. The alert-feed daemon serves alert sources only
+and never relays trip updates, vehicle positions, or departure boards. A live
+feed that stays dark on Workers works only on the self-hosted runtime; record the
+Workers limitation with dated evidence in the agency's issue.
 
 - Closed stops and cancelled, terminal, and off-route calls are excluded.
 - Missing route arrays, departure arrays, or bad timestamps fail the read
