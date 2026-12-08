@@ -49,13 +49,9 @@ function serviceEpoch(id: string, timezone: string): number {
   }
   return noon - 12 * 3600000;
 }
-/**
- * Shards one lookup may fetch that are not already held. Each fetch is a platform
- * subrequest, and a Workers Free invocation also spends them on the feed reads and
- * the topology queries, so a board spread over many shards loads across several
- * refreshes. Held shards cost nothing and are always read.
- */
+/** New shard fetches per lookup, each a subrequest against the 50 a Workers Free invocation allows. */
 const MAX_NEW_SHARD_READS = 8;
+
 /** A call this near its matched time belongs to that trip's service day, even past midnight. */
 const MATCHED_CALL_REACH_MS = 6 * 3600000;
 
@@ -173,7 +169,8 @@ export function createStaticScheduleResolver(options: {
         if (wanted.length > 256) throw new Error("Static schedule request exceeds shard budget");
         const held = wanted.filter(([path]) => options.cache.has(path));
         const fresh = wanted.filter(([path]) => !options.cache.has(path));
-        const pending = [...held, ...fresh.slice(0, MAX_NEW_SHARD_READS)];
+        // Workers pop from the end, so held shards are read (and kept recent) before new ones evict anything.
+        const pending = [...fresh.slice(0, MAX_NEW_SHARD_READS), ...held];
         const deferred = fresh.length - Math.min(fresh.length, MAX_NEW_SHARD_READS);
         await Promise.all(
           Array.from({ length: Math.min(4, pending.length) }, async () => {

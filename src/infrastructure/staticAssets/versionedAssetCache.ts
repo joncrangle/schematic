@@ -133,7 +133,7 @@ export function createVersionedAssetCache(options: {
     const promise = Promise.race([operation, deadline])
       .then((value) => {
         if (inflight.get(path)?.promise === promise) {
-          while (cache.size >= 64 || cacheBytes + ref.bytes > MAX_CACHE_BYTES) {
+          while (cache.size >= 128 || cacheBytes + ref.bytes > MAX_CACHE_BYTES) {
             const key = cache.keys().next().value!;
             cacheBytes -= cache.get(key)!.bytes;
             cache.delete(key);
