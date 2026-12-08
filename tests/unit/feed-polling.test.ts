@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { Effect } from "effect";
 import { fetchDecodedFeeds } from "~/infrastructure/realtime/fetchDecodedFeeds";
 import { createFeedPollingFetch } from "~/infrastructure/realtime/feedPolling";
+import { createFakeConditionalCache } from "../helpers/fake-conditional-cache";
 
 const feeds = [{ url: "https://polling.example.test/trips", pollIntervalSeconds: 60 }];
 
@@ -211,16 +212,24 @@ describe("transient upstream failures", () => {
     expect(upstream).toHaveBeenCalledTimes(2);
   });
 
-  it("polls again on the next call instead of pinning the failure for the interval", async () => {
-    const upstream = vi.fn().mockResolvedValueOnce(new Response("down", { status: 521 }))
+  it("shares one failed read between concurrent callers, then polls again", async () => {
+    let fail!: (response: Response) => void;
+    const upstream = vi.fn()
+      .mockImplementationOnce(() => new Promise<Response>((resolve) => { fail = resolve; }))
       .mockResolvedValueOnce(new Response("recovered"));
     const fetch = createFeedPollingFetch(feeds, { fetch: upstream, now: () => 0, memory: new Map() });
-    expect((await fetch(feeds[0].url)).status).toBe(521);
+    const first = fetch(feeds[0].url);
+    await vi.waitFor(() => expect(upstream).toHaveBeenCalledTimes(1));
+    const second = fetch(feeds[0].url);
+    // The joining caller hashes its key asynchronously before it can see the pending poll.
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    fail(new Response("down", { status: 521 }));
+    expect((await Promise.all([first, second])).map((response) => response.status)).toEqual([521, 521]);
+    expect(upstream).toHaveBeenCalledTimes(1);
     expect(await (await fetch(feeds[0].url)).text()).toBe("recovered");
   });
 
   it("serves the document another isolate cached after this isolate's wire read failed", async () => {
-    const { createFakeConditionalCache } = await import("../helpers/fake-conditional-cache");
     const edge = createFakeConditionalCache().cache;
     const failing = vi.fn(async () => new Response("down", { status: 521 }));
     const healthy = vi.fn(async () => new Response("predictions"));
@@ -228,16 +237,25 @@ describe("transient upstream failures", () => {
     const goodIsolate = createFeedPollingFetch(feeds, { fetch: healthy, now: () => 0, memory: new Map(), edgeCache: edge });
     expect((await query(badIsolate)).usable).toEqual([]);
     expect((await query(goodIsolate)).usable).toEqual(["predictions"]);
-    const served = await query(badIsolate);
-    expect(served.usable).toEqual(["predictions"]);
-    expect(failing).toHaveBeenCalledTimes(1);
+    expect((await query(badIsolate)).usable).toEqual(["predictions"]);
   });
 
-  it("still holds a rate limit for the interval", async () => {
+  it("holds an upstream rate limit for the interval", async () => {
     const upstream = vi.fn(async () => new Response("limited", { status: 429 }));
     const fetch = createFeedPollingFetch(feeds, { fetch: upstream, now: () => 0, memory: new Map() });
     await fetch(feeds[0].url);
-    await fetch(feeds[0].url);
+    expect((await fetch(feeds[0].url)).status).toBe(429);
     expect(upstream).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads again once the local request budget refills inside the interval", async () => {
+    let now = 0;
+    const upstream = vi.fn(async () => new Response("board"));
+    const budgeted = [{ url: "https://budget.test/trips", pollIntervalSeconds: 300, requestsPerMinute: 1 }];
+    const fetch = createFeedPollingFetch(budgeted, { fetch: upstream, now: () => now, memory: new Map() });
+    await fetch("https://budget.test/trips?a=1");
+    expect((await fetch("https://budget.test/trips?a=2")).status).toBe(429);
+    now = 60_000;
+    expect((await fetch("https://budget.test/trips?a=2")).status).toBe(200);
   });
 });

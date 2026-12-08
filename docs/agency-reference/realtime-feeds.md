@@ -318,19 +318,18 @@ by provider ports. Cached stop reads do not consume that budget. This limit is
 per isolate on Workers; the publisher's aggregate limit still applies across
 isolates. Leave room for alert polling, and treat upstream 429s as failures
 without retrying. `pollIntervalSeconds` shares wire reads across station and
-surface callers, including through the Workers edge cache. A 429 or other client
-error is held for the interval. A transient failure (408 or any 5xx) is held for
-no time: the next read, including the kernel's retry, checks the shared edge copy
-and then the wire, so one isolate's failure never hides a document a healthy
-isolate already fetched.
+surface callers, including through the Workers edge cache. An upstream 429 or
+other client error is held for the interval. A transient failure (408 or any 5xx)
+and an exhausted local `requestsPerMinute` budget are not: the next read,
+including the kernel's retry, checks the shared edge copy, when the runtime has
+one, and then the wire. One isolate's failure then cannot hide a document another
+isolate fetched within the interval.
 
-An origin that answers 521 to some Workers isolates and 200 to others refuses
-particular egress addresses. Within an isolate that state lasts a minute or more
-and survives header, scheme, and query changes, so retrying there recovers
-nothing; a healthy isolate's edge copy does. A trip or vehicle feed that stays
-dark despite this needs off-Workers egress, which the alert-feed daemon provides
-only for alert sources today. Proxying realtime feeds needs a Worker-side source
-declaration first.
+Some origins answer 521 to certain Workers isolates for a minute or longer while
+answering others. A retry from the failing isolate may not recover, so the edge
+copy is what carries the read. A feed that stays dark needs off-Workers egress.
+The alert-feed daemon relays alert sources only; proxying a trip or vehicle feed
+needs a Worker-side source declaration first.
 
 - Closed stops and cancelled, terminal, and off-route calls are excluded.
 - Missing route arrays, departure arrays, or bad timestamps fail the read
