@@ -145,7 +145,11 @@
           "y": 310
         },
         {
-          "x": 460,
+          "x": 485,
+          "y": 310
+        },
+        {
+          "x": 535,
           "y": 360
         },
         {
@@ -285,7 +289,7 @@
       "name": "Newmarket",
       "x": 460,
       "y": 360,
-      "lines": ["blue", "yellow"],
+      "lines": ["blue"],
       "accessible": true,
       "terminal": false,
       "label": {
@@ -670,7 +674,7 @@
       "bathurst",
       "richmond-hill-centre"
     ],
-    "yellow": ["newmarket-terminal", "newmarket", "leslie", "highway-404"]
+    "yellow": ["newmarket-terminal", "leslie", "highway-404"]
   },
   "stationAliases": {
     "bathurst / atkinson": "bathurst",
@@ -915,7 +919,7 @@
       "name": "Newmarket",
       "lat": 44.054427,
       "lon": -79.480251,
-      "lines": ["blue", "yellow"],
+      "lines": ["blue"],
       "platformIds": ["9882", "9883"],
       "departureRouteIds": ["601"]
     },

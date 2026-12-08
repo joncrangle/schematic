@@ -676,6 +676,13 @@
     ],
     "21": ["milton-go", "drew-centre-at-thompson", "steeles-at-trafalgar", "lisgar-go"]
   },
+  "stationAliases": {
+    "id:MI2390": "louis-st-laurent-at-regional-road-25",
+    "id:MI2394": "louis-st-laurent-at-regional-road-25"
+  },
+  "departureStopAliases": {
+    "id:MI2306": "drew-centre-at-thompson"
+  },
   "stationIndex": [
     {
       "id": "MI2329",
@@ -715,7 +722,8 @@
       "lon": -79.86482,
       "lines": ["2", "21", "3"],
       "platformIds": ["MI2167"],
-      "departureRouteIds": ["3", "4"]
+      "departureRouteIds": ["1", "2", "21", "3", "31", "4", "5", "8", "9A", "9B"],
+      "departureStopIds": ["MI2306"]
     },
     {
       "id": "MI2185",
@@ -751,11 +759,11 @@
       "id": "louis-st-laurent-at-regional-road-25",
       "schematicId": "louis-st-laurent-at-regional-road-25",
       "name": "Louis St. Laurent at Regional Road 25",
-      "lat": 43.4964,
-      "lon": -79.8488,
+      "lat": 43.49674,
+      "lon": -79.84854,
       "lines": ["3", "9"],
-      "platformIds": ["MI2451", "MI2487"],
-      "departureRouteIds": ["3"]
+      "platformIds": ["MI2390", "MI2394", "MI2451", "MI2487"],
+      "departureRouteIds": ["3", "9A", "9B"]
     },
     {
       "id": "main-at-court",

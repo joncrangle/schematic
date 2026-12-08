@@ -2363,7 +2363,9 @@
     "downsview": "sheppard-west",
     "bloor": "bloor-yonge",
     "yonge": "bloor-yonge",
-    "main": "main-street"
+    "main": "main-street",
+    "id:13853": "spadina",
+    "id:13854": "spadina"
   },
   "cornerInsertions": [
     {
@@ -3566,11 +3568,21 @@
       "id": "43268",
       "schematicId": "spadina",
       "name": "Spadina",
-      "lat": 43.667149,
-      "lon": -79.403786,
+      "lat": 43.670249,
+      "lon": -79.405189,
       "lines": ["1", "2"],
-      "platformIds": ["13851", "13852", "14776", "14777", "14816", "15079", "15080"],
-      "departureRouteIds": ["127", "2", "306", "310", "506", "510"]
+      "platformIds": [
+        "13851",
+        "13852",
+        "13853",
+        "13854",
+        "14776",
+        "14777",
+        "14816",
+        "15079",
+        "15080"
+      ],
+      "departureRouteIds": ["1", "127", "2", "306", "310", "506", "510"]
     },
     {
       "id": "14585",
