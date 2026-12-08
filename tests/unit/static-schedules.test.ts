@@ -789,3 +789,63 @@ it.each([
     }
   },
 );
+
+it("bounds new shard reads per lookup and finishes the board once the earlier reads are held", async () => {
+  const routeCount = 40;
+  const ids = Array.from({ length: routeCount }, (_, index) => index);
+  const compiled = await compileGtfsSchedules([
+    gtfsZip({
+      ...files,
+      "routes.txt": `route_id,route_type\n${ids.map((i) => `R${i},3`).join("\n")}\n`,
+      "trips.txt": `route_id,service_id,trip_id\n${ids.map((i) => `R${i},S,T${i}`).join("\n")}\n`,
+      "stop_times.txt": `trip_id,stop_id,stop_sequence,arrival_time,departure_time\n${ids
+        .map((i) => `T${i},P,1,10:00:00,10:01:00`)
+        .join("\n")}\n`,
+    }),
+  ]);
+  const catalogRoutes: Record<string, { hash: string; bytes: number }[]> = {};
+  const byPath = new Map<string, Uint8Array>();
+  for (const i of ids) {
+    const bytes = new TextEncoder().encode(
+      JSON.stringify({ ...compiled.get(`R${i}`)!, agencyId: "sample" }),
+    );
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (x) =>
+      x.toString(16).padStart(2, "0"),
+    ).join("");
+    catalogRoutes[`R${i}`] = [{ hash, bytes: bytes.length }];
+    byPath.set(`/generated/gtfs-schedules/sample/${hash}.json`, bytes);
+  }
+  let reads = 0;
+  const lookup = createStaticScheduleResolver({
+    catalog: {
+      version: 1,
+      agencies: {
+        sample: {
+          sourceHash: "x",
+          serviceDates: { from: "20260101", to: "20261231" },
+          routes: catalogRoutes,
+        },
+      },
+    },
+    cache: createVersionedAssetCache({
+      readAsset: async (path) => {
+        reads += 1;
+        return new Response(new Blob([byPath.get(path) as BlobPart]));
+      },
+    }),
+  })("sample", "America/Toronto", () => Date.parse("2026-06-01T16:00:00Z"));
+  const requests = ids.map((i) => ({
+    tripId: `T${i}`,
+    routeId: `R${i}`,
+    stopId: "P",
+    stopSequence: 1,
+    startDate: "20260601",
+  }));
+
+  await expect(Effect.runPromise(lookup(requests))).rejects.toThrow("still loading");
+  expect(reads).toBe(8);
+
+  const resolved = await Effect.runPromise(lookup(requests).pipe(Effect.retry({ times: 5 })));
+  expect(reads).toBe(routeCount);
+  expect(resolved.size).toBe(routeCount);
+});

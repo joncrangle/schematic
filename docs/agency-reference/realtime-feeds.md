@@ -159,7 +159,12 @@ A delay counts when either event states a nonzero `delay`, or its time is not a
 repeat of its own `scheduled_time`. The timetable comparison uses
 `StopTimeEvent.scheduled_time` when published. Otherwise Core reads the published
 [static schedules](topology.md#static-schedule-assets), which this setting
-requires. A missing resolver or unreadable asset fails the trip feed. A trip with
+requires. A missing resolver or unreadable asset fails the trip feed. One
+refresh fetches at most eight schedule shards it does not already hold, because
+each fetch is a platform subrequest and a Workers Free invocation allows 50. A
+board that needs more fails the trip feed with `Static schedule shards are still
+loading` rather than judging only part of it, and the shards already read stay
+held, so the board completes within a few refreshes of a cold start. A trip with
 no call the timetable can match (an added trip, unknown stop sequences, or a
 newer board than the published assets) stays, so reseed when the operator
 publishes a new board. An unmatched call on a trip whose other calls all repeat
@@ -505,7 +510,9 @@ the read, and a failed read reuses the last good board as stale.
 and `gtfs-rt` alert sources. It never changes the decoder (`format` does) or the
 URL.
 
-- Defaults: protobuf sends `application/x-protobuf`, JSON sends
+- Defaults: protobuf sends `application/x-protobuf` first with weighted
+  fallbacks (`application/x-protobuf, application/octet-stream;q=0.9,
+  */*;q=0.8`) so origins that content-negotiate strictly still answer, JSON sends
   `application/json`, and a non-GTFS source with no format sends no `Accept`.
   A `gtfs-rt` alert with no format counts as protobuf.
 - Allowed overrides: `application/octet-stream`, `application/protocol-buffer`,

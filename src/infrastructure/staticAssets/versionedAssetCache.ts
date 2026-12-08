@@ -1,5 +1,5 @@
 import { MAX_STATIC_ASSET_BYTES, type VersionedAssetReference } from "./versionedAssetReference";
-const MAX_CACHE_BYTES = 4 * 1024 * 1024;
+const MAX_CACHE_BYTES = 8 * 1024 * 1024;
 const READ_TIMEOUT_MS = 5_000;
 
 export function createVersionedAssetCache(options: {
@@ -151,6 +151,10 @@ export function createVersionedAssetCache(options: {
     inflight.set(path, { promise, startedAt: now() });
     return promise;
   }
-  return { load };
+  /** Whether a read for this path costs no new asset operation: it is held or already on its way. */
+  function has(path: string): boolean {
+    return cache.has(path) || inflight.has(path);
+  }
+  return { load, has };
 }
 export type VersionedAssetCache = ReturnType<typeof createVersionedAssetCache>;

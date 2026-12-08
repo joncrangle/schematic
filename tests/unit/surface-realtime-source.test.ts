@@ -88,6 +88,9 @@ function buildTripFeedBytes(routeId = "501"): Uint8Array {
   return concatBuffers(encodeFeedHeader(1700000000), entity);
 }
 
+const PROTOBUF_NEGOTIATION =
+  "application/x-protobuf, application/octet-stream;q=0.9, */*;q=0.8";
+
 describe("RealtimeSource (Core seam, D1)", () => {
   it("fetches both declared GTFS-RT feeds, decodes via Core, and returns an honest snapshot", async () => {
     const vehicleBytes = buildVehicleFeedBytes();
@@ -121,7 +124,7 @@ describe("RealtimeSource (Core seam, D1)", () => {
       expect.arrayContaining(["https://example.test/vehicles", "https://example.test/trips"]),
     );
     expect(
-      requestHeaders.every((headers) => headers.get("Accept") === "application/x-protobuf"),
+      requestHeaders.every((headers) => headers.get("Accept") === PROTOBUF_NEGOTIATION),
     ).toBe(true);
   });
 
@@ -272,7 +275,7 @@ describe("RealtimeSource (Core seam, D1)", () => {
       expect(request.url).toMatch(
         /^http:\/\/127\.0\.0\.1:3000\/__dev\/upstream\/example\/OpenDataAPI\/(?:VehiclePosition|TripUpdates)\?key=secret-value$/,
       );
-      expect(request.headers.get("Accept")).toBe("application/x-protobuf");
+      expect(request.headers.get("Accept")).toBe(PROTOBUF_NEGOTIATION);
     }
   });
 

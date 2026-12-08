@@ -311,7 +311,9 @@ describe("fetchDecodedFeeds (shared ingestion kernel)", () => {
     const [call] = calls;
     expect(call.url).toBe("https://proxy.example.test/feed-proxy/gtfs?key=secret-value");
     const headers = new Headers(call.init?.headers);
-    expect(headers.get("Accept")).toBe("application/x-protobuf");
+    expect(headers.get("Accept")).toBe(
+      "application/x-protobuf, application/octet-stream;q=0.9, */*;q=0.8",
+    );
   });
 
   it("redacts secret query values from transport failure messages", async () => {
@@ -352,14 +354,32 @@ describe("fetchDecodedFeeds (shared ingestion kernel)", () => {
       ),
     );
 
-    expect(result.usable).toEqual(["decoded:protobuf"]);
-    expect(result.firstError?.message).toContain("HTTP 406");
-    expect(calls).toEqual(
+    expect(result.usable).toEqual(["decoded:protobuf", "decoded:protobuf"]);
+    expect(calls.map((call) => call.accept)).toEqual(
       expect.arrayContaining([
-        { accept: "application/octet-stream" },
-        { accept: "application/x-protobuf" },
+        "application/octet-stream",
+        "application/x-protobuf, application/octet-stream;q=0.9, */*;q=0.8",
       ]),
     );
+  });
+
+  it("negotiates protobuf with weighted fallbacks so a strict origin does not answer HTTP 406", async () => {
+    const fetchImpl = (async (_url: string, init?: RequestInit) => {
+      const accept = new Headers(init?.headers).get("Accept") ?? "";
+      const offersFallback = accept.includes("*/*") || accept.includes("application/octet-stream");
+      return offersFallback
+        ? new Response("protobuf", { status: 200 })
+        : new Response("not acceptable", { status: 406 });
+    }) as typeof fetch;
+
+    const result = await Effect.runPromise(
+      fetchDecodedFeeds([request("https://feeds.example.test/strict-origin")], {
+        fetch: fetchImpl,
+      }),
+    );
+
+    expect(result.usable).toEqual(["decoded:protobuf"]);
+    expect(result.firstError).toBeUndefined();
   });
 
   it("sends no Accept header when no format is declared", async () => {
