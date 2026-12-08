@@ -164,7 +164,9 @@ lookup fetches at most eight schedule shards it does not already hold, because
 each fetch is a platform subrequest and a Workers Free invocation allows 50. A
 board that needs more fails the trip feed with `Static schedule shards are still
 loading` rather than judging only part of it, and the shards already read stay
-held, so the board completes within a few refreshes of a cold start. A trip with
+held, so the board completes within a few refreshes while the isolate lives.
+The shard cache holds 8 MB, so a board whose judged shards exceed that never
+completes; such a feed needs `scheduled_time` or another mode. A trip with
 no call the timetable can match (an added trip, unknown stop sequences, or a
 newer board than the published assets) stays, so reseed when the operator
 publishes a new board. An unmatched call on a trip whose other calls all repeat

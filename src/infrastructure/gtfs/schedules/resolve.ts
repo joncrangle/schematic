@@ -169,7 +169,7 @@ export function createStaticScheduleResolver(options: {
         if (wanted.length > 256) throw new Error("Static schedule request exceeds shard budget");
         const held = wanted.filter(([path]) => options.cache.has(path));
         const fresh = wanted.filter(([path]) => !options.cache.has(path));
-        // Workers pop from the end, so held shards are read (and kept recent) before new ones evict anything.
+        // The read lanes pop from the end, so held shards are touched before new loads can evict them.
         const pending = [...fresh.slice(0, MAX_NEW_SHARD_READS), ...held];
         const deferred = fresh.length - Math.min(fresh.length, MAX_NEW_SHARD_READS);
         await Promise.all(
