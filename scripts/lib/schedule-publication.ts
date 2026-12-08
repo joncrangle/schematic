@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import {
   existsSync,
   mkdirSync,
@@ -14,20 +13,20 @@ import * as Schema from "effect/Schema";
 import { compileGtfsSchedules, compileRouteAliases } from "~/infrastructure/gtfs/schedules/compile";
 import {
   ScheduleCatalogSchema,
-  ScheduleArtifactSchema,
+  SchedulePackSchema,
   scheduleAssetPath,
-  scheduleBucket,
   MAX_SCHEDULE_ASSET_BYTES,
   publishedServiceDates,
+  type CompiledRoute,
   type ScheduleCatalog,
-  type ScheduleArtifact,
 } from "~/infrastructure/gtfs/schedules/artifacts";
+import { buildSchedulePacks } from "~/infrastructure/gtfs/schedules/packBuild";
 
 import type { FeedIdentity } from "~/infrastructure/gtfs/feedIdentity";
 import type { GtfsRouteScope } from "~/infrastructure/gtfs/routeScope";
 import type { GtfsProjectionConfig } from "~/infrastructure/gtfs/config";
 
-/** Write immutable shards, atomically publish their catalog, then prune obsolete files. */
+/** Write immutable packs, atomically publish their catalog, then prune obsolete files. */
 export async function publishSchedules(options: {
   agencyId: string;
   sourceHash: string;
@@ -39,70 +38,56 @@ export async function publishSchedules(options: {
   eligible: (id: string) => boolean;
 }) {
   const compiled = await compileGtfsSchedules(options.archives, options.identities, options.scope);
-  const routes: Record<string, { hash: string; bytes: number }[]> = Object.create(null);
-  for (const [routeId, data] of compiled) {
-    let count = 1;
-    while (true) {
-      const shards = Array.from({ length: count }, (_, bucket) => ({
-        version: 1 as const,
-        agencyId: options.agencyId,
-        routeId,
-        bucket,
-        services: Object.create(null) as Record<string, ScheduleArtifact["services"][string]>,
-        trips: Object.create(null) as Record<string, ScheduleArtifact["trips"][string]>,
-      }));
-      for (const [trip, variants] of Object.entries(data.trips).sort(([a], [b]) =>
-        a.localeCompare(b),
-      )) {
-        const shard = shards[scheduleBucket(trip, count)];
-        shard.trips[trip] = variants;
-        for (const variant of variants)
-          shard.services[variant.service] = data.services[variant.service];
-      }
-      const encoded = shards.map((shard) =>
-        JSON.stringify(Schema.decodeUnknownSync(ScheduleArtifactSchema)(shard)),
-      );
-      if (encoded.some((text) => Buffer.byteLength(text) > MAX_SCHEDULE_ASSET_BYTES)) {
-        if (count >= 4096) throw new Error("Static trip cannot fit schedule shard");
-        count *= 2;
-        continue;
-      }
-      routes[routeId] = encoded.map((text) => {
-        const hash = createHash("sha256").update(text).digest("hex"),
-          path = join(options.publicDir, scheduleAssetPath(options.agencyId, hash));
-        mkdirSync(dirname(path), { recursive: true });
-        writeFileSync(path, text);
-        return { hash, bytes: Buffer.byteLength(text) };
-      });
-      break;
-    }
+  await publishCompiledSchedules({
+    ...options,
+    compiled,
+    routeAliases: await compileRouteAliases(
+      options.archives,
+      options.identities,
+      options.scope.routeIdField,
+      new Set(compiled.keys()),
+    ),
+  });
+}
+
+/** Packs compiled routes and publishes them with their catalog entry. */
+export async function publishCompiledSchedules(options: {
+  agencyId: string;
+  sourceHash: string;
+  compiled: ReadonlyMap<string, CompiledRoute>;
+  routeAliases: Record<string, string[]>;
+  catalogFile: string;
+  publicDir: string;
+  eligible: (id: string) => boolean;
+}) {
+  const { packs, routes } = buildSchedulePacks(options.agencyId, options.compiled, {
+    maxBytes: MAX_SCHEDULE_ASSET_BYTES,
+  });
+  for (const pack of packs) {
+    Schema.decodeUnknownSync(SchedulePackSchema)(JSON.parse(pack.text));
+    const path = join(options.publicDir, scheduleAssetPath(options.agencyId, pack.hash));
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, pack.text);
   }
   const old: ScheduleCatalog = existsSync(options.catalogFile)
     ? Schema.decodeUnknownSync(ScheduleCatalogSchema)(
         JSON.parse(readFileSync(options.catalogFile, "utf8")),
       )
-    : { version: 1, agencies: {} };
-  const serviceDates = publishedServiceDates(
-    [...compiled.values()].flatMap((data) => Object.values(data.services)),
-  );
+    : { version: 2, agencies: {} };
+  const serviceDates = publishedServiceDates(packs.flatMap((pack) => pack.calendars));
   if (!serviceDates) throw new Error("Static schedules publish no service dates");
-  const routeAliases = await compileRouteAliases(
-    options.archives,
-    options.identities,
-    options.scope.routeIdField,
-    new Set(compiled.keys()),
-  );
   const agencies = {
     ...old.agencies,
     [options.agencyId]: {
       sourceHash: options.sourceHash,
       serviceDates,
+      packs: packs.map(({ hash, bytes }) => ({ hash, bytes })),
       routes,
-      ...(Object.keys(routeAliases).length ? { routeAliases } : {}),
+      ...(Object.keys(options.routeAliases).length ? { routeAliases: options.routeAliases } : {}),
     },
   };
   const catalog = Schema.decodeUnknownSync(ScheduleCatalogSchema)({
-    version: 1,
+    version: 2,
     agencies: Object.fromEntries(
       Object.entries(agencies)
         .filter(([id]) => options.eligible(id))
@@ -115,10 +100,10 @@ export async function publishSchedules(options: {
   for (const file of unreferencedScheduleFiles(options.publicDir, catalog)) unlinkSync(file);
 }
 
-/** Shards are named by their content hash. */
-const SHARD_FILE = /^[0-9a-f]{64}\.json$/;
+/** Packs are named by their content hash. */
+const PACK_FILE = /^[0-9a-f]{64}\.json$/;
 
-/** Every generated shard the catalog no longer references, found only under the schedule asset directory. */
+/** Every generated pack the catalog no longer references, found only under the schedule asset directory. */
 function unreferencedScheduleFiles(publicDir: string, catalog: ScheduleCatalog): string[] {
   const root = join(publicDir, "generated/gtfs-schedules");
   if (!existsSync(root)) return [];
@@ -128,19 +113,17 @@ function unreferencedScheduleFiles(publicDir: string, catalog: ScheduleCatalog):
     if (!entry.isDirectory()) continue;
     const directory = join(root, entry.name);
     const keep = new Set(
-      Object.values(catalog.agencies[entry.name]?.routes ?? {})
-        .flat()
-        .map((ref) => ref.hash + ".json"),
+      (catalog.agencies[entry.name]?.packs ?? []).map((ref) => ref.hash + ".json"),
     );
     for (const file of readdirSync(directory, { withFileTypes: true }))
-      if (file.isFile() && SHARD_FILE.test(file.name) && !keep.has(file.name))
+      if (file.isFile() && PACK_FILE.test(file.name) && !keep.has(file.name))
         stale.push(join(directory, file.name));
   }
   return stale;
 }
 
 /**
- * Drops catalog entries and shards of agencies that no longer read static
+ * Drops catalog entries and packs of agencies that no longer read static
  * schedules, which seeding such an agency never reaches through a publish.
  * `dryRun` reports what would go without touching anything.
  */
@@ -156,7 +139,7 @@ export function pruneObsoleteSchedules(options: {
   );
   const agencies = Object.keys(old.agencies).filter((id) => !options.eligible(id));
   const catalog: ScheduleCatalog = {
-    version: 1,
+    version: 2,
     agencies: Object.fromEntries(
       Object.entries(old.agencies).filter(([id]) => options.eligible(id)),
     ),

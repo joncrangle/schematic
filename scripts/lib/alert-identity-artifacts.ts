@@ -5,6 +5,8 @@ import { dirname, join } from "node:path";
 import type { GtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import { normalizeCardinalDirection } from "~/domain/surface/direction/cardinal";
 import {
+  ALERT_IDENTITY_BUCKETS,
+  ALERT_TRIP_TARGET_BYTES,
   alertTripBucket,
   ScopeArtifactSchema,
   TripArtifactSchema,
@@ -16,10 +18,16 @@ import {
   type TripArtifact,
 } from "~/infrastructure/alerts/alertIdentityArtifacts";
 
+type ArtifactReferenceTripBuckets = NonNullable<
+  AlertIdentityCatalog["agencies"][string]["tripBuckets"]
+>;
+
 export function compileAlertIdentityArtifacts(
   agencyId: string,
   topology: GtfsTopology,
   needs: { scope: boolean; trips: boolean },
+  /** Fixes the trip partition count, as published before it adapted to an agency's size. */
+  tripBuckets?: ArtifactReferenceTripBuckets,
 ) {
   const files = new Map<string, string>();
   const write = (
@@ -35,7 +43,11 @@ export function compileAlertIdentityArtifacts(
     files.set(alertIdentityAssetPath(agencyId, kind, hash), text);
     return { hash, bytes: Buffer.byteLength(text) };
   };
-  const reference: { scope?: ArtifactReference; trips?: Record<string, ArtifactReference> } = {};
+  const reference: {
+    scope?: ArtifactReference;
+    trips?: Record<string, ArtifactReference>;
+    tripBuckets?: ArtifactReferenceTripBuckets;
+  } = {};
   if (needs.scope) {
     const directions = new Map<string, [string, string, number]>(),
       ambiguous = new Set<string>();
@@ -65,43 +77,56 @@ export function compileAlertIdentityArtifacts(
     });
   }
   if (needs.trips) {
-    const buckets = new Map<number, Map<string, [string, number, string[]]>>();
-    const identities = new Map<string, string>();
+    const identities = new Map<string, [string, number]>();
     for (const row of topology.route_direction_trips ?? []) {
       const route = String(row.route_id),
-        direction = Number(row.direction_id),
-        group = JSON.stringify([route, direction]);
+        direction = Number(row.direction_id);
       const ids: unknown = JSON.parse(String(row.trip_ids));
       if (!Array.isArray(ids) || !ids.every((id) => typeof id === "string" && id.length > 0))
         throw new Error("Invalid trip identities");
       for (const id of ids) {
-        if (identities.has(id) && identities.get(id) !== group)
+        const old = identities.get(id);
+        if (old && (old[0] !== route || old[1] !== direction))
           throw new Error(`Ambiguous trip identity in ${agencyId}`);
-        if (identities.has(id)) continue;
-        identities.set(id, group);
-        const bucket = alertTripBucket(id),
-          groups = buckets.get(bucket) ?? new Map<string, [string, number, string[]]>();
-        const entry = groups.get(group) ?? [route, direction, []];
-        entry[2].push(id);
-        groups.set(group, entry);
-        buckets.set(bucket, groups);
+        identities.set(id, [route, direction]);
       }
     }
-    reference.trips = Object.fromEntries(
-      [...buckets]
+    // The fewest partitions that keep each small, so one lookup reads as few assets as it can.
+    const partition = (count: number) => {
+      const buckets = new Map<number, Map<string, [string, number, string[]]>>();
+      for (const [id, [route, direction]] of identities) {
+        const bucket = alertTripBucket(id, count),
+          byGroup = buckets.get(bucket) ?? new Map<string, [string, number, string[]]>();
+        const key = JSON.stringify([route, direction]);
+        const entry = byGroup.get(key) ?? [route, direction, []];
+        entry[2].push(id);
+        byGroup.set(key, entry);
+        buckets.set(bucket, byGroup);
+      }
+      return [...buckets]
         .sort(([a], [b]) => a - b)
-        .map(([bucket, groups]) => [
-          String(bucket),
-          write(bucket, {
-            version: 1,
-            agencyId,
-            bucket,
-            groups: [...groups]
-              .sort(([a], [b]) => a.localeCompare(b))
-              .map(([, entry]) => [entry[0], entry[1], entry[2].sort()]),
-          }),
-        ]),
+        .map(([bucket, byGroup]): TripArtifact => ({
+          version: 1,
+          agencyId,
+          bucket,
+          groups: [...byGroup]
+            .sort(([a], [b]) => a.localeCompare(b))
+            .map(([, entry]) => [entry[0], entry[1], entry[2].sort()]),
+        }));
+    };
+    let count: number = tripBuckets ?? 1;
+    while (
+      !tripBuckets &&
+      count < ALERT_IDENTITY_BUCKETS &&
+      partition(count).some(
+        (part) => Buffer.byteLength(JSON.stringify(part)) > ALERT_TRIP_TARGET_BYTES,
+      )
+    )
+      count *= 2;
+    reference.trips = Object.fromEntries(
+      partition(count).map((part) => [String(part.bucket), write(part.bucket, part)]),
     );
+    reference.tripBuckets = count as ArtifactReferenceTripBuckets;
   }
   return { reference, files };
 }

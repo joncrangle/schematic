@@ -13,6 +13,15 @@ Commit these generated files together. Do not edit them by hand. They replace
 runtime database lookups for shared-feed membership, stop-code/route-name
 resolution, and trip-only alert selectors.
 
+Trip identities are split by a hash of the trip id into 1 to 32 partitions,
+recorded as `tripBuckets`. Seeding picks the fewest that keep each under 64 KB,
+and stops at 32 for an agency too large for that. A lookup reads one
+asset per partition it touches, and each read is a platform subrequest, so a
+feed that names most of an agency's trips reads them all. Few partitions keep
+that cheap; [static schedule packs](#static-schedule-assets) share the same
+budget, and `deploy:check` fails an agency whose packs and trip partitions
+together pass what a cold refresh may read (32).
+
 To rebuild them from an already seeded local SQLite database without downloading
 feeds or contacting D1, run `bun run alerts:index`. Use `--agency=<id>` to update
 one agency. `bun run alerts:index:check` verifies deployment completeness and
@@ -268,14 +277,31 @@ timetable at request time. Manual SQLite seeding then publishes
 `bun run deploy:check` verifies completeness, hashes, byte limits, and scope.
 Publication covers the same routes as topology seeding, so routes outside the
 agency's `modes`, `sourceAgencyIds`, `includedRouteIds`, or `excludedRouteIds`
-get no shard. Seeding an agency that no longer reads the timetable retires its
-catalog entry and shards, and only ever removes files under
+get no pack entry. Seeding an agency that no longer reads the timetable retires its
+catalog entry and packs, and only ever removes files under
 `public/generated/gtfs-schedules/`.
-Shards stay keyed by raw `route_id`. Under
+Routes stay keyed by raw `route_id`. Under
 [`routeIdField: "short_name"`](#static-topology-options) the catalog also lists the raw
 ids behind each short name, so a trip feed can name a route either way.
-These assets use the same bounded cache and read permits as alert identity assets
-and never query D1.
+
+The assets are **packs**, each holding several routes. A route's trips repeat a few
+stop patterns at different start times, so a pack stores each stop list and each
+run of times once and files every trip as a calendar, a start, and a timing. The
+catalog maps each route to the pack that holds it. A route too large for one pack
+splits by trip into a power-of-two number of buckets, each packed like any other route.
+Packs aim at 256 KB and never pass 384 KB, so a whole agency is a handful of
+assets, not one per route.
+
+That count is what a request pays. Each asset read is a platform subrequest, as
+is every upstream fetch and cache operation, and a Workers Free invocation allows
+50 of them. D1 queries are counted apart. A refresh that judges a whole board
+reads each pack once, so the cost is the agency's pack count, not its route
+count. `deploy:check` fails an agency with more packs than one lookup may read
+cold (24), or whose packs and
+[alert trip partitions](#alert-identity-artifacts) together pass 32, which
+leaves the rest of the budget to feeds and caching. These reads
+use the same bounded cache and read permits as alert identity assets and never
+query D1.
 
 Automatic topology refresh does not publish these assets. Reseed and deploy to
 admit new static trip IDs or the next timetable board. The catalog records each

@@ -3,7 +3,10 @@ import { expect, it, vi } from "vitest";
 import * as Effect from "effect/Effect";
 import { compileAlertIdentityArtifacts } from "../../scripts/lib/alert-identity-artifacts";
 import { createStaticAlertIdentityResolver } from "~/infrastructure/alerts/staticAlertIdentities";
-import { alertTripBucket } from "~/infrastructure/alerts/alertIdentityArtifacts";
+import {
+  ALERT_TRIP_TARGET_BYTES,
+  alertTripBucket,
+} from "~/infrastructure/alerts/alertIdentityArtifacts";
 
 import { makeTestProvider } from "../helpers/agency-fixtures";
 import { encodeFeed, encodeAlertEntity } from "../helpers/gtfs-rt-binary";
@@ -59,7 +62,7 @@ it("loads only necessary trip shards, keeps missing trips unknown, and reuses lo
   expect(trips.has("missing")).toBe(false);
   await Effect.runPromise(lookup(["trip-a"]));
   expect(read.mock.calls.map(([path]) => path)).toEqual([
-    expect.stringContaining(`trips-${alertTripBucket("trip-a")}-`),
+    expect.stringContaining(`trips-${alertTripBucket("trip-a", 1)}-`),
   ]);
 });
 it("retries failed artifact reads and rejects corrupted content instead of returning empty scope", async () => {
@@ -296,3 +299,79 @@ it("reports no trip coverage for agencies generated without trip shards", () => 
   expect(resolve("sample").hasTripIdentities).toBe(false);
   expect(resolve("unknown").hasTripIdentities).toBe(false);
 });
+
+/** A large agency's trips, enough to fill several partitions; odd trips run direction 1. */
+function largeTopology(tripCount: number) {
+  const ids = Array.from({ length: tripCount }, (_, i) => `service-2026-fall-weekday-trip-${i}`);
+  return {
+    ids,
+    topology: {
+      ...topology,
+      route_direction_trips: [0, 1].map((direction) => ({
+        route_id: "route-a",
+        direction_id: direction,
+        trip_ids: JSON.stringify(ids.filter((_, i) => i % 2 === direction)),
+      })),
+    },
+  };
+}
+function largeFixture(tripCount: number, legacyBuckets = false) {
+  const { ids, topology: large } = largeTopology(tripCount);
+  const { reference, files } = compileAlertIdentityArtifacts(
+    "sample",
+    large,
+    { scope: false, trips: true },
+    legacyBuckets ? 32 : undefined,
+  );
+  const read = vi.fn(
+    async (path: string) =>
+      new Response(files.get(path) ?? "missing", { status: files.has(path) ? 200 : 404 }),
+  );
+  const resolve = createStaticAlertIdentityResolver({
+    catalog: {
+      version: 1,
+      agencies: {
+        sample: {
+          sourceHash: "source",
+          generation: "a".repeat(64),
+          ...reference,
+          // An agency published before partitions adapted states no count.
+          ...(legacyBuckets ? { tripBuckets: undefined } : {}),
+        },
+      },
+    },
+    readAsset: read,
+  });
+  return { reference, resolve, read, ids };
+}
+it("reads a whole feed's trips in a few assets however many trips an agency runs", async () => {
+  // Thirty-two partitions would spend most of a Free invocation's 50 subrequests on this alone.
+  const { reference, resolve, read, ids } = largeFixture(6000);
+  expect(reference.tripBuckets).toBeLessThan(32);
+  expect(Object.keys(reference.trips!)).toHaveLength(reference.tripBuckets!);
+
+  const trips = await Effect.runPromise(resolve("sample").getRoutesForTrips(ids));
+
+  expect(trips.size).toBe(ids.length);
+  expect(trips.get(ids[1]!)).toEqual({ routeId: "route-a", directionId: 1 });
+  expect(trips.get(ids[2]!)).toEqual({ routeId: "route-a", directionId: 0 });
+  expect(read.mock.calls.length).toBe(reference.tripBuckets);
+  // Each file adds a newline to its JSON.
+  const bytes = Object.values(reference.trips!).map((ref) => ref.bytes);
+  expect(Math.max(...bytes)).toBeLessThanOrEqual(ALERT_TRIP_TARGET_BYTES + 1);
+});
+it("still resolves an agency published under the earlier thirty-two partitions", async () => {
+  const { resolve, read, ids } = largeFixture(500, true);
+  const trips = await Effect.runPromise(resolve("sample").getRoutesForTrips(ids));
+  expect(trips.size).toBe(ids.length);
+  expect(read.mock.calls.length).toBeGreaterThan(8);
+});
+it.each([1, 2, 4, 8, 16, 32])(
+  "files each trip under %s partitions where the thirty-two way split would, modulo that count",
+  (count) => {
+    for (let i = 0; i < 500; i++) {
+      const id = `trip-${i}-${"x".repeat(i % 7)}`;
+      expect(alertTripBucket(id, count)).toBe(alertTripBucket(id) % count);
+    }
+  },
+);

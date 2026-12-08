@@ -5,9 +5,11 @@ import { resolve, join } from "node:path";
 import { allProviders, getAgencyById } from "~/agencies";
 import type { AgencyProvider } from "~/agencies/types";
 import {
+  ALERT_IDENTITY_BUCKETS,
   ScopeArtifactSchema,
   TripArtifactSchema,
   alertIdentityAssetPath,
+  alertTripBucket,
 } from "~/infrastructure/alerts/alertIdentityArtifacts";
 import * as Schema from "effect/Schema";
 import { createAlertIdentityPublisher } from "./lib/alert-identity-publication";
@@ -91,7 +93,13 @@ export function verifyAlertIdentityAssets(): void {
           throw new Error(`Invalid alert identity scope for ${agency}`);
       } else {
         const trips = Schema.decodeUnknownSync(TripArtifactSchema)(value);
-        if (trips.agencyId !== agency || trips.bucket !== kind)
+        const count = entry.tripBuckets ?? ALERT_IDENTITY_BUCKETS;
+        if (
+          trips.agencyId !== agency ||
+          trips.bucket !== kind ||
+          kind >= count ||
+          trips.groups.some(([, , ids]) => ids.some((id) => alertTripBucket(id, count) !== kind))
+        )
           throw new Error(`Invalid alert trip partition for ${agency}`);
       }
     }
