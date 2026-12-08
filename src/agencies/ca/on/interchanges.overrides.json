@@ -230,8 +230,7 @@
         },
         {
           "agencyId": "yrt",
-          "stationName": "Don Mills",
-          "stationId": "don-mills"
+          "stationName": "Don Mills"
         }
       ]
     },
@@ -386,8 +385,7 @@
         },
         {
           "agencyId": "yrt",
-          "stationName": "Highway 407",
-          "stationId": "highway-407"
+          "stationName": "Highway 407"
         }
       ]
     },
@@ -401,8 +399,12 @@
         },
         {
           "agencyId": "yrt",
-          "stationName": "Pioneer Village",
-          "stationId": "pioneer-village"
+          "stationName": "Pioneer Village"
+        },
+        {
+          "agencyId": "flixbus-ca",
+          "stationName": "Vaughan - Pioneer Village",
+          "feedStopIds": ["4db097dd-5247-45f8-969e-6085b422adb3"]
         }
       ]
     },

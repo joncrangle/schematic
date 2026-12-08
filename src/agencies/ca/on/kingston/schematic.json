@@ -8,24 +8,24 @@
       "color": "#1E824C",
       "points": [
         {
-          "x": 720,
-          "y": 100
+          "x": 740,
+          "y": 140
         },
         {
           "x": 740,
-          "y": 440
+          "y": 280
         },
         {
-          "x": 640,
-          "y": 520
+          "x": 600,
+          "y": 420
         },
         {
-          "x": 580,
-          "y": 520
+          "x": 520,
+          "y": 500
         },
         {
-          "x": 320,
-          "y": 560
+          "x": 160,
+          "y": 500
         }
       ]
     },
@@ -35,16 +35,32 @@
       "color": "#F37021",
       "points": [
         {
-          "x": 380,
-          "y": 260
+          "x": 670,
+          "y": 300
         },
         {
-          "x": 460,
-          "y": 180
+          "x": 670,
+          "y": 320
+        },
+        {
+          "x": 600,
+          "y": 390
+        },
+        {
+          "x": 600,
+          "y": 420
         },
         {
           "x": 520,
-          "y": 340
+          "y": 500
+        },
+        {
+          "x": 160,
+          "y": 500
+        },
+        {
+          "x": 160,
+          "y": 400
         }
       ]
     },
@@ -54,20 +70,24 @@
       "color": "#8B1E41",
       "points": [
         {
-          "x": 200,
-          "y": 220
+          "x": 100,
+          "y": 200
         },
         {
-          "x": 200,
-          "y": 360
+          "x": 220,
+          "y": 200
         },
         {
-          "x": 520,
-          "y": 340
+          "x": 320,
+          "y": 300
         },
         {
-          "x": 740,
-          "y": 440
+          "x": 480,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 420
         }
       ]
     },
@@ -77,28 +97,40 @@
       "color": "#00843D",
       "points": [
         {
-          "x": 200,
-          "y": 220
+          "x": 100,
+          "y": 200
         },
         {
-          "x": 200,
-          "y": 560
+          "x": 220,
+          "y": 200
         },
         {
           "x": 320,
-          "y": 560
+          "y": 300
         },
         {
-          "x": 380,
-          "y": 480
+          "x": 480,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 420
         },
         {
           "x": 520,
-          "y": 340
+          "y": 500
         },
         {
-          "x": 740,
-          "y": 440
+          "x": 440,
+          "y": 580
+        },
+        {
+          "x": 100,
+          "y": 580
+        },
+        {
+          "x": 100,
+          "y": 200
         }
       ]
     },
@@ -108,36 +140,24 @@
       "color": "#E31B23",
       "points": [
         {
-          "x": 200,
-          "y": 220
+          "x": 800,
+          "y": 260
         },
         {
-          "x": 520,
+          "x": 800,
           "y": 340
         },
         {
-          "x": 580,
-          "y": 520
+          "x": 720,
+          "y": 420
         },
         {
-          "x": 640,
-          "y": 520
+          "x": 600,
+          "y": 420
         },
         {
-          "x": 740,
-          "y": 440
-        },
-        {
-          "x": 820,
-          "y": 440
-        },
-        {
-          "x": 900,
-          "y": 360
-        },
-        {
-          "x": 960,
-          "y": 260
+          "x": 520,
+          "y": 500
         }
       ]
     },
@@ -147,20 +167,28 @@
       "color": "#00A3E0",
       "points": [
         {
-          "x": 200,
-          "y": 220
+          "x": 100,
+          "y": 200
         },
         {
           "x": 200,
-          "y": 360
+          "y": 300
         },
         {
-          "x": 520,
-          "y": 340
+          "x": 320,
+          "y": 300
         },
         {
-          "x": 540,
-          "y": 100
+          "x": 480,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 180
         }
       ]
     },
@@ -170,20 +198,16 @@
       "color": "#9E2A7A",
       "points": [
         {
-          "x": 720,
-          "y": 100
+          "x": 740,
+          "y": 140
         },
         {
-          "x": 520,
-          "y": 340
+          "x": 740,
+          "y": 280
         },
         {
-          "x": 580,
-          "y": 520
-        },
-        {
-          "x": 640,
-          "y": 520
+          "x": 600,
+          "y": 420
         }
       ]
     }
@@ -192,105 +216,104 @@
     {
       "id": "cataraqui-centre",
       "name": "Cataraqui Centre",
-      "x": 200,
-      "y": 220,
-      "lines": ["501", "601", "701", "4"],
+      "x": 100,
+      "y": 200,
+      "lines": ["4", "501", "701"],
       "accessible": true,
       "terminal": true,
       "label": {
-        "x": 185,
-        "y": 210,
+        "x": 100,
+        "y": 168,
         "rot": 0,
-        "anchor": "end"
+        "anchor": "middle"
       }
     },
     {
       "id": "frontenac-mall",
       "name": "Frontenac Mall",
       "x": 200,
-      "y": 360,
-      "lines": ["701", "4"],
+      "y": 300,
+      "lines": ["701"],
       "accessible": true,
       "terminal": false,
       "label": {
-        "x": 185,
-        "y": 360,
-        "rot": 0,
-        "anchor": "end"
-      }
-    },
-    {
-      "id": "centre-70-park-and-ride",
-      "name": "Centre 70 Park & Ride",
-      "x": 200,
-      "y": 555,
-      "lines": ["501"],
-      "accessible": true,
-      "terminal": false,
-      "label": {
-        "x": 180,
-        "y": 555,
-        "rot": 0,
-        "anchor": "end"
-      }
-    },
-    {
-      "id": "st-lawrence-college",
-      "name": "St. Lawrence College",
-      "x": 320,
-      "y": 560,
-      "lines": ["501", "1"],
-      "accessible": true,
-      "terminal": true,
-      "label": {
-        "x": 320,
-        "y": 580,
+        "x": 200,
+        "y": 332,
         "rot": 0,
         "anchor": "middle"
       }
     },
     {
-      "id": "queen-s-west-campus",
-      "name": "Queen's West Campus",
-      "x": 380,
-      "y": 480,
+      "id": "centre-70-park-and-ride",
+      "name": "Centre 70 Park & Ride",
+      "x": 100,
+      "y": 580,
       "lines": ["501"],
       "accessible": true,
       "terminal": false,
       "label": {
-        "x": 365,
-        "y": 480,
+        "x": 100,
+        "y": 612,
         "rot": 0,
-        "anchor": "end"
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "st-lawrence-college",
+      "name": "St. Lawrence College",
+      "x": 160,
+      "y": 500,
+      "lines": ["1", "2"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 150,
+        "y": 532,
+        "rot": 0,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "queen-s-west-campus",
+      "name": "Queen's West Campus",
+      "x": 280,
+      "y": 500,
+      "lines": ["1", "2"],
+      "accessible": true,
+      "terminal": false,
+      "label": {
+        "x": 280,
+        "y": 470,
+        "rot": 0,
+        "anchor": "middle"
       }
     },
     {
       "id": "kingston-station-via",
       "name": "Kingston Station (VIA)",
-      "x": 380,
-      "y": 260,
+      "x": 160,
+      "y": 400,
       "lines": ["2"],
       "accessible": true,
       "terminal": true,
       "label": {
-        "x": 355,
-        "y": 210,
+        "x": 185,
+        "y": 400,
         "rot": 0,
-        "anchor": "end",
-        "leader": true
+        "anchor": "start"
       }
     },
     {
       "id": "bus-terminal",
       "name": "Bus Terminal",
-      "x": 460,
-      "y": 187,
+      "x": 670,
+      "y": 300,
       "lines": ["2"],
       "accessible": true,
-      "terminal": false,
+      "terminal": true,
       "label": {
-        "x": 460,
-        "y": 165,
+        "x": 670,
+        "y": 272,
         "rot": 0,
         "anchor": "middle"
       }
@@ -298,14 +321,14 @@
     {
       "id": "king-s-crossing-north",
       "name": "King's Crossing North",
-      "x": 540,
-      "y": 100,
+      "x": 600,
+      "y": 180,
       "lines": ["701"],
       "accessible": true,
       "terminal": true,
       "label": {
-        "x": 540,
-        "y": 80,
+        "x": 600,
+        "y": 150,
         "rot": 0,
         "anchor": "middle"
       }
@@ -313,29 +336,29 @@
     {
       "id": "kingston-centre",
       "name": "Kingston Centre",
-      "x": 520,
-      "y": 340,
-      "lines": ["501", "601", "701", "801", "2", "4"],
+      "x": 320,
+      "y": 300,
+      "lines": ["4", "501", "701"],
       "accessible": true,
       "terminal": false,
       "label": {
-        "x": 555,
-        "y": 310,
-        "anchor": "start",
-        "rot": 0
+        "x": 340,
+        "y": 332,
+        "rot": 0,
+        "anchor": "start"
       }
     },
     {
       "id": "montreal-st-park-and-ride",
       "name": "Montreal St. Park & Ride",
-      "x": 720,
-      "y": 100,
-      "lines": ["801", "1"],
+      "x": 740,
+      "y": 140,
+      "lines": ["1", "801"],
       "accessible": true,
       "terminal": true,
       "label": {
-        "x": 720,
-        "y": 80,
+        "x": 740,
+        "y": 110,
         "rot": 0,
         "anchor": "middle"
       }
@@ -343,14 +366,14 @@
     {
       "id": "queen-s-university",
       "name": "Queen's University",
-      "x": 580,
-      "y": 520,
-      "lines": ["601", "801", "1"],
+      "x": 400,
+      "y": 500,
+      "lines": ["1", "2"],
       "accessible": true,
       "terminal": false,
       "label": {
-        "x": 570,
-        "y": 540,
+        "x": 400,
+        "y": 532,
         "rot": 0,
         "anchor": "middle"
       }
@@ -358,14 +381,14 @@
     {
       "id": "kingston-general-hospital",
       "name": "Kingston General Hospital",
-      "x": 640,
-      "y": 520,
-      "lines": ["601", "801", "1"],
+      "x": 520,
+      "y": 500,
+      "lines": ["1", "2", "501", "601"],
       "accessible": true,
       "terminal": false,
       "label": {
-        "x": 630,
-        "y": 540,
+        "x": 545,
+        "y": 505,
         "rot": 0,
         "anchor": "start"
       }
@@ -373,14 +396,14 @@
     {
       "id": "downtown",
       "name": "Downtown",
-      "x": 740,
-      "y": 440,
-      "lines": ["501", "601", "1", "4"],
+      "x": 600,
+      "y": 420,
+      "lines": ["1", "2", "4", "501", "601", "701", "801"],
       "accessible": true,
       "terminal": true,
       "label": {
-        "x": 725,
-        "y": 470,
+        "x": 625,
+        "y": 448,
         "rot": 0,
         "anchor": "start"
       }
@@ -388,14 +411,14 @@
     {
       "id": "rmc",
       "name": "RMC",
-      "x": 820,
-      "y": 435,
+      "x": 720,
+      "y": 420,
       "lines": ["601"],
       "accessible": true,
       "terminal": false,
       "label": {
-        "x": 820,
-        "y": 460,
+        "x": 720,
+        "y": 392,
         "rot": 0,
         "anchor": "middle"
       }
@@ -403,14 +426,14 @@
     {
       "id": "cfb-kingston",
       "name": "CFB Kingston",
-      "x": 900,
-      "y": 360,
+      "x": 800,
+      "y": 340,
       "lines": ["601"],
       "accessible": true,
       "terminal": false,
       "label": {
-        "x": 915,
-        "y": 360,
+        "x": 825,
+        "y": 340,
         "rot": 0,
         "anchor": "start"
       }
@@ -418,13 +441,13 @@
     {
       "id": "innovation-dr-park-and-ride",
       "name": "Innovation Dr. Park & Ride",
-      "x": 960,
+      "x": 800,
       "y": 260,
       "lines": ["601"],
       "accessible": true,
       "terminal": true,
       "label": {
-        "x": 975,
+        "x": 825,
         "y": 260,
         "rot": 0,
         "anchor": "start"
@@ -435,79 +458,79 @@
     {
       "line": "501",
       "num": "501",
-      "x": 168,
-      "y": 420,
+      "x": 70,
+      "y": 400,
       "color": "#00843D",
       "textColor": "#FFFFFF"
     },
     {
       "line": "601",
       "num": "601",
-      "x": 320,
-      "y": 295,
+      "x": 832,
+      "y": 300,
       "color": "#E31B23",
       "textColor": "#FFFFFF"
     },
     {
       "line": "701",
       "num": "701",
-      "x": 562.89,
-      "y": 210.66,
+      "x": 568,
+      "y": 250,
       "color": "#00A3E0",
       "textColor": "#FFFFFF"
     },
     {
       "line": "801",
       "num": "801",
-      "x": 606.07,
-      "y": 186.73,
+      "x": 772,
+      "y": 210,
       "color": "#9E2A7A",
       "textColor": "#FFFFFF"
     },
     {
       "line": "1",
       "num": "1",
-      "x": 762.01,
-      "y": 269.29,
+      "x": 708,
+      "y": 210,
       "color": "#1E824C",
       "textColor": "#FFFFFF"
     },
     {
       "line": "2",
       "num": "2",
-      "x": 390.73,
-      "y": 204.01,
+      "x": 192,
+      "y": 445,
       "color": "#F37021",
       "textColor": "#FFFFFF"
     },
     {
       "line": "4",
       "num": "4",
-      "x": 637.97,
-      "y": 358.47,
+      "x": 200,
+      "y": 168,
       "color": "#8B1E41",
       "textColor": "#FFFFFF"
     }
   ],
   "viewport": {
     "bounds": {
-      "minX": 150,
-      "maxX": 1000,
-      "minY": 60,
-      "maxY": 600
+      "minX": 0,
+      "maxX": 1040,
+      "minY": 80,
+      "maxY": 640
     },
     "minZoom": 0.5,
     "maxZoom": 8
   },
   "geoProjection": {
-    "refLonWest": -76.6,
-    "refLonEast": -76.42,
-    "refXWest": 60,
-    "refXEast": 960,
-    "refLatNorth": 44.28,
-    "refLatSouth": 44.21,
-    "refYNorth": 100,
-    "refYSouth": 600
+    "refLonWest": -76.57,
+    "refLonEast": -76.45,
+    "refXWest": 111,
+    "refXEast": 775,
+    "refLatNorth": 44.27,
+    "refLatSouth": 44.22,
+    "refYNorth": 165,
+    "refYSouth": 560
   },
   "sequences": {
     "1": [
@@ -515,35 +538,41 @@
       "downtown",
       "kingston-general-hospital",
       "queen-s-university",
+      "queen-s-west-campus",
       "st-lawrence-college"
     ],
-    "2": ["kingston-station-via", "bus-terminal", "kingston-centre"],
-    "4": ["cataraqui-centre", "frontenac-mall", "kingston-centre", "downtown"],
-    "501": [
-      "cataraqui-centre",
-      "centre-70-park-and-ride",
+    "2": [
+      "kingston-station-via",
       "st-lawrence-college",
       "queen-s-west-campus",
-      "kingston-centre",
-      "downtown"
-    ],
-    "601": [
-      "cataraqui-centre",
-      "kingston-centre",
       "queen-s-university",
       "kingston-general-hospital",
       "downtown",
-      "rmc",
-      "cfb-kingston",
-      "innovation-dr-park-and-ride"
+      "bus-terminal"
     ],
-    "701": ["cataraqui-centre", "frontenac-mall", "kingston-centre", "king-s-crossing-north"],
-    "801": [
-      "montreal-st-park-and-ride",
+    "4": ["cataraqui-centre", "kingston-centre", "downtown"],
+    "501": [
+      "cataraqui-centre",
       "kingston-centre",
-      "queen-s-university",
+      "downtown",
+      "kingston-general-hospital",
+      "centre-70-park-and-ride"
+    ],
+    "601": [
+      "innovation-dr-park-and-ride",
+      "cfb-kingston",
+      "rmc",
+      "downtown",
       "kingston-general-hospital"
-    ]
+    ],
+    "701": [
+      "cataraqui-centre",
+      "frontenac-mall",
+      "kingston-centre",
+      "downtown",
+      "king-s-crossing-north"
+    ],
+    "801": ["montreal-st-park-and-ride", "downtown"]
   },
   "stationAliases": {
     "695 innovation dr.": "innovation-dr-park-and-ride",
@@ -582,7 +611,7 @@
       "name": "Cataraqui Centre",
       "lat": 44.25508,
       "lon": -76.57215,
-      "lines": ["4", "501", "601", "701"],
+      "lines": ["4", "501", "701"],
       "platformIds": [
         "S02077",
         "S02078",
@@ -637,7 +666,7 @@
       "name": "Downtown",
       "lat": 44.23117,
       "lon": -76.4856,
-      "lines": ["1", "4", "501", "601"],
+      "lines": ["1", "2", "4", "501", "601", "701", "801"],
       "platformIds": ["S02035", "S02036", "S02037", "S02038", "S02039", "S02040"],
       "departureRouteIds": [
         "1",
@@ -661,7 +690,7 @@
       "name": "Frontenac Mall",
       "lat": 44.23754,
       "lon": -76.54741,
-      "lines": ["4", "701"],
+      "lines": ["701"],
       "platformIds": ["00806", "09030", "S09209"],
       "departureRouteIds": ["701", "702"]
     },
@@ -691,7 +720,7 @@
       "name": "Kingston Centre",
       "lat": 44.24215,
       "lon": -76.51677,
-      "lines": ["2", "4", "501", "601", "701", "801"],
+      "lines": ["4", "501", "701"],
       "platformIds": [
         "S00501",
         "S00502",
@@ -711,7 +740,7 @@
       "name": "Kingston General Hospital",
       "lat": 44.22464,
       "lon": -76.49221,
-      "lines": ["1", "601", "801"],
+      "lines": ["1", "2", "501", "601"],
       "platformIds": ["00318", "S00426", "S00427"],
       "departureRouteIds": ["1", "12", "2", "501", "502", "601", "602", "N1"]
     },
@@ -741,7 +770,7 @@
       "name": "Queen's University",
       "lat": 44.22769,
       "lon": -76.49717,
-      "lines": ["1", "601", "801"],
+      "lines": ["1", "2"],
       "platformIds": ["09099", "S02042"],
       "departureRouteIds": ["1", "12", "2", "N1"]
     },
@@ -751,7 +780,7 @@
       "name": "Queen's West Campus",
       "lat": 44.22335,
       "lon": -76.51396,
-      "lines": ["501"],
+      "lines": ["1", "2"],
       "platformIds": ["S00444", "S02009"],
       "departureRouteIds": ["1", "12", "2", "N1"]
     },
@@ -771,7 +800,7 @@
       "name": "St. Lawrence College",
       "lat": 44.22372,
       "lon": -76.52642,
-      "lines": ["1", "501"],
+      "lines": ["1", "2"],
       "platformIds": ["S02070"],
       "departureRouteIds": ["1", "12", "16", "2", "31", "32", "6", "N1"]
     }

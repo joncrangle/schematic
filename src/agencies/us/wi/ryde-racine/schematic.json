@@ -310,6 +310,10 @@
         },
         {
           "x": 940,
+          "y": 768
+        },
+        {
+          "x": 1000,
           "y": 708
         },
         {
@@ -854,7 +858,7 @@
       "name": "Washington & Hwy 31",
       "x": 1000,
       "y": 700,
-      "lines": ["20", "86"],
+      "lines": ["20", "27", "86"],
       "label": {
         "x": 1012,
         "y": 672,
@@ -1030,6 +1034,7 @@
       "national-continental-walmart",
       "target-durand-ave",
       "regency-mall",
+      "washington-ave-hwy-31",
       "case-high-school",
       "aurora-health-care",
       "renaissance-center",
@@ -1667,7 +1672,7 @@
       "name": "Washington & Hwy 31",
       "lat": 42.718694,
       "lon": -87.844837,
-      "lines": ["20", "86"],
+      "lines": ["20", "27", "86"],
       "platformIds": ["7323", "7337"],
       "departureRouteIds": ["20", "27", "3", "86"]
     },

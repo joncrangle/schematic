@@ -6217,7 +6217,7 @@
       },
       "kingston": {
         "dx": 0,
-        "dy": 28
+        "dy": -28
       }
     }
   },
@@ -7335,12 +7335,8 @@
       {
         "agencyId": "yrt",
         "stationName": "Don Mills",
-        "stationId": "don-mills",
         "feedStopIds": [
-          "4215",
-          "7079",
-          "7405",
-          "7406"
+          "7405"
         ]
       }
     ],
@@ -7397,9 +7393,7 @@
       {
         "agencyId": "yrt",
         "stationName": "Highway 407",
-        "stationId": "highway-407",
         "feedStopIds": [
-          "3801",
           "7200",
           "7201",
           "7354"
@@ -7605,9 +7599,7 @@
       {
         "agencyId": "yrt",
         "stationName": "Pioneer Village",
-        "stationId": "pioneer-village",
         "feedStopIds": [
-          "3629",
           "7195",
           "7196",
           "7197",
