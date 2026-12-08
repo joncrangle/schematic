@@ -318,7 +318,19 @@ by provider ports. Cached stop reads do not consume that budget. This limit is
 per isolate on Workers; the publisher's aggregate limit still applies across
 isolates. Leave room for alert polling, and treat upstream 429s as failures
 without retrying. `pollIntervalSeconds` shares wire reads across station and
-surface callers, including through the Workers edge cache.
+surface callers, including through the Workers edge cache. A 429 or other client
+error is held for the interval. A transient failure (408 or any 5xx) is held for
+no time: the next read, including the kernel's retry, checks the shared edge copy
+and then the wire, so one isolate's failure never hides a document a healthy
+isolate already fetched.
+
+An origin that answers 521 to some Workers isolates and 200 to others refuses
+particular egress addresses. Within an isolate that state lasts a minute or more
+and survives header, scheme, and query changes, so retrying there recovers
+nothing; a healthy isolate's edge copy does. A trip or vehicle feed that stays
+dark despite this needs off-Workers egress, which the alert-feed daemon provides
+only for alert sources today. Proxying realtime feeds needs a Worker-side source
+declaration first.
 
 - Closed stops and cancelled, terminal, and off-route calls are excluded.
 - Missing route arrays, departure arrays, or bad timestamps fail the read

@@ -1,5 +1,5 @@
 import { registerPolledResponse } from "./polledResponse";
-import { conditionalCacheKey, readResponseBody } from "./fetchDecodedFeeds";
+import { conditionalCacheKey, isRetryableFeedStatus, readResponseBody } from "./fetchDecodedFeeds";
 
 interface PollingFeed {
   readonly url: string;
@@ -197,13 +197,20 @@ export function createFeedPollingFetch(
       const current = entry;
       pending.then(
         (document) => {
+          // A transient failure must not shadow the shared edge copy that a healthy
+          // isolate wrote, nor turn the kernel's retries into cache hits.
+          if (isRetryableFeedStatus(document.status)) {
+            if (memory.get(key) === current) memory.delete(key);
+            return;
+          }
           current.document = document;
           trim(memory);
         },
         () => {
           // A thrown read (timeout, network loss, a cancelled or exhausted
           // invocation) produced no upstream document, so the next caller
-          // retries. Upstream error statuses stay cached for the interval.
+          // retries. Other upstream error statuses, such as a 429, stay cached
+          // for the interval.
           if (memory.get(key) === current) memory.delete(key);
         },
       );

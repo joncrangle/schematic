@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
+import { Effect } from "effect";
+import { fetchDecodedFeeds } from "~/infrastructure/realtime/fetchDecodedFeeds";
 import { createFeedPollingFetch } from "~/infrastructure/realtime/feedPolling";
 
 const feeds = [{ url: "https://polling.example.test/trips", pollIntervalSeconds: 60 }];
@@ -188,4 +190,54 @@ it("shares a sliding upstream request budget across provider ports without charg
   now += 60000;
   expect((await second("https://budget.test/stops/3")).status).toBe(200);
   expect(upstream).toHaveBeenCalledTimes(3);
+});
+
+describe("transient upstream failures", () => {
+  const readText = (bytes: Uint8Array) => Effect.succeed(new TextDecoder().decode(bytes));
+  const query = (fetch: typeof globalThis.fetch, attempts = 1) =>
+    Effect.runPromise(
+      fetchDecodedFeeds([{ url: feeds[0].url, decode: readText, mapError: (cause) => cause }], {
+        fetch,
+        attempts,
+        retryDelayMs: 0,
+      }),
+    );
+
+  it.each([502, 503, 521, 524])("lets a retry reach the wire after a %i", async (status) => {
+    const upstream = vi.fn().mockResolvedValueOnce(new Response("down", { status }))
+      .mockResolvedValueOnce(new Response("recovered"));
+    const fetch = createFeedPollingFetch(feeds, { fetch: upstream, now: () => 0, memory: new Map() });
+    expect((await query(fetch, 2)).usable).toEqual(["recovered"]);
+    expect(upstream).toHaveBeenCalledTimes(2);
+  });
+
+  it("polls again on the next call instead of pinning the failure for the interval", async () => {
+    const upstream = vi.fn().mockResolvedValueOnce(new Response("down", { status: 521 }))
+      .mockResolvedValueOnce(new Response("recovered"));
+    const fetch = createFeedPollingFetch(feeds, { fetch: upstream, now: () => 0, memory: new Map() });
+    expect((await fetch(feeds[0].url)).status).toBe(521);
+    expect(await (await fetch(feeds[0].url)).text()).toBe("recovered");
+  });
+
+  it("serves the document another isolate cached after this isolate's wire read failed", async () => {
+    const { createFakeConditionalCache } = await import("../helpers/fake-conditional-cache");
+    const edge = createFakeConditionalCache().cache;
+    const failing = vi.fn(async () => new Response("down", { status: 521 }));
+    const healthy = vi.fn(async () => new Response("predictions"));
+    const badIsolate = createFeedPollingFetch(feeds, { fetch: failing, now: () => 0, memory: new Map(), edgeCache: edge });
+    const goodIsolate = createFeedPollingFetch(feeds, { fetch: healthy, now: () => 0, memory: new Map(), edgeCache: edge });
+    expect((await query(badIsolate)).usable).toEqual([]);
+    expect((await query(goodIsolate)).usable).toEqual(["predictions"]);
+    const served = await query(badIsolate);
+    expect(served.usable).toEqual(["predictions"]);
+    expect(failing).toHaveBeenCalledTimes(1);
+  });
+
+  it("still holds a rate limit for the interval", async () => {
+    const upstream = vi.fn(async () => new Response("limited", { status: 429 }));
+    const fetch = createFeedPollingFetch(feeds, { fetch: upstream, now: () => 0, memory: new Map() });
+    await fetch(feeds[0].url);
+    await fetch(feeds[0].url);
+    expect(upstream).toHaveBeenCalledTimes(1);
+  });
 });
