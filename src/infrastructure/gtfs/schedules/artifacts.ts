@@ -47,10 +47,7 @@ export const SchedulePackSchema = Schema.Struct({
     Schema.Struct({
       /** Index of the stop list these times belong to. */
       stops: Index,
-      /**
-       * Arrival then departure of each call, each as seconds after the last time before it
-       * (the first after the trip's base), or null where the feed publishes none.
-       */
+      /** Arrival then departure per call, each in seconds after the last time before it, null if unpublished. */
       times: Schema.Array(Schema.NullOr(Delta)),
       /** from, to, headway seconds, exact times */
       frequencies: Schema.Array(Schema.Tuple([Seconds, Seconds, Seconds, Schema.Boolean])),
