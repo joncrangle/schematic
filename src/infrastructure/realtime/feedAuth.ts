@@ -3,6 +3,9 @@ import { isFeedSecretName } from "~/infrastructure/env/feedSecretName";
 
 export type FeedFormat = "protobuf" | "json" | "xml";
 
+/** Protobuf first, because some origins answer HTTP 406 to the bare type. */
+const PROTOBUF_ACCEPT = "application/x-protobuf, application/octet-stream;q=0.9, */*;q=0.8";
+
 /**
  * Feed auth options supplied by callers / composition root.
  */
@@ -61,7 +64,7 @@ export function applyFeedFormat(
   const mediaType =
     resolvedAccept ??
     (format === "protobuf"
-      ? "application/x-protobuf"
+      ? PROTOBUF_ACCEPT
       : format === "json"
         ? "application/json"
         : format === "xml"

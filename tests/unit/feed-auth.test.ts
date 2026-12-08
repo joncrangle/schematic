@@ -109,7 +109,7 @@ describe("applyFeedAuth", () => {
 
 describe("applyFeedFormat", () => {
   it.each([
-    ["protobuf", "application/x-protobuf"],
+    ["protobuf", "application/x-protobuf, application/octet-stream;q=0.9, */*;q=0.8"],
     ["json", "application/json"],
   ] as const)("requests the %s media type", (format, expected) => {
     const init = applyFeedFormat(format, { headers: { "X-Test": "preserved" } });

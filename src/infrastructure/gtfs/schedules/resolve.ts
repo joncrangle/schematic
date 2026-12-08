@@ -49,6 +49,9 @@ function serviceEpoch(id: string, timezone: string): number {
   }
   return noon - 12 * 3600000;
 }
+/** New shard fetches per lookup, each a subrequest against the 50 a Workers Free invocation allows. */
+const MAX_NEW_SHARD_READS = 8;
+
 /** A call this near its matched time belongs to that trip's service day, even past midnight. */
 const MATCHED_CALL_REACH_MS = 6 * 3600000;
 
@@ -161,9 +164,14 @@ export function createStaticScheduleResolver(options: {
             groups.set(path, group);
           }
         }
-        const pending = [...groups.entries()];
+        const wanted = [...groups.entries()];
         // Asset binding reads share the internal-services budget, separate from upstream HTTP fetches.
-        if (pending.length > 256) throw new Error("Static schedule request exceeds shard budget");
+        if (wanted.length > 256) throw new Error("Static schedule request exceeds shard budget");
+        const held = wanted.filter(([path]) => options.cache.has(path));
+        const fresh = wanted.filter(([path]) => !options.cache.has(path));
+        // The read lanes pop from the end, so held shards are touched before new loads can evict them.
+        const pending = [...fresh.slice(0, MAX_NEW_SHARD_READS), ...held];
+        const deferred = fresh.length - Math.min(fresh.length, MAX_NEW_SHARD_READS);
         await Promise.all(
           Array.from({ length: Math.min(4, pending.length) }, async () => {
             while (pending.length) {
@@ -221,6 +229,8 @@ export function createStaticScheduleResolver(options: {
             }
           }),
         );
+        // A partial comparison would pass timetable repeats off as live, so fail and finish loading next time.
+        if (deferred > 0) throw new Error("Static schedule shards are still loading");
         return new Map(
           [...found].flatMap(([key, matches]) => {
             const boardable = matches.filter((match) => match.boardable);
@@ -230,7 +240,10 @@ export function createStaticScheduleResolver(options: {
             return [[key, time] as const];
           }),
         );
-      });
+      }).pipe(
+        // Keep the cause readable in logs rather than the generic wrapper message.
+        Effect.mapError((error) => (error.cause instanceof Error ? error.cause : error)),
+      );
     return Object.assign(lookup, {
       coversServiceDate: (time: number, startDate?: string, scheduledTime?: number) => {
         const dates = catalog.agencies[agencyId]?.serviceDates;
