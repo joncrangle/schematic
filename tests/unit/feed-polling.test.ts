@@ -222,7 +222,7 @@ describe("transient upstream failures", () => {
     await vi.waitFor(() => expect(upstream).toHaveBeenCalledTimes(1));
     const second = fetch(feeds[0].url);
     // The joining caller hashes its key asynchronously before it can see the pending poll.
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await new Promise((resolve) => setTimeout(resolve, 50));
     fail(new Response("down", { status: 521 }));
     expect((await Promise.all([first, second])).map((response) => response.status)).toEqual([521, 521]);
     expect(upstream).toHaveBeenCalledTimes(1);
