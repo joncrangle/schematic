@@ -150,17 +150,18 @@ exhibits one, and keep the station's `lines` true to where the line stops.
   on each station only the lines that stop there. The rider reads the node as
   a stop and the shared ink as the street. Give a line its own lane only when
   one or two lines run past a station they skip. When lines share a run, order
-  `lines` so each one stays visible somewhere. North Bay, Corvallis Transit
+  `lines` so each one stays visible somewhere; a later line draws on top. North Bay, Corvallis Transit
   and Clearwater stay shared: every route runs the trunk, and a lane per route
   would bury the stations they serve. `bun run agency:check` accepts this
   because a station both lines serve explains the run.
-- **Order that holds in both directions.** A line has one `sequences` entry,
+- **Order that holds in every direction.** A line has one `sequences` entry,
   read in either direction, and its stations follow its drawn path. A service
-  that calls at B before A in both directions, as a downtown one-way loop
-  does, can't be shown without drawing the line twice. Fredericton 13S calls
-  at Kings Place before City Hall both ways, so the trunk keeps the order of
-  the street, and both stations list the line. RYDE Racine 7 calls at Target
-  before Regency Mall both ways, and the trunk keeps the outbound order.
+  that calls at B before A along its whole pattern, as a downtown one-way loop
+  does, can't be shown without drawing the line twice. Fredericton 13S is a
+  one-way loop that calls at Kings Place before City Hall, so the trunk keeps
+  the order of the street, and both stations list the line. RYDE Racine 7
+  calls at Target before Regency Mall in both directions, and the trunk keeps
+  the outbound order.
 - **Through-running branches.** A branch drawn to its junction (Metro-North
   New Canaan and Danbury; the LIRR branches' city end) leaves the shared trunk
   to the trunk's own line. The trunk's stations don't list the branch, but
