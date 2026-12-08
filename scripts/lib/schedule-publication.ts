@@ -13,6 +13,7 @@ import * as Schema from "effect/Schema";
 import { compileGtfsSchedules, compileRouteAliases } from "~/infrastructure/gtfs/schedules/compile";
 import {
   ScheduleCatalogSchema,
+  SchedulePackSchema,
   scheduleAssetPath,
   MAX_SCHEDULE_ASSET_BYTES,
   publishedServiceDates,
@@ -63,6 +64,7 @@ export async function publishCompiledSchedules(options: {
     maxBytes: MAX_SCHEDULE_ASSET_BYTES,
   });
   for (const pack of packs) {
+    Schema.decodeUnknownSync(SchedulePackSchema)(JSON.parse(pack.text));
     const path = join(options.publicDir, scheduleAssetPath(options.agencyId, pack.hash));
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, pack.text);

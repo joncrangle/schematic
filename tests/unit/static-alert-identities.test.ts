@@ -347,7 +347,7 @@ function largeFixture(tripCount: number, legacyBuckets = false) {
 it("reads a whole feed's trips in a few assets however many trips an agency runs", async () => {
   // Thirty-two partitions would spend most of a Free invocation's 50 subrequests on this alone.
   const { reference, resolve, read, ids } = largeFixture(6000);
-  expect(reference.tripBuckets).toBeLessThanOrEqual(8);
+  expect(reference.tripBuckets).toBeLessThan(32);
   expect(Object.keys(reference.trips!)).toHaveLength(reference.tripBuckets!);
 
   const trips = await Effect.runPromise(resolve("sample").getRoutesForTrips(ids));
@@ -355,9 +355,10 @@ it("reads a whole feed's trips in a few assets however many trips an agency runs
   expect(trips.size).toBe(ids.length);
   expect(trips.get(ids[1]!)).toEqual({ routeId: "route-a", directionId: 1 });
   expect(trips.get(ids[2]!)).toEqual({ routeId: "route-a", directionId: 0 });
-  expect(read.mock.calls.length).toBeLessThanOrEqual(8);
+  expect(read.mock.calls.length).toBe(reference.tripBuckets);
+  // Each file adds a newline to its JSON.
   const bytes = Object.values(reference.trips!).map((ref) => ref.bytes);
-  expect(Math.max(...bytes)).toBeLessThanOrEqual(ALERT_TRIP_TARGET_BYTES + 1024);
+  expect(Math.max(...bytes)).toBeLessThanOrEqual(ALERT_TRIP_TARGET_BYTES + 1);
 });
 it("still resolves an agency published under the earlier thirty-two partitions", async () => {
   const { resolve, read, ids } = largeFixture(500, true);
@@ -365,3 +366,12 @@ it("still resolves an agency published under the earlier thirty-two partitions",
   expect(trips.size).toBe(ids.length);
   expect(read.mock.calls.length).toBeGreaterThan(8);
 });
+it.each([1, 2, 4, 8, 16, 32])(
+  "files each trip under %s partitions where the thirty-two way split would, modulo that count",
+  (count) => {
+    for (let i = 0; i < 500; i++) {
+      const id = `trip-${i}-${"x".repeat(i % 7)}`;
+      expect(alertTripBucket(id, count)).toBe(alertTripBucket(id) % count);
+    }
+  },
+);

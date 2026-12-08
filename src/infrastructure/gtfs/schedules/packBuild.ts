@@ -10,10 +10,7 @@ import {
 /** A pack aims under this size, so a refresh that reads a few stays small to decode. */
 export const SCHEDULE_PACK_TARGET_BYTES = 256 * 1024;
 
-/**
- * Arrival then departure of each call as seconds after the last time before it. The first time
- * is the base and a missing one is null, so a trip's times repeat across start times.
- */
+/** Each time as seconds after the one before it, the first after the base, and null when missing. */
 function encodeTimes(calls: ScheduleVariant["calls"]): {
   base: number;
   times: (number | null)[];
@@ -118,10 +115,7 @@ export interface PublishedPack {
   readonly calendars: readonly ServiceCalendar[];
 }
 
-/**
- * Packs an agency's routes in route order, beginning a new pack when the next route would pass
- * the target. A route too large for one pack is split into trip buckets, each packed alone.
- */
+/** Packs routes in order, starting a new pack at the target; an oversized route splits into trip buckets. */
 export function buildSchedulePacks(
   agencyId: string,
   compiled: ReadonlyMap<string, CompiledRoute>,

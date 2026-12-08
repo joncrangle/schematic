@@ -24,10 +24,7 @@ export interface SchedulePack {
   variants(route: string, tripId: string): readonly PackVariant[];
 }
 
-/**
- * Reads a pack the catalog's hash already vouches for, so only its scope is checked here;
- * `deploy:check` validates the whole structure. Timings expand when a trip first needs them.
- */
+/** The hash in the catalog vouches for a pack, so only scope is checked; timings expand on first use. */
 export function readSchedulePack(value: unknown, agencyId: string): SchedulePack {
   const pack = value as SchedulePackData;
   if (

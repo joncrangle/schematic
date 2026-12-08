@@ -13,8 +13,9 @@ Commit these generated files together. Do not edit them by hand. They replace
 runtime database lookups for shared-feed membership, stop-code/route-name
 resolution, and trip-only alert selectors.
 
-Trip identities are split by a hash of the trip id into 1 to 32 partitions, the
-fewest that keep each under 64 KB, recorded as `tripBuckets`. A lookup reads one
+Trip identities are split by a hash of the trip id into 1 to 32 partitions,
+recorded as `tripBuckets`. Seeding picks the fewest that keep each under 64 KB,
+and stops at 32 for an agency too large for that. A lookup reads one
 asset per partition it touches, and each read is a platform subrequest, so a
 feed that names most of an agency's trips reads them all. Few partitions keep
 that cheap; [static schedule packs](#static-schedule-assets) share the same
@@ -287,7 +288,7 @@ The assets are **packs**, each holding several routes. A route's trips repeat a 
 stop patterns at different start times, so a pack stores each stop list and each
 run of times once and files every trip as a calendar, a start, and a timing. The
 catalog maps each route to the pack that holds it. A route too large for one pack
-splits by trip into a power-of-two number of buckets, each in a pack of its own.
+splits by trip into a power-of-two number of buckets, each packed like any other route.
 Packs aim at 256 KB and never pass 384 KB, so a whole agency is a handful of
 assets, not one per route.
 

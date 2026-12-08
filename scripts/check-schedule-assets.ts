@@ -89,6 +89,10 @@ for (const [agency, entry] of Object.entries(catalog.agencies)) {
   }
   const expected = Object.values(entry.routes).reduce((sum, buckets) => sum + buckets.length, 0);
   if (published !== expected) throw new Error(`Incomplete schedule packs for ${agency}`);
+  // A pack no route reads would spend one of a refresh's reads on nothing.
+  const used = new Set(Object.values(entry.routes).flat());
+  if (entry.packs.some((_, index) => !used.has(index)))
+    throw new Error(`Unused schedule pack for ${agency}`);
   const dates = publishedServiceDates(calendars);
   if (dates?.from !== entry.serviceDates.from || dates.to !== entry.serviceDates.to)
     throw new Error(`Invalid schedule service dates for ${agency}`);

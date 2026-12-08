@@ -2,16 +2,9 @@ import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import { VersionedAssetReferenceSchema } from "../../staticAssets/versionedAssetReference";
 export const MAX_SCHEDULE_ASSET_BYTES = 384 * 1024;
-/**
- * Most packs one lookup may read cold. Each read is a platform subrequest against the 50 a
- * Workers Free invocation allows, and upstream fetches and cache operations spend the same.
- */
+/** Most packs one lookup reads cold; each read spends one of a Free invocation's 50 subrequests. */
 export const MAX_NEW_PACK_READS = 24;
-/**
- * Most assets a cold refresh may read in all: an agency's schedule packs plus its alert trip
- * partitions. Upstream fetches and cache operations spent 8 to 12 more of the 50 when measured,
- * so this leaves room for them and for a second feed.
- */
+/** Most assets a cold refresh reads in all, as feeds and caching measured 8 to 12 of the 50 more. */
 export const MAX_REFRESH_ASSET_READS = 32;
 const Id = Schema.String.check(Schema.isMinLength(1));
 const Seconds = Schema.Int.check(
@@ -43,11 +36,7 @@ const Delta = Schema.Int.check(
   Schema.isLessThanOrEqualTo(604800),
 );
 const Index = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0));
-/**
- * Several routes' timetables in one asset. Stop lists and timings are shared tables, because
- * trips of a route repeat a few patterns at different start times, so a pack reads in one
- * asset what route shards needed dozens of reads to cover.
- */
+/** Several routes in one asset, with stop lists and timings shared so repeated trips cost little. */
 export const SchedulePackSchema = Schema.Struct({
   version: Schema.Literal(2),
   agencyId: Id,

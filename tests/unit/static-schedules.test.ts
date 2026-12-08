@@ -24,8 +24,15 @@ import {
 import { buildSchedulePacks } from "~/infrastructure/gtfs/schedules/packBuild";
 import * as Schema from "effect/Schema";
 /** A catalog entry and asset reader for compiled routes, each pack named by its content hash. */
-function packedAgency(agencyId: string, compiled: ReadonlyMap<string, CompiledRoute>) {
-  const { packs, routes } = buildSchedulePacks(agencyId, compiled);
+function packedAgency(
+  agencyId: string,
+  compiled: ReadonlyMap<string, CompiledRoute>,
+  targetBytes?: number,
+) {
+  const { packs, routes } = buildSchedulePacks(agencyId, compiled, {
+    maxBytes: Infinity,
+    targetBytes,
+  });
   const byPath = new Map(
     packs.map((pack) => [`/generated/gtfs-schedules/${agencyId}/${pack.hash}.json`, pack.text]),
   );
@@ -1033,4 +1040,71 @@ it("refuses a pack that belongs to another agency", async () => {
       lookup([{ tripId: "T", routeId: "R", stopId: "P", stopSequence: 1, startDate: "20261026" }]),
     ),
   ).rejects.toThrow("scope mismatch");
+});
+
+it("splits a route too large for one pack by trip and resolves every trip from the pack that holds it", async () => {
+  const board = largeBoard(6, 60);
+  const compiled = await compileGtfsSchedules([gtfsZip(board.files)]);
+  const { entry, readAsset } = packedAgency("sample", compiled, 1200);
+  expect(entry.packs.length).toBeGreaterThan(1);
+  expect(Math.max(...Object.values(entry.routes).map((buckets) => buckets.length))).toBeGreaterThan(
+    1,
+  );
+  const lookup = createStaticScheduleResolver({
+    catalog: { version: 2, agencies: { sample: entry } },
+    cache: createVersionedAssetCache({ readAsset }),
+  })("sample", "America/Toronto", () => Date.parse("2026-10-27T14:00:00Z"));
+  const requests = board.trips.flatMap((trip) =>
+    [1, 2, 3].map((stopSequence) => ({
+      tripId: trip,
+      routeId: trip.split("-")[0]!,
+      stopSequence,
+      startDate: "20261027",
+    })),
+  );
+
+  expect((await Effect.runPromise(lookup(requests))).size).toBe(requests.length);
+});
+
+it("keeps calls without a time, and times earlier than the call before, exact through delta coding", async () => {
+  const route: CompiledRoute = {
+    services: {
+      S: { start: "20260101", end: "20261231", days: "1111111", exceptions: {} },
+    },
+    trips: {
+      T: [
+        {
+          service: "S",
+          calls: [
+            [1, "A", null, 28800, true],
+            [2, "B", 28700, 28700, true],
+            [3, "C", null, null, true],
+            [4, "D", 28900, null, true],
+          ],
+          frequencies: [],
+        },
+      ],
+    },
+  };
+  const lookup = await lookupFor(route, "2026-10-27T14:00:00Z");
+  const call = (stopSequence: number) => ({
+    tripId: "T",
+    routeId: "R",
+    stopSequence,
+    startDate: "20261027",
+  });
+  const result = await Effect.runPromise(lookup([1, 2, 3, 4].map(call)));
+  const midnight = Date.parse("2026-10-27T04:00:00Z");
+  const start = midnight + 28800 * 1000;
+  expect([1, 2, 3, 4].map((sequence) => result.get(scheduledStopKey(call(sequence))))).toEqual([
+    { stopId: "A", departureTime: start, tripStartTime: start },
+    {
+      stopId: "B",
+      arrivalTime: midnight + 28700 * 1000,
+      departureTime: midnight + 28700 * 1000,
+      tripStartTime: start,
+    },
+    { stopId: "C", tripStartTime: start },
+    { stopId: "D", arrivalTime: midnight + 28900 * 1000, tripStartTime: start },
+  ]);
 });
