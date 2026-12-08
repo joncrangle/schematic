@@ -180,6 +180,12 @@ refusal of reuse does. After agency registration, name, or attribution changes, 
 [data-source list](docs/data-attribution.md). Keep proprietary transit data,
 private credentials, and private emails out of source control.
 
+Fetch operator sources with GET. POST is allowed only for the read-only rider
+queries described under
+[admission criteria](docs/add-an-agency.md#admission-criteria). Session cookies
+and anti-forgery tokens from a public page are runtime values: fetch them per
+session, keep them in memory, and never log, commit, or store them.
+
 ## Comments and issue references
 
 Do not reference issue or pull request numbers in source, config, comments,
