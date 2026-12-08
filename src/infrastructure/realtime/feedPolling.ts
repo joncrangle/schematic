@@ -1,5 +1,5 @@
 import { registerPolledResponse } from "./polledResponse";
-import { conditionalCacheKey, readResponseBody } from "./fetchDecodedFeeds";
+import { conditionalCacheKey, isRetryableFeedStatus, readResponseBody } from "./fetchDecodedFeeds";
 
 interface PollingFeed {
   readonly url: string;
@@ -30,6 +30,7 @@ interface PollingOptions {
 const documents = new Map<string, PollEntry>();
 const requestBudgets = new WeakMap<typeof fetch, Map<string, number[]>>();
 const OBSERVED_AT = "x-schematic-feed-observed-at";
+const LOCAL_BUDGET_EXHAUSTED = "Local feed request budget exhausted";
 const MAX_CACHE_BYTES = 32 * 1024 * 1024;
 const MAX_CACHE_ENTRIES = 128;
 
@@ -169,7 +170,7 @@ export function createFeedPollingFetch(
             return {
               bytes: new Uint8Array(),
               status: 429,
-              statusText: "Local feed request budget exhausted",
+              statusText: LOCAL_BUDGET_EXHAUSTED,
               headers: [],
               observedAt: timestamp,
             };
@@ -197,13 +198,19 @@ export function createFeedPollingFetch(
       const current = entry;
       pending.then(
         (document) => {
+          // Held failures would shadow the edge copy and turn kernel retries into hits.
+          if (
+            isRetryableFeedStatus(document.status) ||
+            document.statusText === LOCAL_BUDGET_EXHAUSTED
+          ) {
+            if (memory.get(key) === current) memory.delete(key);
+            return;
+          }
           current.document = document;
           trim(memory);
         },
         () => {
-          // A thrown read (timeout, network loss, a cancelled or exhausted
-          // invocation) produced no upstream document, so the next caller
-          // retries. Upstream error statuses stay cached for the interval.
+          // A thrown read produced no upstream document, so the next caller retries.
           if (memory.get(key) === current) memory.delete(key);
         },
       );
