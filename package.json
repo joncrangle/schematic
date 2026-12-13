@@ -45,21 +45,21 @@
     "replay": "bun scripts/replay/replay.ts"
   },
   "dependencies": {
-    "@cloudflare/vite-plugin": "^1.70.2",
+    "@cloudflare/vite-plugin": "^1.72.2",
     "@solidjs/meta": "2.0.0",
     "@solidjs/router": "2.0.1",
-    "@solidjs/web": "2.0.4",
+    "@solidjs/web": "2.0.5",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/solid-query": "6.0.0-rc.6",
     "clsx": "^2.1.1",
-    "effect": "^4.1.7",
+    "effect": "^4.2.1",
     "entities": "9.0.0",
     "fast-xml-parser": "^5.12.1",
     "mmdb-lib": "^3.0.5",
     "parse5": "^8.1.1",
-    "solid-js": "2.0.4",
+    "solid-js": "2.0.5",
     "string-width": "^9.0.0",
-    "tailwind-merge": "^3.7.1",
+    "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "tailwindcss-animate": "^1.0.7"
   },
@@ -68,11 +68,11 @@
     "@solidjs/vite-plugin": "3.0.1",
     "@vitejs/plugin-basic-ssl": "^2.3.0",
     "happy-dom": "^21.0.4",
-    "oxlint": "^1.95.0",
-    "playwright-core": "1.65.1",
+    "oxlint": "^1.97.0",
+    "playwright-core": "1.66.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0",
+    "vite": "^8.4.2",
     "vitest": "5.1.2",
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.173.1"
   }
 }
