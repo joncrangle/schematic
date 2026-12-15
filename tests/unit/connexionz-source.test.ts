@@ -208,6 +208,62 @@ describe("Connexionz platform departures", () => {
     expect(result.partial).toBe(true);
   });
 
+  it.each([
+    ["before", "2027-03-13T10:30:20Z"],
+    ["after", "2027-03-15T09:30:20Z"],
+  ])("reads a 2:30 clock the day %s clocks skip that hour", async (_name, instant) => {
+    const at = Date.parse(instant);
+    const result = await Effect.runPromise(
+      createGenericGtfsRealtimeSource({
+        agencyId: "sample",
+        feeds: [feed()],
+        now: () => at,
+        getScheduledStopTimes: schedule([]),
+        fetch: fetcher((url) =>
+          url.pathname.endsWith("/RoutePosition")
+            ? { trips: [], created: "2:30 AM" }
+            : board("mid", [{ ET: 9 }], { created: "2:30 AM" }),
+        ),
+      }).fetchRealtime(topology, { stopIds: new Set(["mid"]) }),
+    );
+    expect(result).toMatchObject({
+      partial: false,
+      arrivals: [{ predictedTime: at - 20_000 + 9 * 60_000 }],
+    });
+  });
+
+  it.each([
+    ["one route", 1, 30],
+    ["several routes", 6, 30],
+    ["more routes than one read can poll", 30, 30],
+  ])("counts vehicle and board requests against one cap for %s", async (_name, routes, stops) => {
+    const asked = { boards: 0, vehicles: 0 };
+    const routeNames = Object.fromEntries(
+      Array.from({ length: routes }, (_, index) => [`R${index}`, `route ${index}`]),
+    );
+    const result = await Effect.runPromise(
+      createGenericGtfsRealtimeSource({
+        agencyId: "sample",
+        feeds: [{ ...feed(), routeNames }],
+        now: () => now,
+        getScheduledStopTimes: schedule(),
+        fetch: fetcher((url) => {
+          if (url.pathname.endsWith("/RoutePosition")) {
+            asked.vehicles++;
+            return { trips: [], created: "12:18 PM" };
+          }
+          asked.boards++;
+          return { Tag: url.searchParams.get("Tag"), Created: "12:18 PM", Projects: [] };
+        }),
+      }).fetchRealtime(topology, {
+        stopIds: new Set(Array.from({ length: stops }, (_, index) => `s${index}`)),
+      }),
+    );
+    expect(asked.boards + asked.vehicles).toBe(14);
+    expect(asked.boards).toBeGreaterThanOrEqual(7);
+    expect(result.partial).toBe(true);
+  });
+
   it("serves station cards from the station's own platforms", async () => {
     const asked: string[] = [];
     const stations = createGenericStationsSource({

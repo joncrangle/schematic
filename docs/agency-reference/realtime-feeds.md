@@ -703,8 +703,9 @@ the host publishes:
 }
 ```
 
-Departures are read from `PlatformET?Tag=<stop_id>`, one request per stop and at
-most 14 per read, so a wider read is partial. Before declaring the feed, check
+Departures are read from `PlatformET?Tag=<stop_id>`, one request per stop. A read
+makes at most 14 requests, stop boards and route positions together, so a wider
+read is partial. Before declaring the feed, check
 that the tags are the static stop IDs and `No` the static route IDs. Estimates
 are minutes after the document's local `Created` clock and name no trip. Each
 joins the nearest scheduled call of its route at that stop, which needs the

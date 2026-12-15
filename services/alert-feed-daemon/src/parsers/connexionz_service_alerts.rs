@@ -6,7 +6,12 @@ use bytes::Bytes;
 use chrono::{DateTime, Duration, NaiveDate, SecondsFormat, TimeZone};
 use regex::Regex;
 use serde_json::{Map, Value, json};
-use std::{collections::BTreeMap, error::Error, io, sync::LazyLock};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    error::Error,
+    io,
+    sync::LazyLock,
+};
 
 const CATEGORY: &str = "connexionz-service-alerts";
 const MAX_SAFE_INTEGER: i64 = (1 << 53) - 1;
@@ -117,6 +122,7 @@ pub fn normalize(
     payload: &Value,
     project_tag: i64,
     zone: Zone,
+    route_ids: &BTreeSet<String>,
 ) -> Result<(Value, bool), io::Error> {
     let projects = payload
         .get("Projects")
@@ -177,8 +183,11 @@ pub fn normalize(
         let listed = routes(notice.get("Routes"));
         partial |= matches!(listed, Routes::Unreadable);
         match listed {
-            Routes::Listed(ids) => alert["routes"] = json!(ids),
-            Routes::None | Routes::Unreadable => {
+            // A route the static feed lacks would leave its notice on no line at all.
+            Routes::Listed(ids) if ids.iter().all(|id| route_ids.contains(id)) => {
+                alert["routes"] = json!(ids);
+            }
+            _ => {
                 alert["affectsAllRoutes"] = json!(true);
                 alert["agencyWide"] = json!(true);
             }
@@ -193,6 +202,7 @@ pub async fn scrape(
     url: &str,
     project_tag: i64,
     zone: Zone,
+    route_ids: &BTreeSet<String>,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let bytes = client
         .get(url)
@@ -206,7 +216,7 @@ pub async fn scrape(
     let text = String::from_utf8_lossy(&bytes);
     let (document, partial) = serde_json::from_str(text.strip_prefix('\u{feff}').unwrap_or(&text))
         .map_err(io::Error::from)
-        .and_then(|payload| normalize(&payload, project_tag, zone))
+        .and_then(|payload| normalize(&payload, project_tag, zone, route_ids))
         .map_err(|_| crate::upstream::Failure::Decode)?;
     Ok(ScrapeOutcome {
         bytes: Bytes::from(serde_json::to_vec(&document)?),
@@ -232,6 +242,7 @@ mod tests {
                 &case["payload"],
                 case["projectTag"].as_i64().unwrap(),
                 Zone::from_str(case["timeZone"].as_str().unwrap()).unwrap(),
+                &serde_json::from_value(case["routeIds"].clone()).unwrap(),
             )
         };
         for case in contract["valid"].as_array().unwrap() {
@@ -279,6 +290,7 @@ mod tests {
                 &format!("http://{address}/alerts"),
                 7,
                 Zone::from_str("America/Denver").unwrap(),
+                &BTreeSet::new(),
             )
             .await;
             assert_eq!(

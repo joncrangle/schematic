@@ -724,10 +724,13 @@ const jsonAdapter = (
       onNotModified: reuseJsonResponse,
       decode: (bytes) =>
         Effect.gen(function* () {
+          const payload: unknown = yield* Effect.try(() => JSON.parse(decodeAlertText(bytes)));
+          const routeIds = yield* staticRouteIds(ctx);
           const notices = yield* Effect.try(() =>
-            normalizeConnexionzServiceAlerts(JSON.parse(decodeAlertText(bytes)), {
+            normalizeConnexionzServiceAlerts(payload, {
               projectTag: source.projectTag!,
               timeZone: ctx.timeZone,
+              routeIds,
             }),
           );
           const feed = yield* decodeGenericJsonAlertFeed(notices.alerts, ctx.now(), {
