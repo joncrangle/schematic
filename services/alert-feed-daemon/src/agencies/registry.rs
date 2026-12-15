@@ -48,7 +48,7 @@ struct FeedFile {
     route_names: PresentJsonValue,
     #[serde(default)]
     stop_names: PresentJsonValue,
-    // The static route IDs an InfoPoint message's routes are mapped onto.
+    // The static route IDs a notice's listed routes must belong to.
     #[serde(default)]
     route_ids: PresentJsonValue,
     // The Connexionz project whose service alerts a feed reads.
@@ -256,6 +256,7 @@ pub enum ConfiguredParser {
     ConnexionzServiceAlerts {
         time_zone: Zone,
         project_tag: i64,
+        route_ids: std::collections::BTreeSet<String>,
     },
     VendorJson {
         parser: String,
@@ -371,9 +372,15 @@ pub fn parse_registry_config_with_secrets(
                     .into(),
             );
         }
-        if feed.route_ids.0.is_some() && !matches!(feed.parser, ParserKind::InfopointPublicMessages)
+        if feed.route_ids.0.is_some()
+            && !matches!(
+                feed.parser,
+                ParserKind::InfopointPublicMessages | ParserKind::ConnexionzServiceAlerts
+            )
         {
-            return Err("routeIds requires infopoint-public-messages".into());
+            return Err(
+                "routeIds requires infopoint-public-messages or connexionz-service-alerts".into(),
+            );
         }
         if feed.project_tag.0.is_some()
             && !matches!(feed.parser, ParserKind::ConnexionzServiceAlerts)
@@ -906,6 +913,15 @@ fn infopoint_config(feed: &FeedFile) -> Result<ConfiguredParser, String> {
         ));
     }
     let zone = decode_required_option::<String>(feed.time_zone.0.as_ref(), "timeZone", &feed.id)?;
+    let route_ids = static_route_ids(feed)?;
+    Ok(ConfiguredParser::InfoPointPublicMessages {
+        time_zone: Zone::from_str(&zone)
+            .map_err(|_| format!("feed {:?}: invalid timeZone", feed.id))?,
+        route_ids,
+    })
+}
+
+fn static_route_ids(feed: &FeedFile) -> Result<std::collections::BTreeSet<String>, String> {
     let route_ids = decode_required_option::<std::collections::BTreeSet<String>>(
         feed.route_ids.0.as_ref(),
         "routeIds",
@@ -917,11 +933,7 @@ fn infopoint_config(feed: &FeedFile) -> Result<ConfiguredParser, String> {
             feed.id
         ));
     }
-    Ok(ConfiguredParser::InfoPointPublicMessages {
-        time_zone: Zone::from_str(&zone)
-            .map_err(|_| format!("feed {:?}: invalid timeZone", feed.id))?,
-        route_ids,
-    })
+    Ok(route_ids)
 }
 
 fn connexionz_alerts_config(feed: &FeedFile) -> Result<ConfiguredParser, String> {
@@ -950,6 +962,7 @@ fn connexionz_alerts_config(feed: &FeedFile) -> Result<ConfiguredParser, String>
             "projectTag",
             &feed.id,
         )?,
+        route_ids: static_route_ids(feed)?,
     })
 }
 
@@ -1415,15 +1428,22 @@ mod tests {
                 r#"{{"feeds":[{{"id":"sample","parser":"{parser}","upstreamUrl":"https://sample.test/alerts"{options}}}]}}"#
             )
         };
-        let valid = r#","timeZone":"America/Denver","projectTag":7"#;
+        let valid = r#","timeZone":"America/Denver","projectTag":7,"routeIds":["7"]"#;
         assert!(
             parse_registry_config(&feed("connexionz-service-alerts", valid), None, None).is_ok()
         );
         for (parser, options) in [
-            ("connexionz-service-alerts", r#","projectTag":7"#),
             (
                 "connexionz-service-alerts",
-                r#","timeZone":"America/Denver""#,
+                r#","projectTag":7,"routeIds":["7"]"#,
+            ),
+            (
+                "connexionz-service-alerts",
+                r#","timeZone":"America/Denver","routeIds":["7"]"#,
+            ),
+            (
+                "connexionz-service-alerts",
+                r#","timeZone":"America/Denver","projectTag":7"#,
             ),
             ("generic-alert-feed", r#","projectTag":7"#),
         ] {

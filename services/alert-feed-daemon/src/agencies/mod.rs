@@ -515,12 +515,14 @@ fn scrape_configured_feed(
             registry::ConfiguredParser::ConnexionzServiceAlerts {
                 time_zone,
                 project_tag,
+                route_ids,
             } => {
                 crate::parsers::connexionz_service_alerts::scrape(
                     &client,
                     &feed.upstream_url,
                     *project_tag,
                     *time_zone,
+                    route_ids,
                 )
                 .await
             }

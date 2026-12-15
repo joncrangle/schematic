@@ -23,6 +23,8 @@ export interface ConnexionzNoticeOptions {
   /** One host serves several operators' notices; only this project's are read. */
   readonly projectTag: number;
   readonly timeZone: string;
+  /** The agency's static route IDs, or undefined when they can't be read. */
+  readonly routeIds: ReadonlySet<string> | undefined;
 }
 
 /** The end of the stated last day, null for an open notice, undefined when unreadable. */
@@ -38,7 +40,12 @@ function end(value: unknown, timeZone: string): number | null | undefined {
   if (year < 2000 || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day)
     return undefined;
   date.setUTCDate(date.getUTCDate() + 1);
-  return parseWallClock(`${date.toISOString().slice(0, 10)} 00:00:00`, timeZone);
+  // A skipped midnight, or the day after year 9999, is unreadable and not a failed board.
+  try {
+    return parseWallClock(`${date.toISOString().slice(0, 10)} 00:00:00`, timeZone);
+  } catch {
+    return undefined;
+  }
 }
 
 /**
@@ -86,13 +93,15 @@ export function normalizeConnexionzServiceAlerts(
     seen.set(identity, count);
     const endsAt = end(notice.Duration, options.timeZone);
     const listed = routes(notice.Routes);
-    partial ||= endsAt === undefined || listed === undefined;
+    // A route the static feed lacks would leave its notice on no line at all.
+    const scoped = listed?.every((id) => options.routeIds?.has(id)) ? listed : undefined;
+    partial ||= endsAt === undefined || listed === undefined || (!!listed && !options.routeIds);
     return {
       id: count > 1 ? `${identity}#${count}` : identity,
       title,
       ...(detail && detail !== title ? { description: detail } : {}),
       ...(typeof endsAt === "number" ? { expires_at: new Date(endsAt).toISOString() } : {}),
-      ...(listed ? { routes: listed } : { affectsAllRoutes: true, agencyWide: true }),
+      ...(scoped ? { routes: scoped } : { affectsAllRoutes: true, agencyWide: true }),
       category: CATEGORY,
       // Notices select no stops, so wording never bounds one to a station.
       stopScoped: false,
