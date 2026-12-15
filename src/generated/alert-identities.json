@@ -1103,6 +1103,17 @@
       },
       "tripBuckets": 32
     },
+    "mta-flint": {
+      "sourceHash": "71819abb89e6bd4d2a6518c7e2cbd93383bdbfedd11935e838fb22eaeb2f6319",
+      "generation": "33819b6660362ac6b9420c4a305a7f549069b62cd5577a35c0a56bbe296a25f0",
+      "trips": {
+        "0": {
+          "hash": "44f73c1a4b0f2bccf3a22dd62a3b02fa2632306b7e8eb8ce6ca60b78d214da04",
+          "bytes": 13358
+        }
+      },
+      "tripBuckets": 1
+    },
     "nanaimo": {
       "sourceHash": "f490e39324969b6d3551f0f718503289171e7866537b410196f287da516e53af",
       "generation": "4d7e26f88fda255b3f0c5b934565320a9e582b42f8fac1d563d556a408295087",

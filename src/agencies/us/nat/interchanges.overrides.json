@@ -5,9 +5,25 @@
     "fairfax-connector",
     "golden-empire-transit",
     "lynx",
-    "rtd-denver"
+    "rtd-denver",
+    "mta-flint"
   ],
   "hubs": [
+    {
+      "id": "amtrak-mta-flint-flint",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Flint Amtrak Station",
+          "feedStopIds": ["FLN"]
+        },
+        {
+          "agencyId": "mta-flint",
+          "stationId": "amtrak-bus-station",
+          "stationName": "Amtrak/Bus Station"
+        }
+      ]
+    },
     {
       "id": "flixbus-us-golden-empire-transit-mckee",
       "endpoints": [

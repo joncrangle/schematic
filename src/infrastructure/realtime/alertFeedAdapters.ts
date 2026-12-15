@@ -5,6 +5,7 @@ import { decodeStopClosureTable } from "./stopClosureTableParser";
 import { decodeCalendarPostingAdvisories } from "./calendarPostingAdvisoriesParser";
 import { decodeRouteAlertCards } from "./routeAlertCardsParser";
 import { decodeElementorPostLoop } from "./elementorPostLoopParser";
+import { decodeElementorAccordionNotices } from "./elementorAccordionNoticesParser";
 import { decodeNewsFlashNotices } from "./newsFlashNoticesParser";
 import { decodeCurrentAdvisoryAccordion } from "./currentAdvisoryAccordionParser";
 import { decodeOpenCitiesNotices } from "./openCitiesNoticesParser";
@@ -1147,6 +1148,15 @@ const webAdapter = (
               pageUrls: [],
             }),
             catch: (cause) => alertError(ctx, url, "Advisory cards could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "elementor-accordion-notices") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeElementorAccordionNotices(decodeAlertText(bytes), url, ctx.now()),
+              pageUrls: [],
+            }),
+            catch: (cause) => alertError(ctx, url, "Bulletin items could not be decoded", cause),
           });
         }
         if (source.type === "web" && source.parser === "stop-closure-table") {

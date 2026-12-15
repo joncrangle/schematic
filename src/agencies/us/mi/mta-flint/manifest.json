@@ -1,0 +1,327 @@
+{
+  "id": "mta-flint",
+  "name": "MTA Flint",
+  "shortName": "MTA",
+  "serviceArea": "Flint and Genesee County, Michigan",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.892,
+      "maxLat": 42.989473,
+      "minLon": -83.7862,
+      "maxLon": -83.5135
+    },
+    {
+      "minLat": 42.989473,
+      "maxLat": 42.989673,
+      "minLon": -83.7862,
+      "maxLon": -83.737103
+    },
+    {
+      "minLat": 42.989473,
+      "maxLat": 42.989673,
+      "minLon": -83.736903,
+      "maxLon": -83.5135
+    },
+    {
+      "minLat": 42.989673,
+      "maxLat": 43.015325,
+      "minLon": -83.7862,
+      "maxLon": -83.5135
+    },
+    {
+      "minLat": 43.015325,
+      "maxLat": 43.015525,
+      "minLon": -83.7862,
+      "maxLon": -83.651828
+    },
+    {
+      "minLat": 43.015325,
+      "maxLat": 43.015525,
+      "minLon": -83.651628,
+      "maxLon": -83.5135
+    },
+    {
+      "minLat": 43.015525,
+      "maxLat": 43.1346,
+      "minLon": -83.7862,
+      "maxLon": -83.5135
+    },
+    {
+      "minLat": 42.699,
+      "maxLat": 42.704,
+      "minLon": -83.307,
+      "maxLon": -83.3015
+    },
+    {
+      "minLat": 42.6,
+      "maxLat": 42.6345,
+      "minLon": -84.003,
+      "maxLon": -83.94
+    },
+    {
+      "minLat": 42.515,
+      "maxLat": 42.5735,
+      "minLon": -83.812,
+      "maxLon": -83.7735
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "MTA Transfer Center",
+      "lat": 43.015503,
+      "lon": -83.68758
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "8", "10", "11", "12", "13"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Mass Transportation Authority (MTA Flint) and Connexionz",
+    "url": "https://www.mtaflint.org/",
+    "license": "Published by the Mass Transportation Authority under its GTFS Terms of Use (https://www.mtaflint.org/terms-of-use/) and delivered through Connexionz.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "MTA Flint GTFS",
+        "url": "https://flint.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "mta-flint-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#094B98",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://flint.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://flint.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://flint.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://flint.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "3A": ["3A"],
+        "4": ["4"],
+        "4-5": ["4-5"],
+        "5": ["5"],
+        "7": ["7"],
+        "8": ["8"],
+        "9": ["9"],
+        "10": ["10"],
+        "11": ["11"],
+        "12": ["12"],
+        "13": ["13"],
+        "14": ["14"],
+        "15": ["15"],
+        "502": ["502"],
+        "504": ["504"],
+        "505": ["505"],
+        "DAV": ["DAV"]
+      },
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "url": "https://www.mtaflint.org/rider-alerts/",
+      "parser": "elementor-accordion-notices",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "8", "10", "11", "12", "13"],
+    "routeNames": {
+      "1": ["route 1", "north saginaw"],
+      "2": ["route 2", "m l king"],
+      "3": ["route 3", "miller linden"],
+      "3A": ["route 3a", "linden pierson"],
+      "4": ["route 4"],
+      "4-5": ["route 4 5", "civic park dupont"],
+      "5": ["route 5", "route 4 5"],
+      "7": ["route 7"],
+      "8": ["route 8", "south saginaw"],
+      "9": ["route 9"],
+      "10": ["route 10"],
+      "11": ["route 11"],
+      "12": ["route 12", "beecher corunna"],
+      "13": ["route 13"],
+      "14": ["route 14"],
+      "15": ["route 15", "burton davison"],
+      "502": ["route 502"],
+      "504": [
+        "route 504",
+        "route howell",
+        "howell regional route",
+        "howell 408a",
+        "howell 408b",
+        "howell and brighton regional route"
+      ],
+      "505": [
+        "route 505",
+        "route brighton",
+        "brighton regional route",
+        "howell and brighton regional route"
+      ],
+      "DAV": ["davison trolley"]
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service (today|until further notice)\\b",
+            "\\b(routes? [0-9][0-9a-z/-]*|trolley)\\b[^.]{0,60}\\b(is|are|has been|have been) (currently |temporarily )?(suspended|cancell?ed|not (running|operating|in service))\\b",
+            "\\b(will not (be )?(run|running|operate|operating)|not (running|operating)) (today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "elementor-accordion-notices",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|divert(s|ed|ing)?|diversions?|desvios?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 440,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "elementor-accordion-notices",
+          "textPatterns": [
+            "^(?=[\\s\\S]*\\b(routes? [0-9]|regional route (howell|brighton)|howell and brighton regional route|howell 408|trolley))[\\s\\S]*(\\bstops?\\b[\\s\\S]{0,80}\\b(closed|closing|closures?|removed|removal|relocat\\w*|moved|moving|eliminated|discontinued)\\b|\\b(closed|closing|closure|removal|removing|relocation|relocating|moving)\\b[\\s\\S]{0,80}\\bstops?\\b|\\b(bypass\\w*|out of service|no longer (serve|served|serving|stop))\\b|\\b(will not|won['’]t|unable to|cannot|can['’]t) (be able to )?(serve|service|stop|pull into|enter|access)\\b|\\b(modified|altered|temporary) (routes?|routing|stops?)\\b|\\broute (modifications?|adjustments?|changes?|alterations?)\\b|\\balter(ing|ed)? the route\\b|\\b(road|rd|street|st|ave|avenue|bridge|blvd)\\.? (closures?|(will be |is |are )?closed)\\b|\\bwill not (be )?(running|run|operating|operate)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "elementor-accordion-notices"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

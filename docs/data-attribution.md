@@ -93,6 +93,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | MiWay | [City of Mississauga / MiWay](<https://www.mississauga.ca/miway-transit/developer-download/>) | Use subject to the City of Mississauga Terms of Use (credit requested): http://www5.mississauga.ca/research\_catalogue/CityofMississauga\_TermsofUse.pdf |
 | BC Transit Mount Waddington | [BC Transit Mount Waddington](<https://www.bctransit.com/mount-waddington/>) | BC Transit Open Data Terms of Use |
 | MTA New York City Bus | [Metropolitan Transportation Authority](<https://www.mta.info/developers>) | MTA Developer Data Terms and Conditions |
+| MTA Flint | [Mass Transportation Authority (MTA Flint) and Connexionz](<https://www.mtaflint.org/>) | Published by the Mass Transportation Authority under its GTFS Terms of Use (https://www.mtaflint.org/terms-of-use/) and delivered through Connexionz. |
 | MTA Subway &amp; Staten Island Railway | [Metropolitan Transportation Authority](<https://www.mta.info/developers>) | MTA Developer Data Terms and Conditions |
 | BC Transit Nanaimo | [BC Transit Nanaimo](<https://www.bctransit.com/nanaimo/>) | BC Transit Open Data Terms of Use |
 | North Bay Transit | [North Bay Transit / City of North Bay](<https://northbay.ca/services-payments/north-bay-transit/>) | No explicit data licence terms were found for the North Bay Transit GTFS and GTFS Realtime feeds. Attribution is best effort. |

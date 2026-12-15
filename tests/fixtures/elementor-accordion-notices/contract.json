@@ -1,0 +1,171 @@
+{
+  "source": "https://example.test/riders/bulletins",
+  "now": 1795953600000,
+  "notice": {
+    "effect": "UNKNOWN_EFFECT",
+    "category": "elementor-accordion-notices",
+    "routeIds": [],
+    "stopScoped": false,
+    "startsAt": 0
+  },
+  "cases": [
+    {
+      "name": "reads one notice per item in page order",
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Route 7 Harbour Detour</h2><div class=\"elementor-tab-content elementor-clearfix\"><p class=\"p2\"><strong>Service Bulletin</strong> (Effective November&nbsp;15, 2026)</p><p>Buses skip the 3<sup>rd</sup> Avenue stop.</p><ul><li>Use Pier Street.</li><li>Use Mill Street.</li></ul></div></div><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Holiday Schedule</h2><div class=\"elementor-tab-content elementor-clearfix\"><div><p>Closed on Friday, December 25.</p><p>&nbsp;</p><script>ignore()</script><noscript><p>Enable scripts</p></noscript></div>Call us with questions.</div></div></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/bulletins#route-7-harbour-detour",
+          "title": "Route 7 Harbour Detour",
+          "description": "Service Bulletin (Effective November 15, 2026)\nBuses skip the 3rd Avenue stop.\nUse Pier Street.\nUse Mill Street.\n[Rider alerts](https://example.test/riders/bulletins)"
+        },
+        {
+          "id": "https://example.test/riders/bulletins#holiday-schedule",
+          "title": "Holiday Schedule",
+          "description": "Closed on Friday, December 25.\nCall us with questions.\n[Rider alerts](https://example.test/riders/bulletins)"
+        }
+      ]
+    },
+    {
+      "name": "numbers a reused title from the bottom",
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Holiday Schedule</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>Closed in December.</p></div></div><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Free Fare Day</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>Rides are free.</p></div></div><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Holiday Schedule</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>Closed in July.</p></div></div></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/bulletins#holiday-schedule-2",
+          "title": "Holiday Schedule",
+          "description": "Closed in December.\n[Rider alerts](https://example.test/riders/bulletins)"
+        },
+        {
+          "id": "https://example.test/riders/bulletins#free-fare-day",
+          "title": "Free Fare Day",
+          "description": "Rides are free.\n[Rider alerts](https://example.test/riders/bulletins)"
+        },
+        {
+          "id": "https://example.test/riders/bulletins#holiday-schedule",
+          "title": "Holiday Schedule",
+          "description": "Closed in July.\n[Rider alerts](https://example.test/riders/bulletins)"
+        }
+      ]
+    },
+    {
+      "name": "lists an identical repeat once",
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Stop Moved</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>Use the far side.</p></div></div><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Stop Moved</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>Use the far side.</p></div></div></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/bulletins#stop-moved",
+          "title": "Stop Moved",
+          "description": "Use the far side.\n[Rider alerts](https://example.test/riders/bulletins)"
+        }
+      ]
+    },
+    {
+      "name": "keeps old and yearless bulletins while listed",
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Labour Day Closure</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>No service on September 7.</p></div></div><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Fair Detour</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>Effective October 22, 2001, through October 30, 2001.</p></div></div></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/bulletins#labour-day-closure",
+          "title": "Labour Day Closure",
+          "description": "No service on September 7.\n[Rider alerts](https://example.test/riders/bulletins)"
+        },
+        {
+          "id": "https://example.test/riders/bulletins#fair-detour",
+          "title": "Fair Detour",
+          "description": "Effective October 22, 2001, through October 30, 2001.\n[Rider alerts](https://example.test/riders/bulletins)"
+        }
+      ]
+    },
+    {
+      "name": "points an image-only bulletin at the page",
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>New Timetable</h2><div class=\"elementor-tab-content elementor-clearfix\"><p><img alt=\"timetable\" src=\"/t.png\"></p></div></div></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/bulletins#new-timetable",
+          "title": "New Timetable",
+          "description": "[Rider alerts](https://example.test/riders/bulletins)"
+        }
+      ]
+    },
+    {
+      "name": "slugs a title without ASCII letters",
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Ω</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>Aviso.</p></div></div></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/bulletins#notice",
+          "title": "Ω",
+          "description": "Aviso.\n[Rider alerts](https://example.test/riders/bulletins)"
+        }
+      ]
+    },
+    {
+      "name": "ignores items inside a template",
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Live</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>Now.</p></div></div></div><template><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Draft</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>Later.</p></div></div></template></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/bulletins#live",
+          "title": "Live",
+          "description": "Now.\n[Rider alerts](https://example.test/riders/bulletins)"
+        }
+      ]
+    },
+    {
+      "name": "keeps timetable cells apart, one line per row",
+      "html": "<!doctype html><html><body><main><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\">New Times</h2><div class=\"elementor-tab-content\"><table><thead><tr><th>Harbour</th><th>Pier</th><th>Mill</th></tr></thead><tbody><tr><td>6:10 AM</td><td>6:20 AM</td><td>6:35 AM</td></tr><tr><td></td></tr></tbody></table></div></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/bulletins#new-times",
+          "title": "New Times",
+          "description": "Harbour Pier Mill\n6:10 AM 6:20 AM 6:35 AM\n[Rider alerts](https://example.test/riders/bulletins)"
+        }
+      ]
+    },
+    {
+      "name": "fails a bulletin whose item class changed",
+      "error": true,
+      "html": "<!doctype html><html><body><main><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\">Detour</h2><div class=\"elementor-tab-content\"><p>Route 7.</p></div></div><div class=\"elementor-accordion-row\"><h2 class=\"elementor-tab-title\">Closure</h2><div class=\"elementor-tab-content\"><p>Route 8.</p></div></div></main></body></html>"
+    },
+    {
+      "name": "fails a body outside the items",
+      "error": true,
+      "html": "<!doctype html><html><body><main><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\">Detour</h2><div class=\"elementor-tab-content\"><p>Route 7.</p></div></div><div class=\"elementor-tab-content\"><p>Route 8.</p></div></main></body></html>"
+    },
+    {
+      "name": "fails a board that gained nested accordion items",
+      "error": true,
+      "html": "<!doctype html><html><body><main><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\">Detour</h2><div class=\"elementor-tab-content\"><p>Route 7.</p></div></div><details class=\"e-n-accordion-item\"><summary>Closure</summary><p>Route 8.</p></details></main></body></html>"
+    },
+    {
+      "name": "fails a page without items",
+      "error": true,
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"></div></main></body></html>"
+    },
+    {
+      "name": "fails a truncated page",
+      "error": true,
+      "html": "<!doctype html><html><body><main><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Detour</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>Route 7.</p></div></div>"
+    },
+    {
+      "name": "fails an item without a body element",
+      "error": true,
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\">Detour</h2></div></div></main></body></html>"
+    },
+    {
+      "name": "fails an item with two titles",
+      "error": true,
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\">A</h2><h2 class=\"elementor-tab-title\">B</h2><div class=\"elementor-tab-content\"><p>x</p></div></div></div></main></body></html>"
+    },
+    {
+      "name": "fails an empty title",
+      "error": true,
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i></h2><div class=\"elementor-tab-content elementor-clearfix\"><p>Route 7.</p></div></div></div></main></body></html>"
+    },
+    {
+      "name": "fails an empty body",
+      "error": true,
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Detour</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>&nbsp;</p></div></div></div></main></body></html>"
+    },
+    {
+      "name": "fails the whole page for one unreadable item",
+      "error": true,
+      "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Detour</h2><div class=\"elementor-tab-content elementor-clearfix\"><p>Route 7.</p></div></div><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\" role=\"button\"><i class=\"fas fa-plus\"></i>Closure</h2><div class=\"elementor-tab-content elementor-clearfix\"></div></div></div></main></body></html>"
+    }
+  ]
+}
