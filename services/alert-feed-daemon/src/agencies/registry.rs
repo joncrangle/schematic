@@ -117,6 +117,7 @@ enum ParserKind {
     GenericAlertFeed,
     I3ServiceStatus,
     TranslocMessages,
+    TripshotRiderNotices,
     CmsCollapsibleNotices,
     HubupServiceAlerts,
     SimplifyTransitAlerts,
@@ -479,6 +480,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::HubupServiceAlerts
             | ParserKind::SimplifyTransitAlerts
             | ParserKind::TranslocMessages
+            | ParserKind::TripshotRiderNotices
             | ParserKind::CmsCollapsibleNotices
             | ParserKind::MapstratBroadcast
             | ParserKind::EumSearchAdvisories => {
@@ -808,6 +810,10 @@ pub fn parse_registry_config_with_secrets(
                         },
                         ParserKind::TranslocMessages => ConfiguredParser::VendorJson {
                             parser: "transloc-messages".into(),
+                            body: None,
+                        },
+                        ParserKind::TripshotRiderNotices => ConfiguredParser::VendorJson {
+                            parser: "tripshot-rider-notices".into(),
                             body: None,
                         },
                         ParserKind::MapstratBroadcast => ConfiguredParser::VendorJson {

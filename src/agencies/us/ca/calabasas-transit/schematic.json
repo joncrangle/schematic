@@ -1,0 +1,666 @@
+{
+  "viewBoxWidth": 1900,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Line 1",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 520,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 380,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 680
+        },
+        {
+          "x": 520,
+          "y": 820
+        },
+        {
+          "x": 680,
+          "y": 660
+        },
+        {
+          "x": 680,
+          "y": 540
+        },
+        {
+          "x": 780,
+          "y": 440
+        },
+        {
+          "x": 1180,
+          "y": 440
+        },
+        {
+          "x": 1340,
+          "y": 600
+        },
+        {
+          "x": 1420,
+          "y": 600
+        },
+        {
+          "x": 1260,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Line 2",
+      "color": "#F7B6D2",
+      "points": [
+        {
+          "x": 520,
+          "y": 100
+        },
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 380,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 680
+        },
+        {
+          "x": 520,
+          "y": 820
+        },
+        {
+          "x": 520,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Line 3",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 980,
+          "y": 440
+        },
+        {
+          "x": 1420,
+          "y": 440
+        },
+        {
+          "x": 1580,
+          "y": 440
+        },
+        {
+          "x": 1420,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Line 4",
+      "color": "#FCFF00",
+      "points": [
+        {
+          "x": 1260,
+          "y": 760
+        },
+        {
+          "x": 1420,
+          "y": 600
+        },
+        {
+          "x": 1420,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Line 5",
+      "color": "#E38C1D",
+      "points": [
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 380,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 100
+        },
+        {
+          "x": 520,
+          "y": 240
+        },
+        {
+          "x": 1260,
+          "y": 240
+        },
+        {
+          "x": 1340,
+          "y": 320
+        },
+        {
+          "x": 1340,
+          "y": 520
+        },
+        {
+          "x": 1420,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "alizia",
+      "name": "Alizia Canyon",
+      "x": 520,
+      "y": 100,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 545,
+        "y": 100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "parkmor",
+      "name": "Las Virgenes & Parkmor",
+      "x": 520,
+      "y": 360,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 545,
+        "y": 360,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "community-center",
+      "name": "Calabasas Community Center",
+      "x": 380,
+      "y": 680,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 355,
+        "y": 680,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ac-wright",
+      "name": "A.E. Wright Middle School",
+      "x": 520,
+      "y": 820,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 520,
+        "y": 858,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "thousand-oaks",
+      "name": "Thousand Oaks Blvd",
+      "x": 520,
+      "y": 240,
+      "lines": ["1", "2", "5"],
+      "label": {
+        "x": 548,
+        "y": 282,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "metro",
+      "name": "Agoura Road Metro",
+      "x": 680,
+      "y": 600,
+      "lines": ["1"],
+      "label": {
+        "x": 705,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oaks-gate",
+      "name": "The Oaks Gate",
+      "x": 980,
+      "y": 440,
+      "lines": ["1", "3"],
+      "label": {
+        "x": 980,
+        "y": 400,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "city-hall",
+      "name": "City Hall",
+      "x": 1180,
+      "y": 440,
+      "lines": ["1", "3"],
+      "label": {
+        "x": 1180,
+        "y": 400,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "willow-glen",
+      "name": "Willow Glen",
+      "x": 520,
+      "y": 640,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 545,
+        "y": 612,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "parkville",
+      "name": "Parkville & Grape Arbor",
+      "x": 380,
+      "y": 500,
+      "lines": ["1", "2", "5"],
+      "label": {
+        "x": 350,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "liberty-bell",
+      "name": "Liberty Bell",
+      "x": 1420,
+      "y": 440,
+      "lines": ["3", "4"],
+      "label": {
+        "x": 1440,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ac-stelle",
+      "name": "A.C. Stelle MS",
+      "x": 1580,
+      "y": 440,
+      "lines": ["3"],
+      "label": {
+        "x": 1605,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "calabasas-high",
+      "name": "Calabasas High School",
+      "x": 1420,
+      "y": 600,
+      "lines": ["1", "3", "4", "5"],
+      "label": {
+        "x": 1450,
+        "y": 628,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "condell",
+      "name": "Condell Dr",
+      "x": 1260,
+      "y": 760,
+      "lines": ["1", "4"],
+      "label": {
+        "x": 1260,
+        "y": 798,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "thousand-oaks",
+      "parkmor",
+      "parkville",
+      "community-center",
+      "ac-wright",
+      "metro",
+      "oaks-gate",
+      "city-hall",
+      "calabasas-high",
+      "condell"
+    ],
+    "2": [
+      "alizia",
+      "thousand-oaks",
+      "parkmor",
+      "parkville",
+      "community-center",
+      "ac-wright",
+      "willow-glen"
+    ],
+    "3": ["oaks-gate", "city-hall", "liberty-bell", "ac-stelle", "calabasas-high"],
+    "4": ["condell", "calabasas-high", "liberty-bell"],
+    "5": ["willow-glen", "parkville", "alizia", "thousand-oaks", "calabasas-high"]
+  },
+  "stationAliases": {
+    "Las Virgenes Rd & Parkmor Rd": "parkmor",
+    "Las Virgenes Rd & Thousand Oaks Boulevard (SW)": "thousand-oaks",
+    "Las Virgenes Rd. & Thousand Oaks Blvd. (SE)": "thousand-oaks",
+    "Agoura Road & Las Virgenes Road (Metro) AM": "metro",
+    "Parkway Calabasas (The Oaks Gate)": "oaks-gate",
+    "Park Sorrento & Civic Center Way (City Hall)": "city-hall",
+    "Liberty Bell Rd. & Chaparral Elementary School (Westbound)": "liberty-bell",
+    "Mulholland Highway & A.C. Stelle Middle School": "ac-stelle",
+    "Mulholland Highway (Calabasas High School)": "calabasas-high",
+    "Old Topanga Canyon Road (Calabasas High School NB)": "calabasas-high",
+    "Old Topanga Canyon Rd. (Calabasas High School SB)": "calabasas-high",
+    "Mulholland Highway & Condell Dr. (Mobile Home Estates)": "condell",
+    "Malibu Hills Road & Agoura Road (Calabasas Community Center)": "community-center",
+    "Las Virgenes Rd. (A.E. Wright Middle School South Driveway)": "ac-wright",
+    "Las Virgenes Road- AE Wright Middle School": "ac-wright",
+    "Parkmor Rd. & Alizia Canyon Dr": "alizia",
+    "Las Virgenes Rd. & Willow Glen St.": "willow-glen",
+    "Parkville Road & Grape Arbor Park": "parkville"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 754,
+      "y": 514,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 486,
+      "y": 715,
+      "color": "#F7B6D2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1526,
+      "y": 546,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1454,
+      "y": 512,
+      "color": "#FCFF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 900,
+      "y": 206,
+      "color": "#E38C1D",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1860,
+      "minY": 40,
+      "maxY": 880
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.715,
+    "refLonEast": -118.61,
+    "refXWest": 420,
+    "refXEast": 1700,
+    "refLatNorth": 34.166,
+    "refLatSouth": 34.126,
+    "refYNorth": 60,
+    "refYSouth": 840
+  },
+  "stationIndex": [
+    {
+      "id": "4ea49607-692f-4fb7-90ff-05e3a00b0931",
+      "schematicId": "ac-stelle",
+      "name": "A.C. Stelle Middle School",
+      "lat": 34.1439183949183,
+      "lon": -118.613886296795,
+      "lines": ["3"],
+      "platformIds": ["4ea49607-692f-4fb7-90ff-05e3a00b0931"],
+      "departureRouteIds": [
+        "06bf73ca-bfb8-479d-9ddb-20e53a6b2ba4",
+        "fbadb747-9873-4495-804d-aa07db944c0f"
+      ]
+    },
+    {
+      "id": "ac-wright",
+      "schematicId": "ac-wright",
+      "name": "A.E. Wright Middle School",
+      "lat": 34.1325594027425,
+      "lon": -118.703422927508,
+      "lines": ["1", "2"],
+      "platformIds": ["177260", "177314"],
+      "departureRouteIds": [
+        "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1",
+        "daaec0a3-1275-4945-a698-7793ab6e7d87",
+        "e0f2e30d-5612-4da4-8b7f-40eb5d3757cf"
+      ]
+    },
+    {
+      "id": "177265",
+      "schematicId": "metro",
+      "name": "Agoura Road Metro",
+      "lat": 34.144042249,
+      "lon": -118.698702292,
+      "lines": ["1"],
+      "platformIds": ["177265"],
+      "departureRouteIds": ["967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1"]
+    },
+    {
+      "id": "177308",
+      "schematicId": "alizia",
+      "name": "Alizia Canyon",
+      "lat": 34.1641148819529,
+      "lon": -118.699698304135,
+      "lines": ["2", "5"],
+      "platformIds": ["177308"],
+      "departureRouteIds": [
+        "5b211dac-adae-47f9-bbf7-fceb2eade7cb",
+        "a809851e-8d17-4b77-a92a-363627befa04",
+        "daaec0a3-1275-4945-a698-7793ab6e7d87",
+        "e0f2e30d-5612-4da4-8b7f-40eb5d3757cf"
+      ]
+    },
+    {
+      "id": "177263",
+      "schematicId": "community-center",
+      "name": "Calabasas Community Center",
+      "lat": 34.1369028834441,
+      "lon": -118.713294874824,
+      "lines": ["1", "2"],
+      "platformIds": ["177263"],
+      "departureRouteIds": [
+        "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1",
+        "daaec0a3-1275-4945-a698-7793ab6e7d87",
+        "e0f2e30d-5612-4da4-8b7f-40eb5d3757cf"
+      ]
+    },
+    {
+      "id": "calabasas-high",
+      "schematicId": "calabasas-high",
+      "name": "Calabasas High School",
+      "lat": 34.1376484092355,
+      "lon": -118.627186261171,
+      "lines": ["1", "3", "4", "5"],
+      "platformIds": ["177292", "177296", "177332"],
+      "departureRouteIds": [
+        "06bf73ca-bfb8-479d-9ddb-20e53a6b2ba4",
+        "3af5f868-4db2-4501-ba72-5b27f366cf16",
+        "5b211dac-adae-47f9-bbf7-fceb2eade7cb",
+        "693dfa0e-f9e8-4da2-baed-11883839351f",
+        "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1",
+        "a809851e-8d17-4b77-a92a-363627befa04",
+        "fbadb747-9873-4495-804d-aa07db944c0f"
+      ]
+    },
+    {
+      "id": "177271",
+      "schematicId": "city-hall",
+      "name": "City Hall",
+      "lat": 34.1530203280553,
+      "lon": -118.647381968138,
+      "lines": ["1", "3"],
+      "platformIds": ["177271"],
+      "departureRouteIds": [
+        "06bf73ca-bfb8-479d-9ddb-20e53a6b2ba4",
+        "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1",
+        "fbadb747-9873-4495-804d-aa07db944c0f"
+      ]
+    },
+    {
+      "id": "177293",
+      "schematicId": "condell",
+      "name": "Condell Dr",
+      "lat": 34.1326707103535,
+      "lon": -118.648052272274,
+      "lines": ["1", "4"],
+      "platformIds": ["177293"],
+      "departureRouteIds": [
+        "3af5f868-4db2-4501-ba72-5b27f366cf16",
+        "693dfa0e-f9e8-4da2-baed-11883839351f",
+        "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1"
+      ]
+    },
+    {
+      "id": "177254",
+      "schematicId": "parkmor",
+      "name": "Las Virgenes & Parkmor",
+      "lat": 34.1535890275401,
+      "lon": -118.697510351344,
+      "lines": ["1", "2"],
+      "platformIds": ["177254"],
+      "departureRouteIds": [
+        "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1",
+        "daaec0a3-1275-4945-a698-7793ab6e7d87",
+        "e0f2e30d-5612-4da4-8b7f-40eb5d3757cf"
+      ]
+    },
+    {
+      "id": "177328",
+      "schematicId": "liberty-bell",
+      "name": "Liberty Bell",
+      "lat": 34.1413046321279,
+      "lon": -118.6189019801,
+      "lines": ["3", "4"],
+      "platformIds": ["177328"],
+      "departureRouteIds": [
+        "06bf73ca-bfb8-479d-9ddb-20e53a6b2ba4",
+        "3af5f868-4db2-4501-ba72-5b27f366cf16",
+        "693dfa0e-f9e8-4da2-baed-11883839351f",
+        "fbadb747-9873-4495-804d-aa07db944c0f"
+      ]
+    },
+    {
+      "id": "177267",
+      "schematicId": "parkville",
+      "name": "Parkville & Grape Arbor",
+      "lat": 34.142157011,
+      "lon": -118.711296243,
+      "lines": ["1", "2", "5"],
+      "platformIds": ["177267"],
+      "departureRouteIds": [
+        "5b211dac-adae-47f9-bbf7-fceb2eade7cb",
+        "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1",
+        "a809851e-8d17-4b77-a92a-363627befa04",
+        "daaec0a3-1275-4945-a698-7793ab6e7d87",
+        "e0f2e30d-5612-4da4-8b7f-40eb5d3757cf"
+      ]
+    },
+    {
+      "id": "177273",
+      "schematicId": "oaks-gate",
+      "name": "The Oaks Gate",
+      "lat": 34.1389595675338,
+      "lon": -118.670631230923,
+      "lines": ["1", "3"],
+      "platformIds": ["177273"],
+      "departureRouteIds": [
+        "06bf73ca-bfb8-479d-9ddb-20e53a6b2ba4",
+        "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1",
+        "fbadb747-9873-4495-804d-aa07db944c0f"
+      ]
+    },
+    {
+      "id": "thousand-oaks",
+      "schematicId": "thousand-oaks",
+      "name": "Thousand Oaks Blvd",
+      "lat": 34.159931182,
+      "lon": -118.702420367,
+      "lines": ["1", "2", "5"],
+      "platformIds": ["177258", "177306"],
+      "departureRouteIds": [
+        "5b211dac-adae-47f9-bbf7-fceb2eade7cb",
+        "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1",
+        "a809851e-8d17-4b77-a92a-363627befa04",
+        "daaec0a3-1275-4945-a698-7793ab6e7d87",
+        "e0f2e30d-5612-4da4-8b7f-40eb5d3757cf"
+      ]
+    },
+    {
+      "id": "177313",
+      "schematicId": "willow-glen",
+      "name": "Willow Glen",
+      "lat": 34.1360940393501,
+      "lon": -118.702623222109,
+      "lines": ["2", "5"],
+      "platformIds": ["177313"],
+      "departureRouteIds": [
+        "5b211dac-adae-47f9-bbf7-fceb2eade7cb",
+        "a809851e-8d17-4b77-a92a-363627befa04",
+        "daaec0a3-1275-4945-a698-7793ab6e7d87",
+        "e0f2e30d-5612-4da4-8b7f-40eb5d3757cf"
+      ]
+    }
+  ]
+}

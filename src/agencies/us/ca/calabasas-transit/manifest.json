@@ -1,0 +1,148 @@
+{
+  "id": "calabasas-transit",
+  "name": "Calabasas Transit",
+  "serviceArea": "Calabasas",
+  "shortName": "Calabasas",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.1263,
+      "maxLat": 34.1651,
+      "minLon": -118.7157,
+      "maxLon": -118.6087
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Calabasas Transit (City of Calabasas), data via TripShot",
+    "url": "https://www.cityofcalabasas.com/government/public-works/transportation-transit/public-transit-services",
+    "license": "No licence or reuse terms were found for these keyless feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Calabasas Transit GTFS (TripShot)",
+        "url": "https://calabasas.tripshot.com/v1/gtfs.zip",
+        "cacheFileName": "calabasas-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#FF0000",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://calabasas.tripshot.com/v1/gtfs/realtime/vehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://calabasas.tripshot.com/v1/gtfs/realtime/tripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop-untracked"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripshot-rider-notices",
+      "url": "https://calabasas.tripshot.com/u/riderNotices",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5"],
+    "routeLineMap": {
+      "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1": "1",
+      "daaec0a3-1275-4945-a698-7793ab6e7d87": "2",
+      "e0f2e30d-5612-4da4-8b7f-40eb5d3757cf": "2",
+      "06bf73ca-bfb8-479d-9ddb-20e53a6b2ba4": "3",
+      "fbadb747-9873-4495-804d-aa07db944c0f": "3",
+      "693dfa0e-f9e8-4da2-baed-11883839351f": "4",
+      "3af5f868-4db2-4501-ba72-5b27f366cf16": "4",
+      "a809851e-8d17-4b77-a92a-363627befa04": "5",
+      "5b211dac-adae-47f9-bbf7-fceb2eade7cb": "5"
+    },
+    "rules": [
+      {
+        "priority": 100,
+        "raisesOnly": true,
+        "match": {
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "cancelled",
+            "canceled",
+            "not operating",
+            "not running",
+            "will not operate",
+            "will not run"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1": "1",
+    "e0f2e30d-5612-4da4-8b7f-40eb5d3757cf": "2 AM",
+    "daaec0a3-1275-4945-a698-7793ab6e7d87": "2 PM",
+    "06bf73ca-bfb8-479d-9ddb-20e53a6b2ba4": "3 AM",
+    "fbadb747-9873-4495-804d-aa07db944c0f": "3 PM",
+    "693dfa0e-f9e8-4da2-baed-11883839351f": "4 AM",
+    "3af5f868-4db2-4501-ba72-5b27f366cf16": "4 PM",
+    "a809851e-8d17-4b77-a92a-363627befa04": "5 AM",
+    "5b211dac-adae-47f9-bbf7-fceb2eade7cb": "5 PM"
+  },
+  "popularSurfaceRoutes": ["967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1"],
+  "cityPresets": [
+    {
+      "name": "Park Sorrento & Civic Center Way (City Hall)",
+      "lat": 34.15302,
+      "lon": -118.64738
+    }
+  ]
+}

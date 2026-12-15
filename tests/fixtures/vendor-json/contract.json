@@ -1,6 +1,58 @@
 {
   "valid": [
     {
+      "name": "rider notice leads with its first line",
+      "parser": "tripshot-rider-notices",
+      "payload": {
+        "riderNotices": [
+          {
+            "riderNoticeId": "notice-1",
+            "message": "Schools are closed today.\n\n Route A- detour from Stop 15 to Stop 18. \r\nUse Stop 19.",
+            "regionIds": ["region-1"]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "notice-1",
+            "title": "Schools are closed today.",
+            "description": "Route A- detour from Stop 15 to Stop 18.\nUse Stop 19.",
+            "effect": "UNKNOWN_EFFECT",
+            "stopScoped": false
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "one-line rider notice has no description",
+      "parser": "tripshot-rider-notices",
+      "payload": {
+        "riderNotices": [{ "riderNoticeId": "notice-2", "message": "No service on Friday" }]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "notice-2",
+            "title": "No service on Friday",
+            "effect": "UNKNOWN_EFFECT",
+            "stopScoped": false
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "empty rider notices are a quiet board",
+      "parser": "tripshot-rider-notices",
+      "payload": { "riderNotices": [] },
+      "expected": {
+        "alerts": [],
+        "partial": false
+      }
+    },
+    {
       "name": "zero ID detour",
       "parser": "mapstrat-broadcast",
       "payload": [
@@ -2597,6 +2649,21 @@
     }
   ],
   "invalid": [
+    {
+      "name": "rider notice envelope missing",
+      "parser": "tripshot-rider-notices",
+      "payload": {}
+    },
+    {
+      "name": "rider notice with a blank message",
+      "parser": "tripshot-rider-notices",
+      "payload": { "riderNotices": [{ "riderNoticeId": "notice-1", "message": " \n " }] }
+    },
+    {
+      "name": "rider notice without an id",
+      "parser": "tripshot-rider-notices",
+      "payload": { "riderNotices": [{ "message": "Detour" }] }
+    },
     {
       "name": "malformed broadcast",
       "parser": "mapstrat-broadcast",
