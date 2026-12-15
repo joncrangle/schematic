@@ -372,6 +372,8 @@ import cyrideManifestRaw from "./us/ia/cyride/manifest.json";
 import cyrideSchematicRaw from "./us/ia/cyride/schematic.json";
 import sartaManifestRaw from "./us/oh/sarta/manifest.json";
 import sartaSchematicRaw from "./us/oh/sarta/schematic.json";
+import partaManifestRaw from "./us/oh/parta/manifest.json";
+import partaSchematicRaw from "./us/oh/parta/schematic.json";
 import corvallisTransitManifestRaw from "./us/or/corvallis-transit/manifest.json";
 import corvallisTransitSchematicRaw from "./us/or/corvallis-transit/schematic.json";
 import citiesAreaTransitManifestRaw from "./us/nd/cities-area-transit/manifest.json";
@@ -593,6 +595,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(fresnoAreaExpressManifestRaw, fresnoAreaExpressSchematicRaw),
   lazyDefinition(sartaManifestRaw, sartaSchematicRaw),
   lazyDefinition(laketranManifestRaw, laketranSchematicRaw),
+  lazyDefinition(partaManifestRaw, partaSchematicRaw),
   lazyDefinition(goldenEmpireTransitManifestRaw, goldenEmpireTransitSchematicRaw),
   lazyDefinition(corvallisTransitManifestRaw, corvallisTransitSchematicRaw),
   lazyDefinition(citiesAreaTransitManifestRaw, citiesAreaTransitSchematicRaw),

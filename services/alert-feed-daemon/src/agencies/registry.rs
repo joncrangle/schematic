@@ -63,6 +63,8 @@ struct FeedFile {
     #[serde(default)]
     notice_sections: PresentJsonValue,
     #[serde(default)]
+    notice_section_wrappers: PresentJsonValue,
+    #[serde(default)]
     time_zone: PresentJsonValue,
     #[serde(default = "enabled_by_default")]
     enabled: bool,
@@ -207,6 +209,7 @@ pub enum ConfiguredParser {
         publication_reference: Option<crate::parsers::heading_notices::PublicationReference>,
         clear_statement_names: Vec<String>,
         notice_sections: Vec<String>,
+        notice_section_wrappers: bool,
     },
     ServiceAnnouncementBoard {
         route_names: std::collections::BTreeMap<String, Vec<String>>,
@@ -359,6 +362,11 @@ pub fn parse_registry_config_with_secrets(
             && !matches!(feed.parser, ParserKind::HeadingServiceNotices)
         {
             return Err("noticeSections requires heading-service-notices".into());
+        }
+        if let Some(value) = feed.notice_section_wrappers.0.as_ref()
+            && (value.as_bool() != Some(true) || feed.notice_sections.0.is_none())
+        {
+            return Err("noticeSectionWrappers must be true, beside noticeSections".into());
         }
         if feed.route_names.0.is_some()
             && !matches!(
@@ -654,6 +662,10 @@ pub fn parse_registry_config_with_secrets(
                                 }
                                 ConfiguredParser::HeadingServiceNotices {
                                     notice_sections,
+                                    notice_section_wrappers: feed
+                                        .notice_section_wrappers
+                                        .0
+                                        .is_some(),
                                     time_zone,
                                     route_names: names,
                                     stop_names,
@@ -1353,6 +1365,25 @@ mod tests {
         for invalid in [
             valid.replace(r#"["Route Change"]"#, "[]"),
             valid.replace("heading-service-notices", "rss"),
+        ] {
+            assert!(parse_registry_config(&invalid, None, None).is_err());
+        }
+    }
+
+    #[test]
+    fn heading_service_notices_accepts_wrappers_only_beside_notice_sections() {
+        let valid = r#"{"feeds":[{"id":"sample","parser":"heading-service-notices","upstreamUrl":"https://example.test/updates","noticeSections":["Service News"],"noticeSectionWrappers":true}]}"#;
+        let config = parse_registry_config(valid, None, None).unwrap();
+        assert!(matches!(
+            &config.feeds[0].parser,
+            ConfiguredParser::HeadingServiceNotices {
+                notice_section_wrappers: true,
+                ..
+            }
+        ));
+        for invalid in [
+            valid.replace(r#""noticeSections":["Service News"],"#, ""),
+            valid.replace(":true", ":false"),
         ] {
             assert!(parse_registry_config(&invalid, None, None).is_err());
         }

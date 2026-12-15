@@ -494,7 +494,9 @@ so link lists and booking steps don't become notices.
   clause calling a route `unaffected` or `not affected` doesn't scope the notice
   to that route. A page with no declared heading, or a declared heading with no
   body, fails the read, so declare `coverage: "partial"`: unnamed headings are
-  never read.
+  never read. Site builders such as Wix put each heading in its own element,
+  apart from its body. `noticeSectionWrappers: true` reads a declared heading
+  that is alone in its wrapper from after that wrapper instead.
 - **Date-led boards.** Date paragraphs followed by `h4` headings, as on Ontario
   Northland's Service updates board, also work. The stated date is the start;
   date-only postings use UTC. List items and table rows are kept. A dated

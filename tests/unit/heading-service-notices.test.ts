@@ -12,6 +12,7 @@ type Case = {
   publicationReference?: { publicationYear: number; validFrom: string; validThrough: string };
   clearStatementNames?: string[];
   noticeSections?: string[];
+  noticeSectionWrappers?: boolean;
   name: string;
   html: string;
   notices?: {
@@ -53,6 +54,7 @@ describe("heading service notices", () => {
         entry.publicationReference,
         entry.clearStatementNames,
         entry.noticeSections,
+        entry.noticeSectionWrappers,
       ).alerts,
     ).toEqual(
       entry.notices!.map(({ periodStartsAt, ...notice }) => ({
@@ -78,6 +80,7 @@ describe("heading service notices", () => {
         entry.publicationReference,
         entry.clearStatementNames,
         entry.noticeSections,
+        entry.noticeSectionWrappers,
       ),
     ).toThrow();
   });

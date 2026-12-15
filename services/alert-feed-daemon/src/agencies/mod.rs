@@ -400,6 +400,7 @@ fn scrape_configured_feed(
                 publication_reference,
                 clear_statement_names,
                 notice_sections,
+                notice_section_wrappers,
             } => {
                 crate::parsers::heading_notices::scrape(
                     &client,
@@ -411,6 +412,7 @@ fn scrape_configured_feed(
                         publication_reference: publication_reference.as_ref(),
                         clear_statement_names,
                         notice_sections,
+                        notice_section_wrappers: *notice_section_wrappers,
                     },
                 )
                 .await

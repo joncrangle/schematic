@@ -711,6 +711,11 @@ export const AlertSourceSchema = Schema.Union([
     noticeSections: Schema.optional(
       Schema.Array(NonBlankStringSchema).check(Schema.isMinLength(1)),
     ),
+    /**
+     * For site builders that wrap each heading in its own element: a declared heading
+     * alone in its wrapper takes its section from after that wrapper.
+     */
+    noticeSectionWrappers: Schema.optional(Schema.Literal(true)),
     /** Bounded override for complete boards that fit the agency's Workers subrequest budget. */
     cloudflareMaxCrawlPages: Schema.optional(
       Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })),
@@ -742,6 +747,8 @@ export const AlertSourceSchema = Schema.Union([
         return { path: ["clearStatementNames"], issue: "requires heading-service-notices" };
       if (source.noticeSections !== undefined && source.parser !== "heading-service-notices")
         return { path: ["noticeSections"], issue: "requires heading-service-notices" };
+      if (source.noticeSectionWrappers && !source.noticeSections)
+        return { path: ["noticeSectionWrappers"], issue: "requires noticeSections" };
       if (
         source.routeNames !== undefined &&
         ![

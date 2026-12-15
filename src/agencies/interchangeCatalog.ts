@@ -15,6 +15,7 @@ import illinois from "./us/il/interchanges.jsonc";
 import florida from "./us/fl/interchanges.jsonc";
 import iowa from "./us/ia/interchanges.jsonc";
 import oregon from "./us/or/interchanges.jsonc";
+import ohio from "./us/oh/interchanges.jsonc";
 
 /** Explicit generated artifacts only. Regions without hubs need no entry. */
 export const interchangeCatalog: readonly {
@@ -37,4 +38,5 @@ export const interchangeCatalog: readonly {
   { regionPath: "us/fl", hubs: florida },
   { regionPath: "us/ia", hubs: iowa },
   { regionPath: "us/or", hubs: oregon },
+  { regionPath: "us/oh", hubs: ohio },
 ];

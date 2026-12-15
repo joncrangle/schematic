@@ -1816,6 +1816,42 @@
     }
   },
   {
+    "id": "flixbus-us-parta-sarta-akronmetrotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Akron Bus Station",
+        "feedStopIds": [
+          "b5504d1a-efcf-47d6-8363-e52fd67da03c"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "Akron METRO Transit Center",
+        "stationId": "akron-metro-transit-center",
+        "feedStopIds": [
+          "138649",
+          "150034"
+        ]
+      },
+      {
+        "agencyId": "sarta",
+        "stationName": "Akron METRO Transit Center",
+        "stationId": "akron-metro-tc"
+      }
+    ],
+    "badgeOffsets": {
+      "parta": {
+        "dx": -57.35,
+        "dy": 0
+      },
+      "sarta": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "flixbus-us-rfta-westglenwoodmall",
     "endpoints": [
       {
@@ -1853,23 +1889,6 @@
           "331615",
           "331616"
         ]
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-sarta-akronmetrotransitcenter",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Akron Bus Station",
-        "feedStopIds": [
-          "b5504d1a-efcf-47d6-8363-e52fd67da03c"
-        ]
-      },
-      {
-        "agencyId": "sarta",
-        "stationName": "Akron METRO Transit Center",
-        "stationId": "akron-metro-tc"
       }
     ]
   },

@@ -41,6 +41,7 @@ pub struct SourceDeclarations<'a> {
     pub publication_reference: Option<&'a PublicationReference>,
     pub clear_statement_names: &'a [String],
     pub notice_sections: &'a [String],
+    pub notice_section_wrappers: bool,
 }
 
 /// An obfuscated address only resolves in the publisher's page scripts.
@@ -90,14 +91,27 @@ fn collect_section_lines(
         .all(|child| collect_section_lines(child, level, source, lines))
 }
 
+fn holds_only(parent: ElementRef<'_>, child: ElementRef<'_>) -> bool {
+    parent.children().all(|node| {
+        node.id() == child.id()
+            || match node.value() {
+                Node::Comment(_) => true,
+                Node::Text(text) => text.trim().is_empty(),
+                _ => false,
+            }
+    })
+}
+
 /// Declared sections of a page that is otherwise navigation and standing policy.
 /// A section ends at the next heading of its level or at the end of its container.
+/// With `wrappers`, a heading alone in its wrapper is read from after that wrapper instead.
 /// A page without any of them fails, because a moved board looks the same as an empty one.
 fn decode_notice_sections(
     html: &str,
     source: &str,
     route_names: &std::collections::BTreeMap<String, Vec<String>>,
     notice_sections: &[String],
+    wrappers: bool,
 ) -> Result<Value, io::Error> {
     let document = Html::parse_document(
         &PROTECTED_ADDRESS.replace_all(html, r##"<a href="#">email address</a>"##),
@@ -141,7 +155,16 @@ fn decode_notice_sections(
         }
         let level = heading_rank(heading.value().name()).unwrap_or(6);
         let mut lines = Vec::new();
-        heading
+        let mut opening = heading;
+        if wrappers {
+            while let Some(parent) = opening.parent().and_then(ElementRef::wrap)
+                && parent.id() != main.id()
+                && holds_only(parent, opening)
+            {
+                opening = parent;
+            }
+        }
+        opening
             .next_siblings()
             .filter_map(ElementRef::wrap)
             .all(|node| collect_section_lines(node, level, source, &mut lines));
@@ -546,7 +569,13 @@ fn decode_at(
     declarations: SourceDeclarations<'_>,
 ) -> Result<Value, io::Error> {
     if !declarations.notice_sections.is_empty() {
-        return decode_notice_sections(html, source, route_names, declarations.notice_sections);
+        return decode_notice_sections(
+            html,
+            source,
+            route_names,
+            declarations.notice_sections,
+            declarations.notice_section_wrappers,
+        );
     }
     if let Some(urls) = featured_urls(html, source)? {
         if !urls.is_empty() {
@@ -1886,9 +1915,14 @@ pub async fn scrape(
         .await?;
     let now_ms = chrono::Utc::now().timestamp_millis();
     if !declarations.notice_sections.is_empty() {
-        let document =
-            decode_notice_sections(&html, url, route_names, declarations.notice_sections)
-                .map_err(|_| crate::upstream::Failure::Decode)?;
+        let document = decode_notice_sections(
+            &html,
+            url,
+            route_names,
+            declarations.notice_sections,
+            declarations.notice_section_wrappers,
+        )
+        .map_err(|_| crate::upstream::Failure::Decode)?;
         return Ok(ScrapeOutcome {
             bytes: Bytes::from(serde_json::to_vec(&document)?),
             partial: false,
@@ -2561,6 +2595,7 @@ mod tests {
                     publication_reference: publication_reference.as_ref(),
                     clear_statement_names: &clear_statement_names,
                     notice_sections: &notice_sections,
+                    notice_section_wrappers: entry["noticeSectionWrappers"] == true,
                 },
             );
             if entry["error"] == true {
