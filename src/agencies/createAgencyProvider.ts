@@ -68,6 +68,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
       (feed) =>
         feed.kind !== "samsara_boards" &&
         feed.kind !== "cityway" &&
+        feed.kind !== "cadavl_swiv" &&
         feed.kind !== "passio" &&
         feed.kind !== "passio_boards" &&
         feed.kind !== "hubup" &&

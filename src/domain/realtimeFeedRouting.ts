@@ -12,6 +12,7 @@ export type NetworkDocumentFeed = Extract<
       | "swiftly"
       | "samsara_boards"
       | "cityway"
+      | "cadavl_swiv"
       | "passio"
       | "hubup"
       | "transloc"
@@ -41,6 +42,7 @@ export function networkDocumentFeed(feed: RealtimeFeedConfig): NetworkDocumentFe
     case "swiftly":
     case "samsara_boards":
     case "cityway":
+    case "cadavl_swiv":
     case "passio":
     case "hubup":
     case "transloc":

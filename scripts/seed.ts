@@ -398,6 +398,12 @@ async function seedAgencyTargets(
     const stopMap = await buildCitywayIndex(cityway, zipBuffers, fetch);
     rewriteManifestFeed(manifestPath, "cityway", (feed) => ({ ...feed, stopMap }));
   }
+  const swiv = provider?.realtime?.feeds.find((feed) => feed.kind === "cadavl_swiv");
+  if (swiv) {
+    const { buildSwivIndex } = await import("../src/infrastructure/gtfs/swivIndex");
+    const { stopMap, lineMap } = await buildSwivIndex(swiv, zipBuffers, fetch);
+    rewriteManifestFeed(manifestPath, "cadavl_swiv", (feed) => ({ ...feed, stopMap, lineMap }));
+  }
   const passio = provider?.staticTopology.feeds?.find((feed) => feed.passio);
   if (passio?.passio) {
     const { fetchPassioTopology } = await import("../src/infrastructure/gtfs/passioArchive");

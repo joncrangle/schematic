@@ -280,6 +280,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("transloc"),
   Schema.Literal("samsara_boards"),
   Schema.Literal("cityway"),
+  /** Cadavl SWIV rider JSON: one vehicle document and per-stop boards. */
+  Schema.Literal("cadavl_swiv"),
   Schema.Literal("passio"),
   /** Passio per-stop departure boards, declared beside GTFS-RT vehicle positions. */
   Schema.Literal("passio_boards"),
@@ -1097,6 +1099,17 @@ export const RealtimeFeedConfigSchema = Schema.Union([
         }),
       ),
     ),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("cadavl_swiv"),
+    format: Schema.Literal("json"),
+    timeZone: TimeZoneSchema,
+    /** Seed-generated: static stop_id to SWIV `idPointArret`. */
+    stopMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** Seed-generated: SWIV `idLigne` to static route_id. */
+    lineMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

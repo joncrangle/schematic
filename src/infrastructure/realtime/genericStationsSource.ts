@@ -1,5 +1,6 @@
 import { fetchSamsaraBoards } from "./samsara/samsaraBoards";
 import { fetchCitywayArrivals } from "./cityway/citywaySource";
+import { fetchSwivArrivals } from "./cadavlSwiv/swivSource";
 import { fetchPassioArrivals, fetchPassioBoardArrivals } from "./passio/passioSource";
 import { fetchHubupArrivals } from "./hubup/hubupSource";
 import { createZenbusStationsSource } from "./zenbus/zenbusSource";
@@ -185,8 +186,14 @@ function settleWithConcurrency<T>(
       tasks.map((task) =>
         Effect.tryPromise({ try: task, catch: (reason) => reason }).pipe(
           Effect.match({
-            onSuccess: (value): PromiseSettledResult<T> => ({ status: "fulfilled", value }),
-            onFailure: (reason): PromiseSettledResult<T> => ({ status: "rejected", reason }),
+            onSuccess: (value): PromiseSettledResult<T> => ({
+              status: "fulfilled",
+              value,
+            }),
+            onFailure: (reason): PromiseSettledResult<T> => ({
+              status: "rejected",
+              reason,
+            }),
           }),
         ),
       ),
@@ -500,7 +507,12 @@ function resolveStationDirection(
     generatedLabel = configuredLabel === undefined ? fallbackLabel : undefined;
   }
 
-  return { directionId, label, ...(generatedLabel ? { generatedLabel } : {}), stated: true };
+  return {
+    directionId,
+    label,
+    ...(generatedLabel ? { generatedLabel } : {}),
+    stated: true,
+  };
 }
 
 const STATION_DEPARTURES_STOP_PLACEHOLDER = "{stopId}";
@@ -603,7 +615,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     return createTsimobileStationsSource({ ...opts, feed: networkFeed });
   }
   if (networkFeed?.kind === "station_timetables")
-    return createStationTimetablesStationsSource({ ...opts, feed: networkFeed });
+    return createStationTimetablesStationsSource({
+      ...opts,
+      feed: networkFeed,
+    });
   if (networkFeed?.kind === "train_map") {
     if (opts.routeType !== undefined && opts.routeType !== "rail") {
       throw new Error("train_map requires rail station service");
@@ -612,6 +627,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   }
   const samsara = opts.feeds.find((feed) => feed.kind === "samsara_boards");
   const cityway = opts.feeds.find((feed) => feed.kind === "cityway");
+  const swiv = opts.feeds.find((feed) => feed.kind === "cadavl_swiv");
   const passio = opts.feeds.find((feed) => feed.kind === "passio");
   const passioBoards = opts.feeds.find((feed) => feed.kind === "passio_boards");
   const hubup = opts.feeds.find((feed) => feed.kind === "hubup");
@@ -668,7 +684,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
 
   const refreshArrivals = Effect.gen(function* () {
     if (opts.stations.length === 0) {
-      return { byStop: new Map() as StationArrivals, stale: false } satisfies StationArrivalsResult;
+      return {
+        byStop: new Map() as StationArrivals,
+        stale: false,
+      } satisfies StationArrivalsResult;
     }
     if (tripFeeds.length === 0) {
       // Per-station feeds (declared departures, or Tmix's per-stop GetCalls)
@@ -684,6 +703,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         connexionz !== undefined ||
         samsara !== undefined ||
         cityway !== undefined ||
+        swiv !== undefined ||
         passio !== undefined ||
         passioBoards !== undefined ||
         hubup !== undefined ||
@@ -712,7 +732,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           ),
         );
     if (edgeCached) {
-      return { byStop: edgeCached, stale: false } satisfies StationArrivalsResult;
+      return {
+        byStop: edgeCached,
+        stale: false,
+      } satisfies StationArrivalsResult;
     }
     const trackedTrips = yield* Effect.cached(
       fetchTrackedTripIds(
@@ -829,7 +852,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         // Read alongside the trip feed, so cancellations add no round trip.
         fetchCancelledTripIds(
           cancelledTripsSources(tripFeeds),
-          { fetch: opts.fetch, getSecret: opts.getSecret, devProxyOrigin: opts.devProxyOrigin },
+          {
+            fetch: opts.fetch,
+            getSecret: opts.getSecret,
+            devProxyOrigin: opts.devProxyOrigin,
+          },
           opts.now ?? (() => Date.now()),
         ),
         // Started here so the vehicle read overlaps the trip read that waits on it.
@@ -1002,7 +1029,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const requests = feeds.flatMap((feed) =>
       station.platformIds.map((stopId) => async () => {
         if (feed.responseMapping && feed.method !== "POST")
-          return { stopId, predictions: await fetchMappedStationDepartures(opts, feed, stopId) };
+          return {
+            stopId,
+            predictions: await fetchMappedStationDepartures(opts, feed, stopId),
+          };
         const templateUrl = feed.url;
         const requestUrl = templateUrl.replaceAll(
           STATION_DEPARTURES_STOP_PLACEHOLDER,
@@ -1123,6 +1153,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         tmix.length === 0 &&
         !samsara &&
         !cityway &&
+        !swiv &&
         !passio &&
         !passioBoards &&
         !hubup &&
@@ -1152,6 +1183,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           if (
             samsara ||
             cityway ||
+            swiv ||
             passio ||
             passioBoards ||
             hubup ||
@@ -1198,7 +1230,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                             ? fetchConnexionzArrivals(connexionz, arrivalOptions)
                             : transloc
                               ? fetchTranslocArrivals(transloc, arrivalOptions)
-                              : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                              : swiv
+                                ? fetchSwivArrivals(swiv, arrivalOptions)
+                                : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];
@@ -1799,7 +1833,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       .sort((a, b) => {
         if (isTransfer) {
           if (a.lineId && b.lineId && a.lineId !== b.lineId) {
-            return a.lineId.localeCompare(b.lineId, undefined, { numeric: true });
+            return a.lineId.localeCompare(b.lineId, undefined, {
+              numeric: true,
+            });
           }
           const rankA = directionRank(a.directionName);
           const rankB = directionRank(b.directionName);
