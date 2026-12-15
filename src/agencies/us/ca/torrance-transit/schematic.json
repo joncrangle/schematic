@@ -1,0 +1,1097 @@
+{
+  "viewBoxWidth": 1860,
+  "viewBoxHeight": 1520,
+  "lines": [
+    {
+      "id": "13",
+      "name": "Line 13",
+      "color": "#9469AD",
+      "points": [
+        {
+          "x": 1520,
+          "y": 840
+        },
+        {
+          "x": 280,
+          "y": 840
+        },
+        {
+          "x": 240,
+          "y": 880
+        },
+        {
+          "x": 240,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Line 8",
+      "color": "#3C55A5",
+      "points": [
+        {
+          "x": 320,
+          "y": 480
+        },
+        {
+          "x": 320,
+          "y": 840
+        },
+        {
+          "x": 520,
+          "y": 840
+        },
+        {
+          "x": 520,
+          "y": 1320
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Line 10",
+      "color": "#2D358E",
+      "points": [
+        {
+          "x": 680,
+          "y": 480
+        },
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 1400
+        }
+      ]
+    },
+    {
+      "id": "4X",
+      "name": "Line 4X",
+      "color": "#E24D9B",
+      "points": [
+        {
+          "x": 1400,
+          "y": 120
+        },
+        {
+          "x": 1400,
+          "y": 240
+        },
+        {
+          "x": 1280,
+          "y": 360
+        },
+        {
+          "x": 1200,
+          "y": 440
+        },
+        {
+          "x": 1200,
+          "y": 760
+        },
+        {
+          "x": 1120,
+          "y": 840
+        },
+        {
+          "x": 1120,
+          "y": 1000
+        },
+        {
+          "x": 520,
+          "y": 1000
+        },
+        {
+          "x": 520,
+          "y": 1320
+        },
+        {
+          "x": 600,
+          "y": 1400
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Line 1",
+      "color": "#8A8D8F",
+      "points": [
+        {
+          "x": 1200,
+          "y": 600
+        },
+        {
+          "x": 1200,
+          "y": 760
+        },
+        {
+          "x": 1120,
+          "y": 840
+        },
+        {
+          "x": 1120,
+          "y": 1120
+        },
+        {
+          "x": 1040,
+          "y": 1120
+        },
+        {
+          "x": 1040,
+          "y": 1000
+        },
+        {
+          "x": 520,
+          "y": 1000
+        },
+        {
+          "x": 520,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Line 3",
+      "color": "#BD202E",
+      "points": [
+        {
+          "x": 1640,
+          "y": 1400
+        },
+        {
+          "x": 1520,
+          "y": 1280
+        },
+        {
+          "x": 1280,
+          "y": 1280
+        },
+        {
+          "x": 1280,
+          "y": 1200
+        },
+        {
+          "x": 1360,
+          "y": 1120
+        },
+        {
+          "x": 520,
+          "y": 1120
+        },
+        {
+          "x": 520,
+          "y": 1000
+        },
+        {
+          "x": 120,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "Rapid 3",
+      "color": "#ADAB35",
+      "points": [
+        {
+          "x": 1640,
+          "y": 1400
+        },
+        {
+          "x": 1520,
+          "y": 1280
+        },
+        {
+          "x": 1360,
+          "y": 1280
+        },
+        {
+          "x": 1360,
+          "y": 1120
+        },
+        {
+          "x": 600,
+          "y": 1120
+        },
+        {
+          "x": 520,
+          "y": 1040
+        },
+        {
+          "x": 520,
+          "y": 1000
+        },
+        {
+          "x": 800,
+          "y": 1000
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "main-alpine",
+      "name": "Main & Alpine",
+      "x": 1400,
+      "y": 120,
+      "lines": ["4X"],
+      "label": {
+        "x": 1425,
+        "y": 120,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 1400,
+      "y": 240,
+      "lines": ["4X"],
+      "label": {
+        "x": 1425,
+        "y": 240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "flower-7th",
+      "name": "Flower & 7th St",
+      "x": 1280,
+      "y": 360,
+      "lines": ["4X"],
+      "label": {
+        "x": 1305,
+        "y": 370,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-freeway",
+      "name": "Harbor Freeway Station",
+      "x": 1200,
+      "y": 600,
+      "lines": ["4X", "1"],
+      "label": {
+        "x": 1225,
+        "y": 600,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harbor-gateway",
+      "name": "Harbor Gateway Transit Center",
+      "x": 1120,
+      "y": 840,
+      "lines": ["13", "4X", "1"],
+      "label": {
+        "x": 1150,
+        "y": 890,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-ucla",
+      "name": "Harbor-UCLA Medical Center",
+      "x": 1120,
+      "y": 1120,
+      "lines": ["1", "3", "R3"],
+      "label": {
+        "x": 1120,
+        "y": 1165,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "giordano",
+      "name": "Giordano Transit Center",
+      "x": 800,
+      "y": 1000,
+      "lines": ["10", "4X", "1", "R3"],
+      "label": {
+        "x": 825,
+        "y": 955,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "torrance-hawthorne",
+      "name": "Torrance & Hawthorne",
+      "x": 520,
+      "y": 1000,
+      "lines": ["8", "4X", "1", "3", "R3"],
+      "label": {
+        "x": 495,
+        "y": 955,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "carson-hawthorne",
+      "name": "Carson & Hawthorne",
+      "x": 520,
+      "y": 1120,
+      "lines": ["8", "4X", "1", "3"],
+      "label": {
+        "x": 490,
+        "y": 1120,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "carson-del-amo-circle",
+      "name": "Carson & Del Amo Circle",
+      "x": 660,
+      "y": 1120,
+      "lines": ["3", "R3"],
+      "label": {
+        "x": 660,
+        "y": 1165,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "carson-crenshaw",
+      "name": "Carson & Crenshaw",
+      "x": 800,
+      "y": 1120,
+      "lines": ["10", "3", "R3"],
+      "label": {
+        "x": 825,
+        "y": 1075,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "carson-avalon",
+      "name": "Carson & Avalon",
+      "x": 1360,
+      "y": 1120,
+      "lines": ["3", "R3"],
+      "label": {
+        "x": 1385,
+        "y": 1085,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pch-avalon",
+      "name": "PCH & Avalon",
+      "x": 1360,
+      "y": 1280,
+      "lines": ["3", "R3"],
+      "label": {
+        "x": 1360,
+        "y": 1325,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "long-beach",
+      "name": "Downtown Long Beach Station",
+      "x": 1640,
+      "y": 1400,
+      "lines": ["3", "R3"],
+      "label": {
+        "x": 1640,
+        "y": 1445,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "torrance-broadway",
+      "name": "Torrance & Broadway",
+      "x": 240,
+      "y": 1000,
+      "lines": ["13", "3"],
+      "label": {
+        "x": 240,
+        "y": 1045,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "redondo-pier",
+      "name": "Redondo Beach Pier",
+      "x": 120,
+      "y": 1000,
+      "lines": ["3"],
+      "label": {
+        "x": 120,
+        "y": 955,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "artesia-aviation",
+      "name": "Artesia & Aviation",
+      "x": 320,
+      "y": 840,
+      "lines": ["13", "8"],
+      "label": {
+        "x": 295,
+        "y": 805,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "artesia-hawthorne",
+      "name": "Artesia & Hawthorne",
+      "x": 520,
+      "y": 840,
+      "lines": ["13", "8"],
+      "label": {
+        "x": 545,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "artesia-crenshaw",
+      "name": "Artesia & Crenshaw",
+      "x": 800,
+      "y": 840,
+      "lines": ["13", "10"],
+      "label": {
+        "x": 825,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "artesia-station",
+      "name": "Artesia Station",
+      "x": 1520,
+      "y": 840,
+      "lines": ["13"],
+      "label": {
+        "x": 1520,
+        "y": 795,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "el-camino",
+      "name": "El Camino College",
+      "x": 800,
+      "y": 720,
+      "lines": ["10"],
+      "label": {
+        "x": 825,
+        "y": 720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crenshaw-station",
+      "name": "Crenshaw Station",
+      "x": 800,
+      "y": 600,
+      "lines": ["10"],
+      "label": {
+        "x": 825,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "downtown-inglewood",
+      "name": "Downtown Inglewood Station",
+      "x": 680,
+      "y": 480,
+      "lines": ["10"],
+      "label": {
+        "x": 680,
+        "y": 435,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lax-metro",
+      "name": "LAX/Metro Transit Center",
+      "x": 320,
+      "y": 480,
+      "lines": ["8"],
+      "label": {
+        "x": 320,
+        "y": 435,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "aviation-imperial",
+      "name": "Aviation/Imperial Station",
+      "x": 320,
+      "y": 600,
+      "lines": ["8"],
+      "label": {
+        "x": 345,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pch-hawthorne",
+      "name": "PCH & Hawthorne",
+      "x": 520,
+      "y": 1320,
+      "lines": ["8", "4X"],
+      "label": {
+        "x": 490,
+        "y": 1320,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "zamperini",
+      "name": "Zamperini Exchange",
+      "x": 600,
+      "y": 1400,
+      "lines": ["4X"],
+      "label": {
+        "x": 600,
+        "y": 1445,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pch-crenshaw",
+      "name": "PCH & Crenshaw",
+      "x": 800,
+      "y": 1400,
+      "lines": ["10"],
+      "label": {
+        "x": 825,
+        "y": 1400,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "harbor-freeway",
+      "harbor-gateway",
+      "harbor-ucla",
+      "giordano",
+      "torrance-hawthorne",
+      "carson-hawthorne"
+    ],
+    "3": [
+      "long-beach",
+      "pch-avalon",
+      "carson-avalon",
+      "harbor-ucla",
+      "carson-crenshaw",
+      "carson-del-amo-circle",
+      "carson-hawthorne",
+      "torrance-hawthorne",
+      "torrance-broadway",
+      "redondo-pier"
+    ],
+    "R3": [
+      "long-beach",
+      "pch-avalon",
+      "carson-avalon",
+      "harbor-ucla",
+      "carson-crenshaw",
+      "carson-del-amo-circle",
+      "torrance-hawthorne",
+      "giordano"
+    ],
+    "4X": [
+      "main-alpine",
+      "union-station",
+      "flower-7th",
+      "harbor-freeway",
+      "harbor-gateway",
+      "giordano",
+      "torrance-hawthorne",
+      "carson-hawthorne",
+      "pch-hawthorne",
+      "zamperini"
+    ],
+    "8": [
+      "lax-metro",
+      "aviation-imperial",
+      "artesia-aviation",
+      "artesia-hawthorne",
+      "torrance-hawthorne",
+      "carson-hawthorne",
+      "pch-hawthorne"
+    ],
+    "10": [
+      "downtown-inglewood",
+      "crenshaw-station",
+      "el-camino",
+      "artesia-crenshaw",
+      "giordano",
+      "carson-crenshaw",
+      "pch-crenshaw"
+    ],
+    "13": [
+      "artesia-station",
+      "harbor-gateway",
+      "artesia-crenshaw",
+      "artesia-hawthorne",
+      "artesia-aviation",
+      "torrance-broadway"
+    ]
+  },
+  "stationAliases": {
+    "id:980": "main-alpine",
+    "id:386": "union-station",
+    "id:388": "union-station",
+    "id:389": "union-station",
+    "id:394": "flower-7th",
+    "id:380": "flower-7th",
+    "id:47": "harbor-freeway",
+    "id:49": "harbor-freeway",
+    "id:371": "harbor-freeway",
+    "id:403": "harbor-freeway",
+    "id:65": "harbor-gateway",
+    "id:564": "harbor-gateway",
+    "id:530": "harbor-gateway",
+    "id:916": "harbor-gateway",
+    "id:31": "harbor-gateway",
+    "id:76": "harbor-ucla",
+    "id:262": "harbor-ucla",
+    "id:263": "harbor-ucla",
+    "id:341": "harbor-ucla",
+    "id:75": "harbor-ucla",
+    "id:21": "harbor-ucla",
+    "id:962": "giordano",
+    "id:960": "giordano",
+    "id:959": "giordano",
+    "id:1000": "giordano",
+    "id:961": "giordano",
+    "id:964": "giordano",
+    "id:96": "torrance-hawthorne",
+    "id:180": "torrance-hawthorne",
+    "id:644": "torrance-hawthorne",
+    "id:3": "torrance-hawthorne",
+    "id:588": "carson-hawthorne",
+    "id:99": "carson-hawthorne",
+    "id:778": "carson-hawthorne",
+    "id:354": "carson-hawthorne",
+    "id:2": "carson-hawthorne",
+    "id:353": "carson-del-amo-circle",
+    "id:249": "carson-del-amo-circle",
+    "id:348": "carson-crenshaw",
+    "id:166": "carson-crenshaw",
+    "id:112": "carson-crenshaw",
+    "id:254": "carson-crenshaw",
+    "id:335": "carson-avalon",
+    "id:269": "carson-avalon",
+    "id:320": "pch-avalon",
+    "id:785": "pch-avalon",
+    "id:284": "pch-avalon",
+    "id:301": "long-beach",
+    "id:870": "torrance-broadway",
+    "id:871": "torrance-broadway",
+    "id:240": "redondo-pier",
+    "id:925": "artesia-aviation",
+    "id:709": "artesia-aviation",
+    "id:660": "artesia-aviation",
+    "id:228": "artesia-hawthorne",
+    "id:715": "artesia-hawthorne",
+    "id:191": "artesia-hawthorne",
+    "id:156": "artesia-crenshaw",
+    "id:122": "artesia-crenshaw",
+    "id:924": "artesia-crenshaw",
+    "id:907": "artesia-crenshaw",
+    "id:547": "artesia-station",
+    "id:151": "el-camino",
+    "id:127": "el-camino",
+    "id:140": "crenshaw-station",
+    "id:138": "crenshaw-station",
+    "id:968": "downtown-inglewood",
+    "id:985": "lax-metro",
+    "id:986": "aviation-imperial",
+    "id:990": "aviation-imperial",
+    "id:991": "aviation-imperial",
+    "id:879": "pch-hawthorne",
+    "id:366": "pch-hawthorne",
+    "id:639": "pch-hawthorne",
+    "id:881": "zamperini",
+    "id:410": "zamperini",
+    "id:178": "pch-crenshaw",
+    "id:102": "pch-crenshaw",
+    "id:411": "pch-crenshaw"
+  },
+  "badges": [
+    {
+      "line": "13",
+      "num": "13",
+      "x": 1360,
+      "y": 872,
+      "color": "#9469AD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 288,
+      "y": 720,
+      "color": "#3C55A5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 832,
+      "y": 1270,
+      "color": "#2D358E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4X",
+      "num": "4X",
+      "x": 1168,
+      "y": 500,
+      "color": "#E24D9B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1152,
+      "y": 1040,
+      "color": "#8A8D8F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 380,
+      "y": 1032,
+      "color": "#BD202E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "R3",
+      "num": "R3",
+      "x": 1392,
+      "y": 1210,
+      "color": "#ADAB35",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1820,
+      "minY": 60,
+      "maxY": 1490
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.3896,
+    "refLonEast": -118.1904,
+    "refXWest": 120,
+    "refXEast": 1640,
+    "refLatNorth": 34.0607,
+    "refLatSouth": 33.7682,
+    "refYNorth": 120,
+    "refYSouth": 1400
+  },
+  "stationIndex": [
+    {
+      "id": "artesia-aviation",
+      "schematicId": "artesia-aviation",
+      "name": "Artesia & Aviation",
+      "lat": 33.873343,
+      "lon": -118.381143,
+      "lines": ["13", "8"],
+      "platformIds": ["660", "709", "925"],
+      "departureRouteIds": ["13", "8"]
+    },
+    {
+      "id": "artesia-crenshaw",
+      "schematicId": "artesia-crenshaw",
+      "name": "Artesia & Crenshaw",
+      "lat": 33.873086,
+      "lon": -118.326339,
+      "lines": ["10", "13"],
+      "platformIds": ["122", "156", "907", "924"],
+      "departureRouteIds": ["10", "13", "2"]
+    },
+    {
+      "id": "artesia-hawthorne",
+      "schematicId": "artesia-hawthorne",
+      "name": "Artesia & Hawthorne",
+      "lat": 33.872697,
+      "lon": -118.351997,
+      "lines": ["13", "8"],
+      "platformIds": ["191", "228", "715"],
+      "departureRouteIds": ["13", "2", "8"]
+    },
+    {
+      "id": "547",
+      "schematicId": "artesia-station",
+      "name": "Artesia Station",
+      "lat": 33.875532,
+      "lon": -118.222646,
+      "lines": ["13"],
+      "platformIds": ["547"],
+      "departureRouteIds": ["13", "6"]
+    },
+    {
+      "id": "aviation-imperial",
+      "schematicId": "aviation-imperial",
+      "name": "Aviation/Imperial Station",
+      "lat": 33.929538,
+      "lon": -118.377276,
+      "lines": ["8"],
+      "platformIds": ["986", "990", "991"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "carson-avalon",
+      "schematicId": "carson-avalon",
+      "name": "Carson & Avalon",
+      "lat": 33.831537,
+      "lon": -118.26421,
+      "lines": ["3", "R3"],
+      "platformIds": ["269", "335"],
+      "departureRouteIds": ["3", "R3"]
+    },
+    {
+      "id": "carson-crenshaw",
+      "schematicId": "carson-crenshaw",
+      "name": "Carson & Crenshaw",
+      "lat": 33.831678,
+      "lon": -118.328443,
+      "lines": ["10", "3", "R3"],
+      "platformIds": ["112", "166", "254", "348"],
+      "departureRouteIds": ["10", "3", "R3"]
+    },
+    {
+      "id": "carson-del-amo-circle",
+      "schematicId": "carson-del-amo-circle",
+      "name": "Carson & Del Amo Circle",
+      "lat": 33.830986,
+      "lon": -118.348206,
+      "lines": ["3", "R3"],
+      "platformIds": ["249", "353"],
+      "departureRouteIds": ["3", "6", "7", "9", "R3"]
+    },
+    {
+      "id": "carson-hawthorne",
+      "schematicId": "carson-hawthorne",
+      "name": "Carson & Hawthorne",
+      "lat": 33.831514,
+      "lon": -118.35369,
+      "lines": ["1", "3", "4X", "8"],
+      "platformIds": ["2", "354", "588", "778", "99"],
+      "departureRouteIds": ["1", "3", "4X", "6", "7", "8", "9"]
+    },
+    {
+      "id": "crenshaw-station",
+      "schematicId": "crenshaw-station",
+      "name": "Crenshaw Station",
+      "lat": 33.925382,
+      "lon": -118.326282,
+      "lines": ["10"],
+      "platformIds": ["138", "140"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "968",
+      "schematicId": "downtown-inglewood",
+      "name": "Downtown Inglewood Station",
+      "lat": 33.968387,
+      "lon": -118.350171,
+      "lines": ["10"],
+      "platformIds": ["968"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "301",
+      "schematicId": "long-beach",
+      "name": "Downtown Long Beach Station",
+      "lat": 33.768175,
+      "lon": -118.190395,
+      "lines": ["3", "R3"],
+      "platformIds": ["301"],
+      "departureRouteIds": ["3", "R3"]
+    },
+    {
+      "id": "el-camino",
+      "schematicId": "el-camino",
+      "name": "El Camino College",
+      "lat": 33.885419,
+      "lon": -118.326383,
+      "lines": ["10"],
+      "platformIds": ["127", "151"],
+      "departureRouteIds": ["10", "2", "5"]
+    },
+    {
+      "id": "flower-7th",
+      "schematicId": "flower-7th",
+      "name": "Flower & 7th St",
+      "lat": 34.049105,
+      "lon": -118.259984,
+      "lines": ["4X"],
+      "platformIds": ["380", "394"],
+      "departureRouteIds": ["4X"]
+    },
+    {
+      "id": "giordano",
+      "schematicId": "giordano",
+      "name": "Giordano Transit Center",
+      "lat": 33.841615,
+      "lon": -118.32964,
+      "lines": ["1", "10", "4X", "R3"],
+      "platformIds": ["1000", "959", "960", "961", "962", "964"],
+      "departureRouteIds": ["1", "10", "4X", "5", "6", "R3"]
+    },
+    {
+      "id": "harbor-freeway",
+      "schematicId": "harbor-freeway",
+      "name": "Harbor Freeway Station",
+      "lat": 33.928986,
+      "lon": -118.280781,
+      "lines": ["1", "4X"],
+      "platformIds": ["371", "403", "47", "49"],
+      "departureRouteIds": ["1", "4X"]
+    },
+    {
+      "id": "harbor-gateway",
+      "schematicId": "harbor-gateway",
+      "name": "Harbor Gateway Transit Center",
+      "lat": 33.869059,
+      "lon": -118.287641,
+      "lines": ["1", "13", "4X"],
+      "platformIds": ["31", "530", "564", "65", "916"],
+      "departureRouteIds": ["1", "13", "4X", "6"]
+    },
+    {
+      "id": "harbor-ucla",
+      "schematicId": "harbor-ucla",
+      "name": "Harbor-UCLA Medical Center",
+      "lat": 33.832462,
+      "lon": -118.290175,
+      "lines": ["1", "3", "R3"],
+      "platformIds": ["21", "262", "263", "341", "75", "76"],
+      "departureRouteIds": ["1", "3", "R3"]
+    },
+    {
+      "id": "985",
+      "schematicId": "lax-metro",
+      "name": "LAX/Metro Transit Center",
+      "lat": 33.951873,
+      "lon": -118.378418,
+      "lines": ["8"],
+      "platformIds": ["985"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "980",
+      "schematicId": "main-alpine",
+      "name": "Main & Alpine",
+      "lat": 34.060716,
+      "lon": -118.235661,
+      "lines": ["4X"],
+      "platformIds": ["980"],
+      "departureRouteIds": ["4X"]
+    },
+    {
+      "id": "pch-avalon",
+      "schematicId": "pch-avalon",
+      "name": "PCH & Avalon",
+      "lat": 33.791018,
+      "lon": -118.263659,
+      "lines": ["3", "R3"],
+      "platformIds": ["284", "320", "785"],
+      "departureRouteIds": ["3", "R3"]
+    },
+    {
+      "id": "pch-crenshaw",
+      "schematicId": "pch-crenshaw",
+      "name": "PCH & Crenshaw",
+      "lat": 33.792882,
+      "lon": -118.331728,
+      "lines": ["10"],
+      "platformIds": ["102", "178", "411"],
+      "departureRouteIds": ["10", "5"]
+    },
+    {
+      "id": "pch-hawthorne",
+      "schematicId": "pch-hawthorne",
+      "name": "PCH & Hawthorne",
+      "lat": 33.805283,
+      "lon": -118.350961,
+      "lines": ["4X", "8"],
+      "platformIds": ["366", "639", "879"],
+      "departureRouteIds": ["4X", "8"]
+    },
+    {
+      "id": "240",
+      "schematicId": "redondo-pier",
+      "name": "Redondo Beach Pier",
+      "lat": 33.838403,
+      "lon": -118.389614,
+      "lines": ["3"],
+      "platformIds": ["240"],
+      "departureRouteIds": ["3", "7"]
+    },
+    {
+      "id": "torrance-broadway",
+      "schematicId": "torrance-broadway",
+      "name": "Torrance & Broadway",
+      "lat": 33.83816,
+      "lon": -118.386112,
+      "lines": ["13", "3"],
+      "platformIds": ["870", "871"],
+      "departureRouteIds": ["13", "3", "7"]
+    },
+    {
+      "id": "torrance-hawthorne",
+      "schematicId": "torrance-hawthorne",
+      "name": "Torrance & Hawthorne",
+      "lat": 33.837717,
+      "lon": -118.3541,
+      "lines": ["1", "3", "4X", "8", "R3"],
+      "platformIds": ["180", "3", "644", "96"],
+      "departureRouteIds": ["1", "2", "3", "4X", "8", "R3"]
+    },
+    {
+      "id": "union-station",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 34.056653,
+      "lon": -118.237233,
+      "lines": ["4X"],
+      "platformIds": ["386", "388", "389"],
+      "departureRouteIds": ["4X"]
+    },
+    {
+      "id": "zamperini",
+      "schematicId": "zamperini",
+      "name": "Zamperini Exchange",
+      "lat": 33.800226,
+      "lon": -118.342507,
+      "lines": ["4X"],
+      "platformIds": ["410", "881"],
+      "departureRouteIds": ["4X", "5"]
+    }
+  ]
+}

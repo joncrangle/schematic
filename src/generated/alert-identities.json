@@ -1811,6 +1811,17 @@
       },
       "tripBuckets": 1
     },
+    "torrance-transit": {
+      "sourceHash": "de1fb14072afa70bd36224d4b438b5c05e5367dd4f4fd1ae766e1f44d8a63c15",
+      "generation": "5cdc9c59ec19a1b32de1e13f951b71c4bcbf8716e5f1e94c698670675b6de80d",
+      "trips": {
+        "0": {
+          "hash": "52c3a67ce1af79dd83917f3d04855bf7cca4508ad5e846c71950436ab42987fc",
+          "bytes": 9535
+        }
+      },
+      "tripBuckets": 1
+    },
     "translink": {
       "sourceHash": "908f0d6fbc57e5f5017f5c5cde66c24a62a947a0f2df12d473275fe902212c75",
       "generation": "f132fb1405019712073c3fd32a102452111e9aeb94c98a257edf240aa2979abc",

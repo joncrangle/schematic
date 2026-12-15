@@ -326,6 +326,8 @@ import wegoManifestRaw from "./us/tn/wego/manifest.json";
 import wegoSchematicRaw from "./us/tn/wego/schematic.json";
 import culverCitybusManifestRaw from "./us/ca/culver-citybus/manifest.json";
 import culverCitybusSchematicRaw from "./us/ca/culver-citybus/schematic.json";
+import torranceTransitManifestRaw from "./us/ca/torrance-transit/manifest.json";
+import torranceTransitSchematicRaw from "./us/ca/torrance-transit/schematic.json";
 import fairfaxConnectorManifestRaw from "./us/va/fairfax-connector/manifest.json";
 import fairfaxConnectorSchematicRaw from "./us/va/fairfax-connector/schematic.json";
 import bartManifestRaw from "./us/ca/bart/manifest.json";
@@ -554,6 +556,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(goapexManifestRaw, goapexSchematicRaw),
   lazyDefinition(wegoManifestRaw, wegoSchematicRaw),
   lazyDefinition(culverCitybusManifestRaw, culverCitybusSchematicRaw),
+  lazyDefinition(torranceTransitManifestRaw, torranceTransitSchematicRaw),
   lazyDefinition(fairfaxConnectorManifestRaw, fairfaxConnectorSchematicRaw),
   lazyDefinition(samtransManifestRaw, samtransSchematicRaw),
   lazyDefinition(champaignUrbanaMtdManifestRaw, champaignUrbanaMtdSchematicRaw),
