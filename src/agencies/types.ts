@@ -285,6 +285,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("passio_boards"),
   Schema.Literal("hubup"),
   Schema.Literal("bustime"),
+  /** Connexionz per-stop estimates and route positions, joined to published schedules. */
+  Schema.Literal("connexionz"),
   Schema.Literal("tripspark"),
   Schema.Literal("fleet_integrations"),
   /** Per-terminal ferry sailing boards keyed by operator terminal codes. */
@@ -367,6 +369,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("bucketed-transit-alerts"),
   Schema.Literal("jsonapi-transit-notices"),
   Schema.Literal("infopoint-public-messages"),
+  Schema.Literal("connexionz-service-alerts"),
 ]);
 export type JsonAlertParser = Schema.Schema.Type<typeof JsonAlertParserSchema>;
 
@@ -574,6 +577,8 @@ export const AlertSourceSchema = Schema.Union([
     url: HttpUrlSchema,
     parser: JsonAlertParserSchema,
     ...authoritativeField,
+    /** The Connexionz project (operator) whose notices this source reads. */
+    projectTag: Schema.optional(Schema.Int),
     /** Station aliases read from notice headlines, keyed by feed stop ID. */
     stopNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
     sessionTokenArgument: Schema.optional(
@@ -607,6 +612,12 @@ export const AlertSourceSchema = Schema.Union([
         source.parser !== "i3-service-status"
       ) {
         return { path: ["excludedDescriptionPrefixes"], issue: "requires i3-service-status" };
+      }
+      if ((source.projectTag !== undefined) !== (source.parser === "connexionz-service-alerts")) {
+        return {
+          path: ["projectTag"],
+          issue: "is required by, and only valid for, connexionz-service-alerts",
+        };
       }
       if (source.stopNames !== undefined && source.parser !== "cms-collapsible-notices") {
         return { path: ["stopNames"], issue: "requires cms-collapsible-notices" };
@@ -1169,6 +1180,18 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ),
     /** Joins `tablockid` and `stst` to the static block and first departure when `tatripid` differs. */
     tripJoin: Schema.optional(Schema.Literal("block-start")),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("connexionz"),
+    format: Schema.Literal("json"),
+    /** One Connexionz host can serve several operators; only this project's buses count. */
+    projectTag: Schema.Int,
+    /** Zone of the minute-only `Created` clock on each document. */
+    timeZone: TimeZoneSchema,
+    /** Static route id to the published route name that the position endpoint is queried by. */
+    routeNames: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

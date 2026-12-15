@@ -312,6 +312,40 @@ The daemon parser of the same name requires `timeZone` and `routeIds`, the
 static route IDs. It serves generic notices with `expires_at`, so a manifest
 reads its relay with `generic-alert-feed`.
 
+## Connexionz service alerts
+
+The `connexionz-service-alerts` JSON parser reads one operator's notices from a
+Trapeze Connexionz host's `ServiceAlert` document. A shared host lists several
+projects in one document and can publish a project's notices here and nowhere
+else, so `projectTag` is required:
+
+```json
+{
+  "type": "json",
+  "parser": "connexionz-service-alerts",
+  "projectTag": 7,
+  "url": "https://operator.example/rtt/public/api/transit/ServiceAlert"
+}
+```
+
+`Title` is the title and `Detail` the body. `Routes.Items` scopes a notice to its
+route numbers; a notice listing none is systemwide, as is one with an unreadable
+route, which also reads the board stale. A `Duration` of `until M/D/YYYY` ends
+the notice after that day in the agency timezone. `until further notice` leaves
+it open, and any other wording leaves it open and reads the board stale. Wording
+never narrows a notice to a route or station.
+
+A project with no notices reads stale, never clear: no verified capture shows how
+a quiet project answers. An unreadable document or notice fails the source.
+
+Every notice carries the category `connexionz-service-alerts` and no effect. Rate
+that category with manifest rules, and add a [`raisesOnly`](#interpretation)
+severe rule for service-loss wording when the category's own reading is milder.
+
+The daemon parser of the same name requires `timeZone` and `projectTag`. It
+serves generic notices with `expires_at`, so a manifest reads its relay with
+`generic-alert-feed`.
+
 ## RSS sources
 
 RSS entries expire by publication age and must declare `maxAgeMinutes`. A

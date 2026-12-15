@@ -39,6 +39,7 @@ import {
 } from "./gtfsRealtimeJsonDecoder";
 import { normalizeVendorJsonAlerts } from "./vendorJsonAlerts";
 import { normalizeInfoPointPublicMessages } from "./infoPointPublicMessages";
+import { normalizeConnexionzServiceAlerts } from "./connexionzServiceAlerts";
 import { decodeGenericJsonAlertFeed } from "./genericJsonAlertDecoder";
 import { decodeRssAlertFeed } from "./rssAlertDecoder";
 import { logger } from "~/infrastructure/logging/logger";
@@ -712,6 +713,34 @@ const jsonAdapter = (
       source: url,
     }).pipe(Effect.map((document) => document.feed));
   }
+  if (source.parser === "connexionz-service-alerts") {
+    return fetchOneAlertFeed(ctx, {
+      url,
+      auth: source.auth,
+      devProxyPrefix: source.devProxyPrefix,
+      format: "json",
+      validateCached: isJsonAlertDocument,
+      onResponse: applyJsonResponse,
+      onNotModified: reuseJsonResponse,
+      decode: (bytes) =>
+        Effect.gen(function* () {
+          const notices = yield* Effect.try(() =>
+            normalizeConnexionzServiceAlerts(JSON.parse(decodeAlertText(bytes)), {
+              projectTag: source.projectTag!,
+              timeZone: ctx.timeZone,
+            }),
+          );
+          const feed = yield* decodeGenericJsonAlertFeed(notices.alerts, ctx.now(), {
+            language: source.language ?? ctx.agencyLocale ?? ctx.locale,
+            sourceScope: source.url,
+          });
+          return { feed, incomplete: notices.partial };
+        }).pipe(
+          Effect.mapError((cause) => alertError(ctx, url, "Invalid Connexionz alerts", cause)),
+        ),
+      source: url,
+    }).pipe(Effect.map((document) => document.feed));
+  }
   return fetchOneAlertFeed(ctx, {
     url,
     auth: source.auth,
@@ -811,7 +840,7 @@ const rssAdapter = (
 /** Sources whose zero-alert read proves nothing, so it never reads as a clear board. */
 export function readsEmptyAsStale(source: AlertSource): boolean {
   return source.type === "json"
-    ? source.parser === "infopoint-public-messages"
+    ? source.parser === "infopoint-public-messages" || source.parser === "connexionz-service-alerts"
     : source.type === "gtfs-rt" && source.emptyIsStale === true;
 }
 

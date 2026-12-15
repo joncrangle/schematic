@@ -366,6 +366,8 @@ import corvallisTransitManifestRaw from "./us/or/corvallis-transit/manifest.json
 import corvallisTransitSchematicRaw from "./us/or/corvallis-transit/schematic.json";
 import citiesAreaTransitManifestRaw from "./us/nd/cities-area-transit/manifest.json";
 import citiesAreaTransitSchematicRaw from "./us/nd/cities-area-transit/schematic.json";
+import philomathConnectionManifestRaw from "./us/or/philomath-connection/manifest.json";
+import philomathConnectionSchematicRaw from "./us/or/philomath-connection/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -580,4 +582,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(corvallisTransitManifestRaw, corvallisTransitSchematicRaw),
   lazyDefinition(citiesAreaTransitManifestRaw, citiesAreaTransitSchematicRaw),
   lazyDefinition(rftaManifestRaw, rftaSchematicRaw),
+  lazyDefinition(philomathConnectionManifestRaw, philomathConnectionSchematicRaw),
 ];

@@ -1108,3 +1108,70 @@ it("keeps calls without a time, and times earlier than the call before, exact th
     { stopId: "D", arrivalTime: midnight + 28900 * 1000, tripStartTime: start },
   ]);
 });
+it("lists a route's calls at requested stops, marking a loop's first departure and its ending arrival", async () => {
+  const loop = {
+    ...files,
+    "trips.txt": "route_id,service_id,trip_id\nR,S,early\nR,S,late\nR,off,holiday\n",
+    "stops.txt":
+      "stop_id,stop_name,stop_lat,stop_lon\nH,Hub,45,-73\nM,Middle,45,-73\nX,Elsewhere,45,-73\n",
+    "stop_times.txt":
+      "trip_id,stop_id,stop_sequence,arrival_time,departure_time\n" +
+      "early,H,1,08:00:00,08:00:00\nearly,M,2,08:10:00,08:10:00\nearly,H,3,08:40:00,08:40:00\n" +
+      "late,H,1,09:00:00,09:00:00\nlate,X,2,09:10:00,09:10:00\nlate,H,3,09:40:00,09:40:00\n" +
+      "holiday,H,1,10:00:00,10:00:00\nholiday,H,2,10:40:00,10:40:00\n",
+    "calendar.txt": files["calendar.txt"] + "off,1,1,1,1,1,1,1,20260101,20261231\n",
+    "calendar_dates.txt": "service_id,date,exception_type\noff,20260715,2\n",
+  };
+  const route = (await compileGtfsSchedules([gtfsZip(loop)])).get("R")!;
+  const lookup = await lookupFor(route, "2026-07-15T13:00:00Z");
+  const calls = await Effect.runPromise(lookup.callsAt!(["R", "unknown"], new Set(["H", "M"])));
+  const today = calls.filter((call) => call.time < Date.parse("2026-07-16T04:00:00Z"));
+  const at = (clock: string) => Date.parse(`2026-07-15T${clock}:00-04:00`);
+  expect(today.filter((call) => call.time > at("00:00")).sort((a, b) => a.time - b.time)).toEqual([
+    {
+      tripId: "early",
+      routeId: "R",
+      stopId: "H",
+      stopSequence: 1,
+      time: at("08:00"),
+      first: true,
+      boardable: true,
+    },
+    {
+      tripId: "early",
+      routeId: "R",
+      stopId: "M",
+      stopSequence: 2,
+      time: at("08:10"),
+      first: false,
+      boardable: true,
+    },
+    {
+      tripId: "early",
+      routeId: "R",
+      stopId: "H",
+      stopSequence: 3,
+      time: at("08:40"),
+      first: false,
+      boardable: false,
+    },
+    {
+      tripId: "late",
+      routeId: "R",
+      stopId: "H",
+      stopSequence: 1,
+      time: at("09:00"),
+      first: true,
+      boardable: true,
+    },
+    {
+      tripId: "late",
+      routeId: "R",
+      stopId: "H",
+      stopSequence: 3,
+      time: at("09:40"),
+      first: false,
+      boardable: false,
+    },
+  ]);
+});

@@ -1,0 +1,238 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "PC",
+      "name": "Philomath Connection",
+      "color": "#FBB03F",
+      "points": [
+        { "x": 1040, "y": 360 },
+        { "x": 920, "y": 360 },
+        { "x": 920, "y": 560 },
+        { "x": 640, "y": 560 },
+        { "x": 440, "y": 760 },
+        { "x": 160, "y": 760 },
+        { "x": 160, "y": 880 },
+        { "x": 320, "y": 880 },
+        { "x": 440, "y": 760 },
+        { "x": 640, "y": 560 },
+        { "x": 760, "y": 560 },
+        { "x": 760, "y": 240 },
+        { "x": 920, "y": 240 },
+        { "x": 1040, "y": 360 }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "x": 1040,
+      "y": 360,
+      "lines": ["PC"],
+      "label": { "x": 1070, "y": 364, "anchor": "start" }
+    },
+    {
+      "id": "osu-15th-st",
+      "name": "OSU · 15th St",
+      "x": 920,
+      "y": 460,
+      "lines": ["PC"],
+      "label": { "x": 946, "y": 464, "anchor": "start" }
+    },
+    {
+      "id": "western-blvd-35th-st",
+      "name": "Western Blvd & 35th St",
+      "x": 640,
+      "y": 560,
+      "lines": ["PC"],
+      "label": { "x": 618, "y": 544, "anchor": "end" }
+    },
+    {
+      "id": "philomath-blvd-53rd-st",
+      "name": "Philomath Blvd & 53rd St",
+      "x": 530,
+      "y": 670,
+      "lines": ["PC"],
+      "label": { "x": 558, "y": 694, "anchor": "start" }
+    },
+    {
+      "id": "oak-springs-apartments",
+      "name": "Oak Springs Apartments",
+      "x": 320,
+      "y": 760,
+      "lines": ["PC"],
+      "label": { "x": 320, "y": 726, "anchor": "middle" }
+    },
+    {
+      "id": "philomath-library",
+      "name": "Philomath Library",
+      "x": 210,
+      "y": 880,
+      "lines": ["PC"],
+      "label": { "x": 210, "y": 916, "anchor": "middle" }
+    },
+    {
+      "id": "philomath-high-school",
+      "name": "Philomath High School",
+      "x": 370,
+      "y": 830,
+      "lines": ["PC"],
+      "label": { "x": 396, "y": 852, "anchor": "start" }
+    },
+    {
+      "id": "26th-st-jefferson-way",
+      "name": "26th St & Jefferson Way",
+      "x": 760,
+      "y": 400,
+      "lines": ["PC"],
+      "label": { "x": 734, "y": 404, "anchor": "end" }
+    },
+    {
+      "id": "monroe-ave-kings-blvd",
+      "name": "Monroe Ave & Kings Blvd",
+      "x": 860,
+      "y": 240,
+      "lines": ["PC"],
+      "label": { "x": 860, "y": 206, "anchor": "middle" }
+    }
+  ],
+  "sequences": {
+    "PC": [
+      "downtown-transit-center",
+      "osu-15th-st",
+      "western-blvd-35th-st",
+      "philomath-blvd-53rd-st",
+      "oak-springs-apartments",
+      "philomath-library",
+      "philomath-high-school",
+      "26th-st-jefferson-way",
+      "monroe-ave-kings-blvd"
+    ]
+  },
+  "stationAliases": {
+    "id:418": "downtown-transit-center",
+    "id:193": "osu-15th-st",
+    "id:157": "western-blvd-35th-st",
+    "id:167": "western-blvd-35th-st",
+    "id:380": "philomath-blvd-53rd-st",
+    "id:199": "philomath-blvd-53rd-st",
+    "id:200": "philomath-blvd-53rd-st",
+    "id:426": "oak-springs-apartments",
+    "id:432": "philomath-library",
+    "id:434": "philomath-high-school",
+    "id:95": "26th-st-jefferson-way",
+    "id:311": "monroe-ave-kings-blvd"
+  },
+  "badges": [
+    { "line": "PC", "num": "PC", "x": 700, "y": 600, "color": "#FBB03F", "textColor": "#000000" }
+  ],
+  "viewport": {
+    "bounds": { "minX": 30, "maxX": 1290, "minY": 140, "maxY": 980 },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -123.377,
+    "refLonEast": -123.2633,
+    "refXWest": 160,
+    "refXEast": 1040,
+    "refLatNorth": 44.5689,
+    "refLatSouth": 44.5388,
+    "refYNorth": 240,
+    "refYSouth": 880
+  },
+  "stationIndex": [
+    {
+      "id": "95",
+      "schematicId": "26th-st-jefferson-way",
+      "name": "26th St & Jefferson Way",
+      "lat": 44.564856,
+      "lon": -123.279909,
+      "lines": ["PC"],
+      "platformIds": ["95"],
+      "departureRouteIds": ["PC"]
+    },
+    {
+      "id": "-314",
+      "schematicId": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "lat": 44.564985,
+      "lon": -123.264056,
+      "lines": ["PC"],
+      "platformIds": ["314", "418"],
+      "departureRouteIds": ["PC"]
+    },
+    {
+      "id": "311",
+      "schematicId": "monroe-ave-kings-blvd",
+      "name": "Monroe Ave & Kings Blvd",
+      "lat": 44.567756,
+      "lon": -123.274631,
+      "lines": ["PC"],
+      "platformIds": ["311"],
+      "departureRouteIds": ["PC"]
+    },
+    {
+      "id": "426",
+      "schematicId": "oak-springs-apartments",
+      "name": "Oak Springs Apartments",
+      "lat": 44.541086,
+      "lon": -123.357751,
+      "lines": ["PC"],
+      "platformIds": ["426"],
+      "departureRouteIds": ["PC"]
+    },
+    {
+      "id": "193",
+      "schematicId": "osu-15th-st",
+      "name": "OSU · 15th St",
+      "lat": 44.564021,
+      "lon": -123.27419,
+      "lines": ["PC"],
+      "platformIds": ["193"],
+      "departureRouteIds": ["PC"]
+    },
+    {
+      "id": "philomath-blvd-53rd-st",
+      "schematicId": "philomath-blvd-53rd-st",
+      "name": "Philomath Blvd & 53rd St",
+      "lat": 44.550999,
+      "lon": -123.311274,
+      "lines": ["PC"],
+      "platformIds": ["199", "200", "380"],
+      "departureRouteIds": ["PC"]
+    },
+    {
+      "id": "434",
+      "schematicId": "philomath-high-school",
+      "name": "Philomath High School",
+      "lat": 44.538806,
+      "lon": -123.356808,
+      "lines": ["PC"],
+      "platformIds": ["434"],
+      "departureRouteIds": ["PC"]
+    },
+    {
+      "id": "432",
+      "schematicId": "philomath-library",
+      "name": "Philomath Library",
+      "lat": 44.539056,
+      "lon": -123.37113,
+      "lines": ["PC"],
+      "platformIds": ["432"],
+      "departureRouteIds": ["PC"]
+    },
+    {
+      "id": "western-blvd-35th-st",
+      "schematicId": "western-blvd-35th-st",
+      "name": "Western Blvd & 35th St",
+      "lat": 44.557009,
+      "lon": -123.290309,
+      "lines": ["PC"],
+      "platformIds": ["157", "167"],
+      "departureRouteIds": ["PC"]
+    }
+  ]
+}

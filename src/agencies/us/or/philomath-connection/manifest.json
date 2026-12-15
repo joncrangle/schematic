@@ -1,0 +1,172 @@
+{
+  "id": "philomath-connection",
+  "name": "Philomath Connection",
+  "shortName": "Philomath",
+  "serviceArea": "Philomath and Corvallis, Oregon",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 44.5325,
+      "maxLat": 44.5495,
+      "minLon": -123.3835,
+      "maxLon": -123.3258
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Philomath Library",
+      "lat": 44.539056,
+      "lon": -123.37113
+    }
+  ],
+  "popularSurfaceRoutes": ["PC"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Philomath Connection (City of Philomath, operated by Corvallis Transit System)",
+    "url": "https://www.corvallisoregon.gov/cts/page/cts-route-philomath-connection",
+    "license": "Published by Corvallis Transit System for the City of Philomath and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Philomath Connection GTFS",
+        "url": "https://www.corvallistransit.com/rtt/public/resource/gtfs_PC.zip",
+        "cacheFileName": "philomath-connection-gtfs.zip"
+      }
+    ],
+    "includedRouteIds": ["PC"],
+    "defaultColor": "#FBB03F",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "connexionz",
+        "url": "https://www.corvallistransit.com/rtt/public/api/transit",
+        "format": "json",
+        "projectTag": 2,
+        "timeZone": "America/Los_Angeles",
+        "routeNames": {
+          "PC": "philomath/osu"
+        },
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://www.corvallistransit.com/rtt/public/api/transit/ServiceAlert",
+      "parser": "connexionz-service-alerts",
+      "projectTag": 2,
+      "language": "en",
+      "pollIntervalSeconds": 180
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://www.corvallistransit.com/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["PC"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (bus )?service\\b",
+            "\\bsuspen(d|ded|ds|sion)\\b",
+            "\\bcancel(s|led|ed|lations?)?\\b",
+            "\\bout of service\\b",
+            "\\bnot (be )?(operating|running|in service)\\b",
+            "\\b(will not|won['’]?t|does not|doesn['’]?t) (operate|run)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": ["\\bstop closures?\\b", "\\bnearest available stops?\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 5,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "connexionz-service-alerts"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

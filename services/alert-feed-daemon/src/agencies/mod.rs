@@ -129,6 +129,7 @@ pub fn spawn_pollers(
             | registry::ConfiguredParser::RouteAccordionAlerts { .. }
             | registry::ConfiguredParser::DrupalAlertList
             | registry::ConfiguredParser::InfoPointPublicMessages { .. }
+            | registry::ConfiguredParser::ConnexionzServiceAlerts { .. }
             | registry::ConfiguredParser::VendorJson { .. }
             | registry::ConfiguredParser::AnyRideMessages(_) => EndpointFormat::Json,
         };
@@ -508,6 +509,18 @@ fn scrape_configured_feed(
                     &feed.upstream_url,
                     *time_zone,
                     route_ids,
+                )
+                .await
+            }
+            registry::ConfiguredParser::ConnexionzServiceAlerts {
+                time_zone,
+                project_tag,
+            } => {
+                crate::parsers::connexionz_service_alerts::scrape(
+                    &client,
+                    &feed.upstream_url,
+                    *project_tag,
+                    *time_zone,
                 )
                 .await
             }

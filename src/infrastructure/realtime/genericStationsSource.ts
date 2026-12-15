@@ -5,6 +5,7 @@ import { fetchHubupArrivals } from "./hubup/hubupSource";
 import { createZenbusStationsSource } from "./zenbus/zenbusSource";
 import { fetchTripSparkArrivals } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
+import { fetchConnexionzArrivals } from "./connexionz/connexionzSource";
 import { fetchTranslocArrivals } from "./transloc/translocSource";
 import { fetchSwiftlyArrivals } from "./swiftly/swiftlySource";
 import { feedMatchesScope } from "./feedScope";
@@ -616,6 +617,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   const hubup = opts.feeds.find((feed) => feed.kind === "hubup");
   const tripspark = opts.feeds.find((feed) => feed.kind === "tripspark");
   const bustime = opts.feeds.find((feed) => feed.kind === "bustime");
+  const connexionz = opts.feeds.find((feed) => feed.kind === "connexionz");
   const transloc = opts.feeds.find((feed) => feed.kind === "transloc");
   const swiftly = opts.feeds.find((feed) => feed.kind === "swiftly");
   const now = opts.now ?? (() => Date.now());
@@ -679,6 +681,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         swiftly !== undefined ||
         tripspark !== undefined ||
         bustime !== undefined ||
+        connexionz !== undefined ||
         samsara !== undefined ||
         cityway !== undefined ||
         passio !== undefined ||
@@ -1126,6 +1129,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         !swiftly &&
         !transloc &&
         !bustime &&
+        !connexionz &&
         !tripspark) ||
       station.platformIds.length === 0
     ) {
@@ -1154,6 +1158,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             swiftly ||
             transloc ||
             bustime ||
+            connexionz ||
             tripspark
           ) {
             const arrivalOptions = {
@@ -1189,9 +1194,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                         ? fetchTripSparkArrivals(tripspark, arrivalOptions)
                         : bustime
                           ? fetchBusTimeArrivals(bustime, arrivalOptions)
-                          : transloc
-                            ? fetchTranslocArrivals(transloc, arrivalOptions)
-                            : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                          : connexionz
+                            ? fetchConnexionzArrivals(connexionz, arrivalOptions)
+                            : transloc
+                              ? fetchTranslocArrivals(transloc, arrivalOptions)
+                              : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];

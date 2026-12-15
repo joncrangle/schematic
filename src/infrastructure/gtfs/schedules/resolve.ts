@@ -2,6 +2,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {
   scheduledStopKey,
+  type ScheduledCall,
   type ScheduledStopLookup,
   type ScheduledStopRequest,
   type ScheduledStopTime,
@@ -230,7 +231,63 @@ export function createStaticScheduleResolver(options: {
         // Keep the cause readable in logs rather than the generic wrapper message.
         Effect.mapError((error) => (error.cause instanceof Error ? error.cause : error)),
       );
+    const callsAt = (routeIds: readonly string[], stopIds: ReadonlySet<string>) =>
+      Effect.tryPromise(async () => {
+        const agency = catalog.agencies[agencyId];
+        if (!agency) throw new Error("Static schedule generation missing");
+        const today = localDateId(now(), timezone);
+        const day = serviceDate(today)!;
+        day.setUTCDate(day.getUTCDate() - 1);
+        const dates = [today, dateId(day)];
+        const scopes = new Map<number, Map<string, string>>();
+        for (const routeId of routeIds)
+          for (const route of rawRouteIds(agency, routeId))
+            for (const pack of agency.routes[route] ?? []) {
+              const routes = scopes.get(pack) ?? new Map<string, string>();
+              routes.set(route, routeId);
+              scopes.set(pack, routes);
+            }
+        const packs = [...scopes].map(([index, routes]) => {
+          const ref = agency.packs[index];
+          if (!ref) throw new Error("Static schedule scope mismatch");
+          return { ref, routes, path: scheduleAssetPath(agencyId, ref.hash) };
+        });
+        if (packs.filter(({ path }) => !options.cache.has(path)).length > MAX_NEW_PACK_READS)
+          throw new Error("Static schedule packs exceed one read's budget");
+        const calls: ScheduledCall[] = [];
+        for (const { ref, routes, path } of packs) {
+          const data = await options.cache.load(path, ref, (value) =>
+            readSchedulePack(value, agencyId),
+          );
+          for (const [route, routeId] of routes)
+            for (const tripId of new Set(data.tripIds(route)))
+              for (const { calendar, base, timing } of data.variants(route, tripId)) {
+                if (timing.frequencies.length) continue;
+                for (const date of dates) {
+                  if (!serviceRunsOn(calendar, date)) continue;
+                  const epoch = epochOf(date);
+                  timing.calls.forEach((call, index) => {
+                    const seconds = call.departure ?? call.arrival;
+                    if (seconds === null || !stopIds.has(call.stopId)) return;
+                    const time = epoch + (base + seconds) * 1000;
+                    if (Math.abs(time - now()) > 12 * 3600000) return;
+                    calls.push({
+                      tripId,
+                      routeId,
+                      stopId: call.stopId,
+                      stopSequence: call.sequence,
+                      time,
+                      first: index === 0,
+                      boardable: call.pickup && index < timing.calls.length - 1,
+                    });
+                  });
+                }
+              }
+        }
+        return calls;
+      }).pipe(Effect.mapError((error) => (error.cause instanceof Error ? error.cause : error)));
     return Object.assign(lookup, {
+      callsAt,
       coversServiceDate: (time: number, startDate?: string, scheduledTime?: number) => {
         const dates = catalog.agencies[agencyId]?.serviceDates;
         if (!dates) return false;

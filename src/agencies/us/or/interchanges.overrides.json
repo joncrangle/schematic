@@ -1,0 +1,63 @@
+{
+  "boardingIdentityAgencyIds": ["corvallis-transit", "philomath-connection"],
+  "hubs": [
+    {
+      "id": "corvallis-transit-philomath-connection-downtowntransitcenter",
+      "endpoints": [
+        {
+          "agencyId": "corvallis-transit",
+          "stationId": "downtown-transit-center",
+          "stationName": "Downtown Transit Center"
+        },
+        {
+          "agencyId": "philomath-connection",
+          "stationId": "downtown-transit-center",
+          "stationName": "Downtown Transit Center"
+        }
+      ]
+    },
+    {
+      "id": "corvallis-transit-philomath-connection-monroe-ave-kings-blvd",
+      "endpoints": [
+        {
+          "agencyId": "corvallis-transit",
+          "stationId": "monroe-ave-kings-blvd",
+          "stationName": "Monroe Ave & Kings Blvd"
+        },
+        {
+          "agencyId": "philomath-connection",
+          "stationId": "monroe-ave-kings-blvd",
+          "stationName": "Monroe Ave & Kings Blvd"
+        }
+      ]
+    },
+    {
+      "id": "corvallis-transit-philomath-connection-26th-st-jefferson-way",
+      "endpoints": [
+        {
+          "agencyId": "corvallis-transit",
+          "stationName": "SW 26th St & SW Jefferson Way",
+          "feedStopIds": ["95"]
+        },
+        {
+          "agencyId": "philomath-connection",
+          "stationId": "26th-st-jefferson-way",
+          "stationName": "26th St & Jefferson Way"
+        }
+      ]
+    }
+  ],
+  "exclusions": [],
+  "isolated": [
+    {
+      "agencyId": "philomath-connection",
+      "stationId": "monroe-ave-kings-blvd",
+      "stationName": "Monroe Ave & Kings Blvd"
+    },
+    {
+      "agencyId": "philomath-connection",
+      "stationId": "26th-st-jefferson-way",
+      "stationName": "26th St & Jefferson Way"
+    }
+  ]
+}

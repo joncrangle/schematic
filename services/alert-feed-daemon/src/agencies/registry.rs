@@ -51,6 +51,9 @@ struct FeedFile {
     // The static route IDs an InfoPoint message's routes are mapped onto.
     #[serde(default)]
     route_ids: PresentJsonValue,
+    // The Connexionz project whose service alerts a feed reads.
+    #[serde(default)]
+    project_tag: PresentJsonValue,
     #[serde(default)]
     stop_code_map: Option<std::collections::BTreeMap<String, String>>,
     #[serde(default)]
@@ -145,6 +148,7 @@ enum ParserKind {
     OpencitiesNotices,
     DrupalAlertList,
     InfopointPublicMessages,
+    ConnexionzServiceAlerts,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -248,6 +252,10 @@ pub enum ConfiguredParser {
     InfoPointPublicMessages {
         time_zone: Zone,
         route_ids: std::collections::BTreeSet<String>,
+    },
+    ConnexionzServiceAlerts {
+        time_zone: Zone,
+        project_tag: i64,
     },
     VendorJson {
         parser: String,
@@ -367,8 +375,14 @@ pub fn parse_registry_config_with_secrets(
         {
             return Err("routeIds requires infopoint-public-messages".into());
         }
+        if feed.project_tag.0.is_some()
+            && !matches!(feed.parser, ParserKind::ConnexionzServiceAlerts)
+        {
+            return Err("projectTag requires connexionz-service-alerts".into());
+        }
         let parser = match feed.parser {
             ParserKind::InfopointPublicMessages => infopoint_config(&feed)?,
+            ParserKind::ConnexionzServiceAlerts => connexionz_alerts_config(&feed)?,
             ParserKind::TripsparkAdvisories => {
                 if feed.route_parser.0.is_some()
                     || feed.route_names.0.is_some()
@@ -910,6 +924,35 @@ fn infopoint_config(feed: &FeedFile) -> Result<ConfiguredParser, String> {
     })
 }
 
+fn connexionz_alerts_config(feed: &FeedFile) -> Result<ConfiguredParser, String> {
+    if [
+        &feed.route_parser,
+        &feed.route_names,
+        &feed.max_age_minutes,
+        &feed.operator_prefix,
+        &feed.profile,
+        &feed.stops,
+    ]
+    .iter()
+    .any(|value| value.0.is_some())
+    {
+        return Err(format!(
+            "feed {:?}: unsupported Connexionz alert parser options",
+            feed.id
+        ));
+    }
+    let zone = decode_required_option::<String>(feed.time_zone.0.as_ref(), "timeZone", &feed.id)?;
+    Ok(ConfiguredParser::ConnexionzServiceAlerts {
+        time_zone: Zone::from_str(&zone)
+            .map_err(|_| format!("feed {:?}: invalid timeZone", feed.id))?,
+        project_tag: decode_required_option::<i64>(
+            feed.project_tag.0.as_ref(),
+            "projectTag",
+            &feed.id,
+        )?,
+    })
+}
+
 /// `anyride-messages` polls `upstreamUrl` (the AnyRide API base) for each stop.
 fn anyride_config(feed: &FeedFile) -> Result<AnyRideMessagesConfig, String> {
     let operator_prefix = decode_required_option::<String>(
@@ -1361,6 +1404,32 @@ mod tests {
             assert!(
                 error.contains("only valid for ghd-news-service-advisories"),
                 "{error}"
+            );
+        }
+    }
+
+    #[test]
+    fn requires_a_zone_and_a_project_for_connexionz_service_alerts() {
+        let feed = |parser: &str, options: &str| {
+            format!(
+                r#"{{"feeds":[{{"id":"sample","parser":"{parser}","upstreamUrl":"https://sample.test/alerts"{options}}}]}}"#
+            )
+        };
+        let valid = r#","timeZone":"America/Denver","projectTag":7"#;
+        assert!(
+            parse_registry_config(&feed("connexionz-service-alerts", valid), None, None).is_ok()
+        );
+        for (parser, options) in [
+            ("connexionz-service-alerts", r#","projectTag":7"#),
+            (
+                "connexionz-service-alerts",
+                r#","timeZone":"America/Denver""#,
+            ),
+            ("generic-alert-feed", r#","projectTag":7"#),
+        ] {
+            assert!(
+                parse_registry_config(&feed(parser, options), None, None).is_err(),
+                "{parser} {options}"
             );
         }
     }

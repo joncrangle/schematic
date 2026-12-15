@@ -18,6 +18,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `fleet_integrations`   | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)                                     |
 | `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
 | `bustime`              | Clever Devices XML or JSON tracking; see [BusTime](#clever-devices-bustime)                                            |
+| `connexionz`           | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
 | `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
 | `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                                                        |
 | `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                                                          |
@@ -682,6 +683,36 @@ read partial, so an unseeded database shows none; unmatched vehicles keep a
 vendor identity. If the lookup itself fails, predictions also keep a vendor
 identity and the read is partial, so a storage fault doesn't blank every board.
 Verify the join against a live capture before declaring it.
+
+## Connexionz
+
+Declare `kind: "connexionz"` for a Trapeze Connexionz host. `url` is its
+`api/transit` base, `projectTag` the operator's project on a host several
+operators share, and `routeNames` maps each static route ID to the route name
+the host publishes:
+
+```json
+{
+  "kind": "connexionz",
+  "format": "json",
+  "url": "https://operator.example/rtt/public/api/transit",
+  "projectTag": 7,
+  "timeZone": "America/Denver",
+  "routeNames": { "R1": "river loop" }
+}
+```
+
+Departures are read from `PlatformET?Tag=<stop_id>`, one request per stop and at
+most 14 per read, so a wider read is partial. Before declaring the feed, check
+that the tags are the static stop IDs and `No` the static route IDs. Estimates
+are minutes after the document's local `Created` clock and name no trip. Each
+joins the nearest scheduled call of its route at that stop, which needs the
+published timetable, and an estimate matching a trip's last call is dropped so a
+loop's ending arrival never reads as a departure.
+
+Vehicles come from `RoutePosition`, one request per route. A position's `tag` is
+the running trip's static `trip_id`, and no bus number is published. Documents
+older than five minutes are rejected.
 
 ## Countdown boards and signed queries
 

@@ -1808,6 +1808,24 @@
         ]
       }
     },
+    "philomath-connection": {
+      "sourceHash": "03bfb4fcf4935543918c07653686cf535dcba9abbbc9d5689367f2b96384b01c",
+      "serviceDates": {
+        "from": "20260831",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "a6fd9ae6956e6d8bf5568917a9f2e5a89534de8aa93866c8766702099a00b2a2",
+          "bytes": 1600
+        }
+      ],
+      "routes": {
+        "PC": [
+          0
+        ]
+      }
+    },
     "rfta": {
       "sourceHash": "75961d7fdc5bf6dd388ce5184e72c56641eddd9719732e1ca8bf4082501359a4",
       "serviceDates": {
