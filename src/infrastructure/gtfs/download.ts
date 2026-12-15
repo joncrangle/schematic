@@ -1,0 +1,192 @@
+import * as Data from "effect/Data";
+import { GTFS_MAX_ARCHIVE_BYTES } from "./archive";
+
+export type StaticGtfsRequestProfile = "browser-navigation";
+
+/** `reason` never contains the URL, so refresh logs can print it. */
+export class GtfsDownloadError extends Data.TaggedError("GtfsDownloadError")<{
+  readonly reason: string;
+  readonly status?: number;
+}> {
+  static http(status: number): GtfsDownloadError {
+    return new GtfsDownloadError({ reason: `HTTP ${status}`, status });
+  }
+
+  override get message(): string {
+    return `GTFS download failed: ${this.reason}`;
+  }
+}
+
+/** The download failure inside an error or its cause chain, if there is one. */
+export function findGtfsDownloadError(error: unknown): GtfsDownloadError | undefined {
+  let current = error;
+  for (let depth = 0; current && depth < 5; depth++) {
+    if (current instanceof GtfsDownloadError) return current;
+    current = (current as { cause?: unknown }).cause;
+  }
+  return undefined;
+}
+
+const BROWSER_NAVIGATION_HEADERS: Readonly<Record<string, string>> = {
+  "User-Agent":
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+  "Accept-Language": "en-US,en;q=0.9",
+  "Accept-Encoding": "gzip, deflate, br",
+  "Sec-Fetch-Dest": "document",
+  "Sec-Fetch-Mode": "navigate",
+  "Sec-Fetch-Site": "none",
+  "Upgrade-Insecure-Requests": "1",
+};
+
+/** Runs curl with these arguments and resolves to its stdout. */
+export type CurlRunner = (
+  args: readonly string[],
+  signal: AbortSignal | undefined,
+) => Promise<Uint8Array>;
+
+interface BunSpawner {
+  spawn(
+    command: string[],
+    options: {
+      env: Record<string, string>;
+      stdin: "ignore";
+      stdout: "pipe";
+      stderr: "ignore";
+      signal?: AbortSignal;
+    },
+  ): { stdout: ReadableStream<Uint8Array>; exited: Promise<number>; kill(): void };
+}
+
+/** Room for the header blocks curl prints ahead of the archive. */
+const MAX_CURL_OUTPUT_BYTES = GTFS_MAX_ARCHIVE_BYTES + 256 * 1024;
+
+function bunCurl(bun: BunSpawner): CurlRunner {
+  return async (args, signal) => {
+    signal?.throwIfAborted();
+    let child: ReturnType<BunSpawner["spawn"]>;
+    try {
+      child = bun.spawn(["curl", ...args], {
+        // curl needs no other variables, and refresh jobs hold credentials in theirs.
+        env: { PATH: process.env.PATH ?? "" },
+        stdin: "ignore",
+        stdout: "pipe",
+        stderr: "ignore",
+        ...(signal ? { signal } : {}),
+      });
+    } catch {
+      throw new GtfsDownloadError({ reason: "curl could not be started; is it installed?" });
+    }
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    const reader = child.stdout.getReader();
+    while (true) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      size += chunk.value.byteLength;
+      if (size > MAX_CURL_OUTPUT_BYTES) {
+        child.kill();
+        throw new Error("GTFS archive exceeds the compressed byte limit");
+      }
+      chunks.push(chunk.value);
+    }
+    const code = await child.exited;
+    signal?.throwIfAborted();
+    if (code !== 0) throw new GtfsDownloadError({ reason: `curl exit ${code}` });
+    const output = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) {
+      output.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return output;
+  };
+}
+
+function curlArgs(url: string): string[] {
+  return [
+    // Must come first: ignore any ~/.curlrc.
+    "-q",
+    "--silent",
+    "--show-error",
+    "--globoff",
+    "--location",
+    "--max-redirs",
+    "5",
+    "--proto",
+    "=http,https",
+    "--compressed",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "120",
+    "--include",
+    ...Object.entries(BROWSER_NAVIGATION_HEADERS).flatMap(([name, value]) => [
+      "--header",
+      `${name}: ${value}`,
+    ]),
+    "--url",
+    url,
+  ];
+}
+
+function headerEnd(bytes: Uint8Array, from: number): number {
+  for (let i = from; i + 3 < bytes.length; i++)
+    if (bytes[i] === 13 && bytes[i + 1] === 10 && bytes[i + 2] === 13 && bytes[i + 3] === 10)
+      return i;
+  return -1;
+}
+
+/** `curl --location --include` prints one header block per hop, then the final body. */
+function parseCurlResponse(bytes: Uint8Array): Response {
+  const decoder = new TextDecoder("latin1");
+  let offset = 0;
+  while (true) {
+    const end = headerEnd(bytes, offset);
+    if (end < 0) throw new GtfsDownloadError({ reason: "curl returned no HTTP response" });
+    const [statusLine = "", ...lines] = decoder.decode(bytes.subarray(offset, end)).split("\r\n");
+    const status = Number(/^HTTP\/[\d.]+ (\d{3})/.exec(statusLine)?.[1]);
+    if (!status) throw new GtfsDownloadError({ reason: "curl returned no HTTP response" });
+    const headers = new Headers();
+    for (const line of lines) {
+      const colon = line.indexOf(":");
+      if (colon > 0) headers.append(line.slice(0, colon), line.slice(colon + 1).trim());
+    }
+    offset = end + 4;
+    const interim = status < 200 || (status >= 300 && status < 400 && headers.has("location"));
+    if (interim && decoder.decode(bytes.subarray(offset, offset + 5)) === "HTTP/") continue;
+    if (status < 200 || status > 599) throw GtfsDownloadError.http(status);
+    // These describe the body on the wire, and `--compressed` has already decoded it.
+    headers.delete("content-encoding");
+    headers.delete("content-length");
+    const empty = status === 204 || status === 205 || status === 304;
+    return new Response(empty ? null : bytes.slice(offset), { status, headers });
+  }
+}
+
+/**
+ * Downloads a published static GTFS archive; callers check `response.ok`. The
+ * `browser-navigation` profile goes through curl under Bun, because bot detection
+ * refuses Bun's TLS handshake whatever headers it sends.
+ */
+export async function fetchStaticGtfs(
+  url: string,
+  options: {
+    readonly profile?: StaticGtfsRequestProfile;
+    /** `Accept` for a download without a profile. */
+    readonly accept: string;
+    readonly signal?: AbortSignal;
+    readonly fetch?: typeof fetch;
+    /** `null` forces fetch; omitted, curl is used when running under Bun. */
+    readonly curl?: CurlRunner | null;
+  },
+): Promise<Response> {
+  const fetchImpl = options.fetch ?? globalThis.fetch;
+  const init = options.signal ? { signal: options.signal } : {};
+  if (options.profile !== "browser-navigation")
+    return fetchImpl(url, { ...init, headers: { Accept: options.accept } });
+  const bun = (globalThis as { Bun?: BunSpawner }).Bun;
+  const curl = options.curl === undefined ? bun && bunCurl(bun) : options.curl;
+  if (!curl) return fetchImpl(url, { ...init, headers: { ...BROWSER_NAVIGATION_HEADERS } });
+  return parseCurlResponse(await curl(curlArgs(url), options.signal));
+}

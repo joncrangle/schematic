@@ -35,6 +35,10 @@ hard requirement.
   as stop estimates. Hold any page-issued cookie or token in memory only. Never
   sign in, change anything, or get past a CAPTCHA, WAF, or bot challenge; if one
   appears, defer.
+- An operator's officially published static download behind bot detection: fetch
+  it with the
+  [browser page-load profile](agency-reference/topology.md#static-topology-options).
+  Still never sign in or solve a CAPTCHA or interactive challenge.
 - A missing generic Core adapter: build it in the agency's PR.
 
 **Scope.** Match what a rider sees in the operator's own tools: system map,

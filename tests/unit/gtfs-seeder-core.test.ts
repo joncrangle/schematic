@@ -858,6 +858,34 @@ describe("GTFS Seeder Core & Configurations", () => {
       },
     );
 
+    it("checks a browser-navigation feed with one page-load GET instead of a HEAD", async () => {
+      createCache({ etag: '"v1"' });
+      const requests: Array<{ method: string; mode: string | null }> = [];
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+          requests.push({
+            method: (init?.method ?? "GET").toUpperCase(),
+            mode: new Headers(init?.headers).get("sec-fetch-mode"),
+          });
+          return new Response(downloadedArchive);
+        }),
+      );
+      const config = deriveAgencySeedConfig(
+        makeTestProvider({
+          staticTopology: {
+            source: "seed",
+            feeds: [{ ...feed, requestProfile: "browser-navigation" }],
+          },
+        }),
+      );
+
+      expect(await fetchFeedArchive(config.feeds[0], "fictional-cache-case")).toEqual(
+        downloadedArchive,
+      );
+      expect(requests).toEqual([{ method: "GET", mode: "navigate" }]);
+    });
+
     it("throws when the cached file disappears after a 304 freshness response", async () => {
       const dataDir = createCache({ etag: '"v1"' });
       const cachePath = join(dataDir, feed.cacheFileName);

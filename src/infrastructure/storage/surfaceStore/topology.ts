@@ -13,6 +13,7 @@ import { fetchTopologySnapshot } from "./reads";
 import { createD1SeedSyncStore, probeSeedTopologyFreshness, syncSeedTopology } from "./seedSync";
 import type { GtfsProjectionConfig } from "~/infrastructure/gtfs/staticTopology";
 import { readGtfsArchiveResponse } from "~/infrastructure/gtfs/archive";
+import { fetchStaticGtfs, GtfsDownloadError } from "~/infrastructure/gtfs/download";
 
 /**
  * D1-backed TopologySource over the surface store seam.
@@ -50,7 +51,13 @@ export type D1TopologySourceOptions = D1TopologyReaderOptions & {
         readonly seedConfig?: GtfsProjectionConfig & {
           readonly feeds: readonly Pick<
             StaticGtfsFeed,
-            "url" | "name" | "stationTimetables" | "zenbus" | "passio" | "samsaraStations"
+            | "url"
+            | "name"
+            | "requestProfile"
+            | "stationTimetables"
+            | "zenbus"
+            | "passio"
+            | "samsaraStations"
           >[];
         };
         readonly source: "seed";
@@ -162,12 +169,13 @@ export function createD1TopologySource(opts: D1TopologySourceOptions): TopologyS
                     );
                     continue;
                   }
-                  const response = await fetchFn(feed.url, {
-                    headers: { Accept: "application/zip" },
+                  const response = await fetchStaticGtfs(feed.url, {
+                    profile: feed.requestProfile,
+                    accept: "application/zip",
                     signal: AbortSignal.timeout(60_000),
+                    fetch: fetchFn,
                   });
-                  if (!response.ok)
-                    throw new Error(`HTTP ${response.status} fetching GTFS ${feed.url}`);
+                  if (!response.ok) throw GtfsDownloadError.http(response.status);
                   archives.push(await readGtfsArchiveResponse(response));
                 }
                 return archives;
