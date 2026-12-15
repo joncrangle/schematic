@@ -9,13 +9,18 @@ import {
 import type { RouteTopology } from "~/domain/surface/topologySource";
 import { inferVehicleDirectionFromTopology } from "~/domain/surface/topologyDirection";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
+import { conditionalCacheKey } from "../fetchDecodedFeeds";
 import { parseWallClock } from "../wallClock";
 import { readVendorDocument, type VendorOptions } from "../vendorDocument";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "cadavl_swiv" }>;
 
-/** Stop boards are fetched one by one, so a refresh never asks for more than this many. */
-const MAX_BOARD_REQUESTS = 20;
+// A cold Workers read costs a cache lookup, a fetch and a cache write, and an invocation allows 50.
+const MAX_BOARD_REQUESTS = 13;
+/** A board whose newest time is older than this is a stuck document, not a quiet stop. */
+const STUCK_BOARD_MS = 5 * 60_000;
+/** Live fleets change within seconds; single buses lay over, so only a whole fleet counts. */
+const FROZEN_FLEET_MS = 10 * 60_000;
 
 const vehiclesSchema = Schema.Struct({
   vehicule: Schema.Array(
@@ -96,18 +101,24 @@ export function decodeSwivBoard(
   stopId: string,
   feed: Pick<Feed, "lineMap" | "timeZone">,
   now: number,
-): ArrivalPrediction[] {
+): { arrivals: ArrivalPrediction[]; partial: boolean } {
   const board = Schema.decodeUnknownSync(boardSchema)(body);
   const arrivals: ArrivalPrediction[] = [];
+  let partial = false;
+  let newest = -Infinity;
   for (const line of board.listeHoraires) {
     const routeId = feed.lineMap[String(line.idLigne)];
-    // A line missing from the seeded map has no static route to show it on.
-    if (!routeId) continue;
+    // A line missing from the seeded map has no route to show, so the board is incomplete.
+    if (!routeId) {
+      partial ||= line.destination.some((destination) => destination.horaires.length > 0);
+      continue;
+    }
     for (const destination of line.destination) {
       for (const row of destination.horaires) {
         // The rider page strikes out state 1 and prints no prediction for state 2.
         if (row.etatPassage !== 0) continue;
         const predictedTime = swivClockTime(row.horaire, feed.timeZone, now);
+        newest = Math.max(newest, predictedTime);
         if (predictedTime < now) continue;
         const scheduled =
           row.horaireApplicable > 0
@@ -131,7 +142,9 @@ export function decodeSwivBoard(
       }
     }
   }
-  return arrivals;
+  if (Number.isFinite(newest) && newest < now - STUCK_BOARD_MS)
+    throw new Error("SWIV stop board has stopped updating");
+  return { arrivals, partial };
 }
 
 export function decodeSwivVehicles(
@@ -139,14 +152,13 @@ export function decodeSwivVehicles(
   feed: Pick<Feed, "lineMap">,
   routes: readonly RouteTopology[],
   observedAt: number,
-  allowedRouteIds?: ReadonlySet<string>,
 ): LiveVehiclePosition[] {
   const vehicles: LiveVehiclePosition[] = [];
   for (const row of Schema.decodeUnknownSync(vehiclesSchema)(body).vehicule) {
     const lineId = row.conduite?.idLigne;
     const routeId = lineId == null ? undefined : feed.lineMap[String(lineId)];
     // Unassigned buses and lines without a static route carry no rider meaning.
-    if (!routeId || (allowedRouteIds?.size && !allowedRouteIds.has(routeId))) continue;
+    if (!routeId) continue;
     const { lat, lng } = row.localisation;
     if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180)
       throw new Error("Invalid SWIV vehicle fix");
@@ -173,6 +185,45 @@ function baseUrl(feed: Pick<Feed, "url">): string {
   return feed.url.replace(/\/+$/u, "");
 }
 
+interface FleetMark {
+  readonly fingerprint: string;
+  readonly since: number;
+}
+const fleetMarks = new Map<string, FleetMark>();
+
+/** SWIV sends no fix time, so positions that never change are the only sign of a dead feed. */
+async function assertFleetMoving(
+  url: string,
+  vehicles: readonly LiveVehiclePosition[],
+  now: number,
+): Promise<void> {
+  if (vehicles.length < 2) return;
+  const fingerprint = JSON.stringify(vehicles.map((v) => [v.vehicleId, v.latitude, v.longitude]));
+  let mark = fleetMarks.get(url);
+  if (mark?.fingerprint !== fingerprint) {
+    mark = { fingerprint, since: now };
+    // Isolates are short-lived, so the first sighting is shared through the edge cache.
+    const cache = (globalThis as typeof globalThis & { caches?: { default?: Cache } }).caches
+      ?.default;
+    if (cache) {
+      try {
+        const key = await conditionalCacheKey(url, new Headers(), "swiv-fleet-mark-v1");
+        const stored = (await (await cache.match(key))?.json()) as FleetMark | undefined;
+        if (stored?.fingerprint === fingerprint && Number.isFinite(stored.since)) mark = stored;
+        else
+          await cache.put(
+            key,
+            Response.json(mark, { headers: { "Cache-Control": "public, max-age=86400" } }),
+          );
+      } catch {
+        // Without the edge cache the check still holds within this isolate.
+      }
+    }
+    fleetMarks.set(url, mark);
+  }
+  if (now - mark.since >= FROZEN_FLEET_MS) throw new Error("SWIV vehicle positions are frozen");
+}
+
 export async function fetchSwivArrivals(
   feed: Feed,
   options: VendorOptions & RealtimeFetchOptions,
@@ -187,11 +238,12 @@ export async function fetchSwivArrivals(
     0,
     Math.min(MAX_BOARD_REQUESTS, Math.floor(options.maxSubrequests ?? MAX_BOARD_REQUESTS)),
   );
-  if (!wanted.length) return { arrivals: [], partial: false };
-  if (budget < 1) return { arrivals: [], partial: true };
+  // A stop newer than the seeded map has no board to read, which is not a quiet stop.
+  if (!wanted.length || budget < 1) return { arrivals: [], partial: true };
   const selected = wanted.slice(0, budget);
   const arrivals: ArrivalPrediction[] = [];
   let failed = 0;
+  let incomplete = wanted.length < requested.size;
   // Sequential and bounded: one request per stop board.
   for (const stopId of selected) {
     try {
@@ -200,7 +252,9 @@ export async function fetchSwivArrivals(
         `${baseUrl(feed)}/horaires/pta/${encodeURIComponent(feed.stopMap[stopId]!)}`,
         { interval: feed.pollIntervalSeconds ?? 30 },
       );
-      arrivals.push(...decodeSwivBoard(body, stopId, feed, (options.now ?? Date.now)()));
+      const board = decodeSwivBoard(body, stopId, feed, (options.now ?? Date.now)());
+      arrivals.push(...board.arrivals);
+      incomplete ||= board.partial;
     } catch {
       failed++;
     }
@@ -213,7 +267,7 @@ export async function fetchSwivArrivals(
         (!options.stopIdsByRoute?.size ||
           options.stopIdsByRoute.get(a.routeId)?.has(a.stopId!) === true),
     ),
-    partial: failed > 0 || selected.length < wanted.length,
+    partial: incomplete || failed > 0 || selected.length < wanted.length,
   };
 }
 
@@ -226,14 +280,20 @@ export function createSwivRealtimeSource(
         try: async () => {
           const now = (options.now ?? Date.now)();
           const budget = Math.max(0, Math.floor(filter?.maxSubrequests ?? MAX_BOARD_REQUESTS + 1));
+          const vehiclesUrl = `${baseUrl(options.feed)}/topo/vehicules`;
           const [fixes, calls] = await Promise.allSettled([
             budget < 1
               ? Promise.reject(new Error("SWIV vehicle budget exhausted"))
-              : readVendorDocument(options, `${baseUrl(options.feed)}/topo/vehicules`, {
+              : readVendorDocument(options, vehiclesUrl, {
                   interval: options.feed.pollIntervalSeconds ?? 30,
-                }).then((body) =>
-                  decodeSwivVehicles(body, options.feed, topology.routes, now, filter?.routeIds),
-                ),
+                }).then(async (body) => {
+                  const fleet = decodeSwivVehicles(body, options.feed, topology.routes, now);
+                  // Judged before the route filter, so every caller sees the same fleet.
+                  await assertFleetMoving(vehiclesUrl, fleet, now);
+                  return fleet.filter(
+                    (v) => !filter?.routeIds?.size || filter.routeIds.has(v.routeId),
+                  );
+                }),
             filter?.vehiclesOnly
               ? Promise.resolve({ arrivals: [], partial: false })
               : fetchSwivArrivals(options.feed, {
@@ -242,18 +302,18 @@ export function createSwivRealtimeSource(
                   maxSubrequests: budget - 1,
                 }),
           ]);
+          // Buses alone must not replace departures a caller already holds.
+          if (calls.status === "rejected") throw calls.reason;
           const boardsRead =
             !filter?.vehiclesOnly && (filter?.stopIds?.size || filter?.stopIdsByRoute?.size);
           // With no board read, the vehicle document is the whole answer.
-          if (fixes.status === "rejected" && (calls.status === "rejected" || !boardsRead))
-            throw fixes.reason;
+          if (fixes.status === "rejected" && !boardsRead) throw fixes.reason;
           return {
             agencyId: options.agencyId,
             updatedAt: now,
             vehicles: fixes.status === "fulfilled" ? fixes.value : [],
-            arrivals: calls.status === "fulfilled" ? calls.value.arrivals : [],
-            partial:
-              fixes.status === "rejected" || calls.status === "rejected" || calls.value.partial,
+            arrivals: calls.value.arrivals,
+            partial: fixes.status === "rejected" || calls.value.partial,
           };
         },
         catch: (cause) =>

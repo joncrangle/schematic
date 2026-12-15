@@ -872,12 +872,17 @@ stop or line with no single static match fails the seed; reseed when either
 side renumbers.
 
 - Vehicles come from one `topo/vehicules` read, which also answers the network
-  snapshot. The document has no fix time, so the read time stands in. Buses on
-  an unmapped line are skipped.
+  snapshot. The document has no fix time, so the read time stands in, and a
+  fleet of two or more buses whose positions have not changed for ten minutes
+  fails the read. Buses on an unmapped line are skipped.
 - Departures come from `horaires/pta/{idPointArret}`, one request per stop, and
   only for stops a caller names. A read with no stop allowlist never sweeps the
-  network. Reads run sequentially, at most 20 per refresh, and a truncated
-  read is partial.
+  network. Reads run sequentially, at most 13 per refresh: on Workers a cold
+  read is a cache lookup, a fetch and a cache write, all counted against the 50
+  subrequests. A truncated read is partial, and so is one naming a stop or
+  returning a line that the seeded maps lack.
+- SWIV answers an unknown `idPointArret` with 200 and an empty board, so a stop
+  renumbering reads as quiet until the agency is reseeded.
 - Rows carry seconds after local midnight with no date: `horaire` is the
   prediction, `horaireApplicable` the schedule. Core places them from six
   hours before the read to eighteen after.
@@ -885,9 +890,11 @@ side renumbers.
   rows are dropped, and `etatHoraire` 0 (boxed) rows are not live.
 - Rows carry no trip ID. Each departure takes a `swiv:` identity from
   `idHoraire` and the destination as its headsign.
-- A failed board marks the read partial; if every board fails, or the vehicle
-  document fails on a snapshot, the read fails, so cards keep their last
-  departures as stale. An empty `listeHoraires` is a quiet board.
+- A failed board marks the read partial, including a board whose times all
+  passed more than five minutes ago. If every board fails the read fails, so
+  cards keep their last departures as stale. A failed vehicle document fails a
+  vehicle-only read and marks a read with boards partial. An empty
+  `listeHoraires` is a quiet board.
 - SWIV's `iv/message` channel is not decoded. Omit `alerts` unless another
   advisory channel is verified.
 
