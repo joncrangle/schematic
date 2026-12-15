@@ -161,6 +161,7 @@
     }
   ],
   "alertInterpretation": {
+    "noServiceDateTimezone": "America/New_York",
     "lineIds": ["30", "35", "70", "80", "85", "90", "100"],
     "routeLineMap": {
       "4826": "30",

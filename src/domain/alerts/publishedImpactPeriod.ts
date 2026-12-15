@@ -1,5 +1,6 @@
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
-import type { AlertPeriod } from "./periods";
+import { periodsForAlert, type AlertPeriod } from "./periods";
+import { alertEffectName } from "./rules";
 
 const DAY = 86_400_000;
 
@@ -162,6 +163,44 @@ function statedImpactPeriod(
     : undefined;
   if (noServicePeriod) return zonedPeriod(noServicePeriod, timeZone);
   return undefined;
+}
+
+// The date must end its sentence, so a range or a list of days is never read as one day.
+const NUMERIC_NO_SERVICE_DAY =
+  /\bno service on\s+(?:[\p{L}'’]+(?:\s+[\p{L}'’]+){0,3},\s*)?(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})(?=\s*(?:[.!](?:\s|$)|$))/giu;
+const OTHER_LOSS = /\b(?:no|not)\b|n['’]t\b|suspen|cancel|halt|paus|closed|until further notice/iu;
+
+/** The one day a notice says has no service, within its feed period. Anything less plain keeps feed times. */
+export function statedNoServiceDay(
+  alert: GenericAlert & { readonly sourceCopies?: readonly GenericAlert[] },
+  timeZone: string,
+): Required<AlertPeriod> | undefined {
+  if (alert.impactPeriods?.length || alert.sourceCopies?.length) return undefined;
+  const effect = alertEffectName(alert.effect);
+  if (alert.raisingEffects?.length || (effect && effect !== "UNKNOWN_EFFECT")) return undefined;
+  const description = alert.description ?? "";
+  const [match, another] = description.matchAll(NUMERIC_NO_SERVICE_DAY);
+  if (!match || another) return undefined;
+  const rest = [
+    alert.title,
+    description.replace(match[0], ""),
+    ...(alert.sourceTranslations ?? []).map(({ text }) => text.replace(match[0], "")),
+  ].join("\n");
+  if (OTHER_LOSS.test(rest)) return undefined;
+  const [month, dayOfMonth, year] = match.slice(1).map(Number);
+  const calendar = Date.UTC(year < 100 ? 2000 + year : year, month - 1, dayOfMonth);
+  if (new Date(calendar).getUTCMonth() !== month - 1) return undefined;
+  const day = readableDate(() =>
+    zonedPeriod({ startsAt: calendar, endsAt: calendar + DAY }, timeZone),
+  );
+  if (!day) return undefined;
+  const overlapping = periodsForAlert(alert)
+    .map(({ startsAt, endsAt }) => ({
+      startsAt: Math.max(day.startsAt, startsAt ?? day.startsAt),
+      endsAt: Math.min(day.endsAt, endsAt ?? day.endsAt),
+    }))
+    .filter(({ startsAt, endsAt }) => startsAt < endsAt);
+  return overlapping.length === 1 ? overlapping[0] : undefined;
 }
 
 /** Only an entire date caption supplies boundaries, so surrounding prose cannot extend them. */

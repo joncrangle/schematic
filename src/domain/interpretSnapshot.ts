@@ -18,6 +18,7 @@ import type {
 import { reconcilePublishedRestorations } from "~/domain/alerts/publishedRestorations";
 import {
   publishedImpactPeriod,
+  statedNoServiceDay,
   splitPublishedCancellations,
 } from "~/domain/alerts/publishedImpactPeriod";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
@@ -493,6 +494,9 @@ function interpretationConfig(options: InterpretSnapshotOptions): AlertInterpret
     openEndedEndTimestamp:
       options.interpretation?.openEndedEndTimestamp ??
       options.manifest?.alertInterpretation?.openEndedEndTimestamp,
+    noServiceDateTimezone:
+      options.interpretation?.noServiceDateTimezone ??
+      options.manifest?.alertInterpretation?.noServiceDateTimezone,
     preserveFeedPeriods:
       options.interpretation?.preserveFeedPeriods ??
       options.manifest?.alertInterpretation?.preserveFeedPeriods,
@@ -968,14 +972,19 @@ function toAgencyAlert(
   const titlePeriod = config.titleDateTimezone
     ? publishedImpactPeriod(alert, config.titleDateTimezone)
     : undefined;
+  const impactPeriod =
+    titlePeriod ??
+    (config.noServiceDateTimezone
+      ? statedNoServiceDay(alert, config.noServiceDateTimezone)
+      : undefined);
   const normalizedAlert: PreparedAlert = {
     ...alert,
-    ...(titlePeriod
+    ...(impactPeriod
       ? {
-          startsAt: titlePeriod.startsAt,
-          endsAt: titlePeriod.endsAt,
-          activePeriods: [titlePeriod],
-          impactPeriods: [titlePeriod],
+          startsAt: impactPeriod.startsAt,
+          endsAt: impactPeriod.endsAt,
+          activePeriods: [impactPeriod],
+          impactPeriods: [impactPeriod],
         }
       : {}),
     lineId: alert.lineId,

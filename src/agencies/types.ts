@@ -1618,6 +1618,8 @@ export type AlertInterpretationRule = Schema.Schema.Type<typeof AlertInterpretat
 export const AlertInterpretationConfigSchema = Schema.Struct({
   /** Treat explicit title dates and holiday occurrence clauses as impact windows. */
   titleDateTimezone: Schema.optional(TimeZoneSchema),
+  /** A notice stating one numeric month/day/year without service applies on that day alone. */
+  noServiceDateTimezone: Schema.optional(TimeZoneSchema),
   /** Preserve verified machine service windows when title dates are publication captions. */
   preserveFeedPeriods: Schema.optional(Schema.Boolean),
   /** Exact publisher timestamp used to mean an unknown retirement. */
