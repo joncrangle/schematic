@@ -605,6 +605,37 @@
     ]
   },
   {
+    "id": "culver-citybus-torrance-transit-laxmetrotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "LAX/Metro Transit Center",
+        "stationId": "lax-transit-center",
+        "feedStopIds": [
+          "732",
+          "735",
+          "736",
+          "737"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "LAX/Metro Transit Center",
+        "stationId": "lax-metro"
+      }
+    ],
+    "badgeOffsets": {
+      "culver-citybus": {
+        "dx": 0,
+        "dy": 28
+      },
+      "torrance-transit": {
+        "dx": -92,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "flixbus-stanislaus-modesto",
     "endpoints": [
       {
