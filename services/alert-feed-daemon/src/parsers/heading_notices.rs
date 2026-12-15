@@ -96,7 +96,10 @@ fn holds_only(parent: ElementRef<'_>, child: ElementRef<'_>) -> bool {
         node.id() == child.id()
             || match node.value() {
                 Node::Comment(_) => true,
-                Node::Text(text) => text.trim().is_empty(),
+                // JavaScript's `trim`, which the TypeScript twin uses.
+                Node::Text(text) => text
+                    .chars()
+                    .all(|c| (c.is_whitespace() && c != '\u{85}') || c == '\u{feff}'),
                 _ => false,
             }
     })

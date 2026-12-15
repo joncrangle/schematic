@@ -2222,6 +2222,13 @@
       "notices": [{ "title": "Service News", "description": "Buses end at 6 PM." }]
     },
     {
+      "name": "treats a byte order mark beside a wrapped section heading as whitespace",
+      "noticeSections": ["Service News"],
+      "noticeSectionWrappers": true,
+      "html": "<main><div>﻿<h2>Service News</h2></div><div><p>Buses end at 6 PM.</p></div></main>",
+      "notices": [{ "title": "Service News", "description": "Buses end at 6 PM." }]
+    },
+    {
       "name": "fails a wrapped section heading with nothing after its wrapper",
       "noticeSections": ["Service News"],
       "noticeSectionWrappers": true,
