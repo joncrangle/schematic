@@ -19,8 +19,8 @@ export interface ConnexionzOptions extends VendorOptions {
   readonly getScheduledStopTimes?: ScheduledStopLookup;
 }
 
-/** Boards are one request per stop, and each can cost a fetch plus two edge-cache calls. */
-const MAX_STOPS_PER_READ = 14;
+/** Boards and route positions share this, as each request can cost a fetch plus two edge-cache calls. */
+const MAX_REQUESTS_PER_READ = 14;
 const CONCURRENCY = 4;
 const MAX_AGE_MS = 5 * 60_000;
 const MAX_AHEAD_MS = 2 * 60_000;
@@ -68,16 +68,24 @@ function createdAt(value: string, timeZone: string, now: number): number {
   const hour = (Number(match[1]) % 12) + (match[3]!.toUpperCase() === "PM" ? 12 : 0);
   const clock = `${String(hour).padStart(2, "0")}:${match[2]}:00`;
   const nearest = [-1, 0, 1]
-    .map((offset) => {
+    .flatMap((offset) => {
       const date = new Intl.DateTimeFormat("en-CA", {
         timeZone,
         year: "numeric",
         month: "2-digit",
         day: "2-digit",
       }).format(now + offset * 86_400_000);
-      return parseWallClock(`${date} ${clock}`, timeZone, now);
+      // A neighbouring day may skip this clock entirely.
+      try {
+        return [parseWallClock(`${date} ${clock}`, timeZone, now)];
+      } catch {
+        return [];
+      }
     })
-    .reduce((best, time) => (Math.abs(time - now) < Math.abs(best - now) ? time : best));
+    .reduce(
+      (best, time) => (Math.abs(time - now) < Math.abs(best - now) ? time : best),
+      Number.NEGATIVE_INFINITY,
+    );
   if (now - nearest > MAX_AGE_MS || nearest - now > MAX_AHEAD_MS)
     throw new Error("Stale Connexionz document");
   return nearest;
@@ -184,7 +192,7 @@ export async function fetchConnexionzArrivals(
   if (!requested.length || !routeIds.size) return { arrivals: [], partial: false };
   const selected = requested.slice(
     0,
-    Math.max(0, Math.min(MAX_STOPS_PER_READ, Math.floor(options.maxSubrequests ?? Infinity))),
+    Math.max(0, Math.min(MAX_REQUESTS_PER_READ, Math.floor(options.maxSubrequests ?? Infinity))),
   );
   const estimates: Estimate[] = [];
   let failed = 0,
@@ -273,11 +281,24 @@ export function createConnexionzRealtimeSource(
           const routeIds = Object.keys(feed.routeNames).filter(
             (id) => !filter?.routeIds?.size || filter.routeIds.has(id),
           );
-          const budget = Math.max(0, Math.floor(filter?.maxSubrequests ?? Infinity));
-          const polled = routeIds.slice(0, budget);
+          const budget = Math.max(
+            0,
+            Math.min(MAX_REQUESTS_PER_READ, Math.floor(filter?.maxSubrequests ?? Infinity)),
+          );
+          const stopIds =
+            filter?.stopIds?.size || filter?.stopIdsByRoute?.size
+              ? filter.stopIds
+              : new Set(topology.routes.flatMap((route) => route.stops.map(({ id }) => id)));
+          const stops =
+            stopIds ??
+            new Set(routeIds.flatMap((id) => [...(filter?.stopIdsByRoute?.get(id) ?? [])]));
+          // Positions take what the boards leave, but never more than half from them.
+          const boards = filter?.vehiclesOnly
+            ? 0
+            : Math.min(stops.size, Math.max(budget - routeIds.length, Math.floor(budget / 2)));
+          const polled = routeIds.slice(0, budget - boards);
           if (routeIds.length && !polled.length)
             throw new Error("Connexionz vehicle budget exhausted");
-          const scopedStops = filter?.stopIds?.size || filter?.stopIdsByRoute?.size;
           const [fixes, calls] = await Promise.all([
             Promise.allSettled(
               polled.map((routeId) => fetchRouteVehicles(feed, options, routeId, topology.routes)),
@@ -287,9 +308,7 @@ export function createConnexionzRealtimeSource(
               : fetchConnexionzArrivals(feed, {
                   ...options,
                   ...filter,
-                  stopIds: scopedStops
-                    ? filter?.stopIds
-                    : new Set(topology.routes.flatMap((route) => route.stops.map(({ id }) => id))),
+                  stopIds,
                   maxSubrequests: budget - polled.length,
                 })
             ).then(

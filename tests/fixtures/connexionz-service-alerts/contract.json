@@ -50,7 +50,8 @@
           }
         ],
         "partial": false
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a dated notice lasts through its stated day",
@@ -89,7 +90,8 @@
           }
         ],
         "partial": false
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a summer end uses that day's offset",
@@ -128,7 +130,8 @@
           }
         ],
         "partial": false
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a notice without a duration stays open",
@@ -166,7 +169,8 @@
           }
         ],
         "partial": false
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "an unrecognized duration keeps the notice open and marks the read partial",
@@ -204,7 +208,8 @@
           }
         ],
         "partial": true
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "an impossible date keeps the notice open and marks the read partial",
@@ -242,7 +247,8 @@
           }
         ],
         "partial": true
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "listed routes scope the notice",
@@ -288,14 +294,12 @@
             "description": "Buses skip Sample Avenue.",
             "category": "connexionz-service-alerts",
             "stopScoped": false,
-            "routes": [
-              "LP",
-              "X2"
-            ]
+            "routes": ["LP", "X2"]
           }
         ],
         "partial": false
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "an empty route list is systemwide",
@@ -333,7 +337,8 @@
           }
         ],
         "partial": false
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a notice without route information is systemwide",
@@ -366,7 +371,8 @@
           }
         ],
         "partial": false
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a list with an unreadable route is systemwide and partial",
@@ -411,7 +417,8 @@
           }
         ],
         "partial": true
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a notice may state only its title",
@@ -465,7 +472,8 @@
           }
         ],
         "partial": false
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a notice may state only its detail",
@@ -502,7 +510,8 @@
           }
         ],
         "partial": false
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "repeated titles keep separate identities",
@@ -558,7 +567,8 @@
           }
         ],
         "partial": false
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "an empty project proves no quiet board",
@@ -576,7 +586,8 @@
       "expected": {
         "alerts": [],
         "partial": true
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a missing project proves no quiet board",
@@ -604,7 +615,8 @@
       "expected": {
         "alerts": [],
         "partial": true
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "no projects at all proves no quiet board",
@@ -617,6 +629,174 @@
       "expected": {
         "alerts": [],
         "partial": true
+      },
+      "routeIds": ["LP", "X2"]
+    },
+    {
+      "name": "a route the static feed lacks makes the notice systemwide",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "routeIds": ["LP", "X2"],
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Fictional closure",
+                "Routes": {
+                  "Items": [
+                    {
+                      "No": "99"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Fictional closure",
+            "title": "Fictional closure",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a known route beside one the static feed lacks is not narrowed",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "routeIds": ["LP", "X2"],
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Fictional closure",
+                "Routes": {
+                  "Items": [
+                    {
+                      "No": "LP"
+                    },
+                    {
+                      "No": "99"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Fictional closure",
+            "title": "Fictional closure",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an end past the last representable day keeps the notice open and marks the read partial",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "routeIds": ["LP", "X2"],
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Fictional closure",
+                "Duration": "until 12/31/9999"
+              },
+              {
+                "Title": "Fictional detour",
+                "Duration": "until further notice"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Fictional closure",
+            "title": "Fictional closure",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "7:Fictional detour",
+            "title": "Fictional detour",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "an end at a skipped midnight keeps the notice open and marks the read partial",
+      "projectTag": 7,
+      "timeZone": "America/Santiago",
+      "routeIds": ["LP", "X2"],
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Fictional closure",
+                "Duration": "until 9/4/2027"
+              },
+              {
+                "Title": "Fictional detour",
+                "Duration": "until further notice"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Fictional closure",
+            "title": "Fictional closure",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "7:Fictional detour",
+            "title": "Fictional detour",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": true
       }
     }
   ],
@@ -627,13 +807,15 @@
       "timeZone": "America/Los_Angeles",
       "payload": {
         "message": "error"
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a bare list",
       "projectTag": 7,
       "timeZone": "America/Los_Angeles",
-      "payload": []
+      "payload": [],
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "projects that are not a list",
@@ -641,7 +823,8 @@
       "timeZone": "America/Los_Angeles",
       "payload": {
         "Projects": {}
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a project without a tag",
@@ -653,7 +836,8 @@
             "Alerts": []
           }
         ]
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a project without a notice list",
@@ -665,7 +849,8 @@
             "Tag": 7
           }
         ]
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a notice that is not an object",
@@ -675,13 +860,12 @@
         "Projects": [
           {
             "Tag": 7,
-            "Alerts": [
-              "closed"
-            ]
+            "Alerts": ["closed"]
           }
         ],
         "Expires": "2027-01-12T20:18:00Z"
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a notice without any text",
@@ -705,7 +889,8 @@
           }
         ],
         "Expires": "2027-01-12T20:18:00Z"
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a title that is not text",
@@ -729,7 +914,8 @@
           }
         ],
         "Expires": "2027-01-12T20:18:00Z"
-      }
+      },
+      "routeIds": ["LP", "X2"]
     },
     {
       "name": "a detail that is not text",
@@ -742,9 +928,7 @@
             "Alerts": [
               {
                 "Title": "Detour",
-                "Detail": [
-                  "a"
-                ],
+                "Detail": ["a"],
                 "Duration": "until further notice",
                 "Routes": {
                   "Title": "(All)",
@@ -755,7 +939,8 @@
           }
         ],
         "Expires": "2027-01-12T20:18:00Z"
-      }
+      },
+      "routeIds": ["LP", "X2"]
     }
   ]
 }

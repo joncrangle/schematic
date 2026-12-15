@@ -37,7 +37,9 @@ export function alertIdentityNeeds(
       alerts.some(
         (source) =>
           source.type === "json" &&
-          (source.parser === "i3-service-status" || source.parser === "infopoint-public-messages"),
+          (source.parser === "i3-service-status" ||
+            source.parser === "infopoint-public-messages" ||
+            source.parser === "connexionz-service-alerts"),
       ) ||
       (alerts.length > 0 && shared),
     // The JSON mapping resolves trips only to scope a shared feed.
