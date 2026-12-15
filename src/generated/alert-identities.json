@@ -741,6 +741,25 @@
       },
       "tripBuckets": 4
     },
+    "harrisonburg-transit": {
+      "sourceHash": "29c64dd75a9752235c2cf8d5e2c84288243654614ae408451fb800823e06f809",
+      "generation": "6b4f7d01cc9746e5147f49b3fa0b6bb033a7264c56f79ca756844d09e75635e2",
+      "scope": {
+        "hash": "98c01b84de119c81c4d2a4bf7ffc3ed95bf81520aea906b84852902dc0fc42fe",
+        "bytes": 3921
+      },
+      "trips": {
+        "0": {
+          "hash": "9335dd8ccd79c0c28d3255aa74bd64a54e1c040a8a39b65ea7fada12acaa6c1b",
+          "bytes": 33292
+        },
+        "1": {
+          "hash": "658ae5f301d605fdbc0cf550650b8a3d09f77873de69cd3db986bc8f0ae3cd68",
+          "bytes": 33196
+        }
+      },
+      "tripBuckets": 2
+    },
     "iowa-city-transit": {
       "sourceHash": "8086564cf6a8072bef1db61db5cffe2f99d38fb84ed2060fdb22cccae13e7bd8",
       "generation": "aa329487a4dcf9b7f4c5260576622e4fb625e67223dabcc3179c5316069eaba8",
