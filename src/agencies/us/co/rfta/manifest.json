@@ -1,0 +1,282 @@
+{
+  "id": "rfta",
+  "name": "Roaring Fork Transportation Authority",
+  "shortName": "RFTA",
+  "serviceArea": "Aspen to Glenwood Springs and Rifle, Colorado",
+  "brandColor": "#2D6FB7",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "co"
+  },
+  "bounds": [
+    {
+      "minLat": 39.17,
+      "maxLat": 39.23,
+      "minLon": -106.885,
+      "maxLon": -106.79
+    },
+    {
+      "minLat": 39.195,
+      "maxLat": 39.275,
+      "minLon": -106.975,
+      "maxLon": -106.855
+    },
+    {
+      "minLat": 39.255,
+      "maxLat": 39.32,
+      "minLon": -106.955,
+      "maxLon": -106.85
+    },
+    {
+      "minLat": 39.31,
+      "maxLat": 39.36,
+      "minLon": -107.045,
+      "maxLon": -106.935
+    },
+    {
+      "minLat": 39.355,
+      "maxLat": 39.385,
+      "minLon": -107.095,
+      "maxLon": -107.015
+    },
+    {
+      "minLat": 39.375,
+      "maxLat": 39.425,
+      "minLon": -107.24,
+      "maxLon": -107.055
+    },
+    {
+      "minLat": 39.42,
+      "maxLat": 39.495,
+      "minLon": -107.285,
+      "maxLon": -107.2
+    },
+    {
+      "minLat": 39.51,
+      "maxLat": 39.547,
+      "minLon": -107.34,
+      "maxLon": -107.305
+    },
+    {
+      "minLat": 39.547,
+      "maxLat": 39.549,
+      "minLon": -107.34,
+      "maxLon": -107.3245
+    },
+    {
+      "minLat": 39.549,
+      "maxLat": 39.568,
+      "minLon": -107.34,
+      "maxLon": -107.305
+    },
+    {
+      "minLat": 39.545,
+      "maxLat": 39.568,
+      "minLon": -107.375,
+      "maxLon": -107.34
+    },
+    {
+      "minLat": 39.56,
+      "maxLat": 39.578,
+      "minLon": -107.545,
+      "maxLon": -107.51
+    },
+    {
+      "minLat": 39.535,
+      "maxLat": 39.565,
+      "minLon": -107.67,
+      "maxLon": -107.6
+    },
+    {
+      "minLat": 39.52,
+      "maxLat": 39.545,
+      "minLon": -107.8,
+      "maxLon": -107.74
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Rubey Park",
+      "lat": 39.187525,
+      "lon": -106.819625
+    },
+    {
+      "name": "Carbondale Park & Ride",
+      "lat": 39.409664,
+      "lon": -107.222209
+    },
+    {
+      "name": "27th St Station",
+      "lat": 39.524858,
+      "lon": -107.321929
+    }
+  ],
+  "popularSurfaceRoutes": ["BRT", "L", "SM", "CM", "HC", "CC", "RG", "HGB"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Roaring Fork Transportation Authority",
+    "url": "https://www.rfta.com/",
+    "license": "No licence was found for RFTA's GTFS or GTFS-Realtime feeds. RFTA's BusTracker site terms restrict reuse of that site's text and graphics without written permission and do not name the feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RFTA GTFS",
+        "url": "https://www.rfta.com/RFTAGTFSExport.zip",
+        "cacheFileName": "rfta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#2D6FB7",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www.myrfta.com/gtfsrt/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://www.myrfta.com/gtfsrt/trips",
+        "format": "protobuf",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www.myrfta.com/gtfsrt/alerts",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "rss",
+      "url": "https://www.rfta.com/feed/",
+      "expiryPolicy": "feed-presence",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "rss",
+      "url": "https://www.rfta.com/feed/?paged=2",
+      "expiryPolicy": "feed-presence",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["L", "HGB", "RG", "SM", "CM", "BRT"],
+    "routeNames": {
+      "BRT": ["VelociRFTA"],
+      "CC": ["Carbondale Circulator"],
+      "CL": ["Cemetery Lane"],
+      "HGB": ["Hogback"],
+      "L": ["Local Valley"],
+      "RG": ["Ride Glenwood"],
+      "WC": ["Woody Creek"]
+    },
+    "routeIdNormalization": {
+      "caseSensitiveRouteIds": [
+        "AH",
+        "BG",
+        "BM",
+        "CC",
+        "CL",
+        "CM",
+        "FL",
+        "GS",
+        "HC",
+        "L",
+        "MV",
+        "RG",
+        "SM",
+        "SMD",
+        "SMV",
+        "WC",
+        "XT"
+      ]
+    },
+    "rules": [
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "rssCategory",
+          "sourceValue": "RFTA News",
+          "titleIncludes": [
+            "suspended",
+            "suspension",
+            "suspends",
+            "cancelled",
+            "canceled",
+            "no service"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "rssCategory",
+          "sourceValue": "RFTA News"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "rssCategory",
+          "sourceValue": "Uncategorized",
+          "titleIncludes": [
+            "suspended",
+            "suspension",
+            "suspends",
+            "cancelled",
+            "canceled",
+            "no service"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "rssCategory",
+          "sourceValue": "Uncategorized"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}

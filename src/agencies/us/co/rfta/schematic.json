@@ -1,0 +1,857 @@
+{
+  "viewBoxWidth": 2420,
+  "viewBoxHeight": 1620,
+  "lines": [
+    {
+      "id": "L",
+      "name": "L Local Valley",
+      "color": "#2D6FB7",
+      "points": [
+        {
+          "x": 2230,
+          "y": 1470
+        },
+        {
+          "x": 2110,
+          "y": 1350
+        },
+        {
+          "x": 1990,
+          "y": 1230
+        },
+        {
+          "x": 1890,
+          "y": 1130
+        },
+        {
+          "x": 1780,
+          "y": 1020
+        },
+        {
+          "x": 1780,
+          "y": 1020
+        },
+        {
+          "x": 1620,
+          "y": 860
+        },
+        {
+          "x": 1580,
+          "y": 860
+        },
+        {
+          "x": 1520,
+          "y": 800
+        },
+        {
+          "x": 1480,
+          "y": 800
+        },
+        {
+          "x": 1420,
+          "y": 860
+        },
+        {
+          "x": 1280,
+          "y": 860
+        },
+        {
+          "x": 1200,
+          "y": 780
+        },
+        {
+          "x": 1200,
+          "y": 570
+        },
+        {
+          "x": 1200,
+          "y": 440
+        },
+        {
+          "x": 1100,
+          "y": 340
+        },
+        {
+          "x": 1000,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "HGB",
+      "name": "HGB Hogback",
+      "color": "#F37322",
+      "points": [
+        {
+          "x": 260,
+          "y": 240
+        },
+        {
+          "x": 900,
+          "y": 240
+        },
+        {
+          "x": 1000,
+          "y": 340
+        },
+        {
+          "x": 1100,
+          "y": 340
+        },
+        {
+          "x": 1200,
+          "y": 440
+        },
+        {
+          "x": 1200,
+          "y": 570
+        }
+      ]
+    },
+    {
+      "id": "RG",
+      "name": "RG Ride Glenwood",
+      "color": "#83298C",
+      "points": [
+        {
+          "x": 1000,
+          "y": 340
+        },
+        {
+          "x": 900,
+          "y": 240
+        },
+        {
+          "x": 1100,
+          "y": 240
+        },
+        {
+          "x": 1200,
+          "y": 340
+        },
+        {
+          "x": 1200,
+          "y": 570
+        }
+      ]
+    },
+    {
+      "id": "SM",
+      "name": "SM Snowmass/Aspen",
+      "color": "#2C3681",
+      "points": [
+        {
+          "x": 2230,
+          "y": 1470
+        },
+        {
+          "x": 2110,
+          "y": 1350
+        },
+        {
+          "x": 1990,
+          "y": 1230
+        },
+        {
+          "x": 1890,
+          "y": 1130
+        },
+        {
+          "x": 1780,
+          "y": 1020
+        },
+        {
+          "x": 1660,
+          "y": 1140
+        },
+        {
+          "x": 1540,
+          "y": 1260
+        }
+      ]
+    },
+    {
+      "id": "CM",
+      "name": "CM Castle Maroon",
+      "color": "#00A691",
+      "points": [
+        {
+          "x": 2230,
+          "y": 1470
+        },
+        {
+          "x": 2110,
+          "y": 1350
+        },
+        {
+          "x": 1970,
+          "y": 1490
+        }
+      ]
+    },
+    {
+      "id": "BRT",
+      "name": "BRT VelociRFTA",
+      "color": "#C1CD23",
+      "points": [
+        {
+          "x": 2230,
+          "y": 1470
+        },
+        {
+          "x": 2110,
+          "y": 1350
+        },
+        {
+          "x": 1990,
+          "y": 1230
+        },
+        {
+          "x": 1890,
+          "y": 1130
+        },
+        {
+          "x": 1780,
+          "y": 1020
+        },
+        {
+          "x": 1780,
+          "y": 1020
+        },
+        {
+          "x": 1620,
+          "y": 860
+        },
+        {
+          "x": 1580,
+          "y": 860
+        },
+        {
+          "x": 1420,
+          "y": 860
+        },
+        {
+          "x": 1280,
+          "y": 860
+        },
+        {
+          "x": 1200,
+          "y": 780
+        },
+        {
+          "x": 1200,
+          "y": 570
+        },
+        {
+          "x": 1200,
+          "y": 440
+        },
+        {
+          "x": 1100,
+          "y": 340
+        },
+        {
+          "x": 1000,
+          "y": 340
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "metro-park",
+      "name": "Metro Park",
+      "x": 260,
+      "y": 240,
+      "lines": ["HGB"],
+      "label": {
+        "x": 260,
+        "y": 210,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rifle-park-and-ride",
+      "name": "Rifle Park & Ride",
+      "x": 460,
+      "y": 240,
+      "lines": ["HGB"],
+      "label": {
+        "x": 460,
+        "y": 276,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "new-castle-park-and-ride",
+      "name": "New Castle Park & Ride",
+      "x": 720,
+      "y": 240,
+      "lines": ["HGB"],
+      "label": {
+        "x": 720,
+        "y": 210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-glenwood-mall",
+      "name": "West Glenwood Mall",
+      "x": 900,
+      "y": 240,
+      "lines": ["HGB", "RG"],
+      "label": {
+        "x": 876,
+        "y": 288,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-glenwood-park-and-ride",
+      "name": "West Glenwood Park & Ride",
+      "x": 1000,
+      "y": 340,
+      "lines": ["L", "HGB", "RG", "BRT"],
+      "label": {
+        "x": 976,
+        "y": 376,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "grand-ave-9th-st",
+      "name": "Grand Ave + 9th St",
+      "x": 1200,
+      "y": 440,
+      "lines": ["L", "HGB", "RG", "BRT"],
+      "label": {
+        "x": 1232,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "27th-st-station",
+      "name": "27th St Station",
+      "x": 1200,
+      "y": 570,
+      "lines": ["L", "HGB", "RG", "BRT"],
+      "label": {
+        "x": 1232,
+        "y": 575,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "carbondale-park-and-ride",
+      "name": "Carbondale Park & Ride",
+      "x": 1200,
+      "y": 780,
+      "lines": ["L", "BRT"],
+      "label": {
+        "x": 1168,
+        "y": 800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "el-jebel-park-and-ride",
+      "name": "El Jebel Park & Ride",
+      "x": 1420,
+      "y": 860,
+      "lines": ["L", "BRT"],
+      "label": {
+        "x": 1420,
+        "y": 900,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown-basalt",
+      "name": "Downtown Basalt",
+      "x": 1500,
+      "y": 800,
+      "lines": ["L"],
+      "label": {
+        "x": 1500,
+        "y": 768,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "basalt-park-and-ride",
+      "name": "Basalt Park & Ride",
+      "x": 1600,
+      "y": 860,
+      "lines": ["L", "BRT"],
+      "label": {
+        "x": 1632,
+        "y": 836,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brush-creek-park-and-ride",
+      "name": "Brush Creek Park & Ride",
+      "x": 1780,
+      "y": 1020,
+      "lines": ["L", "SM", "BRT"],
+      "label": {
+        "x": 1812,
+        "y": 1012,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aabc-airport",
+      "name": "AABC Airport",
+      "x": 1890,
+      "y": 1130,
+      "lines": ["L", "SM", "BRT"],
+      "label": {
+        "x": 1920,
+        "y": 1125,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "buttermilk",
+      "name": "Buttermilk",
+      "x": 1990,
+      "y": 1230,
+      "lines": ["L", "SM", "BRT"],
+      "label": {
+        "x": 2020,
+        "y": 1225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hallam-st-8th-st",
+      "name": "Hallam St + 8th St",
+      "x": 2110,
+      "y": 1350,
+      "lines": ["L", "SM", "CM", "BRT"],
+      "label": {
+        "x": 2140,
+        "y": 1345,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rubey-park",
+      "name": "Rubey Park",
+      "x": 2230,
+      "y": 1470,
+      "lines": ["L", "SM", "CM", "BRT"],
+      "label": {
+        "x": 2230,
+        "y": 1516,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "town-park-station",
+      "name": "Town Park Station",
+      "x": 1660,
+      "y": 1140,
+      "lines": ["SM"],
+      "label": {
+        "x": 1630,
+        "y": 1135,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "snowmass-mall",
+      "name": "Snowmass Mall",
+      "x": 1540,
+      "y": 1260,
+      "lines": ["SM"],
+      "label": {
+        "x": 1540,
+        "y": 1302,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "aspen-highlands",
+      "name": "Aspen Highlands",
+      "x": 1970,
+      "y": 1490,
+      "lines": ["CM"],
+      "label": {
+        "x": 1970,
+        "y": 1532,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "BRT": [
+      "west-glenwood-park-and-ride",
+      "grand-ave-9th-st",
+      "27th-st-station",
+      "carbondale-park-and-ride",
+      "el-jebel-park-and-ride",
+      "basalt-park-and-ride",
+      "brush-creek-park-and-ride",
+      "aabc-airport",
+      "buttermilk",
+      "hallam-st-8th-st",
+      "rubey-park"
+    ],
+    "L": [
+      "west-glenwood-park-and-ride",
+      "grand-ave-9th-st",
+      "27th-st-station",
+      "carbondale-park-and-ride",
+      "el-jebel-park-and-ride",
+      "downtown-basalt",
+      "basalt-park-and-ride",
+      "brush-creek-park-and-ride",
+      "aabc-airport",
+      "buttermilk",
+      "hallam-st-8th-st",
+      "rubey-park"
+    ],
+    "HGB": [
+      "metro-park",
+      "rifle-park-and-ride",
+      "new-castle-park-and-ride",
+      "west-glenwood-mall",
+      "west-glenwood-park-and-ride",
+      "grand-ave-9th-st",
+      "27th-st-station"
+    ],
+    "RG": [
+      "west-glenwood-park-and-ride",
+      "west-glenwood-mall",
+      "grand-ave-9th-st",
+      "27th-st-station"
+    ],
+    "SM": [
+      "rubey-park",
+      "hallam-st-8th-st",
+      "buttermilk",
+      "aabc-airport",
+      "brush-creek-park-and-ride",
+      "town-park-station",
+      "snowmass-mall"
+    ],
+    "CM": ["rubey-park", "hallam-st-8th-st", "aspen-highlands"]
+  },
+  "cornerInsertions": [
+    {
+      "lineId": "RG",
+      "stationId": "west-glenwood-mall",
+      "before": {
+        "x": 1000,
+        "y": 340
+      },
+      "after": {
+        "x": 1100,
+        "y": 240
+      }
+    }
+  ],
+  "stationAliases": {
+    "id:95": "metro-park",
+    "id:93": "rifle-park-and-ride",
+    "id:97": "rifle-park-and-ride",
+    "id:88": "new-castle-park-and-ride",
+    "id:102": "new-castle-park-and-ride",
+    "id:87": "west-glenwood-mall",
+    "id:45": "west-glenwood-park-and-ride",
+    "id:476": "grand-ave-9th-st",
+    "id:436": "grand-ave-9th-st",
+    "id:295": "27th-st-station",
+    "id:32": "carbondale-park-and-ride",
+    "id:290": "el-jebel-park-and-ride",
+    "id:291": "el-jebel-park-and-ride",
+    "id:22": "downtown-basalt",
+    "id:64": "downtown-basalt",
+    "id:21": "basalt-park-and-ride",
+    "id:65": "basalt-park-and-ride",
+    "id:677": "brush-creek-park-and-ride",
+    "id:10": "aabc-airport",
+    "id:438": "aabc-airport",
+    "id:9": "buttermilk",
+    "id:77": "buttermilk",
+    "id:4": "hallam-st-8th-st",
+    "id:81": "hallam-st-8th-st",
+    "id:117": "rubey-park",
+    "id:192": "town-park-station",
+    "id:198": "town-park-station",
+    "id:184": "snowmass-mall",
+    "id:125": "aspen-highlands"
+  },
+  "badges": [
+    {
+      "line": "HGB",
+      "num": "HGB",
+      "x": 590,
+      "y": 206,
+      "color": "#F37322",
+      "textColor": "#000000"
+    },
+    {
+      "line": "RG",
+      "num": "RG",
+      "x": 1050,
+      "y": 206,
+      "color": "#83298C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "L",
+      "num": "L",
+      "x": 1428,
+      "y": 792,
+      "color": "#2D6FB7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "BRT",
+      "num": "BRT",
+      "x": 1167,
+      "y": 665,
+      "color": "#C1CD23",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SM",
+      "num": "SM",
+      "x": 1743,
+      "y": 1103,
+      "color": "#2C3681",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "CM",
+      "num": "CM",
+      "x": 2017,
+      "y": 1397,
+      "color": "#00A691",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 2340,
+      "minY": 140,
+      "maxY": 1580
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -107.78244,
+    "refLonEast": -106.819625,
+    "refXWest": 260,
+    "refXEast": 2230,
+    "refLatNorth": 39.561724,
+    "refLatSouth": 39.187525,
+    "refYNorth": 240,
+    "refYSouth": 1470
+  },
+  "stationIndex": [
+    {
+      "id": "295",
+      "schematicId": "27th-st-station",
+      "name": "27th St Station",
+      "lat": 39.524858,
+      "lon": -107.321929,
+      "lines": ["BRT", "HGB", "L", "RG"],
+      "platformIds": ["295"],
+      "departureRouteIds": ["BRT", "HGB", "L", "RG", "SMV"]
+    },
+    {
+      "id": "aabc-airport",
+      "schematicId": "aabc-airport",
+      "name": "AABC Airport",
+      "lat": 39.219967,
+      "lon": -106.862411,
+      "lines": ["BRT", "L", "SM"],
+      "platformIds": ["10", "438"],
+      "departureRouteIds": ["BRT", "FL", "L", "SM", "SMD"]
+    },
+    {
+      "id": "125",
+      "schematicId": "aspen-highlands",
+      "name": "Aspen Highlands",
+      "lat": 39.181977,
+      "lon": -106.856602,
+      "lines": ["CM"],
+      "platformIds": ["125"],
+      "departureRouteIds": ["AH", "CM", "FL", "SMD"]
+    },
+    {
+      "id": "basalt-park-and-ride",
+      "schematicId": "basalt-park-and-ride",
+      "name": "Basalt Park & Ride",
+      "lat": 39.36417,
+      "lon": -107.0344,
+      "lines": ["BRT", "L"],
+      "platformIds": ["21", "65"],
+      "departureRouteIds": ["BRT", "L", "SMV"]
+    },
+    {
+      "id": "677",
+      "schematicId": "brush-creek-park-and-ride",
+      "name": "Brush Creek Park & Ride",
+      "lat": 39.25017,
+      "lon": -106.88309,
+      "lines": ["BRT", "L", "SM"],
+      "platformIds": ["677"],
+      "departureRouteIds": ["BRT", "FL", "L", "SM", "SMD", "WC"]
+    },
+    {
+      "id": "buttermilk",
+      "schematicId": "buttermilk",
+      "name": "Buttermilk",
+      "lat": 39.207217,
+      "lon": -106.859872,
+      "lines": ["BRT", "L", "SM"],
+      "platformIds": ["77", "9"],
+      "departureRouteIds": ["BG", "BM", "BRT", "FL", "L", "SM", "SMD"]
+    },
+    {
+      "id": "32",
+      "schematicId": "carbondale-park-and-ride",
+      "name": "Carbondale Park & Ride",
+      "lat": 39.409664,
+      "lon": -107.222209,
+      "lines": ["BRT", "L"],
+      "platformIds": ["32"],
+      "departureRouteIds": ["BRT", "CC", "L", "SMV"]
+    },
+    {
+      "id": "downtown-basalt",
+      "schematicId": "downtown-basalt",
+      "name": "Downtown Basalt",
+      "lat": 39.36852,
+      "lon": -107.03527,
+      "lines": ["L"],
+      "platformIds": ["22", "64"],
+      "departureRouteIds": ["L", "SMV"]
+    },
+    {
+      "id": "el-jebel-park-and-ride",
+      "schematicId": "el-jebel-park-and-ride",
+      "name": "El Jebel Park & Ride",
+      "lat": 39.39361,
+      "lon": -107.0894,
+      "lines": ["BRT", "L"],
+      "platformIds": ["290", "291"],
+      "departureRouteIds": ["BRT", "L", "SMV"]
+    },
+    {
+      "id": "grand-ave-9th-st",
+      "schematicId": "grand-ave-9th-st",
+      "name": "Grand Ave + 9th St",
+      "lat": 39.54504,
+      "lon": -107.32466,
+      "lines": ["BRT", "HGB", "L", "RG"],
+      "platformIds": ["436", "476"],
+      "departureRouteIds": ["BRT", "HGB", "L", "RG", "SMV"]
+    },
+    {
+      "id": "hallam-st-8th-st",
+      "schematicId": "hallam-st-8th-st",
+      "name": "Hallam St + 8th St",
+      "lat": 39.194945,
+      "lon": -106.831243,
+      "lines": ["BRT", "CM", "L", "SM"],
+      "platformIds": ["4", "81"],
+      "departureRouteIds": ["AH", "BG", "BM", "BRT", "CL", "CM", "L", "SM"]
+    },
+    {
+      "id": "95",
+      "schematicId": "metro-park",
+      "name": "Metro Park",
+      "lat": 39.544288,
+      "lon": -107.78244,
+      "lines": ["HGB"],
+      "platformIds": ["95"],
+      "departureRouteIds": ["HGB"]
+    },
+    {
+      "id": "new-castle-park-and-ride",
+      "schematicId": "new-castle-park-and-ride",
+      "name": "New Castle Park & Ride",
+      "lat": 39.56819,
+      "lon": -107.51717,
+      "lines": ["HGB"],
+      "platformIds": ["102", "88"],
+      "departureRouteIds": ["HGB"]
+    },
+    {
+      "id": "rifle-park-and-ride",
+      "schematicId": "rifle-park-and-ride",
+      "name": "Rifle Park & Ride",
+      "lat": 39.529788,
+      "lon": -107.7828,
+      "lines": ["HGB"],
+      "platformIds": ["93", "97"],
+      "departureRouteIds": ["HGB"]
+    },
+    {
+      "id": "117",
+      "schematicId": "rubey-park",
+      "name": "Rubey Park",
+      "lat": 39.187525,
+      "lon": -106.819625,
+      "lines": ["BRT", "CM", "L", "SM"],
+      "platformIds": ["117"],
+      "departureRouteIds": ["AH", "BG", "BM", "BRT", "CL", "CM", "HC", "L", "MV", "SM", "XT"]
+    },
+    {
+      "id": "184",
+      "schematicId": "snowmass-mall",
+      "name": "Snowmass Mall",
+      "lat": 39.207276,
+      "lon": -106.954814,
+      "lines": ["SM"],
+      "platformIds": ["184"],
+      "departureRouteIds": ["SM", "SMD", "SMV"]
+    },
+    {
+      "id": "town-park-station",
+      "schematicId": "town-park-station",
+      "name": "Town Park Station",
+      "lat": 39.225321,
+      "lon": -106.924161,
+      "lines": ["SM"],
+      "platformIds": ["192", "198"],
+      "departureRouteIds": ["SM", "SMD", "SMV"]
+    },
+    {
+      "id": "87",
+      "schematicId": "west-glenwood-mall",
+      "name": "West Glenwood Mall",
+      "lat": 39.561724,
+      "lon": -107.361975,
+      "lines": ["HGB", "RG"],
+      "platformIds": ["87"],
+      "departureRouteIds": ["HGB", "RG", "SMV"]
+    },
+    {
+      "id": "45",
+      "schematicId": "west-glenwood-park-and-ride",
+      "name": "West Glenwood Park & Ride",
+      "lat": 39.557815,
+      "lon": -107.35374,
+      "lines": ["BRT", "HGB", "L", "RG"],
+      "platformIds": ["45"],
+      "departureRouteIds": ["BRT", "HGB", "L", "RG", "SMV"]
+    }
+  ]
+}
