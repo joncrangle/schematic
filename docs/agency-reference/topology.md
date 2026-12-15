@@ -224,6 +224,15 @@ hashes, so they can repair corruption.
   agency with nothing running keeps its normal empty state, and an unreachable
   store never marks one unseeded.
 
+Each downloaded feed is checked for the last date its in-scope trips run, from
+`calendar.txt` end dates and `calendar_dates.txt` additions. Both drivers (and a
+manual seed) log a warning with the agency, that date and the days left once it
+is 14 days away or past, even when the archive is unchanged. A skipped agency
+downloads nothing, so it logs nothing. `deploy:check` prints the same warning for
+agencies with [static schedule assets](#static-schedule-assets), whose committed
+catalog records their service dates; no other committed data has them. The
+warning never fails a refresh or deploy.
+
 Refresh doesn't rewrite the compiled `stationIndex` or `interchanges.jsonc`.
 When logs report moved stops, regenerate, review, commit, and deploy:
 

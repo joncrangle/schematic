@@ -8,6 +8,8 @@ import {
 import type { D1DatabaseBinding } from "../RuntimeBindings";
 import { SURFACE_SCHEMA_STATEMENTS } from "./schema";
 import { TOPOLOGY_TTL_MS } from "~/domain/surface/topologySource";
+import { warnOnServiceExpiry } from "~/infrastructure/gtfs/serviceExpiry";
+import type { logger } from "~/infrastructure/logging/logger";
 
 export const SEED_TABLES = {
   routes: {
@@ -187,6 +189,7 @@ export async function syncSeedTopology(input: {
   readonly topology?: GtfsTopology;
   readonly store: SeedSyncStore;
   readonly now?: () => number;
+  readonly log?: Pick<typeof logger, "warn">;
   readonly allowInitialSeed?: boolean;
   /** Manual seeds compare destination rows even when archive and table hashes match. */
   readonly verifyDestination?: boolean;
@@ -199,6 +202,8 @@ export async function syncSeedTopology(input: {
       ? normalizeSeedSyncMeta(await store.readMeta(config.id))
       : null;
   const archives = await input.archives();
+  // Before the hash check: an unchanged feed is the one whose calendar runs out.
+  await warnOnServiceExpiry(archives, config, (input.now ?? Date.now)(), input.log);
   const feedHash = await hashGtfsArchives(archives, config);
   if (!input.verifyDestination && feedHash === meta?.feedHash)
     return { outcome: "unchanged", writes: 0 };

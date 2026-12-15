@@ -70,6 +70,7 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
         config,
         store,
         now: () => scheduledTime,
+        log,
         archives: async () => {
           if (!config.feeds.length) throw new Error("Seed agency has no static GTFS feeds");
           const archives: Uint8Array[] = [];
