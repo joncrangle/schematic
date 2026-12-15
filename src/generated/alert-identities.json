@@ -133,6 +133,17 @@
       },
       "tripBuckets": 1
     },
+    "calabasas-transit": {
+      "sourceHash": "f5559589bfa3ea02349226d523b2bfb3d34f49faa8a42276107caf6b9e9a315f",
+      "generation": "487007c59b5526110d644a8b23888cf445cb0c1b2ae9f8a61db370a3435ca2e7",
+      "trips": {
+        "0": {
+          "hash": "ac3f46ee83363cc2d38045d190ffa5210e3be48f96388cf95663b41fd9dac43f",
+          "bytes": 1492
+        }
+      },
+      "tripBuckets": 1
+    },
     "calgary-transit": {
       "sourceHash": "3c4d2701817220acf40d067dba19dbec3e1aa6d56440dd35237aa54c2f27648e",
       "generation": "e0472304930bcc47beb4dcf406ff902639b63772e103cfb2badb242d41432134",
