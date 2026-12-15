@@ -23,6 +23,7 @@ import { deriveGtfsProjectionConfig } from "~/infrastructure/gtfs/config";
 import type { GtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import { assertGtfsArchiveSize, readGtfsArchiveResponse } from "~/infrastructure/gtfs/archive";
 import { buildStationTimetableArchive } from "~/infrastructure/gtfs/stationTimetableArchive";
+import { fetchStaticGtfs } from "~/infrastructure/gtfs/download";
 import type { StaticGtfsFeed } from "~/agencies/types";
 import { createRemoteSeedSyncStore } from "./remote-seed-store";
 export { modesToGtfsRouteTypes, deriveDirectionLabel } from "~/infrastructure/gtfs/staticTopology";
@@ -73,6 +74,7 @@ export interface GtfsFeedSource {
   readonly name?: string;
   readonly url: string;
   readonly cacheFileName: string;
+  readonly requestProfile?: StaticGtfsFeed["requestProfile"];
   readonly zenbus?: StaticGtfsFeed["zenbus"];
   readonly passio?: StaticGtfsFeed["passio"];
   readonly samsaraStations?: StaticGtfsFeed["samsaraStations"];
@@ -130,6 +132,7 @@ export function deriveAgencySeedConfig(provider: AgencyProvider): AgencySeedConf
     name: feed.name || `${manifest.name} Feed ${idx + 1}`,
     url: feed.url,
     cacheFileName: feed.cacheFileName || `gtfs-${manifest.id}${idx > 0 ? `-${idx}` : ""}.zip`,
+    ...(feed.requestProfile ? { requestProfile: feed.requestProfile } : {}),
     ...(feed.zenbus ? { zenbus: feed.zenbus } : {}),
     ...(feed.passio ? { passio: feed.passio } : {}),
     ...(feed.samsaraStations ? { samsaraStations: feed.samsaraStations } : {}),
@@ -419,7 +422,8 @@ export async function fetchFeedArchive(
   const cacheMeta = loadCacheMeta();
   const entry = cacheMeta[feed.cacheFileName];
 
-  if (existsSync(localCachePath)) {
+  // A page-load profile is GET only, so it downloads without the HEAD freshness probe.
+  if (!feed.requestProfile && existsSync(localCachePath)) {
     const localStat = statSync(localCachePath);
     assertGtfsArchiveSize(localStat.size);
     let useCache = false;
@@ -503,7 +507,7 @@ export async function fetchFeedArchive(
   // size guard is a different failure and keeps throwing.
   let res: Response;
   try {
-    res = await fetch(feed.url, { headers: { Accept: "*/*" } });
+    res = await fetchStaticGtfs(feed.url, { profile: feed.requestProfile, accept: "*/*" });
   } catch (err) {
     return cachedArchiveOrSkip(
       agencyId,

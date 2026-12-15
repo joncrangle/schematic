@@ -142,6 +142,15 @@ dropped until the next seed and deploy; naming `agency_id` keeps it. Departures
 resolve trips missing from the deployed index in D1; alerts never query D1. Seed
 before verifying these paths.
 
+**`requestProfile: "browser-navigation"`** on a feed downloads the archive with
+the headers of a browser page load. Use it only for an operator's officially
+published download that bot detection refuses without them. Seeding, the
+portable refresh job and self-hosted refresh all honour it, with GET only, so a
+manual seed downloads the archive each time instead of probing with HEAD. Under
+Bun the download runs through `curl` (with HTTP/2), because bot detection can
+refuse Bun's TLS handshake whatever headers it sends; the host needs `curl` on
+`PATH`. A refused refresh logs the HTTP `status`.
+
 **`stationTimetables`** on a feed builds its archive from an operator's station
 boards instead of downloading a GTFS; see
 [station timetables](realtime-feeds.md#station-timetables).

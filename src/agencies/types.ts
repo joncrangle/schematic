@@ -1337,6 +1337,8 @@ export const StaticGtfsFeedSchema = Schema.Struct({
   name: Schema.optional(NonBlankStringSchema),
   url: HttpUrlSchema,
   cacheFileName: Schema.optional(NonBlankStringSchema),
+  /** Download as a browser page load, for an official archive behind bot detection. */
+  requestProfile: Schema.optional(Schema.Literal("browser-navigation")),
   /** Builds the archive from station boards instead of downloading a published GTFS. */
   zenbus: Schema.optional(Schema.Struct({ timeZone: TimeZoneSchema })),
   samsaraStations: Schema.optional(
