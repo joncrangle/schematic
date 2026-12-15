@@ -354,6 +354,17 @@
       },
       "tripBuckets": 1
     },
+    "cyride": {
+      "sourceHash": "aba346ca09b502c4a99c15ca0852afa13bd70d3e8b6a51ccbf0d0c69a4f32d40",
+      "generation": "dae8b1cb1e50d720d8b5c60d4e55be1aad1559f6f4e990c4020088bf4d439f0c",
+      "trips": {
+        "0": {
+          "hash": "a3ec57dd6b242882fca0b81e46c2371f47a142b14a704db3f9f71aa1ade130bb",
+          "bytes": 11176
+        }
+      },
+      "tripBuckets": 1
+    },
     "danville-mass-transit": {
       "sourceHash": "46281cca6501343b223336db3e0b218524b89a34d177cf59ffc52743d2c6dda1",
       "generation": "1545df6a8050fa471b26f6ea5e868a161d9824e363e17aa5c150d7764fbbbb1b",

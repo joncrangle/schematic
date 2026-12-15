@@ -1,0 +1,1177 @@
+{
+  "viewBoxWidth": 2000,
+  "viewBoxHeight": 1660,
+  "lines": [
+    {
+      "id": "11",
+      "name": "11 Cherry",
+      "color": "#FF4422",
+      "points": [
+        {
+          "x": 60,
+          "y": 1100
+        },
+        {
+          "x": 220,
+          "y": 940
+        },
+        {
+          "x": 220,
+          "y": 880
+        },
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 360,
+          "y": 800
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 680,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 800
+        },
+        {
+          "x": 680,
+          "y": 800
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 360,
+          "y": 800
+        },
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 220,
+          "y": 880
+        },
+        {
+          "x": 220,
+          "y": 940
+        },
+        {
+          "x": 60,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Blue",
+      "color": "#1989CA",
+      "points": [
+        {
+          "x": 1720,
+          "y": 1040
+        },
+        {
+          "x": 1440,
+          "y": 1040
+        },
+        {
+          "x": 1200,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 800
+        },
+        {
+          "x": 1200,
+          "y": 800
+        },
+        {
+          "x": 1200,
+          "y": 1040
+        },
+        {
+          "x": 1080,
+          "y": 1160
+        },
+        {
+          "x": 1320,
+          "y": 1160
+        },
+        {
+          "x": 1440,
+          "y": 1040
+        },
+        {
+          "x": 1720,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "21 Cardinal",
+      "color": "#AA2244",
+      "points": [
+        {
+          "x": 1120,
+          "y": 360
+        },
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 1120,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "23 Orange",
+      "color": "#F87600",
+      "points": [
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1000,
+          "y": 1080
+        },
+        {
+          "x": 1080,
+          "y": 1160
+        },
+        {
+          "x": 1080,
+          "y": 1200
+        },
+        {
+          "x": 1180,
+          "y": 1300
+        },
+        {
+          "x": 1080,
+          "y": 1200
+        },
+        {
+          "x": 1080,
+          "y": 1160
+        },
+        {
+          "x": 1000,
+          "y": 1080
+        },
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1000,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Green",
+      "color": "#008A4B",
+      "points": [
+        {
+          "x": 1520,
+          "y": 200
+        },
+        {
+          "x": 1520,
+          "y": 520
+        },
+        {
+          "x": 1400,
+          "y": 640
+        },
+        {
+          "x": 1260,
+          "y": 640
+        },
+        {
+          "x": 1100,
+          "y": 480
+        },
+        {
+          "x": 680,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 420,
+          "y": 540
+        },
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 380,
+          "y": 380
+        },
+        {
+          "x": 100,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Brown",
+      "color": "#996633",
+      "points": [
+        {
+          "x": 1520,
+          "y": 200
+        },
+        {
+          "x": 1520,
+          "y": 140
+        },
+        {
+          "x": 1480,
+          "y": 100
+        },
+        {
+          "x": 1060,
+          "y": 100
+        },
+        {
+          "x": 1000,
+          "y": 160
+        },
+        {
+          "x": 1000,
+          "y": 700
+        },
+        {
+          "x": 900,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 1080
+        },
+        {
+          "x": 1000,
+          "y": 1360
+        },
+        {
+          "x": 1000,
+          "y": 1520
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "25 Gold",
+      "color": "#CCA02F",
+      "points": [
+        {
+          "x": 1160,
+          "y": 200
+        },
+        {
+          "x": 1000,
+          "y": 360
+        },
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "1 Red",
+      "color": "#DA1F3D",
+      "points": [
+        {
+          "x": 1520,
+          "y": 200
+        },
+        {
+          "x": 1680,
+          "y": 200
+        },
+        {
+          "x": 1720,
+          "y": 240
+        },
+        {
+          "x": 1720,
+          "y": 600
+        },
+        {
+          "x": 1680,
+          "y": 640
+        },
+        {
+          "x": 1360,
+          "y": 640
+        },
+        {
+          "x": 1200,
+          "y": 800
+        },
+        {
+          "x": 680,
+          "y": 800
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 360,
+          "y": 800
+        },
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 220,
+          "y": 880
+        },
+        {
+          "x": 220,
+          "y": 1100
+        },
+        {
+          "x": 300,
+          "y": 1180
+        },
+        {
+          "x": 420,
+          "y": 1180
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "north-grand-mall",
+      "name": "North Grand Mall",
+      "x": 1520,
+      "y": 200,
+      "lines": ["1", "2", "6"],
+      "label": {
+        "x": 1545,
+        "y": 155,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mary-greeley-hospital",
+      "name": "Mary Greeley Hospital",
+      "x": 1720,
+      "y": 520,
+      "lines": ["1"],
+      "label": {
+        "x": 1745,
+        "y": 520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "city-hall",
+      "name": "City Hall",
+      "x": 1400,
+      "y": 640,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 1420,
+        "y": 688,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grand-16th",
+      "name": "Grand & 16th",
+      "x": 1520,
+      "y": 520,
+      "lines": ["2"],
+      "label": {
+        "x": 1495,
+        "y": 520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ontario-california",
+      "name": "Ontario & California",
+      "x": 100,
+      "y": 380,
+      "lines": ["2"],
+      "label": {
+        "x": 75,
+        "y": 335,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lincoln-way-beach",
+      "name": "Lincoln Way & Beach",
+      "x": 1200,
+      "y": 800,
+      "lines": ["1", "3"],
+      "label": {
+        "x": 1250,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "student-services",
+      "name": "Student Services",
+      "x": 720,
+      "y": 800,
+      "lines": ["1", "3", "6", "11", "21", "25"],
+      "label": {
+        "x": 690,
+        "y": 855,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-street-hyland",
+      "name": "West St & Hyland",
+      "x": 520,
+      "y": 640,
+      "lines": ["1", "2", "11"],
+      "label": {
+        "x": 470,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-dakota-todd",
+      "name": "South Dakota & Todd",
+      "x": 220,
+      "y": 940,
+      "lines": ["1", "11"],
+      "label": {
+        "x": 248,
+        "y": 955,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ames-middle-school",
+      "name": "Ames Middle School",
+      "x": 420,
+      "y": 1180,
+      "lines": ["1"],
+      "label": {
+        "x": 420,
+        "y": 1228,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mortensen-west",
+      "name": "Mortensen West",
+      "x": 60,
+      "y": 1100,
+      "lines": ["11"],
+      "label": {
+        "x": 40,
+        "y": 1150,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kildee-bessey",
+      "name": "Kildee & Bessey Halls",
+      "x": 1000,
+      "y": 480,
+      "lines": ["2", "3", "6", "21", "23", "25"],
+      "label": {
+        "x": 975,
+        "y": 436,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "memorial-union",
+      "name": "Memorial Union",
+      "x": 1000,
+      "y": 640,
+      "lines": ["6", "23"],
+      "label": {
+        "x": 1028,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "welch-knapp",
+      "name": "Welch & Knapp",
+      "x": 720,
+      "y": 1080,
+      "lines": ["6", "25"],
+      "label": {
+        "x": 692,
+        "y": 1080,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "towers",
+      "name": "Towers",
+      "x": 720,
+      "y": 1240,
+      "lines": ["25"],
+      "label": {
+        "x": 692,
+        "y": 1240,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "schilletter",
+      "name": "Schilletter Village",
+      "x": 1160,
+      "y": 200,
+      "lines": ["25"],
+      "label": {
+        "x": 1188,
+        "y": 210,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stange-frederiksen",
+      "name": "Stange & Frederiksen",
+      "x": 1000,
+      "y": 360,
+      "lines": ["6", "25"],
+      "label": {
+        "x": 972,
+        "y": 345,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stange-bloomington",
+      "name": "Stange & Bloomington",
+      "x": 1000,
+      "y": 160,
+      "lines": ["6"],
+      "label": {
+        "x": 972,
+        "y": 175,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "frederiksen-court",
+      "name": "Frederiksen Court",
+      "x": 1120,
+      "y": 360,
+      "lines": ["21"],
+      "label": {
+        "x": 1148,
+        "y": 360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "research-park",
+      "name": "ISU Research Park",
+      "x": 1000,
+      "y": 1360,
+      "lines": ["6"],
+      "label": {
+        "x": 1028,
+        "y": 1360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "the-core",
+      "name": "The Core",
+      "x": 1000,
+      "y": 1520,
+      "lines": ["6"],
+      "label": {
+        "x": 1028,
+        "y": 1520,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "river-birch",
+      "name": "River Birch",
+      "x": 1720,
+      "y": 1040,
+      "lines": ["3"],
+      "label": {
+        "x": 1720,
+        "y": 992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-4th-grand",
+      "name": "S 4th & Grand",
+      "x": 1440,
+      "y": 1040,
+      "lines": ["3"],
+      "label": {
+        "x": 1468,
+        "y": 992,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jack-trice",
+      "name": "Jack Trice Stadium",
+      "x": 1080,
+      "y": 1160,
+      "lines": ["3", "23"],
+      "label": {
+        "x": 1045,
+        "y": 1208,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "iowa-state-center",
+      "name": "Iowa State Center",
+      "x": 1180,
+      "y": 1300,
+      "lines": ["23"],
+      "label": {
+        "x": 1208,
+        "y": 1310,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "north-grand-mall",
+      "mary-greeley-hospital",
+      "city-hall",
+      "lincoln-way-beach",
+      "student-services",
+      "west-street-hyland",
+      "south-dakota-todd",
+      "ames-middle-school"
+    ],
+    "2": [
+      "north-grand-mall",
+      "grand-16th",
+      "city-hall",
+      "kildee-bessey",
+      "west-street-hyland",
+      "ontario-california"
+    ],
+    "3": [
+      "river-birch",
+      "south-4th-grand",
+      "lincoln-way-beach",
+      "student-services",
+      "kildee-bessey",
+      "jack-trice"
+    ],
+    "6": [
+      "north-grand-mall",
+      "stange-bloomington",
+      "stange-frederiksen",
+      "kildee-bessey",
+      "memorial-union",
+      "student-services",
+      "welch-knapp",
+      "research-park",
+      "the-core"
+    ],
+    "11": ["mortensen-west", "south-dakota-todd", "west-street-hyland", "student-services"],
+    "21": ["frederiksen-court", "kildee-bessey", "student-services"],
+    "23": ["kildee-bessey", "memorial-union", "jack-trice", "iowa-state-center"],
+    "25": [
+      "schilletter",
+      "stange-frederiksen",
+      "kildee-bessey",
+      "student-services",
+      "welch-knapp",
+      "towers"
+    ]
+  },
+  "stationAliases": {
+    "id:5102268": "north-grand-mall",
+    "id:5108218": "north-grand-mall",
+    "id:5102278": "mary-greeley-hospital",
+    "id:5102627": "mary-greeley-hospital",
+    "id:5102284": "city-hall",
+    "id:5102621": "city-hall",
+    "id:5102991": "grand-16th",
+    "id:5103413": "grand-16th",
+    "id:5103385": "ontario-california",
+    "id:5102291": "lincoln-way-beach",
+    "id:5102615": "lincoln-way-beach",
+    "id:5108903": "student-services",
+    "id:5102296": "west-street-hyland",
+    "id:5102609": "west-street-hyland",
+    "id:5102304": "south-dakota-todd",
+    "id:5102601": "south-dakota-todd",
+    "id:5102598": "ames-middle-school",
+    "id:5107912": "mortensen-west",
+    "id:5103003": "kildee-bessey",
+    "id:5103402": "kildee-bessey",
+    "id:5104703": "memorial-union",
+    "id:5107636": "memorial-union",
+    "id:5106843": "memorial-union",
+    "id:5104706": "welch-knapp",
+    "id:5108926": "welch-knapp",
+    "id:5105285": "welch-knapp",
+    "id:5108927": "towers",
+    "id:5105913": "schilletter",
+    "id:5104699": "stange-frederiksen",
+    "id:5105289": "stange-frederiksen",
+    "id:5104692": "stange-bloomington",
+    "id:5105297": "stange-bloomington",
+    "id:5108919": "frederiksen-court",
+    "id:5104716": "research-park",
+    "id:5105275": "research-park",
+    "id:5105271": "the-core",
+    "id:5103881": "river-birch",
+    "id:5103886": "south-4th-grand",
+    "id:5103900": "south-4th-grand",
+    "id:5103897": "jack-trice",
+    "id:9018968": "iowa-state-center"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1754,
+      "y": 385,
+      "color": "#DA1F3D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 250,
+      "y": 413,
+      "color": "#008A4B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1590,
+      "y": 1073,
+      "color": "#1989CA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1280,
+      "y": 133,
+      "color": "#996633",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 117,
+      "y": 997,
+      "color": "#FF4422",
+      "textColor": "#000000"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 1083,
+      "y": 443,
+      "color": "#AA2244",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "23",
+      "num": "23",
+      "x": 967,
+      "y": 1000,
+      "color": "#F87600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 687,
+      "y": 1160,
+      "color": "#CCA02F",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1990,
+      "minY": 0,
+      "maxY": 1650
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -93.695346,
+    "refLonEast": -93.607535,
+    "refXWest": 80,
+    "refXEast": 1750,
+    "refLatNorth": 42.056446,
+    "refLatSouth": 41.990104,
+    "refYNorth": 110,
+    "refYSouth": 1520
+  },
+  "stationIndex": [
+    {
+      "id": "5102598",
+      "schematicId": "ames-middle-school",
+      "name": "Ames Middle School",
+      "lat": 42.012254,
+      "lon": -93.671501,
+      "lines": ["1"],
+      "platformIds": ["5102598"],
+      "departureRouteIds": ["1", "A"]
+    },
+    {
+      "id": "city-hall",
+      "schematicId": "city-hall",
+      "name": "City Hall",
+      "lat": 42.0259,
+      "lon": -93.617832,
+      "lines": ["1", "2"],
+      "platformIds": ["5102284", "5102621"],
+      "departureRouteIds": ["1", "2", "5"]
+    },
+    {
+      "id": "5108919",
+      "schematicId": "frederiksen-court",
+      "name": "Frederiksen Court",
+      "lat": 42.033627,
+      "lon": -93.64156,
+      "lines": ["21"],
+      "platformIds": ["5108919"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "grand-16th",
+      "schematicId": "grand-16th",
+      "name": "Grand & 16th",
+      "lat": 42.03828,
+      "lon": -93.621017,
+      "lines": ["2"],
+      "platformIds": ["5102991", "5103413"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "9018968",
+      "schematicId": "iowa-state-center",
+      "name": "Iowa State Center",
+      "lat": 42.018844,
+      "lon": -93.633718,
+      "lines": ["23"],
+      "platformIds": ["9018968"],
+      "departureRouteIds": ["23"]
+    },
+    {
+      "id": "research-park",
+      "schematicId": "research-park",
+      "name": "ISU Research Park",
+      "lat": 41.999129,
+      "lon": -93.639549,
+      "lines": ["6"],
+      "platformIds": ["5104716", "5105275"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "5103897",
+      "schematicId": "jack-trice",
+      "name": "Jack Trice Stadium",
+      "lat": 42.016187,
+      "lon": -93.635917,
+      "lines": ["23", "3"],
+      "platformIds": ["5103897"],
+      "departureRouteIds": ["23", "3"]
+    },
+    {
+      "id": "kildee-bessey",
+      "schematicId": "kildee-bessey",
+      "name": "Kildee & Bessey Halls",
+      "lat": 42.028939,
+      "lon": -93.644446,
+      "lines": ["2", "21", "23", "25", "3", "6"],
+      "platformIds": ["5103003", "5103402"],
+      "departureRouteIds": ["14", "2", "21", "23", "25", "3", "6", "9"]
+    },
+    {
+      "id": "lincoln-way-beach",
+      "schematicId": "lincoln-way-beach",
+      "name": "Lincoln Way & Beach",
+      "lat": 42.022853,
+      "lon": -93.640043,
+      "lines": ["1", "3"],
+      "platformIds": ["5102291", "5102615"],
+      "departureRouteIds": ["1", "3", "9", "A"]
+    },
+    {
+      "id": "mary-greeley-hospital",
+      "schematicId": "mary-greeley-hospital",
+      "name": "Mary Greeley Hospital",
+      "lat": 42.031639,
+      "lon": -93.610696,
+      "lines": ["1"],
+      "platformIds": ["5102278", "5102627"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "memorial-union",
+      "schematicId": "memorial-union",
+      "name": "Memorial Union",
+      "lat": 42.02374,
+      "lon": -93.646708,
+      "lines": ["23", "6"],
+      "platformIds": ["5104703", "5106843", "5107636"],
+      "departureRouteIds": ["23", "6", "9"]
+    },
+    {
+      "id": "5107912",
+      "schematicId": "mortensen-west",
+      "name": "Mortensen West",
+      "lat": 42.015222,
+      "lon": -93.695346,
+      "lines": ["11"],
+      "platformIds": ["5107912"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "north-grand-mall",
+      "schematicId": "north-grand-mall",
+      "name": "North Grand Mall",
+      "lat": 42.049622,
+      "lon": -93.621886,
+      "lines": ["1", "2", "6"],
+      "platformIds": ["5102268", "5108218"],
+      "departureRouteIds": ["1", "14", "2", "6"]
+    },
+    {
+      "id": "5103385",
+      "schematicId": "ontario-california",
+      "name": "Ontario & California",
+      "lat": 42.034716,
+      "lon": -93.69108,
+      "lines": ["2"],
+      "platformIds": ["5103385"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "5103881",
+      "schematicId": "river-birch",
+      "name": "River Birch",
+      "lat": 42.017461,
+      "lon": -93.612206,
+      "lines": ["3"],
+      "platformIds": ["5103881"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "south-4th-grand",
+      "schematicId": "south-4th-grand",
+      "name": "S 4th & Grand",
+      "lat": 42.019377,
+      "lon": -93.621303,
+      "lines": ["3"],
+      "platformIds": ["5103886", "5103900"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "5105913",
+      "schematicId": "schilletter",
+      "name": "Schilletter Village",
+      "lat": 42.04508,
+      "lon": -93.642098,
+      "lines": ["25"],
+      "platformIds": ["5105913"],
+      "departureRouteIds": ["25", "6"]
+    },
+    {
+      "id": "south-dakota-todd",
+      "schematicId": "south-dakota-todd",
+      "name": "South Dakota & Todd",
+      "lat": 42.02111,
+      "lon": -93.678806,
+      "lines": ["1", "11"],
+      "platformIds": ["5102304", "5102601"],
+      "departureRouteIds": ["1", "11", "A"]
+    },
+    {
+      "id": "stange-bloomington",
+      "schematicId": "stange-bloomington",
+      "name": "Stange & Bloomington",
+      "lat": 42.055945,
+      "lon": -93.645068,
+      "lines": ["6"],
+      "platformIds": ["5104692", "5105297"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "stange-frederiksen",
+      "schematicId": "stange-frederiksen",
+      "name": "Stange & Frederiksen",
+      "lat": 42.033496,
+      "lon": -93.644811,
+      "lines": ["25", "6"],
+      "platformIds": ["5104699", "5105289"],
+      "departureRouteIds": ["14", "25", "6"]
+    },
+    {
+      "id": "5108903",
+      "schematicId": "student-services",
+      "name": "Student Services",
+      "lat": 42.0252,
+      "lon": -93.650725,
+      "lines": ["1", "11", "21", "25", "3", "6"],
+      "platformIds": ["5108903"],
+      "departureRouteIds": ["1", "11", "12", "21", "25", "3", "6", "7"]
+    },
+    {
+      "id": "5105271",
+      "schematicId": "the-core",
+      "name": "The Core",
+      "lat": 41.990457,
+      "lon": -93.636473,
+      "lines": ["6"],
+      "platformIds": ["5105271"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "5108927",
+      "schematicId": "towers",
+      "name": "Towers",
+      "lat": 42.015673,
+      "lon": -93.649973,
+      "lines": ["25"],
+      "platformIds": ["5108927"],
+      "departureRouteIds": ["25", "6"]
+    },
+    {
+      "id": "welch-knapp",
+      "schematicId": "welch-knapp",
+      "name": "Welch & Knapp",
+      "lat": 42.018909,
+      "lon": -93.650156,
+      "lines": ["25", "6"],
+      "platformIds": ["5104706", "5105285", "5108926"],
+      "departureRouteIds": ["25", "6"]
+    },
+    {
+      "id": "west-street-hyland",
+      "schematicId": "west-street-hyland",
+      "name": "West St & Hyland",
+      "lat": 42.025397,
+      "lon": -93.655421,
+      "lines": ["1", "11", "2"],
+      "platformIds": ["5102296", "5102609"],
+      "departureRouteIds": ["1", "11", "12", "2", "7"]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "id": "cyride",
+  "name": "CyRide",
+  "shortName": "CyRide",
+  "serviceArea": "Ames, Iowa",
+  "brandColor": "#AA2244",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ia"
+  },
+  "bounds": [
+    {
+      "minLat": 42.001,
+      "maxLat": 42.0595,
+      "minLon": -93.6985,
+      "maxLon": -93.6045
+    },
+    {
+      "minLat": 41.987,
+      "maxLat": 42.0006,
+      "minLon": -93.6985,
+      "maxLon": -93.6045
+    },
+    {
+      "minLat": 42.0006,
+      "maxLat": 42.001,
+      "minLon": -93.6985,
+      "maxLon": -93.611
+    },
+    {
+      "minLat": 42.0006,
+      "maxLat": 42.001,
+      "minLon": -93.6105,
+      "maxLon": -93.6045
+    }
+  ],
+  "focus": {
+    "lat": 42.0252,
+    "lon": -93.650725
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data: CyRide (Ames Transit Agency)",
+    "url": "https://www.cyride.com/about-us/rider-alerts-what-s-new/rider-alerts",
+    "license": "Published by CyRide through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Student Services",
+      "lat": 42.0252,
+      "lon": -93.650725
+    },
+    {
+      "name": "North Grand Mall",
+      "lat": 42.049622,
+      "lon": -93.621886
+    },
+    {
+      "name": "City Hall",
+      "lat": 42.0259,
+      "lon": -93.617832
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "23", "2", "3", "25", "6", "11", "21"],
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "CyRide GTFS",
+        "url": "https://mycyride.com/gtfs",
+        "cacheFileName": "cyride-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#AA2244",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mycyride.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mycyride.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://mycyride.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "6", "11", "21", "23", "25"],
+    "routeLineMap": {
+      "4528": "1",
+      "4529": "1",
+      "4530": "2",
+      "4531": "2",
+      "4532": "3",
+      "4534": "6",
+      "4535": "6",
+      "4539": "11",
+      "4541": "23",
+      "4542": "25",
+      "4543": "25",
+      "4570": "21",
+      "4922": "25"
+    },
+    "routeIdNormalization": {
+      "aliases": {
+        "4528": "1",
+        "4529": "1",
+        "4530": "2",
+        "4531": "2",
+        "4532": "3",
+        "4533": "5",
+        "4534": "6",
+        "4535": "6",
+        "4536": "7",
+        "4538": "9",
+        "4539": "11",
+        "4540": "14",
+        "4541": "23",
+        "4542": "25",
+        "4543": "25",
+        "4570": "21",
+        "4571": "12",
+        "4572": "A",
+        "4573": "A",
+        "4574": "B",
+        "4922": "25"
+      }
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
