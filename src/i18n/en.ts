@@ -292,6 +292,7 @@ export const en = {
   Wisconsin: "Wisconsin",
   Illinois: "Illinois",
   "North Carolina": "North Carolina",
+  "North Dakota": "North Dakota",
   Tennessee: "Tennessee",
   Virginia: "Virginia",
   California: "California",
