@@ -470,6 +470,7 @@
       "stationName": "Corvallis (Oregon State University - 14th St/Jefferson Way)"
     },
     { "agencyId": "amtrak", "stationName": "Alliance Amtrak" },
+    { "agencyId": "amtrak", "stationName": "Glenwood Springs", "feedStopIds": ["GSC"] },
     { "agencyId": "flixbus-us", "stationName": "Orlando (The Florida Mall)" },
     { "agencyId": "flixbus-us", "stationName": "Orlando", "stationId": "orlando" },
     {

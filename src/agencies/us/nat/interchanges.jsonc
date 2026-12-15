@@ -1795,6 +1795,23 @@
     }
   },
   {
+    "id": "flixbus-us-rfta-westglenwoodmall",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Glenwood Springs (W Glenwood Mall)",
+        "feedStopIds": [
+          "397957ea-3fab-4a77-94a1-0c1a44e21b70"
+        ]
+      },
+      {
+        "agencyId": "rfta",
+        "stationName": "West Glenwood Mall",
+        "stationId": "west-glenwood-mall"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-samtrans-sanfranciscotransbay",
     "endpoints": [
       {

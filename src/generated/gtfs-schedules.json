@@ -1808,6 +1808,94 @@
         ]
       }
     },
+    "rfta": {
+      "sourceHash": "75961d7fdc5bf6dd388ce5184e72c56641eddd9719732e1ca8bf4082501359a4",
+      "serviceDates": {
+        "from": "20261123",
+        "to": "20270418"
+      },
+      "packs": [
+        {
+          "hash": "e091f1600bd36630dd425b16a4ffed77ecf75906c2af26b046031c1e541af4b1",
+          "bytes": 176476
+        },
+        {
+          "hash": "1308746981ec6cce0b2fcd6f144ce458802c01af0055b76f04bc80172d4e27bf",
+          "bytes": 182332
+        },
+        {
+          "hash": "9f681a20f9ba0312cbe9146db6d907bb79bb296ca297981dadd3ee3deddf6aec",
+          "bytes": 188969
+        },
+        {
+          "hash": "f1079150a2baabe01c19723eff98f481c4e5ffd79418fac3967388bf02ea6358",
+          "bytes": 195339
+        },
+        {
+          "hash": "40f1abf1ed80d6da8c884d64aa7de04452c957bf2d70acbfe586ad83a9fd115b",
+          "bytes": 40293
+        }
+      ],
+      "routes": {
+        "AH": [
+          0
+        ],
+        "BG": [
+          0
+        ],
+        "BM": [
+          0
+        ],
+        "BRT": [
+          0
+        ],
+        "CC": [
+          1
+        ],
+        "CL": [
+          1
+        ],
+        "CM": [
+          1
+        ],
+        "FL": [
+          1
+        ],
+        "GS": [
+          2
+        ],
+        "HC": [
+          2
+        ],
+        "HGB": [
+          2
+        ],
+        "L": [
+          2
+        ],
+        "MV": [
+          3
+        ],
+        "RG": [
+          3
+        ],
+        "SM": [
+          3
+        ],
+        "SMD": [
+          3
+        ],
+        "SMV": [
+          3
+        ],
+        "WC": [
+          3
+        ],
+        "XT": [
+          4
+        ]
+      }
+    },
     "rmwb": {
       "sourceHash": "e5d86d669e7dee7dd10d5e42f3bde95085faf8c9b2cb28789f466eff15d8a33a",
       "serviceDates": {
