@@ -3398,6 +3398,27 @@
         ]
       }
     },
+    "ucla-bruinbus": {
+      "sourceHash": "a352d8c62ce0e88990fab2d24d5a59b75bb4413878bc19ea23bb759e81d79ecd",
+      "serviceDates": {
+        "from": "20260921",
+        "to": "20271216"
+      },
+      "packs": [
+        {
+          "hash": "6c27bb1c92d5f276842c93947caf0156de559634c33689a5a2ba23ff34c17aab",
+          "bytes": 12022
+        }
+      ],
+      "routes": {
+        "c4db64b5-a472-4c40-8772-5f5e7baab846": [
+          0
+        ],
+        "e24126d6-fbad-46b1-a498-75026e763636": [
+          0
+        ]
+      }
+    },
     "wego": {
       "sourceHash": "2d09a7d93339db6443665e48922e083a646a301cfca98e7bf6ac0ad15d9fc6e5",
       "serviceDates": {

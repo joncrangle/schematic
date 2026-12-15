@@ -636,6 +636,52 @@
     }
   },
   {
+    "id": "culver-citybus-ucla-bruinbus-gateway-plaza",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "UCLA Gateway Plaza",
+        "stationId": "ucla-gateway",
+        "feedStopIds": [
+          "615"
+        ]
+      },
+      {
+        "agencyId": "ucla-bruinbus",
+        "stationName": "Gateway Plaza",
+        "stationId": "gateway-plaza"
+      }
+    ],
+    "badgeOffsets": {
+      "ucla-bruinbus": {
+        "dx": -94,
+        "dy": -28
+      },
+      "culver-citybus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "culver-citybus-ucla-bruinbus-westwood-kinross",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Westwood Blvd/Kinross Ave",
+        "feedStopIds": [
+          "711",
+          "713"
+        ]
+      },
+      {
+        "agencyId": "ucla-bruinbus",
+        "stationName": "Westwood/Kinross",
+        "stationId": "westwood-kinross"
+      }
+    ]
+  },
+  {
     "id": "flixbus-stanislaus-modesto",
     "endpoints": [
       {

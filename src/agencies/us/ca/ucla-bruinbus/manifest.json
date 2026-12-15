@@ -1,0 +1,157 @@
+{
+  "id": "ucla-bruinbus",
+  "name": "UCLA BruinBus",
+  "serviceArea": "UCLA and Westwood",
+  "shortName": "BruinBus",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.0566,
+      "maxLat": 34.0768,
+      "minLon": -118.454,
+      "maxLon": -118.4372
+    },
+    {
+      "minLat": 34.0663,
+      "maxLat": 34.0701,
+      "minLon": -118.4446,
+      "maxLon": -118.439
+    },
+    {
+      "minLat": 34.0611,
+      "maxLat": 34.0627,
+      "minLon": -118.451,
+      "maxLon": -118.4487
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "UCLA BruinBus (UCLA Transportation), data via TripShot",
+    "url": "https://transportation.ucla.edu/getting-around-campus/bruinbus",
+    "license": "No licence or reuse terms were found for these keyless feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "UCLA BruinBus GTFS (TripShot)",
+        "url": "https://uclabruinbus.tripshot.com/v1/gtfs.zip",
+        "cacheFileName": "ucla-bruinbus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#2774AE",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://uclabruinbus.tripshot.com/v1/gtfs/realtime/vehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://uclabruinbus.tripshot.com/v1/gtfs/realtime/tripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripshot-rider-notices",
+      "url": "https://uclabruinbus.tripshot.com/u/riderNotices",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["U1", "U2", "U5"],
+    "routeLineMap": {
+      "0e10f7df-29e9-4573-aa6d-590e1db92a3e": "U1",
+      "f26ddad6-5d07-4cad-aca3-0407c17e058f": "U2",
+      "8981f568-a4a1-4a1f-bd3e-c620fbb706f1": "U5"
+    },
+    "rules": [
+      {
+        "priority": 100,
+        "raisesOnly": true,
+        "match": {
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "cancelled",
+            "canceled",
+            "not operating",
+            "not be operating",
+            "not running",
+            "not be running",
+            "will not operate",
+            "will not run"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "0e10f7df-29e9-4573-aa6d-590e1db92a3e": "U1",
+    "f26ddad6-5d07-4cad-aca3-0407c17e058f": "U2",
+    "e24126d6-fbad-46b1-a498-75026e763636": "U4",
+    "8981f568-a4a1-4a1f-bd3e-c620fbb706f1": "U5",
+    "c4db64b5-a472-4c40-8772-5f5e7baab846": "U901"
+  },
+  "popularSurfaceRoutes": [
+    "0e10f7df-29e9-4573-aa6d-590e1db92a3e",
+    "f26ddad6-5d07-4cad-aca3-0407c17e058f",
+    "8981f568-a4a1-4a1f-bd3e-c620fbb706f1",
+    "c4db64b5-a472-4c40-8772-5f5e7baab846"
+  ],
+  "cityPresets": [
+    {
+      "name": "Molecular Science",
+      "lat": 34.067942,
+      "lon": -118.440483
+    }
+  ]
+}
