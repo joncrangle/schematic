@@ -2,6 +2,7 @@ import "server-only";
 import { getScheduledStopTimes } from "./ScheduleServer";
 import type { AgencyProvider } from "~/agencies/types";
 import { createAgencyRuntime, type AgencyRuntimeContext } from "./AgencyRuntime";
+import { upstreamFetch } from "~/infrastructure/http/upstreamFetch";
 import { getFeedSecret } from "~/infrastructure/env/ServerEnv";
 import { getDevRequestOrigin } from "./devRequestOrigin";
 import { getAlertIdentityLookups } from "./AlertIdentityServer";
@@ -12,7 +13,7 @@ export function createServerAgencyRuntime(
   overrides: Partial<AgencyRuntimeContext> = {},
 ) {
   return createAgencyRuntime(provider, {
-    fetch: (...args) => globalThis.fetch(...args),
+    fetch: upstreamFetch,
     now: () => Date.now(),
     getSecret: getFeedSecret,
     devProxyOrigin: getDevRequestOrigin(),

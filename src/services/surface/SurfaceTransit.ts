@@ -111,8 +111,6 @@ export function makeLiveSurfaceTransitLayer(
           [
             manifest.id,
             createServerAgencyRuntime(provider, {
-              fetch: ((...args: Parameters<typeof fetch>) =>
-                globalThis.fetch(...args)) as typeof fetch,
               getNetworkStopIds: () =>
                 store.getAllRoutes().pipe(
                   Effect.flatMap((routes) =>

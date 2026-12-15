@@ -1,4 +1,5 @@
 import "server-only";
+import { upstreamFetch } from "~/infrastructure/http/upstreamFetch";
 import {
   resolveRuntimeBinding,
   TRANSIT_BINDING_NAME,
@@ -54,12 +55,6 @@ export class StationsSource extends Context.Service<StationsSource, StationsSour
   "StationsSource",
 ) {}
 
-// Keep the platform fetch receiver intact. Cloudflare's fetch implementation
-// can reject a detached invocation, while the feed kernel calls its injected
-// fetch function as a plain callable.
-const workerFetch = ((...args: Parameters<typeof fetch>) =>
-  globalThis.fetch(...args)) as typeof fetch;
-
 /**
  * Resolves the agency's stations adapter into a layer. Unknown ids degrade to
  * the default active provider (mirrors resolveAgencySelection's pin rule);
@@ -84,7 +79,7 @@ export function buildStationsSourceLayer(
           ),
         ),
       ),
-    fetch: workerFetch,
+    fetch: upstreamFetch,
     locale: resolveContentLocale(locale, provider.manifest.locale),
   });
 
@@ -237,7 +232,7 @@ export async function handleFetchFeedStationDepartures(
           routeInterpretation: provider.manifest.routeInterpretation,
         }),
         identities: getAlertIdentityLookups(input.agencyId),
-        fetch: workerFetch,
+        fetch: upstreamFetch,
         now: () => Date.now(),
         getSecret: getFeedSecret,
         devProxyOrigin: getDevRequestOrigin(),
