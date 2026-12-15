@@ -994,14 +994,16 @@ const webAdapter = (
         if (source.type === "web" && source.parser === "heading-service-notices") {
           return Effect.try({
             try: () =>
-              decodeLinkedServiceNotices(
-                decodeAlertText(bytes),
-                url,
-                ctx.now(),
-                ctx.timeZone,
-                source.routeNames,
-                source.stopNames,
-              ) ?? {
+              (source.noticeSections
+                ? undefined
+                : decodeLinkedServiceNotices(
+                    decodeAlertText(bytes),
+                    url,
+                    ctx.now(),
+                    ctx.timeZone,
+                    source.routeNames,
+                    source.stopNames,
+                  )) ?? {
                 feed: decodeHeadingServiceNotices(
                   decodeAlertText(bytes),
                   url,
@@ -1011,6 +1013,7 @@ const webAdapter = (
                   ctx.timeZone,
                   source.publicationReference,
                   source.clearStatementNames,
+                  source.noticeSections,
                 ),
                 pageUrls: [],
               },

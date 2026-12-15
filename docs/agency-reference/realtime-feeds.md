@@ -26,6 +26,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `station_timetables`   | Hub departure and arrival boards; see [station timetables](#station-timetables)                                        |
 | `ferry_sailing_boards` | Per-terminal JSON sailing boards; see [ferry sailing boards](#ferry-sailing-boards)                                    |
 | `passio_boards`        | PassioGo per-stop boards beside GTFS-RT vehicles; see [Passio stop boards](#passio-stop-boards)                        |
+| `cadavl_swiv`          | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                       |
 
 `pollIntervalSeconds` records the publisher's intended cadence. It never
 permits polling faster than the publisher allows. `unreliableVehicleFields`
@@ -859,6 +860,44 @@ are assigned to the vehicle's most recently started observed route. A failed
 job preserves other successful jobs and marks the result partial; an entirely
 failed read throws. Complete empty boards remain valid empty results. With no
 public advisory channel, omit `alerts` so status remains unavailable.
+
+## Cadavl SWIV
+
+`cadavl_swiv` reads the public rider JSON behind a Cadavl SWIV Live Bus
+Tracker. It must be the only realtime feed. Declare `url` as the tenant's
+`proxy/restWS` base, `timeZone`, and `pollIntervalSeconds`. The seed fills
+`stopMap` (static `stop_id` to SWIV `idPointArret`) and `lineMap` (SWIV
+`idLigne` to static `route_id`) from `/topo`, joining `stopCode` to `stop_code`
+and line `mnemo` to `route_id`. Declare both empty before the first seed. A SWIV
+stop or line with no single static match fails the seed; reseed when either
+side renumbers.
+
+- Vehicles come from one `topo/vehicules` read, which also answers the network
+  snapshot. The document has no fix time, so the read time stands in, and a
+  fleet of two or more buses whose positions have not changed for ten minutes
+  fails the read. Buses on an unmapped line are skipped.
+- Departures come from `horaires/pta/{idPointArret}`, one request per stop, and
+  only for stops a caller names. A read with no stop allowlist never sweeps the
+  network. Reads run sequentially, at most 13 per refresh: on Workers a cold
+  read is a cache lookup, a fetch and a cache write, all counted against the 50
+  subrequests. A truncated read is partial, and so is one naming a stop or
+  returning a line that the seeded maps lack.
+- SWIV answers an unknown `idPointArret` with 200 and an empty board, so a stop
+  renumbering reads as quiet until the agency is reseeded.
+- Rows carry seconds after local midnight with no date: `horaire` is the
+  prediction, `horaireApplicable` the schedule. Core places them from six
+  hours before the read to eighteen after.
+- Following the rider page, `etatPassage` 1 (struck out) and 2 (no prediction)
+  rows are dropped, and `etatHoraire` 0 (boxed) rows are not live.
+- Rows carry no trip ID. Each departure takes a `swiv:` identity from
+  `idHoraire` and the destination as its headsign.
+- A failed board marks the read partial, including a board whose times all
+  passed more than five minutes ago. If every board fails the read fails, so
+  cards keep their last departures as stale. A failed vehicle document fails a
+  vehicle-only read and marks a read with boards partial. An empty
+  `listeHoraires` is a quiet board.
+- SWIV's `iv/message` channel is not decoded. Omit `alerts` unless another
+  advisory channel is verified.
 
 ## Network station countdowns
 

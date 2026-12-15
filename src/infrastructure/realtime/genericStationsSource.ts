@@ -1,5 +1,6 @@
 import { fetchSamsaraBoards } from "./samsara/samsaraBoards";
 import { fetchCitywayArrivals } from "./cityway/citywaySource";
+import { fetchSwivArrivals } from "./cadavlSwiv/swivSource";
 import { fetchPassioArrivals, fetchPassioBoardArrivals } from "./passio/passioSource";
 import { fetchHubupArrivals } from "./hubup/hubupSource";
 import { createZenbusStationsSource } from "./zenbus/zenbusSource";
@@ -612,6 +613,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   }
   const samsara = opts.feeds.find((feed) => feed.kind === "samsara_boards");
   const cityway = opts.feeds.find((feed) => feed.kind === "cityway");
+  const swiv = opts.feeds.find((feed) => feed.kind === "cadavl_swiv");
   const passio = opts.feeds.find((feed) => feed.kind === "passio");
   const passioBoards = opts.feeds.find((feed) => feed.kind === "passio_boards");
   const hubup = opts.feeds.find((feed) => feed.kind === "hubup");
@@ -684,6 +686,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         connexionz !== undefined ||
         samsara !== undefined ||
         cityway !== undefined ||
+        swiv !== undefined ||
         passio !== undefined ||
         passioBoards !== undefined ||
         hubup !== undefined ||
@@ -1123,6 +1126,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         tmix.length === 0 &&
         !samsara &&
         !cityway &&
+        !swiv &&
         !passio &&
         !passioBoards &&
         !hubup &&
@@ -1152,6 +1156,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           if (
             samsara ||
             cityway ||
+            swiv ||
             passio ||
             passioBoards ||
             hubup ||
@@ -1198,7 +1203,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                             ? fetchConnexionzArrivals(connexionz, arrivalOptions)
                             : transloc
                               ? fetchTranslocArrivals(transloc, arrivalOptions)
-                              : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                              : swiv
+                                ? fetchSwivArrivals(swiv, arrivalOptions)
+                                : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];

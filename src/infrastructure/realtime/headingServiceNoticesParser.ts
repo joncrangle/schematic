@@ -109,7 +109,10 @@ export function decodeHeadingServiceNotices(
   timeZone = "UTC",
   publicationReference?: PublicationReference,
   clearStatementNames: readonly string[] = [],
+  noticeSections: readonly string[] = [],
 ): DecodedFeed {
+  if (noticeSections.length)
+    return decodeNoticeSections(html, source, now, routeNames, noticeSections);
   const linked = decodeLinkedServiceNotices(html, source, now, timeZone, routeNames, stopNames);
   if (linked) {
     if (linked.pageUrls.length) throw new Error("Service updates require their detail pages");
@@ -125,6 +128,110 @@ export function decodeHeadingServiceNotices(
     publicationReference,
     clearStatementNames,
   );
+}
+
+/** An obfuscated address only resolves in the publisher's page scripts. */
+const PROTECTED_ADDRESS =
+  /<a\b[^>]*href="[^"]*\/cdn-cgi\/l\/email-protection[^"]*"[^>]*>[\s\S]*?<\/a>/giu;
+
+/** Declared sections of a page that is otherwise navigation and standing policy.
+ * A section ends at the next heading of its level or at the end of its container.
+ * A page without any of them fails, because a moved board looks the same as an empty one.
+ */
+function decodeNoticeSections(
+  html: string,
+  source: string,
+  now: number,
+  routeNames: Readonly<Record<string, readonly string[]>>,
+  noticeSections: readonly string[],
+): DecodedFeed {
+  if (!/<main[\s>]/iu.test(html) || !MAIN_END.test(html))
+    throw new Error("Missing main service content");
+  type Element = DefaultTreeAdapterTypes.Element;
+  const chrome = ["script", "style", "nav", "footer", "aside"];
+  const headings: Element[] = [];
+  let main: Element | undefined;
+  const walk = (node: Node): void => {
+    if ("tagName" in node) {
+      if (chrome.includes(node.tagName)) return;
+      if (node.tagName === "main") {
+        if (main) return;
+        main = node;
+      } else if (main && /^h[1-6]$/u.test(node.tagName)) {
+        headings.push(node);
+        return;
+      }
+    }
+    if ("childNodes" in node) node.childNodes.forEach(walk);
+  };
+  walk(parse(html.replace(PROTECTED_ADDRESS, '<a href="#">email address</a>')));
+  const sections = new Map<string, Set<string>>();
+  for (const heading of headings) {
+    const title = stripHtml(serializeOuter(heading)).replace(/\s+/gu, " ").trim();
+    const lower = title.toLowerCase();
+    if (
+      !noticeSections.some(
+        (name) =>
+          lower.startsWith(name.toLowerCase()) &&
+          /^\s*(?:[-–—:]|$)/u.test(lower.slice(name.length)),
+      )
+    )
+      continue;
+    const level = Number(heading.tagName[1]);
+    const lines: string[] = [];
+    /** False once a heading closes the section. */
+    const collect = (node: Node): boolean => {
+      if (!("tagName" in node) || chrome.includes(node.tagName)) return true;
+      const rank = /^h([1-6])$/u.exec(node.tagName)?.[1];
+      if (rank && Number(rank) <= level) return false;
+      if (rank || ["p", "li", "tr"].includes(node.tagName)) {
+        const text = (
+          node.tagName === "tr"
+            ? node.childNodes.map((child) => formatNoticeText(child, source)).join(" ")
+            : formatNoticeText(node, source)
+        )
+          .replace(/\s+/gu, " ")
+          .trim();
+        if (text) lines.push(text);
+        return true;
+      }
+      return node.childNodes.every(collect);
+    };
+    const siblings = heading.parentNode!.childNodes;
+    siblings.slice(siblings.indexOf(heading) + 1).every(collect);
+    if (!lines.length) throw new Error("Notice section has no body");
+    sections.set(title, new Set([...(sections.get(title) ?? []), ...lines]));
+  }
+  if (!sections.size) throw new Error("No declared notice section; recovery is unconfirmed");
+  return {
+    header: { version: "heading-service-notices", timestamp: now },
+    tripUpdates: [],
+    vehiclePositions: [],
+    alerts: [...sections].map(([title, lines]) => {
+      const description = [...lines].join("\n");
+      // Operators list the routes a change leaves alone, which are not its scope.
+      const scoped = withRouteLists(
+        `${title}\n${description}`
+          .split(/(?<=[.!?])\s+|[\n;]/u)
+          .filter(
+            (clause) =>
+              !hasWholeToken(clause, "unaffected") && !hasWholeToken(clause, "not affected"),
+          )
+          .join("\n"),
+      );
+      return {
+        id: `${source}#${title}`,
+        title,
+        description,
+        routeIds: Object.entries(routeNames)
+          .filter(([, names]) => names.some((name) => hasWholeToken(scoped, name)))
+          .map(([id]) => id)
+          .sort(),
+        startsAt: 0,
+        updatedAt: now,
+      };
+    }),
+  };
 }
 
 /** A configured stop key is an authored label, so interpretation must not hide it as a feed ID. */

@@ -1,0 +1,522 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 Margaret and Mall",
+      "color": "#008345",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 820,
+          "y": 720
+        },
+        {
+          "x": 900,
+          "y": 800
+        },
+        {
+          "x": 891.5,
+          "y": 808.5
+        },
+        {
+          "x": 811.5,
+          "y": 728.5
+        },
+        {
+          "x": 600.0,
+          "y": 517.0
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Mt. Washington",
+      "color": "#005BAB",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 570,
+          "y": 530
+        },
+        {
+          "x": 300,
+          "y": 530
+        },
+        {
+          "x": 240,
+          "y": 590
+        },
+        {
+          "x": 240,
+          "y": 700
+        },
+        {
+          "x": 228.0,
+          "y": 700.0
+        },
+        {
+          "x": 228.0,
+          "y": 585.0
+        },
+        {
+          "x": 295.0,
+          "y": 518.0
+        },
+        {
+          "x": 565.0,
+          "y": 518.0
+        },
+        {
+          "x": 583.0,
+          "y": 500.0
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 Folsom and Vine",
+      "color": "#D61D24",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 520,
+          "y": 420
+        },
+        {
+          "x": 300,
+          "y": 420
+        },
+        {
+          "x": 300,
+          "y": 300
+        },
+        {
+          "x": 312.0,
+          "y": 300.0
+        },
+        {
+          "x": 312.0,
+          "y": 408.0
+        },
+        {
+          "x": 525.0,
+          "y": 408.0
+        },
+        {
+          "x": 600.0,
+          "y": 483.0
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "17 Altoona",
+      "color": "#D7690A",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 440
+        },
+        {
+          "x": 960,
+          "y": 440
+        },
+        {
+          "x": 960.0,
+          "y": 452.0
+        },
+        {
+          "x": 665.0,
+          "y": 452.0
+        },
+        {
+          "x": 617.0,
+          "y": 500.0
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9 UWEC Lower Campus",
+      "color": "#ED20A3",
+      "points": [
+        {
+          "x": 600,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 420,
+          "y": 500
+        },
+        {
+          "x": 420,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "19 UWEC Upper Campus",
+      "color": "#6040A8",
+      "points": [
+        {
+          "x": 600,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 540,
+          "y": 760
+        },
+        {
+          "x": 480,
+          "y": 760
+        },
+        {
+          "x": 420,
+          "y": 700
+        },
+        {
+          "x": 420,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer-center",
+      "name": "Transfer Center",
+      "x": 600,
+      "y": 500,
+      "lines": ["1", "2", "8", "9", "17"],
+      "label": {
+        "x": 612,
+        "y": 488,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "centennial",
+      "name": "Centennial",
+      "x": 600,
+      "y": 640,
+      "lines": ["9", "19"],
+      "label": {
+        "x": 614,
+        "y": 652,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seventh-and-water",
+      "name": "7th & Water St",
+      "x": 420,
+      "y": 640,
+      "lines": ["9", "19"],
+      "label": {
+        "x": 408,
+        "y": 652,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bollinger-field",
+      "name": "Bollinger Field",
+      "x": 480,
+      "y": 760,
+      "lines": ["19"],
+      "label": {
+        "x": 480,
+        "y": 788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mall-and-hamilton",
+      "name": "Mall Dr & E. Hamilton",
+      "x": 820,
+      "y": 720,
+      "lines": ["1"],
+      "label": {
+        "x": 808,
+        "y": 740,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cleveland-and-lamans",
+      "name": "Cleveland & LaMans Ln",
+      "x": 240,
+      "y": 700,
+      "lines": ["2"],
+      "label": {
+        "x": 240,
+        "y": 728,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "moholt-and-delong",
+      "name": "Moholt & Delong Dr",
+      "x": 300,
+      "y": 300,
+      "lines": ["8"],
+      "label": {
+        "x": 300,
+        "y": 284,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "spooner-and-2nd",
+      "name": "Spooner & 2nd St W",
+      "x": 960,
+      "y": 440,
+      "lines": ["17"],
+      "label": {
+        "x": 960,
+        "y": 424,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["transfer-center", "mall-and-hamilton"],
+    "2": ["transfer-center", "cleveland-and-lamans"],
+    "8": ["transfer-center", "moholt-and-delong"],
+    "17": ["transfer-center", "spooner-and-2nd"],
+    "9": ["centennial", "transfer-center", "seventh-and-water"],
+    "19": ["centennial", "bollinger-field", "seventh-and-water"]
+  },
+  "stationAliases": {
+    "id:1:541": "transfer-center",
+    "id:1:504": "centennial",
+    "id:1:519": "seventh-and-water",
+    "id:1:520": "seventh-and-water",
+    "id:1:503": "bollinger-field",
+    "id:1:270": "mall-and-hamilton",
+    "id:1:110": "cleveland-and-lamans",
+    "id:1:302": "moholt-and-delong",
+    "id:1:396": "spooner-and-2nd"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 760,
+      "y": 640,
+      "color": "#008345",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 380,
+      "y": 548,
+      "color": "#005BAB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 400,
+      "y": 404,
+      "color": "#D61D24",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 820,
+      "y": 424,
+      "color": "#D7690A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 510,
+      "y": 484,
+      "color": "#ED20A3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 600,
+      "y": 740,
+      "color": "#6040A8",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 180,
+      "maxX": 1080,
+      "minY": 250,
+      "maxY": 830
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -91.5454,
+    "refLonEast": -91.4612,
+    "refXWest": 240,
+    "refXEast": 820,
+    "refLatNorth": 44.8237,
+    "refLatSouth": 44.7984,
+    "refYNorth": 300,
+    "refYSouth": 640
+  },
+  "stationIndex": [
+    {
+      "id": "seventh-and-water",
+      "schematicId": "seventh-and-water",
+      "name": "7th & Water St",
+      "lat": 44.8022965,
+      "lon": -91.5140228,
+      "lines": ["19", "9"],
+      "platformIds": ["0:0:519", "0:0:520"],
+      "departureRouteIds": ["19", "9"]
+    },
+    {
+      "id": "1:503",
+      "schematicId": "bollinger-field",
+      "name": "Bollinger Field",
+      "lat": 44.7871808,
+      "lon": -91.5088933,
+      "lines": ["19"],
+      "platformIds": ["0:0:503"],
+      "departureRouteIds": ["19"]
+    },
+    {
+      "id": "1:504",
+      "schematicId": "centennial",
+      "name": "Centennial (UWEC)",
+      "lat": 44.7983771,
+      "lon": -91.4974585,
+      "lines": ["19", "9"],
+      "platformIds": ["0:0:504"],
+      "departureRouteIds": ["19", "9"]
+    },
+    {
+      "id": "1:110",
+      "schematicId": "cleveland-and-lamans",
+      "name": "Cleveland & LaMans Ln",
+      "lat": 44.7948738,
+      "lon": -91.5453758,
+      "lines": ["2"],
+      "platformIds": ["0:0:110"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "1:270",
+      "schematicId": "mall-and-hamilton",
+      "name": "Mall Dr & E. Hamilton",
+      "lat": 44.7868438,
+      "lon": -91.4612358,
+      "lines": ["1"],
+      "platformIds": ["0:0:270"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "1:302",
+      "schematicId": "moholt-and-delong",
+      "name": "Moholt & Delong Dr",
+      "lat": 44.8237338,
+      "lon": -91.5357838,
+      "lines": ["8"],
+      "platformIds": ["0:0:302"],
+      "departureRouteIds": ["8", "E1", "E10/PM"]
+    },
+    {
+      "id": "1:396",
+      "schematicId": "spooner-and-2nd",
+      "name": "Spooner & 2nd St W",
+      "lat": 44.8073538,
+      "lon": -91.4362558,
+      "lines": ["17"],
+      "platformIds": ["0:0:396"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "1:541",
+      "schematicId": "transfer-center",
+      "name": "Transfer Center",
+      "lat": 44.8100931,
+      "lon": -91.4975167,
+      "lines": ["1", "17", "2", "8", "9"],
+      "platformIds": ["0:541"],
+      "departureRouteIds": [
+        "1",
+        "12",
+        "15",
+        "17",
+        "18",
+        "2",
+        "20",
+        "21",
+        "3",
+        "3/4",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "AM",
+        "E1",
+        "E10/PM",
+        "E2"
+      ]
+    }
+  ]
+}

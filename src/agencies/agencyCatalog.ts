@@ -318,6 +318,8 @@ import triRailManifestRaw from "./us/fl/tri-rail/manifest.json";
 import triRailSchematicRaw from "./us/fl/tri-rail/schematic.json";
 import beloitTransitManifestRaw from "./us/wi/beloit-transit/manifest.json";
 import beloitTransitSchematicRaw from "./us/wi/beloit-transit/schematic.json";
+import eauClaireTransitManifestRaw from "./us/wi/eau-claire-transit/manifest.json";
+import eauClaireTransitSchematicRaw from "./us/wi/eau-claire-transit/schematic.json";
 import cobblincManifestRaw from "./us/ga/cobblinc/manifest.json";
 import cobblincSchematicRaw from "./us/ga/cobblinc/schematic.json";
 import goapexManifestRaw from "./us/nc/goapex/manifest.json";
@@ -576,6 +578,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(iowaCityTransitManifestRaw, iowaCityTransitSchematicRaw),
   lazyDefinition(coralvilleTransitManifestRaw, coralvilleTransitSchematicRaw),
   lazyDefinition(beloitTransitManifestRaw, beloitTransitSchematicRaw),
+  lazyDefinition(eauClaireTransitManifestRaw, eauClaireTransitSchematicRaw),
   lazyDefinition(fresnoAreaExpressManifestRaw, fresnoAreaExpressSchematicRaw),
   lazyDefinition(sartaManifestRaw, sartaSchematicRaw),
   lazyDefinition(goldenEmpireTransitManifestRaw, goldenEmpireTransitSchematicRaw),
