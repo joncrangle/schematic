@@ -290,4 +290,4 @@ Coordinate checks and static SVG renders supplement this browser pass. Check:
    hand-edit `interchanges.jsonc`.
 3. Check that `cityPresets` sit on their physical stations, near 0 m away.
 4. Run the pre-flight checks from
-   [step 9 of the guide](../add-an-agency.md#9-register-and-check).
+   [step 9 of the guide](../add-an-agency.md#7-register-and-check).
