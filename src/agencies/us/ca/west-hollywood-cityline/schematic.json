@@ -1,0 +1,659 @@
+{
+  "viewBoxWidth": 2080,
+  "viewBoxHeight": 1220,
+  "lines": [
+    {
+      "id": "West",
+      "name": "Local West (Cedars-Sinai)",
+      "color": "#3594D0",
+      "points": [
+        {
+          "x": 572,
+          "y": 1108
+        },
+        {
+          "x": 449,
+          "y": 985
+        },
+        {
+          "x": 449,
+          "y": 840
+        },
+        {
+          "x": 449,
+          "y": 700
+        },
+        {
+          "x": 449,
+          "y": 329
+        },
+        {
+          "x": 551,
+          "y": 329
+        },
+        {
+          "x": 551,
+          "y": 593
+        },
+        {
+          "x": 595,
+          "y": 549
+        },
+        {
+          "x": 829,
+          "y": 549
+        },
+        {
+          "x": 829,
+          "y": 309
+        },
+        {
+          "x": 1071,
+          "y": 309
+        },
+        {
+          "x": 1071,
+          "y": 549
+        },
+        {
+          "x": 1189,
+          "y": 549
+        },
+        {
+          "x": 1189,
+          "y": 309
+        },
+        {
+          "x": 1471,
+          "y": 309
+        },
+        {
+          "x": 1471,
+          "y": 549
+        },
+        {
+          "x": 1629,
+          "y": 549
+        },
+        {
+          "x": 1629,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "East",
+      "name": "Local East (La Brea)",
+      "color": "#FFDBA5",
+      "points": [
+        {
+          "x": 580,
+          "y": 1100
+        },
+        {
+          "x": 460,
+          "y": 980
+        },
+        {
+          "x": 460,
+          "y": 840
+        },
+        {
+          "x": 460,
+          "y": 700
+        },
+        {
+          "x": 460,
+          "y": 340
+        },
+        {
+          "x": 540,
+          "y": 340
+        },
+        {
+          "x": 540,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 840,
+          "y": 560
+        },
+        {
+          "x": 840,
+          "y": 320
+        },
+        {
+          "x": 1060,
+          "y": 320
+        },
+        {
+          "x": 1060,
+          "y": 560
+        },
+        {
+          "x": 1200,
+          "y": 560
+        },
+        {
+          "x": 1200,
+          "y": 320
+        },
+        {
+          "x": 1460,
+          "y": 320
+        },
+        {
+          "x": 1460,
+          "y": 560
+        },
+        {
+          "x": 1520,
+          "y": 560
+        },
+        {
+          "x": 1640,
+          "y": 440
+        },
+        {
+          "x": 1640,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "Commuter",
+      "name": "Commuter",
+      "color": "#ABCCB7",
+      "points": [
+        {
+          "x": 471,
+          "y": 840
+        },
+        {
+          "x": 471,
+          "y": 705
+        },
+        {
+          "x": 605,
+          "y": 571
+        },
+        {
+          "x": 1651,
+          "y": 571
+        },
+        {
+          "x": 1651,
+          "y": 325
+        },
+        {
+          "x": 1768,
+          "y": 208
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "hollywood-highland",
+      "name": "Hollywood/Highland",
+      "x": 1768,
+      "y": 208,
+      "lines": ["Commuter"],
+      "label": {
+        "x": 1803,
+        "y": 208,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "la-brea-fountain",
+      "name": "La Brea/Fountain",
+      "x": 1640,
+      "y": 320,
+      "lines": ["East", "West", "Commuter"],
+      "label": {
+        "x": 1685,
+        "y": 350,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "santa-monica-la-brea",
+      "name": "Santa Monica/La Brea",
+      "x": 1640,
+      "y": 560,
+      "lines": ["West", "Commuter"],
+      "label": {
+        "x": 1680,
+        "y": 614,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santa-monica-fuller",
+      "name": "Santa Monica/Fuller",
+      "x": 1490,
+      "y": 560,
+      "lines": ["East", "West", "Commuter"],
+      "label": {
+        "x": 1490,
+        "y": 614,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gardner-fountain",
+      "name": "Gardner/Fountain",
+      "x": 1330,
+      "y": 315,
+      "lines": ["East", "West"],
+      "label": {
+        "x": 1330,
+        "y": 262,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "santa-monica-fairfax",
+      "name": "Santa Monica/Fairfax",
+      "x": 1100,
+      "y": 560,
+      "lines": ["East", "West", "Commuter"],
+      "label": {
+        "x": 1100,
+        "y": 614,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crescent-heights-fountain",
+      "name": "Crescent Heights/Fountain",
+      "x": 950,
+      "y": 315,
+      "lines": ["East", "West"],
+      "label": {
+        "x": 950,
+        "y": 262,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "santa-monica-sweetzer",
+      "name": "Santa Monica/Sweetzer",
+      "x": 720,
+      "y": 560,
+      "lines": ["East", "West", "Commuter"],
+      "label": {
+        "x": 705,
+        "y": 510,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "santa-monica-la-cienega",
+      "name": "Santa Monica/La Cienega",
+      "x": 625,
+      "y": 560,
+      "lines": ["East", "West", "Commuter"],
+      "label": {
+        "x": 605,
+        "y": 628,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-vicente-sunset",
+      "name": "San Vicente at Sunset",
+      "x": 455,
+      "y": 420,
+      "lines": ["East", "West"],
+      "label": {
+        "x": 412,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-vicente-santa-monica",
+      "name": "San Vicente/Santa Monica",
+      "x": 460,
+      "y": 700,
+      "lines": ["East", "West", "Commuter"],
+      "label": {
+        "x": 412,
+        "y": 700,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "x": 460,
+      "y": 840,
+      "lines": ["East", "West", "Commuter"],
+      "label": {
+        "x": 412,
+        "y": 840,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "san-vicente-beverly",
+      "name": "San Vicente/Beverly",
+      "x": 455,
+      "y": 980,
+      "lines": ["East", "West"],
+      "label": {
+        "x": 412,
+        "y": 980,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cedars-sinai",
+      "name": "Cedars-Sinai",
+      "x": 574,
+      "y": 1100,
+      "lines": ["East", "West"],
+      "label": {
+        "x": 615,
+        "y": 1100,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "East": [
+      "cedars-sinai",
+      "san-vicente-beverly",
+      "library",
+      "san-vicente-santa-monica",
+      "san-vicente-sunset",
+      "santa-monica-la-cienega",
+      "santa-monica-sweetzer",
+      "crescent-heights-fountain",
+      "santa-monica-fairfax",
+      "gardner-fountain",
+      "santa-monica-fuller",
+      "la-brea-fountain"
+    ],
+    "West": [
+      "la-brea-fountain",
+      "santa-monica-la-brea",
+      "santa-monica-fuller",
+      "gardner-fountain",
+      "santa-monica-fairfax",
+      "crescent-heights-fountain",
+      "santa-monica-sweetzer",
+      "santa-monica-la-cienega",
+      "san-vicente-santa-monica",
+      "san-vicente-sunset",
+      "library",
+      "san-vicente-beverly",
+      "cedars-sinai"
+    ],
+    "Commuter": [
+      "hollywood-highland",
+      "la-brea-fountain",
+      "santa-monica-la-brea",
+      "santa-monica-fuller",
+      "santa-monica-fairfax",
+      "santa-monica-sweetzer",
+      "santa-monica-la-cienega",
+      "san-vicente-santa-monica",
+      "library"
+    ]
+  },
+  "stationAliases": {
+    "id:S8": "santa-monica-sweetzer",
+    "id:S64": "santa-monica-sweetzer",
+    "id:S44": "santa-monica-la-cienega",
+    "id:S46": "san-vicente-santa-monica",
+    "id:S66": "san-vicente-santa-monica",
+    "id:S56": "san-vicente-santa-monica",
+    "id:S2": "library",
+    "id:S62": "cedars-sinai"
+  },
+  "badges": [
+    {
+      "line": "East",
+      "num": "E",
+      "x": 1550,
+      "y": 468,
+      "color": "#FFDBA5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "West",
+      "num": "W",
+      "x": 1514,
+      "y": 385,
+      "color": "#3594D0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Commuter",
+      "num": "C",
+      "x": 950,
+      "y": 614,
+      "color": "#ABCCB7",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2080,
+      "minY": 150,
+      "maxY": 1170
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.3877,
+    "refLonEast": -118.3388,
+    "refXWest": 440,
+    "refXEast": 1760,
+    "refLatNorth": 34.1012,
+    "refLatSouth": 34.0752,
+    "refYNorth": 200,
+    "refYSouth": 1100
+  },
+  "stationIndex": [
+    {
+      "id": "S62",
+      "schematicId": "cedars-sinai",
+      "name": "Cedars-Sinai",
+      "lat": 34.075231,
+      "lon": -118.380581,
+      "lines": ["East", "West"],
+      "platformIds": ["S62"],
+      "departureRouteIds": [
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    },
+    {
+      "id": "crescent-heights-fountain",
+      "schematicId": "crescent-heights-fountain",
+      "name": "Crescent Heights/Fountain",
+      "lat": 34.094275,
+      "lon": -118.365806,
+      "lines": ["East", "West"],
+      "platformIds": ["S11", "S37"],
+      "departureRouteIds": [
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    },
+    {
+      "id": "gardner-fountain",
+      "schematicId": "gardner-fountain",
+      "name": "Gardner/Fountain",
+      "lat": 34.0943213200487,
+      "lon": -118.352589609787,
+      "lines": ["East", "West"],
+      "platformIds": ["S19", "S27"],
+      "departureRouteIds": [
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    },
+    {
+      "id": "S80",
+      "schematicId": "hollywood-highland",
+      "name": "Hollywood/Highland",
+      "lat": 34.101173,
+      "lon": -118.338818,
+      "lines": ["Commuter"],
+      "platformIds": ["S80"],
+      "departureRouteIds": ["3f88acf0-e477-4a3d-aa06-8f8c50f670fd"]
+    },
+    {
+      "id": "la-brea-fountain",
+      "schematicId": "la-brea-fountain",
+      "name": "La Brea/Fountain",
+      "lat": 34.094152,
+      "lon": -118.3442,
+      "lines": ["Commuter", "East", "West"],
+      "platformIds": ["S50", "S71"],
+      "departureRouteIds": [
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce",
+        "3f88acf0-e477-4a3d-aa06-8f8c50f670fd",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    },
+    {
+      "id": "library",
+      "schematicId": "library",
+      "name": "Library",
+      "lat": 34.081866,
+      "lon": -118.383319,
+      "lines": ["Commuter", "East", "West"],
+      "platformIds": ["S2", "S48"],
+      "departureRouteIds": [
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce",
+        "3f88acf0-e477-4a3d-aa06-8f8c50f670fd",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    },
+    {
+      "id": "S58",
+      "schematicId": "san-vicente-sunset",
+      "name": "San Vicente at Sunset",
+      "lat": 34.090446,
+      "lon": -118.385425,
+      "lines": ["East", "West"],
+      "platformIds": ["S58"],
+      "departureRouteIds": [
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    },
+    {
+      "id": "san-vicente-beverly",
+      "schematicId": "san-vicente-beverly",
+      "name": "San Vicente/Beverly",
+      "lat": 34.076938,
+      "lon": -118.379449,
+      "lines": ["East", "West"],
+      "platformIds": ["S1", "S49"],
+      "departureRouteIds": [
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    },
+    {
+      "id": "san-vicente-santa-monica",
+      "schematicId": "san-vicente-santa-monica",
+      "name": "San Vicente/Santa Monica",
+      "lat": 34.084955,
+      "lon": -118.384398,
+      "lines": ["Commuter", "East", "West"],
+      "platformIds": ["S46", "S47", "S56", "S66"],
+      "departureRouteIds": [
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce",
+        "3f88acf0-e477-4a3d-aa06-8f8c50f670fd",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    },
+    {
+      "id": "santa-monica-fairfax",
+      "schematicId": "santa-monica-fairfax",
+      "name": "Santa Monica/Fairfax",
+      "lat": 34.090753,
+      "lon": -118.360889,
+      "lines": ["Commuter", "East", "West"],
+      "platformIds": ["S15", "S34", "S78"],
+      "departureRouteIds": [
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce",
+        "3f88acf0-e477-4a3d-aa06-8f8c50f670fd",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    },
+    {
+      "id": "santa-monica-fuller",
+      "schematicId": "santa-monica-fuller",
+      "name": "Santa Monica/Fuller",
+      "lat": 34.090654,
+      "lon": -118.349541,
+      "lines": ["Commuter", "East", "West"],
+      "platformIds": ["S22", "S25"],
+      "departureRouteIds": [
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce",
+        "3f88acf0-e477-4a3d-aa06-8f8c50f670fd",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    },
+    {
+      "id": "santa-monica-la-brea",
+      "schematicId": "santa-monica-la-brea",
+      "name": "Santa Monica/La Brea",
+      "lat": 34.090853,
+      "lon": -118.344572,
+      "lines": ["Commuter", "West"],
+      "platformIds": ["S79", "S86"],
+      "departureRouteIds": [
+        "3f88acf0-e477-4a3d-aa06-8f8c50f670fd",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    },
+    {
+      "id": "santa-monica-la-cienega",
+      "schematicId": "santa-monica-la-cienega",
+      "name": "Santa Monica/La Cienega",
+      "lat": 34.0889261646947,
+      "lon": -118.376551242714,
+      "lines": ["Commuter", "East", "West"],
+      "platformIds": ["S44", "S68", "S70"],
+      "departureRouteIds": [
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce",
+        "3f88acf0-e477-4a3d-aa06-8f8c50f670fd",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    },
+    {
+      "id": "santa-monica-sweetzer",
+      "schematicId": "santa-monica-sweetzer",
+      "name": "Santa Monica/Sweetzer",
+      "lat": 34.090487,
+      "lon": -118.370392,
+      "lines": ["Commuter", "East", "West"],
+      "platformIds": ["S64", "S74", "S76", "S8"],
+      "departureRouteIds": [
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce",
+        "3f88acf0-e477-4a3d-aa06-8f8c50f670fd",
+        "daf1b256-7678-4e51-a20c-d2817c7c8846"
+      ]
+    }
+  ]
+}

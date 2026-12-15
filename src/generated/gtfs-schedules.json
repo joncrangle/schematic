@@ -3528,6 +3528,30 @@
           2
         ]
       }
+    },
+    "west-hollywood-cityline": {
+      "sourceHash": "5395fb686a54f62ff5bce6a70a9aa4cfb4b81e821b60de7a7dec1a083937a157",
+      "serviceDates": {
+        "from": "20261009",
+        "to": "20271027"
+      },
+      "packs": [
+        {
+          "hash": "74c5acc773d1b26bbf7cc22d8f933a1dd2e7e3ec337b8f9030c8d2e5acbf976d",
+          "bytes": 22826
+        }
+      ],
+      "routes": {
+        "35928a0b-e500-48a0-96ec-c4af7c0d0dce": [
+          0
+        ],
+        "3f88acf0-e477-4a3d-aa06-8f8c50f670fd": [
+          0
+        ],
+        "daf1b256-7678-4e51-a20c-d2817c7c8846": [
+          0
+        ]
+      }
     }
   }
 }

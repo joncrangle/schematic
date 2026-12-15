@@ -175,6 +175,7 @@ interface Scenario {
   readonly mode?: "drop" | "drop-untracked" | "drop-undelayed-trips";
   readonly dropOutsideScheduleDates?: true;
   readonly scheduleEchoLateSeconds?: number;
+  readonly maxScheduleDeviationSeconds?: number;
   readonly vehicles?: "fresh" | "stale" | "unavailable" | "flaky";
   /** Age of the vehicle fix, when a test needs one between the thresholds. */
   readonly fixAgeSeconds?: number;
@@ -203,6 +204,9 @@ function setup(scenario: Scenario) {
       ...(scenario.dropOutsideScheduleDates ? { dropOutsideScheduleDates: true as const } : {}),
       ...(scenario.scheduleEchoLateSeconds
         ? { scheduleEchoLateSeconds: scenario.scheduleEchoLateSeconds }
+        : {}),
+      ...(scenario.maxScheduleDeviationSeconds
+        ? { maxScheduleDeviationSeconds: scenario.maxScheduleDeviationSeconds }
         : {}),
       cancelledTripsFrom: "https://example.test/alerts",
     },
@@ -461,6 +465,53 @@ describe.each(Object.entries(paths))("whole trips in %s", (_path, departures) =>
       expect(result.trips).toEqual(trips);
     },
   );
+
+  it.each([
+    {
+      call: "far behind the timetable",
+      trip: "tracked",
+      predicted: 1560,
+      scheduled: 360,
+      kept: false,
+    },
+    {
+      call: "far ahead of the timetable",
+      trip: "tracked",
+      predicted: 360,
+      scheduled: 1560,
+      kept: false,
+    },
+    { call: "within the limit", trip: "tracked", predicted: 1200, scheduled: 360, kept: true },
+    {
+      call: "far off with a stated delay",
+      trip: "late",
+      predicted: 1560,
+      scheduled: 360,
+      delay: 1200,
+      kept: false,
+    },
+    {
+      call: "far off but already made",
+      trip: "tracked",
+      predicted: -60,
+      scheduled: -1560,
+      kept: true,
+    },
+  ])("judges a trip with a call $call against the deviation limit", async (row) => {
+    const { trip, predicted, scheduled, delay, kept } = row;
+    const calls: readonly Call[] = [
+      // The board's own call is on time, so only the later call can drop the trip.
+      {
+        trip,
+        predicted: 300,
+        scheduled: 300,
+        ...(delay ? { delay: 60 } : {}),
+        later: { predicted, scheduled, delay },
+      },
+    ];
+    const result = await departures({ calls, maxScheduleDeviationSeconds: 900 });
+    expect(result.trips).toEqual(kept ? [trip] : []);
+  });
 
   describe.each(["drop", "drop-untracked"] as const)("under %s", (mode) => {
     it.each([
