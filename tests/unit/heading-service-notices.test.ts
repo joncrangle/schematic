@@ -11,6 +11,7 @@ type Case = {
   timeZone?: string;
   publicationReference?: { publicationYear: number; validFrom: string; validThrough: string };
   clearStatementNames?: string[];
+  noticeSections?: string[];
   name: string;
   html: string;
   notices?: {
@@ -51,6 +52,7 @@ describe("heading service notices", () => {
         entry.timeZone,
         entry.publicationReference,
         entry.clearStatementNames,
+        entry.noticeSections,
       ).alerts,
     ).toEqual(
       entry.notices!.map(({ periodStartsAt, ...notice }) => ({
@@ -75,6 +77,7 @@ describe("heading service notices", () => {
         entry.timeZone,
         entry.publicationReference,
         entry.clearStatementNames,
+        entry.noticeSections,
       ),
     ).toThrow();
   });

@@ -61,6 +61,8 @@ struct FeedFile {
     #[serde(default)]
     clear_statement_names: PresentJsonValue,
     #[serde(default)]
+    notice_sections: PresentJsonValue,
+    #[serde(default)]
     time_zone: PresentJsonValue,
     #[serde(default = "enabled_by_default")]
     enabled: bool,
@@ -204,6 +206,7 @@ pub enum ConfiguredParser {
         stop_names: std::collections::BTreeMap<String, Vec<String>>,
         publication_reference: Option<crate::parsers::heading_notices::PublicationReference>,
         clear_statement_names: Vec<String>,
+        notice_sections: Vec<String>,
     },
     ServiceAnnouncementBoard {
         route_names: std::collections::BTreeMap<String, Vec<String>>,
@@ -350,6 +353,11 @@ pub fn parse_registry_config_with_secrets(
             && !matches!(feed.parser, ParserKind::HeadingServiceNotices)
         {
             return Err("clearStatementNames requires heading-service-notices".into());
+        }
+        if feed.notice_sections.0.is_some()
+            && !matches!(feed.parser, ParserKind::HeadingServiceNotices)
+        {
+            return Err("noticeSections requires heading-service-notices".into());
         }
         if feed.route_names.0.is_some()
             && !matches!(
@@ -621,7 +629,24 @@ pub fn parse_registry_config_with_secrets(
                                             .into(),
                                     );
                                 }
+                                let notice_sections: Vec<String> =
+                                    match feed.notice_sections.0.as_ref() {
+                                        None => Vec::new(),
+                                        Some(value) => serde_json::from_value(value.clone())
+                                            .map_err(|e| e.to_string())?,
+                                    };
+                                if feed.notice_sections.0.is_some()
+                                    && (notice_sections.is_empty()
+                                        || notice_sections
+                                            .iter()
+                                            .any(|name| name.trim().is_empty()))
+                                {
+                                    return Err(
+                                        "noticeSections must be a nonempty array of names".into()
+                                    );
+                                }
                                 ConfiguredParser::HeadingServiceNotices {
+                                    notice_sections,
                                     time_zone,
                                     route_names: names,
                                     stop_names,
@@ -1301,6 +1326,23 @@ mod tests {
         ));
         let invalid = valid.replace("2026-11-30", "2026-02-30");
         assert!(parse_registry_config(&invalid, None, None).is_err());
+    }
+
+    #[test]
+    fn heading_service_notices_accepts_declared_notice_sections() {
+        let valid = r#"{"feeds":[{"id":"sample","parser":"heading-service-notices","upstreamUrl":"https://example.test/updates","noticeSections":["Route Change"]}]}"#;
+        let config = parse_registry_config(valid, None, None).unwrap();
+        assert!(matches!(
+            &config.feeds[0].parser,
+            ConfiguredParser::HeadingServiceNotices { notice_sections, .. }
+                if notice_sections == &vec!["Route Change".to_owned()]
+        ));
+        for invalid in [
+            valid.replace(r#"["Route Change"]"#, "[]"),
+            valid.replace("heading-service-notices", "rss"),
+        ] {
+            assert!(parse_registry_config(&invalid, None, None).is_err());
+        }
     }
 
     #[test]

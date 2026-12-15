@@ -40,6 +40,159 @@ pub struct PublicationReference {
 pub struct SourceDeclarations<'a> {
     pub publication_reference: Option<&'a PublicationReference>,
     pub clear_statement_names: &'a [String],
+    pub notice_sections: &'a [String],
+}
+
+/// An obfuscated address only resolves in the publisher's page scripts.
+static PROTECTED_ADDRESS: LazyLock<regex::Regex> = LazyLock::new(|| {
+    regex::Regex::new(r#"(?is)<a\b[^>]*href="[^"]*/cdn-cgi/l/email-protection[^"]*"[^>]*>.*?</a>"#)
+        .unwrap()
+});
+
+fn heading_rank(tag: &str) -> Option<u8> {
+    match tag.as_bytes() {
+        [b'h', rank @ b'1'..=b'6'] => Some(rank - b'0'),
+        _ => None,
+    }
+}
+
+fn is_page_chrome(tag: &str) -> bool {
+    matches!(tag, "script" | "style" | "nav" | "footer" | "aside")
+}
+
+/// False once a heading closes the section.
+fn collect_section_lines(
+    node: ElementRef<'_>,
+    level: u8,
+    source: &str,
+    lines: &mut Vec<String>,
+) -> bool {
+    let tag = node.value().name();
+    if is_page_chrome(tag) {
+        return true;
+    }
+    let rank = heading_rank(tag);
+    if rank.is_some_and(|rank| rank <= level) {
+        return false;
+    }
+    if rank.is_some() || matches!(tag, "p" | "li" | "tr") {
+        let text = notice_text(node, source)
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ");
+        if !text.is_empty() {
+            lines.push(text);
+        }
+        return true;
+    }
+    node.children()
+        .filter_map(ElementRef::wrap)
+        .all(|child| collect_section_lines(child, level, source, lines))
+}
+
+/// Declared sections of a page that is otherwise navigation and standing policy.
+/// A section ends at the next heading of its level or at the end of its container.
+/// A page without any of them fails, because a moved board looks the same as an empty one.
+fn decode_notice_sections(
+    html: &str,
+    source: &str,
+    route_names: &std::collections::BTreeMap<String, Vec<String>>,
+    notice_sections: &[String],
+) -> Result<Value, io::Error> {
+    let document = Html::parse_document(
+        &PROTECTED_ADDRESS.replace_all(html, r##"<a href="#">email address</a>"##),
+    );
+    let main = document
+        .select(&Selector::parse("main").unwrap())
+        .find(|main| {
+            !main
+                .ancestors()
+                .filter_map(ElementRef::wrap)
+                .any(|node| is_page_chrome(node.value().name()))
+        })
+        .filter(|_| MAIN_END.is_match(html))
+        .ok_or_else(|| io::Error::other("Missing main service content"))?;
+    let mut sections: Vec<(String, Vec<String>)> = Vec::new();
+    for heading in main.select(&Selector::parse("h1, h2, h3, h4, h5, h6").unwrap()) {
+        if heading
+            .ancestors()
+            .filter_map(ElementRef::wrap)
+            .take_while(|node| node.id() != main.id())
+            .any(|node| {
+                is_page_chrome(node.value().name()) || heading_rank(node.value().name()).is_some()
+            })
+        {
+            continue;
+        }
+        let title = strip_html(&heading.html())
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ");
+        let lower = title.to_lowercase();
+        if !notice_sections.iter().any(|name| {
+            lower
+                .strip_prefix(&name.to_lowercase())
+                .is_some_and(|rest| {
+                    let rest = rest.trim_start();
+                    rest.is_empty() || rest.starts_with(['-', '–', '—', ':'])
+                })
+        }) {
+            continue;
+        }
+        let level = heading_rank(heading.value().name()).unwrap_or(6);
+        let mut lines = Vec::new();
+        heading
+            .next_siblings()
+            .filter_map(ElementRef::wrap)
+            .all(|node| collect_section_lines(node, level, source, &mut lines));
+        if lines.is_empty() {
+            return Err(io::Error::other("Notice section has no body"));
+        }
+        let index = sections
+            .iter()
+            .position(|(existing, _)| *existing == title)
+            .unwrap_or_else(|| {
+                sections.push((title, Vec::new()));
+                sections.len() - 1
+            });
+        for line in lines {
+            if !sections[index].1.contains(&line) {
+                sections[index].1.push(line);
+            }
+        }
+    }
+    if sections.is_empty() {
+        return Err(io::Error::other(
+            "No declared notice section; recovery is unconfirmed",
+        ));
+    }
+    Ok(Value::Array(
+        sections
+            .into_iter()
+            .map(|(title, lines)| {
+                let description = lines.join("\n");
+                let text = format!("{title}\n{description}");
+                // Operators list the routes a change leaves alone, which are not its scope.
+                let scoped = with_route_lists(
+                    &sentence_parts(&text)
+                        .into_iter()
+                        .flat_map(|sentence| sentence.split(';'))
+                        .filter(|clause| {
+                            !has_whole_token(clause, "unaffected")
+                                && !has_whole_token(clause, "not affected")
+                        })
+                        .collect::<Vec<_>>()
+                        .join("\n"),
+                );
+                let routes: Vec<_> = route_names
+                    .iter()
+                    .filter(|(_, names)| names.iter().any(|name| has_whole_token(&scoped, name)))
+                    .map(|(id, _)| id.clone())
+                    .collect();
+                json!({"id": format!("{source}#{title}"), "title": title, "description": description, "routes": routes, "start_time": "1970-01-01T00:00:00Z"})
+            })
+            .collect(),
+    ))
 }
 
 /// Route headings establish scope independently of alternatives in their body.
@@ -392,6 +545,9 @@ fn decode_at(
     now_ms: i64,
     declarations: SourceDeclarations<'_>,
 ) -> Result<Value, io::Error> {
+    if !declarations.notice_sections.is_empty() {
+        return decode_notice_sections(html, source, route_names, declarations.notice_sections);
+    }
     if let Some(urls) = featured_urls(html, source)? {
         if !urls.is_empty() {
             return Err(io::Error::other("Service updates require detail pages"));
@@ -493,6 +649,7 @@ fn decode_notice_board(
     let SourceDeclarations {
         publication_reference,
         clear_statement_names,
+        ..
     } = declarations;
     if let Some(board) = transit_notice_board(html, source, route_names, time_zone)? {
         return Ok(board);
@@ -1728,6 +1885,16 @@ pub async fn scrape(
         .text()
         .await?;
     let now_ms = chrono::Utc::now().timestamp_millis();
+    if !declarations.notice_sections.is_empty() {
+        let document =
+            decode_notice_sections(&html, url, route_names, declarations.notice_sections)
+                .map_err(|_| crate::upstream::Failure::Decode)?;
+        return Ok(ScrapeOutcome {
+            bytes: Bytes::from(serde_json::to_vec(&document)?),
+            partial: false,
+            content_type: "application/json",
+        });
+    }
     if super::municipal_news::decode(&html, url, now_ms, time_zone)?.is_some() {
         return super::municipal_news::scrape(client, &html, url, now_ms, time_zone).await;
     }
@@ -2373,6 +2540,9 @@ mod tests {
                     .unwrap_or(json!([])),
             )
             .unwrap();
+            let notice_sections: Vec<String> =
+                serde_json::from_value(entry.get("noticeSections").cloned().unwrap_or(json!([])))
+                    .unwrap();
             let result = decode_at(
                 entry["html"].as_str().unwrap(),
                 "https://example.test/board",
@@ -2390,6 +2560,7 @@ mod tests {
                 SourceDeclarations {
                     publication_reference: publication_reference.as_ref(),
                     clear_statement_names: &clear_statement_names,
+                    notice_sections: &notice_sections,
                 },
             );
             if entry["error"] == true {

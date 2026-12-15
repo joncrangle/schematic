@@ -2115,6 +2115,101 @@
           "targets": [{ "stopId": "Pine Junction Station", "publishedStopLabel": true }]
         }
       ]
+    },
+    {
+      "name": "reads only the declared sections of a mixed page, without routes called unaffected",
+      "noticeSections": [
+        "Route Change",
+        "Fare Change"
+      ],
+      "routeNames": {
+        "9": [
+          "Route 9"
+        ],
+        "31": [
+          "Route 31"
+        ],
+        "32": [
+          "Route 32"
+        ],
+        "40": [
+          "Route 40"
+        ]
+      },
+      "html": "<main><ul><li><a href=\"/detours\">Detour Information</a></li><li><a href=\"/31\">31 - Cedar (ENDS MAY 1)</a></li></ul><h2>Two changes are coming</h2><div><h3>Route Change - Route 40 Orchard</h3><p><strong>Beginning May 3</strong>, Route 40 Orchard will run.</p><p>It will replace Routes 31 and 32. All other routes, including Route 9 (Harbor), are unaffected by this change.</p><h4>Weekday service</h4><ul><li>Begins at 7am</li></ul><h3>Fare Change</h3><p>A day pass will cost $3.</p><p>Questions? Email <a href=\"/cdn-cgi/l/email-protection\" class=\"__cf_email__\" data-cfemail=\"00\">[email&#160;protected]</a>.</p><h3>Detour policy</h3><p>Any road closure may cause a detour on Route 9.</p></div><div><p>Service alerts for Route 9 are posted on social media.</p></div></main>",
+      "notices": [
+        {
+          "title": "Route Change - Route 40 Orchard",
+          "description": "Beginning May 3, Route 40 Orchard will run.\nIt will replace Routes 31 and 32. All other routes, including Route 9 (Harbor), are unaffected by this change.\nWeekday service\nBegins at 7am",
+          "routeIds": [
+            "31",
+            "32",
+            "40"
+          ]
+        },
+        {
+          "title": "Fare Change",
+          "description": "A day pass will cost $3.\nQuestions? Email [email address](https://example.test/board#)."
+        }
+      ]
+    },
+    {
+      "name": "ends a declared section at its container and keeps a route named beside an unaffected clause",
+      "noticeSections": [
+        "Route Change",
+        "Fare Change"
+      ],
+      "routeNames": {
+        "9": [
+          "Route 9"
+        ],
+        "31": [
+          "Route 31"
+        ],
+        "32": [
+          "Route 32"
+        ],
+        "40": [
+          "Route 40"
+        ]
+      },
+      "html": "<main><div><h3>Route Change: stops</h3><p>Route 31 moves to Elm; Route 32 is not affected.</p></div><div><p>Route 9 riders may request a detour.</p></div></main>",
+      "notices": [
+        {
+          "title": "Route Change: stops",
+          "description": "Route 31 moves to Elm; Route 32 is not affected.",
+          "routeIds": [
+            "31"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fails a page on which no declared section heading remains",
+      "noticeSections": [
+        "Route Change",
+        "Fare Change"
+      ],
+      "html": "<main><ul><li>Detour Information</li></ul><h3>Route Changer</h3><p>Plan a trip.</p><h3>Detour policy</h3><p>A road closure may cause a detour.</p></main>",
+      "error": true
+    },
+    {
+      "name": "fails a declared section whose body moved out of its container",
+      "noticeSections": [
+        "Route Change",
+        "Fare Change"
+      ],
+      "html": "<main><div><h3>Route Change</h3></div><div><p>Route 31 moves to Elm.</p></div></main>",
+      "error": true
+    },
+    {
+      "name": "fails declared sections on a page cut off before the main content closes",
+      "noticeSections": [
+        "Route Change",
+        "Fare Change"
+      ],
+      "html": "<main><h3>Fare Change</h3><p>A day pass will cost $3.</p><h3>Route Change</h3><p>Route 31",
+      "error": true
     }
   ]
 }

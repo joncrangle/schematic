@@ -484,6 +484,15 @@ so link lists and booking steps don't become notices.
 - `routeNames` maps canonical route IDs to the operator's names, such as
   `{"8": ["Community Bus"]}`. Whole-name matches set scope without mistaking
   street numbers for routes. Include legacy names only when verified.
+- **Named sections.** `noticeSections`, such as `["Route Change", "Fare Change"]`,
+  reads a page that mixes announcements with navigation and standing policies.
+  Only a heading that is one of the names, or starts with one before a dash or
+  colon, becomes a notice, and every other reading of the page is off. Its body
+  runs to the next heading of the same level or the end of its container. A
+  clause calling a route `unaffected` or `not affected` doesn't scope the notice
+  to that route. A page with no declared heading, or a declared heading with no
+  body, fails the read, so declare `coverage: "partial"`: unnamed headings are
+  never read.
 - **Date-led boards.** Date paragraphs followed by `h4` headings, as on Ontario
   Northland's Service updates board, also work. The stated date is the start;
   date-only postings use UTC. List items and table rows are kept. A dated

@@ -704,6 +704,13 @@ export const AlertSourceSchema = Schema.Union([
      * else, such as one time window or mode, stays unconfirmed.
      */
     clearStatementNames: Schema.optional(NonEmptyStringArraySchema),
+    /**
+     * Heading names that open the only notices on a page of navigation and standing
+     * policy. A heading matches the whole name, or the name before a dash or colon.
+     */
+    noticeSections: Schema.optional(
+      Schema.Array(NonBlankStringSchema).check(Schema.isMinLength(1)),
+    ),
     /** Bounded override for complete boards that fit the agency's Workers subrequest budget. */
     cloudflareMaxCrawlPages: Schema.optional(
       Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })),
@@ -733,6 +740,8 @@ export const AlertSourceSchema = Schema.Union([
         return { path: ["publicationReference"], issue: "requires heading-service-notices" };
       if (source.clearStatementNames !== undefined && source.parser !== "heading-service-notices")
         return { path: ["clearStatementNames"], issue: "requires heading-service-notices" };
+      if (source.noticeSections !== undefined && source.parser !== "heading-service-notices")
+        return { path: ["noticeSections"], issue: "requires heading-service-notices" };
       if (
         source.routeNames !== undefined &&
         ![
