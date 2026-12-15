@@ -1308,6 +1308,26 @@
     }
   },
   {
+    "id": "amtrak-mta-flint-flint",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Flint Amtrak Station",
+        "feedStopIds": [
+          "FLN"
+        ]
+      },
+      {
+        "agencyId": "mta-flint",
+        "stationName": "Amtrak/Bus Station",
+        "stationId": "amtrak-bus-station",
+        "feedStopIds": [
+          "198"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-path-newark",
     "endpoints": [
       {

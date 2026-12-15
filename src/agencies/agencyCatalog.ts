@@ -334,6 +334,8 @@ import calabasasTransitManifestRaw from "./us/ca/calabasas-transit/manifest.json
 import calabasasTransitSchematicRaw from "./us/ca/calabasas-transit/schematic.json";
 import westHollywoodCitylineManifestRaw from "./us/ca/west-hollywood-cityline/manifest.json";
 import westHollywoodCitylineSchematicRaw from "./us/ca/west-hollywood-cityline/schematic.json";
+import uclaBruinbusManifestRaw from "./us/ca/ucla-bruinbus/manifest.json";
+import uclaBruinbusSchematicRaw from "./us/ca/ucla-bruinbus/schematic.json";
 import torranceTransitManifestRaw from "./us/ca/torrance-transit/manifest.json";
 import torranceTransitSchematicRaw from "./us/ca/torrance-transit/schematic.json";
 import fairfaxConnectorManifestRaw from "./us/va/fairfax-connector/manifest.json";
@@ -380,6 +382,8 @@ import citiesAreaTransitManifestRaw from "./us/nd/cities-area-transit/manifest.j
 import citiesAreaTransitSchematicRaw from "./us/nd/cities-area-transit/schematic.json";
 import philomathConnectionManifestRaw from "./us/or/philomath-connection/manifest.json";
 import philomathConnectionSchematicRaw from "./us/or/philomath-connection/schematic.json";
+import mtaFlintManifestRaw from "./us/mi/mta-flint/manifest.json";
+import mtaFlintSchematicRaw from "./us/mi/mta-flint/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -575,6 +579,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(culverCitybusManifestRaw, culverCitybusSchematicRaw),
   lazyDefinition(calabasasTransitManifestRaw, calabasasTransitSchematicRaw),
   lazyDefinition(westHollywoodCitylineManifestRaw, westHollywoodCitylineSchematicRaw),
+  lazyDefinition(uclaBruinbusManifestRaw, uclaBruinbusSchematicRaw),
   lazyDefinition(torranceTransitManifestRaw, torranceTransitSchematicRaw),
   lazyDefinition(fairfaxConnectorManifestRaw, fairfaxConnectorSchematicRaw),
   lazyDefinition(samtransManifestRaw, samtransSchematicRaw),
@@ -601,4 +606,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(citiesAreaTransitManifestRaw, citiesAreaTransitSchematicRaw),
   lazyDefinition(rftaManifestRaw, rftaSchematicRaw),
   lazyDefinition(philomathConnectionManifestRaw, philomathConnectionSchematicRaw),
+  lazyDefinition(mtaFlintManifestRaw, mtaFlintSchematicRaw),
 ];

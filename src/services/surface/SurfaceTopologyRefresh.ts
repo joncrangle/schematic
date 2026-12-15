@@ -1,3 +1,4 @@
+import { upstreamFetch } from "~/infrastructure/http/upstreamFetch";
 import * as Effect from "effect/Effect";
 import { allProviders, type AgencyProvider } from "~/agencies";
 import {
@@ -120,7 +121,7 @@ export async function refreshScheduledTopologies(
       if (!isCurrent()) return;
       const source = createServerAgencyRuntime(provider, {
         d1,
-        fetch: dependencies.fetch ?? globalThis.fetch,
+        fetch: dependencies.fetch ?? upstreamFetch,
         now: () => scheduledTime,
       }).getTopologySource();
       if (!(await Effect.runPromise(source.shouldRefreshTopology()))) return "skipped";

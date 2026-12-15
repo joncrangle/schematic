@@ -26,7 +26,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `station_timetables`   | Hub departure and arrival boards; see [station timetables](#station-timetables)                                        |
 | `ferry_sailing_boards` | Per-terminal JSON sailing boards; see [ferry sailing boards](#ferry-sailing-boards)                                    |
 | `passio_boards`        | PassioGo per-stop boards beside GTFS-RT vehicles; see [Passio stop boards](#passio-stop-boards)                        |
-| `cadavl_swiv`          | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                       |
+| `cadavl_swiv`          | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                      |
 
 `pollIntervalSeconds` records the publisher's intended cadence. It never
 permits polling faster than the publisher allows. `unreliableVehicleFields`
@@ -37,6 +37,15 @@ and `networkDocumentFeed` assigns every known kind to a path. Wire vehicle and
 station dispatch in `genericGtfsRealtimeSource.ts` and
 `genericStationsSource.ts`, including feed-only interchange callers, before
 registering a kind.
+
+## Feeds on a bare IP address
+
+Cloudflare Workers' `fetch()` refuses any URL whose host is an IP address,
+answering `403 error code: 1003` without contacting the operator. Server code
+fetches operator sources through `upstreamFetch`, which sends plain-HTTP IPv4
+GETs over a TCP socket on Workers. HTTPS on an IP address and IPv6 literals are
+not covered and will fail there. A feed that works self-hosted or in local dev
+has not proved this path; check it on a deployed Worker.
 
 ## PascalCase GTFS-RT JSON
 

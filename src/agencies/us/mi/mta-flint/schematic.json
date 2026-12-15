@@ -1,0 +1,750 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1350,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 North Saginaw",
+      "color": "#FFC425",
+      "points": [
+        {
+          "x": 800,
+          "y": 650
+        },
+        {
+          "x": 800,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 M L King",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 800,
+          "y": 650
+        },
+        {
+          "x": 650,
+          "y": 500
+        },
+        {
+          "x": 650,
+          "y": 380
+        },
+        {
+          "x": 540,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Miller-Linden",
+      "color": "#5C2383",
+      "points": [
+        {
+          "x": 800,
+          "y": 650
+        },
+        {
+          "x": 470,
+          "y": 980
+        },
+        {
+          "x": 330,
+          "y": 980
+        },
+        {
+          "x": 330,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 South Saginaw",
+      "color": "#11845D",
+      "points": [
+        {
+          "x": 800,
+          "y": 650
+        },
+        {
+          "x": 930,
+          "y": 780
+        },
+        {
+          "x": 930,
+          "y": 900
+        },
+        {
+          "x": 1030,
+          "y": 1000
+        },
+        {
+          "x": 1030,
+          "y": 1200
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10 Richfield",
+      "color": "#C26014",
+      "points": [
+        {
+          "x": 800,
+          "y": 650
+        },
+        {
+          "x": 1130,
+          "y": 650
+        },
+        {
+          "x": 1200,
+          "y": 580
+        },
+        {
+          "x": 1200,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "11 Fenton Road",
+      "color": "#094B98",
+      "points": [
+        {
+          "x": 800,
+          "y": 650
+        },
+        {
+          "x": 800,
+          "y": 1050
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 Beecher-Corunna",
+      "color": "#F37F19",
+      "points": [
+        {
+          "x": 800,
+          "y": 650
+        },
+        {
+          "x": 470,
+          "y": 650
+        },
+        {
+          "x": 360,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "13 Crosstown",
+      "color": "#EC5B69",
+      "points": [
+        {
+          "x": 280,
+          "y": 380
+        },
+        {
+          "x": 880,
+          "y": 380
+        },
+        {
+          "x": 1040,
+          "y": 540
+        },
+        {
+          "x": 1340,
+          "y": 540
+        },
+        {
+          "x": 1340,
+          "y": 780
+        },
+        {
+          "x": 1220,
+          "y": 900
+        },
+        {
+          "x": 1100,
+          "y": 900
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mta-transfer-center",
+      "name": "MTA Transfer Center",
+      "x": 800,
+      "y": 650,
+      "lines": ["1", "2", "3", "8", "10", "11", "12"],
+      "label": {
+        "x": 826,
+        "y": 575,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "saginaw-frances",
+      "name": "Saginaw & Frances",
+      "x": 800,
+      "y": 150,
+      "lines": ["1"],
+      "label": {
+        "x": 800,
+        "y": 115,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "saginaw-pierson",
+      "name": "Saginaw & Pierson",
+      "x": 800,
+      "y": 380,
+      "lines": ["1", "13"],
+      "label": {
+        "x": 825,
+        "y": 338,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "obrien-coldwater",
+      "name": "O'Brien & Coldwater",
+      "x": 540,
+      "y": 270,
+      "lines": ["2"],
+      "label": {
+        "x": 540,
+        "y": 235,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mlk-pierson",
+      "name": "MLK & Pierson",
+      "x": 650,
+      "y": 380,
+      "lines": ["2", "13"],
+      "label": {
+        "x": 628,
+        "y": 422,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pierson-rd-aldi",
+      "name": "Pierson Rd Aldi",
+      "x": 280,
+      "y": 380,
+      "lines": ["13"],
+      "label": {
+        "x": 280,
+        "y": 345,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "burton-meijer",
+      "name": "Burton Meijer",
+      "x": 1100,
+      "y": 900,
+      "lines": ["13"],
+      "label": {
+        "x": 1110,
+        "y": 938,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "amtrak-bus-station",
+      "name": "Amtrak/Bus Station",
+      "x": 930,
+      "y": 650,
+      "lines": ["10"],
+      "label": {
+        "x": 950,
+        "y": 688,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "courtland-center",
+      "name": "Courtland Center",
+      "x": 1080,
+      "y": 650,
+      "lines": ["10"],
+      "label": {
+        "x": 1070,
+        "y": 615,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "richfield-mince-manor",
+      "name": "Richfield & Mince Manor",
+      "x": 1200,
+      "y": 450,
+      "lines": ["10"],
+      "label": {
+        "x": 1200,
+        "y": 415,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "saginaw-dort",
+      "name": "Saginaw & Dort",
+      "x": 1030,
+      "y": 1050,
+      "lines": ["8"],
+      "label": {
+        "x": 1058,
+        "y": 1054,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "genesys-health-park",
+      "name": "Genesys Health Park",
+      "x": 1030,
+      "y": 1200,
+      "lines": ["8"],
+      "label": {
+        "x": 1030,
+        "y": 1238,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "baker-college",
+      "name": "Baker College",
+      "x": 800,
+      "y": 900,
+      "lines": ["11"],
+      "label": {
+        "x": 772,
+        "y": 904,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kings-lane-apts",
+      "name": "Kings Lane Apts",
+      "x": 800,
+      "y": 1050,
+      "lines": ["11"],
+      "label": {
+        "x": 800,
+        "y": 1088,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "linden-miller",
+      "name": "Linden & Miller",
+      "x": 410,
+      "y": 980,
+      "lines": ["3"],
+      "label": {
+        "x": 430,
+        "y": 1018,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "corunna-sams-club",
+      "name": "Corunna Rd Sam's Club",
+      "x": 330,
+      "y": 840,
+      "lines": ["3"],
+      "label": {
+        "x": 330,
+        "y": 805,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ballenger-beecher",
+      "name": "Ballenger & Beecher",
+      "x": 520,
+      "y": 650,
+      "lines": ["12"],
+      "label": {
+        "x": 520,
+        "y": 615,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mill-rd-apts",
+      "name": "Mill Rd Apts",
+      "x": 360,
+      "y": 540,
+      "lines": ["12"],
+      "label": {
+        "x": 360,
+        "y": 505,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["mta-transfer-center", "saginaw-pierson", "saginaw-frances"],
+    "2": ["mta-transfer-center", "mlk-pierson", "obrien-coldwater"],
+    "3": ["mta-transfer-center", "linden-miller", "corunna-sams-club"],
+    "8": ["mta-transfer-center", "saginaw-dort", "genesys-health-park"],
+    "10": [
+      "mta-transfer-center",
+      "amtrak-bus-station",
+      "courtland-center",
+      "richfield-mince-manor"
+    ],
+    "11": ["mta-transfer-center", "baker-college", "kings-lane-apts"],
+    "12": ["mta-transfer-center", "ballenger-beecher", "mill-rd-apts"],
+    "13": ["pierson-rd-aldi", "mlk-pierson", "saginaw-pierson", "burton-meijer"]
+  },
+  "stationAliases": {
+    "id:1264": "mta-transfer-center",
+    "id:1265": "mta-transfer-center",
+    "id:1080": "mta-transfer-center",
+    "id:1290": "mta-transfer-center",
+    "id:1060": "saginaw-frances",
+    "id:2": "saginaw-pierson",
+    "id:9": "saginaw-pierson",
+    "id:58": "saginaw-pierson",
+    "id:104": "saginaw-pierson",
+    "id:398": "obrien-coldwater",
+    "id:3": "mlk-pierson",
+    "id:8": "mlk-pierson",
+    "id:380": "mlk-pierson",
+    "id:416": "mlk-pierson",
+    "id:535": "pierson-rd-aldi",
+    "id:980": "burton-meijer",
+    "id:979": "burton-meijer",
+    "id:198": "amtrak-bus-station",
+    "id:141": "courtland-center",
+    "id:200": "courtland-center",
+    "id:157": "richfield-mince-manor",
+    "id:900": "saginaw-dort",
+    "id:1344": "saginaw-dort",
+    "id:882": "genesys-health-park",
+    "id:231": "baker-college",
+    "id:1137": "baker-college",
+    "id:1130": "kings-lane-apts",
+    "id:1205": "linden-miller",
+    "id:469": "linden-miller",
+    "id:475": "corunna-sams-club",
+    "id:360": "ballenger-beecher",
+    "id:310": "ballenger-beecher",
+    "id:356": "mill-rd-apts"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 767,
+      "y": 250,
+      "color": "#FFC425",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 685,
+      "y": 458,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 611,
+      "y": 791,
+      "color": "#5C2383",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 964,
+      "y": 832,
+      "color": "#11845D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1167,
+      "y": 487,
+      "color": "#C26014",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 834,
+      "y": 790,
+      "color": "#094B98",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 645,
+      "y": 684,
+      "color": "#F37F19",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 450,
+      "y": 346,
+      "color": "#EC5B69",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 150,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 1270
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -83.7856,
+    "refLonEast": -83.6311,
+    "refXWest": 280,
+    "refXEast": 1100,
+    "refLatNorth": 43.134,
+    "refLatSouth": 42.8928,
+    "refYNorth": 150,
+    "refYSouth": 1200
+  },
+  "stationIndex": [
+    {
+      "id": "198",
+      "schematicId": "amtrak-bus-station",
+      "name": "Amtrak/Bus Station",
+      "lat": 43.015296,
+      "lon": -83.651495,
+      "lines": ["10"],
+      "platformIds": ["198"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "baker-college",
+      "schematicId": "baker-college",
+      "name": "Baker College",
+      "lat": 42.973894,
+      "lon": -83.696457,
+      "lines": ["11"],
+      "platformIds": ["1137", "231"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "ballenger-beecher",
+      "schematicId": "ballenger-beecher",
+      "name": "Ballenger & Beecher",
+      "lat": 43.0127,
+      "lon": -83.733625,
+      "lines": ["12"],
+      "platformIds": ["310", "360"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "burton-meijer",
+      "schematicId": "burton-meijer",
+      "name": "Burton Meijer",
+      "lat": 42.991844,
+      "lon": -83.628987,
+      "lines": ["13"],
+      "platformIds": ["979", "980"],
+      "departureRouteIds": ["13", "9"]
+    },
+    {
+      "id": "475",
+      "schematicId": "corunna-sams-club",
+      "name": "Corunna Rd Sam's Club",
+      "lat": 43.000725,
+      "lon": -83.767783,
+      "lines": ["3"],
+      "platformIds": ["475"],
+      "departureRouteIds": ["3", "3A"]
+    },
+    {
+      "id": "courtland-center",
+      "schematicId": "courtland-center",
+      "name": "Courtland Center",
+      "lat": 43.018641,
+      "lon": -83.630923,
+      "lines": ["10"],
+      "platformIds": ["141", "200"],
+      "departureRouteIds": ["10", "15"]
+    },
+    {
+      "id": "882",
+      "schematicId": "genesys-health-park",
+      "name": "Genesys Health Park",
+      "lat": 42.892758,
+      "lon": -83.64137,
+      "lines": ["8"],
+      "platformIds": ["882"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "1130",
+      "schematicId": "kings-lane-apts",
+      "name": "Kings Lane Apts",
+      "lat": 42.981316,
+      "lon": -83.689225,
+      "lines": ["11"],
+      "platformIds": ["1130"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "linden-miller",
+      "schematicId": "linden-miller",
+      "name": "Linden & Miller",
+      "lat": 42.977402,
+      "lon": -83.772161,
+      "lines": ["3"],
+      "platformIds": ["1205", "469"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "356",
+      "schematicId": "mill-rd-apts",
+      "name": "Mill Rd Apts",
+      "lat": 43.030057,
+      "lon": -83.762093,
+      "lines": ["12"],
+      "platformIds": ["356"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "mlk-pierson",
+      "schematicId": "mlk-pierson",
+      "name": "MLK & Pierson",
+      "lat": 43.061095,
+      "lon": -83.704569,
+      "lines": ["13", "2"],
+      "platformIds": ["3", "380", "416", "8"],
+      "departureRouteIds": ["13", "2"]
+    },
+    {
+      "id": "-1080",
+      "schematicId": "mta-transfer-center",
+      "name": "MTA Transfer Center",
+      "lat": 43.015621,
+      "lon": -83.687726,
+      "lines": ["1", "10", "11", "12", "2", "3", "8"],
+      "platformIds": ["1080", "1264", "1265", "1290"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "4-5",
+        "5",
+        "502",
+        "504",
+        "505",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "398",
+      "schematicId": "obrien-coldwater",
+      "name": "O'Brien & Coldwater",
+      "lat": 43.090053,
+      "lon": -83.72099,
+      "lines": ["2"],
+      "platformIds": ["398"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "535",
+      "schematicId": "pierson-rd-aldi",
+      "name": "Pierson Rd Aldi",
+      "lat": 43.061357,
+      "lon": -83.785639,
+      "lines": ["13"],
+      "platformIds": ["535"],
+      "departureRouteIds": ["13", "3A"]
+    },
+    {
+      "id": "157",
+      "schematicId": "richfield-mince-manor",
+      "name": "Richfield & Mince Manor",
+      "lat": 43.050946,
+      "lon": -83.638157,
+      "lines": ["10"],
+      "platformIds": ["157"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "saginaw-dort",
+      "schematicId": "saginaw-dort",
+      "name": "Saginaw & Dort",
+      "lat": 42.945463,
+      "lon": -83.652869,
+      "lines": ["8"],
+      "platformIds": ["1344", "900"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "1060",
+      "schematicId": "saginaw-frances",
+      "name": "Saginaw & Frances",
+      "lat": 43.133952,
+      "lon": -83.694813,
+      "lines": ["1"],
+      "platformIds": ["1060"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "saginaw-pierson",
+      "schematicId": "saginaw-pierson",
+      "name": "Saginaw & Pierson",
+      "lat": 43.061213,
+      "lon": -83.694057,
+      "lines": ["1", "13"],
+      "platformIds": ["104", "2", "58", "9"],
+      "departureRouteIds": ["1", "13"]
+    }
+  ]
+}
