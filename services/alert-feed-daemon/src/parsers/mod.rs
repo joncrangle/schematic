@@ -4,6 +4,7 @@ pub mod cms_collapsible_notices;
 pub mod connexionz_service_alerts;
 pub mod connexionz_service_calendar;
 pub mod current_advisory_accordion;
+pub mod elementor_accordion_notices;
 pub mod elementor_post_loop;
 pub mod generic_json;
 pub mod ghd_news;

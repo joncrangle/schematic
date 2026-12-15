@@ -796,6 +796,29 @@ also declare [`partialOnFailure` and `retireWhileFailed`](#agency-level-coverage
 so that archiving the last current card doesn't stop the feed's pushes or its
 repeats. The daemon takes no parser options.
 
+### `elementor-accordion-notices`
+
+Reads a WordPress Elementor accordion widget used as a bulletin board. Each
+`.elementor-accordion-item` becomes one notice, from its `.elementor-tab-title`
+and the text of its `.elementor-tab-content`; a body holding only media is titled
+and links to the page. Text outside the items is not read, and neither is any
+other accordion markup, such as Elementor's nested accordion, so verify that the
+page holds one board and nothing else in an accordion.
+
+No wording is read for route scope, stop scope, dates or impact, so a listed
+bulletin stays until the operator removes it. Every notice carries no routes,
+sends `stopScoped: false`, has no start or end, carries `UNKNOWN_EFFECT` and has
+the category `elementor-accordion-notices`. Rate it with rules matching
+`sourceField: "category"`. Boards like this keep months of past bulletins, so a
+severe category rating would suspend the map for a closure long over: rate the
+category as information and raise wording that states a current loss.
+
+Every read is partial, so declare `coverage: "partial"`, and beside a machine
+feed also [`partialOnFailure` and `retireWhileFailed`](#agency-level-coverage). A
+page without items, an item without exactly one title and body, an empty title or
+body, or a page without its closing tag fails. The daemon takes no parser
+options.
+
 ### `drupal-alert-list`
 
 Reads a Drupal alerts page with one `main`: every `ul.alert-list` row, plus any
