@@ -809,6 +809,17 @@
       },
       "tripBuckets": 4
     },
+    "laketran": {
+      "sourceHash": "1fde7f49902e97610445003ae6e5e15f8672d67b82c3784df99f82fb42a8e93b",
+      "generation": "0c1671d13e2b29fd816a9dfef15b52ae22f5b1d3d73161589b7527703698f593",
+      "trips": {
+        "0": {
+          "hash": "4b611bed14f3048735a4125d15c0f2e50d544d255416e05248d69163a8bb326a",
+          "bytes": 22480
+        }
+      },
+      "tripBuckets": 1
+    },
     "lethbridge": {
       "sourceHash": "95f98cae3f1f13ebc92ae8c30d9034cec5eeb86af103621e86f85f670deff7f9",
       "generation": "dd3cc0e1a253e24cc2ccc3283ec6e57628ef449db23408d04637a57ec111f234",
