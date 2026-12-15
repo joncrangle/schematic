@@ -11,6 +11,7 @@ import {
 } from "./transitNoticeEnvelopes";
 import { normalizeRenderedAdvisoryBoard } from "./renderedAdvisoryBoard";
 import { normalizeSimplifyTransitAlerts } from "./simplifyTransitAlerts";
+import { normalizeTripshotRiderNotices } from "./tripshotRiderNotices";
 import * as Schema from "effect/Schema";
 import type { JsonAlertParser } from "~/agencies/types";
 
@@ -206,6 +207,7 @@ export function normalizeVendorJsonAlerts(
   if (parser === "rendered-advisory-board") return normalizeRenderedAdvisoryBoard(payload);
   if (parser === "hubup-service-alerts") return normalizeHubupAlerts(payload);
   if (parser === "simplify-transit-alerts") return normalizeSimplifyTransitAlerts(payload);
+  if (parser === "tripshot-rider-notices") return normalizeTripshotRiderNotices(payload);
   if (parser === "transloc-messages") {
     const records = Schema.decodeUnknownSync(
       Schema.Array(

@@ -357,6 +357,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("i3-service-status"),
   Schema.Literal("mapstrat-broadcast"),
   Schema.Literal("transloc-messages"),
+  Schema.Literal("tripshot-rider-notices"),
   Schema.Literal("hubup-service-alerts"),
   Schema.Literal("simplify-transit-alerts"),
   Schema.Literal("eum-search-advisories"),

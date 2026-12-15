@@ -39,7 +39,7 @@
       }
     ],
     "defaultColor": "#FF0000",
-    "defaultTextColor": "#FFFFFF"
+    "defaultTextColor": "#000000"
   },
   "realtime": {
     "feeds": [
@@ -56,18 +56,16 @@
         "format": "protobuf",
         "pollIntervalSeconds": 30,
         "tripDirectionSource": "static",
-        "scheduleOnlyPredictions": "drop"
+        "scheduleOnlyPredictions": "drop-untracked"
       }
     ]
   },
   "alerts": [
     {
-      "type": "gtfs-rt",
-      "url": "https://calabasas.tripshot.com/v1/gtfs/realtime/alert?regionId=ca558ddc-d7f2-4b48-9cac-deea1134f820",
-      "format": "protobuf",
+      "type": "json",
+      "parser": "tripshot-rider-notices",
+      "url": "https://calabasas.tripshot.com/u/riderNotices",
       "language": "en",
-      "emptyIsStale": true,
-      "defaultEffect": "UNKNOWN_EFFECT",
       "pollIntervalSeconds": 120
     }
   ],
@@ -86,9 +84,40 @@
     },
     "rules": [
       {
+        "priority": 100,
+        "raisesOnly": true,
+        "match": {
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "cancelled",
+            "canceled",
+            "not operating",
+            "not running",
+            "will not operate",
+            "will not run"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
         "priority": 10,
         "match": {
-          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT", "DETOUR", "ADDITIONAL_SERVICE"]
+          "effects": ["UNKNOWN_EFFECT"]
         },
         "result": {
           "kind": "delay",

@@ -8,20 +8,52 @@
       "color": "#FF0000",
       "points": [
         {
-          "x": 500,
-          "y": 260
+          "x": 520,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 380,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 680
+        },
+        {
+          "x": 520,
+          "y": 820
         },
         {
           "x": 680,
-          "y": 260
+          "y": 660
+        },
+        {
+          "x": 680,
+          "y": 540
         },
         {
           "x": 780,
-          "y": 360
+          "y": 440
         },
         {
           "x": 1180,
-          "y": 360
+          "y": 440
+        },
+        {
+          "x": 1340,
+          "y": 600
+        },
+        {
+          "x": 1420,
+          "y": 600
+        },
+        {
+          "x": 1260,
+          "y": 760
         }
       ]
     },
@@ -31,12 +63,28 @@
       "color": "#F7B6D2",
       "points": [
         {
-          "x": 500,
-          "y": 740
+          "x": 520,
+          "y": 100
         },
         {
-          "x": 500,
-          "y": 80
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 380,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 680
+        },
+        {
+          "x": 520,
+          "y": 820
+        },
+        {
+          "x": 520,
+          "y": 640
         }
       ]
     },
@@ -47,19 +95,19 @@
       "points": [
         {
           "x": 980,
-          "y": 360
+          "y": 440
         },
         {
           "x": 1420,
-          "y": 360
+          "y": 440
         },
         {
           "x": 1580,
-          "y": 360
+          "y": 440
         },
         {
           "x": 1420,
-          "y": 520
+          "y": 600
         }
       ]
     },
@@ -70,15 +118,15 @@
       "points": [
         {
           "x": 1260,
-          "y": 680
+          "y": 760
         },
         {
           "x": 1420,
-          "y": 520
+          "y": 600
         },
         {
           "x": 1420,
-          "y": 360
+          "y": 440
         }
       ]
     },
@@ -88,32 +136,40 @@
       "color": "#E38C1D",
       "points": [
         {
-          "x": 680,
-          "y": 740
+          "x": 520,
+          "y": 640
         },
         {
-          "x": 680,
-          "y": 260
+          "x": 380,
+          "y": 500
         },
         {
-          "x": 820,
-          "y": 120
+          "x": 380,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 100
+        },
+        {
+          "x": 520,
+          "y": 240
         },
         {
           "x": 1260,
-          "y": 120
+          "y": 240
         },
         {
           "x": 1340,
-          "y": 200
+          "y": 320
         },
         {
           "x": 1340,
-          "y": 440
+          "y": 520
         },
         {
           "x": 1420,
-          "y": 520
+          "y": 600
         }
       ]
     }
@@ -122,12 +178,12 @@
     {
       "id": "alizia",
       "name": "Alizia Canyon",
-      "x": 500,
-      "y": 80,
-      "lines": ["2"],
+      "x": 520,
+      "y": 100,
+      "lines": ["2", "5"],
       "label": {
-        "x": 525,
-        "y": 80,
+        "x": 545,
+        "y": 100,
         "anchor": "start"
       },
       "terminal": true
@@ -135,62 +191,62 @@
     {
       "id": "parkmor",
       "name": "Las Virgenes & Parkmor",
-      "x": 500,
-      "y": 260,
+      "x": 520,
+      "y": 360,
       "lines": ["1", "2"],
       "label": {
-        "x": 475,
-        "y": 260,
-        "anchor": "end"
+        "x": 545,
+        "y": 360,
+        "anchor": "start"
       },
       "terminal": true
     },
     {
       "id": "community-center",
       "name": "Calabasas Community Center",
-      "x": 500,
-      "y": 500,
-      "lines": ["2"],
+      "x": 380,
+      "y": 680,
+      "lines": ["1", "2"],
       "label": {
-        "x": 475,
-        "y": 500,
+        "x": 355,
+        "y": 680,
         "anchor": "end"
       }
     },
     {
       "id": "ac-wright",
       "name": "A.E. Wright Middle School",
-      "x": 500,
-      "y": 740,
-      "lines": ["2"],
+      "x": 520,
+      "y": 820,
+      "lines": ["1", "2"],
       "label": {
-        "x": 475,
-        "y": 740,
-        "anchor": "end"
+        "x": 520,
+        "y": 858,
+        "anchor": "middle"
       },
       "terminal": true
     },
     {
       "id": "thousand-oaks",
       "name": "Thousand Oaks Blvd",
-      "x": 680,
-      "y": 260,
-      "lines": ["1", "5"],
+      "x": 520,
+      "y": 240,
+      "lines": ["1", "2", "5"],
       "label": {
-        "x": 705,
-        "y": 260,
+        "x": 548,
+        "y": 282,
         "anchor": "start"
       }
     },
     {
       "id": "metro",
       "name": "Agoura Road Metro",
-      "x": 780,
-      "y": 360,
+      "x": 680,
+      "y": 600,
       "lines": ["1"],
       "label": {
-        "x": 805,
-        "y": 405,
+        "x": 705,
+        "y": 600,
         "anchor": "start"
       }
     },
@@ -198,11 +254,11 @@
       "id": "oaks-gate",
       "name": "The Oaks Gate",
       "x": 980,
-      "y": 360,
+      "y": 440,
       "lines": ["1", "3"],
       "label": {
         "x": 980,
-        "y": 320,
+        "y": 400,
         "anchor": "middle"
       }
     },
@@ -210,7 +266,7 @@
       "id": "city-hall",
       "name": "City Hall",
       "x": 1180,
-      "y": 360,
+      "y": 440,
       "lines": ["1", "3"],
       "label": {
         "x": 1180,
@@ -222,12 +278,12 @@
     {
       "id": "willow-glen",
       "name": "Willow Glen",
-      "x": 680,
-      "y": 740,
-      "lines": ["5"],
+      "x": 520,
+      "y": 640,
+      "lines": ["2", "5"],
       "label": {
-        "x": 705,
-        "y": 740,
+        "x": 545,
+        "y": 612,
         "anchor": "start"
       },
       "terminal": true
@@ -235,24 +291,24 @@
     {
       "id": "parkville",
       "name": "Parkville & Grape Arbor",
-      "x": 680,
+      "x": 380,
       "y": 500,
-      "lines": ["5"],
+      "lines": ["1", "2", "5"],
       "label": {
-        "x": 705,
+        "x": 350,
         "y": 500,
-        "anchor": "start"
+        "anchor": "end"
       }
     },
     {
       "id": "liberty-bell",
       "name": "Liberty Bell",
       "x": 1420,
-      "y": 360,
+      "y": 440,
       "lines": ["3", "4"],
       "label": {
         "x": 1440,
-        "y": 320,
+        "y": 400,
         "anchor": "start"
       }
     },
@@ -260,11 +316,11 @@
       "id": "ac-stelle",
       "name": "A.C. Stelle MS",
       "x": 1580,
-      "y": 360,
+      "y": 440,
       "lines": ["3"],
       "label": {
         "x": 1605,
-        "y": 360,
+        "y": 440,
         "anchor": "start"
       }
     },
@@ -272,11 +328,11 @@
       "id": "calabasas-high",
       "name": "Calabasas High School",
       "x": 1420,
-      "y": 520,
-      "lines": ["3", "4", "5"],
+      "y": 600,
+      "lines": ["1", "3", "4", "5"],
       "label": {
-        "x": 1445,
-        "y": 545,
+        "x": 1450,
+        "y": 628,
         "anchor": "start"
       },
       "terminal": true
@@ -285,22 +341,41 @@
       "id": "condell",
       "name": "Condell Dr",
       "x": 1260,
-      "y": 680,
-      "lines": ["4"],
+      "y": 760,
+      "lines": ["1", "4"],
       "label": {
         "x": 1260,
-        "y": 715,
+        "y": 798,
         "anchor": "middle"
       },
       "terminal": true
     }
   ],
   "sequences": {
-    "1": ["parkmor", "thousand-oaks", "metro", "oaks-gate", "city-hall"],
-    "2": ["ac-wright", "community-center", "parkmor", "alizia"],
+    "1": [
+      "thousand-oaks",
+      "parkmor",
+      "parkville",
+      "community-center",
+      "ac-wright",
+      "metro",
+      "oaks-gate",
+      "city-hall",
+      "calabasas-high",
+      "condell"
+    ],
+    "2": [
+      "alizia",
+      "thousand-oaks",
+      "parkmor",
+      "parkville",
+      "community-center",
+      "ac-wright",
+      "willow-glen"
+    ],
     "3": ["oaks-gate", "city-hall", "liberty-bell", "ac-stelle", "calabasas-high"],
     "4": ["condell", "calabasas-high", "liberty-bell"],
-    "5": ["willow-glen", "parkville", "thousand-oaks", "calabasas-high"]
+    "5": ["willow-glen", "parkville", "alizia", "thousand-oaks", "calabasas-high"]
   },
   "stationAliases": {
     "Las Virgenes Rd & Parkmor Rd": "parkmor",
@@ -326,40 +401,40 @@
     {
       "line": "1",
       "num": "1",
-      "x": 590,
-      "y": 292,
+      "x": 754,
+      "y": 514,
       "color": "#FF0000",
-      "textColor": "#FFFFFF"
+      "textColor": "#000000"
     },
     {
       "line": "2",
       "num": "2",
-      "x": 466,
-      "y": 620,
+      "x": 486,
+      "y": 715,
       "color": "#F7B6D2",
       "textColor": "#000000"
     },
     {
       "line": "3",
       "num": "3",
-      "x": 1300,
-      "y": 394,
+      "x": 1526,
+      "y": 546,
       "color": "#1F77B4",
       "textColor": "#FFFFFF"
     },
     {
       "line": "4",
       "num": "4",
-      "x": 1363,
-      "y": 623,
+      "x": 1454,
+      "y": 512,
       "color": "#FCFF00",
       "textColor": "#000000"
     },
     {
       "line": "5",
       "num": "5",
-      "x": 1000,
-      "y": 85,
+      "x": 900,
+      "y": 206,
       "color": "#E38C1D",
       "textColor": "#000000"
     }
@@ -404,7 +479,7 @@
       "name": "A.E. Wright Middle School",
       "lat": 34.1325594027425,
       "lon": -118.703422927508,
-      "lines": ["2"],
+      "lines": ["1", "2"],
       "platformIds": ["177260", "177314"],
       "departureRouteIds": [
         "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1",
@@ -428,7 +503,7 @@
       "name": "Alizia Canyon",
       "lat": 34.1641148819529,
       "lon": -118.699698304135,
-      "lines": ["2"],
+      "lines": ["2", "5"],
       "platformIds": ["177308"],
       "departureRouteIds": [
         "5b211dac-adae-47f9-bbf7-fceb2eade7cb",
@@ -443,7 +518,7 @@
       "name": "Calabasas Community Center",
       "lat": 34.1369028834441,
       "lon": -118.713294874824,
-      "lines": ["2"],
+      "lines": ["1", "2"],
       "platformIds": ["177263"],
       "departureRouteIds": [
         "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1",
@@ -457,7 +532,7 @@
       "name": "Calabasas High School",
       "lat": 34.1376484092355,
       "lon": -118.627186261171,
-      "lines": ["3", "4", "5"],
+      "lines": ["1", "3", "4", "5"],
       "platformIds": ["177292", "177296", "177332"],
       "departureRouteIds": [
         "06bf73ca-bfb8-479d-9ddb-20e53a6b2ba4",
@@ -489,7 +564,7 @@
       "name": "Condell Dr",
       "lat": 34.1326707103535,
       "lon": -118.648052272274,
-      "lines": ["4"],
+      "lines": ["1", "4"],
       "platformIds": ["177293"],
       "departureRouteIds": [
         "3af5f868-4db2-4501-ba72-5b27f366cf16",
@@ -532,7 +607,7 @@
       "name": "Parkville & Grape Arbor",
       "lat": 34.142157011,
       "lon": -118.711296243,
-      "lines": ["5"],
+      "lines": ["1", "2", "5"],
       "platformIds": ["177267"],
       "departureRouteIds": [
         "5b211dac-adae-47f9-bbf7-fceb2eade7cb",
@@ -562,7 +637,7 @@
       "name": "Thousand Oaks Blvd",
       "lat": 34.159931182,
       "lon": -118.702420367,
-      "lines": ["1", "5"],
+      "lines": ["1", "2", "5"],
       "platformIds": ["177258", "177306"],
       "departureRouteIds": [
         "5b211dac-adae-47f9-bbf7-fceb2eade7cb",
@@ -578,7 +653,7 @@
       "name": "Willow Glen",
       "lat": 34.1360940393501,
       "lon": -118.702623222109,
-      "lines": ["5"],
+      "lines": ["2", "5"],
       "platformIds": ["177313"],
       "departureRouteIds": [
         "5b211dac-adae-47f9-bbf7-fceb2eade7cb",

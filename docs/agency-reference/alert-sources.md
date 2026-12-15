@@ -1331,6 +1331,21 @@ text trim JavaScript whitespace, including a byte order mark. The daemon has the
 same parser, selectable as `simplify-transit-alerts`, and shares the vendor JSON
 contract fixtures.
 
+## TripShot rider notices
+
+The `tripshot-rider-notices` JSON parser reads `/u/riderNotices` on a tenant's
+TripShot host, the list behind the service message banner in the operator's
+public rider app. The first line of each message is the title and the rest is
+the body. Notices carry no route, period or effect and set `stopScoped: false`,
+so declare interpretation rules. A verified empty list is a quiet board. A
+missing list, or a notice without an ID or readable message, fails the read.
+The daemon has the same parser.
+
+TripShot's GTFS-RT alert endpoints don't carry these messages. In particular,
+`/v1/gtfs/realtime/alert?regionId=…` answers with trip updates and vehicle
+positions, so it decodes as an alert feed that is always empty. Open the rider
+app before wiring a TripShot alert source.
+
 ## Incident messages and component notices
 
 `everbridge-messages` reads timestamped incident arrays with `ebid`,

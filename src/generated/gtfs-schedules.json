@@ -1,48 +1,6 @@
 {
   "version": 2,
   "agencies": {
-    "calabasas-transit": {
-      "sourceHash": "f5559589bfa3ea02349226d523b2bfb3d34f49faa8a42276107caf6b9e9a315f",
-      "serviceDates": {
-        "from": "20250820",
-        "to": "20270826"
-      },
-      "packs": [
-        {
-          "hash": "9468d52de59cf8bb237e0eefe0d7917eb8b260a49ec89bb5f8386823d7c62886",
-          "bytes": 13506
-        }
-      ],
-      "routes": {
-        "06bf73ca-bfb8-479d-9ddb-20e53a6b2ba4": [
-          0
-        ],
-        "3af5f868-4db2-4501-ba72-5b27f366cf16": [
-          0
-        ],
-        "5b211dac-adae-47f9-bbf7-fceb2eade7cb": [
-          0
-        ],
-        "693dfa0e-f9e8-4da2-baed-11883839351f": [
-          0
-        ],
-        "967a9e2b-bfaf-44f9-bfe6-da74cb33b8d1": [
-          0
-        ],
-        "a809851e-8d17-4b77-a92a-363627befa04": [
-          0
-        ],
-        "daaec0a3-1275-4945-a698-7793ab6e7d87": [
-          0
-        ],
-        "e0f2e30d-5612-4da4-8b7f-40eb5d3757cf": [
-          0
-        ],
-        "fbadb747-9873-4495-804d-aa07db944c0f": [
-          0
-        ]
-      }
-    },
     "cape-girardeau-transit": {
       "sourceHash": "3ad47c568607421dd8fa4cef07f0dee539e72cb3b0d46c02680d6e039b52a856",
       "serviceDates": {
