@@ -8,7 +8,6 @@ Read the sections below that match the work before making changes or reviewing t
 - Backend services, feeds, caching, routing, or RPC: [service and server standards](CODING_STANDARDS.md#effect-services-and-server-boundaries).
 - Agency registration or capabilities: [live-service standards](CODING_STANDARDS.md#agencies-and-live-service) and [agency guide](docs/add-an-agency.md).
 - Adding an agency: apply the [admission criteria](docs/add-an-agency.md#admission-criteria) without asking.
-- Coordinating a wave of agencies or bug lanes: [agency waves](docs/agents/agency-waves.md).
 - Coverage map geography or rendering performance: [coverage map guide](docs/add-a-coverage-country.md).
 - Station membership, stop mapping, or reseeding: [generated-data standards](CODING_STANDARDS.md#generated-station-data).
 - Alert parsers, scrapers, decoders, or shared fixtures: [parser parity](CODING_STANDARDS.md#parser-parity).
