@@ -2203,6 +2203,39 @@
       "error": true
     },
     {
+      "name": "reads a declared section whose heading is wrapped alone, up to the next heading of its level",
+      "noticeSections": ["Service News"],
+      "noticeSectionWrappers": true,
+      "html": "<main><div><h2>Plan</h2></div><div><div> <h2><span>Service News</span></h2> </div></div><div><nav><ol><li>Slide 1</li></ol></nav></div><div><div><p>No buses run on New Year's Day.</p></div><div><h3>Holiday service</h3></div><div><p>Buses end at 6 PM on New Year's Eve.</p></div></div><div><h2>Careers</h2></div><div><p>Drivers wanted.</p></div></main>",
+      "notices": [
+        {
+          "title": "Service News",
+          "description": "No buses run on New Year's Day.\nHoliday service\nBuses end at 6 PM on New Year's Eve."
+        }
+      ]
+    },
+    {
+      "name": "keeps a section beside its heading inside its container when wrappers are declared",
+      "noticeSections": ["Service News"],
+      "noticeSectionWrappers": true,
+      "html": "<main><div><h3>Service News</h3><p>Buses end at 6 PM.</p></div><div><p>Drivers wanted.</p></div></main>",
+      "notices": [{ "title": "Service News", "description": "Buses end at 6 PM." }]
+    },
+    {
+      "name": "treats a byte order mark beside a wrapped section heading as whitespace",
+      "noticeSections": ["Service News"],
+      "noticeSectionWrappers": true,
+      "html": "<main><div>﻿<h2>Service News</h2></div><div><p>Buses end at 6 PM.</p></div></main>",
+      "notices": [{ "title": "Service News", "description": "Buses end at 6 PM." }]
+    },
+    {
+      "name": "fails a wrapped section heading with nothing after its wrapper",
+      "noticeSections": ["Service News"],
+      "noticeSectionWrappers": true,
+      "html": "<main><p>Plan a trip.</p><div><div><h2>Service News</h2></div><div><h2>Careers</h2></div><div><p>Drivers wanted.</p></div></div></main>",
+      "error": true
+    },
+    {
       "name": "fails declared sections on a page cut off before the main content closes",
       "noticeSections": [
         "Route Change",

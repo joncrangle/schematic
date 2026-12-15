@@ -1015,6 +1015,7 @@ const webAdapter = (
                   source.publicationReference,
                   source.clearStatementNames,
                   source.noticeSections,
+                  source.noticeSectionWrappers,
                 ),
                 pageUrls: [],
               },

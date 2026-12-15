@@ -2902,8 +2902,87 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     });
   });
 
+  const holidayText =
+    "Buses end early on Christmas Eve, 12/24/26. There will be no service on Christmas Day, 12/25/26. Normal service will resume 12/26/26.";
+  const interpretHoliday = (
+    time: string,
+    alert: Partial<GenericAlert> = {},
+    noServiceDateTimezone: string | undefined = "America/New_York",
+  ) => {
+    const now = Date.parse(time);
+    return interpretSnapshot(
+      feed(
+        [
+          {
+            id: "holiday",
+            title: "Holiday service",
+            description: holidayText,
+            startsAt: Date.parse("2026-12-10T01:00:00-05:00"),
+            endsAt: Date.parse("2026-12-25T23:55:00-05:00"),
+            updatedAt: now,
+            ...alert,
+          },
+        ],
+        now,
+      ),
+      { agencyId: "sample", now, lineIds: ["R1"], interpretation: { noServiceDateTimezone } },
+    );
+  };
+
+  it.each([
+    ["2026-12-15T12:00:00-05:00", "upcoming", "normal"],
+    ["2026-12-24T23:59:59-05:00", "upcoming", "normal"],
+    ["2026-12-25T00:00:00-05:00", "active", "severe"],
+    ["2026-12-25T23:54:59-05:00", "active", "severe"],
+    ["2026-12-25T23:55:00-05:00", "expired", "severe"],
+  ] as const)("rates a dated no-service notice on its day alone at %s", (time, lifecycle, severity) => {
+    const snapshot = interpretHoliday(time);
+    expect(snapshot.alerts[0]).toMatchObject({
+      lifecycle,
+      severity,
+      startsAt: Date.parse("2026-12-25T00:00:00-05:00"),
+      endsAt: Date.parse("2026-12-25T23:55:00-05:00"),
+    });
+    expect(deriveLineStatuses(snapshot.alerts, ["R1"])["R1"]?.severity).toBe(
+      lifecycle === "active" ? "severe" : "normal",
+    );
+  });
+
+  it.each<[string, Partial<GenericAlert>]>([
+    [
+      "a second date in the sentence",
+      { description: "There will be no service on 12/25/26 and 1/1/27." },
+    ],
+    [
+      "a second dated sentence",
+      { description: `${holidayText} There will be no service on New Year's Day, 1/1/27.` },
+    ],
+    ["a range", { description: "There will be no service on 12/19/26 through 12/25/26." }],
+    ["another loss", { description: `${holidayText} Route 9 is suspended.` }],
+    ["another denial of service", { description: `${holidayText} Buses will not run today.` }],
+    ["a loss in the title", { title: "All service suspended" }],
+    ["an impossible date", { description: "There will be no service on 2/31/26." }],
+    ["a day outside the feed period", { description: "There will be no service on 11/26/26." }],
+    ["a published effect", { effect: "NO_SERVICE" }],
+  ])("keeps feed timing for a no-service notice with %s", (_case, alert) => {
+    const snapshot = interpretHoliday("2026-12-15T12:00:00-05:00", alert);
+    expect(snapshot.alerts[0]).toMatchObject({
+      lifecycle: "active",
+      severity: "severe",
+      startsAt: Date.parse("2026-12-10T01:00:00-05:00"),
+    });
+  });
+
+  it("keeps feed timing for a dated no-service notice without the opt-in", () => {
+    const now = "2026-12-15T12:00:00-05:00";
+    expect(interpretHoliday(now, {}, "").alerts[0]).toMatchObject({
+      lifecycle: "active",
+      severity: "severe",
+    });
+  });
+
   // The feed contract requires a start, so an absent one needs a cast.
-  const undated = (record: Omit<GenericAlert, "startsAt" | "updatedAt">) =>
+  const undated =(record: Omit<GenericAlert, "startsAt" | "updatedAt">) =>
     ({ ...record, updatedAt: NOW }) as GenericAlert;
   const interpretTitleDated = (alerts: readonly GenericAlert[]) =>
     interpretSnapshot(feed(alerts), {

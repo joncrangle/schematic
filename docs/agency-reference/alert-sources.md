@@ -494,7 +494,9 @@ so link lists and booking steps don't become notices.
   clause calling a route `unaffected` or `not affected` doesn't scope the notice
   to that route. A page with no declared heading, or a declared heading with no
   body, fails the read, so declare `coverage: "partial"`: unnamed headings are
-  never read.
+  never read. Site builders such as Wix put each heading in its own element,
+  apart from its body. `noticeSectionWrappers: true` reads a declared heading
+  that is alone in its wrapper from after that wrapper instead.
 - **Date-led boards.** Date paragraphs followed by `h4` headings, as on Ontario
   Northland's Service updates board, also work. The stated date is the start;
   date-only postings use UTC. List items and table rows are kept. A dated
@@ -1070,6 +1072,12 @@ These run after decoding, for direct and daemon sources alike:
   before 1970) keeps its feed times. A title date times only the copy stating
   it: merged copies that are severe, read worse, or state a disruption in their
   own text add their own dates, or their feed times.
+- **`noServiceDateTimezone`** for feeds that post a holiday notice weeks ahead,
+  such as "There will be no service on Christmas Day, 12/25/26." The notice
+  applies on that local day only, within its feed period, so it reads upcoming
+  until then and severe on the day. It needs one such sentence ending in a
+  month/day/year date, no stated effect and no other `no`, `not` or loss wording
+  in the notice. Anything else keeps its feed period.
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.

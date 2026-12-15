@@ -1173,6 +1173,17 @@
       },
       "tripBuckets": 1
     },
+    "parta": {
+      "sourceHash": "e8b1bf7648e7151614ecdcbf4756165b75d266b74f1e2e5bed677cbe17003a02",
+      "generation": "34f52f034843d8994de62502f5af196ab17629a0f37e79adb7a1e3a4aa2dfb9c",
+      "trips": {
+        "0": {
+          "hash": "e3814fb8c7de14452b8d74db55dbd1d4b025ca873799376f0700e34372e8acf9",
+          "bytes": 32222
+        }
+      },
+      "tripBuckets": 1
+    },
     "pasadena-transit": {
       "sourceHash": "8c95473d32fc742896603caac51d1178cc1b65665c7ec5c160c32edb8e559ee4",
       "generation": "5a530819f76057cd9fc9222b6847c911325e5975b7181aa9561d3217cd03e212",

@@ -110,9 +110,17 @@ export function decodeHeadingServiceNotices(
   publicationReference?: PublicationReference,
   clearStatementNames: readonly string[] = [],
   noticeSections: readonly string[] = [],
+  noticeSectionWrappers = false,
 ): DecodedFeed {
   if (noticeSections.length)
-    return decodeNoticeSections(html, source, now, routeNames, noticeSections);
+    return decodeNoticeSections(
+      html,
+      source,
+      now,
+      routeNames,
+      noticeSections,
+      noticeSectionWrappers,
+    );
   const linked = decodeLinkedServiceNotices(html, source, now, timeZone, routeNames, stopNames);
   if (linked) {
     if (linked.pageUrls.length) throw new Error("Service updates require their detail pages");
@@ -136,6 +144,7 @@ const PROTECTED_ADDRESS =
 
 /** Declared sections of a page that is otherwise navigation and standing policy.
  * A section ends at the next heading of its level or at the end of its container.
+ * With `wrappers`, a heading alone in its wrapper is read from after that wrapper instead.
  * A page without any of them fails, because a moved board looks the same as an empty one.
  */
 function decodeNoticeSections(
@@ -144,6 +153,7 @@ function decodeNoticeSections(
   now: number,
   routeNames: Readonly<Record<string, readonly string[]>>,
   noticeSections: readonly string[],
+  wrappers: boolean,
 ): DecodedFeed {
   if (!/<main[\s>]/iu.test(html) || !MAIN_END.test(html))
     throw new Error("Missing main service content");
@@ -197,8 +207,12 @@ function decodeNoticeSections(
       }
       return node.childNodes.every(collect);
     };
-    const siblings = heading.parentNode!.childNodes;
-    siblings.slice(siblings.indexOf(heading) + 1).every(collect);
+    let opening = heading;
+    if (wrappers)
+      while (opening.parentNode !== main && holdsOnly(opening.parentNode!, opening))
+        opening = opening.parentNode as Element;
+    const siblings = opening.parentNode!.childNodes;
+    siblings.slice(siblings.indexOf(opening) + 1).every(collect);
     if (!lines.length) throw new Error("Notice section has no body");
     sections.set(title, new Set([...(sections.get(title) ?? []), ...lines]));
   }
@@ -232,6 +246,15 @@ function decodeNoticeSections(
       };
     }),
   };
+}
+
+function holdsOnly(parent: DefaultTreeAdapterTypes.ParentNode, child: Node): boolean {
+  return parent.childNodes.every(
+    (node) =>
+      node === child ||
+      node.nodeName === "#comment" ||
+      (node.nodeName === "#text" && !(node as DefaultTreeAdapterTypes.TextNode).value.trim()),
+  );
 }
 
 /** A configured stop key is an authored label, so interpretation must not hide it as a feed ID. */
