@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 import * as Schema from "effect/Schema";
 import { allProviders } from "~/agencies";
+import { scheduleExpiryWarnings } from "~/infrastructure/gtfs/serviceExpiry";
 import {
   ALERT_IDENTITY_BUCKETS,
   AlertIdentityCatalogSchema,
@@ -97,4 +98,6 @@ for (const [agency, entry] of Object.entries(catalog.agencies)) {
   if (dates?.from !== entry.serviceDates.from || dates.to !== entry.serviceDates.to)
     throw new Error(`Invalid schedule service dates for ${agency}`);
 }
+for (const warning of scheduleExpiryWarnings(catalog.agencies, Date.now()))
+  console.warn(`deploy:check: warning: ${warning}`);
 console.log("Static schedule assets verified");

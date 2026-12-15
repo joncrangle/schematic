@@ -1,0 +1,81 @@
+import { logger } from "~/infrastructure/logging/logger";
+import { processArchiveCsv, readGtfsArchive } from "./archive";
+import type { GtfsProjectionConfig } from "./config";
+import { gtfsRouteScope } from "./routeScope";
+import { dateId, publishedServiceDates, serviceDate } from "./schedules/artifacts";
+import { readServiceCalendars } from "./schedules/compile";
+
+const WARNING_DAYS = 14;
+const DAY_MS = 86_400_000;
+
+function serviceExpiry(last: string | undefined, now: number) {
+  const end = last ? serviceDate(last) : undefined;
+  if (!end) return undefined;
+  const today = serviceDate(dateId(new Date(now)))!;
+  const daysLeft = Math.round((end.getTime() - today.getTime()) / DAY_MS);
+  if (daysLeft > WARNING_DAYS) return undefined;
+  return {
+    message: daysLeft < 0 ? "Static GTFS calendar has ended" : "Static GTFS calendar ends soon",
+    lastServiceDate: end.toISOString().slice(0, 10),
+    daysLeft,
+  };
+}
+
+/** Last date any of the agency's own trips is scheduled, across all its archives. */
+async function lastServiceDate(
+  archives: readonly Uint8Array[],
+  config: GtfsProjectionConfig,
+): Promise<string | undefined> {
+  const inScope = gtfsRouteScope(config);
+  let last: string | undefined;
+  for (const [source, bytes] of archives.entries()) {
+    const archive = readGtfsArchive(bytes, config.feedIdentities?.[source]);
+    if (!archive.has("calendar.txt") && !archive.has("calendar_dates.txt")) continue;
+    const calendars = await readServiceCalendars(archive, (id) => id);
+    const routes = new Set<string>();
+    await processArchiveCsv(archive, "routes.txt", ["route_id", "route_type"], (get) => {
+      if (inScope(get)) routes.add(get("route_id"));
+    });
+    const services = new Set<string>();
+    await processArchiveCsv(archive, "trips.txt", ["route_id", "service_id"], (get) => {
+      if (routes.has(get("route_id"))) services.add(get("service_id"));
+    });
+    const dates = publishedServiceDates(
+      [...services].flatMap((id) => (calendars[id] ? [calendars[id]] : [])),
+    );
+    if (dates && (!last || dates.to > last)) last = dates.to;
+  }
+  return last;
+}
+
+/** Warning only: a lapsed calendar must never fail the refresh that could replace it. */
+export async function warnOnServiceExpiry(
+  archives: readonly Uint8Array[],
+  config: GtfsProjectionConfig,
+  now: number,
+  log: Pick<typeof logger, "warn"> = logger,
+): Promise<void> {
+  try {
+    const expiry = serviceExpiry(await lastServiceDate(archives, config), now);
+    if (!expiry) return;
+    const { message, ...details } = expiry;
+    log.warn(message, { agencyId: config.id, ...details });
+  } catch {
+    log.warn("Static GTFS calendar could not be checked for expiry", { agencyId: config.id });
+  }
+}
+
+/** The same warnings from the service dates recorded with published schedule assets. */
+export function scheduleExpiryWarnings(
+  agencies: Readonly<Record<string, { readonly serviceDates: { readonly to: string } }>>,
+  now: number,
+): string[] {
+  return Object.entries(agencies).flatMap(([agencyId, { serviceDates }]) => {
+    const expiry = serviceExpiry(serviceDates.to, now);
+    return expiry
+      ? [
+          `${expiry.message} (agency ${agencyId}, last service date ${expiry.lastServiceDate}, ${expiry.daysLeft} days left)`,
+        ]
+      : [];
+  });
+}
