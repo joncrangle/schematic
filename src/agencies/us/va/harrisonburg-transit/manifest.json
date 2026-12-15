@@ -1,0 +1,198 @@
+{
+  "id": "harrisonburg-transit",
+  "name": "HB Connect",
+  "shortName": "HB Connect",
+  "serviceArea": "Harrisonburg, Virginia",
+  "brandColor": "#1F3661",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 38.396,
+      "maxLat": 38.487,
+      "minLon": -78.917,
+      "maxLon": -78.832
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "East Gay St. Transit Hub",
+      "lat": 38.45322,
+      "lon": -78.86446
+    },
+    {
+      "name": "Godwin Transit Center",
+      "lat": 38.43641,
+      "lon": -78.87094
+    }
+  ],
+  "popularSurfaceRoutes": ["10", "3", "1", "2", "4", "5", "6"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "HB Connect (Harrisonburg Department of Public Transportation)",
+    "url": "https://www.harrisonburgva.gov/transit",
+    "license": "Published by the Harrisonburg Department of Public Transportation through its Avail myStop service. No explicit terms for reuse of its GTFS or real-time feeds were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "HB Connect GTFS",
+        "url": "https://harrisonburgtransit.rideralerts.com/myStop/gtfs-zip.ashx",
+        "cacheFileName": "harrisonburg-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F3661",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "10": "ICS",
+    "11": "ICS Sat",
+    "12": "ICS Night",
+    "20": "Black",
+    "21": "Blue",
+    "22": "Green",
+    "23": "Pink",
+    "24": "Purple",
+    "30": "Gold",
+    "31": "Gold Sat",
+    "40": "Silver",
+    "41": "Silver Sat",
+    "50": "Yellow",
+    "51": "Yellow Sat",
+    "52": "Yellow Night",
+    "60": "Shopper",
+    "61": "Sunday Shopper",
+    "70": "Jennings"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://harrisonburgtransit.rideralerts.com/myStop/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://harrisonburgtransit.rideralerts.com/myStop/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "coverage": "partial",
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://harrisonburgtransit.rideralerts.com/myStop/rest/PublicMessages/GetAllMessages",
+      "language": "en"
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://harrisonburgtransit.rideralerts.com/myStop/GTFS-Realtime.ashx?Type=Alert",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "ICS"],
+    "routeLineMap": {
+      "10": "ICS",
+      "11": "ICS",
+      "12": "ICS"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,947 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1500,
+  "lines": [
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#1F3661",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 840,
+          "y": 720
+        },
+        {
+          "x": 1000,
+          "y": 720
+        },
+        {
+          "x": 1080,
+          "y": 720
+        },
+        {
+          "x": 1240,
+          "y": 880
+        },
+        {
+          "x": 1240,
+          "y": 1060
+        },
+        {
+          "x": 1240,
+          "y": 1140
+        },
+        {
+          "x": 1080,
+          "y": 1300
+        },
+        {
+          "x": 900,
+          "y": 1300
+        },
+        {
+          "x": 900,
+          "y": 1400
+        },
+        {
+          "x": 1300,
+          "y": 1400
+        },
+        {
+          "x": 1380,
+          "y": 1320
+        },
+        {
+          "x": 1380,
+          "y": 420
+        },
+        {
+          "x": 1320,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 420
+        },
+        {
+          "x": 640,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#F37015",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 840,
+          "y": 720
+        },
+        {
+          "x": 1000,
+          "y": 720
+        },
+        {
+          "x": 1000,
+          "y": 960
+        },
+        {
+          "x": 1160,
+          "y": 960
+        },
+        {
+          "x": 1240,
+          "y": 1040
+        },
+        {
+          "x": 1240,
+          "y": 1100
+        },
+        {
+          "x": 1180,
+          "y": 1160
+        },
+        {
+          "x": 1080,
+          "y": 1160
+        },
+        {
+          "x": 1000,
+          "y": 1080
+        },
+        {
+          "x": 1000,
+          "y": 960
+        },
+        {
+          "x": 840,
+          "y": 800
+        },
+        {
+          "x": 660,
+          "y": 800
+        },
+        {
+          "x": 520,
+          "y": 660
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 640,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#215F42",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 220,
+          "y": 220
+        },
+        {
+          "x": 220,
+          "y": 180
+        },
+        {
+          "x": 280,
+          "y": 120
+        },
+        {
+          "x": 520,
+          "y": 120
+        },
+        {
+          "x": 520,
+          "y": 160
+        },
+        {
+          "x": 400,
+          "y": 280
+        },
+        {
+          "x": 820,
+          "y": 280
+        },
+        {
+          "x": 880,
+          "y": 340
+        },
+        {
+          "x": 880,
+          "y": 360
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 940,
+          "y": 440
+        },
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 1000,
+          "y": 520
+        },
+        {
+          "x": 1000,
+          "y": 720
+        },
+        {
+          "x": 840,
+          "y": 720
+        },
+        {
+          "x": 640,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#7C161C",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 940
+        },
+        {
+          "x": 640,
+          "y": 1120
+        },
+        {
+          "x": 820,
+          "y": 1300
+        },
+        {
+          "x": 900,
+          "y": 1300
+        },
+        {
+          "x": 1000,
+          "y": 1200
+        },
+        {
+          "x": 1000,
+          "y": 960
+        },
+        {
+          "x": 840,
+          "y": 800
+        },
+        {
+          "x": 700,
+          "y": 660
+        },
+        {
+          "x": 700,
+          "y": 580
+        },
+        {
+          "x": 640,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 520,
+          "y": 660
+        },
+        {
+          "x": 300,
+          "y": 880
+        },
+        {
+          "x": 300,
+          "y": 1040
+        },
+        {
+          "x": 300,
+          "y": 1240
+        },
+        {
+          "x": 220,
+          "y": 1240
+        },
+        {
+          "x": 160,
+          "y": 1180
+        },
+        {
+          "x": 300,
+          "y": 1040
+        },
+        {
+          "x": 300,
+          "y": 880
+        },
+        {
+          "x": 520,
+          "y": 660
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 640,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#A60000",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 940,
+          "y": 440
+        },
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 1000,
+          "y": 520
+        },
+        {
+          "x": 1000,
+          "y": 720
+        },
+        {
+          "x": 860,
+          "y": 720
+        },
+        {
+          "x": 640,
+          "y": 940
+        },
+        {
+          "x": 520,
+          "y": 820
+        },
+        {
+          "x": 520,
+          "y": 660
+        },
+        {
+          "x": 340,
+          "y": 660
+        },
+        {
+          "x": 140,
+          "y": 860
+        },
+        {
+          "x": 140,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "ICS",
+      "name": "Inner Campus Shuttle",
+      "color": "#802D99",
+      "points": [
+        {
+          "x": 840,
+          "y": 1080
+        },
+        {
+          "x": 520,
+          "y": 1080
+        },
+        {
+          "x": 520,
+          "y": 820
+        },
+        {
+          "x": 520,
+          "y": 780
+        },
+        {
+          "x": 400,
+          "y": 660
+        },
+        {
+          "x": 340,
+          "y": 660
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "east-gay-transit-hub",
+      "name": "East Gay St. Transit Hub",
+      "x": 640,
+      "y": 520,
+      "lines": ["1", "2", "3", "4", "5", "6"],
+      "label": {
+        "x": 590,
+        "y": 556,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "harmony-square",
+      "name": "Harmony Square",
+      "x": 400,
+      "y": 120,
+      "lines": ["5"],
+      "label": {
+        "x": 390,
+        "y": 162,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastern-mennonite-university",
+      "name": "Eastern Mennonite University",
+      "x": 430,
+      "y": 250,
+      "lines": ["5"],
+      "label": {
+        "x": 470,
+        "y": 240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vine-and-east-washington",
+      "name": "Vine St. & East Washington St.",
+      "x": 1000,
+      "y": 600,
+      "lines": ["3", "5"],
+      "label": {
+        "x": 1028,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cloverleaf",
+      "name": "Cloverleaf",
+      "x": 1000,
+      "y": 720,
+      "lines": ["1", "2", "3", "5"],
+      "label": {
+        "x": 1028,
+        "y": 694,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harrisonburg-crossing",
+      "name": "Harrisonburg Crossing",
+      "x": 1000,
+      "y": 960,
+      "lines": ["1", "6"],
+      "label": {
+        "x": 972,
+        "y": 990,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "valley-mall",
+      "name": "Valley Mall",
+      "x": 1240,
+      "y": 1060,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 1270,
+        "y": 1060,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sentara-rmh",
+      "name": "Sentara RMH",
+      "x": 900,
+      "y": 1300,
+      "lines": ["2", "6"],
+      "label": {
+        "x": 870,
+        "y": 1346,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "godwin-transit-center",
+      "name": "Godwin Transit Center",
+      "x": 640,
+      "y": 940,
+      "lines": ["3", "6"],
+      "label": {
+        "x": 672,
+        "y": 964,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "holland-yates-hall",
+      "name": "Holland Yates Hall",
+      "x": 520,
+      "y": 820,
+      "lines": ["3", "ICS"],
+      "label": {
+        "x": 494,
+        "y": 860,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-main-and-mlk-way",
+      "name": "South Main St. & M.L. King Way",
+      "x": 520,
+      "y": 660,
+      "lines": ["1", "3", "4"],
+      "label": {
+        "x": 496,
+        "y": 608,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "memorial-hall",
+      "name": "Memorial Hall",
+      "x": 340,
+      "y": 660,
+      "lines": ["3", "ICS"],
+      "label": {
+        "x": 360,
+        "y": 718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "festival",
+      "name": "Festival",
+      "x": 840,
+      "y": 1080,
+      "lines": ["ICS"],
+      "terminal": true,
+      "label": {
+        "x": 840,
+        "y": 1116,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "harrisonburg-high-school",
+      "name": "Harrisonburg High School",
+      "x": 140,
+      "y": 700,
+      "lines": ["3"],
+      "label": {
+        "x": 112,
+        "y": 700,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dukes-plaza",
+      "name": "Dukes Plaza",
+      "x": 300,
+      "y": 1040,
+      "lines": ["4"],
+      "label": {
+        "x": 328,
+        "y": 1020,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dmv",
+      "name": "DMV",
+      "x": 260,
+      "y": 1240,
+      "lines": ["4"],
+      "label": {
+        "x": 260,
+        "y": 1276,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "east-gay-transit-hub",
+      "cloverleaf",
+      "harrisonburg-crossing",
+      "valley-mall",
+      "south-main-and-mlk-way"
+    ],
+    "2": ["east-gay-transit-hub", "cloverleaf", "valley-mall", "sentara-rmh"],
+    "3": [
+      "east-gay-transit-hub",
+      "vine-and-east-washington",
+      "cloverleaf",
+      "godwin-transit-center",
+      "holland-yates-hall",
+      "south-main-and-mlk-way",
+      "memorial-hall",
+      "harrisonburg-high-school"
+    ],
+    "4": ["east-gay-transit-hub", "south-main-and-mlk-way", "dukes-plaza", "dmv"],
+    "5": [
+      "east-gay-transit-hub",
+      "harmony-square",
+      "eastern-mennonite-university",
+      "vine-and-east-washington",
+      "cloverleaf"
+    ],
+    "6": ["east-gay-transit-hub", "godwin-transit-center", "sentara-rmh", "harrisonburg-crossing"],
+    "ICS": ["festival", "holland-yates-hall", "memorial-hall"]
+  },
+  "stationAliases": {
+    "id:177": "east-gay-transit-hub",
+    "id:93": "harmony-square",
+    "id:98": "eastern-mennonite-university",
+    "id:99": "eastern-mennonite-university",
+    "id:180": "vine-and-east-washington",
+    "id:86": "cloverleaf",
+    "id:151": "cloverleaf",
+    "id:65": "harrisonburg-crossing",
+    "id:147": "valley-mall",
+    "id:168": "sentara-rmh",
+    "id:215": "sentara-rmh",
+    "id:175": "godwin-transit-center",
+    "id:287": "holland-yates-hall",
+    "id:195": "south-main-and-mlk-way",
+    "id:7": "south-main-and-mlk-way",
+    "id:243": "memorial-hall",
+    "id:8": "memorial-hall",
+    "id:237": "festival",
+    "id:23": "harrisonburg-high-school",
+    "id:56": "dukes-plaza",
+    "id:74": "dukes-plaza",
+    "id:64": "dmv"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 966,
+      "y": 836,
+      "color": "#F37015",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1412,
+      "y": 860,
+      "color": "#1F3661",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 250,
+      "y": 488,
+      "color": "#A60000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 268,
+      "y": 960,
+      "color": "#17BECF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 316,
+      "y": 364,
+      "color": "#215F42",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 608,
+      "y": 1020,
+      "color": "#7C161C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "ICS",
+      "num": "ICS",
+      "x": 748,
+      "y": 1112,
+      "color": "#802D99",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1460,
+      "minY": 50,
+      "maxY": 1450
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -78.90974,
+    "refLonEast": -78.84521,
+    "refXWest": 140,
+    "refXEast": 1240,
+    "refLatNorth": 38.48089,
+    "refLatSouth": 38.40685,
+    "refYNorth": 120,
+    "refYSouth": 1300
+  },
+  "stationIndex": [
+    {
+      "id": "cloverleaf",
+      "schematicId": "cloverleaf",
+      "name": "Cloverleaf",
+      "lat": 38.4430809020996,
+      "lon": -78.8560791015625,
+      "lines": ["1", "2", "3", "5"],
+      "platformIds": ["151", "86"],
+      "departureRouteIds": ["1", "2", "3", "5"]
+    },
+    {
+      "id": "64",
+      "schematicId": "dmv",
+      "name": "DMV",
+      "lat": 38.407600402832,
+      "lon": -78.9098663330078,
+      "lines": ["4"],
+      "platformIds": ["64"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "dukes-plaza",
+      "schematicId": "dukes-plaza",
+      "name": "Dukes Plaza",
+      "lat": 38.4205780029297,
+      "lon": -78.8935394287109,
+      "lines": ["4"],
+      "platformIds": ["56", "74"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "177",
+      "schematicId": "east-gay-transit-hub",
+      "name": "East Gay St. Transit Hub",
+      "lat": 38.4532241821289,
+      "lon": -78.8644638061523,
+      "lines": ["1", "2", "3", "4", "5", "6"],
+      "platformIds": ["177"],
+      "departureRouteIds": ["1", "2", "3", "4", "5", "6"]
+    },
+    {
+      "id": "eastern-mennonite-university",
+      "schematicId": "eastern-mennonite-university",
+      "name": "Eastern Mennonite University",
+      "lat": 38.4717330932617,
+      "lon": -78.8780975341797,
+      "lines": ["5"],
+      "platformIds": ["98", "99"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "237",
+      "schematicId": "festival",
+      "name": "Festival",
+      "lat": 38.4324989318848,
+      "lon": -78.8581466674805,
+      "lines": ["ICS"],
+      "platformIds": ["237"],
+      "departureRouteIds": ["10", "11", "12", "20", "21", "23", "24", "30", "31", "70"]
+    },
+    {
+      "id": "175",
+      "schematicId": "godwin-transit-center",
+      "name": "Godwin Transit Center",
+      "lat": 38.4364128112793,
+      "lon": -78.8709411621094,
+      "lines": ["3", "6"],
+      "platformIds": ["175"],
+      "departureRouteIds": [
+        "11",
+        "12",
+        "22",
+        "3",
+        "30",
+        "31",
+        "40",
+        "41",
+        "50",
+        "51",
+        "52",
+        "6",
+        "60",
+        "61"
+      ]
+    },
+    {
+      "id": "93",
+      "schematicId": "harmony-square",
+      "name": "Harmony Square",
+      "lat": 38.4808921813965,
+      "lon": -78.8723678588867,
+      "lines": ["5"],
+      "platformIds": ["93"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "65",
+      "schematicId": "harrisonburg-crossing",
+      "name": "Harrisonburg Crossing",
+      "lat": 38.4334487915039,
+      "lon": -78.8542022705078,
+      "lines": ["1", "6"],
+      "platformIds": ["65"],
+      "departureRouteIds": ["1", "6", "60", "61"]
+    },
+    {
+      "id": "23",
+      "schematicId": "harrisonburg-high-school",
+      "name": "Harrisonburg High School",
+      "lat": 38.4410171508789,
+      "lon": -78.9097366333008,
+      "lines": ["3"],
+      "platformIds": ["23"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "287",
+      "schematicId": "holland-yates-hall",
+      "name": "Holland Yates Hall",
+      "lat": 38.4405250549316,
+      "lon": -78.8727645874023,
+      "lines": ["3", "ICS"],
+      "platformIds": ["287"],
+      "departureRouteIds": ["10", "11", "12", "22", "3", "61"]
+    },
+    {
+      "id": "memorial-hall",
+      "schematicId": "memorial-hall",
+      "name": "Memorial Hall",
+      "lat": 38.4444160461426,
+      "lon": -78.8787689208984,
+      "lines": ["3", "ICS"],
+      "platformIds": ["243", "8"],
+      "departureRouteIds": ["10", "11", "12", "3"]
+    },
+    {
+      "id": "sentara-rmh",
+      "schematicId": "sentara-rmh",
+      "name": "Sentara RMH",
+      "lat": 38.4068489074707,
+      "lon": -78.8566665649414,
+      "lines": ["2", "6"],
+      "platformIds": ["168", "215"],
+      "departureRouteIds": ["2", "6"]
+    },
+    {
+      "id": "south-main-and-mlk-way",
+      "schematicId": "south-main-and-mlk-way",
+      "name": "South Main St. & M.L. King Way",
+      "lat": 38.4426345825195,
+      "lon": -78.8728179931641,
+      "lines": ["1", "3", "4"],
+      "platformIds": ["195", "7"],
+      "departureRouteIds": ["1", "3", "4"]
+    },
+    {
+      "id": "147",
+      "schematicId": "valley-mall",
+      "name": "Valley Mall",
+      "lat": 38.427303314209,
+      "lon": -78.8452072143555,
+      "lines": ["1", "2"],
+      "platformIds": ["147"],
+      "departureRouteIds": ["1", "2", "60", "61"]
+    },
+    {
+      "id": "180",
+      "schematicId": "vine-and-east-washington",
+      "name": "Vine St. & East Washington St.",
+      "lat": 38.453540802002,
+      "lon": -78.8504409790039,
+      "lines": ["3", "5"],
+      "platformIds": ["180"],
+      "departureRouteIds": ["3", "5"]
+    }
+  ]
+}
