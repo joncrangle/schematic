@@ -57,8 +57,7 @@
         "format": "protobuf",
         "pollIntervalSeconds": 30,
         "tripDirectionSource": "static",
-        "scheduleOnlyPredictions": "drop",
-        "maxScheduleDeviationSeconds": 900
+        "scheduleOnlyPredictions": "drop"
       }
     ]
   },
