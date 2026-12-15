@@ -68,7 +68,7 @@ Reference: <URL, edition or effective date, orientation>
 ## Done when
 
 - [ ] Registered as `experimental`.
-- [ ] Live vehicles and departures verified on Cloudflare and self-hosted runtimes, through the daemon proxy if Cloudflare egress is blocked.
+- [ ] Live departures verified in production (`/api/snapshot` and `/api/departures`).
 - [ ] Alerts cannot produce a false all-clear.
 - [ ] Stop-coverage audit passes; existing agencies keep Automatic selection at their hubs.
 - [ ] Interchanges and schematic in place.
