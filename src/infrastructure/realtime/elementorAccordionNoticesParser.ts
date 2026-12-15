@@ -1,5 +1,5 @@
 import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
-import { stripHtml } from "./stripHtml";
+import { inlineText, stripHtml } from "./stripHtml";
 import { COMPLETE_PAGE } from "./newsFlashNoticesParser";
 import type { DecodedFeed, GenericAlert } from "./gtfsRealtimeDecoder";
 
@@ -7,7 +7,17 @@ type Node = DefaultTreeAdapterTypes.Node;
 type Element = DefaultTreeAdapterTypes.Element;
 
 const CATEGORY = "elementor-accordion-notices";
-const CONTAINERS = new Set(["div", "section", "article", "ul", "ol"]);
+const CONTAINERS = new Set([
+  "div",
+  "section",
+  "article",
+  "ul",
+  "ol",
+  "table",
+  "thead",
+  "tbody",
+  "tfoot",
+]);
 const MEDIA = new Set(["img", "iframe", "video", "object", "embed"]);
 const INERT = new Set(["script", "style", "template", "noscript"]);
 /** HTML splits class lists on ASCII whitespace only. */
@@ -40,7 +50,8 @@ function linesOf(root: Element, lines: string[] = []): string[] {
     } else if ("tagName" in child && !INERT.has(child.tagName)) {
       if (CONTAINERS.has(child.tagName)) linesOf(child, lines);
       else {
-        const text = plain(child);
+        // A timetable row is one line; plain text would glue its cells together.
+        const text = child.tagName === "tr" ? inlineText(child.childNodes) : plain(child);
         if (text) lines.push(text);
       }
     }
@@ -64,6 +75,13 @@ export function decodeElementorAccordionNotices(
   dropNoscript(document);
   const items = byClass(document, "elementor-accordion-item");
   if (!items.length) throw new Error("No bulletin items; recovery is unconfirmed");
+  // A bulletin in markup the items don't cover would otherwise vanish from the board.
+  if (
+    byClass(document, "elementor-tab-title").length !== items.length ||
+    byClass(document, "elementor-tab-content").length !== items.length ||
+    byClass(document, "e-n-accordion-item").length
+  )
+    throw new Error("Unrecognized bulletin markup");
   const alerts = new Map<string, GenericAlert>();
   // Boards list newest first. Numbering repeated titles from the bottom keeps the
   // older notices' IDs when the operator reuses a title for a new one.

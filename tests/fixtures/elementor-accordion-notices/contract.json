@@ -107,6 +107,32 @@
       ]
     },
     {
+      "name": "keeps timetable cells apart, one line per row",
+      "html": "<!doctype html><html><body><main><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\">New Times</h2><div class=\"elementor-tab-content\"><table><thead><tr><th>Harbour</th><th>Pier</th><th>Mill</th></tr></thead><tbody><tr><td>6:10 AM</td><td>6:20 AM</td><td>6:35 AM</td></tr><tr><td></td></tr></tbody></table></div></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/riders/bulletins#new-times",
+          "title": "New Times",
+          "description": "Harbour Pier Mill\n6:10 AM 6:20 AM 6:35 AM\n[Rider alerts](https://example.test/riders/bulletins)"
+        }
+      ]
+    },
+    {
+      "name": "fails a bulletin whose item class changed",
+      "error": true,
+      "html": "<!doctype html><html><body><main><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\">Detour</h2><div class=\"elementor-tab-content\"><p>Route 7.</p></div></div><div class=\"elementor-accordion-row\"><h2 class=\"elementor-tab-title\">Closure</h2><div class=\"elementor-tab-content\"><p>Route 8.</p></div></div></main></body></html>"
+    },
+    {
+      "name": "fails a body outside the items",
+      "error": true,
+      "html": "<!doctype html><html><body><main><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\">Detour</h2><div class=\"elementor-tab-content\"><p>Route 7.</p></div></div><div class=\"elementor-tab-content\"><p>Route 8.</p></div></main></body></html>"
+    },
+    {
+      "name": "fails a board that gained nested accordion items",
+      "error": true,
+      "html": "<!doctype html><html><body><main><div class=\"elementor-accordion-item\"><h2 class=\"elementor-tab-title\">Detour</h2><div class=\"elementor-tab-content\"><p>Route 7.</p></div></div><details class=\"e-n-accordion-item\"><summary>Closure</summary><p>Route 8.</p></details></main></body></html>"
+    },
+    {
       "name": "fails a page without items",
       "error": true,
       "html": "<!doctype html><html><body><main><h1>Sample Bulletins</h1><p>Intro copy.</p><div class=\"elementor-accordion\"></div></main></body></html>"

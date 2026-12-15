@@ -1,6 +1,6 @@
 //! Twin of `elementorAccordionNoticesParser.ts` for Elementor bulletin boards.
 use super::news_flash_notices::{is_complete, rfc3339};
-use super::strip_html::{collapse_line, strip_html};
+use super::strip_html::{collapse_line, inline_text, strip_html};
 use crate::agencies::ScrapeOutcome;
 use bytes::Bytes;
 use scraper::{ElementRef, Html, Node, Selector};
@@ -39,9 +39,16 @@ fn lines_of(root: ElementRef<'_>, lines: &mut Vec<String>) {
         };
         match element.value().name() {
             "script" | "style" | "template" | "noscript" => {}
-            "div" | "section" | "article" | "ul" | "ol" => lines_of(element, lines),
-            _ => {
-                let text = plain(element);
+            "div" | "section" | "article" | "ul" | "ol" | "table" | "thead" | "tbody" | "tfoot" => {
+                lines_of(element, lines)
+            }
+            name => {
+                // A timetable row is one line; plain text would glue its cells together.
+                let text = if name == "tr" {
+                    inline_text(element.children())
+                } else {
+                    plain(element)
+                };
                 if !text.is_empty() {
                     lines.push(text);
                 }
@@ -110,6 +117,14 @@ pub fn decode(html: &str, source: &str) -> Result<Value, io::Error> {
         return Err(io::Error::other(
             "No bulletin items; recovery is unconfirmed",
         ));
+    }
+    // A bulletin in markup the items don't cover would otherwise vanish from the board.
+    let count = |selector: &Selector| within(document.root_element(), selector).len();
+    if count(&title_selector) != items.len()
+        || count(&body_selector) != items.len()
+        || count(&selector(".e-n-accordion-item")) != 0
+    {
+        return Err(io::Error::other("Unrecognized bulletin markup"));
     }
     let mut notices: Vec<Notice> = Vec::new();
     // Boards list newest first. Numbering repeated titles from the bottom keeps the

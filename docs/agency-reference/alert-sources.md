@@ -800,10 +800,11 @@ repeats. The daemon takes no parser options.
 
 Reads a WordPress Elementor accordion widget used as a bulletin board. Each
 `.elementor-accordion-item` becomes one notice, from its `.elementor-tab-title`
-and the text of its `.elementor-tab-content`; a body holding only media is titled
-and links to the page. Text outside the items is not read, and neither is any
-other accordion markup, such as Elementor's nested accordion, so verify that the
-page holds one board and nothing else in an accordion.
+and the text of its `.elementor-tab-content`, with each table row on one line; a
+body holding only media is titled and links to the page. Text outside the items
+is not read. A tab title or body outside the items, or a nested accordion item,
+fails the page, so verify that it holds one board and nothing else in an
+accordion, toggle or tabs widget.
 
 No wording is read for route scope, stop scope, dates or impact, so a listed
 bulletin stays until the operator removes it. Every notice carries no routes,
@@ -811,7 +812,9 @@ sends `stopScoped: false`, has no start or end, carries `UNKNOWN_EFFECT` and has
 the category `elementor-accordion-notices`. Rate it with rules matching
 `sourceField: "category"`. Boards like this keep months of past bulletins, so a
 severe category rating would suspend the map for a closure long over: rate the
-category as information and raise wording that states a current loss.
+category as information, rate detour, reroute and stop-change wording degraded,
+and raise wording that states a current loss. Declare
+`alertInterpretation.routeNames`, or a degraded bulletin flags the whole network.
 
 Every read is partial, so declare `coverage: "partial"`, and beside a machine
 feed also [`partialOnFailure` and `retireWhileFailed`](#agency-level-coverage). A

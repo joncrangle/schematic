@@ -176,6 +176,40 @@
   ],
   "alertInterpretation": {
     "lineIds": ["1", "2", "3", "8", "10", "11", "12", "13"],
+    "routeNames": {
+      "1": ["route 1", "north saginaw"],
+      "2": ["route 2", "m l king"],
+      "3": ["route 3", "miller linden"],
+      "3A": ["route 3a", "linden pierson"],
+      "4": ["route 4"],
+      "4-5": ["route 4 5", "civic park dupont"],
+      "5": ["route 5", "route 4 5"],
+      "7": ["route 7"],
+      "8": ["route 8", "south saginaw"],
+      "9": ["route 9"],
+      "10": ["route 10"],
+      "11": ["route 11"],
+      "12": ["route 12", "beecher corunna"],
+      "13": ["route 13"],
+      "14": ["route 14"],
+      "15": ["route 15", "burton davison"],
+      "502": ["route 502"],
+      "504": [
+        "route 504",
+        "route howell",
+        "howell regional route",
+        "howell 408a",
+        "howell 408b",
+        "howell and brighton regional route"
+      ],
+      "505": [
+        "route 505",
+        "route brighton",
+        "brighton regional route",
+        "howell and brighton regional route"
+      ],
+      "DAV": ["davison trolley"]
+    },
     "rules": [
       {
         "priority": 600,
@@ -184,7 +218,9 @@
           "textPatterns": [
             "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
             "\\bsuspended until further notice\\b",
-            "\\bno (bus )?service (today|until further notice)\\b"
+            "\\bno (bus )?service (today|until further notice)\\b",
+            "\\b(routes? [0-9][0-9a-z/-]*|trolley)\\b[^.]{0,60}\\b(is|are|has been|have been) (currently |temporarily )?(suspended|cancell?ed|not (running|operating|in service))\\b",
+            "\\b(will not (be )?(run|running|operate|operating)|not (running|operating)) (today|tonight|until further notice)\\b"
           ]
         },
         "result": {
@@ -202,6 +238,36 @@
         "result": {
           "kind": "suspension",
           "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "elementor-accordion-notices",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|divert(s|ed|ing)?|diversions?|desvios?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 440,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "elementor-accordion-notices",
+          "textPatterns": [
+            "^(?=[\\s\\S]*\\b(routes? [0-9]|regional route (howell|brighton)|howell and brighton regional route|howell 408|trolley))[\\s\\S]*(\\bstops?\\b[\\s\\S]{0,80}\\b(closed|closing|closures?|removed|removal|relocat\\w*|moved|moving|eliminated|discontinued)\\b|\\b(closed|closing|closure|removal|removing|relocation|relocating|moving)\\b[\\s\\S]{0,80}\\bstops?\\b|\\b(bypass\\w*|out of service|no longer (serve|served|serving|stop))\\b|\\b(will not|won['’]t|unable to|cannot|can['’]t) (be able to )?(serve|service|stop|pull into|enter|access)\\b|\\b(modified|altered|temporary) (routes?|routing|stops?)\\b|\\broute (modifications?|adjustments?|changes?|alterations?)\\b|\\balter(ing|ed)? the route\\b|\\b(road|rd|street|st|ave|avenue|bridge|blvd)\\.? (closures?|(will be |is |are )?closed)\\b|\\bwill not (be )?(running|run|operating|operate)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
         }
       },
       {
