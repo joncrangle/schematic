@@ -1,4 +1,5 @@
 import * as Cause from "effect/Cause";
+import { upstreamFetch } from "~/infrastructure/http/upstreamFetch";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -176,7 +177,7 @@ function invocationIo() {
       : (caches as CacheStorage & { default?: Cache }).default;
   return detectHostingTarget() === "cloudflare"
     ? createCloudflareInvocationIo({
-        fetch: (...args) => globalThis.fetch(...args),
+        fetch: upstreamFetch,
         cache,
         limit: 49,
       })
@@ -279,9 +280,7 @@ function evaluationJob(
       }
 
       const runtime = createServerAgencyRuntime(provider, {
-        fetch:
-          io?.fetch ??
-          (((...args: Parameters<typeof fetch>) => globalThis.fetch(...args)) as typeof fetch),
+        fetch: io?.fetch ?? upstreamFetch,
         alertSourceTypes: hostingTarget === "cloudflare" ? presenceTypes : undefined,
         alertConditionalCache: io?.cache,
         alertHostLimiter,
