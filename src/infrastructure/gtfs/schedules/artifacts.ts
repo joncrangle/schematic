@@ -81,11 +81,13 @@ export const ScheduleCatalogSchema = Schema.Struct({
     }),
   ),
 });
-/** The trip feeds whose predictions are read against published static schedules. */
+/** The feeds whose predictions are read against published static schedules. */
 export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
   return (
-    feed.kind === "trip_updates" &&
-    (feed.predictionTimeSource === "static-with-delay" || feed.scheduleOnlyPredictions === "drop")
+    feed.kind === "connexionz" ||
+    (feed.kind === "trip_updates" &&
+      (feed.predictionTimeSource === "static-with-delay" ||
+        feed.scheduleOnlyPredictions === "drop"))
   );
 }
 export type SchedulePackData = Schema.Schema.Type<typeof SchedulePackSchema>;

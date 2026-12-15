@@ -1,0 +1,761 @@
+{
+  "valid": [
+    {
+      "name": "reads only the configured project's notices",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 1,
+            "Alerts": [
+              {
+                "Title": "Other operator notice",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          },
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Stop closures",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Stop closures",
+            "title": "Stop closures",
+            "description": "Buses skip Sample Avenue.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a dated notice lasts through its stated day",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Stop closure",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "until 1/19/2027",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Stop closure",
+            "title": "Stop closure",
+            "description": "Buses skip Sample Avenue.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "expires_at": "2027-01-20T08:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a summer end uses that day's offset",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Stop closure",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "Until 07/04/2027.",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Stop closure",
+            "title": "Stop closure",
+            "description": "Buses skip Sample Avenue.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "expires_at": "2027-07-05T07:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a notice without a duration stays open",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Stop closure",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": null,
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Stop closure",
+            "title": "Stop closure",
+            "description": "Buses skip Sample Avenue.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an unrecognized duration keeps the notice open and marks the read partial",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Stop closure",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "until the road reopens",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Stop closure",
+            "title": "Stop closure",
+            "description": "Buses skip Sample Avenue.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "an impossible date keeps the notice open and marks the read partial",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Stop closure",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "until 2/31/2027",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Stop closure",
+            "title": "Stop closure",
+            "description": "Buses skip Sample Avenue.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "listed routes scope the notice",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Detour",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "sample",
+                  "Items": [
+                    {
+                      "No": "LP",
+                      "Name": "loop"
+                    },
+                    {
+                      "No": " LP ",
+                      "Name": "loop"
+                    },
+                    {
+                      "No": "X2",
+                      "Name": "express"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Detour",
+            "title": "Detour",
+            "description": "Buses skip Sample Avenue.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "routes": [
+              "LP",
+              "X2"
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an empty route list is systemwide",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Detour",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "sample",
+                  "Items": []
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Detour",
+            "title": "Detour",
+            "description": "Buses skip Sample Avenue.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a notice without route information is systemwide",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Detour",
+                "Detail": "Buses skip Sample Avenue."
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Detour",
+            "title": "Detour",
+            "description": "Buses skip Sample Avenue.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a list with an unreadable route is systemwide and partial",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Detour",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "sample",
+                  "Items": [
+                    {
+                      "No": "LP"
+                    },
+                    {
+                      "Name": "unnamed"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Detour",
+            "title": "Detour",
+            "description": "Buses skip Sample Avenue.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "a notice may state only its title",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "No buses today",
+                "Detail": null,
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              },
+              {
+                "Title": "Same text",
+                "Detail": " Same text ",
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:No buses today",
+            "title": "No buses today",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "7:Same text",
+            "title": "Same text",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a notice may state only its detail",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "  ",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Buses skip Sample Avenue.",
+            "title": "Buses skip Sample Avenue.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "repeated titles keep separate identities",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Stop closure",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              },
+              {
+                "Title": "Stop closure",
+                "Detail": "Elm Street is closed.",
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [
+          {
+            "id": "7:Stop closure",
+            "title": "Stop closure",
+            "description": "Buses skip Sample Avenue.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "7:Stop closure#2",
+            "title": "Stop closure",
+            "description": "Elm Street is closed.",
+            "category": "connexionz-service-alerts",
+            "stopScoped": false,
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an empty project proves no quiet board",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": []
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [],
+        "partial": true
+      }
+    },
+    {
+      "name": "a missing project proves no quiet board",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 1,
+            "Alerts": [
+              {
+                "Title": "Other operator notice",
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [],
+        "partial": true
+      }
+    },
+    {
+      "name": "no projects at all proves no quiet board",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [],
+        "Expires": "2027-01-12T20:18:00Z"
+      },
+      "expected": {
+        "alerts": [],
+        "partial": true
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "an error object",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "message": "error"
+      }
+    },
+    {
+      "name": "a bare list",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": []
+    },
+    {
+      "name": "projects that are not a list",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": {}
+      }
+    },
+    {
+      "name": "a project without a tag",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Alerts": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "a project without a notice list",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "a notice that is not an object",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              "closed"
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      }
+    },
+    {
+      "name": "a notice without any text",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": " ",
+                "Detail": "  ",
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      }
+    },
+    {
+      "name": "a title that is not text",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": 12,
+                "Detail": "Buses skip Sample Avenue.",
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      }
+    },
+    {
+      "name": "a detail that is not text",
+      "projectTag": 7,
+      "timeZone": "America/Los_Angeles",
+      "payload": {
+        "Projects": [
+          {
+            "Tag": 7,
+            "Alerts": [
+              {
+                "Title": "Detour",
+                "Detail": [
+                  "a"
+                ],
+                "Duration": "until further notice",
+                "Routes": {
+                  "Title": "(All)",
+                  "Items": null
+                }
+              }
+            ]
+          }
+        ],
+        "Expires": "2027-01-12T20:18:00Z"
+      }
+    }
+  ]
+}

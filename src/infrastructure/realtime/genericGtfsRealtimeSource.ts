@@ -5,6 +5,7 @@ import { createHubupRealtimeSource } from "./hubup/hubupSource";
 import { createZenbusRealtimeSource } from "./zenbus/zenbusSource";
 import { createTripSparkRealtimeSource } from "./tripspark/tripsparkSource";
 import { createBusTimeRealtimeSource } from "./bustime/bustimeSource";
+import { createConnexionzRealtimeSource } from "./connexionz/connexionzSource";
 import { createMappedDeparturesSource } from "./mappedStationDepartures";
 import { createTranslocRealtimeSource } from "./transloc/translocSource";
 import { createFleetIntegrationsSource } from "./fleetIntegrations/fleetIntegrationsSource";
@@ -196,6 +197,8 @@ export function createGenericGtfsRealtimeSource(
     return createTripSparkRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "bustime")
     return createBusTimeRealtimeSource({ ...opts, feed: networkFeed });
+  if (networkFeed?.kind === "connexionz")
+    return createConnexionzRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "transloc")
     return createTranslocRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "zenbus")

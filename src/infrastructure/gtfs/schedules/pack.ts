@@ -22,6 +22,7 @@ export interface PackVariant {
 export interface SchedulePack {
   has(route: string, bucket: number, count: number): boolean;
   variants(route: string, tripId: string): readonly PackVariant[];
+  tripIds(route: string): readonly string[];
 }
 
 /** The hash in the catalog vouches for a pack, so only scope is checked; timings expand on first use. */
@@ -70,6 +71,7 @@ export function readSchedulePack(value: unknown, agencyId: string): SchedulePack
     has: (route, bucket, count) =>
       byRoute.get(route)?.some((entry) => entry.bucket === bucket && entry.count === count) ??
       false,
+    tripIds: (route) => (byRoute.get(route) ?? []).flatMap((entry) => Object.keys(entry.trips)),
     variants(route, tripId) {
       const found: PackVariant[] = [];
       for (const entry of byRoute.get(route) ?? [])

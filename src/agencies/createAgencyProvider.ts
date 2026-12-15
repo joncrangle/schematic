@@ -73,6 +73,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
         feed.kind !== "hubup" &&
         feed.kind !== "transloc" &&
         feed.kind !== "bustime" &&
+        feed.kind !== "connexionz" &&
         feed.kind !== "tripspark" &&
         feed.kind !== "zenbus" &&
         feed.kind !== "tsimobile" &&

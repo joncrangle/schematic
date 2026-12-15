@@ -16,6 +16,7 @@ export type NetworkDocumentFeed = Extract<
       | "hubup"
       | "transloc"
       | "bustime"
+      | "connexionz"
       | "tripspark";
   }
 >;
@@ -44,6 +45,7 @@ export function networkDocumentFeed(feed: RealtimeFeedConfig): NetworkDocumentFe
     case "hubup":
     case "transloc":
     case "bustime":
+    case "connexionz":
     case "tripspark":
     case "ferry_sailing_boards":
       return feed;
