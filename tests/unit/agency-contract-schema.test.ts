@@ -414,6 +414,22 @@ describe("agency contract schemas", () => {
       expect(Schema.is(RealtimeFeedConfigSchema)(feed)).toBe(accepted);
     },
   );
+  it.each([
+    { scheduleOnlyPredictions: "drop-untracked", accepted: false },
+    { scheduleOnlyPredictions: "drop", accepted: true },
+  ])(
+    "accepts a deviation limit under $scheduleOnlyPredictions: $accepted",
+    ({ scheduleOnlyPredictions, accepted }) => {
+      const feed = {
+        kind: "trip_updates" as const,
+        url: "https://feeds.example.test/trip-updates",
+        format: "protobuf" as const,
+        scheduleOnlyPredictions,
+        maxScheduleDeviationSeconds: 900,
+      };
+      expect(Schema.is(RealtimeFeedConfigSchema)(feed)).toBe(accepted);
+    },
+  );
   const overrideFeed = (stopIdOverrides: Record<string, string>) => ({
     kind: "trip_updates" as const,
     url: "https://feeds.example.test/gtfs-rt",
