@@ -198,15 +198,6 @@ accept that loss until then.
 To check, count delay-free predictions on trips without a fix and compare their
 times with `stop_times.txt`.
 
-**`maxScheduleDeviationSeconds`**, beside `drop`, drops a trip whole when any call
-still ahead is more than this many seconds early or late against the timetable,
-tracked or not and whatever delay it states. Declare it for a publisher that
-leaves a bus logged onto a trip it isn't working, so its predictions slide away
-from the timetable. It also hides buses that really are that late, so set it
-above the delays the service normally runs. On 2026-12-15 West Hollywood
-Cityline predicted a La Brea trip 14 to 30 minutes late, growing between reads,
-while its bus drove elsewhere; the other tracked trips stayed within 7 minutes.
-
 **`scheduleOnlyPredictions: "drop-untracked"`** on the `trip_updates` feed, for
 a feed with positions whose repeats `drop` cannot match to the timetable, for
 instance when calls state no `stop_sequence` or run on a finer timetable than

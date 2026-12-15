@@ -1303,23 +1303,12 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     scheduleEchoLateSeconds: Schema.optional(
       Schema.Int.check(Schema.isBetween({ minimum: 31, maximum: 120 })),
     ),
-    /**
-     * With `drop`, a trip with a call still ahead more than this many seconds off the timetable
-     * drops whole, tracked or not, for a publisher that leaves buses logged onto trips. Opt-in.
-     */
-    maxScheduleDeviationSeconds: Schema.optional(
-      Schema.Int.check(Schema.isBetween({ minimum: 300, maximum: 7200 })),
-    ),
   }).check(
     Schema.makeFilter((feed) => {
       if (feed.scheduleOnlyPredictions === "drop") return undefined;
-      const field = (
-        [
-          "dropOutsideScheduleDates",
-          "scheduleEchoLateSeconds",
-          "maxScheduleDeviationSeconds",
-        ] as const
-      ).find((name) => feed[name] !== undefined);
+      const field = (["dropOutsideScheduleDates", "scheduleEchoLateSeconds"] as const).find(
+        (name) => feed[name] !== undefined,
+      );
       return field && { path: [field], issue: 'requires scheduleOnlyPredictions "drop"' };
     }),
   ),
