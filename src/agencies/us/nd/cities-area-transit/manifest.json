@@ -1,0 +1,155 @@
+{
+  "id": "cities-area-transit",
+  "name": "Cities Area Transit",
+  "shortName": "CAT",
+  "serviceArea": "Grand Forks, North Dakota and East Grand Forks, Minnesota",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nd"
+  },
+  "bounds": [
+    {
+      "minLat": 47.872,
+      "maxLat": 47.951,
+      "minLon": -97.1102,
+      "maxLon": -97.0095
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Metro Transit Center",
+      "lat": 47.923387,
+      "lon": -97.030756
+    }
+  ],
+  "popularSurfaceRoutes": ["3981", "3976", "3972", "3973", "3983", "3984", "3988", "3971"],
+  "routeShortNames": {
+    "3971": "6",
+    "3972": "7",
+    "3973": "10",
+    "3976": "5",
+    "3977": "22",
+    "3981": "3",
+    "3982": "4",
+    "3983": "8",
+    "3984": "9",
+    "3987": "1",
+    "3988": "2",
+    "4947": "UND Red",
+    "4949": "UND Blue",
+    "4950": "UND Purple",
+    "4983": "UND Night"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Cities Area Transit (City of Grand Forks)",
+    "url": "https://www.grandforksgov.com/government/city-departments/cities-area-transit-cat",
+    "license": "Published by Cities Area Transit (City of Grand Forks) on its CAT Prowler rider service. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Cities Area Transit GTFS",
+        "url": "https://CATprowler.org/gtfs",
+        "cacheFileName": "cities-area-transit-gtfs.zip"
+      }
+    ],
+    "excludedRouteIds": ["3978"],
+    "defaultColor": "#0D15FF",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://CATprowler.org/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://CATprowler.org/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://CATprowler.org/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["2", "3", "5", "6", "7", "8", "9", "10"],
+    "routeLineMap": {
+      "3971": "6",
+      "3972": "7",
+      "3973": "10",
+      "3976": "5",
+      "3981": "3",
+      "3983": "8",
+      "3984": "9",
+      "3988": "2"
+    },
+    "rules": [
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

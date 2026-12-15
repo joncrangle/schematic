@@ -236,6 +236,17 @@
       },
       "tripBuckets": 2
     },
+    "cities-area-transit": {
+      "sourceHash": "55f215acbb570b27fe0b2666d2afdc08e56e0998209f3ad5a1d3bda22928f911",
+      "generation": "a8e7b580d92f59019c78c28b0996411123381d104828cea2cde5acc652f4869b",
+      "trips": {
+        "0": {
+          "hash": "6604467d8472f2033d9fbd3c77abdf7d17e4c7c39caf17104084d5c8f6fde23f",
+          "bytes": 3714
+        }
+      },
+      "tripBuckets": 1
+    },
     "clearwater": {
       "sourceHash": "65afaecde311ea08ac230272bf2e68549d371903ef1d666a6114c7c5d634773f",
       "generation": "db533c70ab123915466b78bff8c728dbe5fddbdda4fb59521fc498f2eee0cf22",
@@ -1269,6 +1280,45 @@
         }
       },
       "tripBuckets": 1
+    },
+    "rfta": {
+      "sourceHash": "75961d7fdc5bf6dd388ce5184e72c56641eddd9719732e1ca8bf4082501359a4",
+      "generation": "72114ed6886607040b2dadb1d0259daf4b73eb9185316001071b9ddf8188c11a",
+      "trips": {
+        "0": {
+          "hash": "6a047e99e7862a4a5e264ee38f331d26978c965084aca095864b718801e1e291",
+          "bytes": 35608
+        },
+        "1": {
+          "hash": "73de5e3db9cabffc008d7e4637d5869eda8abc1822aa3c93fb3ebc46b0f07690",
+          "bytes": 35197
+        },
+        "2": {
+          "hash": "ccdce07e8fca6c5ff5a11a22b3d6b4bd4c3bc174e2ad3136f1780d7cf9761804",
+          "bytes": 35311
+        },
+        "3": {
+          "hash": "a287f6e686cde702494b158047436e3ae8c91466ddb3a218c0dc17d39bbefb1f",
+          "bytes": 36311
+        },
+        "4": {
+          "hash": "be09425dcfc7dc58a43e0ced9e55d68b0c438067dc3c6aa946549a3c0a82d292",
+          "bytes": 35971
+        },
+        "5": {
+          "hash": "9f253ac6100497049e20def18eaacdea7fcf884041572a219b35eba46fca829c",
+          "bytes": 35499
+        },
+        "6": {
+          "hash": "3e8697ccfc293f86ed3352462ca50f145c076cae6124705f6dcffe0ababd7ac3",
+          "bytes": 35517
+        },
+        "7": {
+          "hash": "d9aacfbfd13a21d464ac825efa09f38e789db143ef2630546bda706194427bb5",
+          "bytes": 35542
+        }
+      },
+      "tripBuckets": 8
     },
     "ride-ck": {
       "sourceHash": "08d782c45fc223f732f0d6a9706c7a90a92c96d15246e1429bcfc0b1d5700f9c",
