@@ -11,6 +11,11 @@ import {
 } from "~/services/surface/SurfaceTopologyRefresh";
 import { logger } from "~/infrastructure/logging/logger";
 import { readGtfsArchiveResponse } from "~/infrastructure/gtfs/archive";
+import {
+  fetchStaticGtfs,
+  GtfsDownloadError,
+  type StaticGtfsRequestProfile,
+} from "~/infrastructure/gtfs/download";
 import { deriveAgencySeedConfig } from "./gtfs-seeder-core";
 import { createRemoteSeedSyncStore, type RemoteSeedCommandRunner } from "./remote-seed-store";
 
@@ -20,7 +25,11 @@ export interface RemoteTopologyRefreshOptions {
   readonly now?: () => number;
   readonly providers?: () => readonly AgencyProvider[];
   readonly fetch?: typeof fetch;
-  readonly fetchArchive?: (url: string, signal: AbortSignal) => Promise<Uint8Array>;
+  readonly fetchArchive?: (
+    url: string,
+    signal: AbortSignal,
+    profile?: StaticGtfsRequestProfile,
+  ) => Promise<Uint8Array>;
   readonly commandRunner?: RemoteSeedCommandRunner;
   readonly log?: TopologyRefreshLog;
 }
@@ -33,9 +42,14 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
   const log = options.log ?? logger;
   const fetchArchive =
     options.fetchArchive ??
-    (async (url: string, signal: AbortSignal) => {
-      const response = await (options.fetch ?? globalThis.fetch)(url, { signal, headers: { Accept: "application/zip" } });
-      if (!response.ok) throw new Error(`GTFS download failed: HTTP ${response.status}`);
+    (async (url: string, signal: AbortSignal, profile?: StaticGtfsRequestProfile) => {
+      const response = await fetchStaticGtfs(url, {
+        profile,
+        accept: "application/zip",
+        signal,
+        fetch: options.fetch,
+      });
+      if (!response.ok) throw GtfsDownloadError.http(response.status);
       return readGtfsArchiveResponse(response);
     });
   return runScheduledTopologyRefresh({
@@ -60,7 +74,9 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
           if (!config.feeds.length) throw new Error("Seed agency has no static GTFS feeds");
           const archives: Uint8Array[] = [];
           for (const feed of config.feeds)
-            archives.push(await fetchArchive(feed.url, AbortSignal.timeout(60_000)));
+            archives.push(
+              await fetchArchive(feed.url, AbortSignal.timeout(60_000), feed.requestProfile),
+            );
           return archives;
         },
       });

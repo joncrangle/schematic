@@ -428,3 +428,47 @@ it.each([
   expect(commandRunner).not.toHaveBeenCalled();
   expect(JSON.stringify(log.error.mock.calls)).not.toContain("must-not-appear");
 });
+
+it("sends a feed's request profile and logs the HTTP status of a blocked download", async () => {
+  const time = assignedTime(["sample"]);
+  const blocked = {
+    ...provider("sample"),
+    staticTopology: {
+      source: "seed",
+      feeds: [{ url: "https://example.test/sample.zip", requestProfile: "browser-navigation" }],
+    },
+  } as unknown as AgencyProvider;
+  const fetch = vi.fn(async () => new Response("denied", { status: 403 }));
+  const log = quietLog();
+  const result = await refreshRemoteScheduledTopologies({
+    configPath: "/runner/topology.json",
+    scheduledTime: time,
+    providers: () => [blocked],
+    log,
+    fetch,
+    commandRunner: async (args) => {
+      const sql = args[args.indexOf("--command") + 1];
+      return JSON.stringify([
+        {
+          success: true,
+          results: sql.includes("sqlite_master")
+            ? [{ name: "routes" }, { name: "topology_meta" }]
+            : sql.includes("last_sync")
+              ? []
+              : [{ id: "r" }],
+        },
+      ]);
+    },
+  });
+  expect(result.failedAgencyIds).toEqual(["sample"]);
+  expect(fetch).toHaveBeenCalledWith(
+    "https://example.test/sample.zip",
+    expect.objectContaining({
+      headers: expect.objectContaining({ "Sec-Fetch-Mode": "navigate" }),
+    }),
+  );
+  expect(log.error).toHaveBeenCalledWith(
+    expect.stringContaining("agency refresh failed"),
+    expect.objectContaining({ agencyId: "sample", status: 403 }),
+  );
+});

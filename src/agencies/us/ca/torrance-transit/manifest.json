@@ -90,7 +90,8 @@
       {
         "name": "Torrance Transit GTFS",
         "url": "https://transit.torranceca.gov/gtfs_feed",
-        "cacheFileName": "torrance-transit-gtfs.zip"
+        "cacheFileName": "torrance-transit-gtfs.zip",
+        "requestProfile": "browser-navigation"
       }
     ],
     "defaultColor": "#2D358E",

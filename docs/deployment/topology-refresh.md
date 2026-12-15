@@ -44,7 +44,7 @@ The topology timer is independent of alert scheduling. It arms the next 04:00 UT
 
 Workers Free has a 10 ms CPU budget, insufficient for full GTFS projection. The Worker cron remains alerts-only. Run topology refresh outside the Worker, even if you use a paid plan and want to keep this portable setup.
 
-Use a trusted checkout with the current agency registry and Bun 1.4.2 as in the supplied workflow. Install locked dependencies before supplying credentials to the refresh process:
+Use a trusted checkout with the current agency registry and Bun 1.4.2 as in the supplied workflow. The host also needs `curl` with HTTP/2 on `PATH` for feeds that declare the [browser page-load profile](../agency-reference/topology.md#static-topology-options); the supplied workflow's `node:24-bookworm` image and the application's Docker image include it. Install locked dependencies before supplying credentials to the refresh process:
 
 ```sh
 bun install --frozen-lockfile
@@ -253,7 +253,7 @@ Accepted timestamps have seconds and either no fractional part or exactly three 
 | `unchanged`    | Matching archive/configuration hash or effectively identical projection | None; remote D1 receives zero writes, including no schema or metadata writes                   |
 | `updated`      | The remote projection changed                                           | Review any moved-stop warnings; only changed rows and required metadata are written            |
 | `refreshed`    | The self-hosted source completed its sync                               | Completion alone does not mean rows changed                                                    |
-| Agency failure | That agency could not refresh                                           | Check credentials, network, and feed health; other assigned agencies still run                 |
+| Agency failure | That agency could not refresh                                           | Check credentials, network, and feed health; a refused download logs its HTTP `status`; other assigned agencies still run |
 
 The remote CLI exits nonzero for invalid input, a cycle-level failure, or any failed agency. `needs-seed` is a warning, not a failure exit. Monitor both the exit status and the per-agency outcomes. Automatic retry is at the agency's next weekly opportunity, not the next daily cycle.
 

@@ -40,6 +40,11 @@ ENV PORT=3000
 ENV HOST=0.0.0.0
 ENV DATA_DIR=/app/data
 
+# Static GTFS feeds with the browser-navigation request profile download through curl.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/*
+
 # Create persistent storage directory for SQLite and set permissions
 RUN mkdir -p /app/data /app/scripts/lib && chown -R bun:bun /app
 

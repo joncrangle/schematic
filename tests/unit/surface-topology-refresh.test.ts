@@ -1,6 +1,8 @@
 import { Effect } from "effect";
 import { expect, it, vi } from "vitest";
 import type { AgencyProvider } from "~/agencies";
+import { logger } from "~/infrastructure/logging/logger";
+import { createD1TopologySource } from "~/infrastructure/storage/surfaceStore/topology";
 import type { D1DatabaseBinding } from "~/infrastructure/storage/RuntimeBindings";
 import { refreshScheduledTopologies } from "~/services/surface/SurfaceTopologyRefresh";
 import { assignTopologyWeekdays } from "~/services/surface/SurfaceTopologyScheduler";
@@ -94,4 +96,53 @@ it("a stopped generation cannot sync after pending binding resolution", async ()
     () => current,
   );
   expect(sync).not.toHaveBeenCalled();
+});
+
+it("sends a feed's request profile and logs the HTTP status of a blocked download", async () => {
+  const d1 = seededBinding();
+  const fetch = vi.fn(async () => new Response("denied", { status: 403 }));
+  const blocked = {
+    manifest: { id: "sample" },
+    staticTopology: { source: "seed" },
+    createTopologySource: () => ({
+      ...createD1TopologySource({
+        d1,
+        agencyId: "sample",
+        source: "seed",
+        fetch,
+        seedConfig: {
+          id: "sample",
+          routeTypes: new Set([3]),
+          routeIdField: "id",
+          defaultColor: "#123456",
+          defaultTextColor: "#FFFFFF",
+          feeds: [{ url: "https://example.test/gtfs.zip", requestProfile: "browser-navigation" }],
+        },
+      }),
+      shouldRefreshTopology: () => Effect.succeed(true),
+    }),
+  } as unknown as AgencyProvider;
+  const error = vi.spyOn(logger, "error").mockImplementation(() => {});
+  const time =
+    Date.parse("2026-09-27T04:00:00Z") +
+    assignTopologyWeekdays(["sample"]).get("sample")! * 86400_000;
+  try {
+    const result = await refreshScheduledTopologies(time, {
+      providers: () => [blocked],
+      resolveBinding: async () => d1,
+    });
+    expect(result.failedAgencyIds).toEqual(["sample"]);
+    expect(fetch).toHaveBeenCalledWith(
+      "https://example.test/gtfs.zip",
+      expect.objectContaining({
+        headers: expect.objectContaining({ "Sec-Fetch-Mode": "navigate" }),
+      }),
+    );
+    expect(error).toHaveBeenCalledWith(
+      expect.stringContaining("agency refresh failed"),
+      expect.objectContaining({ agencyId: "sample", status: 403 }),
+    );
+  } finally {
+    error.mockRestore();
+  }
 });

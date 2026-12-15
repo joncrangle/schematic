@@ -6,7 +6,7 @@ import {
   type D1DatabaseBinding,
 } from "~/infrastructure/storage/RuntimeBindings";
 import { logger } from "~/infrastructure/logging/logger";
-import { createServerAgencyRuntime } from "~/services/AgencyRuntimeServer";
+import { findGtfsDownloadError } from "~/infrastructure/gtfs/download";
 import { assignTopologyWeekdays } from "~/domain/surface/topologySchedule";
 import { createD1SeedSyncStore } from "~/infrastructure/storage/surfaceStore/seedSync";
 
@@ -75,12 +75,15 @@ export async function runScheduledTopologyRefresh(input: {
       log.info("SurfaceTopologyRefresh: agency completed", { agencyId, outcome });
     } catch (error) {
       result.failedAgencyIds.push(agencyId);
+      const download = findGtfsDownloadError(error);
       // Vendor/transport messages may contain credentials. Never emit raw errors from this boundary.
       log.error(
         "SurfaceTopologyRefresh: agency refresh failed; retry at its next weekly opportunity",
         {
           agencyId,
           errorType: error instanceof Error ? error.name : "Error",
+          ...(download ? { reason: download.reason } : {}),
+          ...(download?.status ? { status: download.status } : {}),
         },
       );
     }
@@ -111,6 +114,9 @@ export async function refreshScheduledTopologies(
       )();
       if (!isCurrent()) return;
       if (!(await createD1SeedSyncStore(d1).hasTopology(agencyId))) return "needs-seed";
+      if (!isCurrent()) return;
+      // Loaded here because the portable CLI imports this module and cannot resolve `server-only`.
+      const { createServerAgencyRuntime } = await import("~/services/AgencyRuntimeServer");
       if (!isCurrent()) return;
       const source = createServerAgencyRuntime(provider, {
         d1,
