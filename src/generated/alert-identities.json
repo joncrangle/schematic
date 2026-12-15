@@ -236,6 +236,17 @@
       },
       "tripBuckets": 2
     },
+    "cities-area-transit": {
+      "sourceHash": "55f215acbb570b27fe0b2666d2afdc08e56e0998209f3ad5a1d3bda22928f911",
+      "generation": "a8e7b580d92f59019c78c28b0996411123381d104828cea2cde5acc652f4869b",
+      "trips": {
+        "0": {
+          "hash": "6604467d8472f2033d9fbd3c77abdf7d17e4c7c39caf17104084d5c8f6fde23f",
+          "bytes": 3714
+        }
+      },
+      "tripBuckets": 1
+    },
     "clearwater": {
       "sourceHash": "65afaecde311ea08ac230272bf2e68549d371903ef1d666a6114c7c5d634773f",
       "generation": "db533c70ab123915466b78bff8c728dbe5fddbdda4fb59521fc498f2eee0cf22",

@@ -1,0 +1,904 @@
+{
+  "viewBoxWidth": 1620,
+  "viewBoxHeight": 1360,
+  "lines": [
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#FF0303",
+      "points": [
+        {
+          "x": 1150,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 250
+        },
+        {
+          "x": 780,
+          "y": 250
+        },
+        {
+          "x": 780,
+          "y": 450
+        },
+        {
+          "x": 1080,
+          "y": 450
+        },
+        {
+          "x": 1150,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#FF7438",
+      "points": [
+        {
+          "x": 1150,
+          "y": 520
+        },
+        {
+          "x": 1050,
+          "y": 620
+        },
+        {
+          "x": 1050,
+          "y": 720
+        },
+        {
+          "x": 640,
+          "y": 720
+        },
+        {
+          "x": 760,
+          "y": 840
+        },
+        {
+          "x": 1050,
+          "y": 840
+        },
+        {
+          "x": 1050,
+          "y": 620
+        },
+        {
+          "x": 1150,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#0D15FF",
+      "points": [
+        {
+          "x": 1150,
+          "y": 520
+        },
+        {
+          "x": 1150,
+          "y": 310
+        },
+        {
+          "x": 1280,
+          "y": 180
+        },
+        {
+          "x": 1420,
+          "y": 180
+        },
+        {
+          "x": 1420,
+          "y": 520
+        },
+        {
+          "x": 1150,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8",
+      "color": "#9424BD",
+      "points": [
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 980
+        },
+        {
+          "x": 540,
+          "y": 1080
+        },
+        {
+          "x": 360,
+          "y": 1080
+        },
+        {
+          "x": 340,
+          "y": 1060
+        },
+        {
+          "x": 340,
+          "y": 660
+        },
+        {
+          "x": 400,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Route 9",
+      "color": "#9424BD",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 280,
+          "y": 520
+        },
+        {
+          "x": 260,
+          "y": 540
+        },
+        {
+          "x": 260,
+          "y": 1060
+        },
+        {
+          "x": 280,
+          "y": 1080
+        },
+        {
+          "x": 540,
+          "y": 1080
+        },
+        {
+          "x": 640,
+          "y": 980
+        },
+        {
+          "x": 640,
+          "y": 720
+        },
+        {
+          "x": 720,
+          "y": 640
+        },
+        {
+          "x": 720,
+          "y": 560
+        },
+        {
+          "x": 680,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#0BB321",
+      "points": [
+        {
+          "x": 1150,
+          "y": 520
+        },
+        {
+          "x": 540,
+          "y": 520
+        },
+        {
+          "x": 320,
+          "y": 300
+        },
+        {
+          "x": 180,
+          "y": 300
+        },
+        {
+          "x": 180,
+          "y": 380
+        },
+        {
+          "x": 400,
+          "y": 600
+        },
+        {
+          "x": 1070,
+          "y": 600
+        },
+        {
+          "x": 1150,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Route 10",
+      "color": "#FFE14D",
+      "points": [
+        {
+          "x": 1150,
+          "y": 520
+        },
+        {
+          "x": 1050,
+          "y": 620
+        },
+        {
+          "x": 1050,
+          "y": 1210
+        },
+        {
+          "x": 1030,
+          "y": 1230
+        },
+        {
+          "x": 720,
+          "y": 1230
+        },
+        {
+          "x": 640,
+          "y": 1150
+        },
+        {
+          "x": 640,
+          "y": 980
+        },
+        {
+          "x": 740,
+          "y": 1080
+        },
+        {
+          "x": 760,
+          "y": 1080
+        },
+        {
+          "x": 860,
+          "y": 980
+        },
+        {
+          "x": 860,
+          "y": 700
+        },
+        {
+          "x": 960,
+          "y": 600
+        },
+        {
+          "x": 1070,
+          "y": 600
+        },
+        {
+          "x": 1150,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7",
+      "color": "#0D15FF",
+      "points": [
+        {
+          "x": 1150,
+          "y": 520
+        },
+        {
+          "x": 1070,
+          "y": 600
+        },
+        {
+          "x": 1030,
+          "y": 600
+        },
+        {
+          "x": 990,
+          "y": 640
+        },
+        {
+          "x": 990,
+          "y": 890
+        },
+        {
+          "x": 900,
+          "y": 980
+        },
+        {
+          "x": 640,
+          "y": 980
+        },
+        {
+          "x": 540,
+          "y": 1080
+        },
+        {
+          "x": 500,
+          "y": 1080
+        },
+        {
+          "x": 760,
+          "y": 1080
+        },
+        {
+          "x": 860,
+          "y": 980
+        },
+        {
+          "x": 860,
+          "y": 700
+        },
+        {
+          "x": 960,
+          "y": 600
+        },
+        {
+          "x": 1070,
+          "y": 600
+        },
+        {
+          "x": 1150,
+          "y": 520
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "metro-transit-center",
+      "name": "Metro Transit Center",
+      "x": 1150,
+      "y": 520,
+      "lines": ["2", "3", "5", "6", "7", "10"],
+      "label": {
+        "x": 1180,
+        "y": 572,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "runnings",
+      "name": "Runnings",
+      "x": 930,
+      "y": 300,
+      "lines": ["2"],
+      "label": {
+        "x": 962,
+        "y": 272,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hugos-north-20th-st",
+      "name": "Hugo's (N 20th St)",
+      "x": 780,
+      "y": 330,
+      "lines": ["2"],
+      "label": {
+        "x": 752,
+        "y": 330,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "valley-middle-school",
+      "name": "Valley Middle School",
+      "x": 880,
+      "y": 450,
+      "lines": ["2"],
+      "label": {
+        "x": 905,
+        "y": 418,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northland-college",
+      "name": "Northland College",
+      "x": 1350,
+      "y": 180,
+      "lines": ["6"],
+      "label": {
+        "x": 1350,
+        "y": 146,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hugos-east-grand-forks",
+      "name": "Hugo's (East Grand Forks)",
+      "x": 1420,
+      "y": 340,
+      "lines": ["6"],
+      "label": {
+        "x": 1392,
+        "y": 340,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "midtown",
+      "name": "Midtown",
+      "x": 860,
+      "y": 840,
+      "lines": ["3", "7", "10"],
+      "label": {
+        "x": 880,
+        "y": 882,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "red-river-high",
+      "name": "Red River High",
+      "x": 760,
+      "y": 840,
+      "lines": ["3"],
+      "label": {
+        "x": 748,
+        "y": 884,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "altru-main-campus",
+      "name": "Altru Main Campus",
+      "x": 640,
+      "y": 720,
+      "lines": ["3", "8", "9"],
+      "label": {
+        "x": 612,
+        "y": 690,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "columbia-mall",
+      "name": "Columbia Mall",
+      "x": 640,
+      "y": 980,
+      "lines": ["7", "8", "9", "10"],
+      "label": {
+        "x": 612,
+        "y": 942,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "super-target",
+      "name": "Super Target",
+      "x": 500,
+      "y": 1080,
+      "lines": ["7", "8", "9"],
+      "label": {
+        "x": 500,
+        "y": 1122,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 760,
+      "y": 1080,
+      "lines": ["7", "10"],
+      "label": {
+        "x": 780,
+        "y": 1124,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "choice-health-fitness",
+      "name": "Choice Health & Fitness",
+      "x": 900,
+      "y": 1230,
+      "lines": ["10"],
+      "label": {
+        "x": 900,
+        "y": 1196,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hamline-university",
+      "name": "Hamline & University",
+      "x": 640,
+      "y": 520,
+      "lines": ["5", "9"],
+      "label": {
+        "x": 640,
+        "y": 484,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "memorial-union",
+      "name": "Memorial Union",
+      "x": 640,
+      "y": 600,
+      "lines": ["5", "8"],
+      "label": {
+        "x": 614,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "odegard-hall",
+      "name": "Odegard Hall",
+      "x": 400,
+      "y": 600,
+      "lines": ["5", "8"],
+      "label": {
+        "x": 422,
+        "y": 568,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-walmart",
+      "name": "West Walmart",
+      "x": 180,
+      "y": 300,
+      "lines": ["5"],
+      "label": {
+        "x": 200,
+        "y": 262,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alerus-center",
+      "name": "Alerus Center",
+      "x": 340,
+      "y": 720,
+      "lines": ["8"],
+      "label": {
+        "x": 368,
+        "y": 748,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "2": ["metro-transit-center", "runnings", "hugos-north-20th-st", "valley-middle-school"],
+    "3": ["metro-transit-center", "altru-main-campus", "red-river-high", "midtown"],
+    "5": [
+      "metro-transit-center",
+      "hamline-university",
+      "west-walmart",
+      "odegard-hall",
+      "memorial-union"
+    ],
+    "6": ["metro-transit-center", "northland-college", "hugos-east-grand-forks"],
+    "7": ["metro-transit-center", "columbia-mall", "super-target", "walmart", "midtown"],
+    "8": [
+      "memorial-union",
+      "altru-main-campus",
+      "columbia-mall",
+      "super-target",
+      "alerus-center",
+      "odegard-hall"
+    ],
+    "9": ["hamline-university", "super-target", "columbia-mall", "altru-main-campus"],
+    "10": ["metro-transit-center", "choice-health-fitness", "columbia-mall", "walmart", "midtown"]
+  },
+  "stationAliases": {
+    "id:3911357": "metro-transit-center",
+    "id:5322926": "metro-transit-center",
+    "id:3911399": "runnings",
+    "id:4028610": "hugos-north-20th-st",
+    "id:3981794": "valley-middle-school",
+    "id:3981814": "northland-college",
+    "id:4028659": "hugos-east-grand-forks",
+    "id:3911318": "midtown",
+    "id:3981806": "red-river-high",
+    "id:3981805": "altru-main-campus",
+    "id:3981458": "columbia-mall",
+    "id:4016211": "super-target",
+    "id:3981576": "walmart",
+    "id:4017234": "choice-health-fitness",
+    "id:3911313": "hamline-university",
+    "id:3981457": "memorial-union",
+    "id:3981847": "odegard-hall",
+    "id:3981836": "west-walmart",
+    "id:4017218": "alerus-center"
+  },
+  "departureStopAliases": {
+    "id:5962867": "odegard-hall"
+  },
+  "badges": [
+    {
+      "line": "2",
+      "num": "2",
+      "x": 745,
+      "y": 400,
+      "color": "#FF0303",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 800,
+      "y": 688,
+      "color": "#FF7438",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 450,
+      "y": 385,
+      "color": "#0BB321",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1456,
+      "y": 440,
+      "color": "#0D15FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 956,
+      "y": 780,
+      "color": "#0D15FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 374,
+      "y": 900,
+      "color": "#9424BD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 226,
+      "y": 800,
+      "color": "#9424BD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1084,
+      "y": 1010,
+      "color": "#FFE14D",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 1520,
+      "minY": 100,
+      "maxY": 1310
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -97.109014,
+    "refLonEast": -97.016548,
+    "refXWest": 180,
+    "refXEast": 1420,
+    "refLatNorth": 47.945441,
+    "refLatSouth": 47.878573,
+    "refYNorth": 180,
+    "refYSouth": 1230
+  },
+  "stationIndex": [
+    {
+      "id": "4017218",
+      "schematicId": "alerus-center",
+      "name": "Alerus Center",
+      "lat": 47.912679,
+      "lon": -97.090051,
+      "lines": ["8"],
+      "platformIds": ["4017218"],
+      "departureRouteIds": ["3983"]
+    },
+    {
+      "id": "3981805",
+      "schematicId": "altru-main-campus",
+      "name": "Altru Main Campus",
+      "lat": 47.909991,
+      "lon": -97.069217,
+      "lines": ["3", "8", "9"],
+      "platformIds": ["3981805"],
+      "departureRouteIds": ["3977", "3981", "3983", "3984"]
+    },
+    {
+      "id": "4017234",
+      "schematicId": "choice-health-fitness",
+      "name": "Choice Health & Fitness",
+      "lat": 47.878573,
+      "lon": -97.043235,
+      "lines": ["10"],
+      "platformIds": ["4017234"],
+      "departureRouteIds": ["3973"]
+    },
+    {
+      "id": "3981458",
+      "schematicId": "columbia-mall",
+      "name": "Columbia Mall",
+      "lat": 47.892856,
+      "lon": -97.070166,
+      "lines": ["10", "7", "8", "9"],
+      "platformIds": ["3981458"],
+      "departureRouteIds": ["3972", "3973", "3977", "3983", "3984"]
+    },
+    {
+      "id": "3911313",
+      "schematicId": "hamline-university",
+      "name": "Hamline & University",
+      "lat": 47.922361,
+      "lon": -97.069439,
+      "lines": ["5", "9"],
+      "platformIds": ["3911313"],
+      "departureRouteIds": ["3976", "3984", "3987", "4949", "4950", "4983"]
+    },
+    {
+      "id": "4028659",
+      "schematicId": "hugos-east-grand-forks",
+      "name": "Hugo's (East Grand Forks)",
+      "lat": 47.939052,
+      "lon": -97.016548,
+      "lines": ["6"],
+      "platformIds": ["4028659"],
+      "departureRouteIds": ["3971", "3982"]
+    },
+    {
+      "id": "4028610",
+      "schematicId": "hugos-north-20th-st",
+      "name": "Hugo's (N 20th St)",
+      "lat": 47.932367,
+      "lon": -97.055376,
+      "lines": ["2"],
+      "platformIds": ["4028610"],
+      "departureRouteIds": ["3988"]
+    },
+    {
+      "id": "3981457",
+      "schematicId": "memorial-union",
+      "name": "Memorial Union",
+      "lat": 47.922174,
+      "lon": -97.069102,
+      "lines": ["5", "8"],
+      "platformIds": ["3981457"],
+      "departureRouteIds": ["3976", "3977", "3983", "4947"]
+    },
+    {
+      "id": "metro-transit-center",
+      "schematicId": "metro-transit-center",
+      "name": "Metro Transit Center",
+      "lat": 47.923387,
+      "lon": -97.030756,
+      "lines": ["10", "2", "3", "5", "6", "7"],
+      "platformIds": ["3911357", "5322926"],
+      "departureRouteIds": ["3971", "3972", "3973", "3976", "3977", "3981", "3982", "3987", "3988"]
+    },
+    {
+      "id": "3911318",
+      "schematicId": "midtown",
+      "name": "Midtown",
+      "lat": 47.903815,
+      "lon": -97.047075,
+      "lines": ["10", "3", "7"],
+      "platformIds": ["3911318"],
+      "departureRouteIds": ["3972", "3973", "3977", "3981"]
+    },
+    {
+      "id": "3981814",
+      "schematicId": "northland-college",
+      "name": "Northland College",
+      "lat": 47.945441,
+      "lon": -97.017036,
+      "lines": ["6"],
+      "platformIds": ["3981814"],
+      "departureRouteIds": ["3971", "3982"]
+    },
+    {
+      "id": "3981847",
+      "schematicId": "odegard-hall",
+      "name": "Odegard Hall",
+      "lat": 47.922239,
+      "lon": -97.085364,
+      "lines": ["5", "8"],
+      "platformIds": ["3981847"],
+      "departureStopIds": ["5962867"],
+      "departureRouteIds": ["3976", "3977", "3983", "4947", "4949", "4950", "4983"]
+    },
+    {
+      "id": "3981806",
+      "schematicId": "red-river-high",
+      "name": "Red River High",
+      "lat": 47.903913,
+      "lon": -97.060554,
+      "lines": ["3"],
+      "platformIds": ["3981806"],
+      "departureRouteIds": ["3981"]
+    },
+    {
+      "id": "3911399",
+      "schematicId": "runnings",
+      "name": "Runnings",
+      "lat": 47.934727,
+      "lon": -97.052488,
+      "lines": ["2"],
+      "platformIds": ["3911399"],
+      "departureRouteIds": ["3977", "3988"]
+    },
+    {
+      "id": "4016211",
+      "schematicId": "super-target",
+      "name": "Super Target",
+      "lat": 47.888304,
+      "lon": -97.079441,
+      "lines": ["7", "8", "9"],
+      "platformIds": ["4016211"],
+      "departureRouteIds": ["3972", "3977", "3983", "3984"]
+    },
+    {
+      "id": "3981794",
+      "schematicId": "valley-middle-school",
+      "name": "Valley Middle School",
+      "lat": 47.925655,
+      "lon": -97.055546,
+      "lines": ["2"],
+      "platformIds": ["3981794"],
+      "departureRouteIds": ["3988"]
+    },
+    {
+      "id": "3981576",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 47.889329,
+      "lon": -97.064623,
+      "lines": ["10", "7"],
+      "platformIds": ["3981576"],
+      "departureRouteIds": ["3972", "3973", "3977"]
+    },
+    {
+      "id": "3981836",
+      "schematicId": "west-walmart",
+      "name": "West Walmart",
+      "lat": 47.930787,
+      "lon": -97.109014,
+      "lines": ["5"],
+      "platformIds": ["3981836"],
+      "departureRouteIds": ["3976"]
+    }
+  ]
+}
