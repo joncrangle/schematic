@@ -1,0 +1,371 @@
+{
+  "viewBoxWidth": 1520,
+  "viewBoxHeight": 1280,
+  "lines": [
+    {
+      "id": "U5",
+      "name": "U5 Evening Loop",
+      "color": "#8BB8E8",
+      "points": [
+        { "x": 280, "y": 880 },
+        { "x": 500, "y": 1100 },
+        { "x": 560, "y": 1100 },
+        { "x": 560, "y": 1110 },
+        { "x": 510, "y": 1160 },
+        { "x": 320, "y": 1160 },
+        { "x": 260, "y": 1100 },
+        { "x": 260, "y": 190 },
+        { "x": 330, "y": 120 },
+        { "x": 930, "y": 120 },
+        { "x": 1000, "y": 190 },
+        { "x": 1000, "y": 340 },
+        { "x": 860, "y": 480 },
+        { "x": 700, "y": 480 },
+        { "x": 540, "y": 320 },
+        { "x": 500, "y": 320 },
+        { "x": 440, "y": 380 },
+        { "x": 440, "y": 720 },
+        { "x": 280, "y": 880 }
+      ]
+    },
+    {
+      "id": "U1",
+      "name": "U1 Weyburn",
+      "color": "#2774AE",
+      "points": [
+        { "x": 280, "y": 880 },
+        { "x": 280, "y": 200 },
+        { "x": 340, "y": 140 },
+        { "x": 940, "y": 140 },
+        { "x": 1000, "y": 200 },
+        { "x": 1000, "y": 340 },
+        { "x": 860, "y": 480 },
+        { "x": 700, "y": 480 },
+        { "x": 540, "y": 320 },
+        { "x": 500, "y": 320 },
+        { "x": 440, "y": 380 },
+        { "x": 440, "y": 720 },
+        { "x": 280, "y": 880 }
+      ]
+    },
+    {
+      "id": "U2",
+      "name": "U2 Wilshire",
+      "color": "#FFD100",
+      "points": [
+        { "x": 560, "y": 1100 },
+        { "x": 560, "y": 900 },
+        { "x": 560, "y": 680 },
+        { "x": 912, "y": 680 },
+        { "x": 1012, "y": 580 },
+        { "x": 1012, "y": 340 },
+        { "x": 1012, "y": 200 },
+        { "x": 1140, "y": 200 },
+        { "x": 1200, "y": 260 },
+        { "x": 1200, "y": 840 },
+        { "x": 1140, "y": 900 },
+        { "x": 560, "y": 900 },
+        { "x": 560, "y": 1100 }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "wyton",
+      "name": "Wyton",
+      "x": 1006,
+      "y": 200,
+      "lines": ["U1", "U2", "U5"],
+      "label": { "x": 1045, "y": 150, "anchor": "start" }
+    },
+    {
+      "id": "murphy-hall",
+      "name": "Murphy Hall",
+      "x": 1006,
+      "y": 340,
+      "lines": ["U1", "U2", "U5"],
+      "label": { "x": 1045, "y": 340, "anchor": "start" }
+    },
+    {
+      "id": "parking-structure-2",
+      "name": "Parking Structure 2",
+      "x": 1012,
+      "y": 580,
+      "lines": ["U2"],
+      "label": { "x": 978, "y": 540, "anchor": "end" }
+    },
+    {
+      "id": "botany",
+      "name": "Botany",
+      "x": 860,
+      "y": 680,
+      "lines": ["U2"],
+      "label": { "x": 860, "y": 715, "anchor": "middle" }
+    },
+    {
+      "id": "stein-plaza",
+      "name": "Stein Plaza",
+      "x": 560,
+      "y": 680,
+      "lines": ["U2"],
+      "label": { "x": 590, "y": 643, "anchor": "start" }
+    },
+    {
+      "id": "westwood-kinross",
+      "name": "Westwood/Kinross",
+      "x": 560,
+      "y": 900,
+      "lines": ["U2"],
+      "label": { "x": 592, "y": 942, "anchor": "start" }
+    },
+    {
+      "id": "wilshire-center",
+      "name": "Wilshire Center",
+      "x": 560,
+      "y": 1100,
+      "lines": ["U2", "U5"],
+      "label": { "x": 600, "y": 1100, "anchor": "start" }
+    },
+    {
+      "id": "weyburn-terrace",
+      "name": "Weyburn Terrace",
+      "x": 280,
+      "y": 880,
+      "lines": ["U1", "U5"],
+      "label": { "x": 232, "y": 880, "anchor": "end" }
+    },
+    {
+      "id": "medical-plaza",
+      "name": "Medical Plaza",
+      "x": 440,
+      "y": 660,
+      "lines": ["U1", "U5"],
+      "label": { "x": 405, "y": 615, "anchor": "end" }
+    },
+    {
+      "id": "gateway-plaza",
+      "name": "Gateway Plaza",
+      "x": 540,
+      "y": 320,
+      "lines": ["U1", "U5"],
+      "label": { "x": 540, "y": 265, "anchor": "middle" }
+    },
+    {
+      "id": "gonda",
+      "name": "Gonda",
+      "x": 700,
+      "y": 480,
+      "lines": ["U1", "U5"],
+      "label": { "x": 690, "y": 520, "anchor": "middle" }
+    },
+    {
+      "id": "molecular-science",
+      "name": "Molecular Science",
+      "x": 860,
+      "y": 480,
+      "lines": ["U1", "U5"],
+      "label": { "x": 836, "y": 438, "anchor": "end" }
+    }
+  ],
+  "sequences": {
+    "U1": [
+      "weyburn-terrace",
+      "wyton",
+      "murphy-hall",
+      "molecular-science",
+      "gonda",
+      "gateway-plaza",
+      "medical-plaza"
+    ],
+    "U2": [
+      "wilshire-center",
+      "westwood-kinross",
+      "stein-plaza",
+      "botany",
+      "parking-structure-2",
+      "murphy-hall",
+      "wyton"
+    ],
+    "U5": [
+      "weyburn-terrace",
+      "wilshire-center",
+      "wyton",
+      "murphy-hall",
+      "molecular-science",
+      "gonda",
+      "gateway-plaza",
+      "medical-plaza"
+    ]
+  },
+  "stationAliases": {
+    "id:a6a019ea-0269-4a95-8114-c5f12cdef584": "gateway-plaza",
+    "id:4d074e11-cda2-4b89-8d36-a49a308c4cde": "westwood-kinross",
+    "id:0f993eda-623d-40b4-bf47-dc2cd04262f8": "murphy-hall",
+    "id:6014472c-c2d6-4dbf-bac7-bb846fabe783": "murphy-hall",
+    "id:f97a8499-c67f-412c-9dbc-b8fc8f8f2abb": "wyton",
+    "id:d76d11fe-ed8f-4374-930d-5535e03f418a": "wyton"
+  },
+  "badges": [
+    { "line": "U1", "num": "U1", "x": 640, "y": 174, "color": "#2774AE", "textColor": "#FFFFFF" },
+    { "line": "U2", "num": "U2", "x": 1235, "y": 560, "color": "#FFD100", "textColor": "#000000" },
+    { "line": "U5", "num": "U5", "x": 225, "y": 460, "color": "#8BB8E8", "textColor": "#000000" }
+  ],
+  "viewport": {
+    "bounds": { "minX": 0, "maxX": 1460, "minY": 50, "maxY": 1220 },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.4499,
+    "refLonEast": -118.4382,
+    "refXWest": 280,
+    "refXEast": 1006,
+    "refLatNorth": 34.0737,
+    "refLatSouth": 34.0576,
+    "refYNorth": 200,
+    "refYSouth": 1100
+  },
+  "stationIndex": [
+    {
+      "id": "f7999eb4-1e19-4837-9860-ba5b408c2e07",
+      "schematicId": "botany",
+      "name": "Botany",
+      "lat": 34.0670084763959,
+      "lon": -118.44099156509,
+      "lines": ["U2"],
+      "platformIds": ["f7999eb4-1e19-4837-9860-ba5b408c2e07"],
+      "departureRouteIds": [
+        "c4db64b5-a472-4c40-8772-5f5e7baab846",
+        "e24126d6-fbad-46b1-a498-75026e763636"
+      ]
+    },
+    {
+      "id": "a6a019ea-0269-4a95-8114-c5f12cdef584",
+      "schematicId": "gateway-plaza",
+      "name": "Gateway Plaza",
+      "lat": 34.069314,
+      "lon": -118.445214,
+      "lines": ["U1", "U5"],
+      "platformIds": ["a6a019ea-0269-4a95-8114-c5f12cdef584"],
+      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+    },
+    {
+      "id": "b084b640-c54e-4a1f-982b-186e445f4035",
+      "schematicId": "gonda",
+      "name": "Gonda",
+      "lat": 34.067081,
+      "lon": -118.444264,
+      "lines": ["U1", "U5"],
+      "platformIds": ["b084b640-c54e-4a1f-982b-186e445f4035"],
+      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+    },
+    {
+      "id": "be0d9703-640b-47b3-97a4-d4f14d9ff1e7",
+      "schematicId": "medical-plaza",
+      "name": "Medical Plaza",
+      "lat": 34.0655793270757,
+      "lon": -118.445516620867,
+      "lines": ["U1", "U5"],
+      "platformIds": ["be0d9703-640b-47b3-97a4-d4f14d9ff1e7"],
+      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+    },
+    {
+      "id": "acfa886f-809a-4eb0-8fab-31683dbdcb99",
+      "schematicId": "molecular-science",
+      "name": "Molecular Science",
+      "lat": 34.067942,
+      "lon": -118.440483,
+      "lines": ["U1", "U5"],
+      "platformIds": ["acfa886f-809a-4eb0-8fab-31683dbdcb99"],
+      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+    },
+    {
+      "id": "murphy-hall",
+      "schematicId": "murphy-hall",
+      "name": "Murphy Hall",
+      "lat": 34.070848314517,
+      "lon": -118.439573495701,
+      "lines": ["U1", "U2", "U5"],
+      "platformIds": [
+        "0f993eda-623d-40b4-bf47-dc2cd04262f8",
+        "6014472c-c2d6-4dbf-bac7-bb846fabe783"
+      ],
+      "departureRouteIds": [
+        "c4db64b5-a472-4c40-8772-5f5e7baab846",
+        "e24126d6-fbad-46b1-a498-75026e763636"
+      ]
+    },
+    {
+      "id": "0e466c39-2ade-49f8-a79d-b929dde2cfe5",
+      "schematicId": "parking-structure-2",
+      "name": "Parking Structure 2",
+      "lat": 34.0689241117693,
+      "lon": -118.440243341105,
+      "lines": ["U2"],
+      "platformIds": ["0e466c39-2ade-49f8-a79d-b929dde2cfe5"],
+      "departureRouteIds": [
+        "c4db64b5-a472-4c40-8772-5f5e7baab846",
+        "e24126d6-fbad-46b1-a498-75026e763636"
+      ]
+    },
+    {
+      "id": "6acfeb83-4c43-41e8-baad-a94ffacbd73f",
+      "schematicId": "stein-plaza",
+      "name": "Stein Plaza",
+      "lat": 34.0656878451685,
+      "lon": -118.445190116835,
+      "lines": ["U2"],
+      "platformIds": ["6acfeb83-4c43-41e8-baad-a94ffacbd73f"],
+      "departureRouteIds": [
+        "c4db64b5-a472-4c40-8772-5f5e7baab846",
+        "e24126d6-fbad-46b1-a498-75026e763636"
+      ]
+    },
+    {
+      "id": "4d074e11-cda2-4b89-8d36-a49a308c4cde",
+      "schematicId": "westwood-kinross",
+      "name": "Westwood/Kinross",
+      "lat": 34.0610579409221,
+      "lon": -118.445277342749,
+      "lines": ["U2"],
+      "platformIds": ["4d074e11-cda2-4b89-8d36-a49a308c4cde"],
+      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+    },
+    {
+      "id": "e0a4b7ff-e56c-46e1-9c14-74002b1ebe9a",
+      "schematicId": "weyburn-terrace",
+      "name": "Weyburn Terrace",
+      "lat": 34.0618731857005,
+      "lon": -118.449860491633,
+      "lines": ["U1", "U5"],
+      "platformIds": ["e0a4b7ff-e56c-46e1-9c14-74002b1ebe9a"],
+      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+    },
+    {
+      "id": "cdccc308-dac8-4270-bab3-cb9e22e0616a",
+      "schematicId": "wilshire-center",
+      "name": "Wilshire Center",
+      "lat": 34.0576145557147,
+      "lon": -118.445018131283,
+      "lines": ["U2", "U5"],
+      "platformIds": ["cdccc308-dac8-4270-bab3-cb9e22e0616a"],
+      "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
+    },
+    {
+      "id": "wyton",
+      "schematicId": "wyton",
+      "name": "Wyton",
+      "lat": 34.073661,
+      "lon": -118.438308,
+      "lines": ["U1", "U2", "U5"],
+      "platformIds": [
+        "d76d11fe-ed8f-4374-930d-5535e03f418a",
+        "f97a8499-c67f-412c-9dbc-b8fc8f8f2abb"
+      ],
+      "departureRouteIds": [
+        "c4db64b5-a472-4c40-8772-5f5e7baab846",
+        "e24126d6-fbad-46b1-a498-75026e763636"
+      ]
+    }
+  ]
+}

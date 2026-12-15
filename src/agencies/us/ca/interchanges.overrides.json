@@ -60,6 +60,37 @@
           "feedStopIds": ["daa4c43f-1db5-4dab-bd2b-57ed621766f6"]
         }
       ]
+    },
+    {
+      "id": "culver-citybus-ucla-bruinbus-gateway-plaza",
+      "endpoints": [
+        {
+          "agencyId": "culver-citybus",
+          "stationId": "ucla-gateway",
+          "stationName": "UCLA Gateway Plaza",
+          "feedStopIds": ["615"]
+        },
+        {
+          "agencyId": "ucla-bruinbus",
+          "stationId": "gateway-plaza",
+          "stationName": "Gateway Plaza"
+        }
+      ]
+    },
+    {
+      "id": "culver-citybus-ucla-bruinbus-westwood-kinross",
+      "endpoints": [
+        {
+          "agencyId": "culver-citybus",
+          "stationName": "Westwood Blvd/Kinross Ave",
+          "feedStopIds": ["711", "713"]
+        },
+        {
+          "agencyId": "ucla-bruinbus",
+          "stationId": "westwood-kinross",
+          "stationName": "Westwood/Kinross"
+        }
+      ]
     }
   ],
   "exclusions": [
@@ -86,6 +117,19 @@
       "stationId": "civic-center-un-plaza"
     },
     { "agencyId": "bart", "stationName": "Downtown Berkeley", "stationId": "downtown-berkeley" },
-    { "agencyId": "bart", "stationName": "Hayward", "stationId": "hayward" }
+    { "agencyId": "bart", "stationName": "Hayward", "stationId": "hayward" },
+    { "agencyId": "ucla-bruinbus", "stationName": "Medical Plaza", "stationId": "medical-plaza" },
+    { "agencyId": "ucla-bruinbus", "stationName": "Stein Plaza", "stationId": "stein-plaza" },
+    { "agencyId": "ucla-bruinbus", "stationName": "Gonda", "stationId": "gonda" },
+    {
+      "agencyId": "ucla-bruinbus",
+      "stationName": "Weyburn Terrace",
+      "stationId": "weyburn-terrace"
+    },
+    {
+      "agencyId": "ucla-bruinbus",
+      "stationName": "Wilshire Center",
+      "stationId": "wilshire-center"
+    }
   ]
 }
