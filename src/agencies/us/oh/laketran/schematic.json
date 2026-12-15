@@ -1,0 +1,511 @@
+{
+  "viewBoxWidth": 1560,
+  "viewBoxHeight": 940,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 Mentor - Painesville",
+      "color": "#D50032",
+      "points": [
+        { "x": 640, "y": 600 },
+        { "x": 640, "y": 460 },
+        { "x": 880, "y": 460 },
+        { "x": 1000, "y": 340 },
+        { "x": 1100, "y": 240 }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Mentor - Euclid",
+      "color": "#005EB8",
+      "points": [
+        { "x": 200, "y": 720 },
+        { "x": 580, "y": 720 },
+        { "x": 640, "y": 660 },
+        { "x": 640, "y": 460 }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Mentor - Shoregate",
+      "color": "#84BD00",
+      "points": [
+        { "x": 200, "y": 720 },
+        { "x": 200, "y": 400 },
+        { "x": 260, "y": 340 },
+        { "x": 640, "y": 340 },
+        { "x": 640, "y": 600 }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Painesville - Madison",
+      "color": "#D9017A",
+      "points": [
+        { "x": 1100, "y": 240 },
+        { "x": 1220, "y": 240 },
+        { "x": 1320, "y": 140 },
+        { "x": 1410, "y": 50 }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Painesville - Fairport",
+      "color": "#84329B",
+      "points": [
+        { "x": 980, "y": 120 },
+        { "x": 1100, "y": 240 },
+        { "x": 1000, "y": 340 }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Mentor - Willoughby Hills",
+      "color": "#B58500",
+      "points": [
+        { "x": 80, "y": 840 },
+        { "x": 80, "y": 600 },
+        { "x": 200, "y": 480 },
+        { "x": 400, "y": 480 },
+        { "x": 520, "y": 600 },
+        { "x": 640, "y": 600 },
+        { "x": 640, "y": 460 }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 Mentor - Mentor on the Lake",
+      "color": "#FF8300",
+      "points": [
+        { "x": 640, "y": 600 },
+        { "x": 640, "y": 340 },
+        { "x": 740, "y": 240 },
+        { "x": 640, "y": 140 },
+        { "x": 860, "y": 140 }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9 Painesville - Mentor",
+      "color": "#8F6D5D",
+      "points": [
+        { "x": 640, "y": 600 },
+        { "x": 640, "y": 340 },
+        { "x": 1000, "y": 340 },
+        { "x": 1100, "y": 240 }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "lakeland-transit-center",
+      "name": "Lakeland Transit Center",
+      "x": 640,
+      "y": 600,
+      "lines": ["1", "2", "3", "6", "8", "9"],
+      "terminal": true,
+      "label": { "x": 674, "y": 606, "anchor": "start" }
+    },
+    {
+      "id": "great-lakes-mall",
+      "name": "Great Lakes Mall",
+      "x": 640,
+      "y": 460,
+      "lines": ["1", "2", "3", "6", "8", "9"],
+      "terminal": true,
+      "label": { "x": 608, "y": 460, "anchor": "end" }
+    },
+    {
+      "id": "points-east-plaza",
+      "name": "Points East Plaza",
+      "x": 640,
+      "y": 340,
+      "lines": ["3", "8", "9"],
+      "label": { "x": 616, "y": 300, "anchor": "end" }
+    },
+    {
+      "id": "mentor-ave-and-center-st",
+      "name": "Mentor Ave & Center St",
+      "x": 800,
+      "y": 460,
+      "lines": ["1"],
+      "label": { "x": 800, "y": 498, "anchor": "middle" }
+    },
+    {
+      "id": "lake-erie-college",
+      "name": "Lake Erie College",
+      "x": 1000,
+      "y": 340,
+      "lines": ["1", "5", "9"],
+      "label": { "x": 1032, "y": 354, "anchor": "start" }
+    },
+    {
+      "id": "painesville-transfer-center",
+      "name": "Painesville Transfer Center",
+      "x": 1100,
+      "y": 240,
+      "lines": ["1", "4", "5", "9"],
+      "terminal": true,
+      "label": { "x": 1134, "y": 286, "anchor": "start" }
+    },
+    {
+      "id": "third-and-high",
+      "name": "Third & High, Fairport",
+      "x": 980,
+      "y": 120,
+      "lines": ["5"],
+      "label": { "x": 980, "y": 84, "anchor": "middle" }
+    },
+    {
+      "id": "madison-plaza",
+      "name": "Madison Plaza",
+      "x": 1320,
+      "y": 140,
+      "lines": ["4"],
+      "label": { "x": 1348, "y": 160, "anchor": "start" }
+    },
+    {
+      "id": "dock-and-lake",
+      "name": "Dock Rd & Lake Rd",
+      "x": 1410,
+      "y": 50,
+      "lines": ["4"],
+      "terminal": true,
+      "label": { "x": 1382, "y": 48, "anchor": "end" }
+    },
+    {
+      "id": "mentor-park-n-ride",
+      "name": "Mentor Park-n-Ride",
+      "x": 740,
+      "y": 240,
+      "lines": ["8"],
+      "label": { "x": 770, "y": 248, "anchor": "start" }
+    },
+    {
+      "id": "lakeshore-and-marine",
+      "name": "Lakeshore & Marine",
+      "x": 640,
+      "y": 140,
+      "lines": ["8"],
+      "label": { "x": 612, "y": 146, "anchor": "end" }
+    },
+    {
+      "id": "painesville-township-park-n-ride",
+      "name": "Painesville Twp Park-n-Ride",
+      "x": 860,
+      "y": 140,
+      "lines": ["8"],
+      "terminal": true,
+      "label": { "x": 850, "y": 182, "anchor": "middle" }
+    },
+    {
+      "id": "wickliffe-park-n-ride",
+      "name": "Wickliffe Park-n-Ride",
+      "x": 200,
+      "y": 720,
+      "lines": ["2", "3"],
+      "terminal": true,
+      "label": { "x": 230, "y": 762, "anchor": "middle" }
+    },
+    {
+      "id": "euclid-and-som-center",
+      "name": "Euclid Ave & SOM Center",
+      "x": 400,
+      "y": 720,
+      "lines": ["2"],
+      "label": { "x": 400, "y": 684, "anchor": "middle" }
+    },
+    {
+      "id": "shoregate",
+      "name": "Shoregate",
+      "x": 200,
+      "y": 480,
+      "lines": ["3", "6"],
+      "label": { "x": 172, "y": 454, "anchor": "end" }
+    },
+    {
+      "id": "eastlake-transit-center",
+      "name": "Eastlake Transit Center",
+      "x": 400,
+      "y": 480,
+      "lines": ["6"],
+      "label": { "x": 400, "y": 444, "anchor": "middle" }
+    },
+    {
+      "id": "shops-of-willoughby-hills",
+      "name": "Shops of Willoughby Hills",
+      "x": 80,
+      "y": 840,
+      "lines": ["6"],
+      "terminal": true,
+      "label": { "x": 56, "y": 888, "anchor": "start" }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "lakeland-transit-center",
+      "great-lakes-mall",
+      "mentor-ave-and-center-st",
+      "lake-erie-college",
+      "painesville-transfer-center"
+    ],
+    "2": [
+      "wickliffe-park-n-ride",
+      "euclid-and-som-center",
+      "lakeland-transit-center",
+      "great-lakes-mall"
+    ],
+    "3": [
+      "wickliffe-park-n-ride",
+      "shoregate",
+      "points-east-plaza",
+      "great-lakes-mall",
+      "lakeland-transit-center"
+    ],
+    "4": ["painesville-transfer-center", "madison-plaza", "dock-and-lake"],
+    "5": ["third-and-high", "painesville-transfer-center", "lake-erie-college"],
+    "6": [
+      "shops-of-willoughby-hills",
+      "shoregate",
+      "eastlake-transit-center",
+      "lakeland-transit-center",
+      "great-lakes-mall"
+    ],
+    "8": [
+      "lakeland-transit-center",
+      "great-lakes-mall",
+      "points-east-plaza",
+      "mentor-park-n-ride",
+      "lakeshore-and-marine",
+      "painesville-township-park-n-ride"
+    ],
+    "9": [
+      "lakeland-transit-center",
+      "great-lakes-mall",
+      "points-east-plaza",
+      "lake-erie-college",
+      "painesville-transfer-center"
+    ]
+  },
+  "stationAliases": {
+    "id:1": "lakeland-transit-center",
+    "id:14": "great-lakes-mall",
+    "id:254": "points-east-plaza",
+    "id:23": "mentor-ave-and-center-st",
+    "id:86": "mentor-ave-and-center-st",
+    "id:656": "mentor-ave-and-center-st",
+    "id:53": "lake-erie-college",
+    "id:64": "lake-erie-college",
+    "id:646": "painesville-transfer-center",
+    "id:345": "third-and-high",
+    "id:296": "madison-plaza",
+    "id:309": "dock-and-lake",
+    "id:572": "mentor-park-n-ride",
+    "id:899": "lakeshore-and-marine",
+    "id:571": "painesville-township-park-n-ride",
+    "id:642": "wickliffe-park-n-ride",
+    "id:125": "euclid-and-som-center",
+    "id:162": "euclid-and-som-center",
+    "id:509": "shoregate",
+    "id:600": "eastlake-transit-center",
+    "id:385": "shops-of-willoughby-hills",
+    "id:297": "shops-of-willoughby-hills"
+  },
+  "badges": [
+    { "line": "1", "num": "1", "x": 870, "y": 424, "color": "#D50032", "textColor": "#FFFFFF" },
+    { "line": "2", "num": "2", "x": 500, "y": 754, "color": "#005EB8", "textColor": "#FFFFFF" },
+    { "line": "3", "num": "3", "x": 370, "y": 306, "color": "#84BD00", "textColor": "#000000" },
+    { "line": "4", "num": "4", "x": 1180, "y": 206, "color": "#D9017A", "textColor": "#FFFFFF" },
+    { "line": "5", "num": "5", "x": 1065, "y": 155, "color": "#84329B", "textColor": "#FFFFFF" },
+    { "line": "6", "num": "6", "x": 300, "y": 514, "color": "#B58500", "textColor": "#000000" },
+    { "line": "8", "num": "8", "x": 750, "y": 106, "color": "#FF8300", "textColor": "#000000" },
+    { "line": "9", "num": "9", "x": 820, "y": 374, "color": "#8F6D5D", "textColor": "#FFFFFF" }
+  ],
+  "viewport": {
+    "bounds": { "minX": 0, "maxX": 1500, "minY": 0, "maxY": 920 },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -81.4785,
+    "refLonEast": -81.2431,
+    "refXWest": 200,
+    "refXEast": 1100,
+    "refLatNorth": 41.7264,
+    "refLatSouth": 41.6142,
+    "refYNorth": 240,
+    "refYSouth": 720
+  },
+  "stationIndex": [
+    {
+      "id": "309",
+      "schematicId": "dock-and-lake",
+      "name": "Dock Rd & Lake Rd",
+      "lat": 41.8405690208676,
+      "lon": -81.0091374342687,
+      "lines": ["4"],
+      "platformIds": ["309"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "600",
+      "schematicId": "eastlake-transit-center",
+      "name": "Eastlake Transit Center",
+      "lat": 41.64021516682,
+      "lon": -81.4362586400663,
+      "lines": ["6"],
+      "platformIds": ["600"],
+      "departureRouteIds": ["12", "6"]
+    },
+    {
+      "id": "euclid-and-som-center",
+      "schematicId": "euclid-and-som-center",
+      "name": "Euclid Ave & SOM Center",
+      "lat": 41.6245933333393,
+      "lon": -81.4398181666614,
+      "lines": ["2"],
+      "platformIds": ["125", "162"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "14",
+      "schematicId": "great-lakes-mall",
+      "name": "Great Lakes Mall",
+      "lat": 41.6557692978245,
+      "lon": -81.3601187682223,
+      "lines": ["1", "2", "3", "6", "8", "9"],
+      "platformIds": ["14"],
+      "departureRouteIds": ["1", "2", "3", "6", "8", "9"]
+    },
+    {
+      "id": "lake-erie-college",
+      "schematicId": "lake-erie-college",
+      "name": "Lake Erie College",
+      "lat": 41.7175589558726,
+      "lon": -81.2541494854084,
+      "lines": ["1", "5", "9"],
+      "platformIds": ["53", "64"],
+      "departureRouteIds": ["1", "14", "5", "9"]
+    },
+    {
+      "id": "1",
+      "schematicId": "lakeland-transit-center",
+      "name": "Lakeland Transit Center",
+      "lat": 41.6379330566671,
+      "lon": -81.3702663432933,
+      "lines": ["1", "2", "3", "6", "8", "9"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["1", "11", "2", "3", "6", "8", "9"]
+    },
+    {
+      "id": "899",
+      "schematicId": "lakeshore-and-marine",
+      "name": "Lakeshore & Marine",
+      "lat": 41.7205,
+      "lon": -81.3555,
+      "lines": ["8"],
+      "platformIds": ["899"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "296",
+      "schematicId": "madison-plaza",
+      "name": "Madison Plaza",
+      "lat": 41.8017385292296,
+      "lon": -81.0555391551327,
+      "lines": ["4"],
+      "platformIds": ["296"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "mentor-ave-and-center-st",
+      "schematicId": "mentor-ave-and-center-st",
+      "name": "Mentor Ave & Center St",
+      "lat": 41.666488382018,
+      "lon": -81.3394470656393,
+      "lines": ["1"],
+      "platformIds": ["23", "656", "86"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "572",
+      "schematicId": "mentor-park-n-ride",
+      "name": "Mentor Park-n-Ride",
+      "lat": 41.6915863763278,
+      "lon": -81.330151446828,
+      "lines": ["8"],
+      "platformIds": ["572"],
+      "departureRouteIds": ["10", "12", "13", "8"]
+    },
+    {
+      "id": "646",
+      "schematicId": "painesville-transfer-center",
+      "name": "Painesville Transfer Center",
+      "lat": 41.7264455095795,
+      "lon": -81.2430765475676,
+      "lines": ["1", "4", "5", "9"],
+      "platformIds": ["646"],
+      "departureRouteIds": ["1", "4", "5", "9"]
+    },
+    {
+      "id": "571",
+      "schematicId": "painesville-township-park-n-ride",
+      "name": "Painesville Twp Park-n-Ride",
+      "lat": 41.7320209995499,
+      "lon": -81.2859095287071,
+      "lines": ["8"],
+      "platformIds": ["571"],
+      "departureRouteIds": ["10", "11", "12", "13", "8"]
+    },
+    {
+      "id": "254",
+      "schematicId": "points-east-plaza",
+      "name": "Points East Plaza",
+      "lat": 41.654200750148,
+      "lon": -81.377137959005,
+      "lines": ["3", "8", "9"],
+      "platformIds": ["254"],
+      "departureRouteIds": ["3", "8", "9"]
+    },
+    {
+      "id": "shops-of-willoughby-hills",
+      "schematicId": "shops-of-willoughby-hills",
+      "name": "Shops of Willoughby Hills",
+      "lat": 41.5835176813741,
+      "lon": -81.4854672462488,
+      "lines": ["6"],
+      "platformIds": ["297", "385"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "509",
+      "schematicId": "shoregate",
+      "name": "Shoregate",
+      "lat": 41.6348584335246,
+      "lon": -81.477822681159,
+      "lines": ["3", "6"],
+      "platformIds": ["509"],
+      "departureRouteIds": ["12", "3", "6"]
+    },
+    {
+      "id": "345",
+      "schematicId": "third-and-high",
+      "name": "Third & High, Fairport",
+      "lat": 41.7556083021365,
+      "lon": -81.2761202900292,
+      "lines": ["5"],
+      "platformIds": ["345"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "642",
+      "schematicId": "wickliffe-park-n-ride",
+      "name": "Wickliffe Park-n-Ride",
+      "lat": 41.6141845551916,
+      "lon": -81.4785396334343,
+      "lines": ["2", "3"],
+      "platformIds": ["642"],
+      "departureRouteIds": ["12", "13", "2", "3"]
+    }
+  ]
+}
