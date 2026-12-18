@@ -1878,6 +1878,17 @@
       },
       "tripBuckets": 1
     },
+    "tank": {
+      "sourceHash": "2529eadb9a9dde93546219f6e5a22be668def1fec80823ccd8ba6c4fcd559188",
+      "generation": "ac10ab497b29a874be4f90e7b98693b234921ab0722140d71b874b77ebdcb66b",
+      "trips": {
+        "0": {
+          "hash": "9652d131b752c4cf30d6425493f4a435eb3d61a7320e9579f8fb116f56fd8e30",
+          "bytes": 32260
+        }
+      },
+      "tripBuckets": 1
+    },
     "thunder-bay": {
       "sourceHash": "e796aa9e04381648e074287a5d777e65a8f17008d9bab85a5fc3528f65a79ccb",
       "generation": "750434f619b490147566a8a7370d6145652904ae17831d5cdc2d9805a6ce78bb",

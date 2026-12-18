@@ -1,0 +1,685 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "25",
+      "name": "25 NKU/Alexandria",
+      "color": "#C9DD03",
+      "points": [
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 600,
+          "y": 140
+        },
+        {
+          "x": 740,
+          "y": 280
+        },
+        {
+          "x": 740,
+          "y": 640
+        },
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 820
+        },
+        {
+          "x": 920,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 Bellevue/Dayton",
+      "color": "#3BB7E4",
+      "points": [
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 600,
+          "y": 140
+        },
+        {
+          "x": 740,
+          "y": 280
+        },
+        {
+          "x": 900,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7 Madison Ave/Latonia",
+      "color": "#008000",
+      "points": [
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 Eastern Ave/Crestview Hills",
+      "color": "#7AB800",
+      "points": [
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 460,
+          "y": 640
+        },
+        {
+          "x": 380,
+          "y": 720
+        },
+        {
+          "x": 300,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Holman Ave/Fort Wright",
+      "color": "#693A77",
+      "points": [
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 460,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Ludlow/Bromley",
+      "color": "#693A77",
+      "points": [
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 320,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "2X",
+      "name": "2X Airporter",
+      "color": "#009B76",
+      "points": [
+        {
+          "x": 600,
+          "y": 140
+        },
+        {
+          "x": 440,
+          "y": 140
+        },
+        {
+          "x": 340,
+          "y": 140
+        },
+        {
+          "x": 160,
+          "y": 320
+        },
+        {
+          "x": 160,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "1 Dixie Hwy/Florence",
+      "color": "#0066A1",
+      "points": [
+        {
+          "x": 860,
+          "y": 400
+        },
+        {
+          "x": 740,
+          "y": 280
+        },
+        {
+          "x": 600,
+          "y": 140
+        },
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 300,
+          "y": 720
+        },
+        {
+          "x": 160,
+          "y": 860
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "fifth-at-elm",
+      "name": "5th at Elm",
+      "x": 440,
+      "y": 140,
+      "lines": ["2X"],
+      "label": {
+        "x": 440,
+        "y": 105,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "government-square",
+      "name": "Government Square",
+      "x": 600,
+      "y": 140,
+      "lines": ["1", "2X", "12", "25"],
+      "label": {
+        "x": 600,
+        "y": 105,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fourth-at-walnut",
+      "name": "4th at Walnut",
+      "x": 600,
+      "y": 260,
+      "lines": ["1", "3", "5", "7", "8", "12", "25"],
+      "label": {
+        "x": 570,
+        "y": 260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "covington-transit-center",
+      "name": "Covington Transit Center",
+      "x": 600,
+      "y": 420,
+      "lines": ["1", "3", "5", "7", "8"],
+      "label": {
+        "x": 578,
+        "y": 390,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "newport-on-the-levee",
+      "name": "Newport on the Levee",
+      "x": 740,
+      "y": 280,
+      "lines": ["1", "12", "25"],
+      "label": {
+        "x": 772,
+        "y": 280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dayton",
+      "name": "Dayton",
+      "x": 900,
+      "y": 120,
+      "lines": ["12"],
+      "label": {
+        "x": 900,
+        "y": 88,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "st-elizabeth-fort-thomas",
+      "name": "St. Elizabeth Fort Thomas",
+      "x": 860,
+      "y": 400,
+      "lines": ["1"],
+      "label": {
+        "x": 860,
+        "y": 436,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "northern-kentucky-university",
+      "name": "Northern Kentucky University",
+      "x": 800,
+      "y": 700,
+      "lines": ["25"],
+      "label": {
+        "x": 830,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "village-green-park-and-ride",
+      "name": "Village Green Park and Ride",
+      "x": 920,
+      "y": 940,
+      "lines": ["25"],
+      "label": {
+        "x": 920,
+        "y": 976,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bromley",
+      "name": "Bromley",
+      "x": 320,
+      "y": 420,
+      "lines": ["3"],
+      "label": {
+        "x": 320,
+        "y": 388,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "latonia-centre",
+      "name": "Latonia Centre",
+      "x": 600,
+      "y": 840,
+      "lines": ["7"],
+      "label": {
+        "x": 600,
+        "y": 878,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fort-wright-hub",
+      "name": "Fort Wright Hub",
+      "x": 460,
+      "y": 640,
+      "lines": ["5", "8"],
+      "label": {
+        "x": 484,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crestview-hills-town-center",
+      "name": "Crestview Hills Town Center",
+      "x": 300,
+      "y": 720,
+      "lines": ["1", "8"],
+      "label": {
+        "x": 316,
+        "y": 756,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cvg-airport",
+      "name": "CVG Airport",
+      "x": 160,
+      "y": 620,
+      "lines": ["2X"],
+      "label": {
+        "x": 190,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "florence-hub",
+      "name": "Florence Hub",
+      "x": 160,
+      "y": 860,
+      "lines": ["1", "2X"],
+      "label": {
+        "x": 160,
+        "y": 896,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "25",
+      "num": "25",
+      "x": 708,
+      "y": 480,
+      "color": "#C9DD03",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 850,
+      "y": 215,
+      "color": "#3BB7E4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 632,
+      "y": 730,
+      "color": "#008000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 444,
+      "y": 702,
+      "color": "#7AB800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 552,
+      "y": 596,
+      "color": "#693A77",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 440,
+      "y": 452,
+      "color": "#693A77",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2X",
+      "num": "2X",
+      "x": 128,
+      "y": 460,
+      "color": "#009B76",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 436,
+      "y": 540,
+      "color": "#0066A1",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "1": [
+      "st-elizabeth-fort-thomas",
+      "newport-on-the-levee",
+      "government-square",
+      "fourth-at-walnut",
+      "covington-transit-center",
+      "crestview-hills-town-center",
+      "florence-hub"
+    ],
+    "2X": ["government-square", "fifth-at-elm", "cvg-airport", "florence-hub"],
+    "3": ["fourth-at-walnut", "covington-transit-center", "bromley"],
+    "5": ["fourth-at-walnut", "covington-transit-center", "fort-wright-hub"],
+    "7": ["fourth-at-walnut", "covington-transit-center", "latonia-centre"],
+    "8": [
+      "fourth-at-walnut",
+      "covington-transit-center",
+      "fort-wright-hub",
+      "crestview-hills-town-center"
+    ],
+    "12": ["fourth-at-walnut", "government-square", "newport-on-the-levee", "dayton"],
+    "25": [
+      "fourth-at-walnut",
+      "government-square",
+      "newport-on-the-levee",
+      "northern-kentucky-university",
+      "village-green-park-and-ride"
+    ]
+  },
+  "stationAliases": {
+    "Government Square Area F": "government-square",
+    "4th at Walnut": "fourth-at-walnut",
+    "3rd at Newport on the Levee": "newport-on-the-levee",
+    "York at 5th": "newport-on-the-levee",
+    "2nd at Benham": "dayton",
+    "Kenton at Campus Recreation Center": "northern-kentucky-university",
+    "Oak at Pleasant": "bromley",
+    "Latonia Centre at 43rd": "latonia-centre",
+    "Dixie at Crestview Hills Town Center": "crestview-hills-town-center",
+    "CVG Airport Terminal": "cvg-airport"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1120,
+      "minY": 40,
+      "maxY": 1020
+    },
+    "minZoom": 0.7,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -84.6495,
+    "refLonEast": -84.4008,
+    "refXWest": 160,
+    "refXEast": 920,
+    "refLatNorth": 39.1014,
+    "refLatSouth": 38.9857,
+    "refYNorth": 140,
+    "refYSouth": 940
+  },
+  "stationIndex": [
+    {
+      "id": "401012",
+      "schematicId": "fourth-at-walnut",
+      "name": "4th at Walnut",
+      "lat": 39.100331,
+      "lon": -84.51065,
+      "lines": ["1", "12", "25", "3", "5", "7", "8"],
+      "platformIds": ["401012"],
+      "departureRouteIds": ["1", "12", "25", "3", "3901", "4001", "5", "7", "8"]
+    },
+    {
+      "id": "402012",
+      "schematicId": "fifth-at-elm",
+      "name": "5th at Elm",
+      "lat": 39.100646,
+      "lon": -84.516252,
+      "lines": ["2X"],
+      "platformIds": ["402012"],
+      "departureRouteIds": ["201", "2501", "4201"]
+    },
+    {
+      "id": "303392",
+      "schematicId": "bromley",
+      "name": "Bromley",
+      "lat": 39.084576,
+      "lon": -84.558521,
+      "lines": ["3"],
+      "platformIds": ["303392"],
+      "departureRouteIds": ["3", "352"]
+    },
+    {
+      "id": "301042",
+      "schematicId": "covington-transit-center",
+      "name": "Covington Transit Center",
+      "lat": 39.088795,
+      "lon": -84.510755,
+      "lines": ["1", "3", "5", "7", "8"],
+      "platformIds": ["301042"],
+      "departureRouteIds": ["1", "3", "3901", "4001", "485", "5", "7", "8", "851"]
+    },
+    {
+      "id": "crestview-hills-town-center",
+      "schematicId": "crestview-hills-town-center",
+      "name": "Crestview Hills Town Center",
+      "lat": 39.026584,
+      "lon": -84.581471,
+      "lines": ["1", "8"],
+      "platformIds": ["301290", "301312"],
+      "departureRouteIds": ["1", "8"]
+    },
+    {
+      "id": "102062",
+      "schematicId": "cvg-airport",
+      "name": "CVG Airport",
+      "lat": 39.055392,
+      "lon": -84.653813,
+      "lines": ["2X"],
+      "platformIds": ["102062"],
+      "departureRouteIds": ["201"]
+    },
+    {
+      "id": "212342",
+      "schematicId": "dayton",
+      "name": "Dayton",
+      "lat": 39.116476,
+      "lon": -84.462984,
+      "lines": ["12"],
+      "platformIds": ["212342"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "101602",
+      "schematicId": "florence-hub",
+      "name": "Florence Hub",
+      "lat": 38.987299,
+      "lon": -84.64948,
+      "lines": ["1", "2X"],
+      "platformIds": ["101602"],
+      "departureRouteIds": ["1", "201", "4201"]
+    },
+    {
+      "id": "305542",
+      "schematicId": "fort-wright-hub",
+      "name": "Fort Wright Hub",
+      "lat": 39.035674,
+      "lon": -84.530487,
+      "lines": ["5", "8"],
+      "platformIds": ["305542"],
+      "departureRouteIds": ["3001", "5", "8"]
+    },
+    {
+      "id": "412020",
+      "schematicId": "government-square",
+      "name": "Government Square",
+      "lat": 39.101413,
+      "lon": -84.510112,
+      "lines": ["1", "12", "25", "2X"],
+      "platformIds": ["412020"],
+      "departureRouteIds": ["1", "12", "201", "25", "2501", "3901", "4001", "4201"]
+    },
+    {
+      "id": "latonia-centre",
+      "schematicId": "latonia-centre",
+      "name": "Latonia Centre",
+      "lat": 39.041611,
+      "lon": -84.507512,
+      "lines": ["7"],
+      "platformIds": ["307031", "307432"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "newport-on-the-levee",
+      "schematicId": "newport-on-the-levee",
+      "name": "Newport on the Levee",
+      "lat": 39.091694,
+      "lon": -84.495801,
+      "lines": ["1", "12", "25"],
+      "platformIds": ["212050", "212281"],
+      "departureRouteIds": ["1", "12", "25"]
+    },
+    {
+      "id": "northern-kentucky-university",
+      "schematicId": "northern-kentucky-university",
+      "name": "Northern Kentucky University",
+      "lat": 39.02966,
+      "lon": -84.466976,
+      "lines": ["25"],
+      "platformIds": ["225241", "225460"],
+      "departureRouteIds": ["25"]
+    },
+    {
+      "id": "216222",
+      "schematicId": "st-elizabeth-fort-thomas",
+      "name": "St. Elizabeth Fort Thomas",
+      "lat": 39.078132,
+      "lon": -84.466285,
+      "lines": ["1"],
+      "platformIds": ["216222"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "225712",
+      "schematicId": "village-green-park-and-ride",
+      "name": "Village Green Park and Ride",
+      "lat": 38.985734,
+      "lon": -84.400794,
+      "lines": ["25"],
+      "platformIds": ["225712"],
+      "departureRouteIds": ["25", "2501"]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "tank",
+  "name": "Transit Authority of Northern Kentucky",
+  "shortName": "TANK",
+  "serviceArea": "Northern Kentucky and downtown Cincinnati",
+  "brandColor": "#0066A1",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ky"
+  },
+  "bounds": [
+    {
+      "minLat": 38.968,
+      "maxLat": 39.0955,
+      "minLon": -84.732,
+      "maxLon": -84.398
+    },
+    {
+      "minLat": 39.0955,
+      "maxLat": 39.119,
+      "minLon": -84.497,
+      "maxLon": -84.455
+    },
+    {
+      "minLat": 39.0955,
+      "maxLat": 39.1035,
+      "minLon": -84.518,
+      "maxLon": -84.502
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Covington Transit Center",
+      "lat": 39.088795,
+      "lon": -84.510755
+    },
+    {
+      "name": "Florence Hub",
+      "lat": 38.987299,
+      "lon": -84.64948
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "201", "7", "25", "8", "5", "3", "12"],
+  "routeShortNames": {
+    "201": "2X",
+    "2501": "25X",
+    "3001": "30X",
+    "3901": "39X",
+    "4001": "40X",
+    "4201": "42X"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Transit Authority of Northern Kentucky (TANK)",
+    "url": "https://www.tankbus.org/service-alerts/",
+    "license": "TANK offers its GTFS and GTFS Real-Time data for developers to use. Website content is not reused, per its site policies (https://www.tankbus.org/site-policies/). No formal licence text was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "TANK GTFS",
+        "url": "https://tank.rideralerts.com/InfoPoint/GTFS-Zip.ashx",
+        "cacheFileName": "tank-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0066A1",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://tank.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://tank.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://tank.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120,
+      "emptyIsStale": true
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2X", "3", "5", "7", "8", "12", "25"],
+    "routeLineMap": {
+      "201": "2X"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "match": {
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?|cancel(s|led|ed|ling|ing)?|cancell?ations?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        },
+        "raisesOnly": true
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
