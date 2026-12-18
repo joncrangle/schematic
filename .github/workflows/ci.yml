@@ -101,6 +101,8 @@ jobs:
         run: bunx oxfmt --check src scripts/replay
       - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
         run: bun run lint
+      - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
+        run: bun run typecheck
       - run: bun run docs:check
       - run: bun run attribution:check
       - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'

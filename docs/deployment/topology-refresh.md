@@ -158,18 +158,14 @@ needs `write:repository` to change Actions variables or secrets; read access
 can list settings but cannot configure them. Enter secret values in Forgejo's
 settings so they do not appear in shell history or command arguments.
 
-The separate `.forgejo/workflows/ci.yml` workflow runs on `main`, pull requests,
-and manual dispatch. It uses the same runner variable, falling back to
-`ubuntu-latest` when unset, and needs no application or Cloudflare secrets.
-`RUNNER_TEMP` comes from the runner; the refresh workflow already sets `CI`
-and `WRANGLER_SEND_METRICS`. Do not copy a deployment's `.env` into Actions.
+GitHub Actions is this repository's CI; Forgejo runs only the nightly refresh.
+`RUNNER_TEMP` comes from the runner, and the workflow already sets `CI` and
+`WRANGLER_SEND_METRICS`. Do not copy a deployment's `.env` into Actions.
 
-A runner CPU without AVX (an Intel Celeron N5095, for example) limits both
-workflows. `oxfmt` and `oxlint` crash there with an illegal instruction, so
-this CI workflow omits them. `wrangler check startup` also exceeds its fixed
-timeout on such a slow CPU, so both workflows set `SKIP_WORKER_STARTUP_CHECK`.
-GitHub CI enforces all three checks, and Cloudflare rejects an upload that starts
-too slowly.
+On a slow CPU without AVX (an Intel Celeron N5095, for example),
+`wrangler check startup` exceeds its fixed timeout, so the `assets` job sets
+`SKIP_WORKER_STARTUP_CHECK`. GitHub CI runs that check on pull requests, and
+Cloudflare rejects an upload that starts too slowly.
 
 The workflow installs Bun 1.4.2 and uses `bun install --frozen-lockfile`. In the `refresh` job, credentials are available only to the refresh step. That step creates a private temporary config and removes it on exit. It neither seeds SQLite nor uploads artifacts.
 
