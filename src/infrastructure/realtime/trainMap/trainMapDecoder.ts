@@ -142,7 +142,10 @@ export function decodeTrainMapDocument(
   return { vehicles, arrivals };
 }
 
-/** A current, active train the archive knows, with its future estimated departures. */
+/**
+ * A current, active train. One the archive does not know has a position and no departures,
+ * unless the archive lists its number under another operator: the map itself names none.
+ */
 function decodeTrain(
   feature: (typeof DocumentSchema.Type)["features"][number],
   index: TrainMapGtfsIndex,
@@ -157,7 +160,8 @@ function decodeTrain(
   const trip = number ? index.trains[number] : undefined;
   const updatedAt = text(properties.updated_at);
   const originDeparture = text(properties.OrigSchDep);
-  if (!number || !trip || !updatedAt || !originDeparture) return undefined;
+  if (!number || !updatedAt || !originDeparture) return undefined;
+  if (!trip && index.outOfScopeTrains?.includes(number)) return undefined;
   const timestamp = parseLocal(updatedAt, recordTimeZone);
   if (now - timestamp > MAX_RECORD_AGE_MS || timestamp > now + 60_000) return undefined;
   const originDate = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(originDeparture);
@@ -176,8 +180,8 @@ function decodeTrain(
     vehicle = {
       vehicleId: identity,
       tripId: identity,
-      routeId: trip.routeId,
-      directionId: trip.directionId,
+      routeId: trip?.routeId ?? "",
+      directionId: trip?.directionId ?? 0,
       latitude,
       longitude,
       bearing: heading === undefined ? undefined : HEADINGS[heading],
@@ -186,6 +190,8 @@ function decodeTrain(
       freshness,
     };
   }
+
+  if (!trip) return { vehicle, arrivals };
 
   const calls = Object.entries(properties)
     .flatMap(([key, value]) => {

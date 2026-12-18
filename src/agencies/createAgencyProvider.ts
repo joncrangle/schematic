@@ -225,6 +225,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                 staticTopology.vehicleOnlyRoutes?.map((route) => route.id),
               ),
               restrictToSeededTrips,
+              feedSharedWithOtherAgencies: staticTopology.sourceAgencyIds !== undefined,
               getRoutesForTrips: ctx.getRoutesForTrips,
               getTripsByBlockStart: ctx.getTripsByBlockStart,
               getScheduledStopTimes: ctx.getScheduledStopTimes,

@@ -30,6 +30,8 @@ export interface RouteControlsProps {
   readonly onClearRoute: () => void;
   readonly onSelectDirection?: (directionId: number) => void;
   readonly activeVehicleCount?: number;
+  /** Network vehicles with no route, drawn on the map beside this route's own. */
+  readonly unassignedVehicleCount?: number;
   readonly vehiclePositionsOnly?: boolean;
   readonly vehiclePositionsFreshness?: "live" | "stale" | "unavailable";
   readonly alerts?: readonly AgencyAlert[];
@@ -251,6 +253,14 @@ export function RouteControls(props: RouteControlsProps) {
               : plural("Active vehicles", props.activeVehicleCount ?? 0)}{" "}
           · {t("Stop predictions unavailable")}
         </p>
+      </Show>
+
+      <Show when={props.unassignedVehicleCount}>
+        {(count) => (
+          <p class="rounded-full border border-dashed border-muted-foreground bg-card/95 px-3 py-1 text-xs text-muted-foreground">
+            {plural("Vehicles with no route reported", count())}
+          </p>
+        )}
       </Show>
 
       {/* Under Header Sub-Row: Left Disruption Alert & Right Large Direction Indicator */}

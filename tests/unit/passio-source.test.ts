@@ -4,6 +4,7 @@ import { makeStationSchematic, makeTestProvider } from "../helpers/agency-fixtur
 import { encodeFeed, encodeSurfaceVehiclePositionEntity } from "../helpers/gtfs-rt-binary";
 import {
   decodePassioEtas,
+  createPassioRealtimeSource,
   fetchPassioArrivals,
 } from "../../src/infrastructure/realtime/passio/passioSource";
 const now = Date.parse("2026-11-12T15:00:00Z");
@@ -56,6 +57,37 @@ describe("Passio stop reads", () => {
     routeMap: { pattern: "1", board: "1" },
     stopRoutes: { s: ["pattern", "board"] },
   };
+  it("keeps a vehicle on an unmapped route, and one unreadable row never fails the fleet", async () => {
+    const bus = {
+      busId: 8,
+      userId: "1",
+      routeId: "unmapped",
+      tripId: "t",
+      latitude: "41.8",
+      longitude: "-87.6",
+      calculatedCourse: "90",
+      created: "09:00 AM",
+      outdated: 0,
+      outOfService: 0,
+    };
+    const source = createPassioRealtimeSource({
+      agencyId: "sample",
+      feed,
+      now: () => now,
+      fetch: async () =>
+        Response.json({ buses: { a: [bus, { ...bus, busId: 9, created: "unreadable" }] } }),
+    });
+    const snapshot = await Effect.runPromise(
+      source.fetchRealtime(
+        { agencyId: "sample", generatedAt: now, routes: [] },
+        {
+          vehiclesOnly: true,
+          routeIds: new Set(["1"]),
+        },
+      ),
+    );
+    expect(snapshot.vehicles).toMatchObject([{ vehicleId: "8", routeId: "" }]);
+  });
   it("requests the current stop board across trip patterns and deduplicates responses", async () => {
     const fetch = vi.fn(async (url: string | URL | Request) => {
       const query = new URL(String(url));

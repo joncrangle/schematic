@@ -930,6 +930,8 @@ export const TrainMapGtfsIndexSchema = Schema.Struct({
       timeZone: TimeZoneSchema,
     }),
   ),
+  /** Numbers the static feed lists only under other operators; the map never shows them. */
+  outOfScopeTrains: Schema.optional(Schema.Array(NonBlankStringSchema)),
   trains: Schema.Record(
     NonBlankStringSchema,
     Schema.Struct({
@@ -2321,7 +2323,8 @@ export type GenericTripUpdate = Schema.Schema.Type<typeof GenericTripUpdateSchem
 export const GenericVehiclePositionSchema = Schema.Struct({
   vehicleId: NonBlankStringSchema,
   tripId: Schema.optional(NonBlankStringSchema),
-  routeId: NonBlankStringSchema,
+  // Empty for a vehicle with no route, which must still reach the map.
+  routeId: Schema.String,
   directionId: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
   latitude: LatitudeSchema,
   longitude: LongitudeSchema,

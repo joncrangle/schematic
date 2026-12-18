@@ -39,6 +39,24 @@ describe("VehicleDetailsPopover", () => {
     expect(dialog.textContent).not.toContain(vehicle.vehicleId);
   });
 
+  it("names no route for a vehicle that has none", () => {
+    render(() => (
+      <VehicleDetailsPopover
+        vehicle={{ ...vehicle, routeId: "" }}
+        routeShortName="1"
+        routeType="bus"
+        coords={{ x: 100, y: 100 }}
+        containerSize={{ width: 800, height: 600 }}
+        onClose={vi.fn()}
+        setRef={vi.fn()}
+      />
+    ));
+
+    const dialog = screen.getByRole("dialog", { name: "Vehicle with no route reported details" });
+    expect(dialog.textContent).not.toContain("Bus 1");
+    expect(dialog.textContent).not.toContain("In Service");
+  });
+
   it("localizes the dialog name, service state, and vehicle details", async () => {
     const preferences = { ...DEFAULT_PREFERENCES, locale: "fr-CA" as const };
     render(() => (

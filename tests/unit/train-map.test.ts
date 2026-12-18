@@ -31,6 +31,7 @@ const index: TrainMapGtfsIndex = {
     "7": { routeId: "fixture-route", directionId: 1 },
     "8": { routeId: "undrawn-route", directionId: 1 },
   },
+  outOfScopeTrains: ["900"],
 };
 // 2026-07-01 15:00 UTC: 10:00 in Chicago, 11:00 in New York, both on daylight time.
 const now = Date.parse("2026-07-01T15:00:00Z");
@@ -160,11 +161,18 @@ describe("train map", () => {
   });
 
   it.each([
-    ["a train the static archive does not know", train("999")],
+    ["a train the archive lists under another operator", train("900")],
     ["a frozen record", train("7", { updated_at: "7/1/2026 10:30:00 AM" })],
     ["a train that has not left its origin", train("7", { TrainState: "Predeparture" })],
   ])("skips %s", async (_case, skipped) => {
     expect(await decode([skipped])).toEqual({ vehicles: [], arrivals: [] });
+  });
+
+  it("places a train the static archive does not know, with no route or departures", async () => {
+    const snapshot = await decode([train("999")]);
+
+    expect(snapshot.vehicles).toMatchObject([{ routeId: "" }]);
+    expect(snapshot.arrivals).toEqual([]);
   });
 
   it("drops a malformed train without blanking the rest", async () => {
@@ -239,7 +247,7 @@ describe("train map GTFS index", () => {
     "stop_times.txt":
       "trip_id,stop_id,stop_sequence\nlong,central-id,1\nlong,north-id,2\nshort,north-id,1\nshort,central-id,2\nshort-late,central-id,1\n",
     "trips.txt":
-      "route_id,trip_id,trip_short_name,trip_headsign,direction_id\nrail,long,7,North Town,1\nrail,short,7,Midway,1\nrail,short-late,7,Midway Yard,1\nbus,bus,8,West,0\nshared,shared,7,Elsewhere,0\n",
+      "route_id,trip_id,trip_short_name,trip_headsign,direction_id\nrail,long,7,North Town,1\nrail,short,7,Midway,1\nrail,short-late,7,Midway Yard,1\nbus,bus,8,West,0\nshared,shared,7,Elsewhere,0\nshared,theirs,900,Elsewhere,0\n",
   });
 
   it("joins the selected operator's rail trains and each station's own zone", async () => {
@@ -259,6 +267,8 @@ describe("train map GTFS index", () => {
         },
       },
       trains: { "7": { routeId: "rail", directionId: 1 } },
+      // A number both operators use stays ours.
+      outOfScopeTrains: ["900"],
     });
   });
 

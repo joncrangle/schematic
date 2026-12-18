@@ -114,6 +114,106 @@ export function TargetedRouteOverlay(props: TargetedRouteOverlayProps) {
     );
   });
 
+  // Affine placement only: with no route there is no line to correct them onto.
+  const unassignedVehicles = createMemo(() =>
+    keyListById(
+      (data()?.unassignedVehicles ?? []).map((v) => ({
+        vehicle: v,
+        point: props.geometry.projectGeoToMapPoint(v.latitude, v.longitude),
+        bearing: v.bearing,
+      })),
+      (entry) => entry.vehicle.vehicleId,
+    ),
+  );
+
+  // Markers are keyed by vehicleId so renewals move existing nodes (keeping their
+  // 10s linear CSS motion). Single read, keyed: the checked entry is the rendered
+  // entry (see the stop-node note below).
+  const VehicleNodes = (list: {
+    readonly vehicles: {
+      readonly ids: readonly string[];
+      readonly byId: ReadonlyMap<
+        string,
+        { vehicle: LiveVehiclePosition; point: Point; bearing?: number }
+      >;
+    };
+    readonly unassigned?: boolean;
+  }) => (
+    <For each={list.vehicles.ids}>
+      {(vehicleId) => {
+        const entry = () => list.vehicles.byId.get(vehicleId);
+        return (
+          <Show when={entry()} keyed>
+            {(value) => (
+              <g
+                class="vehicle-marker-node cursor-pointer select-none"
+                opacity={value.vehicle.freshness === "stale" ? 0.5 : 1}
+                style={{
+                  transform: `translate(${value.point.x}px, ${value.point.y}px)`,
+                  transition: props.prefersReducedMotion ? "none" : "transform 10s linear",
+                }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  props.onSelectVehicle?.(value.vehicle, value.point);
+                }}
+              >
+                <title>
+                  {list.unassigned
+                    ? i18n.t("Vehicle with no route reported")
+                    : `${formatSurfaceVehicleLabel(routeShortName(), routeType(), i18n)}${
+                        routeLongName() ? ` — ${routeLongName()}` : ""
+                      }`}
+                </title>
+                {/* Bearing Arrow Direction Halo */}
+                <Show when={value.bearing !== undefined}>
+                  <g transform={`rotate(${value.bearing})`}>
+                    <path
+                      d="M 0 -18 L 6 -10 L -6 -10 Z"
+                      fill={
+                        list.unassigned ? "var(--muted-foreground)" : "var(--color-warning-400)"
+                      }
+                      class="drop-shadow-md"
+                    />
+                  </g>
+                </Show>
+
+                {/* Vehicle Badge Circle */}
+                <circle
+                  r="13"
+                  fill={list.unassigned ? "var(--card)" : "var(--muted)"}
+                  stroke={
+                    props.selectedVehicleId === value.vehicle.vehicleId
+                      ? list.unassigned
+                        ? "var(--foreground)"
+                        : "var(--color-warning-400)"
+                      : list.unassigned
+                        ? "var(--muted-foreground)"
+                        : "#ffffff"
+                  }
+                  // Dashed, so "no route" does not rest on colour alone.
+                  stroke-dasharray={list.unassigned ? "4 3" : undefined}
+                  stroke-width={props.selectedVehicleId === value.vehicle.vehicleId ? "3" : "2"}
+                  class="shadow-xl"
+                />
+
+                {/* Crisp Vector Vehicle Icon, SVG context consumes the mode
+                  table directly: VehicleGlyph's root is an HTML <span>, which
+                  does not render inside an SVG tree. */}
+                <g class="pointer-events-none" transform="translate(-7, -7)">
+                  <Dynamic
+                    component={vehicleModeMeta().icon}
+                    size={14}
+                    class={list.unassigned ? "text-muted-foreground" : vehicleModeMeta().iconClass}
+                  />
+                </g>
+              </g>
+            )}
+          </Show>
+        );
+      }}
+    </For>
+  );
+
   // Set of connected schematic station ids. The display name is never used
   // to infer topology at this component seam.
   const connectedParentStations = createMemo(() => {
@@ -369,73 +469,11 @@ export function TargetedRouteOverlay(props: TargetedRouteOverlayProps) {
         )}
       </For>
 
-      {/* Live vehicle markers snapped to the route polyline, keyed
-          by vehicleId so renewals move existing nodes (keeping their 10s
-          linear CSS motion) instead of recreating them every tick.
-          Single read, keyed: the checked entry is the rendered entry (see the
-          stop-node note above). */}
-      <For each={positionedVehicles().ids}>
-        {(vehicleId) => {
-          const entry = () => positionedVehicles().byId.get(vehicleId);
-          return (
-            <Show when={entry()} keyed>
-              {(value) => (
-                <g
-                  class="vehicle-marker-node cursor-pointer select-none"
-                  opacity={value.vehicle.freshness === "stale" ? 0.5 : 1}
-                  style={{
-                    transform: `translate(${value.point.x}px, ${value.point.y}px)`,
-                    transition: props.prefersReducedMotion ? "none" : "transform 10s linear",
-                  }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    props.onSelectVehicle?.(value.vehicle, value.point);
-                  }}
-                >
-                  <title>
-                    {formatSurfaceVehicleLabel(routeShortName(), routeType(), i18n)}
-                    {routeLongName() ? ` — ${routeLongName()}` : ""}
-                  </title>
-                  {/* Bearing Arrow Direction Halo */}
-                  <Show when={value.bearing !== undefined}>
-                    <g transform={`rotate(${value.bearing})`}>
-                      <path
-                        d="M 0 -18 L 6 -10 L -6 -10 Z"
-                        fill="var(--color-warning-400)"
-                        class="drop-shadow-md"
-                      />
-                    </g>
-                  </Show>
+      {/* Below the route's own fleet: these belong to no line. */}
+      <VehicleNodes vehicles={unassignedVehicles()} unassigned />
 
-                  {/* Vehicle Badge Circle */}
-                  <circle
-                    r="13"
-                    fill="var(--muted)"
-                    stroke={
-                      props.selectedVehicleId === value.vehicle.vehicleId
-                        ? "var(--color-warning-400)"
-                        : "#ffffff"
-                    }
-                    stroke-width={props.selectedVehicleId === value.vehicle.vehicleId ? "3" : "2"}
-                    class="shadow-xl"
-                  />
-
-                  {/* Crisp Vector Vehicle Icon, SVG context consumes the mode
-                  table directly: VehicleGlyph's root is an HTML <span>, which
-                  does not render inside an SVG tree. */}
-                  <g class="pointer-events-none" transform="translate(-7, -7)">
-                    <Dynamic
-                      component={vehicleModeMeta().icon}
-                      size={14}
-                      class={vehicleModeMeta().iconClass}
-                    />
-                  </g>
-                </g>
-              )}
-            </Show>
-          );
-        }}
-      </For>
+      {/* Live vehicle markers snapped to the route polyline */}
+      <VehicleNodes vehicles={positionedVehicles()} />
     </g>
   );
 }

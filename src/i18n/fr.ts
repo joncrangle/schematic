@@ -529,6 +529,7 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   Inbound: "Direction entrante",
   "{{mode}} {{route}}": "{{route}} — {{mode}}",
   "In Service": "En service",
+  "Vehicle with no route reported": "Véhicule sans ligne indiquée",
   Empty: "Vide",
   "Many seats available": "Beaucoup de places assises disponibles",
   "Few seats available": "Quelques places assises disponibles",
@@ -590,6 +591,10 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   "Active vehicles": {
     one: "{{count}} véhicule en service",
     other: "{{count}} véhicules en service",
+  },
+  "Vehicles with no route reported": {
+    one: "{{count}} véhicule sans ligne indiquée",
+    other: "{{count}} véhicules sans ligne indiquée",
   },
   "Static line map": "Plan statique de la ligne",
   walk: "à pied",

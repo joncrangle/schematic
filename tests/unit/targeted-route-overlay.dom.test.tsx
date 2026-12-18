@@ -276,6 +276,25 @@ describe("Targeted Route Overlay Layer (Seam 4)", () => {
     expect(title).not.toContain(sampleTrackingData.vehicles[0]!.vehicleId);
   });
 
+  it("draws a vehicle with no route where it is, never corrected onto the line", () => {
+    const [routed] = sampleTrackingData.vehicles;
+    const data: RouteTrackingData = {
+      ...sampleTrackingData,
+      vehicles: [],
+      // Another direction than the drawn one: a route-less vehicle has none.
+      unassignedVehicles: [{ ...routed!, routeId: "", directionId: 1 }],
+    };
+    const { container } = render(() => (
+      <TargetedRouteOverlay geometry={geometry} activeLineId={WEBER_LINE_ID} trackingData={data} />
+    ));
+
+    const marker = container.querySelector<SVGGElement>(".vehicle-marker-node")!;
+    const [x, y] = translatePair(marker.style.transform);
+    const affine = geometry.projectGeoToMapPoint(routed!.latitude, routed!.longitude);
+    expect([x, y]).toEqual([affine.x, affine.y]);
+    expect(marker.querySelector("title")?.textContent).toBe("Vehicle with no route reported");
+  });
+
   it("keeps station-associated surface stops at their projected geographic positions", () => {
     const { container } = render(() => (
       <TargetedRouteOverlay geometry={geometry} trackingData={sampleTrackingData} />

@@ -216,3 +216,15 @@ it("rejects an opted-in board whose vehicle estimates have all expired before st
   );
   expect(filtered).toEqual({ arrivals: [], partial: false });
 });
+
+it.each([
+  ["marked off route", { IsOnRoute: false }],
+  ["on an undeclared route", { RouteID: 99 }],
+])("keeps a vehicle %s on a route-scoped read, with no route", async (_case, extra) => {
+  const result = await Effect.runPromise(
+    source(board, [{ ...vehicle, ...extra }]).fetchRealtime(topology, {
+      routeIds: new Set(["TL-7"]),
+    }),
+  );
+  expect(result.vehicles).toMatchObject([{ vehicleId: "4", routeId: "" }]);
+});

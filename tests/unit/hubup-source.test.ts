@@ -86,6 +86,21 @@ describe("Hubup revised calls", () => {
       ),
     ).toThrow();
   });
+  it("keeps a vehicle with no trip reference without displacing a routed observation", () => {
+    const loose = { ...tails[0], theo_ref: null, tail: { ...tails[0].tail, unix: now / 1000 + 1 } };
+    const decoded = decodeHubupRealtime(
+      [...tails, loose, { ...loose, user_id: 5 }],
+      details,
+      "demo",
+      "America/Toronto",
+      now,
+    );
+    expect(decoded.vehicles).toMatchObject([
+      { vehicleId: "4", routeId: "A" },
+      { vehicleId: "5", routeId: "" },
+    ]);
+    expect(decoded.arrivals).toHaveLength(1);
+  });
   it("rejects stale observations", () => {
     expect(() =>
       decodeHubupRealtime(tails, details, "demo", "America/Toronto", now + 600000),

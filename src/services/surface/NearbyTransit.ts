@@ -17,6 +17,7 @@ import {
   type RouteTrackingData,
   type ArrivalPrediction,
   type LiveVehiclePosition,
+  type SurfaceRoute,
   type SurfaceTransitState,
   type VehicleFeedFreshness,
   inferRouteType,
@@ -40,7 +41,7 @@ import { matchAlertsForRoute } from "~/domain/surface/surfaceAlerts";
 import { isEquivalentNearbyStop } from "~/domain/surface/revalidation";
 import { logger } from "~/infrastructure/logging/logger";
 import { calculateHaversineMeters, decodePolyline, encodePolyline } from "~/domain/map/MapGeometry";
-import { routeIdsMatch } from "~/domain/surface/routeIds";
+import { routeIdMatcher, routeIdsMatch } from "~/domain/surface/routeIds";
 import { RealtimeError } from "~/domain/surface/realtimeSource";
 import type {
   RealtimeFetchOptions,
@@ -88,6 +89,13 @@ export interface NearbyRealtimeStateApi {
     readonly agencyId: string;
     readonly routeId: string;
     readonly directionId?: number;
+    readonly snapshot?: Effect.Effect<RealtimeSnapshot, RealtimeError>;
+  }) => Effect.Effect<readonly LiveVehiclePosition[], unknown>;
+  /** Vehicles matching none of `routes`, with `routeId` blanked so none is attached to a line. */
+  readonly getUnassignedVehicles: (input: {
+    readonly agencyId: string;
+    readonly routeId: string;
+    readonly routes: readonly Pick<SurfaceRoute, "id" | "shortName">[];
     readonly snapshot?: Effect.Effect<RealtimeSnapshot, RealtimeError>;
   }) => Effect.Effect<readonly LiveVehiclePosition[], unknown>;
   readonly getRealtimeSnapshot: (
@@ -224,6 +232,7 @@ export function createRealtimeCacheLayer(
             agencyId,
             fetchOptions?.routeIds ? [...fetchOptions.routeIds].sort() : null,
             fetchOptions?.vehiclesOnly ?? false,
+            fetchOptions?.knownRouteIds !== undefined,
             fetchOptions?.maxSubrequests ?? null,
             fetchOptions?.stopIds ? [...fetchOptions.stopIds].sort() : null,
             fetchOptions?.stopIdsByRoute
@@ -352,6 +361,24 @@ export function createRealtimeCacheLayer(
                   (vehicle: LiveVehiclePosition) => vehicle.directionId === input.directionId,
                 );
           }),
+        getUnassignedVehicles: (input) => {
+          if (!options.realtimeByAgencyId?.has(input.agencyId)) return Effect.succeed([]);
+          return fetchWithLastGood(
+            () => input.snapshot ?? fetchSnapshot(input.agencyId),
+            // A route-less read's key cannot collide with a route's `agency:route`.
+            JSON.stringify(["unassigned", input.agencyId, input.routeId]),
+            (snapshot) => {
+              const isKnown = input.routes.length
+                ? routeIdMatcher(input.routes.flatMap((route) => [route.id, route.shortName]))
+                : (routeId: string) => routeId !== "";
+              return snapshot.vehicles
+                .filter((vehicle) => !isKnown(vehicle.routeId))
+                .map((vehicle) => ({ ...vehicle, routeId: "" }));
+            },
+            lastGoodVehiclesRef,
+            degradedRef,
+          );
+        },
         refreshOnce: Effect.void,
       });
     }),
@@ -452,29 +479,43 @@ interface AssembleRouteArrivalsInput {
 const getRouteVehicleState = (
   repository: NearbyRealtimeStateApi,
   input: Parameters<NearbyRealtimeStateApi["getRouteVehicles"]>[0],
+  routes: readonly SurfaceRoute[],
   vehiclePositionsOnly = false,
 ) =>
-  repository.getRouteVehicles(input).pipe(
-    Effect.flatMap((vehicles) =>
-      Effect.gen(function* () {
-        const degraded = vehiclePositionsOnly ? yield* repository.isArrivalsStale : false;
-        const freshness =
-          vehicles.some((vehicle) => vehicle.freshness === "stale") || degraded
-            ? vehicles.length
-              ? ("stale" as const)
-              : ("unavailable" as const)
-            : ("live" as const);
-        return {
-          vehicles,
-          vehiclePositionsFreshness: vehiclePositionsOnly ? freshness : undefined,
-        };
-      }),
-    ),
-    Effect.orElseSucceed(() => ({
-      vehicles: [],
-      vehiclePositionsFreshness: vehiclePositionsOnly ? ("unavailable" as const) : undefined,
-    })),
-  );
+  Effect.gen(function* () {
+    // Both vehicle sets must come from one upstream read.
+    const snapshot = input.snapshot && (yield* Effect.cached(input.snapshot));
+    const state = yield* repository.getRouteVehicles({ ...input, snapshot }).pipe(
+      Effect.flatMap((vehicles) =>
+        Effect.gen(function* () {
+          const degraded = vehiclePositionsOnly ? yield* repository.isArrivalsStale : false;
+          const freshness =
+            vehicles.some((vehicle) => vehicle.freshness === "stale") || degraded
+              ? vehicles.length
+                ? ("stale" as const)
+                : ("unavailable" as const)
+              : ("live" as const);
+          return {
+            vehicles,
+            vehiclePositionsFreshness: vehiclePositionsOnly ? freshness : undefined,
+          };
+        }),
+      ),
+      Effect.orElseSucceed(() => ({
+        vehicles: [],
+        vehiclePositionsFreshness: vehiclePositionsOnly ? ("unavailable" as const) : undefined,
+      })),
+    );
+    const unassignedVehicles = yield* repository
+      .getUnassignedVehicles({
+        agencyId: input.agencyId,
+        routeId: input.routeId,
+        routes,
+        snapshot,
+      })
+      .pipe(Effect.orElseSucceed(() => []));
+    return { ...state, ...(unassignedVehicles.length ? { unassignedVehicles } : {}) };
+  });
 
 // ——————————————————————————————————————————————
 // Single-homed domain delegations (one textual call site each)
@@ -1355,11 +1396,18 @@ export const NearbyTransitLive = Layer.effect(
           const alertSnapshotWasCached =
             cachedAlertSnapshot !== undefined && cachedAlertSnapshot.expiresAt > Date.now();
           const requestCache = yield* makeRequestScopedEffectCache();
+          const networkRoutes = yield* dataStore
+            .getAllRoutes()
+            .pipe(Effect.orElseSucceed((): readonly SurfaceRoute[] => []));
+          const knownRouteIds = networkRoutes.length
+            ? new Set(networkRoutes.flatMap((route) => [route.id, route.shortName]))
+            : undefined;
           const routeRealtimeOptions = (options: RealtimeFetchOptions): RealtimeFetchOptions => {
             const maxSubrequests = agencyDefaults.realtimeMaxSubrequestsWhenAlertsFetch;
             return {
               ...options,
               requestCache,
+              knownRouteIds,
               ...(!alertSnapshotWasCached && maxSubrequests !== undefined
                 ? { maxSubrequests }
                 : {}),
@@ -1432,16 +1480,18 @@ export const NearbyTransitLive = Layer.effect(
                 stopIdsByRoute: new Map([[routeId, routeStopIds]]),
               }),
             });
-            const { vehicles, vehiclePositionsFreshness } = yield* getRouteVehicleState(
-              realtimeRepo,
-              {
-                agencyId: input.agencyId,
-                routeId,
-                directionId,
-                snapshot: stopScopedSnapshot,
-              },
-              vehiclePositionsOnly,
-            );
+            const { vehicles, vehiclePositionsFreshness, unassignedVehicles } =
+              yield* getRouteVehicleState(
+                realtimeRepo,
+                {
+                  agencyId: input.agencyId,
+                  routeId,
+                  directionId,
+                  snapshot: stopScopedSnapshot,
+                },
+                networkRoutes,
+                vehiclePositionsOnly,
+              );
 
             const trackingData: RouteTrackingData = {
               ...(vehiclePositionsOnly ? { vehiclePositionsOnly, vehiclePositionsFreshness } : {}),
@@ -1449,6 +1499,7 @@ export const NearbyTransitLive = Layer.effect(
               shape: details.shape,
               stops: details.stops,
               vehicles,
+              unassignedVehicles,
               alerts,
               directionLabels,
               availableDirectionIds,
@@ -1499,22 +1550,25 @@ export const NearbyTransitLive = Layer.effect(
                 stopIdsByRoute: new Map([[routeId, routeStopIds]]),
               }),
             });
-            const { vehicles, vehiclePositionsFreshness } = yield* getRouteVehicleState(
-              realtimeRepo,
-              {
-                agencyId: input.agencyId,
-                routeId,
-                directionId,
-                snapshot: stopScopedSnapshot,
-              },
-              vehiclePositionsOnly,
-            );
+            const { vehicles, vehiclePositionsFreshness, unassignedVehicles } =
+              yield* getRouteVehicleState(
+                realtimeRepo,
+                {
+                  agencyId: input.agencyId,
+                  routeId,
+                  directionId,
+                  snapshot: stopScopedSnapshot,
+                },
+                networkRoutes,
+                vehiclePositionsOnly,
+              );
             return Option.some({
               route,
               ...(vehiclePositionsOnly ? { vehiclePositionsOnly, vehiclePositionsFreshness } : {}),
               shape: fallbackShape,
               stops: reversedStops,
               vehicles,
+              unassignedVehicles,
               alerts,
               directionLabels,
               availableDirectionIds,
@@ -1531,16 +1585,18 @@ export const NearbyTransitLive = Layer.effect(
               stopIdsByRoute: new Map([[routeId, routeStopIds]]),
             }),
           });
-          const { vehicles, vehiclePositionsFreshness } = yield* getRouteVehicleState(
-            realtimeRepo,
-            {
-              agencyId: input.agencyId,
-              routeId,
-              directionId,
-              snapshot: stopScopedSnapshot,
-            },
-            vehiclePositionsOnly,
-          );
+          const { vehicles, vehiclePositionsFreshness, unassignedVehicles } =
+            yield* getRouteVehicleState(
+              realtimeRepo,
+              {
+                agencyId: input.agencyId,
+                routeId,
+                directionId,
+                snapshot: stopScopedSnapshot,
+              },
+              networkRoutes,
+              vehiclePositionsOnly,
+            );
           const pointsFromStops: [number, number][] = stops.map((s) => [s.lat, s.lon]);
           const generatedPolyline =
             pointsFromStops.length > 1 ? encodePolyline(pointsFromStops) : "";
@@ -1565,6 +1621,7 @@ export const NearbyTransitLive = Layer.effect(
             shape: fallbackShape,
             stops,
             vehicles,
+            unassignedVehicles,
             alerts,
             directionLabels,
             availableDirectionIds,

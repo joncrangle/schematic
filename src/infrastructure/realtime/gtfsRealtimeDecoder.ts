@@ -35,7 +35,7 @@ import type {
   DuplicateVehicleFixes,
   RouteInterpretationConfig,
 } from "~/agencies";
-import { routeIdsMatch } from "~/domain/surface/routeIds";
+import { routeIdMatcher, routeIdsMatch } from "~/domain/surface/routeIds";
 import { collapseByKey, compareVehicleIds } from "~/domain/surface/collapseDuplicateFixes";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import {
@@ -118,12 +118,15 @@ export interface GtfsRealtimeDecodeOptions extends PredictionIdentityOptions {
   readonly duplicateVehicleFixes?: DuplicateVehicleFixes;
   /** Optional route allowlist for proximity queries. */
   readonly routeIds?: ReadonlySet<string>;
+  /** Routes the network knows; a vehicle matching none survives `routeIds`. */
+  readonly knownRouteIds?: ReadonlySet<string>;
   /** Optional stop allowlist for proximity arrival queries. */
   readonly stopIds?: ReadonlySet<string>;
 }
 
 interface EntityDecodeOptions extends GtfsRealtimeDecodeOptions {
   readonly matchesRequestedRoute?: (routeId: string | undefined) => boolean;
+  readonly matchesKnownRoute?: (routeId: string) => boolean;
 }
 
 const OCCUPANCY_MAP: Record<number, OccupancyStatus> = {
@@ -160,6 +163,7 @@ function decodeSync(buffer: Uint8Array, options: GtfsRealtimeDecodeOptions = {})
   const entityOptions: EntityDecodeOptions = {
     ...options,
     matchesRequestedRoute: requestedRouteMatcher(options.routeIds),
+    matchesKnownRoute: options.knownRouteIds && routeIdMatcher(options.knownRouteIds),
   };
 
   const { droppedEntities } = walkFeedMessage(buffer, {
@@ -214,6 +218,9 @@ interface DecodedFix {
 
 /** True when `candidate` should replace `kept` as the one fix of a trip. */
 function isPreferredFix(candidate: DecodedFix, kept: DecodedFix): boolean {
+  // A routed fix keeps the bus on its line.
+  const candidateRouted = candidate.vehicle.routeId !== "";
+  if (candidateRouted !== (kept.vehicle.routeId !== "")) return candidateRouted;
   const candidateStamped = candidate.stamped;
   const keptStamped = kept.stamped;
   if (candidateStamped !== keptStamped) return candidateStamped;
@@ -410,13 +417,16 @@ function decodeVehiclePosition(
   options: EntityDecodeOptions,
   entityTrip?: { tripId: string; routeId: string; directionId?: number },
 ): DecodedFix | null {
-  if (
-    options.matchesRequestedRoute &&
-    !options.matchesRequestedRoute(
-      findRouteId(reader, options.tripRoutes, options.idNamespace) ?? entityTrip?.routeId,
+  if (options.matchesRequestedRoute) {
+    const statedRouteId =
+      findRouteId(reader, options.tripRoutes, options.idNamespace) ?? entityTrip?.routeId;
+    // Only another known route's vehicle may be skipped; an unplaceable one must survive.
+    if (
+      statedRouteId &&
+      !options.matchesRequestedRoute(statedRouteId) &&
+      (options.matchesKnownRoute?.(statedRouteId) ?? true)
     )
-  ) {
-    return null;
+      return null;
   }
 
   let vehicleId = entityId;
@@ -504,7 +514,7 @@ function decodeVehiclePosition(
 
   const normalizedVehicleId = vehicleId.trim();
   const normalizedRouteId = routeId.trim();
-  if (!normalizedVehicleId || !normalizedRouteId) return null;
+  if (!normalizedVehicleId) return null;
   tripId = tripId?.trim() || undefined;
 
   const resolvedDirectionId =

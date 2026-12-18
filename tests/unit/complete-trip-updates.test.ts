@@ -91,7 +91,7 @@ describe("complete ordered trip updates", () => {
   });
   it("does not assume an ordinary partial update ends the trip", () => {
     const result = decodeGtfsRealtimeSync(feed());
-    expect(result.vehiclePositions).toEqual([]);
+    expect(result.vehiclePositions).toMatchObject([{ vehicleId: "car-7", routeId: "" }]);
     expect(
       result.tripUpdates.every((p) => p.headsign === undefined && p.isTerminalCall === undefined),
     ).toBe(true);

@@ -184,7 +184,7 @@ describe("gtfsRealtimeDecoder (Core, D1)", () => {
     expect(error.message).toContain("finite");
   });
 
-  it("omits route-unusable GTFS entities while preserving valid surface vehicles", async () => {
+  it("keeps a vehicle whose route is blank, with an empty route", async () => {
     const feed = encodeFeed(1700000000, [
       encodeSurfaceVehiclePositionEntity({
         entityId: "missing-route",
@@ -205,6 +205,7 @@ describe("gtfsRealtimeDecoder (Core, D1)", () => {
     const decoded = await Effect.runPromise(decodeGtfsRealtimeFeed(feed));
 
     expect(decoded.vehiclePositions).toEqual([
+      expect.objectContaining({ vehicleId: "missing-route", routeId: "" }),
       expect.objectContaining({ vehicleId: "valid-vehicle", routeId: "504" }),
     ]);
   });

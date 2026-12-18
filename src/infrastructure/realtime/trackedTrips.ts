@@ -38,7 +38,10 @@ export function trackedTripIds(
 ): ReadonlySet<string> {
   return new Set(
     vehicles.flatMap((vehicle) =>
-      vehicle.tripId && now - vehicle.timestamp <= maxAgeMs ? [vehicle.tripId] : [],
+      // A route-less vehicle is shown on the map only; it never vouches for departures.
+      vehicle.routeId && vehicle.tripId && now - vehicle.timestamp <= maxAgeMs
+        ? [vehicle.tripId]
+        : [],
     ),
   );
 }

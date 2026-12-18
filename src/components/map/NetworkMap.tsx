@@ -364,6 +364,7 @@ function TargetedRouteControls(props: {
       onClearRoute={props.onClearRoute}
       onSelectDirection={props.onSelectDirection}
       activeVehicleCount={activeDirVehicles().length}
+      unassignedVehicleCount={data()?.unassignedVehicles?.length}
       vehiclePositionsOnly={data()?.vehiclePositionsOnly}
       vehiclePositionsFreshness={data()?.vehiclePositionsFreshness}
       alerts={data()?.alerts ?? []}
