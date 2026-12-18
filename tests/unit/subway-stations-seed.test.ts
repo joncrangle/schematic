@@ -480,6 +480,37 @@ describe("seed transform: GTFS stops.txt → subway station geo index", () => {
     ]);
   });
 
+  it("follows parent IDs the feed renumbers, including onto another station", () => {
+    const station = (id: string, schematicId: string, platform: string, name = schematicId) => ({
+      id,
+      schematicId,
+      name,
+      lat: 43,
+      lon: -79,
+      lines: ["1"],
+      platformIds: [platform],
+    });
+
+    const merged = mergeStationIndex(
+      [
+        station("100", "alpha", "a1", "Alpha"),
+        station("200", "bravo", "b1", "Bravo"),
+        station("900", "charlie", "c1", "Charlie"),
+      ],
+      [
+        station("100", "bravo", "b1"),
+        station("300", "alpha", "a1"),
+        station("400", "charlie", "c1"),
+      ],
+    );
+
+    expect(merged).toEqual([
+      station("300", "alpha", "a1", "Alpha"),
+      station("100", "bravo", "b1", "Bravo"),
+      station("400", "charlie", "c1", "Charlie"),
+    ]);
+  });
+
   it("preserves sequence stations with empty platformIds when feed has no stops", () => {
     const merged = mergeStationIndex(
       [
@@ -671,17 +702,24 @@ east-platform,Central,40,-73.99,0,east
     { R: ["central-west", "central-east"] },
     ["R"],
     { "id:west": "central-west", "id:east": "central-east" },
-    new Map([["central-west", "Central West"], ["central-east", "Central East"]]),
+    new Map([
+      ["central-west", "Central West"],
+      ["central-east", "Central East"],
+    ]),
   );
-  expect(result.stations.map(({ schematicId, platformIds }) => ({ schematicId, platformIds })).sort((a, b) => a.schematicId!.localeCompare(b.schematicId!)))
-    .toEqual([
-      { schematicId: "central-east", platformIds: ["east-platform"] },
-      { schematicId: "central-west", platformIds: ["west-platform"] },
-    ]);
+  expect(
+    result.stations
+      .map(({ schematicId, platformIds }) => ({ schematicId, platformIds }))
+      .sort((a, b) => a.schematicId!.localeCompare(b.schematicId!)),
+  ).toEqual([
+    { schematicId: "central-east", platformIds: ["east-platform"] },
+    { schematicId: "central-west", platformIds: ["west-platform"] },
+  ]);
 });
 
 describe("departure stop aliases", () => {
-  const rows = parseGtfsStopRows(`stop_id,stop_code,stop_name,stop_lat,stop_lon,location_type,parent_station
+  const rows =
+    parseGtfsStopRows(`stop_id,stop_code,stop_name,stop_lat,stop_lon,location_type,parent_station
 bay,10,Central Hub,40,-74,0,
 street,20,Main St/Elm St,40.001,-74,0,
 other,30,Elsewhere,41,-74,0,

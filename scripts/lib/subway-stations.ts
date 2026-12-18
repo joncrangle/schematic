@@ -159,9 +159,22 @@ export function mergeStationIndex(
     generatedById.set(gen.id, gen);
   }
 
+  const generatedSchematicIds = new Set(generated.map((gen) => gen.schematicId));
+  let renumbered = false;
+
   // Pass 1: exact ID match.
   for (const station of existing) {
     const refreshed = generatedById.get(station.id);
+    // Feeds can reassign a parent ID, so it must not move one station's platforms to another.
+    if (
+      refreshed &&
+      station.schematicId !== undefined &&
+      refreshed.schematicId !== station.schematicId &&
+      generatedSchematicIds.has(station.schematicId)
+    ) {
+      renumbered = true;
+      continue;
+    }
     if (refreshed && !matchedGenerated.has(refreshed)) {
       matchedExisting.set(station, refreshed);
       matchedGenerated.add(refreshed);
@@ -199,8 +212,14 @@ export function mergeStationIndex(
   for (const station of existing) {
     const refreshed = matchedExisting.get(station);
     if (refreshed) {
+      // Once a feed has renumbered, its old IDs are unsafe; only slug IDs are curated.
+      const stale =
+        renumbered &&
+        station.schematicId !== undefined &&
+        station.id !== station.schematicId &&
+        !refreshed.platformIds.includes(station.id);
       result.push({
-        id: station.id,
+        id: stale ? refreshed.id : station.id,
         ...(refreshed.schematicId ? { schematicId: refreshed.schematicId } : {}),
         name: station.name,
         lat: refreshed.lat,
@@ -212,8 +231,9 @@ export function mergeStationIndex(
         ...(station.directionTermini ? { directionTermini: station.directionTermini } : {}),
       });
     } else if (!sequenceStationIds || sequenceStationIds.has(station.schematicId ?? station.id)) {
+      const claim = generatedById.get(station.id);
       result.push({
-        id: station.id,
+        id: claim && matchedGenerated.has(claim) ? (station.schematicId ?? station.id) : station.id,
         ...(station.schematicId ? { schematicId: station.schematicId } : {}),
         name: station.name,
         lat: station.lat,
