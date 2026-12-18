@@ -1,0 +1,579 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 880,
+  "lines": [
+    {
+      "id": "55",
+      "name": "ART 55",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 160,
+          "y": 160
+        },
+        {
+          "x": 880,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "ART 41",
+      "color": "#E89B01",
+      "points": [
+        {
+          "x": 760,
+          "y": 280
+        },
+        {
+          "x": 520,
+          "y": 280
+        },
+        {
+          "x": 520,
+          "y": 420
+        },
+        {
+          "x": 340,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "name": "ART 45",
+      "color": "#0E8955",
+      "points": [
+        {
+          "x": 880,
+          "y": 160
+        },
+        {
+          "x": 760,
+          "y": 280
+        },
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 340,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "77",
+      "name": "ART 77",
+      "color": "#B57901",
+      "points": [
+        {
+          "x": 760,
+          "y": 280
+        },
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "87",
+      "name": "ART 87",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 1040,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 700,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "ART 42",
+      "color": "#007DBD",
+      "points": [
+        {
+          "x": 1040,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 880,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 280
+        },
+        {
+          "x": 440,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "75",
+      "name": "ART 75",
+      "color": "#C9500E",
+      "points": [
+        {
+          "x": 600,
+          "y": 280
+        },
+        {
+          "x": 440,
+          "y": 280
+        },
+        {
+          "x": 280,
+          "y": 280
+        },
+        {
+          "x": 280,
+          "y": 540
+        },
+        {
+          "x": 340,
+          "y": 600
+        },
+        {
+          "x": 340,
+          "y": 700
+        },
+        {
+          "x": 400,
+          "y": 760
+        },
+        {
+          "x": 700,
+          "y": 760
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "east-falls-church",
+      "name": "East Falls Church Metro",
+      "x": 160,
+      "y": 160,
+      "lines": ["55"],
+      "label": {
+        "x": 160,
+        "y": 125,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rosslyn",
+      "name": "Rosslyn Metro",
+      "x": 880,
+      "y": 160,
+      "lines": ["55", "45"],
+      "label": {
+        "x": 912,
+        "y": 160,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "court-house",
+      "name": "Court House Metro",
+      "x": 760,
+      "y": 280,
+      "lines": ["41", "45", "77"],
+      "label": {
+        "x": 794,
+        "y": 285,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "virginia-square",
+      "name": "Virginia Square Metro",
+      "x": 600,
+      "y": 280,
+      "lines": ["41", "42", "75"],
+      "label": {
+        "x": 600,
+        "y": 245,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ballston",
+      "name": "Ballston Metro",
+      "x": 440,
+      "y": 280,
+      "lines": ["42", "75"],
+      "label": {
+        "x": 440,
+        "y": 318,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sequoia-plaza",
+      "name": "Sequoia Plaza",
+      "x": 760,
+      "y": 440,
+      "lines": ["42", "45", "77"],
+      "label": {
+        "x": 794,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "columbia-pike-walter-reed",
+      "name": "Pike & Walter Reed",
+      "x": 700,
+      "y": 500,
+      "lines": ["45", "77"],
+      "label": {
+        "x": 668,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arlington-mill",
+      "name": "Arlington Mill",
+      "x": 340,
+      "y": 600,
+      "lines": ["41", "45", "75"],
+      "label": {
+        "x": 308,
+        "y": 622,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shirlington",
+      "name": "Shirlington Transit Center",
+      "x": 700,
+      "y": 760,
+      "lines": ["75", "77", "87"],
+      "label": {
+        "x": 700,
+        "y": 796,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pentagon",
+      "name": "Pentagon",
+      "x": 1040,
+      "y": 480,
+      "lines": ["42", "87"],
+      "label": {
+        "x": 1040,
+        "y": 445,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pentagon-city",
+      "name": "Pentagon City",
+      "x": 960,
+      "y": 560,
+      "lines": ["42", "87"],
+      "label": {
+        "x": 994,
+        "y": 572,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "55": ["east-falls-church", "rosslyn"],
+    "41": ["court-house", "virginia-square", "arlington-mill"],
+    "45": [
+      "rosslyn",
+      "court-house",
+      "sequoia-plaza",
+      "columbia-pike-walter-reed",
+      "arlington-mill"
+    ],
+    "77": ["court-house", "sequoia-plaza", "columbia-pike-walter-reed", "shirlington"],
+    "87": ["pentagon", "pentagon-city", "shirlington"],
+    "42": ["pentagon", "pentagon-city", "sequoia-plaza", "virginia-square", "ballston"],
+    "75": ["virginia-square", "ballston", "arlington-mill", "shirlington"]
+  },
+  "stationAliases": {
+    "id:334": "east-falls-church",
+    "id:227": "east-falls-church",
+    "id:488": "rosslyn",
+    "id:372": "rosslyn",
+    "id:491": "rosslyn",
+    "id:492": "rosslyn",
+    "id:273": "rosslyn",
+    "id:248": "court-house",
+    "id:434": "court-house",
+    "id:703": "court-house",
+    "id:723": "court-house",
+    "id:532": "court-house",
+    "id:249": "court-house",
+    "id:460": "virginia-square",
+    "id:704": "virginia-square",
+    "id:201": "virginia-square",
+    "id:717": "virginia-square",
+    "id:719": "virginia-square",
+    "id:347": "ballston",
+    "id:340": "ballston",
+    "id:687": "ballston",
+    "id:684": "ballston",
+    "id:685": "ballston",
+    "id:151": "sequoia-plaza",
+    "id:473": "sequoia-plaza",
+    "id:466": "sequoia-plaza",
+    "id:97": "columbia-pike-walter-reed",
+    "id:95": "columbia-pike-walter-reed",
+    "id:99": "columbia-pike-walter-reed",
+    "id:327": "columbia-pike-walter-reed",
+    "id:98": "columbia-pike-walter-reed",
+    "id:61": "arlington-mill",
+    "id:66": "arlington-mill",
+    "id:365": "arlington-mill",
+    "id:469": "shirlington",
+    "id:463": "shirlington",
+    "id:444": "shirlington",
+    "id:349": "pentagon",
+    "id:702": "pentagon-city",
+    "id:126": "pentagon-city"
+  },
+  "badges": [
+    {
+      "line": "55",
+      "num": "55",
+      "x": 400,
+      "y": 128,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "41",
+      "num": "41",
+      "x": 488,
+      "y": 350,
+      "color": "#E89B01",
+      "textColor": "#000000"
+    },
+    {
+      "line": "45",
+      "num": "45",
+      "x": 470,
+      "y": 632,
+      "color": "#0E8955",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77",
+      "num": "77",
+      "x": 668,
+      "y": 660,
+      "color": "#B57901",
+      "textColor": "#000000"
+    },
+    {
+      "line": "87",
+      "num": "87",
+      "x": 884,
+      "y": 684,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "42",
+      "num": "42",
+      "x": 844,
+      "y": 476,
+      "color": "#007DBD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "75",
+      "num": "75",
+      "x": 248,
+      "y": 410,
+      "color": "#C9500E",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1200,
+      "minY": 60,
+      "maxY": 840
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.1567,
+    "refLonEast": -77.0716,
+    "refXWest": 160,
+    "refXEast": 880,
+    "refLatNorth": 38.896,
+    "refLatSouth": 38.8396,
+    "refYNorth": 160,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "arlington-mill",
+      "schematicId": "arlington-mill",
+      "name": "Arlington Mill",
+      "lat": 38.85662,
+      "lon": -77.11261,
+      "lines": ["41", "45", "75"],
+      "platformIds": ["365", "61", "66"],
+      "departureRouteIds": ["41", "45", "75"]
+    },
+    {
+      "id": "ballston",
+      "schematicId": "ballston",
+      "name": "Ballston Metro",
+      "lat": 38.881724,
+      "lon": -77.111615,
+      "lines": ["42", "75"],
+      "platformIds": ["340", "347", "684", "685", "687"],
+      "departureRouteIds": ["42", "51", "52", "72", "75"]
+    },
+    {
+      "id": "court-house",
+      "schematicId": "court-house",
+      "name": "Court House Metro",
+      "lat": 38.891309,
+      "lon": -77.085054,
+      "lines": ["41", "45", "77"],
+      "platformIds": ["248", "249", "434", "532", "703", "723"],
+      "departureRouteIds": ["41", "43", "45", "56", "77"]
+    },
+    {
+      "id": "east-falls-church",
+      "schematicId": "east-falls-church",
+      "name": "East Falls Church Metro",
+      "lat": 38.886711,
+      "lon": -77.156807,
+      "lines": ["55"],
+      "platformIds": ["227", "334"],
+      "departureRouteIds": ["52", "55"]
+    },
+    {
+      "id": "349",
+      "schematicId": "pentagon",
+      "name": "Pentagon",
+      "lat": 38.868434,
+      "lon": -77.054613,
+      "lines": ["42", "87"],
+      "platformIds": ["349"],
+      "departureRouteIds": ["42", "87"]
+    },
+    {
+      "id": "pentagon-city",
+      "schematicId": "pentagon-city",
+      "name": "Pentagon City",
+      "lat": 38.865767,
+      "lon": -77.060055,
+      "lines": ["42", "87"],
+      "platformIds": ["126", "702"],
+      "departureRouteIds": ["42", "74", "84", "87"]
+    },
+    {
+      "id": "columbia-pike-walter-reed",
+      "schematicId": "columbia-pike-walter-reed",
+      "name": "Pike & Walter Reed",
+      "lat": 38.862021,
+      "lon": -77.086849,
+      "lines": ["45", "77"],
+      "platformIds": ["327", "95", "97", "98", "99"],
+      "departureRouteIds": ["45", "74", "77"]
+    },
+    {
+      "id": "rosslyn",
+      "schematicId": "rosslyn",
+      "name": "Rosslyn Metro",
+      "lat": 38.895568,
+      "lon": -77.073081,
+      "lines": ["45", "55"],
+      "platformIds": ["273", "372", "488", "491", "492"],
+      "departureRouteIds": ["43", "45", "55", "56"]
+    },
+    {
+      "id": "sequoia-plaza",
+      "schematicId": "sequoia-plaza",
+      "name": "Sequoia Plaza",
+      "lat": 38.871379,
+      "lon": -77.081681,
+      "lines": ["42", "45", "77"],
+      "platformIds": ["151", "466", "473"],
+      "departureRouteIds": ["42", "45", "77"]
+    },
+    {
+      "id": "shirlington",
+      "schematicId": "shirlington",
+      "name": "Shirlington Transit Center",
+      "lat": 38.839365,
+      "lon": -77.087421,
+      "lines": ["75", "77", "87"],
+      "platformIds": ["444", "463", "469"],
+      "departureRouteIds": ["72", "75", "77", "87"]
+    },
+    {
+      "id": "virginia-square",
+      "schematicId": "virginia-square",
+      "name": "Virginia Square Metro",
+      "lat": 38.881931,
+      "lon": -77.102948,
+      "lines": ["41", "42", "75"],
+      "platformIds": ["201", "460", "704", "717", "719"],
+      "departureRouteIds": ["41", "42", "56", "75"]
+    }
+  ]
+}

@@ -124,6 +124,7 @@ pub fn spawn_pollers(
             | registry::ConfiguredParser::RouteStationAdvisories { .. }
             | registry::ConfiguredParser::RouteAlertCards { .. }
             | registry::ConfiguredParser::NewsFlashNotices { .. }
+            | registry::ConfiguredParser::DatedAlertParagraphs { .. }
             | registry::ConfiguredParser::CurrentAdvisoryAccordion
             | registry::ConfiguredParser::ElementorAccordionNotices
             | registry::ConfiguredParser::OpenCitiesNotices { .. }
@@ -485,6 +486,14 @@ fn scrape_configured_feed(
             registry::ConfiguredParser::ElementorAccordionNotices => {
                 crate::parsers::elementor_accordion_notices::scrape(&client, &feed.upstream_url)
                     .await
+            }
+            registry::ConfiguredParser::DatedAlertParagraphs { route_names } => {
+                crate::parsers::dated_alert_paragraphs::scrape(
+                    &client,
+                    &feed.upstream_url,
+                    route_names,
+                )
+                .await
             }
             registry::ConfiguredParser::NewsFlashNotices { time_zone } => {
                 crate::parsers::news_flash_notices::scrape(&client, &feed.upstream_url, *time_zone)

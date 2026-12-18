@@ -20,6 +20,21 @@
         "bytes": 7971
       }
     },
+    "arlington-transit": {
+      "sourceHash": "c91bd7eb395b3ad527c02523dd56d599f09a64184591fb7f5450d3c12b77a9ba",
+      "generation": "946c41a7f005bb5aa17560c9ed64c64cd942c04980ecf86282ab37d865176602",
+      "trips": {
+        "0": {
+          "hash": "a571359e987cddb5b60845287d31faab8f1f2f215311cf1e3d854fb354895b17",
+          "bytes": 52527
+        },
+        "1": {
+          "hash": "7fd927a8df884bc8469c054923ee67511088ccf51d1e222bff2d7196fb9ced9a",
+          "bytes": 52227
+        }
+      },
+      "tripBuckets": 2
+    },
     "ashcroft": {
       "sourceHash": "69c272cee5f7da893b1ce595596a034b9fab2af01eb16d4776a4a4e84bc3e0ac",
       "generation": "49f47c8d5c2ca87e1af48eeb941bb1562f6b916cc87664815b132cb7c3196545",

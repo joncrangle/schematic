@@ -721,6 +721,24 @@ tag fails. The widget can show a subset of notices, so declare
 `coverage: "partial"` unless the list is verified complete. The daemon requires
 `timeZone`.
 
+### `dated-alert-paragraphs`
+
+Reads a board of paragraphs inside `main` that each open with a date and time,
+such as `6/1/2026 9:46 AM - Stop Closure on Route 87: …`. Text before the first
+colon is the title; the rest, any links and the stamp are the description. A
+notice stays active while listed: the stamp is a posting date, so no start or end
+is set. Unstamped content beside the paragraphs becomes a network notice.
+
+Route scope needs a headline that ends `on route 87` or `on routes 41 and 45`,
+with every listed route declared in `routeNames`. Routes named in the body are
+added. An `all`, `every` or `system-wide` phrase, or any other headline, keeps
+the notice network-wide. No effect or stop scope is inferred; every notice has
+category `dated-alert-paragraphs`, so rate it with interpretation rules.
+
+Pictures or embeds beside the paragraphs mark the read partial. A page without
+`main`, without a dated paragraph, or without its closing tag fails, so an empty
+board never reads as no service impact.
+
 ### `route-accordion-alerts`
 
 Reads advisory pages with one `.alerts-accordion` per route: a `.route-number`

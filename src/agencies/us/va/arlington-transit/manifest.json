@@ -1,0 +1,243 @@
+{
+  "id": "arlington-transit",
+  "name": "Arlington Transit",
+  "shortName": "ART",
+  "serviceArea": "Arlington County, Virginia",
+  "brandColor": "#0E8955",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 38.838,
+      "maxLat": 38.875,
+      "minLon": -77.135,
+      "maxLon": -77.048
+    },
+    {
+      "minLat": 38.875,
+      "maxLat": 38.894,
+      "minLon": -77.135,
+      "maxLon": -77.09
+    },
+    {
+      "minLat": 38.875,
+      "maxLat": 38.894,
+      "minLon": -77.09,
+      "maxLon": -77.06
+    },
+    {
+      "minLat": 38.894,
+      "maxLat": 38.8955,
+      "minLon": -77.135,
+      "maxLon": -77.0701
+    },
+    {
+      "minLat": 38.894,
+      "maxLat": 38.8955,
+      "minLon": -77.0681,
+      "maxLon": -77.06
+    },
+    {
+      "minLat": 38.8955,
+      "maxLat": 38.912,
+      "minLon": -77.135,
+      "maxLon": -77.09
+    },
+    {
+      "minLat": 38.8955,
+      "maxLat": 38.912,
+      "minLon": -77.09,
+      "maxLon": -77.06
+    },
+    {
+      "minLat": 38.912,
+      "maxLat": 38.927,
+      "minLon": -77.14,
+      "maxLon": -77.112
+    },
+    {
+      "minLat": 38.875,
+      "maxLat": 38.912,
+      "minLon": -77.164,
+      "maxLon": -77.135
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Ballston Station",
+      "lat": 38.881905,
+      "lon": -77.111682
+    },
+    {
+      "name": "Rosslyn Station",
+      "lat": 38.895511,
+      "lon": -77.07158
+    },
+    {
+      "name": "Shirlington Transit Center",
+      "lat": 38.839523,
+      "lon": -77.087266
+    }
+  ],
+  "popularSurfaceRoutes": ["55", "41", "45", "87", "42", "75", "51", "77"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Arlington Transit (ART), Arlington County, Virginia",
+    "url": "https://www.arlingtontransit.com/",
+    "license": "No explicit licence or reuse terms were found for these keyless feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Arlington Transit GTFS",
+        "url": "https://www.arlingtontransit.com/shared/content/gtfs/art/google_transit.zip",
+        "cacheFileName": "arlington-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0E8955",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtime.arlingtontransit.com/gtfsrt/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtime.arlingtontransit.com/gtfsrt/trips",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "dated-alert-paragraphs",
+      "url": "https://www.arlingtontransit.com/rider-info-fares/service-alerts/",
+      "language": "en",
+      "routeNames": {
+        "41": ["ART 41"],
+        "42": ["ART 42"],
+        "43": ["ART 43"],
+        "45": ["ART 45"],
+        "51": ["ART 51"],
+        "52": ["ART 52"],
+        "55": ["ART 55"],
+        "56": ["ART 56"],
+        "72": ["ART 72"],
+        "74": ["ART 74"],
+        "75": ["ART 75"],
+        "77": ["ART 77"],
+        "84": ["ART 84"],
+        "87": ["ART 87"]
+      },
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://realtime.arlingtontransit.com/gtfsrt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["41", "42", "45", "55", "75", "77", "87"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textIncludes": [
+            "no service",
+            "no bus service",
+            "suspended",
+            "suspension",
+            "cancelled",
+            "canceled",
+            "not operating",
+            "not running",
+            "will not operate",
+            "will not run",
+            "will not be operating",
+            "will not be running"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "titleIncludes": ["construction postponed"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "titleIncludes": ["stop closure", "detour on"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "dated-alert-paragraphs"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 5,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT", "NO_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
