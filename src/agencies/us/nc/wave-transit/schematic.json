@@ -1,0 +1,837 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1340,
+  "lines": [
+    {
+      "id": "201",
+      "name": "Carolina Beach Rd",
+      "color": "#3D3D3D",
+      "points": [
+        {
+          "x": 340,
+          "y": 240
+        },
+        {
+          "x": 340,
+          "y": 760
+        },
+        {
+          "x": 820,
+          "y": 1240
+        },
+        {
+          "x": 960,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "206",
+      "name": "Oleander Dr",
+      "color": "#00519C",
+      "points": [
+        {
+          "x": 340,
+          "y": 240
+        },
+        {
+          "x": 340,
+          "y": 480
+        },
+        {
+          "x": 820,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 620
+        },
+        {
+          "x": 1320,
+          "y": 620
+        },
+        {
+          "x": 1400,
+          "y": 540
+        },
+        {
+          "x": 1400,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "101",
+      "name": "Princess Place Dr",
+      "color": "#7B4A39",
+      "points": [
+        {
+          "x": 340,
+          "y": 240
+        },
+        {
+          "x": 420,
+          "y": 160
+        },
+        {
+          "x": 460,
+          "y": 160
+        },
+        {
+          "x": 500,
+          "y": 200
+        },
+        {
+          "x": 1000,
+          "y": 200
+        },
+        {
+          "x": 1080,
+          "y": 280
+        },
+        {
+          "x": 1240,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "108",
+      "name": "Market St",
+      "color": "#E4A100",
+      "points": [
+        {
+          "x": 340,
+          "y": 240
+        },
+        {
+          "x": 340,
+          "y": 360
+        },
+        {
+          "x": 1000,
+          "y": 360
+        },
+        {
+          "x": 1080,
+          "y": 280
+        },
+        {
+          "x": 1240,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "106",
+      "name": "Independence Blvd",
+      "color": "#1F7835",
+      "points": [
+        {
+          "x": 500,
+          "y": 720
+        },
+        {
+          "x": 500,
+          "y": 780
+        },
+        {
+          "x": 580,
+          "y": 860
+        },
+        {
+          "x": 720,
+          "y": 860
+        },
+        {
+          "x": 780,
+          "y": 800
+        },
+        {
+          "x": 780,
+          "y": 440
+        },
+        {
+          "x": 860,
+          "y": 360
+        },
+        {
+          "x": 1000,
+          "y": 360
+        },
+        {
+          "x": 1080,
+          "y": 280
+        },
+        {
+          "x": 1240,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "107",
+      "name": "College Rd",
+      "color": "#009FDA",
+      "points": [
+        {
+          "x": 960,
+          "y": 1240
+        },
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 1240,
+          "y": 200
+        },
+        {
+          "x": 1240,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "210",
+      "name": "Greenfield-17th St",
+      "color": "#8BB836",
+      "points": [
+        {
+          "x": 340,
+          "y": 240
+        },
+        {
+          "x": 440,
+          "y": 340
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 660
+        },
+        {
+          "x": 500,
+          "y": 780
+        },
+        {
+          "x": 640,
+          "y": 920
+        },
+        {
+          "x": 680,
+          "y": 960
+        },
+        {
+          "x": 680,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "205",
+      "name": "Greenfield-Shipyard",
+      "color": "#EC008C",
+      "points": [
+        {
+          "x": 340,
+          "y": 240
+        },
+        {
+          "x": 440,
+          "y": 340
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 660
+        },
+        {
+          "x": 500,
+          "y": 720
+        },
+        {
+          "x": 340,
+          "y": 880
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "forden-station",
+      "name": "Forden Station",
+      "x": 1240,
+      "y": 120,
+      "lines": ["101", "106", "107", "108"],
+      "label": {
+        "x": 1210,
+        "y": 112,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "padgett-station",
+      "name": "Padgett Station",
+      "x": 340,
+      "y": 240,
+      "lines": ["101", "108", "201", "205", "206", "210"],
+      "label": {
+        "x": 312,
+        "y": 224,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "market-st-kerr-ave",
+      "name": "Market St & Kerr Ave",
+      "x": 1080,
+      "y": 280,
+      "lines": ["101", "106", "108"],
+      "label": {
+        "x": 1106,
+        "y": 304,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "princess-place-dr-30th-st",
+      "name": "Princess Place Dr & 30th St",
+      "x": 680,
+      "y": 200,
+      "lines": ["101"],
+      "label": {
+        "x": 680,
+        "y": 168,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "market-st-16th-st",
+      "name": "Market St & 16th St",
+      "x": 580,
+      "y": 360,
+      "lines": ["108"],
+      "label": {
+        "x": 580,
+        "y": 328,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "3rd-st-castle-st",
+      "name": "3rd St & Castle St",
+      "x": 340,
+      "y": 480,
+      "lines": ["201", "206"],
+      "label": {
+        "x": 312,
+        "y": 485,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "8th-st-castle-st",
+      "name": "8th St & Castle St",
+      "x": 440,
+      "y": 420,
+      "lines": ["205", "210"],
+      "label": {
+        "x": 468,
+        "y": 425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "new-hanover-medical-center",
+      "name": "New Hanover Regional Medical Center",
+      "x": 500,
+      "y": 720,
+      "lines": ["106", "205", "210"],
+      "label": {
+        "x": 528,
+        "y": 725,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "independence-mall",
+      "name": "Independence Mall",
+      "x": 780,
+      "y": 640,
+      "lines": ["106"],
+      "label": {
+        "x": 808,
+        "y": 645,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "college-rd-university-dr",
+      "name": "College Rd & University Dr",
+      "x": 960,
+      "y": 480,
+      "lines": ["107"],
+      "label": {
+        "x": 988,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "college-rd-oleander-dr",
+      "name": "College Rd & Oleander Dr",
+      "x": 960,
+      "y": 620,
+      "lines": ["107", "206"],
+      "label": {
+        "x": 988,
+        "y": 648,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wrightsville-ave-wilshire-blvd",
+      "name": "Wrightsville Ave & Wilshire Blvd",
+      "x": 680,
+      "y": 480,
+      "lines": ["206"],
+      "label": {
+        "x": 680,
+        "y": 448,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mayfaire",
+      "name": "Mayfaire",
+      "x": 1400,
+      "y": 320,
+      "lines": ["206"],
+      "label": {
+        "x": 1372,
+        "y": 325,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "17th-st-independence-blvd",
+      "name": "17th St & Independence Blvd",
+      "x": 640,
+      "y": 920,
+      "lines": ["210"],
+      "label": {
+        "x": 668,
+        "y": 925,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-andrews-dr-hunting-ridge-rd",
+      "name": "St Andrews Dr & Hunting Ridge Rd",
+      "x": 680,
+      "y": 1040,
+      "lines": ["210"],
+      "label": {
+        "x": 708,
+        "y": 1045,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "carolina-beach-rd-shipyard-blvd",
+      "name": "Carolina Beach Rd & Shipyard Blvd",
+      "x": 500,
+      "y": 920,
+      "lines": ["201"],
+      "label": {
+        "x": 472,
+        "y": 925,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "shipyard-blvd-rutledge-dr",
+      "name": "Shipyard Blvd & Rutledge Dr",
+      "x": 340,
+      "y": 880,
+      "lines": ["205"],
+      "label": {
+        "x": 312,
+        "y": 884,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "monkey-junction",
+      "name": "Monkey Junction",
+      "x": 960,
+      "y": 1240,
+      "lines": ["107", "201"],
+      "label": {
+        "x": 988,
+        "y": 1246,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "101": ["padgett-station", "princess-place-dr-30th-st", "market-st-kerr-ave", "forden-station"],
+    "106": [
+      "new-hanover-medical-center",
+      "independence-mall",
+      "market-st-kerr-ave",
+      "forden-station"
+    ],
+    "107": [
+      "monkey-junction",
+      "college-rd-oleander-dr",
+      "college-rd-university-dr",
+      "forden-station"
+    ],
+    "108": ["padgett-station", "market-st-16th-st", "market-st-kerr-ave", "forden-station"],
+    "201": [
+      "padgett-station",
+      "3rd-st-castle-st",
+      "carolina-beach-rd-shipyard-blvd",
+      "monkey-junction"
+    ],
+    "205": [
+      "padgett-station",
+      "8th-st-castle-st",
+      "new-hanover-medical-center",
+      "shipyard-blvd-rutledge-dr"
+    ],
+    "206": [
+      "padgett-station",
+      "3rd-st-castle-st",
+      "wrightsville-ave-wilshire-blvd",
+      "college-rd-oleander-dr",
+      "mayfaire"
+    ],
+    "210": [
+      "padgett-station",
+      "8th-st-castle-st",
+      "new-hanover-medical-center",
+      "17th-st-independence-blvd",
+      "st-andrews-dr-hunting-ridge-rd"
+    ]
+  },
+  "stationAliases": {
+    "id:3": "forden-station",
+    "id:368": "padgett-station",
+    "id:25": "market-st-kerr-ave",
+    "id:24": "market-st-kerr-ave",
+    "id:138": "princess-place-dr-30th-st",
+    "id:141": "princess-place-dr-30th-st",
+    "id:118": "market-st-16th-st",
+    "id:119": "market-st-16th-st",
+    "id:187": "3rd-st-castle-st",
+    "id:188": "3rd-st-castle-st",
+    "id:196": "3rd-st-castle-st",
+    "id:213": "8th-st-castle-st",
+    "id:214": "8th-st-castle-st",
+    "id:429": "new-hanover-medical-center",
+    "id:314": "new-hanover-medical-center",
+    "id:315": "new-hanover-medical-center",
+    "id:318": "new-hanover-medical-center",
+    "id:319": "new-hanover-medical-center",
+    "id:336": "independence-mall",
+    "id:12": "college-rd-university-dr",
+    "id:13": "college-rd-university-dr",
+    "id:296": "college-rd-oleander-dr",
+    "id:81": "college-rd-oleander-dr",
+    "id:426": "college-rd-oleander-dr",
+    "id:179": "wrightsville-ave-wilshire-blvd",
+    "id:180": "wrightsville-ave-wilshire-blvd",
+    "id:83": "mayfaire",
+    "id:82": "mayfaire",
+    "id:305": "17th-st-independence-blvd",
+    "id:267": "st-andrews-dr-hunting-ridge-rd",
+    "id:268": "st-andrews-dr-hunting-ridge-rd",
+    "id:238": "carolina-beach-rd-shipyard-blvd",
+    "id:239": "carolina-beach-rd-shipyard-blvd",
+    "id:252": "shipyard-blvd-rutledge-dr",
+    "id:421": "monkey-junction"
+  },
+  "badges": [
+    {
+      "line": "101",
+      "num": "101",
+      "x": 820,
+      "y": 168,
+      "color": "#7B4A39",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "108",
+      "num": "108",
+      "x": 820,
+      "y": 392,
+      "color": "#E4A100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "206",
+      "num": "206",
+      "x": 1160,
+      "y": 590,
+      "color": "#00519C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "106",
+      "num": "106",
+      "x": 812,
+      "y": 740,
+      "color": "#1F7835",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "107",
+      "num": "107",
+      "x": 992,
+      "y": 880,
+      "color": "#009FDA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "201",
+      "num": "201",
+      "x": 308,
+      "y": 640,
+      "color": "#3D3D3D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "205",
+      "num": "205",
+      "x": 462,
+      "y": 808,
+      "color": "#EC008C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "210",
+      "num": "210",
+      "x": 608,
+      "y": 960,
+      "color": "#8BB836",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1500,
+      "minY": 60,
+      "maxY": 1300
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.94607,
+    "refLonEast": -77.829,
+    "refXWest": 340,
+    "refXEast": 1400,
+    "refLatNorth": 34.251484,
+    "refLatSouth": 34.14611,
+    "refYNorth": 120,
+    "refYSouth": 1240
+  },
+  "stationIndex": [
+    {
+      "id": "305",
+      "schematicId": "17th-st-independence-blvd",
+      "name": "17th St & Independence Blvd",
+      "lat": 34.182576,
+      "lon": -77.916263,
+      "lines": ["210"],
+      "platformIds": ["305"],
+      "departureRouteIds": ["210"]
+    },
+    {
+      "id": "3rd-st-castle-st",
+      "schematicId": "3rd-st-castle-st",
+      "name": "3rd St & Castle St",
+      "lat": 34.22829,
+      "lon": -77.94507,
+      "lines": ["201", "206"],
+      "platformIds": ["187", "188", "196"],
+      "departureRouteIds": ["201", "206"]
+    },
+    {
+      "id": "8th-st-castle-st",
+      "schematicId": "8th-st-castle-st",
+      "name": "8th St & Castle St",
+      "lat": 34.228412,
+      "lon": -77.938395,
+      "lines": ["205", "210"],
+      "platformIds": ["213", "214"],
+      "departureRouteIds": ["205", "210"]
+    },
+    {
+      "id": "carolina-beach-rd-shipyard-blvd",
+      "schematicId": "carolina-beach-rd-shipyard-blvd",
+      "name": "Carolina Beach Rd & Shipyard Blvd",
+      "lat": 34.190708,
+      "lon": -77.933777,
+      "lines": ["201"],
+      "platformIds": ["238", "239"],
+      "departureRouteIds": ["201", "205"]
+    },
+    {
+      "id": "college-rd-oleander-dr",
+      "schematicId": "college-rd-oleander-dr",
+      "name": "College Rd & Oleander Dr",
+      "lat": 34.209676,
+      "lon": -77.887014,
+      "lines": ["107", "206"],
+      "platformIds": ["296", "426", "81"],
+      "departureRouteIds": ["107", "206"]
+    },
+    {
+      "id": "college-rd-university-dr",
+      "schematicId": "college-rd-university-dr",
+      "name": "College Rd & University Dr",
+      "lat": 34.226892,
+      "lon": -77.879344,
+      "lines": ["107"],
+      "platformIds": ["12", "13"],
+      "departureRouteIds": ["107"]
+    },
+    {
+      "id": "-3",
+      "schematicId": "forden-station",
+      "name": "Forden Station",
+      "lat": 34.251484,
+      "lon": -77.875002,
+      "lines": ["101", "106", "107", "108"],
+      "platformIds": ["3"],
+      "departureRouteIds": ["101", "105", "106", "107", "108", "109", "712"]
+    },
+    {
+      "id": "336",
+      "schematicId": "independence-mall",
+      "name": "Independence Mall",
+      "lat": 34.21214,
+      "lon": -77.908314,
+      "lines": ["106"],
+      "platformIds": ["336"],
+      "departureRouteIds": ["106"]
+    },
+    {
+      "id": "market-st-16th-st",
+      "schematicId": "market-st-16th-st",
+      "name": "Market St & 16th St",
+      "lat": 34.237027,
+      "lon": -77.929389,
+      "lines": ["108"],
+      "platformIds": ["118", "119"],
+      "departureRouteIds": ["108"]
+    },
+    {
+      "id": "market-st-kerr-ave",
+      "schematicId": "market-st-kerr-ave",
+      "name": "Market St & Kerr Ave",
+      "lat": 34.243125,
+      "lon": -77.888638,
+      "lines": ["101", "106", "108"],
+      "platformIds": ["24", "25"],
+      "departureRouteIds": ["101", "106", "108", "109"]
+    },
+    {
+      "id": "mayfaire",
+      "schematicId": "mayfaire",
+      "name": "Mayfaire",
+      "lat": 34.238132,
+      "lon": -77.833648,
+      "lines": ["206"],
+      "platformIds": ["82", "83"],
+      "departureRouteIds": ["206"]
+    },
+    {
+      "id": "421",
+      "schematicId": "monkey-junction",
+      "name": "Monkey Junction",
+      "lat": 34.14611,
+      "lon": -77.893614,
+      "lines": ["107", "201"],
+      "platformIds": ["421"],
+      "departureRouteIds": ["107", "201", "210"]
+    },
+    {
+      "id": "new-hanover-medical-center",
+      "schematicId": "new-hanover-medical-center",
+      "name": "New Hanover Regional Medical Center",
+      "lat": 34.204135,
+      "lon": -77.923456,
+      "lines": ["106", "205", "210"],
+      "platformIds": ["314", "315", "318", "319", "429"],
+      "departureRouteIds": ["105", "106", "109", "205", "210"]
+    },
+    {
+      "id": "-368",
+      "schematicId": "padgett-station",
+      "name": "Padgett Station",
+      "lat": 34.241839,
+      "lon": -77.94607,
+      "lines": ["101", "108", "201", "205", "206", "210"],
+      "platformIds": ["368"],
+      "departureRouteIds": ["101", "108", "201", "205", "206", "210"]
+    },
+    {
+      "id": "princess-place-dr-30th-st",
+      "schematicId": "princess-place-dr-30th-st",
+      "name": "Princess Place Dr & 30th St",
+      "lat": 34.2439,
+      "lon": -77.90699,
+      "lines": ["101"],
+      "platformIds": ["138", "141"],
+      "departureRouteIds": ["101"]
+    },
+    {
+      "id": "252",
+      "schematicId": "shipyard-blvd-rutledge-dr",
+      "name": "Shipyard Blvd & Rutledge Dr",
+      "lat": 34.191394,
+      "lon": -77.936438,
+      "lines": ["205"],
+      "platformIds": ["252"],
+      "departureRouteIds": ["205"]
+    },
+    {
+      "id": "st-andrews-dr-hunting-ridge-rd",
+      "schematicId": "st-andrews-dr-hunting-ridge-rd",
+      "name": "St Andrews Dr & Hunting Ridge Rd",
+      "lat": 34.160864,
+      "lon": -77.909508,
+      "lines": ["210"],
+      "platformIds": ["267", "268"],
+      "departureRouteIds": ["210"]
+    },
+    {
+      "id": "wrightsville-ave-wilshire-blvd",
+      "schematicId": "wrightsville-ave-wilshire-blvd",
+      "name": "Wrightsville Ave & Wilshire Blvd",
+      "lat": 34.224559,
+      "lon": -77.903301,
+      "lines": ["206"],
+      "platformIds": ["179", "180"],
+      "departureRouteIds": ["206"]
+    }
+  ]
+}

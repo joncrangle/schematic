@@ -384,6 +384,8 @@ import philomathConnectionManifestRaw from "./us/or/philomath-connection/manifes
 import philomathConnectionSchematicRaw from "./us/or/philomath-connection/schematic.json";
 import mtaFlintManifestRaw from "./us/mi/mta-flint/manifest.json";
 import mtaFlintSchematicRaw from "./us/mi/mta-flint/schematic.json";
+import waveTransitManifestRaw from "./us/nc/wave-transit/manifest.json";
+import waveTransitSchematicRaw from "./us/nc/wave-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -607,4 +609,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(rftaManifestRaw, rftaSchematicRaw),
   lazyDefinition(philomathConnectionManifestRaw, philomathConnectionSchematicRaw),
   lazyDefinition(mtaFlintManifestRaw, mtaFlintSchematicRaw),
+  lazyDefinition(waveTransitManifestRaw, waveTransitSchematicRaw),
 ];

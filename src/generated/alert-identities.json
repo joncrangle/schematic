@@ -2252,6 +2252,17 @@
       },
       "tripBuckets": 32
     },
+    "wave-transit": {
+      "sourceHash": "17e393e1c4a11a567a06472e4e46ffcab62b981e4edb7e65fa4f02b55d057a91",
+      "generation": "394ecb876b5d8d939c24f11e5365c928846699ba0e2c8bb805a417e58f367c99",
+      "trips": {
+        "0": {
+          "hash": "4635b718965acdbacd62c2085b77a9accf15d194687206e2c4e8e48c01534ccc",
+          "bytes": 6747
+        }
+      },
+      "tripBuckets": 1
+    },
     "wego": {
       "sourceHash": "2d09a7d93339db6443665e48922e083a646a301cfca98e7bf6ac0ad15d9fc6e5",
       "generation": "191dd137bae438a49ebb607d20e1fc07e6bcf64f593066065dc79f8b47457cd0",
