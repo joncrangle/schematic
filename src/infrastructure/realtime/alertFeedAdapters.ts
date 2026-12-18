@@ -7,6 +7,7 @@ import { decodeRouteAlertCards } from "./routeAlertCardsParser";
 import { decodeElementorPostLoop } from "./elementorPostLoopParser";
 import { decodeElementorAccordionNotices } from "./elementorAccordionNoticesParser";
 import { decodeNewsFlashNotices } from "./newsFlashNoticesParser";
+import { decodeDatedAlertParagraphs } from "./datedAlertParagraphsParser";
 import { decodeCurrentAdvisoryAccordion } from "./currentAdvisoryAccordionParser";
 import { decodeOpenCitiesNotices } from "./openCitiesNoticesParser";
 import { decodeDrupalAlertList } from "./drupalAlertListParser";
@@ -1083,6 +1084,20 @@ const webAdapter = (
             }),
             catch: (cause) =>
               alertError(ctx, url, "Route advisory cards could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "dated-alert-paragraphs") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeDatedAlertParagraphs(
+                decodeAlertText(bytes),
+                url,
+                ctx.now(),
+                source.routeNames,
+              ),
+              pageUrls: [],
+            }),
+            catch: (cause) => alertError(ctx, url, "Dated alerts could not be decoded", cause),
           });
         }
         if (source.type === "web" && source.parser === "news-flash-notices") {

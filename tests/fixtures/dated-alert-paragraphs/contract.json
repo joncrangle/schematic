@@ -1,0 +1,228 @@
+{
+  "source": "https://example.test/rider-info/alerts/",
+  "routeNames": {
+    "7": [
+      "Harbour 7"
+    ],
+    "8": [
+      "Harbour 8"
+    ],
+    "12": [
+      "Harbour 12"
+    ]
+  },
+  "cases": [
+    {
+      "name": "scopes a notice to the routes its headline names",
+      "html": "<!doctype html><html><body><main><h1>Service Alerts</h1><section><p><div class=\"component\"><div class=\"content\"><p><img src=\"/icon.png\" alt=\"Alerts\">\n    6/1/2027 9:46 AM - Stop Closure on Route 7: On Route 7, stop PIER ST (ID 105) will be closed.\n  </p><p><img src=\"/icon.png\" alt=\"Alerts\">\n    6/23/2027 2:04 PM - Stop Closure on Routes 8 and 12: On Routes 8 and 12, stop QUAY RD will be closed.\n  </p><p><img src=\"/icon.png\" alt=\"Alerts\">\n    9/13/2027 12:00 AM - Detour on Route 8: Buses on Route 8 will be on detour.\nToward Pier, stops on Quay &amp; Main will not be served.\nHarbour 12 is also affected.\n  </p><p><img src=\"/icon.png\" alt=\"Alerts\">\n    9/14/2027 1:00 PM - Detour on Route 12: See the <a href=\"/maps/12(a).pdf\">detour map</a>.\n  </p></div></div></p><p><a href=\"/archive/\">Archive</a></p></section></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/rider-info/alerts/#2262cc87",
+          "title": "Stop Closure on Route 7",
+          "description": "On Route 7, stop PIER ST (ID 105) will be closed.\n6/1/2027 9:46 AM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [
+            "7"
+          ],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/rider-info/alerts/#c96f3b3c",
+          "title": "Stop Closure on Routes 8 and 12",
+          "description": "On Routes 8 and 12, stop QUAY RD will be closed.\n6/23/2027 2:04 PM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [
+            "12",
+            "8"
+          ],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/rider-info/alerts/#4caa55a4",
+          "title": "Detour on Route 8",
+          "description": "Buses on Route 8 will be on detour.\nToward Pier, stops on Quay & Main will not be served.\nHarbour 12 is also affected.\n9/13/2027 12:00 AM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [
+            "12",
+            "8"
+          ],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/rider-info/alerts/#df929f35",
+          "title": "Detour on Route 12",
+          "description": "See the detour map.\n[Notice](https://example.test/maps/12%28a%29.pdf)\n9/14/2027 1:00 PM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [
+            "12"
+          ],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "keeps a notice network-wide unless its headline bounds it",
+      "html": "<!doctype html><html><body><main><h1>Service Alerts</h1><section><p><div class=\"component\"><div class=\"content\"><p><img src=\"/icon.png\" alt=\"Alerts\">\n    11/16/2027 12:00 AM - Scheduled construction postponed: The Route 7 detour has been postponed.\n  </p><p><img src=\"/icon.png\" alt=\"Alerts\">\n    12/1/2027 6:00 AM - Delays on Route 99: Expect delays.\n  </p><p><img src=\"/icon.png\" alt=\"Alerts\">\n    12/1/2027 6:01 AM - Delays on all routes except on Route 7: Snow.\n  </p><p><img src=\"/icon.png\" alt=\"Alerts\">\n    12/1/2027 6:02 AM - Delays on Route 7 and Route 8: Snow.\n  </p><p><img src=\"/icon.png\" alt=\"Alerts\">\n    12/1/2027 6:03 AM - Delays on Routes 7-12: Snow.\n  </p><p><img src=\"/icon.png\" alt=\"Alerts\">\n    12/1/2027 6:04 AM - Route 7 riders should expect delays today\n  </p><p><img src=\"/icon.png\" alt=\"Alerts\">\n    12/1/2027 6:05 AM - Delays on Route 7: All other routes are delayed too.\n  </p></div></div></p><p><a href=\"/archive/\">Archive</a></p></section></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/rider-info/alerts/#6f890910",
+          "title": "Scheduled construction postponed",
+          "description": "The Route 7 detour has been postponed.\n11/16/2027 12:00 AM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/rider-info/alerts/#c4104951",
+          "title": "Delays on Route 99",
+          "description": "Expect delays.\n12/1/2027 6:00 AM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/rider-info/alerts/#69a9041e",
+          "title": "Delays on all routes except on Route 7",
+          "description": "Snow.\n12/1/2027 6:01 AM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/rider-info/alerts/#3e1c512c",
+          "title": "Delays on Route 7 and Route 8",
+          "description": "Snow.\n12/1/2027 6:02 AM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/rider-info/alerts/#91363c74",
+          "title": "Delays on Routes 7-12",
+          "description": "Snow.\n12/1/2027 6:03 AM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/rider-info/alerts/#dcc519fc",
+          "title": "Route 7 riders should expect delays today",
+          "description": "12/1/2027 6:04 AM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/rider-info/alerts/#f2e86453",
+          "title": "Delays on Route 7",
+          "description": "All other routes are delayed too.\n12/1/2027 6:05 AM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "reads content beside the dated paragraphs as network notices",
+      "html": "<!doctype html><html><body><main><h1>Service Alerts</h1><section><p><div class=\"component\"><div class=\"content\"><p><img src=\"/icon.png\" alt=\"Alerts\">\n    6/1/2027 9:46 AM - Detour on Route 7: Detour in effect.\n  </p><p>Snow emergency: buses are not running.</p>Loose words<p>&nbsp;</p><br><script>ignored()</script></div></div></p><p><a href=\"/archive/\">Archive</a></p></section></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/rider-info/alerts/#57d907d3",
+          "title": "Detour on Route 7",
+          "description": "Detour in effect.\n6/1/2027 9:46 AM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [
+            "7"
+          ],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/rider-info/alerts/#fbb49c51",
+          "title": "Snow emergency: buses are not running.",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/rider-info/alerts/#fa5507fa",
+          "title": "Loose words",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "marks a picture-only advisory partial",
+      "html": "<!doctype html><html><body><main><h1>Service Alerts</h1><section><p><div class=\"component\"><div class=\"content\"><p><img src=\"/icon.png\" alt=\"Alerts\">\n    6/1/2027 9:46 AM - Detour on Route 7: Detour in effect.\n  </p><div><img src=\"/flyer.png\"></div></div></div></p><p><a href=\"/archive/\">Archive</a></p></section></main></body></html>",
+      "partial": true,
+      "notices": [
+        {
+          "id": "https://example.test/rider-info/alerts/#57d907d3",
+          "title": "Detour on Route 7",
+          "description": "Detour in effect.\n6/1/2027 9:46 AM",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [
+            "7"
+          ],
+          "stopScoped": false,
+          "startsAt": 0
+        },
+        {
+          "id": "https://example.test/rider-info/alerts/#d17178af",
+          "title": "Service alert",
+          "description": "[Notice](https://example.test/rider-info/alerts/)",
+          "effect": "UNKNOWN_EFFECT",
+          "category": "dated-alert-paragraphs",
+          "routeIds": [],
+          "stopScoped": false,
+          "startsAt": 0
+        }
+      ]
+    },
+    {
+      "name": "fails a board without a dated paragraph",
+      "html": "<!doctype html><html><body><main><h1>Service Alerts</h1><section><p><div class=\"component\"><div class=\"content\"><p>There are no alerts.</p></div></div></p><p><a href=\"/archive/\">Archive</a></p></section></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a page without main content",
+      "html": "<html><body><p>6/1/2027 9:46 AM - Detour: x</p></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a cut-off page",
+      "html": "<!doctype html><html><body><main><h1>Service Alerts</h1><section><p><div class=\"component\"><div class=\"content\"><p><img src=\"/icon.png\" alt=\"Alerts\">\n    6/1/2027 9:46 AM - Detour on Route 7: x\n  </p></div></div></p><p><a href=\"/archive/\">Archive</a></p></section>",
+      "error": true
+    }
+  ]
+}

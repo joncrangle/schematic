@@ -154,6 +154,7 @@ enum ParserKind {
     DrupalAlertList,
     InfopointPublicMessages,
     ConnexionzServiceAlerts,
+    DatedAlertParagraphs,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -247,6 +248,9 @@ pub enum ConfiguredParser {
     },
     NewsFlashNotices {
         time_zone: Zone,
+    },
+    DatedAlertParagraphs {
+        route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
     CurrentAdvisoryAccordion,
     ElementorAccordionNotices,
@@ -383,10 +387,11 @@ pub fn parse_registry_config_with_secrets(
                     | ParserKind::CalendarPostingAdvisories
                     | ParserKind::ConnexionzServiceCalendar
                     | ParserKind::RouteAlertCards
+                    | ParserKind::DatedAlertParagraphs
             )
         {
             return Err(
-                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, and route-alert-cards"
+                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, route-alert-cards, and dated-alert-paragraphs"
                     .into(),
             );
         }
@@ -505,6 +510,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::CalendarPostingAdvisories
             | ParserKind::ConnexionzServiceCalendar
             | ParserKind::RouteAlertCards
+            | ParserKind::DatedAlertParagraphs
             | ParserKind::NewsFlashNotices
             | ParserKind::CurrentAdvisoryAccordion
             | ParserKind::ElementorAccordionNotices
@@ -685,7 +691,8 @@ pub fn parse_registry_config_with_secrets(
                         | ParserKind::RouteStationAdvisories
                         | ParserKind::CalendarPostingAdvisories
                         | ParserKind::ConnexionzServiceCalendar
-                        | ParserKind::RouteAlertCards => {
+                        | ParserKind::RouteAlertCards
+                        | ParserKind::DatedAlertParagraphs => {
                             let route_names: std::collections::BTreeMap<String, Vec<String>> =
                                 match feed.route_names.0.as_ref() {
                                     Some(value) => serde_json::from_value(value.clone())
@@ -707,6 +714,9 @@ pub fn parse_registry_config_with_secrets(
                                 }
                                 ParserKind::RouteStatusTable => {
                                     ConfiguredParser::RouteStatusTable { route_names }
+                                }
+                                ParserKind::DatedAlertParagraphs => {
+                                    ConfiguredParser::DatedAlertParagraphs { route_names }
                                 }
                                 ParserKind::CalendarPostingAdvisories => {
                                     let zone = decode_required_option::<String>(
