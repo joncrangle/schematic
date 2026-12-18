@@ -1,0 +1,196 @@
+{
+  "id": "south-bend-transpo",
+  "name": "South Bend Transpo",
+  "shortName": "Transpo",
+  "serviceArea": "South Bend, Mishawaka and Elkhart",
+  "brandColor": "#0071CA",
+  "locale": "en-US",
+  "timezone": "America/Indiana/Indianapolis",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "in"
+  },
+  "bounds": [
+    {
+      "minLat": 41.621,
+      "maxLat": 41.753,
+      "minLon": -86.349,
+      "maxLon": -86.091
+    },
+    {
+      "minLat": 41.662,
+      "maxLat": 41.69,
+      "minLon": -86.092,
+      "maxLon": -85.971
+    }
+  ],
+  "focus": {
+    "lat": 41.6692,
+    "lon": -86.2511
+  },
+  "cityPresets": [
+    {
+      "name": "South Street Station",
+      "lat": 41.6692,
+      "lon": -86.2511
+    },
+    {
+      "name": "Mishawaka Transfer Center",
+      "lat": 41.6583,
+      "lon": -86.1799
+    }
+  ],
+  "routeShortNames": {
+    "7902": "1",
+    "7903": "2",
+    "7253": "3",
+    "7900": "4",
+    "7909": "5",
+    "7908": "6",
+    "7901": "7",
+    "7906": "8",
+    "7240": "10",
+    "7241": "11",
+    "7243": "12",
+    "7904": "13",
+    "7910": "14",
+    "7905": "15",
+    "7249": "16",
+    "8932": "17",
+    "4923": "17",
+    "7907": "30",
+    "8427": "ND",
+    "8933": "ST-M",
+    "4927": "ST-M",
+    "8934": "ST-R",
+    "4928": "ST-R",
+    "8935": "ST-TB",
+    "4930": "ST-TB",
+    "8936": "ST",
+    "4929": "ST"
+  },
+  "popularSurfaceRoutes": ["7901", "7900", "7240", "7908", "7241", "7907", "7903", "7902"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "South Bend Public Transportation Corporation (Transpo)",
+    "url": "https://www.sbtranspo.com/",
+    "license": "Published by Transpo. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Transpo GTFS (Passio)",
+        "url": "https://passio3.com/transpo/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "south-bend-transpo-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0071CA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/transpo/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/transpo/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/transpo/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.sbtranspo.com/",
+      "parser": "rider-alert-drawer",
+      "routeNames": {
+        "7902": ["1"],
+        "7903": ["2"],
+        "7253": ["3"],
+        "7900": ["4"],
+        "7909": ["5"],
+        "7908": ["6"],
+        "7901": ["7"],
+        "7906": ["8"],
+        "7240": ["10"],
+        "7241": ["11"],
+        "7243": ["12"],
+        "7904": ["13"],
+        "7910": ["14"],
+        "7905": ["15"],
+        "7249": ["16"],
+        "8932": ["17"],
+        "7907": ["30"]
+      },
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "4", "6", "7", "10", "11", "30"],
+    "routeLineMap": {
+      "7902": "1",
+      "7903": "2",
+      "7900": "4",
+      "7908": "6",
+      "7901": "7",
+      "7240": "10",
+      "7241": "11",
+      "7907": "30"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service (today|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service))\\b",
+            "\\bresuming (the )?regular route\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

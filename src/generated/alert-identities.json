@@ -1716,6 +1716,17 @@
       },
       "tripBuckets": 1
     },
+    "south-bend-transpo": {
+      "sourceHash": "8b306d49d2c22fe8d41fd8391e552a1073b4d554093389ed5d05ffed321e12f7",
+      "generation": "4341e1be1b16636e7e58c848274a2513d483de61545fea96e331c2e71e0341b5",
+      "trips": {
+        "0": {
+          "hash": "858895319240bd792226c0bb56cc7018a630be440814a1218c2f017ddc926607",
+          "bytes": 10033
+        }
+      },
+      "tripBuckets": 1
+    },
     "south-okanagan-similkameen": {
       "sourceHash": "923bccae93bb02ef40f4cdad2118dfb742046029e9df739e146f242f70c9de76",
       "generation": "ba9d9d15573302987fa367b11c21dbeb44e6dc89a8357b59ef0f31f6e9a5bf8d",

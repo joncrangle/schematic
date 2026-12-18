@@ -1415,6 +1415,47 @@
     }
   },
   {
+    "id": "amtrak-south-bend-transpo-elkhartamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Elkhart Amtrak Station",
+        "feedStopIds": [
+          "EKH"
+        ]
+      },
+      {
+        "agencyId": "south-bend-transpo",
+        "stationName": "Elkhart Transit Center",
+        "stationId": "elkhart-transit-center"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-south-bend-transpo-southbendamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "South Bend Amtrak Station",
+        "feedStopIds": [
+          "SOB"
+        ]
+      },
+      {
+        "agencyId": "south-bend-transpo",
+        "stationName": "Meade & Orange",
+        "stationId": "meade-orange",
+        "feedStopIds": [
+          "140718",
+          "197089",
+          "197090",
+          "197091",
+          "197092"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-tri-rail-deerfieldbeachamtrak",
     "endpoints": [
       {
@@ -1954,6 +1995,23 @@
           "331615",
           "331616"
         ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-south-bend-transpo-southstreet",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "South Bend Transpo (S St Station)",
+        "feedStopIds": [
+          "680a9da2-732a-4936-bdeb-18bcab7adb71"
+        ]
+      },
+      {
+        "agencyId": "south-bend-transpo",
+        "stationName": "South Street Station",
+        "stationId": "south-street-station"
       }
     ]
   },

@@ -862,6 +862,27 @@ alerts still push and nothing recovers. A page without its closing tag, `main`
 or heading, with an empty list, or with neither notices nor the empty sentence
 fails. The daemon uses the same parser name, and serves a partial read as stale.
 
+### `rider-alert-drawer`
+
+Reads a rider alert drawer that a public page embeds (`.sb-alert-drawer`), plus
+the announcements between the top of `main` and the home banner
+(`.sb-banner--home`). Each `.sb-alert-list__item` becomes one notice titled from
+its first `strong` run, and each announcement block becomes one network-wide
+notice.
+
+Route scope comes from the item's `route-<term>` classes, read through the
+drawer's route filter: the label's leading designator is matched against
+`routeNames`. A notice stays network-wide when it has no route class, when a tag
+or designator is unknown, or when its title carries a number no tag covers. No
+date or impact is read from the wording, so every notice is open ended, with
+`stopScoped: false`, `UNKNOWN_EFFECT` and the category `rider-alert-drawer`.
+Rate detour wording degraded and current losses severe.
+
+The page fails without one drawer, without the home banner or its closing tag,
+when an alert sits outside the drawer's list, or when the count in the drawer
+heading differs from the listed alerts. The daemon uses the same parser name and
+accepts `routeNames`.
+
 ## Keyed service notice boards
 
 The `keyed-service-notices` JSON parser reads `serviceAdvisories` and

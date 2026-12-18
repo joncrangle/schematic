@@ -1,0 +1,621 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 720,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 McKinley-Mishawaka",
+      "color": "#0D7215",
+      "points": [
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 480,
+          "y": 340
+        },
+        {
+          "x": 730,
+          "y": 340
+        },
+        {
+          "x": 760,
+          "y": 370
+        },
+        {
+          "x": 760,
+          "y": 460
+        },
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 860,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Washington-Bendix",
+      "color": "#0071CA",
+      "points": [
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 420,
+          "y": 400
+        },
+        {
+          "x": 320,
+          "y": 400
+        },
+        {
+          "x": 320,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Lincolnway-Airport",
+      "color": "#CC9B00",
+      "points": [
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 480,
+          "y": 340
+        },
+        {
+          "x": 460,
+          "y": 320
+        },
+        {
+          "x": 360,
+          "y": 320
+        },
+        {
+          "x": 240,
+          "y": 200
+        },
+        {
+          "x": 200,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 South Michigan",
+      "color": "#CC9B00",
+      "points": [
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 480,
+          "y": 620
+        },
+        {
+          "x": 640,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7 ND-UP Mall-Mishawaka",
+      "color": "#0071CA",
+      "points": [
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 480,
+          "y": 340
+        },
+        {
+          "x": 600,
+          "y": 220
+        },
+        {
+          "x": 760,
+          "y": 220
+        },
+        {
+          "x": 760,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10 Western",
+      "color": "#0071CA",
+      "points": [
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 180,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "11 Southside Mishawaka",
+      "color": "#CC9B00",
+      "points": [
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 540,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "30 South Bend-Mishawaka-Elkhart",
+      "color": "#AC8200",
+      "points": [
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 1080,
+          "y": 460
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "south-street-station",
+      "name": "South Street Station",
+      "x": 480,
+      "y": 460,
+      "lines": ["1", "2", "4", "6", "7", "10", "11", "30"],
+      "label": {
+        "x": 455,
+        "y": 492,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-washington",
+      "name": "Main & Washington",
+      "x": 480,
+      "y": 340,
+      "lines": ["1", "4", "7"],
+      "label": {
+        "x": 455,
+        "y": 368,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-bend-airport",
+      "name": "South Bend Airport",
+      "x": 200,
+      "y": 200,
+      "lines": ["4"],
+      "label": {
+        "x": 200,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "martins-on-western",
+      "name": "Martin's on Western",
+      "x": 180,
+      "y": 460,
+      "lines": ["10"],
+      "label": {
+        "x": 180,
+        "y": 492,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meade-orange",
+      "name": "Meade & Orange",
+      "x": 320,
+      "y": 400,
+      "lines": ["2"],
+      "label": {
+        "x": 295,
+        "y": 380,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "meijer",
+      "name": "Meijer",
+      "x": 320,
+      "y": 100,
+      "lines": ["2"],
+      "label": {
+        "x": 345,
+        "y": 100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "notre-dame-library",
+      "name": "Notre Dame Library",
+      "x": 600,
+      "y": 220,
+      "lines": ["7"],
+      "label": {
+        "x": 600,
+        "y": 190,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-park-mall",
+      "name": "University Park Mall",
+      "x": 760,
+      "y": 220,
+      "lines": ["7"],
+      "label": {
+        "x": 785,
+        "y": 220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mishawaka-transfer-center",
+      "name": "Mishawaka Transfer Center",
+      "x": 760,
+      "y": 460,
+      "lines": ["1", "7", "11", "30"],
+      "label": {
+        "x": 780,
+        "y": 428,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kroger-merrifield",
+      "name": "Kroger on Merrifield",
+      "x": 860,
+      "y": 520,
+      "lines": ["1"],
+      "label": {
+        "x": 860,
+        "y": 552,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "elkhart-transit-center",
+      "name": "Elkhart Transit Center",
+      "x": 1080,
+      "y": 460,
+      "lines": ["30"],
+      "label": {
+        "x": 1080,
+        "y": 492,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "erskine-commons",
+      "name": "Erskine Commons",
+      "x": 480,
+      "y": 620,
+      "lines": ["6"],
+      "label": {
+        "x": 455,
+        "y": 620,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "irish-hills",
+      "name": "Irish Hills",
+      "x": 640,
+      "y": 620,
+      "lines": ["6"],
+      "label": {
+        "x": 665,
+        "y": 620,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "south-street-station",
+      "main-washington",
+      "mishawaka-transfer-center",
+      "kroger-merrifield"
+    ],
+    "2": ["south-street-station", "meade-orange", "meijer"],
+    "4": ["south-street-station", "main-washington", "south-bend-airport"],
+    "6": ["south-street-station", "erskine-commons", "irish-hills"],
+    "7": [
+      "south-street-station",
+      "main-washington",
+      "notre-dame-library",
+      "university-park-mall",
+      "mishawaka-transfer-center"
+    ],
+    "10": ["south-street-station", "martins-on-western"],
+    "11": ["south-street-station", "mishawaka-transfer-center"],
+    "30": ["south-street-station", "mishawaka-transfer-center", "elkhart-transit-center"]
+  },
+  "stationAliases": {
+    "id:172361": "main-washington",
+    "id:172026": "mishawaka-transfer-center",
+    "id:141259": "university-park-mall",
+    "id:172169": "erskine-commons",
+    "id:172170": "erskine-commons",
+    "id:197048": "irish-hills"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 640,
+      "y": 370,
+      "color": "#0D7215",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 352,
+      "y": 180,
+      "color": "#0071CA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 276,
+      "y": 284,
+      "color": "#CC9B00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 514,
+      "y": 555,
+      "color": "#CC9B00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 680,
+      "y": 190,
+      "color": "#0071CA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 260,
+      "y": 430,
+      "color": "#0071CA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 620,
+      "y": 552,
+      "color": "#CC9B00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 1010,
+      "y": 428,
+      "color": "#AC8200",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1190,
+      "minY": 50,
+      "maxY": 680
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -86.3229,
+    "refLonEast": -85.972,
+    "refXWest": 180,
+    "refXEast": 1080,
+    "refLatNorth": 41.7269,
+    "refLatSouth": 41.6277,
+    "refYNorth": 100,
+    "refYSouth": 620
+  },
+  "stationIndex": [
+    {
+      "id": "216257",
+      "schematicId": "elkhart-transit-center",
+      "name": "Elkhart Transit Center",
+      "lat": 41.681266083,
+      "lon": -85.972031198,
+      "lines": ["30"],
+      "platformIds": ["216257"],
+      "departureRouteIds": ["7907"]
+    },
+    {
+      "id": "erskine-commons",
+      "schematicId": "erskine-commons",
+      "name": "Erskine Commons",
+      "lat": 41.627739,
+      "lon": -86.255957,
+      "lines": ["6"],
+      "platformIds": ["172169", "172170"],
+      "departureRouteIds": ["7908"]
+    },
+    {
+      "id": "197048",
+      "schematicId": "irish-hills",
+      "name": "Irish Hills",
+      "lat": 41.632986,
+      "lon": -86.209908,
+      "lines": ["6"],
+      "platformIds": ["197048"],
+      "departureRouteIds": ["7908"]
+    },
+    {
+      "id": "225496",
+      "schematicId": "kroger-merrifield",
+      "name": "Kroger on Merrifield",
+      "lat": 41.653105313,
+      "lon": -86.167142894,
+      "lines": ["1"],
+      "platformIds": ["225496"],
+      "departureRouteIds": ["7902"]
+    },
+    {
+      "id": "main-washington",
+      "schematicId": "main-washington",
+      "name": "Main & Washington",
+      "lat": 41.676509607,
+      "lon": -86.252079271,
+      "lines": ["1", "4", "7"],
+      "platformIds": ["172360", "172361"],
+      "departureRouteIds": ["7249", "7253", "7900", "7901", "7902", "7904", "7909"]
+    },
+    {
+      "id": "141165",
+      "schematicId": "martins-on-western",
+      "name": "Martin's on Western",
+      "lat": 41.671037,
+      "lon": -86.32289,
+      "lines": ["10"],
+      "platformIds": ["141165"],
+      "departureRouteIds": ["7240"]
+    },
+    {
+      "id": "meade-orange",
+      "schematicId": "meade-orange",
+      "name": "Meade & Orange",
+      "lat": 41.678149525,
+      "lon": -86.286029709,
+      "lines": ["2"],
+      "platformIds": ["197089", "197090"],
+      "departureRouteIds": ["7903"]
+    },
+    {
+      "id": "140786",
+      "schematicId": "meijer",
+      "name": "Meijer",
+      "lat": 41.726856638,
+      "lon": -86.28668479,
+      "lines": ["2"],
+      "platformIds": ["140786"],
+      "departureRouteIds": ["7253", "7903"]
+    },
+    {
+      "id": "172026",
+      "schematicId": "mishawaka-transfer-center",
+      "name": "Mishawaka Transfer Center",
+      "lat": 41.658289,
+      "lon": -86.179881,
+      "lines": ["1", "11", "30", "7"],
+      "platformIds": ["172026"],
+      "departureRouteIds": ["7241", "7901", "7902", "7907", "8933", "8934", "8935", "8936"]
+    },
+    {
+      "id": "141375",
+      "schematicId": "notre-dame-library",
+      "name": "Notre Dame Library",
+      "lat": 41.702816,
+      "lon": -86.232865,
+      "lines": ["7"],
+      "platformIds": ["141375"],
+      "departureRouteIds": ["7901", "8932"]
+    },
+    {
+      "id": "140734",
+      "schematicId": "south-bend-airport",
+      "name": "South Bend Airport",
+      "lat": 41.700657,
+      "lon": -86.311557,
+      "lines": ["4"],
+      "platformIds": ["140734"],
+      "departureRouteIds": ["7900"]
+    },
+    {
+      "id": "141561",
+      "schematicId": "south-street-station",
+      "name": "South Street Station",
+      "lat": 41.669205,
+      "lon": -86.251147,
+      "lines": ["1", "10", "11", "2", "30", "4", "6", "7"],
+      "platformIds": ["141561"],
+      "departureRouteIds": [
+        "7240",
+        "7241",
+        "7243",
+        "7249",
+        "7253",
+        "7900",
+        "7901",
+        "7902",
+        "7903",
+        "7904",
+        "7906",
+        "7907",
+        "7908",
+        "7909"
+      ]
+    },
+    {
+      "id": "141259",
+      "schematicId": "university-park-mall",
+      "name": "University Park Mall",
+      "lat": 41.720281,
+      "lon": -86.190496,
+      "lines": ["7"],
+      "platformIds": ["141259"],
+      "departureRouteIds": ["7901"]
+    }
+  ]
+}

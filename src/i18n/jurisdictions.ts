@@ -56,6 +56,7 @@ export const REGION_KEYS: Readonly<Record<string, Readonly<Record<string, PlainT
       or: "Oregon",
       nd: "North Dakota",
       ky: "Kentucky",
+      in: "Indiana",
     },
   };
 
