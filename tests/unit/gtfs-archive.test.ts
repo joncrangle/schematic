@@ -1,6 +1,7 @@
 import { expect, it, vi } from "vitest";
 import {
   assertGtfsArchiveSize,
+  GTFS_MAX_ARCHIVE_BYTES,
   readGtfsArchiveResponse,
   readGtfsArchive,
   processArchiveCsv,
@@ -8,8 +9,8 @@ import {
 import { gtfsZip } from "../helpers/gtfsArchive";
 
 it("bounds compressed archive sizes without allocating an archive", () => {
-  expect(() => assertGtfsArchiveSize(128 * 1024 * 1024)).not.toThrow();
-  expect(() => assertGtfsArchiveSize(128 * 1024 * 1024 + 1)).toThrow(/archive.*limit/i);
+  expect(() => assertGtfsArchiveSize(GTFS_MAX_ARCHIVE_BYTES)).not.toThrow();
+  expect(() => assertGtfsArchiveSize(GTFS_MAX_ARCHIVE_BYTES + 1)).toThrow(/archive.*limit/i);
 });
 
 it.each(["4", null])(
@@ -55,7 +56,9 @@ it("rejects an oversized Content-Length before reading the body", async () => {
   const pull = vi.fn();
   const cancel = vi.fn();
   const stream = new ReadableStream<Uint8Array>({ pull, cancel }, { highWaterMark: 0 });
-  const response = new Response(stream, { headers: { "content-length": "134217729" } });
+  const response = new Response(stream, {
+    headers: { "content-length": String(GTFS_MAX_ARCHIVE_BYTES + 1) },
+  });
   await expect(readGtfsArchiveResponse(response)).rejects.toThrow(/archive.*limit/i);
   expect(pull).not.toHaveBeenCalled();
   expect(cancel).toHaveBeenCalledTimes(1);
@@ -87,7 +90,7 @@ function declaredSize(name: string, size: number) {
 }
 
 it("rejects oversized needed entries before decompression, without imposing expanded limits on ignored files", () => {
-  expect(() => readGtfsArchive(declaredSize("stop_times.txt", 512 * 1024 * 1024 + 1))).toThrow(
+  expect(() => readGtfsArchive(declaredSize("stop_times.txt", 1024 * 1024 * 1024 + 1))).toThrow(
     /expanded.*limit/i,
   );
   expect(readGtfsArchive(declaredSize("ignored.txt", 0xffffffff)).has("routes.txt")).toBe(true);

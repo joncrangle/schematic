@@ -41,6 +41,7 @@ import {
 import { makeTestProvider } from "../helpers/agency-fixtures";
 import { gtfsZip, topologyArchive } from "../helpers/gtfsArchive";
 import { projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
+import { GTFS_MAX_ARCHIVE_BYTES } from "~/infrastructure/gtfs/archive";
 
 const registeredSeedableIds = allProviders()
   .filter((provider) => provider.staticTopology?.feeds?.length)
@@ -55,7 +56,12 @@ describe("GTFS Seeder Core & Configurations", () => {
       const body = new ReadableStream<Uint8Array>({ pull, cancel }, { highWaterMark: 0 });
       vi.stubGlobal(
         "fetch",
-        vi.fn(async () => new Response(body, { headers: { "content-length": "134217729" } })),
+        vi.fn(
+          async () =>
+            new Response(body, {
+              headers: { "content-length": String(GTFS_MAX_ARCHIVE_BYTES + 1) },
+            }),
+        ),
       );
       vi.stubEnv("DATA_DIR", "/nonexistent-gtfs-limit-test");
       try {
@@ -989,7 +995,9 @@ describe("GTFS Seeder Core & Configurations", () => {
       );
       const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
         String(input).includes("oversized")
-          ? new Response(null, { headers: { "content-length": "134217729" } })
+          ? new Response(null, {
+              headers: { "content-length": String(GTFS_MAX_ARCHIVE_BYTES + 1) },
+            })
           : new Response("healthy archive"),
       );
       vi.stubGlobal("fetch", fetchMock);

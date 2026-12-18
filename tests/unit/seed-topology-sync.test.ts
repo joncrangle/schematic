@@ -17,6 +17,7 @@ import type { D1DatabaseBinding } from "~/infrastructure/storage/RuntimeBindings
 import { readGtfsArchive } from "~/infrastructure/gtfs/archive";
 import { TOPOLOGY_TTL_MS } from "~/domain/surface/topologySource";
 import { logger } from "~/infrastructure/logging/logger";
+import { GTFS_MAX_ARCHIVE_BYTES } from "~/infrastructure/gtfs/archive";
 
 const config = {
   id: "sample",
@@ -355,7 +356,7 @@ it.each(["fetch", "parse", "crc"])("%s failure leaves storage untouched", async 
 });
 
 it("preflights every compressed archive before the first hash, including injected loaders", async () => {
-  const oversized = new Uint8Array(128 * 1024 * 1024 + 1);
+  const oversized = new Uint8Array(GTFS_MAX_ARCHIVE_BYTES + 1);
   const digest = vi.spyOn(crypto.subtle, "digest").mockRejectedValue(new Error("Unexpected hash"));
   const store = recordingStore({});
   try {
