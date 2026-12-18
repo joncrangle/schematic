@@ -85,7 +85,15 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
       - name: Regenerate schedule packs and alert identities
-        run: bun scripts/refresh-schedule-assets.ts
+        # Exit 3 means some agencies were held back: publish the rest, then fail.
+        run: |
+          status=0
+          bun scripts/refresh-schedule-assets.ts || status=$?
+          if [ "$status" -eq 3 ]; then
+            echo "HELD_BACK=true" >> "$GITHUB_ENV"
+          elif [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
       - name: Commit, push, and deploy changed assets
         env:
           GH_DEPLOY_KEY: ${{ secrets.GH_DEPLOY_KEY }}
@@ -118,3 +126,8 @@ jobs:
           bun scripts/publish-schedule-refresh.ts \
             --github=git@github.com:joncrangle/schematic.git \
             --forgejo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+      - name: Fail if any agency was held back
+        if: ${{ env.HELD_BACK == 'true' }}
+        run: |
+          echo "Some agencies kept their committed assets; see the held back list from the regeneration step." >&2
+          exit 1

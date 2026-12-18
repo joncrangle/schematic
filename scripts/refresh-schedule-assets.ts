@@ -2,12 +2,22 @@
 /**
  * Regenerates the deploy-bundled assets that follow operator GTFS: static
  * schedule packs and alert identities. It uses the seeder's downloader and
- * publishers, but touches no database, manifest, or station index.
+ * publishers, but touches no database, manifest, or station index. An agency
+ * that cannot be refreshed keeps its committed assets and is reported as held
+ * back, which exits with HELD_BACK_EXIT.
  *
  * Usage:
  *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]]
  */
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import * as Schema from "effect/Schema";
@@ -22,17 +32,23 @@ import {
 } from "~/infrastructure/gtfs/schedules/artifacts";
 import { compileGtfsSchedules, compileRouteAliases } from "~/infrastructure/gtfs/schedules/compile";
 import { lastServiceDate, serviceExpiry } from "~/infrastructure/gtfs/serviceExpiry";
-import { alertIdentityNeeds } from "./generate-alert-identities";
+import { alertIdentityNeeds, verifyAlertIdentityAgency } from "./generate-alert-identities";
 import { createAlertIdentityPublisher } from "./lib/alert-identity-publication";
 import {
   deriveAgencySeedConfig,
   FeedFetchError,
   fetchAllAgencyArchives,
 } from "./lib/gtfs-seeder-core";
+import { verifyScheduleAgency } from "./lib/schedule-asset-check";
 import { publishCompiledSchedules, pruneObsoleteSchedules } from "./lib/schedule-publication";
 
 const DOWNLOAD_CONCURRENCY = 4;
 const DOWNLOAD_TIMEOUT_MS = 5 * 60_000;
+export const HELD_BACK_EXIT = 3;
+const ASSET_KINDS = [
+  { catalog: "src/generated/gtfs-schedules.json", assets: "public/generated/gtfs-schedules" },
+  { catalog: "src/generated/alert-identities.json", assets: "public/generated/alert-identities" },
+];
 
 export interface AgencyRefresh {
   readonly agencyId: string;
@@ -42,14 +58,12 @@ export interface AgencyRefresh {
   readonly lastServiceDate?: string;
   /** Set when that date has passed or is at most two weeks away. */
   readonly expiry?: string;
-  /** Why the committed assets were kept without looking at a current feed. */
-  readonly failure?: string;
+  /** Why this agency's committed assets were kept as they were. */
+  readonly heldBack?: string;
 }
 
 export interface ScheduleAssetRefresh {
   readonly agencies: readonly AgencyRefresh[];
-  /** Publication failures, size budgets among them. Nothing may be committed after one. */
-  readonly errors: readonly string[];
 }
 
 export interface RefreshScheduleAssetsOptions {
@@ -77,6 +91,35 @@ async function withTimeout<T>(work: Promise<T>): Promise<T> {
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** Records one agency's catalog entries and asset files, and returns how to put them back. */
+function snapshotAgency(root: string, agencyId: string): () => void {
+  const restores = ASSET_KINDS.map(({ catalog, assets }) => {
+    const catalogFile = join(root, catalog);
+    const read = () =>
+      existsSync(catalogFile) ? JSON.parse(readFileSync(catalogFile, "utf8")) : undefined;
+    const entry = read()?.agencies[agencyId];
+    const directory = join(root, assets, agencyId);
+    const files = existsSync(directory)
+      ? readdirSync(directory).map((name) => [name, readFileSync(join(directory, name))] as const)
+      : undefined;
+    return () => {
+      rmSync(directory, { recursive: true, force: true });
+      if (files) {
+        mkdirSync(directory, { recursive: true });
+        for (const [name, bytes] of files) writeFileSync(join(directory, name), bytes);
+      }
+      const current = read();
+      if (!current) return;
+      const agencies = { ...current.agencies, [agencyId]: entry };
+      if (!entry) delete agencies[agencyId];
+      const sorted = Object.entries(agencies).sort(([a], [b]) => a.localeCompare(b));
+      const restored = { ...current, agencies: Object.fromEntries(sorted) };
+      writeFileSync(catalogFile, JSON.stringify(restored, null, 2) + "\n");
+    };
+  });
+  return () => restores.forEach((restore) => restore());
 }
 
 export async function refreshScheduleAssets(
@@ -111,8 +154,14 @@ export async function refreshScheduleAssets(
     return needs.scope || needs.trips || readsSchedules(id);
   });
   const lastDates = new Map<string, string>();
-  const failures = new Map<string, string>();
-  const errors: string[] = [];
+  const heldBack = new Map<string, string>();
+  // The checks deploy:check runs, so one agency's failure cannot stop the others.
+  const verifyAgency = (id: string) => {
+    const identity = identities.readCatalog().agencies[id];
+    if (identity) verifyAlertIdentityAgency(publicDir, id, identity);
+    if (readsSchedules(id))
+      verifyScheduleAgency(publicDir, id, readSchedules().agencies[id], identity);
+  };
 
   // Downloads overlap; projection holds a whole feed in memory, so it takes turns.
   let turn: Promise<unknown> = Promise.resolve();
@@ -127,7 +176,7 @@ export async function refreshScheduleAssets(
       if (!buffers.length || buffers.length !== config.feeds.length)
         throw new Error("incomplete feed set");
     } catch (error) {
-      failures.set(config.id, reason(error));
+      heldBack.set(config.id, reason(error));
       return;
     }
     const publish = async () => {
@@ -152,9 +201,10 @@ export async function refreshScheduleAssets(
         const last = schedules ? undefined : await lastServiceDate(buffers, config);
         parsed = { sourceHash, topology, schedules, last };
       } catch (error) {
-        failures.set(config.id, `unusable feed: ${reason(error)}`);
+        heldBack.set(config.id, `unusable feed: ${reason(error)}`);
         return;
       }
+      const restore = snapshotAgency(options.root, config.id);
       try {
         if (parsed.topology) identities.generate(config.id, parsed.topology, parsed.sourceHash);
         if (parsed.schedules)
@@ -166,9 +216,11 @@ export async function refreshScheduleAssets(
             publicDir,
             eligible: readsSchedules,
           });
+        verifyAgency(config.id);
         if (parsed.last) lastDates.set(config.id, parsed.last);
       } catch (error) {
-        errors.push(`${config.id}: ${reason(error)}`);
+        restore();
+        heldBack.set(config.id, reason(error));
       }
     };
     await (turn = turn.then(publish));
@@ -199,7 +251,7 @@ export async function refreshScheduleAssets(
     if (!changed.length && !selected.some((p) => p.manifest.id === agencyId)) return [];
     const last = after.schedules.agencies[agencyId]?.serviceDates.to ?? lastDates.get(agencyId);
     const expiry = serviceExpiry(last, now);
-    const failure = failures.get(agencyId);
+    const held = heldBack.get(agencyId);
     return [
       {
         agencyId,
@@ -209,14 +261,14 @@ export async function refreshScheduleAssets(
           ? { lastServiceDate: `${last.slice(0, 4)}-${last.slice(4, 6)}-${last.slice(6)}` }
           : {}),
         ...(expiry ? { expiry: `${expiry.message}, ${expiry.daysLeft} days left` } : {}),
-        ...(failure ? { failure } : {}),
+        ...(held ? { heldBack: held } : {}),
       },
     ];
   });
-  return { agencies, errors };
+  return { agencies };
 }
 
-export function formatRefreshSummary({ agencies, errors }: ScheduleAssetRefresh): string[] {
+export function formatRefreshSummary({ agencies }: ScheduleAssetRefresh): string[] {
   const lines: string[] = [];
   const section = (title: string, rows: readonly string[]) => {
     if (rows.length) lines.push(`${title} (${rows.length}):`, ...rows.map((row) => `  ${row}`));
@@ -232,7 +284,7 @@ export function formatRefreshSummary({ agencies, errors }: ScheduleAssetRefresh)
     "Schedule pack calendars",
     agencies.filter((a) => a.readsSchedules).map((a) => `${a.agencyId}: ${date(a)}`),
   );
-  const expiring = agencies.filter((a) => a.expiry && !a.failure);
+  const expiring = agencies.filter((a) => a.expiry && !a.heldBack);
   const expiryRow = (a: AgencyRefresh) =>
     `${a.agencyId}: ${a.expiry}; ${date(a)}${a.readsSchedules ? " (schedule packs)" : ""}`;
   section(
@@ -243,20 +295,24 @@ export function formatRefreshSummary({ agencies, errors }: ScheduleAssetRefresh)
     "Feed changed, but its calendar still runs out",
     expiring.filter((a) => a.changed.length).map(expiryRow),
   );
-  section(
-    "Committed assets kept, feed not checked",
-    agencies
-      .filter((a) => a.failure)
-      .map((a) => `${a.agencyId}: ${a.failure}${a.expiry ? `; ${a.expiry}` : ""}`),
-  );
-  section("Publication errors", errors);
   if (!changed.length) lines.push("No generated schedule asset changed.");
+  section(
+    "WARNING: held back, committed assets unchanged",
+    agencies
+      .filter((a) => a.heldBack)
+      .map((a) => {
+        const end = a.lastServiceDate
+          ? `calendar ends ${a.lastServiceDate}`
+          : "calendar end date unknown";
+        return `${a.agencyId}: ${a.heldBack}; ${end}${a.expiry ? ` (${a.expiry})` : ""}`;
+      }),
+  );
   return lines;
 }
 
-/** Fails on a publication error, or when no feed at all could be read. */
-export function refreshExitCode({ agencies, errors }: ScheduleAssetRefresh): number {
-  return errors.length || (agencies.length && agencies.every((a) => a.failure)) ? 1 : 0;
+/** Nonzero whenever an agency was held back; the others are still fit to publish. */
+export function refreshExitCode({ agencies }: ScheduleAssetRefresh): number {
+  return agencies.some((a) => a.heldBack) ? HELD_BACK_EXIT : 0;
 }
 
 async function main(args: readonly string[]): Promise<number> {

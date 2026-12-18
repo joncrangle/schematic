@@ -178,8 +178,11 @@ when that job fails:
 
 1. `scripts/refresh-schedule-assets.ts` downloads current feeds and regenerates
    those assets through the seeder's publishers. It reports changed agencies and
-   calendars that end within two weeks. A feed it cannot read keeps the committed
-   assets; a size budget failure stops the job.
+   calendars that end within two weeks. An agency is held back, keeping its
+   committed assets, when its feed cannot be downloaded or read or its new assets
+   fail the size budget or integrity checks `deploy:check` runs. The log lists
+   each one with the reason and calendar end date. The other agencies still go
+   through the steps below, and the job then fails.
 2. `scripts/publish-schedule-refresh.ts` stops if nothing changed. It refuses
    changes outside the generated asset directories, and a
    `DEPLOY_WRANGLER_CONFIG` that lacks a binding, rate limit, cron, or

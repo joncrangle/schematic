@@ -1,9 +1,10 @@
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import {
   formatRefreshSummary,
+  HELD_BACK_EXIT,
   refreshExitCode,
   refreshScheduleAssets,
 } from "../../scripts/refresh-schedule-assets";
@@ -61,6 +62,17 @@ const refresh = (archives: Record<string, Uint8Array>) =>
     },
   });
 const catalog = (name: string) => readFileSync(join(root, "src/generated", name), "utf8");
+/** One agency's catalog entries and asset file contents, as committed. */
+const committed = (id: string) =>
+  ["gtfs-schedules", "alert-identities"].map((kind) => {
+    const directory = join(root, "public/generated", kind, id);
+    return {
+      entry: JSON.stringify(JSON.parse(catalog(`${kind}.json`)).agencies[id]),
+      files: readdirSync(directory)
+        .sort()
+        .map((name) => [name, readFileSync(join(directory, name), "utf8")]),
+    };
+  });
 const both = (end: string, extra?: Record<string, string>) => ({
   timetabled: feed(end, extra),
   identified: feed(end, extra),
@@ -102,7 +114,7 @@ it("separates a calendar the operator has not replaced from one this run rebuilt
 
 it("keeps the committed assets of an unreadable feed and refreshes the rest", async () => {
   await refresh(both("20261220"));
-  const before = JSON.parse(catalog("gtfs-schedules.json")).agencies.timetabled;
+  const before = committed("timetabled");
 
   for (const unusable of [undefined, new TextEncoder().encode("<html>maintenance</html>")]) {
     const result = await refresh({
@@ -114,26 +126,45 @@ it("keeps the committed assets of an unreadable feed and refreshes the rest", as
     });
     expect(result.agencies.find((a) => a.agencyId === "timetabled")).toMatchObject({
       changed: [],
-      failure: expect.any(String),
+      heldBack: expect.any(String),
       lastServiceDate: "2026-12-20",
     });
-    expect(JSON.parse(catalog("gtfs-schedules.json")).agencies.timetabled).toEqual(before);
-    expect(refreshExitCode(result)).toBe(0);
+    expect(committed("timetabled")).toEqual(before);
+    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
   }
-  expect(refreshExitCode(await refresh({}))).toBe(1);
 });
 
-it("fails the run when a feed no longer fits the schedule asset budget", async () => {
-  const calls = Array.from({ length: 30_000 }, (_, i) => `T,P,${i + 1},08:00:00,08:00:00\n`).join(
-    "",
+/** A feed with `count` trips whose ids are `width` characters long. */
+function manyTrips(count: number, width: number, calls: number): Uint8Array {
+  const ids = Array.from({ length: count }, (_, i) => String(i).padStart(width, "t"));
+  const times = ids.flatMap((id) =>
+    Array.from({ length: calls }, (_, i) => `${id},P,${i + 1},08:00:00,08:00:00\n`),
   );
-  const result = await refresh({
-    timetabled: feed("20270630", {
-      "stop_times.txt": `trip_id,stop_id,stop_sequence,arrival_time,departure_time\n${calls}`,
-    }),
-    identified: feed("20270630"),
+  return feed("20270630", {
+    "trips.txt": `route_id,service_id,trip_id,direction_id\n${ids.map((id) => `R,S,${id},0\n`).join("")}`,
+    "stop_times.txt": `trip_id,stop_id,stop_sequence,arrival_time,departure_time\n${times.join("")}`,
   });
+}
 
-  expect(result.errors).toEqual([expect.stringContaining("timetabled")]);
-  expect(refreshExitCode(result)).toBe(1);
+it.each([
+  ["a trip too large for one pack", manyTrips(1, 1, 30_000), "Static trip cannot fit"],
+  ["more assets than one refresh may read", manyTrips(2000, 800, 1), "read budget"],
+])("holds back an agency with %s and publishes the rest", async (_, oversized, expected) => {
+  await refresh(both("20261220"));
+  const before = committed("timetabled");
+
+  const result = await refresh({ timetabled: oversized, identified: manyTrips(2, 4, 1) });
+
+  expect(committed("timetabled")).toEqual(before);
+  expect(result.agencies.map((a) => [a.agencyId, a.changed])).toEqual([
+    ["identified", ["alert identities"]],
+    ["timetabled", []],
+  ]);
+  expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+  const summary = formatRefreshSummary(result).join("\n");
+  const [, held] = summary.split("held back");
+  expect(held).toContain("timetabled: ");
+  expect(held).toContain(expected);
+  expect(held).toContain("calendar ends 2026-12-20");
+  expect(held).not.toContain("identified");
 });

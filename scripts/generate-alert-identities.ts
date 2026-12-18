@@ -10,6 +10,7 @@ import {
   TripArtifactSchema,
   alertIdentityAssetPath,
   alertTripBucket,
+  type AlertIdentityCatalog,
 } from "~/infrastructure/alerts/alertIdentityArtifacts";
 import * as Schema from "effect/Schema";
 import { createAlertIdentityPublisher } from "./lib/alert-identity-publication";
@@ -76,37 +77,47 @@ export function verifyAlertIdentityAssets(): void {
     const needs = provider && alertIdentityNeeds(provider);
     if (!needs || (!needs.scope && !needs.trips))
       throw new Error(`Remove obsolete alert identities for ${agency} before deployment`);
-    const refs: ["scope" | number, { hash: string; bytes: number }][] = [
-      ...(entry.scope ? [["scope", entry.scope] as ["scope", typeof entry.scope]] : []),
-      ...Object.entries(entry.trips ?? {}).map(
-        ([bucket, ref]) => [Number(bucket), ref] as [number, typeof ref],
-      ),
-    ];
-    for (const [kind, ref] of refs) {
-      const path = join(publicDir, alertIdentityAssetPath(agency, kind, ref.hash));
-      const bytes = readFileSync(path);
-      const hash = createHash("sha256").update(bytes).digest("hex");
-      if (bytes.byteLength !== ref.bytes || hash !== ref.hash)
-        throw new Error(`Invalid alert identity artifact for ${agency}`);
-      const value: unknown = JSON.parse(bytes.toString("utf8"));
-      if (kind === "scope") {
-        const scope = Schema.decodeUnknownSync(ScopeArtifactSchema)(value);
-        if (scope.agencyId !== agency || !scope.routes.length)
-          throw new Error(`Invalid alert identity scope for ${agency}`);
-      } else {
-        const trips = Schema.decodeUnknownSync(TripArtifactSchema)(value);
-        const count = entry.tripBuckets ?? ALERT_IDENTITY_BUCKETS;
-        if (
-          trips.agencyId !== agency ||
-          trips.bucket !== kind ||
-          kind >= count ||
-          trips.groups.some(([, , ids]) => ids.some((id) => alertTripBucket(id, count) !== kind))
-        )
-          throw new Error(`Invalid alert trip partition for ${agency}`);
-      }
+    verifyAlertIdentityAgency(publicDir, agency, entry);
+  }
+}
+
+/** Throws unless one agency's published identity files are complete and valid. */
+export function verifyAlertIdentityAgency(
+  publicDir: string,
+  agency: string,
+  entry: AlertIdentityCatalog["agencies"][string],
+): void {
+  const refs: ["scope" | number, { hash: string; bytes: number }][] = [
+    ...(entry.scope ? [["scope", entry.scope] as ["scope", typeof entry.scope]] : []),
+    ...Object.entries(entry.trips ?? {}).map(
+      ([bucket, ref]) => [Number(bucket), ref] as [number, typeof ref],
+    ),
+  ];
+  for (const [kind, ref] of refs) {
+    const path = join(publicDir, alertIdentityAssetPath(agency, kind, ref.hash));
+    const bytes = readFileSync(path);
+    const hash = createHash("sha256").update(bytes).digest("hex");
+    if (bytes.byteLength !== ref.bytes || hash !== ref.hash)
+      throw new Error(`Invalid alert identity artifact for ${agency}`);
+    const value: unknown = JSON.parse(bytes.toString("utf8"));
+    if (kind === "scope") {
+      const scope = Schema.decodeUnknownSync(ScopeArtifactSchema)(value);
+      if (scope.agencyId !== agency || !scope.routes.length)
+        throw new Error(`Invalid alert identity scope for ${agency}`);
+    } else {
+      const trips = Schema.decodeUnknownSync(TripArtifactSchema)(value);
+      const count = entry.tripBuckets ?? ALERT_IDENTITY_BUCKETS;
+      if (
+        trips.agencyId !== agency ||
+        trips.bucket !== kind ||
+        kind >= count ||
+        trips.groups.some(([, , ids]) => ids.some((id) => alertTripBucket(id, count) !== kind))
+      )
+        throw new Error(`Invalid alert trip partition for ${agency}`);
     }
   }
 }
+
 async function generateFromSqlite(agencyIds: readonly string[]) {
   const { Database } = require("bun:sqlite");
   const db = new Database(resolve(process.env.DATA_DIR ?? "data", "transit.db"), {
