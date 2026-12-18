@@ -450,9 +450,9 @@ Digital News boards through a table of template variants:
 | `news-feed-list`     | `li.gs-feed-list-item`                                                                                                     | `a.gs-feed-list-title` | `span.gs-feed-list-date`, bare and abbreviated |
 | `anchored-accordion` | sibling pair `p.tab > a.anchored-accordion-item` then `div.repeatable-content`, inside `section.usn_cmp_anchoredaccordion` | the tab link           | none; dates come from title and body prose     |
 
-YRT ships `news-blog`. GRT, Milton, and Durham Region Transit ship
+GRT, Milton, Durham Region Transit, and YRT ship
 `news-feed-list`. The same CMS vendor doesn't mean the same template. Those
-three boards mark an empty search with `<p>No articles were found.</p>` inside
+boards mark an empty search with `<p>No articles were found.</p>` inside
 `section.usn_cmp_newsfeed`, and any other unknown HTML is an error. Adding a
 template is a Core change, never a new parser id.
 
@@ -1206,7 +1206,7 @@ only when its runtime is selected and the base URL secret exists:
 ```json
 {
   "type": "gtfs-rt",
-  "url": "https://alerts.example.com/yrt.pb",
+  "url": "https://alerts.example.com/drt.pb",
   "format": "protobuf",
   "runtimes": ["cloudflare"],
   "baseUrlSecretName": "FEED_ALERT_PROXY_BASE_URL",
@@ -1214,14 +1214,14 @@ only when its runtime is selected and the base URL secret exists:
 }
 ```
 
-The daemon and manifest share the feed ID: `id: "yrt"` is served as `/yrt.pb`.
+The daemon and manifest share the feed ID: `id: "drt"` is served as `/drt.pb`.
 `FEED_ALERT_PROXY_BASE_URL` is the tunnel origin. `FEED_ALERT_PROXY_TOKEN` holds
 the same value in the daemon environment and the Worker secret store.
 
 Compose mounts `services/alert-feed-daemon/feeds.json` at startup. Adding a
 supported board means editing that file and restarting the daemon, with no Rust
-change or image rebuild. Today it serves YRT (its WAF blocks Workers), GRT, DRT,
-and Milton (large boards kept off Workers), and OC Transpo (its gateway rejects
+change or image rebuild. Today Workers use it for GRT,
+DRT, and Milton (large boards kept off Workers), and OC Transpo (its gateway rejects
 some Workers requests). Their direct sources stay active on self-hosted runtimes.
 
 ```json
@@ -1244,7 +1244,7 @@ see the [proxy deployment guide](../deployment/deployment-guide.html#proxy).
 
 Provision the daemon and Worker secrets before deploying a manifest that needs
 them. Without `FEED_ALERT_PROXY_BASE_URL`, Cloudflare-only proxy sources are
-inactive: YRT, DRT, Milton, and OC Transpo have no alerts on Workers, and GRT
+inactive: DRT, Milton, and OC Transpo have no alerts on Workers, and GRT
 stays stale because its required board is missing. An unreachable daemon or a
 rejected token fails the source as stale. Core never falls back to parsing the
 HTML on Workers.

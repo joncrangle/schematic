@@ -116,23 +116,7 @@
     {
       "type": "web",
       "url": "https://www.yrt.ca/service-advisories/",
-      "parser": "ghd-news-service-advisories",
-      "runtimes": ["self-hosted"],
-      "disabledReason": "Azure Front Door WAF on yrt.ca blocks Cloudflare Workers edge IPs"
-    },
-    {
-      "type": "gtfs-rt",
-      "url": "https://alerts.example.com/yrt.pb",
-      "devProxyPrefix": "/__dev/upstream/yrt",
-      "runtimes": ["cloudflare"],
-      "disabledReason": "Requires residential alert proxy daemon (see docs/deployment/deployment-guide.html#proxy)",
-      "baseUrlSecretName": "FEED_ALERT_PROXY_BASE_URL",
-      "requiredForCompleteness": true,
-      "auth": {
-        "type": "header",
-        "headerName": "x-feed-token",
-        "secretName": "FEED_ALERT_PROXY_TOKEN"
-      }
+      "parser": "ghd-news-service-advisories"
     }
   ],
   "scope": "regional",

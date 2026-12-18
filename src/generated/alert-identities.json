@@ -2507,21 +2507,6 @@
         }
       },
       "tripBuckets": 1
-    },
-    "yrt": {
-      "sourceHash": "fcb5f7b8a87f86aa554cf69d0df15d6275d96121e5f54ea775c164cc6f7b3cfe",
-      "generation": "8ed02215cfc6c22755adda58d89ed1c1ac5852d9149443e8eaa9eddb365b7141",
-      "trips": {
-        "0": {
-          "hash": "53efb3ef2de86dce089b938604da69f4f83367ac13dc1bf2e35687db7e59596b",
-          "bytes": 50100
-        },
-        "1": {
-          "hash": "0d7b8a8a36068f7c33dde2b116668f1135ef680a485c57155b9d7c83f26e2ed3",
-          "bytes": 50026
-        }
-      },
-      "tripBuckets": 2
     }
   }
 }

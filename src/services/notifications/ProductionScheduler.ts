@@ -194,8 +194,7 @@ function evaluationJob(
      * Agencies without a runtime-active source of these types are skipped
      * without fetching. Runtime-active means passing isAlertSourceActive
      * (runtimes gating plus base-URL provisioning), not merely declared:
-     * YRT declares a web board that is self-hosted-only, so on Workers it
-     * correctly counts as fast-only.
+     * an agency whose web board is self-hosted-only counts as fast-only on Workers.
      */
     readonly presenceTypes?: readonly AlertSourceType[];
     /** Cron expression attributed in aggregate logging. */
