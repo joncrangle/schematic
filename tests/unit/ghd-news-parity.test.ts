@@ -230,6 +230,17 @@ describe("GHD Digital advisory parity", () => {
     ).rejects.toThrow(RangeError);
   });
 
+  it.each([
+    ["Route 1 delays", "", "SIGNIFICANT_DELAYS"],
+    ["Route 1", "Why: slow traffic", "SIGNIFICANT_DELAYS"],
+    ["Route 1 trips cancelled", "", "NO_SERVICE"],
+    ["Route 1", "Why: service suspension", "NO_SERVICE"],
+  ])("reads the effect the daemon reads from %s %s", async (title, body, effect) => {
+    const html = `<div class="blogItem"><a class="newsTitle">${title}</a><div class="blogItem-contentContainer"><p>${body}</p></div></div>`;
+    const feed = await decodeGhdNewsServiceAdvisories({ html, now: NOW });
+    expect(feed.alerts.map((alert) => alert.effect)).toEqual([effect]);
+  });
+
   it.each(contract.recognizedEmptyPages)(
     "accepts only the verified empty news-feed state from %s",
     async (file) => {

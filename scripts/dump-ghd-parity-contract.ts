@@ -37,6 +37,7 @@ const TIME_ZONE = "America/Toronto";
  */
 const MAX_AGE_MINUTES: Readonly<Record<string, number | null>> = {
   "yrt-blog-item.html": null,
+  "yrt-feed-list.html": null,
   "milton-blog-item.html": 10_080,
   "drt-feed-list.html": 20_160,
   "drt-feed-list-page2.html": 20_160,

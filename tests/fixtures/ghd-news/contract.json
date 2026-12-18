@@ -17,6 +17,36 @@
   ],
   "variants": [
     {
+      "file": "yrt-feed-list.html",
+      "maxAgeMinutes": null,
+      "alerts": [
+        {
+          "id": "/service-advisories/posts/routes-410-411-and-416-detour-to-avoid-construction/",
+          "title": "Routes 410, 411 and 416 Detour to Avoid Construction",
+          "routeIds": [
+            "410",
+            "411",
+            "416"
+          ],
+          "stopIds": [],
+          "effect": "DETOUR",
+          "startsAt": 1795582800000,
+          "endsAt": 0
+        },
+        {
+          "id": "/service-advisories/posts/route-85-rutherford-expect-delays-due-to-construction/",
+          "title": "Route 85 - Rutherford Expect Delays due to Construction",
+          "routeIds": [
+            "85"
+          ],
+          "stopIds": [],
+          "effect": "SIGNIFICANT_DELAYS",
+          "startsAt": 1795582800000,
+          "endsAt": 0
+        }
+      ]
+    },
+    {
       "file": "yrt-blog-item.html",
       "maxAgeMinutes": null,
       "alerts": [

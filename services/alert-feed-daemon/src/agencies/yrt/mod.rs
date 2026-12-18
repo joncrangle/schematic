@@ -4,7 +4,7 @@ use crate::{
     util::text::{parse_standard_route_tokens, title_case},
 };
 
-const ADVISORIES_URL: &str = "https://www.yrt.ca/Modules/News/en/serviceadvisories";
+const ADVISORIES_URL: &str = "https://www.yrt.ca/service-advisories/";
 
 pub async fn scrape_feed(
     client: crate::upstream::Client,

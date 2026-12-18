@@ -115,7 +115,7 @@
   "alerts": [
     {
       "type": "web",
-      "url": "https://www.yrt.ca/Modules/News/en/serviceadvisories",
+      "url": "https://www.yrt.ca/service-advisories/",
       "parser": "ghd-news-service-advisories",
       "runtimes": ["self-hosted"],
       "disabledReason": "Azure Front Door WAF on yrt.ca blocks Cloudflare Workers edge IPs"

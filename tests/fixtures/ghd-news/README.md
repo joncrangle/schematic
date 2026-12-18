@@ -13,6 +13,7 @@ misread.
 | Fixture                              | Template                           | Source page                                                            | `maxAgeMinutes` |
 | ------------------------------------ | ---------------------------------- | ---------------------------------------------------------------------- | --------------- |
 | `yrt-blog-item.html`                 | `blogItem` cards                   | <https://www.yrt.ca/Modules/News/en/serviceadvisories>                 | none (`null`)   |
+| `yrt-feed-list.html`                 | `gs-feed-list` cards               | <https://www.yrt.ca/service-advisories/>                               | none (`null`)   |
 | `milton-blog-item.html`              | `blogItem` cards                   | <https://www.milton.ca/Modules/News/en/rideralerts>                    | 7 days          |
 | `drt-feed-list.html`                 | `gs-feed-list` cards               | <https://www.durhamregiontransit.com/news/service-alerts-and-detours/> | 14 days         |
 | `drt-feed-list-page2.html`           | `gs-feed-list` cards               | the same DRT page, `?page=2`                                           | 14 days         |
@@ -22,8 +23,10 @@ The advisory fixtures are verbatim slices of pages the operators served: whole a
 cards, unmodified, wrapped only in the container and the paginator the cards
 already sat in. Card order, class names, `Posted on` versus bare dates, label
 spellings, and the truncated teaser text (`Route 50 –...`) are all as served.
-The first three were recorded on **2026-09-28**; the page-2 card was recorded
-from a **2026-09-29** fetch, which served the same page-1 cards. Nothing is
+The `yrt-blog-item`, Milton and `drt-feed-list` slices were recorded on **2026-09-28**; the page-2 card was recorded
+from a **2026-09-29** fetch, which served the same page-1 cards.
+`yrt-feed-list.html` was recorded on **2026-12-18** after YRT moved its board;
+`yrt-blog-item.html` keeps the retired template. Nothing is
 hand-edited, so a template change shows up here as a failing parity test rather
 than as silent drift.
 
