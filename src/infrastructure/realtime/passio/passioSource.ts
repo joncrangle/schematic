@@ -359,17 +359,20 @@ async function vehicles(
   const unique = new Map<string, LiveVehiclePosition>();
   for (const rows of Object.values(data.buses))
     for (const row of rows) {
-      const routeId = feed.routeMap[String(row.routeId)];
+      const routeId = feed.routeMap[String(row.routeId)] ?? "";
       if (
         String(row.userId) !== feed.userId ||
-        !routeId ||
         Number(row.outdated) ||
         Number(row.outOfService) ||
-        (filter?.routeIds?.size && !filter.routeIds.has(routeId))
+        (routeId && filter?.routeIds?.size && !filter.routeIds.has(routeId))
       )
         continue;
       const match = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/.exec(row.created);
-      if (!match) throw new Error("Invalid Passio vehicle observation time");
+      if (!match) {
+        // An unreadable unassigned row must not fail the routed fleet.
+        if (!routeId) continue;
+        throw new Error("Invalid Passio vehicle observation time");
+      }
       const hour = (Number(match[1]) % 12) + (match[3] === "PM" ? 12 : 0);
       let timestamp = parseWallClock(
         `${date} ${String(hour).padStart(2, "0")}:${match[2]}:00`,
@@ -389,7 +392,9 @@ async function vehicles(
         continue;
       const vehicleId = String(row.busId);
       const previous = unique.get(vehicleId);
-      if (!previous || previous.timestamp < timestamp)
+      const routedOverUnrouted = routeId && previous && !previous.routeId;
+      const newer = previous && previous.timestamp < timestamp && (routeId || !previous.routeId);
+      if (!previous || routedOverUnrouted || newer)
         unique.set(vehicleId, {
           vehicleId,
           tripId: String(row.tripId),

@@ -517,6 +517,7 @@ export const en = {
   "{{mode}} {{route}}": "{{mode}} {{route}}",
   "{{name}} details": "{{name}} details",
   "In Service": "In Service",
+  "Vehicle with no route reported": "Vehicle with no route reported",
   Empty: "Empty",
   "Many seats available": "Many seats available",
   "Few seats available": "Few seats available",
@@ -578,6 +579,10 @@ export const en = {
   "Active vehicles": {
     one: "{{count}} active vehicle",
     other: "{{count}} active vehicles",
+  },
+  "Vehicles with no route reported": {
+    one: "{{count}} vehicle with no route reported",
+    other: "{{count}} vehicles with no route reported",
   },
   "Static line map": "Static line map",
   walk: "walk",

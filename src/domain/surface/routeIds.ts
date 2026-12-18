@@ -34,6 +34,23 @@ export function routeIdsMatch(left: string | undefined, right: string | undefine
   );
 }
 
+/** `routeIdsMatch` against a whole route list, in constant time per lookup. */
+export function routeIdMatcher(routeIds: Iterable<string>): (routeId: string) => boolean {
+  const suffixOf = (value: string) => value.slice(value.lastIndexOf("-") + 1);
+  const full = new Set<string>();
+  const suffixes = new Set<string>();
+  for (const routeId of routeIds) {
+    const value = routeId.trim().toUpperCase();
+    if (!value) continue;
+    full.add(value);
+    suffixes.add(suffixOf(value));
+  }
+  return (routeId) => {
+    const value = routeId.trim().toUpperCase();
+    return value !== "" && (full.has(value) || full.has(suffixOf(value)) || suffixes.has(value));
+  };
+}
+
 /**
  * Translates a raw GTFS-RT route ID through an agency's manifest map to the
  * canonical agency-local route ID. Mirrors station interpretation

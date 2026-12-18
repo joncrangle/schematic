@@ -156,19 +156,27 @@ export function decodeSwivVehicles(
   const vehicles: LiveVehiclePosition[] = [];
   for (const row of Schema.decodeUnknownSync(vehiclesSchema)(body).vehicule) {
     const lineId = row.conduite?.idLigne;
-    const routeId = lineId == null ? undefined : feed.lineMap[String(lineId)];
-    // Unassigned buses and lines without a static route carry no rider meaning.
-    if (!routeId) continue;
+    const routeId = (lineId == null ? undefined : feed.lineMap[String(lineId)]) ?? "";
     const { lat, lng } = row.localisation;
-    if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180)
+    if (
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lng) ||
+      Math.abs(lat) > 90 ||
+      Math.abs(lng) > 180
+    ) {
+      // An unplaceable unassigned row must not fail the routed fleet.
+      if (!routeId) continue;
       throw new Error("Invalid SWIV vehicle fix");
+    }
     const cap = row.localisation.cap;
     const bearing = cap != null && cap > 0 && cap <= 360 ? cap % 360 : undefined;
     const speed = row.conduite?.vitesse;
     vehicles.push({
       vehicleId: String(row.id),
       routeId,
-      directionId: inferVehicleDirectionFromTopology(routes, routeId, lat, lng, bearing),
+      directionId: routeId
+        ? inferVehicleDirectionFromTopology(routes, routeId, lat, lng, bearing)
+        : 0,
       latitude: lat,
       longitude: lng,
       ...(bearing === undefined ? {} : { bearing }),
@@ -289,7 +297,12 @@ export function createSwivRealtimeSource(
                 }).then(async (body) => {
                   const fleet = decodeSwivVehicles(body, options.feed, topology.routes, now);
                   // Judged before the route filter, so every caller sees the same fleet.
-                  await assertFleetMoving(vehiclesUrl, fleet, now);
+                  // Parked unassigned buses alone must not read as a frozen feed.
+                  await assertFleetMoving(
+                    vehiclesUrl,
+                    fleet.filter((vehicle) => vehicle.routeId),
+                    now,
+                  );
                   return fleet.filter(
                     (v) => !filter?.routeIds?.size || filter.routeIds.has(v.routeId),
                   );

@@ -185,6 +185,7 @@ async function runNearbyMulti(
         getStopArrivals: (input: { stopId: string }) =>
           Effect.succeed(predsByStop.get(input.stopId) ?? []),
         getRouteVehicles: () => Effect.succeed([]),
+        getUnassignedVehicles: () => Effect.succeed([]),
         refreshOnce: Effect.void,
       }),
     ),

@@ -93,6 +93,30 @@ describe("Swiftly JSON through Core ports", () => {
     await Effect.runPromise(source.fetchRealtime(topology));
     expect(fetch).toHaveBeenCalledTimes(3);
   });
+  it("keeps vehicles naming an unlisted route or none at all", async () => {
+    const { source, fetch } = setup([]);
+    const vehicle = { directionId: "0", loc: { lat: 45, lon: -63, time: now / 1000 } };
+    fetch.mockImplementation(async (input) =>
+      Response.json({
+        success: true,
+        data: String(input).includes("/vehicles")
+          ? {
+              vehicles: [
+                { ...vehicle, id: "1", routeId: "new" },
+                { ...vehicle, id: "2" },
+              ],
+            }
+          : String(input).includes("/info/")
+            ? { routes: [] }
+            : { predictionsData: [] },
+      }),
+    );
+    const result = await Effect.runPromise(source.fetchRealtime(topology));
+    expect(result.vehicles).toMatchObject([
+      { vehicleId: "1", routeId: "new" },
+      { vehicleId: "2", routeId: "" },
+    ]);
+  });
   it("excludes schedule-only and final arrival calls", async () => {
     const { source } = setup([
       { ...prediction, scheduleBased: true },

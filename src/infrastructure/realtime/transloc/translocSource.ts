@@ -187,11 +187,12 @@ export function createTranslocRealtimeSource(
             for (const v of positions.value.data) {
               // Vendor epochs can drift by hours; GPS age is anchored to the cached HTTP observation.
               const timestamp = positions.value.observedAt - v.Seconds * 1000;
-              const routeId = `${feed.idPrefix ?? ""}${v.RouteID}`;
+              const routeId =
+                v.IsOnRoute && feed.routeIds.includes(String(v.RouteID))
+                  ? `${feed.idPrefix ?? ""}${v.RouteID}`
+                  : "";
               if (
-                !v.IsOnRoute ||
-                !feed.routeIds.includes(String(v.RouteID)) ||
-                (filter?.routeIds?.size && !filter.routeIds.has(routeId)) ||
+                (routeId && filter?.routeIds?.size && !filter.routeIds.has(routeId)) ||
                 now - timestamp > 300_000 ||
                 timestamp > now + 60_000 ||
                 Math.abs(v.Latitude) > 90 ||

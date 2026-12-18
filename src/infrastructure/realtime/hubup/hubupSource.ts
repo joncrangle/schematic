@@ -99,16 +99,18 @@ export function decodeHubupRealtime(
   );
   const vehicles = new Map<string, LiveVehiclePosition>();
   const arrivals: ArrivalPrediction[] = [];
-  for (const row of [...tails].sort((a, b) => b.tail.unix - a.tail.unix)) {
+  // Routed observations first, so a newer route-less one never displaces them.
+  for (const row of [...tails].sort(
+    (a, b) => Number(!!b.theo_ref) - Number(!!a.theo_ref) || b.tail.unix - a.tail.unix,
+  )) {
     const ref = row.theo_ref,
       tail = row.tail;
-    if (!ref || !fresh(tail.unix, now) || Math.abs(tail.lat) > 90 || Math.abs(tail.lon) > 180)
-      continue;
-    const routeId = String(ref.real_route_id),
-      tripId = String(ref.real_trip_id),
+    if (!fresh(tail.unix, now) || Math.abs(tail.lat) > 90 || Math.abs(tail.lon) > 180) continue;
+    const routeId = ref ? String(ref.real_route_id) : "",
+      tripId = ref ? String(ref.real_trip_id) : undefined,
       vehicleId = String(row.user_id);
     const previous = vehicles.get(vehicleId);
-    if (previous && previous.timestamp >= tail.unix * 1000) continue;
+    if (previous && (!ref || previous.timestamp >= tail.unix * 1000)) continue;
     vehicles.set(vehicleId, {
       vehicleId,
       tripId,
@@ -119,7 +121,7 @@ export function decodeHubupRealtime(
       bearing: Number(tail.fd_heading) || 0,
       timestamp: tail.unix * 1000,
     });
-    if (tail.fg_lateness == null || !tail.fg_next_rev_stop_time) continue;
+    if (!ref || !tripId || tail.fg_lateness == null || !tail.fg_next_rev_stop_time) continue;
     const calls = details.rev_stop_times.filter(
       (c) => String(c.rev_trip_id) === String(ref.rev_trip_id),
     );

@@ -43,9 +43,9 @@ const vehiclesSchema = Schema.Struct({
   vehicles: Schema.Array(
     Schema.Struct({
       id,
-      routeId: id,
+      routeId: Schema.optional(Schema.NullOr(id)),
       tripId: Schema.optional(id),
-      directionId: direction,
+      directionId: Schema.optional(Schema.NullOr(direction)),
       nextStopId: Schema.optional(id),
       loc: Schema.Struct({
         lat: Schema.Number,
@@ -259,7 +259,6 @@ export function createSwiftlyRealtimeSource(
               ? positions.value.vehicles
                   .filter(
                     (v) =>
-                      routes.some((r) => r.routeId === v.routeId) &&
                       Number.isFinite(v.loc.time) &&
                       now - v.loc.time * 1000 <= 300_000 &&
                       v.loc.time * 1000 <= now + 60_000 &&
@@ -268,9 +267,9 @@ export function createSwiftlyRealtimeSource(
                   )
                   .map((v) => ({
                     vehicleId: v.id,
-                    routeId: v.routeId,
+                    routeId: v.routeId ?? "",
                     tripId: v.tripId,
-                    directionId: Number(v.directionId),
+                    directionId: Number(v.directionId ?? 0),
                     latitude: v.loc.lat,
                     longitude: v.loc.lon,
                     timestamp: v.loc.time * 1000,

@@ -275,6 +275,7 @@ function makeLayers(overrides: StubOverrides = {}) {
             overrides.vehiclesError !== undefined
               ? Effect.fail(overrides.vehiclesError)
               : Effect.succeed(overrides.vehicles?.get(`${input.routeId}`) ?? []),
+          getUnassignedVehicles: () => Effect.succeed([]),
           refreshOnce: Effect.void,
         }),
       );
@@ -1389,6 +1390,7 @@ describe("NearbyTransit selection→fetch→fuse→stale integration (bbox fuse)
                   Effect.succeed(emptyRealtimeSnapshot(agencyId)),
                 getStopArrivals: () => Effect.succeed([]),
                 getRouteVehicles: () => Effect.succeed([]),
+                getUnassignedVehicles: () => Effect.succeed([]),
                 refreshOnce: Effect.void,
               }),
             ),
@@ -1847,6 +1849,7 @@ describe("NearbyTransit agency-scoped isolation", () => {
             ? Effect.succeed(input.stopId === "shared" ? [arrival] : [])
             : Effect.fail(new Error(`wrong repository for ${input.agencyId}`)),
         getRouteVehicles: () => Effect.succeed([]),
+        getUnassignedVehicles: () => Effect.succeed([]),
         refreshOnce: Effect.void,
       }),
     );

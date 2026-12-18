@@ -142,7 +142,7 @@ describe("Fleet Integrations public fleet", () => {
     await Effect.runPromise(source.fetchRealtime(topology));
     expect(fetch).toHaveBeenCalledTimes(1);
   });
-  it("excludes old fixes, undeclared routes, invalid coordinates and future timestamps", async () => {
+  it("excludes old fixes, invalid coordinates and future timestamps, keeping undeclared routes", async () => {
     const { source } = setup([
       vehicle("old", "A", 600_000),
       vehicle("foreign", "Z"),
@@ -150,9 +150,10 @@ describe("Fleet Integrations public fleet", () => {
       vehicle("future", "A", -120_000),
       vehicle("valid", "B"),
     ]);
-    expect(
-      (await Effect.runPromise(source.fetchRealtime(topology))).vehicles.map((v) => v.vehicleId),
-    ).toEqual(["valid"]);
+    expect((await Effect.runPromise(source.fetchRealtime(topology))).vehicles).toMatchObject([
+      { vehicleId: "foreign", routeId: "" },
+      { vehicleId: "valid", routeId: "B" },
+    ]);
   });
   it("filters requested routes and skips unrelated fleet polls", async () => {
     const { source, fetch } = setup();

@@ -32,7 +32,7 @@ import {
 import type { StaticSnapshot } from "~/domain/surface/topologySource";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import type { RouteInterpretationConfig } from "~/agencies";
-import { canonicalRouteId, routeIdsMatch, translateRawRouteId } from "~/domain/surface/routeIds";
+import { canonicalRouteId, routeIdMatcher, translateRawRouteId } from "~/domain/surface/routeIds";
 import { fetchNextBusRealtime } from "./nextBusRealtimeSource";
 import { fetchTmixRealtime, inferTmixCallDirection } from "./tmix/tmixRealtimeSource";
 import { inferDirectionFromBearing } from "~/domain/surface/types";
@@ -50,6 +50,8 @@ export interface GenericGtfsRealtimeSourceOptions {
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly restrictToSeededTrips?: boolean;
+  /** Other operators publish in the same feed, so a route-less vehicle's owner is unknown. */
+  readonly feedSharedWithOtherAgencies?: boolean;
   readonly getRoutesForTrips?: TripRouteLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly agencyId: string;
@@ -90,14 +92,9 @@ function expandRouteFilter(
 ): ReadonlySet<string> | undefined {
   if (!requested || requested.size === 0 || !routeLineMap) return requested;
   const expanded = new Set(requested);
-  for (const [raw, canonical] of Object.entries(routeLineMap)) {
-    for (const wanted of requested) {
-      if (routeIdsMatch(canonical, wanted)) {
-        expanded.add(raw);
-        break;
-      }
-    }
-  }
+  const isWanted = routeIdMatcher(requested);
+  for (const [raw, canonical] of Object.entries(routeLineMap))
+    if (isWanted(canonical)) expanded.add(raw);
   return expanded;
 }
 
@@ -337,6 +334,7 @@ export function createGenericGtfsRealtimeSource(
                   unreliableVehicleFields: feed.unreliableVehicleFields,
                   duplicateVehicleFixes: feed.duplicateVehicleFixes,
                   routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
+                  knownRouteIds: expandRouteFilter(options?.knownRouteIds, opts.routeLineMap),
                   stopIds: options?.stopIds,
                 }).pipe(
                   Effect.flatMap((decoded) =>
@@ -344,10 +342,12 @@ export function createGenericGtfsRealtimeSource(
                       opts.restrictToSeededTrips
                         ? {
                             ...decoded,
-                            vehiclePositions: selectSeededTrips(
-                              decoded.vehiclePositions,
-                              tripRoutes,
-                            ),
+                            vehiclePositions: [
+                              ...selectSeededTrips(decoded.vehiclePositions, tripRoutes),
+                              ...(opts.feedSharedWithOtherAgencies
+                                ? []
+                                : decoded.vehiclePositions.filter((vehicle) => !vehicle.routeId)),
+                            ],
                             tripUpdates: selectSeededTrips(decoded.tripUpdates, tripRoutes),
                           }
                         : decoded,

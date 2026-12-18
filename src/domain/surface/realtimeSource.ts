@@ -41,6 +41,8 @@ export interface RealtimeFetchOptions {
   readonly requestCache?: RequestScopedEffectCache;
   /** Optional route allowlist for proximity queries. */
   readonly routeIds?: ReadonlySet<string>;
+  /** Every route the network knows; a vehicle matching none survives `routeIds`. */
+  readonly knownRouteIds?: ReadonlySet<string>;
   /** Optional stop allowlist for proximity arrival queries. */
   readonly stopIds?: ReadonlySet<string>;
   /** Route-scoped stop allowlists for proximity arrival queries. */

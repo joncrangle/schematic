@@ -292,6 +292,7 @@ export type VehicleFeedFreshness = Exclude<FreshnessState, "unavailable">;
  */
 export interface LiveVehiclePosition {
   readonly vehicleId: string;
+  /** Empty when no route can be established; never guessed. */
   readonly routeId: string;
   readonly directionId: number;
   readonly tripId?: string;
@@ -324,6 +325,8 @@ export interface RouteTrackingData {
   readonly shape: RouteShape;
   readonly stops: readonly SurfaceStop[];
   readonly vehicles: readonly LiveVehiclePosition[];
+  /** Network vehicles matching no route: shown, never counted toward this one. */
+  readonly unassignedVehicles?: readonly LiveVehiclePosition[];
   readonly alerts: readonly AgencyAlert[];
   /** Feed-declared direction groups, independent of headsign availability. */
   readonly availableDirectionIds?: readonly number[];

@@ -94,7 +94,9 @@ export function createFleetIntegrationsSource(options: {
           );
         const vehicles = new Map<string, LiveVehiclePosition>();
         for (const record of result.usable[0].data.results) {
-          if (!record.gps || !routeIds.has(record.route_name)) continue;
+          if (!record.gps) continue;
+          const routeId = feed.routeIds.includes(record.route_name) ? record.route_name : "";
+          if (routeId && !routeIds.has(routeId)) continue;
           const timestamp = Date.parse(record.gps.time);
           const latitude = Number(record.gps.latitude),
             longitude = Number(record.gps.longitude);
@@ -114,7 +116,7 @@ export function createFleetIntegrationsSource(options: {
           const speed = Number(record.gps.speedMilesPerHour) * 0.44704;
           const vehicle: LiveVehiclePosition = {
             vehicleId: record.name || record.id,
-            routeId: record.route_name,
+            routeId,
             directionId: 0,
             latitude,
             longitude,
@@ -130,7 +132,10 @@ export function createFleetIntegrationsSource(options: {
               : {}),
           };
           const previous = vehicles.get(vehicle.vehicleId);
-          if (!previous || timestamp > previous.timestamp) vehicles.set(vehicle.vehicleId, vehicle);
+          const routedOverUnrouted = routeId && previous && !previous.routeId;
+          const newer =
+            previous && timestamp > previous.timestamp && (routeId || !previous.routeId);
+          if (!previous || routedOverUnrouted || newer) vehicles.set(vehicle.vehicleId, vehicle);
         }
         return { ...empty, vehicles: [...vehicles.values()] };
       }),

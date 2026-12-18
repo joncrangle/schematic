@@ -57,14 +57,13 @@ describe("SWIV stop boards", () => {
     { name: "unpredicted", extra: { etatPassage: 2 } },
     { name: "departed", extra: { horaire: at(13, 58) } },
   ])("drops $name rows", ({ extra }) => {
-    expect(decodeSwivBoard(board([row(at(14, 12), extra)]), "s", feed, now).arrivals).toEqual(
-      [],
-    );
+    expect(decodeSwivBoard(board([row(at(14, 12), extra)]), "s", feed, now).arrivals).toEqual([]);
   });
 
   it("marks boxed times as not live", () => {
     expect(
-      decodeSwivBoard(board([row(at(14, 12), { etatHoraire: 0 })]), "s", feed, now).arrivals[0]?.isRealtime,
+      decodeSwivBoard(board([row(at(14, 12), { etatHoraire: 0 })]), "s", feed, now).arrivals[0]
+        ?.isRealtime,
     ).toBe(false);
   });
 
@@ -76,7 +75,9 @@ describe("SWIV stop boards", () => {
   });
 
   it("rejects a board whose every time is long past instead of reading it as quiet", () => {
-    expect(() => decodeSwivBoard(board([row(at(13, 40)), row(at(13, 50))]), "s", feed, now)).toThrow();
+    expect(() =>
+      decodeSwivBoard(board([row(at(13, 40)), row(at(13, 50))]), "s", feed, now),
+    ).toThrow();
   });
 
   it("rejects an unrecognized document instead of clearing departures", () => {
@@ -194,7 +195,10 @@ describe("SWIV fetches", () => {
       snapshot: {
         partial: false,
         arrivals: [],
-        vehicles: [{ vehicleId: "5", routeId: "R2", bearing: 90, speed: 10, timestamp: now }],
+        vehicles: [
+          { vehicleId: "5", routeId: "R2", bearing: 90, speed: 10, timestamp: now },
+          { vehicleId: "6", routeId: "", timestamp: now },
+        ],
       },
     });
   });
@@ -249,7 +253,11 @@ describe("SWIV fetches", () => {
   });
 
   it.each([
-    { name: "stops serving a fleet that has not moved for ten minutes", moves: false, tag: "Failure" },
+    {
+      name: "stops serving a fleet that has not moved for ten minutes",
+      moves: false,
+      tag: "Failure",
+    },
     { name: "keeps serving a fleet in which one bus moved", moves: true, tag: "Success" },
   ])("$name", async ({ moves, tag }) => {
     let time = now;

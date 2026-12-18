@@ -160,11 +160,17 @@ describe("train map", () => {
   });
 
   it.each([
-    ["a train the static archive does not know", train("999")],
     ["a frozen record", train("7", { updated_at: "7/1/2026 10:30:00 AM" })],
     ["a train that has not left its origin", train("7", { TrainState: "Predeparture" })],
   ])("skips %s", async (_case, skipped) => {
     expect(await decode([skipped])).toEqual({ vehicles: [], arrivals: [] });
+  });
+
+  it("places a train the static archive does not know, with no route or departures", async () => {
+    const snapshot = await decode([train("999")]);
+
+    expect(snapshot.vehicles).toMatchObject([{ routeId: "" }]);
+    expect(snapshot.arrivals).toEqual([]);
   });
 
   it("drops a malformed train without blanking the rest", async () => {

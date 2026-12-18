@@ -189,7 +189,9 @@ export function createNetworkTrainsRealtimeSource(options: SourceOptions): Realt
           return {
             agencyId: options.agencyId,
             updatedAt: (options.now ?? Date.now)(),
-            vehicles: snapshot.vehicles.filter((vehicle) => matchesRoute(vehicle.routeId)),
+            vehicles: snapshot.vehicles.filter(
+              (vehicle) => !vehicle.routeId || matchesRoute(vehicle.routeId),
+            ),
             arrivals: snapshot.arrivals.filter((arrival) => {
               const stops = filter?.stopIdsByRoute?.get(arrival.routeId) ?? filter?.stopIds;
               return (

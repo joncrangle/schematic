@@ -31,7 +31,11 @@ export interface VehicleDetailsPopoverProps {
 export function VehicleDetailsPopover(props: VehicleDetailsPopoverProps) {
   const i18n = useI18n();
   const { t } = i18n;
-  const publicLabel = () => formatSurfaceVehicleLabel(props.routeShortName, props.routeType, i18n);
+  const unassigned = () => !props.vehicle.routeId;
+  const publicLabel = () =>
+    unassigned()
+      ? t("Vehicle with no route reported")
+      : formatSurfaceVehicleLabel(props.routeShortName, props.routeType, i18n);
 
   return (
     <Show when={props.coords}>
@@ -51,9 +55,11 @@ export function VehicleDetailsPopover(props: VehicleDetailsPopoverProps) {
                 <span>🚍</span>
                 <span>{publicLabel()}</span>
               </div>
-              <span class="text-[10px] text-live font-semibold bg-live/10 px-1.5 py-0.5 rounded">
-                {t("In Service")}
-              </span>
+              <Show when={!unassigned()}>
+                <span class="text-[10px] text-live font-semibold bg-live/10 px-1.5 py-0.5 rounded">
+                  {t("In Service")}
+                </span>
+              </Show>
             </div>
           }
         >
