@@ -1,7 +1,9 @@
 import { createStaticFeedIdentity, type FeedIdentity } from "./feedIdentity";
 import * as Data from "effect/Data";
-export const GTFS_MAX_ARCHIVE_BYTES = 128 * 1024 * 1024;
-export const GTFS_MAX_EXPANDED_ENTRY_BYTES = 512 * 1024 * 1024;
+// Downloads are held whole in memory, so this stays near twice the largest metro archive.
+export const GTFS_MAX_ARCHIVE_BYTES = 256 * 1024 * 1024;
+// Zip-bomb guard with headroom for large metro stop_times.txt; entries are streamed, never held whole.
+export const GTFS_MAX_EXPANDED_ENTRY_BYTES = 1024 * 1024 * 1024;
 export const GTFS_MAX_CSV_RECORD_BYTES = 1024 * 1024;
 
 export class EmptyGtfsEntryError extends Data.TaggedError("EmptyGtfsEntryError")<{

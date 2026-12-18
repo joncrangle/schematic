@@ -4,6 +4,7 @@ import { TopologyError } from "~/domain/surface/topologySource";
 import { createD1TopologySource } from "~/infrastructure/storage/surfaceStore/topology";
 import type { D1DatabaseBinding } from "~/infrastructure/storage/RuntimeBindings";
 import { createMemoryD1 } from "../helpers/memoryD1";
+import { GTFS_MAX_ARCHIVE_BYTES } from "~/infrastructure/gtfs/archive";
 
 async function createFakeD1WithSeed(): Promise<D1DatabaseBinding> {
   const d1 = await createMemoryD1();
@@ -160,7 +161,8 @@ describe("TopologySource (Core seam, D1)", () => {
         defaultTextColor: "#FFFFFF",
         feeds: [{ url: "https://example.test/gtfs.zip" }],
       },
-      fetch: async () => new Response(body, { headers: { "content-length": "134217729" } }),
+      fetch: async () =>
+        new Response(body, { headers: { "content-length": String(GTFS_MAX_ARCHIVE_BYTES + 1) } }),
     });
     await expect(Effect.runPromise(source.syncTopology())).rejects.toThrow(/archive.*limit/i);
     expect(pull).not.toHaveBeenCalled();

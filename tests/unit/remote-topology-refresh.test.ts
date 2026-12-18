@@ -15,6 +15,7 @@ import { Effect } from "effect";
 import { refreshScheduledTopologies } from "~/services/surface/SurfaceTopologyRefresh";
 import type { D1DatabaseBinding } from "~/infrastructure/storage/RuntimeBindings";
 import { SURFACE_SCHEMA_STATEMENTS } from "~/infrastructure/storage/surfaceStore/schema";
+import { GTFS_MAX_ARCHIVE_BYTES } from "~/infrastructure/gtfs/archive";
 
 function provider(id: string): AgencyProvider {
   return {
@@ -329,7 +330,7 @@ it.each(["fetch", "parse", "write", "record-limit", "download-limit"])(
       if (failure === "download-limit" && String(url).includes(`/${due[0]}.zip`))
         return new Response(
           new ReadableStream<Uint8Array>({ pull, cancel }, { highWaterMark: 0 }),
-          { headers: { "content-length": "134217729" } },
+          { headers: { "content-length": String(GTFS_MAX_ARCHIVE_BYTES + 1) } },
         );
       return failure === "fetch" && String(url).includes(`/${due[0]}.zip`)
         ? new Response("unavailable", { status: 503 })

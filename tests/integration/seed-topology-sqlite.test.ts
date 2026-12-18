@@ -4,6 +4,7 @@ import { promisify } from "node:util";
 import { mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { GTFS_MAX_ARCHIVE_BYTES } from "~/infrastructure/gtfs/archive";
 
 const bunAvailable = spawnSync("bun", ["--version"]).status === 0;
 if (process.env.CI && !bunAvailable) {
@@ -183,7 +184,7 @@ describe.skipIf(!bunAvailable)("manual Bun SQLite seeder", () => {
         import assert from "node:assert/strict";
         const path = join(process.env.DATA_DIR, "oversized.zip");
         const fd = openSync(path, "w");
-        ftruncateSync(fd, 128 * 1024 * 1024 + 1);
+        ftruncateSync(fd, ${GTFS_MAX_ARCHIVE_BYTES + 1});
         closeSync(fd);
         let fetches = 0;
         globalThis.fetch = async () => { fetches++; throw new Error("network forbidden"); };
