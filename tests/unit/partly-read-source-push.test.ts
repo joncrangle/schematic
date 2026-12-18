@@ -192,27 +192,29 @@ describe("a partly read source", () => {
     expect(ticks.map(({ cleared }) => cleared)).toEqual([0, 0, 2]);
   });
 
-  it("retires nothing however long its partial reads last", async () => {
-    const unread = advisories([], 1);
-    const ticks = await deliver(
-      [feed, board],
-      [
-        { entities: [closure], board: unread },
-        { board: unread, minute: 1 },
-        { board: unread, minute: 62 },
-        { entities: [closure], board: unread, minute: 63 },
-        { board: advisories([]), minute: 64 },
-      ],
-    );
+  it.each([
+    ["alone", [board], [], ["Lift works"]],
+    ["beside a source read in full", [feed, board], [closure], ["Lift works", "closure"]],
+  ])(
+    "silently retires a notice gone for an hour of partial reads %s, so it pushes again",
+    async (_, sources, entities, ids) => {
+      const listed = { entities, board: advisories(["Lift works"], 1) };
+      const gone = { board: advisories([], 1) };
+      const ticks = await deliver(sources, [
+        listed,
+        { ...gone, minute: 1 },
+        { ...gone, minute: 62 },
+        { ...listed, minute: 63 },
+      ]);
 
-    expect(ticks.map(({ pushed, cleared }) => [pushed, cleared])).toEqual([
-      [["closure"], 0],
-      [[], 0],
-      [[], 0],
-      [[], 0],
-      [[], 1],
-    ]);
-  });
+      expect(ticks.map(({ pushed, cleared }) => [[...pushed].sort(), cleared])).toEqual([
+        [ids, 0],
+        [[], 0],
+        [[], 0],
+        [ids, 0],
+      ]);
+    },
+  );
 
   it("stays display-only when it declares partial coverage", async () => {
     const [tick] = await deliver(

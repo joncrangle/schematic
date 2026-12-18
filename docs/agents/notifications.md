@@ -779,16 +779,16 @@ such sources may rate every notice severe, news posts included. They carry
 entities still pushes its readable severe alerts, and so does a merged alert
 with any copy from a complete source.
 
-A snapshot carries `partialCoverage` when a declared partial source is the only
-gap in an otherwise answered read, or every failed source declares
-`retireWhileFailed`. An agency with a declared partial source never reads
+A snapshot carries `partialCoverage` when declared or parser-marked partial
+sources are the only gaps in an otherwise answered read, or every failed source
+declares `retireWhileFailed`. An agency with a declared partial source never reads
 complete, so it sends no all-clear. Its rows are retired instead: `absent_since`
 marks the first such read in which neither the incident key nor the upstream ID
 appears among active severe alerts, partial-source copies included. A later such
 read at least an hour after that marks the row `cleared_silent`, and a
 recurrence pushes again. A sighting or a complete live snapshot resets the
-marker. Stale reads and temporarily partial reads, such as dropped entities, a
-parser's `partial` or a failed source without that option, change no markers and retire nothing. Only
+marker. Stale reads and temporarily partial reads, such as dropped entities or a
+failed source without that option, change no markers and retire nothing. Only
 these transitions write markers. A scheduled cycle runs this bookkeeping after
 every agency has dispatched, with whatever query budget remains. A partial read
 with no severe alert and no ongoing notice from a source that can push reads

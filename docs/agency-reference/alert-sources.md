@@ -55,8 +55,8 @@ complete would lose all-clears to so short a window.
 A parser can also mark one response partial, when it could not read all the
 source publishes. Unlike declared partial coverage, what it did read still
 pushes, as do the other sources, with the usual dedupe. The response sends no
-all-clear and retires nothing, so a notice that ends and returns between
-complete reads does not push again. An empty `infopoint-public-messages` or
+all-clear. As under partial coverage, a notice absent from such reads for an
+hour retires without one, so it pushes again if it returns. An empty `infopoint-public-messages` or
 `connexionz-service-alerts` list instead acts as an empty
 [`emptyIsStale`](#gtfs-rt-sources) feed. A stale response is not partial and
 holds every push: a failed page, an old board, a proxy's `Warning` for a last

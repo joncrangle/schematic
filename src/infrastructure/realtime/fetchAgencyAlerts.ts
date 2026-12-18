@@ -356,7 +356,6 @@ export function fetchAgencyAlerts(
     const absenceProvable =
       !droppedEntities &&
       emptyGaps.length === 0 &&
-      partlyRead.length === 0 &&
       supplements.every(
         ({ source }) => "retireWhileFailed" in source && source.retireWhileFailed === true,
       );
