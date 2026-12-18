@@ -465,7 +465,7 @@
       }
     },
     {
-      "name": "a placeholder-like year that is neither bound as unreadable",
+      "name": "a placeholder-like year that is neither bound as open",
       "timeZone": "America/Chicago",
       "routeIds": [
         "7",
@@ -495,11 +495,11 @@
             "agencyWide": true
           }
         ],
-        "partial": true
+        "partial": false
       }
     },
     {
-      "name": "an unreadable end date as still running and incomplete",
+      "name": "an unreadable end date as still running",
       "timeZone": "America/Chicago",
       "routeIds": [
         "7",
@@ -529,7 +529,7 @@
             "agencyWide": true
           }
         ],
-        "partial": true
+        "partial": false
       }
     },
     {
@@ -563,11 +563,11 @@
             "agencyWide": true
           }
         ],
-        "partial": true
+        "partial": false
       }
     },
     {
-      "name": "a reversed period as open ended and incomplete",
+      "name": "a reversed period as open ended",
       "timeZone": "America/Chicago",
       "routeIds": [
         "7",
@@ -596,11 +596,11 @@
             "agencyWide": true
           }
         ],
-        "partial": true
+        "partial": false
       }
     },
     {
-      "name": "routed notices as systemwide and incomplete without static routes",
+      "name": "routed notices as systemwide without static routes",
       "timeZone": "America/Chicago",
       "routeIds": null,
       "payload": [
@@ -629,7 +629,7 @@
             "agencyWide": true
           }
         ],
-        "partial": true
+        "partial": false
       }
     },
     {

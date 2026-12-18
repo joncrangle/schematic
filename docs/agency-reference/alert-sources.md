@@ -52,6 +52,19 @@ an hour's absence, and a repeat pushes again. No all-clear is sent. It requires
 `partialOnFailure`, and so `coverage: "partial"`: an agency that can read
 complete would lose all-clears to so short a window.
 
+A parser can also mark one response partial, when it could not read all the
+source publishes. Beside a source that read in full and can push, Core treats
+that response as partial coverage: the source's notices display but don't push,
+the others' notices still push, and no all-clear is sent. As under partial
+coverage, a notice absent from such reads for an hour retires without one. With
+no such source beside it, the read is stale and nothing pushes or changes. An
+empty `infopoint-public-messages` or `connexionz-service-alerts` list instead
+acts as an empty [`emptyIsStale`](#gtfs-rt-sources) feed, so nothing retires. A
+stale response is not partial and holds every push: a failed page, an old board,
+a proxy's `Warning` for a last good copy, which is how a daemon serves its
+partial reads, or an `emptyIsStale` feed read empty with nothing to push beside
+it.
+
 ### Authoritative sources
 
 Declare `authoritative: true` on a `gtfs-rt`, `json`, `rss` or `web` source that
@@ -102,14 +115,14 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
 - **`emptyIsStale: true`** for an operator that always carries a standing alert,
   or whose board is never expected to be empty. Zero alerts then means a stub or
   failure and reports stale, while a feed with alerts still pushes and recovers.
-  An empty read sends no all-clear. Beside a source that answers and does not
-  declare `coverage: "partial"`, and with nothing else making the read stale, the
+  An empty read sends no all-clear. Beside a source that reads in full and does
+  not declare `coverage: "partial"`, and with nothing else making the read stale, the
   empty feed makes the read partial: that source's severe notices still push, and
   nothing recovers or retires until the feed lists a notice again. A notice
   published again after such a read pushes again, as it does after an empty board
   from `emptyIsStale` sources alone, except on
-  [station rows](../agents/notifications.md). With only `coverage: "partial"`
-  sources beside it, the read is stale and nothing pushes or changes.
+  [station rows](../agents/notifications.md). With only partial-coverage or partly
+  read sources beside it, the read is stale and nothing pushes or changes.
   A cleanly read [authoritative](#authoritative-sources) source beside it excuses
   the empty read instead.
 - **`entityList: true`** for a bare JSON array of PascalCase alert entities with
@@ -292,19 +305,17 @@ identity artifact the mapping reads.
 
 A message with no routes is systemwide, and so is one naming any route the
 static feed lacks. If the static routes can't be read, every routed message is
-systemwide and the read stale. Wording never narrows a notice to a route or
-station.
+systemwide until a read that has them. Wording never narrows a notice to a route
+or station.
 
 A notice runs from the start of its `FromDate` day through the end of its
 `ToDate` day in the agency timezone. Daily clocks and `DaysOfWeek` are ignored,
 so a notice can show for longer than its hours. A missing date, or .NET's
-minimum or maximum date, leaves that end open. An unreadable or reversed date
-also leaves it open but reads the whole list stale, so the source sends no push
-or all-clear while that notice is listed. A stale read for unreadable static
-routes holds pushes the same way.
+minimum or maximum date, leaves that end open, as does an unreadable date. A
+reversed period opens both.
 
 An empty list reads stale, never clear: no verified capture shows how a quiet
-board answers. A body that isn't a message list, or a message without an
+board answers. Beside another source it follows [coverage](#agency-level-coverage). A body that isn't a message list, or a message without an
 identity or readable text, fails the source.
 
 Core's baseline rules rate "no service" and "suspended" wording severe, but any
