@@ -8,7 +8,7 @@ import { readServiceCalendars } from "./schedules/compile";
 const WARNING_DAYS = 14;
 const DAY_MS = 86_400_000;
 
-function serviceExpiry(last: string | undefined, now: number) {
+export function serviceExpiry(last: string | undefined, now: number) {
   const end = last ? serviceDate(last) : undefined;
   if (!end) return undefined;
   const today = serviceDate(dateId(new Date(now)))!;
@@ -22,7 +22,7 @@ function serviceExpiry(last: string | undefined, now: number) {
 }
 
 /** Last date any of the agency's own trips is scheduled, across all its archives. */
-async function lastServiceDate(
+export async function lastServiceDate(
   archives: readonly Uint8Array[],
   config: GtfsProjectionConfig,
 ): Promise<string | undefined> {

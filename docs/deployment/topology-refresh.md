@@ -53,7 +53,7 @@ bun scripts/refresh-topology.ts --config=/etc/schematic/topology-wrangler.json
 
 The noninteractive CLI refreshes existing remote `DB_TRANSIT` topology directly. It does not use a SQLite source, populate an empty agency partition, generate repository artifacts, or deploy the Worker. Give the runner memory headroom for compressed archives, projection indexes, and destination comparisons. Streaming CSV avoids a whole-file `stop_times.txt` string, but it does not impose a fixed ceiling on total process memory.
 
-Supply `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` through your scheduler's secret store or a private environment file. Scope the token to the intended account's D1 read/write access; deployment permissions are not needed for this job. Set `WRANGLER_SEND_METRICS=false` and `CI=true` for unattended runs. Do not put credentials in command arguments, commit them, enable shell tracing, or print the config.
+Supply `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` through your scheduler's secret store or a private environment file. Scope the token to the intended account's D1 read/write access; this CLI needs no deployment permissions. The supplied workflow's [asset job](#generated-schedule-assets) does. Set `WRANGLER_SEND_METRICS=false` and `CI=true` for unattended runs. Do not put credentials in command arguments, commit them, enable shell tracing, or print the config.
 
 The config must be plain JSON, not JSONC. This template deliberately fails validation until you substitute your existing D1 database's name and real UUID:
 
@@ -122,7 +122,7 @@ A scheduled container can run the same CLI from a trusted checkout or image with
 
 ## Enable the supplied Forgejo workflow only if you use Forgejo
 
-The repository includes `.forgejo/workflows/topology-refresh.yml`. It runs daily with `0 4 * * *` and supports manual dispatch, with one concurrency group and no push, pull-request, or deployment trigger.
+The repository includes `.forgejo/workflows/topology-refresh.yml`. It runs daily with `0 4 * * *` and supports manual dispatch, with one concurrency group and no push or pull-request trigger. The `refresh` job updates D1. The `assets` job then [commits and deploys generated schedule assets](#generated-schedule-assets); delete it if you want D1 refresh only.
 
 In your own Forgejo repository:
 
@@ -139,9 +139,12 @@ workflow files, not these settings.
 | Kind | Name | Value |
 | --- | --- | --- |
 | Variable | `TOPOLOGY_RUNNER_LABEL` | An online container-capable runner's label, such as `ubuntu-latest` |
-| Secret | `CLOUDFLARE_API_TOKEN` | An API token with D1 read/write access to the target Cloudflare account |
+| Secret | `CLOUDFLARE_API_TOKEN` | An API token with D1 edit access to the target Cloudflare account. The asset job also needs Workers Scripts edit, and Zone Workers Routes edit for configured routes |
 | Secret | `CLOUDFLARE_ACCOUNT_ID` | The account ID that owns the transit database |
 | Secret | `TOPOLOGY_WRANGLER_CONFIG` | The plain JSON configuration above, with the existing transit database's name and UUID substituted |
+| Secret | `DEPLOY_WRANGLER_CONFIG` | Asset job: your whole private `wrangler.jsonc`, as used by `bun run deploy`. Update it whenever that file changes |
+| Secret | `GH_DEPLOY_KEY` | Asset job: the private half of an ed25519 SSH deploy key with write access to the GitHub repository |
+| Secret | `PUSH_TOKEN_FORGEJO` | Optional: a `write:repository` token, only if the automatic job token cannot push to Forgejo `main` |
 
 With `fj` authenticated to your Forgejo host, you can set the non-secret runner
 label using:
@@ -161,11 +164,45 @@ and manual dispatch. It uses the same runner variable, falling back to
 `RUNNER_TEMP` comes from the runner; the refresh workflow already sets `CI`
 and `WRANGLER_SEND_METRICS`. Do not copy a deployment's `.env` into Actions.
 
-The workflow installs Bun 1.4.2 and uses `bun install --frozen-lockfile`. Credentials are available only to the refresh step. That step creates a private temporary config and removes it on exit. It neither seeds SQLite nor uploads artifacts.
+The workflow installs Bun 1.4.2 and uses `bun install --frozen-lockfile`. In the `refresh` job, credentials are available only to the refresh step. That step creates a private temporary config and removes it on exit. It neither seeds SQLite nor uploads artifacts.
 
 Fetching `oven-sh/setup-bun` from GitHub downloads an action for the Forgejo runner to execute. It does not execute GitHub Actions or consume GitHub-hosted CI minutes.
 
 Use read-only inspection of repository Actions settings, registered runners, and task history to check configuration. A runner label or empty task history does not prove that a runner is online or can execute this job. Verify with manual dispatch before relying on the schedule.
+
+### Generated schedule assets
+
+Static schedule packs and alert identities ship inside the Worker, so a D1
+refresh cannot update them. The `assets` job runs after the `refresh` job, even
+when that job fails:
+
+1. `scripts/refresh-schedule-assets.ts` downloads current feeds and regenerates
+   those assets through the seeder's publishers. It reports changed agencies and
+   calendars that end within two weeks. An agency is held back, keeping its
+   committed assets, when its feed cannot be downloaded or read or its new assets
+   fail the size budget or integrity checks `deploy:check` runs. The log lists
+   each one with the reason and calendar end date. The other agencies still go
+   through the steps below, and the job then fails.
+2. `scripts/publish-schedule-refresh.ts` stops if nothing changed. It refuses
+   changes outside the generated asset directories, and a
+   `DEPLOY_WRANGLER_CONFIG` that lacks a binding, rate limit, cron, or
+   compatibility flag declared in `wrangler.sample.jsonc`. It then runs
+   `deploy:check`, the tests, the build, and the Worker checks without
+   credentials.
+3. It commits and pushes to `main` on GitHub, then Forgejo, without forcing.
+   Both must still be at the checked-out commit.
+4. It runs `bun run deploy` only when the live deployment records that commit's
+   parent. Otherwise `main` holds code nobody deployed, and it only warns.
+
+Before the first run, deploy once with `bun run deploy` so the live deployment
+records a commit. The same is needed after any change that leaves it without
+one: a dashboard edit, `wrangler secret put`, a rollback, a bare
+`wrangler deploy`, a deploy from a modified checkout, or a skipped deploy.
+
+The job expects both remotes to hold the same `main`. After merging a pull
+request on GitHub, push `main` to Forgejo. GitHub `main` must accept the deploy
+key's push, and Forgejo `main` the job token's. The job names
+`joncrangle/schematic` as the GitHub repository; change it in a fork.
 
 ## Opt into GitHub Actions in your own repository
 
@@ -261,7 +298,7 @@ No-op checks do not advance `topology_meta.last_sync`. It records a topology cha
 
 Manual seeding is the authority for initial population, emergency changes, and destination repair. Verification ignores stored destination hash metadata and compares actual rows, even when that metadata contains invalid JSON. It still writes only differences. Use `bun scripts/seed.ts --agency=AGENCY_ID --db=sqlite` for self-hosting or `--db=remote` for configured remote D1.
 
-Automatic refresh changes database topology only. It does not regenerate compiled `stationIndex` or regional interchanges. After moved-stop warnings, regenerate in your operator checkout, review and commit the generated changes, then deploy them through your normal process:
+Topology refresh changes database topology only. It does not regenerate compiled `stationIndex` or regional interchanges; the Forgejo asset job covers schedule packs and alert identities alone. After moved-stop warnings, regenerate in your operator checkout, review and commit the generated changes, then deploy them through your normal process:
 
 ```sh
 bun scripts/seed.ts --agency=AGENCY_ID --db=sqlite

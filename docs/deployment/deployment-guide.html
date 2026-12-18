@@ -530,7 +530,8 @@
         This runs
         <code>bun run deploy:check &amp;&amp; bun run build &amp;&amp;
           bun run check:worker-functions &amp;&amp; bun run check:worker-startup &amp;&amp;
-          wrangler deploy</code> — the
+          wrangler deploy --message &lt;commit&gt;</code>. The message records the deployed
+        commit, marked <code>-dirty</code> when the build can hold uncommitted code. The
         readiness check ensures no placeholder D1 IDs remain in <code>wrangler.jsonc</code> before
         anything uploads. After the configured build, <code>check:worker-functions</code> sends a
         local RPC probe to confirm that the built Worker recognizes a client-advertised server
@@ -635,8 +636,10 @@
         config, D1-write token, account ID, and scheduler concurrency. The included Forgejo workflow
         uses a configurable runner label, daily schedule, and manual dispatch only. Its official Bun
         setup action is fetched from GitHub but executes on the Forgejo runner, consuming no GitHub
-        Actions minutes. It has no push, pull-request, or deploy trigger. Any other Bun-capable cron
-        host can run the same CLI; Forgejo is not an application dependency.
+        Actions minutes. It has no push or pull-request trigger. Its optional second job commits
+        regenerated schedule assets and can deploy them; see
+        <a href="topology-refresh.md#generated-schedule-assets">generated schedule assets</a>.
+        Any other Bun-capable cron host can run the same CLI; Forgejo is not an application dependency.
       </p>
       <p>
         An unchanged check does not advance <code>topology_meta.last_sync</code>, so an agency can

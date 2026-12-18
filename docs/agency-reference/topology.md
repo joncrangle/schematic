@@ -321,8 +321,10 @@ leaves the rest of the budget to feeds and caching. These reads
 use the same bounded cache and read permits as alert identity assets and never
 query D1.
 
-Automatic topology refresh does not publish these assets. Reseed and deploy to
-admit new static trip IDs or the next timetable board. The catalog records each
+Automatic topology refresh does not publish these assets. The optional
+[Forgejo asset job](../deployment/topology-refresh.md#generated-schedule-assets)
+does; without it, reseed and deploy to admit new static trip IDs or the next
+timetable board. The catalog records each
 agency's published service dates, which bound filtering on feeds that declare
 [`dropOutsideScheduleDates`](realtime-feeds.md#gtfs-rt-quirks).
 

@@ -55,3 +55,79 @@ jobs:
           printf '%s' "$TOPOLOGY_WRANGLER_CONFIG" > "$config"
           unset TOPOLOGY_WRANGLER_CONFIG
           bun scripts/refresh-topology.ts --config="$config"
+
+  assets:
+    name: Refresh generated schedule assets
+    needs: refresh
+    # A failed topology refresh must not hold back an expiring timetable.
+    if: ${{ !cancelled() }}
+    runs-on: ${{ vars.TOPOLOGY_RUNNER_LABEL }}
+    container:
+      image: node:24-bookworm
+    timeout-minutes: 60
+    env:
+      # Generated assets are sorted by locale; match the one they are authored in.
+      LANG: en_US.UTF-8
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out repository
+        # Forgejo checkout v6.1.0, resolved from the v6 ref.
+        uses: https://data.forgejo.org/actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Set up Bun
+        # Official setup-bun v2. Fetching this action does not run GitHub Actions.
+        uses: https://github.com/oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: "1.4.2"
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Regenerate schedule packs and alert identities
+        # Exit 3 means some agencies were held back: publish the rest, then fail.
+        run: |
+          status=0
+          bun scripts/refresh-schedule-assets.ts || status=$?
+          if [ "$status" -eq 3 ]; then
+            echo "HELD_BACK=true" >> "$GITHUB_ENV"
+          elif [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+      - name: Commit, push, and deploy changed assets
+        env:
+          GH_DEPLOY_KEY: ${{ secrets.GH_DEPLOY_KEY }}
+          DEPLOY_WRANGLER_CONFIG: ${{ secrets.DEPLOY_WRANGLER_CONFIG }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # The automatic job token, unless the instance needs a personal one.
+          PUSH_TOKEN_FORGEJO: ${{ secrets.PUSH_TOKEN_FORGEJO || github.token }}
+          WRANGLER_SEND_METRICS: "false"
+          CI: "true"
+        run: |
+          set +x
+          set -euo pipefail
+          : "${GH_DEPLOY_KEY:?Missing GH_DEPLOY_KEY secret}"
+          : "${DEPLOY_WRANGLER_CONFIG:?Missing DEPLOY_WRANGLER_CONFIG secret}"
+          : "${CLOUDFLARE_API_TOKEN:?Missing CLOUDFLARE_API_TOKEN secret}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing CLOUDFLARE_ACCOUNT_ID secret}"
+          : "${PUSH_TOKEN_FORGEJO:?Forgejo provided no job token; set the PUSH_TOKEN_FORGEJO secret}"
+          : "${RUNNER_TEMP:?Runner must provide RUNNER_TEMP}"
+          umask 077
+          secret_dir="$(mktemp -d "$RUNNER_TEMP/schedule-refresh.XXXXXX")"
+          # The build copies the Worker config into dist and .wrangler.
+          trap 'rm -rf "$secret_dir" wrangler.jsonc dist .wrangler' EXIT
+          printf '%s\n' "$GH_DEPLOY_KEY" | tr -d '\r' > "$secret_dir/deploy_key"
+          # GitHub's published host key; see https://api.github.com/meta.
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$secret_dir/known_hosts"
+          export GIT_SSH_COMMAND="ssh -F /dev/null -i '$secret_dir/deploy_key' -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o GlobalKnownHostsFile=/dev/null -o UserKnownHostsFile='$secret_dir/known_hosts'"
+          printf '%s\n' "$DEPLOY_WRANGLER_CONFIG" > wrangler.jsonc
+          unset GH_DEPLOY_KEY DEPLOY_WRANGLER_CONFIG
+          bun scripts/publish-schedule-refresh.ts \
+            --github=git@github.com:joncrangle/schematic.git \
+            --forgejo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+      - name: Fail if any agency was held back
+        if: ${{ env.HELD_BACK == 'true' }}
+        run: |
+          echo "Some agencies kept their committed assets; see the held back list from the regeneration step." >&2
+          exit 1
