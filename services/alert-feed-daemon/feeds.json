@@ -7,7 +7,7 @@
     {
       "id": "yrt",
       "parser": "ghd-news-service-advisories",
-      "upstreamUrl": "https://www.yrt.ca/Modules/News/en/serviceadvisories",
+      "upstreamUrl": "https://www.yrt.ca/service-advisories/",
       "routeParser": "yrt",
       "timeZone": "America/Toronto",
       "maxAgeMinutes": null

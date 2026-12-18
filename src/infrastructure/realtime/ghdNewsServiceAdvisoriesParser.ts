@@ -291,7 +291,7 @@ function decodeGhdExtractedAdvisories(
       routeIds: routeIds.length > 0 ? routeIds : undefined,
       affectedStations: affectedStations.length > 0 ? affectedStations : undefined,
       category: fields.reason,
-      effect: !isResolved && mentionsDetour(lines, fields) ? "DETOUR" : undefined,
+      effect: isResolved ? undefined : labeledEffect(title, lines, fields),
       updatedAt: postedAt ?? now,
     };
     return [alert];
@@ -706,6 +706,22 @@ function mentionsDetour(
 ): boolean {
   if (fields.detour !== undefined) return true;
   return lines.some((line) => line.toLowerCase().includes("detour"));
+}
+
+/** The effect a labelled card states; the daemon's `build_gtfs_entity_at` carries the same order. */
+function labeledEffect(
+  title: string,
+  lines: readonly string[],
+  fields: Partial<Record<CanonicalField, string>>,
+): string | undefined {
+  if (mentionsDetour(lines, fields)) return "DETOUR";
+  const reason = fields.reason?.toLowerCase() ?? "";
+  const heading = title.toLowerCase();
+  if (reason.includes("delay") || reason.includes("slow") || heading.includes("delay"))
+    return "SIGNIFICANT_DELAYS";
+  if (reason.includes("cancel") || reason.includes("suspension") || heading.includes("cancel"))
+    return "NO_SERVICE";
+  return undefined;
 }
 
 /**

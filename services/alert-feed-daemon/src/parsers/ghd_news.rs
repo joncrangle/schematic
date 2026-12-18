@@ -318,7 +318,7 @@ pub async fn scrape_ghd_feed(
             Err(error) => {
                 eprintln!(
                     "[ghd] advisory subpage unreadable ({})",
-                    read_failure(&error)
+                    read_failure(error.as_ref())
                 );
                 partial = true;
                 continue;
@@ -529,19 +529,24 @@ fn canonical_crawl_page_url(value: &str) -> String {
     format!("{}{path}{query}", page.origin().ascii_serialization())
 }
 
-async fn fetch_page(client: &crate::upstream::Client, url: &str) -> Result<String, reqwest::Error> {
-    client
-        .get(url)
-        .send()
-        .await?
-        .error_for_status()?
-        .text()
-        .await
+async fn fetch_page(
+    client: &crate::upstream::Client,
+    url: &str,
+) -> Result<String, Box<dyn std::error::Error + Send + Sync>> {
+    let response = client.get(url).send().await?.error_for_status()?;
+    // Redirects are refused, so a moved board must not be decoded from its redirect body.
+    if response.status().is_redirection() {
+        return Err(crate::upstream::Failure::Http.into());
+    }
+    Ok(response.text().await?)
 }
 
 /// Why a page read failed, in the one form that cannot leak a query string:
 /// `reqwest::Error`'s own `Display` quotes the full request URL back at us.
-fn read_failure(error: &reqwest::Error) -> String {
+fn read_failure(error: &(dyn std::error::Error + 'static)) -> String {
+    let Some(error) = error.downcast_ref::<reqwest::Error>() else {
+        return error.to_string();
+    };
     match (error.status(), error.is_timeout()) {
         (Some(status), _) => format!("HTTP {status}"),
         (None, true) => "timed out".to_string(),
@@ -2480,6 +2485,40 @@ mod tests {
                 }
             })
             .collect()
+    }
+
+    #[tokio::test]
+    async fn a_moved_board_fails_as_http_rather_than_decode() {
+        use std::io::{Read, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let address = listener.local_addr().unwrap();
+        let server = std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            assert!(stream.read(&mut [0; 1024]).unwrap() > 0);
+            stream
+                .write_all(b"HTTP/1.1 301 Moved Permanently\r\nLocation: /moved/\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+                .unwrap();
+        });
+        let outcome = scrape_ghd_feed(
+            &crate::upstream::Client::new(),
+            GhdScrapeConfig {
+                advisories_url: &format!("http://{address}/board"),
+                route_extractor: parse_standard_route_tokens,
+                max_age_minutes: None,
+                time_zone: &Zone::TORONTO,
+            },
+        )
+        .await;
+        let Err(error) = outcome else {
+            panic!("a redirect is not a board");
+        };
+        assert_eq!(
+            error
+                .downcast_ref::<crate::upstream::Failure>()
+                .map(ToString::to_string),
+            Some("Http".to_string())
+        );
+        server.join().unwrap();
     }
 
     #[test]
