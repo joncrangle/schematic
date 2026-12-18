@@ -930,6 +930,8 @@ export const TrainMapGtfsIndexSchema = Schema.Struct({
       timeZone: TimeZoneSchema,
     }),
   ),
+  /** Numbers the static feed lists only under other operators; the map never shows them. */
+  outOfScopeTrains: Schema.optional(Schema.Array(NonBlankStringSchema)),
   trains: Schema.Record(
     NonBlankStringSchema,
     Schema.Struct({

@@ -10,6 +10,7 @@ export async function buildTrainMapGtfsIndex(
   const stops: Record<string, TrainMapGtfsIndex["stops"][string]> = {};
   const trains: Record<string, TrainMapGtfsIndex["trains"][string]> = {};
   const selectsRoute = gtfsRouteSelection(scope);
+  const outOfScope = new Set<string>();
   for (const bytes of archives) {
     const archive = readGtfsArchive(bytes);
     let agencyTimeZone = "";
@@ -18,8 +19,10 @@ export async function buildTrainMapGtfsIndex(
         agencyTimeZone ||= get("agency_timezone");
       });
     const railRoutes = new Set<string>();
+    const otherRailRoutes = new Set<string>();
     await processArchiveCsv(archive, "routes.txt", ["route_id", "route_type"], (get) => {
-      if (selectsRoute(get) && get("route_type") === "2") railRoutes.add(get("route_id"));
+      if (get("route_type") !== "2") return;
+      (selectsRoute(get) ? railRoutes : otherRailRoutes).add(get("route_id"));
     });
     const codeByStopId = new Map<string, string>();
     await processArchiveCsv(archive, "stops.txt", ["stop_id", "stop_code", "stop_name"], (get) => {
@@ -43,6 +46,7 @@ export async function buildTrainMapGtfsIndex(
       // Through services may append the connecting operator's train number.
       const routeId = get("route_id"),
         number = get("trip_short_name").split("-")[0];
+      if (number && otherRailRoutes.has(routeId)) outOfScope.add(number);
       if (!railRoutes.has(routeId) || !number) return;
       const headsign = get("trip_headsign").trim();
       if (headsign) headsignByTrip.set(get("trip_id"), headsign);
@@ -84,5 +88,6 @@ export async function buildTrainMapGtfsIndex(
   }
   if (!Object.keys(stops).length || !Object.keys(trains).length)
     throw new Error("GTFS produced no station codes or train numbers");
-  return { stops, trains };
+  const outOfScopeTrains = [...outOfScope].filter((number) => !trains[number]).sort();
+  return { stops, trains, ...(outOfScopeTrains.length ? { outOfScopeTrains } : {}) };
 }
