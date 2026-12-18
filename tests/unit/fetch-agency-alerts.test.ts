@@ -2258,6 +2258,32 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
+  it.each([
+    ["an unrecognized page", () => new Response(UNKNOWN_GHD_HTML)],
+    ["a refused request", () => new Response("Forbidden", { status: 403 })],
+  ])("never reads a sole web board as clear after %s", async (_, respond) => {
+    const error = await Effect.runPromise(
+      Effect.flip(
+        fetchAgencyAlerts({
+          agencyId: "fictional-transit",
+          sources: [
+            {
+              type: "web",
+              url: "https://example.test/advisories/",
+              parser: "ghd-news-service-advisories",
+            },
+          ],
+          fetch: vi.fn(async () => respond()) as unknown as typeof globalThis.fetch,
+          now: () => NOW,
+          timeZone: "America/Toronto",
+          hostingTarget: "cloudflare",
+        }),
+      ),
+    );
+
+    expect(error).toBeInstanceOf(AlertFetchError);
+  });
+
   it("fails with the first rejection when every source rejects", async () => {
     adapterStubs.set("json", () =>
       Effect.fail(

@@ -1094,8 +1094,8 @@ HOST_PORT=3000 podman compose -f compose.yaml up -d</code></pre>
         <code>ALERT_FEED_CONFIG</code>. The repository Compose service mounts
         <code>services/alert-feed-daemon/feeds.json</code> at
         <code>/etc/alert-feed-daemon/feeds.json</code>. Its default serves YRT, GRT, DRT, Milton, and OC Transpo.
-        YRT needs the daemon because its WAF blocks Workers; the other three GHD boards use it to
-        move their large HTML parse off Workers. The registry supports the existing
+        GRT, DRT, and Milton use it to move their large HTML parse off Workers; the Worker reads YRT's
+        board directly. The registry supports the existing
         <code>ghd-news-service-advisories</code> parser, so a compatible board can be added in JSON
         without a Rust change or image rebuild. The <code>rss</code> kind validates and forwards OC Transpo's RSS document unchanged at <code>/oc-transpo.xml</code>, preserving metadata for the existing
         decoder. RSS decoding remains in Workers. Upgrade the daemon binary/image for RSS support,
@@ -1116,11 +1116,11 @@ HOST_PORT=3000 podman compose -f compose.yaml up -d</code></pre>
       </p>
       <p>
         <strong>Roll out the daemon first.</strong> Update the mounted registry and restart the
-        daemon, then verify <code>/yrt.pb</code>, <code>/grt.pb</code>, <code>/drt.pb</code>, and
+        daemon, then verify <code>/grt.pb</code>, <code>/drt.pb</code>, and
         <code>/milton.pb</code> return protobuf feeds, and <code>/oc-transpo.xml</code> returns RSS through
         the tunnel with the configured token. Configure the Worker secrets next, and only
         then deploy the manifests that route Cloudflare alert sources through the daemon. If
-        <code>FEED_ALERT_PROXY_BASE_URL</code> is absent, those proxy sources are inactive: YRT, DRT,
+        <code>FEED_ALERT_PROXY_BASE_URL</code> is absent, those proxy sources are inactive: DRT,
         Milton, and OC Transpo have no alert source on Workers; GRT retains its separate official GTFS-Realtime
         source, but its combined snapshot stays stale because the required GHD board is missing.
         A daemon request or auth failure is
@@ -1198,7 +1198,7 @@ bunx wrangler secret put FEED_ALERT_PROXY_TOKEN
 # Enter the same FEED_ALERT_PROXY_TOKEN used by the daemon</code></pre>
       </div>
       <p>
-        The YRT, GRT, DRT, Milton, and OC Transpo manifests declare
+        The GRT, DRT, Milton, and OC Transpo manifests declare
         <code>baseUrlSecretName: "FEED_ALERT_PROXY_BASE_URL"</code> on their Cloudflare-only proxy
         sources. Once the secret is provisioned, Schematic activates and rewrites each URL to the
         shared tunnel origin and its feed path:
@@ -1207,7 +1207,7 @@ bunx wrangler secret put FEED_ALERT_PROXY_TOKEN
         <div class="cmd-label">Manifest configuration (under <code>alerts</code>):</div>
         <pre><code>{
   "type": "gtfs-rt",
-  "url": "https://alerts.example.com/yrt.pb",
+  "url": "https://alerts.example.com/drt.pb",
   "runtimes": ["cloudflare"],
   "baseUrlSecretName": "FEED_ALERT_PROXY_BASE_URL",
   "auth": {
