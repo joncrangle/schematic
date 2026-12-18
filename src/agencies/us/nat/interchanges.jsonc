@@ -461,6 +461,32 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-hrt-williamsburgamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Williamsburg Amtrak Station",
+        "feedStopIds": [
+          "WBG"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Williamsburg Bus Stop",
+        "feedStopIds": [
+          "e9cf5def-2b07-45f7-950f-b869931707e1"
+        ]
+      },
+      {
+        "agencyId": "hrt",
+        "stationName": "BOUNDARY & ARMISTEAD",
+        "feedStopIds": [
+          "2285"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-milwaukee",
     "endpoints": [
       {
@@ -994,6 +1020,25 @@
         "stationName": "Worcester Union Station",
         "feedStopIds": [
           "f0220601-d819-4965-bc21-68d2b0141312"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-hrt-newportnews",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Newport News",
+        "feedStopIds": [
+          "NPN"
+        ]
+      },
+      {
+        "agencyId": "hrt",
+        "stationName": "AMTRAK NEWPORT NEWS",
+        "feedStopIds": [
+          "3453"
         ]
       }
     ]

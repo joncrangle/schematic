@@ -1,0 +1,1066 @@
+{
+  "viewBoxWidth": 1960,
+  "viewBoxHeight": 1420,
+  "lines": [
+    {
+      "id": "800",
+      "name": "Tide Light Rail",
+      "color": "#CC66FF",
+      "points": [
+        {
+          "x": 520,
+          "y": 1000
+        },
+        {
+          "x": 620,
+          "y": 1100
+        },
+        {
+          "x": 1540,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "015",
+      "name": "15 Military Highway",
+      "color": "#00FF00",
+      "points": [
+        {
+          "x": 1420,
+          "y": 800
+        },
+        {
+          "x": 1420,
+          "y": 1320
+        }
+      ]
+    },
+    {
+      "id": "045",
+      "name": "45 Portsmouth Blvd",
+      "color": "#FF9999",
+      "points": [
+        {
+          "x": 400,
+          "y": 1280
+        },
+        {
+          "x": 560,
+          "y": 1280
+        },
+        {
+          "x": 560,
+          "y": 1000
+        },
+        {
+          "x": 580,
+          "y": 980
+        },
+        {
+          "x": 870,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "020",
+      "name": "20 Virginia Beach Blvd",
+      "color": "#990000",
+      "points": [
+        {
+          "x": 870,
+          "y": 980
+        },
+        {
+          "x": 1420,
+          "y": 980
+        },
+        {
+          "x": 1540,
+          "y": 1100
+        },
+        {
+          "x": 1820,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "960",
+      "name": "960 Norfolk / Oceanfront",
+      "color": "#FFFF00",
+      "points": [
+        {
+          "x": 870,
+          "y": 980
+        },
+        {
+          "x": 900,
+          "y": 1010
+        },
+        {
+          "x": 1450,
+          "y": 1010
+        },
+        {
+          "x": 1540,
+          "y": 1100
+        },
+        {
+          "x": 1820,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "961",
+      "name": "961 Newport News / Hampton / Norfolk",
+      "color": "#FFCC00",
+      "points": [
+        {
+          "x": 470,
+          "y": 610
+        },
+        {
+          "x": 690,
+          "y": 610
+        },
+        {
+          "x": 750,
+          "y": 550
+        },
+        {
+          "x": 870,
+          "y": 670
+        },
+        {
+          "x": 870,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "112",
+      "name": "112 Jefferson Ave",
+      "color": "#00FF00",
+      "points": [
+        {
+          "x": 150,
+          "y": 120
+        },
+        {
+          "x": 470,
+          "y": 440
+        },
+        {
+          "x": 470,
+          "y": 610
+        },
+        {
+          "x": 570,
+          "y": 710
+        }
+      ]
+    },
+    {
+      "id": "114",
+      "name": "114 Mercury Blvd",
+      "color": "#00FFFF",
+      "points": [
+        {
+          "x": 330,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 750,
+          "y": 550
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "elmhurst-warwick",
+      "name": "Elmhurst & Warwick",
+      "x": 150,
+      "y": 120,
+      "lines": ["112"],
+      "label": {
+        "x": 178,
+        "y": 125,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "patrick-henry-mall",
+      "name": "Patrick Henry Mall",
+      "x": 310,
+      "y": 280,
+      "lines": ["112"],
+      "label": {
+        "x": 338,
+        "y": 285,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mercury-newmarket",
+      "name": "Mercury & Newmarket",
+      "x": 470,
+      "y": 440,
+      "lines": ["112", "114"],
+      "label": {
+        "x": 494,
+        "y": 478,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seventy-third-warwick",
+      "name": "73rd & Warwick",
+      "x": 330,
+      "y": 440,
+      "lines": ["114"],
+      "label": {
+        "x": 302,
+        "y": 445,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "coliseum-von-schilling",
+      "name": "Coliseum & Von Schilling",
+      "x": 640,
+      "y": 440,
+      "lines": ["114"],
+      "label": {
+        "x": 640,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hampton-transit-center",
+      "name": "Hampton Transit Center",
+      "x": 750,
+      "y": 550,
+      "lines": ["114", "961"],
+      "label": {
+        "x": 778,
+        "y": 555,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "newport-news-transit-center",
+      "name": "Newport News Transit Center",
+      "x": 470,
+      "y": 610,
+      "lines": ["112", "961"],
+      "label": {
+        "x": 442,
+        "y": 615,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ivy-6th",
+      "name": "Ivy & 6th",
+      "x": 570,
+      "y": 710,
+      "lines": ["112"],
+      "label": {
+        "x": 570,
+        "y": 750,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wards-corner",
+      "name": "Wards Corner",
+      "x": 870,
+      "y": 800,
+      "lines": ["961"],
+      "label": {
+        "x": 842,
+        "y": 805,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "evelyn-t-butts",
+      "name": "Evelyn T Butts & Little Creek",
+      "x": 1420,
+      "y": 800,
+      "lines": ["015"],
+      "label": {
+        "x": 1448,
+        "y": 805,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "downtown-norfolk",
+      "name": "Downtown Norfolk Transit Center",
+      "x": 870,
+      "y": 980,
+      "lines": ["961", "960", "020", "045"],
+      "label": {
+        "x": 845,
+        "y": 956,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "military-circle",
+      "name": "Military Circle",
+      "x": 1420,
+      "y": 980,
+      "lines": ["020", "015"],
+      "label": {
+        "x": 1448,
+        "y": 964,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "evmc-fort-norfolk",
+      "name": "EVMC / Fort Norfolk",
+      "x": 520,
+      "y": 1000,
+      "lines": ["800"],
+      "label": {
+        "x": 492,
+        "y": 1005,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "york-street-freemason",
+      "name": "York Street / Freemason",
+      "x": 620,
+      "y": 1100,
+      "lines": ["800"],
+      "label": {
+        "x": 628,
+        "y": 1134,
+        "anchor": "start",
+        "rot": 40
+      }
+    },
+    {
+      "id": "monticello",
+      "name": "Monticello",
+      "x": 720,
+      "y": 1100,
+      "lines": ["800"],
+      "label": {
+        "x": 728,
+        "y": 1134,
+        "anchor": "start",
+        "rot": 40
+      }
+    },
+    {
+      "id": "macarthur-square",
+      "name": "MacArthur Square",
+      "x": 820,
+      "y": 1100,
+      "lines": ["800"],
+      "label": {
+        "x": 828,
+        "y": 1134,
+        "anchor": "start",
+        "rot": 40
+      }
+    },
+    {
+      "id": "civic-plaza",
+      "name": "Civic Plaza",
+      "x": 920,
+      "y": 1100,
+      "lines": ["800"],
+      "label": {
+        "x": 928,
+        "y": 1134,
+        "anchor": "start",
+        "rot": 40
+      }
+    },
+    {
+      "id": "harbor-park",
+      "name": "Harbor Park",
+      "x": 1020,
+      "y": 1100,
+      "lines": ["800"],
+      "label": {
+        "x": 1028,
+        "y": 1134,
+        "anchor": "start",
+        "rot": 40
+      }
+    },
+    {
+      "id": "nsu",
+      "name": "NSU",
+      "x": 1120,
+      "y": 1100,
+      "lines": ["800"],
+      "label": {
+        "x": 1128,
+        "y": 1134,
+        "anchor": "start",
+        "rot": 40
+      }
+    },
+    {
+      "id": "ballentine-broad-creek",
+      "name": "Ballentine / Broad Creek",
+      "x": 1220,
+      "y": 1100,
+      "lines": ["800"],
+      "label": {
+        "x": 1228,
+        "y": 1134,
+        "anchor": "start",
+        "rot": 40
+      }
+    },
+    {
+      "id": "ingleside-road",
+      "name": "Ingleside Road",
+      "x": 1320,
+      "y": 1100,
+      "lines": ["800"],
+      "label": {
+        "x": 1328,
+        "y": 1134,
+        "anchor": "start",
+        "rot": 40
+      }
+    },
+    {
+      "id": "military-highway",
+      "name": "Military Highway",
+      "x": 1420,
+      "y": 1100,
+      "lines": ["800", "015"],
+      "label": {
+        "x": 1448,
+        "y": 1136,
+        "anchor": "start",
+        "rot": 40
+      }
+    },
+    {
+      "id": "newtown-road",
+      "name": "Newtown Road",
+      "x": 1540,
+      "y": 1100,
+      "lines": ["800", "960", "020"],
+      "label": {
+        "x": 1548,
+        "y": 1134,
+        "anchor": "start",
+        "rot": 40
+      },
+      "terminal": true
+    },
+    {
+      "id": "town-center",
+      "name": "Town Center",
+      "x": 1680,
+      "y": 1100,
+      "lines": ["960", "020"],
+      "label": {
+        "x": 1680,
+        "y": 1070,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oceanfront",
+      "name": "Oceanfront",
+      "x": 1820,
+      "y": 1100,
+      "lines": ["960", "020"],
+      "label": {
+        "x": 1820,
+        "y": 1140,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "robert-hall-military",
+      "name": "Robert Hall & Military",
+      "x": 1420,
+      "y": 1320,
+      "lines": ["015"],
+      "label": {
+        "x": 1448,
+        "y": 1325,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "county-court",
+      "name": "County & Court",
+      "x": 560,
+      "y": 1280,
+      "lines": ["045"],
+      "label": {
+        "x": 560,
+        "y": 1320,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "starmount-jolliff",
+      "name": "Starmount & Jolliff",
+      "x": 400,
+      "y": 1280,
+      "lines": ["045"],
+      "label": {
+        "x": 400,
+        "y": 1320,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "800": [
+      "evmc-fort-norfolk",
+      "york-street-freemason",
+      "monticello",
+      "macarthur-square",
+      "civic-plaza",
+      "harbor-park",
+      "nsu",
+      "ballentine-broad-creek",
+      "ingleside-road",
+      "military-highway",
+      "newtown-road"
+    ],
+    "015": ["evelyn-t-butts", "military-circle", "military-highway", "robert-hall-military"],
+    "045": ["starmount-jolliff", "county-court", "downtown-norfolk"],
+    "020": ["downtown-norfolk", "military-circle", "newtown-road", "town-center", "oceanfront"],
+    "960": ["downtown-norfolk", "newtown-road", "town-center", "oceanfront"],
+    "961": [
+      "newport-news-transit-center",
+      "hampton-transit-center",
+      "wards-corner",
+      "downtown-norfolk"
+    ],
+    "112": [
+      "elmhurst-warwick",
+      "patrick-henry-mall",
+      "mercury-newmarket",
+      "newport-news-transit-center",
+      "ivy-6th"
+    ],
+    "114": [
+      "seventy-third-warwick",
+      "mercury-newmarket",
+      "coliseum-von-schilling",
+      "hampton-transit-center"
+    ]
+  },
+  "stationAliases": {
+    "id:3330": "elmhurst-warwick",
+    "id:5818": "patrick-henry-mall",
+    "id:9700": "mercury-newmarket",
+    "id:2088": "mercury-newmarket",
+    "id:2090": "seventy-third-warwick",
+    "id:5640": "coliseum-von-schilling",
+    "id:5639": "coliseum-von-schilling",
+    "id:2047": "hampton-transit-center",
+    "id:2000": "newport-news-transit-center",
+    "id:2600": "ivy-6th",
+    "id:0039": "wards-corner",
+    "id:0354": "evelyn-t-butts",
+    "id:0454": "downtown-norfolk",
+    "id:0916": "military-circle",
+    "id:8001": "evmc-fort-norfolk",
+    "id:8002": "york-street-freemason",
+    "id:8003": "monticello",
+    "id:8004": "macarthur-square",
+    "id:8005": "civic-plaza",
+    "id:8006": "harbor-park",
+    "id:8007": "nsu",
+    "id:8008": "ballentine-broad-creek",
+    "id:8009": "ingleside-road",
+    "id:8010": "military-highway",
+    "id:9558": "military-highway",
+    "id:8011": "newtown-road",
+    "id:5741": "newtown-road",
+    "id:1243": "town-center",
+    "id:1340": "town-center",
+    "id:1160": "town-center",
+    "id:1434": "town-center",
+    "id:5853": "town-center",
+    "id:5694": "oceanfront",
+    "id:0488": "robert-hall-military",
+    "id:0489": "robert-hall-military",
+    "id:1550": "county-court",
+    "id:5537": "county-court",
+    "id:3460": "starmount-jolliff"
+  },
+  "badges": [
+    {
+      "line": "800",
+      "num": "Tide",
+      "x": 870,
+      "y": 1067,
+      "color": "#CC66FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "015",
+      "num": "15",
+      "x": 1453,
+      "y": 880,
+      "color": "#00FF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "045",
+      "num": "45",
+      "x": 527,
+      "y": 1180,
+      "color": "#FF9999",
+      "textColor": "#000000"
+    },
+    {
+      "line": "020",
+      "num": "20",
+      "x": 1150,
+      "y": 947,
+      "color": "#990000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "960",
+      "num": "960",
+      "x": 1150,
+      "y": 1043,
+      "color": "#FFFF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "961",
+      "num": "961",
+      "x": 903,
+      "y": 890,
+      "color": "#FFCC00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "112",
+      "num": "112",
+      "x": 415,
+      "y": 335,
+      "color": "#00FF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "114",
+      "num": "114",
+      "x": 540,
+      "y": 407,
+      "color": "#00FFFF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1920,
+      "minY": 60,
+      "maxY": 1380
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.5746,
+    "refLonEast": -75.9858,
+    "refXWest": 150,
+    "refXEast": 1820,
+    "refLatNorth": 37.1927,
+    "refLatSouth": 36.7868,
+    "refYNorth": 120,
+    "refYSouth": 1320
+  },
+  "stationIndex": [
+    {
+      "id": "2090",
+      "schematicId": "seventy-third-warwick",
+      "name": "73rd & Warwick",
+      "lat": 37.012459,
+      "lon": -76.44786,
+      "lines": ["114"],
+      "platformIds": ["2090"],
+      "departureRouteIds": ["114"]
+    },
+    {
+      "id": "8008",
+      "schematicId": "ballentine-broad-creek",
+      "name": "Ballentine / Broad Creek",
+      "lat": 36.846179,
+      "lon": -76.25319,
+      "lines": ["800"],
+      "platformIds": ["8008"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "8005",
+      "schematicId": "civic-plaza",
+      "name": "Civic Plaza",
+      "lat": 36.845848,
+      "lon": -76.285985,
+      "lines": ["800"],
+      "platformIds": ["8005"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "coliseum-von-schilling",
+      "schematicId": "coliseum-von-schilling",
+      "name": "Coliseum & Von Schilling",
+      "lat": 37.045077,
+      "lon": -76.389969,
+      "lines": ["114"],
+      "platformIds": ["5639", "5640"],
+      "departureRouteIds": ["102", "105", "114", "118"]
+    },
+    {
+      "id": "county-court",
+      "schematicId": "county-court",
+      "name": "County & Court",
+      "lat": 36.8339,
+      "lon": -76.299099,
+      "lines": ["045"],
+      "platformIds": ["1550", "5537"],
+      "departureRouteIds": ["041", "045", "047", "050", "245", "247", "980"]
+    },
+    {
+      "id": "0454",
+      "schematicId": "downtown-norfolk",
+      "name": "Downtown Norfolk Transit Center",
+      "lat": 36.850464,
+      "lon": -76.283474,
+      "lines": ["020", "045", "960", "961"],
+      "platformIds": ["0454"],
+      "departureRouteIds": [
+        "001",
+        "002",
+        "003",
+        "004",
+        "006",
+        "008",
+        "009",
+        "011",
+        "013",
+        "018",
+        "020",
+        "044",
+        "045",
+        "201",
+        "202",
+        "203",
+        "206",
+        "208",
+        "213",
+        "220",
+        "223",
+        "245",
+        "261",
+        "960",
+        "961",
+        "980",
+        "981"
+      ]
+    },
+    {
+      "id": "3330",
+      "schematicId": "elmhurst-warwick",
+      "name": "Elmhurst & Warwick",
+      "lat": 37.192722,
+      "lon": -76.574582,
+      "lines": ["112"],
+      "platformIds": ["3330"],
+      "departureRouteIds": ["108", "112"]
+    },
+    {
+      "id": "evelyn-t-butts",
+      "schematicId": "evelyn-t-butts",
+      "name": "Evelyn T Butts & Little Creek",
+      "lat": 36.913998,
+      "lon": -76.243418,
+      "lines": ["015"],
+      "platformIds": ["0317", "0354"],
+      "departureRouteIds": ["003", "005", "008", "009", "015", "021", "961"]
+    },
+    {
+      "id": "8001",
+      "schematicId": "evmc-fort-norfolk",
+      "name": "EVMC / Fort Norfolk",
+      "lat": 36.858875,
+      "lon": -76.303738,
+      "lines": ["800"],
+      "platformIds": ["8001"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "2047",
+      "schematicId": "hampton-transit-center",
+      "name": "Hampton Transit Center",
+      "lat": 37.030597,
+      "lon": -76.346776,
+      "lines": ["114", "961"],
+      "platformIds": ["2047"],
+      "departureRouteIds": [
+        "101",
+        "102",
+        "103",
+        "109",
+        "110",
+        "114",
+        "115",
+        "118",
+        "261",
+        "405",
+        "501",
+        "513",
+        "514",
+        "961"
+      ]
+    },
+    {
+      "id": "8006",
+      "schematicId": "harbor-park",
+      "name": "Harbor Park",
+      "lat": 36.844025,
+      "lon": -76.278015,
+      "lines": ["800"],
+      "platformIds": ["8006"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "8009",
+      "schematicId": "ingleside-road",
+      "name": "Ingleside Road",
+      "lat": 36.842715,
+      "lon": -76.234925,
+      "lines": ["800"],
+      "platformIds": ["8009"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "2600",
+      "schematicId": "ivy-6th",
+      "name": "Ivy & 6th",
+      "lat": 36.970788,
+      "lon": -76.409324,
+      "lines": ["112"],
+      "platformIds": ["2600"],
+      "departureRouteIds": ["112", "964"]
+    },
+    {
+      "id": "8004",
+      "schematicId": "macarthur-square",
+      "name": "MacArthur Square",
+      "lat": 36.847214,
+      "lon": -76.290218,
+      "lines": ["800"],
+      "platformIds": ["8004"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "mercury-newmarket",
+      "schematicId": "mercury-newmarket",
+      "name": "Mercury & Newmarket",
+      "lat": 37.021075,
+      "lon": -76.441361,
+      "lines": ["112", "114"],
+      "platformIds": ["2088", "9700"],
+      "departureRouteIds": ["112", "114", "514"]
+    },
+    {
+      "id": "0916",
+      "schematicId": "military-circle",
+      "name": "Military Circle",
+      "lat": 36.852734,
+      "lon": -76.20335,
+      "lines": ["015", "020"],
+      "platformIds": ["0916"],
+      "departureRouteIds": ["015", "020", "023", "025"]
+    },
+    {
+      "id": "military-highway",
+      "schematicId": "military-highway",
+      "name": "Military Highway",
+      "lat": 36.841483,
+      "lon": -76.213141,
+      "lines": ["015", "800"],
+      "platformIds": ["8010", "9558"],
+      "departureRouteIds": ["015", "023", "800", "967"]
+    },
+    {
+      "id": "8003",
+      "schematicId": "monticello",
+      "name": "Monticello",
+      "lat": 36.851216,
+      "lon": -76.288857,
+      "lines": ["800"],
+      "platformIds": ["8003"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "2000",
+      "schematicId": "newport-news-transit-center",
+      "name": "Newport News Transit Center",
+      "lat": 36.983554,
+      "lon": -76.43428,
+      "lines": ["112", "961"],
+      "platformIds": ["2000"],
+      "departureRouteIds": [
+        "101",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "112",
+        "261",
+        "405",
+        "414",
+        "430",
+        "501",
+        "506",
+        "512",
+        "513",
+        "961",
+        "964",
+        "967"
+      ]
+    },
+    {
+      "id": "newtown-road",
+      "schematicId": "newtown-road",
+      "name": "Newtown Road",
+      "lat": 36.841462,
+      "lon": -76.189499,
+      "lines": ["020", "800", "960"],
+      "platformIds": ["5741", "8011"],
+      "departureRouteIds": ["020", "022", "025", "027", "220", "800", "960", "981"]
+    },
+    {
+      "id": "8007",
+      "schematicId": "nsu",
+      "name": "NSU",
+      "lat": 36.84585,
+      "lon": -76.269295,
+      "lines": ["800"],
+      "platformIds": ["8007"],
+      "departureRouteIds": ["800"]
+    },
+    {
+      "id": "5694",
+      "schematicId": "oceanfront",
+      "name": "Oceanfront",
+      "lat": 36.846448,
+      "lon": -75.98582,
+      "lines": ["020", "960"],
+      "platformIds": ["5694"],
+      "departureRouteIds": ["020", "033", "220", "960"]
+    },
+    {
+      "id": "5818",
+      "schematicId": "patrick-henry-mall",
+      "name": "Patrick Henry Mall",
+      "lat": 37.110324,
+      "lon": -76.494002,
+      "lines": ["112"],
+      "platformIds": ["5818"],
+      "departureRouteIds": ["107", "108", "111", "112", "414", "921"]
+    },
+    {
+      "id": "robert-hall-military",
+      "schematicId": "robert-hall-military",
+      "name": "Robert Hall & Military",
+      "lat": 36.78655,
+      "lon": -76.256207,
+      "lines": ["015"],
+      "platformIds": ["0487", "0488", "0489"],
+      "departureRouteIds": [
+        "006",
+        "013",
+        "014",
+        "015",
+        "024",
+        "057",
+        "206",
+        "213",
+        "214",
+        "215",
+        "257"
+      ]
+    },
+    {
+      "id": "3460",
+      "schematicId": "starmount-jolliff",
+      "name": "Starmount & Jolliff",
+      "lat": 36.819065,
+      "lon": -76.441267,
+      "lines": ["045"],
+      "platformIds": ["3460"],
+      "departureRouteIds": ["045"]
+    },
+    {
+      "id": "town-center",
+      "schematicId": "town-center",
+      "name": "Town Center",
+      "lat": 36.84334,
+      "lon": -76.135377,
+      "lines": ["020", "960"],
+      "platformIds": ["1160", "1243", "1340", "1434", "5853"],
+      "departureRouteIds": ["020", "036", "210", "220", "960"]
+    },
+    {
+      "id": "0039",
+      "schematicId": "wards-corner",
+      "name": "Wards Corner",
+      "lat": 36.917757,
+      "lon": -76.272754,
+      "lines": ["961"],
+      "platformIds": ["0039"],
+      "departureRouteIds": ["001", "021", "961"]
+    },
+    {
+      "id": "8002",
+      "schematicId": "york-street-freemason",
+      "name": "York Street / Freemason",
+      "lat": 36.853601,
+      "lon": -76.293615,
+      "lines": ["800"],
+      "platformIds": ["8002"],
+      "departureRouteIds": ["800"]
+    }
+  ]
+}

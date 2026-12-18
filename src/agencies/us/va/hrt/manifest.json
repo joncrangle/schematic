@@ -1,0 +1,346 @@
+{
+  "id": "hrt",
+  "name": "Hampton Roads Transit",
+  "shortName": "HRT",
+  "serviceArea": "Norfolk, Virginia Beach and Newport News, Virginia",
+  "brandColor": "#3B5AA8",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 36.705,
+      "maxLat": 36.841794,
+      "minLon": -76.455,
+      "maxLon": -75.969
+    },
+    {
+      "minLat": 36.841794,
+      "maxLat": 36.841994,
+      "minLon": -76.455,
+      "maxLon": -75.991481
+    },
+    {
+      "minLat": 36.841794,
+      "maxLat": 36.841994,
+      "minLon": -75.991281,
+      "maxLon": -75.969
+    },
+    {
+      "minLat": 36.841994,
+      "maxLat": 36.843409,
+      "minLon": -76.455,
+      "maxLon": -75.969
+    },
+    {
+      "minLat": 36.843409,
+      "maxLat": 36.843609,
+      "minLon": -76.455,
+      "maxLon": -76.276295
+    },
+    {
+      "minLat": 36.843409,
+      "maxLat": 36.843609,
+      "minLon": -76.276095,
+      "maxLon": -75.969
+    },
+    {
+      "minLat": 36.843609,
+      "maxLat": 36.84848,
+      "minLon": -76.455,
+      "maxLon": -75.969
+    },
+    {
+      "minLat": 36.84848,
+      "maxLat": 36.84868,
+      "minLon": -76.455,
+      "maxLon": -76.211201
+    },
+    {
+      "minLat": 36.84848,
+      "maxLat": 36.84868,
+      "minLon": -76.211001,
+      "maxLon": -75.969
+    },
+    {
+      "minLat": 36.84868,
+      "maxLat": 36.968,
+      "minLon": -76.455,
+      "maxLon": -75.969
+    },
+    {
+      "minLat": 36.968,
+      "maxLat": 37.122225,
+      "minLon": -76.594,
+      "maxLon": -76.29
+    },
+    {
+      "minLat": 37.122225,
+      "maxLat": 37.122425,
+      "minLon": -76.594,
+      "maxLon": -76.517123
+    },
+    {
+      "minLat": 37.122225,
+      "maxLat": 37.122425,
+      "minLon": -76.516923,
+      "maxLon": -76.29
+    },
+    {
+      "minLat": 37.122425,
+      "maxLat": 37.196,
+      "minLon": -76.594,
+      "maxLon": -76.29
+    },
+    {
+      "minLat": 36.805,
+      "maxLat": 36.812,
+      "minLon": -76.478,
+      "maxLon": -76.455
+    },
+    {
+      "minLat": 36.95,
+      "maxLat": 36.956,
+      "minLon": -76.538,
+      "maxLon": -76.532
+    },
+    {
+      "minLat": 36.974,
+      "maxLat": 36.998,
+      "minLon": -76.645,
+      "maxLon": -76.626
+    },
+    {
+      "minLat": 37.273,
+      "maxLat": 37.27629,
+      "minLon": -76.712,
+      "maxLon": -76.683
+    },
+    {
+      "minLat": 37.27629,
+      "maxLat": 37.27652,
+      "minLon": -76.712,
+      "maxLon": -76.70871
+    },
+    {
+      "minLat": 37.27629,
+      "maxLat": 37.27652,
+      "minLon": -76.70846,
+      "maxLon": -76.683
+    },
+    {
+      "minLat": 37.27652,
+      "maxLat": 37.29,
+      "minLon": -76.712,
+      "maxLon": -76.683
+    }
+  ],
+  "focus": {
+    "lat": 36.8505,
+    "lon": -76.2835
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Norfolk Transit Center",
+      "lat": 36.8505,
+      "lon": -76.2835
+    },
+    {
+      "name": "Hampton Transit Center",
+      "lat": 37.0306,
+      "lon": -76.3468
+    },
+    {
+      "name": "Newport News Transit Center",
+      "lat": 36.9836,
+      "lon": -76.4343
+    }
+  ],
+  "popularSurfaceRoutes": ["020", "112", "114", "961", "960", "001", "015", "045"],
+  "modes": ["rail", "bus", "ferry"],
+  "stationService": [
+    {
+      "routeType": "rail"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "attribution": {
+    "name": "Hampton Roads Transit",
+    "url": "https://gohrt.com/gohrt-data-feeds/",
+    "license": "Published by Hampton Roads Transit. No explicit licence or reuse terms for its GTFS or real-time feeds were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Hampton Roads Transit GTFS",
+        "url": "https://gtfs.gohrt.com/gtfs/google_transit.zip",
+        "cacheFileName": "hrt-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#3B5AA8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "001": "1",
+    "002": "2",
+    "003": "3",
+    "004": "4",
+    "005": "5",
+    "006": "6",
+    "008": "8",
+    "009": "9",
+    "011": "11",
+    "012": "12",
+    "013": "13",
+    "014": "14",
+    "015": "15",
+    "018": "18",
+    "020": "20",
+    "021": "21",
+    "022": "22",
+    "023": "23",
+    "024": "24",
+    "025": "25",
+    "026": "26",
+    "027": "27",
+    "029": "29",
+    "033": "33",
+    "036": "36",
+    "041": "41",
+    "044": "44",
+    "045": "45",
+    "047": "47",
+    "050": "50",
+    "057": "57",
+    "058": "58",
+    "090": "90"
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "rail",
+        "routeIds": ["800"]
+      },
+      {
+        "routeType": "ferry",
+        "routeIds": ["090"]
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfs.gohrt.com/gtfs-rt/VehiclePositions.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfs.gohrt.com/gtfs-rt/TripUpdates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfs.gohrt.com/gtfs-rt/Alerts.pb",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "rss",
+      "url": "https://gohrt.com/alert/feed/",
+      "expiryPolicy": "feed-presence",
+      "language": "en",
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "rss",
+      "url": "https://gohrt.com/alert/feed/?paged=2",
+      "expiryPolicy": "feed-presence",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["800", "961", "960", "020", "112", "114", "015", "045"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "titleIncludes": [
+            "suspended",
+            "suspension",
+            "no service",
+            "cancelled",
+            "canceled",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "delay",
+            "delays",
+            "delayed",
+            "will not operate",
+            "will not service",
+            "will not be serviced",
+            "will not be able to service",
+            "temporarily closed",
+            "relocated",
+            "removed",
+            "bus stops",
+            "modified sunday schedule",
+            "end earlier",
+            "end early"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
