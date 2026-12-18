@@ -1466,6 +1466,17 @@
       },
       "tripBuckets": 1
     },
+    "rock-region-metro": {
+      "sourceHash": "3e8922f53af0e9e2b229ebe25c853968fd863c3b2bafc8663eb8250695ed693f",
+      "generation": "32729dc25ead38c30d7cf44ee679bf2a8c2d330f04b3b2e9b5583a764a19c6ac",
+      "trips": {
+        "0": {
+          "hash": "1f8ce6fb72d18c1fec30056773c5ee584f029a18e5c11f78bbf6b7714e67054a",
+          "bytes": 52678
+        }
+      },
+      "tripBuckets": 1
+    },
     "rtc": {
       "sourceHash": "daa14ff4101a36cd40b1256742a8d92e3212c3e4fe3423222b40e7dacac731c3",
       "generation": "af7639e756666327410db913c176212e7c9e8f318d2d6a4497d9fa69f9e49995",

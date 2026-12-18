@@ -3,6 +3,7 @@
     "routes-and-categories.xml",
     "empty.xml",
     "atom.xml",
+    "leading-whitespace.xml",
     "empty-atom.xml",
     "doctype-in-comment.xml",
     "duplicate-titles.xml",

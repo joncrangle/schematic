@@ -296,6 +296,7 @@ export function fetchAgencyAlerts(
         result.source.coverage !== "partial" &&
         result.value.stale !== true &&
         result.value.partial !== true &&
+        result.value.atCapacity !== true &&
         (result.value.droppedEntities ?? 0) === 0,
     );
     const unread = results.filter(
@@ -322,8 +323,11 @@ export function fetchAgencyAlerts(
       missingRequiredSource ||
       stopScopeUnresolved ||
       unread.length > supplements.length + emptyGaps.length;
+    // A full feed counts too, though unlike a partial source its notices still push.
     const declaredPartial = results.some(
-      (result) => result.status === "fulfilled" && result.source.coverage === "partial",
+      (result) =>
+        result.status === "fulfilled" &&
+        (result.source.coverage === "partial" || result.value.atCapacity === true),
     );
     // A dropped entity may be the only notice for a line, so it also bars an all-clear.
     const droppedEntities = results.some(

@@ -141,6 +141,9 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
   rider wording. Core enriches readable notices with the same stable entity ID.
   Unmatched entities keep their scope and effect with fallback wording saying
   the operator gave no details. Successful fetches stay live.
+- **`placeholderHeaders`** lists stock headers a publisher writes on every alert,
+  such as `["Message"]`. A matching header reads as absent, so the card takes its
+  title from the description. The whole header must match.
 - **`descriptionField: "tts_description_text"`** when rider text lives there and
   `description_text` holds CMS markup. It falls back to the ordinary description
   when TTS text is absent. Works for protobuf and JSON.
@@ -377,6 +380,16 @@ RSS entries expire by publication age and must declare `maxAgeMinutes`. A
 curated board may use `expiryPolicy: "feed-presence"` instead, so entries stay
 active while published. An item's own expiry date wins under either policy.
 
+- **`feedCapacity`** is the most items the feed holds, such as `10` for a
+  WordPress feed. A read holding that many may have more behind it, so it is
+  partial: its notices still display and push, but nothing recovers, and a notice
+  that stays absent retires without an all-clear. A shorter read is complete. A
+  feed that stays full never sends an all-clear. It excludes
+  `coverage: "partial"`, which already reads every response that way and also
+  stops the source's own pushes.
+- **`descriptionField: "content:encoded"`** reads the full post where
+  `description` is a cut excerpt, as in WordPress feeds. An entry without it
+  keeps the standard fields.
 - **`routeCategoryPrefix`** (such as `"routes-"`) pulls route IDs from matching
   categories. The first ordinary category becomes `sourceFields.rssCategory`
   for interpretation rules.

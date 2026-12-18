@@ -22,6 +22,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type { AlertSource, FeedAuth } from "~/agencies/types";
 import { DEFAULT_UI_LOCALE, localeFallbacks, type UiLocale } from "~/domain/locale";
+import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { redactFeedUrl, type FeedFormat } from "./feedAuth";
 import type { DecodedFeedRequest } from "./fetchDecodedFeeds";
 import { DEFAULT_FETCH_ATTEMPTS } from "./fetchDecodedFeeds";
@@ -499,13 +500,19 @@ const gtfsRtAdapter = (
             Effect.map((identity) => ({
               ...feed,
               alerts: feed.alerts.map((alert) =>
-                applyAlertFeedIdentity(withDefaultEffect(alert, source.defaultEffect), {
-                  idNamespace: source.format === "json" ? source.idNamespace : undefined,
-                  stopAliases: identity.stopAliases,
-                  ignoredStopIds: source.ignoredStopIds?.map((id) =>
-                    source.format === "json" ? id : namespaceFeedId(id, source.idNamespace),
+                applyAlertFeedIdentity(
+                  withoutPlaceholderHeader(
+                    withDefaultEffect(alert, source.defaultEffect),
+                    source.placeholderHeaders,
                   ),
-                }),
+                  {
+                    idNamespace: source.format === "json" ? source.idNamespace : undefined,
+                    stopAliases: identity.stopAliases,
+                    ignoredStopIds: source.ignoredStopIds?.map((id) =>
+                      source.format === "json" ? id : namespaceFeedId(id, source.idNamespace),
+                    ),
+                  },
+                ),
               ),
             })),
           ),
@@ -855,8 +862,10 @@ const rssAdapter = (
             language: source.language ?? ctx.agencyLocale ?? ctx.locale,
             maxAgeMinutes,
             expiryPolicy: source.type === "rss" ? source.expiryPolicy : undefined,
+            feedCapacity: source.type === "rss" ? source.feedCapacity : undefined,
             routeCategoryPrefix: source.type === "rss" ? source.routeCategoryPrefix : undefined,
             routeIdsFromTitle: source.type === "rss" ? source.routeIdsFromTitle : undefined,
+            descriptionField: source.type === "rss" ? source.descriptionField : undefined,
             incidentIdentityPattern:
               source.type === "rss" ? source.incidentIdentityPattern : undefined,
             incidentIdentityNamespace: source.type === "rss" ? source.languageGroup : undefined,
@@ -896,6 +905,22 @@ function applyEmptyFeedFreshness(feed: DecodedFeed, source: AlertSource): Decode
 /** Keeps an alert that states no recognised effect open to the source's effect rules. */
 function withDefaultEffect(alert: GenericAlert, effect: string | undefined): GenericAlert {
   return effect === undefined || alert.effect !== undefined ? alert : { ...alert, effect };
+}
+
+/** A header the publisher writes on every alert says nothing, so it reads as absent. */
+function withoutPlaceholderHeader(
+  alert: GenericAlert,
+  placeholders: readonly string[] | undefined,
+): GenericAlert {
+  if (!placeholders) return alert;
+  const stock = (text: string) => placeholders.includes(text.trim());
+  return {
+    ...alert,
+    title: stock(alert.title) ? PLACEHOLDER_ALERT_TITLE : alert.title,
+    sourceTranslations: alert.sourceTranslations?.filter(
+      ({ field, text }) => field !== "title" || !stock(text),
+    ),
+  };
 }
 
 /** A proxy warning applies to this response, including reused 304 observations. */
