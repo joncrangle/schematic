@@ -164,6 +164,13 @@ and manual dispatch. It uses the same runner variable, falling back to
 `RUNNER_TEMP` comes from the runner; the refresh workflow already sets `CI`
 and `WRANGLER_SEND_METRICS`. Do not copy a deployment's `.env` into Actions.
 
+A runner CPU without AVX (an Intel Celeron N5095, for example) limits both
+workflows. `oxfmt` and `oxlint` crash there with an illegal instruction, so
+this CI workflow omits them. `wrangler check startup` also exceeds its fixed
+timeout on such a slow CPU, so both workflows set `SKIP_WORKER_STARTUP_CHECK`.
+GitHub CI enforces all three checks, and Cloudflare rejects an upload that starts
+too slowly.
+
 The workflow installs Bun 1.4.2 and uses `bun install --frozen-lockfile`. In the `refresh` job, credentials are available only to the refresh step. That step creates a private temporary config and removes it on exit. It neither seeds SQLite nor uploads artifacts.
 
 Fetching `oven-sh/setup-bun` from GitHub downloads an action for the Forgejo runner to execute. It does not execute GitHub Actions or consume GitHub-hosted CI minutes.
@@ -188,7 +195,7 @@ when that job fails:
    `DEPLOY_WRANGLER_CONFIG` that lacks a binding, rate limit, cron, or
    compatibility flag declared in `wrangler.sample.jsonc`. It then runs
    `deploy:check`, the tests, the build, and the Worker checks without
-   credentials.
+   credentials. The supplied workflow skips the startup profile.
 3. It commits and pushes to `main` on GitHub, then Forgejo, without forcing.
    Both must still be at the checked-out commit.
 4. It runs `bun run deploy` only when the live deployment records that commit's
@@ -283,14 +290,14 @@ bun scripts/refresh-topology.ts --config=/etc/schematic/topology-wrangler.json -
 
 Accepted timestamps have seconds and either no fractional part or exactly three fractional digits, ending in `Z`. Offsets, date-only strings, and normalized invalid dates are rejected. This flag selects the weekday and supplies the freshness clock. It does not force all agencies to refresh, bypass the TTL, replay missing days, or fetch a historical feed. Use manual seeding for an urgent update or repair rather than overriding the clock. The CLI has no initial-seed or force flag.
 
-| Result         | Meaning                                                                 | Operator action                                                                                |
-| -------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `skipped`      | Topology is still fresh                                                 | None                                                                                           |
-| `needs-seed`   | The agency has no stored topology                                       | Run a targeted manual seed; automatic refresh does not fetch feeds or provision that partition |
-| `unchanged`    | Matching archive/configuration hash or effectively identical projection | None; remote D1 receives zero writes, including no schema or metadata writes                   |
-| `updated`      | The remote projection changed                                           | Review any moved-stop warnings; only changed rows and required metadata are written            |
-| `refreshed`    | The self-hosted source completed its sync                               | Completion alone does not mean rows changed                                                    |
-| Agency failure | That agency could not refresh                                           | Check credentials, network, and feed health; a refused download logs its HTTP `status`; other assigned agencies still run |
+| Result         | Meaning                                                                 | Operator action                                                                                                                                                              |
+| -------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `skipped`      | Topology is still fresh                                                 | None                                                                                                                                                                         |
+| `needs-seed`   | The agency has no stored topology                                       | Run a targeted manual seed; automatic refresh does not fetch feeds or provision that partition                                                                               |
+| `unchanged`    | Matching archive/configuration hash or effectively identical projection | None; remote D1 receives zero writes, including no schema or metadata writes                                                                                                 |
+| `updated`      | The remote projection changed                                           | Review any moved-stop warnings; only changed rows and required metadata are written                                                                                          |
+| `refreshed`    | The self-hosted source completed its sync                               | Completion alone does not mean rows changed                                                                                                                                  |
+| Agency failure | That agency could not refresh                                           | Check credentials, network, and feed health; a refused download logs its HTTP `status`, and a failed Wrangler command a redacted `reason`; other assigned agencies still run |
 
 The remote CLI exits nonzero for invalid input, a cycle-level failure, or any failed agency. `needs-seed` is a warning, not a failure exit. Monitor both the exit status and the per-agency outcomes. Automatic retry is at the agency's next weekly opportunity, not the next daily cycle.
 

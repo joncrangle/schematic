@@ -4,6 +4,7 @@ import {
   createRemoteSeedSyncStore,
   formatWranglerFailure,
   renderSeedStatement,
+  wranglerFailure,
 } from "../../scripts/lib/remote-seed-store";
 import { assertSqlIdentifier } from "../../scripts/lib/gtfs-seeder-core";
 import {
@@ -279,4 +280,49 @@ it("keeps the tail of long Wrangler output with stderr first", () => {
   );
   expect(message.endsWith("END")).toBe(true);
   expect(message.length).toBeLessThan(4_100);
+});
+
+const jsonFailure = JSON.stringify({
+  error: {
+    text: "A request to the Cloudflare API failed.",
+    notes: [{ text: "Authentication error [code: 10000]" }],
+  },
+});
+
+it.each([
+  ["JSON error", jsonFailure, "noise", "failed. Authentication error [code: 10000]"],
+  [
+    "error block",
+    "",
+    "\u001b[31m✘ [ERROR] Import failed.\u001b[0m\n\n  Invalid access token [code: 9109]\n\nLogs were written to x",
+    "✘ [ERROR] Import failed. Invalid access token [code: 9109]",
+  ],
+  ["last stderr line", "", "first\nsocket hang up\n", "Wrangler exit 1: socket hang up"],
+])("gives a loggable reason from a %s", (_case, stdout, stderr, expected) => {
+  expect(wranglerFailure(1, stdout, stderr, {}).reason).toContain(expected);
+});
+
+it.each([
+  ["a known secret variable", "short-secret"],
+  ["a bearer header", "Bearer abc.def"],
+  ["a JWT", "eyJhbGciOi.eyJzdWIi.c2ln-bmF0"],
+  ["a hex run", "0123456789abcdef0123456789abcdef"],
+  ["an API token", "v1Jk_9aQx-Lm3TzR8pWc2NhY5bDf7GsK0eUoI4tA"],
+  ["a base64 run", "QWxhZGRpbjpvcGVu/c2VzYW1lMTIzNDU2Nzg5"],
+  ["an email address", "someone@example.com"],
+])("redacts %s from the reason", (_case, secret) => {
+  const { reason } = wranglerFailure(1, "", `rejected ${secret} by CLOUDFLARE_API_TOKEN`, {
+    CLOUDFLARE_API_TOKEN: "short-secret",
+  });
+
+  expect(reason).toContain("rejected");
+  expect(reason).toContain("by CLOUDFLARE_API_TOKEN");
+  expect(reason).not.toContain(secret.replace("Bearer ", ""));
+});
+
+it("caps the reason without cutting a secret in half", () => {
+  const { reason } = wranglerFailure(1, "", `${"word ".repeat(55)}${"a1".repeat(40)}`, {});
+
+  expect(reason).toHaveLength(300);
+  expect(reason).not.toContain("a1a1");
 });

@@ -98,14 +98,11 @@ jobs:
           bun-version: "1.4.2"
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
-      - name: Format check
-        run: bunx oxfmt --check src
+      # No oxfmt or oxlint here: the runner's CPU lacks AVX, so GitHub CI enforces them.
       - name: Check agent documentation links
         run: bun run docs:check
       - name: Check generated data attribution
         run: bun run attribution:check
-      - name: Lint
-        run: bun run lint
       - name: Typecheck
         run: bun run typecheck
       - name: Test
@@ -119,8 +116,8 @@ jobs:
           bun run build
       - name: Check Worker startup CPU
         env:
-          # Runners measure about 60 ms; 400 ms leaves wide headroom under Cloudflare's 1000 ms limit.
-          WORKER_STARTUP_BUDGET_MS: "400"
+          # The NAS CPU can't finish wrangler's 10 s profiling; GitHub CI runs the check.
+          SKIP_WORKER_STARTUP_CHECK: "true"
         run: bun run check:worker-startup
 
   alert-daemon:

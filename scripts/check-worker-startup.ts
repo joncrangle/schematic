@@ -92,7 +92,12 @@ function profileStartup(outfile: string): number {
   return activeMs;
 }
 
-export function runStartupCheck(): number {
+export function runStartupCheck(env: NodeJS.ProcessEnv = process.env): number {
+  // For hosts too slow for wrangler's fixed profiling timeout; Cloudflare still checks at upload.
+  if (env.SKIP_WORKER_STARTUP_CHECK === "true") {
+    console.log("check:worker-startup: skipped; SKIP_WORKER_STARTUP_CHECK is set.");
+    return 0;
+  }
   if (!existsSync(BUILT_WORKER)) {
     console.error(`check:worker-startup: ${BUILT_WORKER} is missing; run bun run build first.`);
     return 1;

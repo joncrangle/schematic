@@ -1,6 +1,8 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { stripVTControlCharacters } from "node:util";
+import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 import {
   SEED_TABLES,
   type SeedRow,
@@ -27,7 +29,7 @@ const runWrangler: RemoteSeedCommandRunner = async (args) => {
     new Response(proc.stderr).text(),
     proc.exited,
   ]);
-  if (exitCode !== 0) throw new Error(formatWranglerFailure(exitCode, stdout, stderr));
+  if (exitCode !== 0) throw wranglerFailure(exitCode, stdout, stderr);
   return stdout;
 };
 
@@ -44,6 +46,69 @@ export function formatWranglerFailure(exitCode: number, stdout: string, stderr: 
     return trimmed ? [`${name}:\n${trimmed.slice(-WRANGLER_OUTPUT_TAIL)}`] : [];
   });
   return [`Wrangler exited with code ${exitCode}`, ...sections].join("\n");
+}
+
+const REASON_LIMIT = 300;
+const SECRET_ENV_NAME = /TOKEN|SECRET|PASSWORD|KEY|ACCOUNT_ID|EMAIL|WRANGLER_CONFIG/i;
+
+/** Applied before truncation, so a cut cannot leave part of a secret unmatched. */
+function redact(text: string, env: NodeJS.ProcessEnv): string {
+  const known = Object.entries(env)
+    .flatMap(([name, value]) =>
+      SECRET_ENV_NAME.test(name) && value && value.length >= 8 ? [value] : [],
+    )
+    .sort((a, b) => b.length - a.length);
+  const mixed = (run: string) => /[a-z]/.test(run) && /[A-Z]/.test(run);
+  return known
+    .reduce((out, value) => out.replaceAll(value, "[redacted]"), text)
+    .replace(/Bearer\s+[^\s"',]+/gi, "Bearer [redacted]")
+    .replace(/eyJ[\w-]*\.[\w-]+\.[\w-]+/g, "[redacted]")
+    .replace(/\/\/[^/\s@]+@/g, "//[redacted]@")
+    .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "[redacted]")
+    .replace(/[0-9a-f]{16,}/gi, "[redacted]")
+    .replace(/[\w=+-]{24,}/g, (run) =>
+      /\d/.test(run) || (run.length >= 32 && mixed(run)) ? "[redacted]" : run,
+    )
+    .replace(/[A-Za-z0-9+/]{32,}={0,2}/g, (run) =>
+      /\d/.test(run) && mixed(run) ? "[redacted]" : run,
+    );
+}
+
+/** `--json` failures carry `error` on stdout; other commands print an `[ERROR]` block. */
+function failureDetail(stdout: string, stderr: string): string {
+  try {
+    const { error } = JSON.parse(stdout) as {
+      error?: { text?: string; notes?: { text?: string }[] };
+    };
+    // The note holds the cause, such as the authentication error code.
+    if (error?.text) return [error.text, ...(error.notes ?? []).map((note) => note.text)].join(" ");
+  } catch {
+    // Not JSON output.
+  }
+  const lines = (text: string) =>
+    stripVTControlCharacters(text)
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+  for (const stream of [lines(stderr), lines(stdout)]) {
+    const at = stream.findIndex((line) => line.includes("[ERROR]"));
+    // Wrangler's last stderr line is often only its log file path.
+    if (at >= 0) return stream.slice(at, at + 2).join(" ");
+  }
+  return lines(stderr).at(-1) ?? "";
+}
+
+export function wranglerFailure(
+  exitCode: number,
+  stdout: string,
+  stderr: string,
+  env: NodeJS.ProcessEnv = process.env,
+): RemoteCommandError {
+  const detail = redact(failureDetail(stdout, stderr), env).replace(/\s+/g, " ").trim();
+  return new RemoteCommandError({
+    message: formatWranglerFailure(exitCode, stdout, stderr),
+    reason: `Wrangler exit ${exitCode}${detail ? `: ${detail}` : ""}`.slice(0, REASON_LIMIT),
+  });
 }
 
 export function escapeSqlValue(value: unknown): string {
