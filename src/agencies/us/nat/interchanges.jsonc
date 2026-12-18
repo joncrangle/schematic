@@ -915,8 +915,38 @@
         "agencyId": "tri-rail",
         "stationName": "West Palm Beach",
         "stationId": "west-palm-beach"
+      },
+      {
+        "agencyId": "palm-tran",
+        "stationName": "West Palm Beach ITC",
+        "stationId": "west-palm-beach-itc",
+        "feedStopIds": [
+          "4500",
+          "602",
+          "60204",
+          "60205",
+          "60206",
+          "60207",
+          "60208",
+          "60209",
+          "60210",
+          "60212",
+          "60213",
+          "60214",
+          "60216"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "palm-tran": {
+        "dx": -74.9,
+        "dy": -28
+      },
+      "tri-rail": {
+        "dx": 72.75,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-via-albanyrensselaer",
@@ -1373,6 +1403,41 @@
     ]
   },
   {
+    "id": "amtrak-palm-tran-tri-rail-delraybeachamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Delray Beach Amtrak",
+        "feedStopIds": [
+          "DLB"
+        ]
+      },
+      {
+        "agencyId": "palm-tran",
+        "stationName": "Delray Beach Tri-Rail",
+        "stationId": "delray-tri-rail",
+        "feedStopIds": [
+          "706"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Delray Beach",
+        "stationId": "delray-beach"
+      }
+    ],
+    "badgeOffsets": {
+      "palm-tran": {
+        "dx": -68.9,
+        "dy": 0
+      },
+      "tri-rail": {
+        "dx": 72.75,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "amtrak-path-newark",
     "endpoints": [
       {
@@ -1469,23 +1534,6 @@
         "agencyId": "tri-rail",
         "stationName": "Deerfield Beach",
         "stationId": "deerfield-beach"
-      }
-    ]
-  },
-  {
-    "id": "amtrak-tri-rail-delraybeachamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Delray Beach Amtrak",
-        "feedStopIds": [
-          "DLB"
-        ]
-      },
-      {
-        "agencyId": "tri-rail",
-        "stationName": "Delray Beach",
-        "stationId": "delray-beach"
       }
     ]
   },
@@ -1922,6 +1970,92 @@
     }
   },
   {
+    "id": "flixbus-us-palm-tran-port-st-lucie-park-and-ride",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Port St Lucie (Park & Ride)",
+        "feedStopIds": [
+          "5f407240-445d-4931-a498-020a1a783d43"
+        ]
+      },
+      {
+        "agencyId": "palm-tran",
+        "stationName": "Gatlin Blvd at Jobs Express Park & Ride",
+        "feedStopIds": [
+          "9501"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-palm-tran-tri-rail-bocaratontri",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Boca Raton Tri-Rail",
+        "feedStopIds": [
+          "fea2ea10-5769-4c9b-8f64-6d05f009103e"
+        ]
+      },
+      {
+        "agencyId": "palm-tran",
+        "stationName": "Boca Raton Tri-Rail",
+        "stationId": "boca-tri-rail"
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Boca Raton",
+        "stationId": "boca-raton"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-rail": {
+        "dx": 72.75,
+        "dy": 0
+      },
+      "palm-tran": {
+        "dx": -68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-palm-tran-tri-rail-boyntonbeachtri",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Boynton Beach Tri-Rail",
+        "feedStopIds": [
+          "1d676406-1d18-4b9f-b648-bb478de4f1d4"
+        ]
+      },
+      {
+        "agencyId": "palm-tran",
+        "stationName": "Boynton Beach Tri-Rail",
+        "stationId": "boynton-tri-rail",
+        "feedStopIds": [
+          "679"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Boynton Beach",
+        "stationId": "boynton-beach"
+      }
+    ],
+    "badgeOffsets": {
+      "palm-tran": {
+        "dx": 68.9,
+        "dy": 0
+      },
+      "tri-rail": {
+        "dx": 72.75,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "flixbus-us-parta-sarta-akronmetrotransitcenter",
     "endpoints": [
       {
@@ -2029,40 +2163,6 @@
         "agencyId": "torrance-transit",
         "stationName": "Downtown Long Beach Station",
         "stationId": "long-beach"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-tri-rail-bocaraton",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Boca Raton Tri Rail Station",
-        "feedStopIds": [
-          "fea2ea10-5769-4c9b-8f64-6d05f009103e"
-        ]
-      },
-      {
-        "agencyId": "tri-rail",
-        "stationName": "Boca Raton",
-        "stationId": "boca-raton"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-tri-rail-boyntonbeach",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Boynton Beach Tri Rail Station",
-        "feedStopIds": [
-          "1d676406-1d18-4b9f-b648-bb478de4f1d4"
-        ]
-      },
-      {
-        "agencyId": "tri-rail",
-        "stationName": "Boynton Beach",
-        "stationId": "boynton-beach"
       }
     ]
   },

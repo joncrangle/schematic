@@ -1,4 +1,5 @@
 {
+  "boardingIdentityAgencyIds": ["palm-tran"],
   "hubs": [
     {
       "id": "mcat-psta-pinesva",

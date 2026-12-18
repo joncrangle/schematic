@@ -6,9 +6,25 @@
     "golden-empire-transit",
     "lynx",
     "rtd-denver",
-    "mta-flint"
+    "mta-flint",
+    "palm-tran"
   ],
   "hubs": [
+    {
+      "id": "flixbus-us-palm-tran-port-st-lucie-park-and-ride",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Port St Lucie (Park & Ride)",
+          "feedStopIds": ["5f407240-445d-4931-a498-020a1a783d43"]
+        },
+        {
+          "agencyId": "palm-tran",
+          "stationName": "Gatlin Blvd at Jobs Express Park & Ride",
+          "feedStopIds": ["9501"]
+        }
+      ]
+    },
     {
       "id": "amtrak-mta-flint-flint",
       "endpoints": [

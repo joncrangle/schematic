@@ -115,5 +115,58 @@
         ]
       }
     ]
+  },
+  {
+    "id": "palm-tran-tri-rail-lakeworthtri",
+    "endpoints": [
+      {
+        "agencyId": "palm-tran",
+        "stationName": "Lake Worth Tri-Rail",
+        "stationId": "lake-worth-tri-rail",
+        "feedStopIds": [
+          "5969"
+        ]
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Lake Worth Beach",
+        "stationId": "lake-worth-beach"
+      }
+    ],
+    "badgeOffsets": {
+      "palm-tran": {
+        "dx": 68.9,
+        "dy": -28
+      },
+      "tri-rail": {
+        "dx": 72.75,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "palm-tran-tri-rail-mangoniaparktri",
+    "endpoints": [
+      {
+        "agencyId": "palm-tran",
+        "stationName": "Mangonia Park Tri-Rail",
+        "stationId": "mangonia-park"
+      },
+      {
+        "agencyId": "tri-rail",
+        "stationName": "Mangonia Park",
+        "stationId": "mangonia-park"
+      }
+    ],
+    "badgeOffsets": {
+      "palm-tran": {
+        "dx": 68.9,
+        "dy": -28
+      },
+      "tri-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   }
 ]

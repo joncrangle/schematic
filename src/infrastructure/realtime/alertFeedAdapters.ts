@@ -43,6 +43,7 @@ import {
 import { normalizeVendorJsonAlerts } from "./vendorJsonAlerts";
 import { normalizeInfoPointPublicMessages } from "./infoPointPublicMessages";
 import { normalizeConnexionzServiceAlerts } from "./connexionzServiceAlerts";
+import { normalizeWordpressServiceChanges } from "./wordpressServiceChanges";
 import { decodeGenericJsonAlertFeed } from "./genericJsonAlertDecoder";
 import { decodeRssAlertFeed } from "./rssAlertDecoder";
 import { logger } from "~/infrastructure/logging/logger";
@@ -156,6 +157,8 @@ export interface AlertFeedContext {
     never
   >;
 }
+
+const WORDPRESS_REQUEST_TIMEOUT_MS = 8_000;
 
 /**
  * Slow feeds retry once per cycle on Workers: a board that failed is re-read
@@ -713,6 +716,34 @@ const jsonAdapter = (
         }).pipe(
           Effect.mapError((cause) => alertError(ctx, url, "Invalid InfoPoint messages", cause)),
         ),
+      source: url,
+    }).pipe(Effect.map((document) => document.feed));
+  }
+  if (source.parser === "wordpress-service-changes") {
+    return fetchOneAlertFeed(ctx, {
+      url,
+      auth: source.auth,
+      devProxyPrefix: source.devProxyPrefix,
+      // WordPress answers slowly enough to trip the default bound.
+      timeoutMs: WORDPRESS_REQUEST_TIMEOUT_MS,
+      format: "json",
+      validateCached: isJsonAlertDocument,
+      onResponse: applyJsonResponse,
+      onNotModified: reuseJsonResponse,
+      decode: (bytes) =>
+        Effect.gen(function* () {
+          const notices = yield* Effect.try(() =>
+            normalizeWordpressServiceChanges(JSON.parse(decodeAlertText(bytes)), {
+              timeZone: ctx.timeZone,
+              url: source.url,
+            }),
+          );
+          const feed = yield* decodeGenericJsonAlertFeed(notices.alerts, ctx.now(), {
+            language: source.language ?? ctx.agencyLocale ?? ctx.locale,
+            sourceScope: source.url,
+          });
+          return { feed, incomplete: notices.partial };
+        }).pipe(Effect.mapError((cause) => alertError(ctx, url, "Invalid service changes", cause))),
       source: url,
     }).pipe(Effect.map((document) => document.feed));
   }

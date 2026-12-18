@@ -131,6 +131,7 @@ pub fn spawn_pollers(
             | registry::ConfiguredParser::OpenCitiesNotices { .. }
             | registry::ConfiguredParser::RouteAccordionAlerts { .. }
             | registry::ConfiguredParser::DrupalAlertList
+            | registry::ConfiguredParser::WordpressServiceChanges { .. }
             | registry::ConfiguredParser::InfoPointPublicMessages { .. }
             | registry::ConfiguredParser::ConnexionzServiceAlerts { .. }
             | registry::ConfiguredParser::VendorJson { .. }
@@ -507,6 +508,14 @@ fn scrape_configured_feed(
             registry::ConfiguredParser::OpenCitiesNotices { time_zone } => {
                 crate::parsers::opencities_notices::scrape(&client, &feed.upstream_url, *time_zone)
                     .await
+            }
+            registry::ConfiguredParser::WordpressServiceChanges { time_zone } => {
+                crate::parsers::wordpress_service_changes::scrape(
+                    &client,
+                    &feed.upstream_url,
+                    *time_zone,
+                )
+                .await
             }
             registry::ConfiguredParser::DrupalAlertList => {
                 crate::parsers::drupal_alert_list::scrape(&client, &feed.upstream_url).await

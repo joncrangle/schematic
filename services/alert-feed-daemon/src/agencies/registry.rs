@@ -156,6 +156,7 @@ enum ParserKind {
     InfopointPublicMessages,
     ConnexionzServiceAlerts,
     DatedAlertParagraphs,
+    WordpressServiceChanges,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -265,6 +266,9 @@ pub enum ConfiguredParser {
         time_zone: Zone,
     },
     DrupalAlertList,
+    WordpressServiceChanges {
+        time_zone: Zone,
+    },
     InfoPointPublicMessages {
         time_zone: Zone,
         route_ids: std::collections::BTreeSet<String>,
@@ -523,6 +527,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::RouteAccordionAlerts
             | ParserKind::OpencitiesNotices
             | ParserKind::DrupalAlertList
+            | ParserKind::WordpressServiceChanges
             | ParserKind::AnyrideMessages
             | ParserKind::KeyedServiceNotices
             | ParserKind::BucketedTransitAlerts
@@ -550,6 +555,7 @@ pub fn parse_registry_config_with_secrets(
                                     | ParserKind::RouteStationAdvisories
                                     | ParserKind::RouteAlertCards
                                     | ParserKind::NewsFlashNotices
+                                    | ParserKind::WordpressServiceChanges
                                     | ParserKind::OpencitiesNotices
                                     | ParserKind::RouteAccordionAlerts
                                     | ParserKind::StopClosureTable
@@ -810,6 +816,16 @@ pub fn parse_registry_config_with_secrets(
                         }
                         ParserKind::ElementorAccordionNotices => {
                             ConfiguredParser::ElementorAccordionNotices
+                        }
+                        ParserKind::WordpressServiceChanges => {
+                            let zone = decode_required_option::<String>(
+                                feed.time_zone.0.as_ref(),
+                                "timeZone",
+                                &feed.id,
+                            )?;
+                            ConfiguredParser::WordpressServiceChanges {
+                                time_zone: Zone::from_str(&zone).map_err(|_| "invalid timeZone")?,
+                            }
                         }
                         ParserKind::NewsFlashNotices => {
                             let zone = decode_required_option::<String>(

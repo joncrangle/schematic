@@ -1,0 +1,302 @@
+{
+  "id": "palm-tran",
+  "name": "Palm Tran",
+  "shortName": "Palm Tran",
+  "serviceArea": "Palm Beach County, Florida",
+  "brandColor": "#0A375F",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 26.75934,
+      "maxLat": 26.97,
+      "minLon": -80.25,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.75814,
+      "maxLat": 26.75934,
+      "minLon": -80.25,
+      "maxLon": -80.07773
+    },
+    {
+      "minLat": 26.75814,
+      "maxLat": 26.75934,
+      "minLon": -80.07613,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.71345,
+      "maxLat": 26.75814,
+      "minLon": -80.25,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.71315,
+      "maxLat": 26.71345,
+      "minLon": -80.25,
+      "maxLon": -80.06294
+    },
+    {
+      "minLat": 26.71315,
+      "maxLat": 26.71345,
+      "minLon": -80.06214,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.61654,
+      "maxLat": 26.71315,
+      "minLon": -80.25,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.61574,
+      "maxLat": 26.61654,
+      "minLon": -80.25,
+      "maxLon": -80.06963
+    },
+    {
+      "minLat": 26.61574,
+      "maxLat": 26.61654,
+      "minLon": -80.06863,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.55458,
+      "maxLat": 26.61574,
+      "minLon": -80.25,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.55298,
+      "maxLat": 26.55458,
+      "minLon": -80.25,
+      "maxLon": -80.07139
+    },
+    {
+      "minLat": 26.55298,
+      "maxLat": 26.55458,
+      "minLon": -80.06979,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.45464,
+      "maxLat": 26.55298,
+      "minLon": -80.25,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.45384,
+      "maxLat": 26.45464,
+      "minLon": -80.25,
+      "maxLon": -80.09177
+    },
+    {
+      "minLat": 26.45384,
+      "maxLat": 26.45464,
+      "minLon": -80.09017,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.3929,
+      "maxLat": 26.45384,
+      "minLon": -80.25,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.3925,
+      "maxLat": 26.3929,
+      "minLon": -80.25,
+      "maxLon": -80.09963
+    },
+    {
+      "minLat": 26.3925,
+      "maxLat": 26.3929,
+      "minLon": -80.09843,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.325,
+      "maxLat": 26.3925,
+      "minLon": -80.25,
+      "maxLon": -80.02
+    },
+    {
+      "minLat": 26.6,
+      "maxLat": 26.85,
+      "minLon": -80.74,
+      "maxLon": -80.25
+    },
+    {
+      "minLat": 27.24,
+      "maxLat": 27.29,
+      "minLon": -80.44,
+      "maxLon": -80.39
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Palm Tran (Palm Beach County)",
+    "url": "https://www.palmtran.org/",
+    "license": "Data provided by Palm Tran (Palm Beach County). No published data licence or developer terms were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "West Palm Beach ITC",
+      "lat": 26.711561,
+      "lon": -80.062835
+    },
+    {
+      "name": "Mall at Wellington Green",
+      "lat": 26.644048,
+      "lon": -80.210278
+    },
+    {
+      "name": "Gardens Mall",
+      "lat": 26.848287,
+      "lon": -80.082156
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "43", "3", "62", "2", "31", "46", "94"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Palm Tran GTFS",
+        "url": "https://www.palmtran.org/feed/google_transit.zip",
+        "cacheFileName": "palm-tran-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0A375F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://infopoint.palmtran.org/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://infopoint.palmtran.org/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://infopoint.palmtran.org/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en"
+    },
+    {
+      "type": "json",
+      "parser": "wordpress-service-changes",
+      "url": "https://www.palmtran.org/wp-json/wp/v2/service-change?per_page=100",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "31", "43", "46", "62", "73"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "discontinued",
+            "eliminated",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "detour",
+            "reroute",
+            "out of service",
+            "removed from service",
+            "will not service",
+            "closed",
+            "closure"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "wordpress-service-changes"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}
