@@ -44,7 +44,7 @@
     "feeds": [
       {
         "name": "Fresno Area Express GTFS",
-        "url": "http://gis4u.fresno.gov/downloads/zip/fax_gtfs.zip",
+        "url": "https://gis4u.fresno.gov/downloads/zip/fax_gtfs.zip",
         "cacheFileName": "fresno-area-express-gtfs.zip"
       }
     ],
