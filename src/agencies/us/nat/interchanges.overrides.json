@@ -339,6 +339,10 @@
   ],
   "exclusions": [
     {
+      "left": { "agencyId": "amtrak", "stationName": "Norfolk" },
+      "right": { "agencyId": "hrt", "stationName": "Harbor Park", "stationId": "harbor-park" }
+    },
+    {
       "left": {
         "agencyId": "flixbus-us",
         "stationName": "Turlock (Sinclair)",
@@ -697,10 +701,6 @@
     {
       "agencyId": "flixbus-us",
       "stationName": "West Palm Beach Bus Station"
-    },
-    {
-      "agencyId": "flixbus-us",
-      "stationName": "Williamsburg Bus Stop"
     },
     {
       "agencyId": "flixbus-us",

@@ -771,6 +771,29 @@
       },
       "tripBuckets": 2
     },
+    "hrt": {
+      "sourceHash": "429924c2584cbbc1e0b5690ec72ee302bff9c3bdcf3a19935a491d9a26768c9a",
+      "generation": "5059566ce8793e994012519bd64ef8c783a771392086e000ab67722b6b78b48f",
+      "trips": {
+        "0": {
+          "hash": "948f9ffc0cd432499ea5d76d73454002fc66d0e4e3c5c04e1f8079e06d5b2167",
+          "bytes": 40542
+        },
+        "1": {
+          "hash": "e530b7d1af6bf89612c4c4c5316ab78ca5a86cb0b618a0f3e35dc091ea5fe155",
+          "bytes": 40606
+        },
+        "2": {
+          "hash": "3f48f8f37e112f38dd5214efc3d599faf159d7f5de170936c0ff6c6e1678772b",
+          "bytes": 40464
+        },
+        "3": {
+          "hash": "10f4e481e929ff7aab5e25e6a987dc426672c15344eafa56d8473c7cde191198",
+          "bytes": 40520
+        }
+      },
+      "tripBuckets": 4
+    },
     "iowa-city-transit": {
       "sourceHash": "8086564cf6a8072bef1db61db5cffe2f99d38fb84ed2060fdb22cccae13e7bd8",
       "generation": "aa329487a4dcf9b7f4c5260576622e4fb625e67223dabcc3179c5316069eaba8",
