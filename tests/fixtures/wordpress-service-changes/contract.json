@@ -30,12 +30,10 @@
             "stopScoped": false,
             "description": "Northbound trips leave 5 minutes earlier\n\nhttps://sample.test/service-change/1/",
             "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           }
         ],
-        "partial": false
+        "atCapacity": false
       }
     },
     {
@@ -68,15 +66,10 @@
             "stopScoped": false,
             "description": "Riders can transfer to Route 9 instead\n\nhttps://sample.test/service-change/2/",
             "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7",
-              "13",
-              "108",
-              "9"
-            ]
+            "routes": ["7", "13", "108", "9"]
           }
         ],
-        "partial": false
+        "atCapacity": false
       }
     },
     {
@@ -112,7 +105,7 @@
             "agencyWide": true
           }
         ],
-        "partial": false
+        "atCapacity": false
       }
     },
     {
@@ -149,7 +142,7 @@
             "agencyWide": true
           }
         ],
-        "partial": false
+        "atCapacity": false
       }
     },
     {
@@ -183,12 +176,10 @@
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/5/",
             "start_time": "2030-03-04T06:00:00.000Z",
             "expires_at": "2030-03-11T05:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           }
         ],
-        "partial": false
+        "atCapacity": false
       }
     },
     {
@@ -235,9 +226,7 @@
             "category": "wordpress-service-changes",
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/6/",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           },
           {
             "id": "service-change-7",
@@ -245,12 +234,10 @@
             "category": "wordpress-service-changes",
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/7/",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           }
         ],
-        "partial": true
+        "atCapacity": false
       }
     },
     {
@@ -282,13 +269,10 @@
             "category": "wordpress-service-changes",
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/8/",
-            "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           }
         ],
-        "partial": true
+        "atCapacity": false
       }
     },
     {
@@ -298,7 +282,7 @@
       "payload": [],
       "expected": {
         "alerts": [],
-        "partial": false
+        "atCapacity": false
       }
     },
     {
@@ -466,9 +450,7 @@
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/10/",
             "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           },
           {
             "id": "service-change-11",
@@ -477,9 +459,7 @@
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/11/",
             "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           },
           {
             "id": "service-change-12",
@@ -488,9 +468,7 @@
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/12/",
             "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           },
           {
             "id": "service-change-13",
@@ -499,9 +477,7 @@
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/13/",
             "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           },
           {
             "id": "service-change-14",
@@ -510,9 +486,7 @@
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/14/",
             "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           },
           {
             "id": "service-change-15",
@@ -521,9 +495,7 @@
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/15/",
             "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           },
           {
             "id": "service-change-16",
@@ -532,9 +504,7 @@
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/16/",
             "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           },
           {
             "id": "service-change-17",
@@ -543,9 +513,7 @@
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/17/",
             "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           },
           {
             "id": "service-change-18",
@@ -554,9 +522,7 @@
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/18/",
             "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           },
           {
             "id": "service-change-19",
@@ -565,12 +531,10 @@
             "stopScoped": false,
             "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/19/",
             "start_time": "2030-03-04T06:00:00.000Z",
-            "routes": [
-              "7"
-            ]
+            "routes": ["7"]
           }
         ],
-        "partial": true
+        "atCapacity": true
       }
     }
   ],
@@ -624,5 +588,30 @@
         }
       ]
     }
-  ]
+  ],
+  "fullPageRelay": {
+    "alerts": [
+      {
+        "id": "service-change-1",
+        "title": "Route 7: Trip times adjusted",
+        "category": "wordpress-service-changes",
+        "stopScoped": false,
+        "routes": ["7"]
+      }
+    ],
+    "document": {
+      "alerts": {
+        "short_term": [
+          {
+            "id": "service-change-1",
+            "title": "Route 7: Trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "routes": ["7"]
+          }
+        ]
+      },
+      "atCapacity": true
+    }
+  }
 }

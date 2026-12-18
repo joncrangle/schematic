@@ -749,7 +749,10 @@ const jsonAdapter = (
             language: source.language ?? ctx.agencyLocale ?? ctx.locale,
             sourceScope: source.url,
           });
-          return { feed, incomplete: notices.partial };
+          return {
+            feed: notices.atCapacity ? { ...feed, atCapacity: true } : feed,
+            incomplete: false,
+          };
         }).pipe(Effect.mapError((cause) => alertError(ctx, url, "Invalid service changes", cause))),
       source: url,
     }).pipe(Effect.map((document) => document.feed));

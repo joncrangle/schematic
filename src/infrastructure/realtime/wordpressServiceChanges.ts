@@ -34,16 +34,15 @@ export interface WordpressServiceChangeOptions {
 }
 
 /**
- * The first instant of a `YYYYMMDD` day, or of the day after it. Null for a blank
- * bound, undefined for a value that can't be read.
+ * The first instant of a `YYYYMMDD` day, or of the day after it. Undefined for a
+ * blank or unreadable value, which leaves that bound open.
  */
 function dayBoundary(
   value: string | null | undefined,
   timeZone: string,
   dayAfter: boolean,
-): number | null | undefined {
-  const text = value?.trim();
-  if (!text) return null;
+): number | undefined {
+  const text = value?.trim() ?? "";
   const match = /^(20\d{2})(\d{2})(\d{2})$/.exec(text);
   if (!match) return undefined;
   const [, year, month, day] = match.map(Number);
@@ -73,7 +72,8 @@ function postRoutes(title: string, description: string): string[] | undefined {
 
 /**
  * Reads a WordPress REST list of `service-change` posts into generic notices. An
- * unreadable document or post throws, so it can't pass for a shorter list.
+ * unreadable document or post throws, so it can't pass for a shorter list. A bad
+ * date only opens the notice's period, so it never makes the read incomplete.
  */
 export function normalizeWordpressServiceChanges(
   payload: unknown,
@@ -81,18 +81,15 @@ export function normalizeWordpressServiceChanges(
 ) {
   const posts = Schema.decodeUnknownSync(Posts)(payload);
   const pageSize = Number(new URL(options.url).searchParams.get("per_page") ?? DEFAULT_PAGE_SIZE);
-  // A full page may have more behind it.
-  let partial = !(posts.length < pageSize);
   const alerts = posts.map((post) => {
     const label = stripHtml(post.title.rendered).trim();
     const detail = stripHtml(post.acf.description).trim();
     const title = [label, detail.replaceAll("\n", " ")].filter(Boolean).join(": ");
     if (!title) throw new Error("Service change has no readable text");
-    const start = dayBoundary(post.acf.effective_date, options.timeZone, false);
-    const stated = dayBoundary(post.acf.service_change_expiration_date, options.timeZone, true);
-    const reversed = typeof start === "number" && typeof stated === "number" && stated <= start;
-    const end = reversed ? undefined : stated;
-    partial ||= reversed || start === undefined || stated === undefined;
+    let start = dayBoundary(post.acf.effective_date, options.timeZone, false);
+    let end = dayBoundary(post.acf.service_change_expiration_date, options.timeZone, true);
+    // Either date of a reversed period may be the typo, so neither bounds the notice.
+    if (start !== undefined && end !== undefined && end <= start) start = end = undefined;
     const description = [detail, post.link?.trim()].filter(Boolean).join("\n\n");
     const routes = postRoutes(label, detail);
     return {
@@ -100,11 +97,12 @@ export function normalizeWordpressServiceChanges(
       title,
       ...(description ? { description } : {}),
       category: WORDPRESS_SERVICE_CHANGES_CATEGORY,
-      ...(typeof start === "number" ? { start_time: new Date(start).toISOString() } : {}),
-      ...(typeof end === "number" ? { expires_at: new Date(end).toISOString() } : {}),
+      ...(start !== undefined ? { start_time: new Date(start).toISOString() } : {}),
+      ...(end !== undefined ? { expires_at: new Date(end).toISOString() } : {}),
       ...(routes ? { routes } : { affectsAllRoutes: true, agencyWide: true }),
       stopScoped: false,
     };
   });
-  return { alerts, partial };
+  // A full page may have more behind it.
+  return { alerts, atCapacity: !(posts.length < pageSize) };
 }
