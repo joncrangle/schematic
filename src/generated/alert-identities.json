@@ -2509,27 +2509,19 @@
       "tripBuckets": 1
     },
     "yrt": {
-      "sourceHash": "4beac07f8975ba67b7de588b2b1f178d37c6cd09ec2f60ca7bee0a200dd2578e",
-      "generation": "5d2ea0481c17d91439cfc6e237be11216cb8c1eadf1575f28da6241f80d4b081",
+      "sourceHash": "fcb5f7b8a87f86aa554cf69d0df15d6275d96121e5f54ea775c164cc6f7b3cfe",
+      "generation": "8ed02215cfc6c22755adda58d89ed1c1ac5852d9149443e8eaa9eddb365b7141",
       "trips": {
         "0": {
-          "hash": "8bdb777c83b0e324415f5a152e573bac1ce74e32b661dd9e44e7fb5dddbe202b",
-          "bytes": 34500
+          "hash": "53efb3ef2de86dce089b938604da69f4f83367ac13dc1bf2e35687db7e59596b",
+          "bytes": 50100
         },
         "1": {
-          "hash": "cb5166106de63217d2e915a230b146bf5b72e240bd4ab97a348f60c9737b49e8",
-          "bytes": 34462
-        },
-        "2": {
-          "hash": "228886d5665aa1553788bfcb287d1f6eaf35867b2c00f29131a00875b9ad5f0b",
-          "bytes": 34424
-        },
-        "3": {
-          "hash": "09305b92472761b5d6d1c7cee12624af4f5ce3de6e83c543ceda4affdcabccc9",
-          "bytes": 34518
+          "hash": "0d7b8a8a36068f7c33dde2b116668f1135ef680a485c57155b9d7c83f26e2ed3",
+          "bytes": 50026
         }
       },
-      "tripBuckets": 4
+      "tripBuckets": 2
     }
   }
 }

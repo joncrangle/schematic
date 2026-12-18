@@ -191,7 +191,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Williams Lake | [BC Transit Williams Lake](<https://www.bctransit.com/williams-lake/>) | BC Transit Open Data Terms of Use |
 | Winnipeg Transit | [Winnipeg Transit](<https://winnipegtransit.com>) | Open Data Commons Public Domain Dedication and Licence (PDDL) v1.0. API access requires a key and permits 100 requests per IP address per minute. |
 | Yellowknife Transit | [City of Yellowknife / PassioGO](<https://www.yellowknife.ca/transit/routes-and-schedules>) | No explicit reuse terms were found for the published transit data. |
-| York Region Transit | [York Region Open Data](<https://www.york.ca/open-data>) | Open Data Licence Agreement |
+| York Region Transit | [York Region Transit Open Data](<https://www.yrt.ca/about-yrt/open-data/>) | YRT Open Data Licence Agreement |
 
 Source links and licence labels are declared in each registered agency's `manifest.attribution`. Consult the linked source for its full terms.
 
