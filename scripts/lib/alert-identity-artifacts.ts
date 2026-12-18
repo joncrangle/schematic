@@ -17,10 +17,66 @@ import {
   type ScopeArtifact,
   type TripArtifact,
 } from "~/infrastructure/alerts/alertIdentityArtifacts";
+import { MAX_SCHEDULE_ASSET_BYTES } from "~/infrastructure/gtfs/schedules/artifacts";
 
 type ArtifactReferenceTripBuckets = NonNullable<
   AlertIdentityCatalog["agencies"][string]["tripBuckets"]
 >;
+
+/** Splits an agency's trip identities into a given number of partitions. */
+function tripPartitioner(agencyId: string, topology: GtfsTopology) {
+  const identities = new Map<string, [string, number]>();
+  for (const row of topology.route_direction_trips ?? []) {
+    const route = String(row.route_id),
+      direction = Number(row.direction_id);
+    const ids: unknown = JSON.parse(String(row.trip_ids));
+    if (!Array.isArray(ids) || !ids.every((id) => typeof id === "string" && id.length > 0))
+      throw new Error("Invalid trip identities");
+    for (const id of ids) {
+      const old = identities.get(id);
+      if (old && (old[0] !== route || old[1] !== direction))
+        throw new Error(`Ambiguous trip identity in ${agencyId}`);
+      identities.set(id, [route, direction]);
+    }
+  }
+  return (count: number) => {
+    const buckets = new Map<number, Map<string, [string, number, string[]]>>();
+    for (const [id, [route, direction]] of identities) {
+      const bucket = alertTripBucket(id, count),
+        byGroup = buckets.get(bucket) ?? new Map<string, [string, number, string[]]>();
+      const key = JSON.stringify([route, direction]);
+      const entry = byGroup.get(key) ?? [route, direction, []];
+      entry[2].push(id);
+      byGroup.set(key, entry);
+      buckets.set(bucket, byGroup);
+    }
+    return [...buckets]
+      .sort(([a], [b]) => a - b)
+      .map(([bucket, byGroup]): TripArtifact => ({
+        version: 1,
+        agencyId,
+        bucket,
+        groups: [...byGroup]
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([, entry]) => [entry[0], entry[1], entry[2].sort()]),
+      }));
+  };
+}
+
+/** The fewest partitions that keep each small, or fewer and larger ones to stay within `max`. */
+function tripBucketCount(partition: ReturnType<typeof tripPartitioner>, max: number): number {
+  const fits = (count: number, bytes: number) =>
+    partition(count).every((part) => Buffer.byteLength(JSON.stringify(part)) < bytes);
+  let count = 1;
+  while (count < ALERT_IDENTITY_BUCKETS && !fits(count, ALERT_TRIP_TARGET_BYTES)) count *= 2;
+  while (count > max && count > 1 && fits(count / 2, MAX_SCHEDULE_ASSET_BYTES)) count /= 2;
+  return count;
+}
+
+/** The fewest trip partitions an agency can publish, so its schedule packs know what is left. */
+export function minAlertTripBuckets(agencyId: string, topology: GtfsTopology): number {
+  return tripBucketCount(tripPartitioner(agencyId, topology), 1);
+}
 
 export function compileAlertIdentityArtifacts(
   agencyId: string,
@@ -28,6 +84,8 @@ export function compileAlertIdentityArtifacts(
   needs: { scope: boolean; trips: boolean },
   /** Fixes the trip partition count, as published before it adapted to an agency's size. */
   tripBuckets?: ArtifactReferenceTripBuckets,
+  /** Most partitions the agency's read budget leaves; larger ones are used to stay within it. */
+  maxTripBuckets: number = ALERT_IDENTITY_BUCKETS,
 ) {
   const files = new Map<string, string>();
   const write = (
@@ -77,52 +135,8 @@ export function compileAlertIdentityArtifacts(
     });
   }
   if (needs.trips) {
-    const identities = new Map<string, [string, number]>();
-    for (const row of topology.route_direction_trips ?? []) {
-      const route = String(row.route_id),
-        direction = Number(row.direction_id);
-      const ids: unknown = JSON.parse(String(row.trip_ids));
-      if (!Array.isArray(ids) || !ids.every((id) => typeof id === "string" && id.length > 0))
-        throw new Error("Invalid trip identities");
-      for (const id of ids) {
-        const old = identities.get(id);
-        if (old && (old[0] !== route || old[1] !== direction))
-          throw new Error(`Ambiguous trip identity in ${agencyId}`);
-        identities.set(id, [route, direction]);
-      }
-    }
-    // The fewest partitions that keep each small, so one lookup reads as few assets as it can.
-    const partition = (count: number) => {
-      const buckets = new Map<number, Map<string, [string, number, string[]]>>();
-      for (const [id, [route, direction]] of identities) {
-        const bucket = alertTripBucket(id, count),
-          byGroup = buckets.get(bucket) ?? new Map<string, [string, number, string[]]>();
-        const key = JSON.stringify([route, direction]);
-        const entry = byGroup.get(key) ?? [route, direction, []];
-        entry[2].push(id);
-        byGroup.set(key, entry);
-        buckets.set(bucket, byGroup);
-      }
-      return [...buckets]
-        .sort(([a], [b]) => a - b)
-        .map(([bucket, byGroup]): TripArtifact => ({
-          version: 1,
-          agencyId,
-          bucket,
-          groups: [...byGroup]
-            .sort(([a], [b]) => a.localeCompare(b))
-            .map(([, entry]) => [entry[0], entry[1], entry[2].sort()]),
-        }));
-    };
-    let count: number = tripBuckets ?? 1;
-    while (
-      !tripBuckets &&
-      count < ALERT_IDENTITY_BUCKETS &&
-      partition(count).some(
-        (part) => Buffer.byteLength(JSON.stringify(part)) > ALERT_TRIP_TARGET_BYTES,
-      )
-    )
-      count *= 2;
+    const partition = tripPartitioner(agencyId, topology);
+    const count = tripBuckets ?? tripBucketCount(partition, maxTripBuckets);
     reference.trips = Object.fromEntries(
       partition(count).map((part) => [String(part.bucket), write(part.bucket, part)]),
     );
@@ -138,11 +152,14 @@ export function writeAlertIdentityArtifacts(options: {
   needs: { scope: boolean; trips: boolean };
   publicDir: string;
   catalog: AlertIdentityCatalog;
+  maxTripBuckets?: number;
 }): AlertIdentityCatalog {
   const { reference, files } = compileAlertIdentityArtifacts(
     options.agencyId,
     options.topology,
     options.needs,
+    undefined,
+    options.maxTripBuckets,
   );
   for (const [path, contents] of files) {
     const target = join(options.publicDir, path.slice(1));

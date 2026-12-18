@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import * as Effect from "effect/Effect";
 import { gtfsZip } from "../helpers/gtfsArchive";
-import { compileGtfsSchedules } from "~/infrastructure/gtfs/schedules/compile";
+import { compileGtfsSchedules, pruneEndedService } from "~/infrastructure/gtfs/schedules/compile";
 import { createStaticScheduleResolver } from "~/infrastructure/gtfs/schedules/resolve";
 import { createVersionedAssetCache } from "~/infrastructure/staticAssets/versionedAssetCache";
 import { scheduledStopKey } from "~/domain/surface/scheduledStopTimes";
@@ -1174,4 +1174,53 @@ it("lists a route's calls at requested stops, marking a loop's first departure a
       boardable: false,
     },
   ]);
+});
+
+it("grows packs toward the byte limit only while there are more than may be read", async () => {
+  const compiled = await compileGtfsSchedules([gtfsZip(largeBoard(40, 40).files)]);
+  const options = { targetBytes: 4 * 1024, maxBytes: 64 * 1024 };
+  const preferred = buildSchedulePacks("sample", compiled, options);
+  expect(preferred.packs.length).toBeGreaterThan(4);
+
+  const bounded = buildSchedulePacks("sample", compiled, { ...options, maxPacks: 4 });
+
+  expect(bounded.packs.length).toBeLessThanOrEqual(4);
+  expect(Math.max(...bounded.packs.map((pack) => pack.bytes))).toBeLessThanOrEqual(64 * 1024);
+  expect(Object.keys(bounded.routes)).toEqual(Object.keys(preferred.routes));
+});
+
+/** One route and trip per service id, on calendars that end where each row says. */
+function datedBoard(ends: Record<string, string>, exceptions = "") {
+  const ids = Object.keys(ends);
+  return gtfsZip({
+    ...files,
+    "routes.txt": `route_id,route_type\n${ids.map((id) => `${id},3`).join("\n")}\n`,
+    "trips.txt": `route_id,service_id,trip_id\n${ids.map((id) => `${id},${id},${id}`).join("\n")}\n`,
+    "stop_times.txt": `trip_id,stop_id,stop_sequence,arrival_time,departure_time\n${ids.map((id) => `${id},P,1,08:00:00,08:00:00`).join("\n")}\n`,
+    "calendar.txt": `service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n${ids
+      .filter((id) => ends[id])
+      .map((id) => `${id},1,1,1,1,1,1,1,20260101,${ends[id]}`)
+      .join("\n")}\n`,
+    "calendar_dates.txt": `service_id,date,exception_type\n${exceptions}`,
+  });
+}
+const NIGHT_RUN = Date.parse("2026-12-18T04:00:00Z");
+
+it("drops service that has ended and keeps what can still run", async () => {
+  const compiled = await compileGtfsSchedules([
+    datedBoard(
+      { ended: "20261215", lastNight: "20261216", later: "20270613", extra: "", spent: "" },
+      "extra,20270101,1\nspent,20261201,1\n",
+    ),
+  ]);
+
+  const current = pruneEndedService(compiled, NIGHT_RUN);
+
+  expect([...current.keys()]).toEqual(["extra", "lastNight", "later"]);
+});
+
+it("keeps a wholly ended board so that its expiry is still reported", async () => {
+  const compiled = await compileGtfsSchedules([datedBoard({ ended: "20261201" })]);
+
+  expect([...pruneEndedService(compiled, NIGHT_RUN).keys()]).toEqual(["ended"]);
 });

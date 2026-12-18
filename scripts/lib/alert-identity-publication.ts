@@ -66,7 +66,12 @@ export function createAlertIdentityPublisher(options: {
   }
   return {
     readCatalog,
-    generate(agencyId: string, topology: GtfsTopology, sourceHash: string): void {
+    generate(
+      agencyId: string,
+      topology: GtfsTopology,
+      sourceHash: string,
+      maxTripBuckets?: number,
+    ): void {
       const needs = options.needsForAgency(agencyId);
       if (!needs) throw new Error(`Unknown agency ${agencyId}`);
       const catalog = readCatalog();
@@ -79,6 +84,7 @@ export function createAlertIdentityPublisher(options: {
               needs,
               publicDir: options.publicDir,
               catalog,
+              maxTripBuckets,
             })
           : catalog,
         agencyId,

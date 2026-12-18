@@ -11,11 +11,17 @@ import {
 import { dirname, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import * as Schema from "effect/Schema";
-import { compileGtfsSchedules, compileRouteAliases } from "~/infrastructure/gtfs/schedules/compile";
+import {
+  compileGtfsSchedules,
+  compileRouteAliases,
+  pruneEndedService,
+} from "~/infrastructure/gtfs/schedules/compile";
 import {
   ScheduleCatalogSchema,
   SchedulePackSchema,
   scheduleAssetPath,
+  MAX_NEW_PACK_READS,
+  MAX_REFRESH_ASSET_READS,
   MAX_SCHEDULE_ASSET_BYTES,
   publishedServiceDates,
   type CompiledRoute,
@@ -37,9 +43,14 @@ export async function publishSchedules(options: {
   catalogFile: string;
   publicDir: string;
   eligible: (id: string) => boolean;
+  minTripReads?: number;
+  now?: number;
 }) {
-  const compiled = await compileGtfsSchedules(options.archives, options.identities, options.scope);
-  await publishCompiledSchedules({
+  const compiled = pruneEndedService(
+    await compileGtfsSchedules(options.archives, options.identities, options.scope),
+    options.now ?? Date.now(),
+  );
+  return publishCompiledSchedules({
     ...options,
     compiled,
     routeAliases: await compileRouteAliases(
@@ -51,7 +62,7 @@ export async function publishSchedules(options: {
   });
 }
 
-/** Packs compiled routes and publishes them with their catalog entry. */
+/** Packs compiled routes, publishes them with their catalog entry, and returns the pack count. */
 export async function publishCompiledSchedules(options: {
   agencyId: string;
   sourceHash: string;
@@ -60,9 +71,12 @@ export async function publishCompiledSchedules(options: {
   catalogFile: string;
   publicDir: string;
   eligible: (id: string) => boolean;
-}) {
+  /** Reads the alert trip partitions cannot do without, which the packs must leave free. */
+  minTripReads?: number;
+}): Promise<number> {
   const { packs, routes } = buildSchedulePacks(options.agencyId, options.compiled, {
     maxBytes: MAX_SCHEDULE_ASSET_BYTES,
+    maxPacks: Math.min(MAX_NEW_PACK_READS, MAX_REFRESH_ASSET_READS - (options.minTripReads ?? 0)),
   });
   for (const pack of packs) {
     Schema.decodeUnknownSync(SchedulePackSchema)(JSON.parse(pack.text));
@@ -103,6 +117,7 @@ export async function publishCompiledSchedules(options: {
   writeFileSync(options.catalogFile + ".tmp", JSON.stringify(catalog, null, 2) + "\n");
   renameSync(options.catalogFile + ".tmp", options.catalogFile);
   for (const file of unreferencedScheduleFiles(options.publicDir, catalog)) unlinkSync(file);
+  return packs.length;
 }
 
 /** Packs are named by their content hash. */

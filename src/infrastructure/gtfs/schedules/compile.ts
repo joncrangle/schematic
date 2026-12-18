@@ -3,7 +3,9 @@ import type { FeedIdentity } from "../feedIdentity";
 import { gtfsRouteScope, gtfsTopologyRouteId, type GtfsRouteScope } from "../routeScope";
 import type { GtfsProjectionConfig } from "../config";
 import {
+  dateId,
   gtfsSeconds,
+  publishedServiceDates,
   type CompiledRoute,
   type ScheduleVariant,
   type ServiceCalendar,
@@ -172,4 +174,34 @@ export async function compileGtfsSchedules(
     }
   }
   return new Map([...routes].sort(([a], [b]) => a.localeCompare(b)));
+}
+
+/** Days an ended calendar is kept, covering local dates behind UTC and trips running past midnight. */
+const ENDED_SERVICE_MARGIN_MS = 2 * 86400000;
+
+/** Drops trips that can no longer run. A wholly ended board stays, so its expiry is still reported. */
+export function pruneEndedService(
+  compiled: ReadonlyMap<string, CompiledRoute>,
+  now: number,
+): ReadonlyMap<string, CompiledRoute> {
+  const cutoff = dateId(new Date(now - ENDED_SERVICE_MARGIN_MS));
+  const current = new Map<string, CompiledRoute>();
+  for (const [route, { services, trips }] of compiled) {
+    const live = new Set(
+      Object.keys(services).filter(
+        (id) => (publishedServiceDates([services[id]!])?.to ?? "") >= cutoff,
+      ),
+    );
+    const kept = Object.entries(trips).flatMap(([id, variants]) => {
+      const running = variants.filter((variant) => live.has(variant.service));
+      return running.length ? [[id, running] as const] : [];
+    });
+    if (!kept.length) continue;
+    const used = new Set(kept.flatMap(([, variants]) => variants.map((v) => v.service)));
+    current.set(route, {
+      services: Object.fromEntries([...used].map((id) => [id, services[id]!])),
+      trips: Object.fromEntries(kept),
+    });
+  }
+  return current.size ? current : compiled;
 }

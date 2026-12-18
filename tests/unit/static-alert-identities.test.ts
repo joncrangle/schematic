@@ -1,7 +1,10 @@
 import { alertIdentityNeeds } from "../../scripts/generate-alert-identities";
 import { expect, it, vi } from "vitest";
 import * as Effect from "effect/Effect";
-import { compileAlertIdentityArtifacts } from "../../scripts/lib/alert-identity-artifacts";
+import {
+  compileAlertIdentityArtifacts,
+  minAlertTripBuckets,
+} from "../../scripts/lib/alert-identity-artifacts";
 import { createStaticAlertIdentityResolver } from "~/infrastructure/alerts/staticAlertIdentities";
 import {
   ALERT_TRIP_TARGET_BYTES,
@@ -365,6 +368,23 @@ it("still resolves an agency published under the earlier thirty-two partitions",
   const trips = await Effect.runPromise(resolve("sample").getRoutesForTrips(ids));
   expect(trips.size).toBe(ids.length);
   expect(read.mock.calls.length).toBeGreaterThan(8);
+});
+it("uses fewer, larger trip partitions when the read budget leaves less room", () => {
+  const { topology: large } = largeTopology(12_000);
+  const counts = [32, 2, 1].map((max) => {
+    const { reference } = compileAlertIdentityArtifacts(
+      "sample",
+      large,
+      { scope: false, trips: true },
+      undefined,
+      max,
+    );
+    return reference.tripBuckets;
+  });
+
+  // One partition would pass the asset byte limit, so two is as few as this agency takes.
+  expect(counts).toEqual([8, 2, 2]);
+  expect(minAlertTripBuckets("sample", large)).toBe(2);
 });
 it.each([1, 2, 4, 8, 16, 32])(
   "files each trip under %s partitions where the thirty-two way split would, modulo that count",

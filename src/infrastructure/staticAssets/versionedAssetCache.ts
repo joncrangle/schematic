@@ -1,5 +1,6 @@
 import { MAX_STATIC_ASSET_BYTES, type VersionedAssetReference } from "./versionedAssetReference";
-const MAX_CACHE_BYTES = 8 * 1024 * 1024;
+/** Assets past this evict each other, so one refresh must never need more. */
+export const MAX_ASSET_CACHE_BYTES = 8 * 1024 * 1024;
 const READ_TIMEOUT_MS = 5_000;
 
 export function createVersionedAssetCache(options: {
@@ -133,7 +134,7 @@ export function createVersionedAssetCache(options: {
     const promise = Promise.race([operation, deadline])
       .then((value) => {
         if (inflight.get(path)?.promise === promise) {
-          while (cache.size >= 128 || cacheBytes + ref.bytes > MAX_CACHE_BYTES) {
+          while (cache.size >= 128 || cacheBytes + ref.bytes > MAX_ASSET_CACHE_BYTES) {
             const key = cache.keys().next().value!;
             cacheBytes -= cache.get(key)!.bytes;
             cache.delete(key);

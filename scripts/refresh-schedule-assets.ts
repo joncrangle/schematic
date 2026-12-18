@@ -28,14 +28,20 @@ import { GtfsArchiveError } from "~/infrastructure/gtfs/archive";
 import { findFeedSourceError } from "~/infrastructure/gtfs/download";
 import { hashGtfsArchives, projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import {
+  MAX_REFRESH_ASSET_READS,
   publishedServiceDates,
   readsStaticSchedules,
   ScheduleCatalogSchema,
   type ScheduleCatalog,
 } from "~/infrastructure/gtfs/schedules/artifacts";
-import { compileGtfsSchedules, compileRouteAliases } from "~/infrastructure/gtfs/schedules/compile";
+import {
+  compileGtfsSchedules,
+  compileRouteAliases,
+  pruneEndedService,
+} from "~/infrastructure/gtfs/schedules/compile";
 import { lastServiceDate, serviceExpiry } from "~/infrastructure/gtfs/serviceExpiry";
 import { alertIdentityNeeds, verifyAlertIdentityAgency } from "./generate-alert-identities";
+import { minAlertTripBuckets } from "./lib/alert-identity-artifacts";
 import { createAlertIdentityPublisher } from "./lib/alert-identity-publication";
 import {
   deriveAgencySeedConfig,
@@ -201,13 +207,14 @@ export async function refreshScheduleAssets(
           const services = [...compiled.values()].flatMap((route) => Object.values(route.services));
           if (!publishedServiceDates(services))
             throw new GtfsArchiveError({ reason: "feed publishes no service dates" });
+          const current = pruneEndedService(compiled, now);
           const routeAliases = await compileRouteAliases(
             buffers,
             config.feedIdentities,
             config.routeIdField,
-            new Set(compiled.keys()),
+            new Set(current.keys()),
           );
-          schedules = { compiled, routeAliases };
+          schedules = { compiled: current, routeAliases };
         }
         const last = schedules ? undefined : await lastServiceDate(buffers, config);
         parsed = { sourceHash, topology, schedules, last };
@@ -217,16 +224,28 @@ export async function refreshScheduleAssets(
       }
       const restore = snapshotAgency(options.root, config.id);
       try {
-        if (parsed.topology) identities.generate(config.id, parsed.topology, parsed.sourceHash);
-        if (parsed.schedules)
-          await publishCompiledSchedules({
-            agencyId: config.id,
-            sourceHash: parsed.sourceHash,
-            ...parsed.schedules,
-            catalogFile,
-            publicDir,
-            eligible: readsSchedules,
-          });
+        // Packs go first: the alert trip partitions take whatever reads they leave.
+        const packs = parsed.schedules
+          ? await publishCompiledSchedules({
+              agencyId: config.id,
+              sourceHash: parsed.sourceHash,
+              ...parsed.schedules,
+              catalogFile,
+              publicDir,
+              eligible: readsSchedules,
+              minTripReads:
+                needs.trips && parsed.topology
+                  ? minAlertTripBuckets(config.id, parsed.topology)
+                  : 0,
+            })
+          : undefined;
+        if (parsed.topology)
+          identities.generate(
+            config.id,
+            parsed.topology,
+            parsed.sourceHash,
+            packs === undefined ? undefined : MAX_REFRESH_ASSET_READS - packs,
+          );
         verifyAgency(config.id);
         if (parsed.last) lastDates.set(config.id, parsed.last);
       } catch (error) {
