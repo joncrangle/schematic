@@ -9,6 +9,8 @@ import {
 
 /** A pack aims under this size, so a refresh that reads a few stays small to decode. */
 export const SCHEDULE_PACK_TARGET_BYTES = 256 * 1024;
+/** How much the target grows per attempt when an agency needs more packs than it may read. */
+const SCHEDULE_PACK_TARGET_STEP_BYTES = 16 * 1024;
 
 /** Each time as seconds after the one before it, the first after the base, and null when missing. */
 function encodeTimes(calls: ScheduleVariant["calls"]): {
@@ -116,12 +118,11 @@ export interface PublishedPack {
 }
 
 /** Packs routes in order, starting a new pack at the target; an oversized route splits into trip buckets. */
-export function buildSchedulePacks(
+function packRoutes(
   agencyId: string,
   compiled: ReadonlyMap<string, CompiledRoute>,
-  options: { targetBytes?: number; maxBytes: number } = { maxBytes: Infinity },
+  target: number,
 ): { packs: PublishedPack[]; routes: Record<string, number[]> } {
-  const target = options.targetBytes ?? SCHEDULE_PACK_TARGET_BYTES;
   const items: { item: PackItem; size: number }[] = [];
   for (const [route, data] of [...compiled].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     for (let count = 1; ; count *= 2) {
@@ -150,15 +151,35 @@ export function buildSchedulePacks(
   const packs = groups.map((group, index) => {
     const data = encodePack(agencyId, group);
     const text = JSON.stringify(data);
-    const bytes = Buffer.byteLength(text);
-    if (bytes > options.maxBytes) throw new Error("Static schedule pack exceeds its byte limit");
     for (const item of group) (routes[item.route] ??= [])[item.bucket] = index;
     return {
       text,
-      bytes,
+      bytes: Buffer.byteLength(text),
       hash: createHash("sha256").update(text).digest("hex"),
       calendars: data.calendars,
     };
   });
   return { packs, routes };
+}
+
+/** Packs at the preferred size, growing toward `maxBytes` only while there are more than `maxPacks`. */
+export function buildSchedulePacks(
+  agencyId: string,
+  compiled: ReadonlyMap<string, CompiledRoute>,
+  options: { targetBytes?: number; maxBytes: number; maxPacks?: number } = { maxBytes: Infinity },
+): { packs: PublishedPack[]; routes: Record<string, number[]> } {
+  const { maxBytes, maxPacks = Infinity } = options;
+  const fits = ({ packs }: { packs: PublishedPack[] }) =>
+    packs.every((pack) => pack.bytes <= maxBytes);
+  let target = options.targetBytes ?? SCHEDULE_PACK_TARGET_BYTES;
+  let built = packRoutes(agencyId, compiled, target);
+  if (!fits(built)) throw new Error("Static schedule pack exceeds its byte limit");
+  while (built.packs.length > maxPacks && target < maxBytes) {
+    target = Math.min(maxBytes, target + SCHEDULE_PACK_TARGET_STEP_BYTES);
+    const larger = packRoutes(agencyId, compiled, target);
+    // Shared tables can push a combined pack just past the sum of its parts.
+    if (!fits(larger)) break;
+    built = larger;
+  }
+  return built;
 }

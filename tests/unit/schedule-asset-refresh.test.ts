@@ -8,6 +8,7 @@ import {
   refreshExitCode,
   refreshScheduleAssets,
 } from "../../scripts/refresh-schedule-assets";
+import { MAX_REFRESH_ASSET_READS } from "~/infrastructure/gtfs/schedules/artifacts";
 import { makeTestProvider } from "../helpers/agency-fixtures";
 import { gtfsZip } from "../helpers/gtfsArchive";
 
@@ -158,9 +159,19 @@ function manyTrips(count: number, width: number, calls: number): Uint8Array {
   });
 }
 
+it("fits a large agency's packs and trip partitions within one refresh's reads", async () => {
+  // At the preferred sizes this feed needs thirty-two trip partitions beside its packs.
+  const result = await refresh({ timetabled: manyTrips(2000, 800, 1) });
+
+  expect(result.agencies.find((a) => a.agencyId === "timetabled")?.heldBack).toBeUndefined();
+  const { packs } = JSON.parse(catalog("gtfs-schedules.json")).agencies.timetabled;
+  const { tripBuckets } = JSON.parse(catalog("alert-identities.json")).agencies.timetabled;
+  expect(packs.length + tripBuckets).toBeLessThanOrEqual(MAX_REFRESH_ASSET_READS);
+});
+
 it.each([
   ["a trip too large for one pack", manyTrips(1, 1, 30_000), "Static trip cannot fit"],
-  ["more assets than one refresh may read", manyTrips(2000, 800, 1), "read budget"],
+  ["more assets than one refresh may read", manyTrips(9000, 800, 1), "read budget"],
 ])("holds back an agency with %s and publishes the rest", async (_, oversized, expected) => {
   await refresh(both("20261220"));
   const before = committed("timetabled");
@@ -179,4 +190,5 @@ it.each([
   expect(held).toContain(expected);
   expect(held).toContain("calendar ends 2026-12-20");
   expect(held).not.toContain("identified");
-});
+  // The oversized feeds are megabytes, which takes a loaded runner past the default timeout.
+}, 30_000);

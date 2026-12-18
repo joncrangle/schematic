@@ -17,6 +17,7 @@ import {
   type ScheduleCatalog,
   type ServiceCalendar,
 } from "~/infrastructure/gtfs/schedules/artifacts";
+import { MAX_ASSET_CACHE_BYTES } from "~/infrastructure/staticAssets/versionedAssetCache";
 
 /** Throws unless one agency's published packs are complete, valid, and within budget. */
 export function verifyScheduleAgency(
@@ -37,6 +38,12 @@ export function verifyScheduleAgency(
   if (entry.packs.length + tripReads > MAX_REFRESH_ASSET_READS)
     throw new Error(
       `Schedule and trip assets for ${agency} exceed one refresh's read budget: ${entry.packs.length} schedule packs + ${tripReads} alert trip partitions = ${entry.packs.length + tripReads}, budget ${MAX_REFRESH_ASSET_READS}`,
+    );
+  const assets = [...entry.packs, ...Object.values(alertTrips?.trips ?? {})];
+  const bytes = assets.reduce((sum, ref) => sum + ref.bytes, 0);
+  if (bytes > MAX_ASSET_CACHE_BYTES)
+    throw new Error(
+      `Schedule and trip assets for ${agency} exceed the asset cache: ${bytes} bytes, limit ${MAX_ASSET_CACHE_BYTES}`,
     );
   for (const rawIds of Object.values(entry.routeAliases ?? {}))
     if (!rawIds.every((id) => Object.hasOwn(entry.routes, id)))

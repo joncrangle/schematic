@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { allProviders, getAgencyById } from "~/agencies";
 import type { AgencyProvider } from "~/agencies/types";
@@ -13,6 +13,7 @@ import {
   type AlertIdentityCatalog,
 } from "~/infrastructure/alerts/alertIdentityArtifacts";
 import * as Schema from "effect/Schema";
+import { MAX_REFRESH_ASSET_READS } from "~/infrastructure/gtfs/schedules/artifacts";
 import { createAlertIdentityPublisher } from "./lib/alert-identity-publication";
 import type { GtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 
@@ -51,7 +52,8 @@ export function alertIdentityNeeds(
   };
 }
 const catalogFile = resolve("src/generated/alert-identities.json"),
-  publicDir = resolve("public");
+  publicDir = resolve("public"),
+  scheduleCatalogFile = resolve("src/generated/gtfs-schedules.json");
 const publisher = createAlertIdentityPublisher({
   catalogFile,
   publicDir,
@@ -152,7 +154,16 @@ async function generateFromSqlite(agencyIds: readonly string[]) {
           )
           .all(agencyId),
       } as GtfsTopology;
-      generateAgencyAlertIdentities(agencyId, topology, meta.feed_hash);
+      // Leave the reads the agency's published schedule packs already take.
+      const packs = existsSync(scheduleCatalogFile)
+        ? JSON.parse(readFileSync(scheduleCatalogFile, "utf8")).agencies[agencyId]?.packs.length
+        : undefined;
+      generateAgencyAlertIdentities(
+        agencyId,
+        topology,
+        meta.feed_hash,
+        packs === undefined ? undefined : MAX_REFRESH_ASSET_READS - packs,
+      );
     }
   } finally {
     db.close();

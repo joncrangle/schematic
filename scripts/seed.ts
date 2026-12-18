@@ -2,7 +2,8 @@
 import { buildZenbusIndex, buildZenbusStopCodeMap } from "../src/infrastructure/gtfs/zenbusArchive";
 import { findHiddenLoopOrigins } from "./lib/agency-warnings";
 import { pruneObsoleteSchedules, publishSchedules } from "./lib/schedule-publication";
-import { generateAgencyAlertIdentities } from "./generate-alert-identities";
+import { alertIdentityNeeds, generateAgencyAlertIdentities } from "./generate-alert-identities";
+import { minAlertTripBuckets } from "./lib/alert-identity-artifacts";
 import { readSeedFeedHash } from "./lib/gtfs-seeder-core";
 /**
  * Unified multi-agency GTFS seeder CLI with mini-TUI.
@@ -79,7 +80,10 @@ import {
   terminalDisplayName,
 } from "~/infrastructure/gtfs/ferrySailingLegIndex";
 import { projectGtfsTopology, type GtfsTopology } from "~/infrastructure/gtfs/staticTopology";
-import { readsStaticSchedules } from "~/infrastructure/gtfs/schedules/artifacts";
+import {
+  MAX_REFRESH_ASSET_READS,
+  readsStaticSchedules,
+} from "~/infrastructure/gtfs/schedules/artifacts";
 import {
   EmptyGtfsEntryError,
   processArchiveCsv,
@@ -468,13 +472,13 @@ async function seedAgencyTargets(
     sqlitePath = await seedAgencySqlite(config, zipBuffers, undefined, topology);
     const sourceHash = readSeedFeedHash(sqlitePath, config.id);
     if (!sourceHash) throw new Error("Seeded GTFS hash missing");
-    generateAgencyAlertIdentities(config.id, topology, sourceHash);
     const eligibleForSchedules = (id: string) =>
       allProviders()
         .find((candidate) => candidate.manifest.id === id)
         ?.realtime?.feeds.some(readsStaticSchedules) ?? false;
-    if (provider?.realtime?.feeds.some(readsStaticSchedules))
-      await publishSchedules({
+    let maxTripBuckets: number | undefined;
+    if (provider?.realtime?.feeds.some(readsStaticSchedules)) {
+      const packs = await publishSchedules({
         agencyId: config.id,
         sourceHash,
         archives: zipBuffers,
@@ -483,13 +487,18 @@ async function seedAgencyTargets(
         catalogFile: resolve("src/generated/gtfs-schedules.json"),
         publicDir: resolve("public"),
         eligible: eligibleForSchedules,
+        minTripReads: alertIdentityNeeds(provider).trips
+          ? minAlertTripBuckets(config.id, topology)
+          : 0,
       });
-    else
+      maxTripBuckets = MAX_REFRESH_ASSET_READS - packs;
+    } else
       pruneObsoleteSchedules({
         catalogFile: resolve("src/generated/gtfs-schedules.json"),
         publicDir: resolve("public"),
         eligible: eligibleForSchedules,
       });
+    generateAgencyAlertIdentities(config.id, topology, sourceHash, maxTripBuckets);
   }
 
   if (dbTarget === "d1" || dbTarget === "both") {

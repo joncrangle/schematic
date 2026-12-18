@@ -15,12 +15,14 @@ resolution, and trip-only alert selectors.
 
 Trip identities are split by a hash of the trip id into 1 to 32 partitions,
 recorded as `tripBuckets`. Seeding picks the fewest that keep each under 64 KB,
-and stops at 32 for an agency too large for that. A lookup reads one
+and stops at 32 for an agency too large for that. An agency whose
+[schedule packs](#static-schedule-assets) would not fit beside them in one
+refresh's reads gets fewer, larger partitions, none over 384 KB. A lookup reads one
 asset per partition it touches, and each read is a platform subrequest, so a
 feed that names most of an agency's trips reads them all. Few partitions keep
 that cheap; [static schedule packs](#static-schedule-assets) share the same
 budget, and `deploy:check` fails an agency whose packs and trip partitions
-together pass what a cold refresh may read (32).
+together pass what a cold refresh may read (32), or the 8 MB asset cache.
 
 To rebuild them from an already seeded local SQLite database without downloading
 feeds or contacting D1, run `bun run alerts:index`. Use `--agency=<id>` to update
@@ -316,6 +318,10 @@ splits by trip into a power-of-two number of buckets, each packed like any other
 Packs aim at 256 KB and never pass 384 KB, so a whole agency is a handful of
 assets, not one per route.
 
+Publication leaves out trips whose calendar ended more than a day or two ago, so
+a feed that still lists a past board does not spend reads on it. A feed whose
+calendars have all ended is published whole, so its expiry is still reported.
+
 That count is what a request pays. Each asset read is a platform subrequest, as
 is every upstream fetch and cache operation, and a Workers Free invocation allows
 50 of them. D1 queries are counted apart. A refresh that judges a whole board
@@ -323,7 +329,9 @@ reads each pack once, so the cost is the agency's pack count, not its route
 count. `deploy:check` fails an agency with more packs than one lookup may read
 cold (24), or whose packs and
 [alert trip partitions](#alert-identity-artifacts) together pass 32, which
-leaves the rest of the budget to feeds and caching. These reads
+leaves the rest of the budget to feeds and caching. Publication fits both inside
+that: the trip partitions shrink in number first, and packs grow toward 384 KB
+only if that is not enough. These reads
 use the same bounded cache and read permits as alert identity assets and never
 query D1.
 
