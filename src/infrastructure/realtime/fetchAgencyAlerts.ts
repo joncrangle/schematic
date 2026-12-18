@@ -299,10 +299,12 @@ export function fetchAgencyAlerts(
         result.value.atCapacity !== true &&
         (result.value.droppedEntities ?? 0) === 0,
     );
+    // The source answered but not in full, as against giving no current answer.
     const isPartialOnly = (result: (typeof results)[number]) =>
       result.status === "fulfilled" &&
       result.source.coverage !== "partial" &&
-      readsPartially(result.value);
+      result.value.partial === true &&
+      result.value.stale !== true;
     const unread = results.filter(
       (result) =>
         (result.status === "rejected" || result.value.stale === true || isPartialOnly(result)) &&
@@ -319,18 +321,17 @@ export function fetchAgencyAlerts(
         isPartialOnly(result) &&
         result.value.alerts.length === 0 &&
         readsEmptyAsStale(result.source));
-    // So do that silence and a partly read source, but only beside a source whose notices can push.
+    // That silence also only leaves a gap, but only beside a source that can push or read in full.
     const canPush = results.some(
       (result) =>
         result.status === "fulfilled" &&
         result.source.coverage !== "partial" &&
-        !isPartialOnly(result) &&
-        !holdsNothing(result),
+        !holdsNothing(result) &&
+        !(isPartialOnly(result) && result.value.alerts.length === 0),
     );
     const emptyGaps = canPush ? unread.filter(holdsNothing) : [];
-    const partlyRead = canPush
-      ? unread.filter((result) => isPartialOnly(result) && !holdsNothing(result))
-      : [];
+    // A partly read source holds no push back, so what it did read still pushes.
+    const partlyRead = unread.filter((result) => isPartialOnly(result) && !holdsNothing(result));
     const readFailed =
       missingRequiredSource ||
       stopScopeUnresolved ||
@@ -355,6 +356,7 @@ export function fetchAgencyAlerts(
     const absenceProvable =
       !droppedEntities &&
       emptyGaps.length === 0 &&
+      partlyRead.length === 0 &&
       supplements.every(
         ({ source }) => "retireWhileFailed" in source && source.retireWhileFailed === true,
       );
@@ -402,15 +404,9 @@ export function fetchAgencyAlerts(
   });
 }
 
-/** The source answered but not in full, as against giving no current answer. */
-function readsPartially(feed: DecodedFeed): boolean {
-  return feed.partial === true && feed.stale !== true;
-}
-
-/** Declared partial coverage, or a partial read of this one response. */
+/** The manifest alone decides this, whatever the upstream document claims. */
 function markSourceCoverage(feed: DecodedFeed, source: AlertSource, now: number): DecodedFeed {
-  const partialSourceOnly =
-    source.coverage === "partial" || readsPartially(feed) ? true : undefined;
+  const partialSourceOnly = source.coverage === "partial" ? true : undefined;
   return {
     ...feed,
     alerts: advisoryBoardNotices(feed.alerts, source, now).map((alert) => ({

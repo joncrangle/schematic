@@ -148,31 +148,42 @@ function deliver(sources: readonly AlertSource[], reads: readonly Read[]) {
   );
 }
 
-describe("a source read partly beside another source", () => {
-  it("shows its notices without pushing them, while the other source's still push", async () => {
-    const [partly, whole] = await deliver(
-      [feed, board],
-      [
-        { entities: [closure], board: advisories(["Lift works"], 1) },
-        { entities: [closure], board: advisories(["Lift works"]) },
-      ],
-    );
+describe("a partly read source", () => {
+  const partly = advisories(["Lift works"], 1);
+  const whole = advisories(["Lift works"]);
 
-    expect(partly).toEqual({
-      pushed: ["closure"],
-      cleared: 0,
-      freshness: "stale",
-      partialRead: true,
-      listed: ["Lift works", "No service on Quarry Road"],
-    });
-    expect(whole).toMatchObject({ pushed: ["Lift works"], freshness: "live" });
+  it.each([
+    ["alone", [board], { board: partly }, ["Lift works"]],
+    [
+      "beside a source read in full",
+      [feed, board],
+      { entities: [closure], board: partly },
+      ["Lift works", "closure"],
+    ],
+    [
+      "beside only an empty message list",
+      [board, messages],
+      { board: partly, messages: [] },
+      ["Lift works"],
+    ],
+  ])("pushes what it read once across recurring reads when %s", async (_, sources, read, ids) => {
+    const complete = { ...read, board: whole };
+    const ticks = await deliver(sources, [read, read, complete, read]);
+
+    expect(ticks[0]).toMatchObject({ freshness: "stale", partialRead: true });
+    expect(ticks.map(({ pushed, cleared }) => [[...pushed].sort(), cleared])).toEqual([
+      [ids, 0],
+      [[], 0],
+      [[], 0],
+      [[], 0],
+    ]);
   });
 
   it("sends no all-clear from either source until every source reads in full", async () => {
     const ticks = await deliver(
       [feed, board],
       [
-        { entities: [closure], board: advisories(["Lift works"]) },
+        { entities: [closure], board: whole },
         { board: advisories([], 1) },
         { board: advisories([]) },
       ],
@@ -181,15 +192,16 @@ describe("a source read partly beside another source", () => {
     expect(ticks.map(({ cleared }) => cleared)).toEqual([0, 0, 2]);
   });
 
-  it("lets a notice gone for an hour of partial reads push again", async () => {
-    const partly = advisories([], 1);
+  it("retires nothing however long its partial reads last", async () => {
+    const unread = advisories([], 1);
     const ticks = await deliver(
       [feed, board],
       [
-        { entities: [closure], board: partly },
-        { board: partly, minute: 1 },
-        { board: partly, minute: 62 },
-        { entities: [closure], board: partly, minute: 63 },
+        { entities: [closure], board: unread },
+        { board: unread, minute: 1 },
+        { board: unread, minute: 62 },
+        { entities: [closure], board: unread, minute: 63 },
+        { board: advisories([]), minute: 64 },
       ],
     );
 
@@ -197,24 +209,28 @@ describe("a source read partly beside another source", () => {
       [["closure"], 0],
       [[], 0],
       [[], 0],
-      [["closure"], 0],
+      [[], 0],
+      [[], 1],
     ]);
   });
 
-  it.each([
-    ["alone", [board], { board: advisories(["Lift works"], 1) }],
-    [
-      "beside only an empty message list",
-      [board, messages],
-      { board: advisories(["Lift works"], 1), messages: [] },
-    ],
-    [
-      "serving a relayed last good copy",
+  it("stays display-only when it declares partial coverage", async () => {
+    const [tick] = await deliver(
+      [feed, { ...board, coverage: "partial" }],
+      [{ entities: [closure], board: partly }],
+    );
+
+    expect(tick).toMatchObject({
+      pushed: ["closure"],
+      listed: ["Lift works", "No service on Quarry Road"],
+    });
+  });
+
+  it("holds every push when it serves a relayed last good copy", async () => {
+    const ticks = await deliver(
       [feed, board],
-      { entities: [closure], board: advisories(["Lift works"]), relayedStale: true },
-    ],
-  ])("holds every push when the source is %s", async (_case, sources, read) => {
-    const ticks = await deliver(sources, [read]);
+      [{ entities: [closure], board: whole, relayedStale: true }],
+    );
 
     expect(ticks).toMatchObject([
       { pushed: [], cleared: 0, freshness: "stale", partialRead: false },

@@ -91,12 +91,21 @@ describe("a declared Connexionz service alert source", () => {
     });
   });
 
-  it("widens a routed notice and reads stale when the static routes cannot be read", async () => {
-    expect(await snapshot(listing("LP"))).toMatchObject({
-      freshness: "stale",
-      alerts: [{ scope: "network" }],
-    });
-  });
+  it.each([
+    ["the static routes cannot be read", listing("LP"), undefined],
+    ["its date cannot be read", board([{ Title: "Detour", Duration: "until soon" }]), ["LP"]],
+  ])(
+    "keeps a notice systemwide or open-ended, and reads live, when %s",
+    async (_, body, seeded) => {
+      const result = await snapshot(body, seeded);
+
+      expect(result).toMatchObject({
+        freshness: "live",
+        alerts: [{ scope: "network", lifecycle: "active" }],
+      });
+      expect(result.alerts[0]?.endsAt).toBeUndefined();
+    },
+  );
 
   it("never reads an empty board as all clear", async () => {
     expect(await snapshot(board([]))).toMatchObject({ freshness: "stale", alerts: [] });

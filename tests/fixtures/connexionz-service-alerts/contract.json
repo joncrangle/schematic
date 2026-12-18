@@ -173,7 +173,7 @@
       "routeIds": ["LP", "X2"]
     },
     {
-      "name": "an unrecognized duration keeps the notice open and marks the read partial",
+      "name": "an unrecognized duration keeps the notice open",
       "projectTag": 7,
       "timeZone": "America/Los_Angeles",
       "payload": {
@@ -207,12 +207,12 @@
             "agencyWide": true
           }
         ],
-        "partial": true
+        "partial": false
       },
       "routeIds": ["LP", "X2"]
     },
     {
-      "name": "an impossible date keeps the notice open and marks the read partial",
+      "name": "an impossible date keeps the notice open",
       "projectTag": 7,
       "timeZone": "America/Los_Angeles",
       "payload": {
@@ -246,7 +246,7 @@
             "agencyWide": true
           }
         ],
-        "partial": true
+        "partial": false
       },
       "routeIds": ["LP", "X2"]
     },
@@ -375,7 +375,7 @@
       "routeIds": ["LP", "X2"]
     },
     {
-      "name": "a list with an unreadable route is systemwide and partial",
+      "name": "a list with an unreadable route is systemwide",
       "projectTag": 7,
       "timeZone": "America/Los_Angeles",
       "payload": {
@@ -416,7 +416,7 @@
             "agencyWide": true
           }
         ],
-        "partial": true
+        "partial": false
       },
       "routeIds": ["LP", "X2"]
     },
@@ -712,7 +712,7 @@
       }
     },
     {
-      "name": "an end past the last representable day keeps the notice open and marks the read partial",
+      "name": "an end past the last representable day keeps the notice open",
       "projectTag": 7,
       "timeZone": "America/Los_Angeles",
       "routeIds": ["LP", "X2"],
@@ -752,11 +752,11 @@
             "agencyWide": true
           }
         ],
-        "partial": true
+        "partial": false
       }
     },
     {
-      "name": "an end at a skipped midnight keeps the notice open and marks the read partial",
+      "name": "an end at a skipped midnight keeps the notice open",
       "projectTag": 7,
       "timeZone": "America/Santiago",
       "routeIds": ["LP", "X2"],
@@ -796,7 +796,7 @@
             "agencyWide": true
           }
         ],
-        "partial": true
+        "partial": false
       }
     }
   ],

@@ -53,17 +53,15 @@ an hour's absence, and a repeat pushes again. No all-clear is sent. It requires
 complete would lose all-clears to so short a window.
 
 A parser can also mark one response partial, when it could not read all the
-source publishes. Beside a source that read in full and can push, Core treats
-that response as partial coverage: the source's notices display but don't push,
-the others' notices still push, and no all-clear is sent. As under partial
-coverage, a notice absent from such reads for an hour retires without one. With
-no such source beside it, the read is stale and nothing pushes or changes. An
-empty `infopoint-public-messages` or `connexionz-service-alerts` list instead
-acts as an empty [`emptyIsStale`](#gtfs-rt-sources) feed, so nothing retires. A
-stale response is not partial and holds every push: a failed page, an old board,
-a proxy's `Warning` for a last good copy, which is how a daemon serves its
-partial reads, or an `emptyIsStale` feed read empty with nothing to push beside
-it.
+source publishes. Unlike declared partial coverage, what it did read still
+pushes, as do the other sources, with the usual dedupe. The response sends no
+all-clear and retires nothing, so a notice that ends and returns between
+complete reads does not push again. An empty `infopoint-public-messages` or
+`connexionz-service-alerts` list instead acts as an empty
+[`emptyIsStale`](#gtfs-rt-sources) feed. A stale response is not partial and
+holds every push: a failed page, an old board, a proxy's `Warning` for a last
+good copy, which is how a daemon serves its partial reads, or an `emptyIsStale`
+feed read empty with nothing to push beside it.
 
 ### Authoritative sources
 
@@ -121,8 +119,9 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
   nothing recovers or retires until the feed lists a notice again. A notice
   published again after such a read pushes again, as it does after an empty board
   from `emptyIsStale` sources alone, except on
-  [station rows](../agents/notifications.md). With only partial-coverage or partly
-  read sources beside it, the read is stale and nothing pushes or changes.
+  [station rows](../agents/notifications.md). With only partial-coverage sources,
+  or sources that read nothing, beside it, the read is stale and nothing pushes or
+  changes.
   A cleanly read [authoritative](#authoritative-sources) source beside it excuses
   the empty read instead.
 - **`entityList: true`** for a bare JSON array of PascalCase alert entities with
@@ -371,11 +370,10 @@ else, so `projectTag` is required:
 
 `Title` is the title and `Detail` the body. `Routes.Items` scopes a notice to its
 route numbers when every one is a static route ID. A notice listing none, or any
-route the static feed lacks, is systemwide, as is one with an unreadable route,
-which also reads the board stale. So does a routed notice while the static routes
-can't be read. A `Duration` of `until M/D/YYYY` ends
+route the static feed lacks, is systemwide, as is one with an unreadable route
+and every routed notice while the static routes can't be read. A `Duration` of `until M/D/YYYY` ends
 the notice after that day in the agency timezone. `until further notice` leaves
-it open, and any other wording leaves it open and reads the board stale. Wording
+it open, as does any other wording. Wording
 never narrows a notice to a route or station.
 
 A project with no notices reads stale, never clear: no verified capture shows how

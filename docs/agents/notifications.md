@@ -752,14 +752,14 @@ changes whether or when an all-clear is sent.
 
 Recovery requires a complete live snapshot. A partial read means coverage is
 incomplete: a source declares `coverage: "partial"`, a parser marked one
-response `partial` beside a source that read in full, a feed dropped malformed
+response `partial`, a feed dropped malformed
 entities, a `drupal-alert-list` page held content it could not read whole, a
 source declaring `partialOnFailure` failed, or an `emptyIsStale` feed read empty
 beside a source that read in full and does not declare `coverage: "partial"`, unless
 an `authoritative` source read cleanly beside it. Every other source answered.
 The app shows it as stale. The snapshot also carries `partialRead`, and the evaluator
-sends and records its active severe alerts from complete sources with the normal
-dedupe. It logs `partial-read-no-recovery` and sends no recovery or all-clear.
+sends and records its active severe alerts, except those of declared partial
+sources, with the normal dedupe. It logs `partial-read-no-recovery` and sends no recovery or all-clear.
 
 A partial read with an empty `emptyIsStale` feed, or an empty InfoPoint or
 Connexionz message list, carries `emptyBoard`. The other
@@ -769,26 +769,26 @@ notice. It holds each delivered row, station rows aside, whose incident is not
 listed severe, so a notice published again pushes again and its row keeps the
 all-clear. A row pushed from the other source therefore waits for a complete
 read, which needs the empty feed to list a notice, however long that takes.
-Beside only partial-coverage or partly read sources, an empty feed leaves the
-read stale.
+Beside only partial-coverage sources, or sources that read nothing, an empty
+feed leaves the read stale.
 
 Notices from a source declaring `coverage: "partial"` are display-only, because
-such sources may rate every notice severe, news posts included. So are those of
-a source whose parser marked this response `partial`. They carry
-`partialSourceOnly` and skip as `partial-source`. A source that only dropped
+such sources may rate every notice severe, news posts included. They carry
+`partialSourceOnly` and skip as `partial-source`. A parser marking one response
+`partial` is not declared coverage: what it read pushes. A source that only dropped
 entities still pushes its readable severe alerts, and so does a merged alert
 with any copy from a complete source.
 
-A snapshot carries `partialCoverage` when a declared or partly read source is
-the only gap in an otherwise answered read, or every failed source declares
+A snapshot carries `partialCoverage` when a declared partial source is the only
+gap in an otherwise answered read, or every failed source declares
 `retireWhileFailed`. An agency with a declared partial source never reads
 complete, so it sends no all-clear. Its rows are retired instead: `absent_since`
 marks the first such read in which neither the incident key nor the upstream ID
 appears among active severe alerts, partial-source copies included. A later such
 read at least an hour after that marks the row `cleared_silent`, and a
 recurrence pushes again. A sighting or a complete live snapshot resets the
-marker. Stale reads and temporarily partial reads, such as dropped entities or a
-failed source without that option, change no markers and retire nothing. Only
+marker. Stale reads and temporarily partial reads, such as dropped entities, a
+parser's `partial` or a failed source without that option, change no markers and retire nothing. Only
 these transitions write markers. A scheduled cycle runs this bookkeeping after
 every agency has dispatched, with whatever query budget remains. A partial read
 with no severe alert and no ongoing notice from a source that can push reads
@@ -802,8 +802,7 @@ Any other incomplete read is stale: `snapshot-not-live` means no sends or ledger
 changes. Causes include a failed or unprovisioned source or advisory page
 without `partialOnFailure`, a proxy's `Warning` for a last good copy, an
 outdated board, an empty feed that should never be empty with no source beside it
-that can push and no `authoritative` source that read cleanly, and partial output from a source that does not declare partial
-coverage with no source beside it that read in full. Check for these when the
+that can push and no `authoritative` source that read cleanly. Check for these when the
 app has alerts but the evaluator suppresses the snapshot.
 
 The one ledger change on a stale read is an empty board from `emptyIsStale`
