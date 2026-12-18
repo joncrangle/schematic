@@ -2506,10 +2506,9 @@ export const GenericDecodedFeedSchema = Schema.Struct({
   /**
    * Set when a source was read incompletely — a paginated crawl lost a page — so
    * the alerts below are everything that survived, not everything published.
-   * Carried on the feed rather than raised as a failure, because a partial read
-   * is still worth showing; `fetchAgencyAlerts` turns it into the same stale
-   * freshness a rejected source produces, which is what stops a half-read board
-   * from presenting itself as complete.
+   * Carried on the feed rather than raised as a failure, because what was read
+   * still shows and pushes; `fetchAgencyAlerts` reads it stale with no
+   * all-clear, so a half-read board never presents itself as complete.
    */
   partial: Schema.optional(Schema.Boolean),
   /**

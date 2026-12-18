@@ -53,22 +53,10 @@ fn text<'a>(message: &'a Map<String, Value>, key: &str) -> Result<&'a str, io::E
     }
 }
 
-enum Bound {
-    At(i64),
-    Open,
-    Unreadable,
-}
-
 /// The first instant of the published calendar day, or of the day after it.
-fn day_boundary(value: Option<&Value>, zone: Zone, day_after: bool) -> Bound {
-    match value {
-        None | Some(Value::Null) => Bound::Open,
-        Some(value) => stated_day(value, zone, day_after).unwrap_or(Bound::Unreadable),
-    }
-}
-
-fn stated_day(value: &Value, zone: Zone, day_after: bool) -> Option<Bound> {
-    let found = DOTNET_DATE.captures(value.as_str()?)?;
+/// `None` for a bound left open or a value that can't be read.
+fn day_boundary(value: Option<&Value>, zone: Zone, day_after: bool) -> Option<i64> {
+    let found = DOTNET_DATE.captures(value?.as_str()?)?;
     let epoch: i64 = found[1].parse().ok()?;
     let (hours, minutes): (i64, i64) = (found[3].parse().ok()?, found[4].parse().ok()?);
     if hours > 14 || minutes > 59 {
@@ -78,7 +66,7 @@ fn stated_day(value: &Value, zone: Zone, day_after: bool) -> Option<Bound> {
     let local = DateTime::from_timestamp_millis(epoch + sign * (hours * 60 + minutes) * 60_000)?;
     // .NET's minimum and maximum dates, shifted by an offset, stand for no bound.
     if matches!(local.year(), 0 | 1 | 9999 | 10_000) {
-        return Some(Bound::Open);
+        return None;
     }
     if !(2000..9999).contains(&local.year()) {
         return None;
@@ -89,7 +77,7 @@ fn stated_day(value: &Value, zone: Zone, day_after: bool) -> Option<Bound> {
     }
     zone.from_local_datetime(&date.and_hms_opt(0, 0, 0)?)
         .earliest()
-        .map(|instant| Bound::At(instant.timestamp_millis()))
+        .map(|instant| instant.timestamp_millis())
 }
 
 fn rfc3339(millis: i64) -> Result<String, io::Error> {
@@ -120,7 +108,7 @@ pub fn normalize(
 ) -> Result<(Value, bool), io::Error> {
     let messages = payload.as_array().ok_or_else(invalid)?;
     // No capture shows how a quiet board answers, so an empty list never proves one.
-    let mut partial = messages.is_empty();
+    let partial = messages.is_empty();
     let mut seen: BTreeMap<String, usize> = BTreeMap::new();
     let mut alerts = Vec::new();
     for message in messages {
@@ -166,14 +154,12 @@ pub fn normalize(
             .filter(|part| !part.is_empty())
             .collect::<Vec<_>>()
             .join("\n\n");
-        let start = day_boundary(message.get("FromDate"), zone, false);
-        let end = day_boundary(message.get("ToDate"), zone, true);
-        let reversed = matches!((&start, &end), (Bound::At(start), Bound::At(end)) if end <= start);
-        let unreadable =
-            reversed || matches!(start, Bound::Unreadable) || matches!(end, Bound::Unreadable);
+        let mut start = day_boundary(message.get("FromDate"), zone, false);
+        let mut end = day_boundary(message.get("ToDate"), zone, true);
+        if matches!((start, end), (Some(start), Some(end)) if end <= start) {
+            (start, end) = (None, None);
+        }
         let routes = mapped_routes(listed, route_ids);
-        // Without static routes, a routed notice is wider than published until a later read.
-        partial |= unreadable || (route_ids.is_none() && !listed.is_empty());
         // Messages select no stops, so wording never bounds one to a station.
         let mut alert = json!({"id": id, "title": title, "stopScoped": false});
         if !description.is_empty() {
@@ -182,14 +168,10 @@ pub fn normalize(
         if let Some(effect) = message.get("Effect").and_then(integer) {
             alert["effect"] = json!(effect);
         }
-        if let Bound::At(start) = start
-            && !reversed
-        {
+        if let Some(start) = start {
             alert["start_time"] = json!(rfc3339(start)?);
         }
-        if let Bound::At(end) = end
-            && !reversed
-        {
+        if let Some(end) = end {
             alert["expires_at"] = json!(rfc3339(end)?);
         }
         match routes {

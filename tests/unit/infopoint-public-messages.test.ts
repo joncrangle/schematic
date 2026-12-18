@@ -106,15 +106,22 @@ describe("InfoPoint public messages", () => {
     expect(snapshot.alerts).toMatchObject([{ severity: "severe", kind: "suspension" }]);
   });
 
-  it("keeps notices systemwide and stale when static routes can't be read", async () => {
-    const snapshot = await read(board([message(1)]), {
-      getSourceAgencyScope: () => Effect.fail(new Error("Static asset unavailable")),
-    });
+  it.each([
+    [
+      "static routes can't be read",
+      {},
+      { getSourceAgencyScope: () => Effect.fail(new Error("Static asset unavailable")) },
+    ],
+    ["a date can't be read", { ToDate: "soon" }, {}],
+  ])(
+    "keeps a notice systemwide or open-ended, and reads live, when %s",
+    async (_, bad, options) => {
+      const snapshot = await read(board([message(1, bad)]), options);
 
-    expect(snapshot.freshness).toBe("stale");
-    expect(snapshot.partialRead).toBeUndefined();
-    expect(snapshot.alerts).toMatchObject([{ id: "1", scope: "network" }]);
-  });
+      expect(snapshot.freshness).toBe("live");
+      expect(snapshot.alerts).toMatchObject([{ id: "1", lifecycle: "active" }]);
+    },
+  );
 
   it("never reads an empty list as a clear board", async () => {
     const snapshot = await read(board([]));

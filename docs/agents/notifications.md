@@ -751,33 +751,37 @@ all-clear, so no wording announces a second severe disruption. The wording never
 changes whether or when an all-clear is sent.
 
 Recovery requires a complete live snapshot. A partial read means coverage is
-incomplete: a source declares `coverage: "partial"`, a feed dropped malformed
+incomplete: a source declares `coverage: "partial"`, a parser marked one
+response `partial`, a feed dropped malformed
 entities, a `drupal-alert-list` page held content it could not read whole, a
 source declaring `partialOnFailure` failed, or an `emptyIsStale` feed read empty
-beside a source that answered and does not declare `coverage: "partial"`, unless
+beside a source that read in full and does not declare `coverage: "partial"`, unless
 an `authoritative` source read cleanly beside it. Every other source answered.
 The app shows it as stale. The snapshot also carries `partialRead`, and the evaluator
-sends and records its active severe alerts from complete sources with the normal
-dedupe. It logs `partial-read-no-recovery` and sends no recovery or all-clear.
+sends and records its active severe alerts, except those of declared partial
+sources, with the normal dedupe. It logs `partial-read-no-recovery` and sends no recovery or all-clear.
 
-A partial read with an empty `emptyIsStale` feed carries `emptyBoard`. The other
+A partial read with an empty `emptyIsStale` feed, or an empty InfoPoint or
+Connexionz message list, carries `emptyBoard`. The other
 sources' severe notices push, but that feed's silence ends nothing: the read
 sends no all-clear, marks no absence, and closes no owed push for a missing
 notice. It holds each delivered row, station rows aside, whose incident is not
 listed severe, so a notice published again pushes again and its row keeps the
 all-clear. A row pushed from the other source therefore waits for a complete
 read, which needs the empty feed to list a notice, however long that takes.
-Beside only `coverage: "partial"` sources, an empty feed leaves the read stale.
+Beside only partial-coverage sources, or sources that read nothing, an empty
+feed leaves the read stale.
 
 Notices from a source declaring `coverage: "partial"` are display-only, because
 such sources may rate every notice severe, news posts included. They carry
-`partialSourceOnly` and skip as `partial-source`. A source that only dropped
+`partialSourceOnly` and skip as `partial-source`. A parser marking one response
+`partial` is not declared coverage: what it read pushes. A source that only dropped
 entities still pushes its readable severe alerts, and so does a merged alert
 with any copy from a complete source.
 
-A snapshot carries `partialCoverage` when a declared partial source is the only
-gap in an otherwise answered read, or every failed source declares
-`retireWhileFailed`. An agency with a declared partial source never reads
+A snapshot carries `partialCoverage` when declared or parser-marked partial
+sources are the only gaps in an otherwise answered read, or every failed source
+declares `retireWhileFailed`. An agency with a declared partial source never reads
 complete, so it sends no all-clear. Its rows are retired instead: `absent_since`
 marks the first such read in which neither the incident key nor the upstream ID
 appears among active severe alerts, partial-source copies included. A later such
@@ -798,8 +802,7 @@ Any other incomplete read is stale: `snapshot-not-live` means no sends or ledger
 changes. Causes include a failed or unprovisioned source or advisory page
 without `partialOnFailure`, a proxy's `Warning` for a last good copy, an
 outdated board, an empty feed that should never be empty with no source beside it
-that can push and no `authoritative` source that read cleanly, and partial output from a source that does not declare partial
-coverage. Check for these when the
+that can push and no `authoritative` source that read cleanly. Check for these when the
 app has alerts but the evaluator suppresses the snapshot.
 
 The one ledger change on a stale read is an empty board from `emptyIsStale`

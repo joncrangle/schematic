@@ -299,30 +299,43 @@ export function fetchAgencyAlerts(
         result.value.atCapacity !== true &&
         (result.value.droppedEntities ?? 0) === 0,
     );
+    // The source answered but not in full, as against giving no current answer.
+    const isPartialOnly = (result: (typeof results)[number]) =>
+      result.status === "fulfilled" &&
+      result.source.coverage !== "partial" &&
+      result.value.partial === true &&
+      result.value.stale !== true;
     const unread = results.filter(
       (result) =>
-        (result.status === "rejected" ||
-          result.value.stale === true ||
-          (result.value.partial === true && result.source.coverage !== "partial")) &&
+        (result.status === "rejected" || result.value.stale === true || isPartialOnly(result)) &&
         !(authorityReadCleanly && isEmptyOnly(result)),
     );
     // A source that opted in only leaves a gap, so the others' notices stay current.
     const supplements = unread.filter(
       ({ source }) => "partialOnFailure" in source && source.partialOnFailure === true,
     );
-    // So does an empty standing-alert feed, but only beside a source whose notices can push.
-    const emptyGaps = results.some(
+    // Silence from a list that should never be empty proves no end.
+    const holdsNothing = (result: (typeof results)[number]) =>
+      isEmptyOnly(result) ||
+      (result.status === "fulfilled" &&
+        isPartialOnly(result) &&
+        result.value.alerts.length === 0 &&
+        readsEmptyAsStale(result.source));
+    // That silence also only leaves a gap, but only beside a source that can push or read in full.
+    const canPush = results.some(
       (result) =>
         result.status === "fulfilled" &&
-        !isEmptyOnly(result) &&
-        result.source.coverage !== "partial",
-    )
-      ? unread.filter(isEmptyOnly)
-      : [];
+        result.source.coverage !== "partial" &&
+        !holdsNothing(result) &&
+        !(isPartialOnly(result) && result.value.alerts.length === 0),
+    );
+    const emptyGaps = canPush ? unread.filter(holdsNothing) : [];
+    // A partly read source holds no push back, so what it did read still pushes.
+    const partlyRead = unread.filter((result) => isPartialOnly(result) && !holdsNothing(result));
     const readFailed =
       missingRequiredSource ||
       stopScopeUnresolved ||
-      unread.length > supplements.length + emptyGaps.length;
+      unread.length > supplements.length + emptyGaps.length + partlyRead.length;
     // A full feed counts too, though unlike a partial source its notices still push.
     const declaredPartial = results.some(
       (result) =>
@@ -334,7 +347,11 @@ export function fetchAgencyAlerts(
       (result) => result.status === "fulfilled" && (result.value.droppedEntities ?? 0) > 0,
     );
     const readIncomplete =
-      declaredPartial || droppedEntities || supplements.length > 0 || emptyGaps.length > 0;
+      declaredPartial ||
+      droppedEntities ||
+      supplements.length > 0 ||
+      emptyGaps.length > 0 ||
+      partlyRead.length > 0;
     // An outage proves no absence unless the failed source says the others still do.
     const absenceProvable =
       !droppedEntities &&

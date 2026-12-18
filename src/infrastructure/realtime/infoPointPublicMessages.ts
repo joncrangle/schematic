@@ -27,15 +27,10 @@ export interface InfoPointNoticeOptions {
 }
 
 /**
- * The first instant of the published calendar day, or of the day after it. Null
- * for a bound the publisher left open, undefined for a value that can't be read.
+ * The first instant of the published calendar day, or of the day after it.
+ * Undefined for a bound left open or a value that can't be read.
  */
-function dayBoundary(
-  value: unknown,
-  timeZone: string,
-  dayAfter: boolean,
-): number | null | undefined {
-  if (value === undefined || value === null) return null;
+function dayBoundary(value: unknown, timeZone: string, dayAfter: boolean): number | undefined {
   const match = typeof value === "string" ? DOTNET_DATE.exec(value) : null;
   if (!match) return undefined;
   const [, epoch, sign, hours, minutes] = match;
@@ -44,7 +39,7 @@ function dayBoundary(
   const local = new Date(Number(epoch) + offset);
   const year = local.getUTCFullYear();
   // .NET's minimum and maximum dates, shifted by an offset, stand for no bound.
-  if (year === 0 || year === 1 || year === 9999 || year === 10_000) return null;
+  if (year === 0 || year === 1 || year === 9999 || year === 10_000) return undefined;
   if (!(year >= 2000 && year < 9999)) return undefined;
   if (dayAfter) local.setUTCDate(local.getUTCDate() + 1);
   try {
@@ -59,11 +54,7 @@ function period(message: Message, timeZone: string) {
   const start = dayBoundary(message.FromDate, timeZone, false);
   const end = dayBoundary(message.ToDate, timeZone, true);
   const reversed = typeof start === "number" && typeof end === "number" && end <= start;
-  return {
-    start: reversed ? undefined : (start ?? undefined),
-    end: reversed ? undefined : (end ?? undefined),
-    unreadable: reversed || start === undefined || end === undefined,
-  };
+  return reversed ? {} : { start, end };
 }
 
 function routeToken(value: unknown): string | undefined {
@@ -88,7 +79,8 @@ function mappedRoutes(
 
 /**
  * Reads an Availtec InfoPoint `PublicMessages` list into generic notices. An
- * unreadable document or message throws, so it can't pass for a shorter board.
+ * unreadable document or message throws, so it can't pass for a shorter board. A
+ * bad date or unmappable route only widens a notice.
  */
 export function normalizeInfoPointPublicMessages(
   payload: unknown,
@@ -96,7 +88,7 @@ export function normalizeInfoPointPublicMessages(
 ) {
   const messages = Schema.decodeUnknownSync(Messages)(payload);
   // No capture shows how a quiet board answers, so an empty list never proves one.
-  let partial = messages.length === 0;
+  const partial = messages.length === 0;
   const seen = new Map<string, number>();
   const alerts = messages.map((message) => {
     const identity = String(message.MessageId).trim();
@@ -111,10 +103,8 @@ export function normalizeInfoPointPublicMessages(
     seen.set(identity, count);
     const detail = body && stripHtml(body) !== stripHtml(title) ? body : "";
     const description = [detail, message.URL?.trim()].filter(Boolean).join("\n\n");
-    const { start, end, unreadable } = period(message, options.timeZone);
+    const { start, end } = period(message, options.timeZone);
     const routes = mappedRoutes(message.Routes, options.routeIds);
-    // Without static routes, a routed notice is wider than published until a later read.
-    partial ||= unreadable || (!options.routeIds && !!message.Routes?.length);
     return {
       id: count > 1 ? `${identity}#${count}` : identity,
       title,

@@ -48,23 +48,13 @@ fn text<'a>(notice: &'a Map<String, Value>, key: &str) -> Result<&'a str, io::Er
     }
 }
 
-enum End {
-    At(i64),
-    Open,
-    Unreadable,
-}
-
-/// The end of the stated last day.
-fn end(value: Option<&Value>, zone: Zone) -> End {
-    let text = match value {
-        None | Some(Value::Null) => return End::Open,
-        Some(Value::String(text)) => text.trim_matches(is_js_space),
-        Some(_) => return End::Unreadable,
-    };
-    if text.is_empty() || OPEN.is_match(text) {
-        return End::Open;
+/// The end of the stated last day, `None` for an open or unreadable one.
+fn end(value: Option<&Value>, zone: Zone) -> Option<i64> {
+    let text = value?.as_str()?.trim_matches(is_js_space);
+    if OPEN.is_match(text) {
+        return None;
     }
-    stated_end(text, zone).map_or(End::Unreadable, End::At)
+    stated_end(text, zone)
 }
 
 fn stated_end(text: &str, zone: Zone) -> Option<i64> {
@@ -80,41 +70,22 @@ fn stated_end(text: &str, zone: Zone) -> Option<i64> {
         .map(|instant| instant.timestamp_millis())
 }
 
-enum Routes {
-    Listed(Vec<String>),
-    None,
-    Unreadable,
-}
-
-/// Only a fully read list narrows a notice.
-fn routes(value: Option<&Value>) -> Routes {
-    let items = match value {
-        None | Some(Value::Null) => return Routes::None,
-        Some(Value::Object(routes)) => match routes.get("Items") {
-            None | Some(Value::Null) => return Routes::None,
-            Some(Value::Array(items)) => items,
-            Some(_) => return Routes::Unreadable,
-        },
-        Some(_) => return Routes::Unreadable,
-    };
-    if items.is_empty() {
-        return Routes::None;
-    }
+/// `None` for a notice listing no route or one that can't be read. Only a fully
+/// read list narrows a notice.
+fn routes(value: Option<&Value>) -> Option<Vec<String>> {
+    let items = value?.as_object()?.get("Items")?.as_array()?;
     let mut ids: Vec<String> = Vec::new();
     for item in items {
         let id = item
             .get("No")
             .and_then(Value::as_str)
             .map(|no| no.trim_matches(is_js_space))
-            .filter(|no| !no.is_empty());
-        let Some(id) = id else {
-            return Routes::Unreadable;
-        };
+            .filter(|no| !no.is_empty())?;
         if !ids.iter().any(|seen| seen == id) {
             ids.push(id.to_owned());
         }
     }
-    Routes::Listed(ids)
+    (!ids.is_empty()).then_some(ids)
 }
 
 /// Returns one project's notices and whether the read left something unconfirmed.
@@ -146,7 +117,7 @@ pub fn normalize(
         }
     }
     // No capture shows how a quiet project answers, so no notices never proves one.
-    let mut partial = notices.is_empty();
+    let partial = notices.is_empty();
     let mut seen: BTreeMap<String, usize> = BTreeMap::new();
     let mut alerts = Vec::new();
     for notice in notices {
@@ -172,19 +143,13 @@ pub fn normalize(
         if !detail.is_empty() && detail != title {
             alert["description"] = json!(detail);
         }
-        match end(notice.get("Duration"), zone) {
-            End::At(millis) => {
-                let date = DateTime::from_timestamp_millis(millis).ok_or_else(invalid)?;
-                alert["expires_at"] = json!(date.to_rfc3339_opts(SecondsFormat::Millis, true));
-            }
-            End::Open => {}
-            End::Unreadable => partial = true,
+        if let Some(millis) = end(notice.get("Duration"), zone) {
+            let date = DateTime::from_timestamp_millis(millis).ok_or_else(invalid)?;
+            alert["expires_at"] = json!(date.to_rfc3339_opts(SecondsFormat::Millis, true));
         }
-        let listed = routes(notice.get("Routes"));
-        partial |= matches!(listed, Routes::Unreadable);
-        match listed {
+        match routes(notice.get("Routes")) {
             // A route the static feed lacks would leave its notice on no line at all.
-            Routes::Listed(ids) if ids.iter().all(|id| route_ids.contains(id)) => {
+            Some(ids) if ids.iter().all(|id| route_ids.contains(id)) => {
                 alert["routes"] = json!(ids);
             }
             _ => {
