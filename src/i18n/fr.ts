@@ -305,6 +305,7 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   Louisiana: "Louisiane",
   Michigan: "Michigan",
   Iowa: "Iowa",
+  Indiana: "Indiana",
   Missouri: "Missouri",
   Ohio: "Ohio",
   Oregon: "Oregon",

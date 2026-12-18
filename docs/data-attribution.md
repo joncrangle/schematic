@@ -145,6 +145,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Sault Ste. Marie Transit | [Sault Ste. Marie Transit / City of Sault Ste. Marie; Consat Tmix](<https://saultstemarie.ca/live/transit/bus-routes-and-schedules/>) | No explicit terms were found for the Sault Ste. Marie Transit GTFS or AnyRide data. |
 | Société de transport de Sherbrooke | [Société de transport de Sherbrooke](<https://www.donneesquebec.ca/recherche/dataset/transport-sts>) | Creative Commons Attribution 4.0 International (CC BY 4.0) |
 | BC Transit Smithers | [BC Transit Smithers](<https://www.bctransit.com/smithers/>) | BC Transit Open Data Terms of Use |
+| South Bend Transpo | [South Bend Public Transportation Corporation (Transpo)](<https://www.sbtranspo.com/>) | Published by Transpo. No explicit open-data licence or terms of reuse were found. |
 | BC Transit South Okanagan-Similkameen | [BC Transit South Okanagan-Similkameen](<https://www.bctransit.com/south-okanagan-similkameen/>) | BC Transit Open Data Terms of Use |
 | SouthWest Transit | [Metro Transit / Metropolitan Council (SouthWest Transit service data)](<https://www.metrotransit.org/data>) | No explicit data reuse licence or terms were confirmed for these public feeds. |
 | SporTran | [SporTran (Shreveport-Bossier, LA)](<https://sportran.org/>) | Published by SporTran. No explicit open-data licence or terms of reuse were found. |

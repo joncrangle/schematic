@@ -1,0 +1,124 @@
+{
+  "source": "https://example.test/",
+  "routeNames": {
+    "r2": [
+      "2"
+    ],
+    "r4": [
+      "4"
+    ]
+  },
+  "notice": {
+    "effect": "UNKNOWN_EFFECT",
+    "category": "rider-alert-drawer",
+    "stopScoped": false,
+    "startsAt": 0
+  },
+  "cases": [
+    {
+      "name": "reads announcements, then each alert with its tagged routes",
+      "html": "<!doctype html><html><body><main><div class=\"sb-section\"><div><h2>Holiday schedule from December 21. <a href=\"/news/holiday/\">Read more</a></h2></div></div><div class=\"sb-banner sb-banner--home\"><h2>Where To?</h2></div><h2>Shop passes</h2></main><div id=\"drawer\"><div class=\"sb-alert-drawer\"><div class=\"sb-alert-drawer__top\"><h2>Rider Alerts <span>3</span></h2><select><option value=\"0\">All Routes</option><option value=\"11\">2 &#8211; Harbour / Mill</option><option value=\"12\">4 &#8211; Pier</option></select></div><div class=\"sb-alert-drawer__middle\"><div class=\"sb-alert-list\"><div class=\"sb-alert-list__item \"><div class=\"sb-alert-list__content\"><p><strong>School Trips</strong> &mdash; &nbsp;</p><p><b>AM</b> buses turn on Ballard.</p></div></div><div class=\"sb-alert-list__item route-11\"><div class=\"sb-alert-list__content\"><p><strong>ROUTE 2 DETOUR</strong> &mdash; &nbsp;</p><p>From Mill turn left.</p><noscript>scripts</noscript></div></div><div class=\"sb-alert-list__item route-11 route-12\"><div class=\"sb-alert-list__content\"><p><strong>ROUTES 2 &amp; 4 DETOUR</strong> &mdash; &nbsp;</p><p>Use Pier Street.</p></div></div></div></div><div class=\"sb-alert-drawer__bottom\"><a href=\"/riders/alerts/\">All Alerts</a></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/#holiday-schedule-from-december-21-read-more",
+          "title": "Holiday schedule from December 21. Read more",
+          "description": "[Read more](https://example.test/news/holiday/)",
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/#school-trips",
+          "title": "School Trips",
+          "description": "AM buses turn on Ballard.\n[Rider alerts](https://example.test/riders/alerts/)",
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/#route-2-detour",
+          "title": "ROUTE 2 DETOUR",
+          "description": "From Mill turn left.\n[Rider alerts](https://example.test/riders/alerts/)",
+          "routeIds": [
+            "r2"
+          ]
+        },
+        {
+          "id": "https://example.test/#routes-2-4-detour",
+          "title": "ROUTES 2 & 4 DETOUR",
+          "description": "Use Pier Street.\n[Rider alerts](https://example.test/riders/alerts/)",
+          "routeIds": [
+            "r2",
+            "r4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leaves a notice systemwide when a tag or a titled route is unknown",
+      "html": "<!doctype html><html><body><main><div class=\"sb-banner sb-banner--home\"><h2>Where To?</h2></div><h2>Shop passes</h2></main><div id=\"drawer\"><div class=\"sb-alert-drawer\"><div class=\"sb-alert-drawer__top\"><h2>Rider Alerts <span>2</span></h2><select><option value=\"0\">All Routes</option><option value=\"11\">2 &#8211; Harbour / Mill</option><option value=\"12\">4 &#8211; Pier</option></select></div><div class=\"sb-alert-drawer__middle\"><div class=\"sb-alert-list\"><div class=\"sb-alert-list__item route-99\"><div class=\"sb-alert-list__content\"><p><strong>ROUTE 9 DETOUR</strong> &mdash; &nbsp;</p></div></div><div class=\"sb-alert-list__item route-11\"><div class=\"sb-alert-list__content\"><p><strong>ROUTES 2 AND 4 DETOUR</strong> &mdash; &nbsp;</p></div></div></div></div><div class=\"sb-alert-drawer__bottom\"><a href=\"/riders/alerts/\">All Alerts</a></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/#route-9-detour",
+          "title": "ROUTE 9 DETOUR",
+          "description": "[Rider alerts](https://example.test/riders/alerts/)",
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/#routes-2-and-4-detour",
+          "title": "ROUTES 2 AND 4 DETOUR",
+          "description": "[Rider alerts](https://example.test/riders/alerts/)",
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "numbers a reused title from the bottom",
+      "html": "<!doctype html><html><body><main><div class=\"sb-banner sb-banner--home\"><h2>Where To?</h2></div><h2>Shop passes</h2></main><div id=\"drawer\"><div class=\"sb-alert-drawer\"><div class=\"sb-alert-drawer__top\"><h2>Rider Alerts <span>2</span></h2><select><option value=\"0\">All Routes</option><option value=\"11\">2 &#8211; Harbour / Mill</option><option value=\"12\">4 &#8211; Pier</option></select></div><div class=\"sb-alert-drawer__middle\"><div class=\"sb-alert-list\"><div class=\"sb-alert-list__item route-11\"><div class=\"sb-alert-list__content\"><p><strong>DETOUR</strong> &mdash; &nbsp;</p><p>New.</p></div></div><div class=\"sb-alert-list__item route-12\"><div class=\"sb-alert-list__content\"><p><strong>DETOUR</strong> &mdash; &nbsp;</p><p>Old.</p></div></div></div></div><div class=\"sb-alert-drawer__bottom\"><a href=\"/riders/alerts/\">All Alerts</a></div></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/#detour-2",
+          "title": "DETOUR",
+          "description": "New.\n[Rider alerts](https://example.test/riders/alerts/)",
+          "routeIds": [
+            "r2"
+          ]
+        },
+        {
+          "id": "https://example.test/#detour",
+          "title": "DETOUR",
+          "description": "Old.\n[Rider alerts](https://example.test/riders/alerts/)",
+          "routeIds": [
+            "r4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reads an empty board",
+      "html": "<!doctype html><html><body><main><div class=\"sb-banner sb-banner--home\"><h2>Where To?</h2></div><h2>Shop passes</h2></main><div id=\"drawer\"><div class=\"sb-alert-drawer\"><div class=\"sb-alert-drawer__top\"><h2>Rider Alerts <span>0</span></h2><select><option value=\"0\">All Routes</option><option value=\"11\">2 &#8211; Harbour / Mill</option><option value=\"12\">4 &#8211; Pier</option></select></div><div class=\"sb-alert-drawer__middle\"><div class=\"sb-alert-list\"></div></div><div class=\"sb-alert-drawer__bottom\"><a href=\"/riders/alerts/\">All Alerts</a></div></div></div></body></html>",
+      "notices": []
+    },
+    {
+      "name": "fails when the count disagrees with the list",
+      "html": "<!doctype html><html><body><main><div class=\"sb-banner sb-banner--home\"><h2>Where To?</h2></div><h2>Shop passes</h2></main><div id=\"drawer\"><div class=\"sb-alert-drawer\"><div class=\"sb-alert-drawer__top\"><h2>Rider Alerts <span>2</span></h2><select><option value=\"0\">All Routes</option><option value=\"11\">2 &#8211; Harbour / Mill</option><option value=\"12\">4 &#8211; Pier</option></select></div><div class=\"sb-alert-drawer__middle\"><div class=\"sb-alert-list\"><div class=\"sb-alert-list__item \"><div class=\"sb-alert-list__content\"><p><strong>A</strong> &mdash; &nbsp;</p></div></div></div></div><div class=\"sb-alert-drawer__bottom\"><a href=\"/riders/alerts/\">All Alerts</a></div></div></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails on an alert outside the list",
+      "html": "<!doctype html><html><body><main><div class=\"sb-banner sb-banner--home\"><h2>Where To?</h2></div><h2>Shop passes</h2><div class=\"sb-alert-list__item\"></div></main><div id=\"drawer\"><div class=\"sb-alert-drawer\"><div class=\"sb-alert-drawer__top\"><h2>Rider Alerts <span>1</span></h2><select><option value=\"0\">All Routes</option><option value=\"11\">2 &#8211; Harbour / Mill</option><option value=\"12\">4 &#8211; Pier</option></select></div><div class=\"sb-alert-drawer__middle\"><div class=\"sb-alert-list\"><div class=\"sb-alert-list__item \"><div class=\"sb-alert-list__content\"><p><strong>A</strong> &mdash; &nbsp;</p></div></div></div></div><div class=\"sb-alert-drawer__bottom\"><a href=\"/riders/alerts/\">All Alerts</a></div></div></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails without the drawer",
+      "html": "<!doctype html><html><body><main><div class=\"sb-banner sb-banner--home\"></div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails without the home banner",
+      "html": "<!doctype html><html><body><main><div class=\"sb-banner sb-banner--page\"><h2>Where To?</h2></div><h2>Shop passes</h2></main><div id=\"drawer\"><div class=\"sb-alert-drawer\"><div class=\"sb-alert-drawer__top\"><h2>Rider Alerts <span>0</span></h2><select><option value=\"0\">All Routes</option><option value=\"11\">2 &#8211; Harbour / Mill</option><option value=\"12\">4 &#8211; Pier</option></select></div><div class=\"sb-alert-drawer__middle\"><div class=\"sb-alert-list\"></div></div><div class=\"sb-alert-drawer__bottom\"><a href=\"/riders/alerts/\">All Alerts</a></div></div></div></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails on a truncated page",
+      "html": "<!doctype html><html><body><main><div class=\"sb-banner sb-banner--home\"><h2>Where To?</h2></div><h2>Shop passes</h2></main><div id=\"drawer\"><div class=\"sb-alert-drawer\"><div class=\"sb-alert-drawer__top\"><h2>Rider Alerts <span>0</span></h2><select><option value=\"0\">All Routes</option><option value=\"11\">2 &#8211; Harbour / Mill</option><option value=\"12\">4 &#8211; Pier</option></select></div><div class=\"sb-alert-drawer__middle\"><div class=\"sb-alert-list\"></div></div><div class=\"sb-alert-drawer__bottom\"><a href=\"/riders/alerts/\">All Alerts</a></div></div></div>",
+      "error": true
+    }
+  ]
+}

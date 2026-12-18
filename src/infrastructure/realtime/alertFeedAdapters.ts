@@ -12,6 +12,7 @@ import { decodeCurrentAdvisoryAccordion } from "./currentAdvisoryAccordionParser
 import { decodeOpenCitiesNotices } from "./openCitiesNoticesParser";
 import { decodeDrupalAlertList } from "./drupalAlertListParser";
 import { decodeRouteAccordionAlerts } from "./routeAccordionAlertsParser";
+import { decodeRiderAlertDrawer } from "./riderAlertDrawerParser";
 import { decodeDisruptionDetailsTable } from "./disruptionDetailsTableParser";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
 import { applyAlertFeedIdentity } from "./alertFeedIdentity";
@@ -1140,6 +1141,20 @@ const webAdapter = (
               pageUrls: [],
             }),
             catch: (cause) => alertError(ctx, url, "Alert list could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "rider-alert-drawer") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeRiderAlertDrawer(
+                decodeAlertText(bytes),
+                url,
+                ctx.now(),
+                source.routeNames,
+              ),
+              pageUrls: [],
+            }),
+            catch: (cause) => alertError(ctx, url, "Rider alerts could not be decoded", cause),
           });
         }
         if (source.type === "web" && source.parser === "route-accordion-alerts") {

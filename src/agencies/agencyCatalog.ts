@@ -392,6 +392,8 @@ import waveTransitManifestRaw from "./us/nc/wave-transit/manifest.json";
 import waveTransitSchematicRaw from "./us/nc/wave-transit/schematic.json";
 import hrtManifestRaw from "./us/va/hrt/manifest.json";
 import hrtSchematicRaw from "./us/va/hrt/schematic.json";
+import southBendTranspoManifestRaw from "./us/in/south-bend-transpo/manifest.json";
+import southBendTranspoSchematicRaw from "./us/in/south-bend-transpo/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -619,4 +621,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(mtaFlintManifestRaw, mtaFlintSchematicRaw),
   lazyDefinition(waveTransitManifestRaw, waveTransitSchematicRaw),
   lazyDefinition(hrtManifestRaw, hrtSchematicRaw),
+  lazyDefinition(southBendTranspoManifestRaw, southBendTranspoSchematicRaw),
 ];
