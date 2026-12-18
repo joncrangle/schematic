@@ -27,9 +27,9 @@
     "bucketMeters": 75
   },
   "attribution": {
-    "name": "York Region Open Data",
-    "url": "https://www.york.ca/open-data",
-    "license": "Open Data Licence Agreement"
+    "name": "York Region Transit Open Data",
+    "url": "https://www.yrt.ca/about-yrt/open-data/",
+    "license": "YRT Open Data Licence Agreement"
   },
   "status": "active",
   "stationService": {
@@ -88,7 +88,7 @@
     "feeds": [
       {
         "name": "YRT GTFS",
-        "url": "https://www.yrt.ca/google/google_transit.zip",
+        "url": "https://tirs.yrt.ca/google/google_transit.zip",
         "cacheFileName": "yrt-gtfs.zip"
       }
     ],
