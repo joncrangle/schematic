@@ -112,7 +112,7 @@ it("separates a calendar the operator has not replaced from one this run rebuilt
   expect(unchanged.agencies.find((a) => a.agencyId === "identified")?.expiry).toContain("ended");
 });
 
-it("keeps the committed assets of an unreadable feed and refreshes the rest", async () => {
+it("only warns about an unreadable feed and keeps its committed assets", async () => {
   await refresh(both("20261220"));
   const before = committed("timetabled");
 
@@ -130,8 +130,20 @@ it("keeps the committed assets of an unreadable feed and refreshes the rest", as
       lastServiceDate: "2026-12-20",
     });
     expect(committed("timetabled")).toEqual(before);
-    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+    expect(refreshExitCode(result)).toBe(0);
+    expect(formatRefreshSummary(result).join("\n")).toContain("WARNING: held back");
   }
+});
+
+it.each([
+  ["its committed calendar has ended", "20261217", { identified: feed("20270630") }],
+  ["no agency's feed can be read", "20261220", {}],
+])("fails on an unreachable feed when %s", async (_, end, available) => {
+  await refresh(both(end));
+
+  const result = await refresh(available as Record<string, Uint8Array>);
+
+  expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
 });
 
 /** A feed with `count` trips whose ids are `width` characters long. */

@@ -186,8 +186,10 @@ when that job fails:
    calendars that end within two weeks. An agency is held back, keeping its
    committed assets, when its feed cannot be downloaded or read or its new assets
    fail the size budget or integrity checks `deploy:check` runs. The log lists
-   each one with the reason and calendar end date. The other agencies still go
-   through the steps below, and the job then fails.
+   each one with the reason and calendar end date, and the other agencies still
+   go through the steps below. A failed or invalid publisher feed only warns,
+   unless that agency's committed schedule calendar has ended or no attempted
+   feed could be read. Any other hold-back fails the job after publishing.
 2. `scripts/publish-schedule-refresh.ts` stops if nothing changed. It refuses
    changes outside the generated asset directories, and a
    `DEPLOY_WRANGLER_CONFIG` that lacks a binding, rate limit, cron, or
@@ -292,14 +294,17 @@ Accepted timestamps have seconds and either no fractional part or exactly three 
 | -------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `skipped`      | Topology is still fresh                                                 | None                                                                                                                                                                         |
 | `needs-seed`   | The agency has no stored topology                                       | Run a targeted manual seed; automatic refresh does not fetch feeds or provision that partition                                                                               |
-| `unchanged`    | Matching archive/configuration hash or effectively identical projection | None; remote D1 receives zero writes, including no schema or metadata writes                                                                                                 |
+| `unchanged`    | Matching archive/configuration hash or effectively identical projection | None; remote D1 receives only the one-row sync stamp, with no schema writes or import                                                                                                 |
 | `updated`      | The remote projection changed                                           | Review any moved-stop warnings; only changed rows and required metadata are written                                                                                          |
 | `refreshed`    | The self-hosted source completed its sync                               | Completion alone does not mean rows changed                                                                                                                                  |
-| Agency failure | That agency could not refresh                                           | Check credentials, network, and feed health; a refused download logs its HTTP `status`, and a failed Wrangler command a redacted `reason`; other assigned agencies still run |
+| Publisher failure | The feed URL or its archive is unusable | Usually none: it warns, keeps the stored topology, and lists the agency in `sourceFailedAgencyIds` |
+| Agency failure | An error on your side, or a publisher failure gone stale | Check credentials, network, and feed health; a refused download logs its HTTP `status`, and a failed Wrangler command a redacted `reason`; other assigned agencies still run |
 
-The remote CLI exits nonzero for invalid input, a cycle-level failure, or any failed agency. `needs-seed` is a warning, not a failure exit. Monitor both the exit status and the per-agency outcomes. Automatic retry is at the agency's next weekly opportunity, not the next daily cycle.
+A publisher failure is an HTTP error, timeout, DNS, TLS, or connection failure, or an invalid or oversized archive. It becomes an agency failure when the agency's last successful refresh is more than 21 days old (three missed weekly runs) or has never been recorded.
 
-No-op checks do not advance `topology_meta.last_sync`. It records a topology change, not the last successful check, so unchanged topology can remain TTL-due and be checked again the following week. Request reads remain write-free. Existing warm topology caches can serve older data for up to ten minutes after a write.
+The remote CLI exits nonzero for invalid input, a cycle-level failure, any agency in `failedAgencyIds`, or a run in which every attempted feed failed, which points at the runner. `needs-seed` is a warning, not a failure exit. Automatic retry is at the agency's next weekly opportunity, not the next daily cycle.
+
+Each successful refresh stamps `topology_meta.last_sync`, including one that found nothing to change. That stamp is the only write of an unchanged refresh. Request reads remain write-free. Existing warm topology caches can serve older data for up to ten minutes after a write.
 
 Manual seeding is the authority for initial population, emergency changes, and destination repair. Verification ignores stored destination hash metadata and compares actual rows, even when that metadata contains invalid JSON. It still writes only differences. Use `bun scripts/seed.ts --agency=AGENCY_ID --db=sqlite` for self-hosting or `--db=remote` for configured remote D1.
 

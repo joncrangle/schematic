@@ -14,6 +14,7 @@ import { readGtfsArchiveResponse } from "~/infrastructure/gtfs/archive";
 import {
   fetchStaticGtfs,
   GtfsDownloadError,
+  rethrowAsDownloadError,
   type StaticGtfsRequestProfile,
 } from "~/infrastructure/gtfs/download";
 import { deriveAgencySeedConfig } from "./gtfs-seeder-core";
@@ -53,18 +54,21 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
       if (!response.ok) throw GtfsDownloadError.http(response.status);
       return readGtfsArchiveResponse(response);
     });
+  // Each agency owns its read cache, so a rejected schema query cannot poison later agencies.
+  const createStore = () =>
+    createRemoteSeedSyncStore({
+      bindingName: TRANSIT_BINDING_NAME,
+      schema: SURFACE_SCHEMA_STATEMENTS,
+      configPath: options.configPath,
+      commandRunner: options.commandRunner,
+    });
   return runScheduledTopologyRefresh({
     scheduledTime,
     providers: (options.providers ?? allProviders)(),
     log,
+    readLastSync: (provider) => createStore().readLastSync(provider.manifest.id),
     refreshAgency: async (provider) => {
-      // Each agency owns its read cache, so a rejected schema query cannot poison later agencies.
-      const store = createRemoteSeedSyncStore({
-        bindingName: TRANSIT_BINDING_NAME,
-        schema: SURFACE_SCHEMA_STATEMENTS,
-        configPath: options.configPath,
-        commandRunner: options.commandRunner,
-      });
+      const store = createStore();
       const config = deriveAgencySeedConfig(provider);
       if (!(await shouldRefreshSeedTopology(store, config.id, scheduledTime))) return "skipped";
       const result = await syncSeedTopology({
@@ -77,11 +81,16 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
           const archives: Uint8Array[] = [];
           for (const feed of config.feeds)
             archives.push(
-              await fetchArchive(feed.url, AbortSignal.timeout(60_000), feed.requestProfile),
+              await fetchArchive(
+                feed.url,
+                AbortSignal.timeout(60_000),
+                feed.requestProfile,
+              ).catch(rethrowAsDownloadError),
             );
           return archives;
         },
       });
+      if (result.outcome !== "needs-seed") await store.recordSync(config.id, scheduledTime);
       log.info("Remote seed topology refresh completed", {
         agencyId: config.id,
         outcome: result.outcome,

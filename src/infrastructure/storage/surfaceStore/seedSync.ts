@@ -169,6 +169,8 @@ export interface SeedStatement {
 export interface SeedSyncStore {
   hasTopology(agencyId: string): Promise<boolean>;
   readLastSync(agencyId: string): Promise<number | null>;
+  /** Stamps a successful refresh, so an unchanged feed does not look stale. */
+  recordSync(agencyId: string, syncedAt: number): Promise<void>;
   readMeta(agencyId: string): Promise<SeedSyncMeta | null>;
   readTable(table: string, agencyId: string): Promise<SeedRow[]>;
   commit(statements: readonly SeedStatement[]): Promise<void>;
@@ -372,6 +374,16 @@ export function createD1SeedSyncStore(
         .bind(id)
         .first<{ last_sync: number }>();
       return row ? Number(row.last_sync) : null;
+    },
+    recordSync: async (id, syncedAt) => {
+      if (!(await hasTable("topology_meta"))) return;
+      const result = await db
+        .prepare(
+          "INSERT INTO topology_meta (agency_id, last_sync) VALUES (?, ?) ON CONFLICT (agency_id) DO UPDATE SET last_sync = excluded.last_sync",
+        )
+        .bind(id, syncedAt)
+        .run();
+      if (!result.success) throw new Error("Seed sync stamp failed");
     },
     readMeta: async (id) => {
       if (!(await hasTable("seed_topology_meta"))) return null;

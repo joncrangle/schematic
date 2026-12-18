@@ -46,7 +46,9 @@ const configJson = JSON.stringify({
 });
 const quietLog = () => ({ info: vi.fn(), warn: vi.fn(), error: vi.fn() });
 
-async function remoteFixture(providers: AgencyProvider[]) {
+const DAY_MS = 86400_000;
+
+async function remoteFixture(providers: AgencyProvider[], lastSync: number | null = null) {
   const topology = new Map<string, GtfsTopology>();
   const hashes = new Map<string, string>();
   for (const p of providers) {
@@ -55,6 +57,7 @@ async function remoteFixture(providers: AgencyProvider[]) {
     hashes.set(p.manifest.id, await hashGtfsArchives([topologyArchive()], config));
   }
   const imports: Array<{ path: string; sql: string }> = [];
+  const stamps: string[] = [];
   const runner = vi.fn(async (args: readonly string[]) => {
     expect(args).toContain("--remote");
     expect(args).toContain("--yes");
@@ -69,6 +72,11 @@ async function remoteFixture(providers: AgencyProvider[]) {
     }
     expect(args).toContain("--json");
     const sql = args[args.indexOf("--command") + 1];
+    const stamp = /^INSERT INTO topology_meta .*VALUES \('([^']+)'/.exec(sql)?.[1];
+    if (stamp) {
+      stamps.push(stamp);
+      return JSON.stringify([{ success: true, results: [] }]);
+    }
     const id = /agency_id = '([^']+)'/.exec(sql)?.[1];
     const table = /FROM (\w+)/.exec(sql)![1];
     let rows: unknown[];
@@ -88,13 +96,13 @@ async function remoteFixture(providers: AgencyProvider[]) {
           return name ? [name] : [];
         }),
       ].map((name) => ({ name }));
-    else if (table === "topology_meta") rows = []; // Missing stamp is due, without a metadata write.
+    else if (table === "topology_meta") rows = lastSync === null ? [] : [{ last_sync: lastSync }];
     else if (table === "seed_topology_meta")
       rows = [{ feed_hash: hashes.get(id!), table_hashes_json: "{}" }];
     else rows = [...(topology.get(id!)?.[table] ?? [])];
     return JSON.stringify([{ success: true, results: rows }]);
   });
-  return { runner, imports };
+  return { runner, imports, stamps };
 }
 
 it("fresh remote topology performs read-only checks without fetching or importing SQL", async () => {
@@ -145,7 +153,7 @@ it.each([false, true])(
   "scheduled remote sync forwards explicit config and preserves hash gating, moved=%s",
   async (moved) => {
     const providers = [provider("sample")];
-    const { runner, imports } = await remoteFixture(providers);
+    const { runner, imports, stamps } = await remoteFixture(providers);
     const log = quietLog();
     const result = await refreshRemoteScheduledTopologies({
       configPath: "/runner/topology.json",
@@ -158,6 +166,8 @@ it.each([false, true])(
     expect(result.failedAgencyIds).toEqual([]);
     expect(result.updatedAgencyIds).toEqual(moved ? ["sample"] : []);
     expect(result.unchangedAgencyIds).toEqual(moved ? [] : ["sample"]);
+    // An unchanged feed still counts as synced, without an import.
+    expect(stamps).toEqual(["sample"]);
     expect(imports).toHaveLength(moved ? 1 : 0);
     const importedSql = imports[0]?.sql ?? "";
     expect(importedSql.match(/INSERT INTO/g) ?? []).toHaveLength(moved ? 4 : 0);
@@ -278,7 +288,7 @@ it("remote and self-hosted wrappers select the same UTC weekday from the full el
 });
 
 it.each(["fetch", "parse", "write", "record-limit", "download-limit"])(
-  "CLI isolates a %s failure, continues sequentially, and exits nonzero without leaking raw errors",
+  "CLI isolates a %s failure and continues sequentially without leaking raw errors",
   async (failure) => {
     const ids = Array.from({ length: 15 }, (_, i) => `sample-${i}`);
     const providers = ids.map(provider);
@@ -286,7 +296,7 @@ it.each(["fetch", "parse", "write", "record-limit", "download-limit"])(
     const due = ids.filter(
       (id) => assignTopologyWeekdays(ids).get(id) === new Date(time).getUTCDay(),
     );
-    const { runner, imports } = await remoteFixture(providers);
+    const { runner, imports } = await remoteFixture(providers, time - 7 * DAY_MS);
     const log = quietLog();
     const events: string[] = [];
     let release!: () => void;
@@ -353,13 +363,14 @@ it.each(["fetch", "parse", "write", "record-limit", "download-limit"])(
     expect(events).toEqual([due[0]]);
     release();
     const exitCode = await run;
-    expect(exitCode).toBe(1);
+    expect(exitCode).toBe(failure === "write" ? 1 : 0);
     expect(now).toHaveBeenCalledTimes(1);
     expect(events).toEqual(due);
     expect(log.info).toHaveBeenCalledWith(
       "Remote topology cycle completed",
       expect.objectContaining({
-        failedAgencyIds: [due[0]],
+        failedAgencyIds: failure === "write" ? [due[0]] : [],
+        sourceFailedAgencyIds: failure === "write" ? [] : [due[0]],
         updatedAgencyIds: due.slice(1),
       }),
     );
@@ -456,21 +467,21 @@ it("sends a feed's request profile and logs the HTTP status of a blocked downloa
           results: sql.includes("sqlite_master")
             ? [{ name: "routes" }, { name: "topology_meta" }]
             : sql.includes("last_sync")
-              ? []
+              ? [{ last_sync: time - 7 * DAY_MS }]
               : [{ id: "r" }],
         },
       ]);
     },
   });
-  expect(result.failedAgencyIds).toEqual(["sample"]);
+  expect(result.sourceFailedAgencyIds).toEqual(["sample"]);
   expect(fetch).toHaveBeenCalledWith(
     "https://example.test/sample.zip",
     expect.objectContaining({
       headers: expect.objectContaining({ "Sec-Fetch-Mode": "navigate" }),
     }),
   );
-  expect(log.error).toHaveBeenCalledWith(
-    expect.stringContaining("agency refresh failed"),
+  expect(log.warn).toHaveBeenCalledWith(
+    expect.stringContaining("publisher feed failed"),
     expect.objectContaining({ agencyId: "sample", status: 403 }),
   );
 });
@@ -492,4 +503,102 @@ it("logs the redacted reason of a failed Wrangler command, never its raw output"
     errorType: "RemoteCommandError",
     reason: "Wrangler exit 1: ✘ [ERROR] Denied Bearer [redacted]",
   });
+});
+
+const fifteen = Array.from({ length: 15 }, (_, i) => `sample-${i}`);
+
+/** One day's cycle in which the named agencies' downloads or commands fail. */
+async function cycle(options: {
+  age: number | null;
+  failing: "first" | "all";
+  failure: () => Promise<never>;
+}) {
+  const providers = fifteen.map(provider);
+  const time = assignedTime(fifteen);
+  const due = fifteen.filter(
+    (id) => assignTopologyWeekdays(fifteen).get(id) === new Date(time).getUTCDay(),
+  );
+  const { runner } = await remoteFixture(
+    providers,
+    options.age === null ? null : time - options.age * DAY_MS,
+  );
+  const log = quietLog();
+  const exitCode = await runTopologyRefreshCli(
+    ["--config=/runner/topology.json", `--scheduled-time=${new Date(time).toISOString()}`],
+    {
+      readConfig: async () => configJson,
+      providers: () => providers,
+      commandRunner: runner,
+      log,
+      fetchArchive: async (url) =>
+        options.failing === "all" || url.endsWith(`/${due[0]}.zip`)
+          ? options.failure()
+          : topologyArchive(),
+    },
+  );
+  return { exitCode, log, due };
+}
+
+const unreachable = () => Promise.reject(new TypeError("https://user:private@example.test"));
+
+it.each([
+  ["a network failure", unreachable],
+  ["a timeout", () => Promise.reject(new DOMException("slow", "TimeoutError"))],
+])("warns and succeeds on %s while the stored topology is recent", async (_, failure) => {
+  const { exitCode, log, due } = await cycle({ age: 21, failing: "first", failure });
+
+  expect(exitCode).toBe(0);
+  expect(log.error).not.toHaveBeenCalled();
+  expect(log.warn).toHaveBeenCalledWith(
+    expect.stringContaining("publisher feed failed"),
+    expect.objectContaining({
+      agencyId: due[0],
+      reason: expect.stringContaining("network request failed"),
+    }),
+  );
+  expect(JSON.stringify(log.warn.mock.calls)).not.toContain("private");
+});
+
+it.each([22, null])("fails once the last sync is %s days old", async (age) => {
+  const { exitCode, log, due } = await cycle({ age, failing: "first", failure: unreachable });
+
+  expect(exitCode).toBe(1);
+  expect(log.error).toHaveBeenCalledWith(
+    expect.stringContaining("stale"),
+    expect.objectContaining({ agencyId: due[0] }),
+  );
+});
+
+it("fails on a Wrangler error however recent the last sync is", async () => {
+  const log = quietLog();
+  const time = assignedTime(["sample"]);
+  const { runner } = await remoteFixture([provider("sample")], time - 7 * DAY_MS);
+  const exitCode = await runTopologyRefreshCli(["--config=/runner/topology.json"], {
+    readConfig: async () => configJson,
+    now: () => time,
+    providers: () => [provider("sample")],
+    log,
+    fetchArchive: async () => topologyArchive(),
+    commandRunner: async (args) => {
+      if (args.some((arg) => arg.includes("seed_topology_meta WHERE")))
+        throw wranglerFailure(1, "", "[ERROR] D1 unavailable", {});
+      return runner(args);
+    },
+  });
+
+  expect(exitCode).toBe(1);
+  expect(log.error).toHaveBeenCalledWith(
+    expect.stringContaining("agency refresh failed"),
+    expect.objectContaining({ errorType: "RemoteCommandError" }),
+  );
+});
+
+it("fails when every attempted agency's feed fails", async () => {
+  const { exitCode, log, due } = await cycle({ age: 7, failing: "all", failure: unreachable });
+
+  expect(exitCode).toBe(1);
+  expect(log.info).toHaveBeenCalledWith(
+    "Remote topology cycle completed",
+    expect.objectContaining({ failedAgencyIds: [], sourceFailedAgencyIds: due }),
+  );
 });

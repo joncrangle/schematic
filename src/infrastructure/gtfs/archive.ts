@@ -6,6 +6,23 @@ export const GTFS_MAX_ARCHIVE_BYTES = 256 * 1024 * 1024;
 export const GTFS_MAX_EXPANDED_ENTRY_BYTES = 1024 * 1024 * 1024;
 export const GTFS_MAX_CSV_RECORD_BYTES = 1024 * 1024;
 
+/** A published archive that cannot be used; `reason` is safe to log. */
+export class GtfsArchiveError extends Data.TaggedError("GtfsArchiveError")<{
+  readonly reason: string;
+}> {
+  override get message(): string {
+    return this.reason;
+  }
+}
+
+const invalid = (reason: string) => new GtfsArchiveError({ reason });
+
+/** For platform parsers, whose own errors on corrupt bytes are untyped. */
+function asArchiveError(error: unknown): never {
+  if (error instanceof GtfsArchiveError || error instanceof EmptyGtfsEntryError) throw error;
+  throw invalid(`Invalid GTFS archive (${error instanceof Error ? error.name : "Error"})`);
+}
+
 export class EmptyGtfsEntryError extends Data.TaggedError("EmptyGtfsEntryError")<{
   readonly entryName: string;
 }> {
@@ -16,7 +33,7 @@ export class EmptyGtfsEntryError extends Data.TaggedError("EmptyGtfsEntryError")
 
 export function assertGtfsArchiveSize(size: number): void {
   if (!Number.isSafeInteger(size) || size < 0 || size > GTFS_MAX_ARCHIVE_BYTES)
-    throw new Error("GTFS archive exceeds the compressed byte limit");
+    throw invalid("GTFS archive exceeds the compressed byte limit");
 }
 
 async function releaseReader(reader: ReadableStreamDefaultReader<Uint8Array>): Promise<void> {
@@ -39,10 +56,10 @@ export async function readGtfsArchiveResponse(
   const reader = response.body?.getReader();
   try {
     if (response.headers.get("content-type")?.toLowerCase().includes("text/html"))
-      throw new Error("GTFS archive endpoint returned HTML");
+      throw invalid("GTFS archive endpoint returned HTML");
     const length = response.headers.get("content-length")?.trim();
     if (length && /^\d+$/.test(length) && Number(length) > maxBytes)
-      throw new Error("GTFS archive exceeds the compressed byte limit");
+      throw invalid("GTFS archive exceeds the compressed byte limit");
     const chunks: Uint8Array[] = [];
     let size = 0;
     if (reader) {
@@ -50,7 +67,7 @@ export async function readGtfsArchiveResponse(
         const chunk = await reader.read();
         if (chunk.done) break;
         if (chunk.value.byteLength > maxBytes - size)
-          throw new Error("GTFS archive exceeds the compressed byte limit");
+          throw invalid("GTFS archive exceeds the compressed byte limit");
         size += chunk.value.byteLength;
         chunks.push(chunk.value);
       }
@@ -79,6 +96,16 @@ export interface GtfsArchive extends ReadonlyMap<string, ZipEntry> {
   readonly identity?: (field: string, value: string) => string;
 }
 export function readGtfsArchive(bytes: Uint8Array, identity?: FeedIdentity): GtfsArchive {
+  let entries: Map<string, ZipEntry>;
+  try {
+    entries = readZipEntries(bytes);
+  } catch (error) {
+    asArchiveError(error);
+  }
+  return Object.assign(entries, { identity: createStaticFeedIdentity(identity) });
+}
+
+function readZipEntries(bytes: Uint8Array): Map<string, ZipEntry> {
   assertGtfsArchiveSize(bytes.byteLength);
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let end = -1;
@@ -93,9 +120,9 @@ export function readGtfsArchive(bytes: Uint8Array, identity?: FeedIdentity): Gtf
       break;
     }
   }
-  if (end < 0) throw new Error("Invalid GTFS ZIP directory");
+  if (end < 0) throw invalid("Invalid GTFS ZIP directory");
   if (view.getUint16(end + 4, true) || view.getUint16(end + 6, true))
-    throw new Error("Multi-disk ZIP is unsupported");
+    throw invalid("Multi-disk ZIP is unsupported");
   let pos = view.getUint32(end + 16, true);
   const entries = new Map<string, ZipEntry>();
   const count = view.getUint16(end + 10, true);
@@ -111,35 +138,35 @@ export function readGtfsArchive(bytes: Uint8Array, identity?: FeedIdentity): Gtf
     "frequencies.txt",
   ]);
   for (let i = 0; i < count; i++) {
-    if (view.getUint32(pos, true) !== 0x02014b50) throw new Error("Invalid GTFS ZIP entry");
+    if (view.getUint32(pos, true) !== 0x02014b50) throw invalid("Invalid GTFS ZIP entry");
     const nameLength = view.getUint16(pos + 28, true);
     const name = new TextDecoder().decode(bytes.subarray(pos + 46, pos + 46 + nameLength));
     if (needed.has(name)) {
-      if (entries.has(name)) throw new Error(`Duplicate ZIP entry ${name}`);
-      if (view.getUint16(pos + 8, true) & 1) throw new Error("Encrypted ZIP is unsupported");
+      if (entries.has(name)) throw invalid(`Duplicate ZIP entry ${name}`);
+      if (view.getUint16(pos + 8, true) & 1) throw invalid("Encrypted ZIP is unsupported");
       const method = view.getUint16(pos + 10, true);
-      if (method !== 0 && method !== 8) throw new Error(`Unsupported ZIP compression ${method}`);
+      if (method !== 0 && method !== 8) throw invalid(`Unsupported ZIP compression ${method}`);
       let compressedSize = view.getUint32(pos + 20, true);
       let size = view.getUint32(pos + 24, true);
       let offset = view.getUint32(pos + 42, true);
       if ([compressedSize, size, offset].includes(0xffffffff)) {
         const extraStart = pos + 46 + nameLength,
           extraEnd = extraStart + view.getUint16(pos + 30, true);
-        if (extraEnd > bytes.length) throw new Error("Truncated ZIP64 metadata");
+        if (extraEnd > bytes.length) throw invalid("Truncated ZIP64 metadata");
         let found = false;
         for (let extra = extraStart; extra + 4 <= extraEnd;) {
           const kind = view.getUint16(extra, true),
             length = view.getUint16(extra + 2, true),
             limit = extra + 4 + length;
-          if (limit > extraEnd) throw new Error("Truncated ZIP64 metadata");
+          if (limit > extraEnd) throw invalid("Truncated ZIP64 metadata");
           if (kind === 1) {
             let field = extra + 4;
             const value = () => {
-              if (field + 8 > limit) throw new Error("Missing ZIP64 field");
+              if (field + 8 > limit) throw invalid("Missing ZIP64 field");
               const number = view.getBigUint64(field, true);
               field += 8;
               if (number > BigInt(Number.MAX_SAFE_INTEGER))
-                throw new Error("ZIP64 field exceeds safe byte bounds");
+                throw invalid("ZIP64 field exceeds safe byte bounds");
               return Number(number);
             };
             if (size === 0xffffffff) size = value();
@@ -150,14 +177,14 @@ export function readGtfsArchive(bytes: Uint8Array, identity?: FeedIdentity): Gtf
           }
           extra = limit;
         }
-        if (!found) throw new Error("Missing ZIP64 metadata");
+        if (!found) throw invalid("Missing ZIP64 metadata");
       }
       if (size > GTFS_MAX_EXPANDED_ENTRY_BYTES)
-        throw new Error(`GTFS expanded entry exceeds the byte limit: ${name}`);
-      if (view.getUint32(offset, true) !== 0x04034b50) throw new Error("Invalid ZIP local header");
+        throw invalid(`GTFS expanded entry exceeds the byte limit: ${name}`);
+      if (view.getUint32(offset, true) !== 0x04034b50) throw invalid("Invalid ZIP local header");
       const start =
         offset + 30 + view.getUint16(offset + 26, true) + view.getUint16(offset + 28, true);
-      if (start + compressedSize > pos) throw new Error("Truncated GTFS ZIP entry");
+      if (start + compressedSize > pos) throw invalid("Truncated GTFS ZIP entry");
       entries.set(name, {
         bytes: bytes.subarray(start, start + compressedSize),
         method,
@@ -169,10 +196,10 @@ export function readGtfsArchive(bytes: Uint8Array, identity?: FeedIdentity): Gtf
   }
   for (const name of ["routes.txt", "trips.txt", "stop_times.txt", "stops.txt"]) {
     const entry = entries.get(name);
-    if (!entry) throw new Error(`Missing GTFS entry ${name}`);
+    if (!entry) throw invalid(`Missing GTFS entry ${name}`);
     if (entry.size === 0) throw new EmptyGtfsEntryError({ entryName: name });
   }
-  return Object.assign(entries, { identity: createStaticFeedIdentity(identity) });
+  return entries;
 }
 
 const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
@@ -202,7 +229,7 @@ function parseCsvLine(line: string): string[] {
       current = "";
     } else current += c;
   }
-  if (quoted) throw new Error("Unterminated GTFS CSV field");
+  if (quoted) throw invalid("Unterminated GTFS CSV field");
   result.push(current.trim());
   return result;
 }
@@ -217,9 +244,9 @@ export async function processArchiveCsv(
   isRelevantStop?: (stopId: string) => boolean,
 ): Promise<void> {
   const entry = archive.get(name);
-  if (!entry) throw new Error(`Missing GTFS entry ${name}`);
+  if (!entry) throw invalid(`Missing GTFS entry ${name}`);
   if (entry.size > GTFS_MAX_EXPANDED_ENTRY_BYTES)
-    throw new Error(`GTFS expanded entry exceeds the byte limit: ${name}`);
+    throw invalid(`GTFS expanded entry exceeds the byte limit: ${name}`);
   let stream = new Blob([new Uint8Array(entry.bytes)]).stream();
   if (entry.method === 8) stream = stream.pipeThrough(new DecompressionStream("deflate-raw"));
   const reader = stream.getReader();
@@ -229,13 +256,20 @@ export async function processArchiveCsv(
   let crc = 0xffffffff,
     size = 0,
     recordBytes = 0;
+  const decode = (chunk?: Uint8Array) => {
+    try {
+      return decoder.decode(chunk, { stream: chunk !== undefined });
+    } catch (error) {
+      asArchiveError(error);
+    }
+  };
   const line = (text: string) => {
     if (!text.trim()) return;
     const row = parseCsvLine(text.trim());
     if (!headers) {
       headers = row;
       for (const column of requiredColumns)
-        if (!headers.includes(column)) throw new Error(`Missing ${column} in ${name}`);
+        if (!headers.includes(column)) throw invalid(`Missing ${column} in ${name}`);
     } else {
       if (
         name === "stops.txt" &&
@@ -244,7 +278,7 @@ export async function processArchiveCsv(
         !isRelevantStop(archive.identity?.("stop_id", row[0]) ?? row[0])
       )
         return;
-      if (row.length !== headers.length) throw new Error(`Invalid CSV row in ${name}`);
+      if (row.length !== headers.length) throw invalid(`Invalid CSV row in ${name}`);
       const columns = headers;
       onRow((column) => {
         const value = row[columns.indexOf(column)] ?? "";
@@ -254,12 +288,12 @@ export async function processArchiveCsv(
   };
   try {
     while (true) {
-      const chunk = await reader.read();
+      const chunk = await reader.read().catch(asArchiveError);
       if (chunk.done) break;
       if (chunk.value.byteLength > GTFS_MAX_EXPANDED_ENTRY_BYTES - size)
-        throw new Error(`GTFS expanded entry exceeds the byte limit: ${name}`);
+        throw invalid(`GTFS expanded entry exceeds the byte limit: ${name}`);
       if (chunk.value.byteLength > entry.size - size)
-        throw new Error(`Invalid GTFS ZIP payload ${name}: expanded bytes exceed declared size`);
+        throw invalid(`Invalid GTFS ZIP payload ${name}: expanded bytes exceed declared size`);
       size += chunk.value.byteLength;
       for (const byte of chunk.value) crc = crcTable[(crc ^ byte) & 255] ^ (crc >>> 8);
       let start = 0;
@@ -267,11 +301,11 @@ export async function processArchiveCsv(
         const newline = chunk.value.indexOf(10, start);
         const end = newline < 0 ? chunk.value.byteLength : newline;
         if (end - start > GTFS_MAX_CSV_RECORD_BYTES - recordBytes)
-          throw new Error(`GTFS CSV record exceeds the byte limit: ${name}`);
+          throw invalid(`GTFS CSV record exceeds the byte limit: ${name}`);
         recordBytes += end - start;
         // Decode only a bounded physical record segment, retaining partial UTF-8 across chunks.
         const next = newline < 0 ? end : end + 1;
-        const text = decoder.decode(chunk.value.subarray(start, next), { stream: true });
+        const text = decode(chunk.value.subarray(start, next));
         if (newline < 0) pending += text;
         else {
           line(pending + text.slice(0, -1));
@@ -281,9 +315,9 @@ export async function processArchiveCsv(
         start = next;
       }
     }
-    line(pending + decoder.decode());
+    line(pending + decode());
     if (!headers || size !== entry.size || (crc ^ 0xffffffff) >>> 0 !== entry.crc)
-      throw new Error(`Invalid GTFS ZIP payload ${name}`);
+      throw invalid(`Invalid GTFS ZIP payload ${name}`);
   } finally {
     await releaseReader(reader);
   }

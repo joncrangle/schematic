@@ -179,6 +179,13 @@ export function createRemoteSeedSyncStore(options: {
       );
       return row ? Number(row.last_sync) : null;
     },
+    recordSync: async (id, syncedAt) => {
+      if (!(await hasTable("topology_meta"))) return;
+      // A single command, not an import: imports block the database.
+      await query(
+        `INSERT INTO topology_meta (agency_id, last_sync) VALUES (${escapeSqlValue(id)}, ${escapeSqlValue(syncedAt)}) ON CONFLICT (agency_id) DO UPDATE SET last_sync = excluded.last_sync`,
+      );
+    },
     readMeta: async (id) => {
       if (!(await hasTable("seed_topology_meta"))) return null;
       const [row] = await query(

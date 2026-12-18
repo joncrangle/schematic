@@ -13,7 +13,11 @@ import { fetchTopologySnapshot } from "./reads";
 import { createD1SeedSyncStore, probeSeedTopologyFreshness, syncSeedTopology } from "./seedSync";
 import type { GtfsProjectionConfig } from "~/infrastructure/gtfs/staticTopology";
 import { readGtfsArchiveResponse } from "~/infrastructure/gtfs/archive";
-import { fetchStaticGtfs, GtfsDownloadError } from "~/infrastructure/gtfs/download";
+import {
+  fetchStaticGtfs,
+  GtfsDownloadError,
+  rethrowAsDownloadError,
+} from "~/infrastructure/gtfs/download";
 
 /**
  * D1-backed TopologySource over the surface store seam.
@@ -174,13 +178,16 @@ export function createD1TopologySource(opts: D1TopologySourceOptions): TopologyS
                     accept: "application/zip",
                     signal: AbortSignal.timeout(60_000),
                     fetch: fetchFn,
-                  });
+                  }).catch(rethrowAsDownloadError);
                   if (!response.ok) throw GtfsDownloadError.http(response.status);
-                  archives.push(await readGtfsArchiveResponse(response));
+                  archives.push(
+                    await readGtfsArchiveResponse(response).catch(rethrowAsDownloadError),
+                  );
                 }
                 return archives;
               },
             });
+            if (result.outcome !== "needs-seed") await store.recordSync(agencyId, now());
             logger.info("Seed topology refresh completed", {
               agencyId,
               outcome: result.outcome,

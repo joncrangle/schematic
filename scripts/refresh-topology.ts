@@ -8,6 +8,7 @@ import {
   refreshRemoteScheduledTopologies,
   type RemoteTopologyRefreshOptions,
 } from "./lib/remote-topology-refresh";
+import { topologyRefreshFailed } from "~/services/surface/SurfaceTopologyRefresh";
 
 function parseOptions(args: readonly string[], now: number) {
   let configPath: string | undefined;
@@ -91,7 +92,7 @@ export async function runTopologyRefreshCli(
   try {
     const result = await refreshRemoteScheduledTopologies({ ...dependencies, ...options });
     log.info("Remote topology cycle completed", result);
-    return result.failedAgencyIds.length ? 1 : 0;
+    return topologyRefreshFailed(result) ? 1 : 0;
   } catch {
     // Never print raw Wrangler output, credentials, or the secret config contents.
     log.error("Remote topology cycle failed before agency completion");

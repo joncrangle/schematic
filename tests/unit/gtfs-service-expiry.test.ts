@@ -48,6 +48,7 @@ async function refresh(archives: readonly Uint8Array[]) {
   const store: SeedSyncStore = {
     hasTopology: async () => true,
     readLastSync: async () => null,
+    recordSync: async () => {},
     readMeta: async () => ({ feedHash, tableHashes: {} }),
     readTable: async () => [],
     commit: async () => {},

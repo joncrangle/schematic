@@ -44,8 +44,9 @@ GTFS seed agencies share `projectGtfsTopology`, which streams CSV entries, and
 the incremental reconciler described in
 [ADR-0009](0009-two-database-storage-topology.md#incremental-seeding). Invalid
 or incomplete projections fail before committing, leaving stored topology in
-place. `topology_meta.last_sync` records the last topology change, not the last
-check.
+place. `topology_meta.last_sync` records the last successful refresh, changed or
+not, so a publisher that stays unreachable can be told apart from an unchanged
+feed.
 
 ### Weekly refresh
 
