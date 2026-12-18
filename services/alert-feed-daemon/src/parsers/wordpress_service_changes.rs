@@ -54,23 +54,10 @@ fn optional<'a>(record: &'a Map<String, Value>, key: &str) -> Result<&'a str, io
     }
 }
 
-enum Bound {
-    At(i64),
-    Open,
-    Unreadable,
-}
-
-/// The first instant of a `YYYYMMDD` day, or of the day after it.
-fn day_boundary(value: &str, zone: Zone, day_after: bool) -> Bound {
-    let text = value.trim_matches(is_js_space);
-    if text.is_empty() {
-        return Bound::Open;
-    }
-    stated_day(text, zone, day_after).unwrap_or(Bound::Unreadable)
-}
-
-fn stated_day(text: &str, zone: Zone, day_after: bool) -> Option<Bound> {
-    let found = DAY.captures(text)?;
+/// The first instant of a `YYYYMMDD` day, or of the day after it. `None` for a
+/// blank or unreadable value, which leaves that bound open.
+fn day_boundary(value: &str, zone: Zone, day_after: bool) -> Option<i64> {
+    let found = DAY.captures(value.trim_matches(is_js_space))?;
     let mut date = NaiveDate::from_ymd_opt(
         found[1].parse().ok()?,
         found[2].parse().ok()?,
@@ -81,7 +68,7 @@ fn stated_day(text: &str, zone: Zone, day_after: bool) -> Option<Bound> {
     }
     zone.from_local_datetime(&date.and_hms_opt(0, 0, 0)?)
         .earliest()
-        .map(|instant| Bound::At(instant.timestamp_millis()))
+        .map(|instant| instant.timestamp_millis())
 }
 
 fn rfc3339(millis: i64) -> Result<String, io::Error> {
@@ -124,11 +111,9 @@ fn page_size(url: &str) -> usize {
         .unwrap_or(DEFAULT_PAGE_SIZE)
 }
 
-/// Returns the notices and whether the read left something unconfirmed.
+/// Returns the notices and whether the page was full.
 pub fn normalize(payload: &Value, zone: Zone, url: &str) -> Result<(Value, bool), io::Error> {
     let posts = payload.as_array().ok_or_else(invalid)?;
-    // A full page may have more behind it.
-    let mut partial = posts.len() >= page_size(url);
     let mut alerts = Vec::new();
     for post in posts {
         let id = post.get("id").and_then(Value::as_i64).ok_or_else(invalid)?;
@@ -147,11 +132,12 @@ pub fn normalize(payload: &Value, zone: Zone, url: &str) -> Result<(Value, bool)
         if title.is_empty() {
             return Err(invalid());
         }
-        let start = day_boundary(string(acf, "effective_date")?, zone, false);
-        let end = day_boundary(optional(acf, "service_change_expiration_date")?, zone, true);
-        let reversed = matches!((&start, &end), (Bound::At(start), Bound::At(end)) if end <= start);
-        partial |=
-            reversed || matches!(start, Bound::Unreadable) || matches!(end, Bound::Unreadable);
+        let mut start = day_boundary(string(acf, "effective_date")?, zone, false);
+        let mut end = day_boundary(optional(acf, "service_change_expiration_date")?, zone, true);
+        // Either date of a reversed period may be the typo, so neither bounds the notice.
+        if matches!((start, end), (Some(start), Some(end)) if end <= start) {
+            (start, end) = (None, None);
+        }
         let link = optional(record, "link")?.trim_matches(is_js_space);
         let description = [detail, link]
             .into_iter()
@@ -167,12 +153,10 @@ pub fn normalize(payload: &Value, zone: Zone, url: &str) -> Result<(Value, bool)
         if !description.is_empty() {
             alert["description"] = json!(description);
         }
-        if let Bound::At(start) = start {
+        if let Some(start) = start {
             alert["start_time"] = json!(rfc3339(start)?);
         }
-        if let Bound::At(end) = end
-            && !reversed
-        {
+        if let Some(end) = end {
             alert["expires_at"] = json!(rfc3339(end)?);
         }
         match post_routes(label, detail) {
@@ -184,7 +168,18 @@ pub fn normalize(payload: &Value, zone: Zone, url: &str) -> Result<(Value, bool)
         }
         alerts.push(alert);
     }
-    Ok((Value::Array(alerts), partial))
+    // A full page may have more behind it.
+    Ok((Value::Array(alerts), posts.len() >= page_size(url)))
+}
+
+/// A full page wraps the list so Core pushes it but sends no all-clear. A stale
+/// relay response would hold every source's pushes instead.
+fn relay_document(alerts: Value, at_capacity: bool) -> Value {
+    if at_capacity {
+        json!({"alerts": {"short_term": alerts}, "atCapacity": true})
+    } else {
+        alerts
+    }
 }
 
 pub async fn scrape(
@@ -202,13 +197,14 @@ pub async fn scrape(
         .await?;
     // Core's text decoding drops a byte-order mark and replaces invalid UTF-8.
     let text = String::from_utf8_lossy(&bytes);
-    let (document, partial) = serde_json::from_str(text.strip_prefix('\u{feff}').unwrap_or(&text))
-        .map_err(io::Error::from)
-        .and_then(|payload| normalize(&payload, zone, url))
-        .map_err(|_| crate::upstream::Failure::Decode)?;
+    let (alerts, at_capacity) =
+        serde_json::from_str(text.strip_prefix('\u{feff}').unwrap_or(&text))
+            .map_err(io::Error::from)
+            .and_then(|payload| normalize(&payload, zone, url))
+            .map_err(|_| crate::upstream::Failure::Decode)?;
     Ok(ScrapeOutcome {
-        bytes: Bytes::from(serde_json::to_vec(&document)?),
-        partial,
+        bytes: Bytes::from(serde_json::to_vec(&relay_document(alerts, at_capacity))?),
+        partial: false,
         content_type: "application/json",
     })
 }
@@ -232,14 +228,24 @@ mod tests {
         };
         for case in contract["valid"].as_array().expect("valid cases") {
             let (zone, url) = fields(case);
-            let (alerts, partial) = normalize(&case["payload"], zone, &url).expect("normalizes");
+            let (alerts, at_capacity) =
+                normalize(&case["payload"], zone, &url).expect("normalizes");
             assert_eq!(
-                json!({"alerts": alerts, "partial": partial}),
+                json!({"alerts": alerts, "atCapacity": at_capacity}),
                 case["expected"],
                 "{}",
                 case["name"]
             );
         }
+        let relay = &contract["fullPageRelay"];
+        assert_eq!(
+            relay_document(relay["alerts"].clone(), true),
+            relay["document"]
+        );
+        assert_eq!(
+            relay_document(relay["alerts"].clone(), false),
+            relay["alerts"]
+        );
         for case in contract["invalid"].as_array().expect("invalid cases") {
             let (zone, url) = fields(case);
             assert!(

@@ -79,6 +79,8 @@ const RawResponseSchema = Schema.Union([
     routes: Schema.optional(Schema.Array(RawAlertSchema)),
     accessibility: Schema.optional(Schema.Array(RawAlertSchema)),
     alerts: Schema.optional(AlertBucketsSchema),
+    /** A relay's word that its publisher's list was full. */
+    atCapacity: Schema.optional(Schema.Boolean),
   }),
 ]);
 type RawAlert = Schema.Schema.Type<typeof RawAlertSchema>;
@@ -386,6 +388,7 @@ export function decodeGenericJsonAlertFeed(
         tripUpdates: [],
         vehiclePositions: [],
         alerts,
+        ...(!isAlertArray(decoded) && decoded.atCapacity ? { atCapacity: true } : {}),
       };
     }),
     Effect.flatMap((feed) =>

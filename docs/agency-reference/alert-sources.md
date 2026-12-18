@@ -329,14 +329,18 @@ operator's `service-change` posts, each with Advanced Custom Fields (`acf`)
 }
 ```
 
-Ask for `per_page=100`: WordPress returns ten posts otherwise, and a full page
-reads partial. A post scopes to routes only when its title is nothing but a route
+Ask for `per_page=100`: WordPress returns ten posts otherwise. A full page may
+hide older notices, so the read is stale and sends no all-clear for any source,
+while the notices it holds still push. A post scopes to routes only when its title is nothing but a route
 label such as `Route 7`, adding any `Route N` its description names. Every other
 post is systemwide. A change starts on its effective day and stays until its
-expiration day or until the operator removes it. Notices carry the category
+expiration day or until the operator removes it. An unreadable date leaves that
+bound open, and a reversed period opens both. Notices carry the category
 `wordpress-service-changes` and no effect, so rate that category with a rule.
 An empty list is a complete read: declare it beside a source that reads stale
-when empty. The daemon parser of the same name requires `timeZone`.
+when empty. The daemon parser of the same name requires `timeZone`. It serves a
+full page as `{ "alerts": { "short_term": [...] }, "atCapacity": true }`, which
+`generic-alert-feed` reads the same way.
 
 ## Connexionz service alerts
 
