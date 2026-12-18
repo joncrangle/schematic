@@ -164,6 +164,57 @@ describe("alertFeedAdapters", () => {
     });
   });
 
+  it("reads a declared placeholder header as no header in every language", async () => {
+    const url = "https://feeds.example.test/alerts";
+    const entity = (id: string, header: string) => ({
+      id,
+      alert: {
+        header_text: {
+          translation: [
+            { text: header, language: "en" },
+            { text: header, language: "es" },
+          ],
+        },
+        description_text: { translation: [{ text: "Line 7 diverted.", language: "en" }] },
+      },
+    });
+    const body = JSON.stringify({
+      header: { gtfs_realtime_version: "2.0", timestamp: NOW / 1_000 },
+      entity: [entity("stock", "Message"), entity("own", "Message board closed")],
+    });
+
+    const result = await Effect.runPromise(
+      alertFeedAdapters["gtfs-rt"](
+        { type: "gtfs-rt", format: "json", url, placeholderHeaders: ["Message"] },
+        passThroughCtx({ [url]: body }),
+      ),
+    );
+
+    const [stock, own] = result.alerts;
+    expect(stock?.title).toBe("Transit Alert");
+    expect(stock?.sourceTranslations?.map((translation) => translation.field)).toEqual([
+      "description",
+    ]);
+    expect(own?.title).toBe("Message board closed");
+  });
+
+  it("reads an RSS entry's full body when the source declares it", async () => {
+    const url = "https://feeds.example.test/news.xml";
+    const body = `<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><item><guid>a</guid><title>Detour</title><description>Buses skip [...]</description><content:encoded><![CDATA[<p>Buses skip Elm Street.</p>]]></content:encoded></item><item><guid>b</guid><title>Notice</title><description>Summary only</description></item></channel></rss>`;
+
+    const result = await Effect.runPromise(
+      alertFeedAdapters.rss(
+        { type: "rss", url, expiryPolicy: "feed-presence", descriptionField: "content:encoded" },
+        passThroughCtx({ [url]: body }),
+      ),
+    );
+
+    expect(result.alerts.map((alert) => alert.description)).toEqual([
+      "Buses skip Elm Street.",
+      "Summary only",
+    ]);
+  });
+
   it("keeps the alerts that decode past a malformed entity and logs the skip once", async () => {
     const warn = vi.spyOn(logger, "warn").mockImplementation(() => {});
     const bytes = concatBuffers(

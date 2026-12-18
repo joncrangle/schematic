@@ -23,6 +23,10 @@ export interface RssAlertDecoderOptions {
   /** RSS has no standard alert expiry; the source declares this policy. */
   readonly maxAgeMinutes?: number;
   readonly expiryPolicy?: "publication-age" | "feed-presence";
+  /** The most items the feed holds; a read holding that many is marked `atCapacity`. */
+  readonly feedCapacity?: number;
+  /** Preferred body field; an entry without it falls back to the standard order. */
+  readonly descriptionField?: "content:encoded";
   readonly routeCategoryPrefix?: string;
   /** Opt in to numeric route/line lists explicitly named in the entry title. */
   readonly routeIdsFromTitle?: boolean;
@@ -39,15 +43,17 @@ export interface RssAlertDecoderOptions {
  * the shared feed contract.
  */
 export function decodeRssAlertFeed(
-  xml: string,
+  body: string,
   {
     now = Date.now(),
     sourceScope = "rss",
     language,
     maxAgeMinutes,
     expiryPolicy,
+    feedCapacity,
     routeCategoryPrefix,
     routeIdsFromTitle,
+    descriptionField,
     incidentIdentityPattern,
     incidentIdentityNamespace,
   }: RssAlertDecoderOptions,
@@ -55,6 +61,8 @@ export function decodeRssAlertFeed(
   if (expiryPolicy !== "feed-presence" && maxAgeMinutes === undefined) {
     throw new Error("RSS publication-age expiry requires maxAgeMinutes");
   }
+  // WordPress plugins can print blank space before the XML declaration.
+  const xml = body.replace(/^[ \t\r\n]+/u, "");
   // DTDs can expand arbitrary entities. Skip comments and CDATA while scanning
   // declarations so quoted operator text is not mistaken for a document DTD.
   const declarations = xml.matchAll(
@@ -78,12 +86,9 @@ export function decodeRssAlertFeed(
     const title = rawTitle ? stripHtml(rawTitle) || undefined : undefined;
     if (!title) throw new Error("RSS entries require a visible non-empty title");
 
-    const rawDescription = fieldText(entry, [
-      "description",
-      "content:encoded",
-      "summary",
-      "content",
-    ]);
+    const rawDescription =
+      (descriptionField ? fieldText(entry, [descriptionField]) : undefined) ??
+      fieldText(entry, ["description", "content:encoded", "summary", "content"]);
     const description = rawDescription ? stripHtml(rawDescription) || undefined : undefined;
     const link = fieldText(entry, ["link"]) ?? attributeValue(entry, "link", "href");
     const guid = fieldText(entry, ["guid", "id"]);
@@ -183,6 +188,8 @@ export function decodeRssAlertFeed(
     tripUpdates: [],
     vehiclePositions: [],
     alerts,
+    // Counted before expiry and identity handling: the publisher's limit is on items.
+    ...(feedCapacity !== undefined && entries.length >= feedCapacity ? { atCapacity: true } : {}),
   });
 }
 

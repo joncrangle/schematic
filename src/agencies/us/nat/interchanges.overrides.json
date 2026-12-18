@@ -359,6 +359,18 @@
       "right": { "agencyId": "hrt", "stationName": "Harbor Park", "stationId": "harbor-park" }
     },
     {
+      "left": { "agencyId": "amtrak", "stationName": "Little Rock" },
+      "right": { "agencyId": "rock-region-metro", "stationName": "3rd St & Woodlane St" }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Little Rock" },
+      "right": { "agencyId": "rock-region-metro", "stationName": "3rd St & Victory St" }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Little Rock" },
+      "right": { "agencyId": "rock-region-metro", "stationName": "3rd St & MLK Dr" }
+    },
+    {
       "left": {
         "agencyId": "flixbus-us",
         "stationName": "Turlock (Sinclair)",

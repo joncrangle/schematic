@@ -6,5 +6,5 @@ sources. Valid documents are one RSS document with one channel or one Atom feed;
 HTML, missing/duplicate channels, truncated XML, multiple roots, DTDs, undeclared
 namespaces/entities, invalid character references, and blank responses fail.
 Every recognized posting must have a visible non-empty title; missing or blank
-titles fail the whole observation instead of proving an empty feed. Forwarding must preserve the bytes, including CDATA, category
+titles fail the whole observation instead of proving an empty feed. Blank space before the\nXML declaration is tolerated. Forwarding must preserve the bytes, including CDATA, category
 metadata, IDs, dates, and links; Core alone maps these into alerts.

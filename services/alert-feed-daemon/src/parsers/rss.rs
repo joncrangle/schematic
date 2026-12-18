@@ -73,8 +73,10 @@ pub fn validate_rss_document(bytes: &[u8]) -> Result<RssDocumentKind, RssValidat
         return Err(RssValidationError::TooLarge);
     }
 
-    let document_text =
-        std::str::from_utf8(bytes).map_err(|_| RssValidationError::InvalidEncoding)?;
+    // WordPress plugins can print blank space before the XML declaration.
+    let document_text = std::str::from_utf8(bytes)
+        .map_err(|_| RssValidationError::InvalidEncoding)?
+        .trim_start_matches([' ', '\t', '\r', '\n']);
     let document = roxmltree::Document::parse_with_options(
         document_text,
         roxmltree::ParsingOptions {

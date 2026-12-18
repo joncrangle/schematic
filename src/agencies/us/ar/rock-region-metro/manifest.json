@@ -1,0 +1,183 @@
+{
+  "id": "rock-region-metro",
+  "name": "Rock Region METRO",
+  "shortName": "METRO",
+  "serviceArea": "Little Rock and North Little Rock, Arkansas",
+  "brandColor": "#1282C5",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ar"
+  },
+  "bounds": [
+    {
+      "minLat": 34.64,
+      "maxLat": 34.816,
+      "minLon": -92.445,
+      "maxLon": -92.187
+    }
+  ],
+  "focus": {
+    "lat": 34.7443,
+    "lon": -92.268
+  },
+  "cityPresets": [
+    {
+      "name": "River Cities Travel Center",
+      "lat": 34.7443,
+      "lon": -92.268
+    },
+    {
+      "name": "UAMS",
+      "lat": 34.7492,
+      "lon": -92.3214
+    }
+  ],
+  "popularSurfaceRoutes": ["22", "13", "18", "10", "14", "5", "3", "BL"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Rock Region METRO",
+    "url": "https://rrmetro.org/",
+    "license": "Data: Rock Region METRO (rrmetro.org). No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Rock Region METRO GTFS",
+        "url": "https://gtfs.rrmetro.cadavl.com/RRMETRO/GTFS/GTFS_RRMETRO.zip",
+        "cacheFileName": "rock-region-metro-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1282C5",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "8": "8",
+    "10": "10",
+    "11": "11",
+    "13": "13",
+    "14": "14",
+    "16": "16",
+    "18": "18",
+    "22": "22",
+    "23": "23",
+    "BL": "BL"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsrt.rrmetro.cadavl.com/ProfilGtfsRt2_0RSProducer-RRMETRO/VehiclePosition.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsrt.rrmetro.cadavl.com/ProfilGtfsRt2_0RSProducer-RRMETRO/TripUpdate.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsrt.rrmetro.cadavl.com/ProfilGtfsRt2_0RSProducer-RRMETRO/Alert.pb",
+      "format": "protobuf",
+      "placeholderHeaders": ["Message"],
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "rss",
+      "url": "https://rrmetro.org/category/alerts/feed/",
+      "expiryPolicy": "feed-presence",
+      "feedCapacity": 10,
+      "descriptionField": "content:encoded",
+      "language": "en",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["3", "5", "10", "13", "14", "22", "23", "BL"],
+    "routeNames": {
+      "BL": ["METRO Streetcar Service Alert"]
+    },
+    "rules": [
+      {
+        "priority": 700,
+        "match": {
+          "textPatterns": [
+            "^metro streetcar service alert(?: metro streetcar service alert)? metro streetcar service is in operation in both little rock and north little rock but will continue to be affected by the aftermath of the 30 crossing construction project, which required removal of the overhead catenary that powers the streetcar and enables operation along 3rd street to the east side of the highway\\. as a direct result, three little rock stops remain out of service as this catenary is rebuilt\\. those are the stops leading to the east side of i-30 \\(and to the clinton presidential center and heifer international headquarters\\) and include stops 20008 river market avenue & 3rd street, 12519 world avenue & 3rd street and 20010 3rd street & river market avenue\\. in addition, the green line has been suspended\\. the post metro streetcar service alert appeared first on rock region metro\\.(?: metro streetcar service is in operation in both little rock and north little rock but will continue to be affected by the aftermath of the 30 crossing construction project, which required removal of the overhead catenary that powers the streetcar and enables operation along 3rd street to the east side of the highway\\. as a direct result, three little rock stops remain out of service as this catenary is rebuilt\\. those are the stops leading to the east side of i-30 \\(and to the clinton presidential center and heifer international headquarters\\) and include stops 20008 river market avenue & 3rd street, 12519 world avenue & 3rd street and 20010 3rd street & river market avenue\\. in addition, the green line has been suspended\\. the post metro streetcar service alert appeared first on rock region metro\\.)?(?: alerts)?$"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "match": {
+          "textIncludes": [
+            "no service",
+            "not running",
+            "not operating",
+            "will not run",
+            "will not operate",
+            "suspended",
+            "suspension",
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textIncludes": [
+            "detour",
+            "detours",
+            "detoured",
+            "detouring",
+            "reroute",
+            "rerouted",
+            "rerouting",
+            "divert",
+            "diverted",
+            "will not be served",
+            "will not serve",
+            "out of service",
+            "temporarily closed",
+            "stop closure"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

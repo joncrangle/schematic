@@ -479,6 +479,8 @@ const alertSourceCommonFields = {
   baseUrlSecretName: Schema.optional(NonBlankStringSchema),
   /** An unprovisioned enabled source makes the runtime's combined snapshot incomplete. */
   requiredForCompleteness: Schema.optional(Schema.Boolean),
+  /** Only RSS reads this, so elsewhere it is rejected rather than silently discarded. */
+  feedCapacity: Schema.optional(Schema.Never),
 };
 
 const gtfsRtAlertFields = {
@@ -560,6 +562,8 @@ export const AlertSourceSchema = Schema.Union([
     emptyIsStale: Schema.optional(Schema.Boolean),
     /** Effect for an alert that states none GTFS-RT decoding recognises. Opt-in. */
     defaultEffect: Schema.optional(Schema.Literal("UNKNOWN_EFFECT")),
+    /** Stock headers a publisher writes on every alert, read as no header at all. */
+    placeholderHeaders: Schema.optional(NonEmptyStringArraySchema),
     /**
      * The document is a bare list of PascalCase alert entities with no feed header.
      * Each text and scope is its own incident, because such lists carry untitled notices.
@@ -653,6 +657,12 @@ export const AlertSourceSchema = Schema.Union([
     expiryPolicy: Schema.optional(
       Schema.Union([Schema.Literal("publication-age"), Schema.Literal("feed-presence")]),
     ),
+    /** The most items the feed holds, so a full one may have dropped a live notice. */
+    feedCapacity: Schema.optional(
+      Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 1_000 })),
+    ),
+    /** Read the full body from `content:encoded` where `description` is a cut excerpt. */
+    descriptionField: Schema.optional(Schema.Literal("content:encoded")),
     routeCategoryPrefix: Schema.optional(NonBlankStringSchema),
     routeIdsFromTitle: Schema.optional(Schema.Boolean),
     /** One capture group extracts a locale-neutral identity from an RSS GUID or link. */
@@ -664,6 +674,9 @@ export const AlertSourceSchema = Schema.Union([
     Schema.makeFilter((source) => {
       const partialOnFailure = partialOnFailureIssue(source) ?? authoritativeIssue(source);
       if (partialOnFailure) return partialOnFailure;
+      if (source.feedCapacity !== undefined && source.coverage === "partial") {
+        return { path: ["feedCapacity"], issue: "excludes partial coverage" };
+      }
       if (source.incidentIdentityPattern !== undefined && source.languageGroup === undefined) {
         return {
           path: ["incidentIdentityPattern"],
@@ -2518,6 +2531,8 @@ export const GenericDecodedFeedSchema = Schema.Struct({
    * The rest is still usable, but an alert read with any of these is partial.
    */
   droppedEntities: Schema.optional(NonNegativeFiniteNumberSchema),
+  /** The feed held as many items as it can, so a live notice may have fallen off it. */
+  atCapacity: Schema.optional(Schema.Boolean),
 });
 export type GenericDecodedFeed = Schema.Schema.Type<typeof GenericDecodedFeedSchema>;
 
