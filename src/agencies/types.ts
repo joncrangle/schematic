@@ -372,6 +372,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("jsonapi-transit-notices"),
   Schema.Literal("infopoint-public-messages"),
   Schema.Literal("connexionz-service-alerts"),
+  Schema.Literal("wordpress-service-changes"),
 ]);
 export type JsonAlertParser = Schema.Schema.Type<typeof JsonAlertParserSchema>;
 

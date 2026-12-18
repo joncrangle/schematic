@@ -312,6 +312,29 @@ The daemon parser of the same name requires `timeZone` and `routeIds`, the
 static route IDs. It serves generic notices with `expires_at`, so a manifest
 reads its relay with `generic-alert-feed`.
 
+## WordPress service changes
+
+The `wordpress-service-changes` JSON parser reads a WordPress REST list of an
+operator's `service-change` posts, each with Advanced Custom Fields (`acf`)
+`effective_date`, `description` and `service_change_expiration_date`:
+
+```json
+{
+  "type": "json",
+  "parser": "wordpress-service-changes",
+  "url": "https://operator.example/wp-json/wp/v2/service-change?per_page=100"
+}
+```
+
+Ask for `per_page=100`: WordPress returns ten posts otherwise, and a full page
+reads partial. A post scopes to routes only when its title is nothing but a route
+label such as `Route 7`, adding any `Route N` its description names. Every other
+post is systemwide. A change starts on its effective day and stays until its
+expiration day or until the operator removes it. Notices carry the category
+`wordpress-service-changes` and no effect, so rate that category with a rule.
+An empty list is a complete read: declare it beside a source that reads stale
+when empty. The daemon parser of the same name requires `timeZone`.
+
 ## Connexionz service alerts
 
 The `connexionz-service-alerts` JSON parser reads one operator's notices from a

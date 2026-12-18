@@ -26,6 +26,7 @@ pub mod strip_html;
 mod tripshot_rider_notices;
 mod unrouted_trips;
 pub mod vendor_json;
+pub mod wordpress_service_changes;
 
 pub mod rendered_advisory_board;
 

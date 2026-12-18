@@ -1,0 +1,252 @@
+//! Twin of the Core WordPress `service-change` normalizer. Serves Core's generic notices.
+use super::strip_html::{is_js_space, strip_html};
+use crate::agencies::ScrapeOutcome;
+use crate::util::zone::Zone;
+use bytes::Bytes;
+use chrono::{DateTime, Duration, NaiveDate, SecondsFormat, TimeZone};
+use regex::Regex;
+use serde_json::{Map, Value, json};
+use std::{error::Error, io, sync::LazyLock};
+
+const CATEGORY: &str = "wordpress-service-changes";
+/// WordPress returns ten posts unless the request asks for more.
+const DEFAULT_PAGE_SIZE: usize = 10;
+
+fn pattern(source: &str) -> Regex {
+    Regex::new(source).expect("valid pattern")
+}
+
+/// A title that is nothing but a route label, the only one that bounds a notice.
+static ROUTE_TITLE: LazyLock<Regex> =
+    LazyLock::new(|| pattern(r"(?i)^routes?\s+([0-9]+[a-z]?(?:\s*(?:,|&|and)\s*[0-9]+[a-z]?)*)$"));
+static ROUTE_MENTION: LazyLock<Regex> = LazyLock::new(|| {
+    pattern(r"(?i)(?-u:\b)routes?\s+([0-9]+[a-z]?(?:\s*(?:,|&|and)\s*[0-9]+[a-z]?)*)(?-u:\b)")
+});
+static EVERY_ROUTE: LazyLock<Regex> = LazyLock::new(|| {
+    pattern(
+        r"(?i)(?-u:\b)(?:all|every|any)\s+(?:(?-u:\w)+\s+){0,2}(?:routes|service)(?-u:\b)|(?-u:\b)system[\s-]?wide(?-u:\b)",
+    )
+});
+static ROUTE_SEPARATOR: LazyLock<Regex> =
+    LazyLock::new(|| pattern(r"(?i)\s*(?:,|&|(?-u:\b)and(?-u:\b))\s*"));
+static DAY: LazyLock<Regex> = LazyLock::new(|| pattern(r"^(20[0-9]{2})([0-9]{2})([0-9]{2})$"));
+
+fn invalid() -> io::Error {
+    io::Error::other("Invalid service changes")
+}
+
+fn object<'a>(value: &'a Value, key: &str) -> Result<&'a Map<String, Value>, io::Error> {
+    value
+        .get(key)
+        .and_then(Value::as_object)
+        .ok_or_else(invalid)
+}
+
+fn string<'a>(record: &'a Map<String, Value>, key: &str) -> Result<&'a str, io::Error> {
+    record.get(key).and_then(Value::as_str).ok_or_else(invalid)
+}
+
+fn optional<'a>(record: &'a Map<String, Value>, key: &str) -> Result<&'a str, io::Error> {
+    match record.get(key) {
+        None | Some(Value::Null) => Ok(""),
+        Some(Value::String(text)) => Ok(text),
+        Some(_) => Err(invalid()),
+    }
+}
+
+enum Bound {
+    At(i64),
+    Open,
+    Unreadable,
+}
+
+/// The first instant of a `YYYYMMDD` day, or of the day after it.
+fn day_boundary(value: &str, zone: Zone, day_after: bool) -> Bound {
+    let text = value.trim_matches(is_js_space);
+    if text.is_empty() {
+        return Bound::Open;
+    }
+    stated_day(text, zone, day_after).unwrap_or(Bound::Unreadable)
+}
+
+fn stated_day(text: &str, zone: Zone, day_after: bool) -> Option<Bound> {
+    let found = DAY.captures(text)?;
+    let mut date = NaiveDate::from_ymd_opt(
+        found[1].parse().ok()?,
+        found[2].parse().ok()?,
+        found[3].parse().ok()?,
+    )?;
+    if day_after {
+        date = date.checked_add_signed(Duration::days(1))?;
+    }
+    zone.from_local_datetime(&date.and_hms_opt(0, 0, 0)?)
+        .earliest()
+        .map(|instant| Bound::At(instant.timestamp_millis()))
+}
+
+fn rfc3339(millis: i64) -> Result<String, io::Error> {
+    DateTime::from_timestamp_millis(millis)
+        .map(|date| date.to_rfc3339_opts(SecondsFormat::Millis, true))
+        .ok_or_else(invalid)
+}
+
+fn add_routes(routes: &mut Vec<String>, list: &str) {
+    for route in ROUTE_SEPARATOR.split(list) {
+        let route = route.to_uppercase();
+        if !routes.contains(&route) {
+            routes.push(route);
+        }
+    }
+}
+
+/// The routes a post names, or `None` for the whole system.
+fn post_routes(title: &str, description: &str) -> Option<Vec<String>> {
+    let labelled = ROUTE_TITLE.captures(title)?;
+    if EVERY_ROUTE.is_match(description) {
+        return None;
+    }
+    let mut routes = Vec::new();
+    add_routes(&mut routes, &labelled[1]);
+    for mention in ROUTE_MENTION.captures_iter(description) {
+        add_routes(&mut routes, &mention[1]);
+    }
+    Some(routes)
+}
+
+fn page_size(url: &str) -> usize {
+    reqwest::Url::parse(url)
+        .ok()
+        .and_then(|url| {
+            url.query_pairs()
+                .find(|(key, _)| key == "per_page")
+                .map(|(_, value)| value.parse().unwrap_or(0))
+        })
+        .unwrap_or(DEFAULT_PAGE_SIZE)
+}
+
+/// Returns the notices and whether the read left something unconfirmed.
+pub fn normalize(payload: &Value, zone: Zone, url: &str) -> Result<(Value, bool), io::Error> {
+    let posts = payload.as_array().ok_or_else(invalid)?;
+    // A full page may have more behind it.
+    let mut partial = posts.len() >= page_size(url);
+    let mut alerts = Vec::new();
+    for post in posts {
+        let id = post.get("id").and_then(Value::as_i64).ok_or_else(invalid)?;
+        let record = post.as_object().ok_or_else(invalid)?;
+        let label = strip_html(string(object(post, "title")?, "rendered")?);
+        let label = label.trim_matches(is_js_space);
+        let acf = object(post, "acf")?;
+        let detail = strip_html(string(acf, "description")?);
+        let detail = detail.trim_matches(is_js_space);
+        let line = detail.replace('\n', " ");
+        let title = [label, line.as_str()]
+            .into_iter()
+            .filter(|part| !part.is_empty())
+            .collect::<Vec<_>>()
+            .join(": ");
+        if title.is_empty() {
+            return Err(invalid());
+        }
+        let start = day_boundary(string(acf, "effective_date")?, zone, false);
+        let end = day_boundary(optional(acf, "service_change_expiration_date")?, zone, true);
+        let reversed = matches!((&start, &end), (Bound::At(start), Bound::At(end)) if end <= start);
+        partial |=
+            reversed || matches!(start, Bound::Unreadable) || matches!(end, Bound::Unreadable);
+        let link = optional(record, "link")?.trim_matches(is_js_space);
+        let description = [detail, link]
+            .into_iter()
+            .filter(|part| !part.is_empty())
+            .collect::<Vec<_>>()
+            .join("\n\n");
+        let mut alert = json!({
+            "id": format!("service-change-{id}"),
+            "title": title,
+            "category": CATEGORY,
+            "stopScoped": false,
+        });
+        if !description.is_empty() {
+            alert["description"] = json!(description);
+        }
+        if let Bound::At(start) = start {
+            alert["start_time"] = json!(rfc3339(start)?);
+        }
+        if let Bound::At(end) = end
+            && !reversed
+        {
+            alert["expires_at"] = json!(rfc3339(end)?);
+        }
+        match post_routes(label, detail) {
+            Some(routes) => alert["routes"] = json!(routes),
+            None => {
+                alert["affectsAllRoutes"] = json!(true);
+                alert["agencyWide"] = json!(true);
+            }
+        }
+        alerts.push(alert);
+    }
+    Ok((Value::Array(alerts), partial))
+}
+
+pub async fn scrape(
+    client: &crate::upstream::Client,
+    url: &str,
+    zone: Zone,
+) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
+    let bytes = client
+        .get(url)
+        .header("Accept", "application/json")
+        .send()
+        .await?
+        .error_for_status()?
+        .bytes()
+        .await?;
+    // Core's text decoding drops a byte-order mark and replaces invalid UTF-8.
+    let text = String::from_utf8_lossy(&bytes);
+    let (document, partial) = serde_json::from_str(text.strip_prefix('\u{feff}').unwrap_or(&text))
+        .map_err(io::Error::from)
+        .and_then(|payload| normalize(&payload, zone, url))
+        .map_err(|_| crate::upstream::Failure::Decode)?;
+    Ok(ScrapeOutcome {
+        bytes: Bytes::from(serde_json::to_vec(&document)?),
+        partial,
+        content_type: "application/json",
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::str::FromStr;
+
+    #[test]
+    fn matches_the_shared_parity_contract() {
+        let contract: Value = serde_json::from_str(include_str!(
+            "../../../../tests/fixtures/wordpress-service-changes/contract.json"
+        ))
+        .expect("contract fixture");
+        let fields = |case: &Value| {
+            (
+                Zone::from_str(case["timeZone"].as_str().expect("zone")).expect("known zone"),
+                case["url"].as_str().expect("url").to_owned(),
+            )
+        };
+        for case in contract["valid"].as_array().expect("valid cases") {
+            let (zone, url) = fields(case);
+            let (alerts, partial) = normalize(&case["payload"], zone, &url).expect("normalizes");
+            assert_eq!(
+                json!({"alerts": alerts, "partial": partial}),
+                case["expected"],
+                "{}",
+                case["name"]
+            );
+        }
+        for case in contract["invalid"].as_array().expect("invalid cases") {
+            let (zone, url) = fields(case);
+            assert!(
+                normalize(&case["payload"], zone, &url).is_err(),
+                "{}",
+                case["name"]
+            );
+        }
+    }
+}

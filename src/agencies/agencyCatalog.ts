@@ -28,6 +28,8 @@ import harrisonburgTransitManifestRaw from "./us/va/harrisonburg-transit/manifes
 import harrisonburgTransitSchematicRaw from "./us/va/harrisonburg-transit/schematic.json";
 import gopascoManifestRaw from "./us/fl/gopasco/manifest.json";
 import gopascoSchematicRaw from "./us/fl/gopasco/schematic.json";
+import palmTranManifestRaw from "./us/fl/palm-tran/manifest.json";
+import palmTranSchematicRaw from "./us/fl/palm-tran/schematic.json";
 import pasadenaTransitManifestRaw from "./us/ca/pasadena-transit/manifest.json";
 import pasadenaTransitSchematicRaw from "./us/ca/pasadena-transit/schematic.json";
 import kasperManifestRaw from "./ca/nat/kasper/manifest.json";
@@ -579,6 +581,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(harrisonburgTransitManifestRaw, harrisonburgTransitSchematicRaw),
   lazyDefinition(southwestTransitManifestRaw, southwestTransitSchematicRaw),
   lazyDefinition(triRailManifestRaw, triRailSchematicRaw),
+  lazyDefinition(palmTranManifestRaw, palmTranSchematicRaw),
   lazyDefinition(cobblincManifestRaw, cobblincSchematicRaw),
   lazyDefinition(capeGirardeauTransitManifestRaw, capeGirardeauTransitSchematicRaw),
   lazyDefinition(razorbackTransitManifestRaw, razorbackTransitSchematicRaw),

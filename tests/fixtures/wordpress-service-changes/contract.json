@@ -1,0 +1,628 @@
+{
+  "valid": [
+    {
+      "name": "a route post with markup",
+      "timeZone": "America/Chicago",
+      "url": "https://sample.test/wp-json/wp/v2/service-change?per_page=100",
+      "payload": [
+        {
+          "id": 1,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/1/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "<p class=\"x\">Northbound trips leave 5&nbsp;minutes earlier</p>\r\n\r\n&nbsp;",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "service-change-1",
+            "title": "Route 7: Northbound trips leave 5 minutes earlier",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Northbound trips leave 5 minutes earlier\n\nhttps://sample.test/service-change/1/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "every route the title and body name",
+      "timeZone": "America/Chicago",
+      "url": "https://sample.test/wp-json/wp/v2/service-change?per_page=100",
+      "payload": [
+        {
+          "id": 2,
+          "title": {
+            "rendered": "Routes 7, 13 &amp; 108"
+          },
+          "link": "https://sample.test/service-change/2/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Riders can transfer to Route 9 instead",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "service-change-2",
+            "title": "Routes 7, 13 & 108: Riders can transfer to Route 9 instead",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Riders can transfer to Route 9 instead\n\nhttps://sample.test/service-change/2/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7",
+              "13",
+              "108",
+              "9"
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a title that is not only a route label",
+      "timeZone": "America/Chicago",
+      "url": "https://sample.test/wp-json/wp/v2/service-change?per_page=100",
+      "payload": [
+        {
+          "id": 3,
+          "title": {
+            "rendered": "Holiday schedule"
+          },
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Route 7 runs a Sunday schedule",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "service-change-3",
+            "title": "Holiday schedule: Route 7 runs a Sunday schedule",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Route 7 runs a Sunday schedule",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a body naming the whole system",
+      "timeZone": "America/Chicago",
+      "url": "https://sample.test/wp-json/wp/v2/service-change?per_page=100",
+      "payload": [
+        {
+          "id": 4,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/4/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "All bus routes change times",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "service-change-4",
+            "title": "Route 7: All bus routes change times",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "All bus routes change times\n\nhttps://sample.test/service-change/4/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an expiry day, kept through its end",
+      "timeZone": "America/Chicago",
+      "url": "https://sample.test/wp-json/wp/v2/service-change?per_page=100",
+      "payload": [
+        {
+          "id": 5,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/5/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": "20300310"
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "service-change-5",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/5/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-11T05:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "unreadable and blank dates",
+      "timeZone": "America/Chicago",
+      "url": "https://sample.test/wp-json/wp/v2/service-change?per_page=100",
+      "payload": [
+        {
+          "id": 6,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/6/",
+          "acf": {
+            "effective_date": "soon",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        },
+        {
+          "id": 7,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/7/",
+          "acf": {
+            "effective_date": "",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": "20300230"
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "service-change-6",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/6/",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "service-change-7",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/7/",
+            "routes": [
+              "7"
+            ]
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "a reversed period",
+      "timeZone": "America/Chicago",
+      "url": "https://sample.test/wp-json/wp/v2/service-change?per_page=100",
+      "payload": [
+        {
+          "id": 8,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/8/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": "20300101"
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "service-change-8",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/8/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "an empty list",
+      "timeZone": "America/Chicago",
+      "url": "https://sample.test/wp-json/wp/v2/service-change?per_page=100",
+      "payload": [],
+      "expected": {
+        "alerts": [],
+        "partial": false
+      }
+    },
+    {
+      "name": "a full default page",
+      "timeZone": "America/Chicago",
+      "url": "https://sample.test/wp-json/wp/v2/service-change",
+      "payload": [
+        {
+          "id": 10,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/10/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        },
+        {
+          "id": 11,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/11/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        },
+        {
+          "id": 12,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/12/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        },
+        {
+          "id": 13,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/13/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        },
+        {
+          "id": 14,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/14/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        },
+        {
+          "id": 15,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/15/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        },
+        {
+          "id": 16,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/16/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        },
+        {
+          "id": 17,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/17/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        },
+        {
+          "id": 18,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/18/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        },
+        {
+          "id": 19,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "link": "https://sample.test/service-change/19/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "Weekday trip times adjusted",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "service-change-10",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/10/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "service-change-11",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/11/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "service-change-12",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/12/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "service-change-13",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/13/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "service-change-14",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/14/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "service-change-15",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/15/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "service-change-16",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/16/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "service-change-17",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/17/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "service-change-18",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/18/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          },
+          {
+            "id": "service-change-19",
+            "title": "Route 7: Weekday trip times adjusted",
+            "category": "wordpress-service-changes",
+            "stopScoped": false,
+            "description": "Weekday trip times adjusted\n\nhttps://sample.test/service-change/19/",
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          }
+        ],
+        "partial": true
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "an error document",
+      "timeZone": "America/Chicago",
+      "url": "https://sample.test/wp-json/wp/v2/service-change?per_page=100",
+      "payload": {
+        "code": "rest_no_route"
+      }
+    },
+    {
+      "name": "a post without its meta fields",
+      "timeZone": "America/Chicago",
+      "url": "https://sample.test/wp-json/wp/v2/service-change?per_page=100",
+      "payload": [
+        {
+          "id": 1,
+          "title": {
+            "rendered": "Route 7"
+          },
+          "acf": {
+            "_acf_changed": false
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "a post with no readable text",
+      "timeZone": "America/Chicago",
+      "url": "https://sample.test/wp-json/wp/v2/service-change?per_page=100",
+      "payload": [
+        {
+          "id": 1,
+          "title": {
+            "rendered": ""
+          },
+          "link": "https://sample.test/service-change/1/",
+          "acf": {
+            "effective_date": "20300304",
+            "description": "<p>&nbsp;</p>",
+            "service_change_expiration_date": ""
+          },
+          "meta": {
+            "_acf_changed": false
+          }
+        }
+      ]
+    }
+  ]
+}
