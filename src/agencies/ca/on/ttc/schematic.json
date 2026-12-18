@@ -2413,7 +2413,7 @@
       "departureRouteIds": ["5"]
     },
     {
-      "id": "43286",
+      "id": "43307",
       "schematicId": "bathurst",
       "name": "Bathurst",
       "lat": 43.666447,
@@ -2473,7 +2473,7 @@
       "departureRouteIds": ["1", "2"]
     },
     {
-      "id": "43288",
+      "id": "43309",
       "schematicId": "broadview",
       "name": "Broadview",
       "lat": 43.676949,
@@ -2490,7 +2490,7 @@
         "14639",
         "14640"
       ],
-      "departureRouteIds": ["2", "25", "305", "504", "505", "62", "8", "87", "925"]
+      "departureRouteIds": ["2", "25", "304", "305", "504", "505", "62", "8", "87", "925"]
     },
     {
       "id": "16764",
@@ -2503,7 +2503,7 @@
       "departureRouteIds": ["18", "47", "5"]
     },
     {
-      "id": "43287",
+      "id": "43308",
       "schematicId": "castle-frank",
       "name": "Castle Frank",
       "lat": 43.673748,
@@ -2513,7 +2513,7 @@
       "departureRouteIds": ["2", "300", "65", "94"]
     },
     {
-      "id": "43298",
+      "id": "43319",
       "schematicId": "cedarvale",
       "name": "Cedarvale",
       "lat": 43.699146,
@@ -2576,7 +2576,7 @@
       "departureRouteIds": ["1"]
     },
     {
-      "id": "43291",
+      "id": "43312",
       "schematicId": "coxwell",
       "name": "Coxwell",
       "lat": 43.684147,
@@ -2586,7 +2586,7 @@
       "departureRouteIds": ["2", "22", "404", "70"]
     },
     {
-      "id": "43273",
+      "id": "43294",
       "schematicId": "davisville",
       "name": "Davisville",
       "lat": 43.697746,
@@ -2621,20 +2621,7 @@
         "15329",
         "15330"
       ],
-      "departureRouteIds": [
-        "10",
-        "167",
-        "169",
-        "185",
-        "24",
-        "25",
-        "325",
-        "4",
-        "85",
-        "904",
-        "925",
-        "985"
-      ]
+      "departureRouteIds": ["10", "167", "169", "185", "24", "25", "325", "4", "85", "904", "925"]
     },
     {
       "id": "16763",
@@ -2660,7 +2647,7 @@
       "departureRouteIds": ["100", "162", "191", "354", "5", "54", "72", "954"]
     },
     {
-      "id": "43290",
+      "id": "43311",
       "schematicId": "donlands",
       "name": "Donlands",
       "lat": 43.681049,
@@ -2717,7 +2704,7 @@
       "lon": -79.453392,
       "lines": ["2"],
       "platformIds": ["13769", "13770", "14662", "14663", "14664", "14665", "14666", "15287"],
-      "departureRouteIds": ["168", "2", "305", "340", "40", "402", "504", "505"]
+      "departureRouteIds": ["168", "2", "304", "305", "340", "40", "402", "504", "505"]
     },
     {
       "id": "14581",
@@ -2730,7 +2717,7 @@
       "departureRouteIds": ["1"]
     },
     {
-      "id": "43274",
+      "id": "43295",
       "schematicId": "eglinton",
       "name": "Eglinton",
       "lat": 43.70525,
@@ -2775,7 +2762,7 @@
       "departureRouteIds": ["5"]
     },
     {
-      "id": "43277",
+      "id": "43298",
       "schematicId": "finch",
       "name": "Finch",
       "lat": 43.780846,
@@ -2886,14 +2873,14 @@
       "departureRouteIds": ["5"]
     },
     {
-      "id": "43283",
+      "id": "43304",
       "schematicId": "high-park",
       "name": "High Park",
       "lat": 43.653999,
       "lon": -79.466751,
       "lines": ["2"],
       "platformIds": ["13773", "13774", "14695", "14696", "15856"],
-      "departureRouteIds": ["189", "2", "203", "30"]
+      "departureRouteIds": ["189", "2", "30"]
     },
     {
       "id": "15208",
@@ -2926,7 +2913,7 @@
       "departureRouteIds": ["5"]
     },
     {
-      "id": "43278",
+      "id": "43299",
       "schematicId": "islington",
       "name": "Islington",
       "lat": 43.645149,
@@ -2950,7 +2937,7 @@
       "departureRouteIds": ["110", "2", "37", "50", "937"]
     },
     {
-      "id": "43281",
+      "id": "43302",
       "schematicId": "jane",
       "name": "Jane",
       "lat": 43.650146,
@@ -2970,14 +2957,14 @@
       "departureRouteIds": ["6"]
     },
     {
-      "id": "43284",
+      "id": "43305",
       "schematicId": "keele",
       "name": "Keele",
       "lat": 43.655247,
       "lon": -79.459892,
       "lines": ["2"],
       "platformIds": ["13771", "13772", "14704", "14705", "14706", "15192", "15290"],
-      "departureRouteIds": ["2", "300", "341", "41", "80", "89", "941", "989"]
+      "departureRouteIds": ["2", "300", "341", "41", "80", "89", "989"]
     },
     {
       "id": "16762",
@@ -2987,10 +2974,10 @@
       "lon": -79.474747,
       "lines": ["5"],
       "platformIds": ["16202", "16203", "16579", "16580", "16581", "16582", "16583"],
-      "departureRouteIds": ["158", "164", "41", "5", "941"]
+      "departureRouteIds": ["158", "164", "41", "5"]
     },
     {
-      "id": "43295",
+      "id": "43316",
       "schematicId": "kennedy",
       "name": "Kennedy",
       "lat": 43.732246,
@@ -3030,7 +3017,6 @@
         "154",
         "2",
         "20",
-        "201",
         "21",
         "300",
         "334",
@@ -3043,10 +3029,7 @@
         "57",
         "86",
         "903",
-        "904",
         "905",
-        "938",
-        "939",
         "986"
       ]
     },
@@ -3096,7 +3079,6 @@
         "49",
         "900",
         "927",
-        "944",
         "945"
       ]
     },
@@ -3121,17 +3103,17 @@
       "departureRouteIds": ["2"]
     },
     {
-      "id": "43275",
+      "id": "43296",
       "schematicId": "lawrence",
       "name": "Lawrence",
       "lat": 43.725948,
       "lon": -79.402687,
       "lines": ["1"],
       "platformIds": ["13793", "13794", "14725", "14726", "14727", "15184", "15215"],
-      "departureRouteIds": ["1", "124", "162", "52", "952"]
+      "departureRouteIds": ["1", "11", "162", "52", "952"]
     },
     {
-      "id": "43266",
+      "id": "43287",
       "schematicId": "lawrence-west",
       "name": "Lawrence West",
       "lat": 43.716347,
@@ -3161,7 +3143,7 @@
       "departureRouteIds": ["151", "4", "51"]
     },
     {
-      "id": "43292",
+      "id": "43313",
       "schematicId": "main-street",
       "name": "Main Street",
       "lat": 43.68895,
@@ -3314,7 +3296,7 @@
       "departureRouteIds": ["5"]
     },
     {
-      "id": "43280",
+      "id": "43301",
       "schematicId": "old-mill",
       "name": "Old Mill",
       "lat": 43.650146,
@@ -3334,7 +3316,7 @@
       "departureRouteIds": ["1"]
     },
     {
-      "id": "43285",
+      "id": "43306",
       "schematicId": "ossington",
       "name": "Ossington",
       "lat": 43.662449,
@@ -3344,7 +3326,7 @@
       "departureRouteIds": ["161", "2", "63", "94"]
     },
     {
-      "id": "43289",
+      "id": "43310",
       "schematicId": "pape",
       "name": "Pape",
       "lat": 43.680149,
@@ -3432,7 +3414,7 @@
       "departureRouteIds": ["1"]
     },
     {
-      "id": "43271",
+      "id": "43292",
       "schematicId": "rosedale",
       "name": "Rosedale",
       "lat": 43.676746,
@@ -3452,7 +3434,7 @@
       "departureRouteIds": ["6"]
     },
     {
-      "id": "43279",
+      "id": "43300",
       "schematicId": "royal-york",
       "name": "Royal York",
       "lat": 43.64835,
@@ -3462,7 +3444,7 @@
       "departureRouteIds": ["15", "2", "315", "373", "48", "73", "76"]
     },
     {
-      "id": "43282",
+      "id": "43303",
       "schematicId": "runnymede",
       "name": "Runnymede",
       "lat": 43.652046,
@@ -3565,7 +3547,7 @@
       "departureRouteIds": ["5"]
     },
     {
-      "id": "43268",
+      "id": "spadina",
       "schematicId": "spadina",
       "name": "Spadina",
       "lat": 43.670249,
@@ -3582,7 +3564,7 @@
         "15079",
         "15080"
       ],
-      "departureRouteIds": ["1", "127", "2", "306", "310", "506", "510"]
+      "departureRouteIds": ["1", "127", "2", "310", "510"]
     },
     {
       "id": "14585",
@@ -3595,7 +3577,7 @@
       "departureRouteIds": ["1"]
     },
     {
-      "id": "43272",
+      "id": "43293",
       "schematicId": "st-clair",
       "name": "St. Clair",
       "lat": 43.687748,
@@ -3615,7 +3597,7 @@
       "departureRouteIds": ["1", "312", "512", "74", "88", "97"]
     },
     {
-      "id": "43267",
+      "id": "43288",
       "schematicId": "st-clair-west",
       "name": "St. Clair West",
       "lat": 43.684048,
@@ -3636,7 +3618,7 @@
       "departureRouteIds": ["1", "126", "33", "512", "90"]
     },
     {
-      "id": "43269",
+      "id": "43290",
       "schematicId": "st-george",
       "name": "St. George",
       "lat": 43.668846,
@@ -3730,7 +3712,7 @@
       "departureRouteIds": ["1"]
     },
     {
-      "id": "43293",
+      "id": "43314",
       "schematicId": "victoria-park",
       "name": "Victoria Park",
       "lat": 43.694447,
@@ -3740,7 +3722,7 @@
       "departureRouteIds": ["117", "12", "2", "24", "300", "404", "67", "924"]
     },
     {
-      "id": "43294",
+      "id": "43315",
       "schematicId": "warden",
       "name": "Warden",
       "lat": 43.711647,
@@ -3762,7 +3744,7 @@
       "departureRouteIds": ["2"]
     },
     {
-      "id": "43270",
+      "id": "43291",
       "schematicId": "wellesley",
       "name": "Wellesley",
       "lat": 43.665348,
@@ -3782,7 +3764,7 @@
       "departureRouteIds": ["6"]
     },
     {
-      "id": "43265",
+      "id": "43286",
       "schematicId": "wilson",
       "name": "Wilson",
       "lat": 43.734547,
@@ -3846,7 +3828,7 @@
       "departureRouteIds": ["5"]
     },
     {
-      "id": "43276",
+      "id": "43297",
       "schematicId": "york-mills",
       "name": "York Mills",
       "lat": 43.744846,
