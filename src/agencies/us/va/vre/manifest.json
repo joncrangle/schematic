@@ -1,0 +1,179 @@
+{
+  "id": "vre",
+  "name": "Virginia Railway Express",
+  "shortName": "VRE",
+  "serviceArea": "Washington, D.C., Northern Virginia and Fredericksburg",
+  "brandColor": "#FF0000",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 38.875,
+      "maxLat": 38.905,
+      "minLon": -77.04,
+      "maxLon": -76.995
+    },
+    {
+      "minLat": 38.8,
+      "maxLat": 38.875,
+      "minLon": -77.067,
+      "maxLon": -77.02
+    },
+    {
+      "minLat": 38.7,
+      "maxLat": 38.83,
+      "minLon": -77.6,
+      "maxLon": -77.045
+    },
+    {
+      "minLat": 38.755,
+      "maxLat": 38.776,
+      "minLon": -77.452,
+      "maxLon": -77.428
+    },
+    {
+      "minLat": 38.5,
+      "maxLat": 38.7,
+      "minLon": -77.33,
+      "maxLon": -77.22
+    },
+    {
+      "minLat": 38.2,
+      "maxLat": 38.5,
+      "minLon": -77.5,
+      "maxLon": -77.35
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Washington Union Station",
+      "lat": 38.896978,
+      "lon": -77.005634
+    },
+    {
+      "name": "Alexandria",
+      "lat": 38.806303,
+      "lon": -77.061885
+    },
+    {
+      "name": "Manassas",
+      "lat": 38.750245,
+      "lon": -77.47254
+    },
+    {
+      "name": "Fredericksburg",
+      "lat": 38.298259,
+      "lon": -77.456815
+    }
+  ],
+  "popularSurfaceRoutes": ["2", "4"],
+  "modes": ["rail"],
+  "stationService": {
+    "routeType": "rail"
+  },
+  "attribution": {
+    "name": "Virginia Railway Express",
+    "url": "https://www.vre.org",
+    "license": "Schedule and realtime data: Virginia Railway Express. No explicit data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "VRE GTFS",
+        "url": "https://gtfs.vre.org/containercdngtfsupload/google_transit.zip",
+        "cacheFileName": "vre-gtfs.zip"
+      }
+    ],
+    "useParentStationNames": true,
+    "defaultColor": "#FF0000",
+    "defaultTextColor": "#000000"
+  },
+  "routeShortNames": {
+    "2": "Fredericksburg",
+    "4": "Manassas"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfs.vre.org/containercdngtfsupload/TripUpdateFeed",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfs.vre.org/containercdngtfsupload/VehiclePositionFeed",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "lineIds": ["2", "4"],
+    "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "textIncludes": [
+            "station closed",
+            "station is closed",
+            "suspended",
+            "suspension",
+            "no service",
+            "no vre service",
+            "no train service",
+            "no trains",
+            "will not operate",
+            "will not run",
+            "not operating",
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "annulled",
+            "terminated"
+          ]
+        },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
+        "priority": 150,
+        "match": {
+          "effects": ["SIGNIFICANT_DELAYS", "UNKNOWN_EFFECT", "OTHER_EFFECT", "NO_EFFECT"],
+          "textIncludes": [
+            "delay",
+            "delays",
+            "delayed",
+            "minutes late",
+            "running late",
+            "heat restriction",
+            "heat restrictions",
+            "speed restriction",
+            "speed restrictions"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfs.vre.org/containercdngtfsupload/AlertFeed",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ]
+}

@@ -79,6 +79,7 @@ export async function hashGtfsArchives(
         defaultColor: config.defaultColor,
         defaultTextColor: config.defaultTextColor,
         ...(config.ignoreFeedRouteColors ? { ignoreFeedRouteColors: true } : {}),
+        ...(config.useParentStationNames ? { useParentStationNames: true } : {}),
         ...(config.tripBlocks ? { tripBlocks: true } : {}),
         ...(config.excludedRouteIds?.length
           ? { excludedRouteIds: [...new Set(config.excludedRouteIds)].sort() }
@@ -650,6 +651,11 @@ export async function projectGtfsTopology(
   for (const [source, archive] of sources.entries()) {
     const rewritten = Boolean(config.feedIdentities?.[source]?.stopIdRewrite);
     const seenInArchive = new Set<string>();
+    const stationNames = new Map<string, string>();
+    if (config.useParentStationNames)
+      await processArchiveCsv(archive, "stops.txt", ["stop_id", "stop_name"], (get) => {
+        if (get("location_type") === "1") stationNames.set(get("stop_id"), get("stop_name"));
+      });
     await processArchiveCsv(
       archive,
       "stops.txt",
@@ -672,7 +678,7 @@ export async function projectGtfsTopology(
           agency_id: config.id,
           id,
           code: get("stop_code") || null,
-          name: get("stop_name"),
+          name: stationNames.get(get("parent_station")) || get("stop_name"),
           lat,
           lon,
           wheelchair: normalizeWheelchairBoarding(

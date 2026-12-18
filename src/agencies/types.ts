@@ -1449,6 +1449,11 @@ export const StaticTopologySourceSchema = Schema.Struct({
    * placeholder colour on every route.
    */
   ignoreFeedRouteColors: Schema.optional(Schema.Boolean),
+  /**
+   * Name each platform stop after its parent station. For feeds whose platform
+   * `stop_name` is only a track or bay label.
+   */
+  useParentStationNames: Schema.optional(Schema.Boolean),
   source: Schema.optional(Schema.Union([Schema.Literal("nextbus"), Schema.Literal("seed")])),
   agencySlug: Schema.optional(NonBlankStringSchema),
   /** Field used as the stable route ID across static and realtime feeds. */

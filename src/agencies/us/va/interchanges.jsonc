@@ -84,5 +84,87 @@
         ]
       }
     ]
+  },
+  {
+    "id": "arlington-transit-vre-crystalcity",
+    "endpoints": [
+      {
+        "agencyId": "arlington-transit",
+        "stationName": "CRYSTAL DR NB @ 18TH ST S FS-TRANSITWAY STATION E",
+        "feedStopIds": [
+          "339",
+          "493"
+        ]
+      },
+      {
+        "agencyId": "vre",
+        "stationName": "Crystal City",
+        "stationId": "crystal-city"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-vre-backlickroad",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "BACKLICK RD @ HECHINGER DR",
+        "feedStopIds": [
+          "122"
+        ]
+      },
+      {
+        "agencyId": "vre",
+        "stationName": "Backlick Road",
+        "stationId": "backlick-road"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-vre-lenfant",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "D STREET @ 9TH ST SW",
+        "feedStopIds": [
+          "3283"
+        ]
+      },
+      {
+        "agencyId": "vre",
+        "stationName": "L'Enfant",
+        "stationId": "lenfant"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-vre-lortonvre",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "Lorton VRE",
+        "stationId": "lorton-vre",
+        "feedStopIds": [
+          "2993",
+          "2994",
+          "69"
+        ]
+      },
+      {
+        "agencyId": "vre",
+        "stationName": "Lorton",
+        "stationId": "lorton"
+      }
+    ],
+    "badgeOffsets": {
+      "vre": {
+        "dx": -72.75,
+        "dy": -28
+      },
+      "fairfax-connector": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   }
 ]
