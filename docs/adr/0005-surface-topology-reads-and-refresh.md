@@ -68,12 +68,17 @@ stop the others; it retries at its next weekly opportunity.
 See [refresh setup](../deployment/topology-refresh.md) for credentials and
 scheduling.
 
-### Initial seeding and generated artifacts stay manual
+### Initial seeding and map artifacts stay manual
 
 An empty store reports `needs-seed` without fetching or writing. The manual
 seed workflow populates new agencies and is the emergency path for changes that
 cannot wait a week. See
 [adding an agency](../agency-reference/topology.md#seeding).
+
+Schedule packs and alert identities follow the feeds and need no curation, so the
+Forgejo workflow regenerates, commits, and deploys them unattended. It deploys
+only on top of the live commit; see
+[generated schedule assets](../deployment/topology-refresh.md#generated-schedule-assets).
 
 Automatic refresh does not regenerate the compiled `stationIndex` or regional
 interchanges. Moved-stop warnings print the old and new coordinates and these

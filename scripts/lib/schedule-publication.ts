@@ -9,6 +9,7 @@ import {
   unlinkSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import * as Schema from "effect/Schema";
 import { compileGtfsSchedules, compileRouteAliases } from "~/infrastructure/gtfs/schedules/compile";
 import {
@@ -76,16 +77,20 @@ export async function publishCompiledSchedules(options: {
     : { version: 2, agencies: {} };
   const serviceDates = publishedServiceDates(packs.flatMap((pack) => pack.calendars));
   if (!serviceDates) throw new Error("Static schedules publish no service dates");
-  const agencies = {
-    ...old.agencies,
-    [options.agencyId]: {
-      sourceHash: options.sourceHash,
-      serviceDates,
-      packs: packs.map(({ hash, bytes }) => ({ hash, bytes })),
-      routes,
-      ...(Object.keys(options.routeAliases).length ? { routeAliases: options.routeAliases } : {}),
-    },
+  const entry = {
+    sourceHash: options.sourceHash,
+    serviceDates,
+    packs: packs.map(({ hash, bytes }) => ({ hash, bytes })),
+    routes,
+    ...(Object.keys(options.routeAliases).length ? { routeAliases: options.routeAliases } : {}),
   };
+  const published = old.agencies[options.agencyId];
+  // Keep the hash that produced these packs; a repackaged zip alone must not move it.
+  const timetable = (value: object) =>
+    JSON.parse(JSON.stringify({ ...value, sourceHash: undefined }));
+  if (published && isDeepStrictEqual(timetable(published), timetable(entry)))
+    entry.sourceHash = published.sourceHash;
+  const agencies = { ...old.agencies, [options.agencyId]: entry };
   const catalog = Schema.decodeUnknownSync(ScheduleCatalogSchema)({
     version: 2,
     agencies: Object.fromEntries(

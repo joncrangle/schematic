@@ -1,0 +1,286 @@
+#!/usr/bin/env bun
+/**
+ * Regenerates the deploy-bundled assets that follow operator GTFS: static
+ * schedule packs and alert identities. It uses the seeder's downloader and
+ * publishers, but touches no database, manifest, or station index.
+ *
+ * Usage:
+ *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]]
+ */
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import * as Schema from "effect/Schema";
+import { allProviders } from "~/agencies";
+import type { AgencyProvider } from "~/agencies/types";
+import { hashGtfsArchives, projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
+import {
+  publishedServiceDates,
+  readsStaticSchedules,
+  ScheduleCatalogSchema,
+  type ScheduleCatalog,
+} from "~/infrastructure/gtfs/schedules/artifacts";
+import { compileGtfsSchedules, compileRouteAliases } from "~/infrastructure/gtfs/schedules/compile";
+import { lastServiceDate, serviceExpiry } from "~/infrastructure/gtfs/serviceExpiry";
+import { alertIdentityNeeds } from "./generate-alert-identities";
+import { createAlertIdentityPublisher } from "./lib/alert-identity-publication";
+import {
+  deriveAgencySeedConfig,
+  FeedFetchError,
+  fetchAllAgencyArchives,
+} from "./lib/gtfs-seeder-core";
+import { publishCompiledSchedules, pruneObsoleteSchedules } from "./lib/schedule-publication";
+
+const DOWNLOAD_CONCURRENCY = 4;
+const DOWNLOAD_TIMEOUT_MS = 5 * 60_000;
+
+export interface AgencyRefresh {
+  readonly agencyId: string;
+  readonly readsSchedules: boolean;
+  readonly changed: readonly ("schedule packs" | "alert identities")[];
+  /** YYYY-MM-DD */
+  readonly lastServiceDate?: string;
+  /** Set when that date has passed or is at most two weeks away. */
+  readonly expiry?: string;
+  /** Why the committed assets were kept without looking at a current feed. */
+  readonly failure?: string;
+}
+
+export interface ScheduleAssetRefresh {
+  readonly agencies: readonly AgencyRefresh[];
+  /** Publication failures, size budgets among them. Nothing may be committed after one. */
+  readonly errors: readonly string[];
+}
+
+export interface RefreshScheduleAssetsOptions {
+  readonly root: string;
+  readonly providers: readonly AgencyProvider[];
+  readonly agencyIds?: readonly string[];
+  readonly now?: number;
+  readonly fetchArchives?: typeof fetchAllAgencyArchives;
+}
+
+const reason = (error: unknown) =>
+  error instanceof FeedFetchError
+    ? error.reason
+    : error instanceof Error
+      ? error.message
+      : String(error);
+
+async function withTimeout<T>(work: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const expired = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("download timed out")), DOWNLOAD_TIMEOUT_MS);
+  });
+  try {
+    return await Promise.race([work, expired]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function refreshScheduleAssets(
+  options: RefreshScheduleAssetsOptions,
+): Promise<ScheduleAssetRefresh> {
+  const now = options.now ?? Date.now();
+  const catalogFile = join(options.root, "src/generated/gtfs-schedules.json");
+  const publicDir = join(options.root, "public");
+  const providers = new Map(options.providers.map((p) => [p.manifest.id, p]));
+  const readsSchedules = (id: string) =>
+    providers.get(id)?.realtime?.feeds.some(readsStaticSchedules) ?? false;
+  const identities = createAlertIdentityPublisher({
+    catalogFile: join(options.root, "src/generated/alert-identities.json"),
+    publicDir,
+    needsForAgency: (id) => {
+      const provider = providers.get(id);
+      return provider ? alertIdentityNeeds(provider) : undefined;
+    },
+  });
+  const readSchedules = (): ScheduleCatalog =>
+    existsSync(catalogFile)
+      ? Schema.decodeUnknownSync(ScheduleCatalogSchema)(
+          JSON.parse(readFileSync(catalogFile, "utf8")),
+        )
+      : { version: 2, agencies: {} };
+  const before = { schedules: readSchedules(), identities: identities.readCatalog() };
+
+  const selected = options.providers.filter((provider) => {
+    const { id } = provider.manifest;
+    if (options.agencyIds && !options.agencyIds.includes(id)) return false;
+    const needs = alertIdentityNeeds(provider);
+    return needs.scope || needs.trips || readsSchedules(id);
+  });
+  const lastDates = new Map<string, string>();
+  const failures = new Map<string, string>();
+  const errors: string[] = [];
+
+  // Downloads overlap; projection holds a whole feed in memory, so it takes turns.
+  let turn: Promise<unknown> = Promise.resolve();
+  const refresh = async (provider: AgencyProvider) => {
+    const config = deriveAgencySeedConfig(provider);
+    const needs = alertIdentityNeeds(provider);
+    let buffers: readonly Buffer[];
+    try {
+      const archives = await withTimeout((options.fetchArchives ?? fetchAllAgencyArchives)(config));
+      if (archives.failures.length) throw archives.failures[0];
+      buffers = archives.buffers;
+      if (!buffers.length || buffers.length !== config.feeds.length)
+        throw new Error("incomplete feed set");
+    } catch (error) {
+      failures.set(config.id, reason(error));
+      return;
+    }
+    const publish = async () => {
+      let parsed;
+      try {
+        const sourceHash = await hashGtfsArchives(buffers, config);
+        const topology =
+          needs.scope || needs.trips ? await projectGtfsTopology(buffers, config) : undefined;
+        let schedules;
+        if (readsSchedules(config.id)) {
+          const compiled = await compileGtfsSchedules(buffers, config.feedIdentities, config);
+          const services = [...compiled.values()].flatMap((route) => Object.values(route.services));
+          if (!publishedServiceDates(services)) throw new Error("feed publishes no service dates");
+          const routeAliases = await compileRouteAliases(
+            buffers,
+            config.feedIdentities,
+            config.routeIdField,
+            new Set(compiled.keys()),
+          );
+          schedules = { compiled, routeAliases };
+        }
+        const last = schedules ? undefined : await lastServiceDate(buffers, config);
+        parsed = { sourceHash, topology, schedules, last };
+      } catch (error) {
+        failures.set(config.id, `unusable feed: ${reason(error)}`);
+        return;
+      }
+      try {
+        if (parsed.topology) identities.generate(config.id, parsed.topology, parsed.sourceHash);
+        if (parsed.schedules)
+          await publishCompiledSchedules({
+            agencyId: config.id,
+            sourceHash: parsed.sourceHash,
+            ...parsed.schedules,
+            catalogFile,
+            publicDir,
+            eligible: readsSchedules,
+          });
+        if (parsed.last) lastDates.set(config.id, parsed.last);
+      } catch (error) {
+        errors.push(`${config.id}: ${reason(error)}`);
+      }
+    };
+    await (turn = turn.then(publish));
+  };
+  const queue = [...selected];
+  await Promise.all(
+    Array.from({ length: DOWNLOAD_CONCURRENCY }, async () => {
+      for (let next = queue.shift(); next; next = queue.shift()) await refresh(next);
+    }),
+  );
+
+  pruneObsoleteSchedules({ catalogFile, publicDir, eligible: readsSchedules });
+  identities.prune();
+
+  const after = { schedules: readSchedules(), identities: identities.readCatalog() };
+  const ids = new Set([
+    ...selected.map((provider) => provider.manifest.id),
+    ...Object.keys(before.schedules.agencies),
+    ...Object.keys(before.identities.agencies),
+  ]);
+  const differs = (a: unknown, b: unknown) => JSON.stringify(a) !== JSON.stringify(b);
+  const agencies = [...ids].sort().flatMap((agencyId): AgencyRefresh[] => {
+    const changed: AgencyRefresh["changed"][number][] = [];
+    if (differs(before.schedules.agencies[agencyId], after.schedules.agencies[agencyId]))
+      changed.push("schedule packs");
+    if (differs(before.identities.agencies[agencyId], after.identities.agencies[agencyId]))
+      changed.push("alert identities");
+    if (!changed.length && !selected.some((p) => p.manifest.id === agencyId)) return [];
+    const last = after.schedules.agencies[agencyId]?.serviceDates.to ?? lastDates.get(agencyId);
+    const expiry = serviceExpiry(last, now);
+    const failure = failures.get(agencyId);
+    return [
+      {
+        agencyId,
+        readsSchedules: readsSchedules(agencyId),
+        changed,
+        ...(last
+          ? { lastServiceDate: `${last.slice(0, 4)}-${last.slice(4, 6)}-${last.slice(6)}` }
+          : {}),
+        ...(expiry ? { expiry: `${expiry.message}, ${expiry.daysLeft} days left` } : {}),
+        ...(failure ? { failure } : {}),
+      },
+    ];
+  });
+  return { agencies, errors };
+}
+
+export function formatRefreshSummary({ agencies, errors }: ScheduleAssetRefresh): string[] {
+  const lines: string[] = [];
+  const section = (title: string, rows: readonly string[]) => {
+    if (rows.length) lines.push(`${title} (${rows.length}):`, ...rows.map((row) => `  ${row}`));
+  };
+  const date = (agency: AgencyRefresh) =>
+    agency.lastServiceDate ? `last service date ${agency.lastServiceDate}` : "no calendar read";
+  const changed = agencies.filter((agency) => agency.changed.length);
+  section(
+    "Changed",
+    changed.map((a) => `${a.agencyId}: ${a.changed.join(", ")}; ${date(a)}`),
+  );
+  section(
+    "Schedule pack calendars",
+    agencies.filter((a) => a.readsSchedules).map((a) => `${a.agencyId}: ${date(a)}`),
+  );
+  const expiring = agencies.filter((a) => a.expiry && !a.failure);
+  const expiryRow = (a: AgencyRefresh) =>
+    `${a.agencyId}: ${a.expiry}; ${date(a)}${a.readsSchedules ? " (schedule packs)" : ""}`;
+  section(
+    "Operator has not published a newer calendar",
+    expiring.filter((a) => !a.changed.length).map(expiryRow),
+  );
+  section(
+    "Feed changed, but its calendar still runs out",
+    expiring.filter((a) => a.changed.length).map(expiryRow),
+  );
+  section(
+    "Committed assets kept, feed not checked",
+    agencies
+      .filter((a) => a.failure)
+      .map((a) => `${a.agencyId}: ${a.failure}${a.expiry ? `; ${a.expiry}` : ""}`),
+  );
+  section("Publication errors", errors);
+  if (!changed.length) lines.push("No generated schedule asset changed.");
+  return lines;
+}
+
+/** Fails on a publication error, or when no feed at all could be read. */
+export function refreshExitCode({ agencies, errors }: ScheduleAssetRefresh): number {
+  return errors.length || (agencies.length && agencies.every((a) => a.failure)) ? 1 : 0;
+}
+
+async function main(args: readonly string[]): Promise<number> {
+  let agencyIds: string[] | undefined;
+  for (const arg of args) {
+    if (!arg.startsWith("--agency="))
+      throw new Error("Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]]");
+    agencyIds = arg.slice(9).split(",");
+  }
+  // A private cache, so a failed download can never fall back to an older archive.
+  const cache = mkdtempSync(join(tmpdir(), "schedule-refresh-"));
+  process.env.DATA_DIR = cache;
+  try {
+    const result = await refreshScheduleAssets({
+      root: resolve(import.meta.dirname, ".."),
+      providers: allProviders(),
+      agencyIds,
+    });
+    console.log(formatRefreshSummary(result).join("\n"));
+    return refreshExitCode(result);
+  } finally {
+    rmSync(cache, { recursive: true, force: true });
+  }
+}
+
+// Exits explicitly: an abandoned download would otherwise hold the process open.
+if (import.meta.main) process.exit(await main(process.argv.slice(2)));
