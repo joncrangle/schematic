@@ -179,6 +179,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | UCLA BruinBus | [UCLA BruinBus (UCLA Transportation), data via TripShot](<https://transportation.ucla.edu/getting-around-campus/bruinbus>) | No licence or reuse terms were found for these keyless feeds. |
 | VIA Rail | [VIA Rail Canada](<https://www.viarail.ca/en/developer-resources>) | Open Government Licence – Canada 2.0, static GTFS. Realtime tracking has no published data licence. |
 | BC Transit Victoria | [BC Transit Victoria](<https://www.bctransit.com/victoria/>) | BC Transit Open Data Terms of Use |
+| Virginia Railway Express | [Virginia Railway Express](<https://www.vre.org>) | Schedule and realtime data: Virginia Railway Express. No explicit data licence was found. |
 | Wave Transit | [Wave Transit (Cape Fear Public Transportation Authority)](<https://www.wavetransit.com/>) | Published by Wave Transit and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS, real-time feeds and advisory pages. |
 | WeGo Public Transit | [Data: Nashville MTA / RTA (WeGo Public Transit)](<https://www.wegotransit.com/contact-us/developer-data-requests/>) | WeGo Public Transit's data licence grants a limited, revocable, non-exclusive right to use and redistribute the data. |
 | BC Transit West Coast | [BC Transit West Coast](<https://www.bctransit.com/west-coast/>) | BC Transit Open Data Terms of Use |

@@ -1,0 +1,605 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 1420,
+  "lines": [
+    {
+      "id": "4",
+      "name": "Manassas Line",
+      "color": "#6496FF",
+      "points": [
+        {
+          "x": 900,
+          "y": 140
+        },
+        {
+          "x": 800,
+          "y": 240
+        },
+        {
+          "x": 800,
+          "y": 460
+        },
+        {
+          "x": 470,
+          "y": 460
+        },
+        {
+          "x": 240,
+          "y": 690
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Fredericksburg Line",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 900,
+          "y": 140
+        },
+        {
+          "x": 800,
+          "y": 240
+        },
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 740
+        },
+        {
+          "x": 560,
+          "y": 940
+        },
+        {
+          "x": 400,
+          "y": 1100
+        },
+        {
+          "x": 400,
+          "y": 1300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 900,
+      "y": 140,
+      "lines": ["2", "4"],
+      "terminal": true,
+      "label": {
+        "x": 925,
+        "y": 140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lenfant",
+      "name": "L'Enfant",
+      "x": 800,
+      "y": 240,
+      "lines": ["2", "4"],
+      "terminal": false,
+      "label": {
+        "x": 825,
+        "y": 240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crystal-city",
+      "name": "Crystal City",
+      "x": 800,
+      "y": 350,
+      "lines": ["2", "4"],
+      "terminal": false,
+      "label": {
+        "x": 825,
+        "y": 350,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alexandria",
+      "name": "Alexandria",
+      "x": 800,
+      "y": 460,
+      "lines": ["2", "4"],
+      "terminal": false,
+      "label": {
+        "x": 825,
+        "y": 460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "franconia-springfield",
+      "name": "Franconia-Springfield",
+      "x": 720,
+      "y": 580,
+      "lines": ["2"],
+      "terminal": false,
+      "label": {
+        "x": 745,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lorton",
+      "name": "Lorton",
+      "x": 640,
+      "y": 660,
+      "lines": ["2"],
+      "terminal": false,
+      "label": {
+        "x": 665,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodbridge",
+      "name": "Woodbridge",
+      "x": 560,
+      "y": 740,
+      "lines": ["2"],
+      "terminal": false,
+      "label": {
+        "x": 585,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rippon",
+      "name": "Rippon",
+      "x": 560,
+      "y": 840,
+      "lines": ["2"],
+      "terminal": false,
+      "label": {
+        "x": 585,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "quantico",
+      "name": "Quantico",
+      "x": 560,
+      "y": 940,
+      "lines": ["2"],
+      "terminal": false,
+      "label": {
+        "x": 585,
+        "y": 940,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brooke",
+      "name": "Brooke",
+      "x": 480,
+      "y": 1020,
+      "lines": ["2"],
+      "terminal": false,
+      "label": {
+        "x": 505,
+        "y": 1020,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "leeland-road",
+      "name": "Leeland Road",
+      "x": 400,
+      "y": 1100,
+      "lines": ["2"],
+      "terminal": false,
+      "label": {
+        "x": 425,
+        "y": 1100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fredericksburg",
+      "name": "Fredericksburg",
+      "x": 400,
+      "y": 1200,
+      "lines": ["2"],
+      "terminal": false,
+      "label": {
+        "x": 425,
+        "y": 1200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spotsylvania",
+      "name": "Spotsylvania",
+      "x": 400,
+      "y": 1300,
+      "lines": ["2"],
+      "terminal": true,
+      "label": {
+        "x": 425,
+        "y": 1300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "backlick-road",
+      "name": "Backlick Road",
+      "x": 690,
+      "y": 460,
+      "lines": ["4"],
+      "terminal": false,
+      "label": {
+        "x": 690,
+        "y": 430,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rolling-road",
+      "name": "Rolling Road",
+      "x": 590,
+      "y": 460,
+      "lines": ["4"],
+      "terminal": false,
+      "label": {
+        "x": 590,
+        "y": 492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "burke-centre",
+      "name": "Burke Centre",
+      "x": 490,
+      "y": 460,
+      "lines": ["4"],
+      "terminal": false,
+      "label": {
+        "x": 490,
+        "y": 430,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "manassas-park",
+      "name": "Manassas Park",
+      "x": 400,
+      "y": 530,
+      "lines": ["4"],
+      "terminal": false,
+      "label": {
+        "x": 375,
+        "y": 530,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "manassas",
+      "name": "Manassas",
+      "x": 320,
+      "y": 610,
+      "lines": ["4"],
+      "terminal": false,
+      "label": {
+        "x": 295,
+        "y": 610,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broad-run",
+      "name": "Broad Run",
+      "x": 240,
+      "y": 690,
+      "lines": ["4"],
+      "terminal": true,
+      "label": {
+        "x": 215,
+        "y": 690,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "2": [
+      "spotsylvania",
+      "fredericksburg",
+      "leeland-road",
+      "brooke",
+      "quantico",
+      "rippon",
+      "woodbridge",
+      "lorton",
+      "franconia-springfield",
+      "alexandria",
+      "crystal-city",
+      "lenfant",
+      "union-station"
+    ],
+    "4": [
+      "broad-run",
+      "manassas",
+      "manassas-park",
+      "burke-centre",
+      "rolling-road",
+      "backlick-road",
+      "alexandria",
+      "crystal-city",
+      "lenfant",
+      "union-station"
+    ]
+  },
+  "stationAliases": {
+    "L Enfant": "lenfant",
+    "Franconia / Springfield": "franconia-springfield"
+  },
+  "badges": [
+    {
+      "line": "4",
+      "num": "M",
+      "x": 300,
+      "y": 664,
+      "color": "#6496FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "F",
+      "x": 434,
+      "y": 1250,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1100,
+      "minY": 60,
+      "maxY": 1360
+    },
+    "minZoom": 0.25,
+    "maxZoom": 30
+  },
+  "geoProjection": {
+    "refLonWest": -77.524204,
+    "refLonEast": -77.005634,
+    "refXWest": 240,
+    "refXEast": 900,
+    "refLatNorth": 38.896978,
+    "refLatSouth": 38.220867,
+    "refYNorth": 140,
+    "refYSouth": 1300
+  },
+  "stationIndex": [
+    {
+      "id": "00000000000000000000000000000004",
+      "schematicId": "alexandria",
+      "name": "Alexandria",
+      "lat": 38.80630314,
+      "lon": -77.06188492,
+      "lines": ["2", "4"],
+      "platformIds": [
+        "1E66EEF0911344ACB3B67E230A99DB81",
+        "26C502B2E36D484DA6376618E6600DAF",
+        "60ADB9309B084464BBCC2C1ABCD908E8"
+      ],
+      "departureRouteIds": ["2", "4"]
+    },
+    {
+      "id": "0000000000000000000000000000000D",
+      "schematicId": "backlick-road",
+      "name": "Backlick Road",
+      "lat": 38.79699835,
+      "lon": -77.18403051,
+      "lines": ["4"],
+      "platformIds": ["F94650F367DD4D28AB4648C95746AFA6", "F97647CBCBB9473BA0AA6A1F3690AC40"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "00000000000000000000000000000012",
+      "schematicId": "broad-run",
+      "name": "Broad Run",
+      "lat": 38.7305795497431,
+      "lon": -77.5242039871194,
+      "lines": ["4"],
+      "platformIds": ["1555D7C62D784D6B9F2AD871999E0098", "5BDF306E0863449AA3D02CF2C406BD05"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "0000000000000000000000000000000A",
+      "schematicId": "brooke",
+      "name": "Brooke",
+      "lat": 38.38725593,
+      "lon": -77.38126745,
+      "lines": ["2"],
+      "platformIds": ["27D4B760CFDB475FAE6E66C760D64442", "5E1E78E6CA654F5AA0E2FE485DA71495"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "0000000000000000000000000000000F",
+      "schematicId": "burke-centre",
+      "name": "Burke Centre",
+      "lat": 38.79742959,
+      "lon": -77.29895523,
+      "lines": ["4"],
+      "platformIds": ["9500D42D80744F9499D42D654CA522E6", "AB34353A4B534F0A947855570C20511D"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "00000000000000000000000000000003",
+      "schematicId": "crystal-city",
+      "name": "Crystal City",
+      "lat": 38.85969201,
+      "lon": -77.0481407,
+      "lines": ["2", "4"],
+      "platformIds": [
+        "4D1AD5D9903F4836984FF58680D1E950",
+        "8E0AECA660E44BA39BDF374FF1D09F96",
+        "96903F54359A47858D9D2F20F7AC4142"
+      ],
+      "departureRouteIds": ["2", "4"]
+    },
+    {
+      "id": "00000000000000000000000000000005",
+      "schematicId": "franconia-springfield",
+      "name": "Franconia-Springfield",
+      "lat": 38.76614954,
+      "lon": -77.1681807,
+      "lines": ["2"],
+      "platformIds": ["97C6F255492446709194E799A5740CF5", "B0B4F69638D547C988E9A71DB08D3BBC"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "0000000000000000000000000000000C",
+      "schematicId": "fredericksburg",
+      "name": "Fredericksburg",
+      "lat": 38.2982593,
+      "lon": -77.4568154,
+      "lines": ["2"],
+      "platformIds": ["4B775E26C3324833BF59FB8A7ADE413D", "62E201E23B5148898D8B3B73B9395B4B"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "00000000000000000000000000000002",
+      "schematicId": "lenfant",
+      "name": "L'Enfant",
+      "lat": 38.88538466,
+      "lon": -77.02509815,
+      "lines": ["2", "4"],
+      "platformIds": [
+        "BC30329248DF4E6E8A114C0822124408",
+        "BDF2C51AB16C4FF8A80F7D9566B983E2",
+        "C6034C15ACE1455F9E34995B6B30B6C5"
+      ],
+      "departureRouteIds": ["2", "4"]
+    },
+    {
+      "id": "0000000000000000000000000000000B",
+      "schematicId": "leeland-road",
+      "name": "Leeland Road",
+      "lat": 38.34709318,
+      "lon": -77.43773427,
+      "lines": ["2"],
+      "platformIds": ["3DF85DC91869485ABF7092EDF02ACB01", "E67A53B0B9AB4E619C21D7C16C034501"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "00000000000000000000000000000006",
+      "schematicId": "lorton",
+      "name": "Lorton",
+      "lat": 38.71554569,
+      "lon": -77.21406125,
+      "lines": ["2"],
+      "platformIds": ["86470B019FB24F4E9102A97F07848105", "D683386639434BF7BBC2D41403B3001D"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "00000000000000000000000000000011",
+      "schematicId": "manassas",
+      "name": "Manassas",
+      "lat": 38.75024521,
+      "lon": -77.47253977,
+      "lines": ["4"],
+      "platformIds": ["09598BFBF81A44E595DA4F1E71BFD7E1", "64C983C0E74E491488B298F46879C65A"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "00000000000000000000000000000010",
+      "schematicId": "manassas-park",
+      "name": "Manassas Park",
+      "lat": 38.76580369,
+      "lon": -77.44052796,
+      "lines": ["4"],
+      "platformIds": ["1D840A897ECF4C77BA7E9886A0AC589F", "A0F9D1776F1A485A9E1A06A3C1261782"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "00000000000000000000000000000009",
+      "schematicId": "quantico",
+      "name": "Quantico",
+      "lat": 38.52181249,
+      "lon": -77.29314047,
+      "lines": ["2"],
+      "platformIds": [
+        "34EA179D31FE4CA5A9A5A42D9CCE8156",
+        "63707409C20540DBACC2808A7306AE61",
+        "9B185FE9D08F4766A8CC6B76F2679FC0"
+      ],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "00000000000000000000000000000008",
+      "schematicId": "rippon",
+      "name": "Rippon",
+      "lat": 38.61233603,
+      "lon": -77.25350339,
+      "lines": ["2"],
+      "platformIds": ["0F47F802F2004EF384F10B91F1615E35", "BD92F07447C74C9DA620D889725EF244"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "0000000000000000000000000000000E",
+      "schematicId": "rolling-road",
+      "name": "Rolling Road",
+      "lat": 38.79481278,
+      "lon": -77.25791283,
+      "lines": ["4"],
+      "platformIds": ["6D12B7A7A44D4306AEC820AE68D7D775", "7E1B4F506A5B47B7A2C858934721BE5A"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "dc8e2e569500000066c00b02130a0000",
+      "schematicId": "spotsylvania",
+      "name": "Spotsylvania",
+      "lat": 38.22086691,
+      "lon": -77.44082842,
+      "lines": ["2"],
+      "platformIds": ["078CADB54DE04AA996C133AEDEE8BB5F", "888D000A2C144719ADBAD01EBDE23428"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "00000000000000000000000000000001",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 38.8969782120156,
+      "lon": -77.0056344887447,
+      "lines": ["2", "4"],
+      "platformIds": [
+        "3C34A3D06AB2428FA788DF48D0E1B2EB",
+        "4018AAE5BB1149EE86028B65709402D7",
+        "61B844E260F84E6491D36828C23BF315",
+        "9C3AF7FD9F3843009D8FA87B696ACD1C",
+        "BE7E92139CCE44D0B490765E8234AF12",
+        "C021E5A6B55443808121B5A69912A97B",
+        "C845754982F24984973E6058D0E71E36",
+        "C9C9EEB6CE1A46C3BD0901F3F225933E"
+      ],
+      "departureRouteIds": ["2", "4"]
+    },
+    {
+      "id": "00000000000000000000000000000007",
+      "schematicId": "woodbridge",
+      "name": "Woodbridge",
+      "lat": 38.65917872,
+      "lon": -77.24812971,
+      "lines": ["2"],
+      "platformIds": ["16A7F4BA1723417DA6545F754F79F729", "7113724B905946399163A4CB5AAB66A1"],
+      "departureRouteIds": ["2"]
+    }
+  ]
+}

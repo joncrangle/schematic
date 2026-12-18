@@ -56,6 +56,22 @@
       ]
     },
     {
+      "id": "amtrak-flixbus-us-vre-woodbridge",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Woodbridge Amtrak",
+          "feedStopIds": ["WDB"]
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Woodbridge Bus Stop",
+          "feedStopIds": ["b90c4dce-5cc3-4b94-b101-1e1a9a36a70c"]
+        },
+        { "agencyId": "vre", "stationId": "woodbridge", "stationName": "Woodbridge" }
+      ]
+    },
+    {
       "id": "amtrak-fairfax-connector-burkecentre",
       "endpoints": [
         {

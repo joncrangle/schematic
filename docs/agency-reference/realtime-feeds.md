@@ -108,6 +108,25 @@ descriptor values. Declare it on both feeds when they omit `route_id` too:
 otherwise Core joins only modified trips, so ordinary predictions and fixes have
 no route, and station cards stay empty while the feed is live.
 
+**`departureGraceSeconds`** on the `trip_updates` feed, for a feed that
+under-reports small delays: it keeps predicting the timetable while a vehicle
+runs a few minutes late, so the departure would leave the card before the vehicle
+arrives. Station cards and Nearby route cards then keep a call past its
+predicted time, shown as due, for as long as the trip feed lists it and one of
+these holds:
+
+- The newest vehicle position on its trip has not passed the stop's sequence.
+- That position is within 500 metres of the stop, because a sequence can advance
+  as a vehicle arrives.
+- No position from the last 10 minutes names a stop sequence, and the declared
+  seconds, from 30 to 600, have not run out. The same window applies to a far
+  vehicle at a trip's first call, whose sequence may already name the second.
+
+A position past the stop and more than 500 metres away ends the hold. A listed
+call alone is not evidence, since some feeds keep listing departed calls. The
+cost is that a departed vehicle can linger. Capture a late vehicle on the live
+feed before declaring it, and declare `vehicle_positions` too.
+
 **`duplicateVehicleFixes: "collapse-by-trip"`** for a feed that reports one bus
 under two vehicle IDs. Confirm first: same trip and route, positions within
 metres, timestamps within seconds. Core keeps one fix per non-empty `trip_id`,

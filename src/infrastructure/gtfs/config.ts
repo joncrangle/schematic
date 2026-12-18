@@ -15,6 +15,8 @@ export interface GtfsProjectionConfig {
   readonly defaultTextColor: string;
   /** Use the defaults above even when the feed publishes route colours. */
   readonly ignoreFeedRouteColors?: boolean;
+  /** Name platform stops after their parent station. */
+  readonly useParentStationNames?: boolean;
   readonly sourceAgencyIds?: readonly string[];
   readonly includedRouteIds?: readonly string[];
   readonly excludedRouteIds?: readonly string[];
@@ -36,6 +38,7 @@ export function deriveGtfsProjectionConfig(
     | "defaultColor"
     | "defaultTextColor"
     | "ignoreFeedRouteColors"
+    | "useParentStationNames"
     | "includedRouteIds"
     | "excludedRouteIds"
     | "sourceAgencyIds"
@@ -76,6 +79,7 @@ export function deriveGtfsProjectionConfig(
     defaultColor: topology.defaultColor || DEFAULT_SURFACE_ROUTE_COLOR,
     defaultTextColor: topology.defaultTextColor || "#FFFFFF",
     ...(topology.ignoreFeedRouteColors ? { ignoreFeedRouteColors: true } : {}),
+    ...(topology.useParentStationNames ? { useParentStationNames: true } : {}),
     ...(realtimeFeeds.some((feed) => feed.kind === "bustime" && "tripJoin" in feed)
       ? { tripBlocks: true }
       : {}),

@@ -131,6 +131,11 @@ replaces a placeholder `route_color` (such as `000000`) on every route.
 A feed whose `route_text_color` repeats its `route_color` keeps the route
 colour and takes a contrasting label colour instead; no setting is needed.
 
+**`useParentStationNames: true`** names each platform stop after its parent
+station (`location_type` 1). Use it when platform `stop_name` values are only
+track or bay labels, such as `1` or `Lead`, which would otherwise label nearby
+cards, route stops and interchanges. A stop without a parent keeps its own name.
+
 **`sourceAgencyIds`** selects raw `routes.txt` `agency_id` values from a shared
 multi-operator archive. Selection happens before ID folding and limits the
 seeded routes, trips, stops, and shapes. Realtime vehicles and departures then

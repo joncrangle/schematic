@@ -2427,6 +2427,17 @@
       },
       "tripBuckets": 16
     },
+    "vre": {
+      "sourceHash": "63213d209398fe0e32d9694d53459595c06b9c05708f7463858c7a67ba9d2c3e",
+      "generation": "7d6ef79870f4398e453f5892307129e3f4260d68e3d4cbbd4e4c58074819ec3d",
+      "trips": {
+        "0": {
+          "hash": "236c52db9686128b54900cc7552ecdf1f01b97f067a0a89e5db94817a152496b",
+          "bytes": 813
+        }
+      },
+      "tripBuckets": 1
+    },
     "wave-transit": {
       "sourceHash": "17e393e1c4a11a567a06472e4e46ffcab62b981e4edb7e65fa4f02b55d057a91",
       "generation": "394ecb876b5d8d939c24f11e5365c928846699ba0e2c8bb805a417e58f367c99",

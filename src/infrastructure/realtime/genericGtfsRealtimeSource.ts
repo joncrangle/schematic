@@ -21,6 +21,7 @@ import { decodeGtfsRealtimeFeed } from "./gtfsRealtimeDecoder";
 import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
 import { dropsScheduleOnlyPredictions, trackedFixMaxAgeMs, trackedTripIds } from "./trackedTrips";
+import { departureGraceMs, withDepartureHold } from "~/domain/surface/departureHold";
 import { redactFeedUrl } from "./feedAuth";
 import { fetchDecodedFeeds, TransportFailure } from "./fetchDecodedFeeds";
 import {
@@ -357,6 +358,7 @@ export function createGenericGtfsRealtimeSource(
               ),
             ),
           ),
+          Effect.map((decoded) => ({ ...decoded, departureGraceMs: departureGraceMs(feed) })),
           Effect.tap((decoded) =>
             Effect.sync(() => {
               if (decoded.droppedEntities !== undefined) {
@@ -558,7 +560,9 @@ export function createGenericGtfsRealtimeSource(
         ];
         const tripUpdates = [
           ...dropCancelledTrips(
-            tripFeedsDecoded.flatMap((feed) => feed.tripUpdates),
+            tripFeedsDecoded.flatMap((feed) =>
+              withDepartureHold(feed.tripUpdates, vehiclePositions, feed.departureGraceMs),
+            ),
             cancelledTripIds,
           ),
           ...(nextBusSnapshot?.arrivals ?? []),

@@ -1320,6 +1320,13 @@ export const RealtimeFeedConfigSchema = Schema.Union([
       Schema.Literals(["drop", "drop-untracked", "drop-undelayed-trips"]),
     ),
     /**
+     * For a feed that under-reports small delays: a call past its predicted time stays listed
+     * until a vehicle position clears the stop, or this long without one. Opt-in.
+     */
+    departureGraceSeconds: Schema.optional(
+      Schema.Int.check(Schema.isBetween({ minimum: 30, maximum: 600 })),
+    ),
+    /**
      * With `drop`, a trip outside the published schedule dates needs a tracked vehicle, a
      * stated delay or a feed-published offset. It hides unproven live trips too. Opt-in.
      */
@@ -1449,6 +1456,11 @@ export const StaticTopologySourceSchema = Schema.Struct({
    * placeholder colour on every route.
    */
   ignoreFeedRouteColors: Schema.optional(Schema.Boolean),
+  /**
+   * Name each platform stop after its parent station. For feeds whose platform
+   * `stop_name` is only a track or bay label.
+   */
+  useParentStationNames: Schema.optional(Schema.Boolean),
   source: Schema.optional(Schema.Union([Schema.Literal("nextbus"), Schema.Literal("seed")])),
   agencySlug: Schema.optional(NonBlankStringSchema),
   /** Field used as the stable route ID across static and realtime feeds. */

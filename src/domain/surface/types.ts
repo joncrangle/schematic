@@ -218,6 +218,16 @@ export interface ArrivalPrediction {
   readonly isRealtime: boolean;
   /** The upstream explicitly confirms boarding at this call, including a loop origin. */
   readonly departureConfirmed?: boolean;
+  /** Set only for a feed declaring a departure grace; see `awaitsDeparture`. */
+  readonly departureHold?: {
+    readonly graceMs: number;
+    readonly fix?: {
+      readonly latitude: number;
+      readonly longitude: number;
+      readonly currentStopSequence?: number;
+      readonly timestamp: number; // Epoch ms
+    };
+  };
   /** The feed supplies destination names but its numeric direction IDs carry no compass meaning. */
   readonly headsignPreferred?: boolean;
   /**
