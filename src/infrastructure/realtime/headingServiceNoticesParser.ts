@@ -11,6 +11,7 @@ import {
   publishedAdvisoryTimestamp,
 } from "./ghdNewsServiceAdvisoriesParser";
 import type { DecodedFeed } from "./gtfsRealtimeDecoder";
+import { COMPLETE_PAGE } from "./newsFlashNoticesParser";
 
 type Node = DefaultTreeAdapterTypes.Node;
 type StopTarget = { stopId: string; routeId?: string };
@@ -155,19 +156,21 @@ function decodeNoticeSections(
   noticeSections: readonly string[],
   wrappers: boolean,
 ): DecodedFeed {
-  if (!/<main[\s>]/iu.test(html) || !MAIN_END.test(html))
+  // A page with no main element is read whole, so only its closing tag proves it arrived.
+  const rootTag = /<main[\s>]/iu.test(html) ? "main" : "body";
+  if (!(rootTag === "main" ? MAIN_END : COMPLETE_PAGE).test(html))
     throw new Error("Missing main service content");
   type Element = DefaultTreeAdapterTypes.Element;
   const chrome = ["script", "style", "nav", "footer", "aside"];
   const headings: Element[] = [];
-  let main: Element | undefined;
+  let root: Element | undefined;
   const walk = (node: Node): void => {
     if ("tagName" in node) {
       if (chrome.includes(node.tagName)) return;
-      if (node.tagName === "main") {
-        if (main) return;
-        main = node;
-      } else if (main && /^h[1-6]$/u.test(node.tagName)) {
+      if (node.tagName === rootTag) {
+        if (root) return;
+        root = node;
+      } else if (root && /^h[1-6]$/u.test(node.tagName)) {
         headings.push(node);
         return;
       }
@@ -209,7 +212,7 @@ function decodeNoticeSections(
     };
     let opening = heading;
     if (wrappers)
-      while (opening.parentNode !== main && holdsOnly(opening.parentNode!, opening))
+      while (opening.parentNode !== root && holdsOnly(opening.parentNode!, opening))
         opening = opening.parentNode as Element;
     const siblings = opening.parentNode!.childNodes;
     siblings.slice(siblings.indexOf(opening) + 1).every(collect);

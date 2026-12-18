@@ -2243,6 +2243,23 @@
       ],
       "html": "<main><h3>Fare Change</h3><p>A day pass will cost $3.</p><h3>Route Change</h3><p>Route 31",
       "error": true
+    },
+    {
+      "name": "reads a declared section on a page with no main element",
+      "noticeSections": ["Service Alerts"],
+      "html": "<!doctype html><html><body><nav><h2>Service Alerts</h2><p>Menu.</p></nav><div><div><h1>SERVICE ALERTS</h1><p>Route 4 is detoured.</p><p>The trolley is closed.</p></div></div><div><p>Plan a trip.</p></div></body></html>",
+      "notices": [
+        {
+          "title": "SERVICE ALERTS",
+          "description": "Route 4 is detoured.\nThe trolley is closed."
+        }
+      ]
+    },
+    {
+      "name": "fails declared sections on a page with no main element cut off before it closes",
+      "noticeSections": ["Service Alerts"],
+      "html": "<!doctype html><html><body><div><h1>Service Alerts</h1><p>Route 4 is",
+      "error": true
     }
   ]
 }

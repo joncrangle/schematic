@@ -119,15 +119,21 @@ fn decode_notice_sections(
     let document = Html::parse_document(
         &PROTECTED_ADDRESS.replace_all(html, r##"<a href="#">email address</a>"##),
     );
+    // A page with no main element is read whole, so only its closing tag proves it arrived.
+    let (root_tag, closing) = if MAIN_START.is_match(html) {
+        ("main", &MAIN_END)
+    } else {
+        ("body", &PAGE_END)
+    };
     let main = document
-        .select(&Selector::parse("main").unwrap())
+        .select(&Selector::parse(root_tag).unwrap())
         .find(|main| {
             !main
                 .ancestors()
                 .filter_map(ElementRef::wrap)
                 .any(|node| is_page_chrome(node.value().name()))
         })
-        .filter(|_| MAIN_END.is_match(html))
+        .filter(|_| closing.is_match(html))
         .ok_or_else(|| io::Error::other("Missing main service content"))?;
     let mut sections: Vec<(String, Vec<String>)> = Vec::new();
     for heading in main.select(&Selector::parse("h1, h2, h3, h4, h5, h6").unwrap()) {
@@ -324,6 +330,10 @@ fn announcement_label(title: &str) -> Option<usize> {
     Some(title.len() - subject.len())
 }
 
+static MAIN_START: LazyLock<regex::Regex> =
+    LazyLock::new(|| regex::Regex::new(r"(?i)<main[\s>]").unwrap());
+static PAGE_END: LazyLock<regex::Regex> =
+    LazyLock::new(|| regex::Regex::new(r"(?i)</html\s*>(?:\s|<!--(?s:.)*?-->)*$").unwrap());
 /// A closing tag proves a response was not cut off inside the content.
 static MAIN_END: LazyLock<regex::Regex> =
     LazyLock::new(|| regex::Regex::new(r"(?i)</main[\s/>]").unwrap());
