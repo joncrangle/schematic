@@ -48,6 +48,7 @@ export function trackedTripIds(
 
 export interface TrackedTripsRead {
   readonly tripIds: ReadonlySet<string>;
+  readonly vehicles: readonly LiveVehiclePosition[];
   /** A vehicle feed could not be read, so tracked trips may be missing. */
   readonly failed: boolean;
 }
@@ -100,8 +101,10 @@ export function fetchTrackedTripIds(
           source: feeds.map((feed) => redactFeedUrl(feed.url)),
         });
       }
+      const vehicles = usable.flat();
       return {
-        tripIds: trackedTripIds(usable.flat(), now(), options.fixMaxAgeMs),
+        tripIds: trackedTripIds(vehicles, now(), options.fixMaxAgeMs),
+        vehicles,
         failed: firstError !== undefined,
       };
     }),

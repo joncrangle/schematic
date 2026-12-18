@@ -107,6 +107,7 @@
         "url": "https://gtfs.vre.org/containercdngtfsupload/TripUpdateFeed",
         "format": "protobuf",
         "tripDirectionSource": "static",
+        "departureGraceSeconds": 300,
         "pollIntervalSeconds": 30
       },
       {

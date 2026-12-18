@@ -841,6 +841,27 @@ describe("NearbyTransit freshness windowing", () => {
     expect(dir0?.arrivals).toEqual([boundary.predictedTime]);
   });
 
+  it("keeps a held departure past the window until the train leaves the stop", async () => {
+    const held = (currentStopSequence: number, latitude: number) => ({
+      ...makePrediction("s-near", 0, NOW - 240_000),
+      stopSequence: 5,
+      departureHold: {
+        graceMs: 300_000,
+        fix: { currentStopSequence, latitude, longitude: stop.lon, timestamp: NOW },
+      },
+    });
+    for (const [prediction, expected] of [
+      [held(5, stop.lat + 0.05), [NOW - 240_000]],
+      [held(6, stop.lat + 0.05), []],
+    ] as const) {
+      const results = await getNearby([nearItem], {
+        arrivals: new Map([["s-near", [prediction]]]),
+      });
+      const dir0 = results[0].directions?.find((d) => d.directionId === 0);
+      expect(dir0?.arrivals).toEqual(expected);
+    }
+  });
+
   it("ignores predictions belonging to a different route", async () => {
     const otherRoute = { ...makePrediction("s-near", 0, NOW + 60_000), routeId: "72" };
     const results = await getNearby([nearItem], {

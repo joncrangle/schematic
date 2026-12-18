@@ -56,6 +56,11 @@ import { createTrainMapStationsSource } from "./trainMap/trainMapSource";
 import { createStationTimetablesStationsSource } from "./stationTimetables/stationTimetablesSource";
 import { createFerrySailingStationsSource } from "./ferrySailings/ferrySailingSource";
 import { decodeStationTripUpdates, readStationCallStatus } from "./stationTripDecoder";
+import {
+  awaitsDeparture,
+  departureGraceMs,
+  withDepartureHold,
+} from "~/domain/surface/departureHold";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
 import {
   dropsScheduleOnlyPredictions,
@@ -794,6 +799,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                               arrivals: opts.restrictToSeededTrips
                                 ? selectSeededTrips(arrivals, tripRoutes)
                                 : arrivals,
+                              graceMs: departureGraceMs(tripFeed),
                               // Deferred: only a partial read needs a second walk of the feed.
                               callStatus: () =>
                                 readStationCallStatus(bytes, tripRoutes, predictionOptions),
@@ -836,7 +842,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           opts.now ?? (() => Date.now()),
         ),
         // Started here so the vehicle read overlaps the trip read that waits on it.
-        tripFeeds.some(dropsScheduleOnlyPredictions) ? trackedTrips : Effect.succeed(undefined),
+        tripFeeds.some(
+          (feed) => dropsScheduleOnlyPredictions(feed) || departureGraceMs(feed) !== undefined,
+        )
+          ? trackedTrips
+          : Effect.succeed(undefined),
       ],
       { concurrency: 3 },
     );
@@ -851,14 +861,21 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     }
     const byStop = new Map<string, ArrivalPrediction[]>();
     for (const feed of usable) {
-      for (const prediction of dropCancelledTrips(feed.arrivals, cancelledTripIds)) {
+      const arrivals = withDepartureHold(
+        dropCancelledTrips(feed.arrivals, cancelledTripIds),
+        vehicleRead?.vehicles ?? [],
+        feed.graceMs,
+      );
+      for (const prediction of arrivals) {
         if (!prediction.stopId) continue;
         const values = byStop.get(prediction.stopId) ?? [];
         values.push(prediction);
         byStop.set(prediction.stopId, values);
       }
     }
-    const vehiclesFailed = vehicleRead?.failed === true;
+    // Without positions a held call falls back to its grace window, so only dropping needs them.
+    const vehiclesFailed =
+      vehicleRead?.failed === true && tripFeeds.some(dropsScheduleOnlyPredictions);
     const partial = firstError !== undefined || vehiclesFailed;
     let retains: StationArrivalsResult["retains"];
     if (partial) {
@@ -1561,7 +1578,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       ) {
         continue;
       }
-      if (prediction.scheduleRelationship === "SKIPPED" || prediction.predictedTime <= now())
+      const readAt = now();
+      if (
+        prediction.scheduleRelationship === "SKIPPED" ||
+        (prediction.predictedTime <= readAt && !awaitsDeparture(prediction, station, readAt))
+      )
         continue;
 
       const targetRouteId = normalizedRouteId ?? prediction.routeId;

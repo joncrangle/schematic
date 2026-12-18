@@ -39,6 +39,7 @@ import {
 import { orderStopsAlongCorridor } from "~/domain/surface/corridor/index";
 import { matchAlertsForRoute } from "~/domain/surface/surfaceAlerts";
 import { isEquivalentNearbyStop } from "~/domain/surface/revalidation";
+import { awaitsDeparture } from "~/domain/surface/departureHold";
 import { logger } from "~/infrastructure/logging/logger";
 import { calculateHaversineMeters, decodePolyline, encodePolyline } from "~/domain/map/MapGeometry";
 import { routeIdMatcher, routeIdsMatch } from "~/domain/surface/routeIds";
@@ -764,9 +765,16 @@ export const NearbyTransitLive = Layer.effect(
           realtimeSnapshotFailed ||
           realtimeSnapshotPartial;
 
-        const isBoardablePrediction = (prediction: ArrivalPrediction, routeId: string): boolean =>
+        const isStillDue = (prediction: ArrivalPrediction, stop: SurfaceStop): boolean =>
+          prediction.predictedTime >= now - PREDICTION_FRESHNESS_WINDOW_MS ||
+          awaitsDeparture(prediction, stop, now);
+        const isBoardablePrediction = (
+          prediction: ArrivalPrediction,
+          routeId: string,
+          stop: SurfaceStop,
+        ): boolean =>
           routeIdsMatch(prediction.routeId, routeId) &&
-          prediction.predictedTime >= now - PREDICTION_FRESHNESS_WINDOW_MS &&
+          isStillDue(prediction, stop) &&
           prediction.scheduleRelationship !== "SKIPPED";
 
         // Fetched before the membership filter, because the filter has to be
@@ -795,10 +803,12 @@ export const NearbyTransitLive = Layer.effect(
         const tripIdsByRoute = new Map<string, readonly string[]>();
         for (const [routeId, exits] of predictionExitsByRoute) {
           const tripIds = new Set<string>();
-          for (const exit of exits) {
+          const stopsForRoute = routeToStops.get(routeId)!;
+          for (const [index, exit] of exits.entries()) {
             if (!Exit.isSuccess(exit)) continue;
             for (const prediction of exit.value) {
-              if (isBoardablePrediction(prediction, routeId)) tripIds.add(prediction.tripId);
+              if (isBoardablePrediction(prediction, routeId, stopsForRoute[index]!.stop))
+                tripIds.add(prediction.tripId);
             }
           }
           if (tripIds.size > 0) tripIdsByRoute.set(routeId, [...tripIds]);
@@ -881,18 +891,16 @@ export const NearbyTransitLive = Layer.effect(
             // can be arbitrarily old, so without the window check a stale
             // membership row could re-admit a stop the topology correctly
             // removed and then win the anchor on its predictions.
-            const isLiveForThisRoute = (prediction: ArrivalPrediction): boolean =>
-              routeIdsMatch(prediction.routeId, routeId) &&
-              prediction.predictedTime >= now - PREDICTION_FRESHNESS_WINDOW_MS &&
-              prediction.scheduleRelationship !== "SKIPPED";
-
             const verifiedStopsForRoute =
               input.validateStopTopology && topologyStops.length > 0
                 ? stopsForRoute.filter(
                     (item, index) =>
                       topologyStops.some((topologyStop) =>
                         isEquivalentNearbyStop(topologyStop, item.stop),
-                      ) || (fetchedPerStop[index] ?? []).some(isLiveForThisRoute),
+                      ) ||
+                      (fetchedPerStop[index] ?? []).some((prediction) =>
+                        isBoardablePrediction(prediction, routeId, item.stop),
+                      ),
                   )
                 : stopsForRoute;
             if (verifiedStopsForRoute.length === 0) return null;
@@ -942,11 +950,11 @@ export const NearbyTransitLive = Layer.effect(
             // never on its own enough to hide a direction, and every agency
             // without the opt-in keeps its two-direction behavior and its
             // compass words.
-            const allRoutePreds = predictionsPerStop.flatMap((preds) =>
+            const allRoutePreds = predictionsPerStop.flatMap((preds, index) =>
               preds.filter(
                 (p) =>
                   routeIdsMatch(p.routeId, routeId) &&
-                  p.predictedTime >= now - PREDICTION_FRESHNESS_WINDOW_MS,
+                  isStillDue(p, verifiedStopsForRoute[index]!.stop),
               ),
             );
             // No compass word is ever derived from the direction index, so there
@@ -1014,7 +1022,7 @@ export const NearbyTransitLive = Layer.effect(
               const predictions = predictionsPerStop[i] ?? [];
 
               const matchingPreds = predictions
-                .filter((p) => isBoardablePrediction(p, routeId))
+                .filter((p) => isBoardablePrediction(p, routeId, stop))
                 .sort((a, b) => a.predictedTime - b.predictedTime);
 
               // Build only directions this route actually has. Seeding from the
