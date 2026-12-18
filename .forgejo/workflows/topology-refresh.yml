@@ -44,8 +44,7 @@ jobs:
         run: |
           set +x
           set -euo pipefail
-          : "${CLOUDFLARE_API_TOKEN:?Missing CLOUDFLARE_API_TOKEN secret}"
-          : "${CLOUDFLARE_ACCOUNT_ID:?Missing CLOUDFLARE_ACCOUNT_ID secret}"
+          . scripts/clean-cloudflare-secrets.sh
           : "${TOPOLOGY_WRANGLER_CONFIG:?Missing TOPOLOGY_WRANGLER_CONFIG secret}"
           : "${RUNNER_TEMP:?Runner must provide RUNNER_TEMP}"
           umask 077
@@ -109,10 +108,9 @@ jobs:
         run: |
           set +x
           set -euo pipefail
+          . scripts/clean-cloudflare-secrets.sh
           : "${GH_DEPLOY_KEY:?Missing GH_DEPLOY_KEY secret}"
           : "${DEPLOY_WRANGLER_CONFIG:?Missing DEPLOY_WRANGLER_CONFIG secret}"
-          : "${CLOUDFLARE_API_TOKEN:?Missing CLOUDFLARE_API_TOKEN secret}"
-          : "${CLOUDFLARE_ACCOUNT_ID:?Missing CLOUDFLARE_ACCOUNT_ID secret}"
           : "${PUSH_TOKEN_FORGEJO:?Forgejo provided no job token; set the PUSH_TOKEN_FORGEJO secret}"
           : "${RUNNER_TEMP:?Runner must provide RUNNER_TEMP}"
           umask 077
