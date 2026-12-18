@@ -45,7 +45,8 @@ export async function refreshRemoteScheduledTopologies(options: RemoteTopologyRe
     (async (url: string, signal: AbortSignal, profile?: StaticGtfsRequestProfile) => {
       const response = await fetchStaticGtfs(url, {
         profile,
-        accept: "application/zip",
+        // Some feed hosts refuse a bare application/zip with 406; the seeder sends */* too.
+        accept: "application/zip, application/octet-stream;q=0.9, */*;q=0.1",
         signal,
         fetch: options.fetch,
       });
