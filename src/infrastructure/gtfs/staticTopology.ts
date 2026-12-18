@@ -11,7 +11,12 @@ import {
 } from "~/domain/surface/direction";
 import { encodePolyline } from "~/domain/map/MapGeometry";
 import { simplifyRdp, type CoordPair } from "./geometry";
-import { assertGtfsArchiveSize, processArchiveCsv, readGtfsArchive } from "./archive";
+import {
+  assertGtfsArchiveSize,
+  GtfsArchiveError,
+  processArchiveCsv,
+  readGtfsArchive,
+} from "./archive";
 import { logger } from "~/infrastructure/logging/logger";
 import { gtfsRouteScope, gtfsTopologyRouteId } from "./routeScope";
 
@@ -276,7 +281,7 @@ export async function projectGtfsTopology(
       const type = Number.parseInt(get("route_type"), 10);
       const rawId = get("route_id");
       const id = gtfsTopologyRouteId(get, config.routeIdField);
-      if (!rawId || !id) throw new Error("Empty GTFS route id");
+      if (!rawId || !id) throw new GtfsArchiveError({ reason: "Empty GTFS route id" });
       rawRoutes.set(scopedKey(source, rawId), id);
       if (!routes.has(id))
         routes.set(id, {
@@ -295,7 +300,8 @@ export async function projectGtfsTopology(
         });
     });
   }
-  if (!routes.size) throw new Error("GTFS has no routes for configured modes");
+  if (!routes.size)
+    throw new GtfsArchiveError({ reason: "GTFS has no routes for configured modes" });
   const trips = new Map<string, string>();
   type ShapeFrequency = { count: number; tripId: string };
   type DirectionGroup = {
@@ -317,7 +323,7 @@ export async function projectGtfsTopology(
       const routeId = rawRoutes.get(scopedKey(source, get("route_id")));
       if (!routeId) return;
       const tripId = get("trip_id");
-      if (!tripId) throw new Error("Empty GTFS trip id");
+      if (!tripId) throw new GtfsArchiveError({ reason: "Empty GTFS trip id" });
       trips.set(scopedKey(source, tripId), routeId);
       const directionId =
         config.routeDirectionIds?.[get("route_id")] ??
@@ -513,12 +519,13 @@ export async function projectGtfsTopology(
         const routeId = trips.get(tripKey);
         if (!routeId) return;
         const stopId = get("stop_id");
-        if (!stopId) throw new Error("Empty GTFS stop id");
+        if (!stopId) throw new GtfsArchiveError({ reason: "Empty GTFS stop id" });
         const set = membership.get(stopId) ?? new Set<string>();
         set.add(routeId);
         membership.set(stopId, set);
         const sequence = Number.parseInt(get("stop_sequence"), 10);
-        if (!Number.isFinite(sequence)) throw new Error("Invalid GTFS stop sequence");
+        if (!Number.isFinite(sequence))
+          throw new GtfsArchiveError({ reason: "Invalid GTFS stop sequence" });
         const terminal = terminalByTrip.get(tripKey);
         if (!terminal || sequence > terminal.sequence)
           terminalByTrip.set(tripKey, { stopId, sequence });
@@ -640,7 +647,7 @@ export async function projectGtfsTopology(
           seq: Number.parseInt(get("shape_pt_sequence"), 10),
         };
         if (!Object.values(point).every(Number.isFinite))
-          throw new Error("Invalid GTFS shape point");
+          throw new GtfsArchiveError({ reason: "Invalid GTFS shape point" });
         const list = points.get(key) ?? [];
         list.push(point);
         points.set(key, list);
@@ -673,7 +680,7 @@ export async function projectGtfsTopology(
         const lat = Number.parseFloat(get("stop_lat")),
           lon = Number.parseFloat(get("stop_lon"));
         if (!Number.isFinite(lat) || !Number.isFinite(lon))
-          throw new Error(`Invalid GTFS stop coordinates: ${id}`);
+          throw new GtfsArchiveError({ reason: `Invalid GTFS stop coordinates: ${id}` });
         stops.set(id, {
           agency_id: config.id,
           id,
@@ -692,11 +699,12 @@ export async function projectGtfsTopology(
       (stopId) => membership.has(stopId),
     );
   }
-  if (!stops.size) throw new Error("GTFS has no active stops");
+  if (!stops.size) throw new GtfsArchiveError({ reason: "GTFS has no active stops" });
   const shapes = new Map<string, GtfsRow>();
   for (const shape of canonical) {
     const raw = points.get(shape.shapeKey);
-    if (!raw?.length) throw new Error(`Missing canonical shape points for ${shape.routeId}`);
+    if (!raw?.length)
+      throw new GtfsArchiveError({ reason: `Missing canonical shape points for ${shape.routeId}` });
     raw.sort((a, b) => a.seq - b.seq);
     const coords: CoordPair[] = raw.map((p) => [p.lat, p.lon]);
     const simplified = simplifyRdp(coords);
@@ -731,7 +739,8 @@ export async function projectGtfsTopology(
     for (const routeId of membership.get(id) ?? [])
       stopRoutes.push({ agency_id: config.id, stop_id: id, route_id: routeId });
   for (const row of routeStops.values())
-    if (!stops.has(String(row.stop_id))) throw new Error(`Missing canonical stop ${row.stop_id}`);
+    if (!stops.has(String(row.stop_id)))
+      throw new GtfsArchiveError({ reason: `Missing canonical stop ${row.stop_id}` });
   for (const route of config.vehicleOnlyRoutes ?? []) {
     if (routes.has(route.id))
       throw new Error(`Vehicle-only service collides with GTFS route ${route.id}`);

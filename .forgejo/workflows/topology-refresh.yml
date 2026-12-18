@@ -86,7 +86,8 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
       - name: Regenerate schedule packs and alert identities
-        # Exit 3 means some agencies were held back: publish the rest, then fail.
+        # Exit 3 means a hold-back needs action: publish the rest, then fail.
+        # A publisher's failed feed only warns until its calendar has ended.
         run: |
           status=0
           bun scripts/refresh-schedule-assets.ts || status=$?
@@ -126,8 +127,8 @@ jobs:
           bun scripts/publish-schedule-refresh.ts \
             --github=git@github.com:joncrangle/schematic.git \
             --forgejo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
-      - name: Fail if any agency was held back
+      - name: Fail if a hold-back needs action
         if: ${{ env.HELD_BACK == 'true' }}
         run: |
-          echo "Some agencies kept their committed assets; see the held back list from the regeneration step." >&2
+          echo "A hold-back needs action; see the held back lists from the regeneration step." >&2
           exit 1

@@ -222,7 +222,8 @@ hashes, so they can repair corruption.
   Startup never refreshes everything or catches up missed runs.
 - Refresh never populates an empty store. It logs `needs-seed` and stops. Use
   the seed command for the first population, urgent updates, and repairs. An
-  unchanged check doesn't advance `topology_meta.last_sync`.
+  unchanged check still advances `topology_meta.last_sync`, which dates the last
+  successful refresh.
 - Until the first seed lands, an agency's route catalogue answers 503, its
   nearby and saved boards fail as unavailable, and station cards without
   departures report stale, instead of serving a fresh empty list. A seeded

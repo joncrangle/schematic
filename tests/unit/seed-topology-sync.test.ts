@@ -33,6 +33,7 @@ it("matching archive hash costs zero writes and skips projection and table reads
   const store: SeedSyncStore = {
     hasTopology: async () => true,
     readLastSync: async () => null,
+    recordSync: async () => {},
     readMeta: async () => ({ feedHash, tableHashes: {} }),
     readTable: vi.fn(async () => []),
     commit: vi.fn(async () => {}),
@@ -109,6 +110,7 @@ function recordingStore(
   return {
     hasTopology: async () => true,
     readLastSync: async () => null,
+    recordSync: async () => {},
     readMeta: async () => meta,
     readTable: vi.fn(async (table) => [...(rows[table] ?? [])]),
     commit: vi.fn(async () => {}),
@@ -726,6 +728,7 @@ it("one relocated stop writes one stop and bounded metadata, leaving stable rout
   const store: SeedSyncStore = {
     hasTopology: async () => true,
     readLastSync: async () => null,
+    recordSync: async () => {},
     readMeta: async () => null,
     readTable: async (table) => [...(before[table] ?? [])],
     commit: vi.fn(async () => {}),

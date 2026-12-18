@@ -26,6 +26,7 @@ function yieldingStore(store: SeedSyncStore): SeedSyncStore {
   return {
     hasTopology: async (id) => (await settle(), store.hasTopology(id)),
     readLastSync: async (id) => (await settle(), store.readLastSync(id)),
+    recordSync: async () => {},
     readMeta: async (id) => (await settle(), store.readMeta(id)),
     readTable: async (table, id) => (await settle(), store.readTable(table, id)),
     commit: async (statements) => (await settle(), store.commit(statements)),
@@ -66,6 +67,20 @@ it("repairs a damaged row when stored D1 hash metadata is malformed", async () =
     expect(await store.readMeta("sample")).toMatchObject({
       tableHashes: { stops: expect.any(String) },
     });
+  } finally {
+    await proxy.dispose();
+  }
+});
+
+it("stamps a successful refresh over the previous sync time", async () => {
+  const proxy = await getPlatformProxy({ configPath: "wrangler.sample.jsonc", persist: false });
+  try {
+    const db = proxy.env.DB_TRANSIT as D1DatabaseBinding;
+    await db.exec(CREATE_SURFACE_TABLES_SQL);
+    const store = createD1SeedSyncStore(db);
+    await store.recordSync("sample", 1234);
+    await store.recordSync("sample", 5678);
+    expect(await store.readLastSync("sample")).toBe(5678);
   } finally {
     await proxy.dispose();
   }

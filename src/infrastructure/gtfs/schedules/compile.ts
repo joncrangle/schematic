@@ -1,4 +1,4 @@
-import { readGtfsArchive, processArchiveCsv } from "../archive";
+import { readGtfsArchive, processArchiveCsv, GtfsArchiveError } from "../archive";
 import type { FeedIdentity } from "../feedIdentity";
 import { gtfsRouteScope, gtfsTopologyRouteId, type GtfsRouteScope } from "../routeScope";
 import type { GtfsProjectionConfig } from "../config";
@@ -39,7 +39,8 @@ export async function readServiceCalendars(
       (get) => {
         const key = serviceKey(get("service_id")),
           type = Number(get("exception_type"));
-        if (type !== 1 && type !== 2) throw new Error("Invalid calendar exception");
+        if (type !== 1 && type !== 2)
+          throw new GtfsArchiveError({ reason: "Invalid calendar exception" });
         const old = services[key] ?? { days: "0000000", exceptions: {} };
         services[key] = {
           ...old,
@@ -114,7 +115,8 @@ export async function compileGtfsSchedules(
         route = get("route_id"),
         service = serviceKey(get("service_id"));
       if (inScope && !scoped.has(route)) return;
-      if (trips.has(id)) throw new Error("Duplicate trip identity within static board");
+      if (trips.has(id))
+        throw new GtfsArchiveError({ reason: "Duplicate trip identity within static board" });
       if (!services[service]) return;
       trips.set(id, {
         route,
@@ -154,7 +156,7 @@ export async function compileGtfsSchedules(
             !Number.isSafeInteger(headway) ||
             headway <= 0
           )
-            throw new Error("Invalid frequency window");
+            throw new GtfsArchiveError({ reason: "Invalid frequency window" });
           trip.variant.frequencies.push([start, end, headway, get("exact_times") === "1"]);
         },
       );

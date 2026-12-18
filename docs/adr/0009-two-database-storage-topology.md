@@ -47,7 +47,8 @@ one batch; remote D1 submits it as one rollback-capable Wrangler SQL import.
 Automatic refresh uses them to skip unchanged input and tables. Manual seeds and
 D1 transfers set `verifyDestination: true`, bypass the hashes, and compare the
 actual destination rows, so an emergency seed can repair corrupted rows. A no-op
-sync writes nothing. Initial seeds write the full selected topology; later runs
+sync writes nothing; automatic refresh then stamps `topology_meta.last_sync`, so a
+publisher that stays unreachable can be told apart from an unchanged feed. Initial seeds write the full selected topology; later runs
 write only the delta and required metadata, so operators should monitor actual
 D1 rows written.
 

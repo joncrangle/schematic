@@ -7,11 +7,11 @@ import type { D1DatabaseBinding } from "~/infrastructure/storage/RuntimeBindings
 import { refreshScheduledTopologies } from "~/services/surface/SurfaceTopologyRefresh";
 import { assignTopologyWeekdays } from "~/services/surface/SurfaceTopologyScheduler";
 
-function seededBinding(): D1DatabaseBinding {
+function seededBinding(lastSync?: number): D1DatabaseBinding {
   const statement = {
     bind: () => statement,
-    all: async () => ({ success: true, results: [{ name: "routes" }] }),
-    first: async () => ({ id: "r" }),
+    all: async () => ({ success: true, results: [{ name: "routes" }, { name: "topology_meta" }] }),
+    first: async () => ({ id: "r", last_sync: lastSync }),
   };
   return { prepare: () => statement } as unknown as D1DatabaseBinding;
 }
@@ -98,8 +98,11 @@ it("a stopped generation cannot sync after pending binding resolution", async ()
   expect(sync).not.toHaveBeenCalled();
 });
 
-it("sends a feed's request profile and logs the HTTP status of a blocked download", async () => {
-  const d1 = seededBinding();
+it("sends a feed's request profile and warns with the HTTP status of a blocked download", async () => {
+  const time =
+    Date.parse("2026-09-27T04:00:00Z") +
+    assignTopologyWeekdays(["sample"]).get("sample")! * 86400_000;
+  const d1 = seededBinding(time - 7 * 86400_000);
   const fetch = vi.fn(async () => new Response("denied", { status: 403 }));
   const blocked = {
     manifest: { id: "sample" },
@@ -122,27 +125,24 @@ it("sends a feed's request profile and logs the HTTP status of a blocked downloa
       shouldRefreshTopology: () => Effect.succeed(true),
     }),
   } as unknown as AgencyProvider;
-  const error = vi.spyOn(logger, "error").mockImplementation(() => {});
-  const time =
-    Date.parse("2026-09-27T04:00:00Z") +
-    assignTopologyWeekdays(["sample"]).get("sample")! * 86400_000;
+  const warn = vi.spyOn(logger, "warn").mockImplementation(() => {});
   try {
     const result = await refreshScheduledTopologies(time, {
       providers: () => [blocked],
       resolveBinding: async () => d1,
     });
-    expect(result.failedAgencyIds).toEqual(["sample"]);
+    expect(result).toMatchObject({ failedAgencyIds: [], sourceFailedAgencyIds: ["sample"] });
     expect(fetch).toHaveBeenCalledWith(
       "https://example.test/gtfs.zip",
       expect.objectContaining({
         headers: expect.objectContaining({ "Sec-Fetch-Mode": "navigate" }),
       }),
     );
-    expect(error).toHaveBeenCalledWith(
-      expect.stringContaining("agency refresh failed"),
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("publisher feed failed"),
       expect.objectContaining({ agencyId: "sample", status: 403 }),
     );
   } finally {
-    error.mockRestore();
+    warn.mockRestore();
   }
 });

@@ -1,5 +1,5 @@
 import * as Data from "effect/Data";
-import { GTFS_MAX_ARCHIVE_BYTES } from "./archive";
+import { EmptyGtfsEntryError, GTFS_MAX_ARCHIVE_BYTES, GtfsArchiveError } from "./archive";
 
 export type StaticGtfsRequestProfile = "browser-navigation";
 
@@ -25,6 +25,33 @@ export function findGtfsDownloadError(error: unknown): GtfsDownloadError | undef
     current = (current as { cause?: unknown }).cause;
   }
   return undefined;
+}
+
+/** A failure the publisher or the route to it caused, from an error or its cause chain. */
+export function findFeedSourceError(
+  error: unknown,
+): GtfsDownloadError | GtfsArchiveError | EmptyGtfsEntryError | undefined {
+  let current = error;
+  for (let depth = 0; current && depth < 5; depth++) {
+    if (
+      current instanceof GtfsDownloadError ||
+      current instanceof GtfsArchiveError ||
+      current instanceof EmptyGtfsEntryError
+    )
+      return current;
+    current = (current as { cause?: unknown }).cause;
+  }
+  return undefined;
+}
+
+/** Types a transport failure from a download. A missing local program is rethrown as it is. */
+export function rethrowAsDownloadError(error: unknown): never {
+  const code = (error as { code?: unknown } | null)?.code;
+  if (findFeedSourceError(error) || code === "ENOENT") throw error;
+  const name = error instanceof Error ? error.name : "Error";
+  throw new GtfsDownloadError({
+    reason: `network request failed (${typeof code === "string" ? code : name})`,
+  });
 }
 
 const BROWSER_NAVIGATION_HEADERS: Readonly<Record<string, string>> = {

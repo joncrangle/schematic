@@ -4,7 +4,8 @@
  * schedule packs and alert identities. It uses the seeder's downloader and
  * publishers, but touches no database, manifest, or station index. An agency
  * that cannot be refreshed keeps its committed assets and is reported as held
- * back, which exits with HELD_BACK_EXIT.
+ * back. It exits with HELD_BACK_EXIT when a hold-back needs action; a
+ * publisher's failed or invalid feed only warns until its calendar has ended.
  *
  * Usage:
  *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]]
@@ -23,6 +24,8 @@ import { join, resolve } from "node:path";
 import * as Schema from "effect/Schema";
 import { allProviders } from "~/agencies";
 import type { AgencyProvider } from "~/agencies/types";
+import { GtfsArchiveError } from "~/infrastructure/gtfs/archive";
+import { findFeedSourceError } from "~/infrastructure/gtfs/download";
 import { hashGtfsArchives, projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import {
   publishedServiceDates,
@@ -60,10 +63,14 @@ export interface AgencyRefresh {
   readonly expiry?: string;
   /** Why this agency's committed assets were kept as they were. */
   readonly heldBack?: string;
+  /** The hold-back is the publisher's and the committed calendar has not ended. */
+  readonly tolerated?: boolean;
 }
 
 export interface ScheduleAssetRefresh {
   readonly agencies: readonly AgencyRefresh[];
+  /** Every attempted agency's feed failed, which points at this runner. */
+  readonly noFeedRead: boolean;
 }
 
 export interface RefreshScheduleAssetsOptions {
@@ -154,7 +161,9 @@ export async function refreshScheduleAssets(
     return needs.scope || needs.trips || readsSchedules(id);
   });
   const lastDates = new Map<string, string>();
-  const heldBack = new Map<string, string>();
+  const heldBack = new Map<string, { why: string; publisher: boolean }>();
+  const holdBack = (id: string, why: string, publisher = false) =>
+    heldBack.set(id, { why, publisher });
   // The checks deploy:check runs, so one agency's failure cannot stop the others.
   const verifyAgency = (id: string) => {
     const identity = identities.readCatalog().agencies[id];
@@ -176,7 +185,8 @@ export async function refreshScheduleAssets(
       if (!buffers.length || buffers.length !== config.feeds.length)
         throw new Error("incomplete feed set");
     } catch (error) {
-      heldBack.set(config.id, reason(error));
+      // Everything up to here is reading the publisher's feed.
+      holdBack(config.id, reason(error), true);
       return;
     }
     const publish = async () => {
@@ -189,7 +199,8 @@ export async function refreshScheduleAssets(
         if (readsSchedules(config.id)) {
           const compiled = await compileGtfsSchedules(buffers, config.feedIdentities, config);
           const services = [...compiled.values()].flatMap((route) => Object.values(route.services));
-          if (!publishedServiceDates(services)) throw new Error("feed publishes no service dates");
+          if (!publishedServiceDates(services))
+            throw new GtfsArchiveError({ reason: "feed publishes no service dates" });
           const routeAliases = await compileRouteAliases(
             buffers,
             config.feedIdentities,
@@ -201,7 +212,7 @@ export async function refreshScheduleAssets(
         const last = schedules ? undefined : await lastServiceDate(buffers, config);
         parsed = { sourceHash, topology, schedules, last };
       } catch (error) {
-        heldBack.set(config.id, `unusable feed: ${reason(error)}`);
+        holdBack(config.id, `unusable feed: ${reason(error)}`, !!findFeedSourceError(error));
         return;
       }
       const restore = snapshotAgency(options.root, config.id);
@@ -220,7 +231,7 @@ export async function refreshScheduleAssets(
         if (parsed.last) lastDates.set(config.id, parsed.last);
       } catch (error) {
         restore();
-        heldBack.set(config.id, reason(error));
+        holdBack(config.id, reason(error));
       }
     };
     await (turn = turn.then(publish));
@@ -261,14 +272,17 @@ export async function refreshScheduleAssets(
           ? { lastServiceDate: `${last.slice(0, 4)}-${last.slice(4, 6)}-${last.slice(6)}` }
           : {}),
         ...(expiry ? { expiry: `${expiry.message}, ${expiry.daysLeft} days left` } : {}),
-        ...(held ? { heldBack: held } : {}),
+        ...(held ? { heldBack: held.why } : {}),
+        ...(held?.publisher && !(expiry && expiry.daysLeft < 0) ? { tolerated: true } : {}),
       },
     ];
   });
-  return { agencies };
+  const noFeedRead =
+    selected.length > 0 && selected.every((p) => heldBack.get(p.manifest.id)?.publisher);
+  return { agencies, noFeedRead };
 }
 
-export function formatRefreshSummary({ agencies }: ScheduleAssetRefresh): string[] {
+export function formatRefreshSummary({ agencies, noFeedRead }: ScheduleAssetRefresh): string[] {
   const lines: string[] = [];
   const section = (title: string, rows: readonly string[]) => {
     if (rows.length) lines.push(`${title} (${rows.length}):`, ...rows.map((row) => `  ${row}`));
@@ -296,23 +310,28 @@ export function formatRefreshSummary({ agencies }: ScheduleAssetRefresh): string
     expiring.filter((a) => a.changed.length).map(expiryRow),
   );
   if (!changed.length) lines.push("No generated schedule asset changed.");
+  const heldRow = (a: AgencyRefresh) => {
+    const end = a.lastServiceDate
+      ? `calendar ends ${a.lastServiceDate}`
+      : "calendar end date unknown";
+    return `${a.agencyId}: ${a.heldBack}; ${end}${a.expiry ? ` (${a.expiry})` : ""}`;
+  };
+  const held = agencies.filter((a) => a.heldBack);
   section(
-    "WARNING: held back, committed assets unchanged",
-    agencies
-      .filter((a) => a.heldBack)
-      .map((a) => {
-        const end = a.lastServiceDate
-          ? `calendar ends ${a.lastServiceDate}`
-          : "calendar end date unknown";
-        return `${a.agencyId}: ${a.heldBack}; ${end}${a.expiry ? ` (${a.expiry})` : ""}`;
-      }),
+    "ERROR: held back, needs action, committed assets unchanged",
+    held.filter((a) => !a.tolerated).map(heldRow),
   );
+  section(
+    "WARNING: held back by the publisher's feed, committed assets unchanged",
+    held.filter((a) => a.tolerated).map(heldRow),
+  );
+  if (noFeedRead) lines.push("ERROR: no attempted feed could be read; check this host's network.");
   return lines;
 }
 
-/** Nonzero whenever an agency was held back; the others are still fit to publish. */
-export function refreshExitCode({ agencies }: ScheduleAssetRefresh): number {
-  return agencies.some((a) => a.heldBack) ? HELD_BACK_EXIT : 0;
+/** Nonzero when a hold-back needs action; the other agencies are still fit to publish. */
+export function refreshExitCode({ agencies, noFeedRead }: ScheduleAssetRefresh): number {
+  return noFeedRead || agencies.some((a) => a.heldBack && !a.tolerated) ? HELD_BACK_EXIT : 0;
 }
 
 async function main(args: readonly string[]): Promise<number> {

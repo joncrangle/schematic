@@ -642,8 +642,8 @@
         Any other Bun-capable cron host can run the same CLI; Forgejo is not an application dependency.
       </p>
       <p>
-        An unchanged check does not advance <code>topology_meta.last_sync</code>, so an agency can
-        remain due for its next weekly check. Automatic refresh never regenerates the compiled
+        Every successful check advances <code>topology_meta.last_sync</code>, which dates how long
+        a failing publisher feed has gone unread. Automatic refresh never regenerates the compiled
         <code>stationIndex</code> or regional interchanges. Moved-stop warnings include before/after
         coordinates and direct you to run these commands in your repository checkout:
       </p>
