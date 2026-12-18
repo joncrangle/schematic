@@ -2,6 +2,7 @@ import { expect, it, vi } from "vitest";
 import type { AgencyProvider } from "~/agencies";
 import { assignTopologyWeekdays } from "~/domain/surface/topologySchedule";
 import { refreshRemoteScheduledTopologies } from "../../scripts/lib/remote-topology-refresh";
+import { wranglerFailure } from "../../scripts/lib/remote-seed-store";
 import { runTopologyRefreshCli } from "../../scripts/refresh-topology";
 import { deriveAgencySeedConfig } from "../../scripts/lib/gtfs-seeder-core";
 import {
@@ -472,4 +473,23 @@ it("sends a feed's request profile and logs the HTTP status of a blocked downloa
     expect.stringContaining("agency refresh failed"),
     expect.objectContaining({ agencyId: "sample", status: 403 }),
   );
+});
+
+it("logs the redacted reason of a failed Wrangler command, never its raw output", async () => {
+  const log = quietLog();
+  await refreshRemoteScheduledTopologies({
+    configPath: "/runner/topology.json",
+    scheduledTime: assignedTime(["sample"]),
+    providers: () => [provider("sample")],
+    log,
+    commandRunner: async () => {
+      throw wranglerFailure(1, "", "✘ [ERROR] Denied Bearer private-secret", {});
+    },
+  });
+
+  expect(log.error).toHaveBeenCalledWith(expect.stringContaining("agency refresh failed"), {
+    agencyId: "sample",
+    errorType: "RemoteCommandError",
+    reason: "Wrangler exit 1: ✘ [ERROR] Denied Bearer [redacted]",
+  });
 });

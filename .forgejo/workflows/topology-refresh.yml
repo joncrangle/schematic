@@ -68,6 +68,8 @@ jobs:
     env:
       # Generated assets are sorted by locale; match the one they are authored in.
       LANG: en_US.UTF-8
+      # The runner's CPU cannot finish the profile; Cloudflare rejects a slow Worker at upload.
+      SKIP_WORKER_STARTUP_CHECK: "true"
     defaults:
       run:
         shell: bash

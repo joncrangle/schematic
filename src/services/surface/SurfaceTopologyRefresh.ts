@@ -10,6 +10,7 @@ import { logger } from "~/infrastructure/logging/logger";
 import { findGtfsDownloadError } from "~/infrastructure/gtfs/download";
 import { assignTopologyWeekdays } from "~/domain/surface/topologySchedule";
 import { createD1SeedSyncStore } from "~/infrastructure/storage/surfaceStore/seedSync";
+import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 
 export type TopologyRefreshOutcome =
   | "skipped"
@@ -84,6 +85,7 @@ export async function runScheduledTopologyRefresh(input: {
           agencyId,
           errorType: error instanceof Error ? error.name : "Error",
           ...(download ? { reason: download.reason } : {}),
+          ...(error instanceof RemoteCommandError ? { reason: error.reason } : {}),
           ...(download?.status ? { status: download.status } : {}),
         },
       );

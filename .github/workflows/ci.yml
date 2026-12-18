@@ -26,6 +26,7 @@ on:
       - "wrangler.jsonc"
       - "wrangler.sample.jsonc"
       - ".oxfmtrc.json"
+      - ".oxlintrc.json"
       - ".dockerignore"
       - "Dockerfile"
       - "docker-entrypoint.sh"
@@ -78,6 +79,7 @@ jobs:
               - "wrangler.jsonc"
               - "wrangler.sample.jsonc"
               - ".oxfmtrc.json"
+              - ".oxlintrc.json"
               - ".dockerignore"
               - "Dockerfile"
               - "docker-entrypoint.sh"
@@ -97,6 +99,8 @@ jobs:
           node-version: 24
       - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
         run: bunx oxfmt --check src scripts/replay
+      - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
+        run: bun run lint
       - run: bun run docs:check
       - run: bun run attribution:check
       - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'

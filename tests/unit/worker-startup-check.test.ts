@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   STARTUP_BUDGET_MS,
   activeStartupMs,
   checkStartupBudget,
+  runStartupCheck,
 } from "../../scripts/check-worker-startup";
 
 describe("check:worker-startup", () => {
@@ -18,6 +19,16 @@ describe("check:worker-startup", () => {
     };
 
     expect(activeStartupMs(profile)).toBe(10);
+  });
+
+  it("skips profiling where the host asks for it", () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      expect(runStartupCheck({ SKIP_WORKER_STARTUP_CHECK: "true" })).toBe(0);
+      expect(log).toHaveBeenCalledWith(expect.stringContaining("skipped"));
+    } finally {
+      log.mockRestore();
+    }
   });
 
   it("fails only when the fastest attempt is over budget", () => {
