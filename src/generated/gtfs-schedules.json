@@ -29,27 +29,23 @@
       }
     },
     "champaign-urbana-mtd": {
-      "sourceHash": "d94f0f6df51f4179ce946c8efb47dea69206b3d711192633e5f13b058f6261ee",
+      "sourceHash": "058ab8b5ff2a133df65087c954dfc5dfe460b3349098cf6860b2fa0285c3f2ef",
       "serviceDates": {
-        "from": "20260809",
+        "from": "20260810",
         "to": "20261219"
       },
       "packs": [
         {
-          "hash": "83c137f62c18d118004b1862791ce2d1507f21d991d0fcad2844fd6e7cef16b9",
-          "bytes": 214956
+          "hash": "41588ff36a7c77fb47c56f0247506bb2dd501ee32f1f5e40d5f57375be49a240",
+          "bytes": 208806
         },
         {
-          "hash": "3607c4cd62999e0caa731fc2c968b2130720618313e673ce080fa11554777b92",
-          "bytes": 212153
+          "hash": "b2344dfa4157907ac57ea2be9e1eccd89c8656d93a2ca715c403efd2dc76a073",
+          "bytes": 215725
         },
         {
-          "hash": "99a05ff1dbcf065e7a483c9daa48eb74430b0db1883a2aee503cb9d7e4fffa15",
-          "bytes": 208379
-        },
-        {
-          "hash": "7482d1314504b12136e7f6f5f712ea55d50e79cad7cbf9e06baeaa61d7c6fc6a",
-          "bytes": 95924
+          "hash": "3993cd0262813ee8ce1f335bca6c3d05848b9c159a6fc7b3b817148171f360d9",
+          "bytes": 162789
         }
       ],
       "routes": {
@@ -98,17 +94,8 @@
         "GREEN LATE NIGHT": [
           0
         ],
-        "GREEN LATE NIGHT SATURDAY": [
-          0
-        ],
-        "GREEN LATE NIGHT SUNDAY": [
-          0
-        ],
         "GREEN SATURDAY": [
-          1
-        ],
-        "GREEN SUNDAY": [
-          1
+          0
         ],
         "GREENHOPPER": [
           1
@@ -134,25 +121,10 @@
         "GREY SATURDAY": [
           1
         ],
-        "GREY SUNDAY": [
-          1
-        ],
         "ILLINI": [
           1
         ],
         "ILLINI EVENING": [
-          1
-        ],
-        "ILLINI EVENING SATURDAY": [
-          1
-        ],
-        "ILLINI EVENING SUNDAY": [
-          1
-        ],
-        "ILLINI LIMITED": [
-          1
-        ],
-        "ILLINI LIMITED EVENING": [
           1
         ],
         "ILLINI LIMITED EVENING SATURDAY": [
@@ -161,44 +133,35 @@
         "ILLINI LIMITED SATURDAY": [
           1
         ],
-        "ILLINI LIMITED SUNDAY": [
-          1
-        ],
         "LAVENDER": [
           1
         ],
         "LAVENDER ALT": [
-          2
+          1
         ],
         "LAVENDER SATURDAY": [
-          2
-        ],
-        "LAVENDER SUNDAY": [
-          2
+          1
         ],
         "LIME EVENING": [
-          2
+          1
         ],
         "LIME EVENING SATURDAY": [
-          2
+          1
         ],
         "LIME SATURDAY": [
-          2
-        ],
-        "LIME SUNDAY": [
-          2
+          1
         ],
         "LINK": [
-          2
+          1
         ],
         "NAVY": [
-          2
+          1
         ],
         "ORANGE": [
-          2
+          1
         ],
         "ORANGE ALT": [
-          2
+          1
         ],
         "ORANGEHOPPER": [
           2
@@ -227,40 +190,19 @@
         "RUBY SATURDAY": [
           2
         ],
-        "RUBY SUNDAY": [
-          2
-        ],
         "SILVER": [
           2
         ],
         "SILVER EVENING": [
           2
         ],
-        "SILVER EVENING SATURDAY": [
-          2
-        ],
-        "SILVER EVENING SUNDAY": [
-          2
-        ],
         "SILVER LATE NIGHT": [
-          2
-        ],
-        "SILVER LIMITED EVENING": [
           2
         ],
         "SILVER LIMITED EVENING SATURDAY": [
           2
         ],
         "SILVER LIMITED SATURDAY": [
-          2
-        ],
-        "SILVER LIMITED SUNDAY": [
-          2
-        ],
-        "SILVER SATURDAY": [
-          2
-        ],
-        "SILVER SUNDAY": [
           2
         ],
         "TEAL": [
@@ -273,49 +215,31 @@
           2
         ],
         "TEAL LATE NIGHT": [
-          3
-        ],
-        "TEAL LATE NIGHT SATURDAY": [
-          3
-        ],
-        "TEAL LATE NIGHT SUNDAY": [
-          3
+          2
         ],
         "TEAL SATURDAY": [
-          3
-        ],
-        "TEAL SUNDAY": [
-          3
+          2
         ],
         "YELLOW": [
-          3
+          2
         ],
         "YELLOW ALT": [
-          3
+          2
         ],
         "YELLOW EVENING": [
-          3
+          2
         ],
         "YELLOW EVENING SATURDAY": [
-          3
+          2
         ],
         "YELLOW LATE NIGHT": [
-          3
-        ],
-        "YELLOW LATE NIGHT SATURDAY": [
-          3
-        ],
-        "YELLOW LATE NIGHT SUNDAY": [
-          3
+          2
         ],
         "YELLOW SATURDAY": [
-          3
-        ],
-        "YELLOW SUNDAY": [
-          3
+          2
         ],
         "YELLOWHOPPER": [
-          3
+          2
         ]
       }
     },
@@ -415,15 +339,19 @@
       }
     },
     "culver-citybus": {
-      "sourceHash": "130ae0ac7d4b15fe4d57a33c232289cb40fb55cf158be616427cfd5efac66081",
+      "sourceHash": "dcef8a1bea2e3444df88d579f3b26fa2666bd66730dd90ec2791b7cc35e15292",
       "serviceDates": {
         "from": "20260713",
-        "to": "20261213"
+        "to": "20270221"
       },
       "packs": [
         {
-          "hash": "38ab219d03caa40e26d751587d93287b09fd0a7460de0772b65b917220a3a019",
-          "bytes": 242864
+          "hash": "1046483776e92df5eb60fc2ab89b1acb42eae31cd9e520a5de98785d04e2e18f",
+          "bytes": 235079
+        },
+        {
+          "hash": "c9b9bad818a53bfa9018f7b6cf27af9ccd7d75859ef9b5401d6fd6801415afa6",
+          "bytes": 11989
         }
       ],
       "routes": {
@@ -443,7 +371,7 @@
           0
         ],
         "7": [
-          0
+          1
         ],
         "1C1": [
           0
@@ -2516,39 +2444,39 @@
       }
     },
     "rtl": {
-      "sourceHash": "5bf4162dd6ee424b37c8b59ea4b6997fc1ab7b2fd6b8e6990e92bb41bd0a986f",
+      "sourceHash": "0458df72eff970d985e27cd672b5a4ebbe49efac6b8bdb32ed54643aab8b0e5a",
       "serviceDates": {
-        "from": "20261016",
+        "from": "20261102",
         "to": "20270103"
       },
       "packs": [
         {
-          "hash": "9abb6f5884f48f97952f868ca7a9fbef257597c2095aa75f293520b0a415bc19",
-          "bytes": 221698
+          "hash": "6c306a770794a3383e7a3a09b75348ba8f45aa4117e1c2106864257b6dd42762",
+          "bytes": 240057
         },
         {
-          "hash": "234c9ecd3a693485f3e9f205e0db28408541da7f1cbee894546758d25e377e01",
-          "bytes": 256024
+          "hash": "a97bb1af478f38212aabee7b465e1fe5ccbb3f6c67cccc3ddd187e52f40692be",
+          "bytes": 241461
         },
         {
-          "hash": "e6328d0dc39364161a2d3b590f436463eebe983d9239afaf905457833bc7e6b7",
-          "bytes": 256976
+          "hash": "a001e22fab29ec9773c8bdb6e405ce4afca50665e1fbf2af0566bb59cb1039d4",
+          "bytes": 258640
         },
         {
-          "hash": "b2870d3f684e6f9c70d0f60cc108a4dbe73fe5aa507ea262df7bd41f05b96a08",
-          "bytes": 251538
+          "hash": "a6d70ce2ecf834846e1cfe46562fe181b9822920b8cfb1dfa423ff3bddf3f634",
+          "bytes": 227740
         },
         {
-          "hash": "5f3c1688db47163ca47e4786bd0166cbe7bff07426a96da8dfe05b032bbb910d",
-          "bytes": 228262
+          "hash": "0ac49adc72012571a3f5357f95670d28203b3857ff385571d2a7a0d1e2c6a42b",
+          "bytes": 227202
         },
         {
-          "hash": "568f5ec6c5e28152f74c01bf5c82c438005bccab786b37f2f7038479936d56c0",
-          "bytes": 246071
+          "hash": "70ff5614ea62c681d3ee22ce1c64328c194fc61f889493095a884cb3cc2cd474",
+          "bytes": 247046
         },
         {
-          "hash": "2c34da290b29c30b5403d865749d679d5a2715e0b51fee0d2492ffc509b47bac",
-          "bytes": 136831
+          "hash": "c961e5545ca4bd3f7290579a35b0c30ebbe707a9a1e7459b5dab1269efd2cf30",
+          "bytes": 24165
         }
       ],
       "routes": {
@@ -2565,13 +2493,13 @@
           3
         ],
         "6": [
-          4
+          3
         ],
         "8": [
           5
         ],
         "9": [
-          6
+          5
         ],
         "10": [
           0
@@ -2586,7 +2514,7 @@
           0
         ],
         "16": [
-          1
+          0
         ],
         "17": [
           1
@@ -2607,10 +2535,10 @@
           1
         ],
         "25": [
-          2
+          1
         ],
         "28": [
-          2
+          1
         ],
         "29": [
           2
@@ -2634,7 +2562,7 @@
           2
         ],
         "42": [
-          3
+          2
         ],
         "44": [
           3
@@ -2649,10 +2577,10 @@
           3
         ],
         "59": [
-          4
+          3
         ],
         "60": [
-          4
+          3
         ],
         "61": [
           4
@@ -2664,19 +2592,19 @@
           4
         ],
         "74": [
-          5
+          4
         ],
         "75": [
-          5
+          4
         ],
         "76": [
-          5
+          4
         ],
         "77": [
-          5
+          4
         ],
         "78": [
-          5
+          4
         ],
         "80": [
           5
@@ -2700,13 +2628,13 @@
           5
         ],
         "88": [
-          6
+          5
         ],
         "93": [
-          6
+          5
         ],
         "98": [
-          6
+          5
         ],
         "99": [
           6
@@ -2748,22 +2676,22 @@
           1
         ],
         "284": [
-          2
+          1
         ],
         "287": [
-          2
+          1
         ],
         "410": [
           2
         ],
         "417": [
-          3
+          2
         ],
         "421": [
-          3
+          2
         ],
         "428": [
-          3
+          2
         ],
         "442": [
           3
@@ -2850,37 +2778,37 @@
           3
         ],
         "570": [
-          4
+          3
         ],
         "572": [
-          4
+          3
         ],
         "575": [
-          4
+          3
         ],
         "580": [
-          4
+          3
         ],
         "600": [
-          4
+          3
         ],
         "601": [
-          4
+          3
         ],
         "605": [
-          4
+          3
         ],
         "606": [
-          4
+          3
         ],
         "607": [
-          4
+          3
         ],
         "608": [
-          4
+          3
         ],
         "609": [
-          4
+          3
         ],
         "613": [
           4
@@ -2994,7 +2922,7 @@
           4
         ],
         "901": [
-          6
+          5
         ]
       }
     },
@@ -3453,8 +3381,8 @@
           "bytes": 244904
         },
         {
-          "hash": "5cc13cd4b55b915d1fe33b1bf38b8f24247974ea7d0a72a428a3d4fc5f122d43",
-          "bytes": 26772
+          "hash": "2b2fa434a5ea1d44b09635a6c87a054479038be189a22b577d2c92fb68c3eb2b",
+          "bytes": 26197
         }
       ],
       "routes": {
