@@ -51,7 +51,7 @@ bun install --frozen-lockfile
 bun scripts/refresh-topology.ts --config=/etc/schematic/topology-wrangler.json
 ```
 
-The noninteractive CLI refreshes existing remote `DB_TRANSIT` topology directly. It does not use a SQLite source, populate an empty agency partition, generate repository artifacts, or deploy the Worker. Give the runner memory headroom for compressed archives, projection indexes, and destination comparisons. Streaming CSV avoids a whole-file `stop_times.txt` string, but it does not impose a fixed ceiling on total process memory.
+The noninteractive CLI refreshes existing remote `DB_TRANSIT` topology directly. It does not use a SQLite source, populate an empty agency partition, generate repository artifacts, or deploy the Worker. It is for deployments that do not run the [asset job](#generated-schedule-assets). That job applies each new feed to D1 together with its station data, so running this CLI against the same database would move D1 ahead of them. Give the runner memory headroom for compressed archives, projection indexes, and destination comparisons. Streaming CSV avoids a whole-file `stop_times.txt` string, but it does not impose a fixed ceiling on total process memory.
 
 Supply `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` through your scheduler's secret store or a private environment file. Scope the token to the intended account's D1 read/write access; this CLI needs no deployment permissions. The supplied workflow's [asset job](#generated-schedule-assets) does. Set `WRANGLER_SEND_METRICS=false` and `CI=true` for unattended runs. Do not put credentials in command arguments, commit them, enable shell tracing, or print the config.
 
@@ -122,7 +122,7 @@ A scheduled container can run the same CLI from a trusted checkout or image with
 
 ## Enable the supplied Forgejo workflow only if you use Forgejo
 
-The repository includes `.forgejo/workflows/topology-refresh.yml`. It runs daily with `0 4 * * *` and supports manual dispatch, with one concurrency group and no push or pull-request trigger. The `refresh` job updates D1. The `assets` job then [commits and deploys generated schedule assets](#generated-schedule-assets); delete it if you want D1 refresh only.
+The repository includes `.forgejo/workflows/topology-refresh.yml`. It runs daily with `0 4 * * *` and supports manual dispatch, with one concurrency group and no push or pull-request trigger. Its `assets` job [commits and deploys generated schedule assets and station data, then updates D1](#generated-schedule-assets). It does not run `scripts/refresh-topology.ts`; for D1 refresh alone, schedule that CLI instead.
 
 In your own Forgejo repository:
 
@@ -169,7 +169,7 @@ On a slow CPU without AVX (an Intel Celeron N5095, for example),
 `SKIP_WORKER_STARTUP_CHECK`. GitHub CI runs that check on pull requests, and
 Cloudflare rejects an upload that starts too slowly.
 
-The workflow installs Bun 1.4.2 and uses `bun install --frozen-lockfile`. In the `refresh` job, credentials are available only to the refresh step. That step creates a private temporary config and removes it on exit. It neither seeds SQLite nor uploads artifacts.
+The workflow installs Bun 1.4.2 and uses `bun install --frozen-lockfile`. Each step that reads or writes D1 writes its credentials to a private temporary config and removes it on exit.
 
 Fetching `oven-sh/setup-bun` from GitHub downloads an action for the Forgejo runner to execute. It does not execute GitHub Actions or consume GitHub-hosted CI minutes.
 
@@ -177,9 +177,9 @@ Use read-only inspection of repository Actions settings, registered runners, and
 
 ### Generated schedule assets
 
-Static schedule packs and alert identities ship inside the Worker, so a D1
-refresh cannot update them. The `assets` job runs after the `refresh` job, even
-when that job fails:
+Static schedule packs, alert identities and station data ship inside the
+Worker, and must move to a new feed together with that agency's D1 rows. The
+`assets` job keeps them together:
 
 1. `scripts/refresh-schedule-assets.ts` downloads current feeds and regenerates
    those assets through the seeder's publishers. It reports changed agencies and
@@ -190,19 +190,30 @@ when that job fails:
    go through the steps below. A failed or invalid publisher feed only warns,
    unless that agency's committed schedule calendar has ended or no attempted
    feed could be read. Any other hold-back fails the job after publishing.
-   The same step reads D1, never writes it, for agencies the weekly refresh
-   skips (those without `staticTopology.source: "seed"`). When D1 or
-   `src/generated/station-data.json` records an older feed hash and the new
-   feed's first service day has begun in the agency's time zone (a service day
-   ends at 03:00 local time), it regenerates that agency's `stationIndex` and
-   the interchange endpoints the feed changes, using D1's stations for the
-   other agencies. A region with a peer agency D1 has not stored yet keeps its
-   committed interchanges. A feed that has not taken effect is listed as waiting, and
-   the agency's committed assets stay as they are. If D1 is not on the feed
-   `main` records while the next feed is still waiting, the agency is held
-   back as an error, because only a manual seed can repair it. Without D1
-   access the script skips these agencies rather than publish their alert
-   identities ungated.
+   The same step reads D1, never writes it, for every agency with a static
+   feed. When D1 or `src/generated/station-data.json` records an older feed
+   hash and the new feed's first service day has begun in the agency's time
+   zone (a service day ends at 03:00 local time), it plans that agency's D1
+   write, then regenerates its `stationIndex` and the interchange endpoints the
+   feed changes, using D1's stations for the other agencies. Most feeds are
+   published already in effect and apply the same night. A region with a peer
+   agency D1 has not stored yet keeps its committed interchanges. A feed that
+   has not taken effect is listed as waiting and recorded in
+   `src/generated/station-data.json`, and the agency's committed assets stay as
+   they are. If D1 is not on the feed `main` records while the next feed is
+   still waiting, the agency is held back as an error, because only a manual
+   seed can repair it. Without D1 access the script skips these agencies rather
+   than publish their alert identities ungated.
+
+   Each run admits D1 writes, counted per row and index entry, up to a budget:
+   40,000 at night and 10,000 for each morning run below, so one UTC day's
+   scheduled runs write at most 60,000 of D1's 100,000 daily allowance. A feed
+   that does not fit is listed as deferred, keeps its committed assets, and is
+   admitted by a later run. A write above 40,000 is held back as an error; run
+   it by hand with `bun scripts/seed.ts --agency=AGENCY_ID --db=remote` once
+   the feed has taken effect. An agency's first regeneration is limited to 25
+   agencies per run, so adoption spreads over several nights. A manual dispatch
+   spends another run's budget from the same daily allowance.
 2. `scripts/publish-schedule-refresh.ts` stops if nothing changed. It refuses
    changes outside the generated asset directories, those agencies'
    `schematic.json`, and regional `interchanges.jsonc` files, and a
@@ -218,16 +229,15 @@ when that job fails:
    regenerated agencies' rows to D1 once their files match `HEAD` and the
    publish step has confirmed production runs `HEAD`, so D1 never leads the
    Worker bundle. It retries a failed Wrangler command twice and refuses a
-   write estimated above 55,000 table and index writes, which leaves room for
-   the refresh job in D1's daily allowance; run that one by hand with
-   `bun scripts/seed.ts --agency=AGENCY_ID --db=remote`. A failed write is
-   retried by the next run, which finds D1 still on the older feed hash.
+   write larger than the one its run admitted. A failed write is retried by
+   the next nightly run, which finds D1 still on the older feed hash.
 
-`.forgejo/workflows/station-data-refresh.yml` repeats this job at 08:00 UTC
-for those agencies alone, in the same concurrency group, so a feed reaches
-riders at the start of its first service day in the Americas rather than that
-evening. Most mornings it downloads the feeds, reads a few D1 rows, and
-changes nothing. It needs the same variable and secrets as the `assets` job.
+`.forgejo/workflows/station-data-refresh.yml` repeats this job at 08:00 and
+11:00 UTC, in the same concurrency group, for agencies whose recorded pending
+feed has taken effect, so a feed reaches riders near the start of its first
+service day across the Americas rather than that evening. Most mornings no
+feed is due, and it downloads nothing and changes nothing. It needs the same
+variable and secrets as the `assets` job.
 
 A manual `--db=remote` seed bypasses the date gate. If it loads a feed early,
 the next run finds D1 on that feed, regenerates the station data, and
@@ -341,7 +351,7 @@ Each successful refresh stamps `topology_meta.last_sync`, including one that fou
 
 Manual seeding is the authority for initial population, emergency changes, and destination repair. Verification ignores stored destination hash metadata and compares actual rows, even when that metadata contains invalid JSON. It still writes only differences. Use `bun scripts/seed.ts --agency=AGENCY_ID --db=sqlite` for self-hosting or `--db=remote` for configured remote D1.
 
-Topology refresh changes database topology only. It does not regenerate compiled `stationIndex` or regional interchanges; the Forgejo asset job covers schedule packs, alert identities, and station data for agencies without seed topology. After moved-stop warnings, regenerate in your operator checkout, review and commit the generated changes, then deploy them through your normal process:
+Topology refresh changes database topology only. It does not regenerate compiled `stationIndex` or regional interchanges; the Forgejo asset job does, together with D1. Without that job, after moved-stop warnings, regenerate in your operator checkout, review and commit the generated changes, then deploy them through your normal process:
 
 ```sh
 bun scripts/seed.ts --agency=AGENCY_ID --db=sqlite
