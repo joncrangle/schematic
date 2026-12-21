@@ -1114,6 +1114,26 @@
     ]
   },
   {
+    "id": "amtrak-lafayette-transit-lafayetteamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": [
+          "LFT"
+        ]
+      },
+      {
+        "agencyId": "lafayette-transit",
+        "stationName": "Terminal",
+        "stationId": "terminal",
+        "feedStopIds": [
+          "1632110"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-lynx-kissimmeeamtrak",
     "endpoints": [
       {

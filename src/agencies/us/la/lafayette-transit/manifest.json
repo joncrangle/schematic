@@ -1,0 +1,224 @@
+{
+  "id": "lafayette-transit",
+  "name": "Lafayette Transit System",
+  "shortName": "LTS",
+  "serviceArea": "Lafayette, Louisiana",
+  "brandColor": "#22407A",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "la"
+  },
+  "bounds": [
+    {
+      "minLat": 30.2268,
+      "maxLat": 30.318,
+      "minLon": -92.084,
+      "maxLon": -91.9875
+    },
+    {
+      "minLat": 30.149,
+      "maxLat": 30.2263,
+      "minLon": -92.084,
+      "maxLon": -91.9875
+    },
+    {
+      "minLat": 30.2263,
+      "maxLat": 30.2268,
+      "minLon": -92.084,
+      "maxLon": -92.0147
+    },
+    {
+      "minLat": 30.2263,
+      "maxLat": 30.2268,
+      "minLon": -92.0143,
+      "maxLon": -91.9875
+    }
+  ],
+  "focus": {
+    "lat": 30.227026,
+    "lon": -92.014572
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data: Lafayette Transit System (Lafayette Consolidated Government) and GMV Syncromatics",
+    "url": "http://ridelts.com/",
+    "license": "Published by Lafayette Transit System through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Lafayette Terminal",
+      "lat": 30.227026,
+      "lon": -92.014572
+    }
+  ],
+  "popularSurfaceRoutes": ["1730", "1661", "2046", "1731", "1728", "1662"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Lafayette Transit System GTFS",
+        "url": "https://lts.syncromatics.com/gtfs",
+        "cacheFileName": "lafayette-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#22407A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "1728": "10",
+    "2046": "15",
+    "2050": "20",
+    "1661": "25",
+    "1662": "35",
+    "1730": "45",
+    "2052": "60",
+    "1731": "70",
+    "2056": "101",
+    "2057": "102",
+    "2058": "103",
+    "2066": "104",
+    "6926": "Pierce/MLK",
+    "6797": "Campus Express"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://lts.syncromatics.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://lts.syncromatics.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://lts.syncromatics.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["10", "15", "20", "25", "35", "45", "60", "70"],
+    "routeLineMap": {
+      "1728": "10",
+      "2046": "15",
+      "2050": "20",
+      "1661": "25",
+      "1662": "35",
+      "1730": "45",
+      "2052": "60",
+      "1731": "70"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
