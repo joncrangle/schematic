@@ -1,5 +1,14 @@
 import { spawnSync } from "node:child_process";
-import { chmodSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -17,6 +26,7 @@ const CONFIG = `{
   "triggers": { "crons": ["* * * * *"] },
 }`;
 const CATALOG = "src/generated/gtfs-schedules.json";
+const STATION_DATA = "src/agencies/xx/region/feed-applied/schematic.json";
 
 let dir: string;
 let checkout: string;
@@ -79,6 +89,7 @@ function publish(
     live?: (parent: string) => string;
     failing?: string;
     extraEnv?: NodeJS.ProcessEnv;
+    liveMarker?: string;
   } = {},
 ) {
   const parent = git(checkout, "rev-parse", "HEAD");
@@ -100,6 +111,8 @@ function publish(
     github: join(dir, "github.git"),
     forgejo: join(dir, "forgejo.git"),
     env: { ...env, ...options.extraEnv },
+    stationDataPaths: [STATION_DATA],
+    ...(options.liveMarker ? { liveMarker: options.liveMarker } : {}),
     run,
     log: { log: record, warn: record, error: record },
   });
@@ -138,6 +151,17 @@ it("ships the assets to both mains and deploys on top of the live commit", () =>
   }
 });
 
+it("ships regenerated station data with the assets", () => {
+  regenerate();
+  write(checkout, STATION_DATA, "{}\n");
+  write(checkout, "src/agencies/xx/region/interchanges.jsonc", "[]\n");
+  const result = publish();
+
+  expect(result.status).toBe(0);
+  expect(git(checkout, "status", "--porcelain")).toBe("");
+  expect(main("github.git")).toBe(git(checkout, "rev-parse", "HEAD"));
+});
+
 it.each([
   ["records another commit", () => deployments("0123abc")],
   ["records no commit", () => deployments("")],
@@ -151,6 +175,37 @@ it.each([
   expect(main("github.git")).toBe(git(checkout, "rev-parse", "HEAD"));
   expect(result.deployed).toBe(false);
   expect(result.output).toContain(result.parent);
+});
+
+describe("marks production as running HEAD only when it does", () => {
+  const marker = () => join(dir, "live-commit");
+  const marked = () => (existsSync(marker()) ? readFileSync(marker(), "utf8").trim() : undefined);
+
+  it("after deploying the new commit", () => {
+    regenerate();
+    const result = publish({ liveMarker: marker() });
+
+    expect(result.deployed).toBe(true);
+    expect(marked()).toBe(git(checkout, "rev-parse", "HEAD"));
+  });
+
+  it("not after a skipped deploy", () => {
+    regenerate();
+    const result = publish({ liveMarker: marker(), live: () => deployments("0123abc") });
+
+    expect(result).toMatchObject({ status: 0, deployed: false });
+    expect(marked()).toBeUndefined();
+  });
+
+  it.each([
+    ["runs HEAD", (head: string) => deployments(head), true],
+    ["runs another commit", () => deployments("0123abc"), false],
+  ])("with nothing to publish, when production %s", (_case, live, expected) => {
+    const result = publish({ liveMarker: marker(), live });
+
+    expect(result.status).toBe(0);
+    expect(marked()).toBe(expected ? result.parent : undefined);
+  });
 });
 
 it("does nothing when no asset changed", () => {
@@ -169,6 +224,11 @@ describe("refuses to publish", () => {
 
   it.each([
     ["a change outside the generated assets", () => write(checkout, "src/app.ts", "changed"), {}],
+    [
+      "a station index the job does not regenerate",
+      () => write(checkout, "src/agencies/xx/region/other/schematic.json", "{}"),
+      {},
+    ],
     ["an untracked file", () => write(checkout, "notes.txt", "scratch"), {}],
     ["failing tests", () => {}, { failing: "bun run test" }],
     ["a failing deploy check", () => {}, { failing: "bun run deploy:check" }],

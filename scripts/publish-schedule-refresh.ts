@@ -4,15 +4,18 @@
  * only when doing so ships nothing but those assets on top of what is live.
  *
  * Usage:
- *   bun scripts/publish-schedule-refresh.ts --github=<push url> --forgejo=<push url>
+ *   bun scripts/publish-schedule-refresh.ts --github=<push url> --forgejo=<push url> [--live-marker=<path>]
  *
  * Git reaches GitHub through GIT_SSH_COMMAND, and Forgejo with PUSH_TOKEN_FORGEJO.
  * The production wrangler.jsonc must be at the repository root.
  */
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { allProviders } from "~/agencies";
+import { agencyStoragePath } from "~/domain/agencyStoragePath";
 import { parseWranglerConfig } from "./check-deploy-readiness";
+import { appliesStationDataOnRefresh, STATION_DATA_CATALOG } from "./lib/station-data-refresh";
 
 export const COMMIT_SUBJECT = "chore(schedules): refresh generated schedule assets";
 
@@ -20,9 +23,20 @@ export const COMMIT_SUBJECT = "chore(schedules): refresh generated schedule asse
 const GENERATED_PATHS = [
   "src/generated/gtfs-schedules.json",
   "src/generated/alert-identities.json",
+  STATION_DATA_CATALOG,
   "public/generated/gtfs-schedules/",
   "public/generated/alert-identities/",
 ];
+
+/** Station data the job regenerates for agencies the weekly topology refresh skips. */
+export function stationDataPaths(providers = allProviders()): string[] {
+  return providers
+    .filter(appliesStationDataOnRefresh)
+    .map((provider) => `src/agencies/${agencyStoragePath(provider.manifest)}/schematic.json`);
+}
+
+const isInterchangeArtifact = (path: string) =>
+  path.startsWith("src/agencies/") && path.endsWith("/interchanges.jsonc");
 
 const VERIFICATION = [
   "deploy:check",
@@ -55,6 +69,10 @@ export interface PublishOptions {
   /** Runs everything but git; injected in tests. */
   readonly run?: CommandRunner;
   readonly log?: Pick<Console, "log" | "warn" | "error">;
+  /** Station data files the job may commit; defaults to the registered agencies'. */
+  readonly stationDataPaths?: readonly string[];
+  /** Receives HEAD once production is known to run it, so D1 may follow. */
+  readonly liveMarker?: string;
 }
 
 const spawn: CommandRunner = ([command, ...args], { cwd, env, capture }) => {
@@ -141,10 +159,10 @@ export function publishScheduleRefresh(options: PublishOptions): number {
           .map((entry) => entry.slice(3))
       : undefined;
   };
+  const allowed = [...GENERATED_PATHS, ...(options.stationDataPaths ?? stationDataPaths())];
   const generated = (path: string) =>
-    GENERATED_PATHS.some((allowed) =>
-      allowed.endsWith("/") ? path.startsWith(allowed) : path === allowed,
-    );
+    isInterchangeArtifact(path) ||
+    allowed.some((entry) => (entry.endsWith("/") ? path.startsWith(entry) : path === entry));
   /** True when the tree holds changes, all of them generated assets. */
   const onlyGeneratedChanges = (): boolean | undefined => {
     const paths = changes();
@@ -157,10 +175,28 @@ export function publishScheduleRefresh(options: PublishOptions): number {
     return paths.length > 0;
   };
 
+  const cloudflare = without(env, PUSH_CREDENTIALS);
+  const liveCommit = () => {
+    const list = run(["bunx", "wrangler", "deployments", "list", "--json"], {
+      cwd: root,
+      env: cloudflare,
+      capture: true,
+    });
+    return list.status === 0 ? liveDeploymentMessage(list.stdout) : undefined;
+  };
+  const markLive = (commit: string) => {
+    if (options.liveMarker) writeFileSync(options.liveMarker, `${commit}\n`);
+  };
+
   const changed = onlyGeneratedChanges();
   if (changed === undefined) return 1;
   if (!changed) {
     log.log("Generated schedule assets are current; nothing to publish.");
+    if (options.liveMarker) {
+      const head = git("rev-parse", "HEAD").stdout.trim();
+      if (liveCommit() === head) markLive(head);
+      else log.warn(`Production does not run ${head}; D1 waits for a deploy.`);
+    }
     return 0;
   }
 
@@ -225,13 +261,7 @@ export function publishScheduleRefresh(options: PublishOptions): number {
   }
   log.log(`Pushed ${commit} to main on GitHub and Forgejo.`);
 
-  const cloudflare = without(env, PUSH_CREDENTIALS);
-  const list = run(["bunx", "wrangler", "deployments", "list", "--json"], {
-    cwd: root,
-    env: cloudflare,
-    capture: true,
-  });
-  const live = list.status === 0 ? liveDeploymentMessage(list.stdout) : undefined;
+  const live = liveCommit();
   if (live !== parent) {
     log.warn(
       `DEPLOY SKIPPED. ${commit} is on main but not deployed: the live deployment records ${live || "no readable commit"}, not its parent ${parent}. Deploy by hand with \`bun run deploy\`.`,
@@ -245,6 +275,7 @@ export function publishScheduleRefresh(options: PublishOptions): number {
     return 1;
   }
   log.log(`Deployed ${commit}.`);
+  markLive(commit);
   return 0;
 }
 
@@ -257,9 +288,10 @@ if (import.meta.main) {
   );
   const github = flags.get("--github");
   const forgejo = flags.get("--forgejo");
-  if (!github || !forgejo || flags.size !== 2) {
+  const liveMarker = flags.get("--live-marker");
+  if (!github || !forgejo || flags.size !== (liveMarker ? 3 : 2)) {
     console.error(
-      "Usage: bun scripts/publish-schedule-refresh.ts --github=<push url> --forgejo=<push url>",
+      "Usage: bun scripts/publish-schedule-refresh.ts --github=<push url> --forgejo=<push url> [--live-marker=<path>]",
     );
     process.exitCode = 1;
   } else
@@ -268,5 +300,6 @@ if (import.meta.main) {
       github,
       forgejo,
       env: process.env,
+      ...(liveMarker ? { liveMarker: resolve(liveMarker) } : {}),
     });
 }

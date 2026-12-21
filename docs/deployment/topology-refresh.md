@@ -141,7 +141,7 @@ workflow files, not these settings.
 | Variable | `TOPOLOGY_RUNNER_LABEL` | An online container-capable runner's label, such as `ubuntu-latest` |
 | Secret | `CLOUDFLARE_API_TOKEN` | An API token with D1 edit access to the target Cloudflare account. The asset job also needs Workers Scripts edit, and Zone Workers Routes edit for configured routes |
 | Secret | `CLOUDFLARE_ACCOUNT_ID` | The account ID that owns the transit database |
-| Secret | `TOPOLOGY_WRANGLER_CONFIG` | The plain JSON configuration above, with the existing transit database's name and UUID substituted |
+| Secret | `TOPOLOGY_WRANGLER_CONFIG` | The plain JSON configuration above, with the existing transit database's name and UUID substituted. The asset job also uses it for station data |
 | Secret | `DEPLOY_WRANGLER_CONFIG` | Asset job: your whole private `wrangler.jsonc`, as used by `bun run deploy`. Update it whenever that file changes |
 | Secret | `GH_DEPLOY_KEY` | Asset job: the private half of an ed25519 SSH deploy key with write access to the GitHub repository |
 | Secret | `PUSH_TOKEN_FORGEJO` | Optional: a `write:repository` token, only if the automatic job token cannot push to Forgejo `main` |
@@ -190,8 +190,22 @@ when that job fails:
    go through the steps below. A failed or invalid publisher feed only warns,
    unless that agency's committed schedule calendar has ended or no attempted
    feed could be read. Any other hold-back fails the job after publishing.
+   The same step reads D1, never writes it, for agencies the weekly refresh
+   skips (those without `staticTopology.source: "seed"`). When D1 or
+   `src/generated/station-data.json` records an older feed hash and the new
+   feed's first service day has begun in the agency's time zone (a service day
+   ends at 03:00 local time), it regenerates that agency's `stationIndex` and
+   the interchange endpoints the feed changes, using D1's stations for the
+   other agencies. A region with a peer agency D1 has not stored yet keeps its
+   committed interchanges. A feed that has not taken effect is listed as waiting, and
+   the agency's committed assets stay as they are. If D1 is not on the feed
+   `main` records while the next feed is still waiting, the agency is held
+   back as an error, because only a manual seed can repair it. Without D1
+   access the script skips these agencies rather than publish their alert
+   identities ungated.
 2. `scripts/publish-schedule-refresh.ts` stops if nothing changed. It refuses
-   changes outside the generated asset directories, and a
+   changes outside the generated asset directories, those agencies'
+   `schematic.json`, and regional `interchanges.jsonc` files, and a
    `DEPLOY_WRANGLER_CONFIG` that lacks a binding, rate limit, cron, or
    compatibility flag declared in `wrangler.sample.jsonc`. It then runs
    `deploy:check`, the tests, the build, and the Worker checks without
@@ -200,6 +214,25 @@ when that job fails:
    Both must still be at the checked-out commit.
 4. It runs `bun run deploy` only when the live deployment records that commit's
    parent. Otherwise `main` holds code nobody deployed, and it only warns.
+5. After a successful publish, `scripts/apply-station-data.ts` writes the
+   regenerated agencies' rows to D1 once their files match `HEAD` and the
+   publish step has confirmed production runs `HEAD`, so D1 never leads the
+   Worker bundle. It retries a failed Wrangler command twice and refuses a
+   write estimated above 55,000 table and index writes, which leaves room for
+   the refresh job in D1's daily allowance; run that one by hand with
+   `bun scripts/seed.ts --agency=AGENCY_ID --db=remote`. A failed write is
+   retried by the next run, which finds D1 still on the older feed hash.
+
+`.forgejo/workflows/station-data-refresh.yml` repeats this job at 08:00 UTC
+for those agencies alone, in the same concurrency group, so a feed reaches
+riders at the start of its first service day in the Americas rather than that
+evening. Most mornings it downloads the feeds, reads a few D1 rows, and
+changes nothing. It needs the same variable and secrets as the `assets` job.
+
+A manual `--db=remote` seed bypasses the date gate. If it loads a feed early,
+the next run finds D1 on that feed, regenerates the station data, and
+publishes its alert identities. Seed remotely only once a feed has taken
+effect.
 
 Before the first run, deploy once with `bun run deploy` so the live deployment
 records a commit. The same is needed after any change that leaves it without
@@ -308,7 +341,7 @@ Each successful refresh stamps `topology_meta.last_sync`, including one that fou
 
 Manual seeding is the authority for initial population, emergency changes, and destination repair. Verification ignores stored destination hash metadata and compares actual rows, even when that metadata contains invalid JSON. It still writes only differences. Use `bun scripts/seed.ts --agency=AGENCY_ID --db=sqlite` for self-hosting or `--db=remote` for configured remote D1.
 
-Topology refresh changes database topology only. It does not regenerate compiled `stationIndex` or regional interchanges; the Forgejo asset job covers schedule packs and alert identities alone. After moved-stop warnings, regenerate in your operator checkout, review and commit the generated changes, then deploy them through your normal process:
+Topology refresh changes database topology only. It does not regenerate compiled `stationIndex` or regional interchanges; the Forgejo asset job covers schedule packs, alert identities, and station data for agencies without seed topology. After moved-stop warnings, regenerate in your operator checkout, review and commit the generated changes, then deploy them through your normal process:
 
 ```sh
 bun scripts/seed.ts --agency=AGENCY_ID --db=sqlite

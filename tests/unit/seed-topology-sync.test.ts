@@ -783,3 +783,25 @@ it("retains declared vehicle-only services in the seed without fabricating stops
     await hashGtfsArchives(archives, config),
   );
 });
+
+it("records a new feed hash whose rows already match, so the feed reads as applied", async () => {
+  const topology = await projectGtfsTopology([topologyArchive()], config);
+  const store = recordingStore(topology, { feedHash: "previous", tableHashes: {} });
+  const input = { agencyId: "sample", topology, store, verifyDestination: true };
+
+  expect(
+    await reconcileSeedTopology({ ...input, feedHash: "previous", recordFeedHash: true }),
+  ).toEqual({ outcome: "unchanged", writes: 0 });
+  expect(await reconcileSeedTopology({ ...input, feedHash: "next", recordFeedHash: true })).toEqual(
+    {
+      outcome: "updated",
+      writes: 2,
+      movedStops: [],
+    },
+  );
+  const [statements] = vi.mocked(store.commit).mock.calls[0];
+  expect(statements[0]).toMatchObject({
+    sql: expect.stringContaining("INSERT INTO seed_topology_meta"),
+    values: ["sample", "next", expect.any(String)],
+  });
+});

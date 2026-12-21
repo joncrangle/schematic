@@ -2,13 +2,18 @@
 /**
  * Regenerates the deploy-bundled assets that follow operator GTFS: static
  * schedule packs and alert identities. It uses the seeder's downloader and
- * publishers, but touches no database, manifest, or station index. An agency
- * that cannot be refreshed keeps its committed assets and is reported as held
- * back. It exits with HELD_BACK_EXIT when a hold-back needs action; a
- * publisher's failed or invalid feed only warns until its calendar has ended.
+ * publishers, and touches no manifest or remote database. An agency that cannot
+ * be refreshed keeps its committed assets and is reported as held back. It exits
+ * with HELD_BACK_EXIT when a hold-back needs action; a publisher's failed or
+ * invalid feed only warns until its calendar has ended.
+ *
+ * With --d1-config, agencies the weekly topology refresh skips also get their
+ * station index and interchange endpoints regenerated once a new feed takes
+ * effect, and a SQLite projection is left in --station-data for
+ * scripts/apply-station-data.ts to write to D1 after the commit reaches main.
  *
  * Usage:
- *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]]
+ *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only]]
  */
 import {
   existsSync,
@@ -47,9 +52,19 @@ import {
   deriveAgencySeedConfig,
   FeedFetchError,
   fetchAllAgencyArchives,
+  TRANSIT_SEED_SCHEMA_STATEMENTS,
 } from "./lib/gtfs-seeder-core";
 import { verifyScheduleAgency } from "./lib/schedule-asset-check";
 import { publishCompiledSchedules, pruneObsoleteSchedules } from "./lib/schedule-publication";
+import { createRemoteSeedSyncStore } from "./lib/remote-seed-store";
+import {
+  appliesStationDataOnRefresh,
+  createStationDataRefresher,
+  type StationDataDecision,
+  type StationDataRefresher,
+} from "./lib/station-data-refresh";
+import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
+import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 
 const DOWNLOAD_CONCURRENCY = 4;
 const DOWNLOAD_TIMEOUT_MS = 5 * 60_000;
@@ -62,7 +77,7 @@ const ASSET_KINDS = [
 export interface AgencyRefresh {
   readonly agencyId: string;
   readonly readsSchedules: boolean;
-  readonly changed: readonly ("schedule packs" | "alert identities")[];
+  readonly changed: readonly ("schedule packs" | "alert identities" | "station data")[];
   /** YYYY-MM-DD */
   readonly lastServiceDate?: string;
   /** Set when that date has passed or is at most two weeks away. */
@@ -71,10 +86,14 @@ export interface AgencyRefresh {
   readonly heldBack?: string;
   /** The hold-back is the publisher's and the committed calendar has not ended. */
   readonly tolerated?: boolean;
+  /** YYYY-MM-DD a published feed takes effect; committed assets wait for it. */
+  readonly pending?: string;
 }
 
 export interface ScheduleAssetRefresh {
   readonly agencies: readonly AgencyRefresh[];
+  /** Agencies whose assets wait on a feed date only D1 can confirm, left out without D1 access. */
+  readonly needsD1?: readonly string[];
   /** Every attempted agency's feed failed, which points at this runner. */
   readonly noFeedRead: boolean;
 }
@@ -85,10 +104,15 @@ export interface RefreshScheduleAssetsOptions {
   readonly agencyIds?: readonly string[];
   readonly now?: number;
   readonly fetchArchives?: typeof fetchAllAgencyArchives;
+  /** Gates and regenerates station data; without one, agencies that need it are skipped. */
+  readonly stationData?: StationDataRefresher;
+  /** Refreshes only the agencies the station data refresher owns. */
+  readonly stationDataOnly?: boolean;
 }
 
+// A Wrangler failure's message holds raw command output; only its reason is redacted.
 const reason = (error: unknown) =>
-  error instanceof FeedFetchError
+  error instanceof FeedFetchError || error instanceof RemoteCommandError
     ? error.reason
     : error instanceof Error
       ? error.message
@@ -106,8 +130,12 @@ async function withTimeout<T>(work: Promise<T>): Promise<T> {
   }
 }
 
-/** Records one agency's catalog entries and asset files, and returns how to put them back. */
-function snapshotAgency(root: string, agencyId: string): () => void {
+/** Records one agency's catalog entries, asset files and extra files, and returns how to put them back. */
+function snapshotAgency(root: string, agencyId: string, files: readonly string[] = []): () => void {
+  const fileRestores = files.map((file) => {
+    const bytes = existsSync(file) ? readFileSync(file) : undefined;
+    return () => (bytes ? writeFileSync(file, bytes) : rmSync(file, { force: true }));
+  });
   const restores = ASSET_KINDS.map(({ catalog, assets }) => {
     const catalogFile = join(root, catalog);
     const read = () =>
@@ -132,7 +160,7 @@ function snapshotAgency(root: string, agencyId: string): () => void {
       writeFileSync(catalogFile, JSON.stringify(restored, null, 2) + "\n");
     };
   });
-  return () => restores.forEach((restore) => restore());
+  return () => [...restores, ...fileRestores].forEach((restore) => restore());
 }
 
 export async function refreshScheduleAssets(
@@ -159,14 +187,23 @@ export async function refreshScheduleAssets(
         )
       : { version: 2, agencies: {} };
   const before = { schedules: readSchedules(), identities: identities.readCatalog() };
+  const owned = (provider: AgencyProvider) => options.stationData?.owns(provider) ?? false;
+  // Without D1, a published feed's alert identities could ship before it takes effect.
+  const needsD1 = options.stationData
+    ? []
+    : options.providers.filter(appliesStationDataOnRefresh).map((p) => p.manifest.id);
 
   const selected = options.providers.filter((provider) => {
     const { id } = provider.manifest;
     if (options.agencyIds && !options.agencyIds.includes(id)) return false;
+    if (needsD1.includes(id)) return false;
+    if (options.stationDataOnly && !owned(provider)) return false;
     const needs = alertIdentityNeeds(provider);
-    return needs.scope || needs.trips || readsSchedules(id);
+    return needs.scope || needs.trips || readsSchedules(id) || owned(provider);
   });
   const lastDates = new Map<string, string>();
+  const pending = new Map<string, string>();
+  const stationChanged = new Set<string>();
   const heldBack = new Map<string, { why: string; publisher: boolean }>();
   const holdBack = (id: string, why: string, publisher = false) =>
     heldBack.set(id, { why, publisher });
@@ -200,7 +237,9 @@ export async function refreshScheduleAssets(
       try {
         const sourceHash = await hashGtfsArchives(buffers, config);
         const topology =
-          needs.scope || needs.trips ? await projectGtfsTopology(buffers, config) : undefined;
+          needs.scope || needs.trips || owned(provider)
+            ? await projectGtfsTopology(buffers, config)
+            : undefined;
         let schedules;
         if (readsSchedules(config.id)) {
           const compiled = await compileGtfsSchedules(buffers, config.feedIdentities, config);
@@ -222,8 +261,35 @@ export async function refreshScheduleAssets(
         holdBack(config.id, `unusable feed: ${reason(error)}`, !!findFeedSourceError(error));
         return;
       }
-      const restore = snapshotAgency(options.root, config.id);
+      let station: StationDataDecision | undefined;
+      if (options.stationData?.owns(provider) && parsed.topology) {
+        try {
+          station = await options.stationData.prepare({
+            provider,
+            config,
+            archives: buffers,
+            topology: parsed.topology,
+            sourceHash: parsed.sourceHash,
+            now,
+          });
+        } catch (error) {
+          holdBack(config.id, `station data: ${reason(error)}`, !!findFeedSourceError(error));
+          return;
+        }
+        // Trip IDs switch when the feed takes effect; until then keep everything as committed.
+        if (station.status === "pending") {
+          pending.set(config.id, station.effective);
+          if (station.lastServiceDate) lastDates.set(config.id, station.lastServiceDate);
+          return;
+        }
+      }
+      const restore = snapshotAgency(
+        options.root,
+        config.id,
+        station?.status === "apply" ? station.files : [],
+      );
       try {
+        const stationFilesChanged = station?.status === "apply" && (await station.apply());
         // Packs go first: the alert trip partitions take whatever reads they leave.
         const packs = parsed.schedules
           ? await publishCompiledSchedules({
@@ -248,6 +314,8 @@ export async function refreshScheduleAssets(
           );
         verifyAgency(config.id);
         if (parsed.last) lastDates.set(config.id, parsed.last);
+        if (station?.status === "apply") station.record();
+        if (stationFilesChanged) stationChanged.add(config.id);
       } catch (error) {
         restore();
         holdBack(config.id, reason(error));
@@ -271,6 +339,7 @@ export async function refreshScheduleAssets(
     ...Object.keys(before.schedules.agencies),
     ...Object.keys(before.identities.agencies),
   ]);
+  for (const id of needsD1) ids.delete(id);
   const differs = (a: unknown, b: unknown) => JSON.stringify(a) !== JSON.stringify(b);
   const agencies = [...ids].sort().flatMap((agencyId): AgencyRefresh[] => {
     const changed: AgencyRefresh["changed"][number][] = [];
@@ -278,6 +347,7 @@ export async function refreshScheduleAssets(
       changed.push("schedule packs");
     if (differs(before.identities.agencies[agencyId], after.identities.agencies[agencyId]))
       changed.push("alert identities");
+    if (stationChanged.has(agencyId)) changed.push("station data");
     if (!changed.length && !selected.some((p) => p.manifest.id === agencyId)) return [];
     const last = after.schedules.agencies[agencyId]?.serviceDates.to ?? lastDates.get(agencyId);
     const expiry = serviceExpiry(last, now);
@@ -293,15 +363,20 @@ export async function refreshScheduleAssets(
         ...(expiry ? { expiry: `${expiry.message}, ${expiry.daysLeft} days left` } : {}),
         ...(held ? { heldBack: held.why } : {}),
         ...(held?.publisher && !(expiry && expiry.daysLeft < 0) ? { tolerated: true } : {}),
+        ...(pending.has(agencyId) ? { pending: pending.get(agencyId) } : {}),
       },
     ];
   });
   const noFeedRead =
     selected.length > 0 && selected.every((p) => heldBack.get(p.manifest.id)?.publisher);
-  return { agencies, noFeedRead };
+  return { agencies, noFeedRead, ...(needsD1.length ? { needsD1 } : {}) };
 }
 
-export function formatRefreshSummary({ agencies, noFeedRead }: ScheduleAssetRefresh): string[] {
+export function formatRefreshSummary({
+  agencies,
+  noFeedRead,
+  needsD1,
+}: ScheduleAssetRefresh): string[] {
   const lines: string[] = [];
   const section = (title: string, rows: readonly string[]) => {
     if (rows.length) lines.push(`${title} (${rows.length}):`, ...rows.map((row) => `  ${row}`));
@@ -322,12 +397,22 @@ export function formatRefreshSummary({ agencies, noFeedRead }: ScheduleAssetRefr
     `${a.agencyId}: ${a.expiry}; ${date(a)}${a.readsSchedules ? " (schedule packs)" : ""}`;
   section(
     "Operator has not published a newer calendar",
-    expiring.filter((a) => !a.changed.length).map(expiryRow),
+    expiring.filter((a) => !a.changed.length && !a.pending).map(expiryRow),
   );
   section(
     "Feed changed, but its calendar still runs out",
     expiring.filter((a) => a.changed.length).map(expiryRow),
   );
+  section(
+    "Published feed not yet in effect, committed assets kept",
+    agencies
+      .filter((a) => a.pending)
+      .map(
+        (a) =>
+          `${a.agencyId}: takes effect ${a.pending}; current ${date(a)}${a.expiry ? ` (${a.expiry})` : ""}`,
+      ),
+  );
+  section("Skipped; station data needs --d1-config", needsD1 ?? []);
   if (!changed.length) lines.push("No generated schedule asset changed.");
   const heldRow = (a: AgencyRefresh) => {
     const end = a.lastServiceDate
@@ -353,21 +438,46 @@ export function refreshExitCode({ agencies, noFeedRead }: ScheduleAssetRefresh):
   return noFeedRead || agencies.some((a) => a.heldBack && !a.tolerated) ? HELD_BACK_EXIT : 0;
 }
 
+const USAGE =
+  "Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only]]";
+
 async function main(args: readonly string[]): Promise<number> {
   let agencyIds: string[] | undefined;
+  let configPath: string | undefined;
+  let workDir: string | undefined;
+  let stationDataOnly = false;
   for (const arg of args) {
-    if (!arg.startsWith("--agency="))
-      throw new Error("Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]]");
-    agencyIds = arg.slice(9).split(",");
+    if (arg.startsWith("--agency=")) agencyIds = arg.slice(9).split(",");
+    else if (arg.startsWith("--d1-config=")) configPath = resolve(arg.slice(12));
+    else if (arg.startsWith("--station-data=")) workDir = resolve(arg.slice(15));
+    else if (arg === "--station-data-only") stationDataOnly = true;
+    else throw new Error(USAGE);
   }
+  if (!configPath !== !workDir || (stationDataOnly && !workDir)) throw new Error(USAGE);
+  const root = resolve(import.meta.dirname, "..");
   // A private cache, so a failed download can never fall back to an older archive.
   const cache = mkdtempSync(join(tmpdir(), "schedule-refresh-"));
   process.env.DATA_DIR = cache;
   try {
     const result = await refreshScheduleAssets({
-      root: resolve(import.meta.dirname, ".."),
+      root,
       providers: allProviders(),
       agencyIds,
+      stationDataOnly,
+      ...(configPath && workDir
+        ? {
+            stationData: createStationDataRefresher({
+              root,
+              workDir,
+              store: () =>
+                createRemoteSeedSyncStore({
+                  bindingName: TRANSIT_BINDING_NAME,
+                  schema: TRANSIT_SEED_SCHEMA_STATEMENTS,
+                  configPath,
+                }),
+            }),
+          }
+        : {}),
     });
     console.log(formatRefreshSummary(result).join("\n"));
     return refreshExitCode(result);

@@ -81,9 +81,19 @@ Forgejo workflow regenerates, commits, and deploys them unattended. It deploys
 only on top of the live commit; see
 [generated schedule assets](../deployment/topology-refresh.md#generated-schedule-assets).
 
-Automatic refresh does not regenerate the compiled `stationIndex` or regional
-interchanges. Moved-stop warnings print the old and new coordinates and these
-commands:
+Agencies with a static feed but no `seed` topology source, such as a NextBus
+topology, are not refreshed weekly, so their D1 rows, `stationIndex`, and
+interchange endpoints used to change only through a manual seed. The asset job
+now applies their new feed once its first service day has begun in the
+agency's time zone, since realtime trip IDs switch then, with a second run at
+08:00 UTC for the Americas. Until then it keeps their committed alert identities
+too. It regenerates the `stationIndex`, commits only the interchange changes the
+feed causes, publishes the matching alert identities, and writes D1 once
+production runs that commit.
+
+Weekly refresh still does not regenerate the compiled `stationIndex` or regional
+interchanges for `seed` agencies. Moved-stop warnings print the old and new
+coordinates and these commands:
 
 ```sh
 bun scripts/seed.ts --agency=<id> --db=sqlite

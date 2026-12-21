@@ -104,6 +104,41 @@ describe("GTFS Seeder Core & Configurations", () => {
     expect(JSON.parse(updated)).toMatchObject({ sequences: { A: ["Central"] }, stationIndex });
   });
 
+  it("writes the station index as the repository formatter lays it out", () => {
+    // Exactly 100 columns: it fits as the last property and breaks once a comma follows it.
+    const platformIds = [...Array.from({ length: 10 }, (_, index) => `p${index}0`), "p1000"];
+    const inline = `[${platformIds.map((id) => `"${id}"`).join(", ")}]`;
+    const updated = replaceStationIndexInSchematic('{\n  "stationIndex": []\n}\n', [
+      { id: "a", name: "A", lat: 1, lon: 2, lines: ["L"], platformIds },
+      { id: "b", name: "B", lat: 1, lon: 2, lines: [], platformIds, departureRouteIds: ["R"] },
+    ]);
+
+    expect(updated).toBe(`{
+  "stationIndex": [
+    {
+      "id": "a",
+      "name": "A",
+      "lat": 1,
+      "lon": 2,
+      "lines": ["L"],
+      "platformIds": ${inline}
+    },
+    {
+      "id": "b",
+      "name": "B",
+      "lat": 1,
+      "lon": 2,
+      "lines": [],
+      "platformIds": [
+${platformIds.map((id) => `        "${id}"`).join(",\n")}
+      ],
+      "departureRouteIds": ["R"]
+    }
+  ]
+}
+`);
+  });
+
   describe("Agency config derivation from manifests", () => {
     it("discovers all registered seedable agencies via getAllAgencySeedConfigs", () => {
       const configs = getAllAgencySeedConfigs();

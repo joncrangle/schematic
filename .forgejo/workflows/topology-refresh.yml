@@ -85,12 +85,36 @@ jobs:
           bun-version: "1.4.2"
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
-      - name: Regenerate schedule packs and alert identities
+      - name: Regenerate schedule packs, alert identities and station data
         # Exit 3 means a hold-back needs action: publish the rest, then fail.
         # A publisher's failed feed only warns until its calendar has ended.
+        # D1 is read here for applied feed hashes and interchange peers, never written.
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOPOLOGY_WRANGLER_CONFIG: ${{ secrets.TOPOLOGY_WRANGLER_CONFIG }}
+          WRANGLER_SEND_METRICS: "false"
+          CI: "true"
         run: |
+          set +x
+          set -euo pipefail
+          . scripts/clean-cloudflare-secrets.sh
+          : "${TOPOLOGY_WRANGLER_CONFIG:?Missing TOPOLOGY_WRANGLER_CONFIG secret}"
+          : "${RUNNER_TEMP:?Runner must provide RUNNER_TEMP}"
+          umask 077
+          config_dir="$(mktemp -d "$RUNNER_TEMP/station-config.XXXXXX")"
+          trap 'rm -rf "$config_dir"' EXIT
+          printf '%s' "$TOPOLOGY_WRANGLER_CONFIG" > "$config_dir/wrangler.json"
+          unset TOPOLOGY_WRANGLER_CONFIG
+          # Public feed projections, kept for the D1 step after publishing.
+          station_data="$RUNNER_TEMP/station-data"
+          rm -rf "$station_data"
+          mkdir -p "$station_data"
+          echo "STATION_DATA=$station_data" >> "$GITHUB_ENV"
           status=0
-          bun scripts/refresh-schedule-assets.ts || status=$?
+          bun scripts/refresh-schedule-assets.ts \
+            --d1-config="$config_dir/wrangler.json" \
+            --station-data="$station_data" || status=$?
           if [ "$status" -eq 3 ]; then
             echo "HELD_BACK=true" >> "$GITHUB_ENV"
           elif [ "$status" -ne 0 ]; then
@@ -126,7 +150,34 @@ jobs:
           unset GH_DEPLOY_KEY DEPLOY_WRANGLER_CONFIG
           bun scripts/publish-schedule-refresh.ts \
             --github=git@github.com:joncrangle/schematic.git \
-            --forgejo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+            --forgejo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" \
+            --live-marker="$STATION_DATA/live-commit"
+      - name: Write committed station data to D1
+        # Runs after a successful publish, and writes only once production runs HEAD.
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOPOLOGY_WRANGLER_CONFIG: ${{ secrets.TOPOLOGY_WRANGLER_CONFIG }}
+          WRANGLER_SEND_METRICS: "false"
+          CI: "true"
+        run: |
+          set +x
+          set -euo pipefail
+          if [ ! -s "${STATION_DATA:-}/plan.jsonl" ]; then
+            echo "No station data to write."
+            exit 0
+          fi
+          . scripts/clean-cloudflare-secrets.sh
+          : "${TOPOLOGY_WRANGLER_CONFIG:?Missing TOPOLOGY_WRANGLER_CONFIG secret}"
+          umask 077
+          config_dir="$(mktemp -d "$RUNNER_TEMP/station-config.XXXXXX")"
+          trap 'rm -rf "$config_dir" "$STATION_DATA"' EXIT
+          printf '%s' "$TOPOLOGY_WRANGLER_CONFIG" > "$config_dir/wrangler.json"
+          unset TOPOLOGY_WRANGLER_CONFIG
+          bun scripts/apply-station-data.ts \
+            --config="$config_dir/wrangler.json" \
+            --station-data="$STATION_DATA" \
+            --live-marker="$STATION_DATA/live-commit"
       - name: Fail if a hold-back needs action
         if: ${{ env.HELD_BACK == 'true' }}
         run: |

@@ -1,7 +1,7 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   formatRefreshSummary,
   HELD_BACK_EXIT,
@@ -9,6 +9,11 @@ import {
   refreshScheduleAssets,
 } from "../../scripts/refresh-schedule-assets";
 import { MAX_REFRESH_ASSET_READS } from "~/infrastructure/gtfs/schedules/artifacts";
+import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
+import type {
+  StationDataDecision,
+  StationDataRefresher,
+} from "../../scripts/lib/station-data-refresh";
 import { makeTestProvider } from "../helpers/agency-fixtures";
 import { gtfsZip } from "../helpers/gtfsArchive";
 
@@ -51,11 +56,12 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 /** Serves each agency the given archive; an agency without one is unreachable. */
-const refresh = (archives: Record<string, Uint8Array>) =>
+const refresh = (archives: Record<string, Uint8Array>, stationData?: StationDataRefresher) =>
   refreshScheduleAssets({
     root,
     providers,
     now: NOW,
+    stationData,
     fetchArchives: async (config) => {
       const archive = archives[config.id];
       if (!archive) throw new Error("HTTP 503");
@@ -192,3 +198,130 @@ it.each([
   expect(held).not.toContain("identified");
   // The oversized feeds are megabytes, which takes a loaded runner past the default timeout.
 }, 30_000);
+
+describe("station data for an agency the topology refresh skips", () => {
+  const stationFile = () => join(root, "station.json");
+  const owning = (decision: () => StationDataDecision): StationDataRefresher => ({
+    owns: (candidate) => candidate.manifest.id === "timetabled",
+    prepare: async () => decision(),
+  });
+  const changedFeed = () =>
+    feed("20270630", {
+      "trips.txt": "route_id,service_id,trip_id,direction_id\nR,S,N,0\n",
+      "stop_times.txt":
+        "trip_id,stop_id,stop_sequence,arrival_time,departure_time\nN,P,1,08:00:00,08:00:00\n",
+    });
+
+  it("keeps its committed assets, and their expiry warning, until the feed takes effect", async () => {
+    await refresh(both("20261220"));
+    const before = committed("timetabled");
+
+    const result = await refresh(
+      { timetabled: changedFeed(), identified: feed("20261220") },
+      owning(() => ({ status: "pending", effective: "2026-12-21", lastServiceDate: "20261220" })),
+    );
+
+    expect(committed("timetabled")).toEqual(before);
+    expect(result.agencies.find((a) => a.agencyId === "timetabled")).toMatchObject({
+      changed: [],
+      pending: "2026-12-21",
+      expiry: expect.stringContaining("ends soon"),
+    });
+    expect(refreshExitCode(result)).toBe(0);
+    expect(formatRefreshSummary(result).join("\n")).toContain(
+      "timetabled: takes effect 2026-12-21; current last service date 2026-12-20 (Static GTFS calendar ends soon",
+    );
+  });
+
+  it("reports a failed D1 read by its redacted reason only", async () => {
+    await refresh(both("20261220"));
+
+    const result = await refresh(
+      { timetabled: changedFeed(), identified: feed("20261220") },
+      owning(() => {
+        throw new RemoteCommandError({
+          message: "Wrangler exited with code 1\nstderr:\nAuthorization: Bearer secret-token-value",
+          reason: "Wrangler exit 1: [redacted]",
+        });
+      }),
+    );
+
+    const summary = formatRefreshSummary(result).join("\n");
+    expect(summary).toContain("Wrangler exit 1: [redacted]");
+    expect(summary).not.toContain("secret-token-value");
+    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+  });
+
+  it("skips an agency that needs station data when D1 is not configured", async () => {
+    const skipped = makeTestProvider({
+      id: "feed-applied",
+      staticTopology: {
+        source: "nextbus",
+        agencySlug: "feed-applied",
+        feeds: [{ name: "Feed", url: "https://example.test/feed.zip", cacheFileName: "f.zip" }],
+      },
+    });
+    const fetchArchives = vi.fn(async () => ({
+      buffers: [Buffer.from(feed("20261220"))],
+      failures: [],
+    }));
+
+    const result = await refreshScheduleAssets({
+      root,
+      providers: [skipped],
+      now: NOW,
+      fetchArchives,
+    });
+
+    expect(fetchArchives).not.toHaveBeenCalled();
+    expect(result.agencies).toEqual([]);
+    expect(formatRefreshSummary(result).join("\n")).toContain("station data needs --d1-config");
+  });
+
+  it("publishes station data with the alert identities and queues the D1 write", async () => {
+    await refresh(both("20261220"));
+    writeFileSync(stationFile(), "old");
+    const record = vi.fn();
+
+    const result = await refresh(
+      { timetabled: changedFeed(), identified: feed("20261220") },
+      owning(() => ({
+        status: "apply",
+        files: [stationFile()],
+        apply: async () => (writeFileSync(stationFile(), "new"), true),
+        record,
+      })),
+    );
+
+    expect(result.agencies.find((a) => a.agencyId === "timetabled")?.changed).toEqual(
+      expect.arrayContaining(["alert identities", "station data"]),
+    );
+    expect(readFileSync(stationFile(), "utf8")).toBe("new");
+    expect(record).toHaveBeenCalledOnce();
+  });
+
+  it("restores the station files and assets together when applying fails", async () => {
+    await refresh(both("20261220"));
+    writeFileSync(stationFile(), "old");
+    const before = committed("timetabled");
+    const record = vi.fn();
+
+    const result = await refresh(
+      { timetabled: changedFeed(), identified: feed("20261220") },
+      owning(() => ({
+        status: "apply",
+        files: [stationFile()],
+        apply: async () => {
+          writeFileSync(stationFile(), "partial");
+          throw new Error("interchange compile failed");
+        },
+        record,
+      })),
+    );
+
+    expect(readFileSync(stationFile(), "utf8")).toBe("old");
+    expect(committed("timetabled")).toEqual(before);
+    expect(record).not.toHaveBeenCalled();
+    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+  });
+});
