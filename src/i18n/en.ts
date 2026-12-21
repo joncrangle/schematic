@@ -309,6 +309,7 @@ export const en = {
   Washington: "Washington",
   Kentucky: "Kentucky",
   Oklahoma: "Oklahoma",
+  Utah: "Utah",
   "South Carolina": "South Carolina",
   "Service information": "Service information",
   "Close service information": "Close service information",
