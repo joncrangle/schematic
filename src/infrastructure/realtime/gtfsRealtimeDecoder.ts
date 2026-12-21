@@ -2,6 +2,7 @@ import { admitsAlertSelector } from "./alertSelectorScope";
 import {
   readLiveStopUpdate,
   liveStopPrediction,
+  placeholderOriginPrediction,
   isScheduleOnlyTrip,
   canonicalFeedStopId,
   type PredictionIdentityOptions,
@@ -380,7 +381,12 @@ function decodeTripUpdate(
   const shown =
     tripDescriptor && !isScheduleOnlyTrip(stopUpdates, tripDescriptor, options) ? stopUpdates : [];
   for (const [index, su] of shown.entries()) {
-    const prediction = tripDescriptor && liveStopPrediction(su, tripDescriptor, options);
+    const prediction =
+      tripDescriptor &&
+      (liveStopPrediction(su, tripDescriptor, options) ??
+        (index === 0
+          ? placeholderOriginPrediction(stopUpdates, tripDescriptor, options)
+          : undefined));
     if (
       prediction &&
       (!options.stopIds || (prediction.stopId && options.stopIds.has(prediction.stopId)))
@@ -392,8 +398,8 @@ function decodeTripUpdate(
         vehicleId: normalizedVehicleId,
         stopSequence: su.stopSequence || (complete ? index + 1 : 0),
         ...(complete ? { isTerminalCall: index === stopUpdates.length - 1 } : {}),
-        ...prediction,
         scheduleRelationship: su.relationship ?? "SCHEDULED",
+        ...prediction,
         isRealtime: true,
         rawEntityId: normalizedEntityId,
         ...(directionId === undefined ? { directionInferred: true } : {}),

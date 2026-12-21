@@ -421,7 +421,8 @@
         "format": "protobuf",
         "accept": "application/octet-stream",
         "pollIntervalSeconds": 15,
-        "tripDirectionSource": "static"
+        "tripDirectionSource": "static",
+        "skippedOriginIsPlaceholder": true
       }
     ]
   },

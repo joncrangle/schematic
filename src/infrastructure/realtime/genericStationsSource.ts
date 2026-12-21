@@ -65,7 +65,9 @@ import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from
 import {
   dropsScheduleOnlyPredictions,
   fetchTrackedTripIds,
+  keepsSkippedOrigin,
   trackedFixMaxAgeMs,
+  vehicleStopSequences,
 } from "./trackedTrips";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 import { fetchTmixStationArrivals, inferTmixCallDirection } from "./tmix/tmixRealtimeSource";
@@ -769,10 +771,24 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                         ? trackedTrips.pipe(Effect.map((read) => read.tripIds))
                         : Effect.succeed(undefined),
                     ),
-                    Effect.flatMap(({ tripRoutes, trackedTripIds }) =>
+                    Effect.bind("vehicleSequences", () =>
+                      keepsSkippedOrigin(tripFeed)
+                        ? trackedTrips.pipe(
+                            Effect.map((read) =>
+                              vehicleStopSequences(
+                                read.vehicles,
+                                now(),
+                                trackedFixMaxAgeMs(tripFeeds),
+                              ),
+                            ),
+                          )
+                        : Effect.succeed(undefined),
+                    ),
+                    Effect.flatMap(({ tripRoutes, trackedTripIds, vehicleSequences }) =>
                       prepareScheduledPredictions(bytes, {
                         ...tripFeed,
                         trackedTripIds,
+                        vehicleStopSequences: vehicleSequences,
                         readAt: now(),
                         stopLocations: tripFeed.completeTripUpdates
                           ? new Map(
@@ -843,7 +859,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         ),
         // Started here so the vehicle read overlaps the trip read that waits on it.
         tripFeeds.some(
-          (feed) => dropsScheduleOnlyPredictions(feed) || departureGraceMs(feed) !== undefined,
+          (feed) =>
+            dropsScheduleOnlyPredictions(feed) ||
+            departureGraceMs(feed) !== undefined ||
+            keepsSkippedOrigin(feed),
         )
           ? trackedTrips
           : Effect.succeed(undefined),
