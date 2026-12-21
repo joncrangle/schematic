@@ -450,7 +450,8 @@ export function createStationDataRefresher(options: {
       if (firstRun) firstRuns++;
 
       const configs = getAllAgencySeedConfigs();
-      const regions = readInterchangeRegions(configs, options.root).filter(
+      const allRegions = readInterchangeRegions(configs, options.root);
+      const regions = allRegions.filter(
         (region) => region.path === dirname(config.scopePath) || mentionsAgency(region, config.id),
       );
       const schematicPath = resolve(
@@ -502,11 +503,13 @@ export function createStationDataRefresher(options: {
                 JSON.parse(readFileSync(schematicPath, "utf8")),
               )
             : undefined;
+          // Every region's exclusions shape hub detection, though only these regions are written.
           const compile = (tablesByAgency: ReadonlyMap<string, readonly SeedTableRows[]>) =>
             compileRegionalInterchanges({
-              regions,
+              regions: allRegions,
               tablesByAgency,
               configs,
+              onSkippedRegion: () => {},
               ...(schematic && tablesByAgency === after
                 ? { schematics: new Map([[config.id, schematic]]) }
                 : {}),
