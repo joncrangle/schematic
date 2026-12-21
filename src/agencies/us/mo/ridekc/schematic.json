@@ -1,0 +1,774 @@
+{
+  "viewBoxWidth": 2100,
+  "viewBoxHeight": 1500,
+  "lines": [
+    {
+      "id": "2",
+      "name": "Troost MAX",
+      "color": "#F2683D",
+      "points": [
+        {
+          "x": 600.0,
+          "y": 500.0
+        },
+        {
+          "x": 600.0,
+          "y": 1150.0
+        },
+        {
+          "x": 700.0,
+          "y": 1250.0
+        },
+        {
+          "x": 1100.0,
+          "y": 1250.0
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Prospect MAX",
+      "color": "#D52027",
+      "points": [
+        {
+          "x": 1000.0,
+          "y": 1100.0
+        },
+        {
+          "x": 1000.0,
+          "y": 500.0
+        },
+        {
+          "x": 600.0,
+          "y": 500.0
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12th Street",
+      "color": "#1B628E",
+      "points": [
+        {
+          "x": 600.0,
+          "y": 500.0
+        },
+        {
+          "x": 1300.0,
+          "y": 500.0
+        },
+        {
+          "x": 1300.0,
+          "y": 700.0
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "Independence",
+      "color": "#663473",
+      "points": [
+        {
+          "x": 760.0,
+          "y": 500.0
+        },
+        {
+          "x": 820.0,
+          "y": 440.0
+        },
+        {
+          "x": 1800.0,
+          "y": 440.0
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "31st Street",
+      "color": "#57BD84",
+      "points": [
+        {
+          "x": 400.0,
+          "y": 700.0
+        },
+        {
+          "x": 1500.0,
+          "y": 700.0
+        },
+        {
+          "x": 1600.0,
+          "y": 800.0
+        },
+        {
+          "x": 1800.0,
+          "y": 800.0
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "name": "39th Street",
+      "color": "#46B3D6",
+      "points": [
+        {
+          "x": 300.0,
+          "y": 800.0
+        },
+        {
+          "x": 1300.0,
+          "y": 800.0
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "Wornall-Brookside",
+      "color": "#414042",
+      "points": [
+        {
+          "x": 400.0,
+          "y": 600.0
+        },
+        {
+          "x": 400.0,
+          "y": 1000.0
+        },
+        {
+          "x": 500.0,
+          "y": 1100.0
+        },
+        {
+          "x": 1000.0,
+          "y": 1100.0
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "wyandotte",
+      "name": "Wyandotte & 12th",
+      "x": 600,
+      "y": 500,
+      "lines": ["2", "3", "12"],
+      "label": {
+        "x": 580,
+        "y": 470,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "east-village",
+      "name": "East Village",
+      "x": 760,
+      "y": 500,
+      "lines": ["3", "12", "24"],
+      "label": {
+        "x": 760,
+        "y": 538,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "prospect-12th",
+      "name": "12th & Prospect",
+      "x": 1000,
+      "y": 500,
+      "lines": ["3", "12"],
+      "label": {
+        "x": 1030,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-brunt-31st",
+      "name": "Van Brunt & 31st",
+      "x": 1300,
+      "y": 700,
+      "lines": ["12", "31"],
+      "label": {
+        "x": 1328,
+        "y": 738,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broadway-31st",
+      "name": "Broadway & 31st",
+      "x": 400,
+      "y": 700,
+      "lines": ["31", "50"],
+      "label": {
+        "x": 372,
+        "y": 708,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "troost-31st",
+      "name": "Troost & 31st",
+      "x": 600,
+      "y": 700,
+      "lines": ["2", "31"],
+      "label": {
+        "x": 628,
+        "y": 678,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prospect-31st",
+      "name": "Prospect & 31st",
+      "x": 1000,
+      "y": 700,
+      "lines": ["3", "31"],
+      "label": {
+        "x": 1028,
+        "y": 678,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sterling-43rd",
+      "name": "43rd & Sterling",
+      "x": 1800,
+      "y": 800,
+      "lines": ["31"],
+      "label": {
+        "x": 1800,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ku-med",
+      "name": "KU Medical Center",
+      "x": 300,
+      "y": 800,
+      "lines": ["39"],
+      "label": {
+        "x": 300,
+        "y": 765,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broadway-39th",
+      "name": "Broadway & 39th",
+      "x": 400,
+      "y": 800,
+      "lines": ["39", "50"],
+      "label": {
+        "x": 372,
+        "y": 840,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "troost-39th",
+      "name": "Troost & 39th",
+      "x": 600,
+      "y": 800,
+      "lines": ["2", "39"],
+      "label": {
+        "x": 628,
+        "y": 836,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prospect-39th",
+      "name": "Prospect & 39th",
+      "x": 1000,
+      "y": 800,
+      "lines": ["3", "39"],
+      "label": {
+        "x": 1028,
+        "y": 836,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hardesty-39th",
+      "name": "Hardesty & 39th",
+      "x": 1300,
+      "y": 800,
+      "lines": ["39"],
+      "label": {
+        "x": 1300,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "troost-55th",
+      "name": "Troost & 55th",
+      "x": 600,
+      "y": 950,
+      "lines": ["2"],
+      "label": {
+        "x": 628,
+        "y": 958,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prospect-51st",
+      "name": "Prospect & 51st",
+      "x": 1000,
+      "y": 950,
+      "lines": ["3"],
+      "label": {
+        "x": 1028,
+        "y": 958,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "troost-75th",
+      "name": "Troost & 75th",
+      "x": 600,
+      "y": 1100,
+      "lines": ["2", "50"],
+      "label": {
+        "x": 572,
+        "y": 1140,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "prospect-75th",
+      "name": "75th & Prospect",
+      "x": 1000,
+      "y": 1100,
+      "lines": ["3", "50"],
+      "label": {
+        "x": 1028,
+        "y": 1086,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "three-trails",
+      "name": "Three Trails",
+      "x": 1100,
+      "y": 1250,
+      "lines": ["2"],
+      "label": {
+        "x": 1100,
+        "y": 1288,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grand-pershing",
+      "name": "Grand & Pershing",
+      "x": 400,
+      "y": 600,
+      "lines": ["50"],
+      "label": {
+        "x": 372,
+        "y": 608,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "winner-road",
+      "name": "Independence & Winner",
+      "x": 1500,
+      "y": 440,
+      "lines": ["24"],
+      "label": {
+        "x": 1500,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "metrocenter",
+      "name": "Independence Metrocenter",
+      "x": 1800,
+      "y": 440,
+      "lines": ["24"],
+      "label": {
+        "x": 1800,
+        "y": 410,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "2": ["wyandotte", "troost-31st", "troost-39th", "troost-55th", "troost-75th", "three-trails"],
+    "3": [
+      "prospect-75th",
+      "prospect-51st",
+      "prospect-39th",
+      "prospect-31st",
+      "prospect-12th",
+      "east-village",
+      "wyandotte"
+    ],
+    "12": ["wyandotte", "east-village", "prospect-12th", "van-brunt-31st"],
+    "24": ["east-village", "winner-road", "metrocenter"],
+    "31": ["broadway-31st", "troost-31st", "prospect-31st", "van-brunt-31st", "sterling-43rd"],
+    "39": ["ku-med", "broadway-39th", "troost-39th", "prospect-39th", "hardesty-39th"],
+    "50": ["grand-pershing", "broadway-31st", "broadway-39th", "troost-75th", "prospect-75th"]
+  },
+  "badges": [
+    {
+      "line": "2",
+      "num": "T",
+      "x": 565,
+      "y": 1000,
+      "color": "#F2683D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "P",
+      "x": 1035,
+      "y": 1030,
+      "color": "#D52027",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 1150,
+      "y": 535,
+      "color": "#1B628E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "24",
+      "num": "24",
+      "x": 1250,
+      "y": 405,
+      "color": "#663473",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 800,
+      "y": 735,
+      "color": "#57BD84",
+      "textColor": "#000000"
+    },
+    {
+      "line": "39",
+      "num": "39",
+      "x": 800,
+      "y": 835,
+      "color": "#46B3D6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 365,
+      "y": 900,
+      "color": "#414042",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 200,
+      "maxX": 1900,
+      "minY": 330,
+      "maxY": 1350
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -94.6097,
+    "refLonEast": -94.4132,
+    "refXWest": 300,
+    "refXEast": 1800,
+    "refLatNorth": 39.1048,
+    "refLatSouth": 38.9525,
+    "refYNorth": 440,
+    "refYSouth": 1250
+  },
+  "stationAliases": {
+    "id:17301": "wyandotte",
+    "id:1730003": "wyandotte",
+    "id:1010004": "wyandotte",
+    "id:25001": "wyandotte",
+    "id:25002": "wyandotte",
+    "id:200": "east-village",
+    "id:207": "east-village",
+    "id:201": "east-village",
+    "id:213": "east-village",
+    "id:212": "east-village",
+    "id:710018": "prospect-12th",
+    "id:1200169": "prospect-12th",
+    "id:1200052": "prospect-12th",
+    "id:270002": "van-brunt-31st",
+    "id:2700143": "van-brunt-31st",
+    "id:2800127": "van-brunt-31st",
+    "id:3100999": "broadway-31st",
+    "id:3101": "broadway-31st",
+    "id:3100044": "broadway-31st",
+    "id:5100062": "broadway-31st",
+    "id:5100112": "broadway-31st",
+    "id:3100056": "broadway-31st",
+    "id:5100110": "broadway-31st",
+    "id:26005": "troost-31st",
+    "id:3100066": "troost-31st",
+    "id:25200": "troost-31st",
+    "id:3100030": "troost-31st",
+    "id:7100152": "prospect-31st",
+    "id:3100076": "prospect-31st",
+    "id:7100056": "prospect-31st",
+    "id:3100020": "prospect-31st",
+    "id:31001": "sterling-43rd",
+    "id:390119": "ku-med",
+    "id:392314": "ku-med",
+    "id:390114": "broadway-39th",
+    "id:390081": "broadway-39th",
+    "id:390080": "broadway-39th",
+    "id:5100054": "broadway-39th",
+    "id:390137": "troost-39th",
+    "id:25032": "troost-39th",
+    "id:390057": "troost-39th",
+    "id:25192": "troost-39th",
+    "id:7100048": "prospect-39th",
+    "id:7100161": "prospect-39th",
+    "id:390147": "prospect-39th",
+    "id:390047": "prospect-39th",
+    "id:390030": "hardesty-39th",
+    "id:26018": "troost-55th",
+    "id:25047": "troost-55th",
+    "id:7100038": "prospect-51st",
+    "id:7100172": "prospect-51st",
+    "id:1750088": "troost-75th",
+    "id:1750032": "troost-75th",
+    "id:25152": "troost-75th",
+    "id:26011": "troost-75th",
+    "id:26014": "troost-75th",
+    "id:752019": "prospect-75th",
+    "id:712401": "prospect-75th",
+    "id:21799": "three-trails",
+    "id:290073": "grand-pershing",
+    "id:2220021": "grand-pershing",
+    "id:2400137": "winner-road",
+    "id:2400041": "winner-road",
+    "id:153": "metrocenter"
+  },
+  "stationIndex": [
+    {
+      "id": "prospect-12th",
+      "schematicId": "prospect-12th",
+      "name": "12th & Prospect",
+      "lat": 39.098899,
+      "lon": -94.551318,
+      "lines": ["12", "3"],
+      "platformIds": ["1200052", "1200169", "710018"],
+      "departureRouteIds": ["12", "3"]
+    },
+    {
+      "id": "31001",
+      "schematicId": "sterling-43rd",
+      "name": "43rd & Sterling",
+      "lat": 39.044264,
+      "lon": -94.448545,
+      "lines": ["31"],
+      "platformIds": ["31001"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "prospect-75th",
+      "schematicId": "prospect-75th",
+      "name": "75th & Prospect",
+      "lat": 38.990577,
+      "lon": -94.557317,
+      "lines": ["3", "50"],
+      "platformIds": ["712401", "752019"],
+      "departureRouteIds": ["3", "50", "71", "75"]
+    },
+    {
+      "id": "broadway-31st",
+      "schematicId": "broadway-31st",
+      "name": "Broadway & 31st",
+      "lat": 39.069717,
+      "lon": -94.591181,
+      "lines": ["31", "50"],
+      "platformIds": ["3100044", "3100056", "3100999", "3101", "5100062", "5100110", "5100112"],
+      "departureRouteIds": ["31", "50"]
+    },
+    {
+      "id": "broadway-39th",
+      "schematicId": "broadway-39th",
+      "name": "Broadway & 39th",
+      "lat": 39.056801,
+      "lon": -94.59092,
+      "lines": ["39", "50"],
+      "platformIds": ["390080", "390081", "390114", "5100054"],
+      "departureRouteIds": ["35", "39", "50"]
+    },
+    {
+      "id": "east-village",
+      "schematicId": "east-village",
+      "name": "East Village",
+      "lat": 39.099554,
+      "lon": -94.573677,
+      "lines": ["12", "24", "3"],
+      "platformIds": ["200", "201", "207", "212", "213"],
+      "departureRouteIds": ["11", "12", "18", "24", "3", "9"]
+    },
+    {
+      "id": "grand-pershing",
+      "schematicId": "grand-pershing",
+      "name": "Grand & Pershing",
+      "lat": 39.084285,
+      "lon": -94.581855,
+      "lines": ["50"],
+      "platformIds": ["2220021", "290073"],
+      "departureRouteIds": ["201", "50", "550"]
+    },
+    {
+      "id": "390030",
+      "schematicId": "hardesty-39th",
+      "name": "Hardesty & 39th",
+      "lat": 39.054522,
+      "lon": -94.52139,
+      "lines": ["39"],
+      "platformIds": ["390030"],
+      "departureRouteIds": ["39"]
+    },
+    {
+      "id": "winner-road",
+      "schematicId": "winner-road",
+      "name": "Independence & Winner",
+      "lat": 39.104846,
+      "lon": -94.508075,
+      "lines": ["24"],
+      "platformIds": ["2400041", "2400137"],
+      "departureRouteIds": ["24"]
+    },
+    {
+      "id": "153",
+      "schematicId": "metrocenter",
+      "name": "Independence Metrocenter",
+      "lat": 39.094124,
+      "lon": -94.413179,
+      "lines": ["24"],
+      "platformIds": ["153"],
+      "departureRouteIds": ["24"]
+    },
+    {
+      "id": "ku-med",
+      "schematicId": "ku-med",
+      "name": "KU Medical Center",
+      "lat": 39.057233,
+      "lon": -94.609724,
+      "lines": ["39"],
+      "platformIds": ["390119", "392314"],
+      "departureRouteIds": ["11", "39", "47"]
+    },
+    {
+      "id": "prospect-31st",
+      "schematicId": "prospect-31st",
+      "name": "Prospect & 31st",
+      "lat": 39.069891,
+      "lon": -94.552721,
+      "lines": ["3", "31"],
+      "platformIds": ["3100020", "3100076", "7100056", "7100152"],
+      "departureRouteIds": ["3", "31", "71"]
+    },
+    {
+      "id": "prospect-39th",
+      "schematicId": "prospect-39th",
+      "name": "Prospect & 39th",
+      "lat": 39.05552,
+      "lon": -94.554461,
+      "lines": ["3", "39"],
+      "platformIds": ["390047", "390147", "7100048", "7100161"],
+      "departureRouteIds": ["3", "39", "71"]
+    },
+    {
+      "id": "prospect-51st",
+      "schematicId": "prospect-51st",
+      "name": "Prospect & 51st",
+      "lat": 39.033646,
+      "lon": -94.554681,
+      "lines": ["3"],
+      "platformIds": ["7100038", "7100172"],
+      "departureRouteIds": ["3", "71"]
+    },
+    {
+      "id": "21799",
+      "schematicId": "three-trails",
+      "name": "Three Trails",
+      "lat": 38.952495,
+      "lon": -94.507178,
+      "lines": ["2"],
+      "platformIds": ["21799"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "troost-31st",
+      "schematicId": "troost-31st",
+      "name": "Troost & 31st",
+      "lat": 39.070419,
+      "lon": -94.571257,
+      "lines": ["2", "31"],
+      "platformIds": ["25200", "26005", "3100030", "3100066"],
+      "departureRouteIds": ["2", "25", "31"]
+    },
+    {
+      "id": "troost-39th",
+      "schematicId": "troost-39th",
+      "name": "Troost & 39th",
+      "lat": 39.055901,
+      "lon": -94.572202,
+      "lines": ["2", "39"],
+      "platformIds": ["25032", "25192", "390057", "390137"],
+      "departureRouteIds": ["2", "25", "39"]
+    },
+    {
+      "id": "troost-55th",
+      "schematicId": "troost-55th",
+      "name": "Troost & 55th",
+      "lat": 39.027328,
+      "lon": -94.573843,
+      "lines": ["2"],
+      "platformIds": ["25047", "26018"],
+      "departureRouteIds": ["2", "25"]
+    },
+    {
+      "id": "troost-75th",
+      "schematicId": "troost-75th",
+      "name": "Troost & 75th",
+      "lat": 38.991603,
+      "lon": -94.575539,
+      "lines": ["2", "50"],
+      "platformIds": ["1750032", "1750088", "25152", "26011", "26014"],
+      "departureRouteIds": ["2", "25", "50", "75"]
+    },
+    {
+      "id": "van-brunt-31st",
+      "schematicId": "van-brunt-31st",
+      "name": "Van Brunt & 31st",
+      "lat": 39.069201,
+      "lon": -94.52116,
+      "lines": ["12", "31"],
+      "platformIds": ["270002", "2700143", "2800127"],
+      "departureRouteIds": ["12", "27", "28", "31", "35"]
+    },
+    {
+      "id": "wyandotte",
+      "schematicId": "wyandotte",
+      "name": "Wyandotte & 12th",
+      "lat": 39.100989,
+      "lon": -94.586833,
+      "lines": ["12", "2", "3"],
+      "platformIds": ["1010004", "1730003", "17301", "25001", "25002"],
+      "departureRouteIds": ["101", "11", "12", "18", "2", "229", "23", "3", "9"]
+    }
+  ]
+}

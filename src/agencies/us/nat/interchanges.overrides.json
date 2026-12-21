@@ -537,6 +537,8 @@
     { "agencyId": "amtrak", "stationName": "Alliance Amtrak" },
     { "agencyId": "amtrak", "stationName": "Cleveland", "stationId": "cleveland" },
     { "agencyId": "amtrak", "stationName": "Glenwood Springs", "feedStopIds": ["GSC"] },
+    { "agencyId": "amtrak", "stationName": "Kansas City", "stationId": "kansas-city" },
+    { "agencyId": "amtrak", "stationName": "Independence Amtrak Station", "feedStopIds": ["IDP"] },
     { "agencyId": "flixbus-us", "stationName": "Orlando (The Florida Mall)" },
     { "agencyId": "flixbus-us", "stationName": "Orlando", "stationId": "orlando" },
     {

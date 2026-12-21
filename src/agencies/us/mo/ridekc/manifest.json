@@ -1,0 +1,341 @@
+{
+  "id": "ridekc",
+  "name": "RideKC",
+  "shortName": "RideKC",
+  "serviceArea": "Kansas City, Missouri and Kansas",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mo"
+  },
+  "bounds": [
+    {
+      "minLat": 38.95,
+      "maxLat": 39.084276,
+      "minLon": -94.66,
+      "maxLon": -94.46
+    },
+    {
+      "minLat": 39.084876,
+      "maxLat": 39.21,
+      "minLon": -94.66,
+      "maxLon": -94.46
+    },
+    {
+      "minLat": 39.084276,
+      "maxLat": 39.084876,
+      "minLon": -94.66,
+      "maxLon": -94.585429
+    },
+    {
+      "minLat": 39.084276,
+      "maxLat": 39.084876,
+      "minLon": -94.584829,
+      "maxLon": -94.46
+    },
+    {
+      "minLat": 39.12,
+      "maxLat": 39.14,
+      "minLon": -94.84,
+      "maxLon": -94.82
+    },
+    {
+      "minLat": 39.1,
+      "maxLat": 39.12,
+      "minLon": -94.82,
+      "maxLon": -94.66
+    },
+    {
+      "minLat": 39.12,
+      "maxLat": 39.14,
+      "minLon": -94.76,
+      "maxLon": -94.74
+    },
+    {
+      "minLat": 39.3,
+      "maxLat": 39.32,
+      "minLon": -94.72,
+      "maxLon": -94.68
+    },
+    {
+      "minLat": 39.28,
+      "maxLat": 39.3,
+      "minLon": -94.72,
+      "maxLon": -94.66
+    },
+    {
+      "minLat": 39.26,
+      "maxLat": 39.28,
+      "minLon": -94.68,
+      "maxLon": -94.64
+    },
+    {
+      "minLat": 39.24,
+      "maxLat": 39.26,
+      "minLon": -94.68,
+      "maxLon": -94.54
+    },
+    {
+      "minLat": 39.2,
+      "maxLat": 39.24,
+      "minLon": -94.66,
+      "maxLon": -94.64
+    },
+    {
+      "minLat": 38.88,
+      "maxLat": 38.9,
+      "minLon": -94.62,
+      "maxLon": -94.58
+    },
+    {
+      "minLat": 38.92,
+      "maxLat": 38.96,
+      "minLon": -94.62,
+      "maxLon": -94.58
+    },
+    {
+      "minLat": 38.9,
+      "maxLat": 38.92,
+      "minLon": -94.6,
+      "maxLon": -94.58
+    },
+    {
+      "minLat": 39.2,
+      "maxLat": 39.24,
+      "minLon": -94.58,
+      "maxLon": -94.56
+    },
+    {
+      "minLat": 38.92,
+      "maxLat": 38.96,
+      "minLon": -94.52,
+      "maxLon": -94.5
+    },
+    {
+      "minLat": 38.9,
+      "maxLat": 38.92,
+      "minLon": -94.52,
+      "maxLon": -94.48
+    },
+    {
+      "minLat": 38.96,
+      "maxLat": 38.98,
+      "minLon": -94.46,
+      "maxLon": -94.42
+    },
+    {
+      "minLat": 39.02,
+      "maxLat": 39.06,
+      "minLon": -94.46,
+      "maxLon": -94.42
+    },
+    {
+      "minLat": 39.08,
+      "maxLat": 39.086617,
+      "minLon": -94.46,
+      "maxLon": -94.4
+    },
+    {
+      "minLat": 39.087217,
+      "maxLat": 39.1,
+      "minLon": -94.46,
+      "maxLon": -94.4
+    },
+    {
+      "minLat": 39.086617,
+      "maxLat": 39.087217,
+      "minLon": -94.46,
+      "maxLon": -94.430011
+    },
+    {
+      "minLat": 39.086617,
+      "maxLat": 39.087217,
+      "minLon": -94.429411,
+      "maxLon": -94.4
+    },
+    {
+      "minLat": 39.16,
+      "maxLat": 39.18,
+      "minLon": -94.44,
+      "maxLon": -94.4
+    },
+    {
+      "minLat": 38.92,
+      "maxLat": 38.96,
+      "minLon": -94.42,
+      "maxLon": -94.4
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "RideKC / Kansas City Area Transportation Authority",
+    "url": "https://ridekc.org/open-data/",
+    "license": "RideKC open data: provided as-is and free for anyone to use. Live data from the RideKC rider tracker.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "East Village",
+      "lat": 39.099554,
+      "lon": -94.573677
+    }
+  ],
+  "popularSurfaceRoutes": ["3", "2", "24", "31", "39", "50"],
+  "routeShortNames": {
+    "2": "TMAX",
+    "3": "PMAX"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RideKC (KCATA) static GTFS",
+        "url": "https://ridekc.org/static-gtfs",
+        "cacheFileName": "ridekc-gtfs.zip"
+      }
+    ],
+    "ignoreFeedRouteColors": true,
+    "defaultColor": "#1B628E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://lets.ridekc.org/vehicle-positions",
+        "format": "json",
+        "jsonKeys": "etransit",
+        "tripDirectionSource": "static",
+        "unreliableVehicleFields": ["speed"],
+        "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://lets.ridekc.org/trip-updates",
+        "format": "json",
+        "jsonKeys": "etransit",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 15
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://lets.ridekc.org/service-alerts",
+      "parser": "etransit-service-alerts",
+      "timestampMode": "agency-local-wall-clock",
+      "language": "en",
+      "routeIds": {
+        "1": "101",
+        "2": "107",
+        "3": "11",
+        "4": "12",
+        "5": "18",
+        "7": "2",
+        "8": "201",
+        "9": "21",
+        "10": "210",
+        "11": "229",
+        "12": "23",
+        "13": "238",
+        "14": "24",
+        "15": "25",
+        "16": "27",
+        "17": "28",
+        "19": "3",
+        "20": "31",
+        "21": "35",
+        "22": "39",
+        "23": "47",
+        "24": "50",
+        "25": "550",
+        "26": "57",
+        "27": null,
+        "28": "63",
+        "29": "71",
+        "30": "75",
+        "31": "85",
+        "32": "9",
+        "37": null,
+        "40": null
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["2", "3", "12", "24", "31", "39", "50"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
