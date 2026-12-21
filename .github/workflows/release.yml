@@ -1,0 +1,171 @@
+name: Release
+
+# Keeps the release PR current and publishes a release when it merges.
+# See docs/releasing.md.
+on:
+  push:
+    branches: [main]
+  schedule:
+    # The first of each month, so a new month's version replaces a stale one.
+    - cron: "0 12 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  GIT_CLIFF_VERSION: 2.14.2
+  GIT_CLIFF_SHA512: 95b0c55ab3e351ca7c0285fbbde8f1e8c42906466a173e6884f5c7ca814523bda44cbd4ab26b0aa28cace4c02c5ee6b553e9742bd9d7df47a73b9ef58ea429a9
+  RELEASE_BRANCH: release/next
+
+jobs:
+  detect:
+    name: Detect merged release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.pending.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # A merged release PR leaves an untagged version at the top of CHANGELOG.md.
+      - id: pending
+        run: echo "version=$(scripts/release.sh pending)" >> "$GITHUB_OUTPUT"
+
+  schematic-image:
+    name: Schematic image
+    needs: detect
+    if: needs.detect.outputs.version != ''
+    uses: ./.github/workflows/schematic-docker.yml
+    with:
+      version: ${{ needs.detect.outputs.version }}
+    permissions:
+      contents: read
+      packages: write
+      pull-requests: read
+
+  daemon-image:
+    name: Alert feed daemon image
+    needs: detect
+    if: needs.detect.outputs.version != ''
+    uses: ./.github/workflows/alert-daemon.yml
+    with:
+      version: ${{ needs.detect.outputs.version }}
+    permissions:
+      contents: read
+      packages: write
+
+  # Tag only after both images publish, so every release has its images.
+  publish:
+    name: Tag and publish release
+    needs: [detect, schematic-image, daemon-image]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.detect.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Write release notes
+        run: |
+          # shellcheck disable=SC2016 # The backticks are Markdown.
+          {
+            scripts/release.sh released-notes
+            printf '\n### Container images\n\n'
+            printf -- '- `ghcr.io/%s/schematic:%s`\n' "$GITHUB_REPOSITORY_OWNER" "$VERSION"
+            printf -- '- `ghcr.io/%s/alert-feed-daemon:%s`\n' "$GITHUB_REPOSITORY_OWNER" "$VERSION"
+          } > "$RUNNER_TEMP/notes.md"
+      - name: Create tag and GitHub Release
+        run: |
+          gh release create "$VERSION" \
+            --target "$GITHUB_SHA" \
+            --title "$VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --latest
+
+  prepare:
+    name: Update release PR
+    needs: [detect, publish]
+    # Run after a release publishes, or whenever no release is pending.
+    if: >-
+      always() && needs.detect.result == 'success' &&
+      (needs.detect.outputs.version == '' || needs.publish.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Install git-cliff
+        run: |
+          archive="git-cliff-${GIT_CLIFF_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/orhun/git-cliff/releases/download/v${GIT_CLIFF_VERSION}/$archive"
+          echo "$GIT_CLIFF_SHA512  $RUNNER_TEMP/$archive" | sha512sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/git-cliff-${GIT_CLIFF_VERSION}" >> "$GITHUB_PATH"
+      - name: Generate changelog
+        id: changelog
+        run: |
+          version=$(scripts/release.sh next-version)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "status=$(scripts/release.sh changelog "$version")" >> "$GITHUB_OUTPUT"
+      - name: Close release PR without unreleased changes
+        if: steps.changelog.outputs.status == 'empty'
+        run: |
+          pr=$(gh pr list --head "$RELEASE_BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            gh pr close "$pr" --delete-branch --comment "No unreleased changes remain since the last release."
+          fi
+      - name: Push release branch
+        if: steps.changelog.outputs.status == 'updated'
+        env:
+          VERSION: ${{ steps.changelog.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$RELEASE_BRANCH"
+          git add CHANGELOG.md
+          git commit -m "chore(release): $VERSION"
+          # Only the release PR edits CHANGELOG.md, so an unchanged one needs no rebase.
+          if git fetch -q origin "$RELEASE_BRANCH" 2>/dev/null &&
+            git diff --quiet FETCH_HEAD HEAD -- CHANGELOG.md; then
+            echo "Release branch is already current."
+          else
+            git push --force origin "HEAD:refs/heads/$RELEASE_BRANCH"
+          fi
+      - name: Open or update release PR
+        if: steps.changelog.outputs.status == 'updated'
+        env:
+          VERSION: ${{ steps.changelog.outputs.version }}
+        run: |
+          {
+            echo "Merging this PR tags \`$VERSION\`, publishes the GitHub Release with these notes, and pushes both container images as \`$VERSION\` and \`latest\`."
+            echo
+            echo "This PR is regenerated on every push to \`main\` and on the first of each month. Edit \`CHANGELOG.md\` here only just before merging. See \`docs/releasing.md\`."
+            echo
+            scripts/release.sh released-notes
+          } > "$RUNNER_TEMP/body.md"
+          # Pull request bodies are limited to 65536 characters.
+          if [ "$(wc -c < "$RUNNER_TEMP/body.md")" -gt 60000 ]; then
+            head -c 60000 "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/body.trimmed"
+            printf '\n\n…truncated; see CHANGELOG.md in this PR.\n' >> "$RUNNER_TEMP/body.trimmed"
+            mv "$RUNNER_TEMP/body.trimmed" "$RUNNER_TEMP/body.md"
+          fi
+          pr=$(gh pr list --head "$RELEASE_BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --title "chore(release): $VERSION" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$RELEASE_BRANCH" \
+              --title "chore(release): $VERSION" --body-file "$RUNNER_TEMP/body.md"
+          fi

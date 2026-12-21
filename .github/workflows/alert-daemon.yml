@@ -1,5 +1,7 @@
-name: Alert Feed Daemon Release
+name: Alert Feed Daemon Container
 
+# Pushes to main publish :edge and :sha-<short>; release.yml calls this with a
+# version to publish :<version> and :latest. See docs/releasing.md.
 on:
   push:
     branches: [main]
@@ -10,11 +12,22 @@ on:
       - 'Cargo.*'
       - 'Cross.toml'
       - '.github/workflows/alert-daemon*.yml'
+  workflow_call:
+    inputs:
+      version:
+        description: Release version to publish as its own tag and latest
+        type: string
+        required: true
   workflow_dispatch:
 
 permissions:
   contents: read
   packages: write
+
+# Keep an older main build from moving :edge after a newer one.
+concurrency:
+  group: ${{ github.workflow }}-daemon-image-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   ci:
@@ -137,9 +150,12 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: ghcr.io/${{ github.repository_owner }}/alert-feed-daemon
+          flavor: latest=false
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=sha,prefix=sha-,format=short
+            type=raw,value=${{ inputs.version }},enable=${{ inputs.version != '' }}
+            type=raw,value=latest,enable=${{ inputs.version != '' }}
+            type=raw,value=edge,enable=${{ inputs.version == '' && github.ref == 'refs/heads/main' }}
+            type=sha,prefix=sha-,format=short,enable=${{ inputs.version == '' }}
 
       - name: Build and push container
         uses: docker/build-push-action@v7

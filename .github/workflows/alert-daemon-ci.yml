@@ -20,8 +20,9 @@ on:
       - '.github/workflows/alert-daemon*.yml'
   workflow_dispatch:
 
+# Callers share github.workflow, so name each called CI separately.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: alert-daemon-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
