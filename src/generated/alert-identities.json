@@ -1192,6 +1192,21 @@
       },
       "tripBuckets": 16
     },
+    "mmvta": {
+      "sourceHash": "736222db01b47997680e804472612dbdb995f314f4492c97a4d6c947505a38ee",
+      "generation": "39b21c6e60b6dfb84e12ece947dc885919231dd04b2be21d62d21f702fe6e324",
+      "scope": {
+        "hash": "3792a875d92c78c497ac6aabfac995c20f2e3708a5a60b27aa5fb86b119def83",
+        "bytes": 4230
+      },
+      "trips": {
+        "0": {
+          "hash": "7148f45e5ea7c6a2eb573877c8868c35eb8a9b2a6b8912282ddb2dd9ee3ad61d",
+          "bytes": 8377
+        }
+      },
+      "tripBuckets": 1
+    },
     "mount-waddington": {
       "sourceHash": "48d8eadf9c8c34ae1f00958ba2cd04f9c19ce77c2a3d741ad7191010b5de380d",
       "generation": "41b40b48b5742f30f6e6d2d110c43eacabd093f04b01ef5f996fa6b25d647ae0",

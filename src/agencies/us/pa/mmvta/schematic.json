@@ -1,0 +1,1057 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1740,
+  "lines": [
+    {
+      "id": "3",
+      "name": "Commuter Exp 1",
+      "color": "#CB1C00",
+      "points": [
+        {
+          "x": 880,
+          "y": 1070
+        },
+        {
+          "x": 800,
+          "y": 1150
+        },
+        {
+          "x": 800,
+          "y": 1050
+        },
+        {
+          "x": 700,
+          "y": 950
+        },
+        {
+          "x": 560,
+          "y": 950
+        },
+        {
+          "x": 440,
+          "y": 830
+        },
+        {
+          "x": 440,
+          "y": 490
+        },
+        {
+          "x": 340,
+          "y": 390
+        },
+        {
+          "x": 340,
+          "y": 270
+        },
+        {
+          "x": 440,
+          "y": 170
+        },
+        {
+          "x": 560,
+          "y": 170
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Commuter Exp 2",
+      "color": "#7300CD",
+      "points": [
+        {
+          "x": 880,
+          "y": 1070
+        },
+        {
+          "x": 800,
+          "y": 1150
+        },
+        {
+          "x": 800,
+          "y": 1250
+        },
+        {
+          "x": 700,
+          "y": 1350
+        },
+        {
+          "x": 620,
+          "y": 1350
+        },
+        {
+          "x": 560,
+          "y": 1290
+        },
+        {
+          "x": 560,
+          "y": 1250
+        },
+        {
+          "x": 390,
+          "y": 1080
+        },
+        {
+          "x": 390,
+          "y": 440
+        },
+        {
+          "x": 340,
+          "y": 390
+        },
+        {
+          "x": 340,
+          "y": 270
+        },
+        {
+          "x": 440,
+          "y": 170
+        },
+        {
+          "x": 560,
+          "y": 170
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Commuter A",
+      "color": "#E01729",
+      "points": [
+        {
+          "x": 880,
+          "y": 1070
+        },
+        {
+          "x": 800,
+          "y": 1150
+        },
+        {
+          "x": 800,
+          "y": 1250
+        },
+        {
+          "x": 700,
+          "y": 1350
+        },
+        {
+          "x": 620,
+          "y": 1350
+        },
+        {
+          "x": 560,
+          "y": 1290
+        },
+        {
+          "x": 560,
+          "y": 1250
+        },
+        {
+          "x": 560,
+          "y": 1150
+        },
+        {
+          "x": 560,
+          "y": 1050
+        },
+        {
+          "x": 560,
+          "y": 950
+        },
+        {
+          "x": 440,
+          "y": 830
+        },
+        {
+          "x": 340,
+          "y": 730
+        },
+        {
+          "x": 340,
+          "y": 690
+        },
+        {
+          "x": 340,
+          "y": 590
+        },
+        {
+          "x": 340,
+          "y": 490
+        },
+        {
+          "x": 340,
+          "y": 390
+        },
+        {
+          "x": 340,
+          "y": 270
+        },
+        {
+          "x": 440,
+          "y": 170
+        },
+        {
+          "x": 560,
+          "y": 170
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Local 1",
+      "color": "#77268D",
+      "points": [
+        {
+          "x": 900,
+          "y": 1350
+        },
+        {
+          "x": 760,
+          "y": 1350
+        },
+        {
+          "x": 620,
+          "y": 1350
+        },
+        {
+          "x": 560,
+          "y": 1290
+        },
+        {
+          "x": 560,
+          "y": 1250
+        },
+        {
+          "x": 560,
+          "y": 1150
+        },
+        {
+          "x": 560,
+          "y": 1050
+        },
+        {
+          "x": 560,
+          "y": 950
+        },
+        {
+          "x": 440,
+          "y": 830
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Local 2",
+      "color": "#7EC34E",
+      "points": [
+        {
+          "x": 440,
+          "y": 830
+        },
+        {
+          "x": 560,
+          "y": 950
+        },
+        {
+          "x": 700,
+          "y": 950
+        },
+        {
+          "x": 800,
+          "y": 1050
+        },
+        {
+          "x": 800,
+          "y": 1150
+        },
+        {
+          "x": 800,
+          "y": 1250
+        },
+        {
+          "x": 900,
+          "y": 1350
+        },
+        {
+          "x": 620,
+          "y": 1350
+        },
+        {
+          "x": 620,
+          "y": 1450
+        },
+        {
+          "x": 620,
+          "y": 1550
+        },
+        {
+          "x": 620,
+          "y": 1650
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Local 3",
+      "color": "#119DE1",
+      "points": [
+        {
+          "x": 900,
+          "y": 1350
+        },
+        {
+          "x": 800,
+          "y": 1250
+        },
+        {
+          "x": 800,
+          "y": 1150
+        },
+        {
+          "x": 560,
+          "y": 1150
+        },
+        {
+          "x": 560,
+          "y": 1050
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "east-busway-stop-d",
+      "name": "East Busway Stop D",
+      "x": 560,
+      "y": 170,
+      "lines": ["1", "3", "4"],
+      "label": {
+        "x": 585,
+        "y": 170,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "liberty-at-11th",
+      "name": "Liberty at 11th (Amtrak)",
+      "x": 440,
+      "y": 170,
+      "lines": ["1", "3", "4"],
+      "label": {
+        "x": 462,
+        "y": 210,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "smithfield-street",
+      "name": "Smithfield St",
+      "x": 340,
+      "y": 270,
+      "lines": ["1", "3", "4"],
+      "label": {
+        "x": 315,
+        "y": 270,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "station-square",
+      "name": "Station Square",
+      "x": 340,
+      "y": 390,
+      "lines": ["1", "3", "4"],
+      "label": {
+        "x": 315,
+        "y": 390,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "castle-shannon",
+      "name": "Castle Shannon",
+      "x": 340,
+      "y": 490,
+      "lines": ["1"],
+      "label": {
+        "x": 315,
+        "y": 490,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bethel-park",
+      "name": "Bethel Park",
+      "x": 340,
+      "y": 590,
+      "lines": ["1"],
+      "label": {
+        "x": 315,
+        "y": 590,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "finleyville",
+      "name": "Finleyville",
+      "x": 340,
+      "y": 690,
+      "lines": ["1"],
+      "label": {
+        "x": 315,
+        "y": 690,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "new-eagle",
+      "name": "New Eagle",
+      "x": 440,
+      "y": 830,
+      "lines": ["1", "3", "6", "7"],
+      "label": {
+        "x": 465,
+        "y": 815,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "monongahela",
+      "name": "Monongahela",
+      "x": 560,
+      "y": 950,
+      "lines": ["1", "3", "6", "7"],
+      "label": {
+        "x": 535,
+        "y": 978,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "black-diamond",
+      "name": "Black Diamond",
+      "x": 700,
+      "y": 950,
+      "lines": ["3", "7"],
+      "label": {
+        "x": 700,
+        "y": 915,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mon-valley-hospital",
+      "name": "Mon Valley Hospital",
+      "x": 560,
+      "y": 1050,
+      "lines": ["1", "6", "8"],
+      "label": {
+        "x": 585,
+        "y": 1050,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fisher-heights",
+      "name": "Fisher Heights",
+      "x": 560,
+      "y": 1150,
+      "lines": ["1", "6", "8"],
+      "label": {
+        "x": 585,
+        "y": 1185,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-charleroi",
+      "name": "North Charleroi",
+      "x": 560,
+      "y": 1250,
+      "lines": ["1", "4", "6"],
+      "label": {
+        "x": 585,
+        "y": 1255,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "charleroi",
+      "name": "Charleroi",
+      "x": 620,
+      "y": 1350,
+      "lines": ["1", "4", "6", "7"],
+      "label": {
+        "x": 595,
+        "y": 1360,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "belle-vernon",
+      "name": "Belle Vernon",
+      "x": 760,
+      "y": 1350,
+      "lines": ["6"],
+      "label": {
+        "x": 760,
+        "y": 1388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rostraver-giant-eagle",
+      "name": "Rostraver Giant Eagle",
+      "x": 900,
+      "y": 1350,
+      "lines": ["6", "7", "8"],
+      "label": {
+        "x": 925,
+        "y": 1350,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "monessen",
+      "name": "Monessen",
+      "x": 800,
+      "y": 1250,
+      "lines": ["1", "4", "8"],
+      "label": {
+        "x": 825,
+        "y": 1250,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "donora",
+      "name": "Donora",
+      "x": 800,
+      "y": 1150,
+      "lines": ["1", "3", "4", "7", "8"],
+      "label": {
+        "x": 825,
+        "y": 1158,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mmvta-garage",
+      "name": "MMVTA Garage",
+      "x": 880,
+      "y": 1070,
+      "lines": ["1", "3", "4"],
+      "label": {
+        "x": 905,
+        "y": 1070,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "allenport",
+      "name": "Allenport",
+      "x": 620,
+      "y": 1450,
+      "lines": ["7"],
+      "label": {
+        "x": 645,
+        "y": 1450,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "california-university",
+      "name": "California University",
+      "x": 620,
+      "y": 1550,
+      "lines": ["7"],
+      "label": {
+        "x": 645,
+        "y": 1550,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-brownsville",
+      "name": "West Brownsville",
+      "x": 620,
+      "y": 1650,
+      "lines": ["7"],
+      "label": {
+        "x": 645,
+        "y": 1650,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "1",
+      "num": "CA",
+      "x": 305,
+      "y": 540,
+      "color": "#E01729",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "E1",
+      "x": 475,
+      "y": 670,
+      "color": "#CB1C00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "E2",
+      "x": 450,
+      "y": 1190,
+      "color": "#7300CD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "L1",
+      "x": 830,
+      "y": 1388,
+      "color": "#77268D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "L2",
+      "x": 585,
+      "y": 1500,
+      "color": "#7EC34E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "L3",
+      "x": 680,
+      "y": 1115,
+      "color": "#119DE1",
+      "textColor": "#000000"
+    }
+  ],
+  "sequences": {
+    "1": [
+      "mmvta-garage",
+      "donora",
+      "monessen",
+      "charleroi",
+      "north-charleroi",
+      "fisher-heights",
+      "mon-valley-hospital",
+      "monongahela",
+      "new-eagle",
+      "finleyville",
+      "bethel-park",
+      "castle-shannon",
+      "station-square",
+      "smithfield-street",
+      "liberty-at-11th",
+      "east-busway-stop-d"
+    ],
+    "3": [
+      "mmvta-garage",
+      "donora",
+      "black-diamond",
+      "monongahela",
+      "new-eagle",
+      "station-square",
+      "smithfield-street",
+      "liberty-at-11th",
+      "east-busway-stop-d"
+    ],
+    "4": [
+      "mmvta-garage",
+      "donora",
+      "monessen",
+      "charleroi",
+      "north-charleroi",
+      "station-square",
+      "smithfield-street",
+      "liberty-at-11th",
+      "east-busway-stop-d"
+    ],
+    "6": [
+      "rostraver-giant-eagle",
+      "belle-vernon",
+      "charleroi",
+      "north-charleroi",
+      "fisher-heights",
+      "mon-valley-hospital",
+      "monongahela",
+      "new-eagle"
+    ],
+    "7": [
+      "new-eagle",
+      "monongahela",
+      "black-diamond",
+      "donora",
+      "rostraver-giant-eagle",
+      "charleroi",
+      "allenport",
+      "california-university",
+      "west-brownsville"
+    ],
+    "8": ["rostraver-giant-eagle", "monessen", "donora", "fisher-heights", "mon-valley-hospital"]
+  },
+  "stationAliases": {
+    "id:526": "east-busway-stop-d",
+    "id:2171": "liberty-at-11th",
+    "id:2169": "liberty-at-11th",
+    "id:909": "smithfield-street",
+    "id:910": "smithfield-street",
+    "id:911": "smithfield-street",
+    "id:912": "smithfield-street",
+    "id:4838": "smithfield-street",
+    "id:4839": "smithfield-street",
+    "id:7280": "smithfield-street",
+    "id:9827": "station-square",
+    "id:6096": "station-square",
+    "id:967": "castle-shannon",
+    "id:982": "castle-shannon",
+    "id:962": "bethel-park",
+    "id:985": "bethel-park",
+    "id:901": "finleyville",
+    "id:922": "finleyville",
+    "id:923": "finleyville",
+    "id:604": "new-eagle",
+    "id:801": "new-eagle",
+    "id:802": "new-eagle",
+    "id:810": "new-eagle",
+    "id:831": "new-eagle",
+    "id:836": "monongahela",
+    "id:840": "monongahela",
+    "id:867": "monongahela",
+    "id:868": "monongahela",
+    "id:875": "monongahela",
+    "id:876": "monongahela",
+    "id:877": "monongahela",
+    "id:895": "monongahela",
+    "id:863": "black-diamond",
+    "id:880": "black-diamond",
+    "id:368": "mon-valley-hospital",
+    "id:390": "mon-valley-hospital",
+    "id:361": "mon-valley-hospital",
+    "id:318": "fisher-heights",
+    "id:342": "fisher-heights",
+    "id:400": "north-charleroi",
+    "id:444": "north-charleroi",
+    "id:425": "charleroi",
+    "id:426": "charleroi",
+    "id:431": "charleroi",
+    "id:432": "charleroi",
+    "id:614": "monessen",
+    "id:615": "monessen",
+    "id:616": "monessen",
+    "id:625": "monessen",
+    "id:626": "monessen",
+    "id:627": "monessen",
+    "id:628": "monessen",
+    "id:629": "monessen",
+    "id:670": "monessen",
+    "id:671": "monessen",
+    "id:672": "monessen",
+    "id:689": "monessen",
+    "id:737": "donora",
+    "id:752": "donora",
+    "id:753": "donora",
+    "id:790": "donora",
+    "id:791": "donora",
+    "id:709": "mmvta-garage",
+    "id:509": "rostraver-giant-eagle",
+    "id:511": "rostraver-giant-eagle",
+    "id:515": "rostraver-giant-eagle",
+    "id:503": "belle-vernon",
+    "id:506": "belle-vernon",
+    "id:518": "belle-vernon",
+    "id:519": "belle-vernon",
+    "id:520": "belle-vernon",
+    "id:521": "belle-vernon",
+    "id:528": "belle-vernon",
+    "id:529": "belle-vernon",
+    "id:605": "belle-vernon",
+    "id:225": "allenport",
+    "id:250": "allenport",
+    "id:251": "allenport",
+    "id:252": "allenport",
+    "id:273": "allenport",
+    "id:290": "allenport",
+    "id:291": "allenport",
+    "id:292": "allenport",
+    "id:293": "allenport",
+    "id:725": "allenport",
+    "id:202": "california-university",
+    "id:203": "california-university",
+    "id:240": "california-university",
+    "id:262": "california-university",
+    "id:265": "california-university",
+    "id:266": "california-university",
+    "id:275": "california-university",
+    "id:280": "california-university",
+    "id:299": "west-brownsville"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1160,
+      "minY": 0,
+      "maxY": 1720
+    },
+    "minZoom": 0.7,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -80.0036,
+    "refLonEast": -79.8429,
+    "refXWest": 374,
+    "refXEast": 798,
+    "refLatNorth": 40.4449,
+    "refLatSouth": 40.0267,
+    "refYNorth": 190,
+    "refYSouth": 1642
+  },
+  "stationIndex": [
+    {
+      "id": "allenport",
+      "schematicId": "allenport",
+      "name": "Allenport",
+      "lat": 40.101496,
+      "lon": -79.845893,
+      "lines": ["7"],
+      "platformIds": ["225", "250", "251", "252", "273", "290", "291", "292", "293", "725"],
+      "departureRouteIds": ["10", "7"]
+    },
+    {
+      "id": "belle-vernon",
+      "schematicId": "belle-vernon",
+      "name": "Belle Vernon",
+      "lat": 40.129522,
+      "lon": -79.868002,
+      "lines": ["6"],
+      "platformIds": ["503", "506", "518", "519", "520", "521", "528", "529", "605"],
+      "departureRouteIds": ["10", "6"]
+    },
+    {
+      "id": "bethel-park",
+      "schematicId": "bethel-park",
+      "name": "Bethel Park",
+      "lat": 40.331736,
+      "lon": -80.022705,
+      "lines": ["1"],
+      "platformIds": ["962", "985"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "black-diamond",
+      "schematicId": "black-diamond",
+      "name": "Black Diamond",
+      "lat": 40.192811,
+      "lon": -79.902208,
+      "lines": ["3", "7"],
+      "platformIds": ["863", "880"],
+      "departureRouteIds": ["3", "7", "9"]
+    },
+    {
+      "id": "california-university",
+      "schematicId": "california-university",
+      "name": "California University",
+      "lat": 40.066489,
+      "lon": -79.88973,
+      "lines": ["7"],
+      "platformIds": ["202", "203", "240", "262", "265", "266", "275", "280"],
+      "departureRouteIds": ["10", "7"]
+    },
+    {
+      "id": "castle-shannon",
+      "schematicId": "castle-shannon",
+      "name": "Castle Shannon",
+      "lat": 40.35344,
+      "lon": -80.027021,
+      "lines": ["1"],
+      "platformIds": ["967", "982"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "charleroi",
+      "schematicId": "charleroi",
+      "name": "Charleroi",
+      "lat": 40.135861,
+      "lon": -79.895972,
+      "lines": ["1", "4", "6", "7"],
+      "platformIds": ["425", "426", "431", "432"],
+      "departureRouteIds": ["1", "10", "4", "6", "7"]
+    },
+    {
+      "id": "donora",
+      "schematicId": "donora",
+      "name": "Donora",
+      "lat": 40.169972,
+      "lon": -79.864833,
+      "lines": ["1", "3", "4", "7", "8"],
+      "platformIds": ["737", "752", "753", "790", "791"],
+      "departureRouteIds": ["1", "4", "7", "8", "9"]
+    },
+    {
+      "id": "526",
+      "schematicId": "east-busway-stop-d",
+      "name": "East Busway Stop D",
+      "lat": 40.444736,
+      "lon": -79.991146,
+      "lines": ["1", "3", "4"],
+      "platformIds": ["526"],
+      "departureRouteIds": ["1", "3", "4"]
+    },
+    {
+      "id": "finleyville",
+      "schematicId": "finleyville",
+      "name": "Finleyville",
+      "lat": 40.253146,
+      "lon": -80.002016,
+      "lines": ["1"],
+      "platformIds": ["901", "922", "923"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "fisher-heights",
+      "schematicId": "fisher-heights",
+      "name": "Fisher Heights",
+      "lat": 40.17233,
+      "lon": -79.916358,
+      "lines": ["1", "6", "8"],
+      "platformIds": ["318", "342"],
+      "departureRouteIds": ["1", "6", "8"]
+    },
+    {
+      "id": "liberty-at-11th",
+      "schematicId": "liberty-at-11th",
+      "name": "Liberty at 11th (Amtrak)",
+      "lat": 40.445271,
+      "lon": -79.991827,
+      "lines": ["1", "3", "4"],
+      "platformIds": ["2169", "2171"],
+      "departureRouteIds": ["1", "3", "4"]
+    },
+    {
+      "id": "709",
+      "schematicId": "mmvta-garage",
+      "name": "MMVTA Garage",
+      "lat": 40.180614,
+      "lon": -79.853838,
+      "lines": ["1", "3", "4"],
+      "platformIds": ["709"],
+      "departureRouteIds": ["1", "3", "4"]
+    },
+    {
+      "id": "mon-valley-hospital",
+      "schematicId": "mon-valley-hospital",
+      "name": "Mon Valley Hospital",
+      "lat": 40.182174,
+      "lon": -79.916459,
+      "lines": ["1", "6", "8"],
+      "platformIds": ["361", "368", "390"],
+      "departureRouteIds": ["1", "6", "8"]
+    },
+    {
+      "id": "monessen",
+      "schematicId": "monessen",
+      "name": "Monessen",
+      "lat": 40.161405,
+      "lon": -79.892405,
+      "lines": ["1", "4", "8"],
+      "platformIds": [
+        "614",
+        "615",
+        "616",
+        "625",
+        "626",
+        "627",
+        "628",
+        "629",
+        "670",
+        "671",
+        "672",
+        "689"
+      ],
+      "departureRouteIds": ["1", "4", "8", "9"]
+    },
+    {
+      "id": "monongahela",
+      "schematicId": "monongahela",
+      "name": "Monongahela",
+      "lat": 40.203981,
+      "lon": -79.928185,
+      "lines": ["1", "3", "6", "7"],
+      "platformIds": ["836", "840", "867", "868", "875", "876", "877", "895"],
+      "departureRouteIds": ["1", "3", "6", "7", "9"]
+    },
+    {
+      "id": "new-eagle",
+      "schematicId": "new-eagle",
+      "name": "New Eagle",
+      "lat": 40.206636,
+      "lon": -79.942287,
+      "lines": ["1", "3", "6", "7"],
+      "platformIds": ["604", "801", "802", "810", "831"],
+      "departureRouteIds": ["1", "3", "6", "7", "9"]
+    },
+    {
+      "id": "north-charleroi",
+      "schematicId": "north-charleroi",
+      "name": "North Charleroi",
+      "lat": 40.146589,
+      "lon": -79.906021,
+      "lines": ["1", "4", "6"],
+      "platformIds": ["400", "444"],
+      "departureRouteIds": ["1", "10", "4", "6"]
+    },
+    {
+      "id": "rostraver-giant-eagle",
+      "schematicId": "rostraver-giant-eagle",
+      "name": "Rostraver Giant Eagle",
+      "lat": 40.138043,
+      "lon": -79.846676,
+      "lines": ["6", "7", "8"],
+      "platformIds": ["509", "511", "515"],
+      "departureRouteIds": ["10", "6", "7", "8", "9"]
+    },
+    {
+      "id": "smithfield-street",
+      "schematicId": "smithfield-street",
+      "name": "Smithfield St",
+      "lat": 40.439513,
+      "lon": -79.999074,
+      "lines": ["1", "3", "4"],
+      "platformIds": ["4838", "4839", "7280", "909", "910", "911", "912"],
+      "departureRouteIds": ["1", "3", "4"]
+    },
+    {
+      "id": "station-square",
+      "schematicId": "station-square",
+      "name": "Station Square",
+      "lat": 40.432959,
+      "lon": -80.003489,
+      "lines": ["1", "3", "4"],
+      "platformIds": ["6096", "9827"],
+      "departureRouteIds": ["1", "3", "4"]
+    },
+    {
+      "id": "299",
+      "schematicId": "west-brownsville",
+      "name": "West Brownsville",
+      "lat": 40.026674,
+      "lon": -79.898431,
+      "lines": ["7"],
+      "platformIds": ["299"],
+      "departureRouteIds": ["10", "7"]
+    }
+  ]
+}

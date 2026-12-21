@@ -536,6 +536,44 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-mmvta-pittsburgh",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Pittsburgh Amtrak Station",
+        "feedStopIds": [
+          "PGH"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Pittsburgh",
+        "stationId": "pittsburgh",
+        "feedStopIds": [
+          "d3470c22-f12b-4553-bff6-a4003895558a"
+        ]
+      },
+      {
+        "agencyId": "mmvta",
+        "stationName": "Liberty at 11th (Amtrak)",
+        "stationId": "liberty-at-11th",
+        "feedStopIds": [
+          "2171"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "flixbus-us": {
+        "dx": -59.35,
+        "dy": -28
+      },
+      "mmvta": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-oceanside",
     "endpoints": [
       {
