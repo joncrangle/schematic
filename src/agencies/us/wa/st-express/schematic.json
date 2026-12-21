@@ -401,9 +401,9 @@
       "y": 780,
       "lines": ["535", "522"],
       "label": {
-        "x": 860,
-        "y": 754,
-        "anchor": "middle"
+        "x": 888,
+        "y": 748,
+        "anchor": "start"
       }
     },
     {
@@ -488,9 +488,9 @@
       "y": 780,
       "lines": ["522"],
       "label": {
-        "x": 672,
-        "y": 786,
-        "anchor": "end"
+        "x": 700,
+        "y": 748,
+        "anchor": "middle"
       }
     },
     {
@@ -626,7 +626,7 @@
       "lines": ["574", "578"],
       "label": {
         "x": 628,
-        "y": 1906,
+        "y": 1872,
         "anchor": "start"
       },
       "terminal": true
