@@ -437,13 +437,14 @@ export function createStationDataRefresher(options: {
       const estimatedWrites = store.estimateWrites?.(statements) ?? statements.length;
       if (estimatedWrites > STATION_DATA_MAX_WRITES)
         throw new Error(
-          `D1 write of ${estimatedWrites} rows exceeds the nightly ceiling of ${STATION_DATA_MAX_WRITES}; run bun scripts/seed.ts --agency=${config.id} --db=remote`,
+          `D1 write of ${estimatedWrites} rows and index entries exceeds the nightly ceiling of ${STATION_DATA_MAX_WRITES}; run bun scripts/seed.ts --agency=${config.id} --db=remote once the feed has taken effect`,
         );
       if (admittedWrites + estimatedWrites > budget) {
-        rmSync(sqlitePath, { force: true });
+        for (const suffix of ["", "-shm", "-wal"])
+          rmSync(`${sqlitePath}${suffix}`, { force: true });
         return {
           status: "deferred",
-          reason: `D1 write of ${estimatedWrites} rows does not fit this run's remaining ${budget - admittedWrites}`,
+          reason: `D1 write of ${estimatedWrites} rows and index entries does not fit this run's remaining ${budget - admittedWrites}`,
         };
       }
       admittedWrites += estimatedWrites;
