@@ -17,6 +17,7 @@ pub mod opencities_notices;
 pub mod rider_alert_drawer;
 pub mod route_accordion_alerts;
 pub mod route_alert_cards;
+pub mod route_footer_alert_cards;
 pub mod route_notices;
 pub mod route_station_advisories;
 pub mod route_status_table;

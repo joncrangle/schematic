@@ -388,6 +388,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("calendar-posting-advisories"),
   Schema.Literal("connexionz-service-calendar"),
   Schema.Literal("route-alert-cards"),
+  Schema.Literal("route-footer-alert-cards"),
   Schema.Literal("news-flash-notices"),
   Schema.Literal("current-advisory-accordion"),
   Schema.Literal("route-accordion-alerts"),
@@ -779,6 +780,7 @@ export const AlertSourceSchema = Schema.Union([
           "calendar-posting-advisories",
           "connexionz-service-calendar",
           "route-alert-cards",
+          "route-footer-alert-cards",
           "dated-alert-paragraphs",
           "rider-alert-drawer",
         ].includes(source.parser)
@@ -786,7 +788,7 @@ export const AlertSourceSchema = Schema.Union([
         return {
           path: ["routeNames"],
           issue:
-            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, route-alert-cards, dated-alert-paragraphs, and rider-alert-drawer",
+            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, route-alert-cards, route-footer-alert-cards, dated-alert-paragraphs, and rider-alert-drawer",
         };
       }
       return undefined;
