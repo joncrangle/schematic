@@ -1,0 +1,1339 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 2700,
+  "lines": [
+    {
+      "id": "512",
+      "name": "ST Express 512",
+      "color": "#2B376E",
+      "points": [
+        {
+          "x": 840,
+          "y": 120
+        },
+        {
+          "x": 840,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 340
+        },
+        {
+          "x": 800,
+          "y": 380
+        },
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "535",
+      "name": "ST Express 535",
+      "color": "#2B376E",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 740,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 580
+        },
+        {
+          "x": 760,
+          "y": 620
+        },
+        {
+          "x": 820,
+          "y": 680
+        },
+        {
+          "x": 820,
+          "y": 740
+        },
+        {
+          "x": 860,
+          "y": 780
+        },
+        {
+          "x": 860,
+          "y": 860
+        },
+        {
+          "x": 840,
+          "y": 880
+        },
+        {
+          "x": 840,
+          "y": 940
+        },
+        {
+          "x": 880,
+          "y": 980
+        },
+        {
+          "x": 880,
+          "y": 1100
+        },
+        {
+          "x": 880,
+          "y": 1280
+        },
+        {
+          "x": 860,
+          "y": 1300
+        },
+        {
+          "x": 800,
+          "y": 1300
+        },
+        {
+          "x": 720,
+          "y": 1380
+        }
+      ]
+    },
+    {
+      "id": "522",
+      "name": "ST Express 522",
+      "color": "#2B376E",
+      "points": [
+        {
+          "x": 540,
+          "y": 840
+        },
+        {
+          "x": 640,
+          "y": 840
+        },
+        {
+          "x": 700,
+          "y": 780
+        },
+        {
+          "x": 860,
+          "y": 780
+        },
+        {
+          "x": 1000,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "545",
+      "name": "ST Express 545",
+      "color": "#2B376E",
+      "points": [
+        {
+          "x": 520,
+          "y": 1500
+        },
+        {
+          "x": 520,
+          "y": 1380
+        },
+        {
+          "x": 520,
+          "y": 1260
+        },
+        {
+          "x": 660,
+          "y": 1260
+        },
+        {
+          "x": 760,
+          "y": 1160
+        },
+        {
+          "x": 880,
+          "y": 1160
+        },
+        {
+          "x": 1000,
+          "y": 1040
+        },
+        {
+          "x": 1120,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "556",
+      "name": "ST Express 556",
+      "color": "#2B376E",
+      "points": [
+        {
+          "x": 1260,
+          "y": 1500
+        },
+        {
+          "x": 1120,
+          "y": 1500
+        },
+        {
+          "x": 860,
+          "y": 1500
+        },
+        {
+          "x": 860,
+          "y": 1300
+        }
+      ]
+    },
+    {
+      "id": "574",
+      "name": "ST Express 574",
+      "color": "#2B376E",
+      "points": [
+        {
+          "x": 600,
+          "y": 1900
+        },
+        {
+          "x": 360,
+          "y": 2140
+        },
+        {
+          "x": 360,
+          "y": 2200
+        },
+        {
+          "x": 180,
+          "y": 2380
+        },
+        {
+          "x": 180,
+          "y": 2500
+        }
+      ]
+    },
+    {
+      "id": "594",
+      "name": "ST Express 594",
+      "color": "#2B376E",
+      "points": [
+        {
+          "x": 520,
+          "y": 1260
+        },
+        {
+          "x": 520,
+          "y": 1380
+        },
+        {
+          "x": 520,
+          "y": 1500
+        },
+        {
+          "x": 520,
+          "y": 2040
+        },
+        {
+          "x": 360,
+          "y": 2200
+        },
+        {
+          "x": 320,
+          "y": 2200
+        },
+        {
+          "x": 260,
+          "y": 2140
+        },
+        {
+          "x": 260,
+          "y": 2300
+        },
+        {
+          "x": 180,
+          "y": 2380
+        },
+        {
+          "x": 180,
+          "y": 2500
+        }
+      ]
+    },
+    {
+      "id": "578",
+      "name": "ST Express 578",
+      "color": "#2B376E",
+      "points": [
+        {
+          "x": 520,
+          "y": 1260
+        },
+        {
+          "x": 520,
+          "y": 1380
+        },
+        {
+          "x": 600,
+          "y": 1460
+        },
+        {
+          "x": 600,
+          "y": 1900
+        },
+        {
+          "x": 740,
+          "y": 1900
+        },
+        {
+          "x": 780,
+          "y": 1940
+        },
+        {
+          "x": 780,
+          "y": 2060
+        },
+        {
+          "x": 760,
+          "y": 2080
+        },
+        {
+          "x": 720,
+          "y": 2080
+        },
+        {
+          "x": 620,
+          "y": 2180
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "everett-station",
+      "name": "Everett Station",
+      "x": 840,
+      "y": 120,
+      "lines": ["512"],
+      "label": {
+        "x": 868,
+        "y": 126,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "south-everett-fwy",
+      "name": "South Everett Freeway Station",
+      "x": 800,
+      "y": 340,
+      "lines": ["512"],
+      "label": {
+        "x": 772,
+        "y": 346,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ash-way-pr",
+      "name": "Ash Way Park & Ride",
+      "x": 700,
+      "y": 480,
+      "lines": ["512"],
+      "label": {
+        "x": 672,
+        "y": 486,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lynnwood-city-center",
+      "name": "Lynnwood City Center Station",
+      "x": 600,
+      "y": 600,
+      "lines": ["512", "535"],
+      "label": {
+        "x": 600,
+        "y": 642,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "alderwood-mall",
+      "name": "Alderwood Mall",
+      "x": 760,
+      "y": 580,
+      "lines": ["535"],
+      "label": {
+        "x": 788,
+        "y": 586,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "canyon-park-pr",
+      "name": "Canyon Park Park & Ride",
+      "x": 820,
+      "y": 680,
+      "lines": ["535"],
+      "label": {
+        "x": 848,
+        "y": 686,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "uw-bothell",
+      "name": "UW Bothell & Cascadia College",
+      "x": 860,
+      "y": 780,
+      "lines": ["535", "522"],
+      "label": {
+        "x": 860,
+        "y": 754,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bothell-pr",
+      "name": "Bothell Park & Ride",
+      "x": 840,
+      "y": 880,
+      "lines": ["535"],
+      "label": {
+        "x": 812,
+        "y": 886,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brickyard-fwy",
+      "name": "Brickyard Freeway Station",
+      "x": 880,
+      "y": 980,
+      "lines": ["535"],
+      "label": {
+        "x": 908,
+        "y": 986,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "totem-lake-fwy",
+      "name": "Totem Lake Freeway Station",
+      "x": 880,
+      "y": 1100,
+      "lines": ["535"],
+      "label": {
+        "x": 852,
+        "y": 1106,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bellevue-tc",
+      "name": "Bellevue Transit Center",
+      "x": 860,
+      "y": 1300,
+      "lines": ["535", "556"],
+      "label": {
+        "x": 888,
+        "y": 1306,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ne-10th-102nd",
+      "name": "NE 10th St & 102nd Ave NE",
+      "x": 720,
+      "y": 1380,
+      "lines": ["535"],
+      "label": {
+        "x": 720,
+        "y": 1422,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shoreline-south",
+      "name": "Shoreline South/148th Station",
+      "x": 540,
+      "y": 840,
+      "lines": ["522"],
+      "label": {
+        "x": 540,
+        "y": 882,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kenmore-pr",
+      "name": "Kenmore Park & Ride",
+      "x": 700,
+      "y": 780,
+      "lines": ["522"],
+      "label": {
+        "x": 672,
+        "y": 786,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "woodinville-pr",
+      "name": "Woodinville Park & Ride",
+      "x": 1000,
+      "y": 780,
+      "lines": ["522"],
+      "label": {
+        "x": 1000,
+        "y": 822,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sodo-busway",
+      "name": "SODO Busway & Royal Brougham",
+      "x": 520,
+      "y": 1500,
+      "lines": ["545", "594"],
+      "label": {
+        "x": 492,
+        "y": 1506,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jackson-4th",
+      "name": "4th Ave S & S Jackson St",
+      "x": 520,
+      "y": 1380,
+      "lines": ["545", "594", "578"],
+      "label": {
+        "x": 492,
+        "y": 1386,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stewart-9th",
+      "name": "Stewart St & 9th Ave",
+      "x": 520,
+      "y": 1260,
+      "lines": ["545", "594", "578"],
+      "label": {
+        "x": 492,
+        "y": 1266,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "evergreen-point",
+      "name": "SR 520 & Evergreen Point Rd",
+      "x": 760,
+      "y": 1160,
+      "lines": ["545"],
+      "label": {
+        "x": 760,
+        "y": 1134,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "redmond-tc",
+      "name": "Redmond Transit Center",
+      "x": 1000,
+      "y": 1040,
+      "lines": ["545"],
+      "label": {
+        "x": 1000,
+        "y": 1014,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bear-creek-pr",
+      "name": "Bear Creek Park & Ride",
+      "x": 1120,
+      "y": 1040,
+      "lines": ["545"],
+      "label": {
+        "x": 1120,
+        "y": 1082,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "issaquah-highlands-pr",
+      "name": "Issaquah Highlands Park & Ride",
+      "x": 1260,
+      "y": 1500,
+      "lines": ["556"],
+      "label": {
+        "x": 1260,
+        "y": 1542,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "issaquah-tc",
+      "name": "Issaquah Transit Center",
+      "x": 1120,
+      "y": 1500,
+      "lines": ["556"],
+      "label": {
+        "x": 1120,
+        "y": 1474,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-bellevue",
+      "name": "South Bellevue Station",
+      "x": 860,
+      "y": 1500,
+      "lines": ["556"],
+      "label": {
+        "x": 860,
+        "y": 1542,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "federal-way",
+      "name": "Federal Way Downtown Station",
+      "x": 600,
+      "y": 1900,
+      "lines": ["574", "578"],
+      "label": {
+        "x": 628,
+        "y": 1906,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tacoma-dome",
+      "name": "Tacoma Dome Station",
+      "x": 360,
+      "y": 2200,
+      "lines": ["574", "594"],
+      "label": {
+        "x": 388,
+        "y": 2206,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "commerce-st",
+      "name": "Commerce St Station",
+      "x": 260,
+      "y": 2140,
+      "lines": ["594"],
+      "label": {
+        "x": 232,
+        "y": 2146,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sr-512-pr",
+      "name": "SR 512 Park & Ride",
+      "x": 180,
+      "y": 2380,
+      "lines": ["574", "594"],
+      "label": {
+        "x": 208,
+        "y": 2386,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lakewood-station",
+      "name": "Lakewood Station",
+      "x": 180,
+      "y": 2500,
+      "lines": ["574", "594"],
+      "label": {
+        "x": 180,
+        "y": 2542,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "auburn-station",
+      "name": "Auburn Station",
+      "x": 780,
+      "y": 1940,
+      "lines": ["578"],
+      "label": {
+        "x": 808,
+        "y": 1946,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sumner-station",
+      "name": "Sumner Station",
+      "x": 760,
+      "y": 2080,
+      "lines": ["578"],
+      "label": {
+        "x": 788,
+        "y": 2086,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "puyallup-station",
+      "name": "Puyallup Station",
+      "x": 620,
+      "y": 2180,
+      "lines": ["578"],
+      "label": {
+        "x": 620,
+        "y": 2222,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "512": ["everett-station", "south-everett-fwy", "ash-way-pr", "lynnwood-city-center"],
+    "535": [
+      "lynnwood-city-center",
+      "alderwood-mall",
+      "canyon-park-pr",
+      "uw-bothell",
+      "bothell-pr",
+      "brickyard-fwy",
+      "totem-lake-fwy",
+      "bellevue-tc",
+      "ne-10th-102nd"
+    ],
+    "522": ["shoreline-south", "kenmore-pr", "uw-bothell", "woodinville-pr"],
+    "545": [
+      "sodo-busway",
+      "jackson-4th",
+      "stewart-9th",
+      "evergreen-point",
+      "redmond-tc",
+      "bear-creek-pr"
+    ],
+    "556": ["issaquah-highlands-pr", "issaquah-tc", "south-bellevue", "bellevue-tc"],
+    "574": ["federal-way", "tacoma-dome", "sr-512-pr", "lakewood-station"],
+    "594": [
+      "stewart-9th",
+      "jackson-4th",
+      "sodo-busway",
+      "tacoma-dome",
+      "commerce-st",
+      "sr-512-pr",
+      "lakewood-station"
+    ],
+    "578": [
+      "stewart-9th",
+      "jackson-4th",
+      "federal-way",
+      "auburn-station",
+      "sumner-station",
+      "puyallup-station"
+    ]
+  },
+  "stationAliases": {
+    "id:ct:2861": "everett-station",
+    "id:ct:2345": "everett-station",
+    "id:ct:2347": "everett-station",
+    "id:ct:2867": "south-everett-fwy",
+    "id:ct:2868": "south-everett-fwy",
+    "id:ct:2869": "south-everett-fwy",
+    "id:ct:2131": "ash-way-pr",
+    "id:ct:2162": "ash-way-pr",
+    "id:ct:2163": "ash-way-pr",
+    "id:ct:2118": "lynnwood-city-center",
+    "id:ct:2114": "lynnwood-city-center",
+    "id:ct:2422": "lynnwood-city-center",
+    "id:ct:2543": "lynnwood-city-center",
+    "id:ct:2431": "alderwood-mall",
+    "id:ct:1303": "alderwood-mall",
+    "id:ct:814": "alderwood-mall",
+    "id:ct:1305": "alderwood-mall",
+    "id:ct:2132": "canyon-park-pr",
+    "id:ct:2229": "uw-bothell",
+    "id:metro:76305": "uw-bothell",
+    "id:ct:1399": "bothell-pr",
+    "id:ct:2151": "brickyard-fwy",
+    "id:ct:2150": "brickyard-fwy",
+    "id:ct:2851": "totem-lake-fwy",
+    "id:ct:2850": "totem-lake-fwy",
+    "id:ct:355": "bellevue-tc",
+    "id:ct:2860": "bellevue-tc",
+    "id:metro:69021": "bellevue-tc",
+    "id:metro:68001": "bellevue-tc",
+    "id:metro:68007": "bellevue-tc",
+    "id:metro:68003": "bellevue-tc",
+    "id:metro:68005": "bellevue-tc",
+    "id:metro:68006": "bellevue-tc",
+    "id:pierce:1245": "bellevue-tc",
+    "id:pierce:1564": "bellevue-tc",
+    "id:ct:2856": "ne-10th-102nd",
+    "id:ct:2914": "ne-10th-102nd",
+    "id:metro:81303": "shoreline-south",
+    "id:metro:76372": "kenmore-pr",
+    "id:metro:76880": "kenmore-pr",
+    "id:metro:75995": "woodinville-pr",
+    "id:metro:75992": "woodinville-pr",
+    "id:metro:21765": "sodo-busway",
+    "id:metro:21850": "sodo-busway",
+    "id:pierce:2147": "sodo-busway",
+    "id:pierce:2148": "sodo-busway",
+    "id:ct:3306": "sodo-busway",
+    "id:metro:620": "jackson-4th",
+    "id:metro:619": "jackson-4th",
+    "id:metro:1471": "jackson-4th",
+    "id:ct:640": "jackson-4th",
+    "id:ct:2706": "jackson-4th",
+    "id:pierce:483": "jackson-4th",
+    "id:pierce:1224": "jackson-4th",
+    "id:pierce:2483": "jackson-4th",
+    "id:metro:940": "stewart-9th",
+    "id:metro:950": "stewart-9th",
+    "id:metro:905": "stewart-9th",
+    "id:ct:1909": "stewart-9th",
+    "id:ct:1908": "stewart-9th",
+    "id:pierce:1244": "stewart-9th",
+    "id:pierce:1699": "stewart-9th",
+    "id:pierce:1984": "stewart-9th",
+    "id:metro:71348": "evergreen-point",
+    "id:metro:71355": "evergreen-point",
+    "id:metro:73227": "redmond-tc",
+    "id:metro:71951": "redmond-tc",
+    "id:metro:71960": "redmond-tc",
+    "id:metro:71954": "redmond-tc",
+    "id:metro:81755": "bear-creek-pr",
+    "id:metro:64545": "issaquah-highlands-pr",
+    "id:metro:64566": "issaquah-highlands-pr",
+    "id:metro:64579": "issaquah-tc",
+    "id:metro:64555": "issaquah-tc",
+    "id:metro:84263": "south-bellevue",
+    "id:metro:84292": "south-bellevue",
+    "id:pierce:2443": "federal-way",
+    "id:pierce:2438": "federal-way",
+    "id:pierce:2439": "federal-way",
+    "id:pierce:2442": "federal-way",
+    "id:pierce:2473": "federal-way",
+    "id:pierce:1515": "tacoma-dome",
+    "id:pierce:1819": "tacoma-dome",
+    "id:pierce:1821": "tacoma-dome",
+    "id:pierce:1701": "tacoma-dome",
+    "id:pierce:1778": "commerce-st",
+    "id:pierce:1780": "commerce-st",
+    "id:pierce:1863": "sr-512-pr",
+    "id:pierce:1865": "sr-512-pr",
+    "id:pierce:1953": "sr-512-pr",
+    "id:pierce:1866": "sr-512-pr",
+    "id:pierce:211": "lakewood-station",
+    "id:pierce:212": "lakewood-station",
+    "id:pierce:776": "auburn-station",
+    "id:pierce:1770": "auburn-station",
+    "id:metro:57774": "auburn-station",
+    "id:metro:57776": "auburn-station",
+    "id:pierce:1655": "sumner-station",
+    "id:pierce:1869": "sumner-station",
+    "id:pierce:1870": "sumner-station",
+    "id:pierce:1868": "puyallup-station",
+    "South Everett Fwy Station": "south-everett-fwy"
+  },
+  "badges": [
+    {
+      "line": "512",
+      "num": "512",
+      "x": 806,
+      "y": 174,
+      "color": "#2B376E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "535",
+      "num": "535",
+      "x": 914,
+      "y": 1208,
+      "color": "#2B376E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "522",
+      "num": "522",
+      "x": 748,
+      "y": 814,
+      "color": "#2B376E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "545",
+      "num": "545",
+      "x": 940,
+      "y": 1148,
+      "color": "#2B376E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "556",
+      "num": "556",
+      "x": 1042,
+      "y": 1534,
+      "color": "#2B376E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "574",
+      "num": "574",
+      "x": 456,
+      "y": 1996,
+      "color": "#2B376E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "594",
+      "num": "594",
+      "x": 486,
+      "y": 1662,
+      "color": "#2B376E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "578",
+      "num": "578",
+      "x": 634,
+      "y": 1592,
+      "color": "#2B376E",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1500,
+      "minY": 0,
+      "maxY": 2700
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.5,
+    "refLonEast": -122.0,
+    "refXWest": 149,
+    "refXEast": 1299,
+    "refLatNorth": 47.98,
+    "refLatSouth": 47.15,
+    "refYNorth": 257,
+    "refYSouth": 2433
+  },
+  "stationIndex": [
+    {
+      "id": "jackson-4th",
+      "schematicId": "jackson-4th",
+      "name": "4th Ave S & S Jackson St",
+      "lat": 47.598591,
+      "lon": -122.327766,
+      "lines": ["545", "578", "594"],
+      "platformIds": [
+        "ct:2706",
+        "ct:640",
+        "metro:1471",
+        "metro:619",
+        "metro:620",
+        "pierce:1224",
+        "pierce:2483",
+        "pierce:483"
+      ],
+      "departureRouteIds": [
+        "ct:510",
+        "ct:512",
+        "metro:100236",
+        "metro:102767",
+        "pierce:577",
+        "pierce:578",
+        "pierce:590",
+        "pierce:592",
+        "pierce:594",
+        "pierce:595",
+        "pierce:597"
+      ]
+    },
+    {
+      "id": "alderwood-mall",
+      "schematicId": "alderwood-mall",
+      "name": "Alderwood Mall",
+      "lat": 47.83073,
+      "lon": -122.26868,
+      "lines": ["535"],
+      "platformIds": ["ct:1303", "ct:1305", "ct:2431", "ct:814"],
+      "departureRouteIds": ["ct:535"]
+    },
+    {
+      "id": "ct:awypr",
+      "schematicId": "ash-way-pr",
+      "name": "Ash Way Park & Ride",
+      "lat": 47.852744,
+      "lon": -122.258759,
+      "lines": ["512"],
+      "platformIds": ["ct:2131", "ct:2162", "ct:2163"],
+      "departureRouteIds": ["ct:512", "ct:513", "ct:532"]
+    },
+    {
+      "id": "auburn-station",
+      "schematicId": "auburn-station",
+      "name": "Auburn Station",
+      "lat": 47.3057899,
+      "lon": -122.232079,
+      "lines": ["578"],
+      "platformIds": ["metro:57774", "metro:57776", "pierce:1770", "pierce:776"],
+      "departureRouteIds": ["metro:102734", "pierce:578"]
+    },
+    {
+      "id": "metro:81755",
+      "schematicId": "bear-creek-pr",
+      "name": "Bear Creek Park & Ride",
+      "lat": 47.6736107,
+      "lon": -122.10096,
+      "lines": ["545"],
+      "platformIds": ["metro:81755"],
+      "departureRouteIds": ["metro:100236"]
+    },
+    {
+      "id": "bellevue-tc",
+      "schematicId": "bellevue-tc",
+      "name": "Bellevue Transit Center",
+      "lat": 47.615541,
+      "lon": -122.193674,
+      "lines": ["535", "556"],
+      "platformIds": [
+        "ct:2860",
+        "ct:355",
+        "metro:68001",
+        "metro:68003",
+        "metro:68005",
+        "metro:68006",
+        "metro:68007",
+        "metro:69021",
+        "pierce:1245",
+        "pierce:1564"
+      ],
+      "departureRouteIds": [
+        "ct:532",
+        "ct:535",
+        "metro:100451",
+        "metro:102734",
+        "metro:102767",
+        "pierce:560"
+      ]
+    },
+    {
+      "id": "ct:botpr",
+      "schematicId": "bothell-pr",
+      "name": "Bothell Park & Ride",
+      "lat": 47.758837,
+      "lon": -122.19911,
+      "lines": ["535"],
+      "platformIds": ["ct:1399"],
+      "departureRouteIds": ["ct:535"]
+    },
+    {
+      "id": "brickyard-fwy",
+      "schematicId": "brickyard-fwy",
+      "name": "Brickyard Freeway Station",
+      "lat": 47.743897,
+      "lon": -122.186271,
+      "lines": ["535"],
+      "platformIds": ["ct:2150", "ct:2151"],
+      "departureRouteIds": ["ct:535"]
+    },
+    {
+      "id": "ct:cpkpr",
+      "schematicId": "canyon-park-pr",
+      "name": "Canyon Park Park & Ride",
+      "lat": 47.793737,
+      "lon": -122.211773,
+      "lines": ["535"],
+      "platformIds": ["ct:2132"],
+      "departureRouteIds": ["ct:532", "ct:535"]
+    },
+    {
+      "id": "commerce-st",
+      "schematicId": "commerce-st",
+      "name": "Commerce St Station",
+      "lat": 47.253471,
+      "lon": -122.439505,
+      "lines": ["594"],
+      "platformIds": ["pierce:1778", "pierce:1780"],
+      "departureRouteIds": ["pierce:590", "pierce:594"]
+    },
+    {
+      "id": "ct:evtst",
+      "schematicId": "everett-station",
+      "name": "Everett Station",
+      "lat": 47.97451,
+      "lon": -122.197388,
+      "lines": ["512"],
+      "platformIds": ["ct:2345", "ct:2347", "ct:2367", "ct:2861", "ct:3219"],
+      "departureRouteIds": ["ct:510", "ct:512", "ct:532"]
+    },
+    {
+      "id": "federal-way",
+      "schematicId": "federal-way",
+      "name": "Federal Way Downtown Station",
+      "lat": 47.316609,
+      "lon": -122.303873,
+      "lines": ["574", "578"],
+      "platformIds": ["pierce:2438", "pierce:2439", "pierce:2442", "pierce:2443", "pierce:2473"],
+      "departureRouteIds": ["pierce:574", "pierce:577", "pierce:578", "pierce:597"]
+    },
+    {
+      "id": "issaquah-highlands-pr",
+      "schematicId": "issaquah-highlands-pr",
+      "name": "Issaquah Highlands Park & Ride",
+      "lat": 47.5459557,
+      "lon": -122.020042,
+      "lines": ["556"],
+      "platformIds": ["metro:64545", "metro:64566"],
+      "departureRouteIds": ["metro:100451"]
+    },
+    {
+      "id": "issaquah-tc",
+      "schematicId": "issaquah-tc",
+      "name": "Issaquah Transit Center",
+      "lat": 47.5422783,
+      "lon": -122.062302,
+      "lines": ["556"],
+      "platformIds": ["metro:64555", "metro:64579"],
+      "departureRouteIds": ["metro:100451"]
+    },
+    {
+      "id": "kenmore-pr",
+      "schematicId": "kenmore-pr",
+      "name": "Kenmore Park & Ride",
+      "lat": 47.7571831,
+      "lon": -122.241859,
+      "lines": ["522"],
+      "platformIds": ["metro:76372", "metro:76880"],
+      "departureRouteIds": ["metro:100232"]
+    },
+    {
+      "id": "lakewood-station",
+      "schematicId": "lakewood-station",
+      "name": "Lakewood Station",
+      "lat": 47.153166,
+      "lon": -122.498767,
+      "lines": ["574", "594"],
+      "platformIds": ["pierce:211", "pierce:212"],
+      "departureRouteIds": ["pierce:574", "pierce:592", "pierce:594", "pierce:597"]
+    },
+    {
+      "id": "ct:lccst",
+      "schematicId": "lynnwood-city-center",
+      "name": "Lynnwood City Center Station",
+      "lat": 47.815992,
+      "lon": -122.296425,
+      "lines": ["512", "535"],
+      "platformIds": ["ct:2114", "ct:2118", "ct:2422", "ct:2543"],
+      "departureRouteIds": ["ct:512", "ct:513", "ct:535"]
+    },
+    {
+      "id": "ne-10th-102nd",
+      "schematicId": "ne-10th-102nd",
+      "name": "NE 10th St & 102nd Ave NE",
+      "lat": 47.619172,
+      "lon": -122.20488,
+      "lines": ["535"],
+      "platformIds": ["ct:2856", "ct:2914"],
+      "departureRouteIds": ["ct:532", "ct:535"]
+    },
+    {
+      "id": "pierce:1868",
+      "schematicId": "puyallup-station",
+      "name": "Puyallup Station",
+      "lat": 47.192952,
+      "lon": -122.296851,
+      "lines": ["578"],
+      "platformIds": ["pierce:1868"],
+      "departureRouteIds": ["pierce:578"]
+    },
+    {
+      "id": "redmond-tc",
+      "schematicId": "redmond-tc",
+      "name": "Redmond Transit Center",
+      "lat": 47.6765976,
+      "lon": -122.123665,
+      "lines": ["545"],
+      "platformIds": ["metro:71951", "metro:71954", "metro:71960", "metro:73227"],
+      "departureRouteIds": ["metro:100236", "metro:100511"]
+    },
+    {
+      "id": "metro:81303",
+      "schematicId": "shoreline-south",
+      "name": "Shoreline South/148th Station",
+      "lat": 47.7357445,
+      "lon": -122.324867,
+      "lines": ["522"],
+      "platformIds": ["metro:81303"],
+      "departureRouteIds": ["metro:100232"]
+    },
+    {
+      "id": "sodo-busway",
+      "schematicId": "sodo-busway",
+      "name": "SODO Busway & Royal Brougham",
+      "lat": 47.59215,
+      "lon": -122.327408,
+      "lines": ["545", "594"],
+      "platformIds": ["ct:3306", "metro:21765", "metro:21850", "pierce:2147", "pierce:2148"],
+      "departureRouteIds": [
+        "ct:512",
+        "metro:100236",
+        "pierce:590",
+        "pierce:594",
+        "pierce:595",
+        "pierce:597"
+      ]
+    },
+    {
+      "id": "south-bellevue",
+      "schematicId": "south-bellevue",
+      "name": "South Bellevue Station",
+      "lat": 47.5867043,
+      "lon": -122.190422,
+      "lines": ["556"],
+      "platformIds": ["metro:84263", "metro:84292"],
+      "departureRouteIds": ["metro:100451", "metro:102767"]
+    },
+    {
+      "id": "ct:sefs",
+      "schematicId": "south-everett-fwy",
+      "name": "South Everett Freeway Station",
+      "lat": 47.8993,
+      "lon": -122.21423,
+      "lines": ["512"],
+      "platformIds": ["ct:2867", "ct:2868", "ct:2869"],
+      "departureRouteIds": ["ct:510", "ct:512", "ct:532"]
+    },
+    {
+      "id": "sr-512-pr",
+      "schematicId": "sr-512-pr",
+      "name": "SR 512 Park & Ride",
+      "lat": 47.160824,
+      "lon": -122.483255,
+      "lines": ["574", "594"],
+      "platformIds": ["pierce:1863", "pierce:1865", "pierce:1866", "pierce:1953"],
+      "departureRouteIds": ["pierce:574", "pierce:592", "pierce:594", "pierce:597"]
+    },
+    {
+      "id": "evergreen-point",
+      "schematicId": "evergreen-point",
+      "name": "SR 520 & Evergreen Point Rd",
+      "lat": 47.6368103,
+      "lon": -122.236595,
+      "lines": ["545"],
+      "platformIds": ["metro:71348", "metro:71355"],
+      "departureRouteIds": ["metro:100236", "metro:100511"]
+    },
+    {
+      "id": "stewart-9th",
+      "schematicId": "stewart-9th",
+      "name": "Stewart St & 9th Ave",
+      "lat": 47.614556,
+      "lon": -122.335971,
+      "lines": ["545", "578", "594"],
+      "platformIds": [
+        "ct:1908",
+        "ct:1909",
+        "metro:905",
+        "metro:940",
+        "metro:950",
+        "pierce:1244",
+        "pierce:1699",
+        "pierce:1984"
+      ],
+      "departureRouteIds": [
+        "ct:510",
+        "metro:100236",
+        "pierce:577",
+        "pierce:578",
+        "pierce:590",
+        "pierce:592",
+        "pierce:594",
+        "pierce:595"
+      ]
+    },
+    {
+      "id": "sumner-station",
+      "schematicId": "sumner-station",
+      "name": "Sumner Station",
+      "lat": 47.201767,
+      "lon": -122.244198,
+      "lines": ["578"],
+      "platformIds": ["pierce:1655", "pierce:1869", "pierce:1870"],
+      "departureRouteIds": ["pierce:578", "pierce:596"]
+    },
+    {
+      "id": "tacoma-dome",
+      "schematicId": "tacoma-dome",
+      "name": "Tacoma Dome Station",
+      "lat": 47.240919,
+      "lon": -122.426177,
+      "lines": ["574", "594"],
+      "platformIds": ["pierce:1515", "pierce:1701", "pierce:1819", "pierce:1821"],
+      "departureRouteIds": ["pierce:574", "pierce:590", "pierce:594", "pierce:595", "pierce:597"]
+    },
+    {
+      "id": "totem-lake-fwy",
+      "schematicId": "totem-lake-fwy",
+      "name": "Totem Lake Freeway Station",
+      "lat": 47.715427,
+      "lon": -122.185541,
+      "lines": ["535"],
+      "platformIds": ["ct:2850", "ct:2851"],
+      "departureRouteIds": ["ct:532", "ct:535"]
+    },
+    {
+      "id": "uw-bothell",
+      "schematicId": "uw-bothell",
+      "name": "UW Bothell & Cascadia College",
+      "lat": 47.761773,
+      "lon": -122.192425,
+      "lines": ["522", "535"],
+      "platformIds": ["ct:2229", "metro:76305"],
+      "departureRouteIds": ["ct:535", "metro:100232"]
+    },
+    {
+      "id": "woodinville-pr",
+      "schematicId": "woodinville-pr",
+      "name": "Woodinville Park & Ride",
+      "lat": 47.757122,
+      "lon": -122.151436,
+      "lines": ["522"],
+      "platformIds": ["metro:75992", "metro:75995"],
+      "departureRouteIds": ["metro:100232"]
+    }
+  ]
+}

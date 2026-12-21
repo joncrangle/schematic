@@ -79,6 +79,60 @@ describe("station trip decoder", () => {
   });
 });
 
+describe("a departure earlier than its own arrival", () => {
+  // A feed that stamps the last second of the previous day beside a valid future arrival.
+  const READ_AT = 1_700_000_000;
+  const PLACEHOLDER = 1_699_999_999;
+  const ARRIVAL = READ_AT + 600;
+  const decoders = {
+    "station boards": (bytes: Uint8Array) =>
+      decodeStationTripUpdates(bytes).map((arrival) => arrival.predictedTime),
+    "route boards": (bytes: Uint8Array) =>
+      decodeGtfsRealtimeSync(bytes).tripUpdates.map((update) => update.predictedTime),
+  };
+
+  describe.each(Object.entries(decoders))("on %s", (_name, predicted) => {
+    it.each([
+      ["a placeholder in the past", PLACEHOLDER, ARRIVAL],
+      ["a placeholder before a later arrival", ARRIVAL - 1, ARRIVAL],
+      ["a departure after the dwell", ARRIVAL + 30, ARRIVAL + 30],
+      ["a departure equal to the arrival", ARRIVAL, ARRIVAL],
+    ])("reads %s", (_case, departureTimeSec, expectedSec) => {
+      const bytes = encodeFeed(READ_AT, [
+        encodeSubwayTripUpdateEntity({
+          entityId: "trip-1",
+          routeId: "577",
+          stopId: "1224",
+          arrivalTimeSec: ARRIVAL,
+          departureTimeSec,
+        }),
+      ]);
+
+      expect(predicted(bytes)).toEqual([expectedSec * 1000]);
+    });
+
+    it("keeps every call of a trip, whichever of its calls carry a placeholder", () => {
+      const bytes = encodeFeed(READ_AT, [
+        encodeSubwayTripUpdateEntity({
+          entityId: "trip-1",
+          routeId: "577",
+          stopId: "1224",
+          arrivalTimeSec: ARRIVAL,
+          departureTimeSec: PLACEHOLDER,
+        }),
+        encodeSubwayTripUpdateEntity({
+          entityId: "trip-2",
+          routeId: "577",
+          stopId: "1225",
+          arrivalTimeSec: ARRIVAL + 120,
+        }),
+      ]);
+
+      expect(predicted(bytes)).toEqual([ARRIVAL * 1000, (ARRIVAL + 120) * 1000]);
+    });
+  });
+});
+
 describe("stop ID overrides", () => {
   const bytes = encodeFeed(1_700_000_000, [
     encodeSubwayTripUpdateEntity({
