@@ -6,15 +6,28 @@ import { normalizeVendorJsonAlerts } from "~/infrastructure/realtime/vendorJsonA
 import { decodeGenericJsonAlertFeed } from "~/infrastructure/realtime/genericJsonAlertDecoder";
 import contract from "../fixtures/vendor-json/contract.json";
 
+/** A case's `routeIds`, which the JSON import types as a union with its absence. */
+const declared = (ids?: object) => ids as Readonly<Record<string, string | null>> | undefined;
+
 describe("vendor JSON advisory contracts", () => {
-  it.each(contract.valid)("normalizes $name", ({ parser, payload, expected }) => {
+  it.each(contract.valid)("normalizes $name", ({ parser, payload, expected, routeIds }) => {
     expect(
-      normalizeVendorJsonAlerts(payload, Schema.decodeUnknownSync(JsonAlertParserSchema)(parser)),
+      normalizeVendorJsonAlerts(
+        payload,
+        Schema.decodeUnknownSync(JsonAlertParserSchema)(parser),
+        undefined,
+        declared(routeIds),
+      ),
     ).toEqual(expected);
   });
-  it.each(contract.invalid)("rejects $name", ({ parser, payload }) => {
+  it.each(contract.invalid)("rejects $name", ({ parser, payload, routeIds }) => {
     expect(() =>
-      normalizeVendorJsonAlerts(payload, Schema.decodeUnknownSync(JsonAlertParserSchema)(parser)),
+      normalizeVendorJsonAlerts(
+        payload,
+        Schema.decodeUnknownSync(JsonAlertParserSchema)(parser),
+        undefined,
+        declared(routeIds),
+      ),
     ).toThrow();
   });
   it("keeps rendered closures at stops and cancellations at trips through interpretation", async () => {

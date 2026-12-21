@@ -282,7 +282,10 @@ vehicle documents, where each row states both ids. A notice whose every
 entity is `null` is not about this feed and is dropped. An id the map lacks, or
 an entity naming no route, covers the whole operator, so a new route never goes
 unseen. A successful empty list is a quiet board; anything else fails the
-source. There is no daemon twin, so a Workers egress block cannot be relayed.
+source. The alert daemon's `etransit-service-alerts` parser reads the same
+document with the same `routeIds` map, which must match the manifest's, and
+forwards it intact for Core to decode. Both implementations run the cases in
+`tests/fixtures/vendor-json/contract.json`.
 
 ## CMS collapsible notices
 

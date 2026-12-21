@@ -2646,6 +2646,924 @@
         ],
         "partial": false
       }
+    },
+    {
+      "name": "eTransit notice maps its route settings to static routes",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              },
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 5
+              },
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "DETOUR",
+            "category": "Construction",
+            "severity": "INFO",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "routes": ["R4", "R9"],
+            "targets": []
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "eTransit notice keeps the stops it names beside its routes",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": "S1",
+                "gtfsRouteId": null,
+                "globalRouteSettingId": null
+              },
+              {
+                "gtfsStopId": " 77 ",
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              },
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": 12,
+                "globalRouteSettingId": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "DETOUR",
+            "category": "Construction",
+            "severity": "INFO",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "routes": ["R4", "12"],
+            "targets": [
+              {
+                "stopId": "S1"
+              },
+              {
+                "stopId": "77"
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "eTransit setting the feed does not declare covers the whole operator",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              },
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 99
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "DETOUR",
+            "category": "Construction",
+            "severity": "INFO",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "eTransit notice naming no entity covers the whole operator",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": []
+          },
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": null
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "DETOUR",
+            "category": "Construction",
+            "severity": "INFO",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "DETOUR",
+            "category": "Construction",
+            "severity": "INFO",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "eTransit notice for routes outside the feed is dropped before its period is read",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "not a date",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 8
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [],
+        "partial": false
+      }
+    },
+    {
+      "name": "eTransit notice naming a foreign route and a local one is kept",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 8
+              },
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 5
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "DETOUR",
+            "category": "Construction",
+            "severity": "INFO",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "routes": ["R9"],
+            "targets": []
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "eTransit notice naming a foreign route and a stop is kept",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": "S9",
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 8
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "DETOUR",
+            "category": "Construction",
+            "severity": "INFO",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "routes": [],
+            "targets": [
+              {
+                "stopId": "S9"
+              }
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "eTransit open period, unknown effect and unstated severity",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "  ",
+            "effectId": 99,
+            "severity": 0,
+            "activePeriodStart": null,
+            "activePeriodEnd": "",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "UNKNOWN_EFFECT",
+            "routes": ["R4"],
+            "targets": [],
+            "activePeriod": {}
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "eTransit period ends through its last day only at midnight",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-31T23:30:00",
+            "activePeriodEnd": "2027-01-31T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          },
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": " 2026-02-28T08:00:00 ",
+            "activePeriodEnd": "2026-02-28T17:45:30",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "DETOUR",
+            "category": "Construction",
+            "severity": "INFO",
+            "activePeriod": {
+              "start": "2026-12-31T23:30:00.000Z",
+              "end": "2027-02-01T00:00:00.000Z"
+            },
+            "routes": ["R4"],
+            "targets": []
+          },
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "DETOUR",
+            "category": "Construction",
+            "severity": "INFO",
+            "activePeriod": {
+              "start": "2026-02-28T08:00:00.000Z",
+              "end": "2026-02-28T17:45:30.000Z"
+            },
+            "routes": ["R4"],
+            "targets": []
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "eTransit text falls back and trims like JavaScript",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": null,
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "\u3000Detour on Main\u3000",
+            "headerText": "\u00a0\ufeff  ",
+            "fullDescriptionText": "",
+            "moreInfoUrl": "  ",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          },
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Same",
+            "fullDescriptionText": "Same",
+            "moreInfoUrl": "https://sample.test/x",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          },
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "\u0085Edge",
+            "fullDescriptionText": "Edge",
+            "moreInfoUrl": null,
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Detour on Main",
+            "description": "Detour on Main",
+            "effect": "DETOUR",
+            "severity": "INFO",
+            "routes": ["R4"],
+            "targets": [],
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            }
+          },
+          {
+            "title": "Same",
+            "description": "https://sample.test/x",
+            "effect": "DETOUR",
+            "category": "Construction",
+            "severity": "INFO",
+            "routes": ["R4"],
+            "targets": [],
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            }
+          },
+          {
+            "title": "\u0085Edge",
+            "description": "Edge",
+            "effect": "DETOUR",
+            "category": "Construction",
+            "severity": "INFO",
+            "routes": ["R4"],
+            "targets": [],
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            }
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "eTransit effects and severities follow GTFS-RT numbering",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 1,
+            "severity": 1,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          },
+          {
+            "causeText": "Construction",
+            "effectId": 2,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          },
+          {
+            "causeText": "Construction",
+            "effectId": 3,
+            "severity": 3,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          },
+          {
+            "causeText": "Construction",
+            "effectId": 11,
+            "severity": 4,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          },
+          {
+            "causeText": "Construction",
+            "effectId": 12,
+            "severity": 5,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          },
+          {
+            "causeText": "Construction",
+            "effectId": -1,
+            "severity": -1,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "NO_SERVICE",
+            "category": "Construction",
+            "severity": "UNKNOWN_SEVERITY",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "routes": ["R4"],
+            "targets": []
+          },
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "REDUCED_SERVICE",
+            "category": "Construction",
+            "severity": "INFO",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "routes": ["R4"],
+            "targets": []
+          },
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "SIGNIFICANT_DELAYS",
+            "category": "Construction",
+            "severity": "WARNING",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "routes": ["R4"],
+            "targets": []
+          },
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "ACCESSIBILITY_ISSUE",
+            "category": "Construction",
+            "severity": "SEVERE",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "routes": ["R4"],
+            "targets": []
+          },
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "UNKNOWN_EFFECT",
+            "category": "Construction",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "routes": ["R4"],
+            "targets": []
+          },
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "UNKNOWN_EFFECT",
+            "category": "Construction",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "routes": ["R4"],
+            "targets": []
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "eTransit empty list is a quiet board",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": []
+      },
+      "expected": {
+        "alerts": [],
+        "partial": false
+      }
+    },
+    {
+      "name": "eTransit without a route table covers the whole operator",
+      "parser": "etransit-service-alerts",
+      "routeIds": {},
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Bridge reroute",
+            "description": "Route 4 will reroute.\nhttps://sample.test/bridge",
+            "effect": "DETOUR",
+            "category": "Construction",
+            "severity": "INFO",
+            "activePeriod": {
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2027-01-11T00:00:00.000Z"
+            },
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
     }
   ],
   "invalid": [
@@ -3607,6 +4525,427 @@
           "active_period": []
         }
       ]
+    },
+    {
+      "name": "eTransit failure envelope is not a quiet board",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": false,
+        "error": "down",
+        "result": []
+      }
+    },
+    {
+      "name": "eTransit envelope without a result",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true
+      }
+    },
+    {
+      "name": "eTransit result that is not a list",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "result": {}
+      }
+    },
+    {
+      "name": "eTransit notice that is not an object",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": ["closed"]
+      }
+    },
+    {
+      "name": "eTransit notice without its entity list",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge"
+          }
+        ]
+      }
+    },
+    {
+      "name": "eTransit notice with no readable text",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "\u00a0",
+            "headerText": " ",
+            "fullDescriptionText": null,
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "eTransit period that is not a wall-clock stamp",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "eTransit period on a day that does not exist",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2026-02-30T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "eTransit period with an hour that does not exist",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T24:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "eTransit effect that is not an integer",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 1.5,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "eTransit severity that is text",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": "2",
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "eTransit text that is a number",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": 7,
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "eTransit entity that is not an object",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [3]
+          }
+        ]
+      }
+    },
+    {
+      "name": "eTransit stop id that is a flag",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": true,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "eTransit unreadable notice beside a foreign one",
+      "parser": "etransit-service-alerts",
+      "routeIds": {
+        "3": "R4",
+        "5": "R9",
+        "8": null
+      },
+      "payload": {
+        "success": true,
+        "error": null,
+        "result": [
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": "Short text",
+            "headerText": "Bridge reroute",
+            "fullDescriptionText": "Route 4 will reroute.",
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 8
+              }
+            ]
+          },
+          {
+            "causeText": "Construction",
+            "effectId": 4,
+            "severity": 2,
+            "activePeriodStart": "2026-12-01T00:00:00",
+            "activePeriodEnd": "2027-01-10T00:00:00",
+            "activePeriodDescription": null,
+            "headerText": null,
+            "fullDescriptionText": null,
+            "moreInfoUrl": "https://sample.test/bridge",
+            "effectedEntities": [
+              {
+                "gtfsStopId": null,
+                "gtfsRouteId": null,
+                "globalRouteSettingId": 3
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

@@ -135,6 +135,7 @@ pub fn spawn_pollers(
             | registry::ConfiguredParser::InfoPointPublicMessages { .. }
             | registry::ConfiguredParser::ConnexionzServiceAlerts { .. }
             | registry::ConfiguredParser::VendorJson { .. }
+            | registry::ConfiguredParser::EtransitServiceAlerts { .. }
             | registry::ConfiguredParser::AnyRideMessages(_) => EndpointFormat::Json,
         };
         let handle = FeedHandle {
@@ -394,6 +395,16 @@ fn scrape_configured_feed(
                     &feed.upstream_url,
                     parser,
                     body.as_ref(),
+                )
+                .await
+            }
+            registry::ConfiguredParser::EtransitServiceAlerts { route_ids } => {
+                crate::parsers::vendor_json::scrape_routed(
+                    &client,
+                    &feed.upstream_url,
+                    "etransit-service-alerts",
+                    None,
+                    route_ids,
                 )
                 .await
             }
