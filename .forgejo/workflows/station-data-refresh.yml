@@ -1,10 +1,11 @@
 name: Apply station data for feeds that took effect
 
 # The nightly run lands before midnight in the Americas, after a whole service
-# day on a feed that took effect that morning; this run applies it at the start.
+# day on a feed that took effect that morning. These runs apply a pending feed
+# near 03:00 local time: 08:00 UTC in the east, 11:00 UTC in the west.
 on:
   schedule:
-    - cron: "0 8 * * *"
+    - cron: "0 8,11 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -68,11 +69,13 @@ jobs:
           rm -rf "$station_data"
           mkdir -p "$station_data"
           echo "STATION_DATA=$station_data" >> "$GITHUB_ENV"
+          # Two mornings at 10,000 and the nightly 40,000 keep a UTC day at 60,000 writes.
           status=0
           bun scripts/refresh-schedule-assets.ts \
             --d1-config="$config_dir/wrangler.json" \
             --station-data="$station_data" \
-            --station-data-only || status=$?
+            --station-data-only \
+            --d1-budget=10000 || status=$?
           if [ "$status" -eq 3 ]; then
             echo "HELD_BACK=true" >> "$GITHUB_ENV"
           elif [ "$status" -ne 0 ]; then

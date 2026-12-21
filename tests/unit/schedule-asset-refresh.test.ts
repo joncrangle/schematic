@@ -55,13 +55,24 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
+/** D1 already holds every feed these cases serve. */
+const applied: StationDataRefresher = {
+  owns: () => true,
+  prepare: async () => ({ status: "current" }),
+};
+
 /** Serves each agency the given archive; an agency without one is unreachable. */
-const refresh = (archives: Record<string, Uint8Array>, stationData?: StationDataRefresher) =>
+const refresh = (
+  archives: Record<string, Uint8Array>,
+  stationData: StationDataRefresher = applied,
+  options: { stationDataOnly?: boolean } = {},
+) =>
   refreshScheduleAssets({
     root,
     providers,
     now: NOW,
     stationData,
+    ...options,
     fetchArchives: async (config) => {
       const archive = archives[config.id];
       if (!archive) throw new Error("HTTP 503");
@@ -199,7 +210,7 @@ it.each([
   // The oversized feeds are megabytes, which takes a loaded runner past the default timeout.
 }, 30_000);
 
-describe("station data for an agency the topology refresh skips", () => {
+describe("station data", () => {
   const stationFile = () => join(root, "station.json");
   const owning = (decision: () => StationDataDecision): StationDataRefresher => ({
     owns: (candidate) => candidate.manifest.id === "timetabled",
@@ -231,6 +242,35 @@ describe("station data for an agency the topology refresh skips", () => {
     expect(formatRefreshSummary(result).join("\n")).toContain(
       "timetabled: takes effect 2026-12-21; current last service date 2026-12-20 (Static GTFS calendar ends soon",
     );
+  });
+
+  it("keeps the committed assets of a feed in effect deferred by the D1 budget, without failing", async () => {
+    await refresh(both("20261220"));
+    const before = committed("timetabled");
+
+    const result = await refresh(
+      { timetabled: changedFeed(), identified: feed("20261220") },
+      owning(() => ({ status: "deferred", reason: "D1 write of 900 rows does not fit" })),
+    );
+
+    expect(committed("timetabled")).toEqual(before);
+    expect(refreshExitCode(result)).toBe(0);
+    expect(formatRefreshSummary(result).join("\n")).toContain(
+      "timetabled: D1 write of 900 rows does not fit",
+    );
+  });
+
+  it("refreshes only agencies with a due pending feed in a morning run", async () => {
+    const prepare = vi.fn(async () => ({ status: "current" }) as const);
+
+    const result = await refresh(
+      both("20261220"),
+      { owns: () => true, due: (candidate) => candidate.manifest.id === "timetabled", prepare },
+      { stationDataOnly: true },
+    );
+
+    expect(result.agencies.map((a) => a.agencyId)).toEqual(["timetabled"]);
+    expect(prepare).toHaveBeenCalledOnce();
   });
 
   it("reports a failed D1 read by its redacted reason only", async () => {

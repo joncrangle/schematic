@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -13,6 +13,8 @@ import {
   mergeInterchangeChanges,
   PLAN_FILE,
   STATION_DATA_CATALOG,
+  STATION_DATA_MAX_WRITES,
+  type StationDataStore,
 } from "../../scripts/lib/station-data-refresh";
 import { makeTestProvider } from "../helpers/agency-fixtures";
 import { gtfsZip } from "../helpers/gtfsArchive";
@@ -120,18 +122,32 @@ describe("createStationDataRefresher", () => {
       JSON.stringify({ agencies: { "feed-applied": { feedHash, lastServiceDate: "20261219" } } }),
     );
   };
-  const prepare = async (now: string, store: Partial<SeedSyncStore> = {}) => {
-    const archives = [Buffer.from(archive)];
-    const refresher = createStationDataRefresher({
+  type Options = Partial<Parameters<typeof createStationDataRefresher>[0]>;
+  const refresherFor = (store: Partial<StationDataStore> = {}, options: Options = {}) =>
+    createStationDataRefresher({
       root,
       workDir: join(root, "work"),
       store: () =>
         ({
           hasTopology: async () => true,
           readMeta: async () => ({ feedHash: "applied", tableHashes: {} }),
+          readTable: async () => [],
           ...store,
-        }) as SeedSyncStore,
+        }) as StationDataStore,
+      // Unit tests have no bun:sqlite; D1 receives the projection's rows.
+      project: async (_config, _archives, _path, topology) =>
+        Object.entries(topology).map(([table, rows]) => ({
+          table,
+          rows: (rows as SeedRow[]).map((row) => ({ ...row, agency_id: config.id })),
+        })),
+      ...options,
     });
+  const prepare = async (
+    now: string,
+    store: Partial<StationDataStore> = {},
+    refresher = refresherFor(store),
+  ) => {
+    const archives = [Buffer.from(archive)];
     return refresher.prepare({
       provider,
       config,
@@ -176,8 +192,51 @@ describe("createStationDataRefresher", () => {
 
   it("refuses to bootstrap an agency D1 has never stored", async () => {
     await expect(
-      prepare("2026-12-21T12:00:00Z", { hasTopology: async () => false }),
+      prepare("2026-12-21T12:00:00Z", {
+        readMeta: async () => null,
+        hasTopology: async () => false,
+      }),
     ).rejects.toThrow(/seed this agency manually/);
+  });
+
+  it("records a pending feed so a morning run applies it once its service day begins", async () => {
+    commit("applied");
+    const refresher = refresherFor();
+    await prepare("2026-12-20T07:30:00Z", {}, refresher);
+
+    const catalog = JSON.parse(readFileSync(join(root, STATION_DATA_CATALOG), "utf8"));
+    expect(catalog.agencies["feed-applied"]).toMatchObject({
+      feedHash: "applied",
+      pending: { effective: START },
+    });
+    expect(refresher.due?.(provider, Date.parse("2026-12-20T07:30:00Z"))).toBe(false);
+    expect(refresher.due?.(provider, Date.parse("2026-12-20T08:30:00Z"))).toBe(true);
+  });
+
+  it("defers a feed in effect that does not fit the run's remaining D1 writes", async () => {
+    commit("applied");
+    const refresher = refresherFor({ estimateWrites: () => 600 }, { maxWrites: 1_000 });
+
+    expect((await prepare("2026-12-21T12:00:00Z", {}, refresher)).status).toBe("apply");
+    expect(await prepare("2026-12-21T12:00:00Z", {}, refresher)).toMatchObject({
+      status: "deferred",
+      reason: expect.stringContaining("remaining 400"),
+    });
+  });
+
+  it("holds back a write no nightly run can take, pointing to a manual seed", async () => {
+    commit("applied");
+
+    await expect(
+      prepare("2026-12-21T12:00:00Z", { estimateWrites: () => STATION_DATA_MAX_WRITES + 1 }),
+    ).rejects.toThrow(/nightly ceiling.*--agency=feed-applied --db=remote/);
+  });
+
+  it("spreads first regenerations over several runs", async () => {
+    const refresher = refresherFor({}, { maxFirstRuns: 1 });
+
+    expect((await prepare("2026-12-21T12:00:00Z", {}, refresher)).status).toBe("apply");
+    expect((await prepare("2026-12-21T12:00:00Z", {}, refresher)).status).toBe("deferred");
   });
 });
 
@@ -209,7 +268,13 @@ describe("applyStationData", () => {
       join(workDir, PLAN_FILE),
       agencyIds
         .map((agencyId) =>
-          JSON.stringify({ agencyId, feedHash: "next", sqlitePath: "unused", files: [agencyId] }),
+          JSON.stringify({
+            agencyId,
+            feedHash: "next",
+            sqlitePath: "unused",
+            files: [agencyId],
+            estimatedWrites: 12,
+          }),
         )
         .join("\n"),
     );
@@ -219,16 +284,17 @@ describe("applyStationData", () => {
     live = true,
   ) => {
     const log = { log: vi.fn(), warn: vi.fn(), error: vi.fn() };
+    const caps: number[] = [];
     return applyStationData({
       root: workDir,
       workDir,
-      store: () => store,
+      store: (maxWrites) => (caps.push(maxWrites), store),
       committed,
       live: () => live,
       readTables: () =>
         Object.entries(rows).map(([table, tableRows]) => ({ table, rows: tableRows })),
       log,
-    }).then((status) => ({ status, log }));
+    }).then((status) => ({ status, log, caps }));
   };
   const store = (): SeedSyncStore => ({
     hasTopology: async () => true,
@@ -242,9 +308,11 @@ describe("applyStationData", () => {
   it("writes D1 only for agencies whose regenerated files are committed", async () => {
     plan("feed-applied", "unpublished");
     const target = store();
-    const { status, log } = await run(target, ([file]) => file === "feed-applied");
+    const { status, log, caps } = await run(target, ([file]) => file === "feed-applied");
 
     expect(status).toBe(0);
+    // A write larger than the run admitted is refused.
+    expect(caps).toEqual([12]);
     const [statements] = vi.mocked(target.commit).mock.calls[0]!;
     expect(statements.map((statement) => statement.values[0])).toEqual(
       expect.arrayContaining(["feed-applied"]),

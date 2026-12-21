@@ -7,13 +7,15 @@
  * with HELD_BACK_EXIT when a hold-back needs action; a publisher's failed or
  * invalid feed only warns until its calendar has ended.
  *
- * With --d1-config, agencies the weekly topology refresh skips also get their
- * station index and interchange endpoints regenerated once a new feed takes
- * effect, and a SQLite projection is left in --station-data for
+ * With --d1-config, every agency with a static feed also gets its station index
+ * and interchange endpoints regenerated once a new feed takes effect, within the
+ * run's D1 write budget, and a SQLite projection is left in --station-data for
  * scripts/apply-station-data.ts to write to D1 after the commit reaches main.
+ * --station-data-only refreshes only agencies whose recorded pending feed has
+ * taken effect.
  *
  * Usage:
- *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only]]
+ *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--d1-budget=<writes>]]
  */
 import {
   existsSync,
@@ -88,6 +90,8 @@ export interface AgencyRefresh {
   readonly tolerated?: boolean;
   /** YYYY-MM-DD a published feed takes effect; committed assets wait for it. */
   readonly pending?: string;
+  /** Why a feed in effect waits for a later run; committed assets wait with it. */
+  readonly deferred?: string;
 }
 
 export interface ScheduleAssetRefresh {
@@ -106,7 +110,7 @@ export interface RefreshScheduleAssetsOptions {
   readonly fetchArchives?: typeof fetchAllAgencyArchives;
   /** Gates and regenerates station data; without one, agencies that need it are skipped. */
   readonly stationData?: StationDataRefresher;
-  /** Refreshes only the agencies the station data refresher owns. */
+  /** Refreshes only agencies whose pending feed the station data refresher finds due. */
   readonly stationDataOnly?: boolean;
 }
 
@@ -197,12 +201,17 @@ export async function refreshScheduleAssets(
     const { id } = provider.manifest;
     if (options.agencyIds && !options.agencyIds.includes(id)) return false;
     if (needsD1.includes(id)) return false;
-    if (options.stationDataOnly && !owned(provider)) return false;
+    if (
+      options.stationDataOnly &&
+      !(owned(provider) && (options.stationData?.due?.(provider, now) ?? true))
+    )
+      return false;
     const needs = alertIdentityNeeds(provider);
     return needs.scope || needs.trips || readsSchedules(id) || owned(provider);
   });
   const lastDates = new Map<string, string>();
   const pending = new Map<string, string>();
+  const deferred = new Map<string, string>();
   const stationChanged = new Set<string>();
   const heldBack = new Map<string, { why: string; publisher: boolean }>();
   const holdBack = (id: string, why: string, publisher = false) =>
@@ -280,6 +289,10 @@ export async function refreshScheduleAssets(
         if (station.status === "pending") {
           pending.set(config.id, station.effective);
           if (station.lastServiceDate) lastDates.set(config.id, station.lastServiceDate);
+          return;
+        }
+        if (station.status === "deferred") {
+          deferred.set(config.id, station.reason);
           return;
         }
       }
@@ -364,6 +377,7 @@ export async function refreshScheduleAssets(
         ...(held ? { heldBack: held.why } : {}),
         ...(held?.publisher && !(expiry && expiry.daysLeft < 0) ? { tolerated: true } : {}),
         ...(pending.has(agencyId) ? { pending: pending.get(agencyId) } : {}),
+        ...(deferred.has(agencyId) ? { deferred: deferred.get(agencyId) } : {}),
       },
     ];
   });
@@ -412,6 +426,10 @@ export function formatRefreshSummary({
           `${a.agencyId}: takes effect ${a.pending}; current ${date(a)}${a.expiry ? ` (${a.expiry})` : ""}`,
       ),
   );
+  section(
+    "Feed in effect, deferred to a later run, committed assets kept",
+    agencies.filter((a) => a.deferred).map((a) => `${a.agencyId}: ${a.deferred}`),
+  );
   section("Skipped; station data needs --d1-config", needsD1 ?? []);
   if (!changed.length) lines.push("No generated schedule asset changed.");
   const heldRow = (a: AgencyRefresh) => {
@@ -439,21 +457,24 @@ export function refreshExitCode({ agencies, noFeedRead }: ScheduleAssetRefresh):
 }
 
 const USAGE =
-  "Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only]]";
+  "Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--d1-budget=<writes>]]";
 
 async function main(args: readonly string[]): Promise<number> {
   let agencyIds: string[] | undefined;
   let configPath: string | undefined;
   let workDir: string | undefined;
   let stationDataOnly = false;
+  let maxWrites: number | undefined;
   for (const arg of args) {
     if (arg.startsWith("--agency=")) agencyIds = arg.slice(9).split(",");
     else if (arg.startsWith("--d1-config=")) configPath = resolve(arg.slice(12));
     else if (arg.startsWith("--station-data=")) workDir = resolve(arg.slice(15));
     else if (arg === "--station-data-only") stationDataOnly = true;
+    else if (/^--d1-budget=\d+$/.test(arg)) maxWrites = Number(arg.slice(12));
     else throw new Error(USAGE);
   }
-  if (!configPath !== !workDir || (stationDataOnly && !workDir)) throw new Error(USAGE);
+  if (!configPath !== !workDir || ((stationDataOnly || maxWrites !== undefined) && !workDir))
+    throw new Error(USAGE);
   const root = resolve(import.meta.dirname, "..");
   // A private cache, so a failed download can never fall back to an older archive.
   const cache = mkdtempSync(join(tmpdir(), "schedule-refresh-"));
@@ -469,6 +490,7 @@ async function main(args: readonly string[]): Promise<number> {
             stationData: createStationDataRefresher({
               root,
               workDir,
+              maxWrites,
               store: () =>
                 createRemoteSeedSyncStore({
                   bindingName: TRANSIT_BINDING_NAME,

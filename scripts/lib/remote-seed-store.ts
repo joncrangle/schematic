@@ -130,6 +130,37 @@ export function renderSeedStatement(statement: SeedStatement): string {
   return sql + ";";
 }
 
+/** D1 bills a write per row and per index entry the statement touches. */
+export function estimateSeedWrites(
+  statements: readonly SeedStatement[],
+  schema: readonly string[],
+): number {
+  const indexCounts = new Map<string, number>();
+  for (const sql of schema) {
+    const table = /^CREATE TABLE IF NOT EXISTS (\w+)/i.exec(sql)?.[1];
+    if (table) indexCounts.set(table, /PRIMARY KEY/i.test(sql) ? 1 : 0);
+  }
+  for (const sql of schema) {
+    const table = /^CREATE INDEX IF NOT EXISTS \w+ ON (\w+)/i.exec(sql)?.[1];
+    if (table) indexCounts.set(table, (indexCounts.get(table) ?? 0) + 1);
+  }
+  return statements.reduce((total, statement) => {
+    const table = /^(?:INSERT INTO|UPDATE|DELETE FROM) (\w+)/i.exec(statement.sql)?.[1];
+    return total + 1 + (table ? (indexCounts.get(table) ?? 0) : 0);
+  }, 0);
+}
+
+export interface RemoteSeedSyncStore extends SeedSyncStore {
+  /** Every agency's applied feed hash, in one read. */
+  readonly readFeedHashes: () => Promise<ReadonlyMap<string, string>>;
+  /** One table's rows for several agencies, in one read. */
+  readonly readTableForAgencies: (
+    table: string,
+    agencyIds: readonly string[],
+  ) => Promise<SeedRow[]>;
+  readonly estimateWrites: (statements: readonly SeedStatement[]) => number;
+}
+
 /** Remote reads use JSON output; a nonempty delta uses one rollback-capable Wrangler SQL import. */
 export function createRemoteSeedSyncStore(options: {
   readonly bindingName: string;
@@ -138,7 +169,7 @@ export function createRemoteSeedSyncStore(options: {
   readonly configPath?: string;
   /** Per-import ceiling, including declared indexes, rather than SQL statement count. */
   readonly maxEstimatedWrites?: number;
-}): SeedSyncStore {
+}): RemoteSeedSyncStore {
   const run = options.commandRunner ?? runWrangler;
   const base = [
     "bunx",
@@ -199,21 +230,25 @@ export function createRemoteSeedSyncStore(options: {
         ? query(`SELECT * FROM ${table} WHERE agency_id = ${escapeSqlValue(id)}`)
         : [];
     },
+    readFeedHashes: async () =>
+      new Map(
+        (await hasTable("seed_topology_meta"))
+          ? (await query("SELECT agency_id, feed_hash FROM seed_topology_meta")).map(
+              (row) => [String(row.agency_id), String(row.feed_hash)] as const,
+            )
+          : [],
+      ),
+    readTableForAgencies: async (table, ids) => {
+      if (!Object.hasOwn(SEED_TABLES, table)) throw new Error(`Unknown seed table ${table}`);
+      if (!ids.length || !(await hasTable(table))) return [];
+      return query(
+        `SELECT * FROM ${table} WHERE agency_id IN (${ids.map(escapeSqlValue).join(", ")})`,
+      );
+    },
+    estimateWrites: (statements) => estimateSeedWrites(statements, options.schema),
     commit: async (statements) => {
       if (!statements.length) return;
-      const indexCounts = new Map<string, number>();
-      for (const sql of options.schema) {
-        const table = /^CREATE TABLE IF NOT EXISTS (\w+)/i.exec(sql)?.[1];
-        if (table) indexCounts.set(table, /PRIMARY KEY/i.test(sql) ? 1 : 0);
-      }
-      for (const sql of options.schema) {
-        const table = /^CREATE INDEX IF NOT EXISTS \w+ ON (\w+)/i.exec(sql)?.[1];
-        if (table) indexCounts.set(table, (indexCounts.get(table) ?? 0) + 1);
-      }
-      const estimatedWrites = statements.reduce((total, statement) => {
-        const table = /^(?:INSERT INTO|UPDATE|DELETE FROM) (\w+)/i.exec(statement.sql)?.[1];
-        return total + 1 + (table ? (indexCounts.get(table) ?? 0) : 0);
-      }, 0);
+      const estimatedWrites = estimateSeedWrites(statements, options.schema);
       const budget = options.maxEstimatedWrites ?? 100_000;
       if (estimatedWrites > budget) {
         throw new Error(
