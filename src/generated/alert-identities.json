@@ -1420,6 +1420,17 @@
       },
       "tripBuckets": 1
     },
+    "ozark-regional-transit": {
+      "sourceHash": "e8671bde8d1ae5dd949e4e78e96867732e5a600a6b16508dfd7a616563284bca",
+      "generation": "6db221d49604090dc257c2aead4b7795073f7de89a7e1b4913b84fe839fdaf1f",
+      "trips": {
+        "0": {
+          "hash": "424ae978ae217f94679bc5944f155d8f2d53fc02644ffee17ccd67d395007376",
+          "bytes": 3612
+        }
+      },
+      "tripBuckets": 1
+    },
     "palm-tran": {
       "sourceHash": "54e08a81bf98cffdc1d3bfa12812f5d2affe26cbe4c4937b039c4bbb35da9d1f",
       "generation": "4caf0a664a574705e9b87bd8b9b5f2739c4922e8d5c47419899d92473abf6fd5",

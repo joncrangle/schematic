@@ -414,6 +414,8 @@ import citylinkEdmondManifestRaw from "./us/ok/citylink-edmond/manifest.json";
 import citylinkEdmondSchematicRaw from "./us/ok/citylink-edmond/schematic.json";
 import pierceCountyFerryManifestRaw from "./us/wa/pierce-county-ferry/manifest.json";
 import pierceCountyFerrySchematicRaw from "./us/wa/pierce-county-ferry/schematic.json";
+import ozarkRegionalTransitManifestRaw from "./us/ar/ozark-regional-transit/manifest.json";
+import ozarkRegionalTransitSchematicRaw from "./us/ar/ozark-regional-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -652,4 +654,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(parkCityTransitManifestRaw, parkCityTransitSchematicRaw),
   lazyDefinition(pierceCountyFerryManifestRaw, pierceCountyFerrySchematicRaw),
   lazyDefinition(stExpressManifestRaw, stExpressSchematicRaw),
+  lazyDefinition(ozarkRegionalTransitManifestRaw, ozarkRegionalTransitSchematicRaw),
 ];
