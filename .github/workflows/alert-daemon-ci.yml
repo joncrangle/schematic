@@ -9,10 +9,9 @@ on:
       - 'src/infrastructure/realtime/ghdNewsServiceAdvisoriesParser.ts'
       - 'src/infrastructure/realtime/alertFeedAdapters.ts'
       - 'src/infrastructure/realtime/rssAlertDecoder.ts'
-      - 'tests/fixtures/rss-proxy/**'
-      - '!tests/fixtures/rss-proxy/**/*.md'
-      - 'tests/fixtures/ghd-news/**'
-      - '!tests/fixtures/ghd-news/**/*.md'
+      # The Rust tests read shared parser fixtures from many of these folders.
+      - 'tests/fixtures/**'
+      - '!tests/fixtures/**/*.md'
       - 'services/alert-feed-daemon/**'
       - '!services/alert-feed-daemon/**/*.md'
       - 'proto/**'
