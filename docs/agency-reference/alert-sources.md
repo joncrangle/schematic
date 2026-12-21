@@ -265,6 +265,28 @@ station names in the copy resolve through `stopNames`. Responsive copies of the
 same paragraph are deduplicated. Unmapped notices and unrecognized empty boards
 fail the source. Equipment outages remain station-scoped.
 
+## eTransit service alerts
+
+The `etransit-service-alerts` JSON parser reads the `GetActiveServiceAlerts`
+document behind an eTransit rider tracker. Declare
+`timestampMode: "agency-local-wall-clock"`: the periods carry no offset, and a
+period that ends at midnight lasts through that day. Effects and severities
+follow GTFS-RT's numbering, and an unknown effect reads `UNKNOWN_EFFECT`. The
+cause is the category, and the more-info link ends the description. The
+document has no ids, so Core derives one from the notice content.
+
+Entities name only the tracker's route setting id. `routeIds` maps each to a
+static route id, or to `null` for a route outside the feed (the tracker also
+serves other operators). Take the pairs from one capture of the trip-update and
+vehicle documents, where each row states both ids. A notice whose every
+entity is `null` is not about this feed and is dropped. An id the map lacks, or
+an entity naming no route, covers the whole operator, so a new route never goes
+unseen. A successful empty list is a quiet board; anything else fails the
+source. The alert daemon's `etransit-service-alerts` parser reads the same
+document with the same `routeIds` map, which must match the manifest's, and
+forwards it intact for Core to decode. Both implementations run the cases in
+`tests/fixtures/vendor-json/contract.json`.
+
 ## CMS collapsible notices
 
 The `cms-collapsible-notices` JSON parser reads a CMS page document whose

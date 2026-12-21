@@ -805,6 +805,7 @@ const jsonAdapter = (
             JSON.parse(decodeAlertText(bytes)),
             source.parser,
             source.stopNames,
+            source.routeIds,
           ),
         catch: (cause) =>
           alertError(
@@ -817,7 +818,8 @@ const jsonAdapter = (
         Effect.flatMap((payload) =>
           decodeGenericJsonAlertFeed(payload.alerts, ctx.now(), {
             timestampMode:
-              source.parser === "eum-search-advisories"
+              source.parser === "eum-search-advisories" ||
+              source.parser === "etransit-service-alerts"
                 ? "agency-local-wall-clock"
                 : source.timestampMode,
             timeZone: ctx.timeZone,

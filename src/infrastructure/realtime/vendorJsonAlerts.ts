@@ -12,6 +12,7 @@ import {
 import { normalizeRenderedAdvisoryBoard } from "./renderedAdvisoryBoard";
 import { normalizeSimplifyTransitAlerts } from "./simplifyTransitAlerts";
 import { normalizeTripshotRiderNotices } from "./tripshotRiderNotices";
+import { normalizeEtransitServiceAlerts } from "./etransitServiceAlerts";
 import * as Schema from "effect/Schema";
 import type { JsonAlertParser } from "~/agencies/types";
 
@@ -118,6 +119,7 @@ export function normalizeVendorJsonAlerts(
   payload: unknown,
   parser: JsonAlertParser,
   stopNames?: Readonly<Record<string, readonly string[]>>,
+  routeIds?: Readonly<Record<string, string | null>>,
 ): {
   alerts: unknown;
   partial: boolean;
@@ -207,6 +209,8 @@ export function normalizeVendorJsonAlerts(
   if (parser === "rendered-advisory-board") return normalizeRenderedAdvisoryBoard(payload);
   if (parser === "hubup-service-alerts") return normalizeHubupAlerts(payload);
   if (parser === "simplify-transit-alerts") return normalizeSimplifyTransitAlerts(payload);
+  if (parser === "etransit-service-alerts")
+    return normalizeEtransitServiceAlerts(payload, routeIds);
   if (parser === "tripshot-rider-notices") return normalizeTripshotRiderNotices(payload);
   if (parser === "transloc-messages") {
     const records = Schema.decodeUnknownSync(

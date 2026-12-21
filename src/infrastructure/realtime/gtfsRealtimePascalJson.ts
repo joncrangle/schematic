@@ -1,5 +1,6 @@
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import { etransitFeedMessage } from "./etransitJson";
 
 /**
  * GTFS-RT serialized as JSON with PascalCase keys (`Header`, `Entities`, `StopTimeUpdate`).
@@ -185,27 +186,40 @@ const ENTITY: Shape = {
   vehicle: [4, VEHICLE_POSITION],
 };
 
+/** Protobuf bytes for a snake_case trip and vehicle FeedMessage. */
+export function encodeGtfsRealtimeFeed(feed: {
+  readonly header: Fields;
+  readonly entity: readonly Fields[];
+}): Uint8Array {
+  return Uint8Array.from(encodeMessage(feed, { header: [1, HEADER], entity: [2, [ENTITY]] }));
+}
+
 function encodeFeed(bytes: Uint8Array): Uint8Array {
   const { header, entities } = readMessage(bytes);
-  const feed = {
+  return encodeGtfsRealtimeFeed({
     header,
     entity: entities.map((entity) => {
       if (!entity.trip_update && !entity.vehicle && !entity.alert && entity.is_deleted !== true)
         throw new Error("Entity carries no recognized message");
       return entity;
     }),
-  };
-  return Uint8Array.from(encodeMessage(feed, { header: [1, HEADER], entity: [2, [ENTITY]] }));
+  });
 }
 
 /** Bytes for the protobuf decoders, whichever wire form the feed declares. */
 export function gtfsRealtimeBytes(
-  feed: { readonly jsonKeys?: "pascal-case" | undefined },
+  feed: {
+    readonly kind?: string;
+    readonly jsonKeys?: "pascal-case" | "etransit" | undefined;
+  },
   bytes: Uint8Array,
 ): Effect.Effect<Uint8Array, PascalGtfsRealtimeError> {
   if (!feed.jsonKeys) return Effect.succeed(bytes);
   return Effect.try({
-    try: () => encodeFeed(bytes),
+    try: () =>
+      feed.jsonKeys === "etransit"
+        ? encodeGtfsRealtimeFeed(etransitFeedMessage(feed.kind, bytes))
+        : encodeFeed(bytes),
     catch: (cause) =>
       new PascalGtfsRealtimeError({
         message: cause instanceof Error ? cause.message : "Invalid GTFS-RT JSON",

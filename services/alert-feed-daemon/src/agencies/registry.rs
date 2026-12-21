@@ -135,6 +135,7 @@ enum ParserKind {
     JsonapiTransitNotices,
     KeyedServiceNotices,
     EumSearchAdvisories,
+    EtransitServiceAlerts,
     AnyrideMessages,
     HeadingServiceNotices,
     ServiceAnnouncementBoard,
@@ -282,6 +283,9 @@ pub enum ConfiguredParser {
         parser: String,
         body: Option<serde_json::Value>,
     },
+    EtransitServiceAlerts {
+        route_ids: crate::parsers::vendor_json::RouteIds,
+    },
     AnyRideMessages(AnyRideMessagesConfig),
 }
 
@@ -407,11 +411,14 @@ pub fn parse_registry_config_with_secrets(
         if feed.route_ids.0.is_some()
             && !matches!(
                 feed.parser,
-                ParserKind::InfopointPublicMessages | ParserKind::ConnexionzServiceAlerts
+                ParserKind::InfopointPublicMessages
+                    | ParserKind::ConnexionzServiceAlerts
+                    | ParserKind::EtransitServiceAlerts
             )
         {
             return Err(
-                "routeIds requires infopoint-public-messages or connexionz-service-alerts".into(),
+                "routeIds requires infopoint-public-messages, connexionz-service-alerts or etransit-service-alerts"
+                    .into(),
             );
         }
         if feed.project_tag.0.is_some()
@@ -422,6 +429,7 @@ pub fn parse_registry_config_with_secrets(
         let parser = match feed.parser {
             ParserKind::InfopointPublicMessages => infopoint_config(&feed)?,
             ParserKind::ConnexionzServiceAlerts => connexionz_alerts_config(&feed)?,
+            ParserKind::EtransitServiceAlerts => etransit_alerts_config(&feed)?,
             ParserKind::TripsparkAdvisories => {
                 if feed.route_parser.0.is_some()
                     || feed.route_names.0.is_some()
@@ -998,6 +1006,41 @@ fn infopoint_config(feed: &FeedFile) -> Result<ConfiguredParser, String> {
             .map_err(|_| format!("feed {:?}: invalid timeZone", feed.id))?,
         route_ids,
     })
+}
+
+/// The vendor's route setting ids, each mapped to a static route id or `null` for a route the
+/// feed lacks. Core's manifest declares the same table, so the two readings agree.
+fn etransit_alerts_config(feed: &FeedFile) -> Result<ConfiguredParser, String> {
+    if [
+        &feed.route_parser,
+        &feed.max_age_minutes,
+        &feed.operator_prefix,
+        &feed.profile,
+        &feed.stops,
+        &feed.time_zone,
+    ]
+    .iter()
+    .any(|value| value.0.is_some())
+    {
+        return Err(format!(
+            "feed {:?}: unsupported eTransit parser options",
+            feed.id
+        ));
+    }
+    let route_ids = decode_required_option::<crate::parsers::vendor_json::RouteIds>(
+        feed.route_ids.0.as_ref(),
+        "routeIds",
+        &feed.id,
+    )?;
+    if route_ids.iter().any(|(setting, route)| {
+        setting.trim().is_empty() || route.as_ref().is_some_and(|id| id.trim().is_empty())
+    }) {
+        return Err(format!(
+            "feed {:?}: routeIds must map nonblank setting ids to nonblank route IDs or null",
+            feed.id
+        ));
+    }
+    Ok(ConfiguredParser::EtransitServiceAlerts { route_ids })
 }
 
 fn static_route_ids(feed: &FeedFile) -> Result<std::collections::BTreeSet<String>, String> {
@@ -1591,6 +1634,41 @@ mod tests {
                 r#","timeZone":"America/Chicago","routeIds":[]"#,
             ),
             ("generic-alert-feed", r#","routeIds":["7"]"#),
+        ] {
+            assert!(
+                parse_registry_config(&feed(parser, options), None, None).is_err(),
+                "{parser} {options}"
+            );
+        }
+    }
+
+    #[test]
+    fn requires_a_route_table_for_etransit_service_alerts() {
+        let feed = |parser: &str, options: &str| {
+            format!(
+                r#"{{"feeds":[{{"id":"sample","parser":"{parser}","upstreamUrl":"https://sample.test/service-alerts"{options}}}]}}"#
+            )
+        };
+        let valid = r#","routeIds":{"3":"R4","8":null}"#;
+        let registry =
+            parse_registry_config(&feed("etransit-service-alerts", valid), None, None).unwrap();
+        let ConfiguredParser::EtransitServiceAlerts { route_ids } = &registry.feeds[0].parser
+        else {
+            panic!("expected the eTransit parser");
+        };
+        assert_eq!(route_ids["3"].as_deref(), Some("R4"));
+        assert_eq!(route_ids["8"], None);
+        for (parser, options) in [
+            ("etransit-service-alerts", ""),
+            ("etransit-service-alerts", r#","routeIds":["R4"]"#),
+            ("etransit-service-alerts", r#","routeIds":{"3":""}"#),
+            ("etransit-service-alerts", r#","routeIds":{" ":"R4"}"#),
+            ("etransit-service-alerts", r#","routeIds":{"3":4}"#),
+            (
+                "etransit-service-alerts",
+                r#","routeIds":{"3":"R4"},"timeZone":"America/Chicago""#,
+            ),
+            ("generic-alert-feed", r#","routeIds":{"3":"R4"}"#),
         ] {
             assert!(
                 parse_registry_config(&feed(parser, options), None, None).is_err(),
