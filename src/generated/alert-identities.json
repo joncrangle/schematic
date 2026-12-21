@@ -1000,6 +1000,17 @@
       },
       "tripBuckets": 1
     },
+    "las-cruces-roadrunner": {
+      "sourceHash": "d6d792805b89d224c781a14b1b489fc1c7adf605f4e47c7a1a8f960138a62d83",
+      "generation": "562c5ae33577f321e73d72035c3eb86cd823f18b34cafd8599882c554244e1c6",
+      "trips": {
+        "0": {
+          "hash": "6f1e60608b251ba802deb9a5f21a16ee70caa8286c11fd42e232d4db0c14fa1d",
+          "bytes": 3349
+        }
+      },
+      "tripBuckets": 1
+    },
     "lethbridge": {
       "sourceHash": "30ced318b3192b619394b422c2eafd188c7761234608adab2b31101f4207cdba",
       "generation": "a78574acd7850afd0e8921aa2b99449809e9e5efac75d38cb7065c513023bb56",

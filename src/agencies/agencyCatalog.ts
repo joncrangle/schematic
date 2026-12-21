@@ -398,6 +398,8 @@ import hrtManifestRaw from "./us/va/hrt/manifest.json";
 import hrtSchematicRaw from "./us/va/hrt/schematic.json";
 import southBendTranspoManifestRaw from "./us/in/south-bend-transpo/manifest.json";
 import southBendTranspoSchematicRaw from "./us/in/south-bend-transpo/schematic.json";
+import lasCrucesRoadrunnerManifestRaw from "./us/nm/las-cruces-roadrunner/manifest.json";
+import lasCrucesRoadrunnerSchematicRaw from "./us/nm/las-cruces-roadrunner/schematic.json";
 import rockRegionMetroManifestRaw from "./us/ar/rock-region-metro/manifest.json";
 import rockRegionMetroSchematicRaw from "./us/ar/rock-region-metro/schematic.json";
 import citylinkEdmondManifestRaw from "./us/ok/citylink-edmond/manifest.json";
@@ -634,4 +636,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(southBendTranspoManifestRaw, southBendTranspoSchematicRaw),
   lazyDefinition(rockRegionMetroManifestRaw, rockRegionMetroSchematicRaw),
   lazyDefinition(citylinkEdmondManifestRaw, citylinkEdmondSchematicRaw),
+  lazyDefinition(lasCrucesRoadrunnerManifestRaw, lasCrucesRoadrunnerSchematicRaw),
 ];
