@@ -989,6 +989,17 @@
       },
       "tripBuckets": 8
     },
+    "lafayette-transit": {
+      "sourceHash": "54ee78fb845f9cfc6530c37e4b5ddc99c325b9c8be0ed0020ae0e66be1a958ff",
+      "generation": "10fd02ed14cf907028468fc0bdacb32e5df3bf65565bb6836b512674b9f1c1a8",
+      "trips": {
+        "0": {
+          "hash": "d57c9fa6829e97efb244a13ceb85c15a0c64461d8f2842332abb6f081a4adb34",
+          "bytes": 3411
+        }
+      },
+      "tripBuckets": 1
+    },
     "laketran": {
       "sourceHash": "1fde7f49902e97610445003ae6e5e15f8672d67b82c3784df99f82fb42a8e93b",
       "generation": "0c1671d13e2b29fd816a9dfef15b52ae22f5b1d3d73161589b7527703698f593",
