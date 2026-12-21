@@ -1,0 +1,124 @@
+{
+  "id": "carta",
+  "name": "CARTA",
+  "shortName": "CARTA",
+  "serviceArea": "Charleston, South Carolina",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "bounds": [
+    {
+      "minLat": 32.68,
+      "maxLat": 32.98,
+      "minLon": -80.175,
+      "maxLon": -79.755
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Charleston Area Regional Transportation Authority (CARTA); Trillium Solutions, Inc.; Swiftly",
+    "url": "https://www.ridecarta.com/",
+    "license": "No explicit terms were found for the CARTA GTFS feed (the feed licence field is blank). Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "sc"
+  },
+  "cityPresets": [
+    {
+      "name": "Mary St Transfer Center",
+      "lat": 32.7908,
+      "lon": -79.9382
+    },
+    {
+      "name": "North Charleston SuperStop",
+      "lat": 32.8555,
+      "lon": -79.9767
+    },
+    {
+      "name": "Citadel Mall",
+      "lat": 32.7986,
+      "lon": -80.0289
+    }
+  ],
+  "popularSurfaceRoutes": ["1235", "1236", "1241", "1242", "1243", "1244", "1245", "1248"],
+  "routeShortNames": {
+    "1235": "10",
+    "1236": "11",
+    "1237": "12",
+    "1238": "13",
+    "1239": "20",
+    "1241": "30",
+    "1242": "31",
+    "1243": "32",
+    "3614": "33",
+    "1244": "40",
+    "1245": "41",
+    "3606": "42",
+    "1246": "102",
+    "1247": "103",
+    "1248": "104",
+    "1251": "203",
+    "1252": "210",
+    "1253": "211",
+    "1254": "213",
+    "1255": "301",
+    "1256": "XP1",
+    "1257": "XP2",
+    "1258": "XP3"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CARTA GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/carta-sc-us/carta-sc-us.zip",
+        "cacheFileName": "carta.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/bcdcog",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_CARTA_SWIFTLY_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/carta-sc-us/service_alerts.proto",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1235", "1236", "1241", "1242", "1243", "1244", "1245", "1248"],
+    "rules": [
+      {
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

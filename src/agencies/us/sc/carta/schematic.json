@@ -1,0 +1,911 @@
+{
+  "viewBoxWidth": 1700,
+  "viewBoxHeight": 1500,
+  "lines": [
+    {
+      "id": "1236",
+      "name": "11 Dorchester Rd / Airport",
+      "color": "#878800",
+      "points": [
+        {
+          "x": 760,
+          "y": 1000
+        },
+        {
+          "x": 760,
+          "y": 860
+        },
+        {
+          "x": 560,
+          "y": 660
+        },
+        {
+          "x": 470,
+          "y": 750
+        },
+        {
+          "x": 370,
+          "y": 750
+        },
+        {
+          "x": 280,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "1248",
+      "name": "104 Montague Ave",
+      "color": "#5E4D42",
+      "points": [
+        {
+          "x": 560,
+          "y": 660
+        },
+        {
+          "x": 280,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "1243",
+      "name": "32 North Bridge",
+      "color": "#F36C31",
+      "points": [
+        {
+          "x": 560,
+          "y": 660
+        },
+        {
+          "x": 560,
+          "y": 740
+        },
+        {
+          "x": 500,
+          "y": 800
+        },
+        {
+          "x": 300,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "1241",
+      "name": "30 Savannah Highway",
+      "color": "#DB1B53",
+      "points": [
+        {
+          "x": 760,
+          "y": 1000
+        },
+        {
+          "x": 300,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "1242",
+      "name": "31 Folly Road",
+      "color": "#00A599",
+      "points": [
+        {
+          "x": 760,
+          "y": 1000
+        },
+        {
+          "x": 760,
+          "y": 1370
+        }
+      ]
+    },
+    {
+      "id": "1245",
+      "name": "41 Coleman Blvd",
+      "color": "#007C92",
+      "points": [
+        {
+          "x": 760,
+          "y": 1000
+        },
+        {
+          "x": 1100,
+          "y": 1000
+        },
+        {
+          "x": 1200,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "1244",
+      "name": "40 Mt. Pleasant",
+      "color": "#614D7D",
+      "points": [
+        {
+          "x": 760,
+          "y": 1000
+        },
+        {
+          "x": 860,
+          "y": 900
+        },
+        {
+          "x": 1440,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "1235",
+      "name": "10 Rivers Avenue",
+      "color": "#027A3E",
+      "points": [
+        {
+          "x": 760,
+          "y": 1000
+        },
+        {
+          "x": 760,
+          "y": 860
+        },
+        {
+          "x": 560,
+          "y": 660
+        },
+        {
+          "x": 560,
+          "y": 320
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mary-meeting",
+      "name": "Mary St / Meeting St",
+      "x": 760,
+      "y": 1000,
+      "lines": ["1235", "1236", "1241", "1242", "1244", "1245"],
+      "label": {
+        "x": 788,
+        "y": 1040,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meeting-four-mile",
+      "name": "Meeting St / Four Mile Ln",
+      "x": 760,
+      "y": 900,
+      "lines": ["1235"],
+      "label": {
+        "x": 732,
+        "y": 905,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "superstop",
+      "name": "N. Charleston SuperStop",
+      "x": 560,
+      "y": 660,
+      "lines": ["1235", "1236", "1243", "1248"],
+      "label": {
+        "x": 588,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rivers-remount",
+      "name": "Rivers Ave / Remount Rd",
+      "x": 560,
+      "y": 560,
+      "lines": ["1235"],
+      "label": {
+        "x": 532,
+        "y": 565,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rivers-otranto",
+      "name": "Otranto Rd / Rivers Ave",
+      "x": 560,
+      "y": 440,
+      "lines": ["1235"],
+      "label": {
+        "x": 532,
+        "y": 445,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "trident-medical",
+      "name": "Trident Medical Center",
+      "x": 560,
+      "y": 320,
+      "lines": ["1235"],
+      "label": {
+        "x": 532,
+        "y": 325,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-charleston-transit-center",
+      "name": "North Charleston Transit Center",
+      "x": 440,
+      "y": 660,
+      "lines": ["1248"],
+      "label": {
+        "x": 440,
+        "y": 693,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tanger-outlets",
+      "name": "Tanger Outlets",
+      "x": 280,
+      "y": 660,
+      "lines": ["1236", "1248"],
+      "label": {
+        "x": 280,
+        "y": 625,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sam-rittenberg-ashley-river",
+      "name": "Sam Rittenberg Blvd / Ashley River Rd",
+      "x": 500,
+      "y": 800,
+      "lines": ["1243"],
+      "label": {
+        "x": 472,
+        "y": 805,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "citadel-mall",
+      "name": "Citadel Mall",
+      "x": 300,
+      "y": 1000,
+      "lines": ["1241", "1243"],
+      "label": {
+        "x": 300,
+        "y": 1035,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "spring-president",
+      "name": "Spring / President",
+      "x": 650,
+      "y": 1000,
+      "lines": ["1241"],
+      "label": {
+        "x": 650,
+        "y": 968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "savannah-avondale",
+      "name": "Savannah / Avondale",
+      "x": 540,
+      "y": 1000,
+      "lines": ["1241"],
+      "label": {
+        "x": 540,
+        "y": 1035,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "savannah-wappoo",
+      "name": "Savannah / Wappoo",
+      "x": 420,
+      "y": 1000,
+      "lines": ["1241"],
+      "label": {
+        "x": 420,
+        "y": 968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "calhoun-st-philip",
+      "name": "Calhoun St / St Philip St",
+      "x": 760,
+      "y": 1090,
+      "lines": ["1242"],
+      "label": {
+        "x": 788,
+        "y": 1095,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "folly-formosa",
+      "name": "Folly Rd / Formosa Dr",
+      "x": 760,
+      "y": 1180,
+      "lines": ["1242"],
+      "label": {
+        "x": 788,
+        "y": 1185,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "folly-camp",
+      "name": "Folly Rd / Camp Rd",
+      "x": 760,
+      "y": 1270,
+      "lines": ["1242"],
+      "label": {
+        "x": 788,
+        "y": 1275,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sol-legare",
+      "name": "Folly Rd / Sol Legare Rd",
+      "x": 760,
+      "y": 1370,
+      "lines": ["1242"],
+      "label": {
+        "x": 788,
+        "y": 1375,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "houston-northcutt",
+      "name": "Harbor Pointe Dr",
+      "x": 960,
+      "y": 900,
+      "lines": ["1244"],
+      "label": {
+        "x": 960,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "johnnie-dodds-anna-knapp",
+      "name": "Anna Knapp Blvd",
+      "x": 1080,
+      "y": 900,
+      "lines": ["1244"],
+      "label": {
+        "x": 1080,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wando-crossing",
+      "name": "Wando Crossing",
+      "x": 1200,
+      "y": 900,
+      "lines": ["1244", "1245"],
+      "label": {
+        "x": 1200,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "towne-centre",
+      "name": "Towne Centre",
+      "x": 1320,
+      "y": 900,
+      "lines": ["1244"],
+      "label": {
+        "x": 1320,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oakland-walmart",
+      "name": "Oakland Walmart",
+      "x": 1440,
+      "y": 900,
+      "lines": ["1244"],
+      "label": {
+        "x": 1468,
+        "y": 905,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "patriots-point",
+      "name": "Patriots Point",
+      "x": 880,
+      "y": 1000,
+      "lines": ["1245"],
+      "label": {
+        "x": 880,
+        "y": 968,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "coleman-simmons",
+      "name": "Coleman / Simmons",
+      "x": 990,
+      "y": 1000,
+      "lines": ["1245"],
+      "label": {
+        "x": 990,
+        "y": 1035,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "coleman-chuck-dawley",
+      "name": "Coleman / Chuck Dawley",
+      "x": 1150,
+      "y": 950,
+      "lines": ["1245"],
+      "label": {
+        "x": 1178,
+        "y": 975,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "1235": [
+      "mary-meeting",
+      "meeting-four-mile",
+      "superstop",
+      "rivers-remount",
+      "rivers-otranto",
+      "trident-medical"
+    ],
+    "1236": ["mary-meeting", "superstop", "tanger-outlets"],
+    "1248": ["superstop", "north-charleston-transit-center", "tanger-outlets"],
+    "1243": ["superstop", "sam-rittenberg-ashley-river", "citadel-mall"],
+    "1241": [
+      "mary-meeting",
+      "spring-president",
+      "savannah-avondale",
+      "savannah-wappoo",
+      "citadel-mall"
+    ],
+    "1242": ["mary-meeting", "calhoun-st-philip", "folly-formosa", "folly-camp", "sol-legare"],
+    "1244": [
+      "mary-meeting",
+      "houston-northcutt",
+      "johnnie-dodds-anna-knapp",
+      "wando-crossing",
+      "towne-centre",
+      "oakland-walmart"
+    ],
+    "1245": [
+      "mary-meeting",
+      "patriots-point",
+      "coleman-simmons",
+      "coleman-chuck-dawley",
+      "wando-crossing"
+    ]
+  },
+  "stationAliases": {
+    "id:764916": "mary-meeting",
+    "id:764337": "mary-meeting",
+    "id:764333": "mary-meeting",
+    "id:794759": "mary-meeting",
+    "id:764505": "meeting-four-mile",
+    "id:798672": "meeting-four-mile",
+    "id:764582": "superstop",
+    "id:807759": "superstop",
+    "id:807758": "superstop",
+    "id:789115": "rivers-remount",
+    "id:764712": "rivers-remount",
+    "id:2320934": "rivers-otranto",
+    "id:764777": "rivers-otranto",
+    "id:764793": "trident-medical",
+    "id:2559088": "north-charleston-transit-center",
+    "id:764658": "tanger-outlets",
+    "id:764851": "tanger-outlets",
+    "id:764417": "sam-rittenberg-ashley-river",
+    "id:794856": "sam-rittenberg-ashley-river",
+    "id:764395": "citadel-mall",
+    "id:764304": "spring-president",
+    "id:764296": "spring-president",
+    "id:764243": "savannah-avondale",
+    "id:764245": "savannah-avondale",
+    "id:794776": "savannah-wappoo",
+    "id:819683": "savannah-wappoo",
+    "id:800539": "calhoun-st-philip",
+    "id:770040": "calhoun-st-philip",
+    "id:808176": "calhoun-st-philip",
+    "id:764214": "folly-formosa",
+    "id:798132": "folly-formosa",
+    "id:798120": "folly-camp",
+    "id:764180": "folly-camp",
+    "id:2505945": "sol-legare",
+    "id:794853": "houston-northcutt",
+    "id:764404": "houston-northcutt",
+    "id:819340": "johnnie-dodds-anna-knapp",
+    "id:764465": "johnnie-dodds-anna-knapp",
+    "id:764469": "johnnie-dodds-anna-knapp",
+    "id:2319801": "wando-crossing",
+    "id:764489": "wando-crossing",
+    "id:764507": "towne-centre",
+    "id:794869": "towne-centre",
+    "id:764616": "oakland-walmart",
+    "id:2320923": "patriots-point",
+    "id:764829": "patriots-point",
+    "id:764836": "coleman-simmons",
+    "id:819651": "coleman-simmons",
+    "id:819652": "coleman-chuck-dawley",
+    "id:764366": "coleman-chuck-dawley"
+  },
+  "badges": [
+    {
+      "line": "1235",
+      "num": "10",
+      "x": 530,
+      "y": 380,
+      "color": "#027A3E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1236",
+      "num": "11",
+      "x": 420,
+      "y": 785,
+      "color": "#878800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1248",
+      "num": "104",
+      "x": 350,
+      "y": 628,
+      "color": "#5E4D42",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1243",
+      "num": "32",
+      "x": 400,
+      "y": 860,
+      "color": "#F36C31",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1241",
+      "num": "30",
+      "x": 375,
+      "y": 1032,
+      "color": "#DB1B53",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1242",
+      "num": "31",
+      "x": 730,
+      "y": 1230,
+      "color": "#00A599",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1245",
+      "num": "41",
+      "x": 1100,
+      "y": 1030,
+      "color": "#007C92",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1244",
+      "num": "40",
+      "x": 1380,
+      "y": 868,
+      "color": "#614D7D",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 220,
+      "maxX": 1560,
+      "minY": 260,
+      "maxY": 1430
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.0179,
+    "refLonEast": -79.7883,
+    "refXWest": 280,
+    "refXEast": 1440,
+    "refLatNorth": 32.9763,
+    "refLatSouth": 32.6854,
+    "refYNorth": 320,
+    "refYSouth": 1370
+  },
+  "stationIndex": [
+    {
+      "id": "johnnie-dodds-anna-knapp",
+      "schematicId": "johnnie-dodds-anna-knapp",
+      "name": "Anna Knapp Blvd",
+      "lat": 32.81021043790993,
+      "lon": -79.86534820907194,
+      "lines": ["1244"],
+      "platformIds": ["764465", "764469", "819340"],
+      "departureRouteIds": ["1244"]
+    },
+    {
+      "id": "calhoun-st-philip",
+      "schematicId": "calhoun-st-philip",
+      "name": "Calhoun St / St Philip St",
+      "lat": 32.7850574049914,
+      "lon": -79.9382109117494,
+      "lines": ["1242"],
+      "platformIds": ["770040", "800539", "808176"],
+      "departureRouteIds": ["1242", "1252", "1254", "1256", "1257", "1258", "3614"]
+    },
+    {
+      "id": "764395",
+      "schematicId": "citadel-mall",
+      "name": "Citadel Mall",
+      "lat": 32.79855617538,
+      "lon": -80.028898535801,
+      "lines": ["1241", "1243"],
+      "platformIds": ["764395"],
+      "departureRouteIds": ["1241", "1243", "1255", "1257", "3614"]
+    },
+    {
+      "id": "coleman-chuck-dawley",
+      "schematicId": "coleman-chuck-dawley",
+      "name": "Coleman / Chuck Dawley",
+      "lat": 32.7945621354649,
+      "lon": -79.8602770873891,
+      "lines": ["1245"],
+      "platformIds": ["764366", "819652"],
+      "departureRouteIds": ["1245"]
+    },
+    {
+      "id": "coleman-simmons",
+      "schematicId": "coleman-simmons",
+      "name": "Coleman / Simmons",
+      "lat": 32.7911396000609,
+      "lon": -79.87404521389968,
+      "lines": ["1245"],
+      "platformIds": ["764836", "819651"],
+      "departureRouteIds": ["1245"]
+    },
+    {
+      "id": "folly-camp",
+      "schematicId": "folly-camp",
+      "name": "Folly Rd / Camp Rd",
+      "lat": 32.7349959135505,
+      "lon": -79.9682651418679,
+      "lines": ["1242"],
+      "platformIds": ["764180", "798120"],
+      "departureRouteIds": ["1242"]
+    },
+    {
+      "id": "folly-formosa",
+      "schematicId": "folly-formosa",
+      "name": "Folly Rd / Formosa Dr",
+      "lat": 32.77411160573095,
+      "lon": -79.97381237335948,
+      "lines": ["1242"],
+      "platformIds": ["764214", "798132"],
+      "departureRouteIds": ["1242"]
+    },
+    {
+      "id": "2505945",
+      "schematicId": "sol-legare",
+      "name": "Folly Rd / Sol Legare Rd",
+      "lat": 32.6853924952139,
+      "lon": -79.9607418238447,
+      "lines": ["1242"],
+      "platformIds": ["2505945"],
+      "departureRouteIds": ["1242"]
+    },
+    {
+      "id": "houston-northcutt",
+      "schematicId": "houston-northcutt",
+      "name": "Harbor Pointe Dr",
+      "lat": 32.7999176376085,
+      "lon": -79.8906900814449,
+      "lines": ["1244"],
+      "platformIds": ["764404", "794853"],
+      "departureRouteIds": ["1244", "1245"]
+    },
+    {
+      "id": "mary-meeting",
+      "schematicId": "mary-meeting",
+      "name": "Mary St / Meeting St",
+      "lat": 32.7908312323668,
+      "lon": -79.9382171464812,
+      "lines": ["1235", "1236", "1241", "1242", "1244", "1245"],
+      "platformIds": ["764333", "764337", "764916", "794759"],
+      "departureRouteIds": [
+        "1235",
+        "1236",
+        "1239",
+        "1241",
+        "1242",
+        "1244",
+        "1245",
+        "1253",
+        "1254",
+        "3614"
+      ]
+    },
+    {
+      "id": "meeting-four-mile",
+      "schematicId": "meeting-four-mile",
+      "name": "Meeting St / Four Mile Ln",
+      "lat": 32.829442261,
+      "lon": -79.952294208,
+      "lines": ["1235"],
+      "platformIds": ["764505", "798672"],
+      "departureRouteIds": ["1235", "1236"]
+    },
+    {
+      "id": "superstop",
+      "schematicId": "superstop",
+      "name": "N. Charleston SuperStop",
+      "lat": 32.85551615868,
+      "lon": -79.976482446931,
+      "lines": ["1235", "1236", "1243", "1248"],
+      "platformIds": ["764582", "807758", "807759"],
+      "departureRouteIds": ["1235", "1236", "1237", "1238", "1243", "1246", "1247", "1248"]
+    },
+    {
+      "id": "2559088",
+      "schematicId": "north-charleston-transit-center",
+      "name": "North Charleston Transit Center",
+      "lat": 32.87476939176962,
+      "lon": -79.99815436221431,
+      "lines": ["1248"],
+      "platformIds": ["2559088"],
+      "departureRouteIds": ["1248"]
+    },
+    {
+      "id": "764616",
+      "schematicId": "oakland-walmart",
+      "name": "Oakland Walmart",
+      "lat": 32.86265481358,
+      "lon": -79.788294731533,
+      "lines": ["1244"],
+      "platformIds": ["764616"],
+      "departureRouteIds": ["1244", "1257", "3606"]
+    },
+    {
+      "id": "rivers-otranto",
+      "schematicId": "rivers-otranto",
+      "name": "Otranto Rd / Rivers Ave",
+      "lat": 32.96362170844,
+      "lon": -80.047322347176,
+      "lines": ["1235"],
+      "platformIds": ["2320934", "764777", "764875"],
+      "departureRouteIds": ["1235", "1237"]
+    },
+    {
+      "id": "patriots-point",
+      "schematicId": "patriots-point",
+      "name": "Patriots Point",
+      "lat": 32.797496303,
+      "lon": -79.902028981,
+      "lines": ["1245"],
+      "platformIds": ["2320923", "764829"],
+      "departureRouteIds": ["1245"]
+    },
+    {
+      "id": "rivers-remount",
+      "schematicId": "rivers-remount",
+      "name": "Rivers Ave / Remount Rd",
+      "lat": 32.89731041181612,
+      "lon": -80.01653162569812,
+      "lines": ["1235"],
+      "platformIds": ["764712", "789115"],
+      "departureRouteIds": ["1235", "1238"]
+    },
+    {
+      "id": "sam-rittenberg-ashley-river",
+      "schematicId": "sam-rittenberg-ashley-river",
+      "name": "Sam Rittenberg Blvd / Ashley River Rd",
+      "lat": 32.8014212354025,
+      "lon": -80.0176579518408,
+      "lines": ["1243"],
+      "platformIds": ["764417", "794856"],
+      "departureRouteIds": ["1243", "3614"]
+    },
+    {
+      "id": "savannah-avondale",
+      "schematicId": "savannah-avondale",
+      "name": "Savannah / Avondale",
+      "lat": 32.7817774232762,
+      "lon": -79.9850237471003,
+      "lines": ["1241"],
+      "platformIds": ["764243", "764245"],
+      "departureRouteIds": ["1241"]
+    },
+    {
+      "id": "savannah-wappoo",
+      "schematicId": "savannah-wappoo",
+      "name": "Savannah / Wappoo",
+      "lat": 32.78839146920548,
+      "lon": -80.02160897274467,
+      "lines": ["1241"],
+      "platformIds": ["794776", "819683"],
+      "departureRouteIds": ["1241"]
+    },
+    {
+      "id": "spring-president",
+      "schematicId": "spring-president",
+      "name": "Spring / President",
+      "lat": 32.787545951,
+      "lon": -79.950165379,
+      "lines": ["1241"],
+      "platformIds": ["764296", "764304"],
+      "departureRouteIds": ["1241", "1254"]
+    },
+    {
+      "id": "tanger-outlets",
+      "schematicId": "tanger-outlets",
+      "name": "Tanger Outlets",
+      "lat": 32.8757344157832,
+      "lon": -80.0178337625756,
+      "lines": ["1236", "1248"],
+      "platformIds": ["764658", "764851"],
+      "departureRouteIds": ["1236", "1238", "1248"]
+    },
+    {
+      "id": "towne-centre",
+      "schematicId": "towne-centre",
+      "name": "Towne Centre",
+      "lat": 32.82779206242361,
+      "lon": -79.83220359632301,
+      "lines": ["1244"],
+      "platformIds": ["764507", "794869"],
+      "departureRouteIds": ["1244", "3606"]
+    },
+    {
+      "id": "764793",
+      "schematicId": "trident-medical",
+      "name": "Trident Medical Center",
+      "lat": 32.9762590674141,
+      "lon": -80.0696192918529,
+      "lines": ["1235"],
+      "platformIds": ["764793"],
+      "departureRouteIds": ["1235"]
+    },
+    {
+      "id": "wando-crossing",
+      "schematicId": "wando-crossing",
+      "name": "Wando Crossing",
+      "lat": 32.8154191251406,
+      "lon": -79.8457491215763,
+      "lines": ["1244", "1245"],
+      "platformIds": ["2319801", "764489"],
+      "departureRouteIds": ["1244", "1245", "1257"]
+    }
+  ]
+}
