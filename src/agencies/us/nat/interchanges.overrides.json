@@ -633,6 +633,22 @@
         "stationName": "SODO Busway & Royal Brougham",
         "stationId": "sodo-busway"
       }
+    },
+    {
+      "left": { "agencyId": "flixbus-us", "stationName": "Perryville Bus Station" },
+      "right": {
+        "agencyId": "harford-transit-link",
+        "stationName": "Food Lion (Perryville)",
+        "stationId": "food-lion-perryville"
+      }
+    },
+    {
+      "left": { "agencyId": "flixbus-us", "stationName": "Havre De Grace (7-Eleven)" },
+      "right": {
+        "agencyId": "harford-transit-link",
+        "stationName": "McDonald's (Havre de Grace)",
+        "stationId": "mcdonalds-havre-de-grace"
+      }
     }
   ],
   "isolated": [

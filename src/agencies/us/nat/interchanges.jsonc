@@ -166,25 +166,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-aberdeenamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Aberdeen Amtrak Station",
-        "feedStopIds": [
-          "ABE"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Aberdeen (MARC Train Station)",
-        "feedStopIds": [
-          "84c57223-2c06-4699-a13c-f0d0e0f346fe"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-anaheim",
     "endpoints": [
       {
@@ -463,6 +444,37 @@
         "stationName": "Grover Beach Amtrak Station",
         "feedStopIds": [
           "c98737e8-371f-4d70-b61c-2c0d65aa0523"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-harford-transit-link-aberdeenamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Aberdeen Amtrak Station",
+        "feedStopIds": [
+          "ABE"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Aberdeen (MARC Train Station)",
+        "feedStopIds": [
+          "84c57223-2c06-4699-a13c-f0d0e0f346fe"
+        ]
+      },
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Aberdeen Train Station",
+        "stationId": "aberdeen-train-station",
+        "feedStopIds": [
+          "160670",
+          "160766",
+          "160821",
+          "160841",
+          "169575"
         ]
       }
     ]

@@ -314,6 +314,7 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   Kentucky: "Kentucky",
   Oklahoma: "Oklahoma",
   Utah: "Utah",
+  Maryland: "Maryland",
   "South Carolina": "Caroline du Sud",
   Pennsylvania: "Pennsylvanie",
   "Service information": "Information sur le service",

@@ -1,0 +1,165 @@
+{
+  "id": "harford-transit-link",
+  "name": "Harford Transit LINK",
+  "shortName": "Harford LINK",
+  "serviceArea": "Harford County, Maryland",
+  "brandColor": "#00A500",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 39.41,
+      "maxLat": 39.5575,
+      "minLon": -76.371,
+      "maxLon": -76.087
+    },
+    {
+      "minLat": 39.549,
+      "maxLat": 39.597,
+      "minLon": -76.087,
+      "maxLon": -76.0615
+    },
+    {
+      "minLat": 39.5575,
+      "maxLat": 39.5635,
+      "minLon": -76.288,
+      "maxLon": -76.28
+    }
+  ],
+  "focus": {
+    "lat": 39.50913,
+    "lon": -76.16295
+  },
+  "cityPresets": [
+    {
+      "name": "Aberdeen Train Station",
+      "lat": 39.50913,
+      "lon": -76.16295
+    },
+    {
+      "name": "Harford Mall",
+      "lat": 39.524354,
+      "lon": -76.360392
+    }
+  ],
+  "routeShortNames": {
+    "6057": "1",
+    "6058": "2",
+    "6059": "3",
+    "6060": "4",
+    "6061": "5",
+    "6062": "6",
+    "6056": "7"
+  },
+  "popularSurfaceRoutes": ["6057", "6058", "6059", "6060", "6061", "6062", "6056"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Harford Transit LINK (Harford County Government), data via Passio Technologies",
+    "url": "https://www.harfordcountymd.gov/213/Harford-Transit-LINK",
+    "license": "Published by Harford Transit LINK through Passio Technologies. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Harford Transit LINK GTFS (Passio)",
+        "url": "https://passio3.com/harford/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "harford-transit-link-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00A500",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/harford/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/harford/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/harford/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7"],
+    "routeLineMap": {
+      "6057": "1",
+      "6058": "2",
+      "6059": "3",
+      "6060": "4",
+      "6061": "5",
+      "6062": "6",
+      "6056": "7"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?|runs?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bout of service\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service)|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

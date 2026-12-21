@@ -878,6 +878,17 @@
       },
       "tripBuckets": 4
     },
+    "harford-transit-link": {
+      "sourceHash": "ed9f1178a70e8d66965c4618349d5f08de4274a7c5738ae9629bdf76023ad37f",
+      "generation": "f998db115ab74b7a89578b4fcb0c9da4d824140ced8baea96590fda3df759e53",
+      "trips": {
+        "0": {
+          "hash": "417cb3041ca147baafc47197dada297e1cb2670535cc151271d670cca9a0aa51",
+          "bytes": 1738
+        }
+      },
+      "tripBuckets": 1
+    },
     "harrisonburg-transit": {
       "sourceHash": "af06063145ac34025625e223c1b28d826bda46da4eeffd92df5011c6890890ac",
       "generation": "a312dd56d2881b50a5f37c96ed683c6654cb39b853fc8fee9cbf8946d157f8f7",
