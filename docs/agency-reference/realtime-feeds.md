@@ -108,6 +108,17 @@ descriptor values. Declare it on both feeds when they omit `route_id` too:
 otherwise Core joins only modified trips, so ordinary predictions and fixes have
 no route, and station cards stay empty while the feed is live.
 
+**`skippedOriginIsPlaceholder: true`** on the `trip_updates` feed, for a feed
+that lists a trip not yet started with its first call `SKIPPED` and no times,
+while the next call carries a future time. Core otherwise hides the call as
+skipped, so the trip never shows at its origin. With the option, that first call
+is kept at its timetable time plus the delay stated on the next timed call, and
+needs the static timetable for the call. It applies only while the trip's next
+call is still ahead and no vehicle on the trip is past the first stop.
+Skipped calls on an underway trip, or with no timed call after them, stay
+hidden, and nothing Core keeps without the option is dropped. Capture the live
+feed before declaring it, and declare `vehicle_positions` too.
+
 **`departureGraceSeconds`** on the `trip_updates` feed, for a feed that
 under-reports small delays: it keeps predicting the timetable while a vehicle
 runs a few minutes late, so the departure would leave the card before the vehicle

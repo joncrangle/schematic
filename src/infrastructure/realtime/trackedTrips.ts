@@ -30,6 +30,10 @@ export function dropsScheduleOnlyPredictions(feed: RealtimeFeedConfig): boolean 
   );
 }
 
+export function keepsSkippedOrigin(feed: RealtimeFeedConfig): boolean {
+  return feed.kind === "trip_updates" && feed.skippedOriginIsPlaceholder === true;
+}
+
 /** The trips that a current vehicle fix names. */
 export function trackedTripIds(
   vehicles: readonly LiveVehiclePosition[],
@@ -44,6 +48,22 @@ export function trackedTripIds(
         : [],
     ),
   );
+}
+
+/** The stop sequence each trip's newest current fix states; a trip with none states nothing. */
+export function vehicleStopSequences(
+  vehicles: readonly LiveVehiclePosition[],
+  now: number,
+  maxAgeMs: number,
+): ReadonlyMap<string, number> {
+  const newest = new Map<string, LiveVehiclePosition>();
+  for (const vehicle of vehicles) {
+    if (!vehicle.tripId || vehicle.currentStopSequence === undefined) continue;
+    if (now - vehicle.timestamp > maxAgeMs) continue;
+    const known = newest.get(vehicle.tripId);
+    if (!known || vehicle.timestamp > known.timestamp) newest.set(vehicle.tripId, vehicle);
+  }
+  return new Map([...newest].map(([tripId, vehicle]) => [tripId, vehicle.currentStopSequence!]));
 }
 
 export interface TrackedTripsRead {

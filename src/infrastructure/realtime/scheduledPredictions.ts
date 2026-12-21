@@ -15,6 +15,10 @@ import { decodeTripDescriptor, decodeStopTimeEvent } from "./gtfsTripDescriptor"
 export interface PredictionIdentityOptions {
   readonly completeTripUpdates?: true;
   readonly stopSequenceZero?: "published";
+  /** Present only for a feed whose unstarted trips mark a first call SKIPPED as a placeholder. */
+  readonly skippedOriginIsPlaceholder?: true;
+  /** Newest stop sequence of each vehicle on a trip; unset where the vehicle states none. */
+  readonly vehicleStopSequences?: ReadonlyMap<string, number | undefined>;
   readonly stopLocations?: ReadonlyMap<
     string,
     { readonly name: string; readonly lat: number; readonly lon: number }
@@ -202,16 +206,64 @@ export function isScheduleOnlyTrip(
   // A trip no call of which can be compared stays, as nothing shows it repeats the timetable.
   return compared.includes("repeats") && !compared.includes("moved");
 }
+function statedZeroOrigin(
+  stop: ReturnType<typeof readLiveStopUpdate>,
+  options: PredictionIdentityOptions,
+) {
+  return options.stopSequenceZero === "published" && stop.hasStopSequence && stop.stopSequence === 0
+    ? { statedZeroSequence: true as const }
+    : {};
+}
+/**
+ * A trip not yet started lists its first call SKIPPED without times and the next call timed.
+ * That first call is where the trip departs, so it is a placeholder, not a skipped stop.
+ */
+export function placeholderOrigin(
+  stops: readonly ReturnType<typeof readLiveStopUpdate>[],
+  trip: ReturnType<typeof decodeTripDescriptor>,
+  options: PredictionIdentityOptions,
+) {
+  if (!options.skippedOriginIsPlaceholder || !trip.tripId) return undefined;
+  const [origin, next] = stops;
+  if (!origin || !next || origin.relationship !== "SKIPPED" || absoluteEvent(origin))
+    return undefined;
+  const later = next.relationship === "SCHEDULED" ? absoluteEvent(next) : undefined;
+  // A next call already made, or a vehicle beyond the origin, means the trip is underway.
+  if (!later || (options.readAt !== undefined && later.predictedTime! <= options.readAt))
+    return undefined;
+  const originSequence = origin.hasStopSequence ? origin.stopSequence : 1;
+  const vehicleSequence = options.vehicleStopSequences?.get(trip.tripId);
+  if (vehicleSequence !== undefined && vehicleSequence > originSequence) return undefined;
+  return { origin, later };
+}
+/** The origin's timetable time moved by the next call's delay, as GTFS-RT propagates a delay. */
+export function placeholderOriginPrediction(
+  stops: readonly ReturnType<typeof readLiveStopUpdate>[],
+  trip: ReturnType<typeof decodeTripDescriptor>,
+  options: PredictionIdentityOptions,
+) {
+  const placeholder = placeholderOrigin(stops, trip, options);
+  if (!placeholder) return undefined;
+  const { origin, later } = placeholder;
+  const scheduled = scheduledCall(origin, trip, options);
+  if (!scheduled || (origin.stopId && scheduled.stopId !== origin.stopId)) return undefined;
+  const time = scheduled.departureTime ?? scheduled.arrivalTime;
+  if (time === undefined) return undefined;
+  return {
+    predictedTime: time + later.delaySeconds * 1000,
+    delaySeconds: later.delaySeconds,
+    stopId: scheduled.stopId,
+    scheduleRelationship: "SCHEDULED" as const,
+    ...statedZeroOrigin(origin, options),
+  };
+}
 export function liveStopPrediction(
   stop: ReturnType<typeof readLiveStopUpdate>,
   trip: ReturnType<typeof decodeTripDescriptor>,
   options: PredictionIdentityOptions,
 ) {
   if (stop.relationship !== "SCHEDULED") return undefined;
-  const origin =
-    options.stopSequenceZero === "published" && stop.hasStopSequence && stop.stopSequence === 0
-      ? { statedZeroSequence: true as const }
-      : {};
+  const origin = statedZeroOrigin(stop, options);
   const absolute = absoluteEvent(stop);
   if (absolute)
     return {
@@ -301,6 +353,8 @@ export function prepareScheduledPredictions(
     const identity = {
       completeTripUpdates: options.completeTripUpdates,
       stopSequenceZero: options.stopSequenceZero,
+      skippedOriginIsPlaceholder: options.skippedOriginIsPlaceholder,
+      vehicleStopSequences: options.vehicleStopSequences,
       stopLocations: options.stopLocations,
       routeInterpretation: options.routeInterpretation,
       idNamespace: options.idNamespace,
@@ -321,7 +375,8 @@ export function prepareScheduledPredictions(
     };
     const delayOnly = options.predictionTimeSource === "static-with-delay";
     const comparesTimetable = options.trackedTripIds !== undefined && !identity.dropUntrackedCalls;
-    if (!delayOnly && !comparesTimetable) return identity;
+    const placesOrigin = identity.skippedOriginIsPlaceholder === true;
+    if (!delayOnly && !comparesTimetable && !placesOrigin) return identity;
     if (delayOnly && !options.getScheduledStopTimes)
       return yield* Effect.fail(new Error("Static schedule resolver unavailable"));
     const requests = yield* Effect.try(() => {
@@ -374,6 +429,15 @@ export function prepareScheduledPredictions(
               !isTracked(stops, trip, identity);
             // A vehicle named on a far call needs the published start, whatever the feed states.
             const needsStart = judged && options.trackedTripIds?.has(trip.tripId);
+            const placeholder = placesOrigin ? placeholderOrigin(stops, trip, identity) : undefined;
+            if (placeholder && options.getScheduledStopTimes && requested(placeholder.origin))
+              pending.push({
+                ...trip,
+                tripId: trip.tripId,
+                routeId: trip.routeId,
+                stopId: placeholder.origin.stopId,
+                stopSequence: placeholder.origin.stopSequence,
+              });
             for (const stop of stops) {
               if (stop.relationship !== "SCHEDULED") continue;
               const absolute = absoluteEvent(stop);

@@ -20,7 +20,13 @@ import * as Effect from "effect/Effect";
 import { decodeGtfsRealtimeFeed } from "./gtfsRealtimeDecoder";
 import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
-import { dropsScheduleOnlyPredictions, trackedFixMaxAgeMs, trackedTripIds } from "./trackedTrips";
+import {
+  dropsScheduleOnlyPredictions,
+  keepsSkippedOrigin,
+  trackedFixMaxAgeMs,
+  trackedTripIds,
+  vehicleStopSequences,
+} from "./trackedTrips";
 import { departureGraceMs, withDepartureHold } from "~/domain/surface/departureHold";
 import { redactFeedUrl } from "./feedAuth";
 import { fetchDecodedFeeds, TransportFailure } from "./fetchDecodedFeeds";
@@ -292,6 +298,7 @@ export function createGenericGtfsRealtimeSource(
     label: string,
     options?: RealtimeFetchOptions,
     trackedTrips?: Effect.Effect<ReadonlySet<string>>,
+    vehicleSequences?: Effect.Effect<ReadonlyMap<string, number>>,
   ) => ({
     url: feed.url,
     auth: feed.auth,
@@ -312,10 +319,16 @@ export function createGenericGtfsRealtimeSource(
               ? trackedTrips
               : Effect.succeed(undefined),
           ),
-          Effect.flatMap(({ tripRoutes, trackedTripIds }) =>
+          Effect.bind("vehicleSequencesRead", () =>
+            vehicleSequences && keepsSkippedOrigin(feed)
+              ? vehicleSequences
+              : Effect.succeed(undefined),
+          ),
+          Effect.flatMap(({ tripRoutes, trackedTripIds, vehicleSequencesRead }) =>
             prepareScheduledPredictions(bytes, {
               ...feed,
               trackedTripIds,
+              vehicleStopSequences: vehicleSequencesRead,
               readAt: now(),
               stopLocations: opts.stopLocations,
               routeInterpretation: opts.routeInterpretation,
@@ -421,6 +434,16 @@ export function createGenericGtfsRealtimeSource(
           ),
         );
 
+        const vehicleSequences = readVehicles.pipe(
+          Effect.map(({ usable }) =>
+            vehicleStopSequences(
+              usable.flatMap((feed) => feed.vehiclePositions),
+              now(),
+              trackedFixMaxAgeMs(tripFeeds),
+            ),
+          ),
+        );
+
         const [
           { usable: vehicleFeedsDecoded, firstError: vehicleError },
           { usable: tripFeedsDecoded, firstError: tripError },
@@ -438,7 +461,7 @@ export function createGenericGtfsRealtimeSource(
                       routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
                     }),
                 )
-                .map((feed) => decodeFeed(feed, "trip", options, trackedTrips)),
+                .map((feed) => decodeFeed(feed, "trip", options, trackedTrips, vehicleSequences)),
               kernelOptions,
             ),
             // Read alongside the trip feed, so cancellations add no round trip.

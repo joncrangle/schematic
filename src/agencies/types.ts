@@ -1327,6 +1327,12 @@ export const RealtimeFeedConfigSchema = Schema.Union([
       Schema.Int.check(Schema.isBetween({ minimum: 30, maximum: 600 })),
     ),
     /**
+     * A trip not yet started lists its first call SKIPPED without times and the next call timed.
+     * That call is kept, at its timetable time plus the next call's delay, unless a vehicle on
+     * the trip is past it. Calls already passed on an underway trip stay hidden. Opt-in.
+     */
+    skippedOriginIsPlaceholder: Schema.optional(Schema.Literal(true)),
+    /**
      * With `drop`, a trip outside the published schedule dates needs a tracked vehicle, a
      * stated delay or a feed-published offset. It hides unproven live trips too. Opt-in.
      */

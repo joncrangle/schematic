@@ -61,8 +61,9 @@ advisory channel at all, omit `alerts`.
    trip and stop IDs match the static feed, and that alerts have current
    `active_period`s. Read the advisories page too.
 2. **Write the manifest.** Start from the [manifest reference](agency-reference/manifest.md).
-   Declare feed quirks (`stopSequenceZero`, `scheduleOnlyPredictions`,
-   `stopIdRewrite`, `accept`) only after a live capture shows the problem.
+   Declare feed quirks (`stopSequenceZero`, `skippedOriginIsPlaceholder`,
+   `scheduleOnlyPredictions`, `stopIdRewrite`, `accept`) only after a live capture
+   shows the problem.
 3. **Seed locally.** `bun scripts/seed.ts --agency=<id> --db=sqlite`. There is
    no `--db=local`. Check `routes.txt` before choosing `routeIdField`.
 4. **Wire alerts.** Decode a live capture through the parser, then check the

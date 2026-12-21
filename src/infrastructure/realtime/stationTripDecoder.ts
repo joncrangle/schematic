@@ -1,6 +1,8 @@
 import {
   readLiveStopUpdate,
   liveStopPrediction,
+  placeholderOrigin,
+  placeholderOriginPrediction,
   isScheduleOnlyTrip,
   type PredictionIdentityOptions,
 } from "./scheduledPredictions";
@@ -60,8 +62,11 @@ export function readStationCallStatus(
         const tripId = trip.tripId.trim();
         listed.add(tripId);
         if (trip.descriptor?.deleted) deleted.add(tripId);
+        // A placeholder origin is still a call, so a kept copy of it is not a withdrawn stop.
+        const placeholder =
+          trip.descriptor && placeholderOrigin(trip.stopUpdates, trip.descriptor, options)?.origin;
         for (const stop of trip.stopUpdates) {
-          if (stop.relationship !== "SKIPPED") continue;
+          if (stop.relationship !== "SKIPPED" || stop === placeholder) continue;
           const calls = skipped.get(tripId) ?? [];
           calls.push({
             stopId: stop.stopId,
@@ -184,7 +189,9 @@ function decodeTripUpdate(
   const directionInferred = directionId === undefined && !hasEntityDirection;
 
   for (const [index, stop] of stopUpdates.entries()) {
-    const prediction = liveStopPrediction(stop, descriptor, options);
+    const prediction =
+      liveStopPrediction(stop, descriptor, options) ??
+      (index === 0 ? placeholderOriginPrediction(stopUpdates, descriptor, options) : undefined);
     if (
       !prediction ||
       (relevantStopIds && (!prediction.stopId || !relevantStopIds.has(prediction.stopId)))
@@ -196,8 +203,8 @@ function decodeTripUpdate(
       directionId: resolvedDirectionId,
       stopSequence: stop.stopSequence || (complete ? index + 1 : 0),
       ...(complete ? { isTerminalCall: index === stopUpdates.length - 1 } : {}),
-      ...prediction,
       scheduleRelationship: stop.relationship,
+      ...prediction,
       isRealtime: true,
       rawEntityId: entityId.trim() || undefined,
       ...(directionInferred ? { directionInferred: true } : {}),
