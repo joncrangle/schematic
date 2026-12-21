@@ -285,6 +285,17 @@
       },
       "tripBuckets": 1
     },
+    "carta": {
+      "sourceHash": "87ce7c5ba9eccc0461fa26dd7b2cada652986955bff88655cc02017b4144ceb6",
+      "generation": "35121db2d158f9770b8ebde878f830676863b394cefd7fcf4e3050377f13e743",
+      "trips": {
+        "0": {
+          "hash": "d45aa59980ee8dfa774e27ffeb8b8c4f388628175f99c19f5eeacf20e5b1d7ae",
+          "bytes": 25881
+        }
+      },
+      "tripBuckets": 1
+    },
     "cata": {
       "sourceHash": "a425b663f8b3fb3a6b8497ba151a79b96407e29b35e7f524629ee387f807c775",
       "generation": "d5d71932387e56c737b0ec8696393a6c7f1fd1362f9f9434f62316b503e50b03",

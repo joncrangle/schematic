@@ -55,6 +55,31 @@
     ]
   },
   {
+    "id": "amtrak-carta-charlestonsc",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Charleston, SC",
+        "stationId": "charleston"
+      },
+      {
+        "agencyId": "carta",
+        "stationName": "North Charleston Transit Center",
+        "stationId": "north-charleston-transit-center"
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": -57.35,
+        "dy": 0
+      },
+      "carta": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "amtrak-cata-eastlansingamtrak",
     "endpoints": [
       {
