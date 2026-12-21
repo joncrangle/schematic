@@ -383,6 +383,67 @@
           "feedStopIds": ["91965"]
         }
       ]
+    },
+    {
+      "id": "amtrak-flixbus-us-st-express-seattle",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationId": "seattle", "stationName": "Seattle" },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Seattle Train Station",
+          "feedStopIds": ["a0f3080b-e7df-4c9e-b904-abded54d55f2"]
+        },
+        {
+          "agencyId": "st-express",
+          "stationId": "jackson-4th",
+          "stationName": "4th Ave S & S Jackson St",
+          "feedStopIds": [
+            "ct:2706",
+            "ct:640",
+            "metro:1471",
+            "metro:619",
+            "metro:620",
+            "metro:844",
+            "pierce:1224",
+            "pierce:2483",
+            "pierce:483"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amtrak-st-express-tacoma",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Tacoma", "feedStopIds": ["TAC"] },
+        {
+          "agencyId": "st-express",
+          "stationId": "tacoma-dome",
+          "stationName": "Tacoma Dome Station",
+          "feedStopIds": [
+            "pierce:1515",
+            "pierce:1701",
+            "pierce:1819",
+            "pierce:1821",
+            "pierce:1920",
+            "pierce:195"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-st-express-seatac",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Seattle Tacoma Intl Airport",
+          "feedStopIds": ["0d74e7b5-0a07-4274-a95b-3d4838e59ddc"]
+        },
+        {
+          "agencyId": "st-express",
+          "stationName": "SeaTac Airport Terminal",
+          "feedStopIds": ["pierce:1776"]
+        }
+      ]
     }
   ],
   "exclusions": [
@@ -542,6 +603,14 @@
         "agencyId": "wego",
         "stationName": "LAFAYETTE ST & EWING AVE SB"
       }
+    },
+    {
+      "left": { "agencyId": "flixbus-us", "stationName": "Seattle", "stationId": "seattle" },
+      "right": {
+        "agencyId": "st-express",
+        "stationName": "SODO Busway & Royal Brougham",
+        "stationId": "sodo-busway"
+      }
     }
   ],
   "isolated": [
@@ -640,10 +709,6 @@
     },
     {
       "agencyId": "flixbus-us",
-      "stationName": "Everett Bus Stop"
-    },
-    {
-      "agencyId": "flixbus-us",
       "stationName": "Fayetteville Bus Station"
     },
     {
@@ -733,10 +798,6 @@
     {
       "agencyId": "flixbus-us",
       "stationName": "Stamford Bus Stop"
-    },
-    {
-      "agencyId": "flixbus-us",
-      "stationName": "Tacoma (G St & Puyallup Ave)"
     },
     {
       "agencyId": "flixbus-us",

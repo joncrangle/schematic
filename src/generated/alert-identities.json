@@ -2037,6 +2037,25 @@
       },
       "tripBuckets": 1
     },
+    "st-express": {
+      "sourceHash": "3f0c5bf5e4ed5032ce3e4f7dc1e11e556a0bf3646f2f164139bb18309c8a4b98",
+      "generation": "9de8282d1c066028114b854e120280a28c6eda8a777a1ede84974066e2ad2519",
+      "scope": {
+        "hash": "1b62b8c5411d6ec767213cf43907c38f41f4f6d900eacfd294fda45b3e13c13e",
+        "bytes": 8665
+      },
+      "trips": {
+        "0": {
+          "hash": "51e16b3c372dda003f60a4e033ec0a8cfd6ed200775c27882b1a0170bc4e7ee1",
+          "bytes": 57647
+        },
+        "1": {
+          "hash": "f3d277a562ac234323c961d88162f30a6241800048454251b3d390f7e2d5e323",
+          "bytes": 57178
+        }
+      },
+      "tripBuckets": 2
+    },
     "stanislaus-regional-transit": {
       "sourceHash": "d937999782f1a49457ecf0928747f865285f8b858f91b98592c7bee2e107af08",
       "generation": "f34531f8e154fc8c07777e96564be0ba5ac5d615636b6f0ea9df4d17e33ffb45",

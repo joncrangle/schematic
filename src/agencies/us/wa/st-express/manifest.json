@@ -1,0 +1,268 @@
+{
+  "id": "st-express",
+  "name": "Sound Transit Express",
+  "shortName": "ST Express",
+  "serviceArea": "Puget Sound",
+  "brandColor": "#2B376E",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "bounds": [
+    {
+      "minLat": 47.2358,
+      "maxLat": 47.9267,
+      "minLon": -122.4415,
+      "maxLon": -122.0987
+    },
+    {
+      "minLat": 47.5871,
+      "maxLat": 47.9893,
+      "minLon": -122.3424,
+      "maxLon": -122.1805
+    },
+    {
+      "minLat": 47.3002,
+      "maxLat": 47.7729,
+      "minLon": -122.344,
+      "maxLon": -122.0139
+    },
+    {
+      "minLat": 47.085,
+      "maxLat": 47.6255,
+      "minLon": -122.645,
+      "maxLon": -122.1799
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Sound Transit, King County Metro, Pierce Transit and Community Transit",
+    "url": "https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/transit-data-terms-use",
+    "license": "Provided \"AS IS\" by Sound Transit, King County Metro, Pierce Transit and Community Transit under the Sound Transit Transit Data Terms of Use.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "cityPresets": [
+    {
+      "name": "Everett Station",
+      "lat": 47.9743,
+      "lon": -122.1974
+    },
+    {
+      "name": "Bellevue Transit Center",
+      "lat": 47.6155,
+      "lon": -122.1949
+    },
+    {
+      "name": "Federal Way Downtown Station",
+      "lat": 47.3164,
+      "lon": -122.3037
+    },
+    {
+      "name": "Tacoma Dome Station",
+      "lat": 47.2408,
+      "lon": -122.4261
+    }
+  ],
+  "popularSurfaceRoutes": ["510", "522", "545", "556", "578", "594"],
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["40"],
+    "feeds": [
+      {
+        "name": "King County Metro GTFS (ST Express routes)",
+        "url": "https://www.soundtransit.org/GTFS-KCM/google_transit.zip",
+        "cacheFileName": "st-express-metro.zip",
+        "idNamespace": "metro"
+      },
+      {
+        "name": "Community Transit GTFS (ST Express routes)",
+        "url": "https://www.soundtransit.org/GTFS-CT/current.zip",
+        "cacheFileName": "st-express-ct.zip",
+        "idNamespace": "ct"
+      },
+      {
+        "name": "Pierce Transit GTFS (ST Express routes)",
+        "url": "https://www.soundtransit.org/GTFS-PT/gtfs.zip",
+        "cacheFileName": "st-express-pierce.zip",
+        "idNamespace": "pierce"
+      }
+    ],
+    "defaultColor": "#2B376E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/kcm-alerts-realtime-prod/vehiclepositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "idNamespace": "metro"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/kcm-alerts-realtime-prod/tripupdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "idNamespace": "metro"
+      },
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/commtrans-realtime-prod/vehiclepositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "idNamespace": "ct"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/commtrans-realtime-prod/tripupdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "idNamespace": "ct"
+      },
+      {
+        "kind": "vehicle_positions",
+        "url": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/vehicle-positions-for-agency/40.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "idNamespace": "pierce",
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/trip-updates-for-agency/40.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "idNamespace": "pierce",
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/kcm-alerts-realtime-prod/alerts.pb",
+      "language": "en",
+      "idNamespace": "metro",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial"
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/commtrans-realtime-prod/alerts.pb",
+      "language": "en",
+      "idNamespace": "ct",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial"
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/stx-pt-service-alerts-prod/alerts.pb",
+      "language": "en",
+      "idNamespace": "pierce",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["512", "535", "522", "545", "556", "574", "594", "578"],
+    "routeLineMap": {
+      "metro:100232": "522",
+      "metro:100236": "545",
+      "metro:100451": "556",
+      "metro:100511": "542",
+      "metro:102734": "566",
+      "metro:102767": "547",
+      "ct:510": "510",
+      "ct:512": "512",
+      "ct:513": "513",
+      "ct:532": "532",
+      "ct:535": "535",
+      "pierce:560": "560",
+      "pierce:574": "574",
+      "pierce:577": "577",
+      "pierce:578": "578",
+      "pierce:590": "590",
+      "pierce:592": "592",
+      "pierce:594": "594",
+      "pierce:595": "595",
+      "pierce:596": "596",
+      "pierce:597": "597"
+    },
+    "routeIdNormalization": {
+      "aliases": {
+        "metro:100232": "522",
+        "metro:100236": "545",
+        "metro:100451": "556",
+        "metro:100511": "542",
+        "metro:102734": "566",
+        "metro:102767": "547",
+        "ct:510": "510",
+        "ct:512": "512",
+        "ct:513": "513",
+        "ct:532": "532",
+        "ct:535": "535",
+        "pierce:560": "560",
+        "pierce:574": "574",
+        "pierce:577": "577",
+        "pierce:578": "578",
+        "pierce:590": "590",
+        "pierce:592": "592",
+        "pierce:594": "594",
+        "pierce:595": "595",
+        "pierce:596": "596",
+        "pierce:597": "597"
+      }
+    },
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "textIncludes": [
+            "reroute",
+            "rerouted",
+            "detour",
+            "not serving",
+            "snow route",
+            "inclement weather",
+            "stop closure",
+            "will not serve"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 1,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

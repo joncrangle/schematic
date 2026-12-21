@@ -342,6 +342,8 @@ import uclaBruinbusManifestRaw from "./us/ca/ucla-bruinbus/manifest.json";
 import uclaBruinbusSchematicRaw from "./us/ca/ucla-bruinbus/schematic.json";
 import torranceTransitManifestRaw from "./us/ca/torrance-transit/manifest.json";
 import torranceTransitSchematicRaw from "./us/ca/torrance-transit/schematic.json";
+import stExpressManifestRaw from "./us/wa/st-express/manifest.json";
+import stExpressSchematicRaw from "./us/wa/st-express/schematic.json";
 import fairfaxConnectorManifestRaw from "./us/va/fairfax-connector/manifest.json";
 import fairfaxConnectorSchematicRaw from "./us/va/fairfax-connector/schematic.json";
 import arlingtonTransitManifestRaw from "./us/va/arlington-transit/manifest.json";
@@ -646,4 +648,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(citylinkEdmondManifestRaw, citylinkEdmondSchematicRaw),
   lazyDefinition(lasCrucesRoadrunnerManifestRaw, lasCrucesRoadrunnerSchematicRaw),
   lazyDefinition(pierceCountyFerryManifestRaw, pierceCountyFerrySchematicRaw),
+  lazyDefinition(stExpressManifestRaw, stExpressSchematicRaw),
 ];

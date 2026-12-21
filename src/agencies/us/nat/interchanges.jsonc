@@ -779,23 +779,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-seattle",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Seattle",
-        "stationId": "seattle"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Seattle Train Station",
-        "feedStopIds": [
-          "a0f3080b-e7df-4c9e-b904-abded54d55f2"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-spokane",
     "endpoints": [
       {
@@ -838,6 +821,73 @@
         ]
       }
     ]
+  },
+  {
+    "id": "amtrak-flixbus-us-st-express-everettamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Everett Amtrak Station",
+        "feedStopIds": [
+          "EVR"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Everett Bus Stop",
+        "feedStopIds": [
+          "95907a34-10c9-410d-9195-5234cd0232b4"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Everett Station",
+        "stationId": "everett-station"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-st-express-seattle",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Seattle",
+        "stationId": "seattle"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Seattle Train Station",
+        "feedStopIds": [
+          "a0f3080b-e7df-4c9e-b904-abded54d55f2"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "4th Ave S & S Jackson St",
+        "stationId": "jackson-4th",
+        "feedStopIds": [
+          "ct:2706",
+          "ct:640",
+          "metro:1471",
+          "metro:619",
+          "metro:620",
+          "metro:844",
+          "pierce:1224",
+          "pierce:2483",
+          "pierce:483"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "st-express": {
+        "dx": -63.2,
+        "dy": -28
+      },
+      "amtrak": {
+        "dx": -78.6,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-stpaulminneapolis",
@@ -1600,6 +1650,38 @@
     ]
   },
   {
+    "id": "amtrak-st-express-tacoma",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Tacoma",
+        "feedStopIds": [
+          "TAC"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Tacoma Dome Station",
+        "stationId": "tacoma-dome",
+        "feedStopIds": [
+          "pierce:1515",
+          "pierce:1701",
+          "pierce:1819",
+          "pierce:1821",
+          "pierce:1920",
+          "pierce:195"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tacoma (G St & Puyallup Ave)",
+        "feedStopIds": [
+          "a7137a16-4794-48ce-84b9-0b4bd47dd62b"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-tri-rail-deerfieldbeachamtrak",
     "endpoints": [
       {
@@ -2336,6 +2418,25 @@
         "agencyId": "south-bend-transpo",
         "stationName": "South Street Station",
         "stationId": "south-street-station"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-st-express-seatac",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Seattle Tacoma Intl Airport",
+        "feedStopIds": [
+          "0d74e7b5-0a07-4274-a95b-3d4838e59ddc"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "SeaTac Airport Terminal",
+        "feedStopIds": [
+          "pierce:1776"
+        ]
       }
     ]
   },
