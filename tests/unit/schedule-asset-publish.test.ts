@@ -1,5 +1,14 @@
 import { spawnSync } from "node:child_process";
-import { chmodSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -80,6 +89,7 @@ function publish(
     live?: (parent: string) => string;
     failing?: string;
     extraEnv?: NodeJS.ProcessEnv;
+    liveMarker?: string;
   } = {},
 ) {
   const parent = git(checkout, "rev-parse", "HEAD");
@@ -102,6 +112,7 @@ function publish(
     forgejo: join(dir, "forgejo.git"),
     env: { ...env, ...options.extraEnv },
     stationDataPaths: [STATION_DATA],
+    ...(options.liveMarker ? { liveMarker: options.liveMarker } : {}),
     run,
     log: { log: record, warn: record, error: record },
   });
@@ -164,6 +175,37 @@ it.each([
   expect(main("github.git")).toBe(git(checkout, "rev-parse", "HEAD"));
   expect(result.deployed).toBe(false);
   expect(result.output).toContain(result.parent);
+});
+
+describe("marks production as running HEAD only when it does", () => {
+  const marker = () => join(dir, "live-commit");
+  const marked = () => (existsSync(marker()) ? readFileSync(marker(), "utf8").trim() : undefined);
+
+  it("after deploying the new commit", () => {
+    regenerate();
+    const result = publish({ liveMarker: marker() });
+
+    expect(result.deployed).toBe(true);
+    expect(marked()).toBe(git(checkout, "rev-parse", "HEAD"));
+  });
+
+  it("not after a skipped deploy", () => {
+    regenerate();
+    const result = publish({ liveMarker: marker(), live: () => deployments("0123abc") });
+
+    expect(result).toMatchObject({ status: 0, deployed: false });
+    expect(marked()).toBeUndefined();
+  });
+
+  it.each([
+    ["runs HEAD", (head: string) => deployments(head), true],
+    ["runs another commit", () => deployments("0123abc"), false],
+  ])("with nothing to publish, when production %s", (_case, live, expected) => {
+    const result = publish({ liveMarker: marker(), live });
+
+    expect(result.status).toBe(0);
+    expect(marked()).toBe(expected ? result.parent : undefined);
+  });
 });
 
 it("does nothing when no asset changed", () => {

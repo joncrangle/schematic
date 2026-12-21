@@ -44,7 +44,12 @@ export function appliesStationDataOnRefresh(provider: AgencyProvider): boolean {
 
 export type StationDataDecision =
   | { readonly status: "current" }
-  | { readonly status: "pending"; readonly effective: string }
+  | {
+      readonly status: "pending";
+      readonly effective: string;
+      /** YYYYMMDD end of the committed feed, which stays in use meanwhile. */
+      readonly lastServiceDate?: string;
+    }
   | {
       readonly status: "apply";
       /** Repository files apply() may rewrite. */
@@ -78,6 +83,55 @@ export interface StationDataPlanEntry {
 
 export const PLAN_FILE = "plan.jsonl";
 
+/** Repository record of the feed each agency's committed station data came from. */
+export const STATION_DATA_CATALOG = "src/generated/station-data.json";
+
+export interface StationDataCatalogEntry {
+  readonly feedHash: string;
+  /** YYYYMMDD */
+  readonly lastServiceDate?: string;
+}
+
+export function readStationDataCatalog(
+  root: string,
+): Readonly<Record<string, StationDataCatalogEntry>> {
+  const path = join(root, STATION_DATA_CATALOG);
+  return existsSync(path)
+    ? (
+        JSON.parse(readFileSync(path, "utf8")) as {
+          agencies: Record<string, StationDataCatalogEntry>;
+        }
+      ).agencies
+    : {};
+}
+
+function writeStationDataCatalogEntry(
+  root: string,
+  agencyId: string,
+  entry: StationDataCatalogEntry,
+) {
+  const agencies = { ...readStationDataCatalog(root), [agencyId]: entry };
+  const sorted = Object.fromEntries(
+    Object.entries(agencies).sort(([a], [b]) => a.localeCompare(b)),
+  );
+  mkdirSync(dirname(join(root, STATION_DATA_CATALOG)), { recursive: true });
+  writeFileSync(
+    join(root, STATION_DATA_CATALOG),
+    `${JSON.stringify({ agencies: sorted }, null, 2)}\n`,
+  );
+}
+
+/** Overnight trips belong to the previous service day until 03:00 local time. */
+const SERVICE_DAY_CUTOFF_MS = 3 * 60 * 60_000;
+
+/** The YYYYMMDD service day now falls in, in the agency's time zone. */
+export function currentServiceDay(now: number, timeZone: string): string {
+  return localServiceDate(now - SERVICE_DAY_CUTOFF_MS, timeZone);
+}
+
+/** Nightly writes share D1's daily allowance with the topology refresh; larger ones are manual. */
+export const STATION_DATA_MAX_WRITES = 55_000;
+
 export function readStationDataPlan(directory: string): StationDataPlanEntry[] {
   const path = join(directory, PLAN_FILE);
   if (!existsSync(path)) return [];
@@ -94,14 +148,16 @@ function threeWay<T>(mine: T | undefined, base: T | undefined, theirs: T | undef
   return same(base, theirs) ? mine : theirs;
 }
 
+/** One hub may hold several endpoints of one agency, so position is no identity. */
 function keyedEndpoints(hub: InterchangeHub | undefined) {
-  const seen = new Map<string, number>();
   return new Map(
-    (hub?.endpoints ?? []).map((endpoint) => {
-      const count = seen.get(endpoint.agencyId) ?? 0;
-      seen.set(endpoint.agencyId, count + 1);
-      return [`${endpoint.agencyId}#${count}`, endpoint] as const;
-    }),
+    (hub?.endpoints ?? []).map(
+      (endpoint) =>
+        [
+          `${endpoint.agencyId}:${endpoint.stationId ?? endpoint.feedStopIds?.[0] ?? endpoint.stationName}`,
+          endpoint,
+        ] as const,
+    ),
   );
 }
 
@@ -197,11 +253,24 @@ export function createStationDataRefresher(options: {
       const store = options.store();
       if (!(await store.hasTopology(config.id)))
         throw new Error("no stored topology; seed this agency manually first");
-      if ((await store.readMeta(config.id))?.feedHash === sourceHash) return { status: "current" };
+      const applied = (await store.readMeta(config.id))?.feedHash;
+      const committed = readStationDataCatalog(options.root)[config.id];
+      if (applied === sourceHash && committed?.feedHash === sourceHash)
+        return { status: "current" };
       const window = await serviceWindow(archives, config);
       if (!window) throw new GtfsArchiveError({ reason: "feed publishes no service dates" });
-      if (window.from > localServiceDate(now, provider.manifest.timezone))
-        return { status: "pending", effective: isoDate(window.from) };
+      if (window.from > currentServiceDay(now, provider.manifest.timezone)) {
+        // The feed main holds can no longer be downloaded, so a lagging D1 needs a person.
+        if (committed && applied !== committed.feedHash)
+          throw new Error(
+            `D1 is not on the committed feed and the published feed takes effect ${isoDate(window.from)}; run bun scripts/seed.ts --agency=${config.id} --db=remote`,
+          );
+        return {
+          status: "pending",
+          effective: isoDate(window.from),
+          ...(committed?.lastServiceDate ? { lastServiceDate: committed.lastServiceDate } : {}),
+        };
+      }
 
       const configs = getAllAgencySeedConfigs();
       const regions = readInterchangeRegions(configs, options.root).filter(
@@ -214,6 +283,7 @@ export function createStationDataRefresher(options: {
         "schematic.json",
       );
       const files = [
+        join(options.root, STATION_DATA_CATALOG),
         ...(provider.schematic ? [schematicPath] : []),
         ...regions.map((region) => region.artifactPath),
       ];
@@ -225,10 +295,14 @@ export function createStationDataRefresher(options: {
           mkdirSync(options.workDir, { recursive: true });
           await seedAgencySqlite(config, archives, sqlitePath, topology);
           const read = (path: string) => (existsSync(path) ? readFileSync(path, "utf8") : "");
-          const schematicBefore = read(schematicPath);
+          const before = files.map(read);
+          writeStationDataCatalogEntry(options.root, config.id, {
+            feedHash: sourceHash,
+            lastServiceDate: window.to,
+          });
           await compileStaticStationIndex(config, archives, { topology, schematicPath });
-          let changed = read(schematicPath) !== schematicBefore;
-          if (!regions.length) return changed;
+          const changed = () => files.some((file, index) => read(file) !== before[index]);
+          if (!regions.length) return changed();
           // Peers come from D1, read once; both compiles share them.
           const regionPaths = new Set(regions.map((region) => region.path));
           const peers = new Set([
@@ -237,7 +311,7 @@ export function createStationDataRefresher(options: {
               .filter((candidate) => regionPaths.has(dirname(candidate.scopePath)))
               .map((candidate) => candidate.id),
           ]);
-          const before = new Map<string, readonly SeedTableRows[]>();
+          const applied = new Map<string, readonly SeedTableRows[]>();
           for (const agencyId of peers) {
             const tables = await Promise.all(
               (["routes", "stops"] as const).map(async (table) => ({
@@ -245,9 +319,9 @@ export function createStationDataRefresher(options: {
                 rows: await store.readTable(table, agencyId),
               })),
             );
-            if (hasStationTables(tables)) before.set(agencyId, tables);
+            if (hasStationTables(tables)) applied.set(agencyId, tables);
           }
-          const after = new Map(before).set(config.id, readSeededTables(sqlitePath, config.id));
+          const after = new Map(applied).set(config.id, readSeededTables(sqlitePath, config.id));
           const schematic = existsSync(schematicPath)
             ? Schema.decodeUnknownSync(SchematicSchema)(
                 JSON.parse(readFileSync(schematicPath, "utf8")),
@@ -262,11 +336,15 @@ export function createStationDataRefresher(options: {
                 ? { schematics: new Map([[config.id, schematic]]) }
                 : {}),
             });
-          const old = compile(before);
+          const old = compile(applied);
           const next = compile(after);
-          if (next.completeRegions.length !== regions.length)
-            throw new Error("D1 lacks station data for an interchange peer");
+          // A peer not yet in D1 holds back only its region, as a manual seed does.
+          const complete = new Set(next.completeRegions.map((region) => region.path));
           for (const region of regions) {
+            if (!complete.has(region.path)) {
+              log.warn(`[station-data:${config.id}] ${region.path} interchanges left as committed`);
+              continue;
+            }
             const merged = mergeInterchangeChanges(
               region.previous,
               old.hubsByRegion.get(region.path) ?? [],
@@ -275,9 +353,8 @@ export function createStationDataRefresher(options: {
             if (same(merged, region.previous)) continue;
             writeFileSync(region.artifactPath, formatInterchangeArtifact(merged));
             log.log(`[station-data:${config.id}] Updated interchanges in ${region.path}`);
-            changed = true;
           }
-          return changed;
+          return changed();
         },
         record: () => {
           const entry: StationDataPlanEntry = {

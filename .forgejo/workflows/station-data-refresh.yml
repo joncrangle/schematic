@@ -1,0 +1,143 @@
+name: Apply station data for feeds that took effect
+
+# The nightly run lands before midnight in the Americas, after a whole service
+# day on a feed that took effect that morning; this run applies it at the start.
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: remote-transit-topology
+  cancel-in-progress: false
+
+# Token scopes are managed by Forgejo instance settings, not GitHub permissions keys.
+enable-openid-connect: false
+
+jobs:
+  station-data:
+    name: Apply station data for feeds that took effect
+    runs-on: ${{ vars.TOPOLOGY_RUNNER_LABEL }}
+    container:
+      image: node:24-bookworm
+    timeout-minutes: 60
+    env:
+      # Generated assets are sorted by locale; match the one they are authored in.
+      LANG: en_US.UTF-8
+      # The runner's CPU cannot finish the profile; Cloudflare rejects a slow Worker at upload.
+      SKIP_WORKER_STARTUP_CHECK: "true"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out repository
+        # Forgejo checkout v6.1.0, resolved from the v6 ref.
+        uses: https://data.forgejo.org/actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Set up Bun
+        # Official setup-bun v2. Fetching this action does not run GitHub Actions.
+        uses: https://github.com/oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: "1.4.2"
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Regenerate station data and its alert identities
+        # Exit 3 means a hold-back needs action: publish the rest, then fail.
+        # A publisher's failed feed only warns until its calendar has ended.
+        # D1 is read here for applied feed hashes and interchange peers, never written.
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOPOLOGY_WRANGLER_CONFIG: ${{ secrets.TOPOLOGY_WRANGLER_CONFIG }}
+          WRANGLER_SEND_METRICS: "false"
+          CI: "true"
+        run: |
+          set +x
+          set -euo pipefail
+          . scripts/clean-cloudflare-secrets.sh
+          : "${TOPOLOGY_WRANGLER_CONFIG:?Missing TOPOLOGY_WRANGLER_CONFIG secret}"
+          : "${RUNNER_TEMP:?Runner must provide RUNNER_TEMP}"
+          umask 077
+          config_dir="$(mktemp -d "$RUNNER_TEMP/station-config.XXXXXX")"
+          trap 'rm -rf "$config_dir"' EXIT
+          printf '%s' "$TOPOLOGY_WRANGLER_CONFIG" > "$config_dir/wrangler.json"
+          unset TOPOLOGY_WRANGLER_CONFIG
+          # Public feed projections, kept for the D1 step after publishing.
+          station_data="$RUNNER_TEMP/station-data"
+          rm -rf "$station_data"
+          mkdir -p "$station_data"
+          echo "STATION_DATA=$station_data" >> "$GITHUB_ENV"
+          status=0
+          bun scripts/refresh-schedule-assets.ts \
+            --d1-config="$config_dir/wrangler.json" \
+            --station-data="$station_data" \
+            --station-data-only || status=$?
+          if [ "$status" -eq 3 ]; then
+            echo "HELD_BACK=true" >> "$GITHUB_ENV"
+          elif [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+      - name: Commit, push, and deploy changed assets
+        env:
+          GH_DEPLOY_KEY: ${{ secrets.GH_DEPLOY_KEY }}
+          DEPLOY_WRANGLER_CONFIG: ${{ secrets.DEPLOY_WRANGLER_CONFIG }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # The automatic job token, unless the instance needs a personal one.
+          PUSH_TOKEN_FORGEJO: ${{ secrets.PUSH_TOKEN_FORGEJO || github.token }}
+          WRANGLER_SEND_METRICS: "false"
+          CI: "true"
+        run: |
+          set +x
+          set -euo pipefail
+          . scripts/clean-cloudflare-secrets.sh
+          : "${GH_DEPLOY_KEY:?Missing GH_DEPLOY_KEY secret}"
+          : "${DEPLOY_WRANGLER_CONFIG:?Missing DEPLOY_WRANGLER_CONFIG secret}"
+          : "${PUSH_TOKEN_FORGEJO:?Forgejo provided no job token; set the PUSH_TOKEN_FORGEJO secret}"
+          : "${RUNNER_TEMP:?Runner must provide RUNNER_TEMP}"
+          umask 077
+          secret_dir="$(mktemp -d "$RUNNER_TEMP/schedule-refresh.XXXXXX")"
+          # The build copies the Worker config into dist and .wrangler.
+          trap 'rm -rf "$secret_dir" wrangler.jsonc dist .wrangler' EXIT
+          printf '%s\n' "$GH_DEPLOY_KEY" | tr -d '\r' > "$secret_dir/deploy_key"
+          # GitHub's published host key; see https://api.github.com/meta.
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$secret_dir/known_hosts"
+          export GIT_SSH_COMMAND="ssh -F /dev/null -i '$secret_dir/deploy_key' -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o GlobalKnownHostsFile=/dev/null -o UserKnownHostsFile='$secret_dir/known_hosts'"
+          printf '%s\n' "$DEPLOY_WRANGLER_CONFIG" > wrangler.jsonc
+          unset GH_DEPLOY_KEY DEPLOY_WRANGLER_CONFIG
+          bun scripts/publish-schedule-refresh.ts \
+            --github=git@github.com:joncrangle/schematic.git \
+            --forgejo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" \
+            --live-marker="$STATION_DATA/live-commit"
+      - name: Write committed station data to D1
+        # Runs after a successful publish, and writes only once production runs HEAD.
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOPOLOGY_WRANGLER_CONFIG: ${{ secrets.TOPOLOGY_WRANGLER_CONFIG }}
+          WRANGLER_SEND_METRICS: "false"
+          CI: "true"
+        run: |
+          set +x
+          set -euo pipefail
+          if [ ! -s "${STATION_DATA:-}/plan.jsonl" ]; then
+            echo "No station data to write."
+            exit 0
+          fi
+          . scripts/clean-cloudflare-secrets.sh
+          : "${TOPOLOGY_WRANGLER_CONFIG:?Missing TOPOLOGY_WRANGLER_CONFIG secret}"
+          umask 077
+          config_dir="$(mktemp -d "$RUNNER_TEMP/station-config.XXXXXX")"
+          trap 'rm -rf "$config_dir" "$STATION_DATA"' EXIT
+          printf '%s' "$TOPOLOGY_WRANGLER_CONFIG" > "$config_dir/wrangler.json"
+          unset TOPOLOGY_WRANGLER_CONFIG
+          bun scripts/apply-station-data.ts \
+            --config="$config_dir/wrangler.json" \
+            --station-data="$STATION_DATA" \
+            --live-marker="$STATION_DATA/live-commit"
+      - name: Fail if a hold-back needs action
+        if: ${{ env.HELD_BACK == 'true' }}
+        run: |
+          echo "A hold-back needs action; see the held back lists from the regeneration step." >&2
+          exit 1

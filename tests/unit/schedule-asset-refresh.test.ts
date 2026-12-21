@@ -9,6 +9,7 @@ import {
   refreshScheduleAssets,
 } from "../../scripts/refresh-schedule-assets";
 import { MAX_REFRESH_ASSET_READS } from "~/infrastructure/gtfs/schedules/artifacts";
+import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 import type {
   StationDataDecision,
   StationDataRefresher,
@@ -211,24 +212,70 @@ describe("station data for an agency the topology refresh skips", () => {
         "trip_id,stop_id,stop_sequence,arrival_time,departure_time\nN,P,1,08:00:00,08:00:00\n",
     });
 
-  it("keeps its committed assets until the feed takes effect", async () => {
+  it("keeps its committed assets, and their expiry warning, until the feed takes effect", async () => {
     await refresh(both("20261220"));
     const before = committed("timetabled");
 
     const result = await refresh(
       { timetabled: changedFeed(), identified: feed("20261220") },
-      owning(() => ({ status: "pending", effective: "2026-12-20" })),
+      owning(() => ({ status: "pending", effective: "2026-12-21", lastServiceDate: "20261220" })),
     );
 
     expect(committed("timetabled")).toEqual(before);
     expect(result.agencies.find((a) => a.agencyId === "timetabled")).toMatchObject({
       changed: [],
-      pending: "2026-12-20",
+      pending: "2026-12-21",
+      expiry: expect.stringContaining("ends soon"),
     });
     expect(refreshExitCode(result)).toBe(0);
     expect(formatRefreshSummary(result).join("\n")).toContain(
-      "timetabled: takes effect 2026-12-20",
+      "timetabled: takes effect 2026-12-21; current last service date 2026-12-20 (Static GTFS calendar ends soon",
     );
+  });
+
+  it("reports a failed D1 read by its redacted reason only", async () => {
+    await refresh(both("20261220"));
+
+    const result = await refresh(
+      { timetabled: changedFeed(), identified: feed("20261220") },
+      owning(() => {
+        throw new RemoteCommandError({
+          message: "Wrangler exited with code 1\nstderr:\nAuthorization: Bearer secret-token-value",
+          reason: "Wrangler exit 1: [redacted]",
+        });
+      }),
+    );
+
+    const summary = formatRefreshSummary(result).join("\n");
+    expect(summary).toContain("Wrangler exit 1: [redacted]");
+    expect(summary).not.toContain("secret-token-value");
+    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+  });
+
+  it("skips an agency that needs station data when D1 is not configured", async () => {
+    const skipped = makeTestProvider({
+      id: "feed-applied",
+      staticTopology: {
+        source: "nextbus",
+        agencySlug: "feed-applied",
+        feeds: [{ name: "Feed", url: "https://example.test/feed.zip", cacheFileName: "f.zip" }],
+      },
+    });
+    const fetchArchives = vi.fn(async () => ({
+      buffers: [Buffer.from(feed("20261220"))],
+      failures: [],
+    }));
+
+    const result = await refreshScheduleAssets({
+      root,
+      providers: [skipped],
+      now: NOW,
+      fetchArchives,
+    });
+
+    expect(fetchArchives).not.toHaveBeenCalled();
+    expect(result.agencies).toEqual([]);
+    expect(formatRefreshSummary(result).join("\n")).toContain("station data needs --d1-config");
   });
 
   it("publishes station data with the alert identities and queues the D1 write", async () => {
@@ -266,7 +313,7 @@ describe("station data for an agency the topology refresh skips", () => {
         files: [stationFile()],
         apply: async () => {
           writeFileSync(stationFile(), "partial");
-          throw new Error("D1 lacks station data for an interchange peer");
+          throw new Error("interchange compile failed");
         },
         record,
       })),

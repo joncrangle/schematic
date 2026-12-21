@@ -109,6 +109,7 @@ jobs:
           # Public feed projections, kept for the D1 step after publishing.
           station_data="$RUNNER_TEMP/station-data"
           rm -rf "$station_data"
+          mkdir -p "$station_data"
           echo "STATION_DATA=$station_data" >> "$GITHUB_ENV"
           status=0
           bun scripts/refresh-schedule-assets.ts \
@@ -149,9 +150,10 @@ jobs:
           unset GH_DEPLOY_KEY DEPLOY_WRANGLER_CONFIG
           bun scripts/publish-schedule-refresh.ts \
             --github=git@github.com:joncrangle/schematic.git \
-            --forgejo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+            --forgejo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" \
+            --live-marker="$STATION_DATA/live-commit"
       - name: Write committed station data to D1
-        # Runs only after the publish step succeeds, so D1 follows main, never leads it.
+        # Runs after a successful publish, and writes only once production runs HEAD.
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -174,7 +176,8 @@ jobs:
           unset TOPOLOGY_WRANGLER_CONFIG
           bun scripts/apply-station-data.ts \
             --config="$config_dir/wrangler.json" \
-            --station-data="$STATION_DATA"
+            --station-data="$STATION_DATA" \
+            --live-marker="$STATION_DATA/live-commit"
       - name: Fail if a hold-back needs action
         if: ${{ env.HELD_BACK == 'true' }}
         run: |

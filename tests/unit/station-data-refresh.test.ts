@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -12,6 +12,7 @@ import {
   createStationDataRefresher,
   mergeInterchangeChanges,
   PLAN_FILE,
+  STATION_DATA_CATALOG,
 } from "../../scripts/lib/station-data-refresh";
 import { makeTestProvider } from "../helpers/agency-fixtures";
 import { gtfsZip } from "../helpers/gtfsArchive";
@@ -39,6 +40,34 @@ describe("mergeInterchangeChanges", () => {
 
     expect(mergeInterchangeChanges(committed, before, after)).toEqual([
       hub("central", { rail: ["r1"], bus: ["b1", "b2"] }),
+    ]);
+  });
+
+  it("tells apart two endpoints of one agency by station rather than position", () => {
+    const stop = (agencyId: string, stationName: string, feedStopIds: string[]) => ({
+      agencyId,
+      stationName,
+      feedStopIds,
+    });
+    const shaped = (...endpoints: ReturnType<typeof stop>[]): InterchangeHub => ({
+      id: "loop",
+      endpoints,
+    });
+    // The feed drops the north kerb; the south kerb keeps its committed stops.
+    const committed = shaped(
+      stop("rail", "Loop", ["r1"]),
+      stop("bus", "North", ["n1"]),
+      stop("bus", "South", ["s1"]),
+    );
+    const before = shaped(
+      stop("rail", "Loop", ["r1", "r2"]),
+      stop("bus", "North", ["n1"]),
+      stop("bus", "South", ["s1", "s2"]),
+    );
+    const after = shaped(stop("rail", "Loop", ["r1", "r2"]), stop("bus", "South", ["s1", "s2"]));
+
+    expect(mergeInterchangeChanges([committed], [before], [after])).toEqual([
+      shaped(stop("rail", "Loop", ["r1"]), stop("bus", "South", ["s1"])),
     ]);
   });
 
@@ -84,6 +113,13 @@ describe("createStationDataRefresher", () => {
   });
   afterEach(() => rmSync(root, { recursive: true, force: true }));
 
+  const commit = (feedHash: string) => {
+    mkdirSync(join(root, "src/generated"), { recursive: true });
+    writeFileSync(
+      join(root, STATION_DATA_CATALOG),
+      JSON.stringify({ agencies: { "feed-applied": { feedHash, lastServiceDate: "20261219" } } }),
+    );
+  };
   const prepare = async (now: string, store: Partial<SeedSyncStore> = {}) => {
     const archives = [Buffer.from(archive)];
     const refresher = createStationDataRefresher({
@@ -106,8 +142,9 @@ describe("createStationDataRefresher", () => {
     });
   };
 
-  it("leaves an applied feed alone", async () => {
+  it("leaves a feed alone once main and D1 both record it", async () => {
     const sourceHash = await hashGtfsArchives([archive], config);
+    commit(sourceHash);
     const decision = await prepare("2026-12-21T12:00:00Z", {
       readMeta: async () => ({ feedHash: sourceHash, tableHashes: {} }),
     });
@@ -116,13 +153,24 @@ describe("createStationDataRefresher", () => {
   });
 
   it.each([
-    ["the evening before in the agency's time zone", "2026-12-20T04:30:00Z", "pending"],
-    ["its first service date in the agency's time zone", "2026-12-20T05:30:00Z", "apply"],
+    ["the night before, by the service day's 03:00 cutoff", "2026-12-20T07:30:00Z", "pending"],
+    ["its first service day", "2026-12-20T08:30:00Z", "apply"],
   ])("decides a new feed on %s", async (_case, now, status) => {
+    commit("applied");
     const decision = await prepare(now);
 
     expect(decision).toMatchObject(
-      status === "pending" ? { status, effective: "2026-12-20" } : { status },
+      status === "pending"
+        ? { status, effective: "2026-12-20", lastServiceDate: "20261219" }
+        : { status },
+    );
+  });
+
+  it("raises a D1 that lags main even while the next feed is pending", async () => {
+    commit("committed");
+
+    await expect(prepare("2026-12-19T12:00:00Z")).rejects.toThrow(
+      /D1 is not on the committed feed/,
     );
   });
 
@@ -165,13 +213,18 @@ describe("applyStationData", () => {
         )
         .join("\n"),
     );
-  const run = (store: SeedSyncStore, committed: (files: readonly string[]) => boolean) => {
+  const run = (
+    store: SeedSyncStore,
+    committed: (files: readonly string[]) => boolean,
+    live = true,
+  ) => {
     const log = { log: vi.fn(), warn: vi.fn(), error: vi.fn() };
     return applyStationData({
       root: workDir,
       workDir,
       store: () => store,
       committed,
+      live: () => live,
       readTables: () =>
         Object.entries(rows).map(([table, tableRows]) => ({ table, rows: tableRows })),
       log,
@@ -203,6 +256,28 @@ describe("applyStationData", () => {
     expect(log.warn).toHaveBeenCalledWith(expect.stringContaining("[station-data:unpublished]"));
   });
 
+  it("waits for production to run HEAD, as after a skipped deploy", async () => {
+    plan("feed-applied");
+    const target = store();
+    const { status, log } = await run(target, () => true, false);
+
+    expect(status).toBe(0);
+    expect(target.commit).not.toHaveBeenCalled();
+    expect(log.warn).toHaveBeenCalledWith(expect.stringContaining("Production does not run HEAD"));
+  });
+
+  it("retries a failed Wrangler write", async () => {
+    plan("feed-applied");
+    const target = store();
+    vi.mocked(target.commit).mockRejectedValueOnce(
+      new RemoteCommandError({ message: "raw", reason: "Wrangler exit 1: busy" }),
+    );
+    const { status } = await run(target, () => true);
+
+    expect(status).toBe(0);
+    expect(target.commit).toHaveBeenCalledTimes(2);
+  });
+
   it("fails without printing raw Wrangler output", async () => {
     plan("feed-applied");
     const target = store();
@@ -213,6 +288,21 @@ describe("applyStationData", () => {
 
     expect(status).toBe(1);
     expect(log.error).toHaveBeenCalledWith(expect.stringContaining("Wrangler exit 1: denied"));
-    expect(JSON.stringify(log.error.mock.calls)).not.toContain("secret-value");
+    expect(JSON.stringify([log.error.mock.calls, log.warn.mock.calls])).not.toContain(
+      "secret-value",
+    );
+  });
+
+  it("points a write over the nightly ceiling to a manual seed", async () => {
+    plan("feed-applied");
+    const target = store();
+    vi.mocked(target.commit).mockRejectedValue(new Error("Remote seed estimated 79000 writes"));
+    const { status, log } = await run(target, () => true);
+
+    expect(status).toBe(1);
+    expect(target.commit).toHaveBeenCalledOnce();
+    expect(log.error).toHaveBeenCalledWith(
+      expect.stringContaining("bun scripts/seed.ts --agency=feed-applied --db=remote"),
+    );
   });
 });
