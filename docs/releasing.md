@@ -76,6 +76,11 @@ secret.
    because the next push to `main` regenerates the branch.
 3. Merge it. Monthly releases merge the PR the scheduled run refreshes; ad hoc
    releases merge the same PR at any time.
+4. Sync Forgejo and redeploy, as after any merge to `main`:
+   `git pull --ff-only`, `git push forgejo:jon/schematic.git main`, then
+   `bun run deploy`. The nightly refresh publishes only when GitHub and Forgejo
+   `main` match and the live deployment records the parent commit, so skipping
+   this stops nightly data publishes until someone does it.
 
 Only the release PR may edit `CHANGELOG.md`. The workflow treats an untagged
 top section as a merged release.

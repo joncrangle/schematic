@@ -154,6 +154,8 @@ jobs:
             echo
             echo "This PR is regenerated on every push to \`main\` and on the first of each month. Edit \`CHANGELOG.md\` here only just before merging. See \`docs/releasing.md\`."
             echo
+            echo "After merging, sync Forgejo (\`git push forgejo:jon/schematic.git main\`) and run \`bun run deploy\`; until then the nightly refresh does not publish."
+            echo
             scripts/release.sh released-notes
           } > "$RUNNER_TEMP/body.md"
           # Pull request bodies are limited to 65536 characters.
