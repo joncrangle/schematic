@@ -1,0 +1,137 @@
+{
+  "id": "yamhill-county-transit",
+  "name": "Yamhill County Transit",
+  "shortName": "YCT",
+  "serviceArea": "McMinnville and Yamhill County, Oregon",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    { "minLat": 45.18, "maxLat": 45.245, "minLon": -123.255, "maxLon": -123.15 },
+    { "minLat": 45.205, "maxLat": 45.255, "minLon": -123.125, "maxLon": -123.065 },
+    { "minLat": 45.105, "maxLat": 45.165, "minLon": -123.22, "maxLon": -123.185 },
+    { "minLat": 44.944, "maxLat": 45.03, "minLon": -123.1, "maxLon": -123.041 },
+    { "minLat": 45.045, "maxLat": 45.11, "minLon": -123.63, "maxLon": -123.37 },
+    { "minLat": 45.28, "maxLat": 45.355, "minLon": -123.2, "maxLon": -123.165 },
+    { "minLat": 45.365, "maxLat": 45.445, "minLon": -123.165, "maxLon": -123.13 },
+    { "minLat": 45.51, "maxLat": 45.53, "minLon": -123.105, "maxLon": -122.975 },
+    { "minLat": 45.265, "maxLat": 45.32, "minLon": -123.025, "maxLon": -122.92 },
+    { "minLat": 45.345, "maxLat": 45.44, "minLon": -122.88, "maxLon": -122.76 }
+  ],
+  "cityPresets": [
+    {
+      "name": "McMinnville Transit Center",
+      "lat": 45.20895,
+      "lon": -123.190608
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "22", "33", "44"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Yamhill County Transit Area (YCT, operated by Transdev)",
+    "url": "https://ycbus.org/",
+    "license": "Published by Yamhill County Transit Area and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Yamhill County Transit Area GTFS",
+        "url": "https://ycta.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "yamhill-county-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#CD151D",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ycta.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ycta.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ycta.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://ycta.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"],
+        "11": ["11"],
+        "22": ["22"],
+        "33": ["33"],
+        "44": ["44"]
+      },
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "11", "22", "33", "44"],
+    "rules": [
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
+        "priority": 250,
+        "match": { "effects": ["NO_SERVICE"] },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
+        "priority": 100,
+        "match": { "effects": ["DETOUR"] },
+        "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
+      },
+      {
+        "priority": 50,
+        "match": { "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"] },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
+        "priority": 10,
+        "match": { "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"] },
+        "result": { "kind": "delay", "severity": "degraded" }
+      }
+    ]
+  }
+}
