@@ -1465,6 +1465,17 @@
         "bytes": 42300
       }
     },
+    "palmetto-breeze": {
+      "sourceHash": "a4e1929cf0fd503499ffa0b5185207fac477ac7ff8c77de77fbaceb10034a807",
+      "generation": "11a0af29e487c9665690de202e9c15cef5901240595067168975e07f820ae18d",
+      "trips": {
+        "0": {
+          "hash": "1ded9dc675e92448ea53fd62bf7775c90049536331bffeece1c986e668479a50",
+          "bytes": 2797
+        }
+      },
+      "tripBuckets": 1
+    },
     "park-city-transit": {
       "sourceHash": "60559c82c2ab26da47eaa4740f7d2577f872abe7122ad2af86393042d8792949",
       "generation": "c16374a8e7d23414ac5023b48ccc9ad8fefdc93036f6cd970326757016450841",

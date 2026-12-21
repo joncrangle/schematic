@@ -1,0 +1,803 @@
+{
+  "viewBoxWidth": 2000,
+  "viewBoxHeight": 1500,
+  "lines": [
+    {
+      "id": "804",
+      "name": "804 Bluffton / Okatie",
+      "color": "#2E7D32",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 640,
+          "y": 760
+        },
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 240,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "512",
+      "name": "512 Okatie Breeze",
+      "color": "#8E24AA",
+      "points": [
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 240,
+          "y": 360
+        },
+        {
+          "x": 120,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "802",
+      "name": "802 South End HHI",
+      "color": "#E65100",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 1100,
+          "y": 760
+        },
+        {
+          "x": 1260,
+          "y": 920
+        },
+        {
+          "x": 1260,
+          "y": 1100
+        },
+        {
+          "x": 1420,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "807",
+      "name": "807 HHI / Sea Pines",
+      "color": "#C62828",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 1100,
+          "y": 760
+        },
+        {
+          "x": 1260,
+          "y": 920
+        },
+        {
+          "x": 1260,
+          "y": 1100
+        },
+        {
+          "x": 1220,
+          "y": 1140
+        },
+        {
+          "x": 980,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "811",
+      "name": "811 HHI / Pope Avenue",
+      "color": "#F9A825",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 1680,
+          "y": 760
+        },
+        {
+          "x": 1540,
+          "y": 900
+        },
+        {
+          "x": 1284,
+          "y": 900
+        },
+        {
+          "x": 1260,
+          "y": 924
+        },
+        {
+          "x": 1260,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "810",
+      "name": "810 Palmetto Dunes",
+      "color": "#1C3A8F",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 1680,
+          "y": 760
+        },
+        {
+          "x": 1680,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "820",
+      "name": "820 North End HHI",
+      "color": "#00ACC1",
+      "points": [
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 1840,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "511",
+      "name": "511 Bluffton Breeze",
+      "color": "#00897B",
+      "points": [
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 860,
+          "y": 760
+        },
+        {
+          "x": 1040,
+          "y": 760
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "bluffton-transfer-center",
+      "name": "Bluffton Transfer Center",
+      "x": 700,
+      "y": 760,
+      "lines": ["802", "804", "807", "810", "811", "820"],
+      "label": {
+        "x": 700,
+        "y": 830,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tanger-outlets",
+      "name": "Tanger Outlets",
+      "x": 880,
+      "y": 760,
+      "lines": ["802", "811", "511"],
+      "label": {
+        "x": 880,
+        "y": 805,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marshalls-edgewater",
+      "name": "Marshall's / Edgewater",
+      "x": 1040,
+      "y": 760,
+      "lines": ["802", "807", "511"],
+      "label": {
+        "x": 1040,
+        "y": 715,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-hilton-head",
+      "name": "Hilton Head Walmart",
+      "x": 1400,
+      "y": 760,
+      "lines": ["811"],
+      "label": {
+        "x": 1400,
+        "y": 805,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hilton-head-hospital",
+      "name": "Hilton Head Hospital",
+      "x": 1540,
+      "y": 760,
+      "lines": ["820"],
+      "label": {
+        "x": 1510,
+        "y": 722,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northridge-plaza",
+      "name": "Northridge Plaza",
+      "x": 1680,
+      "y": 760,
+      "lines": ["810", "811", "820"],
+      "label": {
+        "x": 1680,
+        "y": 722,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "barony-westin",
+      "name": "Barony / Westin",
+      "x": 1840,
+      "y": 760,
+      "lines": ["820"],
+      "label": {
+        "x": 1840,
+        "y": 715,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shelter-cove",
+      "name": "Shelter Cove",
+      "x": 1610,
+      "y": 830,
+      "lines": ["811"],
+      "label": {
+        "x": 1585,
+        "y": 830,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "omni-palmetto-dunes",
+      "name": "Omni / Palmetto Dunes",
+      "x": 1680,
+      "y": 1040,
+      "lines": ["810"],
+      "label": {
+        "x": 1680,
+        "y": 1085,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pope-ave-coligny",
+      "name": "Pope Ave / Coligny",
+      "x": 1260,
+      "y": 1100,
+      "lines": ["802", "807", "811"],
+      "label": {
+        "x": 1235,
+        "y": 1070,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sonesta",
+      "name": "Sonesta",
+      "x": 1420,
+      "y": 1100,
+      "lines": ["802"],
+      "label": {
+        "x": 1445,
+        "y": 1100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sea-pines",
+      "name": "Sea Pines",
+      "x": 980,
+      "y": 1140,
+      "lines": ["807"],
+      "label": {
+        "x": 955,
+        "y": 1140,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "buckwalter-place",
+      "name": "Buckwalter Place",
+      "x": 480,
+      "y": 600,
+      "lines": ["804", "511", "512"],
+      "label": {
+        "x": 455,
+        "y": 630,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bluffton-medical-campus",
+      "name": "Bluffton Medical Campus",
+      "x": 590,
+      "y": 600,
+      "lines": ["511"],
+      "label": {
+        "x": 590,
+        "y": 565,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bluffton-walmart",
+      "name": "Bluffton Walmart",
+      "x": 780,
+      "y": 680,
+      "lines": ["511"],
+      "label": {
+        "x": 805,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "okatie",
+      "name": "Okatie",
+      "x": 360,
+      "y": 480,
+      "lines": ["804", "512"],
+      "label": {
+        "x": 385,
+        "y": 455,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "publix-new-river",
+      "name": "Publix New River / USCB",
+      "x": 240,
+      "y": 360,
+      "lines": ["804", "512"],
+      "label": {
+        "x": 215,
+        "y": 385,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hardeeville-walmart",
+      "name": "Hardeeville Walmart",
+      "x": 120,
+      "y": 240,
+      "lines": ["512"],
+      "label": {
+        "x": 120,
+        "y": 200,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "802": [
+      "bluffton-transfer-center",
+      "tanger-outlets",
+      "marshalls-edgewater",
+      "pope-ave-coligny",
+      "sonesta"
+    ],
+    "804": ["bluffton-transfer-center", "buckwalter-place", "okatie", "publix-new-river"],
+    "807": ["bluffton-transfer-center", "marshalls-edgewater", "pope-ave-coligny", "sea-pines"],
+    "810": ["bluffton-transfer-center", "northridge-plaza", "omni-palmetto-dunes"],
+    "811": [
+      "bluffton-transfer-center",
+      "tanger-outlets",
+      "walmart-hilton-head",
+      "northridge-plaza",
+      "shelter-cove",
+      "pope-ave-coligny"
+    ],
+    "820": [
+      "bluffton-transfer-center",
+      "hilton-head-hospital",
+      "northridge-plaza",
+      "barony-westin"
+    ],
+    "511": [
+      "buckwalter-place",
+      "bluffton-medical-campus",
+      "bluffton-walmart",
+      "tanger-outlets",
+      "marshalls-edgewater"
+    ],
+    "512": ["buckwalter-place", "okatie", "publix-new-river", "hardeeville-walmart"]
+  },
+  "stationAliases": {
+    "id:9802840": "bluffton-transfer-center",
+    "id:9832017": "tanger-outlets",
+    "id:9519436": "tanger-outlets",
+    "id:9519250": "tanger-outlets",
+    "id:9512008": "marshalls-edgewater",
+    "id:9519254": "marshalls-edgewater",
+    "id:9519255": "marshalls-edgewater",
+    "id:10523790": "marshalls-edgewater",
+    "id:9519256": "marshalls-edgewater",
+    "id:9832019": "marshalls-edgewater",
+    "id:9832020": "marshalls-edgewater",
+    "id:11534493": "walmart-hilton-head",
+    "id:11534494": "walmart-hilton-head",
+    "id:10864722": "walmart-hilton-head",
+    "id:11710987": "hilton-head-hospital",
+    "id:10864721": "northridge-plaza",
+    "id:11534495": "northridge-plaza",
+    "id:10832421": "northridge-plaza",
+    "id:11534496": "northridge-plaza",
+    "id:11710988": "northridge-plaza",
+    "id:10255173": "barony-westin",
+    "id:11534497": "shelter-cove",
+    "id:11534498": "shelter-cove",
+    "id:10832509": "omni-palmetto-dunes",
+    "id:10832508": "omni-palmetto-dunes",
+    "id:11534500": "pope-ave-coligny",
+    "id:10874992": "pope-ave-coligny",
+    "id:10874993": "pope-ave-coligny",
+    "id:10138090": "pope-ave-coligny",
+    "id:9832022": "pope-ave-coligny",
+    "id:9832024": "pope-ave-coligny",
+    "id:12122154": "pope-ave-coligny",
+    "id:12142873": "pope-ave-coligny",
+    "id:9811195": "sonesta",
+    "id:10303897": "sea-pines",
+    "id:10416880": "sea-pines",
+    "id:10525411": "sea-pines",
+    "id:9512007": "buckwalter-place",
+    "id:9519215": "bluffton-medical-campus",
+    "id:9519216": "bluffton-medical-campus",
+    "id:9519239": "bluffton-walmart",
+    "id:9519240": "bluffton-walmart",
+    "id:9519241": "bluffton-walmart",
+    "id:10739466": "okatie",
+    "id:10672379": "okatie",
+    "id:9519496": "okatie",
+    "id:9519505": "publix-new-river",
+    "id:10664067": "publix-new-river",
+    "id:10672378": "publix-new-river",
+    "id:11983813": "publix-new-river",
+    "id:9514143": "hardeeville-walmart"
+  },
+  "badges": [
+    {
+      "line": "804",
+      "num": "804",
+      "x": 538,
+      "y": 702,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "511",
+      "num": "511",
+      "x": 700,
+      "y": 562,
+      "color": "#00897B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "512",
+      "num": "512",
+      "x": 202,
+      "y": 278,
+      "color": "#8E24AA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "802",
+      "num": "802",
+      "x": 1340,
+      "y": 1135,
+      "color": "#E65100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "807",
+      "num": "807",
+      "x": 1100,
+      "y": 1175,
+      "color": "#C62828",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "811",
+      "num": "811",
+      "x": 1410,
+      "y": 935,
+      "color": "#F9A825",
+      "textColor": "#000000"
+    },
+    {
+      "line": "810",
+      "num": "810",
+      "x": 1712,
+      "y": 960,
+      "color": "#1C3A8F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "820",
+      "num": "820",
+      "x": 1760,
+      "y": 795,
+      "color": "#00ACC1",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1960,
+      "minY": 140,
+      "maxY": 1340
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.9779,
+    "refLonEast": -80.6835,
+    "refXWest": 120,
+    "refXEast": 1840,
+    "refLatNorth": 32.3107,
+    "refLatSouth": 32.1262,
+    "refYNorth": 240,
+    "refYSouth": 1140
+  },
+  "stationIndex": [
+    {
+      "id": "10255173",
+      "schematicId": "barony-westin",
+      "name": "Barony / Westin",
+      "lat": 32.2097,
+      "lon": -80.683549,
+      "lines": ["820"],
+      "platformIds": ["10255173"],
+      "departureRouteIds": ["6931"]
+    },
+    {
+      "id": "bluffton-medical-campus",
+      "schematicId": "bluffton-medical-campus",
+      "name": "Bluffton Medical Campus",
+      "lat": 32.278482,
+      "lon": -80.874726,
+      "lines": ["511"],
+      "platformIds": ["9519215", "9519216"],
+      "departureRouteIds": ["6392"]
+    },
+    {
+      "id": "9802840",
+      "schematicId": "bluffton-transfer-center",
+      "name": "Bluffton Transfer Center",
+      "lat": 32.230577,
+      "lon": -80.852161,
+      "lines": ["802", "804", "807", "810", "811", "820"],
+      "platformIds": ["9802840"],
+      "departureRouteIds": [
+        "6392",
+        "6480",
+        "6481",
+        "6482",
+        "6484",
+        "6485",
+        "6486",
+        "6488",
+        "6489",
+        "6490",
+        "6491",
+        "6619",
+        "6931"
+      ]
+    },
+    {
+      "id": "bluffton-walmart",
+      "schematicId": "bluffton-walmart",
+      "name": "Bluffton Walmart",
+      "lat": 32.259446,
+      "lon": -80.854897,
+      "lines": ["511"],
+      "platformIds": ["9519239", "9519240", "9519241"],
+      "departureRouteIds": ["6392"]
+    },
+    {
+      "id": "9512007",
+      "schematicId": "buckwalter-place",
+      "name": "Buckwalter Place",
+      "lat": 32.271546,
+      "lon": -80.917884,
+      "lines": ["511", "512", "804"],
+      "platformIds": ["9512007"],
+      "departureRouteIds": ["6392", "6393", "6488"]
+    },
+    {
+      "id": "9514143",
+      "schematicId": "hardeeville-walmart",
+      "name": "Hardeeville Walmart",
+      "lat": 32.310657,
+      "lon": -80.977905,
+      "lines": ["512"],
+      "platformIds": ["9514143"],
+      "departureRouteIds": ["6393"]
+    },
+    {
+      "id": "11710987",
+      "schematicId": "hilton-head-hospital",
+      "name": "Hilton Head Hospital",
+      "lat": 32.223924,
+      "lon": -80.713861,
+      "lines": ["820"],
+      "platformIds": ["11710987"],
+      "departureRouteIds": ["6931"]
+    },
+    {
+      "id": "walmart-hilton-head",
+      "schematicId": "walmart-hilton-head",
+      "name": "Hilton Head Walmart",
+      "lat": 32.212949,
+      "lon": -80.728294,
+      "lines": ["811"],
+      "platformIds": ["10864722", "11534493", "11534494"],
+      "departureRouteIds": ["6490", "6491"]
+    },
+    {
+      "id": "marshalls-edgewater",
+      "schematicId": "marshalls-edgewater",
+      "name": "Marshall's / Edgewater",
+      "lat": 32.23614,
+      "lon": -80.815779,
+      "lines": ["511", "802", "807"],
+      "platformIds": ["10523790", "9512008", "9519254", "9519255", "9519256", "9832019", "9832020"],
+      "departureRouteIds": ["6392", "6489", "6491", "6619"]
+    },
+    {
+      "id": "northridge-plaza",
+      "schematicId": "northridge-plaza",
+      "name": "Northridge Plaza",
+      "lat": 32.215346,
+      "lon": -80.70367,
+      "lines": ["810", "811", "820"],
+      "platformIds": ["10832421", "10864721", "11534495", "11534496", "11710988"],
+      "departureRouteIds": ["6490", "6491", "6931"]
+    },
+    {
+      "id": "okatie",
+      "schematicId": "okatie",
+      "name": "Okatie",
+      "lat": 32.298889,
+      "lon": -80.947908,
+      "lines": ["512", "804"],
+      "platformIds": ["10672379", "10739466", "9519496"],
+      "departureRouteIds": ["6393", "6484", "6488"]
+    },
+    {
+      "id": "omni-palmetto-dunes",
+      "schematicId": "omni-palmetto-dunes",
+      "name": "Omni / Palmetto Dunes",
+      "lat": 32.169523,
+      "lon": -80.720475,
+      "lines": ["810"],
+      "platformIds": ["10832508", "10832509"],
+      "departureRouteIds": ["6490"]
+    },
+    {
+      "id": "pope-ave-coligny",
+      "schematicId": "pope-ave-coligny",
+      "name": "Pope Ave / Coligny",
+      "lat": 32.14366,
+      "lon": -80.752503,
+      "lines": ["802", "807", "811"],
+      "platformIds": [
+        "10138090",
+        "10874992",
+        "10874993",
+        "11534500",
+        "12122154",
+        "12142873",
+        "9832022",
+        "9832024"
+      ],
+      "departureRouteIds": ["6489", "6490", "6491", "6619"]
+    },
+    {
+      "id": "publix-new-river",
+      "schematicId": "publix-new-river",
+      "name": "Publix New River / USCB",
+      "lat": 32.301868,
+      "lon": -80.965393,
+      "lines": ["512", "804"],
+      "platformIds": ["10664067", "10672378", "11983813", "9519505"],
+      "departureRouteIds": ["6393", "6488"]
+    },
+    {
+      "id": "sea-pines",
+      "schematicId": "sea-pines",
+      "name": "Sea Pines",
+      "lat": 32.131177,
+      "lon": -80.800221,
+      "lines": ["807"],
+      "platformIds": ["10303897", "10416880", "10525411"],
+      "departureRouteIds": ["6489"]
+    },
+    {
+      "id": "shelter-cove",
+      "schematicId": "shelter-cove",
+      "name": "Shelter Cove",
+      "lat": 32.185505,
+      "lon": -80.717786,
+      "lines": ["811"],
+      "platformIds": ["11534497", "11534498"],
+      "departureRouteIds": ["6491"]
+    },
+    {
+      "id": "9811195",
+      "schematicId": "sonesta",
+      "name": "Sonesta",
+      "lat": 32.153749,
+      "lon": -80.731604,
+      "lines": ["802"],
+      "platformIds": ["9811195"],
+      "departureRouteIds": ["6619"]
+    },
+    {
+      "id": "tanger-outlets",
+      "schematicId": "tanger-outlets",
+      "name": "Tanger Outlets",
+      "lat": 32.244994,
+      "lon": -80.83429,
+      "lines": ["511", "802", "811"],
+      "platformIds": ["9519250", "9519436", "9832017"],
+      "departureRouteIds": ["6392", "6491", "6619"]
+    }
+  ]
+}
