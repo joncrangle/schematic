@@ -366,6 +366,8 @@ import rftaManifestRaw from "./us/co/rfta/manifest.json";
 import rftaSchematicRaw from "./us/co/rfta/schematic.json";
 import rtdDenverManifestRaw from "./us/co/rtd-denver/manifest.json";
 import rtdDenverSchematicRaw from "./us/co/rtd-denver/schematic.json";
+import bustangSouthLineManifestRaw from "./us/co/bustang-south-line/manifest.json";
+import bustangSouthLineSchematicRaw from "./us/co/bustang-south-line/schematic.json";
 import rydeRacineManifestRaw from "./us/wi/ryde-racine/manifest.json";
 import rydeRacineSchematicRaw from "./us/wi/ryde-racine/schematic.json";
 import sportranManifestRaw from "./us/la/sportran/manifest.json";
@@ -655,4 +657,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(pierceCountyFerryManifestRaw, pierceCountyFerrySchematicRaw),
   lazyDefinition(stExpressManifestRaw, stExpressSchematicRaw),
   lazyDefinition(ozarkRegionalTransitManifestRaw, ozarkRegionalTransitSchematicRaw),
+  lazyDefinition(bustangSouthLineManifestRaw, bustangSouthLineSchematicRaw),
 ];
