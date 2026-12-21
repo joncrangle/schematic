@@ -315,6 +315,7 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   Oklahoma: "Oklahoma",
   Utah: "Utah",
   "South Carolina": "Caroline du Sud",
+  Pennsylvania: "Pennsylvanie",
   "Service information": "Information sur le service",
   "Close service information": "Fermer l’information sur le service",
   "Transit networks": "Réseaux de transport",

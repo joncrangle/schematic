@@ -311,6 +311,7 @@ export const en = {
   Oklahoma: "Oklahoma",
   Utah: "Utah",
   "South Carolina": "South Carolina",
+  Pennsylvania: "Pennsylvania",
   "Service information": "Service information",
   "Close service information": "Close service information",
   "Transit networks": "Transit networks",

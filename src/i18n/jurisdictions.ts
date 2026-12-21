@@ -62,6 +62,7 @@ export const REGION_KEYS: Readonly<Record<string, Readonly<Record<string, PlainT
       nm: "New Mexico",
       ut: "Utah",
       sc: "South Carolina",
+      pa: "Pennsylvania",
     },
   };
 
