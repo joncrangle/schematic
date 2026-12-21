@@ -1,0 +1,177 @@
+{
+  "id": "ozark-regional-transit",
+  "name": "Ozark Regional Transit",
+  "shortName": "ORT",
+  "serviceArea": "Bentonville, Rogers, Springdale and Fayetteville",
+  "brandColor": "#D6393C",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ar"
+  },
+  "bounds": [
+    {
+      "minLat": 36.2985,
+      "maxLat": 36.383,
+      "minLon": -94.225,
+      "maxLon": -94.116
+    },
+    {
+      "minLat": 36.127,
+      "maxLat": 36.196,
+      "minLon": -94.2,
+      "maxLon": -94.094
+    },
+    {
+      "minLat": 36.025,
+      "maxLat": 36.078,
+      "minLon": -94.178,
+      "maxLon": -94.11
+    }
+  ],
+  "focus": {
+    "lat": 36.30088,
+    "lon": -94.1882
+  },
+  "cityPresets": [
+    {
+      "name": "Uptown Rogers",
+      "lat": 36.30088,
+      "lon": -94.1882
+    },
+    {
+      "name": "Walmart Supercenter on Pleasant",
+      "lat": 36.16548,
+      "lon": -94.14637
+    },
+    {
+      "name": "David Glass Tech Center",
+      "lat": 36.36243,
+      "lon": -94.18026
+    }
+  ],
+  "routeShortNames": {
+    "75670": "14",
+    "75671": "15",
+    "71389": "16",
+    "71935": "17",
+    "74242": "20",
+    "74243": "21",
+    "60077": "490",
+    "72902": "53",
+    "72755": "54",
+    "41483": "61",
+    "74377": "62",
+    "74408": "63",
+    "74407": "BRC"
+  },
+  "popularSurfaceRoutes": ["74407", "60077", "72902", "72755", "41483", "74408", "75670", "74243"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Ozark Regional Transit, data via Passio Technologies",
+    "url": "https://www.ozark.org/",
+    "license": "Published by Ozark Regional Transit through Passio Technologies. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Ozark Regional Transit GTFS (Passio)",
+        "url": "https://passio3.com/ozark/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "ozark-regional-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#D6393C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/ozark/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/ozark/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/ozark/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["14", "21", "53", "54", "61", "63", "490", "BRC"],
+    "routeLineMap": {
+      "75670": "14",
+      "74243": "21",
+      "72902": "53",
+      "72755": "54",
+      "41483": "61",
+      "74408": "63",
+      "60077": "490",
+      "74407": "BRC"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bwill (not be in service|be closed)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service)|delay(s|ed)?|out of service|not currently trackable)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
