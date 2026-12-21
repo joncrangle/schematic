@@ -31,215 +31,72 @@
     "champaign-urbana-mtd": {
       "sourceHash": "058ab8b5ff2a133df65087c954dfc5dfe460b3349098cf6860b2fa0285c3f2ef",
       "serviceDates": {
-        "from": "20260810",
+        "from": "20260815",
         "to": "20261219"
       },
       "packs": [
         {
-          "hash": "c663cc447810ff46ced1f54946240e18da1e8285ccef3daca5df98d4faceac3d",
-          "bytes": 206962
-        },
-        {
-          "hash": "984881415620dfee6c1070086572f7a8f0abbb8f9987eec2ea0a1ee431d28366",
-          "bytes": 212869
-        },
-        {
-          "hash": "c615882c3771ec7e7500d0a41e646e2ada8cb8bfbf4cbaac4171c73ae72629f4",
-          "bytes": 150766
+          "hash": "d278e7b9f8ee5303937554e38f7ae14de64bedb60ab92bad300b903df81610b1",
+          "bytes": 125384
         }
       ],
       "routes": {
-        "BLUE": [
-          0
-        ],
-        "BRONZE": [
-          0
-        ],
-        "BRONZE ALT": [
-          0
-        ],
-        "BROWN": [
-          0
-        ],
-        "BROWN ALT": [
-          0
-        ],
-        "CHERRY": [
-          0
-        ],
-        "CHERRY ALT": [
-          0
-        ],
-        "GOLD": [
-          0
-        ],
-        "GOLD ALT": [
-          0
-        ],
-        "GOLDHOPPER": [
-          0
-        ],
-        "GREEN": [
-          0
-        ],
-        "GREEN ALT": [
-          0
-        ],
-        "GREEN EVENING": [
-          0
-        ],
         "GREEN EVENING SATURDAY": [
-          0
-        ],
-        "GREEN LATE NIGHT": [
           0
         ],
         "GREEN SATURDAY": [
           0
         ],
-        "GREENHOPPER": [
-          1
-        ],
-        "GREENHOPPER EVENING": [
-          1
-        ],
         "GREENHOPPER EVENING SATURDAY": [
-          1
-        ],
-        "GREY": [
-          1
-        ],
-        "GREY ALT": [
-          1
-        ],
-        "GREY EVENING": [
-          1
+          0
         ],
         "GREY EVENING SATURDAY": [
-          1
+          0
         ],
         "GREY SATURDAY": [
-          1
-        ],
-        "ILLINI": [
-          1
-        ],
-        "ILLINI EVENING": [
-          1
+          0
         ],
         "ILLINI LIMITED EVENING SATURDAY": [
-          1
+          0
         ],
         "ILLINI LIMITED SATURDAY": [
-          1
-        ],
-        "LAVENDER": [
-          1
-        ],
-        "LAVENDER ALT": [
-          1
+          0
         ],
         "LAVENDER SATURDAY": [
-          1
-        ],
-        "LIME EVENING": [
-          1
+          0
         ],
         "LIME EVENING SATURDAY": [
-          1
+          0
         ],
         "LIME SATURDAY": [
-          1
-        ],
-        "LINK": [
-          1
-        ],
-        "NAVY": [
-          1
-        ],
-        "ORANGE": [
-          1
-        ],
-        "ORANGE ALT": [
-          1
-        ],
-        "ORANGEHOPPER": [
-          1
-        ],
-        "PINK": [
-          2
-        ],
-        "PINK ALT": [
-          2
-        ],
-        "RAVEN": [
-          2
-        ],
-        "RED": [
-          2
+          0
         ],
         "RED SATURDAY": [
-          2
-        ],
-        "RUBY EVENING": [
-          2
+          0
         ],
         "RUBY EVENING SATURDAY": [
-          2
+          0
         ],
         "RUBY SATURDAY": [
-          2
-        ],
-        "SILVER": [
-          2
-        ],
-        "SILVER EVENING": [
-          2
-        ],
-        "SILVER LATE NIGHT": [
-          2
+          0
         ],
         "SILVER LIMITED EVENING SATURDAY": [
-          2
+          0
         ],
         "SILVER LIMITED SATURDAY": [
-          2
-        ],
-        "TEAL": [
-          2
-        ],
-        "TEAL EVENING": [
-          2
+          0
         ],
         "TEAL EVENING SATURDAY": [
-          2
-        ],
-        "TEAL LATE NIGHT": [
-          2
+          0
         ],
         "TEAL SATURDAY": [
-          2
-        ],
-        "YELLOW": [
-          2
-        ],
-        "YELLOW ALT": [
-          2
-        ],
-        "YELLOW EVENING": [
-          2
+          0
         ],
         "YELLOW EVENING SATURDAY": [
-          2
-        ],
-        "YELLOW LATE NIGHT": [
-          2
+          0
         ],
         "YELLOW SATURDAY": [
-          2
-        ],
-        "YELLOWHOPPER": [
-          2
+          0
         ]
       }
     },
@@ -3369,20 +3226,20 @@
       },
       "packs": [
         {
-          "hash": "d07a785310d7b3b571af313a3deae4cd4935cd0cf6e9c3426c7bde509eeeaf22",
-          "bytes": 246257
+          "hash": "669c259b8ea8553278cb12ef5a3815bf6f5dedf4802b0abaecf274864ceeb361",
+          "bytes": 258800
         },
         {
-          "hash": "1b6c12a708c198b8f01c7dba57771b4d2200b84adac441ed22d95474a039fdb8",
-          "bytes": 235042
+          "hash": "a66a8460a6ad41b039423aa291d4686cced801b76199726203aca25c8004e840",
+          "bytes": 221832
         },
         {
-          "hash": "17ce7ea7850930b749a46a3113395106d77b36b5487c46e93317f6431746ee11",
-          "bytes": 248153
+          "hash": "6b3e88e5630101bfd9066d6a25c21940f8cbb31f366bce465ab9a5b7fec79655",
+          "bytes": 248767
         },
         {
-          "hash": "ecf264286eabab7315ea223540f576b718f04a42dd8bc18d1dc08f5bead8438f",
-          "bytes": 21489
+          "hash": "5d3e1ecf977a1baa3beff704956ab212c0b84d16998ac214ca34131a0fe635c7",
+          "bytes": 19030
         }
       ],
       "routes": {
@@ -3429,7 +3286,7 @@
           0
         ],
         "34": [
-          1
+          0
         ],
         "41": [
           1
@@ -3477,7 +3334,7 @@
           2
         ],
         "86": [
-          3
+          2
         ],
         "87": [
           3
