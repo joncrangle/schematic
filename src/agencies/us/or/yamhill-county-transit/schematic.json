@@ -1,0 +1,1242 @@
+{
+  "viewBoxWidth": 1850,
+  "viewBoxHeight": 1400,
+  "lines": [
+    {
+      "id": "1",
+      "name": "McMinnville - South Loop",
+      "color": "#ED0878",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 1020,
+          "y": 880
+        },
+        {
+          "x": 1120,
+          "y": 880
+        },
+        {
+          "x": 1120,
+          "y": 1040
+        },
+        {
+          "x": 1360,
+          "y": 1040
+        },
+        {
+          "x": 1360,
+          "y": 880
+        },
+        {
+          "x": 1120,
+          "y": 880
+        },
+        {
+          "x": 1020,
+          "y": 880
+        },
+        {
+          "x": 900,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "McMinnville - East Loop",
+      "color": "#F09600",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 1020,
+          "y": 640
+        },
+        {
+          "x": 1120,
+          "y": 640
+        },
+        {
+          "x": 1120,
+          "y": 480
+        },
+        {
+          "x": 1360,
+          "y": 480
+        },
+        {
+          "x": 1360,
+          "y": 640
+        },
+        {
+          "x": 1120,
+          "y": 640
+        },
+        {
+          "x": 1020,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "McMinnville - North Loop",
+      "color": "#8CC440",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 780,
+          "y": 640
+        },
+        {
+          "x": 680,
+          "y": 640
+        },
+        {
+          "x": 680,
+          "y": 480
+        },
+        {
+          "x": 440,
+          "y": 480
+        },
+        {
+          "x": 440,
+          "y": 640
+        },
+        {
+          "x": 680,
+          "y": 640
+        },
+        {
+          "x": 780,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "McMinnville - West Loop",
+      "color": "#8C5EA3",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 780,
+          "y": 880
+        },
+        {
+          "x": 680,
+          "y": 880
+        },
+        {
+          "x": 680,
+          "y": 1040
+        },
+        {
+          "x": 440,
+          "y": 1040
+        },
+        {
+          "x": 440,
+          "y": 880
+        },
+        {
+          "x": 680,
+          "y": 880
+        },
+        {
+          "x": 780,
+          "y": 880
+        },
+        {
+          "x": 900,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "McMinnville - West Salem",
+      "color": "#CD151D",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 1200
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "McMinnville - Grand Ronde",
+      "color": "#668C1C",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 350,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "name": "McMinnville - Hillsboro",
+      "color": "#0099D1",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 300
+        },
+        {
+          "x": 960,
+          "y": 240
+        },
+        {
+          "x": 1160,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "name": "McMinnville - Tigard",
+      "color": "#4F0878",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 1600,
+          "y": 760
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mcminnville-transit-center",
+      "name": "McMinnville Transit Center",
+      "x": 900,
+      "y": 760,
+      "lines": ["1", "2", "3", "4", "11", "22", "33", "44"],
+      "terminal": true,
+      "label": {
+        "x": 975,
+        "y": 696,
+        "anchor": "start",
+        "leader": true
+      }
+    },
+    {
+      "id": "carlton",
+      "name": "Carlton",
+      "x": 900,
+      "y": 620,
+      "lines": ["33"],
+      "label": {
+        "x": 925,
+        "y": 624,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yamhill",
+      "name": "Yamhill",
+      "x": 900,
+      "y": 520,
+      "lines": ["33"],
+      "label": {
+        "x": 925,
+        "y": 524,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gaston",
+      "name": "Gaston",
+      "x": 900,
+      "y": 420,
+      "lines": ["33"],
+      "label": {
+        "x": 925,
+        "y": 424,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "forest-grove",
+      "name": "Forest Grove",
+      "x": 900,
+      "y": 320,
+      "lines": ["33"],
+      "label": {
+        "x": 925,
+        "y": 324,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cornelius",
+      "name": "Cornelius",
+      "x": 1060,
+      "y": 240,
+      "lines": ["33"],
+      "label": {
+        "x": 1060,
+        "y": 206,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hillsboro-transit-center",
+      "name": "Hillsboro Transit Center",
+      "x": 1160,
+      "y": 240,
+      "lines": ["33"],
+      "terminal": true,
+      "label": {
+        "x": 1185,
+        "y": 244,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lafayette",
+      "name": "Lafayette",
+      "x": 1000,
+      "y": 760,
+      "lines": ["44"],
+      "label": {
+        "x": 1000,
+        "y": 794,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dayton",
+      "name": "Dayton",
+      "x": 1100,
+      "y": 760,
+      "lines": ["44"],
+      "label": {
+        "x": 1100,
+        "y": 726,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dundee",
+      "name": "Dundee",
+      "x": 1200,
+      "y": 760,
+      "lines": ["44"],
+      "label": {
+        "x": 1200,
+        "y": 794,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "newberg",
+      "name": "Newberg",
+      "x": 1300,
+      "y": 760,
+      "lines": ["44"],
+      "label": {
+        "x": 1300,
+        "y": 726,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sherwood",
+      "name": "Sherwood",
+      "x": 1400,
+      "y": 760,
+      "lines": ["44"],
+      "label": {
+        "x": 1400,
+        "y": 794,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tualatin",
+      "name": "Tualatin",
+      "x": 1500,
+      "y": 760,
+      "lines": ["44"],
+      "label": {
+        "x": 1500,
+        "y": 726,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tigard-transit-center",
+      "name": "Tigard Transit Center",
+      "x": 1600,
+      "y": 760,
+      "lines": ["44"],
+      "terminal": true,
+      "label": {
+        "x": 1625,
+        "y": 764,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sheridan",
+      "name": "Sheridan",
+      "x": 750,
+      "y": 760,
+      "lines": ["22"],
+      "label": {
+        "x": 750,
+        "y": 794,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "willamina",
+      "name": "Willamina",
+      "x": 650,
+      "y": 760,
+      "lines": ["22"],
+      "label": {
+        "x": 650,
+        "y": 726,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "park-n-ride",
+      "name": "Park n Ride",
+      "x": 550,
+      "y": 760,
+      "lines": ["22"],
+      "label": {
+        "x": 550,
+        "y": 794,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "spirit-mountain-casino",
+      "name": "Spirit Mountain Casino",
+      "x": 450,
+      "y": 760,
+      "lines": ["22"],
+      "label": {
+        "x": 450,
+        "y": 726,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grand-ronde",
+      "name": "Grand Ronde",
+      "x": 350,
+      "y": 760,
+      "lines": ["22"],
+      "terminal": true,
+      "label": {
+        "x": 350,
+        "y": 794,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "whiteson",
+      "name": "Whiteson",
+      "x": 900,
+      "y": 900,
+      "lines": ["11"],
+      "label": {
+        "x": 925,
+        "y": 904,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "amity",
+      "name": "Amity",
+      "x": 900,
+      "y": 1000,
+      "lines": ["11"],
+      "label": {
+        "x": 925,
+        "y": 1004,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln",
+      "name": "Lincoln",
+      "x": 900,
+      "y": 1100,
+      "lines": ["11"],
+      "label": {
+        "x": 925,
+        "y": 1104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "salem-glen-creek-transit-center",
+      "name": "Salem Glen Creek Transit Center",
+      "x": 900,
+      "y": 1200,
+      "lines": ["11"],
+      "terminal": true,
+      "label": {
+        "x": 925,
+        "y": 1204,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "willamette-valley-medical-center",
+      "name": "Willamette Valley Medical Center",
+      "x": 1120,
+      "y": 480,
+      "lines": ["2"],
+      "label": {
+        "x": 1120,
+        "y": 446,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chemeketa-community-college",
+      "name": "Chemeketa Community College",
+      "x": 1360,
+      "y": 480,
+      "lines": ["2"],
+      "label": {
+        "x": 1360,
+        "y": 446,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cumulus-ave-dunn",
+      "name": "Cumulus Ave & Dunn",
+      "x": 1360,
+      "y": 640,
+      "lines": ["2"],
+      "label": {
+        "x": 1385,
+        "y": 644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "linfield-university",
+      "name": "Linfield University",
+      "x": 1120,
+      "y": 880,
+      "lines": ["1"],
+      "label": {
+        "x": 1120,
+        "y": 846,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bi-mart",
+      "name": "Bi-Mart",
+      "x": 1120,
+      "y": 1040,
+      "lines": ["1"],
+      "label": {
+        "x": 1120,
+        "y": 1075,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "discovery-meadows-park",
+      "name": "Discovery Meadows Park",
+      "x": 1360,
+      "y": 1040,
+      "lines": ["1"],
+      "label": {
+        "x": 1360,
+        "y": 1075,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lower-city-park",
+      "name": "Lower City Park",
+      "x": 680,
+      "y": 960,
+      "lines": ["4"],
+      "label": {
+        "x": 705,
+        "y": 964,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hillside-park",
+      "name": "Hillside Park",
+      "x": 560,
+      "y": 1040,
+      "lines": ["4"],
+      "label": {
+        "x": 560,
+        "y": 1075,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-hills-park",
+      "name": "West Hills Park",
+      "x": 440,
+      "y": 960,
+      "lines": ["4"],
+      "label": {
+        "x": 415,
+        "y": 964,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mcminnville-high-school",
+      "name": "McMinnville High School",
+      "x": 680,
+      "y": 540,
+      "lines": ["3"],
+      "label": {
+        "x": 655,
+        "y": 544,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "winco-walmart",
+      "name": "WinCo and Walmart",
+      "x": 440,
+      "y": 480,
+      "lines": ["3"],
+      "label": {
+        "x": 440,
+        "y": 446,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "town-center",
+      "name": "99W & Town Center",
+      "x": 440,
+      "y": 600,
+      "lines": ["3"],
+      "label": {
+        "x": 465,
+        "y": 604,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "33": [
+      "mcminnville-transit-center",
+      "carlton",
+      "yamhill",
+      "gaston",
+      "forest-grove",
+      "cornelius",
+      "hillsboro-transit-center"
+    ],
+    "44": [
+      "mcminnville-transit-center",
+      "lafayette",
+      "dayton",
+      "dundee",
+      "newberg",
+      "sherwood",
+      "tualatin",
+      "tigard-transit-center"
+    ],
+    "22": [
+      "mcminnville-transit-center",
+      "sheridan",
+      "willamina",
+      "park-n-ride",
+      "spirit-mountain-casino",
+      "grand-ronde"
+    ],
+    "11": [
+      "mcminnville-transit-center",
+      "whiteson",
+      "amity",
+      "lincoln",
+      "salem-glen-creek-transit-center"
+    ],
+    "2": [
+      "mcminnville-transit-center",
+      "willamette-valley-medical-center",
+      "chemeketa-community-college",
+      "cumulus-ave-dunn"
+    ],
+    "1": ["mcminnville-transit-center", "linfield-university", "bi-mart", "discovery-meadows-park"],
+    "4": ["mcminnville-transit-center", "lower-city-park", "hillside-park", "west-hills-park"],
+    "3": ["mcminnville-transit-center", "mcminnville-high-school", "winco-walmart", "town-center"]
+  },
+  "stationAliases": {
+    "id:23": "mcminnville-transit-center",
+    "id:132": "carlton",
+    "id:224": "carlton",
+    "id:133": "yamhill",
+    "id:140": "yamhill",
+    "id:135": "gaston",
+    "id:138": "gaston",
+    "id:136": "forest-grove",
+    "id:137": "forest-grove",
+    "id:237": "forest-grove",
+    "id:238": "forest-grove",
+    "id:227": "cornelius",
+    "id:228": "cornelius",
+    "id:229": "cornelius",
+    "id:230": "cornelius",
+    "id:231": "hillsboro-transit-center",
+    "id:146": "lafayette",
+    "id:165": "lafayette",
+    "id:126": "dayton",
+    "id:147": "dayton",
+    "id:148": "dayton",
+    "id:149": "dayton",
+    "id:163": "dayton",
+    "id:164": "dayton",
+    "id:150": "dundee",
+    "id:151": "dundee",
+    "id:161": "dundee",
+    "id:162": "dundee",
+    "id:62": "newberg",
+    "id:234": "newberg",
+    "id:220": "newberg",
+    "id:232": "newberg",
+    "id:235": "sherwood",
+    "id:236": "sherwood",
+    "id:154": "sherwood",
+    "id:221": "sherwood",
+    "id:155": "tualatin",
+    "id:159": "tualatin",
+    "id:157": "tigard-transit-center",
+    "id:107": "sheridan",
+    "id:108": "sheridan",
+    "id:109": "sheridan",
+    "id:119": "sheridan",
+    "id:120": "sheridan",
+    "id:121": "sheridan",
+    "id:110": "willamina",
+    "id:111": "willamina",
+    "id:112": "willamina",
+    "id:116": "willamina",
+    "id:117": "willamina",
+    "id:118": "willamina",
+    "id:208": "park-n-ride",
+    "id:210": "park-n-ride",
+    "id:122": "spirit-mountain-casino",
+    "id:114": "grand-ronde",
+    "id:98": "whiteson",
+    "id:102": "whiteson",
+    "id:99": "amity",
+    "id:101": "amity",
+    "id:100": "lincoln",
+    "id:105": "lincoln",
+    "id:214": "salem-glen-creek-transit-center",
+    "id:38": "willamette-valley-medical-center",
+    "id:39": "willamette-valley-medical-center",
+    "id:27": "willamette-valley-medical-center",
+    "id:219": "willamette-valley-medical-center",
+    "id:28": "chemeketa-community-college",
+    "id:37": "chemeketa-community-college",
+    "id:29": "cumulus-ave-dunn",
+    "id:30": "cumulus-ave-dunn",
+    "id:5": "linfield-university",
+    "id:6": "linfield-university",
+    "id:16": "linfield-university",
+    "id:17": "linfield-university",
+    "id:8": "bi-mart",
+    "id:10": "discovery-meadows-park",
+    "id:177": "lower-city-park",
+    "id:191": "lower-city-park",
+    "id:183": "hillside-park",
+    "id:185": "west-hills-park",
+    "id:43": "mcminnville-high-school",
+    "id:173": "winco-walmart",
+    "id:53": "town-center"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1240,
+      "y": 996,
+      "color": "#ED0878",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1240,
+      "y": 524,
+      "color": "#F09600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 560,
+      "y": 520,
+      "color": "#8CC440",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 560,
+      "y": 1000,
+      "color": "#8C5EA3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 936,
+      "y": 1150,
+      "color": "#CD151D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 500,
+      "y": 795,
+      "color": "#668C1C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "33",
+      "num": "33",
+      "x": 936,
+      "y": 370,
+      "color": "#0099D1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "44",
+      "num": "44",
+      "x": 1250,
+      "y": 725,
+      "color": "#4F0878",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 220,
+      "maxX": 1780,
+      "minY": 160,
+      "maxY": 1280
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -123.6139,
+    "refLonEast": -122.7686,
+    "refXWest": 350,
+    "refXEast": 1600,
+    "refLatNorth": 45.522,
+    "refLatSouth": 44.9513,
+    "refYNorth": 240,
+    "refYSouth": 1200
+  },
+  "stationIndex": [
+    {
+      "id": "53",
+      "schematicId": "town-center",
+      "name": "99W & Town Center",
+      "lat": 45.226071,
+      "lon": -123.184732,
+      "lines": ["3"],
+      "platformIds": ["53"],
+      "departureRouteIds": ["24S", "3"]
+    },
+    {
+      "id": "amity",
+      "schematicId": "amity",
+      "name": "Amity",
+      "lat": 45.117182,
+      "lon": -123.206083,
+      "lines": ["11"],
+      "platformIds": ["101", "99"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "8",
+      "schematicId": "bi-mart",
+      "name": "Bi-Mart",
+      "lat": 45.1966,
+      "lon": -123.207824,
+      "lines": ["1"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["1", "11", "22", "24S"]
+    },
+    {
+      "id": "carlton",
+      "schematicId": "carlton",
+      "name": "Carlton",
+      "lat": 45.294839,
+      "lon": -123.177222,
+      "lines": ["33"],
+      "platformIds": ["132", "224"],
+      "departureRouteIds": ["33"]
+    },
+    {
+      "id": "chemeketa-community-college",
+      "schematicId": "chemeketa-community-college",
+      "name": "Chemeketa Community College",
+      "lat": 45.202629,
+      "lon": -123.163938,
+      "lines": ["2"],
+      "platformIds": ["28", "37"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "cornelius",
+      "schematicId": "cornelius",
+      "name": "Cornelius",
+      "lat": 45.52001,
+      "lon": -123.066958,
+      "lines": ["33"],
+      "platformIds": ["227", "228", "229", "230"],
+      "departureRouteIds": ["33"]
+    },
+    {
+      "id": "cumulus-ave-dunn",
+      "schematicId": "cumulus-ave-dunn",
+      "name": "Cumulus Ave & Dunn",
+      "lat": 45.203799,
+      "lon": -123.168438,
+      "lines": ["2"],
+      "platformIds": ["29", "30"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "dayton",
+      "schematicId": "dayton",
+      "name": "Dayton",
+      "lat": 45.219248,
+      "lon": -123.086688,
+      "lines": ["44"],
+      "platformIds": ["126", "147", "148", "149", "163", "164"],
+      "departureRouteIds": ["24S", "44"]
+    },
+    {
+      "id": "10",
+      "schematicId": "discovery-meadows-park",
+      "name": "Discovery Meadows Park",
+      "lat": 45.197582,
+      "lon": -123.218984,
+      "lines": ["1"],
+      "platformIds": ["10"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "dundee",
+      "schematicId": "dundee",
+      "name": "Dundee",
+      "lat": 45.2761,
+      "lon": -123.012338,
+      "lines": ["44"],
+      "platformIds": ["150", "151", "161", "162"],
+      "departureRouteIds": ["24S", "44"]
+    },
+    {
+      "id": "forest-grove",
+      "schematicId": "forest-grove",
+      "name": "Forest Grove",
+      "lat": 45.520125,
+      "lon": -123.082016,
+      "lines": ["33"],
+      "platformIds": ["136", "137", "237", "238"],
+      "departureRouteIds": ["33"]
+    },
+    {
+      "id": "gaston",
+      "schematicId": "gaston",
+      "name": "Gaston",
+      "lat": 45.437062,
+      "lon": -123.1397,
+      "lines": ["33"],
+      "platformIds": ["135", "138"],
+      "departureRouteIds": ["33"]
+    },
+    {
+      "id": "114",
+      "schematicId": "grand-ronde",
+      "name": "Grand Ronde",
+      "lat": 45.074277,
+      "lon": -123.613914,
+      "lines": ["22"],
+      "platformIds": ["114"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "231",
+      "schematicId": "hillsboro-transit-center",
+      "name": "Hillsboro Transit Center",
+      "lat": 45.52211,
+      "lon": -122.984299,
+      "lines": ["33"],
+      "platformIds": ["231"],
+      "departureRouteIds": ["33"]
+    },
+    {
+      "id": "183",
+      "schematicId": "hillside-park",
+      "name": "Hillside Park",
+      "lat": 45.209179,
+      "lon": -123.2258,
+      "lines": ["4"],
+      "platformIds": ["183"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "lafayette",
+      "schematicId": "lafayette",
+      "name": "Lafayette",
+      "lat": 45.243739,
+      "lon": -123.113532,
+      "lines": ["44"],
+      "platformIds": ["146", "165"],
+      "departureRouteIds": ["24S", "44"]
+    },
+    {
+      "id": "lincoln",
+      "schematicId": "lincoln",
+      "name": "Lincoln",
+      "lat": 45.019868,
+      "lon": -123.084668,
+      "lines": ["11"],
+      "platformIds": ["100", "105"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "linfield-university",
+      "schematicId": "linfield-university",
+      "name": "Linfield University",
+      "lat": 45.201755,
+      "lon": -123.202176,
+      "lines": ["1"],
+      "platformIds": ["16", "17", "5", "6"],
+      "departureRouteIds": ["1", "11", "22", "24S", "4"]
+    },
+    {
+      "id": "lower-city-park",
+      "schematicId": "lower-city-park",
+      "name": "Lower City Park",
+      "lat": 45.209372,
+      "lon": -123.2023,
+      "lines": ["4"],
+      "platformIds": ["177", "191"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "43",
+      "schematicId": "mcminnville-high-school",
+      "name": "McMinnville High School",
+      "lat": 45.218506,
+      "lon": -123.194418,
+      "lines": ["3"],
+      "platformIds": ["43"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "23",
+      "schematicId": "mcminnville-transit-center",
+      "name": "McMinnville Transit Center",
+      "lat": 45.20895,
+      "lon": -123.190608,
+      "lines": ["1", "11", "2", "22", "3", "33", "4", "44"],
+      "platformIds": ["23"],
+      "departureRouteIds": ["1", "11", "2", "22", "24S", "3", "33", "4", "44"]
+    },
+    {
+      "id": "newberg",
+      "schematicId": "newberg",
+      "name": "Newberg",
+      "lat": 45.301224,
+      "lon": -122.975758,
+      "lines": ["44"],
+      "platformIds": ["220", "232", "234", "62"],
+      "departureRouteIds": ["24S", "44"]
+    },
+    {
+      "id": "park-n-ride",
+      "schematicId": "park-n-ride",
+      "name": "Park n Ride",
+      "lat": 45.056517,
+      "lon": -123.493188,
+      "lines": ["22"],
+      "platformIds": ["208", "210"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "214",
+      "schematicId": "salem-glen-creek-transit-center",
+      "name": "Salem Glen Creek Transit Center",
+      "lat": 44.951319,
+      "lon": -123.048501,
+      "lines": ["11"],
+      "platformIds": ["214"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "sheridan",
+      "schematicId": "sheridan",
+      "name": "Sheridan",
+      "lat": 45.098336,
+      "lon": -123.386406,
+      "lines": ["22"],
+      "platformIds": ["107", "108", "109", "119", "120", "121"],
+      "departureRouteIds": ["22", "24S"]
+    },
+    {
+      "id": "sherwood",
+      "schematicId": "sherwood",
+      "name": "Sherwood",
+      "lat": 45.36759,
+      "lon": -122.84589,
+      "lines": ["44"],
+      "platformIds": ["154", "221", "235", "236"],
+      "departureRouteIds": ["24S", "44"]
+    },
+    {
+      "id": "122",
+      "schematicId": "spirit-mountain-casino",
+      "name": "Spirit Mountain Casino",
+      "lat": 45.058625,
+      "lon": -123.581062,
+      "lines": ["22"],
+      "platformIds": ["122"],
+      "departureRouteIds": ["22", "24S"]
+    },
+    {
+      "id": "157",
+      "schematicId": "tigard-transit-center",
+      "name": "Tigard Transit Center",
+      "lat": 45.430008,
+      "lon": -122.768607,
+      "lines": ["44"],
+      "platformIds": ["157"],
+      "departureRouteIds": ["24S", "44"]
+    },
+    {
+      "id": "tualatin",
+      "schematicId": "tualatin",
+      "name": "Tualatin",
+      "lat": 45.389733,
+      "lon": -122.804073,
+      "lines": ["44"],
+      "platformIds": ["155", "159"],
+      "departureRouteIds": ["24S", "44"]
+    },
+    {
+      "id": "185",
+      "schematicId": "west-hills-park",
+      "name": "West Hills Park",
+      "lat": 45.206347,
+      "lon": -123.244242,
+      "lines": ["4"],
+      "platformIds": ["185"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "whiteson",
+      "schematicId": "whiteson",
+      "name": "Whiteson",
+      "lat": 45.153027,
+      "lon": -123.19741,
+      "lines": ["11"],
+      "platformIds": ["102", "98"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "willamette-valley-medical-center",
+      "schematicId": "willamette-valley-medical-center",
+      "name": "Willamette Valley Medical Center",
+      "lat": 45.199819,
+      "lon": -123.166822,
+      "lines": ["2"],
+      "platformIds": ["219", "27", "38", "39"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "willamina",
+      "schematicId": "willamina",
+      "name": "Willamina",
+      "lat": 45.080795,
+      "lon": -123.479732,
+      "lines": ["22"],
+      "platformIds": ["110", "111", "112", "116", "117", "118"],
+      "departureRouteIds": ["22", "24S"]
+    },
+    {
+      "id": "173",
+      "schematicId": "winco-walmart",
+      "name": "WinCo and Walmart",
+      "lat": 45.230547,
+      "lon": -123.171345,
+      "lines": ["3"],
+      "platformIds": ["173"],
+      "departureRouteIds": ["24S", "3"]
+    },
+    {
+      "id": "yamhill",
+      "schematicId": "yamhill",
+      "name": "Yamhill",
+      "lat": 45.34195,
+      "lon": -123.187701,
+      "lines": ["33"],
+      "platformIds": ["133", "140"],
+      "departureRouteIds": ["33"]
+    }
+  ]
+}

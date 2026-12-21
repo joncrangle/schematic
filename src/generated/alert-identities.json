@@ -2608,6 +2608,17 @@
         }
       },
       "tripBuckets": 1
+    },
+    "yamhill-county-transit": {
+      "sourceHash": "e3a58cfdf9bf9eee9d079e6920dda1d9683b4864066a5486811629e235b0dc3a",
+      "generation": "8a27b604e254d3303a2d63c971fa83d34526771413fed5f408fb8ba6bd2548fb",
+      "trips": {
+        "0": {
+          "hash": "b2cbd69a4e26f8b4c9abf6554cd07b2b0e50a9ecdb6e4d9eed9671facb889f37",
+          "bytes": 756
+        }
+      },
+      "tripBuckets": 1
     }
   }
 }

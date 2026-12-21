@@ -198,6 +198,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Whitehorse Transit | [Whitehorse Transit / City of Whitehorse / TransLoc](<https://www.whitehorse.ca/transit-apps/>) | No explicit reuse terms were found for the published GTFS and TransLoc feeds. |
 | BC Transit Williams Lake | [BC Transit Williams Lake](<https://www.bctransit.com/williams-lake/>) | BC Transit Open Data Terms of Use |
 | Winnipeg Transit | [Winnipeg Transit](<https://winnipegtransit.com>) | Open Data Commons Public Domain Dedication and Licence (PDDL) v1.0. API access requires a key and permits 100 requests per IP address per minute. |
+| Yamhill County Transit | [Yamhill County Transit Area (YCT, operated by Transdev)](<https://ycbus.org/>) | Published by Yamhill County Transit Area and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds. |
 | Yellowknife Transit | [City of Yellowknife / PassioGO](<https://www.yellowknife.ca/transit/routes-and-schedules>) | No explicit reuse terms were found for the published transit data. |
 | York Region Transit | [York Region Transit Open Data](<https://www.yrt.ca/about-yrt/open-data/>) | YRT Open Data Licence Agreement |
 
