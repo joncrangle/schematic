@@ -9,6 +9,7 @@ const files = [
   "docs/development.md",
   "docs/add-an-agency.md",
   "docs/add-a-coverage-country.md",
+  "docs/releasing.md",
   ...readdirSync(resolve(root, "docs/agency-reference"))
     .filter((name) => name.endsWith(".md"))
     .map((name) => `docs/agency-reference/${name}`),

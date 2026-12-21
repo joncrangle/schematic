@@ -73,7 +73,7 @@ When deploying Schematic on Cloudflare Workers, the daemon can run on any host w
    ```
 2. **Run daemon**:
    - **Native binary**: `PORT=3001 FEED_ALERT_PROXY_TOKEN=your_token ALERT_FEED_CONFIG=/path/to/feeds.json bun run alerts:start`
-   - **Pre-built container (recommended)**: `docker run -d --name alert-feed-daemon -p 3001:3001 -e FEED_ALERT_PROXY_TOKEN=your_token -e ALERT_FEED_CONFIG=/etc/alert-feed-daemon/feeds.json -v "$PWD/services/alert-feed-daemon/feeds.json:/etc/alert-feed-daemon/feeds.json:ro" ghcr.io/joncrangle/alert-feed-daemon:latest`
+   - **Pre-built container (recommended)**: `docker run -d --name alert-feed-daemon -p 3001:3001 -e FEED_ALERT_PROXY_TOKEN=your_token -e ALERT_FEED_CONFIG=/etc/alert-feed-daemon/feeds.json -v "$PWD/services/alert-feed-daemon/feeds.json:/etc/alert-feed-daemon/feeds.json:ro" ghcr.io/joncrangle/alert-feed-daemon:latest`. `latest` is the newest release; pin a release tag such as `v2026.12.0`, or use `edge` for `main`. See [releasing](../../docs/releasing.md#versions-and-image-tags).
    - **Docker Compose**: `FEED_ALERT_PROXY_TOKEN=your_token docker compose up -d alert-feed-daemon`
    - **Build locally**: `docker build -f services/alert-feed-daemon/Dockerfile -t ghcr.io/joncrangle/alert-feed-daemon:latest .`
 3. **Expose port via Cloudflare Tunnel**: Route your tunnel hostname (e.g. `alerts.yourdomain.com`) to port `3001`.
