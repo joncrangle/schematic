@@ -1,7 +1,7 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   formatRefreshSummary,
   HELD_BACK_EXIT,
@@ -9,6 +9,10 @@ import {
   refreshScheduleAssets,
 } from "../../scripts/refresh-schedule-assets";
 import { MAX_REFRESH_ASSET_READS } from "~/infrastructure/gtfs/schedules/artifacts";
+import type {
+  StationDataDecision,
+  StationDataRefresher,
+} from "../../scripts/lib/station-data-refresh";
 import { makeTestProvider } from "../helpers/agency-fixtures";
 import { gtfsZip } from "../helpers/gtfsArchive";
 
@@ -51,11 +55,12 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 /** Serves each agency the given archive; an agency without one is unreachable. */
-const refresh = (archives: Record<string, Uint8Array>) =>
+const refresh = (archives: Record<string, Uint8Array>, stationData?: StationDataRefresher) =>
   refreshScheduleAssets({
     root,
     providers,
     now: NOW,
+    stationData,
     fetchArchives: async (config) => {
       const archive = archives[config.id];
       if (!archive) throw new Error("HTTP 503");
@@ -192,3 +197,84 @@ it.each([
   expect(held).not.toContain("identified");
   // The oversized feeds are megabytes, which takes a loaded runner past the default timeout.
 }, 30_000);
+
+describe("station data for an agency the topology refresh skips", () => {
+  const stationFile = () => join(root, "station.json");
+  const owning = (decision: () => StationDataDecision): StationDataRefresher => ({
+    owns: (candidate) => candidate.manifest.id === "timetabled",
+    prepare: async () => decision(),
+  });
+  const changedFeed = () =>
+    feed("20270630", {
+      "trips.txt": "route_id,service_id,trip_id,direction_id\nR,S,N,0\n",
+      "stop_times.txt":
+        "trip_id,stop_id,stop_sequence,arrival_time,departure_time\nN,P,1,08:00:00,08:00:00\n",
+    });
+
+  it("keeps its committed assets until the feed takes effect", async () => {
+    await refresh(both("20261220"));
+    const before = committed("timetabled");
+
+    const result = await refresh(
+      { timetabled: changedFeed(), identified: feed("20261220") },
+      owning(() => ({ status: "pending", effective: "2026-12-20" })),
+    );
+
+    expect(committed("timetabled")).toEqual(before);
+    expect(result.agencies.find((a) => a.agencyId === "timetabled")).toMatchObject({
+      changed: [],
+      pending: "2026-12-20",
+    });
+    expect(refreshExitCode(result)).toBe(0);
+    expect(formatRefreshSummary(result).join("\n")).toContain(
+      "timetabled: takes effect 2026-12-20",
+    );
+  });
+
+  it("publishes station data with the alert identities and queues the D1 write", async () => {
+    await refresh(both("20261220"));
+    writeFileSync(stationFile(), "old");
+    const record = vi.fn();
+
+    const result = await refresh(
+      { timetabled: changedFeed(), identified: feed("20261220") },
+      owning(() => ({
+        status: "apply",
+        files: [stationFile()],
+        apply: async () => (writeFileSync(stationFile(), "new"), true),
+        record,
+      })),
+    );
+
+    expect(result.agencies.find((a) => a.agencyId === "timetabled")?.changed).toEqual(
+      expect.arrayContaining(["alert identities", "station data"]),
+    );
+    expect(readFileSync(stationFile(), "utf8")).toBe("new");
+    expect(record).toHaveBeenCalledOnce();
+  });
+
+  it("restores the station files and assets together when applying fails", async () => {
+    await refresh(both("20261220"));
+    writeFileSync(stationFile(), "old");
+    const before = committed("timetabled");
+    const record = vi.fn();
+
+    const result = await refresh(
+      { timetabled: changedFeed(), identified: feed("20261220") },
+      owning(() => ({
+        status: "apply",
+        files: [stationFile()],
+        apply: async () => {
+          writeFileSync(stationFile(), "partial");
+          throw new Error("D1 lacks station data for an interchange peer");
+        },
+        record,
+      })),
+    );
+
+    expect(readFileSync(stationFile(), "utf8")).toBe("old");
+    expect(committed("timetabled")).toEqual(before);
+    expect(record).not.toHaveBeenCalled();
+    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+  });
+});

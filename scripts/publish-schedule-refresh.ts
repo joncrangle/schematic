@@ -12,7 +12,10 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { allProviders } from "~/agencies";
+import { agencyStoragePath } from "~/domain/agencyStoragePath";
 import { parseWranglerConfig } from "./check-deploy-readiness";
+import { appliesStationDataOnRefresh } from "./lib/station-data-refresh";
 
 export const COMMIT_SUBJECT = "chore(schedules): refresh generated schedule assets";
 
@@ -23,6 +26,16 @@ const GENERATED_PATHS = [
   "public/generated/gtfs-schedules/",
   "public/generated/alert-identities/",
 ];
+
+/** Station data the job regenerates for agencies the weekly topology refresh skips. */
+export function stationDataPaths(providers = allProviders()): string[] {
+  return providers
+    .filter(appliesStationDataOnRefresh)
+    .map((provider) => `src/agencies/${agencyStoragePath(provider.manifest)}/schematic.json`);
+}
+
+const isInterchangeArtifact = (path: string) =>
+  path.startsWith("src/agencies/") && path.endsWith("/interchanges.jsonc");
 
 const VERIFICATION = [
   "deploy:check",
@@ -55,6 +68,8 @@ export interface PublishOptions {
   /** Runs everything but git; injected in tests. */
   readonly run?: CommandRunner;
   readonly log?: Pick<Console, "log" | "warn" | "error">;
+  /** Station data files the job may commit; defaults to the registered agencies'. */
+  readonly stationDataPaths?: readonly string[];
 }
 
 const spawn: CommandRunner = ([command, ...args], { cwd, env, capture }) => {
@@ -141,10 +156,10 @@ export function publishScheduleRefresh(options: PublishOptions): number {
           .map((entry) => entry.slice(3))
       : undefined;
   };
+  const allowed = [...GENERATED_PATHS, ...(options.stationDataPaths ?? stationDataPaths())];
   const generated = (path: string) =>
-    GENERATED_PATHS.some((allowed) =>
-      allowed.endsWith("/") ? path.startsWith(allowed) : path === allowed,
-    );
+    isInterchangeArtifact(path) ||
+    allowed.some((entry) => (entry.endsWith("/") ? path.startsWith(entry) : path === entry));
   /** True when the tree holds changes, all of them generated assets. */
   const onlyGeneratedChanges = (): boolean | undefined => {
     const paths = changes();

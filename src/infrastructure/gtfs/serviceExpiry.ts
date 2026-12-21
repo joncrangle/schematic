@@ -21,13 +21,13 @@ export function serviceExpiry(last: string | undefined, now: number) {
   };
 }
 
-/** Last date any of the agency's own trips is scheduled, across all its archives. */
-export async function lastServiceDate(
+/** First and last dates any of the agency's own trips is scheduled, across all its archives. */
+export async function serviceWindow(
   archives: readonly Uint8Array[],
   config: GtfsProjectionConfig,
-): Promise<string | undefined> {
+): Promise<{ readonly from: string; readonly to: string } | undefined> {
   const inScope = gtfsRouteScope(config);
-  let last: string | undefined;
+  let window: { from: string; to: string } | undefined;
   for (const [source, bytes] of archives.entries()) {
     const archive = readGtfsArchive(bytes, config.feedIdentities?.[source]);
     if (!archive.has("calendar.txt") && !archive.has("calendar_dates.txt")) continue;
@@ -43,9 +43,33 @@ export async function lastServiceDate(
     const dates = publishedServiceDates(
       [...services].flatMap((id) => (calendars[id] ? [calendars[id]] : [])),
     );
-    if (dates && (!last || dates.to > last)) last = dates.to;
+    if (!dates) continue;
+    window = {
+      from: !window || dates.from < window.from ? dates.from : window.from,
+      to: !window || dates.to > window.to ? dates.to : window.to,
+    };
   }
-  return last;
+  return window;
+}
+
+/** Last date any of the agency's own trips is scheduled, across all its archives. */
+export async function lastServiceDate(
+  archives: readonly Uint8Array[],
+  config: GtfsProjectionConfig,
+): Promise<string | undefined> {
+  return (await serviceWindow(archives, config))?.to;
+}
+
+/** The agency's current service date, YYYYMMDD, in its own time zone. */
+export function localServiceDate(now: number, timeZone: string): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date(now));
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("year")}${part("month")}${part("day")}`;
 }
 
 /** Warning only: a lapsed calendar must never fail the refresh that could replace it. */

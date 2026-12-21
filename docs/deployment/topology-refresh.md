@@ -141,7 +141,7 @@ workflow files, not these settings.
 | Variable | `TOPOLOGY_RUNNER_LABEL` | An online container-capable runner's label, such as `ubuntu-latest` |
 | Secret | `CLOUDFLARE_API_TOKEN` | An API token with D1 edit access to the target Cloudflare account. The asset job also needs Workers Scripts edit, and Zone Workers Routes edit for configured routes |
 | Secret | `CLOUDFLARE_ACCOUNT_ID` | The account ID that owns the transit database |
-| Secret | `TOPOLOGY_WRANGLER_CONFIG` | The plain JSON configuration above, with the existing transit database's name and UUID substituted |
+| Secret | `TOPOLOGY_WRANGLER_CONFIG` | The plain JSON configuration above, with the existing transit database's name and UUID substituted. The asset job also uses it for station data |
 | Secret | `DEPLOY_WRANGLER_CONFIG` | Asset job: your whole private `wrangler.jsonc`, as used by `bun run deploy`. Update it whenever that file changes |
 | Secret | `GH_DEPLOY_KEY` | Asset job: the private half of an ed25519 SSH deploy key with write access to the GitHub repository |
 | Secret | `PUSH_TOKEN_FORGEJO` | Optional: a `write:repository` token, only if the automatic job token cannot push to Forgejo `main` |
@@ -190,8 +190,18 @@ when that job fails:
    go through the steps below. A failed or invalid publisher feed only warns,
    unless that agency's committed schedule calendar has ended or no attempted
    feed could be read. Any other hold-back fails the job after publishing.
+   The same step reads D1, never writes it, for agencies the weekly refresh
+   skips (those without `staticTopology.source: "seed"`). When D1 records an
+   older feed hash and the new feed's first service date has arrived in the
+   agency's time zone, it regenerates that agency's `stationIndex` and the
+   interchange endpoints the feed changes, using D1's stations for the other
+   agencies. A feed that has not taken effect is listed as waiting, and the
+   agency's committed assets stay as they are. With the 04:00 UTC schedule, an
+   agency in the Americas gets its new feed on the evening of the first service
+   date.
 2. `scripts/publish-schedule-refresh.ts` stops if nothing changed. It refuses
-   changes outside the generated asset directories, and a
+   changes outside the generated asset directories, those agencies'
+   `schematic.json`, and regional `interchanges.jsonc` files, and a
    `DEPLOY_WRANGLER_CONFIG` that lacks a binding, rate limit, cron, or
    compatibility flag declared in `wrangler.sample.jsonc`. It then runs
    `deploy:check`, the tests, the build, and the Worker checks without
@@ -200,6 +210,10 @@ when that job fails:
    Both must still be at the checked-out commit.
 4. It runs `bun run deploy` only when the live deployment records that commit's
    parent. Otherwise `main` holds code nobody deployed, and it only warns.
+5. After a successful publish, `scripts/apply-station-data.ts` writes the
+   regenerated agencies' rows to D1 once their files match `HEAD`, under the
+   same per-import write ceiling as the refresh job. A failed write is retried
+   by the next run, which finds D1 still on the older feed hash.
 
 Before the first run, deploy once with `bun run deploy` so the live deployment
 records a commit. The same is needed after any change that leaves it without
@@ -308,7 +322,7 @@ Each successful refresh stamps `topology_meta.last_sync`, including one that fou
 
 Manual seeding is the authority for initial population, emergency changes, and destination repair. Verification ignores stored destination hash metadata and compares actual rows, even when that metadata contains invalid JSON. It still writes only differences. Use `bun scripts/seed.ts --agency=AGENCY_ID --db=sqlite` for self-hosting or `--db=remote` for configured remote D1.
 
-Topology refresh changes database topology only. It does not regenerate compiled `stationIndex` or regional interchanges; the Forgejo asset job covers schedule packs and alert identities alone. After moved-stop warnings, regenerate in your operator checkout, review and commit the generated changes, then deploy them through your normal process:
+Topology refresh changes database topology only. It does not regenerate compiled `stationIndex` or regional interchanges; the Forgejo asset job covers schedule packs, alert identities, and station data for agencies without seed topology. After moved-stop warnings, regenerate in your operator checkout, review and commit the generated changes, then deploy them through your normal process:
 
 ```sh
 bun scripts/seed.ts --agency=AGENCY_ID --db=sqlite

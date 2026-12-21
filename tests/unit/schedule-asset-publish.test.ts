@@ -17,6 +17,7 @@ const CONFIG = `{
   "triggers": { "crons": ["* * * * *"] },
 }`;
 const CATALOG = "src/generated/gtfs-schedules.json";
+const STATION_DATA = "src/agencies/xx/region/feed-applied/schematic.json";
 
 let dir: string;
 let checkout: string;
@@ -100,6 +101,7 @@ function publish(
     github: join(dir, "github.git"),
     forgejo: join(dir, "forgejo.git"),
     env: { ...env, ...options.extraEnv },
+    stationDataPaths: [STATION_DATA],
     run,
     log: { log: record, warn: record, error: record },
   });
@@ -138,6 +140,17 @@ it("ships the assets to both mains and deploys on top of the live commit", () =>
   }
 });
 
+it("ships regenerated station data with the assets", () => {
+  regenerate();
+  write(checkout, STATION_DATA, "{}\n");
+  write(checkout, "src/agencies/xx/region/interchanges.jsonc", "[]\n");
+  const result = publish();
+
+  expect(result.status).toBe(0);
+  expect(git(checkout, "status", "--porcelain")).toBe("");
+  expect(main("github.git")).toBe(git(checkout, "rev-parse", "HEAD"));
+});
+
 it.each([
   ["records another commit", () => deployments("0123abc")],
   ["records no commit", () => deployments("")],
@@ -169,6 +182,11 @@ describe("refuses to publish", () => {
 
   it.each([
     ["a change outside the generated assets", () => write(checkout, "src/app.ts", "changed"), {}],
+    [
+      "a station index the job does not regenerate",
+      () => write(checkout, "src/agencies/xx/region/other/schematic.json", "{}"),
+      {},
+    ],
     ["an untracked file", () => write(checkout, "notes.txt", "scratch"), {}],
     ["failing tests", () => {}, { failing: "bun run test" }],
     ["a failing deploy check", () => {}, { failing: "bun run deploy:check" }],

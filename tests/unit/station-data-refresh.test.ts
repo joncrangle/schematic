@@ -1,0 +1,218 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { InterchangeHub } from "~/domain/map/Interchange";
+import { hashGtfsArchives, projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
+import type { SeedRow, SeedSyncStore } from "~/infrastructure/storage/surfaceStore/seedSync";
+import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
+import { applyStationData } from "../../scripts/apply-station-data";
+import { deriveAgencySeedConfig } from "../../scripts/lib/gtfs-seeder-core";
+import {
+  createStationDataRefresher,
+  mergeInterchangeChanges,
+  PLAN_FILE,
+} from "../../scripts/lib/station-data-refresh";
+import { makeTestProvider } from "../helpers/agency-fixtures";
+import { gtfsZip } from "../helpers/gtfsArchive";
+
+vi.mock("~/agencies/agencyCatalog", async () => {
+  const { testAgencyCatalog } = await import("../helpers/agency-fixtures");
+  return { agencyCatalog: testAgencyCatalog };
+});
+
+const hub = (id: string, stops: Record<string, readonly string[]>): InterchangeHub => ({
+  id,
+  endpoints: Object.entries(stops).map(([agencyId, feedStopIds]) => ({
+    agencyId,
+    stationName: `${agencyId} ${id}`,
+    feedStopIds,
+  })),
+});
+
+describe("mergeInterchangeChanges", () => {
+  it("applies the feed's endpoint changes and keeps other agencies' committed endpoints", () => {
+    const committed = [hub("central", { rail: ["r1"], bus: ["b1"] })];
+    // Both compiles read the rail peer as it is today, not as it was committed.
+    const before = [hub("central", { rail: ["r1", "r2"], bus: ["b1"] })];
+    const after = [hub("central", { rail: ["r1", "r2"], bus: ["b1", "b2"] })];
+
+    expect(mergeInterchangeChanges(committed, before, after)).toEqual([
+      hub("central", { rail: ["r1"], bus: ["b1", "b2"] }),
+    ]);
+  });
+
+  it("adds hubs the feed creates, drops hubs it removes, and ignores peer-only hubs", () => {
+    const kept = hub("kept", { rail: ["r1"], bus: ["b1"] });
+    const peerOnly = hub("peer-only", { rail: ["r9"], bus: ["b9"] });
+    const created = hub("created", { rail: ["r3"], bus: ["b3"] });
+
+    expect(
+      mergeInterchangeChanges(
+        [kept, hub("removed", { rail: ["r2"], bus: ["b2"] })],
+        [kept, hub("removed", { rail: ["r2"], bus: ["b2"] }), peerOnly],
+        [kept, created, peerOnly],
+      ),
+    ).toEqual([kept, created]);
+  });
+});
+
+const START = "20261220";
+const archive = gtfsZip({
+  "routes.txt": "route_id,route_short_name,route_type\nR,1,3\n",
+  "trips.txt": "route_id,service_id,trip_id,direction_id\nR,S,T,0\n",
+  "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\nP,Platform,43,-79\n",
+  "stop_times.txt":
+    "trip_id,stop_id,stop_sequence,arrival_time,departure_time\nT,P,1,08:00:00,08:00:00\n",
+  "calendar.txt": `service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\nS,1,1,1,1,1,1,1,${START},20270102\n`,
+});
+const provider = makeTestProvider({
+  id: "feed-applied",
+  timezone: "America/Toronto",
+  staticTopology: {
+    source: "nextbus",
+    agencySlug: "feed-applied",
+    feeds: [{ name: "Feed", url: "https://example.test/feed.zip", cacheFileName: "feed.zip" }],
+  },
+});
+const config = deriveAgencySeedConfig(provider);
+
+describe("createStationDataRefresher", () => {
+  let root: string;
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), "station-data-"));
+  });
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  const prepare = async (now: string, store: Partial<SeedSyncStore> = {}) => {
+    const archives = [Buffer.from(archive)];
+    const refresher = createStationDataRefresher({
+      root,
+      workDir: join(root, "work"),
+      store: () =>
+        ({
+          hasTopology: async () => true,
+          readMeta: async () => ({ feedHash: "applied", tableHashes: {} }),
+          ...store,
+        }) as SeedSyncStore,
+    });
+    return refresher.prepare({
+      provider,
+      config,
+      archives,
+      topology: await projectGtfsTopology(archives, config),
+      sourceHash: await hashGtfsArchives(archives, config),
+      now: Date.parse(now),
+    });
+  };
+
+  it("leaves an applied feed alone", async () => {
+    const sourceHash = await hashGtfsArchives([archive], config);
+    const decision = await prepare("2026-12-21T12:00:00Z", {
+      readMeta: async () => ({ feedHash: sourceHash, tableHashes: {} }),
+    });
+
+    expect(decision.status).toBe("current");
+  });
+
+  it.each([
+    ["the evening before in the agency's time zone", "2026-12-20T04:30:00Z", "pending"],
+    ["its first service date in the agency's time zone", "2026-12-20T05:30:00Z", "apply"],
+  ])("decides a new feed on %s", async (_case, now, status) => {
+    const decision = await prepare(now);
+
+    expect(decision).toMatchObject(
+      status === "pending" ? { status, effective: "2026-12-20" } : { status },
+    );
+  });
+
+  it("refuses to bootstrap an agency D1 has never stored", async () => {
+    await expect(
+      prepare("2026-12-21T12:00:00Z", { hasTopology: async () => false }),
+    ).rejects.toThrow(/seed this agency manually/);
+  });
+});
+
+describe("applyStationData", () => {
+  let workDir: string;
+  beforeEach(() => {
+    workDir = mkdtempSync(join(tmpdir(), "station-plan-"));
+  });
+  afterEach(() => rmSync(workDir, { recursive: true, force: true }));
+
+  const rows: Record<string, SeedRow[]> = {
+    routes: [{ agency_id: "feed-applied", id: "R", short_name: "1", route_type: 3 }],
+    stops: [
+      {
+        agency_id: "feed-applied",
+        id: "P",
+        name: "Platform",
+        lat: 43,
+        lon: -79,
+        routes_json: '["R"]',
+      },
+    ],
+    route_shapes: [],
+    route_stops: [],
+    stop_routes: [{ agency_id: "feed-applied", route_id: "R", stop_id: "P" }],
+  };
+  const plan = (...agencyIds: string[]) =>
+    writeFileSync(
+      join(workDir, PLAN_FILE),
+      agencyIds
+        .map((agencyId) =>
+          JSON.stringify({ agencyId, feedHash: "next", sqlitePath: "unused", files: [agencyId] }),
+        )
+        .join("\n"),
+    );
+  const run = (store: SeedSyncStore, committed: (files: readonly string[]) => boolean) => {
+    const log = { log: vi.fn(), warn: vi.fn(), error: vi.fn() };
+    return applyStationData({
+      root: workDir,
+      workDir,
+      store: () => store,
+      committed,
+      readTables: () =>
+        Object.entries(rows).map(([table, tableRows]) => ({ table, rows: tableRows })),
+      log,
+    }).then((status) => ({ status, log }));
+  };
+  const store = (): SeedSyncStore => ({
+    hasTopology: async () => true,
+    readLastSync: async () => null,
+    recordSync: async () => {},
+    readMeta: async () => null,
+    readTable: async () => [],
+    commit: vi.fn(async () => {}),
+  });
+
+  it("writes D1 only for agencies whose regenerated files are committed", async () => {
+    plan("feed-applied", "unpublished");
+    const target = store();
+    const { status, log } = await run(target, ([file]) => file === "feed-applied");
+
+    expect(status).toBe(0);
+    const [statements] = vi.mocked(target.commit).mock.calls[0]!;
+    expect(statements.map((statement) => statement.values[0])).toEqual(
+      expect.arrayContaining(["feed-applied"]),
+    );
+    expect(
+      statements.find((statement) => statement.sql.includes("seed_topology_meta"))?.values,
+    ).toEqual(["feed-applied", "next", expect.any(String)]);
+    expect(vi.mocked(target.commit)).toHaveBeenCalledOnce();
+    expect(log.warn).toHaveBeenCalledWith(expect.stringContaining("[station-data:unpublished]"));
+  });
+
+  it("fails without printing raw Wrangler output", async () => {
+    plan("feed-applied");
+    const target = store();
+    vi.mocked(target.commit).mockRejectedValue(
+      new RemoteCommandError({ message: "token=secret-value", reason: "Wrangler exit 1: denied" }),
+    );
+    const { status, log } = await run(target, () => true);
+
+    expect(status).toBe(1);
+    expect(log.error).toHaveBeenCalledWith(expect.stringContaining("Wrangler exit 1: denied"));
+    expect(JSON.stringify(log.error.mock.calls)).not.toContain("secret-value");
+  });
+});

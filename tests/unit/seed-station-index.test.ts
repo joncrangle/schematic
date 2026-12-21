@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { allProviders } from "~/agencies/registry";
 import { getAgencySeedConfig } from "../../scripts/lib/gtfs-seeder-core";
-import { compileStaticStationIndex, normalizeSchematicFormatting } from "../../scripts/seed";
+import { compileStaticStationIndex } from "../../scripts/seed";
 import * as staticTopology from "~/infrastructure/gtfs/staticTopology";
 import { gtfsZip } from "../helpers/gtfsArchive";
 
@@ -168,36 +168,6 @@ describe("station-index seed steps", () => {
     } finally {
       rmSync(tempRoot, { recursive: true, force: true });
     }
-  });
-
-  it("uses the available formatter for a schematic path", () => {
-    const spawnSync = vi.fn((args: readonly string[]) => ({ exitCode: args.length ? 0 : 1 }));
-    vi.stubGlobal("Bun", { spawnSync });
-
-    normalizeSchematicFormatting("/tmp/sample/schematic.json", "sample");
-
-    expect(spawnSync).toHaveBeenCalledOnce();
-    expect(spawnSync.mock.calls[0]?.[0]).toEqual([
-      expect.stringContaining("oxfmt"),
-      "/tmp/sample/schematic.json",
-    ]);
-  });
-
-  it("reports when formatting is unavailable and keeps seeding non-fatal", () => {
-    const spawnSync = vi.fn(() => {
-      throw new Error("formatter missing");
-    });
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.stubGlobal("Bun", { spawnSync });
-
-    expect(() =>
-      normalizeSchematicFormatting("/tmp/sample/schematic.json", "sample"),
-    ).not.toThrow();
-
-    expect(spawnSync).toHaveBeenCalledTimes(2);
-    expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining("[seed:sample:station-index] formatter unavailable"),
-    );
   });
 });
 

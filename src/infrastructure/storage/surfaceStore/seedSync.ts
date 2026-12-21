@@ -231,6 +231,8 @@ export async function reconcileSeedTopology(input: {
   readonly now?: () => number;
   /** Manual transfers verify actual rows rather than trusting persisted table hashes. */
   readonly verifyDestination?: boolean;
+  /** Records a new feed hash even when its rows match, so the feed reads as applied. */
+  readonly recordFeedHash?: boolean;
 }): Promise<SeedSyncResult> {
   const { agencyId, store, topology } = input;
   for (const table of ["routes", "stops", "route_shapes", "route_stops", "stop_routes"]) {
@@ -307,8 +309,12 @@ export async function reconcileSeedTopology(input: {
     deletes.unshift(...tableDeletes);
   }
   const changes = [...upserts, ...deletes];
-  if (!changes.length) return { outcome: "unchanged", writes: 0 };
-  if (topologyChanged)
+  const stamp =
+    input.recordFeedHash &&
+    !topologyChanged &&
+    (await store.readMeta(agencyId))?.feedHash !== input.feedHash;
+  if (!changes.length && !stamp) return { outcome: "unchanged", writes: 0 };
+  if (topologyChanged || stamp)
     changes.push(
       {
         sql: "INSERT INTO seed_topology_meta (agency_id, feed_hash, table_hashes_json) VALUES (?, ?, ?) ON CONFLICT (agency_id) DO UPDATE SET feed_hash = excluded.feed_hash, table_hashes_json = excluded.table_hashes_json",
