@@ -326,6 +326,17 @@
       },
       "tripBuckets": 1
     },
+    "citylink-edmond": {
+      "sourceHash": "c3e30806f2db0fe15eec02662fbaad08223b1d848e0bb6900127c9f331a8a1c2",
+      "generation": "e6c75f0519789687c924e9a4fc7c488c85d79135f93c9bd9461b1f3793b728e7",
+      "trips": {
+        "0": {
+          "hash": "bd0d757a5625dbf63d1b639b2a4e36ee7b308a3b3ed8f8ff80256994e94055ae",
+          "bytes": 1696
+        }
+      },
+      "tripBuckets": 1
+    },
     "clearwater": {
       "sourceHash": "65afaecde311ea08ac230272bf2e68549d371903ef1d666a6114c7c5d634773f",
       "generation": "db533c70ab123915466b78bff8c728dbe5fddbdda4fb59521fc498f2eee0cf22",

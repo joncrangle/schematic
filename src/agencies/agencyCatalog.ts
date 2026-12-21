@@ -400,6 +400,8 @@ import southBendTranspoManifestRaw from "./us/in/south-bend-transpo/manifest.jso
 import southBendTranspoSchematicRaw from "./us/in/south-bend-transpo/schematic.json";
 import rockRegionMetroManifestRaw from "./us/ar/rock-region-metro/manifest.json";
 import rockRegionMetroSchematicRaw from "./us/ar/rock-region-metro/schematic.json";
+import citylinkEdmondManifestRaw from "./us/ok/citylink-edmond/manifest.json";
+import citylinkEdmondSchematicRaw from "./us/ok/citylink-edmond/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -631,4 +633,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(hrtManifestRaw, hrtSchematicRaw),
   lazyDefinition(southBendTranspoManifestRaw, southBendTranspoSchematicRaw),
   lazyDefinition(rockRegionMetroManifestRaw, rockRegionMetroSchematicRaw),
+  lazyDefinition(citylinkEdmondManifestRaw, citylinkEdmondSchematicRaw),
 ];
