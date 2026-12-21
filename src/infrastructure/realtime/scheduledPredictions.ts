@@ -74,10 +74,20 @@ export function readLiveStopUpdate(reader: ProtobufReader, options: PredictionId
   }
   return { stopSequence, hasStopSequence, stopId, relationship, headsign, arrival, departure };
 }
+/** A departure earlier than its own arrival is a placeholder, so the arrival stands in for it. */
+function usableDeparture(stop: ReturnType<typeof readLiveStopUpdate>) {
+  const { arrival, departure } = stop;
+  return departure?.predictedTime !== undefined &&
+    arrival?.predictedTime !== undefined &&
+    departure.predictedTime < arrival.predictedTime
+    ? undefined
+    : departure;
+}
 /** Absolute times always win; departure wins over arrival regardless of field order. */
 function absoluteEvent(stop: ReturnType<typeof readLiveStopUpdate>) {
-  return stop.departure?.predictedTime !== undefined
-    ? stop.departure
+  const departure = usableDeparture(stop);
+  return departure?.predictedTime !== undefined
+    ? departure
     : stop.arrival?.predictedTime !== undefined
       ? stop.arrival
       : undefined;
@@ -114,10 +124,9 @@ function statesLiveEvidence(
   const shows = (event: typeof stop.arrival) =>
     Boolean(event?.statedDelaySeconds) || missesPublishedSchedule(event, options);
   // Once a call has departed, how its vehicle arrived says nothing about the calls ahead.
+  const departureTime = usableDeparture(stop)?.predictedTime;
   const departed =
-    options.readAt !== undefined &&
-    stop.departure?.predictedTime !== undefined &&
-    stop.departure.predictedTime < options.readAt;
+    options.readAt !== undefined && departureTime !== undefined && departureTime < options.readAt;
   return shows(stop.departure) || (!departed && shows(stop.arrival));
 }
 function scheduledCall(

@@ -107,6 +107,8 @@ export function encodeSubwayTripUpdateEntity(options: {
   stopId: string;
   /** Epoch seconds for the StopTimeEvent time field (field 2). */
   arrivalTimeSec: number;
+  /** Epoch seconds for a StopTimeEvent departure (field 3) beside the arrival. */
+  departureTimeSec?: number;
   scheduleRelationship?: number; // 1 = SKIPPED
   /** Destination display for the StopTimeUpdate stop_headsign field (field 7). */
   stopHeadsign?: string;
@@ -122,6 +124,8 @@ export function encodeSubwayTripUpdateEntity(options: {
     encodeMessage(2, encodeVarintField(2, options.arrivalTimeSec)),
     encodeString(4, options.stopId),
   ];
+  if (options.departureTimeSec !== undefined)
+    stopUpdateParts.push(encodeMessage(3, encodeVarintField(2, options.departureTimeSec)));
   if (options.scheduleRelationship !== undefined) {
     stopUpdateParts.push(encodeVarintField(5, options.scheduleRelationship));
   }
