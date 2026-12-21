@@ -1,0 +1,1412 @@
+{
+  "viewBoxWidth": 1800,
+  "viewBoxHeight": 1360,
+  "lines": [
+    {
+      "id": "2842",
+      "name": "101 North Main",
+      "color": "#F50505",
+      "points": [
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 860,
+          "y": 520
+        },
+        {
+          "x": 860,
+          "y": 140
+        },
+        {
+          "x": 1000,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "2827",
+      "name": "301 Farrow",
+      "color": "#B85C00",
+      "points": [
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 240
+        },
+        {
+          "x": 1000,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "2825",
+      "name": "501 Two Notch",
+      "color": "#6A9C00",
+      "points": [
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 660
+        },
+        {
+          "x": 1100,
+          "y": 660
+        },
+        {
+          "x": 1390,
+          "y": 370
+        }
+      ]
+    },
+    {
+      "id": "2853",
+      "name": "701 Forest",
+      "color": "#64449C",
+      "points": [
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 660
+        },
+        {
+          "x": 1560,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "2851",
+      "name": "401 Devine",
+      "color": "#B38900",
+      "points": [
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 660
+        },
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 860
+        },
+        {
+          "x": 1480,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "2814",
+      "name": "801 Broad River",
+      "color": "#9C9707",
+      "points": [
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 520,
+          "y": 560
+        },
+        {
+          "x": 220,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "2846",
+      "name": "1 Soda Cap Connector West",
+      "color": "#E36412",
+      "points": [
+        {
+          "x": 900,
+          "y": 660
+        },
+        {
+          "x": 860,
+          "y": 700
+        },
+        {
+          "x": 860,
+          "y": 860
+        },
+        {
+          "x": 780,
+          "y": 940
+        },
+        {
+          "x": 560,
+          "y": 940
+        },
+        {
+          "x": 500,
+          "y": 1000
+        },
+        {
+          "x": 500,
+          "y": 1250
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "comet-central",
+      "name": "COMET Central",
+      "x": 900,
+      "y": 560,
+      "lines": ["2842", "2827", "2851", "2825", "2853", "2814"],
+      "label": {
+        "x": 928,
+        "y": 565,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "assembly-blanding",
+      "name": "Assembly & Blanding",
+      "x": 900,
+      "y": 660,
+      "lines": ["2846", "2851", "2825", "2853"],
+      "label": {
+        "x": 872,
+        "y": 665,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-sunset",
+      "name": "Main & Sunset",
+      "x": 860,
+      "y": 450,
+      "lines": ["2842"],
+      "label": {
+        "x": 832,
+        "y": 455,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-columbia",
+      "name": "Main & Columbia",
+      "x": 860,
+      "y": 370,
+      "lines": ["2842"],
+      "label": {
+        "x": 832,
+        "y": 375,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "koon-cody",
+      "name": "Koon & Cody",
+      "x": 860,
+      "y": 290,
+      "lines": ["2842"],
+      "label": {
+        "x": 832,
+        "y": 295,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-frye",
+      "name": "Main & Frye",
+      "x": 860,
+      "y": 210,
+      "lines": ["2842"],
+      "label": {
+        "x": 832,
+        "y": 215,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gavilan-campanella",
+      "name": "Gavilan & Campanella",
+      "x": 1000,
+      "y": 140,
+      "lines": ["2842", "2827"],
+      "label": {
+        "x": 1000,
+        "y": 108,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harden-bull",
+      "name": "Harden & Bull",
+      "x": 900,
+      "y": 480,
+      "lines": ["2827"],
+      "label": {
+        "x": 928,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colonial-harden",
+      "name": "Colonial & Harden",
+      "x": 900,
+      "y": 400,
+      "lines": ["2827"],
+      "label": {
+        "x": 928,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "farrow-columbia",
+      "name": "Farrow & Columbia",
+      "x": 900,
+      "y": 320,
+      "lines": ["2827"],
+      "label": {
+        "x": 928,
+        "y": 325,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "farrow-koon",
+      "name": "Farrow & Koon",
+      "x": 900,
+      "y": 240,
+      "lines": ["2827"],
+      "label": {
+        "x": 928,
+        "y": 245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "farrow-wilkes",
+      "name": "Farrow & Wilkes",
+      "x": 950,
+      "y": 190,
+      "lines": ["2827"],
+      "label": {
+        "x": 978,
+        "y": 195,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "taylor-harden",
+      "name": "Taylor & Harden",
+      "x": 1000,
+      "y": 660,
+      "lines": ["2825", "2853"],
+      "label": {
+        "x": 1000,
+        "y": 628,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "taylor-oak",
+      "name": "Taylor & Oak",
+      "x": 1100,
+      "y": 660,
+      "lines": ["2825", "2853"],
+      "label": {
+        "x": 1100,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "two-notch-taylor",
+      "name": "Two Notch & Taylor",
+      "x": 1160,
+      "y": 600,
+      "lines": ["2825"],
+      "label": {
+        "x": 1188,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "two-notch-harrison",
+      "name": "Two Notch & Harrison",
+      "x": 1220,
+      "y": 540,
+      "lines": ["2825"],
+      "label": {
+        "x": 1248,
+        "y": 545,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "two-notch-beltline",
+      "name": "Two Notch & Beltline",
+      "x": 1280,
+      "y": 480,
+      "lines": ["2825"],
+      "label": {
+        "x": 1308,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "two-notch-rcsd",
+      "name": "Two Notch & Calvin",
+      "x": 1340,
+      "y": 420,
+      "lines": ["2825"],
+      "label": {
+        "x": 1368,
+        "y": 425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "columbia-place-mall",
+      "name": "Columbia Place Mall",
+      "x": 1390,
+      "y": 370,
+      "lines": ["2825"],
+      "label": {
+        "x": 1418,
+        "y": 375,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "forest-two-notch",
+      "name": "Forest & Two Notch",
+      "x": 1200,
+      "y": 660,
+      "lines": ["2853"],
+      "label": {
+        "x": 1200,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "forest-beltline",
+      "name": "Forest & Beltline",
+      "x": 1320,
+      "y": 660,
+      "lines": ["2853"],
+      "label": {
+        "x": 1320,
+        "y": 628,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "forest-trenholm",
+      "name": "Forest & Trenholm",
+      "x": 1440,
+      "y": 660,
+      "lines": ["2853"],
+      "label": {
+        "x": 1440,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sams-club",
+      "name": "Forest Dr Sam's Club",
+      "x": 1560,
+      "y": 660,
+      "lines": ["2853"],
+      "label": {
+        "x": 1588,
+        "y": 665,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "assembly-gervais",
+      "name": "Assembly & Gervais",
+      "x": 900,
+      "y": 760,
+      "lines": ["2851"],
+      "label": {
+        "x": 928,
+        "y": 765,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "five-points",
+      "name": "Five Points",
+      "x": 1000,
+      "y": 860,
+      "lines": ["2851"],
+      "label": {
+        "x": 1000,
+        "y": 896,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "devine-millwood",
+      "name": "Devine & Millwood",
+      "x": 1120,
+      "y": 860,
+      "lines": ["2851"],
+      "label": {
+        "x": 1120,
+        "y": 828,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "devine-kilbourne",
+      "name": "Devine & Kilbourne",
+      "x": 1240,
+      "y": 860,
+      "lines": ["2851"],
+      "label": {
+        "x": 1240,
+        "y": 896,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "devine-beltline",
+      "name": "Devine & Beltline",
+      "x": 1360,
+      "y": 860,
+      "lines": ["2851"],
+      "label": {
+        "x": 1360,
+        "y": 828,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crowson-road",
+      "name": "Crowson Road",
+      "x": 1480,
+      "y": 860,
+      "lines": ["2851"],
+      "label": {
+        "x": 1508,
+        "y": 865,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "elmwood-main",
+      "name": "Elmwood & Main",
+      "x": 810,
+      "y": 560,
+      "lines": ["2814"],
+      "label": {
+        "x": 810,
+        "y": 528,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "greystone-stoneridge",
+      "name": "Greystone & Stoneridge",
+      "x": 710,
+      "y": 560,
+      "lines": ["2814"],
+      "label": {
+        "x": 710,
+        "y": 596,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broad-arrowood",
+      "name": "Broad & Arrowood",
+      "x": 610,
+      "y": 560,
+      "lines": ["2814"],
+      "label": {
+        "x": 610,
+        "y": 528,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dutch-square",
+      "name": "Dutch Square",
+      "x": 470,
+      "y": 510,
+      "lines": ["2814"],
+      "label": {
+        "x": 498,
+        "y": 515,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broad-st-andrews",
+      "name": "Broad & St. Andrews",
+      "x": 410,
+      "y": 450,
+      "lines": ["2814"],
+      "label": {
+        "x": 438,
+        "y": 455,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broad-piney-woods",
+      "name": "Broad & Piney Woods",
+      "x": 350,
+      "y": 390,
+      "lines": ["2814"],
+      "label": {
+        "x": 378,
+        "y": 395,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbison-broad",
+      "name": "Harbison & Broad",
+      "x": 290,
+      "y": 330,
+      "lines": ["2814"],
+      "label": {
+        "x": 318,
+        "y": 335,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbison-walmart",
+      "name": "Harbison Walmart",
+      "x": 220,
+      "y": 260,
+      "lines": ["2814"],
+      "label": {
+        "x": 248,
+        "y": 265,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-taylor",
+      "name": "Main & Taylor",
+      "x": 860,
+      "y": 740,
+      "lines": ["2846"],
+      "label": {
+        "x": 832,
+        "y": 745,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-gervais",
+      "name": "Main & Gervais",
+      "x": 860,
+      "y": 830,
+      "lines": ["2846"],
+      "label": {
+        "x": 832,
+        "y": 835,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "park-gervais",
+      "name": "Park & Gervais",
+      "x": 820,
+      "y": 900,
+      "lines": ["2846"],
+      "label": {
+        "x": 792,
+        "y": 905,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gervais-lincoln",
+      "name": "Gervais & Lincoln",
+      "x": 700,
+      "y": 940,
+      "lines": ["2846"],
+      "label": {
+        "x": 700,
+        "y": 976,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gervais-gist",
+      "name": "Gervais & Gist",
+      "x": 600,
+      "y": 940,
+      "lines": ["2846"],
+      "label": {
+        "x": 600,
+        "y": 908,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "state-center",
+      "name": "State & Center",
+      "x": 500,
+      "y": 1090,
+      "lines": ["2846"],
+      "label": {
+        "x": 528,
+        "y": 1095,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "knox-abbott",
+      "name": "State & Knox Abbott",
+      "x": 500,
+      "y": 1250,
+      "lines": ["2846"],
+      "label": {
+        "x": 528,
+        "y": 1255,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "2842": [
+      "comet-central",
+      "main-sunset",
+      "main-columbia",
+      "koon-cody",
+      "main-frye",
+      "gavilan-campanella"
+    ],
+    "2827": [
+      "comet-central",
+      "harden-bull",
+      "colonial-harden",
+      "farrow-columbia",
+      "farrow-koon",
+      "farrow-wilkes",
+      "gavilan-campanella"
+    ],
+    "2825": [
+      "comet-central",
+      "assembly-blanding",
+      "taylor-harden",
+      "taylor-oak",
+      "two-notch-taylor",
+      "two-notch-harrison",
+      "two-notch-beltline",
+      "two-notch-rcsd",
+      "columbia-place-mall"
+    ],
+    "2853": [
+      "comet-central",
+      "assembly-blanding",
+      "taylor-harden",
+      "taylor-oak",
+      "forest-two-notch",
+      "forest-beltline",
+      "forest-trenholm",
+      "sams-club"
+    ],
+    "2851": [
+      "comet-central",
+      "assembly-blanding",
+      "assembly-gervais",
+      "five-points",
+      "devine-millwood",
+      "devine-kilbourne",
+      "devine-beltline",
+      "crowson-road"
+    ],
+    "2814": [
+      "comet-central",
+      "elmwood-main",
+      "greystone-stoneridge",
+      "broad-arrowood",
+      "dutch-square",
+      "broad-st-andrews",
+      "broad-piney-woods",
+      "harbison-broad",
+      "harbison-walmart"
+    ],
+    "2846": [
+      "assembly-blanding",
+      "main-taylor",
+      "main-gervais",
+      "park-gervais",
+      "gervais-lincoln",
+      "gervais-gist",
+      "state-center",
+      "knox-abbott"
+    ]
+  },
+  "stationAliases": {
+    "id:91046": "comet-central",
+    "id:91042": "assembly-blanding",
+    "id:278": "main-sunset",
+    "id:286": "main-sunset",
+    "id:265": "main-columbia",
+    "id:898": "main-columbia",
+    "id:91909": "koon-cody",
+    "id:752": "main-frye",
+    "id:92069": "main-frye",
+    "id:102046": "gavilan-campanella",
+    "id:911": "gavilan-campanella",
+    "id:91393": "harden-bull",
+    "id:91441": "harden-bull",
+    "id:91438": "colonial-harden",
+    "id:1152": "farrow-columbia",
+    "id:91433": "farrow-columbia",
+    "id:103550": "farrow-koon",
+    "id:294": "farrow-koon",
+    "id:103629": "farrow-wilkes",
+    "id:91422": "farrow-wilkes",
+    "id:91329": "taylor-harden",
+    "id:91377": "taylor-harden",
+    "id:91330": "taylor-oak",
+    "id:91376": "taylor-oak",
+    "id:91331": "two-notch-taylor",
+    "id:91375": "two-notch-taylor",
+    "id:91336": "two-notch-harrison",
+    "id:91370": "two-notch-harrison",
+    "id:91340": "two-notch-beltline",
+    "id:91366": "two-notch-beltline",
+    "id:100957": "two-notch-rcsd",
+    "id:91143": "columbia-place-mall",
+    "id:92087": "forest-two-notch",
+    "id:92127": "forest-two-notch",
+    "id:92098": "forest-beltline",
+    "id:92118": "forest-beltline",
+    "id:1321": "forest-trenholm",
+    "id:91481": "sams-club",
+    "id:91040": "assembly-gervais",
+    "id:91235": "five-points",
+    "id:91237": "five-points",
+    "id:91628": "five-points",
+    "id:91629": "five-points",
+    "id:1145": "devine-millwood",
+    "id:91796": "devine-millwood",
+    "id:90999": "devine-kilbourne",
+    "id:91026": "devine-kilbourne",
+    "id:1350": "devine-beltline",
+    "id:91045": "devine-beltline",
+    "id:617": "crowson-road",
+    "id:91102": "elmwood-main",
+    "id:91049": "greystone-stoneridge",
+    "id:91100": "greystone-stoneridge",
+    "id:91054": "broad-arrowood",
+    "id:91096": "broad-arrowood",
+    "id:104885": "dutch-square",
+    "id:91094": "dutch-square",
+    "id:91063": "broad-st-andrews",
+    "id:91089": "broad-st-andrews",
+    "id:91068": "broad-piney-woods",
+    "id:91085": "broad-piney-woods",
+    "id:91080": "harbison-broad",
+    "id:91076": "harbison-walmart",
+    "id:91224": "main-taylor",
+    "id:91227": "main-gervais",
+    "id:91951": "park-gervais",
+    "id:91952": "gervais-lincoln",
+    "id:91963": "gervais-lincoln",
+    "id:91956": "gervais-gist",
+    "id:91960": "gervais-gist",
+    "id:91662": "state-center",
+    "id:91664": "knox-abbott"
+  },
+  "badges": [
+    {
+      "line": "2842",
+      "num": "101",
+      "x": 826,
+      "y": 410,
+      "color": "#F50505",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2827",
+      "num": "301",
+      "x": 936,
+      "y": 440,
+      "color": "#B85C00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2825",
+      "num": "501",
+      "x": 1225,
+      "y": 487,
+      "color": "#6A9C00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2853",
+      "num": "701",
+      "x": 1500,
+      "y": 628,
+      "color": "#64449C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2851",
+      "num": "401",
+      "x": 1430,
+      "y": 892,
+      "color": "#B38900",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2814",
+      "num": "801",
+      "x": 830,
+      "y": 592,
+      "color": "#9C9707",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2846",
+      "num": "1",
+      "x": 532,
+      "y": 1170,
+      "color": "#E36412",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 120,
+      "maxX": 1680,
+      "minY": 60,
+      "maxY": 1310
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -81.1527,
+    "refLonEast": -80.9484,
+    "refXWest": 220,
+    "refXEast": 1560,
+    "refLatNorth": 34.0683,
+    "refLatSouth": 33.9873,
+    "refYNorth": 140,
+    "refYSouth": 1250
+  },
+  "stationIndex": [
+    {
+      "id": "91042",
+      "schematicId": "assembly-blanding",
+      "name": "Assembly & Blanding",
+      "lat": 34.007175,
+      "lon": -81.037819,
+      "lines": ["2825", "2846", "2851", "2853"],
+      "platformIds": ["91042"],
+      "departureRouteIds": [
+        "2813",
+        "2816",
+        "2819",
+        "2825",
+        "2828",
+        "2832",
+        "2840",
+        "2842",
+        "2845",
+        "2846",
+        "2851",
+        "2853",
+        "2855",
+        "2856"
+      ]
+    },
+    {
+      "id": "91040",
+      "schematicId": "assembly-gervais",
+      "name": "Assembly & Gervais",
+      "lat": 34.001424,
+      "lon": -81.03528,
+      "lines": ["2851"],
+      "platformIds": ["91040"],
+      "departureRouteIds": [
+        "2813",
+        "2816",
+        "2819",
+        "2832",
+        "2840",
+        "2845",
+        "2846",
+        "2851",
+        "2855",
+        "2856"
+      ]
+    },
+    {
+      "id": "broad-arrowood",
+      "schematicId": "broad-arrowood",
+      "name": "Broad & Arrowood",
+      "lat": 34.027011,
+      "lon": -81.083221,
+      "lines": ["2814"],
+      "platformIds": ["91054", "91096"],
+      "departureRouteIds": ["2814", "2854"]
+    },
+    {
+      "id": "broad-piney-woods",
+      "schematicId": "broad-piney-woods",
+      "name": "Broad & Piney Woods",
+      "lat": 34.064681,
+      "lon": -81.115767,
+      "lines": ["2814"],
+      "platformIds": ["91068", "91085"],
+      "departureRouteIds": ["2814"]
+    },
+    {
+      "id": "broad-st-andrews",
+      "schematicId": "broad-st-andrews",
+      "name": "Broad & St. Andrews",
+      "lat": 34.050303,
+      "lon": -81.105837,
+      "lines": ["2814"],
+      "platformIds": ["91063", "91089"],
+      "departureRouteIds": ["2814"]
+    },
+    {
+      "id": "91438",
+      "schematicId": "colonial-harden",
+      "name": "Colonial & Harden",
+      "lat": 34.02559,
+      "lon": -81.02833,
+      "lines": ["2827"],
+      "platformIds": ["91438"],
+      "departureRouteIds": ["2827"]
+    },
+    {
+      "id": "91143",
+      "schematicId": "columbia-place-mall",
+      "name": "Columbia Place Mall",
+      "lat": 34.066704,
+      "lon": -80.959143,
+      "lines": ["2825"],
+      "platformIds": ["91143"],
+      "departureRouteIds": ["2817", "2825", "2829"]
+    },
+    {
+      "id": "91046",
+      "schematicId": "comet-central",
+      "name": "COMET Central",
+      "lat": 34.00956,
+      "lon": -81.0356,
+      "lines": ["2814", "2825", "2827", "2842", "2851", "2853"],
+      "platformIds": ["91046"],
+      "departureRouteIds": [
+        "2814",
+        "2816",
+        "2825",
+        "2827",
+        "2837",
+        "2842",
+        "2845",
+        "2848",
+        "2851",
+        "2853",
+        "2855",
+        "2856"
+      ]
+    },
+    {
+      "id": "617",
+      "schematicId": "crowson-road",
+      "name": "Crowson Road",
+      "lat": 33.99097,
+      "lon": -80.97408,
+      "lines": ["2851"],
+      "platformIds": ["617"],
+      "departureRouteIds": ["2813", "2840", "2841", "2843", "2851", "2854", "2856"]
+    },
+    {
+      "id": "devine-beltline",
+      "schematicId": "devine-beltline",
+      "name": "Devine & Beltline",
+      "lat": 33.992941,
+      "lon": -80.980222,
+      "lines": ["2851"],
+      "platformIds": ["1350", "91045"],
+      "departureRouteIds": ["2813", "2840", "2851"]
+    },
+    {
+      "id": "devine-kilbourne",
+      "schematicId": "devine-kilbourne",
+      "name": "Devine & Kilbourne",
+      "lat": 33.99676,
+      "lon": -80.98808,
+      "lines": ["2851"],
+      "platformIds": ["90999", "91026"],
+      "departureRouteIds": ["2813", "2840", "2851"]
+    },
+    {
+      "id": "devine-millwood",
+      "schematicId": "devine-millwood",
+      "name": "Devine & Millwood",
+      "lat": 33.99756,
+      "lon": -80.99386,
+      "lines": ["2851"],
+      "platformIds": ["1145", "91796"],
+      "departureRouteIds": ["2840", "2851"]
+    },
+    {
+      "id": "dutch-square",
+      "schematicId": "dutch-square",
+      "name": "Dutch Square",
+      "lat": 34.035619,
+      "lon": -81.0893072,
+      "lines": ["2814"],
+      "platformIds": ["104885", "91094"],
+      "departureRouteIds": ["2814", "2818", "2839", "2854"]
+    },
+    {
+      "id": "91102",
+      "schematicId": "elmwood-main",
+      "name": "Elmwood & Main",
+      "lat": 34.013445,
+      "lon": -81.038127,
+      "lines": ["2814"],
+      "platformIds": ["91102"],
+      "departureRouteIds": ["2814"]
+    },
+    {
+      "id": "farrow-columbia",
+      "schematicId": "farrow-columbia",
+      "name": "Farrow & Columbia",
+      "lat": 34.03872,
+      "lon": -81.02242,
+      "lines": ["2827"],
+      "platformIds": ["1152", "91433"],
+      "departureRouteIds": ["2827"]
+    },
+    {
+      "id": "farrow-koon",
+      "schematicId": "farrow-koon",
+      "name": "Farrow & Koon",
+      "lat": 34.0507631,
+      "lon": -81.010485,
+      "lines": ["2827"],
+      "platformIds": ["103550", "294"],
+      "departureRouteIds": ["2827"]
+    },
+    {
+      "id": "farrow-wilkes",
+      "schematicId": "farrow-wilkes",
+      "name": "Farrow & Wilkes",
+      "lat": 34.0594704,
+      "lon": -80.9954503,
+      "lines": ["2827"],
+      "platformIds": ["103629", "91422"],
+      "departureRouteIds": ["2827"]
+    },
+    {
+      "id": "five-points",
+      "schematicId": "five-points",
+      "name": "Five Points",
+      "lat": 34.005386,
+      "lon": -81.018978,
+      "lines": ["2851"],
+      "platformIds": ["91235", "91237", "91628", "91629"],
+      "departureRouteIds": ["2819", "2833", "2851", "2856"]
+    },
+    {
+      "id": "forest-beltline",
+      "schematicId": "forest-beltline",
+      "name": "Forest & Beltline",
+      "lat": 34.01928,
+      "lon": -80.98837,
+      "lines": ["2853"],
+      "platformIds": ["92098", "92118"],
+      "departureRouteIds": ["2853"]
+    },
+    {
+      "id": "1321",
+      "schematicId": "forest-trenholm",
+      "name": "Forest & Trenholm",
+      "lat": 34.018679,
+      "lon": -80.966034,
+      "lines": ["2853"],
+      "platformIds": ["1321"],
+      "departureRouteIds": ["2853"]
+    },
+    {
+      "id": "forest-two-notch",
+      "schematicId": "forest-two-notch",
+      "name": "Forest & Two Notch",
+      "lat": 34.012743,
+      "lon": -81.015132,
+      "lines": ["2853"],
+      "platformIds": ["92087", "92127"],
+      "departureRouteIds": ["2853"]
+    },
+    {
+      "id": "91481",
+      "schematicId": "sams-club",
+      "name": "Forest Dr Sam's Club",
+      "lat": 34.01979,
+      "lon": -80.94845,
+      "lines": ["2853"],
+      "platformIds": ["91481"],
+      "departureRouteIds": ["2829", "2830", "2849", "2853"]
+    },
+    {
+      "id": "gavilan-campanella",
+      "schematicId": "gavilan-campanella",
+      "name": "Gavilan & Campanella",
+      "lat": 34.0682937,
+      "lon": -80.9904222,
+      "lines": ["2827", "2842"],
+      "platformIds": ["102046", "911"],
+      "departureRouteIds": ["2827", "2842"]
+    },
+    {
+      "id": "gervais-gist",
+      "schematicId": "gervais-gist",
+      "name": "Gervais & Gist",
+      "lat": 33.99699,
+      "lon": -81.04772,
+      "lines": ["2846"],
+      "platformIds": ["91956", "91960"],
+      "departureRouteIds": ["2846"]
+    },
+    {
+      "id": "gervais-lincoln",
+      "schematicId": "gervais-lincoln",
+      "name": "Gervais & Lincoln",
+      "lat": 33.999869,
+      "lon": -81.038498,
+      "lines": ["2846"],
+      "platformIds": ["91952", "91963"],
+      "departureRouteIds": ["2846"]
+    },
+    {
+      "id": "greystone-stoneridge",
+      "schematicId": "greystone-stoneridge",
+      "name": "Greystone & Stoneridge",
+      "lat": 34.014788,
+      "lon": -81.075521,
+      "lines": ["2814"],
+      "platformIds": ["91049", "91100"],
+      "departureRouteIds": ["2814"]
+    },
+    {
+      "id": "91080",
+      "schematicId": "harbison-broad",
+      "name": "Harbison & Broad",
+      "lat": 34.08539,
+      "lon": -81.14257,
+      "lines": ["2814"],
+      "platformIds": ["91080"],
+      "departureRouteIds": ["2814"]
+    },
+    {
+      "id": "91076",
+      "schematicId": "harbison-walmart",
+      "name": "Harbison Walmart",
+      "lat": 34.07322,
+      "lon": -81.15275,
+      "lines": ["2814"],
+      "platformIds": ["91076"],
+      "departureRouteIds": ["2814", "2839"]
+    },
+    {
+      "id": "harden-bull",
+      "schematicId": "harden-bull",
+      "name": "Harden & Bull",
+      "lat": 34.024474,
+      "lon": -81.036727,
+      "lines": ["2827"],
+      "platformIds": ["91393", "91441"],
+      "departureRouteIds": ["2827", "2848"]
+    },
+    {
+      "id": "91909",
+      "schematicId": "koon-cody",
+      "name": "Koon & Cody",
+      "lat": 34.0577,
+      "lon": -81.00963,
+      "lines": ["2842"],
+      "platformIds": ["91909"],
+      "departureRouteIds": ["2842", "2850"]
+    },
+    {
+      "id": "main-columbia",
+      "schematicId": "main-columbia",
+      "name": "Main & Columbia",
+      "lat": 34.046458,
+      "lon": -81.033012,
+      "lines": ["2842"],
+      "platformIds": ["265", "898"],
+      "departureRouteIds": ["2842"]
+    },
+    {
+      "id": "main-frye",
+      "schematicId": "main-frye",
+      "name": "Main & Frye",
+      "lat": 34.06169,
+      "lon": -81.009,
+      "lines": ["2842"],
+      "platformIds": ["752", "92069"],
+      "departureRouteIds": ["2842", "2850"]
+    },
+    {
+      "id": "91227",
+      "schematicId": "main-gervais",
+      "name": "Main & Gervais",
+      "lat": 34.001773,
+      "lon": -81.033847,
+      "lines": ["2846"],
+      "platformIds": ["91227"],
+      "departureRouteIds": ["2819", "2846"]
+    },
+    {
+      "id": "main-sunset",
+      "schematicId": "main-sunset",
+      "name": "Main & Sunset",
+      "lat": 34.02974,
+      "lon": -81.04218,
+      "lines": ["2842"],
+      "platformIds": ["278", "286"],
+      "departureRouteIds": ["2842"]
+    },
+    {
+      "id": "91224",
+      "schematicId": "main-taylor",
+      "name": "Main & Taylor",
+      "lat": 34.006049,
+      "lon": -81.035726,
+      "lines": ["2846"],
+      "platformIds": ["91224"],
+      "departureRouteIds": ["2819", "2846"]
+    },
+    {
+      "id": "91951",
+      "schematicId": "park-gervais",
+      "name": "Park & Gervais",
+      "lat": 34.000381,
+      "lon": -81.037058,
+      "lines": ["2846"],
+      "platformIds": ["91951"],
+      "departureRouteIds": ["2846"]
+    },
+    {
+      "id": "91662",
+      "schematicId": "state-center",
+      "name": "State & Center",
+      "lat": 33.99288,
+      "lon": -81.05599,
+      "lines": ["2846"],
+      "platformIds": ["91662"],
+      "departureRouteIds": ["2837", "2846"]
+    },
+    {
+      "id": "91664",
+      "schematicId": "knox-abbott",
+      "name": "State & Knox Abbott",
+      "lat": 33.98727,
+      "lon": -81.05663,
+      "lines": ["2846"],
+      "platformIds": ["91664"],
+      "departureRouteIds": ["2837", "2846"]
+    },
+    {
+      "id": "taylor-harden",
+      "schematicId": "taylor-harden",
+      "name": "Taylor & Harden",
+      "lat": 34.010882,
+      "lon": -81.021715,
+      "lines": ["2825", "2853"],
+      "platformIds": ["91329", "91377"],
+      "departureRouteIds": ["2825", "2853"]
+    },
+    {
+      "id": "taylor-oak",
+      "schematicId": "taylor-oak",
+      "name": "Taylor & Oak",
+      "lat": 34.012021,
+      "lon": -81.018002,
+      "lines": ["2825", "2853"],
+      "platformIds": ["91330", "91376"],
+      "departureRouteIds": ["2825", "2853"]
+    },
+    {
+      "id": "two-notch-beltline",
+      "schematicId": "two-notch-beltline",
+      "name": "Two Notch & Beltline",
+      "lat": 34.03628,
+      "lon": -81.003519,
+      "lines": ["2825"],
+      "platformIds": ["91340", "91366"],
+      "departureRouteIds": ["2825"]
+    },
+    {
+      "id": "100957",
+      "schematicId": "two-notch-rcsd",
+      "name": "Two Notch & Calvin",
+      "lat": 34.0550907,
+      "lon": -80.9763207,
+      "lines": ["2825"],
+      "platformIds": ["100957"],
+      "departureRouteIds": ["2825"]
+    },
+    {
+      "id": "two-notch-harrison",
+      "schematicId": "two-notch-harrison",
+      "name": "Two Notch & Harrison",
+      "lat": 34.02591,
+      "lon": -81.01096,
+      "lines": ["2825"],
+      "platformIds": ["91336", "91370"],
+      "departureRouteIds": ["2825"]
+    },
+    {
+      "id": "two-notch-taylor",
+      "schematicId": "two-notch-taylor",
+      "name": "Two Notch & Taylor",
+      "lat": 34.01351,
+      "lon": -81.01558,
+      "lines": ["2825"],
+      "platformIds": ["91331", "91375"],
+      "departureRouteIds": ["2825"]
+    }
+  ]
+}

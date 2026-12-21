@@ -368,6 +368,21 @@
       "badgeOffsets": {
         "champaign-urbana-mtd": { "dx": -120, "dy": -30 }
       }
+    },
+    {
+      "id": "amtrak-comet-columbia",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Columbia Amtrak Station",
+          "feedStopIds": ["CLB"]
+        },
+        {
+          "agencyId": "comet",
+          "stationName": "Lincoln Pendleton South",
+          "feedStopIds": ["91965"]
+        }
+      ]
     }
   ],
   "exclusions": [

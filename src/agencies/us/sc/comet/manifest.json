@@ -1,0 +1,451 @@
+{
+  "id": "comet",
+  "name": "The COMET",
+  "serviceArea": "Columbia, South Carolina",
+  "shortName": "COMET",
+  "brandColor": "#E36412",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "bounds": [
+    {
+      "minLat": 33.9518,
+      "maxLat": 33.9927,
+      "minLon": -81.1163,
+      "maxLon": -80.8972
+    },
+    {
+      "minLat": 33.9959,
+      "maxLat": 34.1067,
+      "minLon": -81.1163,
+      "maxLon": -80.8972
+    },
+    {
+      "minLat": 33.9927,
+      "maxLat": 33.9959,
+      "minLon": -81.1163,
+      "maxLon": -81.0421
+    },
+    {
+      "minLat": 33.9927,
+      "maxLat": 33.9959,
+      "minLon": -81.0389,
+      "maxLon": -80.8972
+    },
+    {
+      "minLat": 33.9195,
+      "maxLat": 33.9235,
+      "minLon": -80.9509,
+      "maxLon": -80.9469
+    },
+    {
+      "minLat": 33.9385,
+      "maxLat": 33.9425,
+      "minLon": -81.0458,
+      "maxLon": -81.0418
+    },
+    {
+      "minLat": 33.8933,
+      "maxLat": 33.914,
+      "minLon": -81.0486,
+      "maxLon": -81.034
+    },
+    {
+      "minLat": 33.9379,
+      "maxLat": 33.9419,
+      "minLon": -80.9322,
+      "maxLon": -80.9282
+    },
+    {
+      "minLat": 33.9406,
+      "maxLat": 33.9446,
+      "minLon": -80.7748,
+      "maxLon": -80.7708
+    },
+    {
+      "minLat": 33.909,
+      "maxLat": 33.913,
+      "minLon": -80.8749,
+      "maxLon": -80.8709
+    },
+    {
+      "minLat": 33.8726,
+      "maxLat": 33.8766,
+      "minLon": -80.8992,
+      "maxLon": -80.8952
+    },
+    {
+      "minLat": 33.9143,
+      "maxLat": 33.9183,
+      "minLon": -80.3414,
+      "maxLon": -80.3374
+    },
+    {
+      "minLat": 33.9553,
+      "maxLat": 33.9593,
+      "minLon": -80.4927,
+      "maxLon": -80.4887
+    },
+    {
+      "minLat": 33.9425,
+      "maxLat": 33.9468,
+      "minLon": -80.8893,
+      "maxLon": -80.885
+    },
+    {
+      "minLat": 33.9425,
+      "maxLat": 33.9524,
+      "minLon": -80.9189,
+      "maxLon": -80.9021
+    },
+    {
+      "minLat": 33.9433,
+      "maxLat": 33.9477,
+      "minLon": -80.5291,
+      "maxLon": -80.5251
+    },
+    {
+      "minLat": 33.9495,
+      "maxLat": 33.9538,
+      "minLon": -80.8452,
+      "maxLon": -80.8409
+    },
+    {
+      "minLat": 33.8437,
+      "maxLat": 33.8511,
+      "minLon": -80.7666,
+      "maxLon": -80.7619
+    },
+    {
+      "minLat": 33.8352,
+      "maxLat": 33.8392,
+      "minLon": -80.6905,
+      "maxLon": -80.6865
+    },
+    {
+      "minLat": 33.9411,
+      "maxLat": 33.9451,
+      "minLon": -80.6501,
+      "maxLon": -80.6461
+    },
+    {
+      "minLat": 33.9372,
+      "maxLat": 33.9416,
+      "minLon": -80.788,
+      "maxLon": -80.7839
+    },
+    {
+      "minLat": 33.9383,
+      "maxLat": 33.9428,
+      "minLon": -80.8034,
+      "maxLon": -80.7992
+    },
+    {
+      "minLat": 33.8376,
+      "maxLat": 33.8417,
+      "minLon": -80.7133,
+      "maxLon": -80.7093
+    },
+    {
+      "minLat": 33.8728,
+      "maxLat": 33.883,
+      "minLon": -80.7008,
+      "maxLon": -80.6865
+    },
+    {
+      "minLat": 34.1345,
+      "maxLat": 34.1454,
+      "minLon": -80.9612,
+      "maxLon": -80.8787
+    },
+    {
+      "minLat": 34.1335,
+      "maxLat": 34.1375,
+      "minLon": -80.9689,
+      "maxLon": -80.9649
+    },
+    {
+      "minLat": 34.1296,
+      "maxLat": 34.1376,
+      "minLon": -80.8826,
+      "maxLon": -80.8777
+    },
+    {
+      "minLat": 34.1185,
+      "maxLat": 34.1295,
+      "minLon": -80.8843,
+      "maxLon": -80.8739
+    },
+    {
+      "minLat": 34.1047,
+      "maxLat": 34.1124,
+      "minLon": -80.904,
+      "maxLon": -80.8952
+    },
+    {
+      "minLat": 34.1116,
+      "maxLat": 34.1206,
+      "minLon": -80.8933,
+      "maxLon": -80.878
+    },
+    {
+      "minLat": 34.1443,
+      "maxLat": 34.1529,
+      "minLon": -80.8875,
+      "maxLon": -80.8826
+    },
+    {
+      "minLat": 34.1473,
+      "maxLat": 34.1513,
+      "minLon": -80.9133,
+      "maxLon": -80.9093
+    },
+    {
+      "minLat": 34.1514,
+      "maxLat": 34.1607,
+      "minLon": -80.9134,
+      "maxLon": -80.8847
+    },
+    {
+      "minLat": 33.9244,
+      "maxLat": 33.9496,
+      "minLon": -80.9893,
+      "maxLon": -80.9599
+    },
+    {
+      "minLat": 33.943,
+      "maxLat": 33.9473,
+      "minLon": -80.8745,
+      "maxLon": -80.8702
+    },
+    {
+      "minLat": 33.8843,
+      "maxLat": 33.8883,
+      "minLon": -80.8553,
+      "maxLon": -80.8513
+    },
+    {
+      "minLat": 34.0815,
+      "maxLat": 34.0933,
+      "minLon": -80.894,
+      "maxLon": -80.8881
+    },
+    {
+      "minLat": 33.9448,
+      "maxLat": 33.9581,
+      "minLon": -81.1257,
+      "maxLon": -81.0972
+    },
+    {
+      "minLat": 34.0038,
+      "maxLat": 34.0093,
+      "minLon": -81.1183,
+      "maxLon": -81.1143
+    },
+    {
+      "minLat": 34.0636,
+      "maxLat": 34.0735,
+      "minLon": -81.171,
+      "maxLon": -81.1152
+    },
+    {
+      "minLat": 34.0864,
+      "maxLat": 34.0918,
+      "minLon": -81.1679,
+      "maxLon": -81.1581
+    },
+    {
+      "minLat": 34.0783,
+      "maxLat": 34.0899,
+      "minLon": -81.1743,
+      "maxLon": -81.1365
+    },
+    {
+      "minLat": 34.0731,
+      "maxLat": 34.0818,
+      "minLon": -81.133,
+      "maxLon": -81.1232
+    },
+    {
+      "minLat": 34.071,
+      "maxLat": 34.0779,
+      "minLon": -81.1603,
+      "maxLon": -81.1508
+    },
+    {
+      "minLat": 34.0413,
+      "maxLat": 34.0491,
+      "minLon": -81.1527,
+      "maxLon": -81.1206
+    },
+    {
+      "minLat": 34.0307,
+      "maxLat": 34.0392,
+      "minLon": -81.1378,
+      "maxLon": -81.1217
+    },
+    {
+      "minLat": 34.0282,
+      "maxLat": 34.0322,
+      "minLon": -81.1189,
+      "maxLon": -81.1149
+    },
+    {
+      "minLat": 34.0541,
+      "maxLat": 34.0653,
+      "minLon": -81.1684,
+      "maxLon": -81.1592
+    },
+    {
+      "minLat": 34.0473,
+      "maxLat": 34.057,
+      "minLon": -81.1626,
+      "maxLon": -81.1528
+    },
+    {
+      "minLat": 34.105,
+      "maxLat": 34.1166,
+      "minLon": -80.954,
+      "maxLon": -80.9461
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "sc"
+  },
+  "attribution": {
+    "name": "The COMET (Central Midlands Regional Transit Authority) / Strategic Mapping Inc.",
+    "url": "https://catchthecometsc.gov/",
+    "license": "No explicit terms were found for The COMET's vendor-hosted GTFS or realtime data. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "COMET Central",
+      "lat": 34.00956,
+      "lon": -81.0356
+    },
+    {
+      "name": "Columbia Place Mall",
+      "lat": 34.066704,
+      "lon": -80.959143
+    },
+    {
+      "name": "Dutch Square",
+      "lat": 34.035005,
+      "lon": -81.08925
+    },
+    {
+      "name": "Five Points",
+      "lat": 33.99998,
+      "lon": -81.01658
+    }
+  ],
+  "popularSurfaceRoutes": ["2842", "2827", "2825", "2853", "2814", "2851", "2846", "2819"],
+  "routeShortNames": {
+    "2846": "1",
+    "2819": "2",
+    "2845": "4",
+    "2824": "6",
+    "2848": "11",
+    "2828": "12",
+    "2831": "13",
+    "2844": "13",
+    "2823": "14",
+    "2852": "14",
+    "80": "15",
+    "81": "16",
+    "83": "17",
+    "2834": "18",
+    "2821": "19",
+    "2826": "20",
+    "2847": "20",
+    "2856": "21",
+    "2833": "22",
+    "87": "24",
+    "90": "25",
+    "2850": "32",
+    "2813": "42",
+    "2840": "44",
+    "2843": "45",
+    "2841": "47",
+    "2817": "55",
+    "2855": "61",
+    "2829": "75",
+    "2849": "76",
+    "2830": "77",
+    "2818": "84",
+    "2854": "88",
+    "2832": "91",
+    "2816": "92",
+    "2842": "101",
+    "2827": "301",
+    "2851": "401",
+    "2825": "501",
+    "2838": "57L",
+    "2853": "701",
+    "2814": "801",
+    "2839": "83L",
+    "2837": "96L"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "The COMET GTFS",
+        "url": "https://comet.mapstrat.com/current/google_transit.zip",
+        "cacheFileName": "comet.zip"
+      }
+    ],
+    "defaultColor": "#E36412",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://comet.mapstrat.com/current/gtfrealtime_VehiclePositions.bin",
+        "format": "protobuf",
+        "accept": "application/octet-stream",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://comet.mapstrat.com/current/gtfrealtime_TripUpdates.bin",
+        "format": "protobuf",
+        "accept": "application/octet-stream",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "mapstrat-broadcast",
+      "url": "https://comet.mytransitride.com/api/Broadcast",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["2842", "2827", "2825", "2853", "2814", "2851", "2846"],
+    "rules": [
+      {
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
