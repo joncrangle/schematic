@@ -186,6 +186,13 @@ queries described under
 and anti-forgery tokens from a public page are runtime values: fetch them per
 session, keep them in memory, and never log, commit, or store them.
 
+A public API key that an operator publishes, or that its rider page sends in
+the clear, may be used. Read it straight into an environment variable and store
+it only as a deployment secret (`wrangler secret put`) and in the gitignored
+local `.env` and `.dev.vars`. Declare it through the manifest's feed auth. Never
+commit it or write it into source, fixtures, docs, PR bodies, issues, comments
+or logs, and report only whether it is present.
+
 ## Comments and issue references
 
 Do not reference issue or pull request numbers in source, config, comments,
