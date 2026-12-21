@@ -1476,6 +1476,17 @@
       },
       "tripBuckets": 1
     },
+    "pierce-county-ferry": {
+      "sourceHash": "c976e14fab2fa94876f90e60fb5857e3410e67e07093122734499345d53b7763",
+      "generation": "887d436df5cad6a8ef09f28e6b96e47856ee2a4f7dae3e3c9fe60b23da04902c",
+      "trips": {
+        "0": {
+          "hash": "af3555ab6c1162c0617e14af80cc4e5a0e1c7bcb35422c8ecbe514f82fa558d1",
+          "bytes": 385
+        }
+      },
+      "tripBuckets": 1
+    },
     "plumobile": {
       "sourceHash": "0ddbff9af480f7c32b0cd0d45c730f94d57d1ee85d6c4fa0991e9a8c820b941e",
       "generation": "cdae8fabfea55c2e7dd79946763403182f7b4507ec9bed85c15934113b293720",
