@@ -29,7 +29,12 @@ hard requirement.
 **Not blockers.**
 
 - An unconfirmed licence: attribute best-effort.
-- A public key: keep it in a deployment secret, never in the repo or output.
+- A public key: a key the operator publishes or its rider page sends in the
+  clear. Agents may read it from that page and use it. Keep it only in a
+  deployment secret and in the gitignored local `.env` and `.dev.vars`, named
+  in the manifest's feed auth. Never put it in the repo, a commit, a PR, an
+  issue or comment, or command output; check only that it is present. Getting a
+  key by signing in, registering or solving a challenge is not a public key.
 - HTTP-only official endpoints, fetched server-side. Never disable TLS checks.
 - Read-only POST that the public rider page sends for anonymous visitors, such
   as stop estimates. Hold any page-issued cookie or token in memory only. Never
