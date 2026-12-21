@@ -1,0 +1,166 @@
+{
+  "id": "las-cruces-roadrunner",
+  "name": "RoadRUNNER Transit",
+  "shortName": "RoadRUNNER",
+  "serviceArea": "Las Cruces",
+  "brandColor": "#F58220",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nm"
+  },
+  "bounds": [
+    {
+      "minLat": 32.2705,
+      "maxLat": 32.3665,
+      "minLon": -106.8,
+      "maxLon": -106.7215
+    },
+    {
+      "minLat": 32.2995,
+      "maxLat": 32.3335,
+      "minLon": -106.8165,
+      "maxLon": -106.7995
+    },
+    {
+      "minLat": 32.3655,
+      "maxLat": 32.3915,
+      "minLon": -106.7905,
+      "maxLon": -106.6995
+    }
+  ],
+  "focus": {
+    "lat": 32.30536,
+    "lon": -106.78118
+  },
+  "cityPresets": [
+    {
+      "name": "Mesilla Valley Intermodal Transit Terminal",
+      "lat": 32.30536,
+      "lon": -106.78118
+    },
+    {
+      "name": "Mesilla Valley Mall",
+      "lat": 32.3107,
+      "lon": -106.7454
+    }
+  ],
+  "routeShortNames": {
+    "5584": "1",
+    "5585": "2",
+    "5586": "3",
+    "5587": "4",
+    "5588": "5",
+    "5589": "6",
+    "5590": "7",
+    "5591": "8"
+  },
+  "popularSurfaceRoutes": ["5584", "5585", "5586", "5587", "5588", "5589", "5590", "5591"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Las Cruces, RoadRUNNER Transit, data via Passio GO",
+    "url": "https://lascruces.gov/community/transportation/roadrunner-transit/",
+    "license": "Published by the City of Las Cruces through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RoadRUNNER Transit GTFS (Passio)",
+        "url": "https://passio3.com/roadrunner/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "las-cruces-roadrunner-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#F58220",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/roadrunner/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/roadrunner/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/roadrunner/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "8"],
+    "routeLineMap": {
+      "5584": "1",
+      "5585": "2",
+      "5586": "3",
+      "5587": "4",
+      "5588": "5",
+      "5589": "6",
+      "5590": "7",
+      "5591": "8"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service)|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

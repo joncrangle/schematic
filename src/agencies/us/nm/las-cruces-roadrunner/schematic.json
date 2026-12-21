@@ -1,0 +1,782 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 720,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 430,
+          "y": 400
+        },
+        {
+          "x": 446,
+          "y": 384
+        },
+        {
+          "x": 446,
+          "y": 170
+        },
+        {
+          "x": 430,
+          "y": 154
+        },
+        {
+          "x": 414,
+          "y": 170
+        },
+        {
+          "x": 414,
+          "y": 384
+        },
+        {
+          "x": 430,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#F5F906",
+      "points": [
+        {
+          "x": 430,
+          "y": 400
+        },
+        {
+          "x": 446,
+          "y": 416
+        },
+        {
+          "x": 730,
+          "y": 416
+        },
+        {
+          "x": 746,
+          "y": 400
+        },
+        {
+          "x": 730,
+          "y": 384
+        },
+        {
+          "x": 446,
+          "y": 384
+        },
+        {
+          "x": 430,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#7B4173",
+      "points": [
+        {
+          "x": 760,
+          "y": 250
+        },
+        {
+          "x": 776,
+          "y": 234
+        },
+        {
+          "x": 776,
+          "y": 120
+        },
+        {
+          "x": 760,
+          "y": 104
+        },
+        {
+          "x": 744,
+          "y": 120
+        },
+        {
+          "x": 744,
+          "y": 234
+        },
+        {
+          "x": 760,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#000470",
+      "points": [
+        {
+          "x": 430,
+          "y": 400
+        },
+        {
+          "x": 406,
+          "y": 400
+        },
+        {
+          "x": 206,
+          "y": 600
+        },
+        {
+          "x": 230,
+          "y": 624
+        },
+        {
+          "x": 430,
+          "y": 424
+        },
+        {
+          "x": 430,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#8C564B",
+      "points": [
+        {
+          "x": 430,
+          "y": 400
+        },
+        {
+          "x": 414,
+          "y": 416
+        },
+        {
+          "x": 180,
+          "y": 416
+        },
+        {
+          "x": 164,
+          "y": 400
+        },
+        {
+          "x": 180,
+          "y": 384
+        },
+        {
+          "x": 414,
+          "y": 384
+        },
+        {
+          "x": 430,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 430,
+          "y": 400
+        },
+        {
+          "x": 406,
+          "y": 400
+        },
+        {
+          "x": 236,
+          "y": 230
+        },
+        {
+          "x": 260,
+          "y": 206
+        },
+        {
+          "x": 430,
+          "y": 376
+        },
+        {
+          "x": 430,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7",
+      "color": "#227C22",
+      "points": [
+        {
+          "x": 430,
+          "y": 400
+        },
+        {
+          "x": 414,
+          "y": 416
+        },
+        {
+          "x": 414,
+          "y": 590
+        },
+        {
+          "x": 430,
+          "y": 606
+        },
+        {
+          "x": 446,
+          "y": 590
+        },
+        {
+          "x": 446,
+          "y": 416
+        },
+        {
+          "x": 430,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8",
+      "color": "#969696",
+      "points": [
+        {
+          "x": 430,
+          "y": 400
+        },
+        {
+          "x": 486,
+          "y": 344
+        },
+        {
+          "x": 720,
+          "y": 344
+        },
+        {
+          "x": 760,
+          "y": 304
+        },
+        {
+          "x": 760,
+          "y": 250
+        },
+        {
+          "x": 960,
+          "y": 450
+        },
+        {
+          "x": 960,
+          "y": 520
+        },
+        {
+          "x": 890,
+          "y": 590
+        },
+        {
+          "x": 620,
+          "y": 590
+        },
+        {
+          "x": 430,
+          "y": 400
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mvitt",
+      "name": "MVITT",
+      "x": 430,
+      "y": 400,
+      "lines": ["1", "2", "4", "5", "6", "7", "8"],
+      "label": {
+        "x": 470,
+        "y": 376,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mesilla-valley-mall",
+      "name": "Mesilla Valley Mall",
+      "x": 760,
+      "y": 250,
+      "lines": ["3", "8"],
+      "label": {
+        "x": 796,
+        "y": 244,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "telshor-summit-court",
+      "name": "Telshor & Summit Court",
+      "x": 446,
+      "y": 274,
+      "lines": ["1"],
+      "label": {
+        "x": 474,
+        "y": 279,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "del-rey-engler",
+      "name": "Del Rey & Engler",
+      "x": 430,
+      "y": 154,
+      "lines": ["1"],
+      "label": {
+        "x": 460,
+        "y": 146,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "telshor-missouri",
+      "name": "Telshor & Missouri",
+      "x": 556,
+      "y": 416,
+      "lines": ["2"],
+      "label": {
+        "x": 556,
+        "y": 452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dacc",
+      "name": "Calle Jitas @ DACC",
+      "x": 746,
+      "y": 400,
+      "lines": ["2"],
+      "label": {
+        "x": 746,
+        "y": 436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rinconada-walmart",
+      "name": "Rinconada @ Walmart",
+      "x": 776,
+      "y": 179,
+      "lines": ["3"],
+      "label": {
+        "x": 804,
+        "y": 184,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bataan-west-porter",
+      "name": "Bataan West & Porter",
+      "x": 760,
+      "y": 104,
+      "lines": ["3"],
+      "label": {
+        "x": 790,
+        "y": 96,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-whataburger",
+      "name": "University @ Whataburger",
+      "x": 314,
+      "y": 492,
+      "lines": ["4"],
+      "label": {
+        "x": 286,
+        "y": 486,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "university-bowman",
+      "name": "University & Bowman",
+      "x": 206,
+      "y": 600,
+      "lines": ["4"],
+      "label": {
+        "x": 176,
+        "y": 618,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "motel-picacho-plaza",
+      "name": "Motel & Picacho Plaza",
+      "x": 164,
+      "y": 400,
+      "lines": ["5"],
+      "label": {
+        "x": 134,
+        "y": 406,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "picacho-lions-park",
+      "name": "Picacho @ Lions Park",
+      "x": 330,
+      "y": 384,
+      "lines": ["5"],
+      "label": {
+        "x": 300,
+        "y": 354,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walnut-capitan",
+      "name": "Walnut & Capitan",
+      "x": 300,
+      "y": 294,
+      "lines": ["6"],
+      "label": {
+        "x": 286,
+        "y": 304,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hoagland-rose",
+      "name": "Hoagland before Rose",
+      "x": 248,
+      "y": 218,
+      "lines": ["6"],
+      "label": {
+        "x": 218,
+        "y": 212,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "boutz-calle-de-ninos",
+      "name": "Boutz & Calle de Ninos",
+      "x": 430,
+      "y": 606,
+      "lines": ["7"],
+      "label": {
+        "x": 430,
+        "y": 646,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-jordan",
+      "name": "University & Jordan",
+      "x": 960,
+      "y": 520,
+      "lines": ["8"],
+      "label": {
+        "x": 990,
+        "y": 526,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "solano-colorado",
+      "name": "Solano past Colorado",
+      "x": 710,
+      "y": 590,
+      "lines": ["8"],
+      "label": {
+        "x": 710,
+        "y": 626,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["mvitt", "telshor-summit-court", "del-rey-engler"],
+    "2": ["mvitt", "telshor-missouri", "dacc"],
+    "3": ["mesilla-valley-mall", "rinconada-walmart", "bataan-west-porter"],
+    "4": ["mvitt", "university-whataburger", "university-bowman"],
+    "5": ["mvitt", "motel-picacho-plaza", "picacho-lions-park"],
+    "6": ["mvitt", "walnut-capitan", "hoagland-rose"],
+    "7": ["mvitt", "boutz-calle-de-ninos"],
+    "8": ["mvitt", "mesilla-valley-mall", "university-jordan", "solano-colorado"]
+  },
+  "stationAliases": {
+    "id:153075": "mesilla-valley-mall",
+    "id:153156": "telshor-summit-court",
+    "id:152990": "del-rey-engler",
+    "id:153154": "telshor-missouri",
+    "id:152984": "dacc",
+    "id:153103": "rinconada-walmart",
+    "id:152976": "bataan-west-porter",
+    "id:153190": "university-whataburger",
+    "id:153180": "university-bowman",
+    "id:153087": "motel-picacho-plaza",
+    "id:153100": "picacho-lions-park",
+    "id:153209": "walnut-capitan",
+    "id:153028": "hoagland-rose",
+    "id:152978": "boutz-calle-de-ninos",
+    "id:153185": "university-jordan",
+    "id:153137": "solano-colorado"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 480,
+      "y": 230,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 800,
+      "y": 396,
+      "color": "#F5F906",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 704,
+      "y": 210,
+      "color": "#7B4173",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 313,
+      "y": 447,
+      "color": "#000470",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 230,
+      "y": 452,
+      "color": "#8C564B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 368,
+      "y": 268,
+      "color": "#17BECF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 480,
+      "y": 540,
+      "color": "#227C22",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 850,
+      "y": 624,
+      "color": "#969696",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1180,
+      "minY": 40,
+      "maxY": 690
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -106.8156,
+    "refLonEast": -106.7011,
+    "refXWest": 152,
+    "refXEast": 840,
+    "refLatNorth": 32.3904,
+    "refLatSouth": 32.2713,
+    "refYNorth": 92,
+    "refYSouth": 618
+  },
+  "stationIndex": [
+    {
+      "id": "152976",
+      "schematicId": "bataan-west-porter",
+      "name": "Bataan West & Porter",
+      "lat": 32.39043,
+      "lon": -106.7011,
+      "lines": ["3"],
+      "platformIds": ["152976"],
+      "departureRouteIds": ["5586"]
+    },
+    {
+      "id": "152978",
+      "schematicId": "boutz-calle-de-ninos",
+      "name": "Boutz & Calle de Ninos",
+      "lat": 32.29118,
+      "lon": -106.7744,
+      "lines": ["7"],
+      "platformIds": ["152978"],
+      "departureRouteIds": ["5590"]
+    },
+    {
+      "id": "152984",
+      "schematicId": "dacc",
+      "name": "Calle Jitas @ DACC",
+      "lat": 32.35518,
+      "lon": -106.7371,
+      "lines": ["2"],
+      "platformIds": ["152984"],
+      "departureRouteIds": ["5585"]
+    },
+    {
+      "id": "152990",
+      "schematicId": "del-rey-engler",
+      "name": "Del Rey & Engler",
+      "lat": 32.36998,
+      "lon": -106.7813,
+      "lines": ["1"],
+      "platformIds": ["152990"],
+      "departureRouteIds": ["5584"]
+    },
+    {
+      "id": "153028",
+      "schematicId": "hoagland-rose",
+      "name": "Hoagland before Rose",
+      "lat": 32.32785,
+      "lon": -106.7906,
+      "lines": ["6"],
+      "platformIds": ["153028"],
+      "departureRouteIds": ["5589"]
+    },
+    {
+      "id": "mesilla-valley-mall",
+      "schematicId": "mesilla-valley-mall",
+      "name": "Mesilla Valley Mall",
+      "lat": 32.310656527,
+      "lon": -106.745375102,
+      "lines": ["3", "8"],
+      "platformIds": ["153075", "153091"],
+      "departureRouteIds": ["5586", "5591"]
+    },
+    {
+      "id": "153087",
+      "schematicId": "motel-picacho-plaza",
+      "name": "Motel & Picacho Plaza",
+      "lat": 32.31005,
+      "lon": -106.8156,
+      "lines": ["5"],
+      "platformIds": ["153087"],
+      "departureRouteIds": ["5588"]
+    },
+    {
+      "id": "mvitt",
+      "schematicId": "mvitt",
+      "name": "MVITT",
+      "lat": 32.305360529,
+      "lon": -106.781175917,
+      "lines": ["1", "2", "4", "5", "6", "7", "8"],
+      "platformIds": ["153089", "153090"],
+      "departureRouteIds": ["5584", "5585", "5587", "5588", "5589", "5590", "5591"]
+    },
+    {
+      "id": "153100",
+      "schematicId": "picacho-lions-park",
+      "name": "Picacho @ Lions Park",
+      "lat": 32.31491,
+      "lon": -106.7889,
+      "lines": ["5"],
+      "platformIds": ["153100"],
+      "departureRouteIds": ["5588"]
+    },
+    {
+      "id": "153103",
+      "schematicId": "rinconada-walmart",
+      "name": "Rinconada @ Walmart",
+      "lat": 32.36195,
+      "lon": -106.7464,
+      "lines": ["3"],
+      "platformIds": ["153103"],
+      "departureRouteIds": ["5586"]
+    },
+    {
+      "id": "153137",
+      "schematicId": "solano-colorado",
+      "name": "Solano past Colorado",
+      "lat": 32.30547,
+      "lon": -106.764,
+      "lines": ["8"],
+      "platformIds": ["153137"],
+      "departureRouteIds": ["5591"]
+    },
+    {
+      "id": "153154",
+      "schematicId": "telshor-missouri",
+      "name": "Telshor & Missouri",
+      "lat": 32.30057,
+      "lon": -106.7368,
+      "lines": ["2"],
+      "platformIds": ["153154"],
+      "departureRouteIds": ["5585"]
+    },
+    {
+      "id": "153156",
+      "schematicId": "telshor-summit-court",
+      "name": "Telshor & Summit Court",
+      "lat": 32.34238,
+      "lon": -106.765,
+      "lines": ["1"],
+      "platformIds": ["153156"],
+      "departureRouteIds": ["5584"]
+    },
+    {
+      "id": "153190",
+      "schematicId": "university-whataburger",
+      "name": "University @ Whataburger",
+      "lat": 32.28168,
+      "lon": -106.7688,
+      "lines": ["4"],
+      "platformIds": ["153190"],
+      "departureRouteIds": ["5587"]
+    },
+    {
+      "id": "153180",
+      "schematicId": "university-bowman",
+      "name": "University & Bowman",
+      "lat": 32.27933,
+      "lon": -106.774127,
+      "lines": ["4"],
+      "platformIds": ["153180"],
+      "departureRouteIds": ["5587"]
+    },
+    {
+      "id": "153185",
+      "schematicId": "university-jordan",
+      "name": "University & Jordan",
+      "lat": 32.28546,
+      "lon": -106.7496,
+      "lines": ["8"],
+      "platformIds": ["153185"],
+      "departureRouteIds": ["5585", "5591"]
+    },
+    {
+      "id": "153209",
+      "schematicId": "walnut-capitan",
+      "name": "Walnut & Capitan",
+      "lat": 32.32237778,
+      "lon": -106.76122778,
+      "lines": ["6"],
+      "platformIds": ["153209"],
+      "departureRouteIds": ["5589"]
+    }
+  ]
+}

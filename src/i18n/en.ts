@@ -302,6 +302,7 @@ export const en = {
   Michigan: "Michigan",
   Iowa: "Iowa",
   Indiana: "Indiana",
+  "New Mexico": "New Mexico",
   Missouri: "Missouri",
   Ohio: "Ohio",
   Oregon: "Oregon",

@@ -2011,6 +2011,23 @@
     ]
   },
   {
+    "id": "flixbus-us-las-cruces-roadrunner-mvitt",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Las Cruces(Road Runner Transit)",
+        "feedStopIds": [
+          "c95e30b4-fcff-4233-b5d6-aa40af40aca0"
+        ]
+      },
+      {
+        "agencyId": "las-cruces-roadrunner",
+        "stationName": "MVITT",
+        "stationId": "mvitt"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-metro-north-whiteplains",
     "endpoints": [
       {

@@ -58,6 +58,7 @@ export const REGION_KEYS: Readonly<Record<string, Readonly<Record<string, PlainT
       ky: "Kentucky",
       in: "Indiana",
       ok: "Oklahoma",
+      nm: "New Mexico",
     },
   };
 
