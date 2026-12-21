@@ -406,6 +406,8 @@ import rockRegionMetroManifestRaw from "./us/ar/rock-region-metro/manifest.json"
 import rockRegionMetroSchematicRaw from "./us/ar/rock-region-metro/schematic.json";
 import citylinkEdmondManifestRaw from "./us/ok/citylink-edmond/manifest.json";
 import citylinkEdmondSchematicRaw from "./us/ok/citylink-edmond/schematic.json";
+import pierceCountyFerryManifestRaw from "./us/wa/pierce-county-ferry/manifest.json";
+import pierceCountyFerrySchematicRaw from "./us/wa/pierce-county-ferry/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -640,4 +642,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(rockRegionMetroManifestRaw, rockRegionMetroSchematicRaw),
   lazyDefinition(citylinkEdmondManifestRaw, citylinkEdmondSchematicRaw),
   lazyDefinition(lasCrucesRoadrunnerManifestRaw, lasCrucesRoadrunnerSchematicRaw),
+  lazyDefinition(pierceCountyFerryManifestRaw, pierceCountyFerrySchematicRaw),
 ];

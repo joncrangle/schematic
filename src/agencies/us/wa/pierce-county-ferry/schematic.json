@@ -1,0 +1,110 @@
+{
+  "viewBoxWidth": 1000,
+  "viewBoxHeight": 700,
+  "lines": [
+    {
+      "id": "AK",
+      "name": "Anderson & Ketron Island",
+      "color": "#0D96D4",
+      "points": [
+        { "x": 800, "y": 260 },
+        { "x": 240, "y": 260 },
+        { "x": 420, "y": 440 },
+        { "x": 520, "y": 440 }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "steilacoom",
+      "name": "Steilacoom",
+      "x": 800,
+      "y": 260,
+      "lines": ["AK"],
+      "terminal": true,
+      "label": { "x": 800, "y": 222, "anchor": "middle" }
+    },
+    {
+      "id": "anderson-island",
+      "name": "Anderson Island",
+      "x": 240,
+      "y": 260,
+      "lines": ["AK"],
+      "label": { "x": 240, "y": 222, "anchor": "middle" }
+    },
+    {
+      "id": "ketron-island",
+      "name": "Ketron Island",
+      "x": 520,
+      "y": 440,
+      "lines": ["AK"],
+      "terminal": true,
+      "label": { "x": 550, "y": 444, "anchor": "start" }
+    }
+  ],
+  "sequences": {
+    "AK": ["steilacoom", "anderson-island", "ketron-island"]
+  },
+  "stationAliases": {
+    "id:1": "steilacoom",
+    "id:2": "anderson-island",
+    "id:7": "ketron-island"
+  },
+  "badges": [
+    {
+      "line": "AK",
+      "num": "AK",
+      "x": 520,
+      "y": 296,
+      "color": "#0D96D4",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": { "minX": 100, "maxX": 900, "minY": 140, "maxY": 560 },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.677274,
+    "refLonEast": -122.603098,
+    "refXWest": 240,
+    "refXEast": 800,
+    "refLatNorth": 47.178553,
+    "refLatSouth": 47.162234,
+    "refYNorth": 260,
+    "refYSouth": 440
+  },
+  "stationIndex": [
+    {
+      "id": "2",
+      "schematicId": "anderson-island",
+      "name": "Anderson Island",
+      "lat": 47.178553,
+      "lon": -122.677274,
+      "lines": ["AK"],
+      "platformIds": ["2"],
+      "departureRouteIds": ["AK"]
+    },
+    {
+      "id": "7",
+      "schematicId": "ketron-island",
+      "name": "Ketron Island",
+      "lat": 47.162234,
+      "lon": -122.629216,
+      "lines": ["AK"],
+      "platformIds": ["7"],
+      "departureRouteIds": ["AK"]
+    },
+    {
+      "id": "1",
+      "schematicId": "steilacoom",
+      "name": "Steilacoom",
+      "lat": 47.173149,
+      "lon": -122.603098,
+      "lines": ["AK"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["AK"]
+    }
+  ]
+}

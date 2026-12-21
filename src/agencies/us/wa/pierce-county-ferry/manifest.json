@@ -1,0 +1,169 @@
+{
+  "id": "pierce-county-ferry",
+  "name": "Pierce County Ferry",
+  "shortName": "Pierce Ferry",
+  "serviceArea": "Steilacoom, Anderson Island and Ketron Island, Washington",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 47.158,
+      "maxLat": 47.183,
+      "minLon": -122.682,
+      "maxLon": -122.598
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Steilacoom Ferry Terminal",
+      "lat": 47.173149,
+      "lon": -122.603098
+    }
+  ],
+  "popularSurfaceRoutes": ["AK"],
+  "modes": ["ferry"],
+  "stationService": {
+    "routeType": "ferry"
+  },
+  "attribution": {
+    "name": "Pierce County Ferry (Pierce County, Washington)",
+    "url": "https://www.piercecountywa.gov/1793/Ferry",
+    "license": "Published by Pierce County Ferry and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Pierce County Ferry GTFS",
+        "url": "https://hbwest.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "pierce-county-ferry-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0D96D4",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://hbwest.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://hbwest.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "departureGraceSeconds": 600,
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://hbwest.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://hbwest.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "AK": ["AK", "Anderson & Ketron Island", "Anderson Island", "Ketron Island"]
+      },
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["AK"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (ferry )?service\\b",
+            "\\bsuspen(d|ded|ds|sion)\\b",
+            "\\bcancel(s|led|ed|lations?)?\\b",
+            "\\bout of service\\b",
+            "\\bnot (be )?(operating|running|in service)\\b",
+            "\\b(will not|won['’]?t|does not|doesn['’]?t) (operate|run)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
