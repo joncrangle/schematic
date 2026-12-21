@@ -1428,6 +1428,21 @@
         "bytes": 42300
       }
     },
+    "park-city-transit": {
+      "sourceHash": "60559c82c2ab26da47eaa4740f7d2577f872abe7122ad2af86393042d8792949",
+      "generation": "c16374a8e7d23414ac5023b48ccc9ad8fefdc93036f6cd970326757016450841",
+      "trips": {
+        "0": {
+          "hash": "7df7b39b3e73379c169e62c99889087dea1cc1b937bd4ce38c9e061a22bbe891",
+          "bytes": 43711
+        },
+        "1": {
+          "hash": "4a4bd49948e3efabfb75bc5f06bd033b8ec05792f7d895d586350cfbe511ea07",
+          "bytes": 45141
+        }
+      },
+      "tripBuckets": 2
+    },
     "parta": {
       "sourceHash": "771db199ecc46e0563cf9a88fbd3b536178322f629ad11256bb72ac3b6a5e485",
       "generation": "4db5814b69e94470a5d4476bee0bab6c628e7b156d3acb5008f27c1ada3e21fb",

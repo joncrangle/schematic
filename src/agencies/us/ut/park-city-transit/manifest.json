@@ -1,0 +1,104 @@
+{
+  "id": "park-city-transit",
+  "name": "Park City Transit",
+  "shortName": "PCT",
+  "serviceArea": "Park City, Utah",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ut"
+  },
+  "bounds": [
+    {
+      "minLat": 40.61,
+      "maxLat": 40.688,
+      "minLon": -111.526,
+      "maxLon": -111.47
+    },
+    {
+      "minLat": 40.668,
+      "maxLat": 40.684,
+      "minLon": -111.472,
+      "maxLon": -111.442
+    }
+  ],
+  "focus": {
+    "lat": 40.6452444,
+    "lon": -111.4958236
+  },
+  "cityPresets": [
+    {
+      "name": "Old Town Transit Center",
+      "lat": 40.6452444,
+      "lon": -111.4958236
+    },
+    {
+      "name": "PC MARC",
+      "lat": 40.6713729,
+      "lon": -111.5019694
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "5", "50", "6", "4", "9"],
+  "routeShortNames": {
+    "90": "CW",
+    "Trolley": "T"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Park City Transit (Park City Municipal Corporation)",
+    "url": "https://www.parkcity.gov/services/transit/routes_schedules/index.php",
+    "license": "Published by Park City Transit through CADAVL. No explicit open-data licence or reuse terms were found for its GTFS feeds or its Interactive Transit Map. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Park City Transit GTFS",
+        "url": "https://gtfs.parkcity.cadavl.com/PARKCITY/GTFS/GTFS_PARKCITY.zip",
+        "cacheFileName": "park-city-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#EA0606",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsrt.parkcity.cadavl.com/ProfilGtfsRt2_0RSProducer-PARKCITY/VehiclePosition.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsrt.parkcity.cadavl.com/ProfilGtfsRt2_0RSProducer-PARKCITY/TripUpdate.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsrt.parkcity.cadavl.com/ProfilGtfsRt2_0RSProducer-PARKCITY/Alert.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "9", "50"]
+  }
+}

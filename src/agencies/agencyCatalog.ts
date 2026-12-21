@@ -406,6 +406,8 @@ import southBendTranspoManifestRaw from "./us/in/south-bend-transpo/manifest.jso
 import southBendTranspoSchematicRaw from "./us/in/south-bend-transpo/schematic.json";
 import lasCrucesRoadrunnerManifestRaw from "./us/nm/las-cruces-roadrunner/manifest.json";
 import lasCrucesRoadrunnerSchematicRaw from "./us/nm/las-cruces-roadrunner/schematic.json";
+import parkCityTransitManifestRaw from "./us/ut/park-city-transit/manifest.json";
+import parkCityTransitSchematicRaw from "./us/ut/park-city-transit/schematic.json";
 import rockRegionMetroManifestRaw from "./us/ar/rock-region-metro/manifest.json";
 import rockRegionMetroSchematicRaw from "./us/ar/rock-region-metro/schematic.json";
 import citylinkEdmondManifestRaw from "./us/ok/citylink-edmond/manifest.json";
@@ -647,6 +649,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(rockRegionMetroManifestRaw, rockRegionMetroSchematicRaw),
   lazyDefinition(citylinkEdmondManifestRaw, citylinkEdmondSchematicRaw),
   lazyDefinition(lasCrucesRoadrunnerManifestRaw, lasCrucesRoadrunnerSchematicRaw),
+  lazyDefinition(parkCityTransitManifestRaw, parkCityTransitSchematicRaw),
   lazyDefinition(pierceCountyFerryManifestRaw, pierceCountyFerrySchematicRaw),
   lazyDefinition(stExpressManifestRaw, stExpressSchematicRaw),
 ];
