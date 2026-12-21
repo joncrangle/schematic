@@ -1,0 +1,287 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "SOUT",
+      "name": "South Line",
+      "color": "#EC892D",
+      "points": [
+        {
+          "x": 600,
+          "y": 200
+        },
+        {
+          "x": 600,
+          "y": 1000
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "denver-union-station",
+      "name": "Denver Union Station",
+      "x": 600,
+      "y": 200,
+      "lines": ["SOUT"],
+      "label": {
+        "x": 630,
+        "y": 205,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stout-st",
+      "name": "Stout St",
+      "x": 600,
+      "y": 300,
+      "lines": ["SOUT"],
+      "label": {
+        "x": 630,
+        "y": 305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colfax-lincoln",
+      "name": "Colfax & Lincoln",
+      "x": 600,
+      "y": 400,
+      "lines": ["SOUT"],
+      "label": {
+        "x": 630,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "speer-broadway",
+      "name": "Speer & Broadway",
+      "x": 600,
+      "y": 500,
+      "lines": ["SOUT"],
+      "label": {
+        "x": 630,
+        "y": 505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colorado-station",
+      "name": "Colorado Station",
+      "x": 600,
+      "y": 600,
+      "lines": ["SOUT"],
+      "label": {
+        "x": 630,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sky-ridge-station",
+      "name": "Sky Ridge Station",
+      "x": 600,
+      "y": 700,
+      "lines": ["SOUT"],
+      "label": {
+        "x": 630,
+        "y": 705,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "monument-park-and-ride",
+      "name": "Monument Park & Ride",
+      "x": 600,
+      "y": 800,
+      "lines": ["SOUT"],
+      "label": {
+        "x": 630,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodmen-park-and-ride",
+      "name": "Woodmen Park & Ride",
+      "x": 600,
+      "y": 900,
+      "lines": ["SOUT"],
+      "label": {
+        "x": 630,
+        "y": 905,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colorado-springs-downtown",
+      "name": "Colorado Springs Downtown",
+      "x": 600,
+      "y": 1000,
+      "lines": ["SOUT"],
+      "label": {
+        "x": 630,
+        "y": 1005,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "SOUT": [
+      "denver-union-station",
+      "stout-st",
+      "colfax-lincoln",
+      "speer-broadway",
+      "colorado-station",
+      "sky-ridge-station",
+      "monument-park-and-ride",
+      "woodmen-park-and-ride",
+      "colorado-springs-downtown"
+    ]
+  },
+  "stationAliases": {
+    "id:34343": "denver-union-station",
+    "id:34323": "denver-union-station",
+    "id:17722": "stout-st",
+    "id:17724": "stout-st",
+    "id:17754": "colfax-lincoln",
+    "id:12430": "colfax-lincoln",
+    "id:14978": "speer-broadway",
+    "id:17771": "speer-broadway",
+    "id:26122": "colorado-station",
+    "id:35357": "sky-ridge-station",
+    "id:35156": "monument-park-and-ride",
+    "id:35179": "woodmen-park-and-ride",
+    "id:35180": "woodmen-park-and-ride",
+    "id:35122": "colorado-springs-downtown",
+    "id:33727": "denver-union-station",
+    "id:33701": "colfax-lincoln",
+    "id:33708": "colorado-station"
+  },
+  "badges": [
+    {
+      "line": "SOUT",
+      "num": "S",
+      "x": 560,
+      "y": 650,
+      "color": "#EC892D",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 300,
+      "maxX": 900,
+      "minY": 100,
+      "maxY": 1100
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -105.0013,
+    "refLonEast": -104.8149,
+    "refXWest": 300,
+    "refXEast": 900,
+    "refLatNorth": 39.753904,
+    "refLatSouth": 38.835175,
+    "refYNorth": 200,
+    "refYSouth": 1000
+  },
+  "stationIndex": [
+    {
+      "id": "12430",
+      "schematicId": "colfax-lincoln",
+      "name": "Colfax & Lincoln",
+      "lat": 39.738634,
+      "lon": -104.987499,
+      "lines": ["SOUT"],
+      "platformIds": ["12430", "17754"],
+      "departureRouteIds": ["SOUT"]
+    },
+    {
+      "id": "35122",
+      "schematicId": "colorado-springs-downtown",
+      "name": "Colorado Springs Downtown",
+      "lat": 38.835175,
+      "lon": -104.821992,
+      "lines": ["SOUT"],
+      "platformIds": ["35122"],
+      "departureRouteIds": ["SOUT"]
+    },
+    {
+      "id": "33708",
+      "schematicId": "colorado-station",
+      "name": "Colorado Station",
+      "lat": 39.679398,
+      "lon": -104.937673,
+      "lines": ["SOUT"],
+      "platformIds": ["26122"],
+      "departureRouteIds": ["SOUT"]
+    },
+    {
+      "id": "35156",
+      "schematicId": "monument-park-and-ride",
+      "name": "Monument Park & Ride",
+      "lat": 39.093398,
+      "lon": -104.861938,
+      "lines": ["SOUT"],
+      "platformIds": ["35156"],
+      "departureRouteIds": ["SOUT"]
+    },
+    {
+      "id": "35357",
+      "schematicId": "sky-ridge-station",
+      "name": "Sky Ridge Station",
+      "lat": 39.532448,
+      "lon": -104.871108,
+      "lines": ["SOUT"],
+      "platformIds": ["35357"],
+      "departureRouteIds": ["SOUT"]
+    },
+    {
+      "id": "speer-broadway",
+      "schematicId": "speer-broadway",
+      "name": "Speer & Broadway",
+      "lat": 39.727596,
+      "lon": -104.986043,
+      "lines": ["SOUT"],
+      "platformIds": ["14978", "17771"],
+      "departureRouteIds": ["SOUT"]
+    },
+    {
+      "id": "stout-st",
+      "schematicId": "stout-st",
+      "name": "Stout St",
+      "lat": 39.74801,
+      "lon": -104.990867,
+      "lines": ["SOUT"],
+      "platformIds": ["17722", "17724"],
+      "departureRouteIds": ["SOUT"]
+    },
+    {
+      "id": "woodmen-park-and-ride",
+      "schematicId": "woodmen-park-and-ride",
+      "name": "Woodmen Park & Ride",
+      "lat": 38.932115,
+      "lon": -104.814988,
+      "lines": ["SOUT"],
+      "platformIds": ["35179", "35180"],
+      "departureRouteIds": ["SOUT"]
+    },
+    {
+      "id": "33727",
+      "schematicId": "denver-union-station",
+      "name": "Denver Union Station",
+      "lat": 39.754338,
+      "lon": -105.00214,
+      "lines": ["SOUT"],
+      "platformIds": ["34323", "34343"],
+      "departureRouteIds": ["SOUT"]
+    }
+  ]
+}

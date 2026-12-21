@@ -358,16 +358,26 @@
           "34781",
           "34782"
         ]
+      },
+      {
+        "agencyId": "bustang-south-line",
+        "stationName": "Denver Union Station",
+        "stationId": "denver-union-station"
       }
     ],
     "badgeOffsets": {
       "rtd-denver": {
-        "dx": 67.2,
-        "dy": 28
+        "dx": 71,
+        "dy": 56,
+        "layout": "vertical"
       },
       "amtrak": {
         "dx": 0,
         "dy": 28
+      },
+      "bustang-south-line": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },

@@ -1,0 +1,158 @@
+{
+  "timeZone": "America/Denver",
+  "source": "https://example.test/alerts",
+  "cases": [
+    {
+      "name": "cards for the mapped route, an other-route label, a shared label, and no label",
+      "routeNames": {
+        "SOUT": [
+          "South Line",
+          "Bustang South Line"
+        ]
+      },
+      "html": "<!doctype html><html><body><h1>Stay Alert</h1><div class=\"grid\"><div class=\"card\"><div class=\"head\"><div><h2>Route Delay</h2></div><div><p>Dec 21, 2026</p></div></div><div class=\"body\"><p>Route 701 is delayed 20 minutes &amp; may run late.</p></div><div class=\"foot\"><p>Route: South Line</p></div></div><div class=\"card\"><div class=\"head\"><div><h2>Route Delay</h2></div><div><p>Dec 21, 2026</p></div></div><div class=\"body\"><p>Route 726 is delayed 33 minutes.</p></div><div class=\"foot\"><p>Route: West Line</p></div></div><div class=\"card\"><div class=\"head\"><div><h2>Trip Cancelled</h2></div><div><p>Dec 20, 2026</p></div></div><div class=\"body\"><p>The 6:30am trip will not operate.</p></div><div class=\"foot\"><p>Route: south line, West Line</p></div></div><div class=\"card\"><div class=\"head\"><div><h2>Station Notice</h2></div><div><p>Nov 2, 2026</p></div></div><div class=\"body\"><p>Harmony Transfer Center is under construction.</p></div></div></div><h2>Sign Up For Updates</h2><p>Text alerts available.</p></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#43febbaa",
+          "title": "Route Delay",
+          "description": "Route 701 is delayed 20 minutes & may run late.\nRoute: South Line",
+          "startsAt": 1797836400000,
+          "routeIds": [
+            "SOUT"
+          ]
+        },
+        {
+          "id": "https://example.test/alerts#9d247dcb",
+          "title": "Route Delay",
+          "description": "Route 726 is delayed 33 minutes.\nRoute: West Line",
+          "startsAt": 1797836400000,
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/alerts#c96024b2",
+          "title": "Trip Cancelled",
+          "description": "The 6:30am trip will not operate.\nRoute: south line, West Line",
+          "startsAt": 1797750000000,
+          "routeIds": [
+            "SOUT"
+          ]
+        },
+        {
+          "id": "https://example.test/alerts#e48ceb8e",
+          "title": "Station Notice",
+          "description": "Harmony Transfer Center is under construction.",
+          "startsAt": 1793602800000,
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "identical cards collapse into one notice",
+      "routeNames": {
+        "SOUT": [
+          "South Line",
+          "Bustang South Line"
+        ]
+      },
+      "html": "<!doctype html><html><body><h1>Stay Alert</h1><div class=\"grid\"><div class=\"card\"><div class=\"head\"><div><h2>Coach Identification</h2></div><div><p>Dec 21, 2026</p></div></div><div class=\"body\"><p>Black and purple coach.</p></div><div class=\"foot\"><p>Route: South Line</p></div></div><div class=\"card\"><div class=\"head\"><div><h2>Coach Identification</h2></div><div><p>Dec 21, 2026</p></div></div><div class=\"body\"><p>Black and purple coach.</p></div><div class=\"foot\"><p>Route: South Line</p></div></div></div><h2>Sign Up For Updates</h2><p>Text alerts available.</p></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#98cbf4c2",
+          "title": "Coach Identification",
+          "description": "Black and purple coach.\nRoute: South Line",
+          "startsAt": 1797836400000,
+          "routeIds": [
+            "SOUT"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cards inside an inert template are ignored",
+      "routeNames": {
+        "SOUT": [
+          "South Line",
+          "Bustang South Line"
+        ]
+      },
+      "html": "<!doctype html><html><body><h1>Stay Alert</h1><div class=\"grid\"><div class=\"card\"><div class=\"head\"><div><h2>Route Delay</h2></div><div><p>Dec 21, 2026</p></div></div><div class=\"body\"><p>Delayed 10 minutes.</p></div><div class=\"foot\"><p>Route: South Line</p></div></div></div><template><div class=\"card\"><div class=\"head\"><div><h2>Ghost</h2></div><div><p>Dec 21, 2026</p></div></div><div class=\"body\"><p>Never shown.</p></div><div class=\"foot\"><p>Route: South Line</p></div></div></template><h2>Sign Up For Updates</h2><p>Text alerts available.</p></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#e7afb230",
+          "title": "Route Delay",
+          "description": "Delayed 10 minutes.\nRoute: South Line",
+          "startsAt": 1797836400000,
+          "routeIds": [
+            "SOUT"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an unreadable posting date keeps the notice and marks the read partial",
+      "routeNames": {
+        "SOUT": [
+          "South Line",
+          "Bustang South Line"
+        ]
+      },
+      "partial": true,
+      "html": "<!doctype html><html><body><h1>Stay Alert</h1><div class=\"grid\"><div class=\"card\"><div class=\"head\"><div><h2>Route Delay</h2></div><div><p>Foo 21, 2026</p></div></div><div class=\"body\"><p>Delayed 10 minutes.</p></div><div class=\"foot\"><p>Route: South Line</p></div></div></div><h2>Sign Up For Updates</h2><p>Text alerts available.</p></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#619ea4b9",
+          "title": "Route Delay",
+          "description": "Delayed 10 minutes.\nRoute: South Line",
+          "startsAt": 0,
+          "routeIds": [
+            "SOUT"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a page with no cards fails",
+      "error": true,
+      "routeNames": {
+        "SOUT": [
+          "South Line",
+          "Bustang South Line"
+        ]
+      },
+      "html": "<!doctype html><html><body><h1>Stay Alert</h1><div class=\"grid\"></div><h2>Sign Up For Updates</h2><p>Text alerts available.</p></body></html>"
+    },
+    {
+      "name": "a truncated page fails",
+      "error": true,
+      "routeNames": {
+        "SOUT": [
+          "South Line",
+          "Bustang South Line"
+        ]
+      },
+      "html": "<!doctype html><html><body><h1>Stay Alert</h1><div class=\"grid\"><div class=\"card\"><div class=\"head\"><div><h2>Route Delay</h2></div><div><p>Dec 21, 2026</p></div></div><div class=\"body\"><p>Delayed.</p></div><div class=\"foot\"><p>Route: South Line</p></div></div></div><h2>Sign Up For Updates</h2><p>Text alerts available.</p></body>"
+    },
+    {
+      "name": "a card with no body fails",
+      "error": true,
+      "routeNames": {
+        "SOUT": [
+          "South Line",
+          "Bustang South Line"
+        ]
+      },
+      "html": "<!doctype html><html><body><h1>Stay Alert</h1><div class=\"grid\"><div class=\"card\"><div class=\"head\"><div><h2>Route Delay</h2></div><div><p>Dec 21, 2026</p></div></div><div class=\"body\"></div><div class=\"foot\"><p>Route: South Line</p></div></div></div><h2>Sign Up For Updates</h2><p>Text alerts available.</p></body></html>"
+    },
+    {
+      "name": "a card with two headings fails",
+      "error": true,
+      "routeNames": {
+        "SOUT": [
+          "South Line",
+          "Bustang South Line"
+        ]
+      },
+      "html": "<!doctype html><html><body><h1>Stay Alert</h1><div class=\"grid\"><div class=\"card\"><div class=\"head\"><div><h2>Route Delay</h2><h2>Again</h2></div><div><p>Dec 21, 2026</p></div></div><div class=\"body\"><p>Delayed.</p></div><div class=\"foot\"><p>Route: South Line</p></div></div></div><h2>Sign Up For Updates</h2><p>Text alerts available.</p></body></html>"
+    }
+  ]
+}

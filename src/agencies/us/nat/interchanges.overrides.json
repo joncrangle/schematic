@@ -149,7 +149,12 @@
           "stationName": "Denver Union Station Bus Concourse",
           "feedStopIds": ["55b07fb1-b6da-4069-975d-e69d4278391a"]
         },
-        { "agencyId": "rtd-denver", "stationId": "union-station", "stationName": "Union Station" }
+        { "agencyId": "rtd-denver", "stationId": "union-station", "stationName": "Union Station" },
+        {
+          "agencyId": "bustang-south-line",
+          "stationId": "denver-union-station",
+          "stationName": "Denver Union Station"
+        }
       ]
     },
     {

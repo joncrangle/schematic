@@ -734,6 +734,22 @@ without its closing tag, or a card missing its label, description or start fails
 so an empty page never reads as no service impact. The daemon accepts the same
 `routeNames` and requires `timeZone`.
 
+### `route-footer-alert-cards`
+
+Reads advisory cards that each hold one heading, a posting date such as
+`Dec 21, 2026`, body text and a `Route: <label>` footer. The page lists every
+operator route, so `routeNames` maps canonical IDs to the labels this agency
+runs (a footer is also split on `,`, `;`, `/`, `&` and `and`). A label that maps
+to no route does not drop the card: it stays a network notice with its footer in
+the description, and so does a card with no footer. Declare interpretation rules
+to rate other routes' notices as information. The posting date is the start, at
+local midnight, and a notice stays active while listed. An unreadable date keeps
+the notice and marks the read partial. A page with no cards, a card with no body
+or two headings, or a page cut short fails, so an empty page never reads as no
+service impact. Declare `coverage: "partial"` when the operator posts advisories
+elsewhere, such as route-page banners. The daemon accepts the same `routeNames`
+and requires `timeZone`.
+
 ### `elementor-post-loop`
 
 Reads WordPress Elementor post listings. Each post is an `e-loop-item` holding one

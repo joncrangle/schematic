@@ -1,0 +1,199 @@
+{
+  "id": "bustang-south-line",
+  "name": "Bustang South Line",
+  "shortName": "Bustang",
+  "serviceArea": "Colorado Springs to Denver",
+  "brandColor": "#6A2C91",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "national",
+  "jurisdiction": {
+    "country": "us",
+    "region": "co"
+  },
+  "bounds": [
+    {
+      "minLat": 38.831175,
+      "maxLat": 38.839175,
+      "minLon": -104.827992,
+      "maxLon": -104.815992
+    },
+    {
+      "minLat": 38.928115,
+      "maxLat": 38.936115,
+      "minLon": -104.820988,
+      "maxLon": -104.808988
+    },
+    {
+      "minLat": 39.089398,
+      "maxLat": 39.097398,
+      "minLon": -104.867938,
+      "maxLon": -104.855938
+    },
+    {
+      "minLat": 39.528448,
+      "maxLat": 39.536448,
+      "minLon": -104.877108,
+      "maxLon": -104.865108
+    },
+    {
+      "minLat": 39.675984,
+      "maxLat": 39.683984,
+      "minLon": -104.943814,
+      "maxLon": -104.931814
+    },
+    {
+      "minLat": 39.723596,
+      "maxLat": 39.731596,
+      "minLon": -104.992043,
+      "maxLon": -104.980043
+    },
+    {
+      "minLat": 39.73642,
+      "maxLat": 39.74442,
+      "minLon": -104.992023,
+      "maxLon": -104.980023
+    },
+    {
+      "minLat": 39.74401,
+      "maxLat": 39.75201,
+      "minLon": -104.996867,
+      "maxLon": -104.984867
+    },
+    {
+      "minLat": 39.749394,
+      "maxLat": 39.757394,
+      "minLon": -105.006558,
+      "maxLon": -104.994558
+    }
+  ],
+  "focus": {
+    "lat": 39.753394,
+    "lon": -105.000558
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Bustang (Colorado Department of Transportation)",
+    "url": "https://ridebustang.com/",
+    "license": "No explicit terms were found for the Bustang GTFS or realtime data, which the Regional Transportation District (RTD) hosts as the feed publisher.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Denver Union Station",
+      "lat": 39.753394,
+      "lon": -105.000558
+    },
+    {
+      "name": "Colorado Station",
+      "lat": 39.679984,
+      "lon": -104.937814
+    },
+    {
+      "name": "Sky Ridge Station",
+      "lat": 39.532448,
+      "lon": -104.871108
+    },
+    {
+      "name": "Monument Park & Ride",
+      "lat": 39.093398,
+      "lon": -104.861938
+    },
+    {
+      "name": "Colorado Springs Downtown Station",
+      "lat": 38.835175,
+      "lon": -104.821992
+    }
+  ],
+  "popularSurfaceRoutes": ["SOUT"],
+  "routeShortNames": {
+    "SOUT": "South"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Bustang GTFS",
+        "url": "https://www.rtd-denver.com/files/gtfs/bustang-co-us.zip",
+        "cacheFileName": "bustang-south-line-gtfs.zip"
+      }
+    ],
+    "includedRouteIds": ["SOUT"],
+    "defaultColor": "#EC892D",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://open-data.rtd-denver.com/files/gtfs-rt/cdot/Bustang_VehiclePosition.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://open-data.rtd-denver.com/files/gtfs-rt/cdot/Bustang_TripUpdate.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "lineIds": ["SOUT"],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "^(?![\\s\\S]*route: [^|]*(?:south|all routes|system))[\\s\\S]*route: [^|]*(?:west line|north line|pegasus|snowstang|rams|outrider|crested butte|broncos)"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "cancel|suspend|not operat|no service|will not run|detour|closed|closure"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": [
+            "delay|late|behind|reduced|modified|replacement|limited|construction|schedule change|time change"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "url": "https://ridebustang.com/alerts/",
+      "parser": "route-footer-alert-cards",
+      "language": "en",
+      "runtimeUserAgent": true,
+      "coverage": "partial",
+      "routeNames": {
+        "SOUT": ["South Line", "Bustang South Line", "South"]
+      }
+    }
+  ]
+}

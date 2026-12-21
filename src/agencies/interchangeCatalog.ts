@@ -18,6 +18,7 @@ import oregon from "./us/or/interchanges.jsonc";
 import ohio from "./us/oh/interchanges.jsonc";
 import virginia from "./us/va/interchanges.jsonc";
 import arkansas from "./us/ar/interchanges.jsonc";
+import colorado from "./us/co/interchanges.jsonc";
 
 /** Explicit generated artifacts only. Regions without hubs need no entry. */
 export const interchangeCatalog: readonly {
@@ -43,4 +44,5 @@ export const interchangeCatalog: readonly {
   { regionPath: "us/oh", hubs: ohio },
   { regionPath: "us/va", hubs: virginia },
   { regionPath: "us/ar", hubs: arkansas },
+  { regionPath: "us/co", hubs: colorado },
 ];

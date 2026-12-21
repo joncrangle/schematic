@@ -1,0 +1,18 @@
+{
+  "hubs": [],
+  "exclusions": [],
+  "isolated": [
+    {
+      "agencyId": "bustang-south-line",
+      "stationName": "Colfax & Lincoln"
+    },
+    {
+      "agencyId": "bustang-south-line",
+      "stationName": "Speer & Broadway"
+    },
+    {
+      "agencyId": "bustang-south-line",
+      "stationName": "Stout St"
+    }
+  ]
+}

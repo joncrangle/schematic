@@ -4,6 +4,7 @@ import { fetchTripSparkAdvisories } from "./tripspark/tripsparkAdvisories";
 import { decodeStopClosureTable } from "./stopClosureTableParser";
 import { decodeCalendarPostingAdvisories } from "./calendarPostingAdvisoriesParser";
 import { decodeRouteAlertCards } from "./routeAlertCardsParser";
+import { decodeRouteFooterAlertCards } from "./routeFooterAlertCardsParser";
 import { decodeElementorPostLoop } from "./elementorPostLoopParser";
 import { decodeElementorAccordionNotices } from "./elementorAccordionNoticesParser";
 import { decodeNewsFlashNotices } from "./newsFlashNoticesParser";
@@ -1144,6 +1145,22 @@ const webAdapter = (
             }),
             catch: (cause) =>
               alertError(ctx, url, "Route advisory cards could not be decoded", cause),
+          });
+        }
+        if (source.type === "web" && source.parser === "route-footer-alert-cards") {
+          return Effect.try({
+            try: () => ({
+              feed: decodeRouteFooterAlertCards(
+                decodeAlertText(bytes),
+                url,
+                ctx.now(),
+                ctx.timeZone,
+                source.routeNames,
+              ),
+              pageUrls: [],
+            }),
+            catch: (cause) =>
+              alertError(ctx, url, "Route footer advisory cards could not be decoded", cause),
           });
         }
         if (source.type === "web" && source.parser === "dated-alert-paragraphs") {
