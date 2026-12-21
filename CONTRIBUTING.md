@@ -62,3 +62,8 @@ or review. Use the
 [local test commands](docs/development.md#tests) for focused runner commands.
 Consult [ADRs](docs/adr/) for architecture decisions and
 [GLOSSARY.md](GLOSSARY.md) for domain vocabulary.
+
+## Releases
+
+Container images ship as monthly calendar-versioned releases cut from a
+release pull request. See [releasing](docs/releasing.md).

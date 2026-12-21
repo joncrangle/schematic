@@ -791,8 +791,8 @@
         Skip this if you only want Cloudflare. Pre-built multi-architecture container images (<code
           >linux/amd64</code
         >
-        and <code>linux/arm64</code>) are published to GitHub Container Registry (GHCR) on every
-        release. Pick your runtime — every command below follows the tab:
+        and <code>linux/arm64</code>) are published to GitHub Container Registry (GHCR) for every
+        monthly release. Pick your runtime — every command below follows the tab:
       </p>
       <div class="rt-tabs" role="tablist" aria-label="Container runtime">
         <button role="tab" type="button" data-rt-tab="docker" aria-selected="true">Docker</button>
@@ -809,6 +809,12 @@
         <div class="cmd-label">Run:</div>
         <pre><code>podman pull ghcr.io/joncrangle/schematic:latest</code></pre>
       </div>
+      <p>
+        <code>latest</code> is the newest release. Pin a release tag such as
+        <code>v2026.12.0</code> to choose when you upgrade, or use <code>edge</code> for the newest
+        build of <code>main</code>. With compose, set <code>SCHEMATIC_VERSION</code> to pick the tag
+        for both images. See <a href="../releasing.md#versions-and-image-tags">releasing</a>.
+      </p>
       <p><strong>Option B — Build from source:</strong></p>
       <div class="cmd rt-docker">
         <div class="cmd-label">Run:</div>

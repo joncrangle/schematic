@@ -16,6 +16,7 @@ function checkDocs(contents: string, source = "AGENTS.md") {
     "docs/development.md": "# Development\n",
     "docs/add-an-agency.md": "# Agency guide\n",
     "docs/add-a-coverage-country.md": "# Coverage map guide\n",
+    "docs/releasing.md": "# Releasing\n",
     "docs/agency-reference/manifest.md": "# Manifest\n",
     "docs/agents/navigation.md": "# Navigation\n",
   };
@@ -73,6 +74,7 @@ describe("documentation link validation", () => {
     "docs/development.md",
     "docs/add-an-agency.md",
     "docs/add-a-coverage-country.md",
+    "docs/releasing.md",
   ])("validates links in %s", (source) => {
     const result = checkDocs("[Missing](missing.md)\n", source);
     expect(result.status).toBe(1);

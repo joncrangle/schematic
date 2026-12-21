@@ -1,0 +1,44 @@
+# git-cliff configuration for release notes; see docs/releasing.md.
+# scripts/release.sh supplies the CalVer version and owns the CHANGELOG.md header.
+
+[changelog]
+body = """
+## {{ version }}
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | striptags | trim }}
+{% for commit in commits %}
+{%- if group is containing("New agencies") %}
+- {{ commit.message | trim_start_matches(pat="add ") | trim_start_matches(pat="live ") | upper_first }}
+{%- else %}
+- {% if commit.scope and commit.scope != "agencies" %}**{{ commit.scope }}:** {% endif %}{{ commit.message | upper_first }}
+{%- endif %}
+{%- endfor %}
+{% endfor %}
+"""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+split_commits = false
+protect_breaking_commits = true
+filter_commits = true
+tag_pattern = "^v[0-9]{4}\\.[0-9]{1,2}\\.[0-9]+$"
+sort_commits = "oldest"
+commit_preprocessors = [
+  # Squash merges append pull request numbers; the notes stand alone without them.
+  { pattern = "\\s*\\(#[0-9]+\\)", replace = "" },
+]
+commit_parsers = [
+  { message = "^chore\\(release\\)", skip = true },
+  { message = "^[a-z]+(\\([^)]*\\))?!:", group = "<!-- 0 -->Breaking changes" },
+  { message = "^(feat|fix)\\(ci\\)", skip = true },
+  { message = "^feat\\(agencies\\): add ", group = "<!-- 1 -->New agencies" },
+  { message = "^feat\\([^)]+\\): add live ", group = "<!-- 1 -->New agencies" },
+  { message = "^feat", group = "<!-- 2 -->Features" },
+  { message = "^fix", group = "<!-- 3 -->Fixes" },
+  { message = "^perf", group = "<!-- 4 -->Performance" },
+  { message = "^revert", group = "<!-- 5 -->Reverts" },
+  # Schedule and station data refreshes, dependencies, docs, tests and CI are not rider-facing.
+  { message = ".*", skip = true },
+]
