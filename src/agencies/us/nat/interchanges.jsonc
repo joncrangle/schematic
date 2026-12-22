@@ -795,6 +795,73 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-ladot-torrance-transit-losangeles",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Los Angeles",
+        "stationId": "los-angeles"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Los Angeles",
+        "stationId": "los-angeles",
+        "feedStopIds": [
+          "6359b5af-2192-4c30-a392-918630eb2a32",
+          "acb94a08-0b28-4d03-8730-c8279b512da1"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "432147",
+          "4694346",
+          "4744526",
+          "6715746",
+          "6715747",
+          "6715748",
+          "6716017",
+          "6716018"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "386",
+          "388",
+          "389",
+          "886"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": 106,
+        "dy": -68,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": -106,
+        "dy": -68,
+        "layout": "vertical"
+      },
+      "ladot": {
+        "dx": 102,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "torrance-transit": {
+        "dx": -65,
+        "dy": -48,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-link-wenatchee-columbia-station",
     "endpoints": [
       {
@@ -1300,44 +1367,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-torrance-transit-losangeles",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Los Angeles",
-        "stationId": "los-angeles"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Los Angeles Union Station Arrivals",
-        "feedStopIds": [
-          "fd664a17-f665-465e-a3ad-6501df5fda2a"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Union Station",
-        "stationId": "union-station",
-        "feedStopIds": [
-          "386",
-          "388",
-          "389",
-          "886"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "amtrak": {
-        "dx": 105.7,
-        "dy": -28
-      },
-      "torrance-transit": {
-        "dx": -61.2,
-        "dy": -28
-      }
-    }
-  },
-  {
     "id": "amtrak-flixbus-us-tri-rail-fortlauderdale",
     "endpoints": [
       {
@@ -1622,6 +1651,67 @@
         "agencyId": "intercity-transit",
         "stationName": "Amtrak Centennial Station",
         "stationId": "amtrak-station"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-ladot-chatsworth",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Chatsworth",
+        "feedStopIds": [
+          "CWT"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Chatsworth Metrolink Station (Arriving)",
+        "feedStopIds": [
+          "428843",
+          "428852"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-ladot-northridge",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Northridge",
+        "feedStopIds": [
+          "NRG"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Northridge Metrolink Station",
+        "feedStopIds": [
+          "391332",
+          "391333"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-ladot-vannuys",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Van Nuys",
+        "feedStopIds": [
+          "VNC"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Amtrak/Metrolink Station",
+        "feedStopIds": [
+          "392315",
+          "392316",
+          "393485"
+        ]
       }
     ]
   },
@@ -2709,6 +2799,31 @@
     ]
   },
   {
+    "id": "flixbus-us-ladot-torrance-transit-downtownlongbeach",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Long Beach Downtown Transit Gallery",
+        "feedStopIds": [
+          "260858b9-d592-474f-97c6-6dc9a5ea789a"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Long Beach Transit Mall",
+        "feedStopIds": [
+          "431168",
+          "448445"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Downtown Long Beach Station",
+        "stationId": "long-beach"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-las-cruces-roadrunner-mvitt",
     "endpoints": [
       {
@@ -3119,23 +3234,6 @@
         "agencyId": "sunline-transit",
         "stationName": "Indio",
         "stationId": "indio"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-torrance-transit-downtownlongbeach",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Long Beach Downtown Transit Gallery",
-        "feedStopIds": [
-          "260858b9-d592-474f-97c6-6dc9a5ea789a"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Downtown Long Beach Station",
-        "stationId": "long-beach"
       }
     ]
   },

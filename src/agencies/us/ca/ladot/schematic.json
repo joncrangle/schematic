@@ -1,0 +1,751 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 1140,
+  "lines": [
+    {
+      "id": "A",
+      "name": "DASH A",
+      "color": "#5F93BF",
+      "points": [
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 780,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 360
+        },
+        {
+          "x": 540,
+          "y": 360
+        },
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 420,
+          "y": 460
+        },
+        {
+          "x": 420,
+          "y": 660
+        },
+        {
+          "x": 260,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "DASH B",
+      "color": "#703E7E",
+      "points": [
+        {
+          "x": 660,
+          "y": 160
+        },
+        {
+          "x": 820,
+          "y": 320
+        },
+        {
+          "x": 780,
+          "y": 360
+        },
+        {
+          "x": 660,
+          "y": 360
+        },
+        {
+          "x": 540,
+          "y": 360
+        },
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 420,
+          "y": 460
+        },
+        {
+          "x": 420,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "DASH D",
+      "color": "#F38D1F",
+      "points": [
+        {
+          "x": 820,
+          "y": 320
+        },
+        {
+          "x": 780,
+          "y": 360
+        },
+        {
+          "x": 660,
+          "y": 360
+        },
+        {
+          "x": 660,
+          "y": 900
+        },
+        {
+          "x": 580,
+          "y": 980
+        },
+        {
+          "x": 580,
+          "y": 1020
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "DASH E",
+      "color": "#E20A16",
+      "points": [
+        {
+          "x": 100,
+          "y": 660
+        },
+        {
+          "x": 660,
+          "y": 660
+        },
+        {
+          "x": 700,
+          "y": 660
+        },
+        {
+          "x": 800,
+          "y": 760
+        },
+        {
+          "x": 800,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "name": "DASH F",
+      "color": "#DE1F82",
+      "points": [
+        {
+          "x": 320,
+          "y": 400
+        },
+        {
+          "x": 420,
+          "y": 500
+        },
+        {
+          "x": 420,
+          "y": 860
+        },
+        {
+          "x": 270,
+          "y": 1010
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "chinatown",
+      "name": "Chinatown",
+      "x": 660,
+      "y": 160,
+      "lines": ["B"],
+      "label": {
+        "x": 690,
+        "y": 160,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 820,
+      "y": 320,
+      "lines": ["B", "D"],
+      "label": {
+        "x": 850,
+        "y": 320,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "civic-center",
+      "name": "City Hall",
+      "x": 660,
+      "y": 360,
+      "lines": ["A", "B", "D"],
+      "label": {
+        "x": 640,
+        "y": 394,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "music-center",
+      "name": "Grand Ave & 1st St",
+      "x": 540,
+      "y": 360,
+      "lines": ["A", "B"],
+      "label": {
+        "x": 540,
+        "y": 328,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "central-library",
+      "name": "Central Library",
+      "x": 420,
+      "y": 500,
+      "lines": ["A", "B", "F"],
+      "label": {
+        "x": 392,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "seventh-metro",
+      "name": "7th St/Metro Center",
+      "x": 420,
+      "y": 660,
+      "lines": ["A", "B", "E", "F"],
+      "label": {
+        "x": 390,
+        "y": 696,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "city-west",
+      "name": "7th St & Witmer St",
+      "x": 260,
+      "y": 660,
+      "lines": ["A", "E"],
+      "label": {
+        "x": 260,
+        "y": 626,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westlake",
+      "name": "Alvarado St & 7th St",
+      "x": 100,
+      "y": 660,
+      "lines": ["E"],
+      "label": {
+        "x": 100,
+        "y": 696,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "historic-core",
+      "name": "7th St & Spring St",
+      "x": 660,
+      "y": 660,
+      "lines": ["D", "E"],
+      "label": {
+        "x": 690,
+        "y": 630,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "little-tokyo",
+      "name": "Little Tokyo",
+      "x": 780,
+      "y": 480,
+      "lines": ["A"],
+      "label": {
+        "x": 805,
+        "y": 480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arts-district",
+      "name": "Arts District",
+      "x": 900,
+      "y": 600,
+      "lines": ["A"],
+      "label": {
+        "x": 900,
+        "y": 634,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "beaudry",
+      "name": "Beaudry Ave & 3rd St",
+      "x": 320,
+      "y": 400,
+      "lines": ["F"],
+      "label": {
+        "x": 295,
+        "y": 400,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fashion-district",
+      "name": "Pico Blvd & San Pedro St",
+      "x": 800,
+      "y": 760,
+      "lines": ["E"],
+      "label": {
+        "x": 825,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "trinity-washington",
+      "name": "Trinity St & Washington Blvd",
+      "x": 800,
+      "y": 900,
+      "lines": ["E"],
+      "label": {
+        "x": 800,
+        "y": 934,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broadway-pico",
+      "name": "Broadway & Pico Blvd",
+      "x": 660,
+      "y": 840,
+      "lines": ["D"],
+      "label": {
+        "x": 685,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grand-23rd",
+      "name": "Grand Ave & 23rd St",
+      "x": 580,
+      "y": 1020,
+      "lines": ["D"],
+      "label": {
+        "x": 605,
+        "y": 1020,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pico-crypto",
+      "name": "Crypto.com Arena",
+      "x": 420,
+      "y": 840,
+      "lines": ["F"],
+      "label": {
+        "x": 445,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "usc",
+      "name": "USC Exposition Park",
+      "x": 270,
+      "y": 1010,
+      "lines": ["F"],
+      "label": {
+        "x": 270,
+        "y": 1044,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "A": [
+      "arts-district",
+      "little-tokyo",
+      "civic-center",
+      "music-center",
+      "central-library",
+      "seventh-metro",
+      "city-west"
+    ],
+    "B": [
+      "chinatown",
+      "union-station",
+      "civic-center",
+      "music-center",
+      "central-library",
+      "seventh-metro"
+    ],
+    "D": ["union-station", "civic-center", "historic-core", "broadway-pico", "grand-23rd"],
+    "E": [
+      "westlake",
+      "city-west",
+      "seventh-metro",
+      "historic-core",
+      "fashion-district",
+      "trinity-washington"
+    ],
+    "F": ["beaudry", "central-library", "seventh-metro", "pico-crypto", "usc"]
+  },
+  "stationAliases": {
+    "id:4896806": "chinatown",
+    "id:4896808": "chinatown",
+    "id:4896810": "chinatown",
+    "id:4896809": "chinatown",
+    "id:4896807": "chinatown",
+    "id:6715746": "union-station",
+    "id:4896816": "union-station",
+    "id:4896803": "union-station",
+    "id:4744526": "union-station",
+    "id:432147": "union-station",
+    "id:4694346": "union-station",
+    "id:6715747": "union-station",
+    "id:4896818": "civic-center",
+    "id:4896801": "civic-center",
+    "id:4896802": "civic-center",
+    "id:4896817": "civic-center",
+    "id:6715813": "civic-center",
+    "id:6715997": "civic-center",
+    "id:6715998": "civic-center",
+    "id:6715812": "civic-center",
+    "id:4896885": "civic-center",
+    "id:4896873": "civic-center",
+    "id:4896825": "music-center",
+    "id:4896797": "music-center",
+    "id:4896888": "music-center",
+    "id:4896889": "music-center",
+    "id:4896870": "music-center",
+    "id:4896834": "central-library",
+    "id:4896793": "central-library",
+    "id:4896794": "central-library",
+    "id:4896850": "central-library",
+    "id:4896854": "seventh-metro",
+    "id:4896846": "seventh-metro",
+    "id:4896830": "seventh-metro",
+    "id:6723392": "seventh-metro",
+    "id:6723468": "seventh-metro",
+    "id:6723469": "seventh-metro",
+    "id:4896842": "city-west",
+    "id:6723396": "city-west",
+    "id:6723465": "city-west",
+    "id:6723400": "westlake",
+    "id:6723388": "historic-core",
+    "id:6723387": "historic-core",
+    "id:6723474": "historic-core",
+    "id:6715820": "historic-core",
+    "id:6715992": "historic-core",
+    "id:4896883": "little-tokyo",
+    "id:4896874": "little-tokyo",
+    "id:4896882": "little-tokyo",
+    "id:4896899": "arts-district",
+    "id:4896900": "arts-district",
+    "id:4896678": "beaudry",
+    "id:6723378": "fashion-district",
+    "id:6723534": "fashion-district",
+    "id:6723375": "trinity-washington",
+    "id:6715835": "broadway-pico",
+    "id:6715959": "broadway-pico",
+    "id:5743590": "grand-23rd",
+    "id:4896696": "pico-crypto",
+    "id:5278238": "pico-crypto",
+    "id:5765892": "pico-crypto",
+    "id:4896707": "usc",
+    "id:4896705": "usc",
+    "id:4896704": "usc"
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 862,
+      "y": 522,
+      "color": "#5F93BF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 710,
+      "y": 176,
+      "color": "#703E7E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "D",
+      "num": "D",
+      "x": 694,
+      "y": 510,
+      "color": "#F38D1F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "E",
+      "num": "E",
+      "x": 180,
+      "y": 628,
+      "color": "#E20A16",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "F",
+      "num": "F",
+      "x": 386,
+      "y": 770,
+      "color": "#DE1F82",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1100,
+      "minY": 0,
+      "maxY": 1080
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.276,
+    "refLonEast": -118.2333,
+    "refXWest": 100,
+    "refXEast": 820,
+    "refLatNorth": 34.0658,
+    "refLatSouth": 34.029,
+    "refYNorth": 160,
+    "refYSouth": 1020
+  },
+  "stationIndex": [
+    {
+      "id": "historic-core",
+      "schematicId": "historic-core",
+      "name": "7th St & Spring St",
+      "lat": 34.044816,
+      "lon": -118.252041,
+      "lines": ["D", "E"],
+      "platformIds": ["6715820", "6715992", "6723387", "6723388", "6723474"],
+      "departureRouteIds": ["D", "E"]
+    },
+    {
+      "id": "city-west",
+      "schematicId": "city-west",
+      "name": "7th St & Witmer St",
+      "lat": 34.052242,
+      "lon": -118.267457,
+      "lines": ["A", "E"],
+      "platformIds": ["4896842", "6723396", "6723465"],
+      "departureRouteIds": ["A", "E"]
+    },
+    {
+      "id": "seventh-metro",
+      "schematicId": "seventh-metro",
+      "name": "7th St/Metro Center",
+      "lat": 34.047877,
+      "lon": -118.257549,
+      "lines": ["A", "B", "E", "F"],
+      "platformIds": ["4896830", "4896846", "4896854", "6723392", "6723468", "6723469"],
+      "departureRouteIds": ["A", "B", "E", "F"]
+    },
+    {
+      "id": "6723400",
+      "schematicId": "westlake",
+      "name": "Alvarado St & 7th St",
+      "lat": 34.057668,
+      "lon": -118.276035,
+      "lines": ["E"],
+      "platformIds": ["6723400"],
+      "departureRouteIds": ["E"]
+    },
+    {
+      "id": "arts-district",
+      "schematicId": "arts-district",
+      "name": "Arts District",
+      "lat": 34.040176,
+      "lon": -118.235837,
+      "lines": ["A"],
+      "platformIds": ["4896899", "4896900"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "4896678",
+      "schematicId": "beaudry",
+      "name": "Beaudry Ave & 3rd St",
+      "lat": 34.055931,
+      "lon": -118.257244,
+      "lines": ["F"],
+      "platformIds": ["4896678"],
+      "departureRouteIds": ["F"]
+    },
+    {
+      "id": "broadway-pico",
+      "schematicId": "broadway-pico",
+      "name": "Broadway & Pico Blvd",
+      "lat": 34.037202,
+      "lon": -118.26114,
+      "lines": ["D"],
+      "platformIds": ["6715835", "6715959"],
+      "departureRouteIds": ["D"]
+    },
+    {
+      "id": "central-library",
+      "schematicId": "central-library",
+      "name": "Central Library",
+      "lat": 34.050424,
+      "lon": -118.254223,
+      "lines": ["A", "B", "F"],
+      "platformIds": ["4896793", "4896794", "4896834", "4896850"],
+      "departureRouteIds": ["A", "B", "F"]
+    },
+    {
+      "id": "chinatown",
+      "schematicId": "chinatown",
+      "name": "Chinatown",
+      "lat": 34.06367,
+      "lon": -118.235952,
+      "lines": ["B"],
+      "platformIds": ["4896806", "4896807", "4896808", "4896809", "4896810"],
+      "departureRouteIds": ["B"]
+    },
+    {
+      "id": "civic-center",
+      "schematicId": "civic-center",
+      "name": "City Hall",
+      "lat": 34.054944,
+      "lon": -118.242738,
+      "lines": ["A", "B", "D"],
+      "platformIds": [
+        "4896801",
+        "4896802",
+        "4896817",
+        "4896818",
+        "4896873",
+        "4896885",
+        "6715812",
+        "6715813",
+        "6715997",
+        "6715998"
+      ],
+      "departureRouteIds": ["A", "B", "D"]
+    },
+    {
+      "id": "pico-crypto",
+      "schematicId": "pico-crypto",
+      "name": "Crypto.com Arena",
+      "lat": 34.04277,
+      "lon": -118.266202,
+      "lines": ["F"],
+      "platformIds": ["4896696", "5278238", "5765892"],
+      "departureRouteIds": ["F"]
+    },
+    {
+      "id": "music-center",
+      "schematicId": "music-center",
+      "name": "Grand Ave & 1st St",
+      "lat": 34.055957,
+      "lon": -118.248446,
+      "lines": ["A", "B"],
+      "platformIds": ["4896797", "4896825", "4896870", "4896888", "4896889"],
+      "departureRouteIds": ["A", "B"]
+    },
+    {
+      "id": "5743590",
+      "schematicId": "grand-23rd",
+      "name": "Grand Ave & 23rd St",
+      "lat": 34.029044,
+      "lon": -118.270363,
+      "lines": ["D"],
+      "platformIds": ["5743590"],
+      "departureRouteIds": ["D"]
+    },
+    {
+      "id": "little-tokyo",
+      "schematicId": "little-tokyo",
+      "name": "Little Tokyo",
+      "lat": 34.050548,
+      "lon": -118.241215,
+      "lines": ["A"],
+      "platformIds": ["4896874", "4896882", "4896883"],
+      "departureRouteIds": ["A"]
+    },
+    {
+      "id": "fashion-district",
+      "schematicId": "fashion-district",
+      "name": "Pico Blvd & San Pedro St",
+      "lat": 34.032939,
+      "lon": -118.254263,
+      "lines": ["E"],
+      "platformIds": ["6723378", "6723534"],
+      "departureRouteIds": ["E"]
+    },
+    {
+      "id": "6723375",
+      "schematicId": "trinity-washington",
+      "name": "Trinity St & Washington Blvd",
+      "lat": 34.028371,
+      "lon": -118.25933,
+      "lines": ["E"],
+      "platformIds": ["6723375"],
+      "departureRouteIds": ["E"]
+    },
+    {
+      "id": "union-station",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 34.055294,
+      "lon": -118.233288,
+      "lines": ["B", "D"],
+      "platformIds": ["432147", "4694346", "4744526", "4896803", "4896816", "6715746", "6715747"],
+      "departureRouteIds": [
+        "431",
+        "431B",
+        "438",
+        "438B",
+        "439",
+        "534",
+        "B",
+        "D",
+        "Union Station/Bunker Hill Shuttle"
+      ]
+    },
+    {
+      "id": "usc",
+      "schematicId": "usc",
+      "name": "USC Exposition Park",
+      "lat": 34.020363,
+      "lon": -118.281136,
+      "lines": ["F"],
+      "platformIds": ["4896704", "4896705", "4896707"],
+      "departureRouteIds": ["F"]
+    }
+  ]
+}
