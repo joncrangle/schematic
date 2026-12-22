@@ -360,6 +360,17 @@
       },
       "tripBuckets": 2
     },
+    "chapel-hill-transit": {
+      "sourceHash": "4829fdda7586a0e663be2ca3f0aade193dc28cb1387ac787a96081b4145c1265",
+      "generation": "dd42a855f74bc0298f941f700b672fefaf5432289bfb1d5a2e666292d60d5c52",
+      "trips": {
+        "0": {
+          "hash": "aa15be8654639b8415999f395041f2222b75c4c0f92888fc14e4e0cb5fb162e6",
+          "bytes": 36906
+        }
+      },
+      "tripBuckets": 1
+    },
     "cities-area-transit": {
       "sourceHash": "55f215acbb570b27fe0b2666d2afdc08e56e0998209f3ad5a1d3bda22928f911",
       "generation": "a8e7b580d92f59019c78c28b0996411123381d104828cea2cde5acc652f4869b",
