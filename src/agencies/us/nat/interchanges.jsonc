@@ -3971,6 +3971,23 @@
     }
   },
   {
+    "id": "flixbus-us-frederick-transit-fredericktransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Frederick Bus Station",
+        "feedStopIds": [
+          "3e389400-8fad-4ed6-9748-630bcc31ac9d"
+        ]
+      },
+      {
+        "agencyId": "frederick-transit",
+        "stationName": "Frederick Transit Center",
+        "stationId": "transit-center"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-fresno-area-express-fresno",
     "endpoints": [
       {
