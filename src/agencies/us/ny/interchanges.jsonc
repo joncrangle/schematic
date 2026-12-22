@@ -28,7 +28,6 @@
         "agencyId": "flixbus-us",
         "stationName": "White Plains",
         "feedStopIds": [
-          "56cdf36b-3172-4e64-9334-12cb00176dc0",
           "dbae4f78-c80e-47f9-b10e-b13c750fed8f"
         ]
       },
@@ -500,10 +499,9 @@
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "EAST FORDHAM RD/BATHGATE AV",
+        "stationName": "EAST FORDHAM RD/WEBSTER AV",
         "feedStopIds": [
-          "100567",
-          "100636"
+          "103999"
         ]
       }
     ],
@@ -890,10 +888,10 @@
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "BROADWAY/W 246 ST",
+        "stationName": "BROADWAY/W 242 ST",
         "feedStopIds": [
-          "100588",
-          "100615"
+          "100587",
+          "100616"
         ]
       },
       {
@@ -925,9 +923,9 @@
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "MADISON AV/ E 27 ST",
+        "stationName": "LEXINGTON AV/E 28 ST",
         "feedStopIds": [
-          "450081"
+          "402851"
         ]
       },
       {
@@ -952,9 +950,12 @@
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "MADISON AV/E 31 ST",
+        "stationName": "E 34 ST/PARK AV",
         "feedStopIds": [
-          "450087"
+          "401824",
+          "401842",
+          "450552",
+          "450553"
         ]
       },
       {
@@ -979,9 +980,10 @@
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "5 AV/W 43 ST",
+        "stationName": "W 42 ST/5 AV",
         "feedStopIds": [
-          "450060"
+          "403257",
+          "403465"
         ]
       },
       {
@@ -1001,16 +1003,14 @@
         "agencyId": "bee-line",
         "stationName": "MADISON AVE @ 54TH ST",
         "feedStopIds": [
-          "1943",
           "1966"
         ]
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "MADISON AV/E 54 ST",
+        "stationName": "5 AV/W 53 ST",
         "feedStopIds": [
-          "404300",
-          "450106"
+          "400131"
         ]
       },
       {
@@ -1063,10 +1063,10 @@
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "MADISON AV/E 69 ST",
+        "stationName": "LEXINGTON AV/E 68 ST",
         "feedStopIds": [
-          "400029",
-          "404905"
+          "403422",
+          "903105"
         ]
       },
       {
@@ -1092,10 +1092,10 @@
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "BOSTON RD/HOLLAND AV",
+        "stationName": "WHITE PLAINS RD/ALLERTON AV",
         "feedStopIds": [
-          "150015",
-          "150016"
+          "103302",
+          "103330"
         ]
       },
       {
@@ -1155,10 +1155,10 @@
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "JEROME AV/E 205 ST",
+        "stationName": "BEDFORD PARK BLVD/JEROME AV",
         "feedStopIds": [
-          "100657",
-          "100726"
+          "104085",
+          "104087"
         ]
       },
       {
@@ -1247,11 +1247,9 @@
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "MADISON AV/E 63 ST",
+        "stationName": "LEXINGTON AV/E 64 ST",
         "feedStopIds": [
-          "400026",
-          "405490",
-          "450111"
+          "405406"
         ]
       },
       {
@@ -1300,19 +1298,16 @@
         "agencyId": "bee-line",
         "stationName": "WHITE PLAINS RD @ E 239TH ST",
         "feedStopIds": [
-          "1137",
-          "1147",
           "1323",
-          "1335",
-          "1419",
-          "1420"
+          "1335"
         ]
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "WHITE PLAINS RD/E 239 ST",
+        "stationName": "WHITE PLAINS RD/NEREID AV",
         "feedStopIds": [
-          "102778"
+          "102769",
+          "103501"
         ]
       },
       {
@@ -1337,15 +1332,9 @@
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "BRUCKNER BLVD/WILKINSON AV",
+        "stationName": "WESTCHESTER AV/AMENDOLA PLAZA",
         "feedStopIds": [
-          "103946",
-          "150038",
-          "150138",
-          "150139",
-          "802158",
-          "984066",
-          "984067"
+          "103578"
         ]
       },
       {
@@ -1365,18 +1354,16 @@
         "agencyId": "bee-line",
         "stationName": "BOSTON RD @ PELHAM PKWY",
         "feedStopIds": [
-          "2375",
-          "2404",
-          "2433",
-          "2642"
+          "2433"
         ]
       },
       {
         "agencyId": "mta-bus",
-        "stationName": "BOSTON RD/PELHAM PKWY",
+        "stationName": "WHITE PLAINS RD/PELHAM PKWY",
         "feedStopIds": [
-          "103362",
-          "984009"
+          "101540",
+          "103366",
+          "902151"
         ]
       },
       {
@@ -2231,23 +2218,6 @@
         "feedStopIds": [
           "102750",
           "102946"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "metro-north-mta-bus-fordham",
-    "endpoints": [
-      {
-        "agencyId": "metro-north",
-        "stationName": "Fordham",
-        "stationId": "fordham"
-      },
-      {
-        "agencyId": "mta-bus",
-        "stationName": "EAST FORDHAM RD/WEBSTER AV",
-        "feedStopIds": [
-          "103999"
         ]
       }
     ]
@@ -4024,7 +3994,7 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-23st-c6db12bfbda4",
+    "id": "mta-bus-mta-subway-23st",
     "endpoints": [
       {
         "agencyId": "mta-bus",
@@ -4085,27 +4055,7 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-28st-79db13ad6128",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "LEXINGTON AV/E 28 ST",
-        "feedStopIds": [
-          "402851"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "28 St",
-        "feedStopIds": [
-          "633N",
-          "633S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-28st-f6c5dd47fcb2",
+    "id": "mta-bus-mta-subway-28st",
     "endpoints": [
       {
         "agencyId": "mta-bus",
@@ -4141,29 +4091,6 @@
         "feedStopIds": [
           "R04N",
           "R04S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-33st",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "E 34 ST/PARK AV",
-        "feedStopIds": [
-          "401824",
-          "401842",
-          "450552",
-          "450553"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "33 St",
-        "feedStopIds": [
-          "632N",
-          "632S"
         ]
       }
     ]
@@ -4775,47 +4702,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-5av",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "W 42 ST/5 AV",
-        "feedStopIds": [
-          "403257",
-          "403465"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "5 Av",
-        "feedStopIds": [
-          "724N",
-          "724S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-5av53st",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "5 AV/W 53 ST",
-        "feedStopIds": [
-          "400131"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "5 Av/53 St",
-        "feedStopIds": [
-          "F12N",
-          "F12S"
-        ]
-      }
-    ]
-  },
-  {
     "id": "mta-bus-mta-subway-62st",
     "endpoints": [
       {
@@ -4893,27 +4779,6 @@
         "feedStopIds": [
           "G09N",
           "G09S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-68sthuntercollege",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "LEXINGTON AV/E 68 ST",
-        "feedStopIds": [
-          "403422",
-          "903105"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "68 St-Hunter College",
-        "feedStopIds": [
-          "628N",
-          "628S"
         ]
       }
     ]
@@ -5486,27 +5351,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-allertonav",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "WHITE PLAINS RD/ALLERTON AV",
-        "feedStopIds": [
-          "103302",
-          "103330"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Allerton Av",
-        "feedStopIds": [
-          "210N",
-          "210S"
-        ]
-      }
-    ]
-  },
-  {
     "id": "mta-bus-mta-subway-annadale",
     "endpoints": [
       {
@@ -6034,27 +5878,6 @@
         "feedStopIds": [
           "D03N",
           "D03S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-bedfordparkblvdlehmancollege",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "BEDFORD PARK BLVD/JEROME AV",
-        "feedStopIds": [
-          "104085",
-          "104087"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Bedford Park Blvd-Lehman College",
-        "feedStopIds": [
-          "405N",
-          "405S"
         ]
       }
     ]
@@ -8910,26 +8733,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-lexingtonav63st",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "LEXINGTON AV/E 64 ST",
-        "feedStopIds": [
-          "405406"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Lexington Av/63 St",
-        "feedStopIds": [
-          "B08N",
-          "B08S"
-        ]
-      }
-    ]
-  },
-  {
     "id": "mta-bus-mta-subway-libertyav",
     "endpoints": [
       {
@@ -9315,27 +9118,6 @@
         "feedStopIds": [
           "F39N",
           "F39S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-nereidav",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "WHITE PLAINS RD/NEREID AV",
-        "feedStopIds": [
-          "102769",
-          "103501"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Nereid Av",
-        "feedStopIds": [
-          "204N",
-          "204S"
         ]
       }
     ]
@@ -9728,49 +9510,7 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-pelhampark",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "WESTCHESTER AV/AMENDOLA PLAZA",
-        "feedStopIds": [
-          "103578"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Pelham Bay Park",
-        "feedStopIds": [
-          "601N",
-          "601S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-pelhampkwy-4e2c4b4f3e9d",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "WHITE PLAINS RD/PELHAM PKWY",
-        "feedStopIds": [
-          "101540",
-          "103366",
-          "902151"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Pelham Pkwy",
-        "feedStopIds": [
-          "211N",
-          "211S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-pelhampkwy-7b0792fcc844",
+    "id": "mta-bus-mta-subway-pelhampkwy",
     "endpoints": [
       {
         "agencyId": "mta-bus",
@@ -10765,24 +10505,6 @@
         "dy": 28
       }
     }
-  },
-  {
-    "id": "mta-bus-mta-subway-vancortlandtpark242st",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "BROADWAY/W 242 ST",
-        "feedStopIds": [
-          "100587",
-          "100616"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Van Cortlandt Park-242 St",
-        "stationId": "van-cortlandt"
-      }
-    ]
   },
   {
     "id": "mta-bus-mta-subway-vansiclenav-166844151c95",

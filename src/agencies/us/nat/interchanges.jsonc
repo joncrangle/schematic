@@ -15,10 +15,8 @@
       },
       {
         "agencyId": "anne-arundel-transit",
-        "stationName": "New Carrollton Metro (Bay E)",
-        "feedStopIds": [
-          "222515"
-        ]
+        "stationName": "New Carrollton Metro",
+        "stationId": "new-carrollton"
       }
     ]
   },
@@ -93,8 +91,8 @@
     ],
     "badgeOffsets": {
       "bee-line": {
-        "dx": -82,
-        "dy": -36,
+        "dx": 82,
+        "dy": 36,
         "layout": "vertical"
       },
       "metro-north": {
@@ -240,6 +238,44 @@
         "agencyId": "caltrain",
         "stationName": "Santa Clara",
         "stationId": "santa-clara"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-camtran-flixbus-us-johnstownamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Johnstown Amtrak",
+        "feedStopIds": [
+          "JST"
+        ]
+      },
+      {
+        "agencyId": "camtran",
+        "stationName": "Johnstown Amtrak",
+        "stationId": "amtrak-johnstown",
+        "feedStopIds": [
+          "1203",
+          "1204",
+          "1212",
+          "1213",
+          "377",
+          "378",
+          "379",
+          "477",
+          "478",
+          "479",
+          "480",
+          "484"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Johnstown Bus Stop",
+        "feedStopIds": [
+          "0097384c-0597-4d05-80e0-f4a48dba9470"
+        ]
       }
     ]
   },
@@ -885,21 +921,96 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-flagstaff",
+    "id": "amtrak-flixbus-us-foothill-transit-ladot-santa-clarita-transit-torrance-transit-losangeles",
     "endpoints": [
       {
         "agencyId": "amtrak",
-        "stationName": "Flagstaff",
-        "stationId": "flagstaff"
+        "stationName": "Los Angeles",
+        "stationId": "los-angeles"
       },
       {
         "agencyId": "flixbus-us",
-        "stationName": "Flagstaff Train Station",
+        "stationName": "Los Angeles",
+        "stationId": "los-angeles",
         "feedStopIds": [
-          "ab47b191-801d-4cc3-83d4-0f4e3b514b88"
+          "6359b5af-2192-4c30-a392-918630eb2a32",
+          "acb94a08-0b28-4d03-8730-c8279b512da1"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "2591-a1",
+          "2591-a2",
+          "2818-a1",
+          "2818-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "432147",
+          "4694346",
+          "4744526",
+          "4896803",
+          "4896816",
+          "6715746",
+          "6715747",
+          "6715748",
+          "6716017",
+          "6716018"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Gateway Plz",
+        "feedStopIds": [
+          "803"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "386",
+          "388",
+          "389",
+          "886"
         ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": 106,
+        "dy": -80,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": -106,
+        "dy": -80,
+        "layout": "vertical"
+      },
+      "foothill-transit": {
+        "dx": 0,
+        "dy": -60,
+        "layout": "vertical"
+      },
+      "ladot": {
+        "dx": 102,
+        "dy": -68,
+        "layout": "vertical"
+      },
+      "torrance-transit": {
+        "dx": 69,
+        "dy": 60,
+        "layout": "vertical"
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-fortworth",
@@ -1160,7 +1271,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-highpoint",
+    "id": "amtrak-flixbus-us-high-point-transit-highpoint",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -1175,11 +1286,24 @@
         "feedStopIds": [
           "74e453e9-7f5b-41d3-94a2-3ab2ba6660f5"
         ]
+      },
+      {
+        "agencyId": "high-point-transit",
+        "stationName": "Broad Avenue Terminal",
+        "stationId": "broad-ave-terminal",
+        "feedStopIds": [
+          "10261913",
+          "10262161",
+          "10290301",
+          "10290302",
+          "10290488",
+          "10301745"
+        ]
       }
     ]
   },
   {
-    "id": "amtrak-flixbus-us-hrt-williamsburgamtrak",
+    "id": "amtrak-flixbus-us-hrt-williamsburg-wata-williamsburgamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -1200,6 +1324,14 @@
         "stationName": "BOUNDARY & ARMISTEAD",
         "feedStopIds": [
           "2285"
+        ]
+      },
+      {
+        "agencyId": "williamsburg-wata",
+        "stationName": "Williamsburg TC",
+        "stationId": "williamsburg-tc",
+        "feedStopIds": [
+          "0_2577091"
         ]
       }
     ]
@@ -1450,6 +1582,42 @@
       "mmvta": {
         "dx": 0,
         "dy": -36
+      }
+    }
+  },
+  {
+    "id": "amtrak-flixbus-us-mountain-line-flagstaff-flagstaff",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Flagstaff",
+        "stationId": "flagstaff"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Flagstaff Train Station",
+        "feedStopIds": [
+          "ab47b191-801d-4cc3-83d4-0f4e3b514b88"
+        ]
+      },
+      {
+        "agencyId": "mountain-line-flagstaff",
+        "stationName": "Downtown Connection Center",
+        "stationId": "dcc",
+        "feedStopIds": [
+          "9164687",
+          "9165664"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mountain-line-flagstaff": {
+        "dx": -67.2,
+        "dy": -28
+      },
+      "amtrak": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },
@@ -1780,23 +1948,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-salem",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Salem",
-        "stationId": "salem"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Salem (Amtrak Station)",
-        "feedStopIds": [
-          "d41b5013-e0c7-4572-8c22-e145c542b88f"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-salinas",
     "endpoints": [
       {
@@ -1840,25 +1991,6 @@
         "stationName": "Salt Lake City Intermodal Trans Ctr",
         "feedStopIds": [
           "c7e7404e-565d-4420-abf2-58e724bf4511"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-sanbernardino",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "San Bernardino",
-        "feedStopIds": [
-          "SNB"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "San Bernardino Depot",
-        "feedStopIds": [
-          "d66ff6ec-3e78-4d55-be80-05c303d33105"
         ]
       }
     ]
@@ -1994,6 +2126,30 @@
         "feedStopIds": [
           "4a3ccf62-308c-4326-b539-6f42b71fa9d0"
         ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-soltrans-suisunfairfield",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Suisun-Fairfield",
+        "feedStopIds": [
+          "SUI"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Suisun City Bus Stop",
+        "feedStopIds": [
+          "7fb24630-a943-48e0-825e-833f8085327a"
+        ]
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "Suisun-Fairfield Amtrak",
+        "stationId": "suisun-fairfield"
       }
     ]
   },
@@ -2145,63 +2301,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "amtrak-flixbus-us-suisunfairfield",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Suisun-Fairfield",
-        "feedStopIds": [
-          "SUI"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Suisun City Bus Stop",
-        "feedStopIds": [
-          "7fb24630-a943-48e0-825e-833f8085327a"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-torrance-transit-losangeles",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Los Angeles",
-        "stationId": "los-angeles"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Los Angeles Union Station Arrivals",
-        "feedStopIds": [
-          "fd664a17-f665-465e-a3ad-6501df5fda2a"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Union Station",
-        "stationId": "union-station",
-        "feedStopIds": [
-          "386",
-          "388",
-          "389",
-          "886"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "amtrak": {
-        "dx": 105.7,
-        "dy": -28
-      },
-      "torrance-transit": {
-        "dx": -61.2,
-        "dy": -28
-      }
-    }
   },
   {
     "id": "amtrak-flixbus-us-tri-rail-fortlauderdale",
@@ -2432,6 +2531,30 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-victor-valley-transit-sanbernardino",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "San Bernardino",
+        "feedStopIds": [
+          "SNB"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Bernardino Depot",
+        "feedStopIds": [
+          "d66ff6ec-3e78-4d55-be80-05c303d33105"
+        ]
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "sb-transit"
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-vre-washington",
     "endpoints": [
       {
@@ -2568,6 +2691,33 @@
     ]
   },
   {
+    "id": "amtrak-foothill-transit-pomonaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Pomona Amtrak",
+        "feedStopIds": [
+          "POS"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Pomona Transit Center",
+        "stationId": "pomona-transit-center",
+        "feedStopIds": [
+          "1416-a1",
+          "1416-a2",
+          "1463-a1",
+          "1463-a2",
+          "1717-a1",
+          "1718-a1",
+          "2158-a1",
+          "2158-a2"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-goraleigh-raleigh-union-station",
     "endpoints": [
       {
@@ -2641,6 +2791,103 @@
     ]
   },
   {
+    "id": "amtrak-jta-jacksonville",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Jacksonville",
+        "stationId": "jacksonville"
+      },
+      {
+        "agencyId": "jta",
+        "stationName": "Amtrak Station",
+        "stationId": "amtrak",
+        "feedStopIds": [
+          "2132"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "jta": {
+        "dx": 56,
+        "dy": -8
+      },
+      "amtrak": {
+        "dx": -38.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "amtrak-ladot-northridge",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Northridge",
+        "feedStopIds": [
+          "NRG"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Northridge Metrolink Station",
+        "feedStopIds": [
+          "391332",
+          "391333"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-ladot-santa-clarita-transit-chatsworth",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Chatsworth",
+        "feedStopIds": [
+          "CWT"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Chatsworth Metrolink Station (Arriving)",
+        "feedStopIds": [
+          "428843",
+          "428852"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Old Depot Plaza Rd & Lassen St",
+        "feedStopIds": [
+          "155",
+          "156"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-ladot-vannuys",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Van Nuys",
+        "feedStopIds": [
+          "VNC"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Amtrak/Metrolink Station",
+        "feedStopIds": [
+          "392315",
+          "392316",
+          "393485"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-lynx-kissimmeeamtrak",
     "endpoints": [
       {
@@ -2656,23 +2903,6 @@
         "stationId": "kissimmee",
         "feedStopIds": [
           "6934"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-goraleigh-raleigh",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Raleigh",
-        "stationId": "raleigh"
-      },
-      {
-        "agencyId": "goraleigh",
-        "stationName": "Capital Blvd at Crabtree Blvd (NB)",
-        "feedStopIds": [
-          "131"
         ]
       }
     ]
@@ -3101,19 +3331,21 @@
     }
   },
   {
-    "id": "amtrak-soltrans-suisunfairfield",
+    "id": "amtrak-santa-clarita-transit-burbank",
     "endpoints": [
       {
         "agencyId": "amtrak",
-        "stationName": "Suisun-Fairfield",
+        "stationName": "Burbank",
         "feedStopIds": [
-          "SUI"
+          "BBK"
         ]
       },
       {
-        "agencyId": "soltrans",
-        "stationName": "Suisun-Fairfield Amtrak",
-        "stationId": "suisun-fairfield"
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Nth Front St & West Magnolia Blvd",
+        "feedStopIds": [
+          "61"
+        ]
       }
     ]
   },
@@ -3432,6 +3664,40 @@
     ]
   },
   {
+    "id": "amtrak-victor-valley-transit-victorvilleamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Victorville Amtrak",
+        "feedStopIds": [
+          "VRV"
+        ]
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "Victor Valley Transportation Center",
+        "stationId": "vvtc",
+        "feedStopIds": [
+          "10066679",
+          "10776299",
+          "12148163",
+          "3116045",
+          "6573716",
+          "6573806",
+          "6573895",
+          "6574858",
+          "6574876",
+          "6578231",
+          "6617787",
+          "6617844",
+          "6618506",
+          "6620060",
+          "6785530"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-vre-fredericksburgamtrak",
     "endpoints": [
       {
@@ -3479,6 +3745,25 @@
         "agencyId": "vre",
         "stationName": "Quantico",
         "stationId": "quantico"
+      }
+    ]
+  },
+  {
+    "id": "camtran-flixbus-us-ebensburg",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ebensburg (A-Z Travel Agency)",
+        "feedStopIds": [
+          "643915c2-d19c-48c9-af6f-d2e0151402f3"
+        ]
+      },
+      {
+        "agencyId": "camtran",
+        "stationName": "High St & Center St Ebensburg",
+        "feedStopIds": [
+          "2037"
+        ]
       }
     ]
   },
@@ -3543,6 +3828,63 @@
     }
   },
   {
+    "id": "flixbus-us-foothill-transit-claremonttransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Claremont Transit Center",
+        "feedStopIds": [
+          "35d64333-0713-41fd-8cfa-60d7dadcbc0f"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Claremont Transit Center",
+        "stationId": "claremont",
+        "feedStopIds": [
+          "981-a1",
+          "981-a2",
+          "982-a1",
+          "982-a2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-foothill-transit-elmonte",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "El Monte Bus Stop",
+        "feedStopIds": [
+          "b766c8eb-d533-4482-9c82-89c40c2ca3f3"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "El Monte Station",
+        "stationId": "el-monte"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-foothill-transit-montclairtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Montclair Transcenter",
+        "feedStopIds": [
+          "6b75f1e3-b52e-46a5-9ad0-7aedbaf685cd"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Montclair Transit Center",
+        "stationId": "montclair"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-fresno-area-express-fresno",
     "endpoints": [
       {
@@ -3574,23 +3916,6 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "flixbus-us-fresno-area-express-shawcedar",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Fresno State University (Shaw and Cedar)",
-        "feedStopIds": [
-          "455d6fcf-d3b1-4f97-801c-791cec5962b4"
-        ]
-      },
-      {
-        "agencyId": "fresno-area-express",
-        "stationName": "Shaw & Cedar",
-        "stationId": "shaw-and-cedar"
-      }
-    ]
   },
   {
     "id": "flixbus-us-golden-empire-transit-bakersfield",
@@ -3643,7 +3968,11 @@
       {
         "agencyId": "goraleigh",
         "stationName": "Capital Blvd & Crabtree Blvd",
-        "stationId": "capital-crabtree"
+        "stationId": "capital-crabtree",
+        "feedStopIds": [
+          "131",
+          "174"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -3692,6 +4021,54 @@
     ]
   },
   {
+    "id": "flixbus-us-jta-jacksonville",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Jacksonville",
+        "stationId": "jacksonville"
+      },
+      {
+        "agencyId": "jta",
+        "stationName": "Jacksonville Regional Transportation Center",
+        "stationId": "jrtc",
+        "feedStopIds": [
+          "3175",
+          "3177",
+          "3178",
+          "3179",
+          "3180",
+          "3181",
+          "3182",
+          "3183",
+          "3184",
+          "3185",
+          "3186",
+          "3187",
+          "3188",
+          "3189",
+          "3190",
+          "3191",
+          "3192",
+          "3210",
+          "3232",
+          "5355",
+          "8122"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "jta": {
+        "dx": 0,
+        "dy": 60
+      },
+      "flixbus-us": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "flixbus-us-kitsap-transit-kingstonferry",
     "endpoints": [
       {
@@ -3722,6 +4099,31 @@
         "agencyId": "lacrosse-mtu",
         "stationName": "Grand River Station",
         "stationId": "grand-river-station"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-ladot-torrance-transit-downtownlongbeach",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Long Beach Downtown Transit Gallery",
+        "feedStopIds": [
+          "260858b9-d592-474f-97c6-6dc9a5ea789a"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Long Beach Transit Mall",
+        "feedStopIds": [
+          "431168",
+          "448445"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Downtown Long Beach Station",
+        "stationId": "long-beach"
       }
     ]
   },
@@ -3824,23 +4226,6 @@
         "agencyId": "lorain-county-transit",
         "stationName": "Community Center",
         "stationId": "community-center"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-metro-north-whiteplains",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "White Plains",
-        "feedStopIds": [
-          "dbae4f78-c80e-47f9-b10e-b13c750fed8f"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "White Plains",
-        "stationId": "white-plains"
       }
     ]
   },
@@ -4170,6 +4555,23 @@
     ]
   },
   {
+    "id": "flixbus-us-rvtd-frontstreet",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Medford Front St Station",
+        "feedStopIds": [
+          "d531d931-d64b-4102-8b06-24dfde6419f5"
+        ]
+      },
+      {
+        "agencyId": "rvtd",
+        "stationName": "Front Street Station",
+        "stationId": "front-street"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-samtrans-sanfranciscotransbay",
     "endpoints": [
       {
@@ -4224,6 +4626,30 @@
         "agencyId": "shore-transit",
         "stationName": "UMES",
         "stationId": "umes"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-soltrans-vallejotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Vallejo Transit Center",
+        "feedStopIds": [
+          "f1c6978c-caba-4485-a80b-1fdd5d7e9d4a"
+        ]
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "Vallejo Transit Center",
+        "stationId": "vallejo-transit-center",
+        "feedStopIds": [
+          "311",
+          "312",
+          "477",
+          "575",
+          "576"
+        ]
       }
     ]
   },
@@ -4347,12 +4773,16 @@
       {
         "agencyId": "sunline-transit",
         "stationName": "Indio",
-        "stationId": "indio"
+        "stationId": "indio",
+        "feedStopIds": [
+          "11130187",
+          "11140338"
+        ]
       }
     ]
   },
   {
-    "id": "flixbus-us-sunline-transit-sanbernardinotransitcenter",
+    "id": "flixbus-us-sunline-transit-victor-valley-transit-sanbernardinotransitcenter",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -4365,8 +4795,23 @@
         "agencyId": "sunline-transit",
         "stationName": "San Bernardino Transit Center",
         "stationId": "san-bernardino"
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "sb-transit"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "sunline-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "victor-valley-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "flixbus-us-tank-covingtontransitcenter",
@@ -4382,23 +4827,6 @@
         "agencyId": "tank",
         "stationName": "Covington Transit Center",
         "stationId": "covington-transit-center"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-torrance-transit-downtownlongbeach",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Long Beach Downtown Transit Gallery",
-        "feedStopIds": [
-          "260858b9-d592-474f-97c6-6dc9a5ea789a"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Downtown Long Beach Station",
-        "stationId": "long-beach"
       }
     ]
   },

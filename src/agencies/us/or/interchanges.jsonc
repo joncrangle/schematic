@@ -24,6 +24,13 @@
         "feedStopIds": [
           "SLM"
         ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Salem Amtrak",
+        "feedStopIds": [
+          "d41b5013-e0c7-4572-8c22-e145c542b88f"
+        ]
       }
     ],
     "badgeOffsets": {

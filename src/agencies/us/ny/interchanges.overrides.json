@@ -1,6 +1,220 @@
 {
   "hubs": [
     {
+      "id": "bee-line-metro-north-mta-bus-fordhamroad",
+      "endpoints": [
+        {
+          "agencyId": "bee-line",
+          "stationName": "Fordham Road",
+          "stationId": "fordham-rd",
+          "feedStopIds": ["2427", "2428", "2429", "2437", "2438", "2640", "5152"]
+        },
+        { "agencyId": "metro-north", "stationName": "Fordham", "stationId": "fordham" },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "EAST FORDHAM RD/WEBSTER AV",
+          "feedStopIds": ["103999"]
+        }
+      ]
+    },
+    {
+      "id": "bee-line-mta-bus-mta-subway-28st",
+      "endpoints": [
+        { "agencyId": "bee-line", "stationName": "MADISON AVE @ 26TH ST", "feedStopIds": ["1962"] },
+        { "agencyId": "mta-bus", "stationName": "LEXINGTON AV/E 28 ST", "feedStopIds": ["402851"] },
+        { "agencyId": "mta-subway", "stationName": "28 St", "feedStopIds": ["633N", "633S"] }
+      ]
+    },
+    {
+      "id": "bee-line-mta-bus-mta-subway-33st",
+      "endpoints": [
+        { "agencyId": "bee-line", "stationName": "MADISON AVE @ 32ND ST", "feedStopIds": ["1963"] },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "E 34 ST/PARK AV",
+          "feedStopIds": ["401824", "401842", "450552", "450553"]
+        },
+        { "agencyId": "mta-subway", "stationName": "33 St", "feedStopIds": ["632N", "632S"] }
+      ]
+    },
+    {
+      "id": "bee-line-mta-bus-mta-subway-5av",
+      "endpoints": [
+        { "agencyId": "bee-line", "stationName": "5TH AVE @ 43RD ST", "feedStopIds": ["1944"] },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "W 42 ST/5 AV",
+          "feedStopIds": ["403257", "403465"]
+        },
+        { "agencyId": "mta-subway", "stationName": "5 Av", "feedStopIds": ["724N", "724S"] }
+      ]
+    },
+    {
+      "id": "bee-line-mta-bus-mta-subway-5av53st",
+      "endpoints": [
+        {
+          "agencyId": "bee-line",
+          "stationName": "MADISON AVE @ 54TH ST",
+          "feedStopIds": ["1943", "1966"]
+        },
+        { "agencyId": "mta-bus", "stationName": "5 AV/W 53 ST", "feedStopIds": ["400131"] },
+        { "agencyId": "mta-subway", "stationName": "5 Av/53 St", "feedStopIds": ["F12N", "F12S"] }
+      ]
+    },
+    {
+      "id": "bee-line-mta-bus-mta-subway-68sthuntercollege",
+      "endpoints": [
+        { "agencyId": "bee-line", "stationName": "MADISON AVE @ 69TH ST", "feedStopIds": ["2969"] },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "LEXINGTON AV/E 68 ST",
+          "feedStopIds": ["403422", "903105"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "68 St-Hunter College",
+          "feedStopIds": ["628N", "628S"]
+        }
+      ]
+    },
+    {
+      "id": "bee-line-mta-bus-mta-subway-allertonav",
+      "endpoints": [
+        {
+          "agencyId": "bee-line",
+          "stationName": "BOSTON RD @ HOLLAND AVE",
+          "feedStopIds": ["2376", "4409"]
+        },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "WHITE PLAINS RD/ALLERTON AV",
+          "feedStopIds": ["103302", "103330"]
+        },
+        { "agencyId": "mta-subway", "stationName": "Allerton Av", "feedStopIds": ["210N", "210S"] }
+      ]
+    },
+    {
+      "id": "bee-line-mta-bus-mta-subway-bedfordparkblvd",
+      "endpoints": [
+        {
+          "agencyId": "bee-line",
+          "stationName": "Bedford Park Blvd",
+          "stationId": "bedford-park",
+          "feedStopIds": ["2963", "697"]
+        },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "BEDFORD PARK BLVD/JEROME AV",
+          "feedStopIds": ["104085", "104087"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Bedford Park Blvd-Lehman College",
+          "feedStopIds": ["405N", "405S"]
+        }
+      ]
+    },
+    {
+      "id": "bee-line-mta-bus-mta-subway-lexingtonav63st",
+      "endpoints": [
+        { "agencyId": "bee-line", "stationName": "MADISON AVE @ 63RD ST", "feedStopIds": ["1967"] },
+        { "agencyId": "mta-bus", "stationName": "LEXINGTON AV/E 64 ST", "feedStopIds": ["405406"] },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Lexington Av/63 St",
+          "feedStopIds": ["B08N", "B08S"]
+        }
+      ]
+    },
+    {
+      "id": "bee-line-mta-bus-mta-subway-nereidav",
+      "endpoints": [
+        {
+          "agencyId": "bee-line",
+          "stationName": "WHITE PLAINS RD @ E 239TH ST",
+          "feedStopIds": ["1137", "1147", "1323", "1335", "1419", "1420"]
+        },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "WHITE PLAINS RD/NEREID AV",
+          "feedStopIds": ["102769", "103501"]
+        },
+        { "agencyId": "mta-subway", "stationName": "Nereid Av", "feedStopIds": ["204N", "204S"] }
+      ]
+    },
+    {
+      "id": "bee-line-mta-bus-mta-subway-pelhampark",
+      "endpoints": [
+        {
+          "agencyId": "bee-line",
+          "stationName": "BRUCKNER BLVD @ WESTCHESTER AVE",
+          "feedStopIds": ["1470"]
+        },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "WESTCHESTER AV/AMENDOLA PLAZA",
+          "feedStopIds": ["103578"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Pelham Bay Park",
+          "feedStopIds": ["601N", "601S"]
+        }
+      ]
+    },
+    {
+      "id": "bee-line-mta-bus-mta-subway-pelhampkwy",
+      "endpoints": [
+        {
+          "agencyId": "bee-line",
+          "stationName": "BOSTON RD @ PELHAM PKWY",
+          "feedStopIds": ["2375", "2404", "2433", "2642"]
+        },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "WHITE PLAINS RD/PELHAM PKWY",
+          "feedStopIds": ["101540", "103366", "902151"]
+        },
+        { "agencyId": "mta-subway", "stationName": "Pelham Pkwy", "feedStopIds": ["211N", "211S"] }
+      ]
+    },
+    {
+      "id": "bee-line-mta-bus-mta-subway-242ndstreet",
+      "endpoints": [
+        {
+          "agencyId": "bee-line",
+          "stationName": "242nd Street",
+          "stationId": "van-cortlandt-242-st",
+          "feedStopIds": ["140", "141", "39", "40"]
+        },
+        {
+          "agencyId": "mta-bus",
+          "stationName": "BROADWAY/W 242 ST",
+          "feedStopIds": ["100587", "100616"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Van Cortlandt Park-242 St",
+          "stationId": "van-cortlandt"
+        }
+      ]
+    },
+    {
+      "id": "mta-bus-mta-subway-bedfordparkblvd",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "GRAND CONCOURSE/BEDFORD PARK BLVD",
+          "feedStopIds": ["102971"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Bedford Park Blvd",
+          "feedStopIds": ["D03N", "D03S"]
+        }
+      ]
+    },
+    {
       "id": "mta-subway-nyc-ferry-st-george",
       "endpoints": [
         {

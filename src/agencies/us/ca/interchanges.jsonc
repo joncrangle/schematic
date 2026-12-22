@@ -722,6 +722,248 @@
     ]
   },
   {
+    "id": "clovis-transit-flixbus-us-fresno-area-express-shawcedar",
+    "endpoints": [
+      {
+        "agencyId": "clovis-transit",
+        "stationName": "Shaw & Cedar",
+        "stationId": "shaw-cedar",
+        "feedStopIds": [
+          "148251",
+          "148255"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Fresno State University (Shaw and Cedar)",
+        "feedStopIds": [
+          "455d6fcf-d3b1-4f97-801c-791cec5962b4"
+        ]
+      },
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "Shaw & Cedar",
+        "stationId": "shaw-and-cedar",
+        "feedStopIds": [
+          "10",
+          "13",
+          "1461",
+          "167",
+          "177",
+          "2280",
+          "827"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "fresno-area-express": {
+        "dx": -63.2,
+        "dy": -28
+      },
+      "clovis-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "clovis-transit-fresno-area-express-clovisashlan",
+    "endpoints": [
+      {
+        "agencyId": "clovis-transit",
+        "stationName": "Clovis & Ashlan",
+        "stationId": "clovis-ashlan",
+        "feedStopIds": [
+          "196465",
+          "196467",
+          "196468",
+          "196486"
+        ]
+      },
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "NW ASHLAN - RALPH",
+        "feedStopIds": [
+          "1799",
+          "196",
+          "209"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clovis-transit-fresno-area-express-cloviscommons",
+    "endpoints": [
+      {
+        "agencyId": "clovis-transit",
+        "stationName": "Clovis Commons",
+        "stationId": "clovis-commons",
+        "feedStopIds": [
+          "196422",
+          "196474"
+        ]
+      },
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "Herndon & Willow",
+        "stationId": "herndon-and-willow",
+        "feedStopIds": [
+          "2045",
+          "2407"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "clovis-transit": {
+        "dx": -51.65,
+        "dy": -28
+      },
+      "fresno-area-express": {
+        "dx": -61.2,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "clovis-transit-fresno-area-express-cloviscommunitycollege",
+    "endpoints": [
+      {
+        "agencyId": "clovis-transit",
+        "stationName": "International Ave & Willow Ave - Clovis Community College",
+        "feedStopIds": [
+          "196470"
+        ]
+      },
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "Clovis Community College",
+        "stationId": "clovis-community-college"
+      }
+    ]
+  },
+  {
+    "id": "clovis-transit-fresno-area-express-peachdakota",
+    "endpoints": [
+      {
+        "agencyId": "clovis-transit",
+        "stationName": "Peach & Dakota",
+        "stationId": "peach-dakota"
+      },
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "NE PEACH - DAKOTA",
+        "feedStopIds": [
+          "2293"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clovis-transit-fresno-area-express-shawmaple-139fa0ec8c09",
+    "endpoints": [
+      {
+        "agencyId": "clovis-transit",
+        "stationName": "Shaw Ave & Barton Ave EB",
+        "feedStopIds": [
+          "148253"
+        ]
+      },
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "Shaw & Maple",
+        "stationId": "shaw-and-maple"
+      }
+    ]
+  },
+  {
+    "id": "clovis-transit-fresno-area-express-shawmaple-67b81e2380d6",
+    "endpoints": [
+      {
+        "agencyId": "clovis-transit",
+        "stationName": "Shaw Ave & Maple Ave EB",
+        "feedStopIds": [
+          "148252"
+        ]
+      },
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "Shaw & Maple",
+        "stationId": "shaw-and-maple"
+      }
+    ]
+  },
+  {
+    "id": "clovis-transit-fresno-area-express-willowbehymer-52c625f9a6d3",
+    "endpoints": [
+      {
+        "agencyId": "clovis-transit",
+        "stationName": "Willow & Behymer",
+        "stationId": "willow-behymer"
+      },
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "SW Willow - Behymer",
+        "feedStopIds": [
+          "2402"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clovis-transit-fresno-area-express-willowbehymer-9209b5335967",
+    "endpoints": [
+      {
+        "agencyId": "clovis-transit",
+        "stationName": "Willow & Behymer",
+        "stationId": "willow-behymer"
+      },
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "NW Behymer - Willow",
+        "feedStopIds": [
+          "2412"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clovis-transit-fresno-area-express-willowshaw",
+    "endpoints": [
+      {
+        "agencyId": "clovis-transit",
+        "stationName": "Willow & Shaw",
+        "stationId": "willow-shaw",
+        "feedStopIds": [
+          "148265",
+          "148268",
+          "196437",
+          "196446",
+          "196458",
+          "196516"
+        ]
+      },
+      {
+        "agencyId": "fresno-area-express",
+        "stationName": "Willow & Shaw",
+        "stationId": "willow-and-shaw",
+        "feedStopIds": [
+          "11",
+          "2066"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "clovis-transit": {
+        "dx": 51.65,
+        "dy": -28
+      },
+      "fresno-area-express": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "culver-citybus-flixbus-us-sepulvedaexposition",
     "endpoints": [
       {
@@ -734,23 +976,6 @@
         "stationName": "Los Angeles (West LA - Expo/Sepulveda)",
         "feedStopIds": [
           "9a276b46-8e43-4ce0-9705-2c605c31f165"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "culver-citybus-ladot-centurycity",
-    "endpoints": [
-      {
-        "agencyId": "culver-citybus",
-        "stationName": "Century City",
-        "stationId": "century-city"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Century Park W and Constellation Blvd",
-        "feedStopIds": [
-          "3759622"
         ]
       }
     ]
@@ -880,6 +1105,66 @@
     ]
   },
   {
+    "id": "culver-citybus-ladot-santa-clarita-transit-centurycity",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Century City",
+        "stationId": "century-city"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Century Park W and Constellation Blvd",
+        "feedStopIds": [
+          "3759622"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Century Prk West & Solar Wy",
+        "feedStopIds": [
+          "920"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "culver-citybus-ladot-santa-clarita-transit-ucla-bruinbus-westwoodkinross",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Westwood Blvd/Weyburn Ave",
+        "feedStopIds": [
+          "613",
+          "617",
+          "711",
+          "713"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Westwood Blvd & Weyburn Ave (Northbound)",
+        "feedStopIds": [
+          "485182",
+          "485201"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Westwood Blvd & Weyburn Ave",
+        "feedStopIds": [
+          "29",
+          "32"
+        ]
+      },
+      {
+        "agencyId": "ucla-bruinbus",
+        "stationName": "Westwood/Kinross",
+        "stationId": "westwood-kinross"
+      }
+    ]
+  },
+  {
     "id": "culver-citybus-ladot-torrance-transit-laxmetrotransitcenter",
     "endpoints": [
       {
@@ -917,34 +1202,6 @@
         "dy": 0
       }
     }
-  },
-  {
-    "id": "culver-citybus-ladot-ucla-bruinbus-westwoodkinross",
-    "endpoints": [
-      {
-        "agencyId": "culver-citybus",
-        "stationName": "Westwood Blvd/Weyburn Ave",
-        "feedStopIds": [
-          "613",
-          "617",
-          "711",
-          "713"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Westwood Blvd & Weyburn Ave (Northbound)",
-        "feedStopIds": [
-          "485182",
-          "485201"
-        ]
-      },
-      {
-        "agencyId": "ucla-bruinbus",
-        "stationName": "Westwood/Kinross",
-        "stationId": "westwood-kinross"
-      }
-    ]
   },
   {
     "id": "culver-citybus-ladot-westwoodpico",
@@ -1046,46 +1303,6 @@
     ]
   },
   {
-    "id": "foothill-transit-ladot-centrallibrary",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Figueroa St and 5th St E",
-        "feedStopIds": [
-          "1185-a1",
-          "1185-a2",
-          "3162-a1",
-          "3162-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Central Library",
-        "stationId": "central-library"
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-ladot-cityhall",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Spring St and 1st St E",
-        "feedStopIds": [
-          "2474-a1",
-          "2474-a2",
-          "501-a1",
-          "501-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "City Hall",
-        "stationId": "civic-center"
-      }
-    ]
-  },
-  {
     "id": "foothill-transit-ladot-grandave1stst-831f3e53269d",
     "endpoints": [
       {
@@ -1093,24 +1310,6 @@
         "stationName": "Grand Ave and 2nd St W",
         "feedStopIds": [
           "1596-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Grand Ave & 1st St",
-        "stationId": "music-center"
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-ladot-grandave1stst-cb30619d12af",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "1st St and Hope St E",
-        "feedStopIds": [
-          "1745-a1",
-          "1745-a2"
         ]
       },
       {
@@ -1143,7 +1342,8 @@
     "endpoints": [
       {
         "agencyId": "foothill-transit",
-        "stationName": "Grand Ave and 9th St W",
+        "stationName": "Grand Ave & 9th St",
+        "stationId": "downtown-la",
         "feedStopIds": [
           "1602-a2",
           "1750-a1",
@@ -1155,9 +1355,15 @@
       },
       {
         "agencyId": "ladot",
-        "stationName": "Grand Ave & 9th St",
+        "stationName": "Olympic Blvd & Olive St (Westbound)",
         "feedStopIds": [
-          "469006"
+          "433927",
+          "4688102",
+          "4688122",
+          "468992",
+          "468993",
+          "469006",
+          "469007"
         ]
       }
     ]
@@ -1189,18 +1395,23 @@
     ]
   },
   {
-    "id": "foothill-transit-ladot-pasadena-transit-memorialpark",
+    "id": "foothill-transit-ladot-pasadena-transit-raymondavewalnutst",
     "endpoints": [
       {
         "agencyId": "foothill-transit",
-        "stationName": "Raymond Ave and Walnut St",
+        "stationName": "Raymond Ave & Walnut St",
+        "stationId": "pasadena",
         "feedStopIds": [
+          "1054-a2",
+          "1074-a2",
+          "15-a2",
+          "2238-a2",
           "2240-a2"
         ]
       },
       {
         "agencyId": "ladot",
-        "stationName": "Walnut St & Raymond Ave (Westbound)",
+        "stationName": "Walnut St & Fair Oaks Ave (Eastbound)",
         "feedStopIds": [
           "485133",
           "485144"
@@ -1209,12 +1420,122 @@
       {
         "agencyId": "pasadena-transit",
         "stationName": "Memorial Park Station",
-        "stationId": "memorial-park"
+        "stationId": "memorial-park",
+        "feedStopIds": [
+          "37",
+          "38",
+          "39",
+          "48",
+          "49",
+          "538",
+          "570",
+          "576",
+          "577",
+          "594",
+          "606",
+          "619",
+          "627",
+          "630",
+          "631",
+          "639",
+          "641",
+          "689"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "pasadena-transit": {
+        "dx": 74.9,
+        "dy": 28
+      },
+      "foothill-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "foothill-transit-ladot-santa-clarita-transit-centrallibrary",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Figueroa St and 5th St E",
+        "feedStopIds": [
+          "1185-a1",
+          "1185-a2",
+          "3162-a1",
+          "3162-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Central Library",
+        "stationId": "central-library"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Sth Figueroa St & West 5th St",
+        "feedStopIds": [
+          "923"
+        ]
       }
     ]
   },
   {
-    "id": "foothill-transit-ladot-torrance-transit-7thstmetrocenter",
+    "id": "foothill-transit-ladot-santa-clarita-transit-cityhall",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Spring St and 1st St E",
+        "feedStopIds": [
+          "2474-a1",
+          "2474-a2",
+          "501-a1",
+          "501-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "City Hall",
+        "stationId": "civic-center"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Nth Spring St & Sth Spring St",
+        "feedStopIds": [
+          "49"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-santa-clarita-transit-grandave1stst",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "1st St and Hope St E",
+        "feedStopIds": [
+          "1745-a1",
+          "1745-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 1st St",
+        "stationId": "music-center"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "West 1st St & Sth Hope St",
+        "feedStopIds": [
+          "45",
+          "903"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-santa-clarita-transit-torrance-transit-7thstmetrocenter",
     "endpoints": [
       {
         "agencyId": "foothill-transit",
@@ -1234,6 +1555,7 @@
           "422300",
           "424005",
           "424395",
+          "424400",
           "426258",
           "427735",
           "427738",
@@ -1241,10 +1563,9 @@
           "4667732",
           "4668079",
           "468995",
-          "468996",
+          "469005",
           "485259",
           "485264",
-          "485265",
           "486194",
           "486203",
           "4896692",
@@ -1252,11 +1573,20 @@
           "4896830",
           "4896846",
           "4896854",
-          "4896894",
           "6723392",
-          "6723393",
           "6723468",
           "6723469"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "West 7th Street & South Hope Street",
+        "feedStopIds": [
+          "855",
+          "872",
+          "894",
+          "900",
+          "958"
         ]
       },
       {
@@ -1279,6 +1609,109 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "foothill-transit-ladot-santa-clarita-transit-torrance-transit-centrallibrary",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "6th St and Hope St W",
+        "feedStopIds": [
+          "1193-a1",
+          "1193-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Central Library",
+        "stationId": "central-library"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Sth Flower St & West 5th St",
+        "feedStopIds": [
+          "831"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "6th St at Flower St",
+        "feedStopIds": [
+          "876"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-santa-clarita-transit-torrance-transit-cityhall",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Spring St and 1st St W",
+        "feedStopIds": [
+          "2475-a1",
+          "2475-a2",
+          "3015-a1",
+          "3015-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "City Hall",
+        "stationId": "civic-center"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Nth Spring St & West Temple St",
+        "feedStopIds": [
+          "846"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Spring St at 1st St",
+        "feedStopIds": [
+          "390"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-santa-clarita-transit-torrance-transit-grandave1stst",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "1st St and Hill St W",
+        "feedStopIds": [
+          "3169-a1",
+          "3169-a2",
+          "507-a1",
+          "507-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 1st St",
+        "stationId": "music-center"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "West 1st St & Sth Hill St",
+        "feedStopIds": [
+          "47",
+          "48"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "1st St at Hill St",
+        "feedStopIds": [
+          "382",
+          "383",
+          "391"
+        ]
+      }
+    ]
   },
   {
     "id": "foothill-transit-ladot-torrance-transit-centrallibrary-6d809ade6dea",
@@ -1324,58 +1757,6 @@
         "stationName": "Olive St at 5th St",
         "feedStopIds": [
           "381"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-ladot-torrance-transit-centrallibrary-d99f2d3cfeb6",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "6th St and Hope St W",
-        "feedStopIds": [
-          "1193-a1",
-          "1193-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Central Library",
-        "stationId": "central-library"
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "6th St at Flower St",
-        "feedStopIds": [
-          "876"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-ladot-torrance-transit-cityhall",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Spring St and 1st St W",
-        "feedStopIds": [
-          "2475-a1",
-          "2475-a2",
-          "3015-a1",
-          "3015-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "City Hall",
-        "stationId": "civic-center"
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Spring St at 1st St",
-        "feedStopIds": [
-          "390"
         ]
       }
     ]
@@ -1433,54 +1814,6 @@
     ]
   },
   {
-    "id": "foothill-transit-ladot-torrance-transit-grandave1stst",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "1st St and Hill St W",
-        "feedStopIds": [
-          "3169-a1",
-          "3169-a2",
-          "507-a1",
-          "507-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Grand Ave & 1st St",
-        "stationId": "music-center"
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "1st St at Hill St",
-        "feedStopIds": [
-          "382",
-          "383",
-          "391"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-pasadena-transit-greenarroyopkwy",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Green St and Raymond Ave E",
-        "feedStopIds": [
-          "1054-a2",
-          "1074-a2",
-          "15-a2"
-        ]
-      },
-      {
-        "agencyId": "pasadena-transit",
-        "stationName": "Green & Arroyo Pkwy",
-        "stationId": "green-arroyo"
-      }
-    ]
-  },
-  {
     "id": "foothill-transit-pasadena-transit-lakecolorado",
     "endpoints": [
       {
@@ -1494,23 +1827,6 @@
         "agencyId": "pasadena-transit",
         "stationName": "Lake & Colorado",
         "stationId": "lake-colorado"
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-pasadena-transit-memorialpark",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Raymond Ave and Union St W",
-        "feedStopIds": [
-          "2238-a2"
-        ]
-      },
-      {
-        "agencyId": "pasadena-transit",
-        "stationName": "Memorial Park Station",
-        "stationId": "memorial-park"
       }
     ]
   },
@@ -1529,41 +1845,6 @@
         "agencyId": "pasadena-transit",
         "stationName": "Sierra Madre Villa Station",
         "stationId": "sierra-madre-villa"
-      }
-    ]
-  },
-  {
-    "id": "ladot-torrance-transit-grandave23rdst",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "Grand Ave & 23rd St",
-        "stationId": "grand-23rd"
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Flower St at 23rd St",
-        "feedStopIds": [
-          "875"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ladot-torrance-transit-uscexpositionpark",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "USC Exposition Park",
-        "stationId": "usc"
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Harbor Transitway at 37th St/USC",
-        "feedStopIds": [
-          "374",
-          "400"
-        ]
       }
     ]
   },
@@ -1587,6 +1868,26 @@
         "agencyId": "pasadena-transit",
         "stationName": "Highland Park",
         "stationId": "highland-park"
+      }
+    ]
+  },
+  {
+    "id": "ladot-pasadena-transit-lakecolorado",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Lake Ave & Colorado Blvd (Southbound)",
+        "feedStopIds": [
+          "485136",
+          "485140",
+          "485141",
+          "511196"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "Lake & Colorado",
+        "stationId": "lake-colorado"
       }
     ]
   },
@@ -1650,6 +1951,110 @@
     ]
   },
   {
+    "id": "ladot-santa-clarita-transit-7thstspringst",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "7th St & Spring St",
+        "stationId": "historic-core",
+        "feedStopIds": [
+          "428855",
+          "428856",
+          "433635",
+          "433911",
+          "433930",
+          "4688123",
+          "485113",
+          "6715819",
+          "6715820",
+          "6715821",
+          "6715963",
+          "6715992",
+          "6715993",
+          "6723385",
+          "6723387",
+          "6723388",
+          "6723390",
+          "6723472",
+          "6723474",
+          "6723476"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "West 7th St & Sth Broadway",
+        "feedStopIds": [
+          "829",
+          "830",
+          "893"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-santa-clarita-transit-cityhall",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "City Hall",
+        "stationId": "civic-center"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Nth Main St & Sth Main St",
+        "feedStopIds": [
+          "802"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-santa-clarita-transit-torrance-transit-chinatown",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Chinatown",
+        "stationId": "chinatown",
+        "feedStopIds": [
+          "305756",
+          "305757",
+          "305759",
+          "4896806",
+          "4896807",
+          "4896808",
+          "4896809",
+          "4896810",
+          "4896811",
+          "4896813",
+          "4896829"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Nth Alameda St & West College St",
+        "feedStopIds": [
+          "59",
+          "60"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Main & Alpine",
+        "stationId": "main-alpine"
+      }
+    ],
+    "badgeOffsets": {
+      "ladot": {
+        "dx": 0,
+        "dy": -28
+      },
+      "torrance-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "ladot-torrance-transit-aviationimperial-29bf79e79c1c",
     "endpoints": [
       {
@@ -1703,38 +2108,38 @@
     ]
   },
   {
-    "id": "ladot-torrance-transit-chinatown",
+    "id": "ladot-torrance-transit-cityhall",
     "endpoints": [
       {
         "agencyId": "ladot",
-        "stationName": "Chinatown",
-        "stationId": "chinatown",
-        "feedStopIds": [
-          "305756",
-          "305757",
-          "305759",
-          "4896806",
-          "4896811",
-          "4896813",
-          "4896829"
-        ]
+        "stationName": "City Hall",
+        "stationId": "civic-center"
       },
       {
         "agencyId": "torrance-transit",
-        "stationName": "Main & Alpine",
-        "stationId": "main-alpine"
+        "stationName": "Spring St at 1st St",
+        "feedStopIds": [
+          "384"
+        ]
       }
-    ],
-    "badgeOffsets": {
-      "ladot": {
-        "dx": 0,
-        "dy": -28
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-grandave23rdst",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 23rd St",
+        "stationId": "grand-23rd"
       },
-      "torrance-transit": {
-        "dx": 0,
-        "dy": -28
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Flower St at 23rd St",
+        "feedStopIds": [
+          "875"
+        ]
       }
-    }
+    ]
   },
   {
     "id": "ladot-torrance-transit-harborfreeway",
@@ -1894,6 +2299,24 @@
         "agencyId": "torrance-transit",
         "stationName": "Torrance & Broadway",
         "stationId": "torrance-broadway"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-uscexpositionpark",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "USC Exposition Park",
+        "stationId": "usc"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Harbor Transitway at 37th St/USC",
+        "feedStopIds": [
+          "374",
+          "400"
+        ]
       }
     ]
   },
@@ -2472,23 +2895,6 @@
         "agencyId": "victor-valley-transit",
         "stationName": "Cal State San Bernardino",
         "stationId": "csusb"
-      }
-    ]
-  },
-  {
-    "id": "sunline-transit-victor-valley-transit-sanbernardinotransitcenter",
-    "endpoints": [
-      {
-        "agencyId": "sunline-transit",
-        "stationName": "San Bernardino Transit Center",
-        "stationId": "san-bernardino"
-      },
-      {
-        "agencyId": "victor-valley-transit",
-        "stationName": "SB Transit Center",
-        "feedStopIds": [
-          "3123082"
-        ]
       }
     ]
   }
