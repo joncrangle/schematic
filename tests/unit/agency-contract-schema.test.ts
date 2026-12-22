@@ -254,6 +254,7 @@ describe("agency contract schemas", () => {
       option: "retireWhileFailed without partialOnFailure",
       change: { partialOnFailure: undefined },
     },
+    { option: "a time zone its parser ignores", change: { timeZone: "America/New_York" } },
   ])("rejects a web source declaring $option", ({ change }) => {
     expect(() =>
       Schema.decodeUnknownSync(AlertSourceSchema)({ ...supplementaryPage, ...change }),
@@ -273,10 +274,16 @@ describe("agency contract schemas", () => {
     },
     routeNames: { "4": ["Route 4"] },
     publisherRouteIds: ["4"],
+    timeZone: "America/Los_Angeles",
   };
 
   it("rejects fixed publisher routes on a source that claims complete coverage", () => {
-    const { noticeBlocks: _blocks, routeNames: _names, ...page } = noticeBlocksPage;
+    const {
+      noticeBlocks: _blocks,
+      routeNames: _names,
+      timeZone: _zone,
+      ...page
+    } = noticeBlocksPage;
     const source = { ...page, parser: "drupal-alert-list" as const };
     expect(() => Schema.decodeUnknownSync(AlertSourceSchema)(source)).not.toThrow();
     expect(() =>
@@ -292,6 +299,7 @@ describe("agency contract schemas", () => {
     { option: "no selectors", change: { noticeBlocks: undefined } },
     { option: "complete coverage", change: { coverage: undefined } },
     { option: "route labels it cannot map", change: { routeNames: undefined } },
+    { option: "an unknown time zone", change: { timeZone: "Coast/Elm" } },
     { option: "a compound selector", change: { noticeBlocks: { block: "div .card" } } },
     { option: "selectors for another parser", change: { parser: "heading-service-notices" } },
   ])("rejects a notice block source declaring $option", ({ change }) => {

@@ -1,5 +1,6 @@
 //! Twin of `noticeBlocksParser.ts` for repeated notice blocks named by selector.
 use super::news_flash_notices::{is_complete, rfc3339};
+use super::stated_days::stated_days;
 use super::strip_html::{collapse_line, strip_html};
 use crate::agencies::ScrapeOutcome;
 use crate::util::zone::Zone;
@@ -68,6 +69,9 @@ static BLOCK_START: LazyLock<Regex> = LazyLock::new(|| {
 });
 static MORE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i) ?(?-u:\b)(?:learn|read) more ?\.?$").unwrap());
+
+/// The icon text of an expand and collapse control, which says nothing about the notice.
+static TOGGLE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\+ ?[-−–—]$").unwrap());
 
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -419,6 +423,10 @@ pub fn decode(
         if (lines.is_empty() && !has_media) || says_empty(block) {
             continue;
         }
+        let lines: Vec<&str> = lines
+            .into_iter()
+            .filter(|line| !TOGGLE.is_match(line))
+            .collect();
         let headings = match &blocks.title {
             Some(selector) => matching(block, selector),
             None => find(block, |element| {
@@ -461,17 +469,18 @@ pub fn decode(
         let body_lines: Vec<&str> = body
             .iter()
             .flat_map(|text| text.split('\n'))
-            .filter(|line| !line.is_empty())
+            .filter(|line| !line.is_empty() && !TOGGLE.is_match(line))
             .collect();
-        let mut description: Vec<String> = if body_lines.is_empty() {
+        let wording = if body_lines.is_empty() {
             &lines
         } else {
             &body_lines
-        }
-        .iter()
-        .filter(|line| **line != title)
-        .map(|line| (*line).to_owned())
-        .collect();
+        };
+        let mut description: Vec<String> = wording
+            .iter()
+            .filter(|line| **line != title)
+            .map(|line| (*line).to_owned())
+            .collect();
         let mut links: Vec<String> = Vec::new();
         for anchor in find(block, |element| element.value().name() == "a") {
             let is_route = labels.iter().any(|label| label.id() == anchor.id());
@@ -506,6 +515,22 @@ pub fn decode(
         }
         if times.starts_at == 0 {
             times.starts_at = single_day(&title, &lines, zone).unwrap_or(0);
+        }
+        // A publication date only stands in for a period the notice does not state.
+        if times.starts_at == times.published_at.unwrap_or(0) && times.ends_at.is_none() {
+            let stated: Vec<&str> = wording
+                .iter()
+                .copied()
+                .filter(|line| !PUBLISHED.is_match(line))
+                .collect();
+            let days = stated_days(&title, &stated, times.published_at.unwrap_or(now), zone);
+            if let Some((first, last)) = days
+                && let Some(start) = local(first, 0, 0, zone)
+                && let Some(end) = last.succ_opt().and_then(|day| local(day, 0, 0, zone))
+            {
+                times.starts_at = start;
+                times.ends_at = Some(end);
+            }
         }
         let archived = blocks
             .archive_after_minutes
@@ -581,7 +606,11 @@ mod tests {
                 contract["timeZone"].as_str().unwrap().parse().unwrap(),
                 &blocks,
                 &route_names,
-                contract["now"].as_i64().unwrap(),
+                entry
+                    .get("now")
+                    .unwrap_or(&contract["now"])
+                    .as_i64()
+                    .unwrap(),
             );
             if entry["error"] == true {
                 assert!(result.is_err(), "{}", entry["name"]);

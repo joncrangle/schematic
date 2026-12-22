@@ -358,6 +358,212 @@
       },
       "html": "<!doctype html><html><head><title>Board</title></head><body><main><div class=\"none\"><h3>There are no current alerts for Elm.</h3></div></main></body></html>",
       "error": true
+    },
+    {
+      "name": "gives a notice the one day or range its wording agrees on, across New Year, and drops the text of an expand control",
+      "now": 1797958800000,
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><div class=\"card\"><h2>Holiday alert for Elm and Oak - December 23–25, 2026</h2><p>From Wednesday, December 23, through Friday, December 25, high tides could affect the tracks. As a precaution, train service will be suspended.</p><p>From the north — Transfer at Elm to continue your trip. Riders may board if seats are available.</p><p>Oak Pier</p><p>This station will have no train or bus service December 23–25.</p></div><div class=\"card\"><h2>Full Line Closure - January 9-10, 2027</h2><p>There will be no train service. Bay buses will continue to operate. Please make other travel arrangements.</p></div><div class=\"card\"><h2>Holiday: No service on Christmas Day</h2><p>+-</p><p>Sample Transit will not be operating on Friday, December 25, in observance of Christmas Day. Bay buses on Route 1X will also not be operating on Friday, December 25.</p></div><div class=\"card\"><h2>Holiday: No service on New Year’s Day</h2><p>+ -</p><p>Sample Transit will not be operating on Friday, January 1, in observance of New Year’s Day. Bay buses on Route 1X will also not be operating on Friday, January 1.</p></div><div class=\"card\"><h2>Station closure</h2><p>Elm station will be closed from Dec. 30 to Jan. 2.</p></div><div class=\"card\"><h2>No trains December 24 and 25</h2><p>Service will resume on Saturday, December 26.</p></div><div class=\"card\"><h2>Multiple stops closed 12/14/26 - 12/24/26</h2><p>Riders are advised to use Oak.</p></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#holiday-alert-for-elm-and-oak-december-23-25-2026",
+          "title": "Holiday alert for Elm and Oak - December 23–25, 2026",
+          "description": "From Wednesday, December 23, through Friday, December 25, high tides could affect the tracks. As a precaution, train service will be suspended.\nFrom the north — Transfer at Elm to continue your trip. Riders may board if seats are available.\nOak Pier\nThis station will have no train or bus service December 23–25.\n[Details](https://example.test/notices)",
+          "startsAt": 1798002000000,
+          "endsAt": 1798261200000
+        },
+        {
+          "id": "https://example.test/notices#full-line-closure-january-9-10-2027",
+          "title": "Full Line Closure - January 9-10, 2027",
+          "description": "There will be no train service. Bay buses will continue to operate. Please make other travel arrangements.\n[Details](https://example.test/notices)",
+          "startsAt": 1799470800000,
+          "endsAt": 1799643600000
+        },
+        {
+          "id": "https://example.test/notices#holiday-no-service-on-christmas-day",
+          "title": "Holiday: No service on Christmas Day",
+          "description": "Sample Transit will not be operating on Friday, December 25, in observance of Christmas Day. Bay buses on Route 1X will also not be operating on Friday, December 25.\n[Details](https://example.test/notices)",
+          "startsAt": 1798174800000,
+          "endsAt": 1798261200000
+        },
+        {
+          "id": "https://example.test/notices#holiday-no-service-on-new-year-s-day",
+          "title": "Holiday: No service on New Year’s Day",
+          "description": "Sample Transit will not be operating on Friday, January 1, in observance of New Year’s Day. Bay buses on Route 1X will also not be operating on Friday, January 1.\n[Details](https://example.test/notices)",
+          "startsAt": 1798779600000,
+          "endsAt": 1798866000000
+        },
+        {
+          "id": "https://example.test/notices#station-closure",
+          "title": "Station closure",
+          "description": "Elm station will be closed from Dec. 30 to Jan. 2.\n[Details](https://example.test/notices)",
+          "startsAt": 1798606800000,
+          "endsAt": 1798952400000
+        },
+        {
+          "id": "https://example.test/notices#no-trains-december-24-and-25",
+          "title": "No trains December 24 and 25",
+          "description": "Service will resume on Saturday, December 26.\n[Details](https://example.test/notices)",
+          "startsAt": 1798088400000,
+          "endsAt": 1798261200000
+        },
+        {
+          "id": "https://example.test/notices#multiple-stops-closed-12-14-26-12-24-26",
+          "title": "Multiple stops closed 12/14/26 - 12/24/26",
+          "description": "Riders are advised to use Oak.\n[Details](https://example.test/notices)",
+          "startsAt": 1797224400000,
+          "endsAt": 1798174800000
+        }
+      ]
+    },
+    {
+      "name": "leaves a notice open when its dates are partial, several, unlikely or not when service changes, or it states another change",
+      "now": 1797958800000,
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><div class=\"card\"><h2>No service December 24 and 26</h2></div><div class=\"card\"><h2>No service December 24</h2><p>No service December 26.</p></div><div class=\"card\"><h2>No service December 25</h2><p>Elm station is closed.</p></div><div class=\"card\"><h2>No service December 25</h2><p>Expect delays at Elm.</p></div><div class=\"card\"><h2>Elevator outage</h2><p>Trains will not run on December 25.</p></div><div class=\"card\"><h2>Trains running late, no service December 25</h2></div><div class=\"card\"><h2>Route change</h2><p>Route 4 will use Oak Street. Trains will not run on December 25.</p></div><div class=\"card\"><h2>Trains will not run beginning December 25</h2></div><div class=\"card\"><h2>Trains will not run through December 25</h2></div><div class=\"card\"><h2>Trains will not run December 25</h2><p>Service will be reduced until further notice.</p></div><div class=\"card\"><h2>No trains December 25 from 10 pm to 5 am</h2></div><div class=\"card\"><h2>No trains Saturday, December 25</h2></div><div class=\"card\"><h2>No trains October 19-December 2026</h2></div><div class=\"card\"><h2>No service January 9, 2026</h2></div><div class=\"card\"><h2>No service June 25</h2></div><div class=\"card\"><h2>No service February 30</h2></div><div class=\"card\"><h2>Bus stop moves 1/2 mile north</h2></div><div class=\"card\"><h2>December 25, 2026</h2><p>No trains.</p></div><div class=\"card\"><h2>Service change comments due December 28</h2></div><div class=\"card\"><h2>Train tickets on sale December 28</h2></div><div class=\"card\"><h2>Service resumes December 28</h2></div><div class=\"card\"><h2>No service December 25</h2><p>Service will resume January 4.</p></div><div class=\"card\"><h2>Holiday closure</h2><p>Trains will not run Christmas Day.</p></div><div class=\"card\"><h2>No service Christmas Eve</h2><p>Trains will not run December 25.</p></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#no-service-december-24-and-26",
+          "title": "No service December 24 and 26",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-service-december-24",
+          "title": "No service December 24",
+          "description": "No service December 26.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-service-december-25-3",
+          "title": "No service December 25",
+          "description": "Elm station is closed.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-service-december-25-2",
+          "title": "No service December 25",
+          "description": "Expect delays at Elm.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#elevator-outage",
+          "title": "Elevator outage",
+          "description": "Trains will not run on December 25.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#trains-running-late-no-service-december-25",
+          "title": "Trains running late, no service December 25",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#route-change",
+          "title": "Route change",
+          "description": "Route 4 will use Oak Street. Trains will not run on December 25.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#trains-will-not-run-beginning-december-25",
+          "title": "Trains will not run beginning December 25",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#trains-will-not-run-through-december-25",
+          "title": "Trains will not run through December 25",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#trains-will-not-run-december-25",
+          "title": "Trains will not run December 25",
+          "description": "Service will be reduced until further notice.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-trains-december-25-from-10-pm-to-5-am",
+          "title": "No trains December 25 from 10 pm to 5 am",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-trains-saturday-december-25",
+          "title": "No trains Saturday, December 25",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-trains-october-19-december-2026",
+          "title": "No trains October 19-December 2026",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-service-january-9-2026",
+          "title": "No service January 9, 2026",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-service-june-25",
+          "title": "No service June 25",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-service-february-30",
+          "title": "No service February 30",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#bus-stop-moves-1-2-mile-north",
+          "title": "Bus stop moves 1/2 mile north",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#december-25-2026",
+          "title": "December 25, 2026",
+          "description": "No trains.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#service-change-comments-due-december-28",
+          "title": "Service change comments due December 28",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#train-tickets-on-sale-december-28",
+          "title": "Train tickets on sale December 28",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#service-resumes-december-28",
+          "title": "Service resumes December 28",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-service-december-25",
+          "title": "No service December 25",
+          "description": "Service will resume January 4.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#holiday-closure",
+          "title": "Holiday closure",
+          "description": "Trains will not run Christmas Day.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-service-christmas-eve",
+          "title": "No service Christmas Eve",
+          "description": "Trains will not run December 25.\n[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
+      "name": "reads a stated day in place of the publication date, in the year nearest to it",
+      "now": 1811851200000,
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><div class=\"card\"><h2>Elm stops</h2><p>Published: Oct 14, 2026</p><p>The stops will be closed on October 15 due to construction.</p></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#elm-stops",
+          "title": "Elm stops",
+          "description": "Published: Oct 14, 2026\nThe stops will be closed on October 15 due to construction.\n[Details](https://example.test/notices)",
+          "startsAt": 1792036800000,
+          "endsAt": 1792123200000
+        }
+      ]
     }
   ]
 }

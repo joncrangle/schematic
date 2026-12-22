@@ -1,7 +1,9 @@
 import { parse, type DefaultTreeAdapterTypes } from "parse5";
 import { plainText } from "./stripHtml";
 import { parseWallClock } from "./wallClock";
+import { statedDays } from "./statedDays";
 import { COMPLETE_PAGE } from "./newsFlashNoticesParser";
+import { DAY } from "~/domain/alerts/publishedImpactPeriod";
 import type { DecodedFeed, GenericAlert } from "./gtfsRealtimeDecoder";
 
 type Node = DefaultTreeAdapterTypes.Node;
@@ -43,6 +45,8 @@ const OTHER_TIME =
   /\b(?:through|thru|until|till|since|start(?:s|ed|ing)?|beg[ai]n(?:s|ning)?|continu(?:e|es|ing)|ongoing|current(?:ly)?|now|today|tonight|tomorrow|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? *[0-9])/i;
 const FRAGMENT_END = /<\/[a-z][a-z0-9]*\s*>\s*$/i;
 const MORE = / ?\b(?:learn|read) more ?\.?$/i;
+/** The icon text of an expand and collapse control, which says nothing about the notice. */
+const TOGGLE = /^\+ ?[-−–—]$/;
 const TITLE_LIMIT = 120;
 
 function find(node: Node, test: (element: Element) => boolean, found: Element[] = []): Element[] {
@@ -109,6 +113,17 @@ function local(
   } catch {
     return undefined;
   }
+}
+
+/** Local midnight on a calendar day given as UTC midnight. */
+function midnight(day: number, timeZone: string): number | undefined {
+  const date = new Date(day);
+  return local(
+    String(date.getUTCFullYear()),
+    date.getUTCMonth() + 1,
+    String(date.getUTCDate()),
+    timeZone,
+  );
 }
 
 type Period = { startsAt: number; endsAt?: number; publishedAt?: number };
@@ -229,9 +244,10 @@ export function decodeNoticeBlocks(
   const alerts = new Map<string, GenericAlert>();
   // Numbering repeated titles from the bottom keeps the older notices' IDs.
   for (const block of [...matched].filter((entry) => !nested.has(entry)).reverse()) {
-    const lines = plainText(block).split("\n").filter(Boolean);
-    if (!lines.length && !find(block, (node) => MEDIA.has(node.tagName)).length) continue;
+    const text = plainText(block).split("\n").filter(Boolean);
+    if (!text.length && !find(block, (node) => MEDIA.has(node.tagName)).length) continue;
     if (saysEmpty(block)) continue;
+    const lines = text.filter((line) => !TOGGLE.test(line));
     const heading = find(block, isTitle ?? ((node) => /^h[1-6]$/.test(node.tagName)))
       .map(plain)
       .find(Boolean);
@@ -251,8 +267,11 @@ export function decodeNoticeBlocks(
       return link ? [`[${label === title || !label ? "Details" : label}](${link})`] : [];
     });
     const bodyLines = isBody
-      ? find(block, isBody).flatMap((entry) => plainText(entry).split("\n").filter(Boolean))
+      ? find(block, isBody)
+          .flatMap((entry) => plainText(entry).split("\n"))
+          .filter((line) => line && !TOGGLE.test(line))
       : [];
+    const wording = bodyLines.length ? bodyLines : lines;
     const times = period(lines, timeZone, now);
     const [from, until] = stated ? [Number(stated[1]) * 1000, Number(stated[2]) * 1000] : [0, 0];
     if (until > from && times.startsAt === 0 && times.endsAt === undefined) {
@@ -260,6 +279,15 @@ export function decodeNoticeBlocks(
       times.endsAt = until;
     }
     if (times.startsAt === 0) times.startsAt = singleDay(title, lines, timeZone) ?? 0;
+    // A publication date only stands in for a period the notice does not state.
+    if (times.startsAt === (times.publishedAt ?? 0) && times.endsAt === undefined) {
+      const stated = wording.filter((line) => !PUBLISHED.test(line));
+      const days = statedDays(title, stated, times.publishedAt ?? now, timeZone);
+      const startsAt = days && midnight(days.first, timeZone);
+      const endsAt = days && midnight(days.last + DAY, timeZone);
+      if (startsAt !== undefined && endsAt !== undefined)
+        Object.assign(times, { startsAt, endsAt });
+    }
     const archived =
       blocks.archiveAfterMinutes !== undefined &&
       times.publishedAt !== undefined &&
@@ -276,7 +304,7 @@ export function decodeNoticeBlocks(
       id,
       title,
       description: [
-        ...(bodyLines.length ? bodyLines : lines).filter((line) => line !== title),
+        ...wording.filter((line) => line !== title),
         ...(links.length ? new Set(links) : [`[Details](${source})`]),
       ].join("\n"),
       effect: "UNKNOWN_EFFECT",
