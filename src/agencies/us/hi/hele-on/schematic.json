@@ -1,0 +1,728 @@
+{
+  "viewBoxWidth": 1150,
+  "viewBoxHeight": 980,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Hilo / Kona via Hāmākua",
+      "color": "#FFCC99",
+      "points": [
+        {
+          "x": 240,
+          "y": 580
+        },
+        {
+          "x": 480,
+          "y": 340
+        },
+        {
+          "x": 480,
+          "y": 220
+        },
+        {
+          "x": 700,
+          "y": 220
+        },
+        {
+          "x": 900,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "75",
+      "name": "North Kohala / Kona",
+      "color": "#C2D69B",
+      "points": [
+        {
+          "x": 360,
+          "y": 100
+        },
+        {
+          "x": 480,
+          "y": 220
+        },
+        {
+          "x": 240,
+          "y": 460
+        },
+        {
+          "x": 240,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "204",
+      "name": "South Kona / Captain Cook",
+      "color": "#993366",
+      "points": [
+        {
+          "x": 240,
+          "y": 580
+        },
+        {
+          "x": 240,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "201",
+      "name": "Aliʻi Drive",
+      "color": "#FF00FF",
+      "points": [
+        {
+          "x": 240,
+          "y": 580
+        },
+        {
+          "x": 200,
+          "y": 620
+        },
+        {
+          "x": 200,
+          "y": 680
+        },
+        {
+          "x": 240,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Hilo / Ocean View",
+      "color": "#E36C09",
+      "points": [
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 680
+        },
+        {
+          "x": 860,
+          "y": 680
+        },
+        {
+          "x": 780,
+          "y": 760
+        },
+        {
+          "x": 780,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 860
+        },
+        {
+          "x": 680,
+          "y": 900
+        },
+        {
+          "x": 580,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Red Line: Hilo / Volcano",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 680
+        },
+        {
+          "x": 780,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Hilo / Pāhoa",
+      "color": "#548DD4",
+      "points": [
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 940,
+          "y": 460
+        },
+        {
+          "x": 940,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 680
+        },
+        {
+          "x": 1020,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "101",
+      "name": "Keaukaha",
+      "color": "#CCC0D9",
+      "points": [
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 940,
+          "y": 380
+        },
+        {
+          "x": 1000,
+          "y": 380
+        },
+        {
+          "x": 1040,
+          "y": 420
+        },
+        {
+          "x": 1000,
+          "y": 460
+        },
+        {
+          "x": 940,
+          "y": 460
+        },
+        {
+          "x": 900,
+          "y": 420
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mooheau",
+      "name": "Moʻoheau Bus Terminal",
+      "x": 900,
+      "y": 420,
+      "lines": ["1", "10", "11", "40", "101"],
+      "label": {
+        "x": 875,
+        "y": 428,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hilo-airport",
+      "name": "Hilo Airport",
+      "x": 1040,
+      "y": 420,
+      "lines": ["101"],
+      "label": {
+        "x": 1060,
+        "y": 465,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "uh-hilo",
+      "name": "UH Hilo",
+      "x": 900,
+      "y": 520,
+      "lines": ["10", "11"],
+      "label": {
+        "x": 875,
+        "y": 525,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "prince-kuhio-plaza",
+      "name": "Prince Kūhiō Plaza",
+      "x": 900,
+      "y": 600,
+      "lines": ["10", "11", "40"],
+      "label": {
+        "x": 875,
+        "y": 605,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "keaau",
+      "name": "Keaʻau",
+      "x": 900,
+      "y": 680,
+      "lines": ["10", "11", "40"],
+      "label": {
+        "x": 925,
+        "y": 685,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "puna-kai",
+      "name": "Pāhoa (Puna Kai)",
+      "x": 1020,
+      "y": 800,
+      "lines": ["40"],
+      "label": {
+        "x": 1020,
+        "y": 835,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "volcano",
+      "name": "Volcano Visitor Center",
+      "x": 780,
+      "y": 800,
+      "lines": ["10", "11"],
+      "label": {
+        "x": 755,
+        "y": 795,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pahala",
+      "name": "Pāhala",
+      "x": 720,
+      "y": 860,
+      "lines": ["10"],
+      "label": {
+        "x": 745,
+        "y": 872,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ocean-view",
+      "name": "Ocean View Park & Ride",
+      "x": 580,
+      "y": 900,
+      "lines": ["10"],
+      "label": {
+        "x": 580,
+        "y": 935,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "honokaa",
+      "name": "Honokaʻa",
+      "x": 640,
+      "y": 220,
+      "lines": ["1"],
+      "label": {
+        "x": 640,
+        "y": 190,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "waimea",
+      "name": "Waimea",
+      "x": 480,
+      "y": 220,
+      "lines": ["1", "75"],
+      "label": {
+        "x": 455,
+        "y": 220,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kapaau",
+      "name": "Kapaʻau",
+      "x": 360,
+      "y": 100,
+      "lines": ["75"],
+      "label": {
+        "x": 385,
+        "y": 105,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "waikoloa",
+      "name": "Waikōloa Beach Resort",
+      "x": 360,
+      "y": 340,
+      "lines": ["75"],
+      "label": {
+        "x": 335,
+        "y": 338,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kona-airport",
+      "name": "Kona Airport",
+      "x": 240,
+      "y": 460,
+      "lines": ["75"],
+      "label": {
+        "x": 215,
+        "y": 465,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kona-park-ride",
+      "name": "Kailua-Kona Park & Ride",
+      "x": 240,
+      "y": 580,
+      "lines": ["1", "75", "201", "204"],
+      "label": {
+        "x": 265,
+        "y": 592,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "keauhou",
+      "name": "Keauhou Shopping Center",
+      "x": 240,
+      "y": 720,
+      "lines": ["201", "204"],
+      "label": {
+        "x": 265,
+        "y": 725,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "captain-cook",
+      "name": "Captain Cook",
+      "x": 240,
+      "y": 840,
+      "lines": ["204"],
+      "label": {
+        "x": 265,
+        "y": 845,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["kona-park-ride", "waimea", "honokaa", "mooheau"],
+    "75": ["kapaau", "waimea", "waikoloa", "kona-airport", "kona-park-ride"],
+    "201": ["kona-park-ride", "keauhou"],
+    "204": ["kona-park-ride", "keauhou", "captain-cook"],
+    "40": ["mooheau", "prince-kuhio-plaza", "keaau", "puna-kai"],
+    "10": ["mooheau", "uh-hilo", "prince-kuhio-plaza", "keaau", "volcano", "pahala", "ocean-view"],
+    "11": ["mooheau", "uh-hilo", "prince-kuhio-plaza", "keaau", "volcano"],
+    "101": ["mooheau", "hilo-airport"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 790,
+      "y": 280,
+      "color": "#FFCC99",
+      "textColor": "#000000"
+    },
+    {
+      "line": "75",
+      "num": "75",
+      "x": 270,
+      "y": 395,
+      "color": "#C2D69B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "201",
+      "num": "201",
+      "x": 165,
+      "y": 650,
+      "color": "#FF00FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "204",
+      "num": "204",
+      "x": 275,
+      "y": 785,
+      "color": "#993366",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 975,
+      "y": 510,
+      "color": "#548DD4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 792,
+      "y": 832,
+      "color": "#E36C09",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 870,
+      "y": 745,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "101",
+      "num": "101",
+      "x": 970,
+      "y": 350,
+      "color": "#CCC0D9",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1140,
+      "minY": 50,
+      "maxY": 960
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -156.0,
+    "refLonEast": -155.06,
+    "refXWest": 240,
+    "refXEast": 900,
+    "refLatNorth": 20.23,
+    "refLatSouth": 19.08,
+    "refYNorth": 100,
+    "refYSouth": 900
+  },
+  "stationAliases": {
+    "id:12249180": "mooheau",
+    "id:12258663": "hilo-airport",
+    "id:12258659": "uh-hilo",
+    "id:12258662": "prince-kuhio-plaza",
+    "id:12254425": "keaau",
+    "id:12265354": "puna-kai",
+    "id:12268854": "puna-kai",
+    "id:12266025": "volcano",
+    "id:12283426": "pahala",
+    "id:12283423": "ocean-view",
+    "id:12254181": "honokaa",
+    "id:12254182": "honokaa",
+    "id:12254183": "honokaa",
+    "id:12301796": "honokaa",
+    "id:12254185": "waimea",
+    "id:12257835": "waimea",
+    "id:12254186": "waimea",
+    "id:12254187": "waimea",
+    "id:12299700": "kapaau",
+    "id:12279437": "kapaau",
+    "id:12254193": "waikoloa",
+    "id:12254194": "waikoloa",
+    "id:12250475": "kona-airport",
+    "id:12249435": "kona-park-ride",
+    "id:12249448": "keauhou",
+    "id:12267333": "captain-cook",
+    "id:12283422": "captain-cook"
+  },
+  "stationIndex": [
+    {
+      "id": "captain-cook",
+      "schematicId": "captain-cook",
+      "name": "Captain Cook",
+      "lat": 19.489278,
+      "lon": -155.910556,
+      "lines": ["204"],
+      "platformIds": ["12267333", "12283422"],
+      "departureRouteIds": ["204", "90"]
+    },
+    {
+      "id": "12258663",
+      "schematicId": "hilo-airport",
+      "name": "Hilo Airport",
+      "lat": 19.714528,
+      "lon": -155.039948,
+      "lines": ["101"],
+      "platformIds": ["12258663"],
+      "departureRouteIds": ["101"]
+    },
+    {
+      "id": "honokaa",
+      "schematicId": "honokaa",
+      "name": "Honokaʻa",
+      "lat": 20.076389,
+      "lon": -155.470472,
+      "lines": ["1"],
+      "platformIds": ["12254181", "12254182", "12254183", "12301796"],
+      "departureRouteIds": ["1", "60", "76", "80"]
+    },
+    {
+      "id": "12249435",
+      "schematicId": "kona-park-ride",
+      "name": "Kailua-Kona Park & Ride",
+      "lat": 19.646333,
+      "lon": -156.002778,
+      "lines": ["1", "201", "204", "75"],
+      "platformIds": ["12249435"],
+      "departureRouteIds": ["1", "2", "201", "202", "204", "60", "75", "76", "90"]
+    },
+    {
+      "id": "kapaau",
+      "schematicId": "kapaau",
+      "name": "Kapaʻau",
+      "lat": 20.230459,
+      "lon": -155.798588,
+      "lines": ["75"],
+      "platformIds": ["12279437", "12299700"],
+      "departureRouteIds": ["75"]
+    },
+    {
+      "id": "12254425",
+      "schematicId": "keaau",
+      "name": "Keaʻau",
+      "lat": 19.622626,
+      "lon": -155.039109,
+      "lines": ["10", "11", "40"],
+      "platformIds": ["12254425"],
+      "departureRouteIds": ["10", "11", "40", "402", "403"]
+    },
+    {
+      "id": "12249448",
+      "schematicId": "keauhou",
+      "name": "Keauhou Shopping Center",
+      "lat": 19.573139,
+      "lon": -155.962278,
+      "lines": ["201", "204"],
+      "platformIds": ["12249448"],
+      "departureRouteIds": ["201", "204", "90"]
+    },
+    {
+      "id": "12250475",
+      "schematicId": "kona-airport",
+      "name": "Kona Airport",
+      "lat": 19.736392,
+      "lon": -156.040395,
+      "lines": ["75"],
+      "platformIds": ["12250475"],
+      "departureRouteIds": ["2", "202", "60", "75", "80", "90"]
+    },
+    {
+      "id": "12249180",
+      "schematicId": "mooheau",
+      "name": "Moʻoheau Bus Terminal",
+      "lat": 19.724044,
+      "lon": -155.084717,
+      "lines": ["1", "10", "101", "11", "40"],
+      "platformIds": ["12249180"],
+      "departureRouteIds": ["1", "10", "101", "102", "103", "104", "11", "2", "40", "60", "80"]
+    },
+    {
+      "id": "12283423",
+      "schematicId": "ocean-view",
+      "name": "Ocean View Park & Ride",
+      "lat": 19.083975,
+      "lon": -155.776034,
+      "lines": ["10"],
+      "platformIds": ["12283423"],
+      "departureRouteIds": ["10", "12", "90"]
+    },
+    {
+      "id": "12283426",
+      "schematicId": "pahala",
+      "name": "Pāhala",
+      "lat": 19.202424,
+      "lon": -155.477011,
+      "lines": ["10"],
+      "platformIds": ["12283426"],
+      "departureRouteIds": ["10", "12", "90"]
+    },
+    {
+      "id": "puna-kai",
+      "schematicId": "puna-kai",
+      "name": "Pāhoa (Puna Kai)",
+      "lat": 19.503333,
+      "lon": -154.955611,
+      "lines": ["40"],
+      "platformIds": ["12265354", "12268854"],
+      "departureRouteIds": ["40", "401", "402"]
+    },
+    {
+      "id": "12258662",
+      "schematicId": "prince-kuhio-plaza",
+      "name": "Prince Kūhiō Plaza",
+      "lat": 19.697678,
+      "lon": -155.0615,
+      "lines": ["10", "11", "40"],
+      "platformIds": ["12258662"],
+      "departureRouteIds": ["10", "101", "103", "11", "40"]
+    },
+    {
+      "id": "12258659",
+      "schematicId": "uh-hilo",
+      "name": "UH Hilo",
+      "lat": 19.703609,
+      "lon": -155.079006,
+      "lines": ["10", "11"],
+      "platformIds": ["12258659"],
+      "departureRouteIds": ["10", "101", "103", "11"]
+    },
+    {
+      "id": "12266025",
+      "schematicId": "volcano",
+      "name": "Volcano Visitor Center",
+      "lat": 19.429472,
+      "lon": -155.257306,
+      "lines": ["10", "11"],
+      "platformIds": ["12266025"],
+      "departureRouteIds": ["10", "11", "12"]
+    },
+    {
+      "id": "waikoloa",
+      "schematicId": "waikoloa",
+      "name": "Waikōloa Beach Resort",
+      "lat": 19.923521,
+      "lon": -155.886799,
+      "lines": ["75"],
+      "platformIds": ["12254193", "12254194"],
+      "departureRouteIds": ["2", "60", "75", "80", "90"]
+    },
+    {
+      "id": "waimea",
+      "schematicId": "waimea",
+      "name": "Waimea",
+      "lat": 20.021556,
+      "lon": -155.665944,
+      "lines": ["1", "75"],
+      "platformIds": ["12254185", "12254186", "12254187", "12257835"],
+      "departureRouteIds": ["1", "301", "60", "75", "76", "80"]
+    }
+  ]
+}
