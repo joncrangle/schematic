@@ -1059,6 +1059,7 @@
     }
   ],
   "isolated": [
+    { "agencyId": "amtrak", "stationName": "High Point", "feedStopIds": ["HPT"] },
     { "agencyId": "amtrak", "stationName": "Haverhill Amtrak", "feedStopIds": ["HHL"] },
     { "agencyId": "amtrak", "stationName": "La Crosse" },
     {
