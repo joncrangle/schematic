@@ -185,7 +185,7 @@ describe("a holiday notice posted days ahead", () => {
     rules: [
       {
         raisesOnly: true,
-        match: { textPatterns: ["\\bno (bus )?service\\b"] },
+        match: { textPatterns: ["\\bno (bus )?service\\b", "\\bwill not be running\\b"] },
         result: { kind: "suspension", severity: "severe" },
       },
     ],
@@ -252,6 +252,24 @@ describe("a holiday notice posted days ahead", () => {
       { description: inObservance, updatedAt: at("2026-12-27T17:00:00Z") },
       ["12-25"],
     ],
+    [
+      "a weekday before a numeric date, then a phone number",
+      {
+        title: "Holiday notice",
+        description:
+          "ALL ROUTES WILL NOT BE RUNNING ON CHRISTMAS DAY FRIDAY 12/25/26.  555.010.5550.",
+      },
+      ["12-25"],
+    ],
+    [
+      "a phone number with no full stop before it",
+      {
+        title: "Holiday notice",
+        description:
+          "ALL ROUTES WILL NOT BE RUNNING ON NEW YEARS DAY FRIDAY 1/1/2027 555.010.5550.",
+      },
+      ["01-01"],
+    ],
   ])("is a loss only on the days it names when it states %s", (_name, overrides, days) => {
     expect(lossDays(overrides)).toEqual(days);
   });
@@ -275,6 +293,8 @@ describe("a holiday notice posted days ahead", () => {
       "There will be no service on Christmas Day (December 26th).",
       "There will be no service on Christmas Day, 12/26/26.",
       "There will be no service on Christmas Day, 25/12/26.",
+      "There will be no service on Christmas Day Thursday 12/25/26.",
+      "There will be no service on Christmas Day. Call 555.010.5550.",
       "There will be no service on 12/25/26.",
       "There will be no service on Christmas Day, 12/25/26 - 12/27/26.",
       "There will be no service on January 1 and December 25.",
