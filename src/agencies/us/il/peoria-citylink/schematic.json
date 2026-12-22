@@ -1,0 +1,749 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 University",
+      "color": "#00b2eb",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 620,
+          "y": 480
+        },
+        {
+          "x": 620,
+          "y": 160
+        },
+        {
+          "x": 560,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 North Adams",
+      "color": "#0072bc",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 860,
+          "y": 400
+        },
+        {
+          "x": 860,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 East Peoria",
+      "color": "#a76535",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 780,
+          "y": 640
+        },
+        {
+          "x": 1240,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10 Forrest Hill",
+      "color": "#bf1e74",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 660,
+          "y": 520
+        },
+        {
+          "x": 660,
+          "y": 380
+        },
+        {
+          "x": 620,
+          "y": 340
+        },
+        {
+          "x": 420,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "11 Western",
+      "color": "#522f91",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 500,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 620
+        },
+        {
+          "x": 440,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "14 Wisconsin",
+      "color": "#008f4c",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 260
+        },
+        {
+          "x": 660,
+          "y": 220
+        },
+        {
+          "x": 460,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "20 ICC Express",
+      "color": "#86a6b2",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 940,
+          "y": 560
+        },
+        {
+          "x": 1080,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "23 Peoria to Pekin",
+      "color": "#dc6d1d",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 860
+        },
+        {
+          "x": 620,
+          "y": 940
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "CityLink Transit Center",
+      "x": 700,
+      "y": 560,
+      "lines": ["1", "2", "8", "10", "11", "14", "20", "23"],
+      "label": {
+        "x": 678,
+        "y": 598,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-nebraska",
+      "name": "University & Nebraska",
+      "x": 620,
+      "y": 440,
+      "lines": ["1"],
+      "label": {
+        "x": 596,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "university-glen",
+      "name": "University & Glen",
+      "x": 620,
+      "y": 290,
+      "lines": ["1"],
+      "label": {
+        "x": 596,
+        "y": 296,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-allen",
+      "name": "Walmart Allen Rd",
+      "x": 560,
+      "y": 100,
+      "lines": ["1"],
+      "label": {
+        "x": 536,
+        "y": 106,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "adams-alexander",
+      "name": "Adams & Alexander",
+      "x": 860,
+      "y": 370,
+      "lines": ["2"],
+      "label": {
+        "x": 884,
+        "y": 376,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "forest-park",
+      "name": "Forest Park Apts",
+      "x": 860,
+      "y": 240,
+      "lines": ["2"],
+      "label": {
+        "x": 860,
+        "y": 208,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-peoria-city-hall",
+      "name": "East Peoria City Hall",
+      "x": 860,
+      "y": 640,
+      "lines": ["8"],
+      "label": {
+        "x": 860,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sunnyland-plaza",
+      "name": "Sunnyland Plaza",
+      "x": 1240,
+      "y": 640,
+      "lines": ["8"],
+      "label": {
+        "x": 1240,
+        "y": 676,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "parkway-walmart",
+      "name": "Walmart Parkway Dr",
+      "x": 540,
+      "y": 340,
+      "lines": ["10"],
+      "label": {
+        "x": 540,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "glen-hollow",
+      "name": "Glen Hollow",
+      "x": 420,
+      "y": 340,
+      "lines": ["10"],
+      "label": {
+        "x": 396,
+        "y": 346,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bradley",
+      "name": "Bradley University",
+      "x": 560,
+      "y": 560,
+      "lines": ["11"],
+      "label": {
+        "x": 560,
+        "y": 536,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "western-garden",
+      "name": "Western & Garden",
+      "x": 440,
+      "y": 680,
+      "lines": ["11"],
+      "label": {
+        "x": 416,
+        "y": 686,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oregon-trewyn",
+      "name": "Oregon & Trewyn",
+      "x": 440,
+      "y": 780,
+      "lines": ["11"],
+      "label": {
+        "x": 440,
+        "y": 816,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wisconsin-archer",
+      "name": "Wisconsin & Archer",
+      "x": 700,
+      "y": 330,
+      "lines": ["14"],
+      "label": {
+        "x": 724,
+        "y": 336,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "willow-knolls",
+      "name": "Willow Knolls Plaza",
+      "x": 460,
+      "y": 220,
+      "lines": ["14"],
+      "label": {
+        "x": 436,
+        "y": 226,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-peoria-walmart",
+      "name": "Walmart East Peoria",
+      "x": 900,
+      "y": 560,
+      "lines": ["20"],
+      "label": {
+        "x": 900,
+        "y": 536,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "icc",
+      "name": "Illinois Central College",
+      "x": 1080,
+      "y": 420,
+      "lines": ["20"],
+      "label": {
+        "x": 1080,
+        "y": 388,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "us29-main",
+      "name": "US 29 & Main",
+      "x": 700,
+      "y": 750,
+      "lines": ["23"],
+      "label": {
+        "x": 724,
+        "y": 756,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pekin-courthouse",
+      "name": "Tazewell Courthouse",
+      "x": 620,
+      "y": 940,
+      "lines": ["23"],
+      "label": {
+        "x": 596,
+        "y": 946,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "university-nebraska", "university-glen", "walmart-allen"],
+    "2": ["transit-center", "adams-alexander", "forest-park"],
+    "8": ["transit-center", "east-peoria-city-hall", "sunnyland-plaza"],
+    "10": ["transit-center", "parkway-walmart", "glen-hollow"],
+    "11": ["transit-center", "bradley", "western-garden", "oregon-trewyn"],
+    "14": ["transit-center", "wisconsin-archer", "willow-knolls"],
+    "20": ["transit-center", "east-peoria-walmart", "icc"],
+    "23": ["transit-center", "us29-main", "pekin-courthouse"]
+  },
+  "stationAliases": {
+    "id:1481": "transit-center",
+    "id:1381": "university-nebraska",
+    "id:1680": "university-glen",
+    "id:1100": "walmart-allen",
+    "id:2250": "adams-alexander",
+    "id:2120": "adams-alexander",
+    "id:2490": "forest-park",
+    "id:8360": "east-peoria-city-hall",
+    "id:8280": "east-peoria-city-hall",
+    "id:8100": "sunnyland-plaza",
+    "id:1038": "parkway-walmart",
+    "id:1628": "glen-hollow",
+    "id:5220": "bradley",
+    "id:3027": "western-garden",
+    "id:7350": "western-garden",
+    "id:1312": "oregon-trewyn",
+    "id:1425": "wisconsin-archer",
+    "id:1617": "willow-knolls",
+    "id:2015": "east-peoria-walmart",
+    "id:9150": "east-peoria-walmart",
+    "id:2001": "icc",
+    "id:2314": "us29-main",
+    "id:2303": "us29-main",
+    "id:2301": "pekin-courthouse",
+    "id:1711": "pekin-courthouse"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 652,
+      "y": 150,
+      "color": "#00b2eb",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 892,
+      "y": 290,
+      "color": "#0072bc",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 1140,
+      "y": 608,
+      "color": "#a76535",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 480,
+      "y": 308,
+      "color": "#bf1e74",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 472,
+      "y": 720,
+      "color": "#522f91",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 540,
+      "y": 188,
+      "color": "#008f4c",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 1052,
+      "y": 488,
+      "color": "#86a6b2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "23",
+      "num": "23",
+      "x": 732,
+      "y": 820,
+      "color": "#dc6d1d",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 280,
+      "maxX": 1380,
+      "minY": 0,
+      "maxY": 1040
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -89.654,
+    "refLonEast": -89.482,
+    "refXWest": 460,
+    "refXEast": 1240,
+    "refLatNorth": 40.795,
+    "refLatSouth": 40.57,
+    "refYNorth": 100,
+    "refYSouth": 940
+  },
+  "stationIndex": [
+    {
+      "id": "adams-alexander",
+      "schematicId": "adams-alexander",
+      "name": "Adams & Alexander",
+      "lat": 40.710508,
+      "lon": -89.563577,
+      "lines": ["2"],
+      "platformIds": ["2120", "2250"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "5220",
+      "schematicId": "bradley",
+      "name": "Bradley University",
+      "lat": 40.699759,
+      "lon": -89.61746,
+      "lines": ["11"],
+      "platformIds": ["5220"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "1481",
+      "schematicId": "transit-center",
+      "name": "CityLink Transit Center",
+      "lat": 40.68928,
+      "lon": -89.594379,
+      "lines": ["1", "10", "11", "14", "2", "20", "23", "8"],
+      "platformIds": ["1481"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "20",
+        "23",
+        "3",
+        "4",
+        "5",
+        "7",
+        "8",
+        "99"
+      ]
+    },
+    {
+      "id": "east-peoria-city-hall",
+      "schematicId": "east-peoria-city-hall",
+      "name": "East Peoria City Hall",
+      "lat": 40.670293,
+      "lon": -89.584584,
+      "lines": ["8"],
+      "platformIds": ["8280", "8360"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "2490",
+      "schematicId": "forest-park",
+      "name": "Forest Park Apts",
+      "lat": 40.759072,
+      "lon": -89.571729,
+      "lines": ["2"],
+      "platformIds": ["2490"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "1628",
+      "schematicId": "glen-hollow",
+      "name": "Glen Hollow",
+      "lat": 40.749338,
+      "lon": -89.634318,
+      "lines": ["10"],
+      "platformIds": ["1628"],
+      "departureRouteIds": ["10", "12", "14", "3", "5"]
+    },
+    {
+      "id": "2001",
+      "schematicId": "icc",
+      "name": "Illinois Central College",
+      "lat": 40.706495,
+      "lon": -89.524123,
+      "lines": ["20"],
+      "platformIds": ["2001"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "1312",
+      "schematicId": "oregon-trewyn",
+      "name": "Oregon & Trewyn",
+      "lat": 40.664,
+      "lon": -89.637566,
+      "lines": ["11"],
+      "platformIds": ["1312"],
+      "departureRouteIds": ["11", "13"]
+    },
+    {
+      "id": "8100",
+      "schematicId": "sunnyland-plaza",
+      "name": "Sunnyland Plaza",
+      "lat": 40.691758,
+      "lon": -89.481697,
+      "lines": ["8"],
+      "platformIds": ["8100"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "pekin-courthouse",
+      "schematicId": "pekin-courthouse",
+      "name": "Tazewell Courthouse",
+      "lat": 40.569638,
+      "lon": -89.648369,
+      "lines": ["23"],
+      "platformIds": ["1711", "2301"],
+      "departureRouteIds": ["17", "18", "23"]
+    },
+    {
+      "id": "1680",
+      "schematicId": "university-glen",
+      "name": "University & Glen",
+      "lat": 40.746135,
+      "lon": -89.612335,
+      "lines": ["1"],
+      "platformIds": ["1680"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "1381",
+      "schematicId": "university-nebraska",
+      "name": "University & Nebraska",
+      "lat": 40.710258,
+      "lon": -89.613314,
+      "lines": ["1"],
+      "platformIds": ["1381"],
+      "departureRouteIds": ["1", "3"]
+    },
+    {
+      "id": "us29-main",
+      "schematicId": "us29-main",
+      "name": "US 29 & Main",
+      "lat": 40.62507,
+      "lon": -89.619495,
+      "lines": ["23"],
+      "platformIds": ["2303", "2314"],
+      "departureRouteIds": ["23"]
+    },
+    {
+      "id": "1100",
+      "schematicId": "walmart-allen",
+      "name": "Walmart Allen Rd",
+      "lat": 40.794978,
+      "lon": -89.633761,
+      "lines": ["1"],
+      "platformIds": ["1100"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "east-peoria-walmart",
+      "schematicId": "east-peoria-walmart",
+      "name": "Walmart East Peoria",
+      "lat": 40.682087,
+      "lon": -89.584203,
+      "lines": ["20"],
+      "platformIds": ["2015", "9150"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "1038",
+      "schematicId": "parkway-walmart",
+      "name": "Walmart Parkway Dr",
+      "lat": 40.72913,
+      "lon": -89.614973,
+      "lines": ["10"],
+      "platformIds": ["1038"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "western-garden",
+      "schematicId": "western-garden",
+      "name": "Western & Garden",
+      "lat": 40.676153,
+      "lon": -89.623049,
+      "lines": ["11"],
+      "platformIds": ["3027", "7350"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "1617",
+      "schematicId": "willow-knolls",
+      "name": "Willow Knolls Plaza",
+      "lat": 40.772214,
+      "lon": -89.654247,
+      "lines": ["14"],
+      "platformIds": ["1617"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "1425",
+      "schematicId": "wisconsin-archer",
+      "name": "Wisconsin & Archer",
+      "lat": 40.716259,
+      "lon": -89.584256,
+      "lines": ["14"],
+      "platformIds": ["1425"],
+      "departureRouteIds": ["14"]
+    }
+  ]
+}
