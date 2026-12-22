@@ -517,6 +517,21 @@
       },
       "tripBuckets": 1
     },
+    "connect-transit": {
+      "sourceHash": "49ec2babc84c97a7f595aa94607a060478edcf6f777c54f315310d9c6163e5bb",
+      "generation": "21a4b37d53e99792139032d0a114724ffeb250ae4c53e086d0000a07eb228c44",
+      "trips": {
+        "0": {
+          "hash": "268020713e4128adc5ad6ad13318bf5383a19d066bffcbe9e04dbcd64b933c60",
+          "bytes": 36468
+        },
+        "1": {
+          "hash": "74195ee6aba467a6cdcb8b7e9d675f808038aa5a11ea68649a86dc893a4bae14",
+          "bytes": 36034
+        }
+      },
+      "tripBuckets": 2
+    },
     "coralville-transit": {
       "sourceHash": "f1c1ffc88a1060c8cb11f3a00978f1d523403ca6b1e6b3197c3ef907acdf3c81",
       "generation": "4b017d01edbd9bf80c1f4a089642039fa931eff56167ffce2fb462c293cedd23",

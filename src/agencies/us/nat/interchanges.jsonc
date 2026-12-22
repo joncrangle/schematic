@@ -351,6 +351,27 @@
     ]
   },
   {
+    "id": "amtrak-connect-transit-bloomingtonnormal",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Bloomington-Normal",
+        "feedStopIds": [
+          "BNL"
+        ]
+      },
+      {
+        "agencyId": "connect-transit",
+        "stationName": "Uptown Station",
+        "stationId": "uptown-station",
+        "feedStopIds": [
+          "1892303",
+          "1922539"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-dash-alexandria-vre-alexandria",
     "endpoints": [
       {

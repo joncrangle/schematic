@@ -1,0 +1,739 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "GN",
+      "name": "GN Green",
+      "color": "#208029",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "LM",
+      "name": "LM Lime",
+      "color": "#52F00E",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 340,
+          "y": 500
+        },
+        {
+          "x": 340,
+          "y": 720
+        },
+        {
+          "x": 420,
+          "y": 800
+        },
+        {
+          "x": 760,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "SPH",
+      "name": "SPH Sapphire",
+      "color": "#0147AB",
+      "points": [
+        {
+          "x": 200,
+          "y": 460
+        },
+        {
+          "x": 340,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "RD",
+      "name": "RD Red",
+      "color": "#F70101",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 1080,
+          "y": 420
+        },
+        {
+          "x": 1160,
+          "y": 500
+        },
+        {
+          "x": 1160,
+          "y": 720
+        },
+        {
+          "x": 1080,
+          "y": 800
+        },
+        {
+          "x": 760,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "PK",
+      "name": "PK Pink",
+      "color": "#FF4073",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "YW",
+      "name": "YW Yellow",
+      "color": "#EEFF00",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 660,
+          "y": 320
+        },
+        {
+          "x": 660,
+          "y": 200
+        },
+        {
+          "x": 600,
+          "y": 140
+        },
+        {
+          "x": 500,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "BL",
+      "name": "BL Blue",
+      "color": "#0071CA",
+      "points": [
+        {
+          "x": 760,
+          "y": 800
+        },
+        {
+          "x": 980,
+          "y": 580
+        },
+        {
+          "x": 980,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "AQ",
+      "name": "AQ Aqua",
+      "color": "#00FFFF",
+      "points": [
+        {
+          "x": 760,
+          "y": 800
+        },
+        {
+          "x": 760,
+          "y": 990
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "uptown-station",
+      "name": "Uptown Station",
+      "x": 760,
+      "y": 420,
+      "lines": ["GN", "LM", "RD", "PK", "YW"],
+      "label": {
+        "x": 786,
+        "y": 452,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "downtown-bloomington",
+      "name": "Downtown Bloomington",
+      "x": 760,
+      "y": 800,
+      "lines": ["GN", "LM", "RD", "BL", "AQ"],
+      "terminal": true,
+      "label": {
+        "x": 734,
+        "y": 836,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-university",
+      "name": "Main & University",
+      "x": 760,
+      "y": 610,
+      "lines": ["GN"],
+      "label": {
+        "x": 786,
+        "y": 618,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "school-martin",
+      "name": "School & Martin",
+      "x": 760,
+      "y": 220,
+      "lines": ["PK"],
+      "label": {
+        "x": 786,
+        "y": 228,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "school-northfield",
+      "name": "School & Northfield",
+      "x": 760,
+      "y": 100,
+      "lines": ["PK"],
+      "terminal": true,
+      "label": {
+        "x": 786,
+        "y": 108,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-orlando",
+      "name": "Main & Orlando",
+      "x": 660,
+      "y": 240,
+      "lines": ["YW"],
+      "label": {
+        "x": 634,
+        "y": 248,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "heartland-college",
+      "name": "Heartland Community College",
+      "x": 500,
+      "y": 140,
+      "lines": ["YW"],
+      "terminal": true,
+      "label": {
+        "x": 500,
+        "y": 110,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "parkside-widermere",
+      "name": "Parkside & Widermere",
+      "x": 520,
+      "y": 420,
+      "lines": ["LM"],
+      "label": {
+        "x": 520,
+        "y": 390,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bloomington-walmart",
+      "name": "Bloomington Walmart",
+      "x": 340,
+      "y": 600,
+      "lines": ["LM", "SPH"],
+      "terminal": true,
+      "label": {
+        "x": 366,
+        "y": 606,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "market-mlk",
+      "name": "Market & MLK Jr",
+      "x": 480,
+      "y": 800,
+      "lines": ["LM"],
+      "label": {
+        "x": 480,
+        "y": 834,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rivian",
+      "name": "Rivian",
+      "x": 200,
+      "y": 460,
+      "lines": ["SPH"],
+      "label": {
+        "x": 200,
+        "y": 430,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "normal-walmart",
+      "name": "Normal Walmart",
+      "x": 1000,
+      "y": 420,
+      "lines": ["RD"],
+      "label": {
+        "x": 1000,
+        "y": 390,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "osf-college",
+      "name": "OSF on College",
+      "x": 1160,
+      "y": 540,
+      "lines": ["RD"],
+      "label": {
+        "x": 1186,
+        "y": 548,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-rust",
+      "name": "Washington & Rust",
+      "x": 1020,
+      "y": 800,
+      "lines": ["RD"],
+      "label": {
+        "x": 1020,
+        "y": 834,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "empire-colton",
+      "name": "Empire & Colton",
+      "x": 860,
+      "y": 700,
+      "lines": ["BL"],
+      "label": {
+        "x": 886,
+        "y": 716,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "college-hills-target",
+      "name": "Target",
+      "x": 980,
+      "y": 520,
+      "lines": ["BL"],
+      "terminal": true,
+      "label": {
+        "x": 954,
+        "y": 510,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "center-bissell",
+      "name": "Center & Bissell",
+      "x": 760,
+      "y": 890,
+      "lines": ["AQ"],
+      "label": {
+        "x": 786,
+        "y": 898,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southgate",
+      "name": "Southgate & Greyhound",
+      "x": 760,
+      "y": 990,
+      "lines": ["AQ"],
+      "terminal": true,
+      "label": {
+        "x": 786,
+        "y": 998,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "GN": ["uptown-station", "main-university", "downtown-bloomington"],
+    "LM": [
+      "uptown-station",
+      "parkside-widermere",
+      "bloomington-walmart",
+      "market-mlk",
+      "downtown-bloomington"
+    ],
+    "SPH": ["rivian", "bloomington-walmart"],
+    "RD": [
+      "uptown-station",
+      "normal-walmart",
+      "osf-college",
+      "washington-rust",
+      "downtown-bloomington"
+    ],
+    "PK": ["uptown-station", "school-martin", "school-northfield"],
+    "YW": ["uptown-station", "main-orlando", "heartland-college"],
+    "BL": ["downtown-bloomington", "empire-colton", "college-hills-target"],
+    "AQ": ["downtown-bloomington", "center-bissell", "southgate"]
+  },
+  "stationAliases": {
+    "id:1892303": "uptown-station",
+    "id:1891640": "downtown-bloomington",
+    "id:1892633": "downtown-bloomington",
+    "id:2010399": "downtown-bloomington",
+    "id:2010400": "downtown-bloomington",
+    "id:2010628": "main-university",
+    "id:3764609": "school-martin",
+    "id:3764620": "school-martin",
+    "id:2027761": "school-northfield",
+    "id:1922521": "main-orlando",
+    "id:1922532": "main-orlando",
+    "id:1922527": "heartland-college",
+    "id:3791723": "parkside-widermere",
+    "id:3795809": "parkside-widermere",
+    "id:1921407": "bloomington-walmart",
+    "id:1921408": "bloomington-walmart",
+    "id:1921781": "bloomington-walmart",
+    "id:1921782": "bloomington-walmart",
+    "id:2011022": "market-mlk",
+    "id:2026555": "market-mlk",
+    "id:8122620": "rivian",
+    "id:1892294": "normal-walmart",
+    "id:1892319": "normal-walmart",
+    "id:1892320": "normal-walmart",
+    "id:1892292": "osf-college",
+    "id:1892321": "osf-college",
+    "id:1892280": "washington-rust",
+    "id:1892281": "washington-rust",
+    "id:1892338": "washington-rust",
+    "id:1892339": "washington-rust",
+    "id:1892340": "washington-rust",
+    "id:1891802": "empire-colton",
+    "id:1891781": "college-hills-target",
+    "id:1891795": "college-hills-target",
+    "id:1892636": "center-bissell",
+    "id:1892662": "center-bissell",
+    "id:1921828": "southgate",
+    "id:1921925": "southgate"
+  },
+  "badges": [
+    {
+      "line": "GN",
+      "num": "GN",
+      "x": 726,
+      "y": 700,
+      "color": "#208029",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "LM",
+      "num": "LM",
+      "x": 620,
+      "y": 766,
+      "color": "#52F00E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SPH",
+      "num": "SPH",
+      "x": 220,
+      "y": 540,
+      "color": "#0147AB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "RD",
+      "num": "RD",
+      "x": 1194,
+      "y": 660,
+      "color": "#F70101",
+      "textColor": "#000000"
+    },
+    {
+      "line": "PK",
+      "num": "PK",
+      "x": 794,
+      "y": 320,
+      "color": "#FF4073",
+      "textColor": "#000000"
+    },
+    {
+      "line": "YW",
+      "num": "YW",
+      "x": 626,
+      "y": 320,
+      "color": "#EEFF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "BL",
+      "num": "BL",
+      "x": 940,
+      "y": 660,
+      "color": "#0071CA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "AQ",
+      "num": "AQ",
+      "x": 726,
+      "y": 940,
+      "color": "#00FFFF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1360,
+      "minY": 60,
+      "maxY": 1040
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -89.056,
+    "refLonEast": -88.949,
+    "refXWest": 200,
+    "refXEast": 1160,
+    "refLatNorth": 40.535,
+    "refLatSouth": 40.449,
+    "refYNorth": 100,
+    "refYSouth": 990
+  },
+  "stationIndex": [
+    {
+      "id": "bloomington-walmart",
+      "schematicId": "bloomington-walmart",
+      "name": "Bloomington Walmart",
+      "lat": 40.489686,
+      "lon": -89.039853,
+      "lines": ["LM", "SPH"],
+      "platformIds": ["1921407", "1921408", "1921781", "1921782"],
+      "departureRouteIds": ["1886", "1895", "2701", "5861"]
+    },
+    {
+      "id": "center-bissell",
+      "schematicId": "center-bissell",
+      "name": "Center & Bissell",
+      "lat": 40.467624,
+      "lon": -88.994122,
+      "lines": ["AQ"],
+      "platformIds": ["1892636", "1892662"],
+      "departureRouteIds": ["1815", "1849"]
+    },
+    {
+      "id": "downtown-bloomington",
+      "schematicId": "downtown-bloomington",
+      "name": "Downtown Bloomington",
+      "lat": 40.478625,
+      "lon": -88.994134,
+      "lines": ["AQ", "BL", "GN", "LM", "RD"],
+      "platformIds": ["1891640", "1892633", "2010399", "2010400"],
+      "departureRouteIds": [
+        "1813",
+        "1814",
+        "1815",
+        "1816",
+        "1848",
+        "1849",
+        "1885",
+        "1895",
+        "2701",
+        "5861"
+      ]
+    },
+    {
+      "id": "1891802",
+      "schematicId": "empire-colton",
+      "name": "Empire & Colton",
+      "lat": 40.488371,
+      "lon": -88.97764,
+      "lines": ["BL"],
+      "platformIds": ["1891802"],
+      "departureRouteIds": ["1813"]
+    },
+    {
+      "id": "1922527",
+      "schematicId": "heartland-college",
+      "name": "Heartland Community College",
+      "lat": 40.533476,
+      "lon": -89.015465,
+      "lines": ["YW"],
+      "platformIds": ["1922527"],
+      "departureRouteIds": ["1851"]
+    },
+    {
+      "id": "main-orlando",
+      "schematicId": "main-orlando",
+      "name": "Main & Orlando",
+      "lat": 40.526734,
+      "lon": -88.995309,
+      "lines": ["YW"],
+      "platformIds": ["1922521", "1922532"],
+      "departureRouteIds": ["1851"]
+    },
+    {
+      "id": "2010628",
+      "schematicId": "main-university",
+      "name": "Main & University",
+      "lat": 40.490097,
+      "lon": -88.993996,
+      "lines": ["GN"],
+      "platformIds": ["2010628"],
+      "departureRouteIds": ["1885"]
+    },
+    {
+      "id": "market-mlk",
+      "schematicId": "market-mlk",
+      "name": "Market & MLK Jr",
+      "lat": 40.483931,
+      "lon": -89.021286,
+      "lines": ["LM"],
+      "platformIds": ["2011022", "2026555"],
+      "departureRouteIds": ["1886", "1895", "5861"]
+    },
+    {
+      "id": "normal-walmart",
+      "schematicId": "normal-walmart",
+      "name": "Normal Walmart",
+      "lat": 40.51382,
+      "lon": -88.949309,
+      "lines": ["RD"],
+      "platformIds": ["1892294", "1892319", "1892320"],
+      "departureRouteIds": ["1814", "1848", "6895"]
+    },
+    {
+      "id": "osf-college",
+      "schematicId": "osf-college",
+      "name": "OSF on College",
+      "lat": 40.509295,
+      "lon": -88.949359,
+      "lines": ["RD"],
+      "platformIds": ["1892292", "1892321"],
+      "departureRouteIds": ["1814", "6895"]
+    },
+    {
+      "id": "parkside-widermere",
+      "schematicId": "parkside-widermere",
+      "name": "Parkside & Widermere",
+      "lat": 40.505237,
+      "lon": -89.020839,
+      "lines": ["LM"],
+      "platformIds": ["3791723", "3795809"],
+      "departureRouteIds": ["1895", "5861"]
+    },
+    {
+      "id": "8122620",
+      "schematicId": "rivian",
+      "name": "Rivian",
+      "lat": 40.511471,
+      "lon": -89.05615,
+      "lines": ["SPH"],
+      "platformIds": ["8122620"],
+      "departureRouteIds": ["5861"]
+    },
+    {
+      "id": "school-martin",
+      "schematicId": "school-martin",
+      "name": "School & Martin",
+      "lat": 40.525563,
+      "lon": -88.990027,
+      "lines": ["PK"],
+      "platformIds": ["3764609", "3764620"],
+      "departureRouteIds": ["1897"]
+    },
+    {
+      "id": "2027761",
+      "schematicId": "school-northfield",
+      "name": "School & Northfield",
+      "lat": 40.53511,
+      "lon": -88.990105,
+      "lines": ["PK"],
+      "platformIds": ["2027761"],
+      "departureRouteIds": ["1897"]
+    },
+    {
+      "id": "southgate",
+      "schematicId": "southgate",
+      "name": "Southgate & Greyhound",
+      "lat": 40.448506,
+      "lon": -88.990425,
+      "lines": ["AQ"],
+      "platformIds": ["1921828", "1921925"],
+      "departureRouteIds": ["1849"]
+    },
+    {
+      "id": "college-hills-target",
+      "schematicId": "college-hills-target",
+      "name": "Target",
+      "lat": 40.507218,
+      "lon": -88.957033,
+      "lines": ["BL"],
+      "platformIds": ["1891781", "1891795"],
+      "departureRouteIds": ["1813", "1814", "1848", "1852"]
+    },
+    {
+      "id": "1892303",
+      "schematicId": "uptown-station",
+      "name": "Uptown Station",
+      "lat": 40.508097,
+      "lon": -88.985738,
+      "lines": ["GN", "LM", "PK", "RD", "YW"],
+      "platformIds": ["1892303"],
+      "departureRouteIds": ["1814", "1851", "1852", "1885", "1886", "1895", "1897", "5861"]
+    },
+    {
+      "id": "washington-rust",
+      "schematicId": "washington-rust",
+      "name": "Washington & Rust",
+      "lat": 40.480038,
+      "lon": -88.959518,
+      "lines": ["RD"],
+      "platformIds": ["1892280", "1892281", "1892338", "1892339", "1892340"],
+      "departureRouteIds": ["1814"]
+    }
+  ]
+}
