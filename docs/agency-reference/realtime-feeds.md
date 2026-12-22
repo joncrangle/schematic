@@ -523,25 +523,41 @@ services outside the static feed. Station cards show tracked trains only, as for
 
 ## Station timetables
 
-`station_timetables` polls the departure and arrival boards of a few hub
-stations, whose rides list every ordered call, so the hubs cover every stop
-their rides serve. It must be the only realtime feed. The URL holds `{station}`,
-`{board}`, `{from}` and `{to}`; `lookbackHours` and `lookaheadHours` set the
-board window, which the API caps at 36 hours. `cityRegions` lists the region
-codes ending each stop's city name (`Toronto, ON`, `Washington, D.C.`) that the
-agency owns, so a cross-border operator splits its stops between national
-modules without polling the other's stations. Only an `ESTIMATED` departure at
-an owned stop, in the future and updated within the hour, becomes a prediction;
-schedule-only and cancelled calls never do. A coach appears with a fix under 10
-minutes old on a ride serving an owned stop. Every board must read for a
-refresh to count, and boards listing no rides fail the read. The seed writes
-each line's `directions` from the static archive.
+`station_timetables` reads an operator's per-station departure and arrival
+boards, whose rides list every ordered call. It must be the only realtime feed.
+The URL holds `{station}`, `{board}`, `{from}` and `{to}`; `lookbackHours` and
+`lookaheadHours` set the board window, which the API caps at 36 hours.
+
+Each read polls only the boards it is about, so no ride is hidden for missing a
+hub:
+
+- A station card or nearby stop polls that stop's own departures board.
+- Tracking a route polls both boards of its `routeStations`, the fewest stations
+  that list its rides at every moment of their run. The seed prefers stations a
+  ride departs from, because arrivals boards omit some rides ending there. A
+  route the seed has not indexed polls its stops' departures boards instead.
+
+Boards are cached and fail one by one. A failed board leaves the others' coaches
+visible, marks the vehicle read `partial` and that station's card stale, and
+the read fails only when every board does. One read polls at most 12 boards, six
+at a time; past that it is partial. An empty board is a quiet station, while one
+whose rides all fail to decode is a failed read.
+
+`cityRegions` lists the region codes ending each stop's city name (`Toronto, ON`,
+`Washington, D.C.`) that the agency owns, so a cross-border operator splits its
+stops between national modules. Only an `ESTIMATED` departure at an owned stop,
+in the future and updated within the hour, becomes a prediction; schedule-only
+and cancelled calls never do. A coach appears with a fix under 10 minutes old on
+a ride serving an owned stop. The seed writes `routeStations` and each line's
+`directions` from the static archive.
 
 Without a published GTFS, declare the static feed with `stationTimetables`
-(`stations`, `cityRegions`, `timeZone`) and the same URL. The seed and the weekly
-refresh build a GTFS archive from a week of boards: routes from line codes,
-stops from owned calls, one trip per stop pattern, and directions oriented by
-each ride's full call order. A board API that needs a key takes the same `auth` on
+(`stations`, `cityRegions`, `timeZone`) and the same URL. `stations` are hubs only
+the seed and the weekly refresh read: a stop or route that no hub's rides reach
+is missing from the network, so choose enough to reach every ride. They build a
+GTFS archive from a week of boards: routes from line codes, stops from owned
+calls, one trip per stop pattern, and directions oriented by each ride's full
+call order. A board API that needs a key takes the same `auth` on
 both feeds, never a key in the URL; seeding and the refresh jobs read it from the
 environment. The boards are the same for every caller, so isolates still share them
 at the edge, without the key.

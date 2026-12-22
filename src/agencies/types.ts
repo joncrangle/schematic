@@ -951,7 +951,7 @@ export type TsimobileGtfsIndex = Schema.Schema.Type<typeof TsimobileGtfsIndexSch
 
 /** Hub boards whose rides list every call, so a few hubs reveal every stop they serve. */
 export const StationTimetablesSourceSchema = Schema.Struct({
-  /** Hub stations polled; their rides reveal every other stop they serve. */
+  /** Hub stations the seed reads; their rides reveal every other stop they serve. */
   stations: NonEmptyStringArraySchema,
   /** Region codes ending each stop's city name (`Toronto, ON`) that this agency owns. */
   cityRegions: NonEmptyStringArraySchema,
@@ -1315,12 +1315,14 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
-    ...StationTimetablesSourceSchema.fields,
+    cityRegions: StationTimetablesSourceSchema.fields.cityRegions,
     kind: Schema.Literal("station_timetables"),
     format: Schema.Literal("json"),
-    /** Board history kept so a ride already past its hub still carries its later calls. */
+    /** Board history kept so a ride already past its polled station still carries its later calls. */
     lookbackHours: Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 23 })),
     lookaheadHours: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 12 })),
+    /** Seed-generated stations that every ride of a route calls at within the board window. */
+    routeStations: Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema),
     /** Seed-generated direction of each line's published direction label. */
     directions: Schema.Record(
       NonBlankStringSchema,
