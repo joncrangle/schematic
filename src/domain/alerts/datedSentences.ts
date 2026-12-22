@@ -13,15 +13,47 @@ import { alertEffectName } from "./rules";
 /** One dated sentence of a notice, with the whole notice kept for riders. */
 export type DatedPart = GenericAlert & { readonly noticeText?: string };
 
-const HOLIDAY = String.raw`(?:christmas(?: eve| day)?|new year's(?: eve| day)?|thanksgiving(?: day)?|independence day|memorial day|labou?r day|martin luther king(?: jr)? day|mlk day|presidents'? day|juneteenth|veterans day|easter(?: sunday| monday)?|good friday|boxing day|canada day|victoria day)`;
+/** The only holidays whose name alone states a date, as month index and day. */
+const FIXED_HOLIDAYS: Readonly<Record<string, readonly [month: number, day: number]>> = {
+  "christmas eve": [11, 24],
+  "christmas day": [11, 25],
+  "new years eve": [11, 31],
+  "new years day": [0, 1],
+  navidad: [11, 25],
+  "ano nuevo": [0, 1],
+};
+const FIXED_HOLIDAY = String.raw`(?:christmas|new year'?s) (?:eve|day)`;
+const HOLIDAY = String.raw`(?:${FIXED_HOLIDAY}|christmas|new year'?s|thanksgiving(?: day)?|independence day|memorial day|labou?r day|martin luther king(?: jr)? day|mlk day|presidents'? day|juneteenth|veterans day|easter(?: sunday| monday)?|good friday|boxing day|canada day|victoria day)`;
 const WEEKDAY = String.raw`(?:mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:rs?(?:day)?)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)`;
 const MONTH = String.raw`(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)`;
 const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+const SPANISH_WEEKDAYS = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+const SPANISH_MONTHS: Readonly<Record<string, string>> = {
+  enero: "jan",
+  febrero: "feb",
+  marzo: "mar",
+  abril: "apr",
+  mayo: "may",
+  junio: "jun",
+  julio: "jul",
+  agosto: "aug",
+  septiembre: "sep",
+  octubre: "oct",
+  noviembre: "nov",
+  diciembre: "dec",
+};
+/** A named holiday further off than this may be last year's notice. */
+const NEAR = 45 * DAY;
+/** A notice in force for less than this has seen each holiday once at most. */
+const SAME_SEASON = 180 * DAY;
 
 /** Built on first use, as module evaluation must stay cheap. */
 function compile() {
-  const date = String.raw`(?:(?<weekday>${WEEKDAY}),? )?(?<month>${MONTH}) (?<day>\d{1,2})(?:st|nd|rd|th)?(?:,? (?<year>\d{4}))?`;
-  const when = String.raw`(?:on )?(?:${HOLIDAY},? )?${date}`;
+  const date = (n: number) =>
+    String.raw`(?:(?<weekday${n}>${WEEKDAY}),? )?(?<month${n}>${MONTH}) (?<day${n}>\d{1,2})(?:st|nd|rd|th)?(?:,? (?<year${n}>\d{4}))?`;
+  const day = (n: number) =>
+    String.raw`(?:(?:(?<holiday${n}>${HOLIDAY})(?:,? | ?\( ?))?${date(n)}(?: ?\))?|(?<named${n}>${FIXED_HOLIDAY}))`;
+  const when = String.raw`(?:on )?${day(1)}(?:,? (?:and|&) (?:on )?${day(2)})?`;
   const why = String.raw`(?:,? (?:for|in observance of|in recognition of|in honou?r of) (?:the )?${HOLIDAY}(?: holiday)?)?`;
   // A word that bounds or widens a date in the subject leaves the sentence unread.
   const subject = String.raw`(?:(?!(?:until|through|thru|from|after|before|starting|beginning|effective|since|except|unless|currently|now|today|also|while|no|not)\b)[\p{L}\p{N}&'/-]+ ){1,6}`;
@@ -31,8 +63,17 @@ function compile() {
     new RegExp(`^${when}, ${core}${why}$`, "iu"),
     new RegExp(`^${core},? ${when}${why}$`, "iu"),
   ];
+  const spanishDay = (n: number) =>
+    String.raw`(?:el )?(?:(?:dia de )?(?<holiday${n}>navidad|ano nuevo)(?:,? | ?\( ?))?(?:(?<weekday${n}>${SPANISH_WEEKDAYS.join("|")}),? )?(?<day${n}>\d{1,2}) de (?<month${n}>${Object.keys(SPANISH_MONTHS).join("|")})(?: del? (?<year${n}>\d{4}))?(?: ?\))?`;
+  const office = String.raw`(?:customer (?:service|care)|administrati(?:ve|on)|business) (?:cent(?:er|re)s?|offices?|counters?)`;
   return {
-    loss: sentence(loss),
+    loss: [
+      ...sentence(loss),
+      new RegExp(
+        `^in observance of (?:the )?(?<observed>(?<named1>${FIXED_HOLIDAY}))(?: holiday)?, ${loss}$`,
+        "iu",
+      ),
+    ],
     change: sentence(change),
     resume: [
       new RegExp(
@@ -40,10 +81,22 @@ function compile() {
         "iu",
       ),
     ],
+    /** Matched without accents. */
+    spanishLoss: [
+      new RegExp(
+        String.raw`^no habra servicio(?: de (?:autobus(?:es)?|transporte|transito))? ${spanishDay(1)}(?:,? (?:y|ni) ${spanishDay(2)})?$`,
+        "iu",
+      ),
+    ],
     courtesy:
       /^(?:please plan (?:your trips? |ahead ?)?(?:accordingly)?|thank you for riding [\p{L} ]+|we apologi[sz]e for any inconvenience|https?:\/\/\S+)$/iu,
+    // Offices alone. An agency's name must end in a word that can't be its vehicles or stops.
+    office: new RegExp(
+      String.raw`^(?:all |the |our ){0,2}(?:(?:(?!(?:and|or|bus(?:es)?|trains?|routes?|services?|lines?|stops?|stations?|terminals?)\b)[\p{L}'-]+ ){1,3}(?:transit|transportation) )?${office}(?: and (?:the |our )?${office})? will be closed$`,
+      "iu",
+    ),
     title: new RegExp(
-      String.raw`^(?:(?:${HOLIDAY}|holidays?|services?|schedules?|hours|transit|bus|and|&|for|the|on|notice|update|reminder|${date})(?:[ ,:-]+|$))+$`,
+      String.raw`^(?:(?:${HOLIDAY}|new year|holidays?|services?|schedules?|hours|transit|bus|and|&|for|the|on|notice|update|reminder|${date(1)})(?:[ ,:-]+|$))+$`,
       "iu",
     ),
   };
@@ -68,32 +121,88 @@ function sentencesOf(text: string): string[] {
   );
 }
 
+const KINDS = ["loss", "change", "resume", "spanishLoss"] as const;
 interface DatedSentence {
-  readonly kind: "loss" | "change" | "resume";
+  readonly kind: (typeof KINDS)[number];
   readonly text: string;
-  /** The calendar day as UTC midnight. */
-  readonly day: number;
+  /** One or two calendar days as UTC midnights, in order. */
+  readonly days: readonly number[];
 }
 
-/** The sentence's one date, undefined when it states none, a wrong weekday or anything else. */
-function readSentence(text: string, reference: number): DatedSentence | "courtesy" | undefined {
+type Groups = Readonly<Record<string, string | undefined>>;
+const unaccented = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "");
+const fixedHoliday = (name: string) =>
+  FIXED_HOLIDAYS[unaccented(name).toLowerCase().replace("'", "")];
+
+/** The holiday's first occurrence from the reference on, undefined when it is not near. */
+function nextHoliday(name: string, reference: number): number | undefined {
+  const [month, date] = fixedHoliday(name)!;
+  const year = new Date(reference).getUTCFullYear();
+  const next = [year, year + 1]
+    .map((candidate) => Date.UTC(candidate, month, date))
+    .find((day) => day >= reference)!;
+  return next - reference <= NEAR ? next : undefined;
+}
+
+/** A day the sentence names, undefined when its date, weekday and holiday don't agree. */
+function readDay(groups: Groups, n: number, notice: Publication): number | undefined {
+  const named = groups[`named${n}`];
+  if (named) return nextHoliday(named, notice.since) ?? nextHoliday(named, notice.updated);
+  const [month, date, year] = [groups[`month${n}`]!, groups[`day${n}`], groups[`year${n}`]];
+  const calendar = readableDate(() =>
+    calendarCaption(
+      `${SPANISH_MONTHS[month.toLowerCase()] ?? month.slice(0, 3)} ${date}${year ? `, ${year}` : ""}`,
+      notice.updated,
+    ),
+  );
+  if (!calendar) return undefined;
+  const day = new Date(calendar.startsAt);
+  const weekday = groups[`weekday${n}`]?.toLowerCase();
+  if (
+    weekday &&
+    !weekday.startsWith(WEEKDAYS[day.getUTCDay()]!) &&
+    weekday !== SPANISH_WEEKDAYS[day.getUTCDay()]
+  )
+    return undefined;
+  const holiday = fixedHoliday(groups[`holiday${n}`] ?? "");
+  if (holiday && (holiday[0] !== day.getUTCMonth() || holiday[1] !== day.getUTCDate()))
+    return undefined;
+  return calendar.startsAt;
+}
+
+/** The local days, as UTC midnights, a notice came into force and was last updated. */
+interface Publication {
+  readonly since: number;
+  readonly updated: number;
+}
+function publicationOf({ startsAt, updatedAt }: GenericAlert, timeZone: string): Publication {
+  const updated = localDate(updatedAt, timeZone);
+  // Some feeds restamp a notice on every read, so its start tells which holiday it means.
+  const isRecent =
+    startsAt !== undefined && startsAt <= updatedAt && updatedAt - startsAt < SAME_SEASON;
+  return { since: isRecent ? localDate(startsAt, timeZone) : updated, updated };
+}
+
+/** Undefined when the sentence states no day, a wrong weekday or anything else. */
+function readSentence(text: string, notice: Publication): DatedSentence | "harmless" | undefined {
   compiled ??= compile();
-  const bare = text.replace(/[.!]$/u, "");
-  if (compiled.courtesy.test(bare)) return "courtesy";
-  for (const kind of ["loss", "change", "resume"] as const) {
+  const bare = text.replace(/[.!]$/u, "").normalize("NFC");
+  if (compiled.courtesy.test(bare) || compiled.office.test(bare)) return "harmless";
+  for (const kind of KINDS) {
     for (const pattern of compiled[kind]) {
-      const date = pattern.exec(bare)?.groups;
-      if (!date) continue;
-      const calendar = readableDate(() =>
-        calendarCaption(
-          `${date.month.slice(0, 3)} ${date.day}${date.year ? `, ${date.year}` : ""}`,
-          reference,
-        ),
-      );
-      if (!calendar) return undefined;
-      const weekday = WEEKDAYS[new Date(calendar.startsAt).getUTCDay()]!;
-      if (date.weekday && !date.weekday.toLowerCase().startsWith(weekday)) return undefined;
-      return { kind, text, day: calendar.startsAt };
+      const groups: Groups | undefined = pattern.exec(
+        kind === "spanishLoss" ? unaccented(bare) : bare,
+      )?.groups;
+      if (!groups) continue;
+      const first = readDay(groups, 1, notice);
+      if (first === undefined) return undefined;
+      // A holiday on a weekend may be observed on another day.
+      if (groups.observed && [0, 6].includes(new Date(first).getUTCDay())) return undefined;
+      if (!groups.named2 && !groups.month2) return { kind, text, days: [first] };
+      const second = readDay(groups, 2, notice);
+      return second !== undefined && second > first
+        ? { kind, text, days: [first, second] }
+        : undefined;
     }
   }
   return undefined;
@@ -108,7 +217,7 @@ const SPLIT_EFFECTS = new Set([
 ]);
 
 /**
- * Gives each sentence that names one date its own day. Every sentence must read plainly, or the
+ * Gives each day the notice names its own part. Every sentence must read plainly, or the
  * notice stays whole on its feed times, so nothing current is ever put off.
  */
 export function splitDatedSentences(alert: GenericAlert, timeZone: string): readonly DatedPart[] {
@@ -126,17 +235,28 @@ function readableParts(alert: GenericAlert, timeZone: string): readonly DatedPar
   if (alert.sourceTranslations?.some((translation) => !known.has(key(translation.text))))
     return undefined;
 
-  const reference = localDate(alert.updatedAt, timeZone);
-  const read = sentencesOf(text).map((sentence) => readSentence(sentence, reference));
+  const publication = publicationOf(alert, timeZone);
+  // Some feeds carry a notice's text twice.
+  const sentences = new Map(
+    sentencesOf(text).map((sentence) => [key(sentence).replace(/[.!]$/u, ""), sentence]),
+  );
+  const read = [...sentences.values()].map((sentence) => readSentence(sentence, publication));
   if (read.includes(undefined)) return undefined;
   const dated = read.filter((sentence) => typeof sentence === "object");
-  const impacts = dated.filter(({ kind }) => kind !== "resume");
-  if (impacts.length === 0) return undefined;
-  const days = new Set(impacts.map(({ day }) => day));
-  if (days.size !== impacts.length) return undefined;
+  const daysOf = (...kinds: readonly DatedSentence["kind"][]) =>
+    dated.filter(({ kind }) => kinds.includes(kind)).flatMap(({ days }) => days);
+  const impactDays = daysOf("loss", "change");
+  if (impactDays.length === 0 || new Set(impactDays).size !== impactDays.length) return undefined;
+  const lossDays = new Set(daysOf("loss"));
   // A later return implies unstated days without service.
-  const resumed = dated.filter(({ kind }) => kind === "resume");
-  if (resumed.some(({ day }) => day !== Math.max(...days) + DAY)) return undefined;
+  if (daysOf("resume").some((day) => day !== Math.max(...impactDays) + DAY)) return undefined;
+  // A Spanish copy that names other days may say more.
+  const spanishDays = new Set(daysOf("spanishLoss"));
+  if (
+    spanishDays.size > 0 &&
+    (spanishDays.size !== lossDays.size || [...spanishDays].some((day) => !lossDays.has(day)))
+  )
+    return undefined;
 
   // Some boards cut the text short to make the title.
   const titleIsText = key(text).startsWith(key(alert.title));
@@ -145,12 +265,21 @@ function readableParts(alert: GenericAlert, timeZone: string): readonly DatedPar
     !titleIsText &&
     alert.title !== PLACEHOLDER_ALERT_TITLE &&
     !compiled.title.test(plain(alert.title))
-  )
-    return undefined;
+  ) {
+    const title = readSentence(plain(alert.title), publication);
+    const isRestated =
+      typeof title === "object" &&
+      title.kind === "loss" &&
+      title.days.every((day) => lossDays.has(day));
+    if (!isRestated) return undefined;
+  }
 
   const published = periodsForAlert(alert);
   const parts: DatedPart[] = [];
-  for (const { kind, text: sentence, day } of impacts) {
+  const impacts = dated.flatMap(({ kind, text: sentence, days }) =>
+    kind === "loss" || kind === "change" ? days.map((day) => ({ kind, sentence, day })) : [],
+  );
+  for (const { kind, sentence, day } of impacts) {
     const period = readableDate(() => zonedPeriod({ startsAt: day, endsAt: day + DAY }, timeZone));
     // A day outside the feed's own period contradicts it.
     if (

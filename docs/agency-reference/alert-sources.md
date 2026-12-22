@@ -1279,11 +1279,18 @@ These run after decoding, for direct and daemon sources alike:
   Year's Day, January 1, 2027." Each sentence becomes its own notice on its own
   local day and shows the whole original text. Its ID is the notice's ID plus
   the date. It also carries the notice's own ID, so a push already sent for the
-  whole notice is held until the last day ends. Every sentence must state one
-  date with no service or a reduced schedule, the return of service on the next
-  day, or a courtesy. A range, an unlisted holiday name, a wrong weekday, two
-  sentences for one date, other wording, or a title that says more keeps the
-  whole notice on its feed period.
+  whole notice is held until the last day ends. A sentence must state no
+  service or a reduced schedule on one or two dates, the return of service on
+  the day after the last one, a courtesy, or that customer service or
+  administrative offices close. Christmas Eve, Christmas Day, New Year's Eve and
+  New Year's Day need no date when they are at most 45 days after the notice
+  started. A bare "Christmas" or "New Year" still does. A Spanish copy must give the
+  same dates as the English losses, and a repeated sentence counts once. A
+  range, an unlisted holiday name, a wrong weekday or holiday date, two
+  different sentences for one date, other wording, or a title that says more
+  keeps the whole notice on its feed period. The setting only dates the notice:
+  add a rule if the agency's rules don't already rate its wording as a
+  suspension.
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.
