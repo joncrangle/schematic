@@ -2,6 +2,64 @@
 
 Schematic uses calendar versions (`vYYYY.M.N`). See [releasing](docs/releasing.md).
 
+## v2026.12.1
+
+### New agencies
+
+- Park City Transit
+- Ozark Regional Transit
+- Yamhill County Transit
+- Mid Mon Valley Transit Authority
+- Harford Transit LINK
+- Palmetto Breeze Transit
+- Bustang South Line
+- CARTA
+- Plymouth Metrolink
+- SMART
+- Shore Transit
+- Concho Valley Transit
+- Humboldt Transit Authority
+- Kenosha Area Transit
+- Lincoln County Transit
+- RTA of Central Maryland
+- Vermont Translines
+- Redding Area Bus Authority
+- Tehama County TRAX
+- Linn Shuttle
+- Benton Area Transit
+- TARC
+- Santa Cruz METRO
+- Greensboro Transit Agency
+- Intercity Transit
+- Spokane Transit
+- MetroLink Tulsa
+- Monterey-Salinas Transit
+- The Rapid
+- Winston-Salem Transit Authority
+- Lorain County Transit
+- GRTC Richmond
+- Santa Rosa CityBus
+- GoDurham
+
+### Features
+
+- **topology:** Apply every static feed's station data and D1 rows from the nightly job
+- **alerts:** Read operator notice pages
+
+### Fixes
+
+- Clear schematic labels and name unlabelled routes
+- **directions:** Label unsigned loop routes
+- Read Linn Shuttle service notices
+- **topology:** Leave bus-only stops out of rail station lists
+- **ui:** Keep the settings button on screen on phones
+- **rtl:** Use the reissued autumn schedule and add January's
+- **alerts:** Stop large alert feeds running out of CPU time
+- **alerts:** List a trip notice repeated per stop once
+- **alerts:** Start a one-day closure notice on its day
+- **flixbus:** Read the station board key from the environment
+- **deploy:** Bound Workers Paid usage and cache hashed assets
+
 ## v2026.12.0
 
 ### New agencies
