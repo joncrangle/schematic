@@ -1073,6 +1073,21 @@
       },
       "tripBuckets": 1
     },
+    "kalamazoo-metro": {
+      "sourceHash": "c7798647cac28123aa86489bd219c01e035078a436622beef1c151825919eafb",
+      "generation": "31baea2d2f6ca2750a6efb7f89a0c302c6f69c35357ea7436154656a588dc360",
+      "scope": {
+        "hash": "bfa5242af43799fe8bffb526633e3b2b97dd22c378a27b73c2d513dfbfdc3805",
+        "bytes": 9960
+      },
+      "trips": {
+        "0": {
+          "hash": "ff9bca73888a4cc562c2a521de8f48050394e57058a6045fc5e66abdd7e26cf0",
+          "bytes": 59477
+        }
+      },
+      "tripBuckets": 1
+    },
     "kelowna": {
       "sourceHash": "55a38f7b2d14c12459c7bb44b8022ae50e84607b46db537a8618a07471fe97d3",
       "generation": "cba8dfa0de9bfe4a6e9805433bf33edba96e89010cb4a12ea6b1846a07de4df6",
