@@ -1,0 +1,446 @@
+{
+  "id": "nyc-ferry",
+  "name": "NYC Ferry",
+  "shortName": "NYC Ferry",
+  "serviceArea": "New York City",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 40.740638,
+      "maxLat": 40.743038,
+      "minLon": -73.962822,
+      "maxLon": -73.959822
+    },
+    {
+      "minLat": 40.707543,
+      "maxLat": 40.709943,
+      "minLon": -73.971724,
+      "maxLon": -73.968724
+    },
+    {
+      "minLat": 40.691115,
+      "maxLat": 40.693515,
+      "minLon": -74.003573,
+      "maxLon": -74.000573
+    },
+    {
+      "minLat": 40.742712,
+      "maxLat": 40.745112,
+      "minLon": -73.972231,
+      "maxLon": -73.969231
+    },
+    {
+      "minLat": 40.730165,
+      "maxLat": 40.732565,
+      "minLon": -73.965117,
+      "maxLon": -73.962117
+    },
+    {
+      "minLat": 40.719638,
+      "maxLat": 40.722038,
+      "minLon": -73.966402,
+      "maxLon": -73.963402
+    },
+    {
+      "minLat": 40.702452,
+      "maxLat": 40.704852,
+      "minLon": -73.997171,
+      "maxLon": -73.994171
+    },
+    {
+      "minLat": 40.638658,
+      "maxLat": 40.641058,
+      "minLon": -74.03963,
+      "maxLon": -74.03663
+    },
+    {
+      "minLat": 40.679757,
+      "maxLat": 40.682157,
+      "minLon": -74.014858,
+      "maxLon": -74.011858
+    },
+    {
+      "minLat": 40.755611,
+      "maxLat": 40.758011,
+      "minLon": -73.953982,
+      "maxLon": -73.950982
+    },
+    {
+      "minLat": 40.586323,
+      "maxLat": 40.58883,
+      "minLon": -73.81268,
+      "maxLon": -73.809679
+    },
+    {
+      "minLat": 40.593827,
+      "maxLat": 40.59633,
+      "minLon": -73.78646,
+      "maxLon": -73.783196
+    },
+    {
+      "minLat": 40.565888,
+      "maxLat": 40.568288,
+      "minLon": -73.884077,
+      "maxLon": -73.881077
+    },
+    {
+      "minLat": 40.564957,
+      "maxLat": 40.567357,
+      "minLon": -73.873977,
+      "maxLon": -73.870977
+    },
+    {
+      "minLat": 40.575562,
+      "maxLat": 40.578092,
+      "minLon": -73.847439,
+      "maxLon": -73.8444
+    },
+    {
+      "minLat": 40.572703,
+      "maxLat": 40.575318,
+      "minLon": -73.854374,
+      "maxLon": -73.85122
+    },
+    {
+      "minLat": 40.568106,
+      "maxLat": 40.570655,
+      "minLon": -73.866012,
+      "maxLon": -73.862187
+    },
+    {
+      "minLat": 40.594563,
+      "maxLat": 40.597072,
+      "minLon": -73.774349,
+      "maxLon": -73.771031
+    },
+    {
+      "minLat": 40.595045,
+      "maxLat": 40.597445,
+      "minLon": -73.77064,
+      "maxLon": -73.76764
+    },
+    {
+      "minLat": 40.690212,
+      "maxLat": 40.692612,
+      "minLon": -74.013827,
+      "maxLon": -74.010827
+    },
+    {
+      "minLat": 40.701961,
+      "maxLat": 40.704361,
+      "minLon": -74.007644,
+      "maxLon": -74.004644
+    },
+    {
+      "minLat": 40.582646,
+      "maxLat": 40.585428,
+      "minLon": -73.833158,
+      "maxLon": -73.830096
+    },
+    {
+      "minLat": 40.77052,
+      "maxLat": 40.77292,
+      "minLon": -73.937214,
+      "maxLon": -73.934214
+    },
+    {
+      "minLat": 40.74722,
+      "maxLat": 40.74962,
+      "minLon": -73.959225,
+      "maxLon": -73.956225
+    },
+    {
+      "minLat": 40.803002,
+      "maxLat": 40.805402,
+      "minLon": -73.850203,
+      "maxLon": -73.847203
+    },
+    {
+      "minLat": 40.776275,
+      "maxLat": 40.778675,
+      "minLon": -73.943672,
+      "maxLon": -73.940672
+    },
+    {
+      "minLat": 40.730779,
+      "maxLat": 40.733179,
+      "minLon": -73.974422,
+      "maxLon": -73.971422
+    },
+    {
+      "minLat": 40.708959,
+      "maxLat": 40.711359,
+      "minLon": -73.980744,
+      "maxLon": -73.977744
+    },
+    {
+      "minLat": 40.645076,
+      "maxLat": 40.647476,
+      "minLon": -74.027936,
+      "maxLon": -74.024936
+    },
+    {
+      "minLat": 40.700592,
+      "maxLat": 40.702992,
+      "minLon": -73.975076,
+      "maxLon": -73.972076
+    },
+    {
+      "minLat": 40.713829,
+      "maxLat": 40.716229,
+      "minLon": -74.019275,
+      "maxLon": -74.016275
+    },
+    {
+      "minLat": 40.644872,
+      "maxLat": 40.647272,
+      "minLon": -74.075731,
+      "maxLon": -74.072731
+    },
+    {
+      "minLat": 40.759123,
+      "maxLat": 40.761523,
+      "minLon": -74.005575,
+      "maxLon": -74.002575
+    },
+    {
+      "minLat": 40.804255,
+      "maxLat": 40.806655,
+      "minLon": -73.838805,
+      "maxLon": -73.835805
+    },
+    {
+      "minLat": 40.58263,
+      "maxLat": 40.58503,
+      "minLon": -73.82512,
+      "maxLon": -73.82212
+    },
+    {
+      "minLat": 40.577955,
+      "maxLat": 40.580397,
+      "minLon": -73.840708,
+      "maxLon": -73.837588
+    },
+    {
+      "minLat": 40.584206,
+      "maxLat": 40.586665,
+      "minLon": -73.819463,
+      "maxLon": -73.81616
+    },
+    {
+      "minLat": 40.586952,
+      "maxLat": 40.589559,
+      "minLon": -73.806808,
+      "maxLon": -73.803225
+    },
+    {
+      "minLat": 40.589491,
+      "maxLat": 40.591986,
+      "minLon": -73.79781,
+      "maxLon": -73.793989
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Wall St/Pier 11",
+      "lat": 40.703161,
+      "lon": -74.006144
+    },
+    {
+      "name": "East 34th Street",
+      "lat": 40.743912,
+      "lon": -73.970731
+    },
+    {
+      "name": "East 90th Street",
+      "lat": 40.777475,
+      "lon": -73.942172
+    },
+    {
+      "name": "Rockaway",
+      "lat": 40.584228,
+      "lon": -73.831596
+    }
+  ],
+  "popularSurfaceRoutes": ["ER", "RS", "AS", "SB", "SG"],
+  "modes": ["ferry", "bus"],
+  "stationService": [
+    {
+      "routeType": "ferry"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "attribution": {
+    "name": "NYC Ferry, operated by Hornblower / City Experiences",
+    "url": "https://www.ferry.nyc/developer-tools/",
+    "license": "Schedule and live data published by NYC Ferry under the terms of use at https://www.ferry.nyc/legal/.",
+    "licenseIsStatement": true
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "ferry",
+        "routeIds": ["AS", "ER", "RS", "SB", "SG"]
+      },
+      {
+        "routeType": "bus",
+        "routeIds": ["RES", "RWS"]
+      }
+    ]
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "NYC Ferry GTFS",
+        "url": "https://nycferry.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "nyc-ferry-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00839C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://nycferry.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://nycferry.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://nycferry.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://nycferry.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "AS": ["AS", "Astoria"],
+        "ER": ["ER", "East River"],
+        "RS": ["RS", "Rockaway-Soundview"],
+        "SB": ["SB", "South Brooklyn"],
+        "SG": ["SG", "St. George"],
+        "RES": ["RES", "Rockaway East"],
+        "RWS": ["RWS", "Rockaway West"]
+      },
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["AS", "ER", "RS", "SB", "SG", "RES", "RWS"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (ferry )?service\\b(?!\\s+(to|at|from)\\b)",
+            "\\bsuspen(d|ded|ds|sion)\\b",
+            "\\bcancel(s|led|ed|lations?)?\\b",
+            "\\bout of service\\b",
+            "\\bnot (be )?(operating|running|in service)\\b",
+            "\\b(will not|won['’]?t|does not|doesn['’]?t) (operate|run)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 510,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "textPatterns": ["^(saturday|sunday|weekend|holiday|modified)( schedule| service)? \\("]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

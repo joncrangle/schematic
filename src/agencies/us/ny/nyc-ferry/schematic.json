@@ -1,0 +1,1121 @@
+{
+  "viewBoxWidth": 1282,
+  "viewBoxHeight": 1386,
+  "lines": [
+    {
+      "id": "RS",
+      "name": "Rockaway-Soundview",
+      "color": "#4E008E",
+      "points": [
+        {
+          "x": 576,
+          "y": 184
+        },
+        {
+          "x": 516,
+          "y": 244
+        },
+        {
+          "x": 302,
+          "y": 457
+        },
+        {
+          "x": 302,
+          "y": 724
+        },
+        {
+          "x": 302,
+          "y": 767
+        },
+        {
+          "x": 324,
+          "y": 788
+        },
+        {
+          "x": 324,
+          "y": 997
+        },
+        {
+          "x": 317,
+          "y": 1004
+        },
+        {
+          "x": 317,
+          "y": 1148
+        },
+        {
+          "x": 360,
+          "y": 1192
+        },
+        {
+          "x": 475,
+          "y": 1192
+        },
+        {
+          "x": 518,
+          "y": 1235
+        },
+        {
+          "x": 518,
+          "y": 1278
+        },
+        {
+          "x": 562,
+          "y": 1321
+        },
+        {
+          "x": 828,
+          "y": 1321
+        },
+        {
+          "x": 1066,
+          "y": 1084
+        }
+      ]
+    },
+    {
+      "id": "SG",
+      "name": "St. George",
+      "color": "#D0006F",
+      "points": [
+        {
+          "x": 50,
+          "y": 677
+        },
+        {
+          "x": 50,
+          "y": 870
+        },
+        {
+          "x": 122,
+          "y": 942
+        },
+        {
+          "x": 122,
+          "y": 1068
+        },
+        {
+          "x": 332,
+          "y": 1278
+        },
+        {
+          "x": 497,
+          "y": 1278
+        },
+        {
+          "x": 497,
+          "y": 1079
+        },
+        {
+          "x": 472,
+          "y": 1054
+        },
+        {
+          "x": 472,
+          "y": 1026
+        },
+        {
+          "x": 451,
+          "y": 1004
+        },
+        {
+          "x": 317,
+          "y": 1004
+        }
+      ]
+    },
+    {
+      "id": "SB",
+      "name": "South Brooklyn",
+      "color": "#FFD100",
+      "points": [
+        {
+          "x": 302,
+          "y": 724
+        },
+        {
+          "x": 338,
+          "y": 724
+        },
+        {
+          "x": 367,
+          "y": 752
+        },
+        {
+          "x": 367,
+          "y": 954
+        },
+        {
+          "x": 317,
+          "y": 1004
+        },
+        {
+          "x": 366,
+          "y": 1054
+        },
+        {
+          "x": 472,
+          "y": 1054
+        },
+        {
+          "x": 482,
+          "y": 1064
+        },
+        {
+          "x": 482,
+          "y": 1102
+        },
+        {
+          "x": 408,
+          "y": 1102
+        }
+      ]
+    },
+    {
+      "id": "AS",
+      "name": "Astoria",
+      "color": "#FF6B00",
+      "points": [
+        {
+          "x": 302,
+          "y": 554
+        },
+        {
+          "x": 497,
+          "y": 554
+        },
+        {
+          "x": 515,
+          "y": 572
+        },
+        {
+          "x": 515,
+          "y": 594
+        },
+        {
+          "x": 491,
+          "y": 618
+        },
+        {
+          "x": 403,
+          "y": 618
+        },
+        {
+          "x": 454,
+          "y": 668
+        },
+        {
+          "x": 515,
+          "y": 668
+        },
+        {
+          "x": 495,
+          "y": 688
+        },
+        {
+          "x": 338,
+          "y": 688
+        },
+        {
+          "x": 302,
+          "y": 724
+        },
+        {
+          "x": 328,
+          "y": 749
+        },
+        {
+          "x": 392,
+          "y": 749
+        },
+        {
+          "x": 414,
+          "y": 770
+        },
+        {
+          "x": 414,
+          "y": 961
+        },
+        {
+          "x": 371,
+          "y": 1004
+        },
+        {
+          "x": 317,
+          "y": 1004
+        }
+      ]
+    },
+    {
+      "id": "ER",
+      "name": "East River",
+      "color": "#00839C",
+      "points": [
+        {
+          "x": 317,
+          "y": 1004
+        },
+        {
+          "x": 513,
+          "y": 1004
+        },
+        {
+          "x": 590,
+          "y": 927
+        },
+        {
+          "x": 590,
+          "y": 724
+        },
+        {
+          "x": 302,
+          "y": 724
+        }
+      ]
+    },
+    {
+      "id": "RES",
+      "name": "Rockaway East",
+      "color": "#00A1E1",
+      "points": [
+        {
+          "x": 1066,
+          "y": 1084
+        },
+        {
+          "x": 1195,
+          "y": 954
+        }
+      ]
+    },
+    {
+      "id": "RWS",
+      "name": "Rockaway West",
+      "color": "#00A1E1",
+      "points": [
+        {
+          "x": 1066,
+          "y": 1084
+        },
+        {
+          "x": 1066,
+          "y": 1134
+        },
+        {
+          "x": 1195,
+          "y": 1264
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ferry-point-park",
+      "name": "Ferry Point Park",
+      "x": 576,
+      "y": 184,
+      "lines": ["RS"],
+      "label": {
+        "x": 600,
+        "y": 189,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "soundview",
+      "name": "Soundview",
+      "x": 516,
+      "y": 244,
+      "lines": ["RS"],
+      "label": {
+        "x": 540,
+        "y": 249,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-90th-st",
+      "name": "East 90th St",
+      "x": 302,
+      "y": 554,
+      "lines": ["RS", "AS"],
+      "label": {
+        "x": 278,
+        "y": 559,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "astoria",
+      "name": "Astoria",
+      "x": 515,
+      "y": 574,
+      "lines": ["AS"],
+      "label": {
+        "x": 539,
+        "y": 579,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "roosevelt-island",
+      "name": "Roosevelt Island",
+      "x": 403,
+      "y": 618,
+      "lines": ["AS"],
+      "label": {
+        "x": 396,
+        "y": 649,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "long-island-city",
+      "name": "Long Island City",
+      "x": 515,
+      "y": 668,
+      "lines": ["AS"],
+      "label": {
+        "x": 539,
+        "y": 673,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-34th-st",
+      "name": "East 34th Street",
+      "x": 302,
+      "y": 724,
+      "lines": ["RS", "SB", "AS", "ER"],
+      "label": {
+        "x": 278,
+        "y": 729,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stuyvesant-cove",
+      "name": "Stuyvesant Cove",
+      "x": 324,
+      "y": 803,
+      "lines": ["RS"],
+      "label": {
+        "x": 300,
+        "y": 808,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hunters-point-south",
+      "name": "Hunters Point South",
+      "x": 590,
+      "y": 724,
+      "lines": ["ER"],
+      "label": {
+        "x": 614,
+        "y": 729,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "greenpoint",
+      "name": "Greenpoint",
+      "x": 590,
+      "y": 785,
+      "lines": ["ER"],
+      "label": {
+        "x": 614,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-williamsburg",
+      "name": "North Williamsburg",
+      "x": 590,
+      "y": 841,
+      "lines": ["ER"],
+      "label": {
+        "x": 614,
+        "y": 846,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-williamsburg",
+      "name": "South Williamsburg",
+      "x": 590,
+      "y": 889,
+      "lines": ["ER"],
+      "label": {
+        "x": 614,
+        "y": 894,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "corlears-hook",
+      "name": "Corlears Hook",
+      "x": 367,
+      "y": 886,
+      "lines": ["SB"],
+      "label": {
+        "x": 278,
+        "y": 891,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brooklyn-navy-yard",
+      "name": "Brooklyn Navy Yard",
+      "x": 414,
+      "y": 940,
+      "lines": ["AS"],
+      "label": {
+        "x": 431,
+        "y": 945,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dumbo",
+      "name": "DUMBO/Fulton Ferry",
+      "x": 540,
+      "y": 977,
+      "lines": ["ER"],
+      "label": {
+        "x": 564,
+        "y": 982,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wall-st-pier-11",
+      "name": "Wall St/Pier 11",
+      "x": 317,
+      "y": 1004,
+      "lines": ["RS", "SG", "SB", "AS", "ER"],
+      "label": {
+        "x": 293,
+        "y": 1009,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "atlantic-ave",
+      "name": "Atlantic Ave/Pier 6",
+      "x": 472,
+      "y": 1054,
+      "lines": ["SG", "SB"],
+      "label": {
+        "x": 522,
+        "y": 1059,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "red-hook",
+      "name": "Red Hook",
+      "x": 482,
+      "y": 1102,
+      "lines": ["SB"],
+      "label": {
+        "x": 520,
+        "y": 1107,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "governors-island",
+      "name": "Governors Island",
+      "x": 408,
+      "y": 1102,
+      "lines": ["SB"],
+      "label": {
+        "x": 408,
+        "y": 1138,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "midtown-west",
+      "name": "Midtown West 39th St",
+      "x": 50,
+      "y": 677,
+      "lines": ["SG"],
+      "label": {
+        "x": 50,
+        "y": 641,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "battery-park-city",
+      "name": "Battery Park City",
+      "x": 122,
+      "y": 942,
+      "lines": ["SG"],
+      "label": {
+        "x": 146,
+        "y": 947,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-george",
+      "name": "St. George",
+      "x": 332,
+      "y": 1278,
+      "lines": ["SG"],
+      "label": {
+        "x": 308,
+        "y": 1305,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bay-ridge",
+      "name": "Bay Ridge",
+      "x": 497,
+      "y": 1278,
+      "lines": ["SG"],
+      "label": {
+        "x": 473,
+        "y": 1251,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sunset-park",
+      "name": "Sunset Park/BAT",
+      "x": 518,
+      "y": 1235,
+      "lines": ["RS"],
+      "label": {
+        "x": 542,
+        "y": 1240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rockaway",
+      "name": "Rockaway",
+      "x": 1066,
+      "y": 1084,
+      "lines": ["RS", "RES", "RWS"],
+      "label": {
+        "x": 1040,
+        "y": 1062,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "beach-67th-st",
+      "name": "Beach 67th St",
+      "x": 1130,
+      "y": 1019,
+      "lines": ["RES"],
+      "label": {
+        "x": 1154,
+        "y": 1024,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beach-36th-st",
+      "name": "Beach 36th St",
+      "x": 1195,
+      "y": 954,
+      "lines": ["RES"],
+      "label": {
+        "x": 1195,
+        "y": 922,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "beach-135th-st",
+      "name": "Beach 135th St",
+      "x": 1116,
+      "y": 1184,
+      "lines": ["RWS"],
+      "label": {
+        "x": 1092,
+        "y": 1189,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beach-169th-st",
+      "name": "Beach 169th St",
+      "x": 1195,
+      "y": 1264,
+      "lines": ["RWS"],
+      "label": {
+        "x": 1195,
+        "y": 1304,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "RS": [
+      "ferry-point-park",
+      "soundview",
+      "east-90th-st",
+      "east-34th-st",
+      "stuyvesant-cove",
+      "wall-st-pier-11",
+      "sunset-park",
+      "rockaway"
+    ],
+    "SG": [
+      "midtown-west",
+      "battery-park-city",
+      "st-george",
+      "bay-ridge",
+      "atlantic-ave",
+      "wall-st-pier-11"
+    ],
+    "SB": [
+      "east-34th-st",
+      "corlears-hook",
+      "wall-st-pier-11",
+      "atlantic-ave",
+      "red-hook",
+      "governors-island"
+    ],
+    "AS": [
+      "east-90th-st",
+      "astoria",
+      "roosevelt-island",
+      "long-island-city",
+      "east-34th-st",
+      "brooklyn-navy-yard",
+      "wall-st-pier-11"
+    ],
+    "ER": [
+      "wall-st-pier-11",
+      "dumbo",
+      "south-williamsburg",
+      "north-williamsburg",
+      "greenpoint",
+      "hunters-point-south",
+      "east-34th-st"
+    ],
+    "RES": ["rockaway", "beach-67th-st", "beach-36th-st"],
+    "RWS": ["rockaway", "beach-135th-st", "beach-169th-st"]
+  },
+  "badges": [
+    {
+      "line": "RS",
+      "num": "RS",
+      "x": 403,
+      "y": 328,
+      "color": "#4E008E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SG",
+      "num": "SG",
+      "x": 79,
+      "y": 738,
+      "color": "#D0006F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SB",
+      "num": "SB",
+      "x": 392,
+      "y": 832,
+      "color": "#FFD100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "AS",
+      "num": "AS",
+      "x": 403,
+      "y": 529,
+      "color": "#FF6B00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "ER",
+      "num": "ER",
+      "x": 616,
+      "y": 918,
+      "color": "#00839C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "RES",
+      "num": "RES",
+      "x": 1073,
+      "y": 1026,
+      "color": "#00A1E1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "RWS",
+      "num": "RWS",
+      "x": 1199,
+      "y": 1195,
+      "color": "#00A1E1",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1282,
+      "minY": 0,
+      "maxY": 1357
+    },
+    "minZoom": 0.2,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -74.074,
+    "refLonEast": -73.832,
+    "refXWest": 332,
+    "refXEast": 1066,
+    "refLatNorth": 40.8055,
+    "refLatSouth": 40.584,
+    "refYNorth": 184,
+    "refYSouth": 1084
+  },
+  "stationAliases": {
+    "id:141": "ferry-point-park",
+    "id:112": "soundview",
+    "id:113": "east-90th-st",
+    "id:89": "astoria",
+    "id:25": "roosevelt-island",
+    "id:90": "long-island-city",
+    "id:17": "east-34th-st",
+    "id:114": "stuyvesant-cove",
+    "id:4": "hunters-point-south",
+    "id:18": "greenpoint",
+    "id:19": "north-williamsburg",
+    "id:8": "south-williamsburg",
+    "id:115": "corlears-hook",
+    "id:120": "brooklyn-navy-yard",
+    "id:20": "dumbo",
+    "id:87": "wall-st-pier-11",
+    "id:11": "atlantic-ave",
+    "id:24": "red-hook",
+    "id:65": "governors-island",
+    "id:138": "midtown-west",
+    "id:136": "battery-park-city",
+    "id:137": "st-george",
+    "id:23": "bay-ridge",
+    "id:118": "sunset-park",
+    "id:88": "rockaway",
+    "id:16": "rockaway",
+    "id:103": "beach-67th-st",
+    "id:151": "beach-67th-st",
+    "id:62": "beach-36th-st",
+    "id:51": "beach-135th-st",
+    "id:57": "beach-135th-st",
+    "id:48": "beach-169th-st"
+  },
+  "stationIndex": [
+    {
+      "id": "89",
+      "schematicId": "astoria",
+      "name": "Astoria",
+      "lat": 40.77172,
+      "lon": -73.935714,
+      "lines": ["AS"],
+      "platformIds": ["89"],
+      "departureRouteIds": ["AS"]
+    },
+    {
+      "id": "11",
+      "schematicId": "atlantic-ave",
+      "name": "Atlantic Ave/Pier 6",
+      "lat": 40.692315,
+      "lon": -74.002073,
+      "lines": ["SB", "SG"],
+      "platformIds": ["11"],
+      "departureRouteIds": ["SB", "SG"]
+    },
+    {
+      "id": "136",
+      "schematicId": "battery-park-city",
+      "name": "Battery Park City",
+      "lat": 40.715029,
+      "lon": -74.017775,
+      "lines": ["SG"],
+      "platformIds": ["136"],
+      "departureRouteIds": ["SG"]
+    },
+    {
+      "id": "23",
+      "schematicId": "bay-ridge",
+      "name": "Bay Ridge",
+      "lat": 40.639858,
+      "lon": -74.03813,
+      "lines": ["SG"],
+      "platformIds": ["23"],
+      "departureRouteIds": ["SG"]
+    },
+    {
+      "id": "beach-135th-st",
+      "schematicId": "beach-135th-st",
+      "name": "Beach 135th St",
+      "lat": 40.573903,
+      "lon": -73.852874,
+      "lines": ["RWS"],
+      "platformIds": ["51", "57"],
+      "departureRouteIds": ["RWS"]
+    },
+    {
+      "id": "48",
+      "schematicId": "beach-169th-st",
+      "name": "Beach 169th St",
+      "lat": 40.567088,
+      "lon": -73.882577,
+      "lines": ["RWS"],
+      "platformIds": ["48"],
+      "departureRouteIds": ["RWS"]
+    },
+    {
+      "id": "62",
+      "schematicId": "beach-36th-st",
+      "name": "Beach 36th St",
+      "lat": 40.596245,
+      "lon": -73.76914,
+      "lines": ["RES"],
+      "platformIds": ["62"],
+      "departureRouteIds": ["RES"]
+    },
+    {
+      "id": "beach-67th-st",
+      "schematicId": "beach-67th-st",
+      "name": "Beach 67th St",
+      "lat": 40.590691,
+      "lon": -73.79631,
+      "lines": ["RES"],
+      "platformIds": ["103", "151"],
+      "departureRouteIds": ["RES"]
+    },
+    {
+      "id": "120",
+      "schematicId": "brooklyn-navy-yard",
+      "name": "Brooklyn Navy Yard",
+      "lat": 40.701792,
+      "lon": -73.973576,
+      "lines": ["AS"],
+      "platformIds": ["120"],
+      "departureRouteIds": ["AS"]
+    },
+    {
+      "id": "115",
+      "schematicId": "corlears-hook",
+      "name": "Corlears Hook",
+      "lat": 40.710159,
+      "lon": -73.979244,
+      "lines": ["SB"],
+      "platformIds": ["115"],
+      "departureRouteIds": ["SB"]
+    },
+    {
+      "id": "20",
+      "schematicId": "dumbo",
+      "name": "DUMBO/Fulton Ferry",
+      "lat": 40.703652,
+      "lon": -73.995671,
+      "lines": ["ER"],
+      "platformIds": ["20"],
+      "departureRouteIds": ["ER"]
+    },
+    {
+      "id": "17",
+      "schematicId": "east-34th-st",
+      "name": "East 34th Street",
+      "lat": 40.743912,
+      "lon": -73.970731,
+      "lines": ["AS", "ER", "RS", "SB"],
+      "platformIds": ["17"],
+      "departureRouteIds": ["AS", "ER", "RS", "SB"]
+    },
+    {
+      "id": "113",
+      "schematicId": "east-90th-st",
+      "name": "East 90th St",
+      "lat": 40.777475,
+      "lon": -73.942172,
+      "lines": ["AS", "RS"],
+      "platformIds": ["113"],
+      "departureRouteIds": ["AS", "RS"]
+    },
+    {
+      "id": "141",
+      "schematicId": "ferry-point-park",
+      "name": "Ferry Point Park",
+      "lat": 40.805455,
+      "lon": -73.837305,
+      "lines": ["RS"],
+      "platformIds": ["141"],
+      "departureRouteIds": ["RS"]
+    },
+    {
+      "id": "65",
+      "schematicId": "governors-island",
+      "name": "Governors Island",
+      "lat": 40.691412,
+      "lon": -74.012327,
+      "lines": ["SB"],
+      "platformIds": ["65"],
+      "departureRouteIds": ["SB"]
+    },
+    {
+      "id": "18",
+      "schematicId": "greenpoint",
+      "name": "Greenpoint",
+      "lat": 40.731365,
+      "lon": -73.963617,
+      "lines": ["ER"],
+      "platformIds": ["18"],
+      "departureRouteIds": ["ER"]
+    },
+    {
+      "id": "4",
+      "schematicId": "hunters-point-south",
+      "name": "Hunters Point South",
+      "lat": 40.741838,
+      "lon": -73.961322,
+      "lines": ["ER"],
+      "platformIds": ["4"],
+      "departureRouteIds": ["ER"]
+    },
+    {
+      "id": "90",
+      "schematicId": "long-island-city",
+      "name": "Long Island City",
+      "lat": 40.74842,
+      "lon": -73.957725,
+      "lines": ["AS"],
+      "platformIds": ["90"],
+      "departureRouteIds": ["AS"]
+    },
+    {
+      "id": "138",
+      "schematicId": "midtown-west",
+      "name": "Midtown West 39th St",
+      "lat": 40.760323,
+      "lon": -74.004075,
+      "lines": ["SG"],
+      "platformIds": ["138"],
+      "departureRouteIds": ["SG"]
+    },
+    {
+      "id": "19",
+      "schematicId": "north-williamsburg",
+      "name": "North Williamsburg",
+      "lat": 40.720838,
+      "lon": -73.964902,
+      "lines": ["ER"],
+      "platformIds": ["19"],
+      "departureRouteIds": ["ER"]
+    },
+    {
+      "id": "24",
+      "schematicId": "red-hook",
+      "name": "Red Hook",
+      "lat": 40.680957,
+      "lon": -74.013358,
+      "lines": ["SB"],
+      "platformIds": ["24"],
+      "departureRouteIds": ["SB"]
+    },
+    {
+      "id": "rockaway",
+      "schematicId": "rockaway",
+      "name": "Rockaway",
+      "lat": 40.583846,
+      "lon": -73.831658,
+      "lines": ["RES", "RS", "RWS"],
+      "platformIds": ["16", "88"],
+      "departureRouteIds": ["RES", "RS", "RWS"]
+    },
+    {
+      "id": "25",
+      "schematicId": "roosevelt-island",
+      "name": "Roosevelt Island",
+      "lat": 40.756811,
+      "lon": -73.952482,
+      "lines": ["AS"],
+      "platformIds": ["25"],
+      "departureRouteIds": ["AS"]
+    },
+    {
+      "id": "112",
+      "schematicId": "soundview",
+      "name": "Soundview",
+      "lat": 40.804202,
+      "lon": -73.848703,
+      "lines": ["RS"],
+      "platformIds": ["112"],
+      "departureRouteIds": ["RS"]
+    },
+    {
+      "id": "8",
+      "schematicId": "south-williamsburg",
+      "name": "South Williamsburg",
+      "lat": 40.708743,
+      "lon": -73.970224,
+      "lines": ["ER"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["ER"]
+    },
+    {
+      "id": "137",
+      "schematicId": "st-george",
+      "name": "St. George",
+      "lat": 40.646072,
+      "lon": -74.074231,
+      "lines": ["SG"],
+      "platformIds": ["137"],
+      "departureRouteIds": ["SG"]
+    },
+    {
+      "id": "114",
+      "schematicId": "stuyvesant-cove",
+      "name": "Stuyvesant Cove",
+      "lat": 40.731979,
+      "lon": -73.972922,
+      "lines": ["RS"],
+      "platformIds": ["114"],
+      "departureRouteIds": ["RS"]
+    },
+    {
+      "id": "118",
+      "schematicId": "sunset-park",
+      "name": "Sunset Park/BAT",
+      "lat": 40.646276,
+      "lon": -74.026436,
+      "lines": ["RS"],
+      "platformIds": ["118"],
+      "departureRouteIds": ["RS"]
+    },
+    {
+      "id": "87",
+      "schematicId": "wall-st-pier-11",
+      "name": "Wall St/Pier 11",
+      "lat": 40.703161,
+      "lon": -74.006144,
+      "lines": ["AS", "ER", "RS", "SB", "SG"],
+      "platformIds": ["87"],
+      "departureRouteIds": ["AS", "ER", "RS", "SB", "SG"]
+    }
+  ]
+}
