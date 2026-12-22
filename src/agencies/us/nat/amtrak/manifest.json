@@ -3124,7 +3124,9 @@
     "lat": 40.750327,
     "lon": -73.994459
   },
-  "modes": ["rail"],
+  "modes": [
+    "rail"
+  ],
   "proximity": {
     "radiusMeters": 1500,
     "bucketMeters": 75
@@ -3214,62 +3216,155 @@
       "parser": "route-station-advisories",
       "language": "en",
       "routeNames": {
-        "51": ["Southwest Chief"],
-        "54": ["Hiawatha Service"],
-        "55": ["Pere Marquette"],
-        "56": ["Illini"],
-        "58": ["Cardinal"],
-        "60": ["Amtrak Cascades", "Cascades"],
-        "61": ["Downeaster"],
-        "63": ["Saluki"],
-        "64": ["Pennsylvanian"],
-        "68": ["Maple Leaf"],
-        "69": ["Palmetto"],
-        "72": ["Carl Sandburg"],
-        "75": ["Empire Builder"],
-        "77": ["Auto Train"],
-        "78": ["Pacific Surfliner"],
-        "79": ["Piedmont"],
-        "80": ["Wolverine"],
-        "81": ["Lake Shore Limited"],
-        "84": ["Capitol Corridor"],
-        "85": ["Carolinian"],
-        "86": ["Heartland Flyer"],
-        "87": ["Texas Eagle"],
-        "88": ["Northeast Regional"],
-        "90": ["Vermonter"],
-        "94": ["Keystone Service"],
-        "95": ["Adirondack"],
-        "96": ["California Zephyr"],
-        "36921": ["Empire Service"],
-        "36923": ["Crescent"],
-        "36924": ["Coast Starlight"],
+        "51": [
+          "Southwest Chief"
+        ],
+        "54": [
+          "Hiawatha Service"
+        ],
+        "55": [
+          "Pere Marquette"
+        ],
+        "56": [
+          "Illini"
+        ],
+        "58": [
+          "Cardinal"
+        ],
+        "60": [
+          "Amtrak Cascades",
+          "Cascades"
+        ],
+        "61": [
+          "Downeaster"
+        ],
+        "63": [
+          "Saluki"
+        ],
+        "64": [
+          "Pennsylvanian"
+        ],
+        "68": [
+          "Maple Leaf"
+        ],
+        "69": [
+          "Palmetto"
+        ],
+        "72": [
+          "Carl Sandburg"
+        ],
+        "75": [
+          "Empire Builder"
+        ],
+        "77": [
+          "Auto Train"
+        ],
+        "78": [
+          "Pacific Surfliner"
+        ],
+        "79": [
+          "Piedmont"
+        ],
+        "80": [
+          "Wolverine"
+        ],
+        "81": [
+          "Lake Shore Limited"
+        ],
+        "84": [
+          "Capitol Corridor"
+        ],
+        "85": [
+          "Carolinian"
+        ],
+        "86": [
+          "Heartland Flyer"
+        ],
+        "87": [
+          "Texas Eagle"
+        ],
+        "88": [
+          "Northeast Regional"
+        ],
+        "90": [
+          "Vermonter"
+        ],
+        "94": [
+          "Keystone Service"
+        ],
+        "95": [
+          "Adirondack"
+        ],
+        "96": [
+          "California Zephyr"
+        ],
+        "36921": [
+          "Empire Service"
+        ],
+        "36923": [
+          "Crescent"
+        ],
+        "36924": [
+          "Coast Starlight"
+        ],
         "36926": [
           "Lincoln Service Missouri River Runner",
           "Lincoln Service",
           "Missouri River Runner"
         ],
-        "36930": ["Sunset Limited"],
-        "36948": ["Missouri River Runner"],
-        "36949": ["Ethan Allen Express"],
-        "40751": ["Acela"],
-        "41042": ["Amtrak Hartford Line", "Hartford Line"],
-        "41044": ["Valley Flyer"],
-        "42946": ["City of New Orleans"],
-        "42947": ["Silver Meteor"],
-        "42951": ["Lincoln Service"],
-        "42956": ["Blue Water"],
-        "42957": ["Illinois Zephyr"],
-        "42991": ["Borealis"],
-        "42994": ["Floridian"],
-        "42996": ["Amtrak Mardi Gras Service", "Mardi Gras Service"]
+        "36930": [
+          "Sunset Limited"
+        ],
+        "36948": [
+          "Missouri River Runner"
+        ],
+        "36949": [
+          "Ethan Allen Express"
+        ],
+        "40751": [
+          "Acela"
+        ],
+        "41042": [
+          "Amtrak Hartford Line",
+          "Hartford Line"
+        ],
+        "41044": [
+          "Valley Flyer"
+        ],
+        "42946": [
+          "City of New Orleans"
+        ],
+        "42947": [
+          "Silver Meteor"
+        ],
+        "42951": [
+          "Lincoln Service"
+        ],
+        "42956": [
+          "Blue Water"
+        ],
+        "42957": [
+          "Illinois Zephyr"
+        ],
+        "42991": [
+          "Borealis"
+        ],
+        "42994": [
+          "Floridian"
+        ],
+        "42996": [
+          "Amtrak Mardi Gras Service",
+          "Mardi Gras Service"
+        ]
       }
     }
   ],
   "staticTopology": {
     "source": "seed",
     "routeIdField": "id",
-    "sourceAgencyIds": ["51"],
+    "sourceAgencyIds": [
+      "51"
+    ],
     "feeds": [
       {
         "name": "Amtrak GTFS",
@@ -3466,7 +3561,7 @@
             "BEN": {
               "stopId": "BEN",
               "name": "Benson Amtrak",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Phoenix"
             },
             "BER": {
               "stopId": "BER",
@@ -3837,7 +3932,8 @@
             "DEN": {
               "stopId": "DEN",
               "name": "Denver",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Denver",
+              "headsign": "Denver"
             },
             "DER": {
               "stopId": "DER",
@@ -4074,7 +4170,7 @@
             "FLG": {
               "stopId": "FLG",
               "name": "Flagstaff",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Phoenix"
             },
             "FLN": {
               "stopId": "FLN",
@@ -4479,7 +4575,8 @@
             "IRV": {
               "stopId": "IRV",
               "name": "Irvine",
-              "timeZone": "America/Los_Angeles"
+              "timeZone": "America/Los_Angeles",
+              "headsign": "Irvine"
             },
             "JAN": {
               "stopId": "JAN",
@@ -4585,7 +4682,7 @@
             "KNG": {
               "stopId": "KNG",
               "name": "Kingman",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Phoenix"
             },
             "KTR": {
               "stopId": "KTR",
@@ -4959,7 +5056,7 @@
             "MRC": {
               "stopId": "MRC",
               "name": "Maricopa",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Phoenix"
             },
             "MRV": {
               "stopId": "MRV",
@@ -5239,7 +5336,8 @@
             "OSD": {
               "stopId": "OSD",
               "name": "Oceanside",
-              "timeZone": "America/Los_Angeles"
+              "timeZone": "America/Los_Angeles",
+              "headsign": "Oceanside"
             },
             "OTM": {
               "stopId": "OTM",
@@ -5306,7 +5404,7 @@
             "PHA": {
               "stopId": "PHA",
               "name": "Phoenix Sky Harbor Airport Amtrak Station",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Phoenix"
             },
             "PHL": {
               "stopId": "PHL",
@@ -5454,7 +5552,7 @@
             "PXN": {
               "stopId": "PXN",
               "name": "North Phoenix Metro Center Transit Station",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Phoenix"
             },
             "QAN": {
               "stopId": "QAN",
@@ -5640,8 +5738,7 @@
             "SAO": {
               "stopId": "SAO",
               "name": "Saco Amtrak Station",
-              "timeZone": "America/New_York",
-              "headsign": "Saco"
+              "timeZone": "America/New_York"
             },
             "SAP": {
               "stopId": "SAP",
@@ -5837,7 +5934,8 @@
             "SNC": {
               "stopId": "SNC",
               "name": "San Juan Capistrano Amtrak Station",
-              "timeZone": "America/Los_Angeles"
+              "timeZone": "America/Los_Angeles",
+              "headsign": "San Juan Capistrano"
             },
             "SND": {
               "stopId": "SND",
@@ -5862,7 +5960,8 @@
             "SOL": {
               "stopId": "SOL",
               "name": "Solana Beach Amtrak Station",
-              "timeZone": "America/Los_Angeles"
+              "timeZone": "America/Los_Angeles",
+              "headsign": "Solana Beach"
             },
             "SOP": {
               "stopId": "SOP",
@@ -6009,7 +6108,7 @@
             "TEM": {
               "stopId": "TEM",
               "name": "Tempe Amtrak Bus Stop",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Phoenix"
             },
             "THN": {
               "stopId": "THN",
@@ -6074,7 +6173,7 @@
             "TUS": {
               "stopId": "TUS",
               "name": "Tucson Amtrak Station",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Phoenix"
             },
             "TVF": {
               "stopId": "TVF",
@@ -6109,7 +6208,7 @@
             "VAC": {
               "stopId": "VAC",
               "name": "Vancouver",
-              "timeZone": "America/Los_Angeles",
+              "timeZone": "America/Vancouver",
               "headsign": "Vancouver"
             },
             "VAL": {
@@ -6120,7 +6219,7 @@
             "VAN": {
               "stopId": "VAN",
               "name": "Vancouver",
-              "timeZone": "America/Los_Angeles"
+              "timeZone": "America/Vancouver"
             },
             "VEC": {
               "stopId": "VEC",
@@ -6175,8 +6274,7 @@
             "WEM": {
               "stopId": "WEM",
               "name": "Wells",
-              "timeZone": "America/New_York",
-              "headsign": "Wells"
+              "timeZone": "America/New_York"
             },
             "WEN": {
               "stopId": "WEN",
@@ -6231,7 +6329,8 @@
             "WIP": {
               "stopId": "WIP",
               "name": "Winter Park/Fraser",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Denver",
+              "headsign": "Fraser"
             },
             "WLN": {
               "stopId": "WLN",
@@ -6241,7 +6340,7 @@
             "WLO": {
               "stopId": "WLO",
               "name": "Winslow Amtrak",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Phoenix"
             },
             "WLY": {
               "stopId": "WLY",
@@ -6251,7 +6350,7 @@
             "WMH": {
               "stopId": "WMH",
               "name": "Williams",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Phoenix"
             },
             "WMN": {
               "stopId": "WMN",
@@ -6302,6 +6401,11 @@
               "stopId": "WPK",
               "name": "Winter Park Amtrak Station",
               "timeZone": "America/New_York"
+            },
+            "WPR": {
+              "stopId": "WPR",
+              "name": "Winter Park Ski Resort Amtrak Station",
+              "timeZone": "America/Denver"
             },
             "WPS": {
               "stopId": "WPS",
@@ -6371,7 +6475,7 @@
             "YUM": {
               "stopId": "YUM",
               "name": "Yuma Amtrak",
-              "timeZone": "America/Denver"
+              "timeZone": "America/Phoenix"
             },
             "MOE": {
               "stopId": "MOE",
@@ -6571,11 +6675,6 @@
               "stopId": "OLD",
               "name": "Old",
               "timeZone": "America/New_York"
-            },
-            "OSM": {
-              "stopId": "OSM",
-              "name": "Ocean Springs",
-              "timeZone": "America/Chicago"
             }
           },
           "trains": {
@@ -6657,6 +6756,14 @@
             },
             "28": {
               "routeId": "75",
+              "directionId": 1
+            },
+            "29": {
+              "routeId": "36922",
+              "directionId": 0
+            },
+            "30": {
+              "routeId": "36922",
               "directionId": 1
             },
             "40": {
@@ -6831,6 +6938,14 @@
               "routeId": "69",
               "directionId": 0
             },
+            "91": {
+              "routeId": "70",
+              "directionId": 1
+            },
+            "92": {
+              "routeId": "70",
+              "directionId": 0
+            },
             "93": {
               "routeId": "88",
               "directionId": 1
@@ -6866,10 +6981,6 @@
             "101": {
               "routeId": "88",
               "directionId": 1
-            },
-            "102": {
-              "routeId": "88",
-              "directionId": 0
             },
             "103": {
               "routeId": "88",
@@ -7218,14 +7329,6 @@
             "198": {
               "routeId": "88",
               "directionId": 1
-            },
-            "199": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "220": {
-              "routeId": "36923",
-              "directionId": 0
             },
             "230": {
               "routeId": "36921",
@@ -7847,14 +7950,6 @@
               "routeId": "94",
               "directionId": 0
             },
-            "609": {
-              "routeId": "94",
-              "directionId": 0
-            },
-            "610": {
-              "routeId": "94",
-              "directionId": 1
-            },
             "611": {
               "routeId": "94",
               "directionId": 0
@@ -7955,10 +8050,6 @@
               "routeId": "94",
               "directionId": 0
             },
-            "656": {
-              "routeId": "94",
-              "directionId": 1
-            },
             "657": {
               "routeId": "94",
               "directionId": 0
@@ -7974,10 +8065,6 @@
             "661": {
               "routeId": "94",
               "directionId": 0
-            },
-            "662": {
-              "routeId": "94",
-              "directionId": 1
             },
             "663": {
               "routeId": "94",
@@ -8014,10 +8101,6 @@
             "673": {
               "routeId": "94",
               "directionId": 0
-            },
-            "676": {
-              "routeId": "94",
-              "directionId": 1
             },
             "680": {
               "routeId": "61",
@@ -8267,14 +8350,6 @@
               "routeId": "75",
               "directionId": 1
             },
-            "1021": {
-              "routeId": "87",
-              "directionId": 0
-            },
-            "1022": {
-              "routeId": "87",
-              "directionId": 1
-            },
             "1027": {
               "routeId": "75",
               "directionId": 0
@@ -8283,180 +8358,12 @@
               "routeId": "75",
               "directionId": 1
             },
-            "1040": {
-              "routeId": "42994",
+            "1105": {
+              "routeId": "39626",
               "directionId": 0
             },
-            "1041": {
-              "routeId": "42994",
-              "directionId": 1
-            },
-            "1082": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1087": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1088": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1099": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1103": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1107": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1109": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1111": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1116": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1118": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1124": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1126": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1127": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1128": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1129": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1135": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1138": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1140": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1142": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1143": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1144": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1146": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1147": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1150": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1151": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1152": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1153": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1155": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1156": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1160": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1161": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1162": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1163": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1164": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1165": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1167": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1168": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1169": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1172": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1175": {
-              "routeId": "88",
-              "directionId": 1
-            },
-            "1194": {
-              "routeId": "88",
-              "directionId": 0
-            },
-            "1195": {
-              "routeId": "88",
+            "1106": {
+              "routeId": "39626",
               "directionId": 1
             },
             "1333": {
@@ -8467,6 +8374,22 @@
               "routeId": "42991",
               "directionId": 1
             },
+            "1564": {
+              "routeId": "78",
+              "directionId": 1
+            },
+            "1566": {
+              "routeId": "78",
+              "directionId": 1
+            },
+            "1591": {
+              "routeId": "78",
+              "directionId": 0
+            },
+            "1593": {
+              "routeId": "78",
+              "directionId": 0
+            },
             "1689": {
               "routeId": "61",
               "directionId": 0
@@ -8474,6 +8397,42 @@
             "1697": {
               "routeId": "61",
               "directionId": 0
+            },
+            "1765": {
+              "routeId": "78",
+              "directionId": 0
+            },
+            "1769": {
+              "routeId": "78",
+              "directionId": 0
+            },
+            "1770": {
+              "routeId": "78",
+              "directionId": 1
+            },
+            "1774": {
+              "routeId": "78",
+              "directionId": 1
+            },
+            "1777": {
+              "routeId": "78",
+              "directionId": 0
+            },
+            "1785": {
+              "routeId": "78",
+              "directionId": 0
+            },
+            "1786": {
+              "routeId": "78",
+              "directionId": 1
+            },
+            "1790": {
+              "routeId": "78",
+              "directionId": 1
+            },
+            "1794": {
+              "routeId": "78",
+              "directionId": 1
             },
             "2101": {
               "routeId": "40751",
@@ -8518,10 +8477,6 @@
             "2113": {
               "routeId": "40751",
               "directionId": 1
-            },
-            "2114": {
-              "routeId": "40751",
-              "directionId": 0
             },
             "2115": {
               "routeId": "40751",
@@ -8572,18 +8527,6 @@
               "directionId": 0
             },
             "2131": {
-              "routeId": "40751",
-              "directionId": 1
-            },
-            "2133": {
-              "routeId": "40751",
-              "directionId": 1
-            },
-            "2148": {
-              "routeId": "40751",
-              "directionId": 0
-            },
-            "2149": {
               "routeId": "40751",
               "directionId": 1
             },
@@ -8651,15 +8594,7 @@
               "routeId": "40751",
               "directionId": 1
             },
-            "2201": {
-              "routeId": "40751",
-              "directionId": 1
-            },
             "2203": {
-              "routeId": "40751",
-              "directionId": 1
-            },
-            "2205": {
               "routeId": "40751",
               "directionId": 1
             },
@@ -8735,21 +8670,9 @@
               "routeId": "40751",
               "directionId": 1
             },
-            "2248": {
-              "routeId": "40751",
-              "directionId": 0
-            },
-            "2249": {
-              "routeId": "40751",
-              "directionId": 1
-            },
             "2250": {
               "routeId": "40751",
               "directionId": 0
-            },
-            "2251": {
-              "routeId": "40751",
-              "directionId": 1
             },
             "2252": {
               "routeId": "40751",
@@ -8962,5 +8885,10 @@
       }
     ]
   },
-  "popularSurfaceRoutes": ["88", "40751", "78", "84"]
+  "popularSurfaceRoutes": [
+    "88",
+    "40751",
+    "78",
+    "84"
+  ]
 }

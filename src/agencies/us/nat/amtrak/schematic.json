@@ -1662,7 +1662,7 @@
       "lon": -81.092904,
       "lines": [],
       "platformIds": ["ALC"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["36922", "42994"]
     },
     {
       "id": "ALD",
@@ -1716,7 +1716,7 @@
       "lon": -77.06233,
       "lines": ["CR", "NE", "SM"],
       "platformIds": ["ALX"],
-      "departureRouteIds": ["36923", "42947", "42994", "58", "69", "85", "88"]
+      "departureRouteIds": ["36923", "42947", "42994", "58", "69", "70", "85", "88"]
     },
     {
       "id": "ALY",
@@ -1827,7 +1827,7 @@
       "lon": -76.615688,
       "lines": ["CR", "NE", "SM"],
       "platformIds": ["BAL"],
-      "departureRouteIds": ["36923", "40751", "42947", "58", "69", "85", "88", "90"]
+      "departureRouteIds": ["36923", "40751", "42947", "58", "69", "70", "85", "88", "90"]
     },
     {
       "id": "BAM",
@@ -2092,7 +2092,7 @@
       "lon": -80.62519,
       "lines": [],
       "platformIds": ["CAM"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["42994", "70"]
     },
     {
       "id": "CBR",
@@ -2140,6 +2140,7 @@
       "lines": ["CN", "CZ", "EB", "LS", "SC", "TE"],
       "platformIds": ["CHI"],
       "departureRouteIds": [
+        "36922",
         "36926",
         "42946",
         "42951",
@@ -2224,7 +2225,7 @@
       "lon": -81.04049,
       "lines": [],
       "platformIds": ["CLB"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["42994", "70"]
     },
     {
       "id": "CLE",
@@ -2234,7 +2235,7 @@
       "lon": -81.696172,
       "lines": ["LS"],
       "platformIds": ["CLE"],
-      "departureRouteIds": ["42994", "81"]
+      "departureRouteIds": ["36922", "42994", "81"]
     },
     {
       "id": "CLF",
@@ -2316,7 +2317,7 @@
       "lon": -79.592813,
       "lines": [],
       "platformIds": ["COV"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["36922", "42994"]
     },
     {
       "id": "COX",
@@ -2397,7 +2398,7 @@
       "lon": -78.758,
       "lines": [],
       "platformIds": ["CUM"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["36922", "42994"]
     },
     {
       "id": "CUT",
@@ -2442,7 +2443,7 @@
       "lon": -78.782246,
       "lines": [],
       "platformIds": ["CYN"],
-      "departureRouteIds": ["42994", "79", "85"]
+      "departureRouteIds": ["42994", "70", "79", "85"]
     },
     {
       "id": "DAL",
@@ -2498,7 +2499,7 @@
       "lon": -104.999929,
       "lines": ["CZ"],
       "platformIds": ["DEN"],
-      "departureRouteIds": ["96"]
+      "departureRouteIds": ["39626", "96"]
     },
     {
       "id": "DER",
@@ -2525,7 +2526,7 @@
       "lon": -80.122147,
       "lines": ["SM"],
       "platformIds": ["DFB"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "DHM",
@@ -2552,7 +2553,7 @@
       "lon": -80.091154,
       "lines": ["SM"],
       "platformIds": ["DLB"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "DLD",
@@ -2561,7 +2562,7 @@
       "lon": -81.352477,
       "lines": ["SM"],
       "platformIds": ["DLD"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "DLK",
@@ -2588,7 +2589,7 @@
       "lon": -81.143635,
       "lines": [],
       "platformIds": ["DNK"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["42994", "70"]
     },
     {
       "id": "DOA",
@@ -2705,7 +2706,7 @@
       "lon": -85.971848,
       "lines": ["LS"],
       "platformIds": ["EKH"],
-      "departureRouteIds": ["42994", "81"]
+      "departureRouteIds": ["36922", "42994", "81"]
     },
     {
       "id": "ELK",
@@ -2742,7 +2743,7 @@
       "lon": -82.096685,
       "lines": ["LS"],
       "platformIds": ["ELY"],
-      "departureRouteIds": ["42994", "81"]
+      "departureRouteIds": ["36922", "42994", "81"]
     },
     {
       "id": "EMY",
@@ -2834,7 +2835,7 @@
       "lon": -75.621713,
       "lines": [],
       "platformIds": ["EXT"],
-      "departureRouteIds": ["64", "94"]
+      "departureRouteIds": ["94"]
     },
     {
       "id": "FAR",
@@ -2971,7 +2972,7 @@
       "lon": -80.17,
       "lines": ["SM"],
       "platformIds": ["FTL"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "FTN",
@@ -3242,7 +3243,7 @@
       "lon": -79.699218,
       "lines": [],
       "platformIds": ["HAM"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["42994", "70"]
     },
     {
       "id": "HAR",
@@ -3332,7 +3333,7 @@
       "lon": -77.731078,
       "lines": [],
       "platformIds": ["HFY"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["36922", "42994"]
     },
     {
       "id": "HGD",
@@ -3413,7 +3414,7 @@
       "lon": -80.167884,
       "lines": ["SM"],
       "platformIds": ["HOL"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "HOM",
@@ -3524,7 +3525,7 @@
       "lon": -81.723893,
       "lines": ["SM"],
       "platformIds": ["JAX"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "JEF",
@@ -3642,7 +3643,7 @@
       "lon": -81.404234,
       "lines": ["SM"],
       "platformIds": ["KIS"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "KKI",
@@ -3723,7 +3724,7 @@
       "lon": -81.951874,
       "lines": [],
       "platformIds": ["LAK"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["42994", "70"]
     },
     {
       "id": "LAP",
@@ -3823,7 +3824,7 @@
       "lon": -81.951874,
       "lines": [],
       "platformIds": ["LKL"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["42994", "70"]
     },
     {
       "id": "LMR",
@@ -4068,7 +4069,7 @@
       "lon": -74.329583,
       "lines": ["CR", "NE"],
       "platformIds": ["MET"],
-      "departureRouteIds": ["36923", "40751", "69", "85", "88", "90", "94"]
+      "departureRouteIds": ["36923", "40751", "64", "69", "85", "88", "90", "94"]
     },
     {
       "id": "MHL",
@@ -4087,7 +4088,7 @@
       "lon": -80.257759,
       "lines": ["SM"],
       "platformIds": ["MIA"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "MID",
@@ -4187,7 +4188,7 @@
       "lon": -77.961014,
       "lines": [],
       "platformIds": ["MRB"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["36922", "42994"]
     },
     {
       "id": "MRC",
@@ -4279,7 +4280,7 @@
       "lon": -74.446265,
       "lines": ["NE"],
       "platformIds": ["NBK"],
-      "departureRouteIds": ["85", "88", "94"]
+      "departureRouteIds": ["88", "94"]
     },
     {
       "id": "NBN",
@@ -4453,7 +4454,19 @@
       "lon": -74.16475,
       "lines": ["CR", "NE", "SM"],
       "platformIds": ["NWK"],
-      "departureRouteIds": ["36923", "40751", "42947", "58", "64", "69", "85", "88", "90", "94"]
+      "departureRouteIds": [
+        "36923",
+        "40751",
+        "42947",
+        "58",
+        "64",
+        "69",
+        "70",
+        "85",
+        "88",
+        "90",
+        "94"
+      ]
     },
     {
       "id": "NYP",
@@ -4473,6 +4486,7 @@
         "64",
         "68",
         "69",
+        "70",
         "81",
         "85",
         "88",
@@ -4506,7 +4520,7 @@
       "lon": -80.830812,
       "lines": [],
       "platformIds": ["OKE"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["42994", "70"]
     },
     {
       "id": "OKJ",
@@ -4571,7 +4585,7 @@
       "lon": -81.381516,
       "lines": ["SM"],
       "platformIds": ["ORL"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "OSB",
@@ -4625,7 +4639,7 @@
       "lon": -81.640471,
       "lines": ["SM"],
       "platformIds": ["PAK"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "PAO",
@@ -4680,7 +4694,7 @@
       "lon": -79.992307,
       "lines": [],
       "platformIds": ["PGH"],
-      "departureRouteIds": ["42994", "64"]
+      "departureRouteIds": ["36922", "42994", "64"]
     },
     {
       "id": "PHL",
@@ -4690,7 +4704,19 @@
       "lon": -75.181041,
       "lines": ["CR", "NE", "SM"],
       "platformIds": ["PHL"],
-      "departureRouteIds": ["36923", "40751", "42947", "58", "64", "69", "85", "88", "90", "94"]
+      "departureRouteIds": [
+        "36923",
+        "40751",
+        "42947",
+        "58",
+        "64",
+        "69",
+        "70",
+        "85",
+        "88",
+        "90",
+        "94"
+      ]
     },
     {
       "id": "PHN",
@@ -4726,7 +4752,7 @@
       "lon": -74.623976,
       "lines": ["NE"],
       "platformIds": ["PJC"],
-      "departureRouteIds": ["85", "88", "94"]
+      "departureRouteIds": ["88", "94"]
     },
     {
       "id": "PLB",
@@ -4862,7 +4888,7 @@
       "lon": -77.428794,
       "lines": ["NE", "SM"],
       "platformIds": ["PTB"],
-      "departureRouteIds": ["42947", "42994", "69", "85", "88"]
+      "departureRouteIds": ["42947", "42994", "69", "70", "85", "88"]
     },
     {
       "id": "PTH",
@@ -4962,7 +4988,7 @@
       "lon": -78.647784,
       "lines": [],
       "platformIds": ["RGH"],
-      "departureRouteIds": ["42994", "79", "85"]
+      "departureRouteIds": ["42994", "70", "79", "85"]
     },
     {
       "id": "RHI",
@@ -4998,7 +5024,7 @@
       "lon": -77.145995,
       "lines": [],
       "platformIds": ["RKV"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["36922", "42994"]
     },
     {
       "id": "RLN",
@@ -5016,7 +5042,7 @@
       "lon": -77.797855,
       "lines": ["SM"],
       "platformIds": ["RMT"],
-      "departureRouteIds": ["42947", "42994", "69", "85"]
+      "departureRouteIds": ["42947", "42994", "69", "70", "85"]
     },
     {
       "id": "RNK",
@@ -5145,7 +5171,7 @@
       "lon": -77.496943,
       "lines": ["NE", "SM"],
       "platformIds": ["RVR"],
-      "departureRouteIds": ["42947", "42994", "69", "85", "88"]
+      "departureRouteIds": ["42947", "42994", "69", "70", "85", "88"]
     },
     {
       "id": "SAB",
@@ -5221,7 +5247,7 @@
       "lon": -81.148264,
       "lines": ["SM"],
       "platformIds": ["SAV"],
-      "departureRouteIds": ["42947", "42994", "69"]
+      "departureRouteIds": ["42947", "42994", "69", "70"]
     },
     {
       "id": "SBA",
@@ -5240,7 +5266,7 @@
       "lon": -81.434202,
       "lines": ["SM"],
       "platformIds": ["SBG"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "SBY",
@@ -5358,7 +5384,7 @@
       "lon": -82.717866,
       "lines": ["LS"],
       "platformIds": ["SKY"],
-      "departureRouteIds": ["42994", "81"]
+      "departureRouteIds": ["36922", "42994", "81"]
     },
     {
       "id": "SLC",
@@ -5479,7 +5505,7 @@
       "lon": -86.287345,
       "lines": ["LS"],
       "platformIds": ["SOB"],
-      "departureRouteIds": ["42994", "81"]
+      "departureRouteIds": ["36922", "42994", "81"]
     },
     {
       "id": "SOL",
@@ -5497,7 +5523,7 @@
       "lon": -79.390303,
       "lines": [],
       "platformIds": ["SOP"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["42994", "70"]
     },
     {
       "id": "SPB",
@@ -5717,7 +5743,7 @@
       "lon": -83.541721,
       "lines": ["LS"],
       "platformIds": ["TOL"],
-      "departureRouteIds": ["42994", "81"]
+      "departureRouteIds": ["36922", "42994", "81"]
     },
     {
       "id": "TOP",
@@ -5735,7 +5761,7 @@
       "lon": -82.450777,
       "lines": [],
       "platformIds": ["TPA"],
-      "departureRouteIds": ["42994"]
+      "departureRouteIds": ["42994", "70"]
     },
     {
       "id": "TPL",
@@ -5753,7 +5779,7 @@
       "lon": -74.75444,
       "lines": ["CR", "NE", "SM"],
       "platformIds": ["TRE"],
-      "departureRouteIds": ["36923", "42947", "58", "64", "69", "85", "88", "90", "94"]
+      "departureRouteIds": ["36923", "42947", "58", "64", "69", "70", "85", "88", "90", "94"]
     },
     {
       "id": "TRI",
@@ -5999,7 +6025,7 @@
       "lon": -75.551095,
       "lines": ["CR", "NE", "SM"],
       "platformIds": ["WIL"],
-      "departureRouteIds": ["36923", "40751", "42947", "58", "69", "85", "88", "90"]
+      "departureRouteIds": ["36923", "40751", "42947", "58", "69", "70", "85", "88", "90"]
     },
     {
       "id": "WIN",
@@ -6017,7 +6043,7 @@
       "lon": -105.817388,
       "lines": ["CZ"],
       "platformIds": ["WIP"],
-      "departureRouteIds": ["96"]
+      "departureRouteIds": ["39626", "96"]
     },
     {
       "id": "WLN",
@@ -6116,7 +6142,7 @@
       "lon": -80.062184,
       "lines": ["SM"],
       "platformIds": ["WPB"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "WPK",
@@ -6125,7 +6151,7 @@
       "lon": -81.351993,
       "lines": ["SM"],
       "platformIds": ["WPK"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "WPT",
@@ -6170,7 +6196,7 @@
       "lon": -81.734878,
       "lines": ["SM"],
       "platformIds": ["WTH"],
-      "departureRouteIds": ["42947", "42994"]
+      "departureRouteIds": ["42947", "42994", "70"]
     },
     {
       "id": "WTI",
@@ -6179,7 +6205,7 @@
       "lon": -85.024298,
       "lines": ["LS"],
       "platformIds": ["WTI"],
-      "departureRouteIds": ["42994", "81"]
+      "departureRouteIds": ["36922", "42994", "81"]
     },
     {
       "id": "WTN",
@@ -6353,16 +6379,28 @@
       "lon": -77.006422,
       "lines": ["CR", "NE", "SM"],
       "platformIds": ["WAS"],
-      "departureRouteIds": ["36923", "40751", "42947", "42994", "58", "69", "85", "88", "90"]
+      "departureRouteIds": [
+        "36922",
+        "36923",
+        "40751",
+        "42947",
+        "42994",
+        "58",
+        "69",
+        "70",
+        "85",
+        "88",
+        "90"
+      ]
     },
     {
-      "id": "OSM",
-      "name": "Ocean Springs",
-      "lat": 30.415451,
-      "lon": -88.827776,
+      "id": "WPR",
+      "name": "Winter Park Ski Resort Amtrak Station",
+      "lat": 39.887584,
+      "lon": -105.763245,
       "lines": [],
-      "platformIds": ["OSM"],
-      "departureRouteIds": ["42996"]
+      "platformIds": ["WPR"],
+      "departureRouteIds": ["39626"]
     }
   ]
 }

@@ -778,7 +778,9 @@
     "lat": 43.644153,
     "lon": -79.377473
   },
-  "modes": ["bus"],
+  "modes": [
+    "bus"
+  ],
   "proximity": {
     "radiusMeters": 1500,
     "bucketMeters": 75
@@ -846,17 +848,31 @@
       "VV"
     ],
     "routeLineMap": {
+      "2114": "VV",
+      "2677": "MU",
+      "2679": "MU",
+      "2685": "NF",
+      "2689": "MU",
       "2700": "TO",
-      "2705": "TO",
-      "2709": "TK",
-      "N2700": "TK",
       "2701": "TW",
-      "N2706": "TW",
-      "N2710": "TW",
-      "2710": "TS",
       "2702": "TL",
       "2704": "NF",
-      "2685": "NF",
+      "2705": "TO",
+      "2707": "NB",
+      "2708": "SU",
+      "2709": "TK",
+      "2710": "TS",
+      "2711": "OS",
+      "2720": "EC",
+      "2721": "CB",
+      "2722": "ES",
+      "2723": "RW",
+      "2725": "CB",
+      "2726": "CR",
+      "2730": "OM",
+      "N2700": "TK",
+      "N2706": "TW",
+      "N2710": "TW",
       "N2685": "NF",
       "N2687": "NF",
       "N2768a": "NF",
@@ -865,28 +881,14 @@
       "ADN809D": "NF",
       "ADN813D": "NF",
       "ADN816D": "NF",
-      "2707": "NB",
-      "2708": "SU",
-      "2711": "OS",
-      "2730": "OM",
       "US0200": "MU",
-      "2677": "MU",
-      "2679": "MU",
       "N2679": "MU",
-      "2689": "MU",
       "US0260": "MU",
       "ADA278D": "MU",
       "ADA287D": "MU",
       "ADA297D": "MU",
       "ADA508D": "MU",
-      "2720": "EC",
-      "2721": "CB",
-      "2725": "CB",
-      "2726": "CR",
-      "2722": "ES",
-      "2723": "RW",
       "CUS3332": "VV",
-      "2114": "VV",
       "US0501": "VV"
     }
   },
@@ -914,7 +916,19 @@
             "9b6b4ac2-3ecb-11ea-8017-02437075395e",
             "0e880928-b37e-44ed-828b-039512e66259"
           ],
-          "cityRegions": ["AB", "BC", "MB", "NB", "NL", "NS", "ON", "PE", "PQ", "QC", "SK"],
+          "cityRegions": [
+            "AB",
+            "BC",
+            "MB",
+            "NB",
+            "NL",
+            "NS",
+            "ON",
+            "PE",
+            "PQ",
+            "QC",
+            "SK"
+          ],
           "timeZone": "America/Toronto"
         }
       }
@@ -942,13 +956,29 @@
           "9b6b4ac2-3ecb-11ea-8017-02437075395e",
           "0e880928-b37e-44ed-828b-039512e66259"
         ],
-        "cityRegions": ["AB", "BC", "MB", "NB", "NL", "NS", "ON", "PE", "PQ", "QC", "SK"],
+        "cityRegions": [
+          "AB",
+          "BC",
+          "MB",
+          "NB",
+          "NL",
+          "NS",
+          "ON",
+          "PE",
+          "PQ",
+          "QC",
+          "SK"
+        ],
         "lookbackHours": 12,
         "lookaheadHours": 6,
         "directions": {
           "2114": {
-            "Seattle Bus Station": 0,
-            "Vancouver (Pacific Central Station)": 1
+            "Seattle Bus Station": 1,
+            "Vancouver (Pacific Central Station)": 0
+          },
+          "2526": {
+            "Columbus (E Rich St)": 0,
+            "Toronto (Union Station Bus Terminal)": 1
           },
           "2677": {
             "New York Midtown (31st St & 8th Ave)": 0,
@@ -968,27 +998,23 @@
             "Montreal (Gare d'autocars de Montreal)": 0
           },
           "2700": {
-            "Toronto (Union Station Bus Terminal)": 0,
-            "Mississauga (Duke of York Blvd)": 0,
             "Toronto Pearson Airport (Terminal 1)": 0,
-            "Brampton Bramalea GO (Steeles Avenue)": 0,
+            "Toronto (Union Station Bus Terminal)": 0,
+            "Ottawa (Gloucester Centre)": 1,
             "Ottawa (VIA Rail)": 1,
             "Ottawa (St. Laurent)": 1
           },
           "2701": {
-            "Toronto Pearson Airport (Terminal 1)": 0,
             "Detroit Bus Station": 0,
-            "Scarborough Centre": 1,
             "Ottawa (St. Laurent)": 1,
-            "Ottawa (Gloucester Centre)": 1,
-            "Toronto (Union Station Bus Terminal)": 0
+            "Scarborough Centre": 1
           },
           "2702": {
             "Toronto (Union Station Bus Terminal)": 0,
             "Toronto (Harbourfront)": 0,
-            "London (Downtown)": 1,
-            "London (White Oaks Mall)": 1,
             "London (Western Univ.)": 1,
+            "London (White Oaks Mall)": 1,
+            "London (Downtown)": 1,
             "Sarnia (Bayside Terminal)": 1,
             "St Thomas": 1
           },
@@ -1015,9 +1041,14 @@
           },
           "2710": {
             "Ottawa (St. Laurent)": 0,
-            "London (Western Univ.)": 1
+            "Sarnia (Bayside Terminal)": 1
           },
           "2711": {
+            "Toronto (Union Station Bus Terminal)": 1,
+            "Blue Mountain Village": 0,
+            "Owen Sound (Transit Terminal)": 0
+          },
+          "2714": {
             "Owen Sound (Transit Terminal)": 0,
             "Toronto (Union Station Bus Terminal)": 1
           },
@@ -1056,6 +1087,18 @@
           "2730": {
             "Montreal (Gare d'autocars de Montreal)": 0,
             "Ottawa (St. Laurent)": 1
+          },
+          "2704A": {
+            "Niagara Falls Canada (Rapidsview)": 0,
+            "Toronto Pearson Airport (Terminal 1)": 1
+          },
+          "2720A": {
+            "Calgary (Anderson)": 0,
+            "Edmonton (Downtown - Jasper Ave)": 1
+          },
+          "2721A": {
+            "Banff": 0,
+            "Calgary (Downtown - 11 Ave SE)": 1
           },
           "ADA278D": {
             "Montreal (Gare d'autocars de Montreal)": 0
@@ -1108,15 +1151,22 @@
           "N2710": {
             "London (Western Univ.)": 0,
             "Detroit Bus Station": 0,
-            "Ottawa (St. Laurent)": 1
+            "Ottawa (St. Laurent)": 1,
+            "Toronto (Union Station Bus Terminal)": 1,
+            "Ottawa (VIA Rail)": 1
           },
           "N2768a": {
             "New York Midtown (31st St & 8th Ave)": 0,
+            "Toronto (Union Station Bus Terminal)": 1,
             "Scarborough Centre": 1
           },
           "US0200": {
-            "New York Port Authority": 0,
-            "Montreal (Gare d'autocars de Montreal)": 1
+            "New York Port Authority": 1,
+            "Montreal (Gare d'autocars de Montreal)": 0
+          },
+          "US0200D": {
+            "New York Port Authority": 1,
+            "Montreal (Gare d'autocars de Montreal)": 0
           },
           "US0215": {
             "New York Port Authority": 0,
@@ -1134,5 +1184,10 @@
       }
     ]
   },
-  "popularSurfaceRoutes": ["2700", "2702", "2704", "2720"]
+  "popularSurfaceRoutes": [
+    "2700",
+    "2702",
+    "2704",
+    "2720"
+  ]
 }

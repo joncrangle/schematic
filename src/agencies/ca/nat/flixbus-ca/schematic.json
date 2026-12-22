@@ -1427,7 +1427,7 @@
       "lon": -113.81330584338993,
       "lines": ["CB", "EC"],
       "platformIds": ["0009f6b7-af3a-4efd-9f08-ea7c769a2f7f"],
-      "departureRouteIds": ["2720", "2725"]
+      "departureRouteIds": ["2720", "2720A", "2725"]
     },
     {
       "id": "7SA",
@@ -1485,7 +1485,7 @@
       "lon": -114.00685684178607,
       "lines": ["CB", "CR", "EC"],
       "platformIds": ["0d9d5504-d11d-4f49-bcde-e07afac85482"],
-      "departureRouteIds": ["2720", "2721", "2725", "2726"]
+      "departureRouteIds": ["2720", "2720A", "2721", "2721A", "2725", "2726"]
     },
     {
       "id": "VAN6",
@@ -1496,15 +1496,6 @@
       "lines": ["VV"],
       "platformIds": ["0e880928-b37e-44ed-828b-039512e66259"],
       "departureRouteIds": ["2114", "CUS3332", "US0501"]
-    },
-    {
-      "id": "7TH",
-      "name": "St Thomas",
-      "lat": 42.779021,
-      "lon": -81.180843,
-      "lines": ["TL"],
-      "platformIds": ["0eeefbfa-49a6-4ca4-9853-2025cde2657f"],
-      "departureRouteIds": ["2702"]
     },
     {
       "id": "7LN",
@@ -1560,7 +1551,7 @@
       "lon": -114.06158554153788,
       "lines": ["CB", "CR", "EC"],
       "platformIds": ["198e003c-1501-4f7e-b7da-8cc4f046d34d"],
-      "departureRouteIds": ["2720", "2721", "2725", "2726"]
+      "departureRouteIds": ["2720", "2720A", "2721", "2721A", "2725", "2726"]
     },
     {
       "id": "7OI",
@@ -1598,7 +1589,7 @@
       "lon": -80.45749016778407,
       "lines": ["OS"],
       "platformIds": ["22d67de2-09ef-43f6-99de-4d09451474d4"],
-      "departureRouteIds": ["2711"]
+      "departureRouteIds": ["2711", "2714"]
     },
     {
       "id": "7EO",
@@ -1608,7 +1599,7 @@
       "lon": -113.52050551145537,
       "lines": ["CB", "EC", "ES"],
       "platformIds": ["22ddf170-3b41-4d92-8642-36274aa1a925"],
-      "departureRouteIds": ["2720", "2722", "2725"]
+      "departureRouteIds": ["2720", "2720A", "2722", "2725"]
     },
     {
       "id": "7SI",
@@ -1642,15 +1633,18 @@
         "2701",
         "2702",
         "2704",
+        "2704A",
         "2705",
         "2707",
         "2708",
         "2710",
         "2711",
+        "2714",
         "N2687",
         "N2700",
         "N2706",
-        "N2710"
+        "N2710",
+        "N2768a"
       ]
     },
     {
@@ -1679,7 +1673,7 @@
       "lon": -79.123791,
       "lines": ["NF", "TK"],
       "platformIds": ["38de6116-0649-4af3-b224-e457994af740"],
-      "departureRouteIds": ["2704", "2709", "N2685"]
+      "departureRouteIds": ["2704", "2704A", "2709", "N2685"]
     },
     {
       "id": "7BU",
@@ -1707,7 +1701,7 @@
       "lon": -114.0733175,
       "lines": ["CR", "EC"],
       "platformIds": ["401226c4-0a44-4317-a3c4-0605d99e219d"],
-      "departureRouteIds": ["2720", "2726"]
+      "departureRouteIds": ["2720", "2720A", "2726"]
     },
     {
       "id": "7UG",
@@ -1783,7 +1777,7 @@
       "lon": -80.59775516184668,
       "lines": ["OS"],
       "platformIds": ["4a9af60b-aedd-4f28-b8ce-5ff4a7ea1f9a"],
-      "departureRouteIds": ["2711"]
+      "departureRouteIds": ["2711", "2714"]
     },
     {
       "id": "7TE",
@@ -1820,9 +1814,9 @@
       "name": "Vaughan - Pioneer Village",
       "lat": 43.77745108242855,
       "lon": -79.50872719523217,
-      "lines": ["TO"],
+      "lines": ["OS", "TO"],
       "platformIds": ["4db097dd-5247-45f8-969e-6085b422adb3"],
-      "departureRouteIds": ["2705"]
+      "departureRouteIds": ["2705", "2711"]
     },
     {
       "id": "7GC",
@@ -1842,7 +1836,7 @@
       "lon": -115.35645816107686,
       "lines": ["CB"],
       "platformIds": ["4e62f650-6938-423a-8276-687ed7757352"],
-      "departureRouteIds": ["2721", "2725"]
+      "departureRouteIds": ["2721", "2721A", "2725"]
     },
     {
       "id": "7CB",
@@ -1914,8 +1908,8 @@
     {
       "id": "7OB",
       "name": "Ottawa (Bayshore)",
-      "lat": 45.346014,
-      "lon": -75.807562,
+      "lat": 45.348505,
+      "lon": -75.807572,
       "lines": ["TK", "TO"],
       "platformIds": ["6d116b0c-6f1b-4fe3-a016-b9ccf42ac79c"],
       "departureRouteIds": ["2700", "2705", "2709", "N2700"]
@@ -2019,9 +2013,9 @@
       "name": "Kingston (Division St)",
       "lat": 44.265375,
       "lon": -76.49764,
-      "lines": ["TK", "TO", "TS"],
+      "lines": ["TK", "TO", "TS", "TW"],
       "platformIds": ["881a98ec-e908-46a4-9b90-93e29f0aff39"],
-      "departureRouteIds": ["2700", "2709", "2710"]
+      "departureRouteIds": ["2700", "2701", "2709", "2710"]
     },
     {
       "id": "7WB",
@@ -2031,7 +2025,7 @@
       "lon": -80.07616629368846,
       "lines": ["OS"],
       "platformIds": ["88b5ceaf-1c10-4700-8bf1-9edf77be6798"],
-      "departureRouteIds": ["2711"]
+      "departureRouteIds": ["2711", "2714"]
     },
     {
       "id": "7HT",
@@ -2096,7 +2090,7 @@
       "lon": -79.07929735463513,
       "lines": ["NF"],
       "platformIds": ["98e129b3-b0b6-4f96-9ae6-65f2b00d7d3d"],
-      "departureRouteIds": ["N2685", "N2687", "N2768a"]
+      "departureRouteIds": ["2704", "N2685", "N2687", "N2768a"]
     },
     {
       "id": "7FF",
@@ -2106,25 +2100,16 @@
       "lon": -115.569449,
       "lines": ["CB"],
       "platformIds": ["9b1181ac-f128-4788-b0c1-bb511a012cf3"],
-      "departureRouteIds": ["2721", "2725"]
-    },
-    {
-      "id": "7TO",
-      "name": "Toronto (Harbourfront)",
-      "lat": 43.640654,
-      "lon": -79.380659,
-      "lines": ["TL"],
-      "platformIds": ["9b6ad623-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["2702"]
+      "departureRouteIds": ["2721", "2721A", "2725"]
     },
     {
       "id": "7OW",
       "name": "Ottawa (Gloucester Centre)",
       "lat": 45.43194894844893,
       "lon": -75.61032931649467,
-      "lines": ["TK", "TW"],
+      "lines": ["TK", "TO", "TW"],
       "platformIds": ["9b6b07ab-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["2701", "2709", "N2700"]
+      "departureRouteIds": ["2700", "2701", "2709", "N2700"]
     },
     {
       "id": "7WG",
@@ -2143,7 +2128,7 @@
       "lon": -79.916694,
       "lines": ["TL", "TW"],
       "platformIds": ["9b6badf8-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["2701", "2702", "N2706"]
+      "departureRouteIds": ["2701", "2702", "N2706", "N2710"]
     },
     {
       "id": "7MS",
@@ -2153,7 +2138,7 @@
       "lon": -79.645219,
       "lines": ["TK", "TO", "TW"],
       "platformIds": ["9b6bae1e-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["2700", "2709", "N2700", "N2706"]
+      "departureRouteIds": ["2700", "2709", "N2700", "N2706", "N2710"]
     },
     {
       "id": "7LO",
@@ -2170,9 +2155,9 @@
       "name": "Kingston",
       "lat": 44.233794,
       "lon": -76.481629,
-      "lines": ["TK", "TO", "TS"],
+      "lines": ["TK", "TO", "TS", "TW"],
       "platformIds": ["9b6c09d7-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["2700", "2709", "2710", "N2700"]
+      "departureRouteIds": ["2700", "2709", "2710", "N2700", "N2710"]
     },
     {
       "id": "7SC",
@@ -2182,7 +2167,7 @@
       "lon": -79.244891,
       "lines": ["NF", "TK"],
       "platformIds": ["9be230ab-291c-43cd-a4c1-3955b8862965"],
-      "departureRouteIds": ["2704", "2709", "N2768a"]
+      "departureRouteIds": ["2704", "2704A", "2709", "N2768a"]
     },
     {
       "id": "7PS",
@@ -2210,7 +2195,7 @@
       "lon": -80.31102633672158,
       "lines": ["OS"],
       "platformIds": ["a43ec6a2-1305-4940-a877-ed3b8691795a"],
-      "departureRouteIds": ["2711"]
+      "departureRouteIds": ["2711", "2714"]
     },
     {
       "id": "7AN",
@@ -2240,16 +2225,19 @@
       "lines": ["NB", "NF", "OS", "SU", "TK", "TL", "TO", "TS", "TW"],
       "platformIds": ["aafae0fb-8d4d-4c26-bd2b-ad3963ee0045"],
       "departureRouteIds": [
+        "2526",
         "2685",
         "2700",
         "2701",
         "2702",
         "2704",
+        "2704A",
         "2707",
         "2708",
         "2709",
         "2710",
         "2711",
+        "2714",
         "ADN806D",
         "ADN809D",
         "ADN813D",
@@ -2271,7 +2259,7 @@
       "lon": -79.689517,
       "lines": ["NB", "OS", "SU"],
       "platformIds": ["ad471d0d-a06e-43ac-8e1b-af49e412be4b"],
-      "departureRouteIds": ["2707", "2708", "2711"]
+      "departureRouteIds": ["2707", "2708", "2711", "2714"]
     },
     {
       "id": "XPQ6",
@@ -2310,7 +2298,7 @@
       "lon": -113.517341,
       "lines": ["CB", "EC", "ES"],
       "platformIds": ["b4fb4f7a-ff5c-479d-a707-6db43a379b49"],
-      "departureRouteIds": ["2720", "2722", "2725"]
+      "departureRouteIds": ["2720", "2720A", "2722", "2725"]
     },
     {
       "id": "7CR",
@@ -2319,7 +2307,7 @@
       "lon": -114.206,
       "lines": ["CB", "EC"],
       "platformIds": ["b669d59e-13a5-40d5-b3fa-24175f2a66a8"],
-      "departureRouteIds": ["2720", "2721", "2725"]
+      "departureRouteIds": ["2720", "2721", "2721A", "2725"]
     },
     {
       "id": "7IG",
@@ -2345,9 +2333,9 @@
       "name": "Pickering,ON",
       "lat": 43.81937893764253,
       "lon": -79.11542656085973,
-      "lines": ["TS"],
+      "lines": ["TS", "TW"],
       "platformIds": ["b9613a1c-e9e2-4170-b8c6-f2ac65dbcd35"],
-      "departureRouteIds": ["2710"]
+      "departureRouteIds": ["2710", "N2710"]
     },
     {
       "id": "7OE",
@@ -2383,7 +2371,7 @@
       "lon": -79.69118268519534,
       "lines": ["TL", "TO", "TW"],
       "platformIds": ["bfa00e6c-1a04-46a1-bea5-36522b9ffc9e"],
-      "departureRouteIds": ["2700", "2702", "2705", "N2710"]
+      "departureRouteIds": ["2702", "2705", "N2710"]
     },
     {
       "id": "7SF",
@@ -2409,8 +2397,8 @@
       "id": "7CPL",
       "schematicId": "carleton-place",
       "name": "Carleton Place",
-      "lat": 45.12939288435656,
-      "lon": -76.12398928391366,
+      "lat": 45.131627,
+      "lon": -76.117674,
       "lines": ["TO", "TW"],
       "platformIds": ["c6e7f9b7-438c-4e40-9bcb-2e80273fa43a"],
       "departureRouteIds": ["2700", "2701", "2705", "N2710"]
@@ -2432,7 +2420,7 @@
       "lon": -80.941802,
       "lines": ["OS"],
       "platformIds": ["c79616b4-1af0-447e-9f89-d2b51b5b39ea"],
-      "departureRouteIds": ["2711"]
+      "departureRouteIds": ["2711", "2714"]
     },
     {
       "id": "7KA",
@@ -2500,6 +2488,7 @@
         "ADA508D",
         "N2679",
         "US0200",
+        "US0200D",
         "US0260"
       ]
     },
@@ -2516,8 +2505,8 @@
       "id": "7RG",
       "schematicId": "regina",
       "name": "Regina",
-      "lat": 50.445912,
-      "lon": -104.54953,
+      "lat": 50.446562,
+      "lon": -104.553477,
       "lines": ["CR", "ES", "RW"],
       "platformIds": ["d989f884-acc5-4be3-9298-8e7b9ae2e069"],
       "departureRouteIds": ["2722", "2723", "2726"]
@@ -2527,9 +2516,9 @@
       "name": "Brantford",
       "lat": 43.170223,
       "lon": -80.215419,
-      "lines": ["TL"],
+      "lines": ["TL", "TW"],
       "platformIds": ["d9eada8c-22c4-425c-be5d-cc21a2132458"],
-      "departureRouteIds": ["2702"]
+      "departureRouteIds": ["2702", "N2710"]
     },
     {
       "id": "7PR",
@@ -2577,7 +2566,7 @@
       "lon": -80.2184604809685,
       "lines": ["OS"],
       "platformIds": ["e95af774-8d09-43e5-9e61-699174ec4ae3"],
-      "departureRouteIds": ["2711"]
+      "departureRouteIds": ["2711", "2714"]
     },
     {
       "id": "7RA",
@@ -2632,7 +2621,7 @@
       "lon": -79.062687,
       "lines": ["NF", "TK"],
       "platformIds": ["f819acf5-668a-44a7-b86c-a7237f97c002"],
-      "departureRouteIds": ["2685", "2704", "2709", "N2685", "N2687"]
+      "departureRouteIds": ["2685", "2704", "2704A", "2709", "N2685", "N2687", "N2768a"]
     },
     {
       "id": "7STM",
@@ -2680,6 +2669,24 @@
       "lines": ["NB"],
       "platformIds": ["fff471ec-0f83-4201-9116-6f7363c2441b"],
       "departureRouteIds": ["2707"]
+    },
+    {
+      "id": "7TH",
+      "name": "St Thomas",
+      "lat": 42.779021,
+      "lon": -81.180843,
+      "lines": ["TL"],
+      "platformIds": ["0eeefbfa-49a6-4ca4-9853-2025cde2657f"],
+      "departureRouteIds": ["2702"]
+    },
+    {
+      "id": "7TO",
+      "name": "Toronto (Harbourfront)",
+      "lat": 43.640654,
+      "lon": -79.380659,
+      "lines": ["TL"],
+      "platformIds": ["9b6ad623-3ecb-11ea-8017-02437075395e"],
+      "departureRouteIds": ["2702"]
     }
   ]
 }

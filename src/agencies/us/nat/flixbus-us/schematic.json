@@ -1283,7 +1283,15 @@
       "lon": -74.117,
       "lines": [],
       "platformIds": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP708D", "ADP758D"]
+      "departureRouteIds": [
+        "ADP702D",
+        "ADP704",
+        "ADP706D",
+        "ADP707D",
+        "ADP707FD",
+        "ADP708D",
+        "ADP758D"
+      ]
     },
     {
       "id": "JNW6",
@@ -1319,7 +1327,16 @@
       "lon": -80.170846,
       "lines": ["FJ", "FL"],
       "platformIds": ["00fd2204-6b5f-4b52-a606-472f191e51a9"],
-      "departureRouteIds": ["2411", "2431", "N2401", "N2473", "US0630", "US0710s", "US0740s"]
+      "departureRouteIds": [
+        "2410",
+        "2411",
+        "2431",
+        "N2401",
+        "N2473",
+        "US0630",
+        "US0710s",
+        "US0740s"
+      ]
     },
     {
       "id": "GLS6",
@@ -1329,15 +1346,6 @@
       "lines": ["UP"],
       "platformIds": ["010d0162-47a8-4818-b3d2-b65b123bad2d"],
       "departureRouteIds": ["ADA278D", "ADA287D", "ADA508D"]
-    },
-    {
-      "id": "6CUW",
-      "name": "Cornell University West Campus",
-      "lat": 42.4476871170742,
-      "lon": -76.4876444477205,
-      "lines": [],
-      "platformIds": ["01d46b9d-f918-458f-bebb-856e2815268c"],
-      "departureRouteIds": ["2691"]
     },
     {
       "id": "LAT6",
@@ -1417,9 +1425,9 @@
       "name": "Atlanta",
       "lat": 33.748253,
       "lon": -84.3965703,
-      "lines": ["CA", "FL", "SE"],
+      "lines": ["CA", "SE"],
       "platformIds": ["05d4df58-54a9-4426-be5e-bebef9f22bee"],
-      "departureRouteIds": ["2470", "2512", "N2401", "N2470", "N2471", "US0100", "US0630", "US0670"]
+      "departureRouteIds": ["2470", "2512", "N2401", "N2470", "N2471", "US0100", "US0670"]
     },
     {
       "id": "FTM6",
@@ -1447,7 +1455,7 @@
       "lon": -73.495589,
       "lines": ["UP"],
       "platformIds": ["07837c33-19ae-4b2c-b280-09f5efcace3e"],
-      "departureRouteIds": ["ADA278D", "ADA287D", "ADA297D", "ADA508D", "US0200"]
+      "departureRouteIds": ["ADA278D", "ADA287D", "ADA297D", "ADA508D", "US0200", "US0200D"]
     },
     {
       "id": "MOL6",
@@ -1465,7 +1473,7 @@
       "lon": -74.432744,
       "lines": [],
       "platformIds": ["07b049c7-d9ff-42ff-8f2e-e820ee51af27"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "RHT6",
@@ -1500,7 +1508,7 @@
       "lon": -74.92142,
       "lines": [],
       "platformIds": ["08b9727c-8408-4639-baca-eee2eb56ae06"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D"]
+      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP707FD"]
     },
     {
       "id": "BKI6",
@@ -1518,7 +1526,7 @@
       "lon": -122.465887,
       "lines": [],
       "platformIds": ["09442cbb-6d1a-462a-a88c-1ba6129e8c9f"],
-      "departureRouteIds": ["2114"]
+      "departureRouteIds": ["2114", "US0502D"]
     },
     {
       "id": "PVT6",
@@ -1547,16 +1555,25 @@
       "platformIds": ["0a997460-d871-4ec6-a0bc-dde77536b0c3"],
       "departureRouteIds": [
         "FMT_102",
+        "FMT_102W",
         "FMT_104",
-        "FMT_110",
+        "FMT_112",
         "FMT_115",
+        "FMT_115W",
+        "FMT_117",
+        "FMT_121",
         "FMT_124",
+        "FMT_127W",
         "FMT_128",
+        "FMT_128W",
         "FMT_131",
+        "FMT_132",
         "FMT_182",
         "FMT_188",
         "FMT_201",
         "FMT_208",
+        "FMT_323",
+        "FMT_H430",
         "US0205",
         "US0215",
         "US0340s"
@@ -1569,13 +1586,13 @@
       "lon": -121.136343,
       "lines": [],
       "platformIds": ["0aa0e1cc-616e-424c-a5ca-385ca15b1124"],
-      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6287"]
+      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6286", "ANS_6287"]
     },
     {
       "id": "BFL6",
       "name": "Branford",
-      "lat": 29.95499375143148,
-      "lon": -82.92611485426731,
+      "lat": 29.956738,
+      "lon": -82.927796,
       "lines": [],
       "platformIds": ["0aee29a4-77a6-4bac-9a9b-544f97102957"],
       "departureRouteIds": ["US0761S"]
@@ -1587,7 +1604,17 @@
       "lon": -119.693269,
       "lines": ["SF"],
       "platformIds": ["0b303dc4-4b16-466f-bca6-be42fee6f3a4"],
-      "departureRouteIds": ["2005", "ANS_6238", "ANS_6241", "ANS_6287", "ANS_6296", "ANS_6299"]
+      "departureRouteIds": [
+        "2005",
+        "ANS_6238",
+        "ANS_6241",
+        "ANS_6286",
+        "ANS_6287",
+        "ANS_6296",
+        "ANS_6297",
+        "ANS_6298",
+        "ANS_6299"
+      ]
     },
     {
       "id": "CLV6",
@@ -1605,7 +1632,7 @@
       "lon": -74.929951,
       "lines": [],
       "platformIds": ["0bb54d82-2340-4435-9aea-e44451547363"],
-      "departureRouteIds": ["ADP704", "ADP707D"]
+      "departureRouteIds": ["ADP704", "ADP707D", "ADP707FD"]
     },
     {
       "id": "CDT6",
@@ -1632,7 +1659,16 @@
       "lon": -122.299233,
       "lines": ["SS"],
       "platformIds": ["0d74e7b5-0a07-4274-a95b-3d4838e59ddc"],
-      "departureRouteIds": ["2120", "DL_1110", "DL_1111", "DL_1112", "DL_1113", "US0500", "US0502"]
+      "departureRouteIds": [
+        "2120",
+        "DL_1110",
+        "DL_1111",
+        "DL_1112",
+        "DL_1113",
+        "US0500",
+        "US0502",
+        "US0502D"
+      ]
     },
     {
       "id": "0NV",
@@ -1653,30 +1689,39 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
+        "ADA121FD",
         "ADA276D",
         "ADA290D",
         "ADA290UD",
         "ADA291D",
         "ADA524D",
         "ADA525D",
+        "ADA540D",
         "ADP701D",
         "ADP702D",
         "ADP703D",
         "ADP704",
         "ADP706D",
         "ADP707D",
+        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
+        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
+        "ADP740UD",
         "ADP755D",
         "ADP758D",
+        "ADP769D",
+        "ADP769UD",
+        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
+        "ADP777FD",
         "ADP781D"
       ]
     },
@@ -1741,7 +1786,7 @@
       "lon": -75.551012,
       "lines": ["NE"],
       "platformIds": ["1024805c-c3f8-466d-9d9a-41b4e3c8a0c6"],
-      "departureRouteIds": ["US0305", "US0310", "US0325S", "US0350", "US0355"]
+      "departureRouteIds": ["US0305", "US0310", "US0320", "US0325S", "US0350", "US0355"]
     },
     {
       "id": "DUR6",
@@ -1788,7 +1833,7 @@
       "lon": -115.19369686654822,
       "lines": ["LV", "SD"],
       "platformIds": ["10f66ac1-7146-4a73-96d1-85f2fcf57a91"],
-      "departureRouteIds": ["2030", "US0900", "US0901", "US1020S", "US1200"]
+      "departureRouteIds": ["2030", "US0900", "US0900D", "US0901", "US1020S", "US1200"]
     },
     {
       "id": "ACY6",
@@ -1818,15 +1863,6 @@
       "departureRouteIds": ["US0164", "US0420"]
     },
     {
-      "id": "AES6",
-      "name": "Ames (Phillips 66)",
-      "lat": 42.000802,
-      "lon": -93.610765,
-      "lines": [],
-      "platformIds": ["1260955a-e0b1-407f-beb4-eee3fe2b3b90"],
-      "departureRouteIds": ["US0154S"]
-    },
-    {
       "id": "BAL6",
       "schematicId": "baltimore",
       "name": "Baltimore",
@@ -1840,6 +1876,7 @@
         "2654",
         "N2471",
         "N2472",
+        "N2601",
         "N2605",
         "US0164",
         "US0235",
@@ -1871,7 +1908,7 @@
       "lon": -74.53,
       "lines": [],
       "platformIds": ["12e28d35-d1a9-465f-9e2b-a0e1db3d132f"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D"]
+      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP707FD"]
     },
     {
       "id": "PAE6",
@@ -1880,7 +1917,7 @@
       "lon": -74.010029,
       "lines": [],
       "platformIds": ["13c1cb58-a2ad-45c7-8235-aab2fcac0b37"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "HAJ6",
@@ -1898,7 +1935,7 @@
       "lon": -74.206986,
       "lines": [],
       "platformIds": ["1584202a-7e22-468e-b01b-ca4a680f82f5"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "BHH6",
@@ -1916,7 +1953,7 @@
       "lon": -114.60491,
       "lines": ["LD"],
       "platformIds": ["1698ad38-f27a-49dd-90b9-52dad3c2f024"],
-      "departureRouteIds": ["US1000", "US1001", "US1210"]
+      "departureRouteIds": ["US1000", "US1001", "US1002D", "US1210"]
     },
     {
       "id": "SLB6",
@@ -1970,7 +2007,7 @@
       "lon": -72.92609,
       "lines": ["NE"],
       "platformIds": ["1b3a311b-3f9a-47da-900e-ea41472736d4"],
-      "departureRouteIds": ["US0230", "US0240", "US0255s", "US0256S"]
+      "departureRouteIds": ["US0236S", "US0240", "US0255s", "US0256S"]
     },
     {
       "id": "HDN6",
@@ -1997,7 +2034,7 @@
       "lon": -84.28252,
       "lines": [],
       "platformIds": ["1c3a052d-6559-4341-9fb1-a778c1666938"],
-      "departureRouteIds": ["US0761S"]
+      "departureRouteIds": ["2410", "US0761S"]
     },
     {
       "id": "TYN6",
@@ -2013,9 +2050,9 @@
       "name": "Ocala Bus Stop (Chevron)",
       "lat": 29.179016,
       "lon": -82.140811,
-      "lines": ["FL"],
+      "lines": [],
       "platformIds": ["1c6d587e-f446-4ec5-bfd9-4fd7837bb647"],
-      "departureRouteIds": ["US0630", "US0761S"]
+      "departureRouteIds": ["US0761S"]
     },
     {
       "id": "GRN6",
@@ -2033,7 +2070,7 @@
       "lon": -74.080607,
       "lines": [],
       "platformIds": ["1d23b2c5-244e-4fda-9d0d-6c7df1381e73"],
-      "departureRouteIds": ["ADP704", "ADP710D"]
+      "departureRouteIds": ["ADA121FD", "ADP704", "ADP707FD", "ADP710D", "ADP777FD"]
     },
     {
       "id": "QRE6",
@@ -2042,7 +2079,7 @@
       "lon": -73.990683,
       "lines": [],
       "platformIds": ["1d37b7ab-0189-43eb-9b03-9aed78d23353"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "BYB6",
@@ -2100,8 +2137,11 @@
         "2005",
         "ANS_6238",
         "ANS_6241",
+        "ANS_6286",
         "ANS_6287",
         "ANS_6296",
+        "ANS_6297",
+        "ANS_6298",
         "ANS_6299",
         "US0800",
         "US0831"
@@ -2144,6 +2184,7 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
+        "ADA121FD",
         "ADA276D",
         "ADA288D",
         "ADA290D",
@@ -2151,24 +2192,32 @@
         "ADA291D",
         "ADA524D",
         "ADA525D",
+        "ADA540D",
         "ADP701D",
         "ADP702D",
         "ADP703D",
         "ADP704",
         "ADP706D",
         "ADP707D",
+        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
+        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
+        "ADP740UD",
         "ADP755D",
         "ADP758D",
+        "ADP769D",
+        "ADP769UD",
+        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
+        "ADP777FD",
         "ADP781D"
       ]
     },
@@ -2179,7 +2228,7 @@
       "lon": -75.22342605284457,
       "lines": [],
       "platformIds": ["2409127e-d5e8-4baf-a248-4590fcabca92"],
-      "departureRouteIds": ["2691", "ADP704", "ADP707D", "US0171", "US0270"]
+      "departureRouteIds": ["2691", "ADP704", "ADP707D", "ADP707FD", "US0171", "US0270"]
     },
     {
       "id": "SHF6",
@@ -2233,7 +2282,7 @@
       "lon": -76.211101,
       "lines": ["SE"],
       "platformIds": ["2637b2aa-567e-4aec-8f2e-0aa8a0681b3a"],
-      "departureRouteIds": ["2605", "2608", "US0355"]
+      "departureRouteIds": ["2605", "2608", "N2601", "US0355"]
     },
     {
       "id": "USP",
@@ -2306,7 +2355,7 @@
       "lon": -120.416511,
       "lines": [],
       "platformIds": ["288e0db0-4dfb-42da-9ced-ad6019fded29"],
-      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6287"]
+      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6286", "ANS_6287"]
     },
     {
       "id": "SNB6",
@@ -2361,7 +2410,16 @@
       "lon": -75.06202,
       "lines": [],
       "platformIds": ["2b498c3d-3215-4e71-b87d-0eabcccc1517"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADP702D", "ADP704", "ADP706D", "ADP707D"]
+      "departureRouteIds": [
+        "ADA104D",
+        "ADA121D",
+        "ADA121FD",
+        "ADP702D",
+        "ADP704",
+        "ADP706D",
+        "ADP707D",
+        "ADP707FD"
+      ]
     },
     {
       "id": "SRG6",
@@ -2397,7 +2455,7 @@
       "lon": -74.9534,
       "lines": [],
       "platformIds": ["2e4d51d1-c9f9-48ec-a89d-1e8eaae4a311"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D"]
+      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP707FD"]
     },
     {
       "id": "BNH6",
@@ -2415,7 +2473,7 @@
       "lon": -75.004518,
       "lines": [],
       "platformIds": ["2f8ab85d-d8c9-40de-a339-b53f0b896be4"],
-      "departureRouteIds": ["ADP704", "ADP707D"]
+      "departureRouteIds": ["ADP704", "ADP707D", "ADP707FD"]
     },
     {
       "id": "NSM6",
@@ -2466,8 +2524,8 @@
     {
       "id": "NBI6",
       "name": "New Britain (Jimmy'S Food Mart #1)",
-      "lat": 41.66753,
-      "lon": -72.783236,
+      "lat": 41.668527,
+      "lon": -72.781098,
       "lines": [],
       "platformIds": ["3112c9b1-506e-4687-9cf6-f1b97adef273"],
       "departureRouteIds": ["US0255s"]
@@ -2488,7 +2546,7 @@
       "lon": -121.657,
       "lines": [],
       "platformIds": ["3156eb85-059b-4c76-929f-5b4809813c42"],
-      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6287"]
+      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6286", "ANS_6287"]
     },
     {
       "id": "SFD6",
@@ -2506,7 +2564,15 @@
       "lon": -74.106,
       "lines": [],
       "platformIds": ["3295a814-5c0c-4cb9-b79e-514b09953cd2"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP708D", "ADP758D"]
+      "departureRouteIds": [
+        "ADP702D",
+        "ADP704",
+        "ADP706D",
+        "ADP707D",
+        "ADP707FD",
+        "ADP708D",
+        "ADP758D"
+      ]
     },
     {
       "id": "SCP6",
@@ -2515,7 +2581,16 @@
       "lon": -77.8678,
       "lines": ["PS"],
       "platformIds": ["32dc9241-0e62-47f9-8793-8724dd93cdef"],
-      "departureRouteIds": ["FAB_201", "FAB_202", "FAB_203", "FAB_204", "US0400s", "US0421"]
+      "departureRouteIds": [
+        "FAB_201",
+        "FAB_202",
+        "FAB_203",
+        "FAB_204",
+        "FAB_210",
+        "FAB_211",
+        "US0400s",
+        "US0421"
+      ]
     },
     {
       "id": "SKY6",
@@ -2542,7 +2617,7 @@
       "lon": -74.063355,
       "lines": [],
       "platformIds": ["345aebf2-996f-456b-b8d6-836fe24acd94"],
-      "departureRouteIds": ["ADA515D", "ADA518D", "ADP740D", "ADP781D"]
+      "departureRouteIds": ["ADA515D", "ADA518D", "ADP740D", "ADP769D", "ADP781D"]
     },
     {
       "id": "6EB",
@@ -2644,15 +2719,6 @@
       "departureRouteIds": ["US0205"]
     },
     {
-      "id": "LCF6",
-      "name": "Lake City Bus Station",
-      "lat": 30.187147,
-      "lon": -82.636833,
-      "lines": ["FL"],
-      "platformIds": ["38dd6257-00e6-4546-8022-c77c92e1c755"],
-      "departureRouteIds": ["US0630"]
-    },
-    {
       "id": "4HE",
       "name": "Colonial Heights (Temple Ave)",
       "lat": 37.258096,
@@ -2740,7 +2806,7 @@
       "lon": -74.982,
       "lines": [],
       "platformIds": ["3d02b731-367d-465d-961f-175e3bf9426c"],
-      "departureRouteIds": ["ADP704", "ADP707D"]
+      "departureRouteIds": ["ADP704", "ADP707D", "ADP707FD"]
     },
     {
       "id": "NRT6",
@@ -2767,7 +2833,7 @@
       "lon": -118.44902,
       "lines": ["SF"],
       "platformIds": ["3de6590b-d74a-4ec4-b0d4-4777624b28d9"],
-      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6287", "N2003"]
+      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6286", "ANS_6287", "N2003"]
     },
     {
       "id": "FRD6",
@@ -2812,7 +2878,7 @@
       "lon": -73.975783,
       "lines": [],
       "platformIds": ["4031071c-93a6-49d8-90c0-5eb8cc329d0e"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "BRV6",
@@ -2885,16 +2951,7 @@
       "lon": -116.215,
       "lines": ["LD"],
       "platformIds": ["428a7e06-8aea-4d00-9de0-f95d18c97702"],
-      "departureRouteIds": ["2054", "US0850", "US1000", "US1001", "US1210"]
-    },
-    {
-      "id": "6CUN",
-      "name": "Cornell University North Campus",
-      "lat": 42.45669006007009,
-      "lon": -76.4772007253703,
-      "lines": [],
-      "platformIds": ["436ef099-5d08-472d-bd6f-66fd8d2648ae"],
-      "departureRouteIds": ["2691"]
+      "departureRouteIds": ["2054", "US0850", "US1000", "US1001", "US1002D", "US1210"]
     },
     {
       "id": "YAK6",
@@ -2912,7 +2969,7 @@
       "lon": -74.844325,
       "lines": [],
       "platformIds": ["4441a635-5657-461f-8ae2-d9ba7ac2c648"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "PSY6",
@@ -2985,7 +3042,7 @@
       "lon": -72.278301,
       "lines": [],
       "platformIds": ["4728b904-544b-4ab0-9555-60edc4073ccb"],
-      "departureRouteIds": ["US0255s"]
+      "departureRouteIds": ["US0236S", "US0255s"]
     },
     {
       "id": "ALL6",
@@ -3049,7 +3106,8 @@
         "N2605",
         "N2615",
         "US0171",
-        "US0230",
+        "US0231",
+        "US0236S",
         "US0240",
         "US0255s",
         "US0256S",
@@ -3082,7 +3140,7 @@
       "lon": -73.80999,
       "lines": ["UP"],
       "platformIds": ["4a3ccf62-308c-4326-b539-6f42b71fa9d0"],
-      "departureRouteIds": ["ADA278D", "ADA287D", "ADA508D", "US0200"]
+      "departureRouteIds": ["ADA278D", "ADA287D", "ADA508D", "US0200", "US0200D"]
     },
     {
       "id": "6MV",
@@ -3181,7 +3239,7 @@
       "lon": -74.823119,
       "lines": [],
       "platformIds": ["51797793-103e-4740-99d8-70f8f6b2bd74"],
-      "departureRouteIds": ["FMT_138", "FMT_153", "FMT_382"]
+      "departureRouteIds": ["FMT_138", "FMT_153", "FMT_1535", "FMT_382"]
     },
     {
       "id": "DOR6",
@@ -3199,7 +3257,7 @@
       "lon": -119.17621,
       "lines": [],
       "platformIds": ["51f1022d-af3a-4202-9b1c-47e7d1a8469c"],
-      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6287"]
+      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6286", "ANS_6287"]
     },
     {
       "id": "BT6",
@@ -3321,15 +3379,6 @@
       "departureRouteIds": ["DL_1110", "DL_1111", "DL_1112", "DL_1113"]
     },
     {
-      "id": "6WN",
-      "name": "White Plains Station",
-      "lat": 41.033867,
-      "lon": -73.774277,
-      "lines": ["SE"],
-      "platformIds": ["56cdf36b-3172-4e64-9334-12cb00176dc0"],
-      "departureRouteIds": ["2605"]
-    },
-    {
       "id": "BLB6",
       "name": "Belle Glade (Twin Brothers Belle)",
       "lat": 26.681941,
@@ -3390,7 +3439,7 @@
       "lon": -74.333403,
       "lines": [],
       "platformIds": ["5965ec42-d012-46fe-994d-828e59ce9454"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "MOC6",
@@ -3401,26 +3450,27 @@
       "platformIds": ["59711fa3-64b6-43c7-8266-ee86fbdf8517"],
       "departureRouteIds": [
         "FMT_102",
+        "FMT_102W",
         "FMT_104",
-        "FMT_110",
+        "FMT_106",
+        "FMT_112",
         "FMT_115",
+        "FMT_115W",
+        "FMT_117",
+        "FMT_121",
         "FMT_124",
+        "FMT_127W",
         "FMT_128",
+        "FMT_128W",
         "FMT_131",
+        "FMT_132",
         "FMT_138",
         "FMT_182",
         "FMT_188",
+        "FMT_359",
+        "FMT_H430",
         "US0340s"
       ]
-    },
-    {
-      "id": "YKK6",
-      "name": "York Bus Stop",
-      "lat": 39.967186,
-      "lon": -76.728149,
-      "lines": ["PS"],
-      "platformIds": ["597f6a89-d24f-4f23-a289-7eacda89914a"],
-      "departureRouteIds": ["US0430"]
     },
     {
       "id": "TPC6",
@@ -3450,15 +3500,6 @@
       "departureRouteIds": ["N2521"]
     },
     {
-      "id": "KUS6",
-      "name": "King of Prussia Park & Ride (Gulph Rd)",
-      "lat": 40.0915,
-      "lon": -75.3707,
-      "lines": [],
-      "platformIds": ["5b6f1c87-d6fb-448a-a57f-3e7f28b44a63"],
-      "departureRouteIds": ["FAB_203", "FAB_204"]
-    },
-    {
       "id": "MAN6",
       "name": "Manchester(Veterans Memorial Park)",
       "lat": 42.988141,
@@ -3483,7 +3524,15 @@
       "lon": -74.314503,
       "lines": [],
       "platformIds": ["5dc3d462-fe3e-4922-b7d9-84c6eff6d977"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP708D", "ADP758D"]
+      "departureRouteIds": [
+        "ADP702D",
+        "ADP704",
+        "ADP706D",
+        "ADP707D",
+        "ADP707FD",
+        "ADP708D",
+        "ADP758D"
+      ]
     },
     {
       "id": "OEY6",
@@ -3510,7 +3559,15 @@
       "lon": -74.215341,
       "lines": [],
       "platformIds": ["5f58fff8-b5de-414d-87b4-b597c6d7d2f1"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP708D", "ADP758D"]
+      "departureRouteIds": [
+        "ADP702D",
+        "ADP704",
+        "ADP706D",
+        "ADP707D",
+        "ADP707FD",
+        "ADP708D",
+        "ADP758D"
+      ]
     },
     {
       "id": "SWE6",
@@ -3564,7 +3621,7 @@
       "lon": -78.886862,
       "lines": ["SE"],
       "platformIds": ["6174b205-59eb-4710-ba13-982ef4e76dc4"],
-      "departureRouteIds": ["N2471", "N2472", "N2473"]
+      "departureRouteIds": ["N2471", "N2472", "N2473", "US0670d"]
     },
     {
       "id": "HAR6",
@@ -3574,7 +3631,7 @@
       "lon": -72.68157,
       "lines": ["NE"],
       "platformIds": ["61dc1d26-3264-4cce-908c-72411bb2b354"],
-      "departureRouteIds": ["2610", "US0230", "US0235", "US0240", "US0255s"]
+      "departureRouteIds": ["2610", "US0230", "US0231", "US0235", "US0236S", "US0240", "US0255s"]
     },
     {
       "id": "DKB6",
@@ -3619,7 +3676,7 @@
       "lon": -74.462,
       "lines": [],
       "platformIds": ["6365c228-df0c-4432-8bf5-e079fffa721b"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D"]
+      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP707FD"]
     },
     {
       "id": "WN1",
@@ -3657,15 +3714,21 @@
       "platformIds": ["64c807c7-11ac-4e3e-bf39-c64f45f491aa"],
       "departureRouteIds": [
         "FMT_102",
+        "FMT_102W",
         "FMT_104",
-        "FMT_110",
+        "FMT_112",
         "FMT_115",
+        "FMT_115W",
+        "FMT_117",
         "FMT_124",
         "FMT_128",
+        "FMT_128W",
+        "FMT_132",
         "FMT_182",
         "FMT_188",
         "FMT_201",
-        "FMT_208"
+        "FMT_208",
+        "FMT_323"
       ]
     },
     {
@@ -3694,7 +3757,7 @@
       "lon": -122.678192,
       "lines": ["PE", "SS"],
       "platformIds": ["659980ed-ab55-4f1f-8826-59e451e7e515"],
-      "departureRouteIds": ["2110", "2120", "US0500", "US0502"]
+      "departureRouteIds": ["2110", "2120", "US0500", "US0502", "US0502D"]
     },
     {
       "id": "WLS6",
@@ -3713,15 +3776,6 @@
       "lines": [],
       "platformIds": ["65f698bc-3c79-4aa6-ba98-ccb741b79403"],
       "departureRouteIds": ["US0720s"]
-    },
-    {
-      "id": "SYN6",
-      "name": "Syracuse University",
-      "lat": 43.040466,
-      "lon": -76.134244,
-      "lines": [],
-      "platformIds": ["6626e584-fdaa-4cae-977e-13564a593f43"],
-      "departureRouteIds": ["ADA144D"]
     },
     {
       "id": "GSP6",
@@ -3814,16 +3868,29 @@
       "platformIds": ["6a8edbc8-9705-4213-afba-c78225a0603e"],
       "departureRouteIds": [
         "FMT_102",
+        "FMT_102W",
         "FMT_104",
-        "FMT_110",
+        "FMT_106",
+        "FMT_112",
+        "FMT_115",
+        "FMT_115W",
+        "FMT_117",
+        "FMT_121",
         "FMT_124",
+        "FMT_127W",
         "FMT_128",
+        "FMT_128W",
         "FMT_131",
+        "FMT_132",
         "FMT_138",
         "FMT_153",
+        "FMT_1535",
         "FMT_182",
         "FMT_188",
+        "FMT_323",
+        "FMT_359",
         "FMT_382",
+        "FMT_H430",
         "US0340s"
       ]
     },
@@ -3950,6 +4017,7 @@
       "lines": ["FJ", "FL"],
       "platformIds": ["705b5f3d-2782-4e71-ab82-95d2204edcde"],
       "departureRouteIds": [
+        "2410",
         "2411",
         "2421",
         "2431",
@@ -3983,6 +4051,7 @@
         "N2471",
         "N2472",
         "N2473",
+        "N2601",
         "N2605",
         "US0164",
         "US0235",
@@ -3994,6 +4063,7 @@
         "US0430",
         "US0600",
         "US0670",
+        "US0670d",
         "US0700"
       ]
     },
@@ -4023,7 +4093,7 @@
       "lon": -116.998941,
       "lines": ["LV", "SD"],
       "platformIds": ["73ea7cfa-31a9-400c-80f0-a0bf859823b9"],
-      "departureRouteIds": ["2030", "2038", "US0900", "US0901", "US1020S"]
+      "departureRouteIds": ["2030", "2038", "US0900", "US0900D", "US0901", "US1020S"]
     },
     {
       "id": "MIL6",
@@ -4197,16 +4267,7 @@
       "lon": -73.452358,
       "lines": ["UP"],
       "platformIds": ["7d5e801b-63e5-48c0-bb87-94254af807f5"],
-      "departureRouteIds": ["US0200"]
-    },
-    {
-      "id": "MDE6",
-      "name": "Middletown",
-      "lat": 41.44511,
-      "lon": -74.35852,
-      "lines": [],
-      "platformIds": ["7d8072f0-1e61-4958-9247-8fb5e67fd3f7"],
-      "departureRouteIds": ["ADA143D", "ADA144D"]
+      "departureRouteIds": ["US0200", "US0200D"]
     },
     {
       "id": "BPB6",
@@ -4264,30 +4325,39 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
+        "ADA121FD",
         "ADA276D",
         "ADA290D",
         "ADA290UD",
         "ADA291D",
         "ADA524D",
         "ADA525D",
+        "ADA540D",
         "ADP701D",
         "ADP702D",
         "ADP703D",
         "ADP704",
         "ADP706D",
         "ADP707D",
+        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
+        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
+        "ADP740UD",
         "ADP755D",
         "ADP758D",
+        "ADP769D",
+        "ADP769UD",
+        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
+        "ADP777FD",
         "ADP781D"
       ]
     },
@@ -4298,7 +4368,7 @@
       "lon": -74.1338,
       "lines": [],
       "platformIds": ["81f7ea7d-6201-47f0-a9a8-155a53fec94d"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "BRZ6",
@@ -4370,7 +4440,15 @@
       "lon": -74.196507,
       "lines": [],
       "platformIds": ["86ffa838-f7d9-41ce-9368-07ae69105464"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP708D", "ADP758D"]
+      "departureRouteIds": [
+        "ADP702D",
+        "ADP704",
+        "ADP706D",
+        "ADP707D",
+        "ADP707FD",
+        "ADP708D",
+        "ADP758D"
+      ]
     },
     {
       "id": "5FD",
@@ -4398,7 +4476,7 @@
       "lon": -78.61615,
       "lines": ["SE"],
       "platformIds": ["87fd595f-2ec6-445c-a082-3dd133643d82"],
-      "departureRouteIds": ["N2471", "N2472", "US0670", "US0700"]
+      "departureRouteIds": ["N2471", "N2472", "US0670", "US0670d", "US0700"]
     },
     {
       "id": "VTE6",
@@ -4509,7 +4587,8 @@
         "US0400s",
         "US0421",
         "US0430",
-        "US0670"
+        "US0670",
+        "US0670d"
       ]
     },
     {
@@ -4531,30 +4610,39 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
+        "ADA121FD",
         "ADA276D",
         "ADA290D",
         "ADA290UD",
         "ADA291D",
         "ADA524D",
         "ADA525D",
+        "ADA540D",
         "ADP701D",
         "ADP702D",
         "ADP703D",
         "ADP704",
         "ADP706D",
         "ADP707D",
+        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
+        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
+        "ADP740UD",
         "ADP755D",
         "ADP758D",
+        "ADP769D",
+        "ADP769UD",
+        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
+        "ADP777FD",
         "ADP781D"
       ]
     },
@@ -4590,9 +4678,9 @@
       "name": "Tifton Bus Stop",
       "lat": 31.450142,
       "lon": -83.507245,
-      "lines": ["FL"],
+      "lines": [],
       "platformIds": ["8d386fdc-3ce5-47ad-b3b6-2ba01495c27e"],
-      "departureRouteIds": ["N2401", "US0630"]
+      "departureRouteIds": ["N2401"]
     },
     {
       "id": "LNN6",
@@ -4635,7 +4723,10 @@
         "ADA518D",
         "ADA524D",
         "ADA525D",
-        "ADA531D"
+        "ADA531D",
+        "ADA532D",
+        "ADA537D",
+        "ADA540D"
       ]
     },
     {
@@ -4672,7 +4763,7 @@
       "lon": -74.216764,
       "lines": [],
       "platformIds": ["8ea19b99-5a35-4f43-8fe9-1c5606acce23"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "CHD6",
@@ -4745,15 +4836,6 @@
       "departureRouteIds": ["N2615"]
     },
     {
-      "id": "CEL6",
-      "name": "Clear Lake (Kwik Star)",
-      "lat": 43.146732,
-      "lon": -93.349082,
-      "lines": [],
-      "platformIds": ["90e973d9-8535-4ccb-92d6-a29000c016a0"],
-      "departureRouteIds": ["JL_962"]
-    },
-    {
       "id": "SNE6",
       "name": "Spokane International Airport",
       "lat": 47.62743805990717,
@@ -4788,7 +4870,7 @@
       "lon": -73.541935,
       "lines": ["NE"],
       "platformIds": ["921e87cb-765a-4f1d-a096-2bef30de69c4"],
-      "departureRouteIds": ["US0240"]
+      "departureRouteIds": ["US0236S", "US0240"]
     },
     {
       "id": "UAN6",
@@ -4797,7 +4879,16 @@
       "lon": -119.848,
       "lines": [],
       "platformIds": ["923bf45b-93c0-4ace-91fd-f6b787905001"],
-      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6287", "ANS_6296", "ANS_6299"]
+      "departureRouteIds": [
+        "ANS_6238",
+        "ANS_6241",
+        "ANS_6286",
+        "ANS_6287",
+        "ANS_6296",
+        "ANS_6297",
+        "ANS_6298",
+        "ANS_6299"
+      ]
     },
     {
       "id": "PHX6",
@@ -4807,7 +4898,7 @@
       "lon": -112.035612,
       "lines": ["LD", "LV"],
       "platformIds": ["925e377a-a621-4652-b639-fea7e2c81613"],
-      "departureRouteIds": ["2054", "US1000", "US1001", "US1020S", "US1210"]
+      "departureRouteIds": ["2054", "US1000", "US1001", "US1002D", "US1020S", "US1210"]
     },
     {
       "id": "OGD6",
@@ -4834,7 +4925,15 @@
       "lon": -74.156148,
       "lines": [],
       "platformIds": ["931d96c2-519d-4dbb-bb5f-d19537a19349"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP708D", "ADP758D"]
+      "departureRouteIds": [
+        "ADP702D",
+        "ADP704",
+        "ADP706D",
+        "ADP707D",
+        "ADP707FD",
+        "ADP708D",
+        "ADP758D"
+      ]
     },
     {
       "id": "FRS6",
@@ -4865,22 +4964,13 @@
       "departureRouteIds": ["N2641", "US0164"]
     },
     {
-      "id": "MAC6",
-      "name": "Macon Bus Station",
-      "lat": 32.833075,
-      "lon": -83.62494,
-      "lines": ["FL"],
-      "platformIds": ["956d6470-f1a9-41fe-a2d5-d9874e6a2bb9"],
-      "departureRouteIds": ["US0630"]
-    },
-    {
       "id": "EVR6",
       "name": "Everett Bus Stop",
       "lat": 47.975513,
       "lon": -122.19785,
       "lines": [],
       "platformIds": ["95907a34-10c9-410d-9195-5234cd0232b4"],
-      "departureRouteIds": ["2114", "NWL_736", "NWL_737", "US0501"]
+      "departureRouteIds": ["2114", "NWL_736", "NWL_737", "US0501", "US0502D"]
     },
     {
       "id": "MEC6",
@@ -4889,7 +4979,7 @@
       "lon": -75.1093316936338,
       "lines": [],
       "platformIds": ["95968780-80e9-4d75-b2d7-fbf0ff378ec0"],
-      "departureRouteIds": ["FMT_153", "FMT_382"]
+      "departureRouteIds": ["FMT_153", "FMT_1535", "FMT_382"]
     },
     {
       "id": "RVA6",
@@ -4899,7 +4989,17 @@
       "lon": -77.429579,
       "lines": ["SE"],
       "platformIds": ["9649fe35-8c1a-45af-adf7-93f33d11d2c6"],
-      "departureRouteIds": ["2605", "N2471", "N2472", "N2473", "N2605", "US0670", "US0700"]
+      "departureRouteIds": [
+        "2605",
+        "N2471",
+        "N2472",
+        "N2473",
+        "N2601",
+        "N2605",
+        "US0670",
+        "US0670d",
+        "US0700"
+      ]
     },
     {
       "id": "4BZ",
@@ -4926,11 +5026,11 @@
         "2619",
         "2650",
         "2651",
-        "2654",
         "FAB_10",
         "FAB_11",
         "N2471",
         "N2473",
+        "N2601",
         "N2605",
         "N2640",
         "N2641",
@@ -4974,14 +5074,14 @@
       "lon": -74.494271,
       "lines": [],
       "platformIds": ["9905b5e5-8ede-48ec-a0a8-62d26ca23182"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "ROC6",
       "schematicId": "rochester",
       "name": "Rochester",
-      "lat": 43.159365,
-      "lon": -77.605576,
+      "lat": 43.162352,
+      "lon": -77.607976,
       "lines": ["BF"],
       "platformIds": ["990919e2-39d1-4ff0-849e-1639c19307c6"],
       "departureRouteIds": ["US0171", "US0205", "US0215"]
@@ -5086,7 +5186,16 @@
       "lon": -73.82206,
       "lines": [],
       "platformIds": ["9b6aaf23-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["2691", "ADA288D", "ADA289D", "ADA290UD", "ADA515D", "ADA518D"]
+      "departureRouteIds": [
+        "2691",
+        "ADA288D",
+        "ADA289D",
+        "ADA290UD",
+        "ADA515D",
+        "ADA518D",
+        "ADA532D",
+        "ADA537D"
+      ]
     },
     {
       "id": "4DB",
@@ -5184,9 +5293,9 @@
       "name": "Robert B Kennedy Bus Transfer Center (Lowell, MA)",
       "lat": 42.636354,
       "lon": -71.314502,
-      "lines": [],
+      "lines": ["NE"],
       "platformIds": ["9b6afeb0-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["US0256S"]
+      "departureRouteIds": ["2610", "US0236S", "US0256S"]
     },
     {
       "id": "6RU",
@@ -5330,6 +5439,7 @@
         "US0230",
         "US0231",
         "US0235",
+        "US0236S",
         "US0240",
         "US0256S",
         "US0260",
@@ -5399,7 +5509,7 @@
       "lon": -78.515518,
       "lines": ["SE"],
       "platformIds": ["9b6c2612-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["2605"]
+      "departureRouteIds": ["2605", "N2605"]
     },
     {
       "id": "SYR",
@@ -5500,7 +5610,7 @@
       "lon": -74.988,
       "lines": [],
       "platformIds": ["9f601d35-5f7b-472f-933f-828d452bca4a"],
-      "departureRouteIds": ["ADP704", "ADP707D"]
+      "departureRouteIds": ["ADP704", "ADP707D", "ADP707FD"]
     },
     {
       "id": "SCA6",
@@ -5545,7 +5655,7 @@
       "lon": -74.10495,
       "lines": [],
       "platformIds": ["a0ebc402-d1a3-4b28-aa8d-d48857348d62"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "SEM6",
@@ -5576,15 +5686,6 @@
       "lines": ["PE"],
       "platformIds": ["a13f6ea7-5e16-40a5-bf96-e0b4b4386e68"],
       "departureRouteIds": ["2110"]
-    },
-    {
-      "id": "DAE6",
-      "name": "Davenport (Hillandale)",
-      "lat": 41.605802,
-      "lon": -90.623213,
-      "lines": [],
-      "platformIds": ["a2493b3b-dca9-4fe1-8744-d6cd748057d2"],
-      "departureRouteIds": ["JL_1201", "JL_1202"]
     },
     {
       "id": "JAC6",
@@ -5623,30 +5724,39 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
+        "ADA121FD",
         "ADA276D",
         "ADA290D",
         "ADA290UD",
         "ADA291D",
         "ADA524D",
         "ADA525D",
+        "ADA540D",
         "ADP701D",
         "ADP702D",
         "ADP703D",
         "ADP704",
         "ADP706D",
         "ADP707D",
+        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
+        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
+        "ADP740UD",
         "ADP755D",
         "ADP758D",
+        "ADP769D",
+        "ADP769UD",
+        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
+        "ADP777FD",
         "ADP781D"
       ]
     },
@@ -5711,7 +5821,16 @@
       "lon": -120.65566,
       "lines": [],
       "platformIds": ["a6b1c933-833d-4458-a074-43cc9f5566b1"],
-      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6287", "ANS_6296", "ANS_6299"]
+      "departureRouteIds": [
+        "ANS_6238",
+        "ANS_6241",
+        "ANS_6286",
+        "ANS_6287",
+        "ANS_6296",
+        "ANS_6297",
+        "ANS_6298",
+        "ANS_6299"
+      ]
     },
     {
       "id": "1TA",
@@ -5748,27 +5867,6 @@
       "lines": ["SE"],
       "platformIds": ["a816e9fc-6166-4b87-b059-3ac40dafb340"],
       "departureRouteIds": ["N2471", "N2473"]
-    },
-    {
-      "id": "SBG6",
-      "name": "Martz Park N Ride Terminal",
-      "lat": 41.003658,
-      "lon": -75.155946,
-      "lines": [],
-      "platformIds": ["a81b4741-b344-44fe-8df1-1237a31e66f8"],
-      "departureRouteIds": [
-        "FMT_102",
-        "FMT_104",
-        "FMT_110",
-        "FMT_115",
-        "FMT_124",
-        "FMT_128",
-        "FMT_138",
-        "FMT_153",
-        "FMT_182",
-        "FMT_188",
-        "FMT_382"
-      ]
     },
     {
       "id": "UGU6",
@@ -5876,9 +5974,9 @@
       "name": "Arlington (Rosslyn)",
       "lat": 38.894715,
       "lon": -77.069121,
-      "lines": ["NE", "SE"],
+      "lines": ["NE"],
       "platformIds": ["ac2e2ef8-a490-4650-ad4a-7f7c92bca5fe"],
-      "departureRouteIds": ["2601", "2605"]
+      "departureRouteIds": ["2601", "N2601"]
     },
     {
       "id": "TCT6",
@@ -5915,8 +6013,11 @@
         "2054",
         "ANS_6238",
         "ANS_6241",
+        "ANS_6286",
         "ANS_6287",
         "ANS_6296",
+        "ANS_6297",
+        "ANS_6298",
         "ANS_6299",
         "N2003",
         "US0800",
@@ -5924,9 +6025,11 @@
         "US0831",
         "US0850",
         "US0900",
+        "US0900D",
         "US0901",
         "US1000",
         "US1001",
+        "US1002D",
         "US1020S",
         "US1210"
       ]
@@ -5965,6 +6068,7 @@
         "US0500",
         "US0501",
         "US0502",
+        "US0502D",
         "US0550"
       ]
     },
@@ -6002,7 +6106,15 @@
       "lon": -74.163724,
       "lines": [],
       "platformIds": ["afba254c-a4de-4ed8-89ee-15513d90d88a"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP708D", "ADP758D"]
+      "departureRouteIds": [
+        "ADP702D",
+        "ADP704",
+        "ADP706D",
+        "ADP707D",
+        "ADP707FD",
+        "ADP708D",
+        "ADP758D"
+      ]
     },
     {
       "id": "FL4",
@@ -6023,15 +6135,6 @@
       "departureRouteIds": ["US0325S"]
     },
     {
-      "id": "CDF6",
-      "name": "Cedar Falls/Waterloo",
-      "lat": 42.540434,
-      "lon": -92.475081,
-      "lines": [],
-      "platformIds": ["b19d6d57-7952-46a2-bc02-44917dcba479"],
-      "departureRouteIds": ["JL_962", "JL_963"]
-    },
-    {
       "id": "AUU6",
       "name": "Augusta",
       "lat": 33.48105,
@@ -6047,7 +6150,7 @@
       "lon": -73.724663,
       "lines": [],
       "platformIds": ["b29b3eae-7863-4539-90a3-515c62d28085"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D"]
+      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP707FD"]
     },
     {
       "id": "6NK",
@@ -6070,11 +6173,11 @@
     {
       "id": "OSU6",
       "name": "Oneonta (Suny)",
-      "lat": 42.4667327,
-      "lon": -75.0746088,
+      "lat": 42.470986,
+      "lon": -75.063628,
       "lines": [],
       "platformIds": ["b4e1588f-d84d-415a-945f-a1d8397ef881"],
-      "departureRouteIds": ["ADP706D"]
+      "departureRouteIds": ["ADA121FD", "ADP706D"]
     },
     {
       "id": "MADI",
@@ -6101,7 +6204,15 @@
       "lon": -74.002,
       "lines": ["UP"],
       "platformIds": ["b62b73cc-e43d-4e4e-b096-1809ab33ec5a"],
-      "departureRouteIds": ["ADA278D", "ADA287D", "ADA290D", "ADA290UD", "ADP703D", "ADP777D"]
+      "departureRouteIds": [
+        "ADA278D",
+        "ADA287D",
+        "ADA290D",
+        "ADA290UD",
+        "ADP703D",
+        "ADP777D",
+        "ADP777FD"
+      ]
     },
     {
       "id": "MRM6",
@@ -6110,7 +6221,15 @@
       "lon": -74.275958,
       "lines": [],
       "platformIds": ["b723ec56-c24c-4071-813a-3307201eb40e"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP708D", "ADP758D"]
+      "departureRouteIds": [
+        "ADP702D",
+        "ADP704",
+        "ADP706D",
+        "ADP707D",
+        "ADP707FD",
+        "ADP708D",
+        "ADP758D"
+      ]
     },
     {
       "id": "SNG6",
@@ -6167,22 +6286,13 @@
       "departureRouteIds": ["2691"]
     },
     {
-      "id": "1ML",
-      "name": "Moses Lake",
-      "lat": 47.101464717573855,
-      "lon": -119.24821707774403,
-      "lines": ["SS"],
-      "platformIds": ["b8b68f3c-e311-4c45-bb6f-01a81f484651"],
-      "departureRouteIds": ["2120"]
-    },
-    {
       "id": "1OL",
       "name": "Olympia (Intercity Transit Center)",
       "lat": 47.046256,
       "lon": -122.899992,
       "lines": ["PE", "SS"],
       "platformIds": ["b9012d89-0805-44de-9402-471a718fec5e"],
-      "departureRouteIds": ["2110", "2120", "US0500", "US0502"]
+      "departureRouteIds": ["2110", "2120", "US0500", "US0502", "US0502D"]
     },
     {
       "id": "WDG6",
@@ -6263,7 +6373,7 @@
       "lon": -74.918661,
       "lines": [],
       "platformIds": ["bc5c860a-4842-4f84-9daf-ce67a82319f5"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "UVS",
@@ -6291,7 +6401,7 @@
       "lon": -82.322683,
       "lines": ["FJ"],
       "platformIds": ["bd2122f4-29dc-4647-b822-8e31fb34f8ba"],
-      "departureRouteIds": ["2431", "N2401"]
+      "departureRouteIds": ["2410", "2431", "N2401"]
     },
     {
       "id": "POV6",
@@ -6328,7 +6438,7 @@
       "lon": -120.6878,
       "lines": [],
       "platformIds": ["bef0cb7a-f0b4-49ee-b2f8-ffb8e9255ffa"],
-      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6287"]
+      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6286", "ANS_6287"]
     },
     {
       "id": "STR6",
@@ -6337,7 +6447,7 @@
       "lon": -74.621495,
       "lines": [],
       "platformIds": ["befc1300-bd3a-4e7e-80e9-4ea069e66306"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "UBV",
@@ -6364,7 +6474,7 @@
       "lon": -74.3708,
       "lines": [],
       "platformIds": ["c226a9b2-ed09-423b-823c-aa5842e7b282"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP758D"]
+      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP707FD", "ADP758D"]
     },
     {
       "id": "ORD6",
@@ -6374,15 +6484,6 @@
       "lines": [],
       "platformIds": ["c23bb88c-e8ff-4aee-8179-5729d0c3d0aa"],
       "departureRouteIds": ["N2615"]
-    },
-    {
-      "id": "1CV",
-      "name": "Corvallis (Oregon State University - 14th St/Jefferson Way)",
-      "lat": 44.565111,
-      "lon": -123.2735,
-      "lines": ["PE"],
-      "platformIds": ["c25f00c4-0942-4b0b-8460-fdc56ec94f9a"],
-      "departureRouteIds": ["2110"]
     },
     {
       "id": "MRI6",
@@ -6418,7 +6519,7 @@
       "lon": -74.252059,
       "lines": [],
       "platformIds": ["c39e1419-0559-405a-8bfd-978833f64a06"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "4MN",
@@ -6508,7 +6609,7 @@
       "lon": -120.629308,
       "lines": [],
       "platformIds": ["c98737e8-371f-4d70-b61c-2c0d65aa0523"],
-      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6287"]
+      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6286", "ANS_6287"]
     },
     {
       "id": "4SO",
@@ -6535,7 +6636,7 @@
       "lon": -74.651506,
       "lines": [],
       "platformIds": ["ca8ade90-c48b-47dd-8372-8f13c313fd8c"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D"]
+      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP707FD"]
     },
     {
       "id": "PTM6",
@@ -6562,7 +6663,7 @@
       "lon": -81.399686,
       "lines": ["FJ", "FL"],
       "platformIds": ["cbaa0059-1ddd-45c5-8d47-2570d5d5b978"],
-      "departureRouteIds": ["2411", "2421", "2431", "N2411"]
+      "departureRouteIds": ["2410", "2411", "2421", "2431", "N2411"]
     },
     {
       "id": "6NYY",
@@ -6583,6 +6684,7 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
+        "ADA121FD",
         "ADA276D",
         "ADA288D",
         "ADA290D",
@@ -6594,24 +6696,33 @@
         "ADA524D",
         "ADA525D",
         "ADA531D",
+        "ADA537D",
+        "ADA540D",
         "ADP701D",
         "ADP702D",
         "ADP703D",
         "ADP704",
         "ADP706D",
         "ADP707D",
+        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
+        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
+        "ADP740UD",
         "ADP755D",
         "ADP758D",
+        "ADP769D",
+        "ADP769UD",
+        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
+        "ADP777FD",
         "ADP781D"
       ]
     },
@@ -6745,6 +6856,8 @@
         "2654",
         "FAB_201",
         "FAB_202",
+        "FAB_210",
+        "FAB_211",
         "N2640",
         "N2642",
         "US0164",
@@ -6763,15 +6876,6 @@
       "lines": ["CA", "CW", "PS"],
       "platformIds": ["d404ab69-8e81-42a5-bab8-b09ce4a5bc36"],
       "departureRouteIds": ["2512", "N2640", "N2642"]
-    },
-    {
-      "id": "EGN6",
-      "name": "Eugene (7-Eleven)",
-      "lat": 44.053712,
-      "lon": -123.121845,
-      "lines": [],
-      "platformIds": ["d4197014-1a31-4b31-bee5-bfcade642288"],
-      "departureRouteIds": ["US0500"]
     },
     {
       "id": "WMH6",
@@ -6807,7 +6911,7 @@
       "lon": -117.31222,
       "lines": ["LD", "LV"],
       "platformIds": ["d66ff6ec-3e78-4d55-be80-05c303d33105"],
-      "departureRouteIds": ["US0850", "US0900", "US1000", "US1001", "US1210"]
+      "departureRouteIds": ["US0850", "US0900", "US0900D", "US1000", "US1001", "US1002D", "US1210"]
     },
     {
       "id": "DVN6",
@@ -6888,7 +6992,7 @@
       "lon": -74.49,
       "lines": [],
       "platformIds": ["d99a2fc8-bfc4-456e-bb76-0165cb73fd44"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D"]
+      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP707FD"]
     },
     {
       "id": "4AT",
@@ -6913,9 +7017,9 @@
       "name": "White Plains Bus Station",
       "lat": 41.033867,
       "lon": -73.774277,
-      "lines": ["NE", "SE"],
+      "lines": ["NE"],
       "platformIds": ["dbae4f78-c80e-47f9-b10e-b13c750fed8f"],
-      "departureRouteIds": ["2605", "US0240"]
+      "departureRouteIds": ["US0236S", "US0240"]
     },
     {
       "id": "MVT6",
@@ -6964,6 +7068,7 @@
         "2682",
         "N2470",
         "N2471",
+        "N2601",
         "N2605",
         "N2610",
         "N2615",
@@ -7026,16 +7131,25 @@
       "platformIds": ["dfc54e83-ff89-4d94-915c-be1d8bc236b6"],
       "departureRouteIds": [
         "FMT_102",
+        "FMT_102W",
         "FMT_104",
-        "FMT_110",
+        "FMT_112",
         "FMT_115",
+        "FMT_115W",
+        "FMT_117",
+        "FMT_121",
         "FMT_124",
+        "FMT_127W",
         "FMT_128",
+        "FMT_128W",
         "FMT_131",
+        "FMT_132",
         "FMT_182",
         "FMT_188",
         "FMT_201",
-        "FMT_208"
+        "FMT_208",
+        "FMT_323",
+        "FMT_H430"
       ]
     },
     {
@@ -7085,6 +7199,7 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
+        "ADA121FD",
         "ADA143D",
         "ADA144D",
         "ADA276D",
@@ -7103,6 +7218,9 @@
         "ADA524D",
         "ADA525D",
         "ADA531D",
+        "ADA532D",
+        "ADA537D",
+        "ADA540D",
         "ADN805D",
         "ADN806D",
         "ADN809D",
@@ -7117,41 +7235,64 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
+        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
+        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
+        "ADP740UD",
         "ADP755D",
         "ADP758D",
+        "ADP769D",
+        "ADP769UD",
+        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
+        "ADP777FD",
         "ADP781D",
         "FAB_10",
         "FAB_11",
         "FAB_201",
         "FAB_202",
+        "FAB_210",
+        "FAB_211",
         "FMT_102",
+        "FMT_102W",
         "FMT_104",
-        "FMT_110",
+        "FMT_106",
+        "FMT_112",
         "FMT_115",
+        "FMT_115W",
+        "FMT_117",
+        "FMT_121",
         "FMT_124",
+        "FMT_127W",
         "FMT_128",
+        "FMT_128W",
         "FMT_131",
+        "FMT_132",
         "FMT_138",
         "FMT_153",
+        "FMT_1535",
         "FMT_182",
         "FMT_188",
+        "FMT_323",
+        "FMT_359",
         "FMT_382",
+        "FMT_H430",
         "US0200",
+        "US0200D",
         "US0201",
         "US0205",
         "US0215",
         "US0230",
         "US0231",
+        "US0236S",
         "US0240",
         "US0250",
         "US0255s",
@@ -7248,7 +7389,16 @@
       "lon": -73.75135,
       "lines": ["UP"],
       "platformIds": ["e610e851-1daf-4fc5-a236-0cb200f82fba"],
-      "departureRouteIds": ["2691", "2693", "US0171", "US0200", "US0201", "US0270", "US0270s"]
+      "departureRouteIds": [
+        "2691",
+        "2693",
+        "US0171",
+        "US0200",
+        "US0200D",
+        "US0201",
+        "US0270",
+        "US0270s"
+      ]
     },
     {
       "id": "UOT",
@@ -7311,7 +7461,7 @@
       "lon": -92.33777753943593,
       "lines": [],
       "platformIds": ["e99ba674-5285-4d35-9b78-f58ebdac8158"],
-      "departureRouteIds": ["US0154S"]
+      "departureRouteIds": ["JL_962", "JL_963", "US0154S"]
     },
     {
       "id": "WBG6",
@@ -7320,7 +7470,7 @@
       "lon": -76.70861,
       "lines": ["SE"],
       "platformIds": ["e9cf5def-2b07-45f7-950f-b869931707e1"],
-      "departureRouteIds": ["2605"]
+      "departureRouteIds": ["2605", "N2601"]
     },
     {
       "id": "MLV6",
@@ -7356,7 +7506,16 @@
       "lon": -120.654512,
       "lines": [],
       "platformIds": ["ea9088b6-0aa2-405a-906d-af30278ab829"],
-      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6287", "ANS_6296", "ANS_6299"]
+      "departureRouteIds": [
+        "ANS_6238",
+        "ANS_6241",
+        "ANS_6286",
+        "ANS_6287",
+        "ANS_6296",
+        "ANS_6297",
+        "ANS_6298",
+        "ANS_6299"
+      ]
     },
     {
       "id": "ORL6",
@@ -7367,6 +7526,7 @@
       "lines": ["FJ", "FL"],
       "platformIds": ["eb0d8963-c38d-4470-80cd-cda8753c2901"],
       "departureRouteIds": [
+        "2410",
         "2411",
         "2421",
         "2431",
@@ -7388,6 +7548,7 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
+        "ADA121FD",
         "ADA143D",
         "ADA144D",
         "ADA276D",
@@ -7406,24 +7567,34 @@
         "ADA524D",
         "ADA525D",
         "ADA531D",
+        "ADA532D",
+        "ADA537D",
+        "ADA540D",
         "ADP701D",
         "ADP702D",
         "ADP703D",
         "ADP704",
         "ADP706D",
         "ADP707D",
+        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
+        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
+        "ADP740UD",
         "ADP755D",
         "ADP758D",
+        "ADP769D",
+        "ADP769UD",
+        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
+        "ADP777FD",
         "ADP781D"
       ]
     },
@@ -7452,7 +7623,7 @@
       "lon": -74.78445,
       "lines": [],
       "platformIds": ["ec67bc64-48bf-4aac-bc23-ec40c421ddaf"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D"]
+      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP707FD"]
     },
     {
       "id": "PRP6",
@@ -7482,22 +7653,21 @@
       "departureRouteIds": ["N2472", "N2473"]
     },
     {
-      "id": "XOI6",
-      "name": "Xb Union City",
-      "lat": 40.7673,
-      "lon": -74.028,
-      "lines": [],
-      "platformIds": ["ed204658-878f-4725-8112-597ba2ed0799"],
-      "departureRouteIds": ["ADN805D"]
-    },
-    {
       "id": "WSO6",
       "name": "Woodstock (H Houst & Son Hardware)",
       "lat": 42.03992,
       "lon": -74.111273,
       "lines": [],
       "platformIds": ["ed541601-db9f-4321-b1a7-80ec420cbb79"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP708D", "ADP758D"]
+      "departureRouteIds": [
+        "ADP702D",
+        "ADP704",
+        "ADP706D",
+        "ADP707D",
+        "ADP707FD",
+        "ADP708D",
+        "ADP758D"
+      ]
     },
     {
       "id": "SDK6",
@@ -7506,7 +7676,7 @@
       "lon": -74.3935,
       "lines": [],
       "platformIds": ["ed5efc95-62bd-417f-824c-a458f4f47536"],
-      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D"]
+      "departureRouteIds": ["ADP702D", "ADP704", "ADP706D", "ADP707D", "ADP707FD"]
     },
     {
       "id": "XWI6",
@@ -7527,22 +7697,13 @@
       "departureRouteIds": ["2017"]
     },
     {
-      "id": "VAL6",
-      "name": "Valdosta (Citgo)",
-      "lat": 30.820809,
-      "lon": -83.312504,
-      "lines": ["FL"],
-      "platformIds": ["edf9b0e3-3786-491a-92ad-7ffa5feb2846"],
-      "departureRouteIds": ["US0630"]
-    },
-    {
       "id": "HRP6",
       "name": "Harpersfield",
       "lat": 42.4372,
       "lon": -74.6835,
       "lines": [],
       "platformIds": ["ef759a63-cb7f-43fb-b2b1-2ceab37b3404"],
-      "departureRouteIds": ["ADA104D", "ADA121D"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
     },
     {
       "id": "HWI6",
@@ -7551,7 +7712,7 @@
       "lon": -74.948,
       "lines": [],
       "platformIds": ["ef900af6-5b86-4d81-93b0-9eaafd1a38ce"],
-      "departureRouteIds": ["ADP704", "ADP707D"]
+      "departureRouteIds": ["ADP704", "ADP707D", "ADP707FD"]
     },
     {
       "id": "WOR6",
@@ -7560,7 +7721,7 @@
       "lon": -71.794905,
       "lines": ["NE"],
       "platformIds": ["f0220601-d819-4965-bc21-68d2b0141312"],
-      "departureRouteIds": ["2693", "US0230", "US0231", "US0235", "US0240"]
+      "departureRouteIds": ["2693", "US0230", "US0231", "US0235", "US0236S", "US0240"]
     },
     {
       "id": "6FMH",
@@ -7612,9 +7773,9 @@
       "name": "Gainesville Bus Stop",
       "lat": 29.709902,
       "lon": -82.355887,
-      "lines": ["FL"],
+      "lines": [],
       "platformIds": ["f2bdcd9c-ea5a-452d-9be2-c623bb5a22a8"],
-      "departureRouteIds": ["US0630", "US0761S"]
+      "departureRouteIds": ["US0761S"]
     },
     {
       "id": "PEC6",
@@ -7659,16 +7820,7 @@
       "lon": -73.741343,
       "lines": ["UP"],
       "platformIds": ["f62fdb47-aa0a-4ce6-bae9-65bd96f33eb4"],
-      "departureRouteIds": ["ADA287D", "ADA297D", "ADA501D", "ADA518D", "ADA531D"]
-    },
-    {
-      "id": "1SA",
-      "name": "Salem (Chemeketa & Liberty)",
-      "lat": 44.942118,
-      "lon": -123.037065,
-      "lines": ["PE"],
-      "platformIds": ["f6efd76d-14a3-4db6-85aa-446716adf2c8"],
-      "departureRouteIds": ["2110"]
+      "departureRouteIds": ["ADA287D", "ADA297D", "ADA501D", "ADA518D", "ADA531D", "ADA532D"]
     },
     {
       "id": "BLL6",
@@ -7750,7 +7902,7 @@
       "lon": -92.7202446929777,
       "lines": [],
       "platformIds": ["fc625848-5b57-45cb-a092-e960174d41bb"],
-      "departureRouteIds": ["US0155S"]
+      "departureRouteIds": ["US0123S", "US0155S"]
     },
     {
       "id": "ELM6",
@@ -7775,9 +7927,9 @@
       "name": "Virginia Beach (Circle D Food Mart)",
       "lat": 36.841894,
       "lon": -75.991381,
-      "lines": ["SE"],
+      "lines": [],
       "platformIds": ["fccff9c3-3e6b-4ccc-8646-339eedc5e38f"],
-      "departureRouteIds": ["2605", "2608"]
+      "departureRouteIds": ["2608", "N2601"]
     },
     {
       "id": "LUN6",
@@ -7786,7 +7938,7 @@
       "lon": -118.237056,
       "lines": ["LD", "LV", "SD"],
       "platformIds": ["fd664a17-f665-465e-a3ad-6501df5fda2a"],
-      "departureRouteIds": ["2017", "2030", "2054", "ANS_6238", "ANS_6241", "ANS_6287"]
+      "departureRouteIds": ["2017", "2030", "2054", "ANS_6238", "ANS_6241", "ANS_6286", "ANS_6287"]
     },
     {
       "id": "GLL6",
@@ -7824,6 +7976,186 @@
       "lines": ["BV"],
       "platformIds": ["ff93ddc0-62a0-4016-bf60-3e3f34b4c90f"],
       "departureRouteIds": ["2689", "US0255s", "US0260"]
+    },
+    {
+      "id": "NSH6",
+      "name": "Nashua, NH",
+      "lat": 42.790975,
+      "lon": -71.503991,
+      "lines": [],
+      "platformIds": ["4322c5f4-c24e-4b3a-ae40-8e58e8f5b193"],
+      "departureRouteIds": ["US0236S"]
+    },
+    {
+      "id": "6DB",
+      "name": "Delaware Welcome Center (Northbound)",
+      "lat": 39.661443,
+      "lon": -75.691637,
+      "lines": ["SE"],
+      "platformIds": ["456e5db1-3910-49f4-a73a-b1a94c626fb2"],
+      "departureRouteIds": ["2605"]
+    },
+    {
+      "id": "6DW",
+      "name": "Delaware Welcome Center (Southbound)",
+      "lat": 39.661893,
+      "lon": -75.69196,
+      "lines": ["SE"],
+      "platformIds": ["4c68b264-9ba8-4fd5-9638-34feb86f3c15"],
+      "departureRouteIds": ["2605"]
+    },
+    {
+      "id": "COV6",
+      "name": "Corvallis (DTC)",
+      "lat": 44.564907,
+      "lon": -123.263452,
+      "lines": [],
+      "platformIds": ["9092389a-0e5f-4471-baad-a894769019cd"],
+      "departureRouteIds": ["US0500", "US0502D"]
+    },
+    {
+      "id": "4GR",
+      "name": "Greenville (Red Lion)",
+      "lat": 34.87812,
+      "lon": -82.359027,
+      "lines": ["SE"],
+      "platformIds": ["9b6c1f51-3ecb-11ea-8017-02437075395e"],
+      "departureRouteIds": ["N2471", "US0670"]
+    },
+    {
+      "id": "6BE",
+      "name": "Bethesda",
+      "lat": 38.983884,
+      "lon": -77.091886,
+      "lines": ["NE"],
+      "platformIds": ["a13803a4-b3eb-447c-a6a9-ddcc112b7f48"],
+      "departureRouteIds": ["2601"]
+    },
+    {
+      "id": "PVH6",
+      "name": "Peterborough, NH (Riverwalk Parking Lot)",
+      "lat": 42.875378,
+      "lon": -71.949748,
+      "lines": [],
+      "platformIds": ["f4562a46-b3ac-406e-ac86-be06abdfe40d"],
+      "departureRouteIds": ["US0236S"]
+    },
+    {
+      "id": "YKK6",
+      "name": "York Bus Stop",
+      "lat": 39.967186,
+      "lon": -76.728149,
+      "lines": ["PS"],
+      "platformIds": ["597f6a89-d24f-4f23-a289-7eacda89914a"],
+      "departureRouteIds": ["US0430"]
+    },
+    {
+      "id": "KUS6",
+      "name": "King of Prussia Park & Ride (Gulph Rd)",
+      "lat": 40.0915,
+      "lon": -75.3707,
+      "lines": [],
+      "platformIds": ["5b6f1c87-d6fb-448a-a57f-3e7f28b44a63"],
+      "departureRouteIds": ["FAB_203", "FAB_204"]
+    },
+    {
+      "id": "ESR6",
+      "name": "Delaware Water Gap (Welcome Center)",
+      "lat": 40.990837,
+      "lon": -75.142378,
+      "lines": [],
+      "platformIds": ["5ff9ebfe-dcd5-42a5-8cfa-fbfad9ce4ec8"],
+      "departureRouteIds": ["FAB_210", "FAB_211"]
+    },
+    {
+      "id": "SYN6",
+      "name": "Syracuse University",
+      "lat": 43.040466,
+      "lon": -76.134244,
+      "lines": [],
+      "platformIds": ["6626e584-fdaa-4cae-977e-13564a593f43"],
+      "departureRouteIds": ["ADA144D"]
+    },
+    {
+      "id": "MDE6",
+      "name": "Middletown",
+      "lat": 41.44511,
+      "lon": -74.35852,
+      "lines": [],
+      "platformIds": ["7d8072f0-1e61-4958-9247-8fb5e67fd3f7"],
+      "departureRouteIds": ["ADA143D", "ADA144D"]
+    },
+    {
+      "id": "CEL6",
+      "name": "Clear Lake (Kwik Star)",
+      "lat": 43.146732,
+      "lon": -93.349082,
+      "lines": [],
+      "platformIds": ["90e973d9-8535-4ccb-92d6-a29000c016a0"],
+      "departureRouteIds": ["JL_962"]
+    },
+    {
+      "id": "DAE6",
+      "name": "Davenport (Hillandale)",
+      "lat": 41.605802,
+      "lon": -90.623213,
+      "lines": [],
+      "platformIds": ["a2493b3b-dca9-4fe1-8744-d6cd748057d2"],
+      "departureRouteIds": ["JL_1201", "JL_1202"]
+    },
+    {
+      "id": "SBG6",
+      "name": "Martz Park N Ride Terminal",
+      "lat": 41.003658,
+      "lon": -75.155946,
+      "lines": [],
+      "platformIds": ["a81b4741-b344-44fe-8df1-1237a31e66f8"],
+      "departureRouteIds": ["FMT_102W"]
+    },
+    {
+      "id": "1ML",
+      "name": "Moses Lake",
+      "lat": 47.101464717573855,
+      "lon": -119.24821707774403,
+      "lines": ["SS"],
+      "platformIds": ["b8b68f3c-e311-4c45-bb6f-01a81f484651"],
+      "departureRouteIds": ["2120"]
+    },
+    {
+      "id": "1CV",
+      "name": "Corvallis (Oregon State University - 14th St/Jefferson Way)",
+      "lat": 44.565111,
+      "lon": -123.2735,
+      "lines": ["PE"],
+      "platformIds": ["c25f00c4-0942-4b0b-8460-fdc56ec94f9a"],
+      "departureRouteIds": ["2110"]
+    },
+    {
+      "id": "REK6",
+      "name": "Rockaway (Walmart)",
+      "lat": 40.90767,
+      "lon": -74.563329,
+      "lines": [],
+      "platformIds": ["c4c6cd0c-2da8-40ad-84c6-c0e15cccf230"],
+      "departureRouteIds": ["FAB_210", "FAB_211"]
+    },
+    {
+      "id": "XOI6",
+      "name": "Xb Union City",
+      "lat": 40.7673,
+      "lon": -74.028,
+      "lines": [],
+      "platformIds": ["ed204658-878f-4725-8112-597ba2ed0799"],
+      "departureRouteIds": ["ADN805D"]
+    },
+    {
+      "id": "1SA",
+      "name": "Salem (Chemeketa & Liberty)",
+      "lat": 44.942118,
+      "lon": -123.037065,
+      "lines": ["PE"],
+      "platformIds": ["f6efd76d-14a3-4db6-85aa-446716adf2c8"],
+      "departureRouteIds": ["2110"]
     }
   ]
 }
