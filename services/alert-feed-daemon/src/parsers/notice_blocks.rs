@@ -39,6 +39,21 @@ static STAMP: LazyLock<Regex> = LazyLock::new(|| {
 static FRAGMENT_PERIOD: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"^\s*<!--\s*([0-9]{1,11})\s*\|\s*[0-9]+\s*\|\s*([0-9]{1,11})\s*-->").unwrap()
 });
+static EXPIRES: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?im)^Expires:?\s+([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})$").unwrap()
+});
+static SLASH_DATE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[0-9]+(?:/[0-9]+)+").unwrap());
+/// A date stated as the day itself, after `on`, a colon or nothing.
+static ON_DAY: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?im)(?:^|:|(?-u:\b)on) *([0-9]+(?:/[0-9]+)+)( *[-–—])?").unwrap()
+});
+/// Wording that can stretch a notice beyond the day it names.
+static OTHER_TIME: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?i)(?-u:\b)(?:through|thru|until|till|since|start(?:s|ed|ing)?|beg[ai]n(?:s|ning)?|continu(?:e|es|ing)|ongoing|current(?:ly)?|now|today|tonight|tomorrow|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? *[0-9])",
+    )
+    .unwrap()
+});
 static FRAGMENT_END: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)</[a-z][a-z0-9]*\s*>\s*$").unwrap());
 static MAIN_START: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)<main[\s>]").unwrap());
@@ -230,6 +245,35 @@ fn period(lines: &[&str], zone: Zone, now: i64) -> Period {
     }
 }
 
+/// The start of the one day a notice is about: its title names the day it expires, and
+/// nothing in it names another time. Any doubt leaves the notice open.
+fn single_day(title: &str, lines: &[&str], zone: Zone) -> Option<i64> {
+    let text = lines.join("\n");
+    let mut expires = EXPIRES.captures_iter(&text);
+    let (Some(date), None) = (expires.next(), expires.next()) else {
+        return None;
+    };
+    let part = |index: usize| date[index].parse::<u32>().ok();
+    let day = [part(1)?, part(2)?, part(3)?];
+    let rest = format!("{title}\n{}", EXPIRES.replace_all(&text, ""));
+    let is_day = |named: &regex::Captures<'_>| {
+        let parts: Vec<Option<u32>> = named[1].split('/').map(|part| part.parse().ok()).collect();
+        named.get(2).is_none()
+            && (2..=3).contains(&parts.len())
+            && parts.iter().zip(day).all(|(part, day)| *part == Some(day))
+    };
+    let named: Vec<_> = ON_DAY.captures_iter(&rest).collect();
+    let is_single = !OTHER_TIME.is_match(&rest)
+        && ON_DAY.is_match(title)
+        && named.iter().all(is_day)
+        && named.len() == SLASH_DATE.find_iter(&rest).count();
+    if !is_single {
+        return None;
+    }
+    let date = NaiveDate::from_ymd_opt(day[2].try_into().ok()?, day[0], day[1])?;
+    local(date, 0, 0, zone)
+}
+
 fn short_title(line: &str) -> String {
     let text = MORE.replace(line, "");
     let line = if text.is_empty() { line } else { &text };
@@ -419,6 +463,9 @@ pub fn decode(
         {
             times.starts_at = from;
             times.ends_at = Some(until);
+        }
+        if times.starts_at == 0 {
+            times.starts_at = single_day(&title, &lines, zone).unwrap_or(0);
         }
         let archived = blocks
             .archive_after_minutes

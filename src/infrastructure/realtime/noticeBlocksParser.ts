@@ -32,6 +32,13 @@ const STAMP =
   /^([a-z]{3})[a-z]*\.?\s+([0-9]{1,2}),\s*([0-9]{4})(?:\s+at\s+([0-9]{1,2}):([0-9]{2})\s*([ap])m(?:\s+[a-z]{2,5})?)?$/i;
 /** Fragments state `start | served | end` in Unix seconds ahead of their markup. */
 const FRAGMENT_PERIOD = /^\s*<!--\s*([0-9]{1,11})\s*\|\s*[0-9]+\s*\|\s*([0-9]{1,11})\s*-->/;
+const EXPIRES = /^Expires:?\s+([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4})$/gim;
+const SLASH_DATE = /[0-9]+(?:\/[0-9]+)+/g;
+/** A date stated as the day itself, after `on`, a colon or nothing. */
+const ON_DAY = /(?:^|:|\bon) *([0-9]+(?:\/[0-9]+)+)( *[-–—])?/gim;
+/** Wording that can stretch a notice beyond the day it names. */
+const OTHER_TIME =
+  /\b(?:through|thru|until|till|since|start(?:s|ed|ing)?|beg[ai]n(?:s|ning)?|continu(?:e|es|ing)|ongoing|current(?:ly)?|now|today|tonight|tomorrow|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? *[0-9])/i;
 const FRAGMENT_END = /<\/[a-z][a-z0-9]*\s*>\s*$/i;
 const MORE = / ?\b(?:learn|read) more ?\.?$/i;
 const TITLE_LIMIT = 120;
@@ -130,6 +137,30 @@ function period(lines: readonly string[], timeZone: string, now: number): Period
   return { ...base, startsAt: publishedAt ?? 0 };
 }
 
+/**
+ * The start of the one day a notice is about: its title names the day it expires, and
+ * nothing in it names another time. Any doubt leaves the notice open.
+ */
+function singleDay(title: string, lines: readonly string[], timeZone: string): number | undefined {
+  const text = lines.join("\n");
+  const expires = [...text.matchAll(EXPIRES)];
+  if (expires.length !== 1) return undefined;
+  const [, month, day, year] = expires[0]!;
+  const date = [month, day, year].map(Number);
+  const rest = `${title}\n${text.replace(EXPIRES, "")}`;
+  const isDay = ([, stated, range]: RegExpMatchArray) => {
+    const parts = stated!.split("/").map(Number);
+    return !range && parts.length <= 3 && parts.every((part, index) => part === date[index]);
+  };
+  const named = [...rest.matchAll(ON_DAY)];
+  return !OTHER_TIME.test(rest) &&
+    [...title.matchAll(ON_DAY)].length > 0 &&
+    named.every(isDay) &&
+    named.length === [...rest.matchAll(SLASH_DATE)].length
+    ? local(year!, month!, day!, timeZone)
+    : undefined;
+}
+
 function shortTitle(line: string): string {
   const text = line.replace(MORE, "") || line;
   const characters = [...text];
@@ -216,6 +247,7 @@ export function decodeNoticeBlocks(
       times.startsAt = from;
       times.endsAt = until;
     }
+    if (times.startsAt === 0) times.startsAt = singleDay(title, lines, timeZone) ?? 0;
     const archived =
       blocks.archiveAfterMinutes !== undefined &&
       times.publishedAt !== undefined &&

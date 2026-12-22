@@ -987,8 +987,9 @@ Prefer it to a new parser for one operator's markup. A selector is one `.class` 
 
 Dates come only from a line that is wholly a caption: `Effective 12/25/2026`,
 `Published: Nov 24, 2026`, or `Starts Aug. 9, 2026 at 11:00 am EDT · Ends …`, in the
-agency time zone. A repeated, reversed or unreadable caption leaves the notice open. Every
-notice sets `stopScoped: false`, carries `UNKNOWN_EFFECT` and has the category
+agency time zone. A repeated, reversed or unreadable caption leaves the notice open. A notice
+whose title names the same day as its `Expires 12/25/2026` caption starts that day, unless
+its wording names any other time. Every notice sets `stopScoped: false`, carries `UNKNOWN_EFFECT` and has the category
 `notice-blocks`, so rate that category with rules.
 
 Every read is partial, and the manifest must declare `coverage: "partial"`, so these
