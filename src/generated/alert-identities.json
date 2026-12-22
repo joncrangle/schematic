@@ -1469,6 +1469,21 @@
       },
       "tripBuckets": 4
     },
+    "madison-county-transit": {
+      "sourceHash": "6f43f576a8f5a4526622df0c49f83480fcf215ae3e5126231773351c9460f661",
+      "generation": "2940ae73306709c6bc745b04d7b4009ef7333211155b41573cd0853477a270a4",
+      "trips": {
+        "0": {
+          "hash": "6cec329d2a4b48c4671d33151217a42e8e33024d6e62a09fddc481d90d51a916",
+          "bytes": 40733
+        },
+        "1": {
+          "hash": "901afe377813accdcbd8881ef603cc4642592f621ba2d159ca305780e6e3d5f7",
+          "bytes": 40649
+        }
+      },
+      "tripBuckets": 2
+    },
     "mcat": {
       "sourceHash": "72f3bc826dafdb33b1587ab75652aafca95fa619f27aa9354196edae8b24153e",
       "generation": "a76f73d1df35cdfd7dc9d4ed8bdd9f45459b05777105a3a42ae298f0b3cf8462",
