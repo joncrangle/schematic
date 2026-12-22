@@ -3654,6 +3654,23 @@
     ]
   },
   {
+    "id": "flixbus-us-meva-robert-b-kennedy-transfer-center",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Robert B Kennedy Bus Transfer Center (Lowell, MA)",
+        "feedStopIds": [
+          "9b6afeb0-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "meva",
+        "stationName": "Kennedy Transfer Center, Lowell",
+        "stationId": "lowell-transit"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-mta-bus-mta-subway-175st",
     "endpoints": [
       {

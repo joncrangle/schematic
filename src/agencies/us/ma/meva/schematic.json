@@ -1,0 +1,673 @@
+{
+  "viewBoxWidth": 1220,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Lawrence - Haverhill via The Loop",
+      "color": "#EE7D31",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 320
+        },
+        {
+          "x": 580,
+          "y": 240
+        },
+        {
+          "x": 720,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "Lawrence - Lowell",
+      "color": "#88DB55",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 340,
+          "y": 500
+        },
+        {
+          "x": 180,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "name": "Salem, NH / Tuscan Village",
+      "color": "#0AD69A",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 280,
+          "y": 280
+        },
+        {
+          "x": 200,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Methuen Square via Broadway",
+      "color": "#993401",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 280,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Andover via South Broadway",
+      "color": "#E51A08",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "North Andover Mall via Phillips Street",
+      "color": "#00863D",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 740,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Haverhill - Salisbury Beach via Amesbury",
+      "color": "#DD186D",
+      "points": [
+        {
+          "x": 720,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 120
+        },
+        {
+          "x": 1120,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Newburyport - Salisbury Beach",
+      "color": "#FFC967",
+      "points": [
+        {
+          "x": 1120,
+          "y": 120
+        },
+        {
+          "x": 940,
+          "y": 300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mcgovern",
+      "name": "McGovern Transportation Center",
+      "x": 500,
+      "y": 500,
+      "lines": ["1", "24", "28", "10", "2", "9"],
+      "label": {
+        "x": 530,
+        "y": 505,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "methuen-plaza",
+      "name": "Methuen Plaza",
+      "x": 500,
+      "y": 370,
+      "lines": ["1"],
+      "label": {
+        "x": 525,
+        "y": 375,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-square",
+      "name": "Washington Square Transit Center",
+      "x": 720,
+      "y": 240,
+      "lines": ["1", "17"],
+      "label": {
+        "x": 745,
+        "y": 250,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "essex-towers",
+      "name": "Essex Towers",
+      "x": 420,
+      "y": 420,
+      "lines": ["28", "10"],
+      "label": {
+        "x": 395,
+        "y": 440,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "village-plaza",
+      "name": "Village Plaza",
+      "x": 280,
+      "y": 280,
+      "lines": ["28", "10"],
+      "label": {
+        "x": 305,
+        "y": 265,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tuscan-village",
+      "name": "Tuscan Village",
+      "x": 200,
+      "y": 200,
+      "lines": ["28"],
+      "label": {
+        "x": 225,
+        "y": 190,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "merrimack-plaza",
+      "name": "Merrimack Plaza",
+      "x": 340,
+      "y": 500,
+      "lines": ["24"],
+      "label": {
+        "x": 330,
+        "y": 470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lowell-transit",
+      "name": "Kennedy Transfer Center, Lowell",
+      "x": 180,
+      "y": 660,
+      "lines": ["24"],
+      "label": {
+        "x": 180,
+        "y": 695,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shawsheen",
+      "name": "Shawsheen Square",
+      "x": 500,
+      "y": 630,
+      "lines": ["2"],
+      "label": {
+        "x": 475,
+        "y": 635,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "andover",
+      "name": "Andover (Main and School)",
+      "x": 500,
+      "y": 740,
+      "lines": ["2"],
+      "label": {
+        "x": 500,
+        "y": 773,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-andover-mall",
+      "name": "North Andover Mall",
+      "x": 630,
+      "y": 630,
+      "lines": ["9"],
+      "label": {
+        "x": 655,
+        "y": 625,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "merrimack-college",
+      "name": "Merrimack College",
+      "x": 740,
+      "y": 740,
+      "lines": ["9"],
+      "label": {
+        "x": 765,
+        "y": 745,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "merrimac-square",
+      "name": "Merrimac Square",
+      "x": 840,
+      "y": 120,
+      "lines": ["17"],
+      "label": {
+        "x": 840,
+        "y": 88,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "amesbury",
+      "name": "Amesbury Transportation Center",
+      "x": 980,
+      "y": 120,
+      "lines": ["17"],
+      "label": {
+        "x": 980,
+        "y": 160,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "salisbury-beach",
+      "name": "Salisbury Beach",
+      "x": 1120,
+      "y": 120,
+      "lines": ["17", "20"],
+      "label": {
+        "x": 1120,
+        "y": 88,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "newburyport",
+      "name": "Newburyport Commuter Rail",
+      "x": 940,
+      "y": 300,
+      "lines": ["20"],
+      "label": {
+        "x": 940,
+        "y": 335,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["mcgovern", "methuen-plaza", "washington-square"],
+    "24": ["mcgovern", "merrimack-plaza", "lowell-transit"],
+    "28": ["mcgovern", "essex-towers", "village-plaza", "tuscan-village"],
+    "10": ["mcgovern", "essex-towers", "village-plaza"],
+    "2": ["mcgovern", "shawsheen", "andover"],
+    "9": ["mcgovern", "north-andover-mall", "merrimack-college"],
+    "17": ["washington-square", "merrimac-square", "amesbury", "salisbury-beach"],
+    "20": ["salisbury-beach", "newburyport"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 470,
+      "y": 330,
+      "color": "#EE7D31",
+      "textColor": "#000000"
+    },
+    {
+      "line": "24",
+      "num": "24",
+      "x": 232,
+      "y": 575,
+      "color": "#88DB55",
+      "textColor": "#000000"
+    },
+    {
+      "line": "28",
+      "num": "28",
+      "x": 262,
+      "y": 228,
+      "color": "#0AD69A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 372,
+      "y": 338,
+      "color": "#993401",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 468,
+      "y": 690,
+      "color": "#E51A08",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 668,
+      "y": 704,
+      "color": "#00863D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 770,
+      "y": 155,
+      "color": "#DD186D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 1062,
+      "y": 215,
+      "color": "#FFC967",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1220,
+      "minY": 50,
+      "maxY": 820
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -71.314,
+    "refLonEast": -70.82,
+    "refXWest": 180,
+    "refXEast": 1120,
+    "refLatNorth": 42.842,
+    "refLatSouth": 42.636,
+    "refYNorth": 120,
+    "refYSouth": 660
+  },
+  "stationAliases": {
+    "id:11110015": "mcgovern",
+    "id:11969853": "mcgovern",
+    "id:11969891": "mcgovern",
+    "id:11969892": "mcgovern",
+    "id:11969895": "mcgovern",
+    "id:11970051": "mcgovern",
+    "id:11972782": "mcgovern",
+    "id:11972801": "mcgovern",
+    "id:11980192": "mcgovern",
+    "id:11981524": "mcgovern",
+    "id:8904085": "mcgovern",
+    "id:8900073": "washington-square",
+    "id:9783404": "washington-square",
+    "id:9782502": "washington-square",
+    "id:12411081": "essex-towers",
+    "id:12413609": "essex-towers",
+    "id:8940229": "village-plaza",
+    "id:8940230": "village-plaza",
+    "id:8933012": "methuen-plaza",
+    "id:8933013": "methuen-plaza",
+    "id:8936788": "merrimack-plaza",
+    "id:8936789": "merrimack-plaza",
+    "id:8941902": "lowell-transit",
+    "id:8902623": "shawsheen",
+    "id:8956178": "shawsheen",
+    "id:8901974": "shawsheen",
+    "id:8902626": "andover",
+    "id:8901620": "north-andover-mall",
+    "id:8901621": "north-andover-mall",
+    "id:10061425": "merrimack-college",
+    "id:11782531": "tuscan-village",
+    "id:11163890": "merrimac-square",
+    "id:8912287": "amesbury",
+    "id:8912292": "salisbury-beach",
+    "id:8916186": "newburyport"
+  },
+  "stationIndex": [
+    {
+      "id": "8912287",
+      "schematicId": "amesbury",
+      "name": "Amesbury Transportation Center",
+      "lat": 42.857927,
+      "lon": -70.92772,
+      "lines": ["17"],
+      "platformIds": ["8912287"],
+      "departureRouteIds": ["17", "19", "30"]
+    },
+    {
+      "id": "8902626",
+      "schematicId": "andover",
+      "name": "Andover (Main and School)",
+      "lat": 42.649257,
+      "lon": -71.135965,
+      "lines": ["2"],
+      "platformIds": ["8902626"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "essex-towers",
+      "schematicId": "essex-towers",
+      "name": "Essex Towers",
+      "lat": 42.70522,
+      "lon": -71.167358,
+      "lines": ["10", "28"],
+      "platformIds": ["12411081", "12413609"],
+      "departureRouteIds": ["0", "10", "24", "28", "5"]
+    },
+    {
+      "id": "8941902",
+      "schematicId": "lowell-transit",
+      "name": "Kennedy Transfer Center, Lowell",
+      "lat": 42.635974,
+      "lon": -71.313978,
+      "lines": ["24"],
+      "platformIds": ["8941902"],
+      "departureRouteIds": ["24"]
+    },
+    {
+      "id": "mcgovern",
+      "schematicId": "mcgovern",
+      "name": "McGovern Transportation Center",
+      "lat": 42.702291,
+      "lon": -71.152914,
+      "lines": ["1", "10", "2", "24", "28", "9"],
+      "platformIds": [
+        "11110015",
+        "11969853",
+        "11969891",
+        "11969892",
+        "11969895",
+        "11970051",
+        "11972782",
+        "11972801",
+        "11980192",
+        "11981524",
+        "8904085"
+      ],
+      "departureRouteIds": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "14",
+        "2",
+        "24",
+        "28",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "11163890",
+      "schematicId": "merrimac-square",
+      "name": "Merrimac Square",
+      "lat": 42.833227,
+      "lon": -71.002037,
+      "lines": ["17"],
+      "platformIds": ["11163890"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "10061425",
+      "schematicId": "merrimack-college",
+      "name": "Merrimack College",
+      "lat": 42.670193,
+      "lon": -71.121905,
+      "lines": ["9"],
+      "platformIds": ["10061425"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "merrimack-plaza",
+      "schematicId": "merrimack-plaza",
+      "name": "Merrimack Plaza",
+      "lat": 42.705198,
+      "lon": -71.201267,
+      "lines": ["24"],
+      "platformIds": ["8936788", "8936789"],
+      "departureRouteIds": ["24", "25", "5"]
+    },
+    {
+      "id": "methuen-plaza",
+      "schematicId": "methuen-plaza",
+      "name": "Methuen Plaza",
+      "lat": 42.742838,
+      "lon": -71.164767,
+      "lines": ["1"],
+      "platformIds": ["8933012", "8933013"],
+      "departureRouteIds": ["1", "25", "4"]
+    },
+    {
+      "id": "8916186",
+      "schematicId": "newburyport",
+      "name": "Newburyport Commuter Rail",
+      "lat": 42.797597,
+      "lon": -70.878319,
+      "lines": ["20"],
+      "platformIds": ["8916186"],
+      "departureRouteIds": ["11", "19", "20"]
+    },
+    {
+      "id": "north-andover-mall",
+      "schematicId": "north-andover-mall",
+      "name": "North Andover Mall",
+      "lat": 42.682647,
+      "lon": -71.135312,
+      "lines": ["9"],
+      "platformIds": ["8901620", "8901621"],
+      "departureRouteIds": ["21", "3", "8", "9"]
+    },
+    {
+      "id": "8912292",
+      "schematicId": "salisbury-beach",
+      "name": "Salisbury Beach",
+      "lat": 42.8423,
+      "lon": -70.819682,
+      "lines": ["17", "20"],
+      "platformIds": ["8912292"],
+      "departureRouteIds": ["17", "20"]
+    },
+    {
+      "id": "shawsheen",
+      "schematicId": "shawsheen",
+      "name": "Shawsheen Square",
+      "lat": 42.671928,
+      "lon": -71.150818,
+      "lines": ["2"],
+      "platformIds": ["8901974", "8902623", "8956178"],
+      "departureRouteIds": ["2", "21"]
+    },
+    {
+      "id": "11782531",
+      "schematicId": "tuscan-village",
+      "name": "Tuscan Village",
+      "lat": 42.769497,
+      "lon": -71.226039,
+      "lines": ["28"],
+      "platformIds": ["11782531"],
+      "departureRouteIds": ["28"]
+    },
+    {
+      "id": "village-plaza",
+      "schematicId": "village-plaza",
+      "name": "Village Plaza",
+      "lat": 42.736727,
+      "lon": -71.196858,
+      "lines": ["10", "28"],
+      "platformIds": ["8940229", "8940230"],
+      "departureRouteIds": ["10", "28"]
+    },
+    {
+      "id": "washington-square",
+      "schematicId": "washington-square",
+      "name": "Washington Square Transit Center",
+      "lat": 42.773376,
+      "lon": -71.082146,
+      "lines": ["1", "17"],
+      "platformIds": ["8900073", "9782502", "9783404"],
+      "departureRouteIds": ["1", "11", "13", "14", "15", "16", "17", "18"]
+    }
+  ]
+}
