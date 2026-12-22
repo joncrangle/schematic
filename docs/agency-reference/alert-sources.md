@@ -1318,6 +1318,12 @@ These run after decoding, for direct and daemon sources alike:
   an agency also runs other modes, wording about buses alone adds nothing. Each
   closed day pushes at most once. A notice that is itself severe doesn't push
   separately on that day.
+
+  A notice whose parts each start with a numeric day, such as "12/24 - Buses run
+  as normal. 12/25 - Buses do not run.", also adds its closed day. Its title must
+  spell out exactly the same days, as in "Dec. 24 & 25", and they must be within
+  45 days of the notice's update. The closed day's own part may only say that
+  nothing runs and that offices close.
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.

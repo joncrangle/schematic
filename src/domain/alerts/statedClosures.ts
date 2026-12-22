@@ -8,6 +8,7 @@ import {
   key,
   localDate,
   MONTH,
+  NEAR,
   partId,
   plain,
   type Publication,
@@ -28,6 +29,18 @@ function compile() {
   const ordinal = String.raw`\d{1,2}(?:st|nd|rd|th)`;
   const date = String.raw`(?:${WEEKDAY}|${MONTH}|${HOLIDAY}|christmas|new year|\d{1,2}(?:st|nd|rd|th)?)\b`;
   return {
+    /** A part of a notice that starts with its own day, as in "12/25 - Buses do not run." */
+    label: /(?<!\S)(?=\d{1,2}\/\d{1,2} ?[-\u2013\u2014:] )/u,
+    labelled: /^(\d{1,2})\/(\d{1,2}) ?[-\u2013\u2014:] ((?!\d)[^]*)$/u,
+    joined:
+      /(?:\b(?:from|to|through|thru|until|till|and|or|after|before|by)|[&,\u2013\u2014-])\s*$/iu,
+    titleDays: new RegExp(
+      String.raw`\b(?<month>${MONTH})\.? (?<dates>\d{1,2}(?:(?: ?(?:&|,|and) ?)\d{1,2})*)(?![\d/]| ?[-\u2013\u2014])`,
+      "giu",
+    ),
+    officeClause:
+      /^(?:(?:all|our|the) )?(?:offices?|csc|customer service(?: cent(?:er|re)s?)?)(?: ?(?:&|and) ?(?:offices?|csc|customer service(?: cent(?:er|re)s?)?))*(?: (?:are|will be))? closed$/iu,
+    lossClause: /^(?:all )?(?:buses|bus service|service) (?:do|does|will) not (?:run|operate)$/iu,
     noService: /^(?:there (?:will be|is) )?no (?:(?:bus|public|transit) ){0,2}service$/iu,
     subject: /^(?<subject>.+) will not (?:be )?(?:operate|run|operating|running)$/iu,
     everything:
@@ -166,6 +179,80 @@ function sentenceClosures(
 }
 
 /**
+ * Closures in a notice whose parts each start with a numeric day. The title must spell out the
+ * same days with their month, as nothing else shows which number is the month.
+ */
+function labelledClosures(
+  alert: GenericAlert,
+  text: string,
+  { updated }: Publication,
+  agency: Agency,
+): ReadonlyMap<number, string> {
+  const none = new Map<number, string>();
+  const { label, labelled, joined, titleDays, officeClause, lossClause, everyDay } = compiled!;
+  const pieces = text.split(label);
+  const parts = pieces.flatMap((piece) => {
+    const [, month, date, body] = labelled.exec(piece) ?? [];
+    return month && date && body ? [{ month, date, body }] : [];
+  });
+  const preamble = pieces.length > parts.length ? pieces[0]! : "";
+  if (parts.length === 0 || pieces.length > parts.length + 1) return none;
+  if (pieces.slice(0, -1).some((piece) => joined.test(piece))) return none;
+
+  const monthDay = (month: number, date: number) => `${month}-${date}`;
+  const titled = [...plain(alert.title).matchAll(titleDays)].flatMap(({ groups }) => {
+    const month = new Date(`${groups!.month!.slice(0, 3)} 1, 2000 UTC`).getUTCMonth() + 1;
+    return groups!.dates!.match(/\d+/gu)!.map((date) => monthDay(month, Number(date)));
+  });
+  const stated = parts.map(({ month, date }) => monthDay(Number(month), Number(date)));
+  if (
+    new Set(stated).size !== stated.length ||
+    new Set(titled).size !== stated.length ||
+    titled.some((day) => !stated.includes(day))
+  )
+    return none;
+  const heading = plain(alert.title)
+    .replace(titleDays, " ")
+    .replace(/[\s:]+$/u, "");
+
+  const closures = new Map<number, string>();
+  for (const [index, { month, date, body }] of parts.entries()) {
+    const day = nearestDay(Number(month), Number(date), updated);
+    if (day === undefined) continue;
+    const [first, ...rest] = sentencesOf(body);
+    const clauses = (first ?? "").replace(/[.!]$/u, "").split(/, (?:and )?|; /u);
+    const losses = clauses.filter((clause) => !officeClause.test(clause));
+    const isClosed =
+      losses.length > 0 &&
+      losses.every((clause) => lossClause.test(clause) || compiled!.noService.test(clause)) &&
+      !(agency.modes?.some((mode) => mode !== "bus") && /\bbus(?:es)?\b/iu.test(first!));
+    // Another part's sentences are about its own day unless they say otherwise.
+    const elsewhere = parts.flatMap((part, other) =>
+      other === index
+        ? []
+        : sentencesOf(part.body).map((sentence) => `${part.month}/${part.date} ${sentence}`),
+    );
+    if (
+      isClosed &&
+      !everyDay.test(heading) &&
+      ![heading, ...sentencesOf(preamble), ...rest, ...elsewhere].some((sentence) =>
+        mayQualify(sentence, day),
+      )
+    )
+      closures.set(day, `${month}/${date} - ${first}`);
+  }
+  return closures;
+}
+
+/** The nearest such calendar day, undefined when it doesn't exist or isn't near. */
+function nearestDay(month: number, date: number, reference: number): number | undefined {
+  const year = new Date(reference).getUTCFullYear();
+  return [year - 1, year, year + 1]
+    .map((candidate) => Date.UTC(candidate, month - 1, date))
+    .find((day) => Math.abs(day - reference) <= NEAR && new Date(day).getUTCMonth() === month - 1);
+}
+
+/**
  * Splits a notice into its days when every sentence reads plainly. Otherwise the notice stays
  * exactly as published, with a severe part beside it for each day it plainly has no service.
  */
@@ -200,35 +287,37 @@ function addedClosures(alert: GenericAlert, timeZone: string, agency: Agency): D
   const hasRoutes =
     Boolean(alert.routeIds?.length || alert.lineId) ||
     alert.targets?.some((target) => target.routeId) === true;
-  return [...sentenceClosures(alert, text, publication, agency)].flatMap(
-    ([day, sentence]): DatedPart[] => {
-      const period = dayPeriod(alert, day, timeZone);
-      if (!period) return [];
-      return [
-        {
-          ...alert,
-          id: partId(alert.id, day),
-          // The day is an incident of its own, so the notice's own push never answers for it.
-          incidentIdentity: alert.incidentIdentity && {
-            ...alert.incidentIdentity,
-            value: partId(alert.incidentIdentity.value, day),
-          },
-          copyIds: [...new Set([alert.id, ...(alert.copyIds ?? [])])],
-          title: sentence,
-          description: sentence,
-          noticeText: text,
-          statedClosure: true,
-          sourceTranslations: undefined,
-          effect: "NO_SERVICE",
-          agencyWide: hasRoutes ? undefined : true,
-          startsAt: period.startsAt,
-          endsAt: period.endsAt,
-          activePeriods: [period],
-          impactPeriods: [period],
+  const closures = new Map([
+    ...labelledClosures(alert, text, publication, agency),
+    ...sentenceClosures(alert, text, publication, agency),
+  ]);
+  return [...closures].flatMap(([day, sentence]): DatedPart[] => {
+    const period = dayPeriod(alert, day, timeZone);
+    if (!period) return [];
+    return [
+      {
+        ...alert,
+        id: partId(alert.id, day),
+        // The day is an incident of its own, so the notice's own push never answers for it.
+        incidentIdentity: alert.incidentIdentity && {
+          ...alert.incidentIdentity,
+          value: partId(alert.incidentIdentity.value, day),
         },
-      ];
-    },
-  );
+        copyIds: [...new Set([alert.id, ...(alert.copyIds ?? [])])],
+        title: sentence,
+        description: sentence,
+        noticeText: text,
+        statedClosure: true,
+        sourceTranslations: undefined,
+        effect: "NO_SERVICE",
+        agencyWide: hasRoutes ? undefined : true,
+        startsAt: period.startsAt,
+        endsAt: period.endsAt,
+        activePeriods: [period],
+        impactPeriods: [period],
+      },
+    ];
+  });
 }
 
 /** A date without a year is the one nearest the notice's update, within the feed's period. */

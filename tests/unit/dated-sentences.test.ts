@@ -530,6 +530,53 @@ describe("a full closure stated in a notice that can't be split", () => {
     expect(addedDays({ description: plainly, ...overrides })).toEqual([]);
   });
 
+  describe("whose parts each start with a numeric day", () => {
+    const title = "HOLIDAY ALERT: Dec. 24 & 25";
+    const eve = "12/24 - Offices & CSC are closed. Buses run as normal.";
+    const labelled = `All\nCurrent\n${eve} 12/25 - Offices closed, buses do not run.\n[Details](https://www.example.com/alerts)`;
+    const card = { effect: undefined, startsAt: 0, endsAt: undefined };
+
+    it.each([
+      ["the title's days", {}],
+      ["no offices", { description: `${eve} 12/25 - No bus service.` }],
+      ["a stamp after the day", { updatedAt: at("2027-01-05T17:00:00Z") }],
+    ])("adds the closed day alone with %s", (_name, overrides) => {
+      const updatedAt = at("2026-12-22T17:00:00Z");
+      expect(addedDays({ ...card, title, description: labelled, updatedAt, ...overrides })).toEqual(
+        ["2026-12-25"],
+      );
+    });
+
+    it.each<[string, Partial<GenericAlert>]>([
+      ["a title without the days", { title: "Holiday alert" }],
+      ["a title with another day", { title: "HOLIDAY ALERT: Dec. 24 & 26" }],
+      ["a title with fewer days", { title: "HOLIDAY ALERT: Dec. 25" }],
+      ["a title with a range", { title: "HOLIDAY ALERT: Dec. 24 - 25" }],
+      ["a title with a route", { title: "Route 5 ALERT: Dec. 24 & 25" }],
+      ["days far from now", { updatedAt: at("2026-10-01T17:00:00Z") }],
+      ...[
+        `${eve} 12/25 - Buses do not run past Main St.`,
+        `${eve} 12/25 - Route 5 buses do not run.`,
+        `${eve} 12/25 - Buses do not run, except Route 5.`,
+        `${eve} 12/25 - Buses do not run. Route 5 runs as normal.`,
+        `${eve} 12/25 - Buses do not run until noon.`,
+        `${eve} 12/25 - Offices closed.`,
+        `${eve} Shuttles also run on 12/25. 12/25 - Buses do not run.`,
+        `${eve} Buses run both days. 12/25 - Buses do not run.`,
+        `${eve} 12/25 - Buses do not run. 12/25 - Buses run hourly.`,
+        "12/24 & 12/25 - Buses do not run.",
+        "12/24 - 12/25 - Buses do not run.",
+        `Route 5: ${eve} 12/25 - Buses do not run.`,
+        "24/12 - Buses run as normal. 25/12 - Buses do not run.",
+      ].map((description): [string, Partial<GenericAlert>] => [description, { description }]),
+    ])("adds nothing with %s", (_name, overrides) => {
+      const updatedAt = at("2026-12-22T17:00:00Z");
+      expect(addedDays({ ...card, title, description: labelled, updatedAt, ...overrides })).toEqual(
+        [],
+      );
+    });
+  });
+
   it("dates a day without a year within the feed's period, whenever the feed was stamped", () => {
     for (const updatedAt of [
       "2026-07-10T12:00:00Z",
