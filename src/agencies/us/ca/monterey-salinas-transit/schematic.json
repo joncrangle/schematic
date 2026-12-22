@@ -1,0 +1,590 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 1060,
+  "lines": [
+    {
+      "id": "084",
+      "name": "King City - Paso Robles",
+      "color": "#B8912C",
+      "points": [
+        {
+          "x": 760,
+          "y": 820
+        },
+        {
+          "x": 760,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "023",
+      "name": "Salinas - King City",
+      "color": "#16B1CE",
+      "points": [
+        {
+          "x": 660,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 580
+        },
+        {
+          "x": 760,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "029",
+      "name": "Watsonville via Prunedale",
+      "color": "#B8912C",
+      "points": [
+        {
+          "x": 660,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 300
+        },
+        {
+          "x": 500,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "059",
+      "name": "Salinas - Gilroy",
+      "color": "#8A6D1D",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 300
+        },
+        {
+          "x": 860,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "901",
+      "name": "JAZZ A - Aquarium / Sand City via Hilby",
+      "color": "#8E44AD",
+      "points": [
+        {
+          "x": 140,
+          "y": 560
+        },
+        {
+          "x": 220,
+          "y": 640
+        },
+        {
+          "x": 300,
+          "y": 640
+        },
+        {
+          "x": 300,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "902",
+      "name": "JAZZ B - Aquarium / Sand City via Broadway",
+      "color": "#C0392B",
+      "points": [
+        {
+          "x": 140,
+          "y": 560
+        },
+        {
+          "x": 220,
+          "y": 640
+        },
+        {
+          "x": 260,
+          "y": 680
+        },
+        {
+          "x": 360,
+          "y": 680
+        },
+        {
+          "x": 400,
+          "y": 640
+        },
+        {
+          "x": 400,
+          "y": 620
+        },
+        {
+          "x": 340,
+          "y": 560
+        },
+        {
+          "x": 300,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "020",
+      "name": "Monterey - Salinas",
+      "color": "#2961A8",
+      "points": [
+        {
+          "x": 220,
+          "y": 640
+        },
+        {
+          "x": 300,
+          "y": 560
+        },
+        {
+          "x": 300,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "aquarium",
+      "name": "Monterey Bay Aquarium",
+      "x": 140,
+      "y": 560,
+      "lines": ["901", "902"],
+      "label": {
+        "x": 140,
+        "y": 530,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "monterey-transit-plaza",
+      "name": "Monterey Transit Plaza",
+      "x": 220,
+      "y": 640,
+      "lines": ["901", "902", "020"],
+      "label": {
+        "x": 195,
+        "y": 668,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sand-city",
+      "name": "Sand City Station",
+      "x": 300,
+      "y": 560,
+      "lines": ["901", "902", "020"],
+      "label": {
+        "x": 272,
+        "y": 555,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "marina",
+      "name": "Marina Transit Exchange",
+      "x": 420,
+      "y": 480,
+      "lines": ["020"],
+      "label": {
+        "x": 420,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "salinas-transit-center",
+      "name": "Salinas Transit Center",
+      "x": 660,
+      "y": 480,
+      "lines": ["020", "023", "029", "059"],
+      "label": {
+        "x": 635,
+        "y": 515,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "salinas-intermodal",
+      "name": "Salinas Intermodal Center",
+      "x": 760,
+      "y": 480,
+      "lines": ["059"],
+      "label": {
+        "x": 785,
+        "y": 485,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "prunedale",
+      "name": "Prunedale Park & Ride",
+      "x": 660,
+      "y": 300,
+      "lines": ["029", "059"],
+      "label": {
+        "x": 690,
+        "y": 308,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gilroy",
+      "name": "Gilroy Train Station",
+      "x": 860,
+      "y": 100,
+      "lines": ["059"],
+      "label": {
+        "x": 885,
+        "y": 106,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "watsonville",
+      "name": "Watsonville Transit Center",
+      "x": 500,
+      "y": 140,
+      "lines": ["029"],
+      "label": {
+        "x": 475,
+        "y": 146,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "soledad",
+      "name": "Soledad",
+      "x": 760,
+      "y": 660,
+      "lines": ["023"],
+      "label": {
+        "x": 785,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "king-city",
+      "name": "King City",
+      "x": 760,
+      "y": 820,
+      "lines": ["023", "084"],
+      "label": {
+        "x": 785,
+        "y": 825,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "paso-robles",
+      "name": "Paso Robles",
+      "x": 760,
+      "y": 960,
+      "lines": ["084"],
+      "label": {
+        "x": 785,
+        "y": 965,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "901": ["aquarium", "monterey-transit-plaza", "sand-city"],
+    "902": ["aquarium", "monterey-transit-plaza", "sand-city"],
+    "020": ["monterey-transit-plaza", "sand-city", "marina", "salinas-transit-center"],
+    "029": ["salinas-transit-center", "prunedale", "watsonville"],
+    "059": ["salinas-intermodal", "salinas-transit-center", "prunedale", "gilroy"],
+    "023": ["salinas-transit-center", "soledad", "king-city"],
+    "084": ["king-city", "paso-robles"]
+  },
+  "badges": [
+    {
+      "line": "020",
+      "num": "20",
+      "x": 520,
+      "y": 447,
+      "color": "#2961A8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "023",
+      "num": "23",
+      "x": 727,
+      "y": 720,
+      "color": "#16B1CE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "029",
+      "num": "29",
+      "x": 557,
+      "y": 243,
+      "color": "#B8912C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "059",
+      "num": "59",
+      "x": 783,
+      "y": 223,
+      "color": "#8A6D1D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "084",
+      "num": "84",
+      "x": 727,
+      "y": 890,
+      "color": "#B8912C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "901",
+      "num": "A",
+      "x": 333,
+      "y": 606,
+      "color": "#8E44AD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "902",
+      "num": "B",
+      "x": 310,
+      "y": 714,
+      "color": "#C0392B",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1080,
+      "minY": 50,
+      "maxY": 1010
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.9,
+    "refLonEast": -121.57,
+    "refXWest": 220,
+    "refXEast": 860,
+    "refLatNorth": 37.0,
+    "refLatSouth": 35.62,
+    "refYNorth": 100,
+    "refYSouth": 960
+  },
+  "stationAliases": {
+    "id:1670": "aquarium",
+    "id:9102": "monterey-transit-plaza",
+    "id:9103": "monterey-transit-plaza",
+    "id:9104": "monterey-transit-plaza",
+    "id:5460": "sand-city",
+    "id:9301": "marina",
+    "id:9302": "marina",
+    "id:9303": "marina",
+    "id:9304": "marina",
+    "id:9201": "salinas-transit-center",
+    "id:9202": "salinas-transit-center",
+    "id:9203": "salinas-transit-center",
+    "id:9204": "salinas-transit-center",
+    "id:9205": "salinas-transit-center",
+    "id:9206": "salinas-transit-center",
+    "id:9207": "salinas-transit-center",
+    "id:9208": "salinas-transit-center",
+    "id:9209": "salinas-transit-center",
+    "id:6004": "salinas-intermodal",
+    "id:2510": "prunedale",
+    "id:2500": "gilroy",
+    "id:0020": "watsonville",
+    "id:2351": "soledad",
+    "id:2353": "soledad",
+    "id:2363": "king-city",
+    "id:2365": "king-city",
+    "id:8260": "paso-robles"
+  },
+  "stationIndex": [
+    {
+      "id": "2500",
+      "schematicId": "gilroy",
+      "name": "Gilroy Train Station",
+      "lat": 37.004346,
+      "lon": -121.566959,
+      "lines": ["059"],
+      "platformIds": ["2500"],
+      "departureRouteIds": ["059"]
+    },
+    {
+      "id": "king-city",
+      "schematicId": "king-city",
+      "name": "King City",
+      "lat": 36.207665,
+      "lon": -121.132857,
+      "lines": ["023", "084"],
+      "platformIds": ["2363", "2365"],
+      "departureRouteIds": ["023", "034", "084", "923"]
+    },
+    {
+      "id": "marina",
+      "schematicId": "marina",
+      "name": "Marina Transit Exchange",
+      "lat": 36.684195,
+      "lon": -121.794077,
+      "lines": ["020"],
+      "platformIds": ["9301", "9302", "9303", "9304"],
+      "departureRouteIds": ["017", "018", "020", "061"]
+    },
+    {
+      "id": "1670",
+      "schematicId": "aquarium",
+      "name": "Monterey Bay Aquarium",
+      "lat": 36.616498,
+      "lon": -121.902964,
+      "lines": ["901", "902"],
+      "platformIds": ["1670"],
+      "departureRouteIds": ["901", "902"]
+    },
+    {
+      "id": "monterey-transit-plaza",
+      "schematicId": "monterey-transit-plaza",
+      "name": "Monterey Transit Plaza",
+      "lat": 36.59746,
+      "lon": -121.894607,
+      "lines": ["020", "901", "902"],
+      "platformIds": ["9102", "9103", "9104"],
+      "departureRouteIds": [
+        "001",
+        "002",
+        "005",
+        "007",
+        "008",
+        "020",
+        "091",
+        "094",
+        "901",
+        "902",
+        "920"
+      ]
+    },
+    {
+      "id": "8260",
+      "schematicId": "paso-robles",
+      "name": "Paso Robles",
+      "lat": 35.622688,
+      "lon": -120.687893,
+      "lines": ["084"],
+      "platformIds": ["8260"],
+      "departureRouteIds": ["084"]
+    },
+    {
+      "id": "2510",
+      "schematicId": "prunedale",
+      "name": "Prunedale Park & Ride",
+      "lat": 36.789488,
+      "lon": -121.67129,
+      "lines": ["029", "059"],
+      "platformIds": ["2510"],
+      "departureRouteIds": ["029", "059"]
+    },
+    {
+      "id": "6004",
+      "schematicId": "salinas-intermodal",
+      "name": "Salinas Intermodal Center",
+      "lat": 36.678937,
+      "lon": -121.656675,
+      "lines": ["059"],
+      "platformIds": ["6004"],
+      "departureRouteIds": ["059"]
+    },
+    {
+      "id": "salinas-transit-center",
+      "schematicId": "salinas-transit-center",
+      "name": "Salinas Transit Center",
+      "lat": 36.676059,
+      "lon": -121.656874,
+      "lines": ["020", "023", "029", "059"],
+      "platformIds": ["9201", "9202", "9203", "9204", "9205", "9206", "9207", "9208", "9209"],
+      "departureRouteIds": [
+        "020",
+        "023",
+        "025",
+        "028",
+        "029",
+        "040",
+        "041",
+        "042",
+        "043",
+        "044",
+        "045",
+        "046",
+        "047",
+        "048",
+        "049",
+        "059",
+        "061",
+        "096",
+        "923"
+      ]
+    },
+    {
+      "id": "5460",
+      "schematicId": "sand-city",
+      "name": "Sand City Station",
+      "lat": 36.619279,
+      "lon": -121.843906,
+      "lines": ["020", "901", "902"],
+      "platformIds": ["5460"],
+      "departureRouteIds": ["017", "018", "020", "094", "901", "902"]
+    },
+    {
+      "id": "soledad",
+      "schematicId": "soledad",
+      "name": "Soledad",
+      "lat": 36.417599,
+      "lon": -121.320978,
+      "lines": ["023"],
+      "platformIds": ["2351", "2353"],
+      "departureRouteIds": ["023", "032"]
+    },
+    {
+      "id": "0020",
+      "schematicId": "watsonville",
+      "name": "Watsonville Transit Center",
+      "lat": 36.909574,
+      "lon": -121.759896,
+      "lines": ["029"],
+      "platformIds": ["0020"],
+      "departureRouteIds": ["028", "029"]
+    }
+  ]
+}

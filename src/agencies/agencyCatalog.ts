@@ -466,6 +466,8 @@ import humboldtTransitManifestRaw from "./us/ca/humboldt-transit/manifest.json";
 import humboldtTransitSchematicRaw from "./us/ca/humboldt-transit/schematic.json";
 import santaCruzMetroManifestRaw from "./us/ca/santa-cruz-metro/manifest.json";
 import santaCruzMetroSchematicRaw from "./us/ca/santa-cruz-metro/schematic.json";
+import montereySalinasManifestRaw from "./us/ca/monterey-salinas-transit/manifest.json";
+import montereySalinasSchematicRaw from "./us/ca/monterey-salinas-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -729,5 +731,6 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(bustangSouthLineManifestRaw, bustangSouthLineSchematicRaw),
   lazyDefinition(humboldtTransitManifestRaw, humboldtTransitSchematicRaw),
   lazyDefinition(santaCruzMetroManifestRaw, santaCruzMetroSchematicRaw),
+  lazyDefinition(montereySalinasManifestRaw, montereySalinasSchematicRaw),
   lazyDefinition(vermontTranslinesManifestRaw, vermontTranslinesSchematicRaw),
 ];

@@ -82,6 +82,42 @@
       ]
     },
     {
+      "id": "amtrak-flixbus-us-salinas",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Salinas", "feedStopIds": ["SNS"] },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Salinas Train Station",
+          "feedStopIds": ["3156eb85-059b-4c76-929f-5b4809813c42"]
+        },
+        {
+          "agencyId": "monterey-salinas-transit",
+          "stationId": "salinas-intermodal",
+          "stationName": "Salinas Intermodal Center"
+        }
+      ]
+    },
+    {
+      "id": "amtrak-flixbus-us-pasoroblesamtrak",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Paso Robles Amtrak Station",
+          "feedStopIds": ["PRB"]
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Paso Robles Train Station",
+          "feedStopIds": ["bef0cb7a-f0b4-49ee-b2f8-ffb8e9255ffa"]
+        },
+        {
+          "agencyId": "monterey-salinas-transit",
+          "stationId": "paso-robles",
+          "stationName": "Paso Robles"
+        }
+      ]
+    },
+    {
       "id": "amtrak-flixbus-us-redding-area-bus-authority-redding",
       "endpoints": [
         { "agencyId": "amtrak", "stationName": "Redding Amtrak", "feedStopIds": ["RDD"] },
@@ -759,6 +795,11 @@
     }
   ],
   "isolated": [
+    {
+      "agencyId": "monterey-salinas-transit",
+      "stationId": "salinas-transit-center",
+      "stationName": "Salinas Transit Center"
+    },
     { "agencyId": "flixbus-us", "stationName": "Louisville", "stationId": "louisville" },
     { "agencyId": "amtrak", "stationId": "spokane", "stationName": "Spokane" },
     { "agencyId": "flixbus-us", "stationId": "spokane", "stationName": "Spokane" },

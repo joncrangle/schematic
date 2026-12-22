@@ -1352,6 +1352,17 @@
       },
       "tripBuckets": 1
     },
+    "monterey-salinas-transit": {
+      "sourceHash": "e9ad71aa1948255ea9dd6bc4d4d0eec9a7037edb704d2bd039abb85966c8d6d5",
+      "generation": "9d8a56b56fb48c5f19e80ed99f28c81ad7c8c6a541352d6422ab7b8d6d4517d1",
+      "trips": {
+        "0": {
+          "hash": "30699d2f1dcbf6b70b584818759e3088d0656b2f0bdda1d4d17b3e96cfdebfc9",
+          "bytes": 20818
+        }
+      },
+      "tripBuckets": 1
+    },
     "mount-waddington": {
       "sourceHash": "48d8eadf9c8c34ae1f00958ba2cd04f9c19ce77c2a3d741ad7191010b5de380d",
       "generation": "41b40b48b5742f30f6e6d2d110c43eacabd093f04b01ef5f996fa6b25d647ae0",

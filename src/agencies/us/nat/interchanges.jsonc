@@ -737,6 +737,11 @@
         "feedStopIds": [
           "bef0cb7a-f0b4-49ee-b2f8-ffb8e9255ffa"
         ]
+      },
+      {
+        "agencyId": "monterey-salinas-transit",
+        "stationName": "Paso Robles",
+        "stationId": "paso-robles"
       }
     ]
   },
@@ -851,6 +856,18 @@
         "stationName": "Salinas Train Station",
         "feedStopIds": [
           "3156eb85-059b-4c76-929f-5b4809813c42"
+        ]
+      },
+      {
+        "agencyId": "monterey-salinas-transit",
+        "stationName": "Salinas Intermodal Center",
+        "stationId": "salinas-intermodal",
+        "feedStopIds": [
+          "6004",
+          "6010",
+          "6018",
+          "6067",
+          "6068"
         ]
       }
     ]

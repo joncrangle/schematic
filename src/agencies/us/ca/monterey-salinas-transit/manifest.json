@@ -1,0 +1,189 @@
+{
+  "id": "monterey-salinas-transit",
+  "name": "Monterey-Salinas Transit",
+  "shortName": "MST",
+  "serviceArea": "Monterey County, California, with service to Watsonville, Gilroy and Paso Robles",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "bounds": [
+    {
+      "minLat": 36.52,
+      "maxLat": 36.76,
+      "minLon": -121.96,
+      "maxLon": -121.58
+    },
+    {
+      "minLat": 36.76,
+      "maxLat": 37.02,
+      "minLon": -121.86,
+      "maxLon": -121.36
+    },
+    {
+      "minLat": 36.0,
+      "maxLat": 36.52,
+      "minLon": -121.6,
+      "maxLon": -120.8
+    },
+    {
+      "minLat": 35.6,
+      "maxLat": 36.01,
+      "minLon": -121.1,
+      "maxLon": -120.67
+    },
+    {
+      "minLat": 36.46,
+      "maxLat": 36.53,
+      "minLon": -121.8,
+      "maxLon": -121.72
+    },
+    {
+      "minLat": 36.5,
+      "maxLat": 36.6,
+      "minLon": -121.6,
+      "maxLon": -121.43
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Monterey-Salinas Transit",
+    "url": "https://mst.org/developer-resources/",
+    "license": "Monterey-Salinas Transit welcomes developers' use of its scheduled and real-time arrival information free of charge. No separate open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "cityPresets": [
+    {
+      "name": "Monterey Transit Plaza",
+      "lat": 36.59746,
+      "lon": -121.894607
+    },
+    {
+      "name": "Salinas Transit Center",
+      "lat": 36.676059,
+      "lon": -121.656874
+    },
+    {
+      "name": "Sand City Station",
+      "lat": 36.619279,
+      "lon": -121.843906
+    },
+    {
+      "name": "Marina Transit Exchange",
+      "lat": 36.683772,
+      "lon": -121.794368
+    }
+  ],
+  "popularSurfaceRoutes": ["020", "901", "902", "041", "023", "001", "002", "024"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Monterey-Salinas Transit GTFS",
+        "url": "https://mst.org/google/google_transit.zip",
+        "cacheFileName": "monterey-salinas-transit.zip"
+      }
+    ],
+    "defaultColor": "#2961A8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfs.mst.org/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfs.mst.org/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfs.mst.org/TMGTFSRealTimeWebService/Alert/Alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://mst.org/news/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".elementor-post",
+        "title": ".elementor-post__title"
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["020", "023", "029", "059", "084", "901", "902"],
+    "routeLineMap": {
+      "JZA": "901",
+      "JZB": "902"
+    },
+    "openEndedEndTimestamp": 32503708800000,
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (bus |transit )?service\\b",
+            "\\b(service|buses|routes?)\\b[^.]{0,30}\\b(suspended|cancell?ed)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(limited|reduced|modified) (bus )?service\\b",
+            "\\b(detours?|closures?|closed|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}
