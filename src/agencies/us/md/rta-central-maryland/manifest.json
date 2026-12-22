@@ -1,0 +1,99 @@
+{
+  "id": "rta-central-maryland",
+  "name": "Regional Transportation Agency of Central Maryland",
+  "shortName": "RTA Central Maryland",
+  "serviceArea": "Howard County and Laurel, Maryland",
+  "brandColor": "#C4161C",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 39.005,
+      "maxLat": 39.292,
+      "minLon": -76.925,
+      "maxLon": -76.72
+    }
+  ],
+  "focus": {
+    "lat": 39.214555,
+    "lon": -76.863866
+  },
+  "cityPresets": [
+    {
+      "name": "Mall in Columbia",
+      "lat": 39.214555,
+      "lon": -76.863866
+    },
+    {
+      "name": "Towne Centre Laurel",
+      "lat": 39.094751,
+      "lon": -76.859126
+    },
+    {
+      "name": "Arundel Mills Mall",
+      "lat": 39.153946,
+      "lon": -76.724395
+    }
+  ],
+  "popularSurfaceRoutes": ["401", "501", "503", "407", "408", "404", "505", "302"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Regional Transportation Agency of Central Maryland; Trillium Solutions, Inc.; Swiftly",
+    "url": "https://www.transitrta.com/",
+    "license": "No operator data licence was found for the RTA GTFS feed. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RTA Central Maryland GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/centralmarylandrta-md-us/centralmarylandrta-md-us.zip",
+        "cacheFileName": "rta-central-maryland.zip"
+      }
+    ],
+    "defaultColor": "#C4161C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/rtamaryland",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "lineIds": [
+      "301",
+      "302",
+      "401",
+      "403",
+      "404",
+      "405",
+      "407",
+      "408",
+      "409",
+      "501",
+      "502",
+      "503",
+      "505"
+    ]
+  }
+}
