@@ -354,6 +354,8 @@ import kenoshaAreaTransitManifestRaw from "./us/wi/kenosha-area-transit/manifest
 import kenoshaAreaTransitSchematicRaw from "./us/wi/kenosha-area-transit/schematic.json";
 import eauClaireTransitManifestRaw from "./us/wi/eau-claire-transit/manifest.json";
 import eauClaireTransitSchematicRaw from "./us/wi/eau-claire-transit/schematic.json";
+import metraColumbusManifestRaw from "./us/ga/metra-columbus/manifest.json";
+import metraColumbusSchematicRaw from "./us/ga/metra-columbus/schematic.json";
 import cobblincManifestRaw from "./us/ga/cobblinc/manifest.json";
 import cobblincSchematicRaw from "./us/ga/cobblinc/schematic.json";
 import wilsonvilleSmartManifestRaw from "./us/or/wilsonville-smart/manifest.json";
@@ -726,6 +728,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(triRailManifestRaw, triRailSchematicRaw),
   lazyDefinition(palmTranManifestRaw, palmTranSchematicRaw),
   lazyDefinition(cobblincManifestRaw, cobblincSchematicRaw),
+  lazyDefinition(metraColumbusManifestRaw, metraColumbusSchematicRaw),
   lazyDefinition(capeGirardeauTransitManifestRaw, capeGirardeauTransitSchematicRaw),
   lazyDefinition(razorbackTransitManifestRaw, razorbackTransitSchematicRaw),
   lazyDefinition(stanislausRegionalTransitManifestRaw, stanislausRegionalTransitSchematicRaw),

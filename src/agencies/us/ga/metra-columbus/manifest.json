@@ -1,0 +1,203 @@
+{
+  "id": "metra-columbus",
+  "name": "METRA Transit System (Columbus)",
+  "shortName": "METRA GA",
+  "serviceArea": "Columbus, Georgia",
+  "brandColor": "#1F4E99",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ga"
+  },
+  "bounds": [
+    {
+      "minLat": 32.36,
+      "maxLat": 32.566,
+      "minLon": -84.995,
+      "maxLon": -84.865
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "METRA Transfer Center",
+      "lat": 32.474421,
+      "lon": -84.981199
+    },
+    {
+      "name": "Peachtree Mall",
+      "lat": 32.50971,
+      "lon": -84.943265
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "METRA, Columbus Consolidated Government; feed by GMV Syncromatics",
+    "url": "https://www.columbusga.gov/metra",
+    "license": "Published by METRA through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["5094", "5102", "5104", "5107", "5073", "5072"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "METRA Transit System (Columbus) GTFS",
+        "url": "https://metracolumbus.com/gtfs",
+        "cacheFileName": "metra-columbus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E99",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://metracolumbus.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://metracolumbus.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://metracolumbus.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "9"],
+    "routeLineMap": {
+      "5072": "1",
+      "5073": "2",
+      "5094": "3",
+      "5098": "4",
+      "5102": "5",
+      "5104": "6",
+      "5107": "7",
+      "5108": "9"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "5072": "1",
+    "5073": "2",
+    "5094": "3",
+    "5098": "4",
+    "5102": "5",
+    "5104": "6",
+    "5107": "7",
+    "5108": "9",
+    "5109": "10",
+    "5110": "12"
+  }
+}
