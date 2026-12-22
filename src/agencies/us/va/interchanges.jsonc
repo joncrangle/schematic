@@ -4,6 +4,85 @@
 
 [
   {
+    "id": "arlington-transit-dash-alexandria-fairfax-connector-pentagon",
+    "endpoints": [
+      {
+        "agencyId": "arlington-transit",
+        "stationName": "Pentagon",
+        "stationId": "pentagon"
+      },
+      {
+        "agencyId": "dash-alexandria",
+        "stationName": "Pentagon",
+        "stationId": "pentagon",
+        "feedStopIds": [
+          "829",
+          "903"
+        ]
+      },
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "Pentagon Metro",
+        "stationId": "pentagon",
+        "feedStopIds": [
+          "2781",
+          "3234",
+          "36"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "arlington-transit": {
+        "dx": 75,
+        "dy": 0,
+        "layout": "vertical"
+      },
+      "fairfax-connector": {
+        "dx": 0,
+        "dy": -28
+      },
+      "dash-alexandria": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "arlington-transit-dash-alexandria-shirlingtontransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "arlington-transit",
+        "stationName": "Shirlington Transit Center",
+        "stationId": "shirlington",
+        "feedStopIds": [
+          "444",
+          "445",
+          "462",
+          "463",
+          "469"
+        ]
+      },
+      {
+        "agencyId": "dash-alexandria",
+        "stationName": "Shirlington Station",
+        "stationId": "shirlington",
+        "feedStopIds": [
+          "719"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "arlington-transit": {
+        "dx": -55.5,
+        "dy": -28
+      },
+      "dash-alexandria": {
+        "dx": 49.65,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "arlington-transit-fairfax-connector-eastfallschurchmetro",
     "endpoints": [
       {
@@ -19,36 +98,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "arlington-transit-fairfax-connector-pentagon",
-    "endpoints": [
-      {
-        "agencyId": "arlington-transit",
-        "stationName": "Pentagon",
-        "stationId": "pentagon"
-      },
-      {
-        "agencyId": "fairfax-connector",
-        "stationName": "Pentagon Metro",
-        "stationId": "pentagon",
-        "feedStopIds": [
-          "2781",
-          "3234",
-          "36"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "arlington-transit": {
-        "dx": 74.75,
-        "dy": 0
-      },
-      "fairfax-connector": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
   },
   {
     "id": "arlington-transit-fairfax-connector-pentagoncity",
@@ -102,6 +151,58 @@
         "stationId": "crystal-city"
       }
     ]
+  },
+  {
+    "id": "dash-alexandria-fairfax-connector-markcenter",
+    "endpoints": [
+      {
+        "agencyId": "dash-alexandria",
+        "stationName": "Mark Center Station",
+        "stationId": "mark-center"
+      },
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "MARK CENTER TRANSIT STATION",
+        "feedStopIds": [
+          "2387"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dash-alexandria-fairfax-connector-vandornstreet",
+    "endpoints": [
+      {
+        "agencyId": "dash-alexandria",
+        "stationName": "Van Dorn Street Station",
+        "stationId": "van-dorn",
+        "feedStopIds": [
+          "270",
+          "511",
+          "512"
+        ]
+      },
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "Van Dorn Metro",
+        "stationId": "van-dorn",
+        "feedStopIds": [
+          "2963",
+          "37",
+          "74"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "dash-alexandria": {
+        "dx": -74.75,
+        "dy": 0
+      },
+      "fairfax-connector": {
+        "dx": 53.5,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "fairfax-connector-vre-backlickroad",

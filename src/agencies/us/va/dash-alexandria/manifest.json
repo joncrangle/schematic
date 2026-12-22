@@ -1,0 +1,222 @@
+{
+  "id": "dash-alexandria",
+  "name": "DASH (Alexandria)",
+  "shortName": "DASH",
+  "serviceArea": "Alexandria, Virginia",
+  "brandColor": "#006899",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 38.797,
+      "maxLat": 38.822,
+      "minLon": -77.061,
+      "maxLon": -77.04
+    },
+    {
+      "minLat": 38.8075,
+      "maxLat": 38.822,
+      "minLon": -77.064,
+      "maxLon": -77.061
+    },
+    {
+      "minLat": 38.797,
+      "maxLat": 38.835,
+      "minLon": -77.08,
+      "maxLon": -77.064
+    },
+    {
+      "minLat": 38.797,
+      "maxLat": 38.835,
+      "minLon": -77.115,
+      "maxLon": -77.08
+    },
+    {
+      "minLat": 38.808,
+      "maxLat": 38.835,
+      "minLon": -77.143,
+      "maxLon": -77.115
+    },
+    {
+      "minLat": 38.822,
+      "maxLat": 38.846,
+      "minLon": -77.064,
+      "maxLon": -77.04
+    },
+    {
+      "minLat": 38.835,
+      "maxLat": 38.846,
+      "minLon": -77.118,
+      "maxLon": -77.09
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "City Hall / Market Sq",
+      "lat": 38.805,
+      "lon": -77.043
+    },
+    {
+      "name": "Potomac Yard Center",
+      "lat": 38.837,
+      "lon": -77.05
+    },
+    {
+      "name": "Mark Center",
+      "lat": 38.832,
+      "lon": -77.118
+    }
+  ],
+  "popularSurfaceRoutes": ["31", "35", "30", "33", "32", "102"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Alexandria Transit Company (DASH)",
+    "url": "https://www.dashbus.com/",
+    "license": "No explicit open-data licence or reuse terms were found for the schedule and live feeds, so attribution is best-effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "DASH GTFS",
+        "url": "https://www.dashbus.com/google_transit.zip",
+        "cacheFileName": "dash-alexandria.zip"
+      }
+    ],
+    "defaultColor": "#006899",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtime.prod.dash.obaweb.org/agency/71/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtime.prod.dash.obaweb.org/agency/71/tripUpdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://realtime.prod.dash.obaweb.org/agency/71/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.dashbus.com/alert-list/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": "[id^=\"alert_dec-list\"]"
+      },
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["30", "31", "32", "33", "34", "35", "36A", "102"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
