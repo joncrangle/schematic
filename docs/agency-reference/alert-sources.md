@@ -1310,8 +1310,12 @@ These run after decoding, for direct and daemon sources alike:
   The added part is severe whatever the agency's rules say, covers the notice's
   routes or else the network, and needs a day within the feed's own period. A
   date without a year is the one nearest the notice's update in that period.
-  The sentence must say `we are closed`, that there is no service, or that all
-  routes, all buses or the agency by name will not run. `No regular service`,
+  The sentence must say that there is no service, that all routes or all buses
+  will not run, or that `we` or the agency by name are closed or will not run.
+  The name may be the manifest's `name` or `shortName`, or its initials, so a
+  neighbour's closure on a shared board adds nothing. When a sentence says the
+  day before runs until an hour after midnight, the closure starts then. A
+  closure more than 45 days old isn't added. `No regular service`,
   part of the service, an exception, a range or a wrong weekday adds nothing.
   Neither does a day that another sentence may qualify: one that names that day
   or `both days`, or undated wording about what runs, closes or changes. Where
