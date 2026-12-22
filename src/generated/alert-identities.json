@@ -3232,6 +3232,21 @@
       },
       "tripBuckets": 1
     },
+    "williamsburg-wata": {
+      "sourceHash": "ae490c602df1d1434c719d4963d6da481050b51a96a641062d60e3a748e64278",
+      "generation": "389a91f8142242ad47b5f2531554b8aafbe8ddd645f338d42ebed110cf181a06",
+      "trips": {
+        "0": {
+          "hash": "ecede165c511499284825cc214f9597901bbc20c41ab5b708e32293c3e0a2bf3",
+          "bytes": 47853
+        },
+        "1": {
+          "hash": "f80dcfe65782384e83e4dad7cc6738d14550a87820368e0f85fa8dd50cb093e0",
+          "bytes": 48415
+        }
+      },
+      "tripBuckets": 2
+    },
     "wilsonville-smart": {
       "sourceHash": "3b79e5363a0954935b1e4aaae47d746fdf3a33bc43a10d914f8b712032f0e4b9",
       "generation": "c6823af1d79d201479278da589f2c5062bab5ffb13ffbe86f3195b2bca05ab25",

@@ -937,7 +937,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-hrt-williamsburgamtrak",
+    "id": "amtrak-flixbus-us-hrt-williamsburg-wata-williamsburgamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -958,6 +958,14 @@
         "stationName": "BOUNDARY & ARMISTEAD",
         "feedStopIds": [
           "2285"
+        ]
+      },
+      {
+        "agencyId": "williamsburg-wata",
+        "stationName": "Williamsburg TC",
+        "stationId": "williamsburg-tc",
+        "feedStopIds": [
+          "0_2577091"
         ]
       }
     ]
