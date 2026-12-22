@@ -1,0 +1,766 @@
+{
+  "viewBoxWidth": 1520,
+  "viewBoxHeight": 1450,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Rio Hondo College - Bellflower",
+      "color": "#D11141",
+      "points": [
+        {
+          "x": 200,
+          "y": 1060
+        },
+        {
+          "x": 200,
+          "y": 1080
+        },
+        {
+          "x": 250,
+          "y": 1130
+        },
+        {
+          "x": 520,
+          "y": 1130
+        },
+        {
+          "x": 520,
+          "y": 1000
+        },
+        {
+          "x": 640,
+          "y": 880
+        },
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 480,
+          "y": 760
+        },
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 540,
+          "y": 540
+        },
+        {
+          "x": 640,
+          "y": 540
+        },
+        {
+          "x": 640,
+          "y": 510
+        },
+        {
+          "x": 820,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Norwalk Square - C Line Station - Cerritos",
+      "color": "#0083A8",
+      "points": [
+        {
+          "x": 360,
+          "y": 880
+        },
+        {
+          "x": 640,
+          "y": 880
+        },
+        {
+          "x": 520,
+          "y": 1000
+        },
+        {
+          "x": 520,
+          "y": 1340
+        },
+        {
+          "x": 360,
+          "y": 1340
+        },
+        {
+          "x": 360,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Gateway Plaza - 166th Street",
+      "color": "#333092",
+      "points": [
+        {
+          "x": 640,
+          "y": 1240
+        },
+        {
+          "x": 640,
+          "y": 1180
+        },
+        {
+          "x": 690,
+          "y": 1130
+        },
+        {
+          "x": 720,
+          "y": 1130
+        },
+        {
+          "x": 760,
+          "y": 1090
+        },
+        {
+          "x": 760,
+          "y": 940
+        },
+        {
+          "x": 700,
+          "y": 880
+        },
+        {
+          "x": 640,
+          "y": 880
+        },
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 480,
+          "y": 760
+        },
+        {
+          "x": 480,
+          "y": 680
+        },
+        {
+          "x": 940,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Imperial Highway",
+      "color": "#9d3393",
+      "points": [
+        {
+          "x": 360,
+          "y": 880
+        },
+        {
+          "x": 1320,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "C Line Station - La Mirada",
+      "color": "#00a0af",
+      "points": [
+        {
+          "x": 360,
+          "y": 880
+        },
+        {
+          "x": 360,
+          "y": 960
+        },
+        {
+          "x": 420,
+          "y": 1020
+        },
+        {
+          "x": 1100,
+          "y": 1020
+        },
+        {
+          "x": 1160,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "C Line Station - El Monte Station",
+      "color": "#cf9f24",
+      "points": [
+        {
+          "x": 360,
+          "y": 880
+        },
+        {
+          "x": 400,
+          "y": 880
+        },
+        {
+          "x": 460,
+          "y": 940
+        },
+        {
+          "x": 680,
+          "y": 940
+        },
+        {
+          "x": 720,
+          "y": 900
+        },
+        {
+          "x": 720,
+          "y": 700
+        },
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 900,
+          "y": 410
+        },
+        {
+          "x": 820,
+          "y": 330
+        },
+        {
+          "x": 820,
+          "y": 150
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "el-monte",
+      "name": "El Monte Station",
+      "x": 820,
+      "y": 150,
+      "lines": ["7"],
+      "label": {
+        "x": 846,
+        "y": 155,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rio-hondo",
+      "name": "Rio Hondo College",
+      "x": 820,
+      "y": 330,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 846,
+        "y": 335,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "uptown-whittier",
+      "name": "Greenleaf & Hadley (Uptown Whittier)",
+      "x": 900,
+      "y": 460,
+      "lines": ["7"],
+      "label": {
+        "x": 926,
+        "y": 465,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington",
+      "name": "Norwalk & Washington",
+      "x": 640,
+      "y": 540,
+      "lines": ["1"],
+      "label": {
+        "x": 640,
+        "y": 574,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "telegraph",
+      "name": "Orr & Day & Telegraph",
+      "x": 480,
+      "y": 680,
+      "lines": ["1", "3"],
+      "label": {
+        "x": 454,
+        "y": 685,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gateway-plaza",
+      "name": "Gateway Plaza",
+      "x": 940,
+      "y": 680,
+      "lines": ["3"],
+      "label": {
+        "x": 966,
+        "y": 685,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "florence-pioneer",
+      "name": "Florence & Pioneer",
+      "x": 520,
+      "y": 760,
+      "lines": ["1", "3"],
+      "label": {
+        "x": 494,
+        "y": 786,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "c-line",
+      "name": "C Line Station",
+      "x": 360,
+      "y": 880,
+      "lines": ["2", "4", "5", "7"],
+      "label": {
+        "x": 334,
+        "y": 885,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "norwalk-imperial",
+      "name": "Norwalk & Imperial",
+      "x": 640,
+      "y": 880,
+      "lines": ["1", "2", "3", "4"],
+      "label": {
+        "x": 626,
+        "y": 858,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "metrolink",
+      "name": "Metrolink Station",
+      "x": 780,
+      "y": 880,
+      "lines": ["4"],
+      "label": {
+        "x": 780,
+        "y": 850,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "beach-imperial",
+      "name": "Beach & Imperial",
+      "x": 1180,
+      "y": 880,
+      "lines": ["4"],
+      "label": {
+        "x": 1180,
+        "y": 850,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "idaho-imperial",
+      "name": "Imperial & Idaho",
+      "x": 1320,
+      "y": 880,
+      "lines": ["4"],
+      "label": {
+        "x": 1320,
+        "y": 918,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bellflower",
+      "name": "Woodruff & Alondra",
+      "x": 200,
+      "y": 1060,
+      "lines": ["1"],
+      "label": {
+        "x": 174,
+        "y": 1065,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pioneer-rosecrans",
+      "name": "Pioneer & Rosecrans",
+      "x": 520,
+      "y": 1020,
+      "lines": ["1", "2", "5"],
+      "label": {
+        "x": 538,
+        "y": 1046,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "la-mirada",
+      "name": "Adelfa & Santa Gertrudes",
+      "x": 1160,
+      "y": 1080,
+      "lines": ["5"],
+      "label": {
+        "x": 1160,
+        "y": 1118,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "alondra-pioneer",
+      "name": "Pioneer & Alondra",
+      "x": 520,
+      "y": 1130,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 546,
+        "y": 1135,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "norwalk-166th",
+      "name": "Norwalk & 166th",
+      "x": 640,
+      "y": 1240,
+      "lines": ["3"],
+      "label": {
+        "x": 666,
+        "y": 1245,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cerritos",
+      "name": "Los Cerritos Center",
+      "x": 440,
+      "y": 1340,
+      "lines": ["2"],
+      "label": {
+        "x": 440,
+        "y": 1378,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "bellflower",
+      "alondra-pioneer",
+      "pioneer-rosecrans",
+      "norwalk-imperial",
+      "florence-pioneer",
+      "telegraph",
+      "washington",
+      "rio-hondo"
+    ],
+    "2": ["c-line", "norwalk-imperial", "pioneer-rosecrans", "alondra-pioneer", "cerritos"],
+    "3": ["norwalk-166th", "norwalk-imperial", "florence-pioneer", "telegraph", "gateway-plaza"],
+    "4": ["c-line", "norwalk-imperial", "metrolink", "beach-imperial", "idaho-imperial"],
+    "5": ["c-line", "pioneer-rosecrans", "la-mirada"],
+    "7": ["c-line", "uptown-whittier", "rio-hondo", "el-monte"]
+  },
+  "stationAliases": {
+    "El Monte Station - Lower Bay 3/4": "el-monte",
+    "Rio Hondo College SW": "rio-hondo",
+    "Rio Hondo College NE": "rio-hondo",
+    "Greenleaf Avenue and Hadley Street": "uptown-whittier",
+    "Norwalk/Washington": "washington",
+    "Orr and Day/Telegraph": "telegraph",
+    "Telegraph/Carmenita Road (McDonalds)": "gateway-plaza",
+    "Florence/Pioneer": "florence-pioneer",
+    "C Line Station": "c-line",
+    "Norwalk/Imperial": "norwalk-imperial",
+    "Norwalk/Imperial (Ihop)": "norwalk-imperial",
+    "Metrolink Station": "metrolink",
+    "Beach/Imperial": "beach-imperial",
+    "Imperial/Idaho": "idaho-imperial",
+    "Woodruff/Alondra": "bellflower",
+    "Pioneer/Rosecrans": "pioneer-rosecrans",
+    "Adelfa and Santa Gertrudes": "la-mirada",
+    "Pioneer/Alondra": "alondra-pioneer",
+    "Norwalk/166th": "norwalk-166th",
+    "183rd Street and Los Cerritos Center- S/": "cerritos"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 560,
+      "y": 512,
+      "color": "#D11141",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 328,
+      "y": 1180,
+      "color": "#0083A8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 860,
+      "y": 652,
+      "color": "#333092",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1000,
+      "y": 850,
+      "color": "#9d3393",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 880,
+      "y": 1052,
+      "color": "#00a0af",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 852,
+      "y": 240,
+      "color": "#cf9f24",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1520,
+      "minY": 0,
+      "maxY": 1440
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.117,
+    "refLonEast": -117.96,
+    "refXWest": 200,
+    "refXEast": 1320,
+    "refLatNorth": 34.072,
+    "refLatSouth": 33.866,
+    "refYNorth": 150,
+    "refYSouth": 1340
+  },
+  "stationIndex": [
+    {
+      "id": "1007",
+      "schematicId": "la-mirada",
+      "name": "Adelfa & Santa Gertrudes",
+      "lat": 33.894324,
+      "lon": -118.001019,
+      "lines": ["5"],
+      "platformIds": ["1007"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "1149",
+      "schematicId": "beach-imperial",
+      "name": "Beach & Imperial",
+      "lat": 33.91779,
+      "lon": -117.967741,
+      "lines": ["4"],
+      "platformIds": ["1149"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "1095",
+      "schematicId": "c-line",
+      "name": "C Line Station",
+      "lat": 33.913358,
+      "lon": -118.103808,
+      "lines": ["2", "4", "5", "7"],
+      "platformIds": ["1095"],
+      "departureRouteIds": ["2", "4", "5", "7"]
+    },
+    {
+      "id": "1069",
+      "schematicId": "el-monte",
+      "name": "El Monte Station",
+      "lat": 34.072283,
+      "lon": -118.045078,
+      "lines": ["7"],
+      "platformIds": ["1069"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "1083",
+      "schematicId": "florence-pioneer",
+      "name": "Florence & Pioneer",
+      "lat": 33.935442,
+      "lon": -118.082188,
+      "lines": ["1", "3"],
+      "platformIds": ["1083"],
+      "departureRouteIds": ["1", "3"]
+    },
+    {
+      "id": "1424",
+      "schematicId": "gateway-plaza",
+      "name": "Gateway Plaza",
+      "lat": 33.941287,
+      "lon": -118.048244,
+      "lines": ["3"],
+      "platformIds": ["1424"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "1100",
+      "schematicId": "uptown-whittier",
+      "name": "Greenleaf & Hadley (Uptown Whittier)",
+      "lat": 33.982944,
+      "lon": -118.037249,
+      "lines": ["7"],
+      "platformIds": ["1100"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "1151",
+      "schematicId": "idaho-imperial",
+      "name": "Imperial & Idaho",
+      "lat": 33.917482,
+      "lon": -117.959928,
+      "lines": ["4"],
+      "platformIds": ["1151"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "1004",
+      "schematicId": "cerritos",
+      "name": "Los Cerritos Center",
+      "lat": 33.86553,
+      "lon": -118.094335,
+      "lines": ["2"],
+      "platformIds": ["1004"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "1175",
+      "schematicId": "metrolink",
+      "name": "Metrolink Station",
+      "lat": 33.916536,
+      "lon": -118.060726,
+      "lines": ["4"],
+      "platformIds": ["1175"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "1214",
+      "schematicId": "norwalk-166th",
+      "name": "Norwalk & 166th",
+      "lat": 33.880286,
+      "lon": -118.073168,
+      "lines": ["3"],
+      "platformIds": ["1214"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "norwalk-imperial",
+      "schematicId": "norwalk-imperial",
+      "name": "Norwalk & Imperial",
+      "lat": 33.917579,
+      "lon": -118.072458,
+      "lines": ["1", "2", "3", "4"],
+      "platformIds": ["1217", "1218"],
+      "departureRouteIds": ["1", "2", "3"]
+    },
+    {
+      "id": "washington",
+      "schematicId": "washington",
+      "name": "Norwalk & Washington",
+      "lat": 33.972816,
+      "lon": -118.074035,
+      "lines": ["1"],
+      "platformIds": ["1219", "1220"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "telegraph",
+      "schematicId": "telegraph",
+      "name": "Orr & Day & Telegraph",
+      "lat": 33.948425,
+      "lon": -118.089494,
+      "lines": ["1", "3"],
+      "platformIds": ["1231", "1232", "1410"],
+      "departureRouteIds": ["1", "3"]
+    },
+    {
+      "id": "1294",
+      "schematicId": "alondra-pioneer",
+      "name": "Pioneer & Alondra",
+      "lat": 33.887887,
+      "lon": -118.082296,
+      "lines": ["1", "2"],
+      "platformIds": ["1294"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "pioneer-rosecrans",
+      "schematicId": "pioneer-rosecrans",
+      "name": "Pioneer & Rosecrans",
+      "lat": 33.90299,
+      "lon": -118.082469,
+      "lines": ["1", "2", "5"],
+      "platformIds": ["1296", "1297"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "rio-hondo",
+      "schematicId": "rio-hondo",
+      "name": "Rio Hondo College",
+      "lat": 34.019382,
+      "lon": -118.038593,
+      "lines": ["1", "7"],
+      "platformIds": ["1454", "1455"],
+      "departureRouteIds": ["1", "7"]
+    },
+    {
+      "id": "bellflower",
+      "schematicId": "bellflower",
+      "name": "Woodruff & Alondra",
+      "lat": 33.889247,
+      "lon": -118.116933,
+      "lines": ["1"],
+      "platformIds": ["1437", "1438"],
+      "departureRouteIds": ["1"]
+    }
+  ]
+}

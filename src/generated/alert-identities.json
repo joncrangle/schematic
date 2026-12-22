@@ -1890,6 +1890,14 @@
       },
       "tripBuckets": 1
     },
+    "norwalk-transit-system-ca": {
+      "sourceHash": "08b262479097a083e8889ad992195c8ee62ca6f97eea6192b68557a50528a165",
+      "generation": "c2ed23cc5fe277aecf689e12240751401c47c3ba476bb7b1bcbe17f85965aa77",
+      "scope": {
+        "hash": "91377f50b783ca0bb8ff76eee0b07e9aa238f5b0ec911ce11b89a9c3d7099586",
+        "bytes": 7222
+      }
+    },
     "nyc-ferry": {
       "sourceHash": "511b6b01e44d100caef296305d45fa720ad025923bc41ece916ec04d0b6a5a19",
       "generation": "8f6df00d5bc27b119b5794d5c450b1d06f6f8d0cc19be58ce6a24130a0724235",
