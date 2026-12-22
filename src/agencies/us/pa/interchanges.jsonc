@@ -19,5 +19,24 @@
         ]
       }
     ]
+  },
+  {
+    "id": "rvta-flixbus-us-williamsport",
+    "endpoints": [
+      {
+        "agencyId": "rvta",
+        "stationName": "Church St & Transit Centre",
+        "feedStopIds": [
+          "1020"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Williamsport (Fullington Trailways)",
+        "feedStopIds": [
+          "3d94fb10-b65a-4088-8eff-56c72fb71128"
+        ]
+      }
+    ]
   }
 ]
