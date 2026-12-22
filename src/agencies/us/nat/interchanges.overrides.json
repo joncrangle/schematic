@@ -8,9 +8,26 @@
     "rtd-denver",
     "mta-flint",
     "palm-tran",
-    "lafayette-transit"
+    "lafayette-transit",
+    "greensboro-transit"
   ],
   "hubs": [
+    {
+      "id": "amtrak-flixbus-us-greensboro-transit-galyon-depot",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Greensboro", "feedStopIds": ["GRO"] },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Greensboro Bus Stop",
+          "feedStopIds": ["8c26f6e8-2d31-4d46-adcc-da2cd3d01893"]
+        },
+        {
+          "agencyId": "greensboro-transit",
+          "stationId": "depot",
+          "stationName": "J. Douglas Galyon Depot"
+        }
+      ]
+    },
     {
       "id": "amtrak-flixbus-us-redding-area-bus-authority-redding",
       "endpoints": [
@@ -794,10 +811,6 @@
     {
       "agencyId": "flixbus-us",
       "stationName": "Glendale Bus Stop"
-    },
-    {
-      "agencyId": "flixbus-us",
-      "stationName": "Greensboro Bus Stop"
     },
     {
       "agencyId": "flixbus-us",
