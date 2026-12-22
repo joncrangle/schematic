@@ -1,0 +1,673 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 South Ave",
+      "color": "#83C0E8",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 660
+        },
+        {
+          "x": 660,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Green Bay",
+      "color": "#FDC689",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 780,
+          "y": 600
+        },
+        {
+          "x": 860,
+          "y": 680
+        },
+        {
+          "x": 860,
+          "y": 880
+        },
+        {
+          "x": 780,
+          "y": 960
+        },
+        {
+          "x": 660,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Losey Boulevard",
+      "color": "#D1E39A",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 540
+        },
+        {
+          "x": 940,
+          "y": 540
+        },
+        {
+          "x": 1020,
+          "y": 620
+        },
+        {
+          "x": 1020,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Valley View Mall",
+      "color": "#57BD84",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 360
+        },
+        {
+          "x": 900,
+          "y": 220
+        },
+        {
+          "x": 1100,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Northside",
+      "color": "#657BBD",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 380
+        },
+        {
+          "x": 660,
+          "y": 320
+        },
+        {
+          "x": 660,
+          "y": 180
+        },
+        {
+          "x": 580,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 Crossing Meadows",
+      "color": "#78CDD1",
+      "points": [
+        {
+          "x": 660,
+          "y": 320
+        },
+        {
+          "x": 940,
+          "y": 320
+        },
+        {
+          "x": 980,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9 Onalaska",
+      "color": "#BC9DCA",
+      "points": [
+        {
+          "x": 660,
+          "y": 320
+        },
+        {
+          "x": 660,
+          "y": 180
+        },
+        {
+          "x": 740,
+          "y": 100
+        },
+        {
+          "x": 1020,
+          "y": 100
+        },
+        {
+          "x": 1100,
+          "y": 180
+        },
+        {
+          "x": 1100,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10 La Crescent",
+      "color": "#F7ACBB",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 340,
+          "y": 600
+        },
+        {
+          "x": 260,
+          "y": 520
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "grand-river-station",
+      "name": "Grand River Station",
+      "x": 600,
+      "y": 600,
+      "lines": ["1", "2", "4", "5", "6", "10"],
+      "label": {
+        "x": 576,
+        "y": 640,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clinton-caledonia",
+      "name": "Clinton & Caledonia Transfer",
+      "x": 660,
+      "y": 320,
+      "lines": ["6", "8", "9"],
+      "label": {
+        "x": 636,
+        "y": 296,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "market-9th",
+      "name": "Market & 9th",
+      "x": 660,
+      "y": 720,
+      "lines": ["1"],
+      "label": {
+        "x": 636,
+        "y": 726,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "33rd-mormon-coulee",
+      "name": "33rd & Mormon Coulee",
+      "x": 660,
+      "y": 960,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 636,
+        "y": 966,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "village-shopping",
+      "name": "Village Shopping Center",
+      "x": 860,
+      "y": 720,
+      "lines": ["2"],
+      "label": {
+        "x": 884,
+        "y": 726,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "17th-state",
+      "name": "17th & State",
+      "x": 840,
+      "y": 540,
+      "lines": ["4"],
+      "label": {
+        "x": 840,
+        "y": 508,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "losey-weston",
+      "name": "Losey & Weston",
+      "x": 1020,
+      "y": 660,
+      "lines": ["4"],
+      "label": {
+        "x": 1044,
+        "y": 666,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shelby-mall",
+      "name": "Shelby Mall",
+      "x": 1020,
+      "y": 820,
+      "lines": ["4"],
+      "label": {
+        "x": 1044,
+        "y": 826,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "state-west",
+      "name": "West & State",
+      "x": 760,
+      "y": 400,
+      "lines": ["5"],
+      "label": {
+        "x": 784,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "valley-view-mall",
+      "name": "Valley View Mall",
+      "x": 1100,
+      "y": 220,
+      "lines": ["5", "9"],
+      "label": {
+        "x": 1124,
+        "y": 226,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "taylor-hamilton",
+      "name": "Taylor & Hamilton",
+      "x": 580,
+      "y": 100,
+      "lines": ["6"],
+      "label": {
+        "x": 556,
+        "y": 106,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "crossing-meadows",
+      "name": "Crossing Meadows",
+      "x": 980,
+      "y": 280,
+      "lines": ["8"],
+      "label": {
+        "x": 1004,
+        "y": 286,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-9th",
+      "name": "Main & 9th, Onalaska",
+      "x": 880,
+      "y": 100,
+      "lines": ["9"],
+      "label": {
+        "x": 880,
+        "y": 68,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "company-store",
+      "name": "Company Store",
+      "x": 440,
+      "y": 600,
+      "lines": ["10"],
+      "label": {
+        "x": 440,
+        "y": 568,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown-la-crescent",
+      "name": "Downtown La Crescent",
+      "x": 260,
+      "y": 520,
+      "lines": ["10"],
+      "label": {
+        "x": 260,
+        "y": 488,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["grand-river-station", "market-9th", "33rd-mormon-coulee"],
+    "2": ["grand-river-station", "village-shopping", "33rd-mormon-coulee"],
+    "4": ["grand-river-station", "17th-state", "losey-weston", "shelby-mall"],
+    "5": ["grand-river-station", "state-west", "valley-view-mall"],
+    "6": ["grand-river-station", "clinton-caledonia", "taylor-hamilton"],
+    "8": ["clinton-caledonia", "crossing-meadows"],
+    "9": ["clinton-caledonia", "main-9th", "valley-view-mall"],
+    "10": ["grand-river-station", "company-store", "downtown-la-crescent"]
+  },
+  "stationAliases": {
+    "id:10607044": "grand-river-station",
+    "id:10608732": "grand-river-station",
+    "id:10618348": "grand-river-station",
+    "id:10619643": "grand-river-station",
+    "id:10620223": "grand-river-station",
+    "id:10623206": "grand-river-station",
+    "id:10620767": "clinton-caledonia",
+    "id:10620974": "clinton-caledonia",
+    "id:12401089": "clinton-caledonia",
+    "id:10608016": "market-9th",
+    "id:10608116": "market-9th",
+    "id:10608009": "33rd-mormon-coulee",
+    "id:10608010": "33rd-mormon-coulee",
+    "id:10608755": "village-shopping",
+    "id:10608759": "village-shopping",
+    "id:10754546": "17th-state",
+    "id:10754588": "losey-weston",
+    "id:10608047": "shelby-mall",
+    "id:10717777": "state-west",
+    "id:10720065": "state-west",
+    "id:10622789": "valley-view-mall",
+    "id:10620224": "taylor-hamilton",
+    "id:10621282": "crossing-meadows",
+    "id:10700333": "main-9th",
+    "id:10701714": "main-9th",
+    "id:10693404": "company-store",
+    "id:10693476": "company-store",
+    "id:10623207": "downtown-la-crescent"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 628,
+      "y": 850,
+      "color": "#83C0E8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 892,
+      "y": 850,
+      "color": "#FDC689",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 988,
+      "y": 760,
+      "color": "#D1E39A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 932,
+      "y": 190,
+      "color": "#57BD84",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 628,
+      "y": 240,
+      "color": "#657BBD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 800,
+      "y": 352,
+      "color": "#78CDD1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 780,
+      "y": 132,
+      "color": "#BC9DCA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 380,
+      "y": 632,
+      "color": "#F7ACBB",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 120,
+      "maxX": 1240,
+      "minY": 0,
+      "maxY": 1060
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -91.304,
+    "refLonEast": -91.197,
+    "refXWest": 260,
+    "refXEast": 1100,
+    "refLatNorth": 43.884,
+    "refLatSouth": 43.757,
+    "refYNorth": 100,
+    "refYSouth": 960
+  },
+  "stationIndex": [
+    {
+      "id": "10754546",
+      "schematicId": "17th-state",
+      "name": "17th & State",
+      "lat": 43.812863,
+      "lon": -91.230814,
+      "lines": ["4"],
+      "platformIds": ["10754546"],
+      "departureRouteIds": ["6702"]
+    },
+    {
+      "id": "33rd-mormon-coulee",
+      "schematicId": "33rd-mormon-coulee",
+      "name": "33rd & Mormon Coulee",
+      "lat": 43.756754,
+      "lon": -91.203704,
+      "lines": ["1", "2"],
+      "platformIds": ["10608009", "10608010"],
+      "departureRouteIds": ["6696", "6697"]
+    },
+    {
+      "id": "clinton-caledonia",
+      "schematicId": "clinton-caledonia",
+      "name": "Clinton & Caledonia Transfer",
+      "lat": 43.841681,
+      "lon": -91.246701,
+      "lines": ["6", "8", "9"],
+      "platformIds": ["10620767", "10620974", "12401089"],
+      "departureRouteIds": ["6704", "6705", "6706", "6707"]
+    },
+    {
+      "id": "company-store",
+      "schematicId": "company-store",
+      "name": "Company Store",
+      "lat": 43.8146926316623,
+      "lon": -91.2664543446901,
+      "lines": ["10"],
+      "platformIds": ["10693404", "10693476"],
+      "departureRouteIds": ["6708"]
+    },
+    {
+      "id": "10621282",
+      "schematicId": "crossing-meadows",
+      "name": "Crossing Meadows",
+      "lat": 43.869631,
+      "lon": -91.211067,
+      "lines": ["8"],
+      "platformIds": ["10621282"],
+      "departureRouteIds": ["6706"]
+    },
+    {
+      "id": "10623207",
+      "schematicId": "downtown-la-crescent",
+      "name": "Downtown La Crescent",
+      "lat": 43.828932,
+      "lon": -91.303943,
+      "lines": ["10"],
+      "platformIds": ["10623207"],
+      "departureRouteIds": ["6708"]
+    },
+    {
+      "id": "grand-river-station",
+      "schematicId": "grand-river-station",
+      "name": "Grand River Station",
+      "lat": 43.810395,
+      "lon": -91.252704,
+      "lines": ["1", "10", "2", "4", "5", "6"],
+      "platformIds": ["10607044", "10608732", "10618348", "10619643", "10620223", "10623206"],
+      "departureRouteIds": ["6696", "6697", "6702", "6703", "6704", "6708"]
+    },
+    {
+      "id": "10754588",
+      "schematicId": "losey-weston",
+      "name": "Losey & Weston",
+      "lat": 43.790734,
+      "lon": -91.219853,
+      "lines": ["4"],
+      "platformIds": ["10754588"],
+      "departureRouteIds": ["6702"]
+    },
+    {
+      "id": "main-9th",
+      "schematicId": "main-9th",
+      "name": "Main & 9th, Onalaska",
+      "lat": 43.884312,
+      "lon": -91.226452,
+      "lines": ["9"],
+      "platformIds": ["10700333", "10701714"],
+      "departureRouteIds": ["6707"]
+    },
+    {
+      "id": "market-9th",
+      "schematicId": "market-9th",
+      "name": "Market & 9th",
+      "lat": 43.804595,
+      "lon": -91.244741,
+      "lines": ["1"],
+      "platformIds": ["10608016", "10608116"],
+      "departureRouteIds": ["6696"]
+    },
+    {
+      "id": "10608047",
+      "schematicId": "shelby-mall",
+      "name": "Shelby Mall",
+      "lat": 43.769656,
+      "lon": -91.215794,
+      "lines": ["4"],
+      "platformIds": ["10608047"],
+      "departureRouteIds": ["6696", "6702"]
+    },
+    {
+      "id": "10620224",
+      "schematicId": "taylor-hamilton",
+      "name": "Taylor & Hamilton",
+      "lat": 43.862892,
+      "lon": -91.232307,
+      "lines": ["6"],
+      "platformIds": ["10620224"],
+      "departureRouteIds": ["6704"]
+    },
+    {
+      "id": "10622789",
+      "schematicId": "valley-view-mall",
+      "name": "Valley View Mall",
+      "lat": 43.867335,
+      "lon": -91.196821,
+      "lines": ["5", "9"],
+      "platformIds": ["10622789"],
+      "departureRouteIds": ["6703", "6707"]
+    },
+    {
+      "id": "village-shopping",
+      "schematicId": "village-shopping",
+      "name": "Village Shopping Center",
+      "lat": 43.794982,
+      "lon": -91.219697,
+      "lines": ["2"],
+      "platformIds": ["10608755", "10608759"],
+      "departureRouteIds": ["6697", "6702", "6709", "6710"]
+    },
+    {
+      "id": "state-west",
+      "schematicId": "state-west",
+      "name": "West & State",
+      "lat": 43.8127,
+      "lon": -91.239227,
+      "lines": ["5"],
+      "platformIds": ["10717777", "10720065"],
+      "departureRouteIds": ["6703"]
+    }
+  ]
+}
