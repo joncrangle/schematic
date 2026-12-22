@@ -684,6 +684,7 @@
     }
   ],
   "isolated": [
+    { "agencyId": "flixbus-us", "stationName": "Louisville", "stationId": "louisville" },
     {
       "agencyId": "flixbus-us",
       "stationName": "Corvallis (Oregon State University - 14th St/Jefferson Way)"
