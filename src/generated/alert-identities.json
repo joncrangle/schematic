@@ -906,6 +906,17 @@
       },
       "tripBuckets": 2
     },
+    "frederick-transit": {
+      "sourceHash": "23fa6cc3102cd7801677625267143496e6d473f236d78979ab865cb987c692fc",
+      "generation": "a6c930b28f7afd31a17b6b512356c4b9210ae526a28329372f8e76e6949909c6",
+      "trips": {
+        "0": {
+          "hash": "e283a4d8203b70a72aa4e18fdd422dc33a5263224439f070718e25bcdc903058",
+          "bytes": 8976
+        }
+      },
+      "tripBuckets": 1
+    },
     "fresno-area-express": {
       "sourceHash": "1dc0a1d408db897bd241ff9129fbe9c416a1cffe13371385bfb2b31fab0e5281",
       "generation": "d87a6b2af6f1b367d89741cf9fa8a1e43b2edeb1be3a92567c4524d991b356df",

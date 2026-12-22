@@ -1,0 +1,655 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "10",
+      "name": "10 Connector",
+      "color": "#D3E232",
+      "points": [
+        {
+          "x": 300,
+          "y": 480
+        },
+        {
+          "x": 300,
+          "y": 760
+        },
+        {
+          "x": 420,
+          "y": 880
+        },
+        {
+          "x": 600,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "15 Connector",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "20 Connector",
+      "color": "#008040",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 740
+        },
+        {
+          "x": 880,
+          "y": 740
+        },
+        {
+          "x": 880,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "40 Connector",
+      "color": "#F4152B",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 480
+        },
+        {
+          "x": 300,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "50 Connector",
+      "color": "#FFAD3F",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 640
+        },
+        {
+          "x": 380,
+          "y": 640
+        },
+        {
+          "x": 300,
+          "y": 560
+        },
+        {
+          "x": 300,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "name": "51 Connector",
+      "color": "#2A3D89",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 800,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 360
+        },
+        {
+          "x": 420,
+          "y": 360
+        },
+        {
+          "x": 300,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "60 Connector",
+      "color": "#4ABEED",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 860,
+          "y": 500
+        },
+        {
+          "x": 860,
+          "y": 260
+        },
+        {
+          "x": 800,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "name": "65 Connector",
+      "color": "#0F77C7",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 940,
+          "y": 420
+        },
+        {
+          "x": 940,
+          "y": 300
+        },
+        {
+          "x": 1100,
+          "y": 140
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Frederick Transit Center",
+      "x": 800,
+      "y": 560,
+      "lines": ["15", "20", "40", "50", "51", "60", "65"],
+      "terminal": true,
+      "label": {
+        "x": 826,
+        "y": 566,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "waverley",
+      "name": "Waverley Transfer Facility",
+      "x": 300,
+      "y": 480,
+      "lines": ["10", "40", "50", "51"],
+      "terminal": true,
+      "label": {
+        "x": 276,
+        "y": 486,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "county-square",
+      "name": "Frederick County Square",
+      "x": 460,
+      "y": 480,
+      "lines": ["40"],
+      "label": {
+        "x": 460,
+        "y": 456,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "prospect-jefferson",
+      "name": "Prospect Blvd & Jefferson St",
+      "x": 560,
+      "y": 640,
+      "lines": ["50"],
+      "label": {
+        "x": 560,
+        "y": 674,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "frederick-health",
+      "name": "Frederick Health Hospital",
+      "x": 600,
+      "y": 360,
+      "lines": ["51"],
+      "label": {
+        "x": 600,
+        "y": 336,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ballenger-plaza",
+      "name": "Ballenger Creek Plaza",
+      "x": 300,
+      "y": 700,
+      "lines": ["10"],
+      "label": {
+        "x": 276,
+        "y": 706,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kingsbrook",
+      "name": "Kingsbrook Crossing",
+      "x": 600,
+      "y": 880,
+      "lines": ["10", "15"],
+      "terminal": true,
+      "label": {
+        "x": 600,
+        "y": 918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "food-bank",
+      "name": "New Design Rd Food Bank",
+      "x": 760,
+      "y": 700,
+      "lines": ["15", "20"],
+      "label": {
+        "x": 736,
+        "y": 706,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "monocacy-marc",
+      "name": "Monocacy MARC",
+      "x": 880,
+      "y": 740,
+      "lines": ["20"],
+      "label": {
+        "x": 904,
+        "y": 746,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fsk-mall",
+      "name": "Francis Scott Key Mall",
+      "x": 800,
+      "y": 880,
+      "lines": ["20"],
+      "terminal": true,
+      "label": {
+        "x": 826,
+        "y": 892,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rose-hill",
+      "name": "Motter Ave Rose Hill Plaza",
+      "x": 860,
+      "y": 320,
+      "lines": ["60"],
+      "label": {
+        "x": 836,
+        "y": 326,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "community-college",
+      "name": "Frederick Community College",
+      "x": 800,
+      "y": 200,
+      "lines": ["60"],
+      "terminal": true,
+      "label": {
+        "x": 800,
+        "y": 174,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "monocacy-walmart",
+      "name": "Walmart Monocacy",
+      "x": 940,
+      "y": 340,
+      "lines": ["65"],
+      "label": {
+        "x": 964,
+        "y": 346,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walkersville",
+      "name": "Walkersville Safeway",
+      "x": 1100,
+      "y": 140,
+      "lines": ["65"],
+      "terminal": true,
+      "label": {
+        "x": 1124,
+        "y": 146,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "10": ["waverley", "ballenger-plaza", "kingsbrook"],
+    "15": ["transit-center", "food-bank", "kingsbrook"],
+    "20": ["transit-center", "food-bank", "monocacy-marc", "fsk-mall"],
+    "40": ["transit-center", "county-square", "waverley"],
+    "50": ["transit-center", "prospect-jefferson", "waverley"],
+    "51": ["transit-center", "frederick-health", "waverley"],
+    "60": ["transit-center", "rose-hill", "community-college"],
+    "65": ["transit-center", "monocacy-walmart", "walkersville"]
+  },
+  "stationAliases": {
+    "id:162847": "transit-center",
+    "id:162916": "transit-center",
+    "id:162799": "waverley",
+    "id:162908": "county-square",
+    "id:162985": "prospect-jefferson",
+    "id:162880": "frederick-health",
+    "id:163077": "frederick-health",
+    "id:162810": "ballenger-plaza",
+    "id:162840": "ballenger-plaza",
+    "id:162819": "kingsbrook",
+    "id:187118": "food-bank",
+    "id:163069": "monocacy-marc",
+    "id:162821": "fsk-mall",
+    "id:162952": "rose-hill",
+    "id:162955": "community-college",
+    "id:163158": "monocacy-walmart",
+    "id:163044": "walkersville"
+  },
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 300,
+      "y": 590,
+      "color": "#D3E232",
+      "textColor": "#000000"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 680,
+      "y": 800,
+      "color": "#17BECF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 840,
+      "y": 840,
+      "color": "#008040",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 580,
+      "y": 480,
+      "color": "#F4152B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 420,
+      "y": 640,
+      "color": "#FFAD3F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "51",
+      "num": "51",
+      "x": 500,
+      "y": 360,
+      "color": "#2A3D89",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 860,
+      "y": 420,
+      "color": "#4ABEED",
+      "textColor": "#000000"
+    },
+    {
+      "line": "65",
+      "num": "65",
+      "x": 1020,
+      "y": 220,
+      "color": "#0F77C7",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 90,
+      "maxX": 1320,
+      "minY": 120,
+      "maxY": 1020
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.4606,
+    "refLonEast": -77.3415,
+    "refXWest": 300,
+    "refXEast": 1100,
+    "refLatNorth": 39.4849,
+    "refLatSouth": 39.3807,
+    "refYNorth": 140,
+    "refYSouth": 880
+  },
+  "stationIndex": [
+    {
+      "id": "ballenger-plaza",
+      "schematicId": "ballenger-plaza",
+      "name": "Ballenger Creek Plaza",
+      "lat": 39.393919019,
+      "lon": -77.439394788,
+      "lines": ["10"],
+      "platformIds": ["162810", "162840"],
+      "departureRouteIds": ["6154"]
+    },
+    {
+      "id": "162821",
+      "schematicId": "fsk-mall",
+      "name": "Francis Scott Key Mall",
+      "lat": 39.38158777,
+      "lon": -77.40562192,
+      "lines": ["20"],
+      "platformIds": ["162821"],
+      "departureRouteIds": ["6155"]
+    },
+    {
+      "id": "162955",
+      "schematicId": "community-college",
+      "name": "Frederick Community College",
+      "lat": 39.45279493,
+      "lon": -77.41656929,
+      "lines": ["60"],
+      "platformIds": ["162955"],
+      "departureRouteIds": ["6159", "6160", "6162"]
+    },
+    {
+      "id": "162908",
+      "schematicId": "county-square",
+      "name": "Frederick County Square",
+      "lat": 39.418077424,
+      "lon": -77.441402644,
+      "lines": ["40"],
+      "platformIds": ["162908"],
+      "departureRouteIds": ["6156"]
+    },
+    {
+      "id": "frederick-health",
+      "schematicId": "frederick-health",
+      "name": "Frederick Health Hospital",
+      "lat": 39.42405907,
+      "lon": -77.41471377,
+      "lines": ["51"],
+      "platformIds": ["162880", "163077"],
+      "departureRouteIds": ["6157", "6158", "6163"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Frederick Transit Center",
+      "lat": 39.411710471,
+      "lon": -77.405659036,
+      "lines": ["15", "20", "40", "50", "51", "60", "65"],
+      "platformIds": ["162847", "162916"],
+      "departureRouteIds": [
+        "6155",
+        "6156",
+        "6157",
+        "6158",
+        "6159",
+        "6160",
+        "6161",
+        "6163",
+        "6164",
+        "6165",
+        "6166",
+        "6167",
+        "6168",
+        "6169",
+        "9349"
+      ]
+    },
+    {
+      "id": "162819",
+      "schematicId": "kingsbrook",
+      "name": "Kingsbrook Crossing",
+      "lat": 39.380662915,
+      "lon": -77.421502787,
+      "lines": ["10", "15"],
+      "platformIds": ["162819"],
+      "departureRouteIds": ["6154", "9349"]
+    },
+    {
+      "id": "163069",
+      "schematicId": "monocacy-marc",
+      "name": "Monocacy MARC",
+      "lat": 39.382926066,
+      "lon": -77.395242227,
+      "lines": ["20"],
+      "platformIds": ["163069"],
+      "departureRouteIds": ["6155", "6165"]
+    },
+    {
+      "id": "162952",
+      "schematicId": "rose-hill",
+      "name": "Motter Ave Rose Hill Plaza",
+      "lat": 39.43777338,
+      "lon": -77.410166991,
+      "lines": ["60"],
+      "platformIds": ["162952"],
+      "departureRouteIds": ["6159"]
+    },
+    {
+      "id": "187118",
+      "schematicId": "food-bank",
+      "name": "New Design Rd Food Bank",
+      "lat": 39.39924096,
+      "lon": -77.416577656,
+      "lines": ["15"],
+      "platformIds": ["187118"],
+      "departureRouteIds": ["6155", "9349"]
+    },
+    {
+      "id": "162985",
+      "schematicId": "prospect-jefferson",
+      "name": "Prospect Blvd & Jefferson St",
+      "lat": 39.40731917,
+      "lon": -77.42914881,
+      "lines": ["50"],
+      "platformIds": ["162985"],
+      "departureRouteIds": ["6157"]
+    },
+    {
+      "id": "163044",
+      "schematicId": "walkersville",
+      "name": "Walkersville Safeway",
+      "lat": 39.484923,
+      "lon": -77.34151771,
+      "lines": ["65"],
+      "platformIds": ["163044"],
+      "departureRouteIds": ["6161", "6166"]
+    },
+    {
+      "id": "163158",
+      "schematicId": "monocacy-walmart",
+      "name": "Walmart Monocacy",
+      "lat": 39.449684003,
+      "lon": -77.388949766,
+      "lines": ["65"],
+      "platformIds": ["163158"],
+      "departureRouteIds": ["6161", "6166", "6169"]
+    },
+    {
+      "id": "162799",
+      "schematicId": "waverley",
+      "name": "Waverley Transfer Facility",
+      "lat": 39.420796758,
+      "lon": -77.460558615,
+      "lines": ["10", "40", "50", "51"],
+      "platformIds": ["162799"],
+      "departureRouteIds": ["6154", "6156", "6157", "6158", "6162"]
+    }
+  ]
+}
