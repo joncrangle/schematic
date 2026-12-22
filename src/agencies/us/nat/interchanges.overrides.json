@@ -11,9 +11,22 @@
     "palm-tran",
     "lafayette-transit",
     "greensboro-transit",
-    "winston-salem-transit"
+    "winston-salem-transit",
+    "godurham"
   ],
   "hubs": [
+    {
+      "id": "amtrak-flixbus-us-godurham-durham-station",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Durham Amtrak Station", "feedStopIds": ["DNC"] },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Durham",
+          "feedStopIds": ["9b6c1fbe-3ecb-11ea-8017-02437075395e"]
+        },
+        { "agencyId": "godurham", "stationId": "durham-station", "stationName": "Durham Station" }
+      ]
+    },
     {
       "id": "amtrak-flixbus-us-greensboro-transit-galyon-depot",
       "endpoints": [
@@ -940,10 +953,6 @@
     {
       "agencyId": "flixbus-us",
       "stationName": "Chico Bus Station"
-    },
-    {
-      "agencyId": "flixbus-us",
-      "stationName": "Durham"
     },
     {
       "agencyId": "flixbus-us",
