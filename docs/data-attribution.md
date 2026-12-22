@@ -184,6 +184,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Shore Transit | [Shore Transit (Tri-County Council for the Lower Eastern Shore of Maryland)](<https://shoretransit.org/terms-of-use/>) | Used under Shore Transit's website terms of use. |
 | Sonoma-Marin Area Rail Transit | [Sonoma-Marin Area Rail Transit (SMART); Trillium Solutions, Inc.; Swiftly](<https://www.sonomamarintrain.org/>) | No explicit terms were found for the SMART GTFS feed (the feed licence field is blank). Live estimates are provided by Swiftly. Attribution is best effort. |
 | BC Transit Smithers | [BC Transit Smithers](<https://www.bctransit.com/smithers/>) | BC Transit Open Data Terms of Use |
+| Sonoma County Transit | [Sonoma County Transit and GMV Syncromatics](<https://sctransit.com/>) | Schedule and live data published by Sonoma County Transit through GMV Syncromatics. No separate open-data licence was found. |
 | South Bend Transpo | [South Bend Public Transportation Corporation (Transpo)](<https://www.sbtranspo.com/>) | Published by Transpo. No explicit open-data licence or terms of reuse were found. |
 | BC Transit South Okanagan-Similkameen | [BC Transit South Okanagan-Similkameen](<https://www.bctransit.com/south-okanagan-similkameen/>) | BC Transit Open Data Terms of Use |
 | SouthWest Transit | [Metro Transit / Metropolitan Council (SouthWest Transit service data)](<https://www.metrotransit.org/data>) | No explicit data reuse licence or terms were confirmed for these public feeds. |

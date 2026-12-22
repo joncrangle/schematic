@@ -490,6 +490,8 @@ import kitsapTransitManifestRaw from "./us/wa/kitsap-transit/manifest.json";
 import kitsapTransitSchematicRaw from "./us/wa/kitsap-transit/schematic.json";
 import linkWenatcheeManifestRaw from "./us/wa/link-transit-wenatchee/manifest.json";
 import linkWenatcheeSchematicRaw from "./us/wa/link-transit-wenatchee/schematic.json";
+import sonomaCountyTransitManifestRaw from "./us/ca/sonoma-county-transit/manifest.json";
+import sonomaCountyTransitSchematicRaw from "./us/ca/sonoma-county-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -766,4 +768,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(kitsapTransitManifestRaw, kitsapTransitSchematicRaw),
   lazyDefinition(linkWenatcheeManifestRaw, linkWenatcheeSchematicRaw),
   lazyDefinition(vermontTranslinesManifestRaw, vermontTranslinesSchematicRaw),
+  lazyDefinition(sonomaCountyTransitManifestRaw, sonomaCountyTransitSchematicRaw),
 ];

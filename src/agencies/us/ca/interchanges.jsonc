@@ -869,6 +869,14 @@
         "agencyId": "smart",
         "stationName": "Santa Rosa Downtown",
         "stationId": "santa-rosa-downtown"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "West Third St & Railroad St",
+        "feedStopIds": [
+          "11657310",
+          "11659677"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -908,6 +916,305 @@
         "dy": 0
       },
       "santa-rosa-citybus": {
+        "dx": 57.35,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "santa-rosa-citybus-sonoma-county-transit-coddingtown",
+    "endpoints": [
+      {
+        "agencyId": "santa-rosa-citybus",
+        "stationName": "Coddingtown Transit Hub",
+        "stationId": "coddingtown",
+        "feedStopIds": [
+          "8811592",
+          "8811593"
+        ]
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Coddingtown",
+        "stationId": "coddingtown",
+        "feedStopIds": [
+          "11657321",
+          "12200795"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "santa-rosa-citybus": {
+        "dx": 51.65,
+        "dy": -28
+      },
+      "sonoma-county-transit": {
+        "dx": 0,
+        "dy": -44
+      }
+    }
+  },
+  {
+    "id": "santa-rosa-citybus-sonoma-county-transit-downtowntransitmall",
+    "endpoints": [
+      {
+        "agencyId": "santa-rosa-citybus",
+        "stationName": "Downtown Transit Mall",
+        "stationId": "transit-mall",
+        "feedStopIds": [
+          "10114325",
+          "10114326",
+          "8811575",
+          "8812336",
+          "8814117",
+          "9542042"
+        ]
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Santa Rosa Transit Mall",
+        "stationId": "santa-rosa-mall",
+        "feedStopIds": [
+          "11657311",
+          "11663448"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sonoma-county-transit": {
+        "dx": -71.05,
+        "dy": 0
+      },
+      "santa-rosa-citybus": {
+        "dx": -55.65,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "santa-rosa-citybus-sonoma-county-transit-montgomeryvillage",
+    "endpoints": [
+      {
+        "agencyId": "santa-rosa-citybus",
+        "stationName": "Montgomery Village",
+        "stationId": "montgomery-village",
+        "feedStopIds": [
+          "8812343",
+          "8812344",
+          "8812461"
+        ]
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Montgomery Village",
+        "feedStopIds": [
+          "11662176",
+          "11663443"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-rosa-citybus-sonoma-county-transit-oakmont",
+    "endpoints": [
+      {
+        "agencyId": "santa-rosa-citybus",
+        "stationName": "Oakmont Central Complex West",
+        "feedStopIds": [
+          "9379159",
+          "9379162"
+        ]
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Oakmont",
+        "stationId": "oakmont"
+      }
+    ]
+  },
+  {
+    "id": "santa-rosa-citybus-sonoma-county-transit-santarosajuniorcollege",
+    "endpoints": [
+      {
+        "agencyId": "santa-rosa-citybus",
+        "stationName": "Santa Rosa Junior College",
+        "stationId": "junior-college",
+        "feedStopIds": [
+          "8811580",
+          "8811581",
+          "8811657",
+          "8811658"
+        ]
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Santa Rosa Junior College",
+        "stationId": "junior-college",
+        "feedStopIds": [
+          "11657316",
+          "11657999"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sonoma-county-transit": {
+        "dx": 71.05,
+        "dy": -28
+      },
+      "santa-rosa-citybus": {
+        "dx": 49.65,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "smart-sonoma-county-transit-cotati",
+    "endpoints": [
+      {
+        "agencyId": "smart",
+        "stationName": "Cotati",
+        "stationId": "cotati"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "East Cotati Ave",
+        "stationId": "cotati",
+        "feedStopIds": [
+          "11660183",
+          "11660184",
+          "11660185",
+          "11660855",
+          "11660856",
+          "11660857",
+          "11660859"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sonoma-county-transit": {
+        "dx": -59,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "smart": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "smart-sonoma-county-transit-petalumadowntown",
+    "endpoints": [
+      {
+        "agencyId": "smart",
+        "stationName": "Petaluma Downtown",
+        "stationId": "petaluma-downtown"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Petaluma Transit Mall",
+        "stationId": "petaluma-mall",
+        "feedStopIds": [
+          "11665846",
+          "11667218"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sonoma-county-transit": {
+        "dx": -59.35,
+        "dy": 28
+      },
+      "smart": {
+        "dx": 49.65,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "smart-sonoma-county-transit-petalumanorth",
+    "endpoints": [
+      {
+        "agencyId": "smart",
+        "stationName": "Petaluma North",
+        "stationId": "petaluma-north"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "N McDowell Blvd & Corona Rd",
+        "feedStopIds": [
+          "11667228",
+          "11667986"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smart-sonoma-county-transit-rohnertpark",
+    "endpoints": [
+      {
+        "agencyId": "smart",
+        "stationName": "Rohnert Park",
+        "stationId": "rohnert-park"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Rohnert Park SMART Station",
+        "feedStopIds": [
+          "11678608",
+          "11678622",
+          "11678623"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smart-sonoma-county-transit-sonomacountyairport",
+    "endpoints": [
+      {
+        "agencyId": "smart",
+        "stationName": "Sonoma County Airport",
+        "stationId": "sonoma-county-airport"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Airport Blvd & SMART Station",
+        "feedStopIds": [
+          "11676789",
+          "11676790",
+          "11677108"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smart-sonoma-county-transit-windsor",
+    "endpoints": [
+      {
+        "agencyId": "smart",
+        "stationName": "Windsor",
+        "stationId": "windsor"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Windsor Depot",
+        "stationId": "windsor-depot",
+        "feedStopIds": [
+          "11673669",
+          "11674294",
+          "11674295",
+          "11676807",
+          "11676808",
+          "11686581"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sonoma-county-transit": {
+        "dx": 59.35,
+        "dy": 28
+      },
+      "smart": {
         "dx": 0,
         "dy": -28
       }
