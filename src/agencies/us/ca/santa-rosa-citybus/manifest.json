@@ -1,0 +1,105 @@
+{
+  "id": "santa-rosa-citybus",
+  "name": "Santa Rosa CityBus",
+  "shortName": "CityBus",
+  "serviceArea": "Santa Rosa, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "bounds": [
+    {
+      "minLat": 38.39,
+      "maxLat": 38.49,
+      "minLon": -122.78,
+      "maxLon": -122.64
+    },
+    {
+      "minLat": 38.42,
+      "maxLat": 38.47,
+      "minLon": -122.64,
+      "maxLon": -122.56
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Santa Rosa CityBus and GMV Syncromatics",
+    "url": "https://srcitybus.org/",
+    "license": "Schedule and live data published by City of Santa Rosa CityBus through GMV Syncromatics. No separate open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Mall",
+      "lat": 38.438663,
+      "lon": -122.71364
+    },
+    {
+      "name": "Coddingtown Transit Hub",
+      "lat": 38.456344,
+      "lon": -122.73267
+    },
+    {
+      "name": "Santa Rosa Junior College",
+      "lat": 38.452683,
+      "lon": -122.717346
+    },
+    {
+      "name": "Montgomery Village",
+      "lat": 38.4448,
+      "lon": -122.6865
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "2B", "3", "4", "6", "8", "15"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Santa Rosa CityBus GTFS",
+        "url": "https://santarosa.syncromatics.com/gtfs/",
+        "cacheFileName": "santa-rosa-citybus.zip"
+      }
+    ],
+    "defaultColor": "#035B91",
+    "defaultTextColor": "#FFFFFF",
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://santarosa.syncromatics.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://santarosa.syncromatics.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "stopSequenceZero": "published",
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://santarosa.syncromatics.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "2B", "3", "4", "4B", "5", "6", "8", "9", "10", "12", "15", "16", "18"]
+  }
+}
