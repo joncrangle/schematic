@@ -26,8 +26,14 @@
         }
       ],
       "badgeOffsets": {
-        "lincoln-county-transit": { "dx": 0, "dy": 60 },
-        "benton-area-transit": { "dx": 0, "dy": 60 }
+        "lincoln-county-transit": {
+          "dx": 0,
+          "dy": 60
+        },
+        "benton-area-transit": {
+          "dx": 0,
+          "dy": 60
+        }
       }
     },
     {
@@ -57,6 +63,71 @@
           "agencyId": "philomath-connection",
           "stationId": "26th-st-jefferson-way",
           "stationName": "26th St & Jefferson Way"
+        }
+      ]
+    },
+    {
+      "id": "cherriots-wilsonville-smart-downtownsalem",
+      "endpoints": [
+        {
+          "agencyId": "cherriots",
+          "stationId": "downtown-salem-transit-center",
+          "stationName": "Downtown Salem Transit Center"
+        },
+        {
+          "agencyId": "wilsonville-smart",
+          "stationId": "salem-downtown",
+          "stationName": "Salem Downtown"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Salem (Chemeketa & Liberty)",
+          "feedStopIds": ["f6efd76d-14a3-4db6-85aa-446716adf2c8"]
+        }
+      ]
+    },
+    {
+      "id": "cherriots-wilsonville-smart-wilsonvilletransitcenter",
+      "endpoints": [
+        {
+          "agencyId": "cherriots",
+          "stationId": "wilsonville-transit-center",
+          "stationName": "Wilsonville Transit Center"
+        },
+        {
+          "agencyId": "wilsonville-smart",
+          "stationId": "wilsonville-transit-center",
+          "stationName": "Wilsonville Transit Center"
+        }
+      ]
+    },
+    {
+      "id": "cherriots-wilsonville-smart-woodburntransitcenter",
+      "endpoints": [
+        {
+          "agencyId": "cherriots",
+          "stationId": "woodburn-transit-center",
+          "stationName": "Woodburn Transit Center"
+        },
+        {
+          "agencyId": "wilsonville-smart",
+          "stationId": "woodburn-transit-center",
+          "stationName": "Woodburn Transit Center"
+        }
+      ]
+    },
+    {
+      "id": "amtrak-cherriots-salem",
+      "endpoints": [
+        {
+          "agencyId": "cherriots",
+          "stationId": "salem-amtrak",
+          "stationName": "Salem Amtrak"
+        },
+        {
+          "agencyId": "amtrak",
+          "stationName": "Salem",
+          "feedStopIds": ["SLM"]
         }
       ]
     }
