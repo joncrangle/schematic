@@ -1,0 +1,753 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "7007",
+      "name": "10X Clackamas",
+      "color": "#F0047C",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 660,
+          "y": 200
+        },
+        {
+          "x": 1020,
+          "y": 200
+        },
+        {
+          "x": 1100,
+          "y": 120
+        },
+        {
+          "x": 1200,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "5319",
+      "name": "6 Argyle Square",
+      "color": "#00A5D9",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 480,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "5312",
+      "name": "2X Tualatin",
+      "color": "#880011",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 720,
+          "y": 500
+        },
+        {
+          "x": 840,
+          "y": 620
+        },
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 740,
+          "y": 260
+        },
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 600,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "6937",
+      "name": "12X Woodburn",
+      "color": "#565A5C",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 520,
+          "y": 880
+        },
+        {
+          "x": 440,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "5317",
+      "name": "3X Canby",
+      "color": "#6E267B",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 800
+        },
+        {
+          "x": 880,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "5316",
+      "name": "1X Salem",
+      "color": "#F99D28",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 360,
+          "y": 860
+        },
+        {
+          "x": 360,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "6602",
+      "name": "7 Villebois",
+      "color": "#EDCC2F",
+      "points": [
+        {
+          "x": 360,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 840,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "5313",
+      "name": "4 Wilsonville Road",
+      "color": "#3C8A2E",
+      "points": [
+        {
+          "x": 360,
+          "y": 620
+        },
+        {
+          "x": 480,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 920,
+          "y": 620
+        },
+        {
+          "x": 1000,
+          "y": 540
+        },
+        {
+          "x": 1000,
+          "y": 440
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "wilsonville-transit-center",
+      "name": "Wilsonville Transit Center",
+      "x": 600,
+      "y": 500,
+      "lines": ["5316", "5312", "5317", "5313", "5319", "6602", "7007", "6937"],
+      "label": {
+        "x": 570,
+        "y": 460,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "argyle-square",
+      "name": "Argyle Square",
+      "x": 600,
+      "y": 260,
+      "lines": ["5312", "5319", "7007"],
+      "label": {
+        "x": 572,
+        "y": 268,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tualatin-park-and-ride",
+      "name": "Tualatin Park & Ride",
+      "x": 600,
+      "y": 100,
+      "lines": ["5312"],
+      "label": {
+        "x": 625,
+        "y": 105,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "salinan-black-tortoise",
+      "name": "Salinan & Black Tortoise",
+      "x": 480,
+      "y": 140,
+      "lines": ["5319"],
+      "label": {
+        "x": 455,
+        "y": 130,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-linn",
+      "name": "West Linn",
+      "x": 820,
+      "y": 200,
+      "lines": ["7007"],
+      "label": {
+        "x": 820,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oregon-city-shopping-center",
+      "name": "Oregon City",
+      "x": 970,
+      "y": 200,
+      "lines": ["7007"],
+      "label": {
+        "x": 970,
+        "y": 232,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clackamas-town-center",
+      "name": "Clackamas Town Center",
+      "x": 1200,
+      "y": 120,
+      "lines": ["7007"],
+      "label": {
+        "x": 1200,
+        "y": 88,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "graham-oaks",
+      "name": "Graham Oaks",
+      "x": 360,
+      "y": 620,
+      "lines": ["5313"],
+      "label": {
+        "x": 360,
+        "y": 652,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "villebois",
+      "name": "Villebois",
+      "x": 360,
+      "y": 500,
+      "lines": ["6602"],
+      "label": {
+        "x": 360,
+        "y": 470,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "old-town-square",
+      "name": "Old Town Square",
+      "x": 720,
+      "y": 620,
+      "lines": ["6602", "5313"],
+      "label": {
+        "x": 720,
+        "y": 654,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilsonville-town-center",
+      "name": "Town Center",
+      "x": 840,
+      "y": 620,
+      "lines": ["5312", "6602", "5313"],
+      "label": {
+        "x": 840,
+        "y": 654,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meridian-creek",
+      "name": "Meridian Creek School",
+      "x": 1000,
+      "y": 440,
+      "lines": ["5313"],
+      "label": {
+        "x": 1000,
+        "y": 408,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "salem-downtown",
+      "name": "Salem Downtown",
+      "x": 360,
+      "y": 960,
+      "lines": ["5316"],
+      "label": {
+        "x": 388,
+        "y": 965,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodburn-transit-center",
+      "name": "Woodburn Transit Center",
+      "x": 600,
+      "y": 800,
+      "lines": ["6937"],
+      "label": {
+        "x": 572,
+        "y": 808,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "amazon-woodburn",
+      "name": "Amazon Woodburn",
+      "x": 440,
+      "y": 880,
+      "lines": ["6937"],
+      "label": {
+        "x": 440,
+        "y": 850,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "canby-transit-center",
+      "name": "Canby Transit Center",
+      "x": 880,
+      "y": 800,
+      "lines": ["5317"],
+      "label": {
+        "x": 880,
+        "y": 832,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "7007": [
+      "wilsonville-transit-center",
+      "argyle-square",
+      "west-linn",
+      "oregon-city-shopping-center",
+      "clackamas-town-center"
+    ],
+    "5319": ["wilsonville-transit-center", "argyle-square", "salinan-black-tortoise"],
+    "5312": [
+      "wilsonville-transit-center",
+      "wilsonville-town-center",
+      "argyle-square",
+      "tualatin-park-and-ride"
+    ],
+    "6937": ["wilsonville-transit-center", "woodburn-transit-center", "amazon-woodburn"],
+    "5317": ["wilsonville-transit-center", "canby-transit-center"],
+    "5316": ["wilsonville-transit-center", "salem-downtown"],
+    "6602": [
+      "villebois",
+      "wilsonville-transit-center",
+      "old-town-square",
+      "wilsonville-town-center"
+    ],
+    "5313": [
+      "graham-oaks",
+      "wilsonville-transit-center",
+      "old-town-square",
+      "wilsonville-town-center",
+      "meridian-creek"
+    ]
+  },
+  "stationAliases": {
+    "id:11743149": "wilsonville-transit-center",
+    "id:11747313": "wilsonville-transit-center",
+    "id:11747503": "wilsonville-transit-center",
+    "id:12521201": "wilsonville-transit-center",
+    "id:6606598": "wilsonville-transit-center",
+    "id:6616496": "wilsonville-transit-center",
+    "id:6617306": "wilsonville-transit-center",
+    "id:6617314": "wilsonville-transit-center",
+    "id:6617381": "wilsonville-transit-center",
+    "id:6617762": "wilsonville-transit-center",
+    "id:6617841": "wilsonville-transit-center",
+    "id:6595925": "argyle-square",
+    "id:6595381": "argyle-square",
+    "id:6595924": "argyle-square",
+    "id:6595382": "argyle-square",
+    "id:6595380": "tualatin-park-and-ride",
+    "id:12426806": "salinan-black-tortoise",
+    "id:11867316": "west-linn",
+    "id:11867317": "oregon-city-shopping-center",
+    "id:11867318": "clackamas-town-center",
+    "id:12066282": "clackamas-town-center",
+    "id:6596318": "graham-oaks",
+    "id:6597046": "villebois",
+    "id:6596326": "old-town-square",
+    "id:6596327": "old-town-square",
+    "id:6596328": "old-town-square",
+    "id:6597052": "old-town-square",
+    "id:12517964": "old-town-square",
+    "id:12517970": "old-town-square",
+    "id:6597053": "wilsonville-town-center",
+    "id:6599405": "wilsonville-town-center",
+    "id:6597054": "wilsonville-town-center",
+    "id:6599404": "wilsonville-town-center",
+    "id:6596336": "meridian-creek",
+    "id:6597472": "salem-downtown",
+    "id:11598367": "woodburn-transit-center",
+    "id:11598205": "amazon-woodburn",
+    "id:6600645": "canby-transit-center"
+  },
+  "badges": [
+    {
+      "line": "7007",
+      "num": "10X",
+      "x": 720,
+      "y": 168,
+      "color": "#F0047C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5319",
+      "num": "6",
+      "x": 510,
+      "y": 210,
+      "color": "#00A5D9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5312",
+      "num": "2X",
+      "x": 875,
+      "y": 450,
+      "color": "#880011",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6937",
+      "num": "12X",
+      "x": 592,
+      "y": 858,
+      "color": "#565A5C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5317",
+      "num": "3X",
+      "x": 780,
+      "y": 834,
+      "color": "#6E267B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5316",
+      "num": "1X",
+      "x": 326,
+      "y": 900,
+      "color": "#F99D28",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6602",
+      "num": "7",
+      "x": 420,
+      "y": 532,
+      "color": "#EDCC2F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5313",
+      "num": "4",
+      "x": 1034,
+      "y": 490,
+      "color": "#3C8A2E",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 200,
+      "maxX": 1300,
+      "minY": 50,
+      "maxY": 1010
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -123.035,
+    "refLonEast": -122.568,
+    "refXWest": 360,
+    "refXEast": 1200,
+    "refLatNorth": 45.437,
+    "refLatSouth": 44.941,
+    "refYNorth": 120,
+    "refYSouth": 960
+  },
+  "stationIndex": [
+    {
+      "id": "11598205",
+      "schematicId": "amazon-woodburn",
+      "name": "Amazon Woodburn",
+      "lat": 45.143251,
+      "lon": -122.896278,
+      "lines": ["6937"],
+      "platformIds": ["11598205"],
+      "departureRouteIds": ["6937"]
+    },
+    {
+      "id": "argyle-square",
+      "schematicId": "argyle-square",
+      "name": "Argyle Square",
+      "lat": 45.335411,
+      "lon": -122.763624,
+      "lines": ["5312", "5319", "7007"],
+      "platformIds": ["6595381", "6595382", "6595924", "6595925"],
+      "departureRouteIds": ["5312", "5318", "5319", "7007"]
+    },
+    {
+      "id": "6600645",
+      "schematicId": "canby-transit-center",
+      "name": "Canby Transit Center",
+      "lat": 45.263202,
+      "lon": -122.691596,
+      "lines": ["5317"],
+      "platformIds": ["6600645"],
+      "departureRouteIds": ["5317"]
+    },
+    {
+      "id": "clackamas-town-center",
+      "schematicId": "clackamas-town-center",
+      "name": "Clackamas Town Center",
+      "lat": 45.43554,
+      "lon": -122.56816,
+      "lines": ["7007"],
+      "platformIds": ["11867318", "12066282"],
+      "departureRouteIds": ["7007"]
+    },
+    {
+      "id": "6596318",
+      "schematicId": "graham-oaks",
+      "name": "Graham Oaks",
+      "lat": 45.297056,
+      "lon": -122.798218,
+      "lines": ["5313"],
+      "platformIds": ["6596318"],
+      "departureRouteIds": ["5313"]
+    },
+    {
+      "id": "6596336",
+      "schematicId": "meridian-creek",
+      "name": "Meridian Creek School",
+      "lat": 45.315529,
+      "lon": -122.740066,
+      "lines": ["5313"],
+      "platformIds": ["6596336"],
+      "departureRouteIds": ["5313"]
+    },
+    {
+      "id": "old-town-square",
+      "schematicId": "old-town-square",
+      "name": "Old Town Square",
+      "lat": 45.301443,
+      "lon": -122.773346,
+      "lines": ["5313", "6602"],
+      "platformIds": ["12517964", "12517970", "6596326", "6596327", "6596328", "6597052"],
+      "departureRouteIds": ["5313", "6602"]
+    },
+    {
+      "id": "11867317",
+      "schematicId": "oregon-city-shopping-center",
+      "name": "Oregon City",
+      "lat": 45.368806,
+      "lon": -122.600913,
+      "lines": ["7007"],
+      "platformIds": ["11867317"],
+      "departureRouteIds": ["7007"]
+    },
+    {
+      "id": "6597472",
+      "schematicId": "salem-downtown",
+      "name": "Salem Downtown",
+      "lat": 44.941193,
+      "lon": -123.03502,
+      "lines": ["5316"],
+      "platformIds": ["6597472"],
+      "departureRouteIds": ["5316"]
+    },
+    {
+      "id": "12426806",
+      "schematicId": "salinan-black-tortoise",
+      "name": "Salinan & Black Tortoise",
+      "lat": 45.348807,
+      "lon": -122.773657,
+      "lines": ["5319"],
+      "platformIds": ["12426806"],
+      "departureRouteIds": ["5319"]
+    },
+    {
+      "id": "wilsonville-town-center",
+      "schematicId": "wilsonville-town-center",
+      "name": "Town Center",
+      "lat": 45.302766,
+      "lon": -122.76542,
+      "lines": ["5312", "5313", "6602"],
+      "platformIds": ["6597053", "6597054", "6599404", "6599405"],
+      "departureRouteIds": ["5312", "5313", "6602"]
+    },
+    {
+      "id": "6595380",
+      "schematicId": "tualatin-park-and-ride",
+      "name": "Tualatin Park & Ride",
+      "lat": 45.394565,
+      "lon": -122.748773,
+      "lines": ["5312"],
+      "platformIds": ["6595380"],
+      "departureRouteIds": ["5312"]
+    },
+    {
+      "id": "6597046",
+      "schematicId": "villebois",
+      "name": "Villebois",
+      "lat": 45.310357,
+      "lon": -122.797301,
+      "lines": ["6602"],
+      "platformIds": ["6597046"],
+      "departureRouteIds": ["6602"]
+    },
+    {
+      "id": "11867316",
+      "schematicId": "west-linn",
+      "name": "West Linn",
+      "lat": 45.34607,
+      "lon": -122.650906,
+      "lines": ["7007"],
+      "platformIds": ["11867316"],
+      "departureRouteIds": ["7007"]
+    },
+    {
+      "id": "wilsonville-transit-center",
+      "schematicId": "wilsonville-transit-center",
+      "name": "Wilsonville Transit Center",
+      "lat": 45.310929,
+      "lon": -122.776437,
+      "lines": ["5312", "5313", "5316", "5317", "5319", "6602", "6937", "7007"],
+      "platformIds": [
+        "11743149",
+        "11747313",
+        "11747503",
+        "12521201",
+        "6606598",
+        "6616496",
+        "6617306",
+        "6617314",
+        "6617381",
+        "6617762",
+        "6617841"
+      ],
+      "departureRouteIds": ["5312", "5313", "5316", "5317", "5318", "5319", "6602", "6937", "7007"]
+    },
+    {
+      "id": "11598367",
+      "schematicId": "woodburn-transit-center",
+      "name": "Woodburn Transit Center",
+      "lat": 45.151614,
+      "lon": -122.877038,
+      "lines": ["6937"],
+      "platformIds": ["11598367"],
+      "departureRouteIds": ["6937"]
+    }
+  ]
+}
