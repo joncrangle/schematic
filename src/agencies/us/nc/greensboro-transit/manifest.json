@@ -1,0 +1,215 @@
+{
+  "id": "greensboro-transit",
+  "name": "Greensboro Transit Agency",
+  "shortName": "GTA",
+  "serviceArea": "Greensboro, North Carolina",
+  "brandColor": "#00549A",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 35.995,
+      "maxLat": 36.15,
+      "minLon": -79.921,
+      "maxLon": -79.723
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "J. Douglas Galyon Depot",
+      "lat": 36.07,
+      "lon": -79.7882
+    },
+    {
+      "name": "Guilford College",
+      "lat": 36.0644,
+      "lon": -79.906
+    },
+    {
+      "name": "Pyramid Village",
+      "lat": 36.1087,
+      "lon": -79.7556
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Greensboro Transit Agency, data via GMV Syncromatics",
+    "url": "https://www.greensboro-nc.gov/departments/transit",
+    "license": "Published by the Greensboro Transit Agency through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["6349", "5922", "5920", "5906", "5919", "5925"],
+  "routeShortNames": {
+    "5906": "2",
+    "5910": "3",
+    "5913": "4",
+    "5914": "5",
+    "5916": "6",
+    "5918": "7",
+    "5919": "8",
+    "5920": "9",
+    "5922": "11",
+    "5924": "13",
+    "5925": "12",
+    "5927": "12A",
+    "5934": "17",
+    "5935": "14",
+    "5936": "15",
+    "6084": "HT",
+    "6349": "1"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Greensboro Transit Agency GTFS",
+        "url": "https://trackmygta.com/gtfs",
+        "cacheFileName": "greensboro-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00549A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://trackmygta.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://trackmygta.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://trackmygta.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "3", "4", "6", "8", "9", "11", "12"],
+    "routeLineMap": {
+      "6349": "1",
+      "5910": "3",
+      "5913": "4",
+      "5916": "6",
+      "5919": "8",
+      "5920": "9",
+      "5922": "11",
+      "5925": "12"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

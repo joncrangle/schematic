@@ -823,6 +823,17 @@
       },
       "tripBuckets": 2
     },
+    "greensboro-transit": {
+      "sourceHash": "5fd3ba3b44cec26c516bb65d5d3c312101d8ea6d8ecc35e289b2ac397468e8cc",
+      "generation": "b5e1a7b9ad59ec045cda59d3c294a3abd112727339e21db98a44c503df007527",
+      "trips": {
+        "0": {
+          "hash": "819164697d37294c38af4679bd2d3b9656fae4d908e1fe722575789ac5edae0e",
+          "bytes": 13229
+        }
+      },
+      "tripBuckets": 1
+    },
     "grt": {
       "sourceHash": "65cf47eb9b7e00ff70a9a3d288f6a90a61c82ffef5002e6c171a10ea15927ee6",
       "generation": "ba6cbf1e3304a4e45e47d72b2971219e12b2c5a36ed6842f5cba22ef82f1e0d2",

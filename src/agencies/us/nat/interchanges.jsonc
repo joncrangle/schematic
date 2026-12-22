@@ -506,6 +506,47 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-greensboro-transit-galyon-depot",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Greensboro",
+        "feedStopIds": [
+          "GRO"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Greensboro Bus Stop",
+        "feedStopIds": [
+          "8c26f6e8-2d31-4d46-adcc-da2cd3d01893"
+        ]
+      },
+      {
+        "agencyId": "greensboro-transit",
+        "stationName": "J. Douglas Galyon Depot",
+        "stationId": "depot",
+        "feedStopIds": [
+          "8654938",
+          "8655580",
+          "8655581",
+          "8656074",
+          "8656257",
+          "8656258",
+          "8657182",
+          "8660788",
+          "8660789",
+          "8660790",
+          "8660791",
+          "8660792",
+          "8660794",
+          "8662373",
+          "8662374"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-groverbeachamtrak",
     "endpoints": [
       {
