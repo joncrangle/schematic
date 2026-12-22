@@ -21,6 +21,21 @@
   ],
   "hubs": [
     {
+      "id": "flixbus-us-meva-robert-b-kennedy-transfer-center",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Robert B Kennedy Bus Transfer Center (Lowell, MA)",
+          "feedStopIds": ["9b6afeb0-3ecb-11ea-8017-02437075395e"]
+        },
+        {
+          "agencyId": "meva",
+          "stationId": "lowell-transit",
+          "stationName": "Kennedy Transfer Center, Lowell"
+        }
+      ]
+    },
+    {
       "id": "amtrak-dash-alexandria-vre-alexandria",
       "endpoints": [
         { "agencyId": "amtrak", "stationName": "Alexandria", "feedStopIds": ["ALX"] },
@@ -1022,6 +1037,7 @@
     }
   ],
   "isolated": [
+    { "agencyId": "amtrak", "stationName": "Haverhill Amtrak", "feedStopIds": ["HHL"] },
     { "agencyId": "amtrak", "stationName": "La Crosse" },
     {
       "agencyId": "monterey-salinas-transit",
