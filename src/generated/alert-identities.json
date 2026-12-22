@@ -407,26 +407,11 @@
     },
     "cherriots": {
       "sourceHash": "fa659b84de9cc7f5ce08d7e6b9c36692de06469f365f9bd74250c51d37534f9e",
-      "generation": "c7868d36227c7c217bfb2936a46f2ffe6e07473d05188d1803b1360999c140c3",
-      "trips": {
-        "0": {
-          "hash": "01692d608d8b741683eaf78cde35c1fb52a5e2f073ee975e21112dbdfc21666f",
-          "bytes": 50569
-        },
-        "1": {
-          "hash": "89f68b6cc156bfeae2ddcf963eff14f0c8257c2cc8554438943624a82e99c31a",
-          "bytes": 50837
-        },
-        "2": {
-          "hash": "e3f05c8eeab982f54b18e6d9e32273ec13f5f81bbc72d8fca4a83e87690fc7cd",
-          "bytes": 47348
-        },
-        "3": {
-          "hash": "f11afb819967494e47f43a504b55614bb5cf0af6462ce0377abf8b19263f5acf",
-          "bytes": 47176
-        }
-      },
-      "tripBuckets": 4
+      "generation": "9154dd099453cde95739d9a37013154d832476163bec4e169d802f192a0c3b97",
+      "scope": {
+        "hash": "aa8693bee5eab87f72d2545c80bd4425e0ca0d5cd1f3501d183877dec7f0a52a",
+        "bytes": 12445
+      }
     },
     "cities-area-transit": {
       "sourceHash": "55f215acbb570b27fe0b2666d2afdc08e56e0998209f3ad5a1d3bda22928f911",
