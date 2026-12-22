@@ -53,12 +53,6 @@
       "maxLat": 37.96,
       "minLon": -122.36,
       "maxLon": -122.28
-    },
-    {
-      "minLat": 37.74,
-      "maxLat": 37.86,
-      "minLon": -122.47,
-      "maxLon": -122.35
     }
   ],
   "modes": ["bus"],
