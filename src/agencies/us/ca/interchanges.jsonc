@@ -2393,5 +2393,39 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "sunline-transit-victor-valley-transit-calstatesanbernardino",
+    "endpoints": [
+      {
+        "agencyId": "sunline-transit",
+        "stationName": "Cal State San Bernardino",
+        "feedStopIds": [
+          "11130191"
+        ]
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "Cal State San Bernardino",
+        "stationId": "csusb"
+      }
+    ]
+  },
+  {
+    "id": "sunline-transit-victor-valley-transit-sanbernardinotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "sunline-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "san-bernardino"
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "SB Transit Center",
+        "feedStopIds": [
+          "3123082"
+        ]
+      }
+    ]
   }
 ]
