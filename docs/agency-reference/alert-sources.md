@@ -298,12 +298,15 @@ leaves out:
 
 `Header` is the title and `Message` the body, with any `URL` appended. `Effect`
 carries the GTFS-RT effect number. `Routes` holds InfoPoint route IDs, which
-must be the static feed's route IDs: before declaring the source, compare
-`rest/Routes/GetVisibleRoutes` with `routes.txt`. Seeding publishes the scope
+must be the agency's static route IDs or keys of its
+`alertInterpretation.routeLineMap`, as when `routeIdField` makes public numbers
+canonical: before declaring the source, compare `rest/Routes/GetVisibleRoutes`
+with `routes.txt`. An ID that is one static route and maps to another names both.
+Seeding publishes the scope
 identity artifact the mapping reads.
 
-A message with no routes is systemwide, and so is one naming any route the
-static feed lacks. If the static routes can't be read, every routed message is
+A message with no routes is systemwide, and so is one naming any route that
+neither the static feed nor the map resolves. If the static routes can't be read, every routed message is
 systemwide until a read that has them. Wording never narrows a notice to a route
 or station.
 
@@ -322,7 +325,7 @@ matching manifest rule, such as one for `DETOUR`, replaces that reading. Also
 declare a [`raisesOnly`](#interpretation) severe rule for service-loss wording.
 
 The daemon parser of the same name requires `timeZone` and `routeIds`, the
-static route IDs. It serves generic notices with `expires_at`, so a manifest
+static route IDs, and accepts the same `routeLineMap`. It serves generic notices with `expires_at`, so a manifest
 reads its relay with `generic-alert-feed`.
 
 ## WordPress service changes

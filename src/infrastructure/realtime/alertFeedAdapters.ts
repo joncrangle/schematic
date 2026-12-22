@@ -129,6 +129,7 @@ export interface AlertFeedContext {
   readonly excludedRouteIds?: readonly string[];
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly identityGeneration?: string;
+  readonly routeLineMap?: Readonly<Record<string, string>>;
   readonly sourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScope;
   readonly agencyId: string;
   readonly locale?: UiLocale;
@@ -715,7 +716,11 @@ const jsonAdapter = (
           const payload: unknown = yield* Effect.try(() => JSON.parse(decodeAlertText(bytes)));
           const routeIds = yield* staticRouteIds(ctx);
           const notices = yield* Effect.try(() =>
-            normalizeInfoPointPublicMessages(payload, { timeZone: ctx.timeZone, routeIds }),
+            normalizeInfoPointPublicMessages(payload, {
+              timeZone: ctx.timeZone,
+              routeIds,
+              routeLineMap: ctx.routeLineMap,
+            }),
           );
           const feed = yield* decodeGenericJsonAlertFeed(notices.alerts, ctx.now(), {
             language: source.language ?? ctx.agencyLocale ?? ctx.locale,

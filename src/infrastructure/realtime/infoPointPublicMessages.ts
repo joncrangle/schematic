@@ -24,6 +24,8 @@ export interface InfoPointNoticeOptions {
   readonly timeZone: string;
   /** The agency's static route IDs, or undefined when they can't be read. */
   readonly routeIds: ReadonlySet<string> | undefined;
+  /** Canonical routes by InfoPoint route ID, for agencies whose own IDs are public numbers. */
+  readonly routeLineMap?: Readonly<Record<string, string>>;
 }
 
 /**
@@ -64,17 +66,24 @@ function routeToken(value: unknown): string | undefined {
 
 /**
  * Every listed route, or undefined for the whole system: a message listing none,
- * or any route the static feed lacks, is never narrowed to the rest.
+ * or any route the static feed lacks, is never narrowed to the rest. An ID naming
+ * one static route and mapped to another keeps both.
  */
 function mappedRoutes(
   listed: Message["Routes"],
-  known: ReadonlySet<string> | undefined,
+  { routeIds: known, routeLineMap = {} }: InfoPointNoticeOptions,
 ): string[] | undefined {
   if (!listed?.length || !known) return undefined;
-  const routes = listed.map(routeToken);
-  return routes.every((route): route is string => route !== undefined && known.has(route))
-    ? [...new Set(routes)]
-    : undefined;
+  const routes = new Set<string>();
+  for (const value of listed) {
+    const token = routeToken(value);
+    if (token === undefined) return undefined;
+    const mapped = Object.hasOwn(routeLineMap, token) ? [routeLineMap[token]!] : [];
+    const named = [token, ...mapped].filter((route) => known.has(route));
+    if (!named.length) return undefined;
+    for (const route of named) routes.add(route);
+  }
+  return [...routes];
 }
 
 /**
@@ -104,7 +113,7 @@ export function normalizeInfoPointPublicMessages(
     const detail = body && stripHtml(body) !== stripHtml(title) ? body : "";
     const description = [detail, message.URL?.trim()].filter(Boolean).join("\n\n");
     const { start, end } = period(message, options.timeZone);
-    const routes = mappedRoutes(message.Routes, options.routeIds);
+    const routes = mappedRoutes(message.Routes, options);
     return {
       id: count > 1 ? `${identity}#${count}` : identity,
       title,

@@ -616,6 +616,7 @@ function alertFeedContext(
     getRoutesForTrips: options.getRoutesForTrips,
     getSourceAgencyScope: options.getSourceAgencyScope,
     identityGeneration: options.identityGeneration,
+    routeLineMap: options.manifest?.alertInterpretation?.routeLineMap,
     sourceAgencyIds: options.sourceAgencyIds,
     includedRouteIds: options.includedRouteIds,
     excludedRouteIds: options.excludedRouteIds,
