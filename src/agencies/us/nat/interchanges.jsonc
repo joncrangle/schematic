@@ -1674,23 +1674,6 @@
     ]
   },
   {
-    "id": "amtrak-metro-north-bridgeportamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Bridgeport Amtrak Station",
-        "feedStopIds": [
-          "BRP"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "Bridgeport",
-        "stationId": "bridgeport"
-      }
-    ]
-  },
-  {
     "id": "amtrak-metro-north-newhaven",
     "endpoints": [
       {
@@ -1753,6 +1736,30 @@
         "agencyId": "metro-north",
         "stationName": "New Rochelle",
         "stationId": "new-rochelle"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-metro-north-norwalk-transit-district-bridgeport-station",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Bridgeport Amtrak Station",
+        "feedStopIds": [
+          "BRP"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Bridgeport",
+        "stationId": "bridgeport"
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "John St @ Broad St",
+        "feedStopIds": [
+          "269"
+        ]
       }
     ]
   },
@@ -2821,6 +2828,23 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "flixbus-us-norwalk-transit-district-bridgeport-gbt",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Bridgeport Bus Stop",
+        "feedStopIds": [
+          "761d4d0e-24a5-4c13-ad06-48f981b9b086"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Bridgeport GBT",
+        "stationId": "bridgeport"
+      }
+    ]
   },
   {
     "id": "flixbus-us-palm-tran-port-st-lucie-park-and-ride",

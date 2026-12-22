@@ -46,6 +46,37 @@
       ]
     },
     {
+      "id": "amtrak-metro-north-norwalk-transit-district-bridgeport-station",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Bridgeport Amtrak Station",
+          "feedStopIds": ["BRP"]
+        },
+        { "agencyId": "metro-north", "stationId": "bridgeport", "stationName": "Bridgeport" },
+        {
+          "agencyId": "norwalk-transit-district",
+          "stationName": "John St @ Broad St",
+          "feedStopIds": ["269"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-norwalk-transit-district-bridgeport-gbt",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Bridgeport Bus Stop",
+          "feedStopIds": ["761d4d0e-24a5-4c13-ad06-48f981b9b086"]
+        },
+        {
+          "agencyId": "norwalk-transit-district",
+          "stationId": "bridgeport",
+          "stationName": "Bridgeport GBT"
+        }
+      ]
+    },
+    {
       "id": "flixbus-us-goraleigh-raleigh-bus-station",
       "endpoints": [
         {

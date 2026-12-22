@@ -288,6 +288,7 @@ export const en = {
   Florida: "Florida",
   Texas: "Texas",
   Georgia: "Georgia",
+  Connecticut: "Connecticut",
   Minnesota: "Minnesota",
   Wisconsin: "Wisconsin",
   Illinois: "Illinois",
