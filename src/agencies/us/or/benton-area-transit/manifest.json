@@ -1,0 +1,210 @@
+{
+  "id": "benton-area-transit",
+  "name": "Benton Area Transit",
+  "shortName": "BAT",
+  "serviceArea": "Benton County, Oregon, and Coast to Valley service to Newport and Albany",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 44.535,
+      "maxLat": 44.565,
+      "minLon": -123.33,
+      "maxLon": -123.19
+    },
+    {
+      "minLat": 44.5652,
+      "maxLat": 44.685,
+      "minLon": -123.33,
+      "maxLon": -123.19
+    },
+    {
+      "minLat": 44.565,
+      "maxLat": 44.5652,
+      "minLon": -123.33,
+      "maxLon": -123.2736
+    },
+    {
+      "minLat": 44.565,
+      "maxLat": 44.5652,
+      "minLon": -123.2734,
+      "maxLon": -123.19
+    },
+    {
+      "minLat": 44.6,
+      "maxLat": 44.63044,
+      "minLon": -123.19,
+      "maxLon": -123.09
+    },
+    {
+      "minLat": 44.63049,
+      "maxLat": 44.65,
+      "minLon": -123.19,
+      "maxLon": -123.09
+    },
+    {
+      "minLat": 44.63044,
+      "maxLat": 44.63049,
+      "minLon": -123.19,
+      "maxLon": -123.10279
+    },
+    {
+      "minLat": 44.63044,
+      "maxLat": 44.63049,
+      "minLon": -123.10275,
+      "maxLon": -123.09
+    },
+    {
+      "minLat": 44.53,
+      "maxLat": 44.68,
+      "minLon": -124.07,
+      "maxLon": -123.33
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Corvallis Downtown Transit Center",
+      "lat": 44.565,
+      "lon": -123.264
+    },
+    {
+      "name": "Adair City Hall",
+      "lat": 44.67,
+      "lon": -123.222
+    }
+  ],
+  "popularSurfaceRoutes": ["844", "845"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Benton Area Transit (Benton County, Oregon); Trillium Solutions, Inc.; live data via Swiftly",
+    "url": "https://bat.bentoncountyor.gov/",
+    "license": "No explicit licence or reuse terms were found for this operator's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "844": "99X",
+    "845": "C2V"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Benton Area Transit GTFS",
+        "url": "https://oregon-gtfs.trilliumtransit.com/gtfs_data/benton-or-us/benton-or-us.zip",
+        "cacheFileName": "benton-area-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/ocwcog-benton",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/benton-or-us/service_alerts.proto",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://bat.bentoncountyor.gov/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".lsvr-alert-message"
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["844", "845"],
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (bus |train |transit )?service\\b",
+            "\\b(service|services|transit|buses|trains|routes?)\\b[^.]{0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(closed|suspended|cancell?ed|not (running|operating))\\b",
+            "\\b(service|services|buses|trains|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\breduced (holiday )?(schedule|service)\\b",
+            "\\b(weekend|saturday|sunday|holiday|modified) (service|schedule)\\b",
+            "\\bno longer (serv\\w+|run|runs|stop|stops)\\b",
+            "\\bservices? (will )?ends?\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moving|moved|(not|be) (be )?serv\\w+)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b",
+            "\\binclement weather\\b",
+            "\\bpilot modifications\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "viewBoxWidth": 1340,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "845",
+      "name": "Coast to Valley Express",
+      "color": "#24aeed",
+      "points": [
+        {
+          "x": 160,
+          "y": 880
+        },
+        {
+          "x": 240,
+          "y": 800
+        },
+        {
+          "x": 900,
+          "y": 800
+        },
+        {
+          "x": 1100,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "844",
+      "name": "99 Express",
+      "color": "#24aeed",
+      "points": [
+        {
+          "x": 900,
+          "y": 800
+        },
+        {
+          "x": 900,
+          "y": 620
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "south-beach-hatfield-msc",
+      "name": "South Beach Hatfield MSC",
+      "x": 160,
+      "y": 880,
+      "lines": ["845"],
+      "label": {
+        "x": 160,
+        "y": 916,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "newport-city-hall",
+      "name": "Newport City Hall",
+      "x": 240,
+      "y": 800,
+      "lines": ["845"],
+      "label": {
+        "x": 240,
+        "y": 742,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "toledo-park-ride",
+      "name": "Toledo Park & Ride",
+      "x": 380,
+      "y": 800,
+      "lines": ["845"],
+      "label": {
+        "x": 380,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eddyville-junction",
+      "name": "Eddyville Junction",
+      "x": 520,
+      "y": 800,
+      "lines": ["845"],
+      "label": {
+        "x": 520,
+        "y": 766,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "philomath",
+      "name": "Philomath",
+      "x": 660,
+      "y": 800,
+      "lines": ["845"],
+      "label": {
+        "x": 660,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "osu-mcnary-hall",
+      "name": "OSU McNary Hall",
+      "x": 790,
+      "y": 800,
+      "lines": ["845"],
+      "label": {
+        "x": 790,
+        "y": 766,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "corvallis-downtown-transit-center",
+      "name": "Corvallis Transit Center",
+      "x": 900,
+      "y": 800,
+      "lines": ["845", "844"],
+      "label": {
+        "x": 900,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "albany-amtrak-station",
+      "name": "Albany Amtrak Station",
+      "x": 1100,
+      "y": 600,
+      "lines": ["845"],
+      "label": {
+        "x": 1100,
+        "y": 540,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "circle-blvd",
+      "name": "Circle Blvd",
+      "x": 900,
+      "y": 660,
+      "lines": ["844"],
+      "label": {
+        "x": 875,
+        "y": 664,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "elliot-circle",
+      "name": "NE Elliot Circle",
+      "x": 960,
+      "y": 500,
+      "lines": ["844"],
+      "label": {
+        "x": 985,
+        "y": 504,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "adair-city-hall",
+      "name": "Adair City Hall",
+      "x": 960,
+      "y": 400,
+      "lines": ["844"],
+      "label": {
+        "x": 985,
+        "y": 404,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "adair-village",
+      "name": "Adair Village",
+      "x": 960,
+      "y": 300,
+      "lines": ["844"],
+      "label": {
+        "x": 985,
+        "y": 304,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "845": [
+      "south-beach-hatfield-msc",
+      "newport-city-hall",
+      "toledo-park-ride",
+      "eddyville-junction",
+      "philomath",
+      "osu-mcnary-hall",
+      "corvallis-downtown-transit-center",
+      "albany-amtrak-station"
+    ],
+    "844": [
+      "corvallis-downtown-transit-center",
+      "circle-blvd",
+      "elliot-circle",
+      "adair-city-hall",
+      "adair-village"
+    ]
+  },
+  "stationAliases": {
+    "id:27974": "south-beach-hatfield-msc",
+    "id:26320": "newport-city-hall",
+    "id:26319": "toledo-park-ride",
+    "id:26318": "eddyville-junction",
+    "id:26317": "philomath",
+    "id:26323": "philomath",
+    "id:3204054": "osu-mcnary-hall",
+    "id:26309": "corvallis-downtown-transit-center",
+    "id:26316": "albany-amtrak-station",
+    "id:26307": "circle-blvd",
+    "id:2662818": "circle-blvd",
+    "id:3879413": "elliot-circle",
+    "id:3879414": "elliot-circle",
+    "id:2335854": "adair-city-hall",
+    "id:26299": "adair-village"
+  },
+  "badges": [
+    {
+      "line": "845",
+      "num": "C2V",
+      "x": 590,
+      "y": 835,
+      "color": "#24aeed",
+      "textColor": "#000000"
+    },
+    {
+      "line": "844",
+      "num": "99X",
+      "x": 926,
+      "y": 450,
+      "color": "#24aeed",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 30,
+      "maxX": 1220,
+      "minY": 250,
+      "maxY": 960
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -124.054,
+    "refLonEast": -123.103,
+    "refXWest": 240,
+    "refXEast": 1100,
+    "refLatNorth": 44.678,
+    "refLatSouth": 44.54,
+    "refYNorth": 300,
+    "refYSouth": 800
+  },
+  "stationIndex": [
+    {
+      "id": "2335854",
+      "schematicId": "adair-city-hall",
+      "name": "Adair City Hall",
+      "lat": 44.670041700771,
+      "lon": -123.22197912338,
+      "lines": ["844"],
+      "platformIds": ["2335854"],
+      "departureRouteIds": ["844"]
+    },
+    {
+      "id": "26299",
+      "schematicId": "adair-village",
+      "name": "Adair Village",
+      "lat": 44.67836894234341,
+      "lon": -123.21580462046148,
+      "lines": ["844"],
+      "platformIds": ["26299"],
+      "departureRouteIds": ["844"]
+    },
+    {
+      "id": "26316",
+      "schematicId": "albany-amtrak-station",
+      "name": "Albany Amtrak Station",
+      "lat": 44.6302556139584,
+      "lon": -123.103168359946,
+      "lines": ["845"],
+      "platformIds": ["26316"],
+      "departureRouteIds": ["845"]
+    },
+    {
+      "id": "circle-blvd",
+      "schematicId": "circle-blvd",
+      "name": "Circle Blvd",
+      "lat": 44.588922,
+      "lon": -123.255249,
+      "lines": ["844"],
+      "platformIds": ["26307", "2662818"],
+      "departureRouteIds": ["844"]
+    },
+    {
+      "id": "26309",
+      "schematicId": "corvallis-downtown-transit-center",
+      "name": "Corvallis Transit Center",
+      "lat": 44.5650307034983,
+      "lon": -123.263863687534,
+      "lines": ["844", "845"],
+      "platformIds": ["26309"],
+      "departureRouteIds": ["844", "845"]
+    },
+    {
+      "id": "26318",
+      "schematicId": "eddyville-junction",
+      "name": "Eddyville Junction",
+      "lat": 44.6297682698911,
+      "lon": -123.768255514626,
+      "lines": ["845"],
+      "platformIds": ["26318"],
+      "departureRouteIds": ["845"]
+    },
+    {
+      "id": "elliot-circle",
+      "schematicId": "elliot-circle",
+      "name": "NE Elliot Circle",
+      "lat": 44.62165109848479,
+      "lon": -123.24022991458196,
+      "lines": ["844"],
+      "platformIds": ["3879413", "3879414"],
+      "departureRouteIds": ["844"]
+    },
+    {
+      "id": "26320",
+      "schematicId": "newport-city-hall",
+      "name": "Newport City Hall",
+      "lat": 44.6345386057053,
+      "lon": -124.05396483388,
+      "lines": ["845"],
+      "platformIds": ["26320"],
+      "departureRouteIds": ["845"]
+    },
+    {
+      "id": "3204054",
+      "schematicId": "osu-mcnary-hall",
+      "name": "OSU McNary Hall",
+      "lat": 44.564402200499,
+      "lon": -123.272729459081,
+      "lines": ["845"],
+      "platformIds": ["3204054"],
+      "departureRouteIds": ["845"]
+    },
+    {
+      "id": "philomath",
+      "schematicId": "philomath",
+      "name": "Philomath",
+      "lat": 44.540146,
+      "lon": -123.366028,
+      "lines": ["845"],
+      "platformIds": ["26317", "26323"],
+      "departureRouteIds": ["845"]
+    },
+    {
+      "id": "27974",
+      "schematicId": "south-beach-hatfield-msc",
+      "name": "South Beach Hatfield MSC",
+      "lat": 44.62350982191256,
+      "lon": -124.04546426382026,
+      "lines": ["845"],
+      "platformIds": ["27974"],
+      "departureRouteIds": ["845"]
+    },
+    {
+      "id": "26319",
+      "schematicId": "toledo-park-ride",
+      "name": "Toledo Park & Ride",
+      "lat": 44.6242614210574,
+      "lon": -123.939621244771,
+      "lines": ["845"],
+      "platformIds": ["26319"],
+      "departureRouteIds": ["845"]
+    }
+  ]
+}

@@ -38,6 +38,47 @@
     ]
   },
   {
+    "id": "amtrak-benton-area-transit-lincoln-county-transit-linn-shuttle-albanyamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Albany Amtrak Station",
+        "feedStopIds": [
+          "ALY"
+        ]
+      },
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Albany Amtrak Station",
+        "stationId": "albany-amtrak-station"
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Albany Amtrak Station",
+        "stationId": "albany-amtrak-station"
+      },
+      {
+        "agencyId": "linn-shuttle",
+        "stationName": "Albany Amtrak Station",
+        "stationId": "albany-amtrak-station"
+      }
+    ],
+    "badgeOffsets": {
+      "benton-area-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "lincoln-county-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "linn-shuttle": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "amtrak-caltrain-santaclaraamtrak",
     "endpoints": [
       {
@@ -1325,38 +1366,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "amtrak-lincoln-county-transit-linn-shuttle-albanyamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Albany Amtrak Station",
-        "feedStopIds": [
-          "ALY"
-        ]
-      },
-      {
-        "agencyId": "lincoln-county-transit",
-        "stationName": "Albany Amtrak Station",
-        "stationId": "albany-amtrak-station"
-      },
-      {
-        "agencyId": "linn-shuttle",
-        "stationName": "Albany Amtrak Station",
-        "stationId": "albany-amtrak-station"
-      }
-    ],
-    "badgeOffsets": {
-      "lincoln-county-transit": {
-        "dx": 0,
-        "dy": -28
-      },
-      "linn-shuttle": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
   },
   {
     "id": "amtrak-lynx-kissimmeeamtrak",
