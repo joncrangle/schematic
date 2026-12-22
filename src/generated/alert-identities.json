@@ -1442,6 +1442,17 @@
       },
       "tripBuckets": 1
     },
+    "metra-columbus": {
+      "sourceHash": "b06fc801931253d8e40b2040eb81853eb0154dfdf14a9dafbfb876c1981a5eb7",
+      "generation": "bb7fa3778b822ad7dc7260955574b3ebc962c8ef68821c9b4bb1b51d940ff64e",
+      "trips": {
+        "0": {
+          "hash": "d3ac29c4ea6c45f6bcf7dc3ba0ab081f4c7c062b5203e2dd6cc1463bdec0187e",
+          "bytes": 2270
+        }
+      },
+      "tripBuckets": 1
+    },
     "metrolink-tulsa": {
       "sourceHash": "f35800043e20ada00f1d4ab111111dd9494f5c2142be526300d95d908cdefec6",
       "generation": "de3a0a572bd6849e5c3202c04d340b4cac44b4f17907674daf6ecc0e132a409b",
