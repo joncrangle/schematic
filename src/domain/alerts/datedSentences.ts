@@ -73,7 +73,7 @@ function compile() {
   // Wider wording, where the words that name what stops are checked against the agency.
   const eitherDay = (joins: string) =>
     String.raw`(?:on )?${day(1)}(?:,? (?:${joins}) (?:on )?${day(2)})?`;
-  const reason = String.raw`(?:,? (?:for|to observe|in observance of|in recognition of|in honou?r of) (?:the )?(?:${HOLIDAY}|new year)(?: holiday)?|,? so (?:that )?(?:our|its|all) employees (?:(?!(?:except|but|unless|until|only)\b)[\p{L}'-]+ ?)+)?`;
+  const reason = String.raw`(?:,? (?:for|to observe|in observance of|in recognition of|in honou?r of) (?:the )?(?:${HOLIDAY}|new year)(?: (?:and|&) ${HOLIDAY})?(?: holidays?)?|,? so (?:that )?(?:our|its|all) employees (?:(?!(?:except|but|unless|until|only)\b)[\p{L}'-]+ ?)+)?`;
   const closure = (core: string, joins: string) => [
     new RegExp(`^${eitherDay(joins)},? (?<core>${core})${reason}$`, "iu"),
     new RegExp(`^(?<core>${core}),? ${eitherDay(joins)}${reason}$`, "iu"),

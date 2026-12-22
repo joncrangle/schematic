@@ -1328,6 +1328,18 @@ These run after decoding, for direct and daemon sources alike:
   spell out exactly the same days, as in "Dec. 24 & 25", and they must be within
   45 days of the notice's update. The closed day's own part may only say that
   nothing runs and that offices close.
+
+  Under a line such as "Note the following holiday service schedule
+  exceptions:", each row such as "- Friday, December 25th | No Service" is read
+  as a sentence. Fares described above the list don't stop it, unless they name
+  a listed day or say what runs.
+
+  A notice whose every stated closed day was read carries
+  `sourceFields.closedDaysRead: true`. When
+  its own wording rates as a suspension on every day, match that field in a rule
+  together with the notice's wording to rate it `delay` and `degraded`. If the
+  wording changes so that a day can't be read, the rule stops matching and the
+  notice is a suspension again. Exclude any second loss in the rule's pattern.
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.
