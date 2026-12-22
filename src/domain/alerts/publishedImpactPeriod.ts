@@ -2,11 +2,11 @@ import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder
 import { periodsForAlert, type AlertPeriod } from "./periods";
 import { alertEffectName } from "./rules";
 
-const DAY = 86_400_000;
+export const DAY = 86_400_000;
 
 // Building a formatter costs far more than using one, and every dated notice needs them.
 const zonedFormatters = new Map<string, Intl.DateTimeFormat>();
-function zonedFormatter(timeZone: string, isTimed = false): Intl.DateTimeFormat {
+export function zonedFormatter(timeZone: string, isTimed = false): Intl.DateTimeFormat {
   const key = `${timeZone}|${isTimed}`;
   let formatter = zonedFormatters.get(key);
   if (!formatter) {
@@ -25,7 +25,9 @@ function zonedFormatter(timeZone: string, isTimed = false): Intl.DateTimeFormat 
 }
 
 /** An unreadable date leaves feed times in charge, so one notice can't fail an agency's read. */
-function readableDate<T extends Required<AlertPeriod>>(read: () => T | undefined): T | undefined {
+export function readableDate<T extends Required<AlertPeriod>>(
+  read: () => T | undefined,
+): T | undefined {
   try {
     const period = read();
     // Snapshot times can't precede 1970.
@@ -204,7 +206,7 @@ export function statedNoServiceDay(
 }
 
 /** Only an entire date caption supplies boundaries, so surrounding prose cannot extend them. */
-function calendarCaption(
+export function calendarCaption(
   text: string,
   reference: number,
 ): { startsAt: number; endsAt: number } | undefined {
@@ -244,7 +246,10 @@ function calendarCaption(
   return { startsAt: start, endsAt: last + DAY };
 }
 
-function zonedPeriod(period: Required<AlertPeriod>, timeZone: string): Required<AlertPeriod> {
+export function zonedPeriod(
+  period: Required<AlertPeriod>,
+  timeZone: string,
+): Required<AlertPeriod> {
   return {
     startsAt: midnightInZone(period.startsAt, timeZone),
     endsAt: midnightInZone(period.endsAt, timeZone),
