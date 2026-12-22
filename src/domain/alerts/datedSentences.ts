@@ -11,7 +11,11 @@ import {
 import { alertEffectName } from "./rules";
 
 /** One dated sentence of a notice, with the whole notice kept for riders. */
-export type DatedPart = GenericAlert & { readonly noticeText?: string };
+export type DatedPart = GenericAlert & {
+  readonly noticeText?: string;
+  /** Added beside its unchanged notice, for a day the notice says has no service at all. */
+  readonly statedClosure?: true;
+};
 
 /** The only holidays whose name alone states a date, as month index and day. */
 const FIXED_HOLIDAYS: Readonly<Record<string, readonly [month: number, day: number]>> = {
@@ -23,10 +27,10 @@ const FIXED_HOLIDAYS: Readonly<Record<string, readonly [month: number, day: numb
   "ano nuevo": [0, 1],
 };
 const FIXED_HOLIDAY = String.raw`(?:christmas|new year'?s) (?:eve|day)`;
-const HOLIDAY = String.raw`(?:${FIXED_HOLIDAY}|christmas|new year'?s|thanksgiving(?: day)?|independence day|memorial day|labou?r day|martin luther king(?: jr)? day|mlk day|presidents'? day|juneteenth|veterans day|easter(?: sunday| monday)?|good friday|boxing day|canada day|victoria day)`;
-const WEEKDAY = String.raw`(?:mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:rs?(?:day)?)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)`;
-const MONTH = String.raw`(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)`;
-const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+export const HOLIDAY = String.raw`(?:${FIXED_HOLIDAY}|christmas|new year'?s|thanksgiving(?: day)?|independence day|memorial day|labou?r day|martin luther king(?: jr)? day|mlk day|presidents'? day|juneteenth|veterans day|easter(?: sunday| monday)?|good friday|boxing day|canada day|victoria day)`;
+export const WEEKDAY = String.raw`(?:mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:rs?(?:day)?)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)`;
+export const MONTH = String.raw`(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)`;
+export const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 const SPANISH_WEEKDAYS = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
 const SPANISH_MONTHS: Readonly<Record<string, string>> = {
   enero: "jan",
@@ -43,7 +47,7 @@ const SPANISH_MONTHS: Readonly<Record<string, string>> = {
   diciembre: "dec",
 };
 /** A named holiday further off than this may be last year's notice. */
-const NEAR = 45 * DAY;
+export const NEAR = 45 * DAY;
 /** A notice in force for less than this has seen each holiday once at most. */
 const SAME_SEASON = 180 * DAY;
 
@@ -63,8 +67,8 @@ function compile() {
   const loss = String.raw`(?:(?:there (?:will be|is) )?no (?:(?:regular|bus|transit|public) ){0,2}service|${subject}will not (?:be )?(?:operate|run|operating|running))`;
   const change = String.raw`${subject}will (?:be )?(?:operate|run|follow|operating|running|following) (?:on )?(?:an? |its |the )?(?:(?:regular|modified|reduced|limited) )?(?:saturday|sunday|weekend|holiday|modified|reduced|limited)(?: level)? (?:service|schedule|hours)`;
   const sentence = (core: string) => [
-    new RegExp(`^${when}, ${core}${why}$`, "iu"),
-    new RegExp(`^${core},? ${when}${why}$`, "iu"),
+    new RegExp(`^${when}, (?<core>${core})${why}$`, "iu"),
+    new RegExp(`^(?<core>${core}),? ${when}${why}$`, "iu"),
   ];
   const spanishDay = (n: number) =>
     String.raw`(?:el )?(?:(?:dia de )?(?<holiday${n}>navidad|ano nuevo)(?:,? | ?\( ?))?(?:(?<weekday${n}>${SPANISH_WEEKDAYS.join("|")}),? )?(?<day${n}>\d{1,2}) de (?<month${n}>${Object.keys(SPANISH_MONTHS).join("|")})(?: del? (?<year${n}>\d{4}))?(?: ?\))?`;
@@ -73,11 +77,13 @@ function compile() {
     loss: [
       ...sentence(loss),
       new RegExp(
-        `^in observance of (?:the )?(?<observed>(?<named1>${FIXED_HOLIDAY}))(?: holiday)?, ${loss}$`,
+        `^in observance of (?:the )?(?<observed>(?<named1>${FIXED_HOLIDAY}))(?: holiday)?, (?<core>${loss})$`,
         "iu",
       ),
     ],
     change: sentence(change),
+    /** Never splits a notice, as only an added part reads it. */
+    closed: sentence(String.raw`we(?: are|'re| will be) (?:only )?closed(?: only)?`),
     resume: [
       new RegExp(
         String.raw`^(?:(?:regular|normal|full) )?(?:bus )?service (?:will )?resumes? ${when}$`,
@@ -106,14 +112,14 @@ function compile() {
 }
 let compiled: ReturnType<typeof compile> | undefined;
 
-const plain = (text: string) =>
+export const plain = (text: string) =>
   text
     .replace(/[\u2018\u2019]/gu, "'")
     .replace(/\s+/gu, " ")
     .trim();
-const key = (text: string | undefined) => plain(text ?? "").toLowerCase();
+export const key = (text: string | undefined) => plain(text ?? "").toLowerCase();
 
-function sentencesOf(text: string): string[] {
+export function sentencesOf(text: string): string[] {
   return (
     text
       // An abbreviation's full stop ends no sentence.
@@ -126,9 +132,12 @@ function sentencesOf(text: string): string[] {
 }
 
 const KINDS = ["loss", "change", "resume", "spanishLoss"] as const;
+type Kind = (typeof KINDS)[number] | "closed";
 interface DatedSentence {
-  readonly kind: (typeof KINDS)[number];
+  readonly kind: Kind;
   readonly text: string;
+  /** The words that state the impact, without its days. */
+  readonly core?: string;
   /** One or two calendar days as UTC midnights, in order. */
   readonly days: readonly number[];
 }
@@ -187,11 +196,14 @@ function readDay(groups: Groups, n: number, notice: Publication): number | undef
 }
 
 /** The local days, as UTC midnights, a notice came into force and was last updated. */
-interface Publication {
+export interface Publication {
   readonly since: number;
   readonly updated: number;
 }
-function publicationOf({ startsAt, updatedAt }: GenericAlert, timeZone: string): Publication {
+export function publicationOf(
+  { startsAt, updatedAt }: GenericAlert,
+  timeZone: string,
+): Publication {
   const updated = localDate(updatedAt, timeZone);
   // Some feeds restamp a notice on every read, so its start tells which holiday it means.
   const isRecent =
@@ -200,11 +212,15 @@ function publicationOf({ startsAt, updatedAt }: GenericAlert, timeZone: string):
 }
 
 /** Undefined when the sentence states no day, a wrong weekday or anything else. */
-function readSentence(text: string, notice: Publication): DatedSentence | "harmless" | undefined {
+export function readSentence(
+  text: string,
+  notice: Publication,
+  kinds: readonly Kind[] = KINDS,
+): DatedSentence | "harmless" | undefined {
   compiled ??= compile();
   const bare = text.replace(/[.!]$/u, "").normalize("NFC");
   if (compiled.courtesy.test(bare) || compiled.office.test(bare)) return "harmless";
-  for (const kind of KINDS) {
+  for (const kind of kinds) {
     for (const pattern of compiled[kind]) {
       const groups: Groups | undefined = pattern.exec(
         kind === "spanishLoss" ? unaccented(bare) : bare,
@@ -215,10 +231,10 @@ function readSentence(text: string, notice: Publication): DatedSentence | "harml
       // A holiday on a weekend may be observed on another day.
       if (groups.observed && [0, 6].includes(new Date(first).getUTCDay())) return undefined;
       if (!groups.named2 && !groups.month2 && !groups.numericHoliday2)
-        return { kind, text, days: [first] };
+        return { kind, text, core: groups.core, days: [first] };
       const second = readDay(groups, 2, notice);
       return second !== undefined && second > first
-        ? { kind, text, days: [first, second] }
+        ? { kind, text, core: groups.core, days: [first, second] }
         : undefined;
     }
   }
@@ -242,15 +258,43 @@ export function splitDatedSentences(alert: GenericAlert, timeZone: string): read
   return parts ?? [alert];
 }
 
-function readableParts(alert: GenericAlert, timeZone: string): readonly DatedPart[] | undefined {
+/** The notice's text, undefined when it states its own impact or more than the text read here. */
+export function readableText(alert: GenericAlert): string | undefined {
   const effect = alertEffectName(alert.effect);
   if (alert.impactPeriods?.length || alert.raisingEffects?.length) return undefined;
   if (effect && !SPLIT_EFFECTS.has(effect)) return undefined;
-  const text = alert.description?.trim() || alert.title;
   // Another language or a spoken copy may say more than the sentences read here.
   const known = new Set([key(alert.title), key(alert.description)]);
-  if (alert.sourceTranslations?.some((translation) => !known.has(key(translation.text))))
-    return undefined;
+  return alert.sourceTranslations?.some((translation) => !known.has(key(translation.text)))
+    ? undefined
+    : alert.description?.trim() || alert.title;
+}
+
+/** True when a title only labels a holiday notice, so it says nothing of its own. */
+export function isHolidayLabel(title: string): boolean {
+  compiled ??= compile();
+  return title === PLACEHOLDER_ALERT_TITLE || compiled.title.test(plain(title));
+}
+
+/** The local day within the feed's own times, undefined when they don't reach it. */
+export function dayPeriod(alert: GenericAlert, day: number, timeZone: string) {
+  const period = readableDate(() => zonedPeriod({ startsAt: day, endsAt: day + DAY }, timeZone));
+  return period &&
+    periodsForAlert(alert).some(
+      ({ startsAt, endsAt }) =>
+        (startsAt ?? -Infinity) < period.endsAt && (endsAt ?? Infinity) > period.startsAt,
+    )
+    ? period
+    : undefined;
+}
+
+export const partId = (id: string, day: number) =>
+  `${id}#date-${new Date(day).toISOString().slice(0, 10)}`;
+
+function readableParts(alert: GenericAlert, timeZone: string): readonly DatedPart[] | undefined {
+  const effect = alertEffectName(alert.effect);
+  const text = readableText(alert);
+  if (text === undefined) return undefined;
 
   const publication = publicationOf(alert, timeZone);
   // Some feeds carry a notice's text twice.
@@ -277,12 +321,7 @@ function readableParts(alert: GenericAlert, timeZone: string): readonly DatedPar
 
   // Some boards cut the text short to make the title.
   const titleIsText = key(text).startsWith(key(alert.title));
-  compiled ??= compile();
-  if (
-    !titleIsText &&
-    alert.title !== PLACEHOLDER_ALERT_TITLE &&
-    !compiled.title.test(plain(alert.title))
-  ) {
+  if (!titleIsText && !isHolidayLabel(alert.title)) {
     const title = readSentence(plain(alert.title), publication);
     const isRestated =
       typeof title === "object" &&
@@ -291,25 +330,17 @@ function readableParts(alert: GenericAlert, timeZone: string): readonly DatedPar
     if (!isRestated) return undefined;
   }
 
-  const published = periodsForAlert(alert);
   const parts: DatedPart[] = [];
   const impacts = dated.flatMap(({ kind, text: sentence, days }) =>
     kind === "loss" || kind === "change" ? days.map((day) => ({ kind, sentence, day })) : [],
   );
   for (const { kind, sentence, day } of impacts) {
-    const period = readableDate(() => zonedPeriod({ startsAt: day, endsAt: day + DAY }, timeZone));
+    const period = dayPeriod(alert, day, timeZone);
     // A day outside the feed's own period contradicts it.
-    if (
-      !period ||
-      !published.some(
-        ({ startsAt, endsAt }) =>
-          (startsAt ?? -Infinity) < period.endsAt && (endsAt ?? Infinity) > period.startsAt,
-      )
-    )
-      return undefined;
+    if (!period) return undefined;
     parts.push({
       ...alert,
-      id: `${alert.id}#date-${new Date(day).toISOString().slice(0, 10)}`,
+      id: partId(alert.id, day),
       // The whole notice is still published, so a push sent for it is still held.
       copyIds: [...new Set([alert.id, ...(alert.copyIds ?? [])])],
       title: titleIsText ? sentence : alert.title,
