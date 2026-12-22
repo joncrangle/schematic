@@ -228,6 +228,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Smithers | [BC Transit Smithers](<https://www.bctransit.com/smithers/>) | BC Transit Open Data Terms of Use |
 | SolTrans | [SolTrans and Connexionz Ltd](<https://www.soltrans.org/resources/developer-resources>) | Data provided by SolTrans and published by Connexionz Ltd under the terms on the SolTrans developer resources page, which retain title. No separate open-data licence was found. |
 | Sonoma County Transit | [Sonoma County Transit and GMV Syncromatics](<https://sctransit.com/>) | Schedule and live data published by Sonoma County Transit through GMV Syncromatics. No separate open-data licence was found. |
+| Metro (SORTA) | [Southwest Ohio Regional Transit Authority (SORTA) / Metro](<https://www.go-metro.com/about/developer-data/>) | Schedule and realtime data from SORTA/Metro, used under its Developer Data Terms. SORTA retains ownership of the data. |
 | South Bend Transpo | [South Bend Public Transportation Corporation (Transpo)](<https://www.sbtranspo.com/>) | Published by Transpo. No explicit open-data licence or terms of reuse were found. |
 | BC Transit South Okanagan-Similkameen | [BC Transit South Okanagan-Similkameen](<https://www.bctransit.com/south-okanagan-similkameen/>) | BC Transit Open Data Terms of Use |
 | SouthWest Transit | [Metro Transit / Metropolitan Council (SouthWest Transit service data)](<https://www.metrotransit.org/data>) | No explicit data reuse licence or terms were confirmed for these public feeds. |

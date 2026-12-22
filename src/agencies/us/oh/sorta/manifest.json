@@ -1,0 +1,149 @@
+{
+  "id": "sorta",
+  "name": "Metro (SORTA)",
+  "shortName": "Metro",
+  "serviceArea": "Cincinnati and Hamilton County, Ohio",
+  "brandColor": "#00529B",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "oh"
+  },
+  "bounds": [
+    {
+      "minLat": 39.097,
+      "maxLat": 39.1035,
+      "minLon": -84.5175,
+      "maxLon": -84.502
+    },
+    {
+      "minLat": 39.06,
+      "maxLat": 39.37,
+      "minLon": -84.81,
+      "maxLon": -84.25
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Government Square - 5th & Main",
+      "lat": 39.1015,
+      "lon": -84.5106
+    }
+  ],
+  "popularSurfaceRoutes": ["17", "43", "33", "4", "78", "21", "49", "100"],
+  "modes": ["bus", "streetcar"],
+  "stationService": [{ "routeType": "bus" }, { "routeType": "streetcar" }],
+  "attribution": {
+    "name": "Southwest Ohio Regional Transit Authority (SORTA) / Metro",
+    "url": "https://www.go-metro.com/about/developer-data/",
+    "license": "Schedule and realtime data from SORTA/Metro, used under its Developer Data Terms. SORTA retains ownership of the data.",
+    "licenseIsStatement": true
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [{ "routeIds": ["100"], "routeType": "streetcar" }],
+    "defaultRouteType": "bus"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "SORTA GTFS",
+        "url": "https://www.go-metro.com/uploads/GTFS/google_transit_info.zip",
+        "cacheFileName": "sorta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00529B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://tmgtfsprd.sorttrpcloud.com/TMGTFSRealTimeWebService/vehicle/vehiclepositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://tmgtfsprd.sorttrpcloud.com/TMGTFSRealTimeWebService/tripupdate/tripupdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://tmgtfsprd.sorttrpcloud.com/TMGTFSRealTimeWebService/alert/alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120,
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["17", "43", "33", "4", "78", "21", "49", "100"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus |streetcar )?service\\b",
+            "\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
