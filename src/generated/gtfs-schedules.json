@@ -31,72 +31,291 @@
     "champaign-urbana-mtd": {
       "sourceHash": "058ab8b5ff2a133df65087c954dfc5dfe460b3349098cf6860b2fa0285c3f2ef",
       "serviceDates": {
-        "from": "20260815",
+        "from": "20260809",
         "to": "20261219"
       },
       "packs": [
         {
-          "hash": "d278e7b9f8ee5303937554e38f7ae14de64bedb60ab92bad300b903df81610b1",
-          "bytes": 125384
+          "hash": "83c137f62c18d118004b1862791ce2d1507f21d991d0fcad2844fd6e7cef16b9",
+          "bytes": 214956
+        },
+        {
+          "hash": "3607c4cd62999e0caa731fc2c968b2130720618313e673ce080fa11554777b92",
+          "bytes": 212153
+        },
+        {
+          "hash": "99a05ff1dbcf065e7a483c9daa48eb74430b0db1883a2aee503cb9d7e4fffa15",
+          "bytes": 208379
+        },
+        {
+          "hash": "7482d1314504b12136e7f6f5f712ea55d50e79cad7cbf9e06baeaa61d7c6fc6a",
+          "bytes": 95924
         }
       ],
       "routes": {
+        "BLUE": [
+          0
+        ],
+        "BRONZE": [
+          0
+        ],
+        "BRONZE ALT": [
+          0
+        ],
+        "BROWN": [
+          0
+        ],
+        "BROWN ALT": [
+          0
+        ],
+        "CHERRY": [
+          0
+        ],
+        "CHERRY ALT": [
+          0
+        ],
+        "GOLD": [
+          0
+        ],
+        "GOLD ALT": [
+          0
+        ],
+        "GOLDHOPPER": [
+          0
+        ],
+        "GREEN": [
+          0
+        ],
+        "GREEN ALT": [
+          0
+        ],
+        "GREEN EVENING": [
+          0
+        ],
         "GREEN EVENING SATURDAY": [
           0
         ],
-        "GREEN SATURDAY": [
+        "GREEN LATE NIGHT": [
           0
+        ],
+        "GREEN LATE NIGHT SATURDAY": [
+          0
+        ],
+        "GREEN LATE NIGHT SUNDAY": [
+          0
+        ],
+        "GREEN SATURDAY": [
+          1
+        ],
+        "GREEN SUNDAY": [
+          1
+        ],
+        "GREENHOPPER": [
+          1
+        ],
+        "GREENHOPPER EVENING": [
+          1
         ],
         "GREENHOPPER EVENING SATURDAY": [
-          0
+          1
+        ],
+        "GREY": [
+          1
+        ],
+        "GREY ALT": [
+          1
+        ],
+        "GREY EVENING": [
+          1
         ],
         "GREY EVENING SATURDAY": [
-          0
+          1
         ],
         "GREY SATURDAY": [
-          0
+          1
+        ],
+        "GREY SUNDAY": [
+          1
+        ],
+        "ILLINI": [
+          1
+        ],
+        "ILLINI EVENING": [
+          1
+        ],
+        "ILLINI EVENING SATURDAY": [
+          1
+        ],
+        "ILLINI EVENING SUNDAY": [
+          1
+        ],
+        "ILLINI LIMITED": [
+          1
+        ],
+        "ILLINI LIMITED EVENING": [
+          1
         ],
         "ILLINI LIMITED EVENING SATURDAY": [
-          0
+          1
         ],
         "ILLINI LIMITED SATURDAY": [
-          0
+          1
+        ],
+        "ILLINI LIMITED SUNDAY": [
+          1
+        ],
+        "LAVENDER": [
+          1
+        ],
+        "LAVENDER ALT": [
+          2
         ],
         "LAVENDER SATURDAY": [
-          0
+          2
+        ],
+        "LAVENDER SUNDAY": [
+          2
+        ],
+        "LIME EVENING": [
+          2
         ],
         "LIME EVENING SATURDAY": [
-          0
+          2
         ],
         "LIME SATURDAY": [
-          0
+          2
+        ],
+        "LIME SUNDAY": [
+          2
+        ],
+        "LINK": [
+          2
+        ],
+        "NAVY": [
+          2
+        ],
+        "ORANGE": [
+          2
+        ],
+        "ORANGE ALT": [
+          2
+        ],
+        "ORANGEHOPPER": [
+          2
+        ],
+        "PINK": [
+          2
+        ],
+        "PINK ALT": [
+          2
+        ],
+        "RAVEN": [
+          2
+        ],
+        "RED": [
+          2
         ],
         "RED SATURDAY": [
-          0
+          2
+        ],
+        "RUBY EVENING": [
+          2
         ],
         "RUBY EVENING SATURDAY": [
-          0
+          2
         ],
         "RUBY SATURDAY": [
-          0
+          2
+        ],
+        "RUBY SUNDAY": [
+          2
+        ],
+        "SILVER": [
+          2
+        ],
+        "SILVER EVENING": [
+          2
+        ],
+        "SILVER EVENING SATURDAY": [
+          2
+        ],
+        "SILVER EVENING SUNDAY": [
+          2
+        ],
+        "SILVER LATE NIGHT": [
+          2
+        ],
+        "SILVER LIMITED EVENING": [
+          2
         ],
         "SILVER LIMITED EVENING SATURDAY": [
-          0
+          2
         ],
         "SILVER LIMITED SATURDAY": [
-          0
+          2
+        ],
+        "SILVER LIMITED SUNDAY": [
+          2
+        ],
+        "SILVER SATURDAY": [
+          2
+        ],
+        "SILVER SUNDAY": [
+          2
+        ],
+        "TEAL": [
+          2
+        ],
+        "TEAL EVENING": [
+          2
         ],
         "TEAL EVENING SATURDAY": [
-          0
+          2
+        ],
+        "TEAL LATE NIGHT": [
+          3
+        ],
+        "TEAL LATE NIGHT SATURDAY": [
+          3
+        ],
+        "TEAL LATE NIGHT SUNDAY": [
+          3
         ],
         "TEAL SATURDAY": [
-          0
+          3
+        ],
+        "TEAL SUNDAY": [
+          3
+        ],
+        "YELLOW": [
+          3
+        ],
+        "YELLOW ALT": [
+          3
+        ],
+        "YELLOW EVENING": [
+          3
         ],
         "YELLOW EVENING SATURDAY": [
-          0
+          3
+        ],
+        "YELLOW LATE NIGHT": [
+          3
+        ],
+        "YELLOW LATE NIGHT SATURDAY": [
+          3
+        ],
+        "YELLOW LATE NIGHT SUNDAY": [
+          3
         ],
         "YELLOW SATURDAY": [
-          0
+          3
+        ],
+        "YELLOW SUNDAY": [
+          3
+        ],
+        "YELLOWHOPPER": [
+          3
         ]
       }
     },

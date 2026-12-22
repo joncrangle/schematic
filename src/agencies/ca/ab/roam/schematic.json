@@ -406,7 +406,7 @@
       "lon": -115.569821,
       "lines": ["1", "3", "8X"],
       "platformIds": ["2428685"],
-      "departureRouteIds": ["1", "2", "3", "8X"]
+      "departureRouteIds": ["1", "2", "3", "8X", "9", "X"]
     },
     {
       "id": "2428659",
@@ -436,7 +436,7 @@
       "lon": -115.570637502334,
       "lines": ["1", "2", "7"],
       "platformIds": ["2483904"],
-      "departureRouteIds": ["1", "2", "7"]
+      "departureRouteIds": ["1", "2", "7", "X"]
     },
     {
       "id": "37",
