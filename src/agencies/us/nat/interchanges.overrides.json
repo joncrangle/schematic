@@ -15,9 +15,25 @@
     "godurham",
     "goraleigh",
     "kalamazoo-metro",
-    "link-transit-wenatchee"
+    "link-transit-wenatchee",
+    "chapel-hill-transit"
   ],
   "hubs": [
+    {
+      "id": "chapel-hill-transit-flixbus-us-eubanks-park-and-ride",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Chapel Hill, NC",
+          "feedStopIds": ["461b90c4-47ed-4e2a-ba4f-f403a79fb5af"]
+        },
+        {
+          "agencyId": "chapel-hill-transit",
+          "stationId": "eubanks-park-and-ride",
+          "stationName": "Eubanks Park & Ride"
+        }
+      ]
+    },
     {
       "id": "amtrak-goraleigh-raleigh-union-station",
       "endpoints": [

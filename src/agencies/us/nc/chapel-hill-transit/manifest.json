@@ -1,0 +1,215 @@
+{
+  "id": "chapel-hill-transit",
+  "name": "Chapel Hill Transit",
+  "shortName": "CHT",
+  "serviceArea": "Chapel Hill and Carrboro, North Carolina",
+  "brandColor": "#4B9CD3",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 35.853,
+      "maxLat": 35.972,
+      "minLon": -79.103,
+      "maxLon": -79.005
+    },
+    {
+      "minLat": 35.93,
+      "maxLat": 35.947,
+      "minLon": -79.005,
+      "maxLon": -78.996
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Franklin St & Columbia St",
+      "lat": 35.9132,
+      "lon": -79.0558
+    },
+    {
+      "name": "UNC Hospitals",
+      "lat": 35.9043,
+      "lon": -79.0518
+    },
+    {
+      "name": "Carrboro",
+      "lat": 35.9109,
+      "lon": -79.0722
+    }
+  ],
+  "routeShortNames": {
+    "6026": "N",
+    "6027": "S",
+    "6028": "D",
+    "6030": "CM",
+    "6032": "HS",
+    "6033": "NS",
+    "6034": "G",
+    "6035": "JFX",
+    "6036": "J",
+    "6045": "A",
+    "6046": "B",
+    "6047": "CCX",
+    "6048": "CL",
+    "6049": "CW",
+    "6050": "F",
+    "6051": "FCX",
+    "6052": "NU",
+    "6053": "RU",
+    "6056": "T",
+    "6057": "U",
+    "6154": "F",
+    "6657": "C"
+  },
+  "routeInterpretation": {
+    "directionInference": {
+      "routeOverrides": {
+        "6034": "north-south",
+        "6056": "north-south"
+      },
+      "invertNorthSouth": true
+    }
+  },
+  "popularSurfaceRoutes": ["6033", "6028", "6045", "6036", "6049", "6050"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Chapel Hill Transit (Town of Chapel Hill) and GMV Syncromatics",
+    "url": "https://mychtransit.org/",
+    "license": "Schedule and live data published for Chapel Hill Transit through GMV Syncromatics. No separate open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Chapel Hill Transit GTFS",
+        "url": "https://mychtransit.org/gtfs",
+        "cacheFileName": "chapel-hill-transit.zip"
+      }
+    ],
+    "defaultColor": "#4B9CD3",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mychtransit.org/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mychtransit.org/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "stopSequenceZero": "published",
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://mychtransit.org/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["6033", "6045", "6028", "6050", "6036", "6049", "6026"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
