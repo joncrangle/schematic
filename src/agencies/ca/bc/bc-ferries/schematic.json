@@ -696,7 +696,7 @@
       "lon": -126.795123,
       "lines": [],
       "platformIds": ["2505921", "2505922"],
-      "departureRouteIds": ["12434"]
+      "departureRouteIds": []
     },
     {
       "id": "2505802",
@@ -923,9 +923,9 @@
       "name": "Departure Bay (Nanaimo)",
       "lat": 49.1918979532128,
       "lon": -123.953664799673,
-      "lines": ["12393", "12444"],
+      "lines": ["12444"],
       "platformIds": ["2505781", "2505783"],
-      "departureRouteIds": ["12393", "12444"]
+      "departureRouteIds": ["12444"]
     },
     {
       "id": "2505924",
@@ -963,7 +963,7 @@
       "lon": -127.692627,
       "lines": [],
       "platformIds": ["2505926", "2505927"],
-      "departureRouteIds": ["12434"]
+      "departureRouteIds": []
     },
     {
       "id": "2505928",
@@ -1047,7 +1047,7 @@
       "lon": -128.093841,
       "lines": [],
       "platformIds": ["2505932", "2505933"],
-      "departureRouteIds": ["12434"]
+      "departureRouteIds": []
     },
     {
       "id": "2505936",

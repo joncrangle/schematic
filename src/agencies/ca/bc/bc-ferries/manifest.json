@@ -2,7 +2,9 @@
   "id": "bc-ferries",
   "name": "BC Ferries",
   "serviceArea": "Coastal British Columbia",
-  "serviceAreaTranslations": { "fr": "Côte de la Colombie-Britannique" },
+  "serviceAreaTranslations": {
+    "fr": "Côte de la Colombie-Britannique"
+  },
   "shortName": "BC Ferries",
   "brandColor": "#00467F",
   "locale": "en-CA",
@@ -321,7 +323,9 @@
       "maxLon": -124.989808
     }
   ],
-  "modes": ["ferry"],
+  "modes": [
+    "ferry"
+  ],
   "stationService": {
     "routeType": "ferry"
   },
@@ -363,7 +367,13 @@
     "lat": 48.95,
     "lon": -123.5
   },
-  "popularSurfaceRoutes": ["12443", "12444", "12394", "12393", "12422"],
+  "popularSurfaceRoutes": [
+    "12443",
+    "12444",
+    "12394",
+    "12393",
+    "12422"
+  ],
   "alertInterpretation": {
     "lineIds": [
       "12443",
@@ -687,21 +697,6 @@
             "directionId": 0,
             "headsign": "Sointula"
           },
-          "BEC>PBB": {
-            "routeId": "12434",
-            "directionId": 1,
-            "headsign": "McLoughlin Bay (Bella Bella)"
-          },
-          "BEC>POF": {
-            "routeId": "12434",
-            "directionId": 1,
-            "headsign": "Ocean Falls"
-          },
-          "BEC>PPH": {
-            "routeId": "12434",
-            "directionId": 1,
-            "headsign": "Port Hardy (Bear Cove)"
-          },
           "BKY>DNM": {
             "routeId": "12428",
             "directionId": 0,
@@ -802,11 +797,6 @@
             "directionId": 1,
             "headsign": "Departure Bay (Nanaimo)"
           },
-          "KLE>PBB": {
-            "routeId": "12434",
-            "directionId": 1,
-            "headsign": "McLoughlin Bay (Bella Bella)"
-          },
           "KLE>PPR": {
             "routeId": "12434",
             "directionId": 0,
@@ -852,11 +842,6 @@
             "directionId": 0,
             "headsign": "Horseshoe Bay (Vancouver)"
           },
-          "PBB>BEC": {
-            "routeId": "12434",
-            "directionId": 0,
-            "headsign": "Bella Coola"
-          },
           "PBB>KLE": {
             "routeId": "12434",
             "directionId": 0,
@@ -867,25 +852,10 @@
             "directionId": 1,
             "headsign": "Port Hardy (Bear Cove)"
           },
-          "PBB>PPR": {
-            "routeId": "12434",
-            "directionId": 0,
-            "headsign": "Prince Rupert"
-          },
-          "PBB>SHW": {
-            "routeId": "12434",
-            "directionId": 0,
-            "headsign": "Shearwater"
-          },
           "PLH>POB": {
             "routeId": "12422",
             "directionId": 1,
             "headsign": "Otter Bay (Pender Island)"
-          },
-          "PLH>PSB": {
-            "routeId": "12422",
-            "directionId": 0,
-            "headsign": "Sturdies Bay (Galiano Island)"
           },
           "PLH>PVB": {
             "routeId": "12422",
@@ -932,55 +902,20 @@
             "directionId": 0,
             "headsign": "Vancouver (Tsawwassen)"
           },
-          "POF>BEC": {
-            "routeId": "12434",
-            "directionId": 0,
-            "headsign": "Bella Coola"
-          },
-          "POF>SHW": {
-            "routeId": "12434",
-            "directionId": 1,
-            "headsign": "Shearwater"
-          },
-          "PPH>BEC": {
-            "routeId": "12434",
-            "directionId": 0,
-            "headsign": "Bella Coola"
-          },
           "PPH>PBB": {
             "routeId": "12434",
             "directionId": 0,
             "headsign": "McLoughlin Bay (Bella Bella)"
-          },
-          "PPH>PPR": {
-            "routeId": "12434",
-            "directionId": 0,
-            "headsign": "Prince Rupert"
           },
           "PPR>KLE": {
             "routeId": "12434",
             "directionId": 1,
             "headsign": "Klemtu"
           },
-          "PPR>PBB": {
-            "routeId": "12434",
-            "directionId": 1,
-            "headsign": "McLoughlin Bay (Bella Bella)"
-          },
-          "PPR>PPH": {
-            "routeId": "12434",
-            "directionId": 1,
-            "headsign": "Port Hardy (Bear Cove)"
-          },
           "PPR>PSK": {
             "routeId": "12441",
             "directionId": 1,
             "headsign": "Skidegate (Graham Island)"
-          },
-          "PSB>PLH": {
-            "routeId": "12422",
-            "directionId": 1,
-            "headsign": "Salt Spring Island (Long Harbour)"
           },
           "PSB>POB": {
             "routeId": "12422",
@@ -1077,16 +1012,6 @@
             "directionId": 1,
             "headsign": "Campbell River (Vancouver Island)"
           },
-          "SHW>PBB": {
-            "routeId": "12434",
-            "directionId": 1,
-            "headsign": "McLoughlin Bay (Bella Bella)"
-          },
-          "SHW>POF": {
-            "routeId": "12434",
-            "directionId": 0,
-            "headsign": "Ocean Falls"
-          },
           "SLT>ERL": {
             "routeId": "12395",
             "directionId": 0,
@@ -1152,20 +1077,10 @@
             "directionId": 1,
             "headsign": "Duke Point"
           },
-          "TSA>NAN": {
-            "routeId": "12393",
-            "directionId": 1,
-            "headsign": "Departure Bay (Nanaimo)"
-          },
           "TSA>PLH": {
             "routeId": "12422",
             "directionId": 1,
             "headsign": "Salt Spring Island (Long Harbour)"
-          },
-          "TSA>POB": {
-            "routeId": "12422",
-            "directionId": 1,
-            "headsign": "Otter Bay (Pender Island)"
           },
           "TSA>PSB": {
             "routeId": "12422",
@@ -1247,29 +1162,110 @@
       "parser": "route-notice-index",
       "language": "en",
       "routeNames": {
-        "12393": ["TSA-DUK", "DUK-TSA"],
-        "12394": ["HSB-LNG", "LNG-HSB"],
-        "12395": ["ERL-SLT", "SLT-ERL"],
-        "12396": ["CMX-PWR", "PWR-CMX"],
-        "12397": ["PWR-TEX", "TEX-PWR"],
-        "12400": ["HSB-BOW", "BOW-HSB"],
-        "12401": ["GAM-KTS-LNG", "LNG-GAM-KTS"],
-        "12402": ["BTW-MIL", "MIL-BTW"],
-        "12405": ["CHE-THT-KPR", "CHM-THT-KPR", "CHM-THT", "CHM-PEN"],
-        "12422": ["TSA-SGI", "SGI-TSA", "SWB-SGI", "SGI-SWB"],
-        "12425": ["NAH-GAB", "GAB-NAH"],
-        "12426": ["CFT-VSE", "VSE-CFT", "CFT-VES", "VES-CFT"],
-        "12427": ["SWB-FUL", "FUL-SWB"],
-        "12428": ["BKY-DNM", "DNM-BKY"],
-        "12429": ["DNE-HRN", "HRN-DNE"],
-        "12430": ["CAM-QDR", "QDR-CAM"],
-        "12431": ["HRB-COR", "COR-HRB", "QDR-COR"],
-        "12432": ["MCN-ALR-SOI", "PMN-ALR-SOI", "MCN-ALR", "MCN-SOI", "ALR-SOI"],
-        "12434": ["PPH-PPR", "PPR-PPH"],
-        "12441": ["PPR-PSK", "PSK-PPR"],
-        "12442": ["ALF-PSK", "PSK-ALF"],
-        "12443": ["TSA-SWB", "SWB-TSA"],
-        "12444": ["HSB-DEP", "DEP-HSB", "HSB-NAN", "NAN-HSB"]
+        "12393": [
+          "TSA-DUK",
+          "DUK-TSA"
+        ],
+        "12394": [
+          "HSB-LNG",
+          "LNG-HSB"
+        ],
+        "12395": [
+          "ERL-SLT",
+          "SLT-ERL"
+        ],
+        "12396": [
+          "CMX-PWR",
+          "PWR-CMX"
+        ],
+        "12397": [
+          "PWR-TEX",
+          "TEX-PWR"
+        ],
+        "12400": [
+          "HSB-BOW",
+          "BOW-HSB"
+        ],
+        "12401": [
+          "GAM-KTS-LNG",
+          "LNG-GAM-KTS"
+        ],
+        "12402": [
+          "BTW-MIL",
+          "MIL-BTW"
+        ],
+        "12405": [
+          "CHE-THT-KPR",
+          "CHM-THT-KPR",
+          "CHM-THT",
+          "CHM-PEN"
+        ],
+        "12422": [
+          "TSA-SGI",
+          "SGI-TSA",
+          "SWB-SGI",
+          "SGI-SWB"
+        ],
+        "12425": [
+          "NAH-GAB",
+          "GAB-NAH"
+        ],
+        "12426": [
+          "CFT-VSE",
+          "VSE-CFT",
+          "CFT-VES",
+          "VES-CFT"
+        ],
+        "12427": [
+          "SWB-FUL",
+          "FUL-SWB"
+        ],
+        "12428": [
+          "BKY-DNM",
+          "DNM-BKY"
+        ],
+        "12429": [
+          "DNE-HRN",
+          "HRN-DNE"
+        ],
+        "12430": [
+          "CAM-QDR",
+          "QDR-CAM"
+        ],
+        "12431": [
+          "HRB-COR",
+          "COR-HRB",
+          "QDR-COR"
+        ],
+        "12432": [
+          "MCN-ALR-SOI",
+          "PMN-ALR-SOI",
+          "MCN-ALR",
+          "MCN-SOI",
+          "ALR-SOI"
+        ],
+        "12434": [
+          "PPH-PPR",
+          "PPR-PPH"
+        ],
+        "12441": [
+          "PPR-PSK",
+          "PSK-PPR"
+        ],
+        "12442": [
+          "ALF-PSK",
+          "PSK-ALF"
+        ],
+        "12443": [
+          "TSA-SWB",
+          "SWB-TSA"
+        ],
+        "12444": [
+          "HSB-DEP",
+          "DEP-HSB",
+          "HSB-NAN",
+          "NAN-HSB"
+        ]
       }
     }
   ]

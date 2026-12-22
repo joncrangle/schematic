@@ -3820,7 +3820,9 @@
     "lat": 40.75695,
     "lon": -73.9905
   },
-  "modes": ["bus"],
+  "modes": [
+    "bus"
+  ],
   "proximity": {
     "radiusMeters": 1500,
     "bucketMeters": 75
@@ -3891,33 +3893,50 @@
       "FJ"
     ],
     "routeLineMap": {
-      "2110": "PE",
-      "2120": "SS",
-      "US0810": "CV",
-      "2007": "CV",
-      "US0831": "CV",
       "2005": "SF",
-      "US0800": "SF",
-      "N2003": "SF",
+      "2007": "CV",
       "2017": "SD",
-      "US0901": "SD",
-      "US0900": "LV",
       "2030": "LV",
       "2038": "LV",
+      "2054": "LD",
+      "2110": "PE",
+      "2120": "SS",
+      "2411": "FL",
+      "2421": "FL",
+      "2431": "FJ",
+      "2470": "SE",
+      "2510": "CS",
+      "2511": "CM",
+      "2512": "CA",
+      "2515": "CA",
+      "2548": "CM",
+      "2550": "CD",
+      "2552": "CD",
+      "2601": "NE",
+      "2602": "NE",
+      "2605": "SE",
+      "2609": "NE",
+      "2610": "NE",
+      "2611": "NE",
+      "2612": "NE",
+      "2614": "NE",
+      "2619": "NE",
+      "2642": "PS",
+      "2654": "PS",
+      "2681": "NE",
+      "2689": "BV",
+      "US0810": "CV",
+      "US0831": "CV",
+      "US0800": "SF",
+      "N2003": "SF",
+      "US0901": "SD",
+      "US0900": "LV",
       "US1020S": "LV",
       "US1000": "LD",
-      "2054": "LD",
       "US0150": "CM",
-      "2548": "CM",
-      "2511": "CM",
       "US0160": "CD",
-      "2552": "CD",
-      "2550": "CD",
       "US0100": "CA",
-      "2512": "CA",
       "US0120S": "CA",
-      "2515": "CA",
-      "2510": "CS",
       "N2521": "CS",
       "US0125": "CS",
       "US0164": "CW",
@@ -3926,27 +3945,16 @@
       "US0421": "PS",
       "US0410": "PS",
       "US0420": "PS",
-      "2642": "PS",
-      "2654": "PS",
       "US0430": "PS",
       "N2642": "PS",
-      "2601": "NE",
-      "2610": "NE",
       "US0305": "NE",
-      "2602": "NE",
       "US0230": "NE",
       "US0235": "NE",
       "US0310": "NE",
       "US0240": "NE",
-      "2611": "NE",
       "US0231": "NE",
       "US0320": "NE",
-      "2612": "NE",
-      "2614": "NE",
-      "2619": "NE",
-      "2681": "NE",
       "US0310D": "NE",
-      "2609": "NE",
       "US0200": "UP",
       "US0201": "UP",
       "ADA278D": "UP",
@@ -3954,7 +3962,6 @@
       "ADA297D": "UP",
       "ADA508D": "UP",
       "US0260": "BV",
-      "2689": "BV",
       "US0205": "BF",
       "US0215": "BF",
       "ADN806D": "BF",
@@ -3963,14 +3970,9 @@
       "ADN816D": "BF",
       "US0670": "SE",
       "N2471": "SE",
-      "2605": "SE",
       "N2605": "SE",
-      "2470": "SE",
       "US0700": "SE",
-      "US0630": "FL",
-      "2411": "FL",
-      "2421": "FL",
-      "2431": "FJ"
+      "US0630": "FL"
     }
   },
   "staticTopology": {
@@ -4163,14 +4165,20 @@
             "Phoenix Sky Harbor Airport/44th Street Station": 1
           },
           "2110": {
-            "Seattle (University of Washington)": 0
+            "Eugene (University of Oregon - Jaqua Academic Ctr)": 0,
+            "Seattle (University of Washington)": 1
           },
           "2114": {
             "Seattle Bus Station": 0,
             "Vancouver (Pacific Central Station)": 1
           },
           "2120": {
-            "Portland Curbside Bus Stop": 0
+            "Spokane Station": 0,
+            "Portland Curbside Bus Stop": 1
+          },
+          "2410": {
+            "Miami Intermodal Center": 0,
+            "Tallahassee (CK Steele Bus Plaza)": 1
           },
           "2411": {
             "Orlando Bus Station": 0,
@@ -4203,6 +4211,7 @@
             "Atlanta Bus Station": 1
           },
           "2514": {
+            "Chicago Bus Station": 0,
             "Madison (Madison Campus WI)": 0,
             "Cincinnati (University of Cincinnati)": 1
           },
@@ -4215,6 +4224,7 @@
             "Saint Cloud (Metro Bus)": 1
           },
           "2550": {
+            "Chicago Bus Station": 0,
             "Green Bay Transit Center": 0,
             "Detroit Bus Station": 1
           },
@@ -4238,11 +4248,12 @@
             "Malvern": 0
           },
           "2605": {
-            "White Plains Station": 0,
-            "Richmond (Main St Station Plaza)": 1,
-            "New York Midtown (31st St & 8th Ave)": 0,
-            "Virginia Beach (Circle D Food Mart)": 1,
-            "Charlotte Bus Station": 1
+            "New York Midtown (31st St & 8th Ave)": 1,
+            "Washington Union Station": 1,
+            "Norfolk": 0,
+            "Richmond (E Grace St & Crane St)": 0,
+            "Charlotte Bus Station": 0,
+            "Richmond (Main St Station Plaza)": 0
           },
           "2608": {
             "Virginia Beach (Circle D Food Mart)": 0,
@@ -4254,9 +4265,10 @@
             "Brooklyn (3 Av/38th St)": 1
           },
           "2610": {
-            "New York (Hudson Yards)": 0,
             "New York Midtown (31st St & 8th Ave)": 0,
-            "Boston (South Station)": 0
+            "New York (Hudson Yards)": 0,
+            "Boston (South Station)": 1,
+            "Robert B Kennedy Bus Transfer Center (Lowell, MA)": 1
           },
           "2611": {
             "Boston (South Station)": 0,
@@ -4280,7 +4292,8 @@
           },
           "2650": {
             "New York Midtown (31st St & 8th Ave)": 0,
-            "Reading (BARTA Transportation Center)": 1
+            "Reading (BARTA Transportation Center)": 1,
+            "Malvern": 1
           },
           "2651": {
             "New York Midtown (31st St & 8th Ave)": 0,
@@ -4289,7 +4302,7 @@
           },
           "2654": {
             "New York Midtown (31st St & 8th Ave)": 0,
-            "Washington Union Station": 1
+            "Pittsburgh Intermodal Station": 1
           },
           "2681": {
             "Washington Union Station": 0,
@@ -4305,7 +4318,7 @@
           },
           "2691": {
             "Boston (South Station)": 0,
-            "Cornell University North Campus": 1
+            "Ithaca": 1
           },
           "2693": {
             "Albany Bus Terminal, NY": 0,
@@ -4315,6 +4328,9 @@
             "Oneonta": 0
           },
           "ADA121D": {
+            "New York Port Authority": 0
+          },
+          "ADA121FD": {
             "New York Port Authority": 0
           },
           "ADA143D": {
@@ -4371,6 +4387,15 @@
           "ADA531D": {
             "New York Port Authority": 0
           },
+          "ADA532D": {
+            "Albany (SUNY Albany)": 0
+          },
+          "ADA537D": {
+            "New York Port Authority": 0
+          },
+          "ADA540D": {
+            "Albany (Green St)": 0
+          },
           "ADN805D": {
             "New York Port Authority": 0
           },
@@ -4413,6 +4438,9 @@
           "ADP707D": {
             "New York Port Authority": 0
           },
+          "ADP707FD": {
+            "New York Port Authority": 0
+          },
           "ADP708D": {
             "Phoenicia (Phoenicia Supply)": 0
           },
@@ -4425,6 +4453,9 @@
           "ADP718D": {
             "Kingston Bus Station": 0
           },
+          "ADP724D": {
+            "Kingston Bus Station": 0
+          },
           "ADP733D": {
             "New York Port Authority": 0
           },
@@ -4434,11 +4465,23 @@
           "ADP740D": {
             "Kingston Bus Station": 0
           },
+          "ADP740UD": {
+            "Kingston Bus Station": 0
+          },
           "ADP755D": {
             "New York Port Authority": 0
           },
           "ADP758D": {
             "Allaben": 0
+          },
+          "ADP769D": {
+            "New York Port Authority": 0
+          },
+          "ADP769UD": {
+            "New York Port Authority": 0
+          },
+          "ADP772D": {
+            "Kingston Bus Station": 0
           },
           "ADP773D": {
             "New York Port Authority": 0
@@ -4447,6 +4490,9 @@
             "Kingston Bus Station": 0
           },
           "ADP777D": {
+            "New York (Hudson Yards Trailways)": 0
+          },
+          "ADP777FD": {
             "New York (Hudson Yards Trailways)": 0
           },
           "ADP781D": {
@@ -4458,10 +4504,19 @@
           "ANS_6241": {
             "Los Angeles Union Station": 0
           },
+          "ANS_6286": {
+            "San Jose Diridon Station": 0
+          },
           "ANS_6287": {
             "Los Angeles Union Station": 0
           },
           "ANS_6296": {
+            "San Jose Diridon Station": 0
+          },
+          "ANS_6297": {
+            "Los Angeles Union Station": 0
+          },
+          "ANS_6298": {
             "San Jose Diridon Station": 0
           },
           "ANS_6299": {
@@ -4521,31 +4576,64 @@
           "FAB_21": {
             "Williamsport (Fullington Trailways)": 0
           },
+          "FAB_210": {
+            "New York Port Authority": 0
+          },
+          "FAB_211": {
+            "Pittsburgh Intermodal Station": 0
+          },
           "FMT_102": {
+            "Wilkes-Barre (Martz Trailways)": 0
+          },
+          "FMT_102W": {
             "Wilkes-Barre (Martz Trailways)": 0
           },
           "FMT_104": {
             "Wilkes-Barre (Martz Trailways)": 0
           },
-          "FMT_110": {
+          "FMT_106": {
+            "Mount Pocono (Martz Express)": 0
+          },
+          "FMT_112": {
             "Wilkes-Barre (Martz Trailways)": 0
           },
           "FMT_115": {
             "New York Port Authority": 0
           },
+          "FMT_115W": {
+            "New York Port Authority": 0
+          },
+          "FMT_117": {
+            "New York Port Authority": 0
+          },
+          "FMT_121": {
+            "New York Port Authority": 0
+          },
           "FMT_124": {
             "Wilkes-Barre (Martz Trailways)": 0
           },
+          "FMT_127W": {
+            "New York Port Authority": 0
+          },
           "FMT_128": {
+            "Wilkes-Barre (Martz Trailways)": 0
+          },
+          "FMT_128W": {
             "Wilkes-Barre (Martz Trailways)": 0
           },
           "FMT_131": {
             "New York Port Authority": 0
           },
+          "FMT_132": {
+            "Wilkes-Barre (Martz Trailways)": 0
+          },
           "FMT_138": {
             "Mount Pocono (Martz Express)": 0
           },
           "FMT_153": {
+            "New York Port Authority": 0
+          },
+          "FMT_1535": {
             "New York Port Authority": 0
           },
           "FMT_182": {
@@ -4560,8 +4648,17 @@
           "FMT_208": {
             "Wilkes-Barre (Martz Trailways)": 0
           },
+          "FMT_323": {
+            "New York Port Authority": 0
+          },
+          "FMT_359": {
+            "New York Port Authority": 0
+          },
           "FMT_382": {
             "Marshalls Creek": 0
+          },
+          "FMT_H430": {
+            "Wilkes-Barre (Martz Trailways)": 0
           },
           "JL_1201": {
             "Omaha, NE": 0
@@ -4592,9 +4689,9 @@
             "Atlanta Bus Station": 1
           },
           "N2471": {
-            "New York Midtown (31st St & 8th Ave)": 1,
-            "New York City Chinatown (28 Allen St)": 1,
-            "Atlanta Bus Station": 0
+            "New York Midtown (31st St & 8th Ave)": 0,
+            "New York City Chinatown (28 Allen St)": 0,
+            "Atlanta Bus Station": 1
           },
           "N2472": {
             "Orlando Bus Station": 0,
@@ -4608,13 +4705,18 @@
             "Chicago Bus Station": 0,
             "St Louis Bus Station": 1
           },
+          "N2601": {
+            "Virginia Beach (Circle D Food Mart)": 0,
+            "New York Midtown (31st St & 8th Ave)": 1
+          },
           "N2605": {
             "Boston (South Station)": 0,
             "Richmond (E Grace St & Crane St)": 1,
             "Henrico (Parham Rd Park & Ride)": 1
           },
           "N2610": {
-            "New York Midtown (31st St & 8th Ave)": 0
+            "New York Midtown (31st St & 8th Ave)": 0,
+            "Boston (South Station)": 1
           },
           "N2615": {
             "New York Midtown (31st St & 8th Ave)": 0,
@@ -4630,7 +4732,6 @@
           },
           "N2642": {
             "New York Midtown (31st St & 8th Ave)": 0,
-            "Cincinnati (Downtown)": 1,
             "Chicago Bus Station": 1
           },
           "NWL_736": {
@@ -4677,7 +4778,8 @@
             "Chicago Bus Station": 1
           },
           "US0154S": {
-            "Chicago Bus Station": 0
+            "Des Moines": 0,
+            "Chicago Bus Station": 1
           },
           "US0155S": {
             "Davenport (Ground Transportation)": 0,
@@ -4700,6 +4802,10 @@
             "New York Port Authority": 1,
             "Montreal (Gare d'autocars de Montreal)": 0
           },
+          "US0200D": {
+            "New York Port Authority": 1,
+            "Montreal (Gare d'autocars de Montreal)": 0
+          },
           "US0201": {
             "Albany Bus Terminal, NY": 0,
             "New York Port Authority": 1
@@ -4718,18 +4824,22 @@
             "Boston (South Station)": 1
           },
           "US0231": {
-            "Philadelphia Bus Station": 0,
-            "New York Port Authority": 0,
-            "Boston (South Station)": 0
+            "Boston (South Station)": 0,
+            "Philadelphia Bus Station": 1,
+            "New York Port Authority": 0
           },
           "US0235": {
             "Boston (South Station)": 0,
             "Philadelphia Bus Station": 1,
             "Washington Union Station": 1
           },
-          "US0240": {
+          "US0236S": {
             "New York Port Authority": 1,
-            "Boston (South Station)": 0
+            "Keene (Corner News)": 0
+          },
+          "US0240": {
+            "New York Port Authority": 0,
+            "Boston (South Station)": 1
           },
           "US0250": {
             "New York Port Authority": 0,
@@ -4756,7 +4866,8 @@
             "Boston (South Station)": 1
           },
           "US0270s": {
-            "Albany Bus Terminal, NY": 0
+            "Albany Bus Terminal, NY": 0,
+            "Boston (South Station)": 1
           },
           "US0300": {
             "New York Port Authority": 0,
@@ -4778,8 +4889,8 @@
           },
           "US0320": {
             "New York Port Authority": 0,
-            "Baltimore Downtown Bus Station": 1,
-            "Philadelphia Bus Station": 1
+            "Philadelphia Bus Station": 1,
+            "Baltimore Downtown Bus Station": 1
           },
           "US0325S": {
             "Philadelphia Bus Station": 0,
@@ -4811,7 +4922,8 @@
           },
           "US0421": {
             "New York Port Authority": 0,
-            "St Louis Bus Station": 1
+            "St Louis Bus Station": 1,
+            "Pittsburgh Intermodal Station": 1
           },
           "US0430": {
             "Pittsburgh Intermodal Station": 0,
@@ -4830,6 +4942,11 @@
             "Seattle Bus Station": 0,
             "Portland Curbside Bus Stop": 1
           },
+          "US0502D": {
+            "Corvallis (DTC)": 0,
+            "Seattle Bus Station": 1,
+            "Bellingham (WWU - Lincoln Creek Park & Ride)": 1
+          },
           "US0550": {
             "Seattle Bus Station": 0,
             "Denver Union Station Bus Concourse": 1
@@ -4839,14 +4956,16 @@
             "Baltimore Downtown Bus Station": 1
           },
           "US0630": {
-            "Miami Intermodal Center": 0,
             "Orlando Bus Station": 1,
-            "Atlanta Bus Station": 1
+            "Miami Intermodal Center": 0
           },
           "US0670": {
-            "New York Port Authority": 0,
-            "Atlanta Bus Station": 1,
-            "Raleigh Bus Station": 1
+            "New York Port Authority": 1,
+            "Atlanta Bus Station": 0,
+            "Raleigh Bus Station": 0
+          },
+          "US0670d": {
+            "Fayetteville Bus Station": 0
           },
           "US0700": {
             "New York Port Authority": 1,
@@ -4889,6 +5008,9 @@
             "Los Angeles Union Station": 1,
             "Las Vegas Bus Terminal": 0
           },
+          "US0900D": {
+            "Los Angeles Union Station": 0
+          },
           "US0901": {
             "San Ysidro Bus Terminal": 0,
             "Las Vegas Bus Terminal": 1
@@ -4901,6 +5023,10 @@
           "US1001": {
             "Los Angeles Union Station": 1,
             "El Paso Bus Station (W San Antonio St)": 0
+          },
+          "US1002D": {
+            "Los Angeles Union Station": 0,
+            "Phoenix Bus Station": 1
           },
           "US1020S": {
             "Los Angeles Union Station": 1,
@@ -4918,5 +5044,10 @@
       }
     ]
   },
-  "popularSurfaceRoutes": ["2601", "2610", "US0900", "US0150"]
+  "popularSurfaceRoutes": [
+    "2601",
+    "2610",
+    "US0900",
+    "US0150"
+  ]
 }

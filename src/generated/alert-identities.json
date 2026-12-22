@@ -13,11 +13,11 @@
       "tripBuckets": 1
     },
     "amtrak": {
-      "sourceHash": "3c79050f4dc2bee835db9fe8f1feed1be9832e469446494db2f6d776f558ec11",
-      "generation": "f1e74aae6848d4c921015afada5ee9652d156943e2ab982bc284e68a0a4542aa",
+      "sourceHash": "33e825351710bcbe3604ac63eebece461f38a3030e42f592c22fd4afe27f64ea",
+      "generation": "3701263b2066c94c4d4aac77b1833bcd240436848735a14d6f449bd886bd528d",
       "scope": {
-        "hash": "a920185c49972749aa476d14c185c5e508185aa5ab2dee4284d1982a765c071b",
-        "bytes": 7989
+        "hash": "aba974de50738fd7fe976a83ef605032756cc8b76ba1c25eccf933270c92a1e2",
+        "bytes": 8019
       }
     },
     "arlington-transit": {
@@ -1715,12 +1715,12 @@
       "tripBuckets": 1
     },
     "orillia": {
-      "sourceHash": "b07e6e4f70e0c666ea0146a14770973ebd50ca9ea72b8fb184c3ce5dc4d735c7",
-      "generation": "73b9b3f5cb197d1a07a445ff7908d30ff75387f635ff61309c12d7c7d1eb6f00",
+      "sourceHash": "e4fbed981194e7a9a388cdcba798117e137d5af427d8a118e23f83a3d03beb2e",
+      "generation": "1d3f320448bf4828a21e8630ce087261cc7270402194070d2a20bcf6c36e7c31",
       "trips": {
         "0": {
-          "hash": "5cad9bbdfa94e65f224af6005013aab2d0d05ce3c0fab4c17903035ef378750d",
-          "bytes": 6021
+          "hash": "92e4fa5efe85f4d5fc7a4f18fa0cd45b054189eb2dbe0620eddd39469cc2ec99",
+          "bytes": 5049
         }
       },
       "tripBuckets": 1
