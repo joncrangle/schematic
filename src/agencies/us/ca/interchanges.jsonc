@@ -971,8 +971,268 @@
     ]
   },
   {
-    "id": "ladot-torrance-transit-centrallibrary-19916a8ebd9e",
+    "id": "foothill-transit-ladot-beaudryave3rdst",
     "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Figueroa St and 3rd St E",
+        "feedStopIds": [
+          "1747-a1",
+          "1747-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Beaudry Ave & 3rd St",
+        "stationId": "beaudry"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-centrallibrary",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Figueroa St and 5th St E",
+        "feedStopIds": [
+          "1185-a1",
+          "1185-a2",
+          "3162-a1",
+          "3162-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Central Library",
+        "stationId": "central-library"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-cityhall",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Spring St and 1st St E",
+        "feedStopIds": [
+          "2474-a1",
+          "2474-a2",
+          "501-a1",
+          "501-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "City Hall",
+        "stationId": "civic-center"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-grandave1stst-831f3e53269d",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Grand Ave and 2nd St W",
+        "feedStopIds": [
+          "1596-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 1st St",
+        "stationId": "music-center"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-grandave1stst-cb30619d12af",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "1st St and Hope St E",
+        "feedStopIds": [
+          "1745-a1",
+          "1745-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 1st St",
+        "stationId": "music-center"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-grandave1stst-f4664601e662",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Hope St and 1st St W",
+        "feedStopIds": [
+          "3153-a1",
+          "3153-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 1st St",
+        "stationId": "music-center"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-grandave9thst",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Grand Ave and 9th St W",
+        "feedStopIds": [
+          "1602-a2",
+          "1750-a1",
+          "1750-a2",
+          "1751-a1",
+          "1751-a2",
+          "2106-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 9th St",
+        "feedStopIds": [
+          "469006"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-pasadena-transit-lakecolorado",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Colorado Blvd and Lake Ave E",
+        "feedStopIds": [
+          "1058-a2",
+          "1059-a2",
+          "1068-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Lake Ave & Colorado Blvd (Northbound)",
+        "feedStopIds": [
+          "485137"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "Lake & Colorado",
+        "stationId": "lake-colorado"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-pasadena-transit-memorialpark",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Raymond Ave and Walnut St",
+        "feedStopIds": [
+          "2240-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Walnut St & Raymond Ave (Westbound)",
+        "feedStopIds": [
+          "485133",
+          "485144"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "Memorial Park Station",
+        "stationId": "memorial-park"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-torrance-transit-7thstmetrocenter",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Figueroa St and 8th St E",
+        "feedStopIds": [
+          "1186-a1",
+          "1186-a2",
+          "1187-a1",
+          "1187-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "7th St/Metro Center",
+        "stationId": "seventh-metro",
+        "feedStopIds": [
+          "422300",
+          "424005",
+          "424395",
+          "426258",
+          "427735",
+          "427738",
+          "433871",
+          "4667732",
+          "4668079",
+          "468995",
+          "468996",
+          "485259",
+          "485264",
+          "485265",
+          "486194",
+          "486203",
+          "4896692",
+          "4896694",
+          "4896830",
+          "4896846",
+          "4896854",
+          "4896894",
+          "6723392",
+          "6723393",
+          "6723468",
+          "6723469"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Flower & 7th St",
+        "stationId": "flower-7th",
+        "feedStopIds": [
+          "380",
+          "394"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "ladot": {
+        "dx": 105.7,
+        "dy": -28
+      },
+      "torrance-transit": {
+        "dx": -57.35,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "foothill-transit-ladot-torrance-transit-centrallibrary-6d809ade6dea",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Grand Ave and 5th St",
+        "feedStopIds": [
+          "3051-a2"
+        ]
+      },
       {
         "agencyId": "ladot",
         "stationName": "Central Library",
@@ -988,25 +1248,15 @@
     ]
   },
   {
-    "id": "ladot-torrance-transit-centrallibrary-a6710c46b2ad",
+    "id": "foothill-transit-ladot-torrance-transit-centrallibrary-a01d2ccc47a9",
     "endpoints": [
       {
-        "agencyId": "ladot",
-        "stationName": "Central Library",
-        "stationId": "central-library"
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "6th St at Flower St",
+        "agencyId": "foothill-transit",
+        "stationName": "Olive St and 5th St E",
         "feedStopIds": [
-          "876"
+          "2094-a2"
         ]
-      }
-    ]
-  },
-  {
-    "id": "ladot-torrance-transit-centrallibrary-a7306decb91a",
-    "endpoints": [
+      },
       {
         "agencyId": "ladot",
         "stationName": "Central Library",
@@ -1022,25 +1272,43 @@
     ]
   },
   {
-    "id": "ladot-torrance-transit-cityhall-247d8cfc454d",
+    "id": "foothill-transit-ladot-torrance-transit-centrallibrary-d99f2d3cfeb6",
     "endpoints": [
       {
+        "agencyId": "foothill-transit",
+        "stationName": "6th St and Hope St W",
+        "feedStopIds": [
+          "1193-a1",
+          "1193-a2"
+        ]
+      },
+      {
         "agencyId": "ladot",
-        "stationName": "City Hall",
-        "stationId": "civic-center"
+        "stationName": "Central Library",
+        "stationId": "central-library"
       },
       {
         "agencyId": "torrance-transit",
-        "stationName": "Spring St at 1st St",
+        "stationName": "6th St at Flower St",
         "feedStopIds": [
-          "384"
+          "876"
         ]
       }
     ]
   },
   {
-    "id": "ladot-torrance-transit-cityhall-2988840e7fc9",
+    "id": "foothill-transit-ladot-torrance-transit-cityhall",
     "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Spring St and 1st St W",
+        "feedStopIds": [
+          "2475-a1",
+          "2475-a2",
+          "3015-a1",
+          "3015-a2"
+        ]
+      },
       {
         "agencyId": "ladot",
         "stationName": "City Hall",
@@ -1056,8 +1324,16 @@
     ]
   },
   {
-    "id": "ladot-torrance-transit-cryptocomarena-8ce1a123eec9",
+    "id": "foothill-transit-ladot-torrance-transit-cryptocomarena-992e76fcd4db",
     "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Figueroa St and 11 St E",
+        "feedStopIds": [
+          "3624-a2",
+          "47-a2"
+        ]
+      },
       {
         "agencyId": "ladot",
         "stationName": "Crypto.com Arena",
@@ -1074,8 +1350,16 @@
     ]
   },
   {
-    "id": "ladot-torrance-transit-cryptocomarena-96a640243d2a",
+    "id": "foothill-transit-ladot-torrance-transit-cryptocomarena-cb31ad10dfca",
     "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Pico Blvd and Flower St",
+        "feedStopIds": [
+          "3622-a2",
+          "3623-a2"
+        ]
+      },
       {
         "agencyId": "ladot",
         "stationName": "Crypto.com Arena",
@@ -1083,11 +1367,111 @@
       },
       {
         "agencyId": "torrance-transit",
-        "stationName": "Figueroa St at Pico Bl",
+        "stationName": "Flower St at Pico Bl",
         "feedStopIds": [
           "378",
           "872"
         ]
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-torrance-transit-grandave1stst",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "1st St and Hill St W",
+        "feedStopIds": [
+          "3169-a1",
+          "3169-a2",
+          "507-a1",
+          "507-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 1st St",
+        "stationId": "music-center"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "1st St at Hill St",
+        "feedStopIds": [
+          "382",
+          "383",
+          "391"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-pasadena-transit-greenarroyopkwy",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Green St and Raymond Ave E",
+        "feedStopIds": [
+          "1054-a2",
+          "1074-a2",
+          "15-a2"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "Green & Arroyo Pkwy",
+        "stationId": "green-arroyo"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-pasadena-transit-lakecolorado",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Colorado Blvd and Lake Ave W",
+        "feedStopIds": [
+          "1069-a2"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "Lake & Colorado",
+        "stationId": "lake-colorado"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-pasadena-transit-memorialpark",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Raymond Ave and Union St W",
+        "feedStopIds": [
+          "2238-a2"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "Memorial Park Station",
+        "stationId": "memorial-park"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-pasadena-transit-sierramadrevilla",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Foothill Blvd and Sierra Madre Villa Ave",
+        "feedStopIds": [
+          "1304-a2",
+          "2471-a2"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "Sierra Madre Villa Station",
+        "stationId": "sierra-madre-villa"
       }
     ]
   },
@@ -1146,61 +1530,6 @@
         "agencyId": "pasadena-transit",
         "stationName": "Highland Park",
         "stationId": "highland-park"
-      }
-    ]
-  },
-  {
-    "id": "ladot-pasadena-transit-lakecolorado-2b963a48859f",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "Lake Ave & Colorado Blvd (Northbound)",
-        "feedStopIds": [
-          "485137"
-        ]
-      },
-      {
-        "agencyId": "pasadena-transit",
-        "stationName": "Lake & Colorado",
-        "stationId": "lake-colorado"
-      }
-    ]
-  },
-  {
-    "id": "ladot-pasadena-transit-lakecolorado-567b7e8f23cb",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "Lake Ave & Colorado Blvd (Southbound)",
-        "feedStopIds": [
-          "485136",
-          "485140",
-          "485141",
-          "511196"
-        ]
-      },
-      {
-        "agencyId": "pasadena-transit",
-        "stationName": "Lake & Colorado",
-        "stationId": "lake-colorado"
-      }
-    ]
-  },
-  {
-    "id": "ladot-pasadena-transit-memorialpark",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "Walnut St & Raymond Ave (Westbound)",
-        "feedStopIds": [
-          "485133",
-          "485144"
-        ]
-      },
-      {
-        "agencyId": "pasadena-transit",
-        "stationName": "Memorial Park Station",
-        "stationId": "memorial-park"
       }
     ]
   },
@@ -1349,86 +1678,6 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "ladot-torrance-transit-flower7thst-18a90aac0718",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "Flower St & 7th St (Westbound)",
-        "feedStopIds": [
-          "424005",
-          "424400",
-          "426258",
-          "427735",
-          "427738",
-          "4668079",
-          "468994",
-          "468995",
-          "469005",
-          "485259",
-          "486203",
-          "4896694",
-          "4896830",
-          "4896854",
-          "6723392",
-          "6723469"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Flower & 7th St",
-        "stationId": "flower-7th"
-      }
-    ]
-  },
-  {
-    "id": "ladot-torrance-transit-flower7thst-e498b4cacce4",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "Figueroa St & 7th St",
-        "feedStopIds": [
-          "422300",
-          "424395",
-          "433871",
-          "4667732",
-          "468996",
-          "485264",
-          "485265",
-          "486194",
-          "4896692",
-          "4896846",
-          "4896894",
-          "6723393",
-          "6723468"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Flower & 7th St",
-        "stationId": "flower-7th"
-      }
-    ]
-  },
-  {
-    "id": "ladot-torrance-transit-grandave1stst",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "Grand Ave & 1st St",
-        "stationId": "music-center"
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "1st St at Hill St",
-        "feedStopIds": [
-          "382",
-          "383",
-          "391"
-        ]
-      }
-    ]
   },
   {
     "id": "ladot-torrance-transit-harborfreeway",
