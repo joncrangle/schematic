@@ -1161,6 +1161,17 @@
       },
       "tripBuckets": 8
     },
+    "lacrosse-mtu": {
+      "sourceHash": "15323b053052c9a91bc1777545335df2e352bf95986c81eddf0c21f62e174db1",
+      "generation": "0aec3c51bc8b1f48685eb4487f2bab720b2389e5caf569be74a36a1357fa06cc",
+      "trips": {
+        "0": {
+          "hash": "09aa002829b6f3fe9dc2f0eee9691695472ae20ab8c72397201c9b638ec244ff",
+          "bytes": 4471
+        }
+      },
+      "tripBuckets": 1
+    },
     "lafayette-transit": {
       "sourceHash": "54ee78fb845f9cfc6530c37e4b5ddc99c325b9c8be0ed0020ae0e66be1a958ff",
       "generation": "10fd02ed14cf907028468fc0bdacb32e5df3bf65565bb6836b512674b9f1c1a8",
