@@ -1,0 +1,525 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 760,
+  "lines": [
+    {
+      "id": "35",
+      "name": "Highway 9/Scotts Valley",
+      "color": "#2F4F9F",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 300
+        },
+        {
+          "x": 360,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Highway 17 Express",
+      "color": "#FFCE07",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 300
+        },
+        {
+          "x": 620,
+          "y": 180
+        },
+        {
+          "x": 780,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Soquel/Cabrillo/Airport",
+      "color": "#D62F55",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 820,
+          "y": 440
+        },
+        {
+          "x": 880,
+          "y": 500
+        },
+        {
+          "x": 1040,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Capitola/Cabrillo/Main",
+      "color": "#D62F55",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 560
+        },
+        {
+          "x": 820,
+          "y": 560
+        },
+        {
+          "x": 880,
+          "y": 500
+        },
+        {
+          "x": 1040,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "UCSC via Main Gate - Mission",
+      "color": "#D62F55",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 340,
+          "y": 500
+        },
+        {
+          "x": 260,
+          "y": 420
+        },
+        {
+          "x": 260,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "UCSC via West Gate - Bay",
+      "color": "#D62F55",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 260,
+          "y": 420
+        },
+        {
+          "x": 200,
+          "y": 360
+        },
+        {
+          "x": 260,
+          "y": 300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "river-front",
+      "name": "River Front Transit Center",
+      "x": 500,
+      "y": 500,
+      "lines": ["1", "2", "17", "18", "19", "35"],
+      "label": {
+        "x": 475,
+        "y": 546,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ucsc-main-gate",
+      "name": "UCSC Main Gate",
+      "x": 260,
+      "y": 420,
+      "lines": ["18", "19"],
+      "label": {
+        "x": 232,
+        "y": 450,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ucsc-science-hill",
+      "name": "UCSC Science Hill",
+      "x": 260,
+      "y": 300,
+      "lines": ["18", "19"],
+      "label": {
+        "x": 260,
+        "y": 268,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dominican-hospital",
+      "name": "Dominican Hospital",
+      "x": 680,
+      "y": 440,
+      "lines": ["1"],
+      "label": {
+        "x": 680,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "capitola-mall",
+      "name": "Capitola Mall",
+      "x": 720,
+      "y": 560,
+      "lines": ["2"],
+      "label": {
+        "x": 720,
+        "y": 598,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cabrillo-college",
+      "name": "Cabrillo College",
+      "x": 880,
+      "y": 500,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 905,
+        "y": 495,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "watsonville",
+      "name": "Watsonville Transit Center",
+      "x": 1040,
+      "y": 660,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 1040,
+        "y": 700,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cavallaro",
+      "name": "Cavallaro Transit Center",
+      "x": 500,
+      "y": 300,
+      "lines": ["17", "35"],
+      "label": {
+        "x": 530,
+        "y": 315,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "boulder-creek",
+      "name": "Boulder Creek",
+      "x": 360,
+      "y": 160,
+      "lines": ["35"],
+      "label": {
+        "x": 360,
+        "y": 128,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "san-jose-diridon",
+      "name": "San Jose Diridon",
+      "x": 620,
+      "y": 180,
+      "lines": ["17"],
+      "label": {
+        "x": 590,
+        "y": 165,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-jose-state",
+      "name": "San Jose State University",
+      "x": 780,
+      "y": 180,
+      "lines": ["17"],
+      "label": {
+        "x": 780,
+        "y": 214,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["river-front", "dominican-hospital", "cabrillo-college", "watsonville"],
+    "2": ["river-front", "capitola-mall", "cabrillo-college", "watsonville"],
+    "17": ["river-front", "cavallaro", "san-jose-diridon", "san-jose-state"],
+    "18": ["river-front", "ucsc-main-gate", "ucsc-science-hill"],
+    "19": ["river-front", "ucsc-main-gate", "ucsc-science-hill"],
+    "35": ["river-front", "cavallaro", "boulder-creek"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 770,
+      "y": 408,
+      "color": "#D62F55",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 640,
+      "y": 592,
+      "color": "#D62F55",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 585,
+      "y": 262,
+      "color": "#FFCE07",
+      "textColor": "#000000"
+    },
+    {
+      "line": "35",
+      "num": "35",
+      "x": 443,
+      "y": 197,
+      "color": "#2F4F9F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "18",
+      "num": "18",
+      "x": 277,
+      "y": 484,
+      "color": "#D62F55",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 360,
+      "y": 387,
+      "color": "#D62F55",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1180,
+      "minY": 90,
+      "maxY": 730
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.065,
+    "refLonEast": -121.76,
+    "refXWest": 260,
+    "refXEast": 1040,
+    "refLatNorth": 37.33,
+    "refLatSouth": 36.91,
+    "refYNorth": 180,
+    "refYSouth": 660
+  },
+  "stationAliases": {
+    "id:1466": "river-front",
+    "id:1594": "river-front",
+    "id:1726": "river-front",
+    "id:1733": "river-front",
+    "id:1033": "ucsc-main-gate",
+    "id:1472": "ucsc-main-gate",
+    "id:1168": "ucsc-science-hill",
+    "id:1601": "ucsc-science-hill",
+    "id:1263": "dominican-hospital",
+    "id:1264": "dominican-hospital",
+    "id:1659": "capitola-mall",
+    "id:1660": "capitola-mall",
+    "id:1293": "cabrillo-college",
+    "id:1294": "cabrillo-college",
+    "id:1661": "watsonville",
+    "id:1662": "watsonville",
+    "id:1663": "watsonville",
+    "id:1747": "watsonville",
+    "id:1569": "cavallaro",
+    "id:989": "boulder-creek",
+    "id:1500": "boulder-creek",
+    "id:866": "san-jose-diridon",
+    "id:872": "san-jose-state"
+  },
+  "stationIndex": [
+    {
+      "id": "boulder-creek",
+      "schematicId": "boulder-creek",
+      "name": "Boulder Creek",
+      "lat": 37.153336,
+      "lon": -122.161102,
+      "lines": ["35"],
+      "platformIds": ["1500", "989"],
+      "departureRouteIds": ["35", "35X"]
+    },
+    {
+      "id": "cabrillo-college",
+      "schematicId": "cabrillo-college",
+      "name": "Cabrillo College",
+      "lat": 36.988716,
+      "lon": -121.925934,
+      "lines": ["1", "2"],
+      "platformIds": ["1293", "1294"],
+      "departureRouteIds": ["1", "2", "2N", "55", "73"]
+    },
+    {
+      "id": "capitola-mall",
+      "schematicId": "capitola-mall",
+      "name": "Capitola Mall",
+      "lat": 36.975433,
+      "lon": -121.966209,
+      "lines": ["2"],
+      "platformIds": ["1659", "1660"],
+      "departureRouteIds": ["2", "2N", "3A", "3B", "55", "73"]
+    },
+    {
+      "id": "1569",
+      "schematicId": "cavallaro",
+      "name": "Cavallaro Transit Center",
+      "lat": 37.048939,
+      "lon": -122.027916,
+      "lines": ["17", "35"],
+      "platformIds": ["1569"],
+      "departureRouteIds": ["17", "34", "35", "35X"]
+    },
+    {
+      "id": "dominican-hospital",
+      "schematicId": "dominican-hospital",
+      "name": "Dominican Hospital",
+      "lat": 36.988644,
+      "lon": -121.983345,
+      "lines": ["1"],
+      "platformIds": ["1263", "1264"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "river-front",
+      "schematicId": "river-front",
+      "name": "River Front Transit Center",
+      "lat": 36.973484,
+      "lon": -122.024208,
+      "lines": ["1", "17", "18", "19", "2", "35"],
+      "platformIds": ["1466", "1594", "1726", "1733"],
+      "departureRouteIds": [
+        "1",
+        "11",
+        "16",
+        "17",
+        "18",
+        "19",
+        "2",
+        "20",
+        "2N",
+        "34",
+        "35",
+        "35X",
+        "3A",
+        "3B",
+        "4",
+        "40",
+        "41",
+        "4W"
+      ]
+    },
+    {
+      "id": "866",
+      "schematicId": "san-jose-diridon",
+      "name": "San Jose Diridon",
+      "lat": 37.330288,
+      "lon": -121.902687,
+      "lines": ["17"],
+      "platformIds": ["866"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "872",
+      "schematicId": "san-jose-state",
+      "name": "San Jose State University",
+      "lat": 37.337235,
+      "lon": -121.883217,
+      "lines": ["17"],
+      "platformIds": ["872"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "ucsc-main-gate",
+      "schematicId": "ucsc-main-gate",
+      "name": "UCSC Main Gate",
+      "lat": 36.97757,
+      "lon": -122.053558,
+      "lines": ["18", "19"],
+      "platformIds": ["1033", "1472"],
+      "departureRouteIds": ["11", "16", "18", "19", "20", "41"]
+    },
+    {
+      "id": "ucsc-science-hill",
+      "schematicId": "ucsc-science-hill",
+      "name": "UCSC Science Hill",
+      "lat": 36.999973,
+      "lon": -122.062332,
+      "lines": ["18", "19"],
+      "platformIds": ["1168", "1601"],
+      "departureRouteIds": ["11", "16", "18", "19", "20"]
+    },
+    {
+      "id": "watsonville",
+      "schematicId": "watsonville",
+      "name": "Watsonville Transit Center",
+      "lat": 36.909691,
+      "lon": -121.759972,
+      "lines": ["1", "2"],
+      "platformIds": ["1661", "1662", "1663", "1747"],
+      "departureRouteIds": ["1", "2", "2N", "72", "72W", "73", "74S", "75", "78", "79"]
+    }
+  ]
+}
