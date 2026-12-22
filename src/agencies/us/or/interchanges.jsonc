@@ -4,6 +4,84 @@
 
 [
   {
+    "id": "corvallis-transit-lincoln-county-transit-philomath-connection-osu15thst",
+    "endpoints": [
+      {
+        "agencyId": "corvallis-transit",
+        "stationName": "OSU · 15th St",
+        "stationId": "osu-15th-st",
+        "feedStopIds": [
+          "192",
+          "193"
+        ]
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Oregon State University (McNary Hall)",
+        "feedStopIds": [
+          "4245234"
+        ]
+      },
+      {
+        "agencyId": "philomath-connection",
+        "stationName": "OSU · 15th St",
+        "stationId": "osu-15th-st"
+      }
+    ],
+    "badgeOffsets": {
+      "corvallis-transit": {
+        "dx": 0,
+        "dy": -36
+      },
+      "philomath-connection": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "corvallis-transit-lincoln-county-transit-philomath-connection-philomathblvd53rdst",
+    "endpoints": [
+      {
+        "agencyId": "corvallis-transit",
+        "stationName": "Philomath Blvd & 53rd St",
+        "stationId": "philomath-blvd-53rd-st",
+        "feedStopIds": [
+          "199",
+          "200"
+        ]
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Bi-Mart 53rd St.",
+        "feedStopIds": [
+          "4245233",
+          "4245235"
+        ]
+      },
+      {
+        "agencyId": "philomath-connection",
+        "stationName": "Philomath Blvd & 53rd St",
+        "stationId": "philomath-blvd-53rd-st",
+        "feedStopIds": [
+          "199",
+          "200",
+          "380"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "corvallis-transit": {
+        "dx": 74.75,
+        "dy": 28
+      },
+      "philomath-connection": {
+        "dx": -49.65,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "corvallis-transit-philomath-connection-15thstwesternblvd-760f14c8a42f",
     "endpoints": [
       {
@@ -70,16 +148,26 @@
           "314",
           "418"
         ]
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Corvallis Transit Center",
+        "stationId": "corvallis-transit-center"
       }
     ],
     "badgeOffsets": {
       "corvallis-transit": {
-        "dx": 78.75,
-        "dy": 28
+        "dx": 79,
+        "dy": 56,
+        "layout": "vertical"
       },
       "philomath-connection": {
         "dx": 0,
         "dy": 28
+      },
+      "lincoln-county-transit": {
+        "dx": 0,
+        "dy": 60
       }
     }
   },
@@ -136,35 +224,6 @@
     }
   },
   {
-    "id": "corvallis-transit-philomath-connection-osu15thst",
-    "endpoints": [
-      {
-        "agencyId": "corvallis-transit",
-        "stationName": "OSU · 15th St",
-        "stationId": "osu-15th-st",
-        "feedStopIds": [
-          "192",
-          "193"
-        ]
-      },
-      {
-        "agencyId": "philomath-connection",
-        "stationName": "OSU · 15th St",
-        "stationId": "osu-15th-st"
-      }
-    ],
-    "badgeOffsets": {
-      "corvallis-transit": {
-        "dx": 0,
-        "dy": -36
-      },
-      "philomath-connection": {
-        "dx": -49.65,
-        "dy": 0
-      }
-    }
-  },
-  {
     "id": "corvallis-transit-philomath-connection-osu26thst-3543d9d34620",
     "endpoints": [
       {
@@ -214,40 +273,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "corvallis-transit-philomath-connection-philomathblvd53rdst",
-    "endpoints": [
-      {
-        "agencyId": "corvallis-transit",
-        "stationName": "Philomath Blvd & 53rd St",
-        "stationId": "philomath-blvd-53rd-st",
-        "feedStopIds": [
-          "199",
-          "200"
-        ]
-      },
-      {
-        "agencyId": "philomath-connection",
-        "stationName": "Philomath Blvd & 53rd St",
-        "stationId": "philomath-blvd-53rd-st",
-        "feedStopIds": [
-          "199",
-          "200",
-          "380"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "corvallis-transit": {
-        "dx": 74.75,
-        "dy": 28
-      },
-      "philomath-connection": {
-        "dx": -49.65,
-        "dy": -28
-      }
-    }
   },
   {
     "id": "corvallis-transit-philomath-connection-technologyloop",
@@ -332,5 +357,22 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "lincoln-county-transit-philomath-connection-philomathlibrary",
+    "endpoints": [
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Applegate Street and 11th Street",
+        "feedStopIds": [
+          "2483496"
+        ]
+      },
+      {
+        "agencyId": "philomath-connection",
+        "stationName": "Philomath Library",
+        "stationId": "philomath-library"
+      }
+    ]
   }
 ]

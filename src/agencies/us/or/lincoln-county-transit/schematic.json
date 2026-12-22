@@ -1,0 +1,641 @@
+{
+  "viewBoxWidth": 1360,
+  "viewBoxHeight": 1260,
+  "lines": [
+    {
+      "id": "12173",
+      "name": "Coast to Valley Express",
+      "color": "#32b6f8",
+      "points": [
+        {
+          "x": 380,
+          "y": 900
+        },
+        {
+          "x": 300,
+          "y": 820
+        },
+        {
+          "x": 960,
+          "y": 820
+        },
+        {
+          "x": 1040,
+          "y": 900
+        },
+        {
+          "x": 1180,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "495",
+      "name": "North County",
+      "color": "#145098",
+      "points": [
+        {
+          "x": 520,
+          "y": 140
+        },
+        {
+          "x": 360,
+          "y": 140
+        },
+        {
+          "x": 300,
+          "y": 200
+        },
+        {
+          "x": 300,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "492",
+      "name": "Lincoln City Loop",
+      "color": "#145098",
+      "points": [
+        {
+          "x": 300,
+          "y": 240
+        },
+        {
+          "x": 300,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "497",
+      "name": "South County",
+      "color": "#145098",
+      "points": [
+        {
+          "x": 300,
+          "y": 820
+        },
+        {
+          "x": 300,
+          "y": 1160
+        }
+      ]
+    },
+    {
+      "id": "32451",
+      "name": "Blueline",
+      "color": "#145098",
+      "points": [
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 820
+        },
+        {
+          "x": 300,
+          "y": 820
+        },
+        {
+          "x": 300,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "493",
+      "name": "East County",
+      "color": "#145098",
+      "points": [
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 820
+        },
+        {
+          "x": 300,
+          "y": 820
+        },
+        {
+          "x": 300,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "491",
+      "name": "Newport City Loop",
+      "color": "#145098",
+      "points": [
+        {
+          "x": 300,
+          "y": 820
+        },
+        {
+          "x": 300,
+          "y": 720
+        },
+        {
+          "x": 220,
+          "y": 640
+        },
+        {
+          "x": 220,
+          "y": 900
+        },
+        {
+          "x": 300,
+          "y": 820
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "rose-lodge",
+      "name": "Rose Lodge",
+      "x": 520,
+      "y": 140,
+      "lines": ["495"],
+      "label": {
+        "x": 545,
+        "y": 144,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chinook-winds-casino",
+      "name": "Chinook Winds Casino",
+      "x": 300,
+      "y": 240,
+      "lines": ["495", "492"],
+      "label": {
+        "x": 325,
+        "y": 244,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-city-outlets",
+      "name": "Lincoln City Outlets",
+      "x": 300,
+      "y": 340,
+      "lines": ["495", "492"],
+      "label": {
+        "x": 325,
+        "y": 344,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "street-car-village",
+      "name": "Street Car Village",
+      "x": 300,
+      "y": 440,
+      "lines": ["495", "492"],
+      "label": {
+        "x": 325,
+        "y": 444,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "depoe-bay",
+      "name": "Depoe Bay",
+      "x": 300,
+      "y": 570,
+      "lines": ["495"],
+      "label": {
+        "x": 325,
+        "y": 574,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-20th-st-hwy-101",
+      "name": "NW 20th & Hwy 101",
+      "x": 300,
+      "y": 720,
+      "lines": ["495", "491", "493", "32451"],
+      "label": {
+        "x": 325,
+        "y": 710,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "salmon-run-oceanview",
+      "name": "Salmon Run & Oceanview",
+      "x": 220,
+      "y": 640,
+      "lines": ["491"],
+      "label": {
+        "x": 196,
+        "y": 644,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "newport-city-hall",
+      "name": "Newport City Hall",
+      "x": 300,
+      "y": 820,
+      "lines": ["12173", "495", "497", "32451", "493", "491"],
+      "label": {
+        "x": 325,
+        "y": 798,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "occc",
+      "name": "OCCC South Beach",
+      "x": 220,
+      "y": 900,
+      "lines": ["491"],
+      "label": {
+        "x": 196,
+        "y": 904,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-beach-hatfield-msc",
+      "name": "South Beach Hatfield MSC",
+      "x": 380,
+      "y": 900,
+      "lines": ["12173"],
+      "label": {
+        "x": 390,
+        "y": 936,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "waldport-post-office",
+      "name": "Waldport",
+      "x": 300,
+      "y": 1040,
+      "lines": ["497"],
+      "label": {
+        "x": 325,
+        "y": 1044,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yachats-log-church",
+      "name": "Yachats Log Church",
+      "x": 300,
+      "y": 1160,
+      "lines": ["497"],
+      "label": {
+        "x": 325,
+        "y": 1164,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "siletz",
+      "name": "Siletz · Gwee-Shut",
+      "x": 560,
+      "y": 600,
+      "lines": ["493", "32451"],
+      "label": {
+        "x": 560,
+        "y": 566,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "toledo-jc-thriftway",
+      "name": "Toledo Thriftway",
+      "x": 560,
+      "y": 820,
+      "lines": ["493", "32451"],
+      "label": {
+        "x": 560,
+        "y": 858,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "corvallis-transit-center",
+      "name": "Corvallis Transit Center",
+      "x": 1040,
+      "y": 900,
+      "lines": ["12173"],
+      "label": {
+        "x": 1040,
+        "y": 936,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "albany-amtrak-station",
+      "name": "Albany Amtrak Station",
+      "x": 1180,
+      "y": 760,
+      "lines": ["12173"],
+      "label": {
+        "x": 1180,
+        "y": 726,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "12173": [
+      "south-beach-hatfield-msc",
+      "newport-city-hall",
+      "corvallis-transit-center",
+      "albany-amtrak-station"
+    ],
+    "495": [
+      "rose-lodge",
+      "chinook-winds-casino",
+      "lincoln-city-outlets",
+      "street-car-village",
+      "depoe-bay",
+      "nw-20th-st-hwy-101",
+      "newport-city-hall"
+    ],
+    "492": ["chinook-winds-casino", "lincoln-city-outlets", "street-car-village"],
+    "497": ["newport-city-hall", "waldport-post-office", "yachats-log-church"],
+    "32451": ["siletz", "toledo-jc-thriftway", "newport-city-hall", "nw-20th-st-hwy-101"],
+    "493": ["siletz", "toledo-jc-thriftway", "newport-city-hall", "nw-20th-st-hwy-101"],
+    "491": ["newport-city-hall", "nw-20th-st-hwy-101", "salmon-run-oceanview", "occc"]
+  },
+  "stationAliases": {
+    "id:16215": "rose-lodge",
+    "id:16079": "chinook-winds-casino",
+    "id:16094": "lincoln-city-outlets",
+    "id:16205": "street-car-village",
+    "id:16197": "depoe-bay",
+    "id:16202": "depoe-bay",
+    "id:16211": "depoe-bay",
+    "id:16192": "depoe-bay",
+    "id:29681": "nw-20th-st-hwy-101",
+    "id:16069": "salmon-run-oceanview",
+    "id:15889": "newport-city-hall",
+    "id:16048": "occc",
+    "id:2501904": "south-beach-hatfield-msc",
+    "id:15944": "waldport-post-office",
+    "id:2456756": "yachats-log-church",
+    "id:22286": "siletz",
+    "id:15882": "toledo-jc-thriftway",
+    "id:2483499": "corvallis-transit-center",
+    "id:2483500": "albany-amtrak-station"
+  },
+  "badges": [
+    {
+      "line": "491",
+      "num": "NPT",
+      "x": 186,
+      "y": 770,
+      "color": "#145098",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "492",
+      "num": "LCL",
+      "x": 265,
+      "y": 390,
+      "color": "#145098",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "495",
+      "num": "NC",
+      "x": 440,
+      "y": 175,
+      "color": "#145098",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "497",
+      "num": "SC",
+      "x": 335,
+      "y": 1100,
+      "color": "#145098",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "493",
+      "num": "EC",
+      "x": 525,
+      "y": 710,
+      "color": "#145098",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "32451",
+      "num": "BL",
+      "x": 595,
+      "y": 710,
+      "color": "#145098",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12173",
+      "num": "C2V",
+      "x": 760,
+      "y": 785,
+      "color": "#32b6f8",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1300,
+      "minY": 90,
+      "maxY": 1200
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -124.054,
+    "refLonEast": -123.103,
+    "refXWest": 300,
+    "refXEast": 1180,
+    "refLatNorth": 44.997,
+    "refLatSouth": 44.312,
+    "refYNorth": 240,
+    "refYSouth": 1160
+  },
+  "stationIndex": [
+    {
+      "id": "2483500",
+      "schematicId": "albany-amtrak-station",
+      "name": "Albany Amtrak Station",
+      "lat": 44.63053,
+      "lon": -123.10286,
+      "lines": ["12173"],
+      "platformIds": ["2483500"],
+      "departureRouteIds": ["12173"]
+    },
+    {
+      "id": "16079",
+      "schematicId": "chinook-winds-casino",
+      "name": "Chinook Winds Casino",
+      "lat": 44.99655651268367,
+      "lon": -124.01046655277028,
+      "lines": ["492", "495"],
+      "platformIds": ["16079"],
+      "departureRouteIds": ["492", "495"]
+    },
+    {
+      "id": "2483499",
+      "schematicId": "corvallis-transit-center",
+      "name": "Corvallis Transit Center",
+      "lat": 44.56504404890893,
+      "lon": -123.2639586067865,
+      "lines": ["12173"],
+      "platformIds": ["2483499"],
+      "departureRouteIds": ["12173"]
+    },
+    {
+      "id": "depoe-bay",
+      "schematicId": "depoe-bay",
+      "name": "Depoe Bay",
+      "lat": 44.80740957,
+      "lon": -124.0615021,
+      "lines": ["495"],
+      "platformIds": ["16192", "16197", "16202", "16211"],
+      "departureRouteIds": ["495"]
+    },
+    {
+      "id": "16094",
+      "schematicId": "lincoln-city-outlets",
+      "name": "Lincoln City Outlets",
+      "lat": 44.9580262763362,
+      "lon": -124.010496139526,
+      "lines": ["492", "495"],
+      "platformIds": ["16094"],
+      "departureRouteIds": ["492", "495"]
+    },
+    {
+      "id": "15889",
+      "schematicId": "newport-city-hall",
+      "name": "Newport City Hall",
+      "lat": 44.6345386057053,
+      "lon": -124.05396483388,
+      "lines": ["12173", "32451", "491", "493", "495", "497"],
+      "platformIds": ["15889"],
+      "departureRouteIds": ["12173", "32451", "491", "493", "495", "497"]
+    },
+    {
+      "id": "29681",
+      "schematicId": "nw-20th-st-hwy-101",
+      "name": "NW 20th & Hwy 101",
+      "lat": 44.651406044011594,
+      "lon": -124.05319582060164,
+      "lines": ["32451", "491", "493", "495"],
+      "platformIds": ["29681"],
+      "departureRouteIds": ["32451", "491", "493", "495"]
+    },
+    {
+      "id": "16048",
+      "schematicId": "occc",
+      "name": "OCCC South Beach",
+      "lat": 44.603217,
+      "lon": -124.046334,
+      "lines": ["491"],
+      "platformIds": ["16048"],
+      "departureRouteIds": ["491"]
+    },
+    {
+      "id": "16215",
+      "schematicId": "rose-lodge",
+      "name": "Rose Lodge",
+      "lat": 45.01055771,
+      "lon": -123.8810115,
+      "lines": ["495"],
+      "platformIds": ["16215"],
+      "departureRouteIds": ["495"]
+    },
+    {
+      "id": "16069",
+      "schematicId": "salmon-run-oceanview",
+      "name": "Salmon Run & Oceanview",
+      "lat": 44.68947083,
+      "lon": -124.0554943,
+      "lines": ["491"],
+      "platformIds": ["16069"],
+      "departureRouteIds": ["491"]
+    },
+    {
+      "id": "22286",
+      "schematicId": "siletz",
+      "name": "Siletz · Gwee-Shut",
+      "lat": 44.725334,
+      "lon": -123.906876,
+      "lines": ["32451", "493"],
+      "platformIds": ["22286"],
+      "departureRouteIds": ["32451", "493"]
+    },
+    {
+      "id": "2501904",
+      "schematicId": "south-beach-hatfield-msc",
+      "name": "South Beach Hatfield MSC",
+      "lat": 44.6235098219126,
+      "lon": -124.04546426382,
+      "lines": ["12173"],
+      "platformIds": ["2501904"],
+      "departureRouteIds": ["12173"]
+    },
+    {
+      "id": "16205",
+      "schematicId": "street-car-village",
+      "name": "Street Car Village",
+      "lat": 44.91898893,
+      "lon": -124.0096244,
+      "lines": ["492", "495"],
+      "platformIds": ["16205"],
+      "departureRouteIds": ["492", "495"]
+    },
+    {
+      "id": "15882",
+      "schematicId": "toledo-jc-thriftway",
+      "name": "Toledo Thriftway",
+      "lat": 44.6220862765047,
+      "lon": -123.933586478233,
+      "lines": ["32451", "493"],
+      "platformIds": ["15882"],
+      "departureRouteIds": ["32451", "493"]
+    },
+    {
+      "id": "15944",
+      "schematicId": "waldport-post-office",
+      "name": "Waldport",
+      "lat": 44.42682017,
+      "lon": -124.0649232,
+      "lines": ["497"],
+      "platformIds": ["15944"],
+      "departureRouteIds": ["497"]
+    },
+    {
+      "id": "2456756",
+      "schematicId": "yachats-log-church",
+      "name": "Yachats Log Church",
+      "lat": 44.3116263048855,
+      "lon": -124.105422953253,
+      "lines": ["497"],
+      "platformIds": ["2456756"],
+      "departureRouteIds": ["497"]
+    }
+  ]
+}
