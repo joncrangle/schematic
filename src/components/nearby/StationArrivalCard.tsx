@@ -5,6 +5,7 @@ import { formatDistance } from "./nearbyHelpers";
 import { AgencyBadge } from "./AgencyBadge";
 import { LineBadgeCircle } from "./LineBadgeCircle";
 import { DirectionArrivalsRow } from "./DirectionArrivalsRow";
+import { presentDirectionLabel } from "~/components/route/directionPresentation";
 import { StationDeparturesSection } from "./StationDeparturesSection";
 import { StarIcon } from "~/components/icons/StarIcon";
 import { useUserPreferences } from "~/context/UserPreferencesContext";
@@ -290,8 +291,11 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
 
               return (
                 <DirectionArrivalsRow
-                  label={group.label}
-                  generatedLabel={group.generatedLabel}
+                  label={presentDirectionLabel(
+                    group,
+                    props.station.arrivals.filter((row) => row.lineId === group.lineId),
+                    t,
+                  )}
                   times={group.times}
                   lineId={isTransfer() ? group.lineId : undefined}
                   agencyId={cardAgencyId()}

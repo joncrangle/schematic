@@ -521,6 +521,8 @@ export const en = {
   "Equipment outage group heading": "{{title}} ({{count}})",
   Outbound: "Outbound",
   Inbound: "Inbound",
+  Loop: "Loop",
+  "Loop {{number}}": "Loop {{number}}",
   "{{mode}} {{route}}": "{{mode}} {{route}}",
   "{{name}} details": "{{name}} details",
   "In Service": "In Service",

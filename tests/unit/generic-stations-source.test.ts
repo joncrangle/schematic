@@ -10,6 +10,7 @@ import {
 import { logger } from "~/infrastructure/logging/logger";
 import { makeStationSchematic, makeTestManifest } from "../helpers/agency-fixtures";
 import { createAgencyProvider } from "~/agencies/createAgencyProvider";
+import type { TripTerminal } from "~/domain/surface/boarding";
 const railSchematic = makeStationSchematic(["North Terminal", "Middle", "South Terminal"], "rail");
 const middle = railSchematic.stationIndex![1]!;
 const stationIndex = railSchematic.stationIndex!.map((entry) =>
@@ -300,6 +301,77 @@ it("never turns a bare direction index into a compass word on a station board", 
     { label: "", generatedLabel: undefined },
   ]);
 });
+
+/**
+ * The row check in clients released before loops had a label. One failing row
+ * drops the whole board, so rows must keep passing it.
+ */
+const releasedClientAccepts = (row: object) => {
+  const { directionId, label, generatedLabel, times } = row as Record<string, unknown>;
+  return (
+    typeof directionId === "number" &&
+    typeof label === "string" &&
+    (generatedLabel === undefined ||
+      ["northbound", "southbound", "eastbound", "westbound", "outbound", "inbound"].includes(
+        generatedLabel as string,
+      )) &&
+    Array.isArray(times) &&
+    times.every((time) => typeof time === "number")
+  );
+};
+
+it.each([
+  ["loops back to its first stop", { patternEnds: ["hub-a", "hub-a"] }, "Loop", true],
+  ["loops back to another bay", { patternEnds: ["hub-b", "hub-a"] }, "Loop", true],
+  ["returns along a one-way pattern", { patternEnds: ["hub-a", "far"] }, "", undefined],
+  ["has no known pattern", {}, "", undefined],
+  [
+    "loops but signs a destination",
+    { patternEnds: ["hub-a", "hub-a"], headsign: "Hillside" },
+    "→ Hillside",
+    undefined,
+  ],
+  [
+    "loops but signs a bare direction",
+    { patternEnds: ["hub-a", "hub-a"], headsign: "West" },
+    "",
+    undefined,
+  ],
+] satisfies [string, Partial<TripTerminal>, string, true | undefined][])(
+  "labels a hub departure whose trip %s",
+  async (_name, facts, label, isLoop) => {
+    const now = 1_700_000_000_000;
+    const station = { ...unionStation, id: "HUB", lines: ["7"], platformIds: ["hub-a", "hub-b"] };
+    const bytes = encodeFeed(now / 1000, [
+      encodeSubwayTripUpdateEntity({
+        entityId: "trip",
+        routeId: "7",
+        stopId: "hub-a",
+        stopSequence: 1,
+        arrivalTimeSec: now / 1000 + 60,
+      }),
+    ]);
+    const source = createGenericStationsSource({
+      agencyId: "fictional-agency",
+      stations: [station],
+      feeds: [
+        { kind: "station_trip_updates", url: "https://example.test/trips", format: "protobuf" },
+      ],
+      fetch: vi.fn(async () => new Response(new Uint8Array(bytes))) as typeof fetch,
+      now: () => now,
+      routeType: "bus",
+      getTripTerminals: () =>
+        Effect.succeed(new Map([["trip", { stopId: "hub-a", stopSequence: 12, ...facts }]])),
+    });
+
+    const [result] = await Effect.runPromise(source.fetchByIds({ stationIds: [station.id] }));
+
+    expect(result.arrivals).toHaveLength(1);
+    expect(result.arrivals[0]).toMatchObject({ label, times: [now + 60_000] });
+    expect(result.arrivals[0].isLoop).toBe(isLoop);
+    expect(releasedClientAccepts(result.arrivals[0])).toBe(true);
+  },
+);
 
 describe("generic stations source", () => {
   describe("cancelledTripsFrom", () => {
@@ -3280,7 +3352,10 @@ it("names an unlabelled row by its trip's terminal station, then its scheduled h
           ["to-uptown", { stopId: "uptown-kerb", stopSequence: 9, headsign: "Downtown" }],
           ["to-harbour", { stopId: "harbour-kerb", stopSequence: 9, headsign: "Harbour" }],
           ["loops-here", { stopId: "main-kerb", stopSequence: 9, headsign: "Main Street" }],
-          ["loops-here-styled", { stopId: "main-kerb", stopSequence: 9, headsign: "MAIN  STREET." }],
+          [
+            "loops-here-styled",
+            { stopId: "main-kerb", stopSequence: 9, headsign: "MAIN  STREET." },
+          ],
         ]),
       ),
   });
@@ -3321,7 +3396,9 @@ it("names a loop at its own hub by the loop's scheduled headsign", async () => {
     now: () => 1_700_000_000_000,
     getTripTerminals: () =>
       Effect.succeed(
-        new Map([["loop", { stopId: "hub-bay", stopSequence: 30, headsign: "Orchard, Mall, Hub" }]]),
+        new Map([
+          ["loop", { stopId: "hub-bay", stopSequence: 30, headsign: "Orchard, Mall, Hub" }],
+        ]),
       ),
   });
 

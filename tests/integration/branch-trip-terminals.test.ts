@@ -133,7 +133,14 @@ describe.skipIf(!DatabaseSync)(
           ).toEqual({ outcome: "unchanged", writes: 0 });
           expect(
             await Effect.runPromise(store.getTripTerminals("BR", ["through", "unknown"])),
-          ).toEqual(new Map([["through", { stopId: "W", stopSequence: 38, directionId: 0 }]]));
+          ).toEqual(
+            new Map([
+              [
+                "through",
+                { stopId: "W", stopSequence: 38, directionId: 0, patternEnds: ["A", "M"] },
+              ],
+            ]),
+          );
           const bytes = concatBuffers(
             encodeFeedHeader(Math.floor(now / 1000)),
             entity("short", 0, [["M", now + 60_000]]),
@@ -247,12 +254,27 @@ describe.skipIf(!DatabaseSync)("scheduled trip headsigns through SQLite", () => 
         await Effect.runPromise(store.getTripTerminals("BR", ["short", "through", "plain"])),
       ).toEqual(
         new Map([
-          ["short", { stopId: "M", stopSequence: 2, directionId: 0, headsign: "Mid Line" }],
+          [
+            "short",
+            {
+              stopId: "M",
+              stopSequence: 2,
+              directionId: 0,
+              headsign: "Mid Line",
+              patternEnds: ["A", "W"],
+            },
+          ],
           [
             "through",
-            { stopId: "W", stopSequence: 3, directionId: 0, headsign: "Branch Terminal" },
+            {
+              stopId: "W",
+              stopSequence: 3,
+              directionId: 0,
+              headsign: "Branch Terminal",
+              patternEnds: ["A", "W"],
+            },
           ],
-          ["plain", { stopId: "W", stopSequence: 3, directionId: 0 }],
+          ["plain", { stopId: "W", stopSequence: 3, directionId: 0, patternEnds: ["A", "W"] }],
         ]),
       );
     } finally {

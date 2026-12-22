@@ -528,7 +528,7 @@ const getRouteVehicleState = (
  * here so canonical literals never diverge.
  */
 function resolveDirectionLabels(
-  detailsByDir: ReadonlyMap<number, { shape: { headsign: string } }>,
+  detailsByDir: Parameters<typeof buildDirectionLabels>[0],
   routeShortName?: string,
 ): Record<
   number,
@@ -935,10 +935,6 @@ export const NearbyTransitLive = Layer.effect(
               agencyDefaults.routeLineMap,
             );
 
-            const detailsByDirForLabels = new Map<number, { shape: { headsign: string } }>(
-              liveConfigByDirectionId,
-            );
-
             const predictionsStale = predictionsPerStop.some((preds) =>
               preds.some((p) => p.freshness === "stale"),
             );
@@ -984,7 +980,7 @@ export const NearbyTransitLive = Layer.effect(
               provider?.manifest.routeInterpretation,
             );
             const directionLabelsForAssembler = resolveDirectionLabels(
-              detailsByDirForLabels,
+              liveConfigByDirectionId,
               shortName,
             );
             const liveConfigByDir = new Map<
@@ -1234,10 +1230,12 @@ export const NearbyTransitLive = Layer.effect(
             // "Ends here" is settled per trip above, so a direction qualifies
             // only when it has nothing boardable left to show. Where the stored
             // topology ends at the rider's stop while other trips run on past it,
-            // those trips are what the rider is waiting for.
+            // those trips are what the rider is waiting for. A loop also leaves from
+            // the stop where it ends, so its direction stays.
             const visibleDirs = dirs.filter(
               (direction) =>
                 direction.arrivals.length > 0 ||
+                direction.generatedLabel === "loop" ||
                 !terminatingDirectionKeys.has(`${direction.directionId}:${direction.stopId}`),
             );
             const withArrivals = visibleDirs.filter((d) => d.arrivals.length > 0);

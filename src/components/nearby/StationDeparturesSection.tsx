@@ -1,6 +1,7 @@
 import { createMemo, For, Show } from "solid-js";
 import { cn } from "~/lib/utils";
 import { DirectionArrivalsRow } from "./DirectionArrivalsRow";
+import { presentDirectionLabel } from "~/components/route/directionPresentation";
 import { LineBadgeCircle } from "./LineBadgeCircle";
 import { useStationDepartures } from "~/hooks/useStationDepartures";
 import type { StationDepartureGroup } from "~/services/StationsClient";
@@ -147,8 +148,11 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
                   <For each={group.arrivals}>
                     {(row) => (
                       <DirectionArrivalsRow
-                        label={row.label}
-                        generatedLabel={row.generatedLabel}
+                        label={presentDirectionLabel(
+                          row,
+                          group.arrivals.filter((other) => other.lineId === row.lineId),
+                          t,
+                        )}
                         times={row.times}
                         lineId={
                           showGroupHeader() &&

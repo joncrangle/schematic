@@ -9,6 +9,8 @@ export interface TripTerminal {
   readonly directionId?: number;
   /** The destination the trip's sign states in the static feed, when it states one. */
   readonly headsign?: string;
+  /** First and last stops of the direction's canonical pattern, which show whether it loops. */
+  readonly patternEnds?: readonly [first: string, last: string];
 }
 
 export type TripTerminalLookup = (

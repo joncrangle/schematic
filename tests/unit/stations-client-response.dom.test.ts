@@ -27,12 +27,10 @@ const readDepartures = (payload: unknown) =>
   );
 
 describe("station departures response direction provenance", () => {
-  it.each(["bogus", "toString", {}, null])(
-    "rejects invalid generated direction marker %s",
-    async (marker) => {
-      await expect(readDepartures(responseFor(marker))).rejects.toThrow("not a departures array");
-    },
-  );
+  it("keeps a board whose generated direction marker this client does not know", async () => {
+    const payload = responseFor("added-later");
+    await expect(readDepartures(payload)).resolves.toEqual(payload);
+  });
   it.each([undefined, "northbound", "southbound", "eastbound", "westbound", "outbound", "inbound"])(
     "accepts legacy directions and the semantic marker %s",
     async (marker) => {

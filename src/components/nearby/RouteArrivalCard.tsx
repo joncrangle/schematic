@@ -377,7 +377,7 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
         headsign: currentDirectionInfo()?.headsign ?? "",
         generatedLabel: option.generatedLabel,
       },
-      presentDirectionLabel(option.label, option.generatedLabel, t),
+      presentDirectionLabel(option, directionOptions(), t),
     );
   });
 
@@ -565,7 +565,7 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
               <DirectionArrivalsRow
                 label={collapsedDirectionLabel(
                   dir,
-                  presentDirectionLabel(dir.label, dir.generatedLabel, t),
+                  presentDirectionLabel(dir, props.arrival?.directions ?? [], t),
                 )}
                 times={dir.arrivals}
               />

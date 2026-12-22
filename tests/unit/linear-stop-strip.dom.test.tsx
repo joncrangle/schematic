@@ -186,6 +186,25 @@ describe("LinearStopStrip direction switcher", () => {
     expect(screen.getByText("→ Union Station")).toBeDefined();
   });
 
+  it("names a loop route's only direction instead of numbering it", () => {
+    render(() => (
+      <LinearStopStrip
+        tracking={{
+          ...tracking,
+          availableDirectionIds: [0],
+          directionLabels: {
+            0: { label: "Loop", destination: "", generatedLabel: "loop" },
+            1: { label: "", destination: "" },
+          },
+        }}
+        riderStop={{ id: "north" }}
+      />
+    ));
+
+    expect(screen.getByRole("button", { name: "Loop" })).toBeDefined();
+    expect(screen.queryByText(/^Direction \d/)).toBeNull();
+  });
+
   it("keeps the compass heading above the destination when one was stated", () => {
     render(() => <LinearStopStrip tracking={tracking} riderStop={{ id: "north" }} />);
 

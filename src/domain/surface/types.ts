@@ -1,6 +1,6 @@
 import type { RouteInterpretationConfig } from "~/agencies";
 import type { AgencyAlert, FreshnessState } from "~/agencies/types";
-import type { GeneratedDirectionLabel } from "./direction/types";
+import type { GeneratedBearingLabel, GeneratedDirectionLabel } from "./direction/types";
 
 /**
  * Route modes used across static topology, route tracking, and station cards.
@@ -451,7 +451,12 @@ export interface NearbyStationArrivalGroup {
   readonly directionId: 0 | 1;
   readonly label: string; // "Southbound", ...
   /** Present only when the application generated this fallback direction label. */
-  readonly generatedLabel?: GeneratedDirectionLabel;
+  readonly generatedLabel?: GeneratedBearingLabel;
+  /**
+   * Every trip in the group is an unsigned loop, and `label` says so in English.
+   * Kept out of `generatedLabel`: open pages reject a board with a value they do not know.
+   */
+  readonly isLoop?: boolean;
   /** Up to three next arrival epoch-ms timestamps, ascending. */
   readonly times: readonly number[];
   /** Optional line ID representing this direction's service (e.g. "1", "2"). */

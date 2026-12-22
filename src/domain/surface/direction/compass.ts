@@ -5,7 +5,7 @@
  * Directional Scope label (GLOSSARY.md). Pure domain logic, no effects.
  */
 
-import type { GeneratedDirectionLabel } from "./types";
+import type { GeneratedBearingLabel, GeneratedDirectionLabel } from "./types";
 
 const DIRECTION_TEXT: Readonly<Record<GeneratedDirectionLabel, string>> = {
   northbound: "Northbound",
@@ -14,6 +14,7 @@ const DIRECTION_TEXT: Readonly<Record<GeneratedDirectionLabel, string>> = {
   westbound: "Westbound",
   outbound: "Outbound",
   inbound: "Inbound",
+  loop: "Loop",
 };
 
 /** Runtime validation for direction provenance received from a transport. */
@@ -29,7 +30,7 @@ export function generatedDirectionLabelText(label: GeneratedDirectionLabel): str
 /** Exact semantic identity for one of the canonical compass labels. */
 export function directionSemanticForCanonicalLabel(
   label: string,
-): GeneratedDirectionLabel | undefined {
+): GeneratedBearingLabel | undefined {
   switch (label) {
     case "Northbound":
       return "northbound";
@@ -97,7 +98,7 @@ const CLOSED_PATH_GAP_DEGREES = 25 / 111_320;
  */
 export function directionSemanticForPath(
   points: readonly (readonly [number, number])[],
-): GeneratedDirectionLabel | undefined {
+): GeneratedBearingLabel | undefined {
   if (points.length < 2) return undefined;
   const first = points[0]!;
   const last = points[points.length - 1]!;

@@ -9,6 +9,7 @@ import {
 } from "./compass";
 import { decodePolyline } from "~/domain/map/MapGeometry";
 import { parseHeadsign, statedCompassLabel } from "./headsign";
+import { isLoopPattern, type PatternStop } from "./loop";
 import type {
   DirectionAxis,
   GeneratedDirectionLabel,
@@ -289,7 +290,10 @@ export function inferRouteHeadsign(
  * nothing away from a terminal.
  */
 export function buildDirectionLabels(
-  detailsByDir: ReadonlyMap<number, { shape: { headsign: string; polyline?: string } }>,
+  detailsByDir: ReadonlyMap<
+    number,
+    { shape: { headsign: string; polyline?: string }; stops?: readonly PatternStop[] }
+  >,
   routeShortName?: string,
 ): Record<
   number,
@@ -316,13 +320,15 @@ export function buildDirectionLabels(
     // rather than a guess about an axis. Only when the feed gives neither is the
     // direction left out, because the canonical literal would be our invention
     // and "Outbound"/"Inbound" is terminal vocabulary that is wrong elsewhere.
-    const shapeLabel = directionSemanticForPath(
-      decodePolyline(detailsByDir.get(dirId)?.shape.polyline ?? ""),
-    );
+    // An unsigned loop has no net direction, so its shape's bearing is only noise.
+    const generatedLabel =
+      !headsign.trim() && isLoopPattern(detailsByDir.get(dirId)?.stops ?? [])
+        ? "loop"
+        : directionSemanticForPath(decodePolyline(detailsByDir.get(dirId)?.shape.polyline ?? ""));
     const statedLabel = parsed.label || statedCompassLabel(headsign);
     result[dirId] = {
-      label: statedLabel || (shapeLabel ? generatedDirectionLabelText(shapeLabel) : ""),
-      ...(statedLabel || !shapeLabel ? {} : { generatedLabel: shapeLabel }),
+      label: statedLabel || (generatedLabel ? generatedDirectionLabelText(generatedLabel) : ""),
+      ...(statedLabel || !generatedLabel ? {} : { generatedLabel }),
       // Every canonical entry declares an empty destination, so a fallback
       // destination could never contribute here. A future one has to be stated
       // deliberately rather than arriving through an unread variable.

@@ -1,4 +1,3 @@
-import { isGeneratedDirectionLabel } from "~/domain/surface/direction";
 import type { NearbyStationArrival, NearbyStationArrivalGroup } from "~/domain/surface/types";
 import {
   finiteNumberOrUndefined,
@@ -139,10 +138,10 @@ function isDepartureGroup(value: unknown): value is StationDepartureGroup {
   return record.arrivals.every((group) => {
     if (typeof group !== "object" || group === null) return false;
     const arrival = group as Record<string, unknown>;
+    // An unknown `generatedLabel` is a newer server's word: the row still shows its `label`.
     return (
       typeof arrival.directionId === "number" &&
       typeof arrival.label === "string" &&
-      (arrival.generatedLabel === undefined || isGeneratedDirectionLabel(arrival.generatedLabel)) &&
       Array.isArray(arrival.times) &&
       arrival.times.every((time) => typeof time === "number")
     );

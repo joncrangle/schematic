@@ -387,6 +387,31 @@ describe("NearbyTransit grouping (ported from the former arrival-assembly servic
     expect(results[0]?.directions?.[0]?.arrivals).toEqual([turnaroundDeparture.predictedTime]);
   });
 
+  it("keeps an unsigned loop at its hub when no departure is due, without a guessed time", async () => {
+    const hub = makeStop("hub", 43.6709, ["97"]);
+    const far = makeStop("far", 43.6809, ["97"]);
+    const details = makeDetails(0, [hub, far, hub]);
+    const parked = {
+      vehicleId: "bus",
+      routeId: "97",
+      directionId: 0,
+      latitude: hub.lat,
+      longitude: hub.lon,
+      timestamp: NOW,
+    };
+
+    const results = await getNearby([item(hub, 100)], {
+      details: new Map([
+        ["97:0", Option.some({ ...details, shape: { ...details.shape, headsign: "" } })],
+      ]),
+      vehicles: new Map([["97", [parked]]]),
+    });
+
+    expect(results[0]?.directions).toEqual([
+      expect.objectContaining({ label: "Loop", generatedLabel: "loop", arrivals: [] }),
+    ]);
+  });
+
   it("offers a stated zero-sequence departure from a stop where the trip also ends", async () => {
     const hub = makeStop("hub", 43.6709, ["97"]);
     const adjacent = makeStop("adjacent", 43.6719, ["97"]);

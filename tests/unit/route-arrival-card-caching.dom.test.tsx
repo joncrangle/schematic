@@ -225,6 +225,35 @@ describe("RouteArrivalCard Cache Sharing with TanStack Query", () => {
     expect(await screen.findAllByText("Direction est → Broadview Station")).toHaveLength(2);
   });
 
+  it.each([
+    [[0], ["Boucle"]],
+    [
+      [0, 1],
+      ["Boucle 1", "Boucle 2"],
+    ],
+  ])("names a French rider's loop directions %j apart", async (directionIds, expected) => {
+    const arrival: NearbyRouteArrival = {
+      ...mockArrival,
+      directions: mockArrival
+        .directions!.filter((direction) => directionIds.includes(direction.directionId))
+        .map((direction) => ({
+          ...direction,
+          headsign: "",
+          label: "Loop",
+          destination: "",
+          generatedLabel: "loop",
+          arrivals: [Date.now() + 300_000],
+        })),
+    };
+
+    renderFrenchCard({ arrival, isExpanded: false });
+
+    await screen.findAllByText(expected[0]);
+    const rows = screen.getAllByTestId("direction-arrivals-row");
+    expect(rows).toHaveLength(expected.length);
+    expected.forEach((label, index) => expect(rows[index].textContent).toContain(label));
+  });
+
   it("preserves an operator direction label that happens to be English", async () => {
     const arrival: NearbyRouteArrival = {
       ...mockArrival,

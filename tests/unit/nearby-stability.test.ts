@@ -242,6 +242,7 @@ describe("stationArrivalEqual", () => {
   it.each([
     ["lineId", "2"],
     ["generatedLabel", "southbound"],
+    ["isLoop", true],
   ] as const)("breaks equality when a direction group's $0 changes", (field, value) => {
     const base = stationFixture();
     const [first, ...rest] = base.arrivals;

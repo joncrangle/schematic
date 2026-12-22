@@ -2,13 +2,10 @@ import { For, Show } from "solid-js";
 import { cn } from "~/lib/utils";
 import { useLiveCountdown } from "~/hooks/useLiveCountdown";
 import { LineBadgeCircle } from "./LineBadgeCircle";
-import type { GeneratedDirectionLabel } from "~/domain/surface/direction";
-import { useI18n } from "~/i18n/I18nContext";
-import { presentDirectionLabel } from "~/components/route/directionPresentation";
 
 export interface DirectionArrivalsRowProps {
+  /** Already presented in the rider's language. */
   readonly label?: string;
-  readonly generatedLabel?: GeneratedDirectionLabel;
   readonly times: readonly number[];
   readonly lineId?: string;
   readonly agencyId?: string;
@@ -25,7 +22,6 @@ export interface DirectionArrivalsRowProps {
  */
 export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
   const { formatCountdown } = useLiveCountdown();
-  const { t } = useI18n();
 
   return (
     <div
@@ -38,7 +34,7 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
         </Show>
         <Show when={props.label}>
           <span class="min-w-0 flex-1 truncate text-[10.5px] font-bold uppercase tracking-wide text-muted-foreground">
-            {presentDirectionLabel(props.label ?? "", props.generatedLabel, t)}
+            {props.label}
           </span>
         </Show>
       </div>
