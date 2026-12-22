@@ -1060,6 +1060,7 @@
   ],
   "isolated": [
     { "agencyId": "amtrak", "stationName": "High Point", "feedStopIds": ["HPT"] },
+    { "agencyId": "bee-line", "stationName": "5TH AVE @ 35TH ST", "feedStopIds": ["1945"] },
     { "agencyId": "amtrak", "stationName": "Haverhill Amtrak", "feedStopIds": ["HHL"] },
     { "agencyId": "amtrak", "stationName": "La Crosse" },
     {
