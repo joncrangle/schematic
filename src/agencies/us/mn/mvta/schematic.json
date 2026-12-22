@@ -1,0 +1,717 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "425",
+      "name": "Orange LINK",
+      "color": "#E36F1E",
+      "points": [
+        {
+          "x": 940,
+          "y": 810
+        },
+        {
+          "x": 930,
+          "y": 800
+        },
+        {
+          "x": 700,
+          "y": 800
+        },
+        {
+          "x": 700,
+          "y": 750
+        },
+        {
+          "x": 760,
+          "y": 690
+        },
+        {
+          "x": 1060,
+          "y": 690
+        }
+      ]
+    },
+    {
+      "id": "495",
+      "name": "495 Shakopee \u2013 MSP",
+      "color": "#00553D",
+      "points": [
+        {
+          "x": 130,
+          "y": 710
+        },
+        {
+          "x": 234,
+          "y": 606
+        },
+        {
+          "x": 736,
+          "y": 606
+        },
+        {
+          "x": 860,
+          "y": 482
+        },
+        {
+          "x": 860,
+          "y": 430
+        },
+        {
+          "x": 960,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "id": "444",
+      "name": "444 Savage \u2013 MOA",
+      "color": "#2F6FD0",
+      "points": [
+        {
+          "x": 860,
+          "y": 430
+        },
+        {
+          "x": 960,
+          "y": 530
+        },
+        {
+          "x": 840,
+          "y": 530
+        },
+        {
+          "x": 750,
+          "y": 620
+        },
+        {
+          "x": 690,
+          "y": 620
+        },
+        {
+          "x": 640,
+          "y": 620
+        },
+        {
+          "x": 520,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "440",
+      "name": "440 MOA \u2013 Apple Valley",
+      "color": "#01843D",
+      "points": [
+        {
+          "x": 860,
+          "y": 444
+        },
+        {
+          "x": 946,
+          "y": 530
+        },
+        {
+          "x": 960,
+          "y": 530
+        },
+        {
+          "x": 1000,
+          "y": 570
+        },
+        {
+          "x": 1000,
+          "y": 750
+        },
+        {
+          "x": 940,
+          "y": 810
+        }
+      ]
+    },
+    {
+      "id": "460",
+      "name": "460 Burnsville \u2013 Mpls",
+      "color": "#C700C7",
+      "points": [
+        {
+          "x": 690,
+          "y": 620
+        },
+        {
+          "x": 682,
+          "y": 612
+        },
+        {
+          "x": 682,
+          "y": 100
+        },
+        {
+          "x": 690,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "477",
+      "name": "477 Lakeville \u2013 Mpls",
+      "color": "#8C1D82",
+      "points": [
+        {
+          "x": 690,
+          "y": 100
+        },
+        {
+          "x": 698,
+          "y": 100
+        },
+        {
+          "x": 698,
+          "y": 560
+        },
+        {
+          "x": 940,
+          "y": 802
+        },
+        {
+          "x": 940,
+          "y": 930
+        }
+      ]
+    },
+    {
+      "id": "480",
+      "name": "480 Dakota County \u2013 St Paul",
+      "color": "#B3261E",
+      "points": [
+        {
+          "x": 1300,
+          "y": 220
+        },
+        {
+          "x": 1300,
+          "y": 450
+        },
+        {
+          "x": 1060,
+          "y": 690
+        },
+        {
+          "x": 1040,
+          "y": 690
+        },
+        {
+          "x": 1000,
+          "y": 730
+        },
+        {
+          "x": 940,
+          "y": 790
+        },
+        {
+          "x": 940,
+          "y": 810
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "gateway",
+      "name": "Gateway Ramp",
+      "x": 690,
+      "y": 100,
+      "lines": ["460", "477"],
+      "terminal": true,
+      "label": {
+        "x": 724,
+        "y": 106,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake",
+      "name": "I-35W & Lake Street",
+      "x": 690,
+      "y": 250,
+      "lines": ["460", "477"],
+      "label": {
+        "x": 724,
+        "y": 256,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "union-depot",
+      "name": "St Paul Union Depot",
+      "x": 1300,
+      "y": 220,
+      "lines": ["480"],
+      "terminal": true,
+      "label": {
+        "x": 1300,
+        "y": 186,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "msp",
+      "name": "MSP Terminal 1",
+      "x": 960,
+      "y": 330,
+      "lines": ["495"],
+      "terminal": true,
+      "label": {
+        "x": 960,
+        "y": 296,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "moa",
+      "name": "Mall of America",
+      "x": 860,
+      "y": 430,
+      "lines": ["495", "444", "440"],
+      "label": {
+        "x": 826,
+        "y": 436,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cedar-grove",
+      "name": "Cedar Grove",
+      "x": 960,
+      "y": 530,
+      "lines": ["444", "440"],
+      "label": {
+        "x": 994,
+        "y": 536,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eagan",
+      "name": "Eagan Transit Station",
+      "x": 1180,
+      "y": 570,
+      "lines": ["480"],
+      "label": {
+        "x": 1214,
+        "y": 576,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burnsville",
+      "name": "Burnsville Transit Station",
+      "x": 690,
+      "y": 620,
+      "lines": ["495", "444", "460"],
+      "label": {
+        "x": 660,
+        "y": 588,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "savage",
+      "name": "Savage Park & Ride",
+      "x": 520,
+      "y": 740,
+      "lines": ["444"],
+      "terminal": true,
+      "label": {
+        "x": 520,
+        "y": 786,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mystic",
+      "name": "Mystic Lake Casino",
+      "x": 130,
+      "y": 710,
+      "lines": ["495"],
+      "terminal": true,
+      "label": {
+        "x": 130,
+        "y": 756,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marschall",
+      "name": "Marschall Road",
+      "x": 234,
+      "y": 606,
+      "lines": ["495"],
+      "label": {
+        "x": 234,
+        "y": 572,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "burnsville-center",
+      "name": "Burnsville Center",
+      "x": 700,
+      "y": 800,
+      "lines": ["425"],
+      "label": {
+        "x": 700,
+        "y": 846,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "heart",
+      "name": "Heart of the City",
+      "x": 790,
+      "y": 690,
+      "lines": ["425"],
+      "label": {
+        "x": 790,
+        "y": 732,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "blackhawk",
+      "name": "Blackhawk Park & Ride",
+      "x": 1060,
+      "y": 690,
+      "lines": ["425", "480"],
+      "terminal": true,
+      "label": {
+        "x": 1094,
+        "y": 696,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "palomino",
+      "name": "Palomino Hills",
+      "x": 1000,
+      "y": 730,
+      "lines": ["440", "480"],
+      "label": {
+        "x": 1036,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "apple-valley",
+      "name": "Apple Valley",
+      "x": 940,
+      "y": 810,
+      "lines": ["425", "440", "477", "480"],
+      "label": {
+        "x": 974,
+        "y": 816,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lakeville",
+      "name": "Lakeville Cedar",
+      "x": 940,
+      "y": 930,
+      "lines": ["477"],
+      "terminal": true,
+      "label": {
+        "x": 974,
+        "y": 936,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "425": ["apple-valley", "burnsville-center", "heart", "blackhawk"],
+    "495": ["mystic", "marschall", "burnsville", "moa", "msp"],
+    "444": ["moa", "cedar-grove", "burnsville", "savage"],
+    "440": ["moa", "cedar-grove", "palomino", "apple-valley"],
+    "460": ["burnsville", "lake", "gateway"],
+    "477": ["gateway", "lake", "apple-valley", "lakeville"],
+    "480": ["union-depot", "eagan", "blackhawk", "palomino", "apple-valley"]
+  },
+  "stationAliases": {
+    "id:19301": "gateway",
+    "id:17780": "lake",
+    "id:17781": "lake",
+    "id:56099": "union-depot",
+    "id:56100": "union-depot",
+    "id:56939": "msp",
+    "id:56878": "moa",
+    "id:53469": "cedar-grove",
+    "id:30535": "eagan",
+    "id:30064": "burnsville",
+    "id:31928": "burnsville",
+    "id:31929": "burnsville",
+    "id:31930": "burnsville",
+    "id:30160": "savage",
+    "id:31705": "mystic",
+    "id:31723": "marschall",
+    "id:30133": "burnsville-center",
+    "id:57170": "heart",
+    "id:30672": "blackhawk",
+    "id:31085": "palomino",
+    "id:31153": "palomino",
+    "id:53429": "apple-valley",
+    "id:53431": "apple-valley",
+    "id:31476": "lakeville"
+  },
+  "badges": [
+    {
+      "line": "425",
+      "num": "OL",
+      "x": 800,
+      "y": 834,
+      "color": "#E36F1E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "495",
+      "num": "495",
+      "x": 420,
+      "y": 572,
+      "color": "#00553D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "444",
+      "num": "444",
+      "x": 544,
+      "y": 672,
+      "color": "#2F6FD0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "440",
+      "num": "440",
+      "x": 1036,
+      "y": 630,
+      "color": "#01843D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "460",
+      "num": "460",
+      "x": 646,
+      "y": 320,
+      "color": "#C700C7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "477",
+      "num": "477",
+      "x": 734,
+      "y": 320,
+      "color": "#8C1D82",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "480",
+      "num": "480",
+      "x": 1336,
+      "y": 340,
+      "color": "#B3261E",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 30,
+      "maxX": 1500,
+      "minY": 10,
+      "maxY": 1020
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -93.51,
+    "refLonEast": -93.086,
+    "refXWest": 230,
+    "refXEast": 1300,
+    "refLatNorth": 44.98,
+    "refLatSouth": 44.72,
+    "refYNorth": 100,
+    "refYSouth": 930
+  },
+  "stationIndex": [
+    {
+      "id": "apple-valley",
+      "schematicId": "apple-valley",
+      "name": "Apple Valley",
+      "lat": 44.725468,
+      "lon": -93.217577,
+      "lines": ["425", "440", "477", "480"],
+      "platformIds": ["53429", "53431"],
+      "departureRouteIds": ["420", "425", "440", "442", "447", "475", "477", "480"]
+    },
+    {
+      "id": "30672",
+      "schematicId": "blackhawk",
+      "name": "Blackhawk Park & Ride",
+      "lat": 44.791645,
+      "lon": -93.198771,
+      "lines": ["425", "480"],
+      "platformIds": ["30672"],
+      "departureRouteIds": ["425", "470", "480"]
+    },
+    {
+      "id": "30133",
+      "schematicId": "burnsville-center",
+      "name": "Burnsville Center",
+      "lat": 44.7444950407,
+      "lon": -93.2907099262,
+      "lines": ["425"],
+      "platformIds": ["30133"],
+      "departureRouteIds": ["425", "442", "444", "447"]
+    },
+    {
+      "id": "burnsville",
+      "schematicId": "burnsville",
+      "name": "Burnsville Transit Station",
+      "lat": 44.7789848644,
+      "lon": -93.2758145313,
+      "lines": ["444", "460", "495"],
+      "platformIds": ["30064", "31928", "31929", "31930"],
+      "departureRouteIds": ["425", "444", "460", "465", "480", "495"]
+    },
+    {
+      "id": "53469",
+      "schematicId": "cedar-grove",
+      "name": "Cedar Grove",
+      "lat": 44.812534,
+      "lon": -93.218066,
+      "lines": ["440", "444"],
+      "platformIds": ["53469"],
+      "departureRouteIds": ["440", "444", "445", "475"]
+    },
+    {
+      "id": "30535",
+      "schematicId": "eagan",
+      "name": "Eagan Transit Station",
+      "lat": 44.831862,
+      "lon": -93.166676,
+      "lines": ["480"],
+      "platformIds": ["30535"],
+      "departureRouteIds": ["436", "445", "446", "470", "480"]
+    },
+    {
+      "id": "19301",
+      "schematicId": "gateway",
+      "name": "Gateway Ramp",
+      "lat": 44.978141,
+      "lon": -93.262092,
+      "lines": ["460", "477"],
+      "platformIds": ["19301"],
+      "departureRouteIds": ["460", "470", "477"]
+    },
+    {
+      "id": "57170",
+      "schematicId": "heart",
+      "name": "Heart of the City",
+      "lat": 44.776253,
+      "lon": -93.278634,
+      "lines": ["425"],
+      "platformIds": ["57170"],
+      "departureRouteIds": ["425"]
+    },
+    {
+      "id": "lake",
+      "schematicId": "lake",
+      "name": "I-35W & Lake Street",
+      "lat": 44.9484683562,
+      "lon": -93.2745555337,
+      "lines": ["460", "477"],
+      "platformIds": ["17780", "17781"],
+      "departureRouteIds": ["460", "465", "470", "475", "477"]
+    },
+    {
+      "id": "31476",
+      "schematicId": "lakeville",
+      "name": "Lakeville Cedar",
+      "lat": 44.688092,
+      "lon": -93.217032,
+      "lines": ["477"],
+      "platformIds": ["31476"],
+      "departureRouteIds": ["477"]
+    },
+    {
+      "id": "56878",
+      "schematicId": "moa",
+      "name": "Mall of America",
+      "lat": 44.854244035,
+      "lon": -93.2382349251,
+      "lines": ["440", "444", "495"],
+      "platformIds": ["56878"],
+      "departureRouteIds": ["440", "444", "495"]
+    },
+    {
+      "id": "31723",
+      "schematicId": "marschall",
+      "name": "Marschall Road",
+      "lat": 44.7760786323,
+      "lon": -93.5064258196,
+      "lines": ["495"],
+      "platformIds": ["31723"],
+      "departureRouteIds": ["429", "490", "495"]
+    },
+    {
+      "id": "56939",
+      "schematicId": "msp",
+      "name": "MSP Terminal 1",
+      "lat": 44.8805021576,
+      "lon": -93.2045449575,
+      "lines": ["495"],
+      "platformIds": ["56939"],
+      "departureRouteIds": ["436", "495"]
+    },
+    {
+      "id": "31705",
+      "schematicId": "mystic",
+      "name": "Mystic Lake Casino",
+      "lat": 44.7307461668,
+      "lon": -93.4722424835,
+      "lines": ["495"],
+      "platformIds": ["31705"],
+      "departureRouteIds": ["447", "495"]
+    },
+    {
+      "id": "palomino",
+      "schematicId": "palomino",
+      "name": "Palomino Hills",
+      "lat": 44.764553,
+      "lon": -93.219775,
+      "lines": ["440", "480"],
+      "platformIds": ["31085", "31153"],
+      "departureRouteIds": ["440", "477", "480"]
+    },
+    {
+      "id": "30160",
+      "schematicId": "savage",
+      "name": "Savage Park & Ride",
+      "lat": 44.747363,
+      "lon": -93.329729,
+      "lines": ["444"],
+      "platformIds": ["30160"],
+      "departureRouteIds": ["444", "447", "460"]
+    },
+    {
+      "id": "union-depot",
+      "schematicId": "union-depot",
+      "name": "St Paul Union Depot",
+      "lat": 44.947113,
+      "lon": -93.085866,
+      "lines": ["480"],
+      "platformIds": ["56099", "56100"],
+      "departureRouteIds": ["480"]
+    }
+  ]
+}
