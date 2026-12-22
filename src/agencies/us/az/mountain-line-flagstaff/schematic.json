@@ -1,0 +1,983 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1420,
+  "lines": [
+    {
+      "id": "6262",
+      "name": "2 Blue",
+      "color": "#0847DE",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 480
+        },
+        {
+          "x": 860,
+          "y": 420
+        },
+        {
+          "x": 1200,
+          "y": 420
+        },
+        {
+          "x": 1260,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "6263",
+      "name": "3 Green",
+      "color": "#1A822F",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 860,
+          "y": 760
+        },
+        {
+          "x": 1140,
+          "y": 760
+        },
+        {
+          "x": 1260,
+          "y": 640
+        },
+        {
+          "x": 1260,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "6264",
+      "name": "4 Gold",
+      "color": "#AF8406",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 760,
+          "y": 740
+        },
+        {
+          "x": 760,
+          "y": 920
+        },
+        {
+          "x": 720,
+          "y": 960
+        },
+        {
+          "x": 720,
+          "y": 1080
+        },
+        {
+          "x": 760,
+          "y": 1120
+        },
+        {
+          "x": 880,
+          "y": 1000
+        },
+        {
+          "x": 880,
+          "y": 780
+        },
+        {
+          "x": 800,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "6265",
+      "name": "5 Orange",
+      "color": "#FA6317",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 520
+        },
+        {
+          "x": 740,
+          "y": 480
+        },
+        {
+          "x": 800,
+          "y": 480
+        },
+        {
+          "x": 800,
+          "y": 420
+        },
+        {
+          "x": 660,
+          "y": 280
+        },
+        {
+          "x": 560,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "6267",
+      "name": "7 Purple",
+      "color": "#582C83",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 860,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 1060,
+          "y": 700
+        },
+        {
+          "x": 1060,
+          "y": 480
+        },
+        {
+          "x": 1000,
+          "y": 420
+        },
+        {
+          "x": 920,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "6269",
+      "name": "10 Maroon",
+      "color": "#860000",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 880
+        },
+        {
+          "x": 720,
+          "y": 960
+        },
+        {
+          "x": 640,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "6270",
+      "name": "66 Red",
+      "color": "#F20200",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 940,
+          "y": 700
+        },
+        {
+          "x": 1340,
+          "y": 300
+        },
+        {
+          "x": 1340,
+          "y": 320
+        },
+        {
+          "x": 1300,
+          "y": 360
+        },
+        {
+          "x": 1260,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "6712",
+      "name": "8 Teal",
+      "color": "#1DA5C6",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 740,
+          "y": 700
+        },
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 640,
+          "y": 880
+        },
+        {
+          "x": 560,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 800
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "dcc",
+      "name": "Downtown Connection Center",
+      "x": 800,
+      "y": 700,
+      "lines": ["6262", "6263", "6264", "6265", "6267", "6269", "6270", "6712"],
+      "label": {
+        "x": 826,
+        "y": 668,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fmc",
+      "name": "Flagstaff Medical Center",
+      "x": 800,
+      "y": 480,
+      "lines": ["6262", "6265"],
+      "label": {
+        "x": 826,
+        "y": 498,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cedar-west",
+      "name": "Cedar & West",
+      "x": 920,
+      "y": 420,
+      "lines": ["6262", "6267"],
+      "label": {
+        "x": 920,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lockett-king",
+      "name": "Lockett & King",
+      "x": 1040,
+      "y": 420,
+      "lines": ["6262"],
+      "label": {
+        "x": 1040,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kaspar",
+      "name": "Kaspar",
+      "x": 1160,
+      "y": 420,
+      "lines": ["6262"],
+      "label": {
+        "x": 1160,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mall",
+      "name": "Flagstaff Mall Connection Center",
+      "x": 1260,
+      "y": 360,
+      "lines": ["6262", "6263", "6270"],
+      "label": {
+        "x": 1234,
+        "y": 328,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "butler-sawmill",
+      "name": "Butler & Sawmill",
+      "x": 920,
+      "y": 760,
+      "lines": ["6263", "6267"],
+      "label": {
+        "x": 906,
+        "y": 798,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "butler-little-america",
+      "name": "Little America",
+      "x": 1090,
+      "y": 760,
+      "lines": ["6263"],
+      "label": {
+        "x": 1090,
+        "y": 798,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "foxglenn",
+      "name": "Foxglenn & Butler",
+      "x": 1160,
+      "y": 740,
+      "lines": ["6263"],
+      "label": {
+        "x": 1186,
+        "y": 752,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "soliere",
+      "name": "Soliere",
+      "x": 1260,
+      "y": 640,
+      "lines": ["6263"],
+      "label": {
+        "x": 1288,
+        "y": 646,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "huntington-walmart",
+      "name": "Huntington Drive Walmart",
+      "x": 1060,
+      "y": 700,
+      "lines": ["6267"],
+      "label": {
+        "x": 1086,
+        "y": 712,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fourth",
+      "name": "Fourth & Huntington",
+      "x": 1060,
+      "y": 620,
+      "lines": ["6267"],
+      "label": {
+        "x": 1034,
+        "y": 626,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "switzer",
+      "name": "Route 66 & Switzer",
+      "x": 940,
+      "y": 700,
+      "lines": ["6270"],
+      "label": {
+        "x": 940,
+        "y": 732,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "route66-fourth",
+      "name": "Route 66 & Fourth",
+      "x": 1100,
+      "y": 540,
+      "lines": ["6270"],
+      "label": {
+        "x": 1128,
+        "y": 546,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "smokerise",
+      "name": "Highway 89 & Smokerise",
+      "x": 1340,
+      "y": 300,
+      "lines": ["6270"],
+      "label": {
+        "x": 1340,
+        "y": 268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "thorpe",
+      "name": "Thorpe Adult Center",
+      "x": 700,
+      "y": 560,
+      "lines": ["6265"],
+      "label": {
+        "x": 672,
+        "y": 566,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "winding-brook",
+      "name": "Winding Brook",
+      "x": 660,
+      "y": 280,
+      "lines": ["6265"],
+      "label": {
+        "x": 690,
+        "y": 276,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "museum",
+      "name": "Museum of Northern Arizona",
+      "x": 560,
+      "y": 280,
+      "lines": ["6265"],
+      "label": {
+        "x": 560,
+        "y": 248,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "thompson",
+      "name": "Thompson Street",
+      "x": 540,
+      "y": 800,
+      "lines": ["6712"],
+      "label": {
+        "x": 540,
+        "y": 772,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "university-forest",
+      "name": "University & Forest Meadows",
+      "x": 640,
+      "y": 880,
+      "lines": ["6269", "6712"],
+      "label": {
+        "x": 612,
+        "y": 886,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "woody-mountain",
+      "name": "Woody Mountain",
+      "x": 440,
+      "y": 800,
+      "lines": ["6712"],
+      "label": {
+        "x": 440,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nau",
+      "name": "NAU",
+      "x": 800,
+      "y": 830,
+      "lines": ["6269"],
+      "label": {
+        "x": 828,
+        "y": 836,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beulah-walmart",
+      "name": "Beulah Walmart",
+      "x": 720,
+      "y": 960,
+      "lines": ["6264", "6269"],
+      "label": {
+        "x": 692,
+        "y": 968,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walapai",
+      "name": "Walapai & Lake Mary",
+      "x": 720,
+      "y": 1080,
+      "lines": ["6264"],
+      "label": {
+        "x": 692,
+        "y": 1088,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ccc",
+      "name": "Coconino Community College",
+      "x": 840,
+      "y": 1040,
+      "lines": ["6264"],
+      "label": {
+        "x": 868,
+        "y": 1052,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lone-tree",
+      "name": "Lone Tree & Franklin",
+      "x": 880,
+      "y": 820,
+      "lines": ["6264"],
+      "label": {
+        "x": 906,
+        "y": 872,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "6262": ["dcc", "fmc", "cedar-west", "lockett-king", "kaspar", "mall"],
+    "6263": ["dcc", "butler-sawmill", "butler-little-america", "foxglenn", "soliere", "mall"],
+    "6264": ["dcc", "beulah-walmart", "walapai", "ccc", "lone-tree"],
+    "6265": ["dcc", "thorpe", "fmc", "winding-brook", "museum"],
+    "6267": ["dcc", "butler-sawmill", "huntington-walmart", "fourth", "cedar-west"],
+    "6269": ["dcc", "nau", "beulah-walmart", "university-forest"],
+    "6270": ["dcc", "switzer", "route66-fourth", "smokerise", "mall"],
+    "6712": ["dcc", "thompson", "university-forest", "woody-mountain"]
+  },
+  "stationAliases": {
+    "id:9164687": "dcc",
+    "id:9164684": "fmc",
+    "id:9164813": "fmc",
+    "id:9164681": "cedar-west",
+    "id:9164816": "cedar-west",
+    "id:9164679": "lockett-king",
+    "id:9164818": "lockett-king",
+    "id:9164675": "kaspar",
+    "id:9164821": "kaspar",
+    "id:9164823": "mall",
+    "id:9165109": "butler-sawmill",
+    "id:9165298": "butler-sawmill",
+    "id:9165105": "butler-little-america",
+    "id:9165302": "butler-little-america",
+    "id:9165104": "foxglenn",
+    "id:9165303": "foxglenn",
+    "id:9165100": "soliere",
+    "id:9165307": "soliere",
+    "id:9166533": "huntington-walmart",
+    "id:9166268": "huntington-walmart",
+    "id:9166267": "fourth",
+    "id:9166534": "fourth",
+    "id:9167059": "switzer",
+    "id:9166951": "switzer",
+    "id:9166948": "route66-fourth",
+    "id:9167062": "route66-fourth",
+    "id:9166266": "route66-fourth",
+    "id:9167065": "smokerise",
+    "id:9165661": "thorpe",
+    "id:9165992": "thorpe",
+    "id:9165646": "winding-brook",
+    "id:9165654": "museum",
+    "id:9165650": "museum",
+    "id:9166341": "thompson",
+    "id:9166342": "university-forest",
+    "id:10627287": "woody-mountain",
+    "id:9166781": "nau",
+    "id:9166791": "nau",
+    "id:9165447": "beulah-walmart",
+    "id:9165451": "walapai",
+    "id:9165829": "walapai",
+    "id:9165454": "ccc",
+    "id:9165826": "ccc",
+    "id:9165457": "lone-tree",
+    "id:9165823": "lone-tree"
+  },
+  "badges": [
+    {
+      "line": "6262",
+      "num": "2",
+      "x": 1104,
+      "y": 394,
+      "color": "#0847DE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6263",
+      "num": "3",
+      "x": 1294,
+      "y": 520,
+      "color": "#1A822F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6264",
+      "num": "4",
+      "x": 920,
+      "y": 930,
+      "color": "#AF8406",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6265",
+      "num": "5",
+      "x": 620,
+      "y": 310,
+      "color": "#FA6317",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6267",
+      "num": "7",
+      "x": 1026,
+      "y": 540,
+      "color": "#582C83",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6269",
+      "num": "10",
+      "x": 834,
+      "y": 910,
+      "color": "#860000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6270",
+      "num": "66",
+      "x": 1184,
+      "y": 512,
+      "color": "#F20200",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6712",
+      "num": "8",
+      "x": 504,
+      "y": 832,
+      "color": "#1DA5C6",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 360,
+      "maxX": 1420,
+      "minY": 220,
+      "maxY": 1150
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -111.6911,
+    "refLonEast": -111.5754,
+    "refXWest": 478,
+    "refXEast": 1342,
+    "refLatNorth": 35.2338,
+    "refLatSouth": 35.1603,
+    "refYNorth": 262,
+    "refYSouth": 1131
+  },
+  "stationIndex": [
+    {
+      "id": "9165447",
+      "schematicId": "beulah-walmart",
+      "name": "Beulah Walmart",
+      "lat": 35.175021,
+      "lon": -111.663596,
+      "lines": ["6264", "6269"],
+      "platformIds": ["9165447"],
+      "departureRouteIds": ["6264", "6269"]
+    },
+    {
+      "id": "butler-sawmill",
+      "schematicId": "butler-sawmill",
+      "name": "Butler & Sawmill",
+      "lat": 35.192149,
+      "lon": -111.640193,
+      "lines": ["6263", "6267"],
+      "platformIds": ["9165109", "9165298"],
+      "departureRouteIds": ["6263", "6267"]
+    },
+    {
+      "id": "cedar-west",
+      "schematicId": "cedar-west",
+      "name": "Cedar & West",
+      "lat": 35.218014,
+      "lon": -111.621298,
+      "lines": ["6262", "6267"],
+      "platformIds": ["9164681", "9164816"],
+      "departureRouteIds": ["6262", "6267"]
+    },
+    {
+      "id": "ccc",
+      "schematicId": "ccc",
+      "name": "Coconino Community College",
+      "lat": 35.173944,
+      "lon": -111.648211,
+      "lines": ["6264"],
+      "platformIds": ["9165454", "9165826"],
+      "departureRouteIds": ["6264", "6266"]
+    },
+    {
+      "id": "9164687",
+      "schematicId": "dcc",
+      "name": "Downtown Connection Center",
+      "lat": 35.197477,
+      "lon": -111.652508,
+      "lines": ["6262", "6263", "6264", "6265", "6267", "6269", "6270", "6712"],
+      "platformIds": ["9164687"],
+      "departureRouteIds": ["6262", "6263", "6264", "6265", "6266", "6267", "6269", "6270", "6712"]
+    },
+    {
+      "id": "9164823",
+      "schematicId": "mall",
+      "name": "Flagstaff Mall Connection Center",
+      "lat": 35.224454,
+      "lon": -111.578196,
+      "lines": ["6262", "6263", "6270"],
+      "platformIds": ["9164823"],
+      "departureRouteIds": ["6262", "6263", "6270"]
+    },
+    {
+      "id": "fmc",
+      "schematicId": "fmc",
+      "name": "Flagstaff Medical Center",
+      "lat": 35.20873,
+      "lon": -111.64528,
+      "lines": ["6262", "6265"],
+      "platformIds": ["9164684", "9164813"],
+      "departureRouteIds": ["6262", "6265"]
+    },
+    {
+      "id": "fourth",
+      "schematicId": "fourth",
+      "name": "Fourth & Huntington",
+      "lat": 35.204453,
+      "lon": -111.61139,
+      "lines": ["6267"],
+      "platformIds": ["9166267", "9166534"],
+      "departureRouteIds": ["6267"]
+    },
+    {
+      "id": "foxglenn",
+      "schematicId": "foxglenn",
+      "name": "Foxglenn & Butler",
+      "lat": 35.196958,
+      "lon": -111.598826,
+      "lines": ["6263"],
+      "platformIds": ["9165104", "9165303"],
+      "departureRouteIds": ["6263"]
+    },
+    {
+      "id": "9167065",
+      "schematicId": "smokerise",
+      "name": "Highway 89 & Smokerise",
+      "lat": 35.233833,
+      "lon": -111.575417,
+      "lines": ["6270"],
+      "platformIds": ["9167065"],
+      "departureRouteIds": ["6270"]
+    },
+    {
+      "id": "huntington-walmart",
+      "schematicId": "huntington-walmart",
+      "name": "Huntington Drive Walmart",
+      "lat": 35.197926,
+      "lon": -111.617243,
+      "lines": ["6267"],
+      "platformIds": ["9166268", "9166533"],
+      "departureRouteIds": ["6267"]
+    },
+    {
+      "id": "kaspar",
+      "schematicId": "kaspar",
+      "name": "Kaspar",
+      "lat": 35.218311,
+      "lon": -111.592695,
+      "lines": ["6262"],
+      "platformIds": ["9164675", "9164821"],
+      "departureRouteIds": ["6262"]
+    },
+    {
+      "id": "butler-little-america",
+      "schematicId": "butler-little-america",
+      "name": "Little America",
+      "lat": 35.192361,
+      "lon": -111.617941,
+      "lines": ["6263"],
+      "platformIds": ["9165105", "9165302"],
+      "departureRouteIds": ["6263"]
+    },
+    {
+      "id": "lockett-king",
+      "schematicId": "lockett-king",
+      "name": "Lockett & King",
+      "lat": 35.218446,
+      "lon": -111.610826,
+      "lines": ["6262"],
+      "platformIds": ["9164679", "9164818"],
+      "departureRouteIds": ["6262"]
+    },
+    {
+      "id": "lone-tree",
+      "schematicId": "lone-tree",
+      "name": "Lone Tree & Franklin",
+      "lat": 35.189536,
+      "lon": -111.645692,
+      "lines": ["6264"],
+      "platformIds": ["9165457", "9165823"],
+      "departureRouteIds": ["6264", "6266"]
+    },
+    {
+      "id": "museum",
+      "schematicId": "museum",
+      "name": "Museum of Northern Arizona",
+      "lat": 35.231517,
+      "lon": -111.673767,
+      "lines": ["6265"],
+      "platformIds": ["9165650", "9165654"],
+      "departureRouteIds": ["6265"]
+    },
+    {
+      "id": "nau",
+      "schematicId": "nau",
+      "name": "NAU",
+      "lat": 35.188271,
+      "lon": -111.654381,
+      "lines": ["6269"],
+      "platformIds": ["9166781", "9166791"],
+      "departureRouteIds": ["6269"]
+    },
+    {
+      "id": "route66-fourth",
+      "schematicId": "route66-fourth",
+      "name": "Route 66 & Fourth",
+      "lat": 35.207374,
+      "lon": -111.613536,
+      "lines": ["6270"],
+      "platformIds": ["9166266", "9166948", "9167062"],
+      "departureRouteIds": ["6267", "6270"]
+    },
+    {
+      "id": "switzer",
+      "schematicId": "switzer",
+      "name": "Route 66 & Switzer",
+      "lat": 35.194181,
+      "lon": -111.632253,
+      "lines": ["6270"],
+      "platformIds": ["9166951", "9167059"],
+      "departureRouteIds": ["6270"]
+    },
+    {
+      "id": "soliere",
+      "schematicId": "soliere",
+      "name": "Soliere",
+      "lat": 35.212091,
+      "lon": -111.592726,
+      "lines": ["6263"],
+      "platformIds": ["9165100", "9165307"],
+      "departureRouteIds": ["6263"]
+    },
+    {
+      "id": "9166341",
+      "schematicId": "thompson",
+      "name": "Thompson Street",
+      "lat": 35.186483,
+      "lon": -111.67493,
+      "lines": ["6712"],
+      "platformIds": ["9166341"],
+      "departureRouteIds": ["6712"]
+    },
+    {
+      "id": "thorpe",
+      "schematicId": "thorpe",
+      "name": "Thorpe Adult Center",
+      "lat": 35.20292,
+      "lon": -111.65836,
+      "lines": ["6265"],
+      "platformIds": ["9165661", "9165992"],
+      "departureRouteIds": ["6265"]
+    },
+    {
+      "id": "9166342",
+      "schematicId": "university-forest",
+      "name": "University & Forest Meadows",
+      "lat": 35.184057,
+      "lon": -111.671025,
+      "lines": ["6269", "6712"],
+      "platformIds": ["9166342"],
+      "departureRouteIds": ["6269", "6712"]
+    },
+    {
+      "id": "walapai",
+      "schematicId": "walapai",
+      "name": "Walapai & Lake Mary",
+      "lat": 35.160293,
+      "lon": -111.660245,
+      "lines": ["6264"],
+      "platformIds": ["9165451", "9165829"],
+      "departureRouteIds": ["6264", "6266"]
+    },
+    {
+      "id": "9165646",
+      "schematicId": "winding-brook",
+      "name": "Winding Brook",
+      "lat": 35.23245,
+      "lon": -111.661633,
+      "lines": ["6265"],
+      "platformIds": ["9165646"],
+      "departureRouteIds": ["6265"]
+    },
+    {
+      "id": "10627287",
+      "schematicId": "woody-mountain",
+      "name": "Woody Mountain",
+      "lat": 35.184733,
+      "lon": -111.691084,
+      "lines": ["6712"],
+      "platformIds": ["10627287"],
+      "departureRouteIds": ["6712"]
+    }
+  ]
+}

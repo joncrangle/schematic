@@ -308,6 +308,7 @@ export const en = {
   Missouri: "Missouri",
   Ohio: "Ohio",
   Oregon: "Oregon",
+  Arizona: "Arizona",
   Washington: "Washington",
   Kentucky: "Kentucky",
   Oklahoma: "Oklahoma",
