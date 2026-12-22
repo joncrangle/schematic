@@ -1,0 +1,93 @@
+{
+  "id": "smart",
+  "name": "Sonoma-Marin Area Rail Transit",
+  "shortName": "SMART",
+  "serviceArea": "Sonoma and Marin counties, California",
+  "brandColor": "#4D6D51",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.94,
+      "maxLat": 38.56,
+      "minLon": -122.83,
+      "maxLon": -122.5
+    }
+  ],
+  "modes": ["rail"],
+  "stationService": {
+    "routeType": "rail"
+  },
+  "attribution": {
+    "name": "Sonoma-Marin Area Rail Transit (SMART); Trillium Solutions, Inc.; Swiftly",
+    "url": "https://www.sonomamarintrain.org/",
+    "license": "No explicit terms were found for the SMART GTFS feed (the feed licence field is blank). Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Santa Rosa Downtown",
+      "lat": 38.437583,
+      "lon": -122.721761
+    },
+    {
+      "name": "Petaluma Downtown",
+      "lat": 38.237251,
+      "lon": -122.634827
+    },
+    {
+      "name": "San Rafael",
+      "lat": 37.972002,
+      "lon": -122.522659
+    }
+  ],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "SMART GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/smart-ca-us/smart-ca-us.zip",
+        "cacheFileName": "smart.zip"
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["14603"],
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/smart",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "heading-service-notices",
+      "url": "https://www.sonomamarintrain.org/servicealerts",
+      "coverage": "partial",
+      "language": "en",
+      "noticeSections": [
+        "Current Rider Alerts",
+        "Current Rider Alerts\u200b",
+        "Current Rider Alerts\u200b\u200b"
+      ]
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["14603"]
+  }
+}
