@@ -2,14 +2,20 @@ import { parseWallClock } from "../wallClock";
 import type { DecodedFeed, GenericAlert } from "../gtfsRealtimeDecoder";
 import { decodeZenbusWall } from "./zenbusProtocol";
 
-function date(value: number | undefined, timeZone: string): number | undefined {
+/** An end given as a calendar date lasts through that day. */
+function date(
+  value: number | undefined,
+  timeZone: string,
+  bound: "start" | "end",
+): number | undefined {
   if (!value) return undefined;
   const text = String(value);
-  if (/^20\d{6}$/u.test(text))
-    return parseWallClock(
-      `${text.slice(0, 4)}-${text.slice(4, 6)}-${text.slice(6, 8)} 00:00:00`,
-      timeZone,
-    );
+  if (/^20\d{6}$/u.test(text)) {
+    const iso = `${text.slice(0, 4)}-${text.slice(4, 6)}-${text.slice(6, 8)}`;
+    const day =
+      bound === "end" ? new Date(Date.parse(iso) + 86_400_000).toISOString().slice(0, 10) : iso;
+    return parseWallClock(`${day} 00:00:00`, timeZone);
+  }
   if (!Number.isSafeInteger(value) || value < 100000000000)
     throw new Error("Invalid Zenbus message timestamp");
   return value;
@@ -34,8 +40,8 @@ export function decodeZenbusAlerts(
         ...(msg.target === 2 && msg.about ? [msg.about] : []),
       ]),
     ];
-    const startsAt = date(msg.notifyStart, timeZone) ?? 0,
-      endsAt = date(msg.notifyEnd, timeZone);
+    const startsAt = date(msg.notifyStart, timeZone, "start") ?? 0,
+      endsAt = date(msg.notifyEnd, timeZone, "end");
     const message = `${msg.shortMessage ?? ""} ${msg.message ?? ""}`.split(
       /\b(?:utilisez|utiliser|reportez-vous|vers|remplacement|recommandés?|temporaires?)\b/iu,
     )[0];
@@ -50,8 +56,8 @@ export function decodeZenbusAlerts(
         ),
       ),
     ];
-    const eventStart = date(msg.eventStart, timeZone),
-      eventEnd = date(msg.eventEnd, timeZone);
+    const eventStart = date(msg.eventStart, timeZone, "start"),
+      eventEnd = date(msg.eventEnd, timeZone, "end");
     if (eventStart !== undefined && eventEnd !== undefined && eventEnd < eventStart)
       throw new Error("Invalid Zenbus impact period");
     if (endsAt && endsAt < startsAt) throw new Error("Invalid Zenbus message period");
