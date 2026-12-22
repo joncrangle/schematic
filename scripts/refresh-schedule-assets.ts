@@ -15,7 +15,7 @@
  * taken effect.
  *
  * Usage:
- *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--d1-budget=<writes>]]
+ *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--d1-budget=<writes>] [--d1-daily-cap=<writes>]]
  */
 import {
   existsSync,
@@ -545,7 +545,7 @@ export function refreshExitCode({ agencies, noFeedRead }: ScheduleAssetRefresh):
 }
 
 const USAGE =
-  "Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--deadline-minutes=<n>] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--d1-budget=<writes>]]";
+  "Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--deadline-minutes=<n>] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--d1-budget=<writes>] [--d1-daily-cap=<writes>]]";
 
 async function main(args: readonly string[]): Promise<number> {
   let agencyIds: string[] | undefined;
@@ -553,6 +553,7 @@ async function main(args: readonly string[]): Promise<number> {
   let workDir: string | undefined;
   let stationDataOnly = false;
   let maxWrites: number | undefined;
+  let dailyCap: number | undefined;
   let deadlineMinutes: number | undefined;
   for (const arg of args) {
     if (arg.startsWith("--agency=")) agencyIds = arg.slice(9).split(",");
@@ -560,10 +561,14 @@ async function main(args: readonly string[]): Promise<number> {
     else if (arg.startsWith("--station-data=")) workDir = resolve(arg.slice(15));
     else if (arg === "--station-data-only") stationDataOnly = true;
     else if (/^--d1-budget=\d+$/.test(arg)) maxWrites = Number(arg.slice(12));
+    else if (/^--d1-daily-cap=\d+$/.test(arg)) dailyCap = Number(arg.slice(15));
     else if (/^--deadline-minutes=\d+$/.test(arg)) deadlineMinutes = Number(arg.slice(19));
     else throw new Error(USAGE);
   }
-  if (!configPath !== !workDir || ((stationDataOnly || maxWrites !== undefined) && !workDir))
+  if (
+    !configPath !== !workDir ||
+    ((stationDataOnly || maxWrites !== undefined || dailyCap !== undefined) && !workDir)
+  )
     throw new Error(USAGE);
   const root = resolve(import.meta.dirname, "..");
   // A private cache, so a failed download can never fall back to an older archive.
@@ -583,6 +588,7 @@ async function main(args: readonly string[]): Promise<number> {
               root,
               workDir,
               maxWrites,
+              dailyCap,
               dailyWrites: () =>
                 readD1RowsWrittenToday({
                   apiToken: process.env.CLOUDFLARE_API_TOKEN,

@@ -74,9 +74,13 @@ jobs:
           status=0
           # Stops admitting agencies after 75 minutes, leaving publishing and D1
           # their time inside the job's 120.
+          # Workers Paid includes 50 million D1 writes a month; a million a day can't
+          # exceed it. Drop both D1 flags on Workers Free.
           bun scripts/refresh-schedule-assets.ts \
             --d1-config="$config_dir/wrangler.json" \
             --station-data="$station_data" \
+            --d1-budget=200000 \
+            --d1-daily-cap=1000000 \
             --deadline-minutes=75 || status=$?
           if [ "$status" -eq 3 ]; then
             echo "HELD_BACK=true" >> "$GITHUB_ENV"

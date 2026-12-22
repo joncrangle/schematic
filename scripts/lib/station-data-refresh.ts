@@ -184,13 +184,14 @@ export function currentServiceDay(now: number, timeZone: string): string {
   return localServiceDate(now - SERVICE_DAY_CUTOFF_MS, timeZone);
 }
 
-/** One run's D1 budget, and the largest single agency write; larger ones are manual. */
+/** One run's default D1 budget, and the largest single agency write; larger ones are manual. */
 export const STATION_DATA_MAX_WRITES = 40_000;
 
 /**
- * D1 allows the account 100,000 row writes a UTC day across every database.
- * Runs admit writes only while the day's writes, manual seeds included, stay
- * under this cap with room left for notification writes.
+ * Workers Free allows the account 100,000 D1 row writes a UTC day across every
+ * database. Runs admit writes only while the day's writes, manual seeds included,
+ * stay under this cap with room left for notification writes. Workers Paid bills
+ * by the month instead, so its workflows pass a higher cap that still bounds a day.
  */
 export const STATION_DATA_DAILY_CAP = 80_000;
 export const STATION_DATA_DAILY_RESERVE = 10_000;
@@ -501,6 +502,8 @@ export function createStationDataRefresher(options: {
   readonly workDir: string;
   /** This run's D1 write ceiling across every agency. */
   readonly maxWrites?: number;
+  /** Writes the account's D1 databases may reach in a UTC day before runs stop admitting more. */
+  readonly dailyCap?: number;
   /** Rows the account's D1 databases have written this UTC day. */
   readonly dailyWrites?: () => Promise<number>;
   readonly maxFirstRuns?: number;
@@ -580,7 +583,10 @@ export function createStationDataRefresher(options: {
       }
       const limit = Math.max(
         0,
-        Math.min(ceiling, STATION_DATA_DAILY_CAP - STATION_DATA_DAILY_RESERVE - used),
+        Math.min(
+          ceiling,
+          (options.dailyCap ?? STATION_DATA_DAILY_CAP) - STATION_DATA_DAILY_RESERVE - used,
+        ),
       );
       log.log(
         `[station-data] D1 usage read: ok, ${used} rows written (today UTC), budget ${limit}`,
@@ -721,9 +727,10 @@ export function createStationDataRefresher(options: {
       }
 
       const { tables, statements, estimatedWrites } = await plan();
-      if (estimatedWrites > STATION_DATA_MAX_WRITES)
+      const largestWrite = Math.max(STATION_DATA_MAX_WRITES, options.maxWrites ?? 0);
+      if (estimatedWrites > largestWrite)
         throw new Error(
-          `D1 write of ${estimatedWrites} rows and index entries exceeds the per-run ceiling of ${STATION_DATA_MAX_WRITES}; run bun scripts/seed.ts --agency=${config.id} --db=remote once the feed has taken effect`,
+          `D1 write of ${estimatedWrites} rows and index entries exceeds the per-run ceiling of ${largestWrite}; run bun scripts/seed.ts --agency=${config.id} --db=remote once the feed has taken effect`,
         );
       const reserved = reservedForPending(config.id, now);
       const available = (await runLimit()) - admittedWrites - reserved;

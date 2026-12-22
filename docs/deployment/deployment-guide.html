@@ -718,13 +718,18 @@
 
       <h3 id="cost-guards">2.10 Guard against runaway costs</h3>
       <p>
-        Workers Paid has no spending cap: usage beyond the included allowance is billed as overage.
-        In the dashboard, open Notifications → Add → <strong>Usage Based Billing</strong> and set a
-        threshold so you hear about unexpected usage early. It warns but never stops the Worker.
+        Workers Paid bills usage beyond the included allowance. Set two guards in the dashboard:
+        under Billing → <strong>Spend limits</strong>, a Workers spending limit, and under
+        Billing → Billable Usage, a <strong>budget alert</strong>. The limit covers Workers requests
+        and CPU time only. Reaching it stops every Worker in the account, alert crons included,
+        until the next billing period, so set it well above normal use. The alert warns but never
+        stops anything.
       </p>
       <p>
-        Static assets and edge-cache hits never reach the Worker. Every other request is billed, so
-        the app bounds it in code, and the sample config declares the settings it relies on:
+        Static assets and edge-cache hits use no CPU time, but with <code>cache.enabled</code> each
+        one is billed as a request. <code>public/_headers</code> therefore lets browsers keep hashed
+        assets for a year instead of rechecking them on every visit. The app bounds other requests in
+        code, and the sample config declares the settings it relies on:
       </p>
       <ul>
         <li>
