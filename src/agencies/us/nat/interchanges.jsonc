@@ -1547,6 +1547,50 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-metro-stl-st-louis",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "St. Louis",
+        "stationId": "st-louis"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "St. Louis",
+        "stationId": "st-louis"
+      },
+      {
+        "agencyId": "metro-stl",
+        "stationName": "Civic Center",
+        "stationId": "civic-center",
+        "feedStopIds": [
+          "10622",
+          "14496",
+          "15707",
+          "249",
+          "7653",
+          "7852"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metro-stl": {
+        "dx": -71,
+        "dy": 56,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": -75,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "amtrak": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-milwaukee",
     "endpoints": [
       {
@@ -3111,6 +3155,25 @@
     ]
   },
   {
+    "id": "amtrak-metro-stl-kirkwoodamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Kirkwood Amtrak Station",
+        "feedStopIds": [
+          "KWD"
+        ]
+      },
+      {
+        "agencyId": "metro-stl",
+        "stationName": "KIRKWOOD @ ADAMS NB",
+        "feedStopIds": [
+          "5687"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-mta-bus-mta-subway-via-newyork",
     "endpoints": [
       {
@@ -4312,6 +4375,23 @@
         "agencyId": "lorain-county-transit",
         "stationName": "Community Center",
         "stationId": "community-center"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-metro-stl-lambertairport1",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Saint Louis (Lambert Field)",
+        "feedStopIds": [
+          "04cc74ba-16a3-42fb-a40b-ee6ccc6e97ae"
+        ]
+      },
+      {
+        "agencyId": "metro-stl",
+        "stationName": "Lambert Airport Terminal 1",
+        "stationId": "lambert-t1"
       }
     ]
   },

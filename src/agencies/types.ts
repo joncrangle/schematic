@@ -163,6 +163,12 @@ export const StationServiceConfigSchema = Schema.Struct({
   routeType: StationRouteTypeSchema,
   /** Whether each served line should render as its own station card. */
   splitByLine: Schema.optional(Schema.Boolean),
+  /**
+   * `false` when the realtime feeds leave out some of this mode's departures:
+   * no predictions at all, or none until a trip has started. Its cards say only
+   * tracked departures appear instead of reading an empty board as no service.
+   */
+  livePredictions: Schema.optional(Schema.Boolean),
 });
 export type StationServiceConfig = Schema.Schema.Type<typeof StationServiceConfigSchema>;
 
