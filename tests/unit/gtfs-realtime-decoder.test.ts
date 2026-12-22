@@ -565,10 +565,16 @@ describe("gtfsRealtimeDecoder (Core, D1)", () => {
         ),
       );
 
-      const decoded = await Effect.runPromise(decodeGtfsRealtimeFeed(feed));
+      const reads = [
+        await Effect.runPromise(decodeGtfsRealtimeFeed(feed)),
+        await Effect.runPromise(json),
+      ];
 
-      expect(decoded.alerts[0]?.startsAt).toBeLessThanOrEqual(Date.now());
-      expect((await Effect.runPromise(json)).alerts[0]?.startsAt).toBeLessThanOrEqual(Date.now());
+      for (const { alerts } of reads) {
+        expect(alerts[0]?.startsAt).toBeLessThanOrEqual(Date.now());
+        // Equal times are how later stages know the publisher stated no start.
+        expect(alerts[0]?.updatedAt).toBe(alerts[0]?.startsAt);
+      }
     });
 
     it("builds stable source-scoped ids when a protobuf alert entity has no id", async () => {
