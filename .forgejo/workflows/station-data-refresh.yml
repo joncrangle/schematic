@@ -70,12 +70,14 @@ jobs:
           rm -rf "$station_data"
           mkdir -p "$station_data"
           echo "STATION_DATA=$station_data" >> "$GITHUB_ENV"
-          # Admits D1 writes only while the account's last 24 hours stay under the daily cap.
+          # Admits D1 writes only while the account's writes today stay under the
+          # daily cap, and stops admitting agencies after 35 of the job's 60 minutes.
           status=0
           bun scripts/refresh-schedule-assets.ts \
             --d1-config="$config_dir/wrangler.json" \
             --station-data="$station_data" \
-            --station-data-only || status=$?
+            --station-data-only \
+            --deadline-minutes=35 || status=$?
           if [ "$status" -eq 3 ]; then
             echo "HELD_BACK=true" >> "$GITHUB_ENV"
           elif [ "$status" -ne 0 ]; then

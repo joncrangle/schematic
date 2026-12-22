@@ -265,7 +265,11 @@ describe("station data", () => {
 
     const result = await refresh(
       both("20261220"),
-      { owns: () => true, due: (candidate) => candidate.manifest.id === "timetabled", prepare },
+      {
+        owns: () => true,
+        due: (candidate) => candidate.manifest.id === "timetabled" && "pending",
+        prepare,
+      },
       { stationDataOnly: true },
     );
 
@@ -273,12 +277,18 @@ describe("station data", () => {
     expect(prepare).toHaveBeenCalledOnce();
   });
 
-  it("prepares agencies waiting on D1 writes before the rest of the queue", async () => {
+  it.each([
+    [
+      "a pending feed now in effect before a waiting one",
+      { identified: "pending", timetabled: "waiting" },
+    ],
+    ["a waiting feed before the rest of the queue", { identified: "waiting" }],
+  ] as const)("prepares %s", async (_case, queued: Record<string, "pending" | "waiting">) => {
     const order: string[] = [];
 
     await refresh(both("20261220"), {
       owns: () => true,
-      due: (candidate) => candidate.manifest.id === "identified",
+      due: (candidate) => queued[candidate.manifest.id] ?? false,
       prepare: async ({ config }) => {
         order.push(config.id);
         return { status: "current" };
@@ -302,19 +312,52 @@ describe("station data", () => {
     expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
   });
 
-  it("holds back, loudly, the agencies a run past its deadline did not reach", async () => {
-    await refresh(both("20261220"));
+  it("queues the agencies a run past its deadline did not reach, and only warns", async () => {
+    await refresh(both("20270630"));
     const before = committed("timetabled");
+    const notReached = vi.fn();
 
     const result = await refresh(
       { timetabled: changedFeed(), identified: changedFeed() },
-      applied,
+      { ...applied, notReached },
       { deadline: 0 },
     );
 
     expect(committed("timetabled")).toEqual(before);
-    expect(result.agencies.every((a) => a.heldBack?.includes("deadline"))).toBe(true);
+    expect(result.agencies.every((a) => a.notReached && a.tolerated)).toBe(true);
+    expect(notReached.mock.calls.map(([id]) => id).sort()).toEqual(["identified", "timetabled"]);
+    expect(refreshExitCode(result)).toBe(0);
+    expect(formatRefreshSummary(result).join("\n")).toContain(
+      "not reached before the run's deadline",
+    );
+  });
+
+  it.each([
+    ["a due feed", "20270630", (id: string) => id === "timetabled" && ("pending" as const)],
+    ["a calendar about to end", "20261220", () => false as const],
+  ])("fails when a run past its deadline did not reach %s", async (_case, end, due) => {
+    await refresh(both(end));
+
+    const result = await refresh(
+      { timetabled: changedFeed(), identified: feed(end) },
+      { ...applied, due: (candidate) => due(candidate.manifest.id) },
+      { deadline: 0 },
+    );
+
+    expect(result.agencies.find((a) => a.agencyId === "timetabled")?.tolerated).toBeUndefined();
     expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+  });
+
+  it("logs the day's D1 usage once each run, even with nothing due", async () => {
+    const start = vi.fn(async () => {});
+
+    await refresh(
+      both("20270630"),
+      { ...applied, start, due: () => false },
+      { stationDataOnly: true },
+    );
+
+    expect(start).toHaveBeenCalledOnce();
   });
 
   it("reports a failed D1 read by its redacted reason only", async () => {

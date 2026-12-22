@@ -130,27 +130,69 @@ export function renderSeedStatement(statement: SeedStatement): string {
   return sql + ";";
 }
 
-/**
- * Rows every D1 database in the account wrote in the last 24 hours, which is
- * what the daily write allowance counts. Needs the same D1 token as seeding.
- */
-export async function readD1RowsWritten24h(
-  run: RemoteSeedCommandRunner = runWrangler,
-): Promise<number> {
-  const databases = JSON.parse(await run(["bunx", "wrangler", "d1", "list", "--json"])) as {
-    name?: unknown;
-  }[];
-  if (!Array.isArray(databases) || !databases.length) throw new Error("No D1 databases listed");
-  let total = 0;
-  for (const { name } of databases) {
-    if (typeof name !== "string") throw new Error("Unreadable D1 database list");
-    const info = JSON.parse(await run(["bunx", "wrangler", "d1", "info", name, "--json"])) as {
-      rows_written_24h?: unknown;
-    };
-    if (typeof info.rows_written_24h !== "number" || !Number.isFinite(info.rows_written_24h))
-      throw new Error("D1 info reported no rows_written_24h");
-    total += info.rows_written_24h;
+const D1_WRITES_QUERY = `query D1Writes($accountTag: string!, $date: Date!) {
+  viewer {
+    accounts(filter: { accountTag: $accountTag }) {
+      d1AnalyticsAdaptiveGroups(limit: 10000, filter: { date_geq: $date, date_leq: $date }) {
+        sum { rowsWritten }
+      }
+    }
   }
+}`;
+
+/**
+ * Rows every D1 database in the account has written since 00:00 UTC, when the
+ * free plan's daily write allowance resets. Read from the GraphQL analytics
+ * API, which needs Account Analytics read on the token. Anything but a clean
+ * answer throws, and so does an account-wide zero: notifications alone write
+ * thousands of rows a day, so a zero means the token cannot see the data.
+ */
+export async function readD1RowsWrittenToday(options: {
+  readonly apiToken: string | undefined;
+  readonly accountId: string | undefined;
+  readonly now?: number;
+  readonly fetch?: typeof globalThis.fetch;
+}): Promise<number> {
+  if (!options.apiToken || !options.accountId)
+    throw new Error("CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are needed to read D1 usage");
+  const response = await (options.fetch ?? globalThis.fetch)(
+    "https://api.cloudflare.com/client/v4/graphql",
+    {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${options.apiToken}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        query: D1_WRITES_QUERY,
+        variables: {
+          accountTag: options.accountId,
+          date: new Date(options.now ?? Date.now()).toISOString().slice(0, 10),
+        },
+      }),
+      signal: AbortSignal.timeout(30_000),
+    },
+  );
+  if (!response.ok) throw new Error(`D1 usage query returned HTTP ${response.status}`);
+  const body = (await response.json()) as {
+    data?: {
+      viewer?: {
+        accounts?: { d1AnalyticsAdaptiveGroups?: { sum?: { rowsWritten?: unknown } }[] }[];
+      };
+    } | null;
+    errors?: unknown[] | null;
+  };
+  if (body.errors?.length) throw new Error(`D1 usage query returned ${body.errors.length} errors`);
+  const groups = body.data?.viewer?.accounts?.[0]?.d1AnalyticsAdaptiveGroups;
+  if (!Array.isArray(groups)) throw new Error("D1 usage query returned no data");
+  let total = 0;
+  for (const group of groups) {
+    const rows = group.sum?.rowsWritten;
+    if (typeof rows !== "number" || !Number.isFinite(rows) || rows < 0)
+      throw new Error("D1 usage query returned an unreadable row count");
+    total += rows;
+  }
+  if (total === 0) throw new Error("D1 usage query reported no writes at all");
   return total;
 }
 

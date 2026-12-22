@@ -58,10 +58,11 @@ import {
 } from "./lib/gtfs-seeder-core";
 import { verifyScheduleAgency } from "./lib/schedule-asset-check";
 import { publishCompiledSchedules, pruneObsoleteSchedules } from "./lib/schedule-publication";
-import { createRemoteSeedSyncStore, readD1RowsWritten24h } from "./lib/remote-seed-store";
+import { createRemoteSeedSyncStore, readD1RowsWrittenToday } from "./lib/remote-seed-store";
 import {
   appliesStationDataOnRefresh,
   createStationDataRefresher,
+  CALENDAR_ENDING_DAYS,
   STATION_DATA_FEED_FAILURE_DAYS,
   type StationDataDecision,
   type StationDataRefresher,
@@ -70,8 +71,6 @@ import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 
 const DOWNLOAD_CONCURRENCY = 4;
-/** Leaves publishing and the D1 write their time inside the job's 120 minutes. */
-const RUN_DEADLINE_MS = 75 * 60_000;
 const DOWNLOAD_TIMEOUT_MS = 5 * 60_000;
 export const HELD_BACK_EXIT = 3;
 const ASSET_KINDS = [
@@ -91,6 +90,8 @@ export interface AgencyRefresh {
   readonly heldBack?: string;
   /** The hold-back is the publisher's and the committed calendar has not ended. */
   readonly tolerated?: boolean;
+  /** The run reached its deadline first; the agency is queued for the next run. */
+  readonly notReached?: boolean;
   /** YYYY-MM-DD a published feed takes effect; committed assets wait for it. */
   readonly pending?: string;
   /** Why a feed in effect waits for a later run; committed assets wait with it. */
@@ -214,11 +215,15 @@ export async function refreshScheduleAssets(
     const needs = alertIdentityNeeds(provider);
     return needs.scope || needs.trips || readsSchedules(id) || owned(provider);
   });
+  await options.stationData?.start?.();
   const lastDates = new Map<string, string>();
   const pending = new Map<string, string>();
   const deferred = new Map<string, string>();
   const stationChanged = new Set<string>();
-  const heldBack = new Map<string, { why: string; publisher: boolean }>();
+  const heldBack = new Map<
+    string,
+    { why: string; publisher: boolean; late?: { readonly urgent: boolean } }
+  >();
   const holdBack = (id: string, why: string, publisher = false) =>
     heldBack.set(id, { why, publisher });
   // Tolerated only for a while: a feed with no calendar would otherwise warn forever.
@@ -236,13 +241,24 @@ export async function refreshScheduleAssets(
       verifyScheduleAgency(publicDir, id, readSchedules().agencies[id], identity);
   };
 
-  // Deferred and due feeds go first so the D1 budget reaches them; the rest
-  // rotate daily so a run that hits its deadline does not always miss the same ones.
-  const due = (provider: AgencyProvider) =>
-    owned(provider) && (options.stationData?.due?.(provider, now) ?? false);
-  const rest = selected.filter((provider) => !due(provider));
+  // Pending feeds now in effect go first, then waiting ones, so the D1 budget
+  // reaches them; the rest rotate daily so a run that hits its deadline does
+  // not always miss the same ones.
+  const due = new Map(
+    selected.map((provider) => [
+      provider.manifest.id,
+      (owned(provider) && options.stationData?.due?.(provider, now)) || false,
+    ]),
+  );
+  const queued = (kind: string) => selected.filter((p) => due.get(p.manifest.id) === kind);
+  const rest = selected.filter((provider) => !due.get(provider.manifest.id));
   const offset = rest.length ? (Math.floor(now / 86_400_000) * 37) % rest.length : 0;
-  const ordered = [...selected.filter(due), ...rest.slice(offset), ...rest.slice(0, offset)];
+  const ordered = [
+    ...queued("pending"),
+    ...queued("waiting"),
+    ...rest.slice(offset),
+    ...rest.slice(0, offset),
+  ];
   // Downloads overlap; projection holds a whole feed in memory, so agencies take
   // turns in queue order, which is also the order they are admitted to D1.
   const turns = ordered.map(() => {
@@ -263,9 +279,19 @@ export async function refreshScheduleAssets(
     const config = deriveAgencySeedConfig(provider);
     const needs = alertIdentityNeeds(provider);
     const late = () => options.deadline !== undefined && Date.now() > options.deadline;
-    const pastDeadline = () =>
-      holdBack(config.id, "the run reached its deadline before this agency; the next run retries");
-    if (late()) return pastDeadline();
+    // Runs in this agency's turn, since it records into the station data catalog.
+    const pastDeadline = () => {
+      heldBack.set(config.id, {
+        why: "the run reached its deadline before this agency; the next run takes it first",
+        publisher: false,
+        late: { urgent: !!due.get(config.id) },
+      });
+      if (owned(provider)) options.stationData?.notReached?.(config.id, now);
+    };
+    if (late()) {
+      await previous;
+      return pastDeadline();
+    }
     let buffers: readonly Buffer[];
     try {
       const archives = await withTimeout((options.fetchArchives ?? fetchAllAgencyArchives)(config));
@@ -274,7 +300,9 @@ export async function refreshScheduleAssets(
       if (!buffers.length || buffers.length !== config.feeds.length)
         throw new Error("incomplete feed set");
     } catch (error) {
-      // Everything up to here is reading the publisher's feed.
+      // Everything up to here is reading the publisher's feed. Its failure is
+      // recorded in this agency's turn, so no other agency's restore undoes it.
+      await previous;
       holdBackPublisher(provider, reason(error));
       return;
     }
@@ -423,6 +451,15 @@ export async function refreshScheduleAssets(
         ...(expiry ? { expiry: `${expiry.message}, ${expiry.daysLeft} days left` } : {}),
         ...(held ? { heldBack: held.why } : {}),
         ...(held?.publisher && !(expiry && expiry.daysLeft < 0) ? { tolerated: true } : {}),
+        // Unreached agencies wait for the next run unless they cannot afford to.
+        ...(held?.late
+          ? {
+              notReached: true,
+              ...(!held.late.urgent && !(expiry && expiry.daysLeft <= CALENDAR_ENDING_DAYS)
+                ? { tolerated: true }
+                : {}),
+            }
+          : {}),
         ...(pending.has(agencyId) ? { pending: pending.get(agencyId) } : {}),
         ...(deferred.has(agencyId) ? { deferred: deferred.get(agencyId) } : {}),
       },
@@ -492,7 +529,11 @@ export function formatRefreshSummary({
   );
   section(
     "WARNING: held back by the publisher's feed, committed assets unchanged",
-    held.filter((a) => a.tolerated).map(heldRow),
+    held.filter((a) => a.tolerated && !a.notReached).map(heldRow),
+  );
+  section(
+    "WARNING: not reached before the run's deadline, queued for the next run",
+    held.filter((a) => a.tolerated && a.notReached).map(heldRow),
   );
   if (noFeedRead) lines.push("ERROR: no attempted feed could be read; check this host's network.");
   return lines;
@@ -504,7 +545,7 @@ export function refreshExitCode({ agencies, noFeedRead }: ScheduleAssetRefresh):
 }
 
 const USAGE =
-  "Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--d1-budget=<writes>]]";
+  "Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--deadline-minutes=<n>] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--d1-budget=<writes>]]";
 
 async function main(args: readonly string[]): Promise<number> {
   let agencyIds: string[] | undefined;
@@ -512,12 +553,14 @@ async function main(args: readonly string[]): Promise<number> {
   let workDir: string | undefined;
   let stationDataOnly = false;
   let maxWrites: number | undefined;
+  let deadlineMinutes: number | undefined;
   for (const arg of args) {
     if (arg.startsWith("--agency=")) agencyIds = arg.slice(9).split(",");
     else if (arg.startsWith("--d1-config=")) configPath = resolve(arg.slice(12));
     else if (arg.startsWith("--station-data=")) workDir = resolve(arg.slice(15));
     else if (arg === "--station-data-only") stationDataOnly = true;
     else if (/^--d1-budget=\d+$/.test(arg)) maxWrites = Number(arg.slice(12));
+    else if (/^--deadline-minutes=\d+$/.test(arg)) deadlineMinutes = Number(arg.slice(19));
     else throw new Error(USAGE);
   }
   if (!configPath !== !workDir || ((stationDataOnly || maxWrites !== undefined) && !workDir))
@@ -532,16 +575,19 @@ async function main(args: readonly string[]): Promise<number> {
       providers: allProviders(),
       agencyIds,
       stationDataOnly,
-      deadline: Date.now() + RUN_DEADLINE_MS,
+      // Each workflow sets this below its timeout, leaving publishing its time.
+      ...(deadlineMinutes === undefined ? {} : { deadline: Date.now() + deadlineMinutes * 60_000 }),
       ...(configPath && workDir
         ? {
             stationData: createStationDataRefresher({
               root,
               workDir,
               maxWrites,
-              dailyWrites: () => readD1RowsWritten24h(),
-              // The nightly run leaves room for pending feeds a morning run applies today.
-              reservePending: !stationDataOnly,
+              dailyWrites: () =>
+                readD1RowsWrittenToday({
+                  apiToken: process.env.CLOUDFLARE_API_TOKEN,
+                  accountId: process.env.CLOUDFLARE_ACCOUNT_ID,
+                }),
               store: () =>
                 createRemoteSeedSyncStore({
                   bindingName: TRANSIT_BINDING_NAME,

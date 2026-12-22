@@ -4,7 +4,7 @@ import {
   createRemoteSeedSyncStore,
   estimateSeedWrites,
   formatWranglerFailure,
-  readD1RowsWritten24h,
+  readD1RowsWrittenToday,
   renderSeedStatement,
   wranglerFailure,
 } from "../../scripts/lib/remote-seed-store";
@@ -350,21 +350,42 @@ it("counts a write per row, per primary key and per declared index of the table 
   ).toBe(3 + 3 + 1 + 1);
 });
 
-it("sums the last 24 hours of D1 row writes across every database", async () => {
-  const written: Record<string, number> = { transit: 60_000, push: 4_000 };
-  const run = vi.fn(async (args: readonly string[]) =>
-    args[3] === "list"
-      ? JSON.stringify(Object.keys(written).map((name) => ({ name })))
-      : JSON.stringify({ rows_written_24h: written[args[4]] }),
+const usage = (status: number, body: unknown) =>
+  vi.fn(async (_url: string | URL | Request, _init?: RequestInit) =>
+    Response.json(body, { status }),
   );
-
-  expect(await readD1RowsWritten24h(run)).toBe(64_000);
-  expect(run).toHaveBeenCalledTimes(3);
+const readUsage = (fetch: ReturnType<typeof usage>) =>
+  readD1RowsWrittenToday({
+    apiToken: "token",
+    accountId: "account",
+    now: Date.parse("2026-12-22T04:00:00Z"),
+    fetch: fetch as unknown as typeof globalThis.fetch,
+  });
+const groups = (...rows: number[]) => ({
+  data: {
+    viewer: {
+      accounts: [
+        { d1AnalyticsAdaptiveGroups: rows.map((rowsWritten) => ({ sum: { rowsWritten } })) },
+      ],
+    },
+  },
+  errors: null,
 });
 
-it("refuses to guess D1 usage when a database reports none", async () => {
-  const run = async (args: readonly string[]) =>
-    args[3] === "list" ? JSON.stringify([{ name: "transit" }]) : JSON.stringify({});
+it("sums today's D1 row writes across every database", async () => {
+  const fetch = usage(200, groups(60_000, 4_000));
 
-  await expect(readD1RowsWritten24h(run)).rejects.toThrow(/rows_written_24h/);
+  expect(await readUsage(fetch)).toBe(64_000);
+  const { variables } = JSON.parse(String(fetch.mock.calls[0]![1]!.body));
+  expect(variables).toEqual({ accountTag: "account", date: "2026-12-22" });
+});
+
+it.each([
+  ["an error-shaped answer", 200, { data: null, errors: [{ message: "not authorized" }] }],
+  ["errors beside partial data", 200, { ...groups(5), errors: [{ message: "partial" }] }],
+  ["a failed request", 403, groups(5)],
+  ["no account data", 200, { data: { viewer: { accounts: [] } }, errors: null }],
+  ["an account-wide zero", 200, groups(0, 0)],
+])("refuses to report D1 usage from %s", async (_case, status, body) => {
+  await expect(readUsage(usage(status, body))).rejects.toThrow(/D1 usage/);
 });

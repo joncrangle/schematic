@@ -83,8 +83,15 @@ export type StationDataDecision =
 
 export interface StationDataRefresher {
   readonly owns: (provider: AgencyProvider) => boolean;
-  /** True when main records a deferred feed, or a pending one whose first service day has begun. */
-  readonly due?: (provider: AgencyProvider, now: number) => boolean;
+  /**
+   * Why main has this agency queued for the next run: a pending feed whose
+   * first service day has begun, which goes first, or a feed left waiting.
+   */
+  readonly due?: (provider: AgencyProvider, now: number) => "pending" | "waiting" | false;
+  /** Reads the day's D1 usage once and logs it, so every run shows whether the read works. */
+  readonly start?: () => Promise<void>;
+  /** Queues an agency a run could not reach, so the next run, morning ones included, takes it. */
+  readonly notReached?: (agencyId: string, now: number) => void;
   /** YYYYMMDD end of the committed feed, for the expiry warning of an agency held back. */
   readonly lastServiceDate?: (agencyId: string) => string | undefined;
   /** Records an unreadable publisher feed and returns whole days since the first such run. */
@@ -181,9 +188,9 @@ export function currentServiceDay(now: number, timeZone: string): string {
 export const STATION_DATA_MAX_WRITES = 40_000;
 
 /**
- * D1 allows the account 100,000 row writes a day across every database. Runs
- * admit writes only while the last 24 hours, manual seeds included, stay under
- * this cap with room left for notification writes.
+ * D1 allows the account 100,000 row writes a UTC day across every database.
+ * Runs admit writes only while the day's writes, manual seeds included, stay
+ * under this cap with room left for notification writes.
  */
 export const STATION_DATA_DAILY_CAP = 80_000;
 export const STATION_DATA_DAILY_RESERVE = 10_000;
@@ -194,8 +201,8 @@ export const STATION_DATA_FALLBACK_WRITES = 10_000;
 /** An unreadable feed stops being tolerated after three weekly refreshes' worth of days. */
 export const STATION_DATA_FEED_FAILURE_DAYS = 21;
 
-/** A deferred feed is raised at once when the committed calendar ends this soon. */
-const CALENDAR_ENDING_DAYS = 3;
+/** A waiting feed is raised at once when the committed calendar ends this soon. */
+export const CALENDAR_ENDING_DAYS = 3;
 
 /** Seed-written manifest indexes; their vendor lookups move only with a manual seed. */
 const MANIFEST_INDEX_FEEDS = new Set<string>([
@@ -494,10 +501,8 @@ export function createStationDataRefresher(options: {
   readonly workDir: string;
   /** This run's D1 write ceiling across every agency. */
   readonly maxWrites?: number;
-  /** Rows the account's D1 databases wrote in the last 24 hours. */
+  /** Rows the account's D1 databases have written this UTC day. */
   readonly dailyWrites?: () => Promise<number>;
-  /** Keeps room for pending feeds a morning run applies later this UTC day. */
-  readonly reservePending?: boolean;
   readonly maxFirstRuns?: number;
   /** Writes the SQLite projection D1 will receive and returns its rows. */
   readonly project?: (
@@ -542,17 +547,24 @@ export function createStationDataRefresher(options: {
     return hash;
   };
 
-  /** Pending feeds that take effect on today's UTC date, applied by a morning run. */
-  const reservedForPending = (now: number) => {
+  /**
+   * Estimated writes of other agencies' pending feeds in effect by today's UTC
+   * date, kept for them so no run spends what a due feed needs.
+   */
+  const reservedForPending = (agencyId: string, now: number) => {
     const today = isoDay(now).replaceAll("-", "");
-    return Object.values(catalog()).reduce(
-      (total, entry) =>
-        total + (entry.pending?.effective === today ? (entry.pending.estimatedWrites ?? 0) : 0),
+    return Object.entries(catalog()).reduce(
+      (total, [id, entry]) =>
+        total +
+        (id !== agencyId && entry.pending && entry.pending.effective <= today
+          ? (entry.pending.estimatedWrites ?? 0)
+          : 0),
       0,
     );
   };
 
-  const runBudget = (now: number) =>
+  /** Writes this run may make in all, read once from the day's usage. */
+  const runLimit = () =>
     (budget ??= (async () => {
       const ceiling = options.maxWrites ?? STATION_DATA_MAX_WRITES;
       if (!options.dailyWrites) return ceiling;
@@ -560,20 +572,20 @@ export function createStationDataRefresher(options: {
       try {
         used = await options.dailyWrites();
       } catch (error) {
+        const limit = Math.min(ceiling, STATION_DATA_FALLBACK_WRITES);
         log.warn(
-          `[station-data] D1's writes in the last 24 hours could not be read (${errorReason(error)}); this run admits at most ${STATION_DATA_FALLBACK_WRITES}`,
+          `[station-data] D1 usage read: FAILED (${errorReason(error)}), budget ${limit} (fail-closed fallback)`,
         );
-        return Math.min(ceiling, STATION_DATA_FALLBACK_WRITES);
+        return limit;
       }
-      const reserved = options.reservePending ? reservedForPending(now) : 0;
-      const allowed = Math.max(
+      const limit = Math.max(
         0,
-        Math.min(ceiling, STATION_DATA_DAILY_CAP - STATION_DATA_DAILY_RESERVE - used - reserved),
+        Math.min(ceiling, STATION_DATA_DAILY_CAP - STATION_DATA_DAILY_RESERVE - used),
       );
       log.log(
-        `[station-data] D1 wrote ${used} rows in the last 24 hours${reserved ? `, and ${reserved} are kept for pending feeds` : ""}; this run admits up to ${allowed}`,
+        `[station-data] D1 usage read: ok, ${used} rows written (today UTC), budget ${limit}`,
       );
-      return allowed;
+      return limit;
     })());
 
   const readPeers = async (store: StationDataStore, agencyIds: readonly string[]) => {
@@ -610,13 +622,23 @@ export function createStationDataRefresher(options: {
 
   return {
     owns: appliesStationDataOnRefresh,
+    start: async () => void (await runLimit()),
     due: (provider, now) => {
       const entry = catalog()[provider.manifest.id];
-      return (
-        !!entry?.waiting ||
-        (!!entry?.pending &&
-          entry.pending.effective <= currentServiceDay(now, provider.manifest.timezone))
-      );
+      if (
+        entry?.pending &&
+        entry.pending.effective <= currentServiceDay(now, provider.manifest.timezone)
+      )
+        return "pending";
+      return entry?.waiting ? "waiting" : false;
+    },
+    notReached: (agencyId, now) => {
+      const entry = catalog()[agencyId] ?? {};
+      // No feed was read, so the run count waits for one that is.
+      record(agencyId, {
+        ...entry,
+        waiting: entry.waiting ?? { feedHash: "", since: isoDay(now), runs: 0 },
+      });
     },
     lastServiceDate: (agencyId) => catalog()[agencyId]?.lastServiceDate,
     feedFailed: (agencyId, now) => {
@@ -703,19 +725,22 @@ export function createStationDataRefresher(options: {
         throw new Error(
           `D1 write of ${estimatedWrites} rows and index entries exceeds the per-run ceiling of ${STATION_DATA_MAX_WRITES}; run bun scripts/seed.ts --agency=${config.id} --db=remote once the feed has taken effect`,
         );
-      const available = await runBudget(now);
-      if (admittedWrites + estimatedWrites > available) {
+      const reserved = reservedForPending(config.id, now);
+      const available = (await runLimit()) - admittedWrites - reserved;
+      if (estimatedWrites > available) {
         removeProjection(sqlitePath);
-        const reason = `D1 write of ${estimatedWrites} rows and index entries does not fit this run's remaining ${available - admittedWrites}`;
-        const since = waiting?.feedHash === sourceHash ? waiting.since : isoDay(now);
-        const runs = (waiting?.feedHash === sourceHash ? waiting.runs : 0) + 1;
+        const reason = `D1 write of ${estimatedWrites} rows and index entries does not fit this run's remaining ${Math.max(0, available)}${reserved ? ` (${reserved} kept for pending feeds due today)` : ""}`;
+        // Carried across feed changes: a publisher that re-zips daily must still escalate.
+        const since = waiting?.since ?? isoDay(now);
+        const runs = (waiting?.runs ?? 0) + 1;
+        const days = Math.floor((Date.parse(isoDay(now)) - Date.parse(since)) / DAY_MS);
         record(config.id, {
           ...settled,
           ...(pending ? { pending } : {}),
           waiting: { feedHash: sourceHash, since, runs },
         });
         const expiry = serviceExpiry(committed?.lastServiceDate, now);
-        if (runs > 1 || (expiry && expiry.daysLeft <= CALENDAR_ENDING_DAYS))
+        if (runs > 1 || days >= 1 || (expiry && expiry.daysLeft <= CALENDAR_ENDING_DAYS))
           throw new Error(
             `${reason}, deferred ${runs} runs since ${since}${expiry ? ` while the committed calendar ends ${expiry.lastServiceDate}` : ""}; leave D1 writes for it or run bun scripts/seed.ts --agency=${config.id} --db=remote`,
           );

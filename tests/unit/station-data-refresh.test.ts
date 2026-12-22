@@ -212,7 +212,7 @@ describe("createStationDataRefresher", () => {
       pending: { effective: START },
     });
     expect(refresher.due?.(provider, Date.parse("2026-12-20T07:30:00Z"))).toBe(false);
-    expect(refresher.due?.(provider, Date.parse("2026-12-20T08:30:00Z"))).toBe(true);
+    expect(refresher.due?.(provider, Date.parse("2026-12-20T08:30:00Z"))).toBe("pending");
   });
 
   it("defers a feed in effect that does not fit the run's remaining D1 writes", async () => {
@@ -262,7 +262,7 @@ describe("createStationDataRefresher", () => {
       runs: 1,
     });
     // A morning run selects it before anything else.
-    expect(first.due?.(provider, Date.parse("2026-12-22T08:00:00Z"))).toBe(true);
+    expect(first.due?.(provider, Date.parse("2026-12-22T08:00:00Z"))).toBe("waiting");
 
     await expect(prepare("2026-12-22T08:00:00Z", {}, run())).rejects.toThrow(
       /deferred 2 runs since 2026-12-21/,
@@ -282,11 +282,11 @@ describe("createStationDataRefresher", () => {
   });
 
   it.each([
-    ["what the account's last 24 hours leave", async () => 66_000, "remaining 4000"],
+    ["what the account's writes today leave", async () => 66_000, "remaining 4000"],
     [
       "a cautious amount when that cannot be read",
       async () => {
-        throw new Error("wrangler unavailable");
+        throw new Error("D1 usage query returned HTTP 403");
       },
       `remaining ${STATION_DATA_FALLBACK_WRITES}`,
     ],
@@ -300,26 +300,71 @@ describe("createStationDataRefresher", () => {
     });
   });
 
-  it("keeps room tonight for a pending feed a morning run applies today", async () => {
+  const catalogOf = (agencies: Record<string, unknown>) => {
     mkdirSync(join(root, "src/generated"), { recursive: true });
-    writeFileSync(
-      join(root, STATION_DATA_CATALOG),
-      JSON.stringify({
-        agencies: {
-          "feed-applied": { feedHash: "applied", lastServiceDate: "20270131" },
-          later: { pending: { feedHash: "x", effective: "20261221", estimatedWrites: 9_000 } },
-        },
-      }),
-    );
-    const refresher = refresherFor(
-      { estimateWrites: () => 2_000 },
-      { dailyWrites: async () => 60_000, reservePending: true },
-    );
+    writeFileSync(join(root, STATION_DATA_CATALOG), JSON.stringify({ agencies }));
+  };
 
-    expect(await prepare("2026-12-21T04:00:00Z", {}, refresher)).toMatchObject({
-      status: "deferred",
-      reason: expect.stringContaining("remaining 1000"),
+  it("keeps a due pending feed's writes from a waiting feed admitted earlier in the morning", async () => {
+    // 50,000 written today leaves 20,000; TTC's feed, due today, needs 15,000.
+    const ttcPending = { feedHash: "next", effective: "20261221", estimatedWrites: 15_000 };
+    const usage = { dailyWrites: async () => 50_000 };
+    catalogOf({
+      "feed-applied": {
+        feedHash: "applied",
+        lastServiceDate: "20270131",
+        waiting: { feedHash: "older", since: "2026-12-21", runs: 1 },
+      },
+      ttc: { feedHash: "applied", pending: ttcPending },
     });
+
+    // 07:00: the waiting feed needs 12,000 and may take only 5,000.
+    await expect(
+      prepare("2026-12-21T07:00:00Z", {}, refresherFor({ estimateWrites: () => 12_000 }, usage)),
+    ).rejects.toThrow(/remaining 5000 \(15000 kept for pending feeds due today\)/);
+
+    // 08:00: TTC's turn, as the agency this fixture feeds, finds its 15,000 intact.
+    catalogOf({
+      "feed-applied": { feedHash: "applied", lastServiceDate: "20270131", pending: ttcPending },
+      x: { waiting: { feedHash: "older", since: "2026-12-21", runs: 2 } },
+    });
+    expect(
+      (
+        await prepare(
+          "2026-12-21T08:00:00Z",
+          {},
+          refresherFor({ estimateWrites: () => 15_000 }, usage),
+        )
+      ).status,
+    ).toBe("apply");
+  });
+
+  it("raises a feed waiting since an earlier day, though its publisher re-zipped it since", async () => {
+    catalogOf({
+      "feed-applied": {
+        feedHash: "applied",
+        lastServiceDate: "20270131",
+        waiting: { feedHash: "yesterday's zip", since: "2026-12-19", runs: 0 },
+      },
+    });
+
+    await expect(
+      prepare(
+        "2026-12-21T12:00:00Z",
+        {},
+        refresherFor({ estimateWrites: () => 600 }, { maxWrites: 100 }),
+      ),
+    ).rejects.toThrow(/deferred 1 runs since 2026-12-19/);
+  });
+
+  it("queues an agency a run did not reach for the next run", () => {
+    commit("applied");
+    const refresher = refresherFor();
+
+    refresher.notReached?.("feed-applied", Date.parse("2026-12-21T05:00:00Z"));
+
+    expect(catalogEntry().waiting).toEqual({ feedHash: "", since: "2026-12-21", runs: 0 });
+    expect(refresher.due?.(provider, Date.parse("2026-12-21T08:00:00Z"))).toBe("waiting");
   });
 
   it("records the D1 write a pending feed will need", async () => {

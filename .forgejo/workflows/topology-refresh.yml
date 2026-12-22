@@ -71,9 +71,12 @@ jobs:
           mkdir -p "$station_data"
           echo "STATION_DATA=$station_data" >> "$GITHUB_ENV"
           status=0
+          # Stops admitting agencies after 75 minutes, leaving publishing and D1
+          # their time inside the job's 120.
           bun scripts/refresh-schedule-assets.ts \
             --d1-config="$config_dir/wrangler.json" \
-            --station-data="$station_data" || status=$?
+            --station-data="$station_data" \
+            --deadline-minutes=75 || status=$?
           if [ "$status" -eq 3 ]; then
             echo "HELD_BACK=true" >> "$GITHUB_ENV"
           elif [ "$status" -ne 0 ]; then
