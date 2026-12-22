@@ -31,6 +31,7 @@ import {
   periodsForAlert,
   summarizeAlertPeriods,
 } from "~/domain/alerts/periods";
+import { ROUTE_LOSS_TRIP_COUNT } from "~/domain/alerts/routeLossTrips";
 import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
 import type { DecodedFeed, GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { SEVERITY_COLORS, SEVERITY_RANK, SeverityLadder, type Severity } from "~/domain/severity";
@@ -924,9 +925,6 @@ function companionImpact(
     : undefined;
 }
 
-/** Distinct trips on one route at which a trip notice counts as lost route service. */
-const ROUTE_LOSS_TRIP_COUNT = 3;
-
 /**
  * One or two cancelled departures are not a suspended route, so a trip-scoped
  * verdict stays below suspension and severe until enough trips could share a
@@ -1283,6 +1281,7 @@ function toAgencyAlert(
     updatedAt: normalizedAlert.updatedAt,
     partialSourceOnly: normalizedAlert.partialSourceOnly,
     mergedAlertIds: normalizedAlert.mergedAlertIds,
+    ...(normalizedAlert.copyIds && { copyIds: normalizedAlert.copyIds }),
     unresolvedTrips: scope === "trip" ? normalizedAlert.unresolvedTrips : undefined,
   };
   const wording = (copy: GenericAlert) =>
@@ -1950,6 +1949,7 @@ function reconcileUntimedNotices(
       sourceCopies: mergedSourceCopies(precise, notice),
       partialSourceOnly: mergedPartialSourceOnly(precise, notice),
       mergedAlertIds: mergedAlertIds(precise, notice),
+      copyIds: mergedCopyIds(precise, notice),
       title: notice.title,
       description: notice.description,
       sourceTranslations: [
@@ -2062,6 +2062,11 @@ function mergedAlertIds(kept: GenericAlert, merged: GenericAlert): readonly stri
   ]);
   ids.delete(kept.id);
   return ids.size > 0 ? [...ids] : undefined;
+}
+
+function mergedCopyIds(first: GenericAlert, second: GenericAlert): readonly string[] | undefined {
+  if (!first.copyIds && !second.copyIds) return undefined;
+  return [...new Set([...(first.copyIds ?? []), ...(second.copyIds ?? [])])];
 }
 
 /** Every station one source record names: listed, targeted or ending its span. */
@@ -2186,6 +2191,7 @@ function mergeDecodedAlerts(
     updatedAt: Math.max(first.updatedAt, second.updatedAt),
     partialSourceOnly: mergedPartialSourceOnly(first, second),
     mergedAlertIds: mergedAlertIds(first, second),
+    copyIds: mergedCopyIds(first, second),
   };
 }
 

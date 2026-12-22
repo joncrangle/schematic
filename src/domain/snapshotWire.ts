@@ -6,6 +6,7 @@ import type { AgencyAlert, AgencySnapshot } from "~/agencies/types";
  */
 export function toClientAlert({
   mergedAlertIds: _ids,
+  copyIds: _copyIds,
   severeCopies: _copies,
   unresolvedTrips: _trips,
   raisedFrom: _raised,
@@ -28,7 +29,11 @@ export function toWireSnapshot(snapshot: AgencySnapshot): AgencySnapshot {
   const hasSideKeys = copyStationScopes.length > 0 || wholeRouteIds.length > 0;
   const hasServerFields = snapshot.alerts.some(
     (alert) =>
-      alert.mergedAlertIds || alert.severeCopies || alert.unresolvedTrips || alert.raisedFrom,
+      alert.mergedAlertIds ||
+      alert.copyIds ||
+      alert.severeCopies ||
+      alert.unresolvedTrips ||
+      alert.raisedFrom,
   );
   if (!hasSideKeys && !hasServerFields) return snapshot;
   return {
