@@ -806,42 +806,11 @@
     },
     "foothill-transit": {
       "sourceHash": "d3bfb63561baa6ad3f503c41b99fc3df61772c6f4afb77281052346b0b16e67e",
-      "generation": "a0ed9d8cf3db5c4af95fb50ab9ad75439a437a1ef6215796574b88f26d29ecd9",
-      "trips": {
-        "0": {
-          "hash": "4fe492ba737ff2e23d174855feb7c6b652272cbb7c97f0e1ecffbbf921d41b5d",
-          "bytes": 41729
-        },
-        "1": {
-          "hash": "54703abfe2b8add1aade7ce0d6d403316cb37a36dfd53634aaf6a4ec80f8e777",
-          "bytes": 41013
-        },
-        "2": {
-          "hash": "cb58c6d8d88236e74147321fb82e56f72531543c0e6f20d3aff25173cb3c2ed6",
-          "bytes": 41797
-        },
-        "3": {
-          "hash": "174c51fc2b0da7f6ff1d27899ee4d58151839b99a7b24613d5e13af36e7bbc16",
-          "bytes": 41315
-        },
-        "4": {
-          "hash": "619b8ecae5b23bb17b5ce4cef092ed525ce94a6649a3a1aa1aea52b60f84651d",
-          "bytes": 40821
-        },
-        "5": {
-          "hash": "15fe98038129c9dbb1823425d204b36d17266183fb74b4e118be0c0ec05d6510",
-          "bytes": 40972
-        },
-        "6": {
-          "hash": "dcfa93c722d5a1056982d747cd3a86aaa10504bd68a6a1c5aae499c508f14d9a",
-          "bytes": 43138
-        },
-        "7": {
-          "hash": "3d6941efb3377520cd8c036ee03931769d10399f32dd7929e5c1d86ca3d5ae64",
-          "bytes": 41006
-        }
-      },
-      "tripBuckets": 8
+      "generation": "ffcefb334eefa94561cef684df682e675c158b73f0983b54f8667c744718154f",
+      "scope": {
+        "hash": "db5a438460fe93b13548dea00a68a17291c021d45085be2e515206f5e58559e5",
+        "bytes": 37505
+      }
     },
     "fort-saskatchewan-transit": {
       "sourceHash": "552eb8d6a0063570895a42bb66ede482b85b1622cb006ea1a1986ae995758ce5",

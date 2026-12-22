@@ -91,9 +91,9 @@
   },
   "alerts": [
     {
-      "type": "gtfs-rt",
-      "url": "https://gtfs-rt.myavail.cloud/GtfsProtoBuf?FeedLabel=Foothill&FeedType=Alerts",
-      "format": "protobuf",
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://foothilltransit.rideralerts.com/myStop/rest/PublicMessages/GetAllMessages",
       "language": "en",
       "coverage": "partial"
     }
@@ -155,6 +155,17 @@
         }
       },
       {
+        "priority": 45,
+        "match": {
+          "effects": ["OTHER_EFFECT"],
+          "titleIncludes": ["bus book", "website outage", "ride free"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
         "priority": 40,
         "match": {
           "effects": ["DETOUR"]
@@ -180,6 +191,14 @@
           "kind": "delay",
           "severity": "degraded"
         }
+      },
+      {
+        "priority": 5,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(e[sd]?|ing|ures?)\\b"]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
       }
     ],
     "routeLineMap": {
