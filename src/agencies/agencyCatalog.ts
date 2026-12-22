@@ -494,6 +494,8 @@ import linkWenatcheeManifestRaw from "./us/wa/link-transit-wenatchee/manifest.js
 import linkWenatcheeSchematicRaw from "./us/wa/link-transit-wenatchee/schematic.json";
 import sonomaCountyTransitManifestRaw from "./us/ca/sonoma-county-transit/manifest.json";
 import sonomaCountyTransitSchematicRaw from "./us/ca/sonoma-county-transit/schematic.json";
+import athensClarkeCountyTransitManifestRaw from "./us/ga/athens-clarke-county-transit/manifest.json";
+import athensClarkeCountyTransitSchematicRaw from "./us/ga/athens-clarke-county-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -772,4 +774,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(linkWenatcheeManifestRaw, linkWenatcheeSchematicRaw),
   lazyDefinition(vermontTranslinesManifestRaw, vermontTranslinesSchematicRaw),
   lazyDefinition(sonomaCountyTransitManifestRaw, sonomaCountyTransitSchematicRaw),
+  lazyDefinition(athensClarkeCountyTransitManifestRaw, athensClarkeCountyTransitSchematicRaw),
 ];

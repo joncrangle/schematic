@@ -46,6 +46,21 @@
       },
       "tripBuckets": 1
     },
+    "athens-clarke-county-transit": {
+      "sourceHash": "2dafce16cb5b88bd16df920218915cd920f278539d36c0a4b2f2d2e2f90472a7",
+      "generation": "ead0c11d95ce517a5c0da641cac3821639d2b441aa7307c508c9910ee297af3e",
+      "scope": {
+        "hash": "d7e98f608c8162fe6fa70077a27f071e3b76387eed4acef60caa359f3b80a3f4",
+        "bytes": 8847
+      },
+      "trips": {
+        "0": {
+          "hash": "9d082c67988836e02d2afe8370513ae010d2614162dbcd4b343d4549315b44b0",
+          "bytes": 14890
+        }
+      },
+      "tripBuckets": 1
+    },
     "bart": {
       "sourceHash": "f012285f60644da1fe5459be1e972848941edd1d23d7493a861fbffe2f6c8bf4",
       "generation": "b7f38238a635366079d21ddfe68092860ed2ac84f1afcd4bbe6156b6c4f46f79",
