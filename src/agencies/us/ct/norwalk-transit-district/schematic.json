@@ -1,0 +1,820 @@
+{
+  "viewBoxWidth": 1320,
+  "viewBoxHeight": 840,
+  "lines": [
+    {
+      "id": "1",
+      "name": "NCC / East Norwalk",
+      "color": "#FFCD04",
+      "points": [
+        {
+          "x": 120,
+          "y": 480
+        },
+        {
+          "x": 420,
+          "y": 480
+        },
+        {
+          "x": 540,
+          "y": 360
+        },
+        {
+          "x": 720,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "NCC / Woodward Ave",
+      "color": "#20417C",
+      "points": [
+        {
+          "x": 120,
+          "y": 480
+        },
+        {
+          "x": 260,
+          "y": 480
+        },
+        {
+          "x": 340,
+          "y": 560
+        },
+        {
+          "x": 400,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Walmart / SoNo",
+      "color": "#B62025",
+      "points": [
+        {
+          "x": 340,
+          "y": 740
+        },
+        {
+          "x": 440,
+          "y": 640
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 540,
+          "y": 500
+        },
+        {
+          "x": 540,
+          "y": 360
+        },
+        {
+          "x": 440,
+          "y": 260
+        },
+        {
+          "x": 440,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Norwalk HS / SoNo",
+      "color": "#D15527",
+      "points": [
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 540
+        },
+        {
+          "x": 800,
+          "y": 460
+        },
+        {
+          "x": 800,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Highland Ave / Burnell Blvd",
+      "color": "#983C96",
+      "points": [
+        {
+          "x": 260,
+          "y": 700
+        },
+        {
+          "x": 360,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 540
+        },
+        {
+          "x": 540,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Ponus Ave / Westport Ave",
+      "color": "#40AD6D",
+      "points": [
+        {
+          "x": 220,
+          "y": 200
+        },
+        {
+          "x": 380,
+          "y": 360
+        },
+        {
+          "x": 540,
+          "y": 360
+        },
+        {
+          "x": 600,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Wilton Center / SoNo",
+      "color": "#58595B",
+      "points": [
+        {
+          "x": 360,
+          "y": 80
+        },
+        {
+          "x": 440,
+          "y": 160
+        },
+        {
+          "x": 440,
+          "y": 260
+        },
+        {
+          "x": 540,
+          "y": 360
+        },
+        {
+          "x": 420,
+          "y": 480
+        },
+        {
+          "x": 420,
+          "y": 580
+        },
+        {
+          "x": 440,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Coastal Link",
+      "color": "#43D0C7",
+      "points": [
+        {
+          "x": 540,
+          "y": 360
+        },
+        {
+          "x": 580,
+          "y": 400
+        },
+        {
+          "x": 1060,
+          "y": 400
+        },
+        {
+          "x": 1180,
+          "y": 280
+        },
+        {
+          "x": 1250,
+          "y": 210
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "sono",
+      "name": "SoNo Station",
+      "x": 440,
+      "y": 600,
+      "lines": ["2", "3", "4", "5", "7"],
+      "label": {
+        "x": 440,
+        "y": 630,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "burnell",
+      "name": "Burnell Boulevard Hub",
+      "x": 540,
+      "y": 360,
+      "lines": ["1", "3", "5", "6", "7", "8"],
+      "label": {
+        "x": 540,
+        "y": 276,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-norwalk",
+      "name": "East Norwalk Station",
+      "x": 720,
+      "y": 540,
+      "lines": ["1", "4", "5"],
+      "label": {
+        "x": 742,
+        "y": 548,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ncc",
+      "name": "Norwalk Community College",
+      "x": 120,
+      "y": 480,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 120,
+        "y": 456,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "conn-ave",
+      "name": "Connecticut Avenue",
+      "x": 220,
+      "y": 480,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 220,
+        "y": 510,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "Norwalk Hospital",
+      "x": 420,
+      "y": 480,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 402,
+        "y": 466,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dock",
+      "name": "The Dock",
+      "x": 520,
+      "y": 680,
+      "lines": ["2"],
+      "label": {
+        "x": 542,
+        "y": 688,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "roton",
+      "name": "Roton Middle School",
+      "x": 260,
+      "y": 700,
+      "lines": ["5"],
+      "label": {
+        "x": 238,
+        "y": 706,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "roodner",
+      "name": "Roodner Court",
+      "x": 340,
+      "y": 740,
+      "lines": ["3"],
+      "label": {
+        "x": 340,
+        "y": 770,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ponus",
+      "name": "Ponus Ridge School",
+      "x": 220,
+      "y": 200,
+      "lines": ["6"],
+      "label": {
+        "x": 220,
+        "y": 176,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "high-school",
+      "name": "Norwalk High School",
+      "x": 800,
+      "y": 300,
+      "lines": ["4", "6"],
+      "label": {
+        "x": 800,
+        "y": 276,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "merritt-7",
+      "name": "Merritt 7 Station",
+      "x": 490,
+      "y": 310,
+      "lines": ["3"],
+      "label": {
+        "x": 468,
+        "y": 314,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 440,
+      "y": 220,
+      "lines": ["3", "7"],
+      "label": {
+        "x": 418,
+        "y": 226,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wilton",
+      "name": "Wilton Center",
+      "x": 360,
+      "y": 80,
+      "lines": ["7"],
+      "label": {
+        "x": 338,
+        "y": 86,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "westport",
+      "name": "Westport",
+      "x": 720,
+      "y": 400,
+      "lines": ["8"],
+      "label": {
+        "x": 720,
+        "y": 430,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fairfield",
+      "name": "Fairfield Station",
+      "x": 900,
+      "y": 400,
+      "lines": ["8"],
+      "label": {
+        "x": 900,
+        "y": 430,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bridgeport",
+      "name": "Bridgeport GBT",
+      "x": 1060,
+      "y": 400,
+      "lines": ["8"],
+      "label": {
+        "x": 1070,
+        "y": 430,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stratford",
+      "name": "Stratford Station",
+      "x": 1120,
+      "y": 340,
+      "lines": ["8"],
+      "label": {
+        "x": 1102,
+        "y": 332,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "milford",
+      "name": "Milford Station",
+      "x": 1180,
+      "y": 280,
+      "lines": ["8"],
+      "label": {
+        "x": 1198,
+        "y": 294,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "conn-post",
+      "name": "Connecticut Post Mall",
+      "x": 1250,
+      "y": 210,
+      "lines": ["8"],
+      "label": {
+        "x": 1250,
+        "y": 186,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["ncc", "conn-ave", "hospital", "burnell", "east-norwalk"],
+    "2": ["ncc", "conn-ave", "sono", "dock"],
+    "3": ["roodner", "sono", "burnell", "merritt-7", "walmart"],
+    "4": ["sono", "east-norwalk", "high-school"],
+    "5": ["roton", "sono", "east-norwalk", "burnell"],
+    "6": ["ponus", "burnell", "high-school"],
+    "7": ["wilton", "walmart", "burnell", "hospital", "sono"],
+    "8": ["burnell", "westport", "fairfield", "bridgeport", "stratford", "milford", "conn-post"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 150,
+      "y": 508,
+      "color": "#FFCD04",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 470,
+      "y": 665,
+      "color": "#20417C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 380,
+      "y": 725,
+      "color": "#B62025",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 830,
+      "y": 348,
+      "color": "#D15527",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 300,
+      "y": 645,
+      "color": "#983C96",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 270,
+      "y": 285,
+      "color": "#40AD6D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 385,
+      "y": 135,
+      "color": "#58595B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "CL",
+      "x": 980,
+      "y": 372,
+      "color": "#43D0C7",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1320,
+      "minY": 20,
+      "maxY": 800
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -73.4525,
+    "refLonEast": -73.0573,
+    "refXWest": 120,
+    "refXEast": 1180,
+    "refLatNorth": 41.1947,
+    "refLatSouth": 41.0775,
+    "refYNorth": 80,
+    "refYSouth": 700
+  },
+  "stationAliases": {
+    "id:1": "sono",
+    "id:9": "burnell",
+    "id:4": "east-norwalk",
+    "id:22": "ncc",
+    "id:19": "conn-ave",
+    "id:10": "conn-ave",
+    "id:12": "hospital",
+    "id:40": "dock",
+    "id:139": "roton",
+    "id:2": "roodner",
+    "id:148": "ponus",
+    "id:125": "high-school",
+    "id:127": "high-school",
+    "id:93": "merritt-7",
+    "id:95": "walmart",
+    "id:272": "walmart",
+    "id:271": "walmart",
+    "id:171": "wilton",
+    "id:236": "westport",
+    "id:142": "fairfield",
+    "id:162": "fairfield",
+    "id:187": "bridgeport",
+    "id:157": "stratford",
+    "id:154": "milford",
+    "id:151": "milford",
+    "id:196": "conn-post",
+    "id:3": "east-norwalk",
+    "id:126": "high-school"
+  },
+  "stationIndex": [
+    {
+      "id": "bridgeport",
+      "schematicId": "bridgeport",
+      "name": "Bridgeport",
+      "lat": 41.18121,
+      "lon": -73.187386,
+      "lines": ["8"],
+      "platformIds": ["187"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "9",
+      "schematicId": "burnell",
+      "name": "Burnell Boulevard Hub",
+      "lat": 41.11826,
+      "lon": -73.41499,
+      "lines": ["1", "3", "5", "6", "7", "8"],
+      "platformIds": ["9"],
+      "departureRouteIds": ["1", "3", "5", "6", "7", "8"]
+    },
+    {
+      "id": "conn-ave",
+      "schematicId": "conn-ave",
+      "name": "Connecticut Avenue",
+      "lat": 41.10183,
+      "lon": -73.43783,
+      "lines": ["1", "2"],
+      "platformIds": ["10", "19"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "4",
+      "schematicId": "east-norwalk",
+      "name": "East Norwalk Station",
+      "lat": 41.1028829032,
+      "lon": -73.403274,
+      "lines": ["1", "4", "5"],
+      "platformIds": ["3", "4"],
+      "departureRouteIds": ["1", "4", "5"]
+    },
+    {
+      "id": "fairfield",
+      "schematicId": "fairfield",
+      "name": "Fairfield Station",
+      "lat": 41.141451,
+      "lon": -73.256407,
+      "lines": ["8"],
+      "platformIds": ["142", "162"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "93",
+      "schematicId": "merritt-7",
+      "name": "Merritt 7 Station",
+      "lat": 41.1466000989,
+      "lon": -73.427921,
+      "lines": ["3"],
+      "platformIds": ["93"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "milford",
+      "schematicId": "milford",
+      "name": "Milford Station",
+      "lat": 41.22353,
+      "lon": -73.05717,
+      "lines": ["8"],
+      "platformIds": ["151", "154"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "22",
+      "schematicId": "ncc",
+      "name": "Norwalk Community College",
+      "lat": 41.101947,
+      "lon": -73.452513,
+      "lines": ["1", "2"],
+      "platformIds": ["22"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "high-school",
+      "schematicId": "high-school",
+      "name": "Norwalk High School",
+      "lat": 41.1217160616,
+      "lon": -73.391458,
+      "lines": ["4", "6"],
+      "platformIds": ["125", "126", "127"],
+      "departureRouteIds": ["4", "6"]
+    },
+    {
+      "id": "12",
+      "schematicId": "hospital",
+      "name": "Norwalk Hospital",
+      "lat": 41.1103988509,
+      "lon": -73.421353,
+      "lines": ["1", "7"],
+      "platformIds": ["12"],
+      "departureRouteIds": ["1", "7"]
+    },
+    {
+      "id": "148",
+      "schematicId": "ponus",
+      "name": "Ponus Ridge School",
+      "lat": 41.12208,
+      "lon": -73.44352,
+      "lines": ["6"],
+      "platformIds": ["148"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "2",
+      "schematicId": "roodner",
+      "name": "Roodner Court",
+      "lat": 41.0842936632,
+      "lon": -73.426741,
+      "lines": ["3"],
+      "platformIds": ["2"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "139",
+      "schematicId": "roton",
+      "name": "Roton Middle School",
+      "lat": 41.077451,
+      "lon": -73.435361,
+      "lines": ["5"],
+      "platformIds": ["139"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "1",
+      "schematicId": "sono",
+      "name": "SoNo Station",
+      "lat": 41.0959406402,
+      "lon": -73.422394,
+      "lines": ["2", "3", "4", "5", "7"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["2", "3", "4", "5", "7"]
+    },
+    {
+      "id": "157",
+      "schematicId": "stratford",
+      "name": "Stratford Station",
+      "lat": 41.1945080732,
+      "lon": -73.131863,
+      "lines": ["8"],
+      "platformIds": ["157"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "40",
+      "schematicId": "dock",
+      "name": "The Dock",
+      "lat": 41.08271,
+      "lon": -73.41579,
+      "lines": ["2"],
+      "platformIds": ["40"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 41.159376,
+      "lon": -73.41951,
+      "lines": ["3", "7"],
+      "platformIds": ["271", "272", "95"],
+      "departureRouteIds": ["3", "7"]
+    },
+    {
+      "id": "236",
+      "schematicId": "westport",
+      "name": "Westport",
+      "lat": 41.14135,
+      "lon": -73.36142,
+      "lines": ["8"],
+      "platformIds": ["236"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "171",
+      "schematicId": "wilton",
+      "name": "Wilton Center",
+      "lat": 41.1946822013,
+      "lon": -73.43269,
+      "lines": ["7"],
+      "platformIds": ["171"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "196",
+      "schematicId": "conn-post",
+      "name": "Connecticut Post Mall",
+      "lat": 41.234496,
+      "lon": -73.034559,
+      "lines": ["8"],
+      "platformIds": ["196"],
+      "departureRouteIds": ["8"]
+    }
+  ]
+}
