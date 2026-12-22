@@ -1,0 +1,178 @@
+{
+  "id": "redding-area-bus-authority",
+  "name": "Redding Area Bus Authority",
+  "shortName": "RABA",
+  "serviceArea": "Redding, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "bounds": [
+    {
+      "minLat": 40.505,
+      "maxLat": 40.645,
+      "minLon": -122.415,
+      "maxLon": -122.305
+    },
+    {
+      "minLat": 40.425,
+      "maxLat": 40.505,
+      "minLon": -122.385,
+      "maxLon": -122.27
+    },
+    {
+      "minLat": 40.645,
+      "maxLat": 40.69,
+      "minLon": -122.375,
+      "maxLon": -122.34
+    },
+    {
+      "minLat": 40.483,
+      "maxLat": 40.503,
+      "minLon": -121.898,
+      "maxLon": -121.878
+    },
+    {
+      "minLat": 40.628,
+      "maxLat": 40.648,
+      "minLon": -122.253,
+      "maxLon": -122.233
+    },
+    {
+      "minLat": 40.694,
+      "maxLat": 40.714,
+      "minLon": -122.105,
+      "maxLon": -122.085
+    },
+    {
+      "minLat": 40.787,
+      "maxLat": 40.811,
+      "minLon": -121.954,
+      "maxLon": -121.93
+    },
+    {
+      "minLat": 40.832,
+      "maxLat": 40.852,
+      "minLon": -121.934,
+      "maxLon": -121.914
+    },
+    {
+      "minLat": 40.864,
+      "maxLat": 40.904,
+      "minLon": -121.684,
+      "maxLon": -121.644
+    },
+    {
+      "minLat": 40.927,
+      "maxLat": 40.947,
+      "minLon": -121.616,
+      "maxLon": -121.596
+    },
+    {
+      "minLat": 40.159,
+      "maxLat": 40.199,
+      "minLon": -122.254,
+      "maxLon": -122.214
+    },
+    {
+      "minLat": 39.739,
+      "maxLat": 39.759,
+      "minLon": -122.213,
+      "maxLon": -122.193
+    },
+    {
+      "minLat": 39.147,
+      "maxLat": 39.167,
+      "minLon": -122.157,
+      "maxLon": -122.137
+    },
+    {
+      "minLat": 38.688,
+      "maxLat": 38.696,
+      "minLon": -121.594,
+      "maxLon": -121.586
+    },
+    {
+      "minLat": 38.5843,
+      "maxLat": 38.5851,
+      "minLon": -121.5017,
+      "maxLon": -121.5009
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Redding Area Bus Authority (RABA), live data via Swiftly",
+    "url": "https://www.rabaride.gov/",
+    "license": "No operator data terms were found. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Passenger Terminal",
+      "lat": 40.5832,
+      "lon": -122.3924
+    },
+    {
+      "name": "Canby Transfer Center",
+      "lat": 40.5893,
+      "lon": -122.3535
+    }
+  ],
+  "popularSurfaceRoutes": ["151", "153", "154", "157", "6446", "159", "160"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RABA GTFS",
+        "url": "https://gtfs.remix.com/redding_area_bus_authority.zip",
+        "cacheFileName": "redding-raba.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/redding",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/redding-ca-us/service_alerts.proto",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["151", "153", "154", "157", "6446", "159", "160", "6447"],
+    "rules": [
+      {
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

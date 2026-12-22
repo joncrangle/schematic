@@ -12,6 +12,22 @@
   ],
   "hubs": [
     {
+      "id": "amtrak-flixbus-us-redding-area-bus-authority-redding",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Redding Amtrak", "feedStopIds": ["RDD"] },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Redding Bus Station",
+          "feedStopIds": ["00fc1ff4-6d4e-4e74-aa93-aba3b8d999a8"]
+        },
+        {
+          "agencyId": "redding-area-bus-authority",
+          "stationId": "dpt",
+          "stationName": "Downtown Passenger Terminal"
+        }
+      ]
+    },
+    {
       "id": "flixbus-us-palm-tran-port-st-lucie-park-and-ride",
       "endpoints": [
         {
@@ -817,10 +833,6 @@
     {
       "agencyId": "flixbus-us",
       "stationName": "Providence (Canal St & Smith St)"
-    },
-    {
-      "agencyId": "flixbus-us",
-      "stationName": "Redding Bus Station"
     },
     {
       "agencyId": "flixbus-us",

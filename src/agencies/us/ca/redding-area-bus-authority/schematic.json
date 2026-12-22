@@ -1,0 +1,878 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1750,
+  "lines": [
+    {
+      "id": "6447",
+      "name": "5X Gold Runner",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 500,
+          "y": 900
+        },
+        {
+          "x": 500,
+          "y": 1360
+        },
+        {
+          "x": 640,
+          "y": 1500
+        },
+        {
+          "x": 760,
+          "y": 1500
+        }
+      ]
+    },
+    {
+      "id": "151",
+      "name": "1 Shasta Lake",
+      "color": "#2EAB8A",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 200
+        },
+        {
+          "x": 540,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "157",
+      "name": "7 Shasta College",
+      "color": "#1886C7",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 340
+        },
+        {
+          "x": 800,
+          "y": 340
+        },
+        {
+          "x": 860,
+          "y": 400
+        },
+        {
+          "x": 1040,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "6446",
+      "name": "9 Anderson",
+      "color": "#EC191C",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 860
+        },
+        {
+          "x": 800,
+          "y": 960
+        },
+        {
+          "x": 700,
+          "y": 1060
+        },
+        {
+          "x": 700,
+          "y": 1300
+        }
+      ]
+    },
+    {
+      "id": "153",
+      "name": "3 South Redding",
+      "color": "#007AB8",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "id": "154",
+      "name": "4 Churn Creek / Bechelli / Hartnell",
+      "color": "#967CB6",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 960,
+          "y": 800
+        },
+        {
+          "x": 1060,
+          "y": 900
+        },
+        {
+          "x": 1060,
+          "y": 940
+        },
+        {
+          "x": 1100,
+          "y": 980
+        },
+        {
+          "x": 1180,
+          "y": 900
+        },
+        {
+          "x": 1180,
+          "y": 720
+        },
+        {
+          "x": 1100,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "159",
+      "name": "11 Central Redding Counterclockwise",
+      "color": "#51B217",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 640,
+          "y": 640
+        },
+        {
+          "x": 640,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 920,
+          "y": 640
+        },
+        {
+          "x": 1100,
+          "y": 640
+        },
+        {
+          "x": 1040,
+          "y": 640
+        },
+        {
+          "x": 1000,
+          "y": 680
+        },
+        {
+          "x": 1000,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 700,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "160",
+      "name": "14 Central Redding Clockwise",
+      "color": "#8C08B1",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 580,
+          "y": 580
+        },
+        {
+          "x": 580,
+          "y": 540
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 920,
+          "y": 640
+        },
+        {
+          "x": 1100,
+          "y": 640
+        },
+        {
+          "x": 1040,
+          "y": 640
+        },
+        {
+          "x": 1000,
+          "y": 680
+        },
+        {
+          "x": 1000,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 700,
+          "y": 700
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "dpt",
+      "name": "Downtown Passenger Terminal",
+      "x": 700,
+      "y": 700,
+      "lines": ["151", "153", "154", "157", "6446", "159", "160", "6447"],
+      "label": {
+        "x": 666,
+        "y": 706,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "northpoint",
+      "name": "Northpoint Dr / Lake Blvd",
+      "x": 700,
+      "y": 420,
+      "lines": ["151", "157", "159", "160"],
+      "label": {
+        "x": 728,
+        "y": 414,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "keswick",
+      "name": "Lake Blvd / Keswick Dam Rd",
+      "x": 600,
+      "y": 320,
+      "lines": ["151"],
+      "label": {
+        "x": 572,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "shasta-dam",
+      "name": "Shasta Dam Blvd / Locust Ave",
+      "x": 540,
+      "y": 200,
+      "lines": ["151"],
+      "label": {
+        "x": 540,
+        "y": 168,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "college",
+      "name": "Shasta College",
+      "x": 1040,
+      "y": 400,
+      "lines": ["157"],
+      "label": {
+        "x": 1068,
+        "y": 406,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "canby",
+      "name": "Canby Transfer Center",
+      "x": 1100,
+      "y": 640,
+      "lines": ["154", "159", "160"],
+      "label": {
+        "x": 1128,
+        "y": 646,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "commerce",
+      "name": "Hilltop Dr / Commerce St",
+      "x": 1000,
+      "y": 760,
+      "lines": ["159", "160"],
+      "label": {
+        "x": 1026,
+        "y": 756,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "civic-center",
+      "name": "Cypress Ave / Civic Center Dr",
+      "x": 800,
+      "y": 800,
+      "lines": ["154", "159", "160"],
+      "label": {
+        "x": 822,
+        "y": 778,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hartnell",
+      "name": "Hartnell Ave / Bechelli Ln",
+      "x": 920,
+      "y": 800,
+      "lines": ["154"],
+      "label": {
+        "x": 920,
+        "y": 834,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "costco",
+      "name": "Bechelli Ln / Costco",
+      "x": 1100,
+      "y": 980,
+      "lines": ["154"],
+      "label": {
+        "x": 1100,
+        "y": 1022,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "s-market",
+      "name": "S. Market St / Ellis St",
+      "x": 700,
+      "y": 860,
+      "lines": ["153", "6446"],
+      "label": {
+        "x": 672,
+        "y": 866,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bonnyview",
+      "name": "E. Bonnyview Rd / Nicolet Ln",
+      "x": 800,
+      "y": 960,
+      "lines": ["6446"],
+      "label": {
+        "x": 828,
+        "y": 966,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clear-creek",
+      "name": "Westside Rd / Clear Creek Rd",
+      "x": 700,
+      "y": 1060,
+      "lines": ["153", "6446"],
+      "label": {
+        "x": 728,
+        "y": 1066,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "silver-briggs",
+      "name": "Silver St / Briggs St",
+      "x": 700,
+      "y": 1180,
+      "lines": ["6446"],
+      "label": {
+        "x": 728,
+        "y": 1186,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "anderson-walmart",
+      "name": "Anderson Walmart",
+      "x": 700,
+      "y": 1300,
+      "lines": ["6446"],
+      "label": {
+        "x": 728,
+        "y": 1306,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "red-bluff",
+      "name": "Red Bluff Bus & Ride",
+      "x": 500,
+      "y": 1000,
+      "lines": ["6447"],
+      "label": {
+        "x": 472,
+        "y": 1006,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "orland",
+      "name": "Orland",
+      "x": 500,
+      "y": 1120,
+      "lines": ["6447"],
+      "label": {
+        "x": 472,
+        "y": 1126,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "williams",
+      "name": "Williams",
+      "x": 500,
+      "y": 1240,
+      "lines": ["6447"],
+      "label": {
+        "x": 472,
+        "y": 1246,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "smf",
+      "name": "Sacramento Airport",
+      "x": 640,
+      "y": 1500,
+      "lines": ["6447"],
+      "label": {
+        "x": 630,
+        "y": 1540,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sacramento",
+      "name": "Sacramento Valley Station",
+      "x": 760,
+      "y": 1500,
+      "lines": ["6447"],
+      "label": {
+        "x": 788,
+        "y": 1506,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "151": ["dpt", "northpoint", "keswick", "shasta-dam"],
+    "157": ["dpt", "northpoint", "college"],
+    "159": ["canby", "northpoint", "dpt", "civic-center", "commerce"],
+    "160": ["dpt", "northpoint", "canby", "commerce", "civic-center"],
+    "154": ["dpt", "civic-center", "hartnell", "costco", "canby"],
+    "6446": ["dpt", "s-market", "bonnyview", "clear-creek", "silver-briggs", "anderson-walmart"],
+    "153": ["dpt", "s-market", "clear-creek"],
+    "6447": ["dpt", "red-bluff", "orland", "williams", "smf", "sacramento"]
+  },
+  "stationAliases": {
+    "id:29908": "dpt",
+    "id:29909": "dpt",
+    "id:29910": "dpt",
+    "id:29911": "dpt",
+    "id:29913": "dpt",
+    "id:29916": "dpt",
+    "id:29918": "dpt",
+    "id:29920": "dpt",
+    "id:29921": "dpt",
+    "id:9903": "dpt",
+    "id:1001": "northpoint",
+    "id:1013": "northpoint",
+    "id:1052": "northpoint",
+    "id:7017": "northpoint",
+    "id:29924": "keswick",
+    "id:1045": "keswick",
+    "id:29929": "shasta-dam",
+    "id:29934": "college",
+    "id:4000": "canby",
+    "id:1421": "canby",
+    "id:1422": "canby",
+    "id:1112": "commerce",
+    "id:1414": "commerce",
+    "id:1417": "civic-center",
+    "id:1110": "civic-center",
+    "id:5027": "hartnell",
+    "id:5008": "hartnell",
+    "id:4064": "costco",
+    "id:4049": "costco",
+    "id:2005": "s-market",
+    "id:9041": "s-market",
+    "id:3038": "bonnyview",
+    "id:3024": "bonnyview",
+    "id:3002": "clear-creek",
+    "id:9048": "clear-creek",
+    "id:29922": "silver-briggs",
+    "id:9052": "silver-briggs",
+    "id:9000": "anderson-walmart",
+    "id:9902": "red-bluff",
+    "id:5501": "orland",
+    "id:5502": "williams",
+    "id:5503": "smf",
+    "id:5504": "smf",
+    "id:5505": "sacramento"
+  },
+  "badges": [
+    {
+      "line": "151",
+      "num": "1",
+      "x": 600,
+      "y": 230,
+      "color": "#2EAB8A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "157",
+      "num": "7",
+      "x": 1000,
+      "y": 370,
+      "color": "#1886C7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "159",
+      "num": "11",
+      "x": 611,
+      "y": 556,
+      "color": "#51B217",
+      "textColor": "#000000"
+    },
+    {
+      "line": "160",
+      "num": "14",
+      "x": 548,
+      "y": 560,
+      "color": "#8C08B1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "154",
+      "num": "4",
+      "x": 1215,
+      "y": 800,
+      "color": "#967CB6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6446",
+      "num": "9",
+      "x": 735,
+      "y": 1240,
+      "color": "#EC191C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "153",
+      "num": "3",
+      "x": 665,
+      "y": 960,
+      "color": "#007AB8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6447",
+      "num": "5X",
+      "x": 465,
+      "y": 940,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 200,
+      "maxX": 1340,
+      "minY": 40,
+      "maxY": 1660
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.405,
+    "refLonEast": -122.32,
+    "refXWest": 600,
+    "refXEast": 1040,
+    "refLatNorth": 40.68,
+    "refLatSouth": 40.433,
+    "refYNorth": 200,
+    "refYSouth": 1300
+  },
+  "stationIndex": [
+    {
+      "id": "9000",
+      "schematicId": "anderson-walmart",
+      "name": "Anderson Walmart",
+      "lat": 40.4325134,
+      "lon": -122.2876362,
+      "lines": ["6446"],
+      "platformIds": ["9000"],
+      "departureRouteIds": ["6446"]
+    },
+    {
+      "id": "costco",
+      "schematicId": "costco",
+      "name": "Bechelli Ln / Costco",
+      "lat": 40.540492,
+      "lon": -122.355672,
+      "lines": ["154"],
+      "platformIds": ["4049", "4064"],
+      "departureRouteIds": ["154"]
+    },
+    {
+      "id": "canby",
+      "schematicId": "canby",
+      "name": "Canby Transfer Center",
+      "lat": 40.5917323,
+      "lon": -122.3536448,
+      "lines": ["154", "159", "160"],
+      "platformIds": ["1421", "1422", "4000"],
+      "departureRouteIds": ["154", "159", "160"]
+    },
+    {
+      "id": "civic-center",
+      "schematicId": "civic-center",
+      "name": "Cypress Ave / Civic Center Dr",
+      "lat": 40.5742703,
+      "lon": -122.380802,
+      "lines": ["154", "159", "160"],
+      "platformIds": ["1110", "1417"],
+      "departureRouteIds": ["154", "159", "160"]
+    },
+    {
+      "id": "29907",
+      "schematicId": "dpt",
+      "name": "Downtown Passenger Terminal",
+      "lat": 40.583554,
+      "lon": -122.3926388,
+      "lines": ["151", "153", "154", "157", "159", "160", "6446", "6447"],
+      "platformIds": [
+        "29908",
+        "29909",
+        "29910",
+        "29911",
+        "29913",
+        "29916",
+        "29918",
+        "29920",
+        "29921",
+        "9903"
+      ],
+      "departureRouteIds": ["151", "153", "154", "157", "159", "160", "161", "44X", "6446", "6447"]
+    },
+    {
+      "id": "bonnyview",
+      "schematicId": "bonnyview",
+      "name": "E. Bonnyview Rd / Nicolet Ln",
+      "lat": 40.5387343,
+      "lon": -122.3756184,
+      "lines": ["6446"],
+      "platformIds": ["3024", "3038"],
+      "departureRouteIds": ["6446"]
+    },
+    {
+      "id": "hartnell",
+      "schematicId": "hartnell",
+      "name": "Hartnell Ave / Bechelli Ln",
+      "lat": 40.5636509,
+      "lon": -122.3636146,
+      "lines": ["154"],
+      "platformIds": ["5008", "5027"],
+      "departureRouteIds": ["154"]
+    },
+    {
+      "id": "commerce",
+      "schematicId": "commerce",
+      "name": "Hilltop Dr / Commerce St",
+      "lat": 40.5727664,
+      "lon": -122.3579049,
+      "lines": ["159", "160"],
+      "platformIds": ["1112", "1414"],
+      "departureRouteIds": ["159", "160"]
+    },
+    {
+      "id": "keswick",
+      "schematicId": "keswick",
+      "name": "Lake Blvd / Keswick Dam Rd",
+      "lat": 40.6258703,
+      "lon": -122.4052696,
+      "lines": ["151"],
+      "platformIds": ["1045", "29924"],
+      "departureRouteIds": ["151"]
+    },
+    {
+      "id": "northpoint",
+      "schematicId": "northpoint",
+      "name": "Northpoint Dr / Lake Blvd",
+      "lat": 40.6118544,
+      "lon": -122.3805702,
+      "lines": ["151", "157", "159", "160"],
+      "platformIds": ["1001", "1013", "1052", "7017"],
+      "departureRouteIds": ["151", "157", "159", "160"]
+    },
+    {
+      "id": "5501",
+      "schematicId": "orland",
+      "name": "Orland",
+      "lat": 39.7487651,
+      "lon": -122.2026874,
+      "lines": ["6447"],
+      "platformIds": ["5501"],
+      "departureRouteIds": ["6447"]
+    },
+    {
+      "id": "9902",
+      "schematicId": "red-bluff",
+      "name": "Red Bluff Bus & Ride",
+      "lat": 40.178541,
+      "lon": -122.234455,
+      "lines": ["6447"],
+      "platformIds": ["9902"],
+      "departureRouteIds": ["6447"]
+    },
+    {
+      "id": "s-market",
+      "schematicId": "s-market",
+      "name": "S. Market St / Ellis St",
+      "lat": 40.5648585,
+      "lon": -122.3875436,
+      "lines": ["153", "6446"],
+      "platformIds": ["2005", "9041"],
+      "departureRouteIds": ["153", "6446"]
+    },
+    {
+      "id": "smf",
+      "schematicId": "smf",
+      "name": "Sacramento Airport",
+      "lat": 38.6925813,
+      "lon": -121.5887243,
+      "lines": ["6447"],
+      "platformIds": ["5503", "5504"],
+      "departureRouteIds": ["6447"]
+    },
+    {
+      "id": "5505",
+      "schematicId": "sacramento",
+      "name": "Sacramento Valley Station",
+      "lat": 38.5846714,
+      "lon": -121.5014953,
+      "lines": ["6447"],
+      "platformIds": ["5505"],
+      "departureRouteIds": ["6447"]
+    },
+    {
+      "id": "29934",
+      "schematicId": "college",
+      "name": "Shasta College",
+      "lat": 40.6277252,
+      "lon": -122.3184544,
+      "lines": ["157"],
+      "platformIds": ["29934"],
+      "departureRouteIds": ["157", "161"]
+    },
+    {
+      "id": "29929",
+      "schematicId": "shasta-dam",
+      "name": "Shasta Dam Blvd / Locust Ave",
+      "lat": 40.6805287,
+      "lon": -122.3684,
+      "lines": ["151"],
+      "platformIds": ["29929"],
+      "departureRouteIds": ["151"]
+    },
+    {
+      "id": "silver-briggs",
+      "schematicId": "silver-briggs",
+      "name": "Silver St / Briggs St",
+      "lat": 40.4527709,
+      "lon": -122.3078641,
+      "lines": ["6446"],
+      "platformIds": ["29922", "9052"],
+      "departureRouteIds": ["6446"]
+    },
+    {
+      "id": "clear-creek",
+      "schematicId": "clear-creek",
+      "name": "Westside Rd / Clear Creek Rd",
+      "lat": 40.5158997,
+      "lon": -122.3814918,
+      "lines": ["153", "6446"],
+      "platformIds": ["3002", "9048"],
+      "departureRouteIds": ["153", "6446"]
+    },
+    {
+      "id": "5502",
+      "schematicId": "williams",
+      "name": "Williams",
+      "lat": 39.156858,
+      "lon": -122.146894,
+      "lines": ["6447"],
+      "platformIds": ["5502"],
+      "departureRouteIds": ["6447"]
+    }
+  ]
+}
