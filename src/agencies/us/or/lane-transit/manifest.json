@@ -1,0 +1,302 @@
+{
+  "id": "lane-transit",
+  "name": "Lane Transit District",
+  "shortName": "LTD",
+  "serviceArea": "Eugene–Springfield and Lane County, Oregon",
+  "brandColor": "#13612e",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 44.061226,
+      "maxLat": 44.129326,
+      "minLon": -123.193889,
+      "maxLon": -123.101194
+    },
+    {
+      "minLat": 44.018099,
+      "maxLat": 44.045558,
+      "minLon": -123.193825,
+      "maxLon": -122.981163
+    },
+    {
+      "minLat": 44.055044,
+      "maxLat": 44.076076,
+      "minLon": -123.193825,
+      "maxLon": -122.981163
+    },
+    {
+      "minLat": 44.160632,
+      "maxLat": 44.184588,
+      "minLon": -122.265882,
+      "maxLon": -122.110275
+    },
+    {
+      "minLat": 43.909321,
+      "maxLat": 43.924154,
+      "minLon": -123.025712,
+      "maxLon": -122.778157
+    },
+    {
+      "minLat": 44.039401,
+      "maxLat": 44.058625,
+      "minLon": -123.020077,
+      "maxLon": -122.852594
+    },
+    {
+      "minLat": 44.059301,
+      "maxLat": 44.106565,
+      "minLon": -123.101239,
+      "maxLon": -123.043472
+    },
+    {
+      "minLat": 44.106536,
+      "maxLat": 44.135337,
+      "minLon": -122.466959,
+      "maxLon": -122.375143
+    },
+    {
+      "minLat": 43.990243,
+      "maxLat": 44.023367,
+      "minLon": -123.056816,
+      "maxLon": -122.996067
+    },
+    {
+      "minLat": 44.022055,
+      "maxLat": 44.093587,
+      "minLon": -123.048249,
+      "maxLon": -123.021655
+    },
+    {
+      "minLat": 44.04556,
+      "maxLat": 44.053711,
+      "minLon": -123.193825,
+      "maxLon": -122.981163
+    },
+    {
+      "minLat": 44.108887,
+      "maxLat": 44.140869,
+      "minLon": -122.655748,
+      "maxLon": -122.608209
+    },
+    {
+      "minLat": 44.138951,
+      "maxLat": 44.161082,
+      "minLon": -122.373114,
+      "maxLon": -122.305851
+    },
+    {
+      "minLat": 44.100507,
+      "maxLat": 44.149526,
+      "minLon": -123.070572,
+      "maxLon": -123.041935
+    },
+    {
+      "minLat": 44.049044,
+      "maxLat": 44.075303,
+      "minLon": -122.847372,
+      "maxLon": -122.794579
+    },
+    {
+      "minLat": 44.046779,
+      "maxLat": 44.058227,
+      "minLon": -123.323223,
+      "maxLon": -123.203156
+    },
+    {
+      "minLat": 43.779936,
+      "maxLat": 43.809816,
+      "minLon": -123.080705,
+      "maxLon": -123.035347
+    },
+    {
+      "minLat": 44.070975,
+      "maxLat": 44.094529,
+      "minLon": -122.776947,
+      "maxLon": -122.720727
+    },
+    {
+      "minLat": 43.990521,
+      "maxLat": 44.036666,
+      "minLon": -123.095799,
+      "maxLon": -123.069917
+    },
+    {
+      "minLat": 44.032025,
+      "maxLat": 44.060245,
+      "minLon": -123.361168,
+      "maxLon": -123.325119
+    },
+    {
+      "minLat": 44.033304,
+      "maxLat": 44.091092,
+      "minLon": -123.173834,
+      "maxLon": -123.156427
+    },
+    {
+      "minLat": 44.127126,
+      "maxLat": 44.138104,
+      "minLon": -122.545533,
+      "maxLon": -122.478237
+    },
+    {
+      "minLat": 44.13554,
+      "maxLat": 44.151971,
+      "minLon": -122.610983,
+      "maxLon": -122.567866
+    },
+    {
+      "minLat": 44.20276,
+      "maxLat": 44.227657,
+      "minLon": -123.213976,
+      "maxLon": -123.191807
+    },
+    {
+      "minLat": 44.095187,
+      "maxLat": 44.112121,
+      "minLon": -122.69839,
+      "maxLon": -122.670532
+    },
+    {
+      "minLat": 44.053713,
+      "maxLat": 44.055042,
+      "minLon": -123.193825,
+      "maxLon": -122.981163
+    },
+    {
+      "minLat": 43.96444,
+      "maxLat": 43.974612,
+      "minLon": -122.943802,
+      "maxLon": -122.93365
+    },
+    {
+      "minLat": 44.053711,
+      "maxLat": 44.053713,
+      "minLon": -123.121844,
+      "maxLon": -122.981163
+    },
+    {
+      "minLat": 44.045558,
+      "maxLat": 44.04556,
+      "minLon": -123.193825,
+      "maxLon": -123.068762
+    },
+    {
+      "minLat": 44.055042,
+      "maxLat": 44.055044,
+      "minLon": -123.09236,
+      "maxLon": -122.981163
+    },
+    {
+      "minLat": 44.055042,
+      "maxLat": 44.055044,
+      "minLon": -123.193825,
+      "maxLon": -123.092362
+    },
+    {
+      "minLat": 44.045558,
+      "maxLat": 44.04556,
+      "minLon": -123.06876,
+      "maxLon": -122.981163
+    },
+    {
+      "minLat": 44.053711,
+      "maxLat": 44.053713,
+      "minLon": -123.193825,
+      "maxLon": -123.121846
+    }
+  ],
+  "focus": {
+    "lat": 44.048211,
+    "lon": -123.093566
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Lane Transit District",
+    "url": "https://www.ltd.org/riders-guide/routes-maps-schedules/",
+    "license": "Published by Lane Transit District. No explicit open-data licence or developer terms were found. The operator's website terms limit automated collection; anyone hosting an instance is responsible for complying with the operator's terms.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Eugene Station",
+      "lat": 44.048211,
+      "lon": -123.093566
+    },
+    {
+      "name": "Springfield Station",
+      "lat": 44.04516,
+      "lon": -123.021449
+    },
+    {
+      "name": "University of Oregon Station",
+      "lat": 44.0459,
+      "lon": -123.078621
+    },
+    {
+      "name": "Gateway Station",
+      "lat": 44.07341,
+      "lon": -123.04274
+    }
+  ],
+  "popularSurfaceRoutes": ["103", "11", "12", "24", "28", "36", "41", "66"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Lane Transit District GTFS",
+        "url": "https://feed.ltd.org/TMGTFSRealTimeWebService/GTFS/google_transit.zip",
+        "cacheFileName": "lane-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#13612e",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "01": "1"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://feed.ltd.org/TMGTFSRealTimeWebService/vehicle/VehiclePositions.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://feed.ltd.org/TMGTFSRealTimeWebService/tripupdate/tripupdates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://feed.ltd.org/TMGTFSRealTimeWebService/alert/alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["103", "11", "12", "24", "28", "36", "41", "66"],
+    "routeLineMap": {
+      "67": "66"
+    },
+    "openEndedEndTimestamp": 32503708800000
+  }
+}
