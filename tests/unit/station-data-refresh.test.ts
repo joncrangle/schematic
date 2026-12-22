@@ -12,6 +12,7 @@ import {
   createStationDataRefresher,
   mergeInterchangeChanges,
   PLAN_FILE,
+  readStationDataPlan,
   STATION_DATA_CATALOG,
   STATION_DATA_FALLBACK_WRITES,
   STATION_DATA_MAX_WRITES,
@@ -423,28 +424,16 @@ describe("createStationDataRefresher", () => {
     expect(readMeta.mock.calls.length).toBe(used === "readMeta" ? 4 : 2);
   });
 
-  it("holds back an agency whose manifest indexes need a manual seed when its feed changes", async () => {
-    commit("applied");
-    const indexed = makeTestProvider({
-      id: "feed-applied",
-      timezone: "America/Toronto",
-      staticTopology: {
-        source: "nextbus",
-        agencySlug: "feed-applied",
-        feeds: [
-          {
-            name: "Feed",
-            url: "https://example.test/feed.zip",
-            cacheFileName: "feed.zip",
-            passio: { userId: "1", timeZone: "America/Toronto" },
-          },
-        ],
-      },
-    });
+  it("seeds an agency D1 has never stored when asked to, even before its feed takes effect", async () => {
+    const empty = { readMeta: async () => null, hasTopology: async () => false };
+    const refresher = refresherFor(empty, { seedMissing: true });
 
-    await expect(prepare("2026-12-21T12:00:00Z", {}, undefined, indexed)).rejects.toThrow(
-      /manual seed.*--agency=feed-applied --db=remote/,
-    );
+    const decision = await prepare("2026-12-19T12:00:00Z", empty, refresher);
+
+    expect(decision.status).toBe("apply");
+    if (decision.status === "apply") decision.record();
+    const [entry] = readStationDataPlan(join(root, "work"));
+    expect(entry).toMatchObject({ agencyId: "feed-applied", feedHash: await sourceHash() });
   });
 
   it("dates the first unreadable feed and clears it once the feed reads again", async () => {

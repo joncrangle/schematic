@@ -71,7 +71,7 @@ The config must be plain JSON, not JSONC. This template deliberately fails valid
 
 Store the config outside the checkout with directory mode `700` and file mode `600`, owned by the job user. It needs exactly one `DB_TRANSIT` entry, a database name containing only letters, digits, `_`, or `-`, and a non-placeholder UUID. No Worker entrypoint, notification binding, or deployment configuration is required. The runner must reach the operator feeds and Cloudflare's API.
 
-Initial population is manual. In your deployment checkout, first configure its normal Wrangler `DB_TRANSIT` binding to your actual database, then run a targeted seed:
+Initial population is manual for this CLI. The [asset job](#generated-schedule-assets) seeds an agency D1 has never stored by itself. In your deployment checkout, first configure its normal Wrangler `DB_TRANSIT` binding to your actual database, then run a targeted seed:
 
 ```sh
 bun scripts/seed.ts --agency=AGENCY_ID --db=remote
@@ -197,7 +197,8 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    zone (a service day ends at 03:00 local time), it plans that agency's D1
    write, then regenerates its `stationIndex` and the interchange endpoints the
    feed changes, using D1's stations for the other agencies. Most feeds are
-   published already in effect and apply the same night. A region with a peer
+   published already in effect and apply the same night. A registered agency D1
+   has never stored is seeded by the same step (`--seed-missing`). A region with a peer
    agency D1 has not stored yet keeps its committed interchanges. A feed that
    has not taken effect is listed as waiting and recorded in
    `src/generated/station-data.json`, and the agency's committed assets stay as
@@ -205,6 +206,25 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    still waiting, the agency is held back as an error, because only a manual
    seed can repair it. Without D1 access the script skips these agencies rather
    than publish their alert identities ungated.
+
+   The step also rebuilds the indexes some agencies keep in `manifest.json`
+   (station boards, timetable and train-map vendors, ferry legs, Passio and
+   Samsara stations) with the module `scripts/seed.ts` uses, so the manifest,
+   `schematic.json`, alert identities and interchanges move in one commit. An
+   index joined to a vendor roster outside the feed is compared every night,
+   and a roster change alone is committed without a D1 write. If that roster
+   cannot be read or parsed, the agency keeps its committed data and is
+   reported on the same terms as an unreadable feed.
+
+   An agency is held back as an error when a new feed or roster would remove
+   more than a third of a manifest index or of the stations that have
+   platforms. Ordinary seasonal changes are smaller.
+
+   Both FlixBus feeds are built from about 900 station-board requests. They are
+   read every four days, because each read covers the next seven; the nights
+   between are listed as not due. A failed read is retried the next night. When
+   a read finds the same network, nothing is committed. Name the agency with
+   `--agency` to read it regardless.
 
    Workers Free allows an account 100,000 D1 row writes a UTC day across every
    database, and Workers Paid includes 50 million a month.
@@ -221,7 +241,8 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    be read (no Account Analytics read on the token, an HTTP or GraphQL error,
    or an account-wide zero, which notifications alone rule out), the line reads
    `D1 usage read: FAILED` and the run admits at most 10,000. One run admits
-   at most `--d1-budget` (40,000 by default; the workflows pass 200,000); a
+   at most `--d1-budget` (40,000 by default; the workflows pass 400,000, which
+   fits a full rewrite of the largest agency); a
    single write above that is held back as an error, to run
    by hand with `bun scripts/seed.ts --agency=AGENCY_ID --db=remote` once the
    feed has taken effect.
@@ -237,10 +258,7 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    first regeneration of a feed D1 already holds is limited to 25 agencies per
    run.
 
-   Agencies whose seed writes indexes into their manifest (station boards,
-   timetable and train-map vendors, Passio and Samsara stations) are held back
-   as an error when their feed changes, since only a manual seed regenerates
-   those indexes. A feed that cannot be read for 21 days in a row is held back
+   A feed that cannot be read for 21 days in a row is held back
    as an error even when its calendar has not ended, or has no service dates.
    Each workflow passes `--deadline-minutes` below its timeout: 75 of the
    nightly job's 120 minutes and 35 of the morning job's 60. After it, the step
@@ -250,7 +268,7 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    within three days.
 2. `scripts/publish-schedule-refresh.ts` stops if nothing changed. It refuses
    changes outside the generated asset directories, those agencies'
-   `schematic.json`, and regional `interchanges.jsonc` files, and a
+   `schematic.json`, `manifest.json` for agencies with manifest indexes, and regional `interchanges.jsonc` files, and a
    `DEPLOY_WRANGLER_CONFIG` that lacks a binding, rate limit, cron, or
    compatibility flag declared in `wrangler.sample.jsonc`. It then runs
    `deploy:check`, the tests, the build, and the Worker checks without
@@ -295,6 +313,23 @@ The job expects both remotes to hold the same `main`. After merging a pull
 request on GitHub, push `main` to Forgejo. GitHub `main` must accept the deploy
 key's push, and Forgejo `main` the job token's. The job names
 `joncrangle/schematic` as the GitHub repository; change it in a fork.
+
+### What still needs a person
+
+The job reports each of these and leaves the committed data in place.
+
+| Case | Why | Action |
+| --- | --- | --- |
+| An index or station list lost more than a third of its entries | A broken feed and a real cut look the same | Check the operator's network. If the cut is real, seed the agency and commit the result |
+| An index cannot be built: ambiguous train numbers, or a vendor stop or line with no single match in the feed | A guess could attach live data to the wrong stop | Correct the manifest or the parser, then seed |
+| A feed or roster is unreadable for 21 days, or its calendar ended with nothing newer | The operator moved or stopped publishing it | Find the new address, or retire the agency |
+| D1 missed a write and the operator has already replaced that feed with a future one | The committed feed can no longer be downloaded | Nothing if the gap is acceptable, since the new feed applies on its first day; otherwise seed remotely |
+| A write exceeds `--d1-budget` | Only on Workers Free or the 40,000 default; the supplied workflows fit every agency | Seed remotely, or raise the budget on Workers Paid |
+| New assets fail a size budget or integrity check | Shipping them could exceed Worker limits | Fix the packing |
+| A new stop belongs on a hand-drawn line, or a station needs an alias or override | Map membership is editorial | Edit `schematic.json` or the overrides, then seed |
+| An agency's first hub with an agency in another region | The job reads peers only for the home region and regions that already name the agency | `bun scripts/seed.ts --interchange-only` |
+| `main` holds code production does not run, or the two remotes differ | The job deploys only its own commits | Deploy with `bun run deploy`, and push `main` to Forgejo |
+| A credential expires, or `wrangler.jsonc` changes | Secrets are set by hand | Update the Forgejo secret |
 
 ## Opt into GitHub Actions in your own repository
 

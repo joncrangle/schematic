@@ -553,7 +553,7 @@ a ride serving an owned stop. The seed writes `routeStations` and each line's
 
 Without a published GTFS, declare the static feed with `stationTimetables`
 (`stations`, `cityRegions`, `timeZone`) and the same URL. `stations` are hubs only
-the seed and the weekly refresh read: a stop or route that no hub's rides reach
+the seed and the refresh jobs read, the nightly one every four days: a stop or route that no hub's rides reach
 is missing from the network, so choose enough to reach every ride. They build a
 GTFS archive from a week of boards: routes from line codes, stops from owned
 calls, one trip per stop pattern, and directions oriented by each ride's full
@@ -944,7 +944,7 @@ side renumbers.
   subrequests. A truncated read is partial, and so is one naming a stop or
   returning a line that the seeded maps lack.
 - SWIV answers an unknown `idPointArret` with 200 and an empty board, so a stop
-  renumbering reads as quiet until the agency is reseeded.
+  renumbering reads as quiet until the nightly job or a seed rebuilds the maps.
 - Rows carry seconds after local midnight with no date: `horaire` is the
   prediction, `horaireApplicable` the schedule. Core places them from six
   hours before the read to eighteen after.

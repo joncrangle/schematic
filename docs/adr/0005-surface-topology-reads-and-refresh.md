@@ -98,8 +98,9 @@ admits writes only while they stay under a daily cap (80,000 of Workers Free's
 less a reserve for notifications and the writes due pending feeds need. An
 unreadable count admits at most 10,000. A feed that does not fit is recorded as
 waiting and goes first in the next run; a second deferral, a deferral on a later
-day, or a committed calendar about to end, fails the job. Agencies whose seed writes manifest indexes are held back
-for a manual seed when their feed changes.
+day, or a committed calendar about to end, fails the job. Manifest indexes are rebuilt with
+the seeder's module and committed with the station data; an index or station list
+that would lose more than a third of its entries is held back for a person.
 
 Deployments that run the weekly refresh without the asset job keep the manual
 path. Moved-stop warnings print the old and new coordinates and these commands:

@@ -2,20 +2,20 @@
 /**
  * Regenerates the deploy-bundled assets that follow operator GTFS: static
  * schedule packs and alert identities. It uses the seeder's downloader and
- * publishers, and touches no manifest or remote database. An agency that cannot
+ * publishers, and writes no remote database. An agency that cannot
  * be refreshed keeps its committed assets and is reported as held back. It exits
  * with HELD_BACK_EXIT when a hold-back needs action; a publisher's failed or
  * invalid feed only warns until its calendar has ended.
  *
- * With --d1-config, every agency with a static feed also gets its station index
- * and interchange endpoints regenerated once a new feed takes effect, within the
+ * With --d1-config, every agency with a static feed also gets its station index,
+ * manifest indexes and interchange endpoints regenerated once a new feed takes effect, within the
  * run's D1 write budget, and a SQLite projection is left in --station-data for
  * scripts/apply-station-data.ts to write to D1 after the commit reaches main.
  * --station-data-only refreshes only agencies whose recorded pending feed has
- * taken effect.
+ * taken effect. --seed-missing also seeds registered agencies D1 has never stored.
  *
  * Usage:
- *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--d1-budget=<writes>] [--d1-daily-cap=<writes>]]
+ *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--seed-missing] [--d1-budget=<writes>] [--d1-daily-cap=<writes>]]
  */
 import {
   existsSync,
@@ -67,6 +67,7 @@ import {
   type StationDataDecision,
   type StationDataRefresher,
 } from "./lib/station-data-refresh";
+import { VendorLookupError } from "./lib/manifest-indexes";
 import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 
@@ -94,6 +95,8 @@ export interface AgencyRefresh {
   readonly notReached?: boolean;
   /** YYYY-MM-DD a published feed takes effect; committed assets wait for it. */
   readonly pending?: string;
+  /** YYYY-MM-DD a feed read on a cadence is next due; this run did not read it. */
+  readonly nextRead?: string;
   /** Why a feed in effect waits for a later run; committed assets wait with it. */
   readonly deferred?: string;
 }
@@ -219,6 +222,7 @@ export async function refreshScheduleAssets(
   const lastDates = new Map<string, string>();
   const pending = new Map<string, string>();
   const deferred = new Map<string, string>();
+  const nextReads = new Map<string, string>();
   const stationChanged = new Set<string>();
   const heldBack = new Map<
     string,
@@ -288,6 +292,12 @@ export async function refreshScheduleAssets(
       });
       if (owned(provider)) options.stationData?.notReached?.(config.id, now);
     };
+    // An agency named on the command line is read whatever its cadence.
+    const nextRead =
+      options.agencyIds || !owned(provider)
+        ? undefined
+        : await options.stationData?.nextRead?.(provider, now);
+    if (nextRead) return void nextReads.set(config.id, nextRead);
     if (late()) {
       await previous;
       return pastDeadline();
@@ -338,7 +348,9 @@ export async function refreshScheduleAssets(
         else holdBack(config.id, why);
         return;
       }
-      if (owned(provider)) options.stationData?.feedRead?.(config.id);
+      const feedRead = () => {
+        if (owned(provider)) options.stationData?.feedRead?.(config.id);
+      };
       let station: StationDataDecision | undefined;
       if (options.stationData?.owns(provider) && parsed.topology) {
         try {
@@ -351,9 +363,17 @@ export async function refreshScheduleAssets(
             now,
           });
         } catch (error) {
-          holdBack(config.id, `station data: ${reason(error)}`, !!findFeedSourceError(error));
+          const why = `station data: ${reason(error)}`;
+          // A vendor roster read beside the feed fails on the same terms as the feed.
+          if (findFeedSourceError(error) || error instanceof VendorLookupError)
+            holdBackPublisher(provider, why);
+          else {
+            feedRead();
+            holdBack(config.id, why);
+          }
           return;
         }
+        feedRead();
         // Trip IDs switch when the feed takes effect; until then keep everything as committed.
         if (station.status === "pending") {
           pending.set(config.id, station.effective);
@@ -365,7 +385,7 @@ export async function refreshScheduleAssets(
           if (station.lastServiceDate) lastDates.set(config.id, station.lastServiceDate);
           return;
         }
-      }
+      } else feedRead();
       const restore = snapshotAgency(
         options.root,
         config.id,
@@ -461,12 +481,14 @@ export async function refreshScheduleAssets(
             }
           : {}),
         ...(pending.has(agencyId) ? { pending: pending.get(agencyId) } : {}),
+        ...(nextReads.has(agencyId) ? { nextRead: nextReads.get(agencyId) } : {}),
         ...(deferred.has(agencyId) ? { deferred: deferred.get(agencyId) } : {}),
       },
     ];
   });
+  const attempted = selected.filter((p) => !nextReads.has(p.manifest.id));
   const noFeedRead =
-    selected.length > 0 && selected.every((p) => heldBack.get(p.manifest.id)?.publisher);
+    attempted.length > 0 && attempted.every((p) => heldBack.get(p.manifest.id)?.publisher);
   return { agencies, noFeedRead, ...(needsD1.length ? { needsD1 } : {}) };
 }
 
@@ -514,6 +536,10 @@ export function formatRefreshSummary({
     "Feed in effect, deferred to a later run, committed assets kept",
     agencies.filter((a) => a.deferred).map((a) => `${a.agencyId}: ${a.deferred}`),
   );
+  section(
+    "Read every few days, not due",
+    agencies.filter((a) => a.nextRead).map((a) => `${a.agencyId}: next read ${a.nextRead}`),
+  );
   section("Skipped; station data needs --d1-config", needsD1 ?? []);
   if (!changed.length) lines.push("No generated schedule asset changed.");
   const heldRow = (a: AgencyRefresh) => {
@@ -545,13 +571,14 @@ export function refreshExitCode({ agencies, noFeedRead }: ScheduleAssetRefresh):
 }
 
 const USAGE =
-  "Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--deadline-minutes=<n>] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--d1-budget=<writes>] [--d1-daily-cap=<writes>]]";
+  "Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--deadline-minutes=<n>] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--seed-missing] [--d1-budget=<writes>] [--d1-daily-cap=<writes>]]";
 
 async function main(args: readonly string[]): Promise<number> {
   let agencyIds: string[] | undefined;
   let configPath: string | undefined;
   let workDir: string | undefined;
   let stationDataOnly = false;
+  let seedMissing = false;
   let maxWrites: number | undefined;
   let dailyCap: number | undefined;
   let deadlineMinutes: number | undefined;
@@ -560,6 +587,7 @@ async function main(args: readonly string[]): Promise<number> {
     else if (arg.startsWith("--d1-config=")) configPath = resolve(arg.slice(12));
     else if (arg.startsWith("--station-data=")) workDir = resolve(arg.slice(15));
     else if (arg === "--station-data-only") stationDataOnly = true;
+    else if (arg === "--seed-missing") seedMissing = true;
     else if (/^--d1-budget=\d+$/.test(arg)) maxWrites = Number(arg.slice(12));
     else if (/^--d1-daily-cap=\d+$/.test(arg)) dailyCap = Number(arg.slice(15));
     else if (/^--deadline-minutes=\d+$/.test(arg)) deadlineMinutes = Number(arg.slice(19));
@@ -567,7 +595,8 @@ async function main(args: readonly string[]): Promise<number> {
   }
   if (
     !configPath !== !workDir ||
-    ((stationDataOnly || maxWrites !== undefined || dailyCap !== undefined) && !workDir)
+    ((stationDataOnly || seedMissing || maxWrites !== undefined || dailyCap !== undefined) &&
+      !workDir)
   )
     throw new Error(USAGE);
   const root = resolve(import.meta.dirname, "..");
@@ -587,6 +616,7 @@ async function main(args: readonly string[]): Promise<number> {
             stationData: createStationDataRefresher({
               root,
               workDir,
+              seedMissing,
               maxWrites,
               dailyCap,
               dailyWrites: () =>

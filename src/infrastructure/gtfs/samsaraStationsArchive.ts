@@ -1,6 +1,7 @@
 import * as Schema from "effect/Schema";
 import type { StaticGtfsFeed } from "~/agencies/types";
 import { readVendorDocument } from "../realtime/vendorDocument";
+import { processArchiveCsv, readGtfsArchive } from "./archive";
 import { writeStoredArchive } from "./archiveWriter";
 
 const rosterSchema = Schema.Struct({
@@ -142,4 +143,37 @@ export async function buildSamsaraStationsArchive(options: {
       ...data.calls,
     ]),
   });
+}
+
+/** Reads the board feed's station roster back from the archive, so both describe one roster. */
+export async function samsaraStationIndex(
+  bytes: Uint8Array,
+): Promise<Record<string, { name: string; lat: number; lon: number; routeIds: string[] }>> {
+  const archive = readGtfsArchive(bytes);
+  const stations: Awaited<ReturnType<typeof samsaraStationIndex>> = {};
+  await processArchiveCsv(
+    archive,
+    "stops.txt",
+    ["stop_id", "stop_name", "stop_lat", "stop_lon"],
+    (get) => {
+      stations[get("stop_id")] = {
+        name: get("stop_name"),
+        lat: Number(get("stop_lat")),
+        lon: Number(get("stop_lon")),
+        routeIds: [],
+      };
+    },
+  );
+  const routeByTrip = new Map<string, string>();
+  await processArchiveCsv(archive, "trips.txt", ["trip_id", "route_id"], (get) => {
+    routeByTrip.set(get("trip_id"), get("route_id"));
+  });
+  await processArchiveCsv(archive, "stop_times.txt", ["trip_id", "stop_id"], (get) => {
+    const routeId = routeByTrip.get(get("trip_id"));
+    const station = stations[get("stop_id")];
+    if (!routeId || !station) throw new Error("Unknown station board call");
+    if (!station.routeIds.includes(routeId)) station.routeIds.push(routeId);
+  });
+  if (!Object.keys(stations).length) throw new Error("Empty station roster");
+  return stations;
 }
