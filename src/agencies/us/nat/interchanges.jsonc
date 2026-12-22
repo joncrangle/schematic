@@ -4153,6 +4153,23 @@
     }
   },
   {
+    "id": "flixbus-us-indygo-indianapolisairport",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Indianapolis International Airport",
+        "feedStopIds": [
+          "e6d1ead2-e1de-441d-abe3-0421899e1e2a"
+        ]
+      },
+      {
+        "agencyId": "indygo",
+        "stationName": "Indianapolis Airport",
+        "stationId": "airport"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-intercity-transit-olympia-transit-center",
     "endpoints": [
       {
