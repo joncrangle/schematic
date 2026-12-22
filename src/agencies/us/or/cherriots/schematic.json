@@ -1,0 +1,604 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "80",
+      "name": "80X Woodburn / Keizer Express",
+      "color": "#8E8E93",
+      "points": [
+        {
+          "x": 720,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 200
+        },
+        {
+          "x": 800,
+          "y": 120
+        },
+        {
+          "x": 920,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "1X Wilsonville / Salem Express",
+      "color": "#50A0C8",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 520,
+          "y": 540
+        },
+        {
+          "x": 520,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "19 Broadway / River Road",
+      "color": "#E066A6",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "11 Lancaster / Verda",
+      "color": "#F15B5C",
+      "points": [
+        {
+          "x": 720,
+          "y": 320
+        },
+        {
+          "x": 800,
+          "y": 320
+        },
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Center Street",
+      "color": "#F5A623",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 820,
+          "y": 620
+        },
+        {
+          "x": 880,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "17 Edgewater Street",
+      "color": "#2FA866",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 420,
+          "y": 620
+        },
+        {
+          "x": 340,
+          "y": 700
+        },
+        {
+          "x": 200,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "21 South Commercial",
+      "color": "#9B6BD6",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 12th / Liberty",
+      "color": "#0080BB",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 680,
+          "y": 700
+        },
+        {
+          "x": 680,
+          "y": 780
+        },
+        {
+          "x": 560,
+          "y": 900
+        },
+        {
+          "x": 480,
+          "y": 900
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-salem-transit-center",
+      "name": "Downtown Salem Transit Center",
+      "x": 600,
+      "y": 620,
+      "lines": ["1", "19", "5", "17", "21", "8"],
+      "label": {
+        "x": 622,
+        "y": 592,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "keizer-transit-center",
+      "name": "Keizer Transit Center",
+      "x": 720,
+      "y": 320,
+      "lines": ["19", "11", "80"],
+      "label": {
+        "x": 748,
+        "y": 292,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilsonville-transit-center",
+      "name": "Wilsonville Transit Center",
+      "x": 520,
+      "y": 140,
+      "lines": ["1"],
+      "label": {
+        "x": 520,
+        "y": 108,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodburn-transit-center",
+      "name": "Woodburn Transit Center",
+      "x": 920,
+      "y": 120,
+      "lines": ["80"],
+      "label": {
+        "x": 945,
+        "y": 125,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lancaster-market",
+      "name": "Lancaster & Market",
+      "x": 900,
+      "y": 560,
+      "lines": ["11", "5"],
+      "label": {
+        "x": 928,
+        "y": 565,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "marion-county-correctional",
+      "name": "Correctional Facility",
+      "x": 900,
+      "y": 900,
+      "lines": ["11"],
+      "label": {
+        "x": 900,
+        "y": 934,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-salem-transit-center",
+      "name": "West Salem Transit Center",
+      "x": 420,
+      "y": 620,
+      "lines": ["17"],
+      "label": {
+        "x": 420,
+        "y": 588,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "edgewater-manorview",
+      "name": "Edgewater & Manorview",
+      "x": 200,
+      "y": 700,
+      "lines": ["17"],
+      "label": {
+        "x": 200,
+        "y": 734,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "salem-amtrak",
+      "name": "Salem Amtrak",
+      "x": 680,
+      "y": 700,
+      "lines": ["8"],
+      "label": {
+        "x": 708,
+        "y": 705,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "skyline-kuebler",
+      "name": "Skyline & Kuebler",
+      "x": 480,
+      "y": 900,
+      "lines": ["8"],
+      "label": {
+        "x": 452,
+        "y": 905,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "madras-fircrest",
+      "name": "Madras & Fircrest",
+      "x": 600,
+      "y": 980,
+      "lines": ["21"],
+      "label": {
+        "x": 628,
+        "y": 985,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "80": ["keizer-transit-center", "woodburn-transit-center"],
+    "1": ["downtown-salem-transit-center", "wilsonville-transit-center"],
+    "19": ["downtown-salem-transit-center", "keizer-transit-center"],
+    "11": ["keizer-transit-center", "lancaster-market", "marion-county-correctional"],
+    "5": ["downtown-salem-transit-center", "lancaster-market"],
+    "17": ["downtown-salem-transit-center", "west-salem-transit-center", "edgewater-manorview"],
+    "21": ["downtown-salem-transit-center", "madras-fircrest"],
+    "8": ["downtown-salem-transit-center", "salem-amtrak", "skyline-kuebler"]
+  },
+  "stationAliases": {
+    "id:1826": "downtown-salem-transit-center",
+    "id:1827": "downtown-salem-transit-center",
+    "id:1829": "downtown-salem-transit-center",
+    "id:1830": "downtown-salem-transit-center",
+    "id:1832": "downtown-salem-transit-center",
+    "id:1833": "downtown-salem-transit-center",
+    "id:1834": "downtown-salem-transit-center",
+    "id:1836": "downtown-salem-transit-center",
+    "id:1837": "downtown-salem-transit-center",
+    "id:1838": "downtown-salem-transit-center",
+    "id:1839": "downtown-salem-transit-center",
+    "id:1840": "downtown-salem-transit-center",
+    "id:1841": "downtown-salem-transit-center",
+    "id:1842": "downtown-salem-transit-center",
+    "id:1843": "downtown-salem-transit-center",
+    "id:1845": "downtown-salem-transit-center",
+    "id:1846": "downtown-salem-transit-center",
+    "id:1847": "downtown-salem-transit-center",
+    "id:1848": "keizer-transit-center",
+    "id:1850": "keizer-transit-center",
+    "id:1851": "keizer-transit-center",
+    "id:1852": "keizer-transit-center",
+    "id:1854": "keizer-transit-center",
+    "id:1859": "west-salem-transit-center",
+    "id:1860": "west-salem-transit-center",
+    "id:1861": "west-salem-transit-center",
+    "id:1862": "west-salem-transit-center",
+    "id:1305": "wilsonville-transit-center",
+    "id:1922": "woodburn-transit-center",
+    "id:972": "lancaster-market",
+    "id:106": "marion-county-correctional",
+    "id:1072": "edgewater-manorview",
+    "id:1681": "salem-amtrak",
+    "id:1584": "skyline-kuebler",
+    "id:1602": "madras-fircrest"
+  },
+  "badges": [
+    {
+      "line": "80",
+      "num": "80X",
+      "x": 755,
+      "y": 230,
+      "color": "#8E8E93",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1",
+      "num": "1X",
+      "x": 486,
+      "y": 330,
+      "color": "#50A0C8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 567,
+      "y": 480,
+      "color": "#E066A6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 935,
+      "y": 760,
+      "color": "#F15B5C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 770,
+      "y": 652,
+      "color": "#F5A623",
+      "textColor": "#000000"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 300,
+      "y": 625,
+      "color": "#2FA866",
+      "textColor": "#000000"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 566,
+      "y": 790,
+      "color": "#9B6BD6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 705,
+      "y": 830,
+      "color": "#0080BB",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 130,
+      "maxX": 1100,
+      "minY": 60,
+      "maxY": 1030
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -123.07,
+    "refLonEast": -122.962,
+    "refXWest": 200,
+    "refXEast": 900,
+    "refLatNorth": 45.007,
+    "refLatSouth": 44.866,
+    "refYNorth": 320,
+    "refYSouth": 980
+  },
+  "stationIndex": [
+    {
+      "id": "106",
+      "schematicId": "marion-county-correctional",
+      "name": "Correctional Facility",
+      "lat": 44.894989,
+      "lon": -122.96162,
+      "lines": ["11"],
+      "platformIds": ["106"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "downtown-salem-transit-center",
+      "schematicId": "downtown-salem-transit-center",
+      "name": "Downtown Salem Transit Center",
+      "lat": 44.940993,
+      "lon": -123.03606,
+      "lines": ["1", "17", "19", "21", "5", "8"],
+      "platformIds": [
+        "1826",
+        "1827",
+        "1829",
+        "1830",
+        "1832",
+        "1833",
+        "1834",
+        "1836",
+        "1837",
+        "1838",
+        "1839",
+        "1840",
+        "1841",
+        "1842",
+        "1843",
+        "1845",
+        "1846",
+        "1847"
+      ],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "13",
+        "16",
+        "17",
+        "18",
+        "19",
+        "2",
+        "20",
+        "21",
+        "23",
+        "3",
+        "30",
+        "4",
+        "40",
+        "5",
+        "50",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "1072",
+      "schematicId": "edgewater-manorview",
+      "name": "Edgewater & Manorview",
+      "lat": 44.936098,
+      "lon": -123.070264,
+      "lines": ["17"],
+      "platformIds": ["1072"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "keizer-transit-center",
+      "schematicId": "keizer-transit-center",
+      "name": "Keizer Transit Center",
+      "lat": 45.007007,
+      "lon": -123.00264,
+      "lines": ["11", "19", "80"],
+      "platformIds": ["1848", "1850", "1851", "1852", "1854"],
+      "departureRouteIds": ["11", "12", "14", "19", "80"]
+    },
+    {
+      "id": "lancaster-market",
+      "schematicId": "lancaster-market",
+      "name": "Lancaster & Market",
+      "lat": 44.949967,
+      "lon": -122.983519,
+      "lines": ["11", "5"],
+      "platformIds": ["15", "467", "972"],
+      "departureRouteIds": ["11", "2", "5"]
+    },
+    {
+      "id": "1602",
+      "schematicId": "madras-fircrest",
+      "name": "Madras & Fircrest",
+      "lat": 44.866299,
+      "lon": -123.024699,
+      "lines": ["21"],
+      "platformIds": ["1602"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "1681",
+      "schematicId": "salem-amtrak",
+      "name": "Salem Amtrak",
+      "lat": 44.932431,
+      "lon": -123.028508,
+      "lines": ["8"],
+      "platformIds": ["1681"],
+      "departureRouteIds": ["18", "8"]
+    },
+    {
+      "id": "1584",
+      "schematicId": "skyline-kuebler",
+      "name": "Skyline & Kuebler",
+      "lat": 44.882556,
+      "lon": -123.070802,
+      "lines": ["8"],
+      "platformIds": ["1584"],
+      "departureRouteIds": ["18", "8"]
+    },
+    {
+      "id": "west-salem-transit-center",
+      "schematicId": "west-salem-transit-center",
+      "name": "West Salem Transit Center",
+      "lat": 44.951102,
+      "lon": -123.048501,
+      "lines": ["17"],
+      "platformIds": ["1859", "1860", "1861", "1862"],
+      "departureRouteIds": ["17", "26", "27"]
+    },
+    {
+      "id": "1305",
+      "schematicId": "wilsonville-transit-center",
+      "name": "Wilsonville Transit Center",
+      "lat": 45.310938,
+      "lon": -122.776191,
+      "lines": ["1"],
+      "platformIds": ["1305"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "1922",
+      "schematicId": "woodburn-transit-center",
+      "name": "Woodburn Transit Center",
+      "lat": 45.151603,
+      "lon": -122.877044,
+      "lines": ["80"],
+      "platformIds": ["1922"],
+      "departureRouteIds": ["80"]
+    }
+  ]
+}
