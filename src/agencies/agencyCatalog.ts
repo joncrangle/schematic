@@ -372,6 +372,8 @@ import kalamazooMetroManifestRaw from "./us/mi/kalamazoo-metro/manifest.json";
 import kalamazooMetroSchematicRaw from "./us/mi/kalamazoo-metro/schematic.json";
 import peoriaCityLinkManifestRaw from "./us/il/peoria-citylink/manifest.json";
 import peoriaCityLinkSchematicRaw from "./us/il/peoria-citylink/schematic.json";
+import highPointTransitManifestRaw from "./us/nc/high-point-transit/manifest.json";
+import highPointTransitSchematicRaw from "./us/nc/high-point-transit/schematic.json";
 import greensboroTransitManifestRaw from "./us/nc/greensboro-transit/manifest.json";
 import greensboroTransitSchematicRaw from "./us/nc/greensboro-transit/schematic.json";
 import winstonSalemTransitManifestRaw from "./us/nc/winston-salem-transit/manifest.json";
@@ -735,6 +737,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(kalamazooMetroManifestRaw, kalamazooMetroSchematicRaw),
   lazyDefinition(peoriaCityLinkManifestRaw, peoriaCityLinkSchematicRaw),
   lazyDefinition(greensboroTransitManifestRaw, greensboroTransitSchematicRaw),
+  lazyDefinition(highPointTransitManifestRaw, highPointTransitSchematicRaw),
   lazyDefinition(winstonSalemTransitManifestRaw, winstonSalemTransitSchematicRaw),
   lazyDefinition(wegoManifestRaw, wegoSchematicRaw),
   lazyDefinition(culverCitybusManifestRaw, culverCitybusSchematicRaw),
