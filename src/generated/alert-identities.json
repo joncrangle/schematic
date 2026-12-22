@@ -677,6 +677,14 @@
       },
       "tripBuckets": 1
     },
+    "emta": {
+      "sourceHash": "c0727528aaa652b5324e7810c501f250fa5d42b245bb42f9c2ba55d5338630ea",
+      "generation": "2e25f82dcf257ae8b8bd85d8347a922824960267ac77003d02b52afd4ecf9e1a",
+      "scope": {
+        "hash": "ccdc3d20950803e1003391e67639e20cb18f75bad81ada921518d47b7470caa9",
+        "bytes": 19379
+      }
+    },
     "ets": {
       "sourceHash": "a6e198d776d9deab93c2090085dcfe71d379fd67334747ba5074170dc622b920",
       "generation": "b2d00961bbb4ee43921e230b080f6493652d70450f6109b423882528655d5154",

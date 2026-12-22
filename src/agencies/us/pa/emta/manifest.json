@@ -1,0 +1,174 @@
+{
+  "id": "emta",
+  "name": "Erie Metropolitan Transit Authority",
+  "shortName": "EMTA",
+  "serviceArea": "Erie County, Pennsylvania",
+  "brandColor": "#005382",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 41.869,
+      "maxLat": 42.216,
+      "minLon": -80.367,
+      "maxLon": -79.611
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Intermodal Transit Center",
+      "lat": 42.13722,
+      "lon": -80.08472
+    },
+    {
+      "name": "Millcreek Mall",
+      "lat": 42.06889,
+      "lon": -80.09688
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Erie Metropolitan Transit Authority (EMTA), via the Availtec GTFS feed",
+    "url": "https://ride-the-e.com/",
+    "license": "Published by EMTA through Availtec InfoPoint without a key or terms gate. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["3", "4", "26", "14", "229", "29"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "EMTA GTFS",
+        "url": "https://emta.availtec.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "emta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#005382",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://emta.availtec.com/InfoPoint/gtfs-realtime.ashx?type=vehicleposition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://emta.availtec.com/InfoPoint/gtfs-realtime.ashx?type=tripupdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://emta.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["3", "4", "14", "22", "26", "28", "29", "229"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "20": "20A",
+    "63": "20L"
+  }
+}
