@@ -216,6 +216,78 @@
           "stationName": "Westwood/Kinross"
         }
       ]
+    },
+    {
+      "id": "foothill-transit-ladot-santa-clarita-transit-centrallibrary",
+      "endpoints": [
+        {
+          "agencyId": "foothill-transit",
+          "stationName": "Figueroa St and 5th St E",
+          "feedStopIds": ["1185-a1", "1185-a2", "3162-a1", "3162-a2"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Central Library",
+          "stationId": "central-library"
+        },
+        {
+          "agencyId": "santa-clarita-transit",
+          "stationName": "Sth Figueroa St & West 5th St",
+          "feedStopIds": ["923"]
+        }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-santa-clarita-transit-torrance-transit-centrallibrary",
+      "endpoints": [
+        {
+          "agencyId": "foothill-transit",
+          "stationName": "6th St and Hope St W",
+          "feedStopIds": ["1193-a1", "1193-a2"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Central Library",
+          "stationId": "central-library"
+        },
+        {
+          "agencyId": "santa-clarita-transit",
+          "stationName": "Sth Flower St & West 5th St",
+          "feedStopIds": ["831"]
+        },
+        {
+          "agencyId": "torrance-transit",
+          "stationName": "6th St at Flower St",
+          "feedStopIds": ["876"]
+        }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-grandave9thst",
+      "endpoints": [
+        {
+          "agencyId": "foothill-transit",
+          "stationName": "Grand Ave & 9th St",
+          "stationId": "downtown-la",
+          "feedStopIds": ["1602-a2", "1750-a1", "1750-a2", "1751-a1", "1751-a2", "2106-a2"]
+        },
+        {
+          "agencyId": "ladot",
+          "stationName": "Olympic Blvd & Olive St (Westbound)",
+          "feedStopIds": ["433927", "4688102", "4688122", "468992", "468993", "469006", "469007"]
+        }
+      ]
+    },
+    {
+      "id": "foothill-transit-ladot-beaudryave3rdst",
+      "endpoints": [
+        {
+          "agencyId": "foothill-transit",
+          "stationName": "Figueroa St and 3rd St E",
+          "feedStopIds": ["1747-a1", "1747-a2"]
+        },
+        { "agencyId": "ladot", "stationName": "Beaudry Ave & 3rd St", "stationId": "beaudry" }
+      ]
     }
   ],
   "exclusions": [

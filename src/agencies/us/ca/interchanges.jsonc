@@ -1369,6 +1369,188 @@
     ]
   },
   {
+    "id": "foothill-transit-ladot-montebello-bus-lines-grandave9thst",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Grand Ave & 9th St",
+        "stationId": "downtown-la",
+        "feedStopIds": [
+          "1602-a2",
+          "1750-a1",
+          "1750-a2",
+          "1751-a1",
+          "1751-a2",
+          "2106-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Hill St & 8th St (Southbound)",
+        "feedStopIds": [
+          "4688101",
+          "468993",
+          "468994",
+          "469006"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Hill/8th St",
+        "feedStopIds": [
+          "5013",
+          "5015",
+          "50206"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-montebello-bus-lines-santa-clarita-transit-cityhall",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Spring St and 1st St E",
+        "feedStopIds": [
+          "2474-a1",
+          "2474-a2",
+          "501-a1",
+          "501-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "City Hall",
+        "stationId": "civic-center"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Spring/1st",
+        "feedStopIds": [
+          "9011",
+          "9020",
+          "9026"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Nth Spring St & Sth Spring St",
+        "feedStopIds": [
+          "49"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-montebello-bus-lines-santa-clarita-transit-torrance-transit-grandave1stst",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "1st St and Hill St W",
+        "feedStopIds": [
+          "3169-a1",
+          "3169-a2",
+          "507-a1",
+          "507-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 1st St",
+        "stationId": "music-center"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Olive/G. K. Way",
+        "feedStopIds": [
+          "9009"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "West 1st St & Sth Hill St",
+        "feedStopIds": [
+          "47",
+          "48"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "1st St at Hill St",
+        "feedStopIds": [
+          "382",
+          "383",
+          "391"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-montebello-bus-lines-torrance-transit-centrallibrary-aafd61ec8dcb",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Olive St and 5th St E",
+        "feedStopIds": [
+          "2094-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Central Library",
+        "stationId": "central-library"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Olive/5th",
+        "feedStopIds": [
+          "4007",
+          "40130",
+          "5009",
+          "50212"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Olive St at 5th St",
+        "feedStopIds": [
+          "381"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-ladot-montebello-bus-lines-torrance-transit-centrallibrary-b8ea98f6d4d2",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Grand Ave and 5th St",
+        "feedStopIds": [
+          "3051-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Central Library",
+        "stationId": "central-library"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "5th/Grand",
+        "feedStopIds": [
+          "40132"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Grand Av at 5th St",
+        "feedStopIds": [
+          "878"
+        ]
+      }
+    ]
+  },
+  {
     "id": "foothill-transit-ladot-pasadena-transit-lakecolorado",
     "endpoints": [
       {
@@ -1477,33 +1659,6 @@
         "stationName": "Sth Figueroa St & West 5th St",
         "feedStopIds": [
           "923"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-ladot-santa-clarita-transit-cityhall",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Spring St and 1st St E",
-        "feedStopIds": [
-          "2474-a1",
-          "2474-a2",
-          "501-a1",
-          "501-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "City Hall",
-        "stationId": "civic-center"
-      },
-      {
-        "agencyId": "santa-clarita-transit",
-        "stationName": "Nth Spring St & Sth Spring St",
-        "feedStopIds": [
-          "49"
         ]
       }
     ]
@@ -1677,91 +1832,6 @@
     ]
   },
   {
-    "id": "foothill-transit-ladot-santa-clarita-transit-torrance-transit-grandave1stst",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "1st St and Hill St W",
-        "feedStopIds": [
-          "3169-a1",
-          "3169-a2",
-          "507-a1",
-          "507-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Grand Ave & 1st St",
-        "stationId": "music-center"
-      },
-      {
-        "agencyId": "santa-clarita-transit",
-        "stationName": "West 1st St & Sth Hill St",
-        "feedStopIds": [
-          "47",
-          "48"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "1st St at Hill St",
-        "feedStopIds": [
-          "382",
-          "383",
-          "391"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-ladot-torrance-transit-centrallibrary-6d809ade6dea",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Grand Ave and 5th St",
-        "feedStopIds": [
-          "3051-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Central Library",
-        "stationId": "central-library"
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Grand Av at 5th St",
-        "feedStopIds": [
-          "878"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-ladot-torrance-transit-centrallibrary-a01d2ccc47a9",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Olive St and 5th St E",
-        "feedStopIds": [
-          "2094-a2"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Central Library",
-        "stationId": "central-library"
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Olive St at 5th St",
-        "feedStopIds": [
-          "381"
-        ]
-      }
-    ]
-  },
-  {
     "id": "foothill-transit-ladot-torrance-transit-cryptocomarena-992e76fcd4db",
     "endpoints": [
       {
@@ -1814,6 +1884,146 @@
     ]
   },
   {
+    "id": "foothill-transit-montebello-bus-lines-beverlynorwalk",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Beverly Dr and Norwalk Blvd N",
+        "feedStopIds": [
+          "847-a2"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Beverly & Norwalk",
+        "stationId": "beverly-and-norwalk"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-montebello-bus-lines-calstatela",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Cal State LA W",
+        "feedStopIds": [
+          "896-a1",
+          "896-a2",
+          "897-a1",
+          "897-a2"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Cal State LA",
+        "stationId": "cal-state-la"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-montebello-bus-lines-theshopsatmontebello-17b1c771b7d2",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Montebello Blvd and The Shops at Montebe",
+        "feedStopIds": [
+          "2035-a2"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "The Shops at Montebello",
+        "stationId": "shops-at-montebello"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-montebello-bus-lines-theshopsatmontebello-c9026531d893",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Montebello Blvd and Plaza Dr N",
+        "feedStopIds": [
+          "2859-a2"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "The Shops at Montebello",
+        "stationId": "shops-at-montebello"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-montebello-bus-lines-theshopsatmontebello-ff260216d1d6",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Montebello Town Center and Town Center D",
+        "feedStopIds": [
+          "2034-a2"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "The Shops at Montebello",
+        "stationId": "shops-at-montebello"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-montebello-bus-lines-whittwoodmall-a30594f33074",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Whittier Blvd and Scott Ave S",
+        "feedStopIds": [
+          "2695-a1"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Whittwood Mall",
+        "stationId": "whittwood-mall"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-montebello-bus-lines-whittwoodmall-be914a6a4797",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Whittier Blvd and Whittwood Dr N",
+        "feedStopIds": [
+          "2694-a1"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Whittwood Mall",
+        "stationId": "whittwood-mall"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-montebello-bus-lines-whittwoodmall-df6cc03ebf43",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Whittier Blvd and Santa Gertrudes Ave S",
+        "feedStopIds": [
+          "2692-a1",
+          "2693-a1"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Whittwood Mall",
+        "stationId": "whittwood-mall"
+      }
+    ]
+  },
+  {
     "id": "foothill-transit-pasadena-transit-lakecolorado",
     "endpoints": [
       {
@@ -1845,6 +2055,153 @@
         "agencyId": "pasadena-transit",
         "stationName": "Sierra Madre Villa Station",
         "stationId": "sierra-madre-villa"
+      }
+    ]
+  },
+  {
+    "id": "ladot-montebello-bus-lines-artsdistrict",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Arts District",
+        "stationId": "arts-district"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "4th/Merrick",
+        "feedStopIds": [
+          "40114",
+          "4023"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-montebello-bus-lines-broadwaypicoblvd-288eea0ac16f",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Broadway & Pico Blvd",
+        "stationId": "broadway-pico"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Hill/Pico",
+        "feedStopIds": [
+          "50198",
+          "5025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-montebello-bus-lines-broadwaypicoblvd-8c32bd18d716",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Broadway & Pico Blvd",
+        "stationId": "broadway-pico"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Hill/Pico",
+        "feedStopIds": [
+          "5019",
+          "50200",
+          "50202",
+          "5021",
+          "5023"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-montebello-bus-lines-littletokyo",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Little Tokyo",
+        "stationId": "little-tokyo"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "3rd/San Pedro",
+        "feedStopIds": [
+          "40122",
+          "40124"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-montebello-bus-lines-santa-clarita-transit-7thstspringst",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "7th St & Spring St",
+        "stationId": "historic-core",
+        "feedStopIds": [
+          "428855",
+          "428856",
+          "433635",
+          "433911",
+          "433930",
+          "4688123",
+          "485113",
+          "6715819",
+          "6715820",
+          "6715821",
+          "6715963",
+          "6715992",
+          "6715993",
+          "6723385",
+          "6723387",
+          "6723388",
+          "6723390",
+          "6723472",
+          "6723474",
+          "6723476"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Hill/8th St",
+        "feedStopIds": [
+          "5011",
+          "50208",
+          "50210"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "West 7th St & Sth Broadway",
+        "feedStopIds": [
+          "829",
+          "830",
+          "893"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-montebello-bus-lines-trinitystwashingtonblvd",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Trinity St & Washington Blvd",
+        "stationId": "trinity-washington"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Washington/Trinity",
+        "feedStopIds": [
+          "50186",
+          "50188",
+          "50190",
+          "5033",
+          "5035",
+          "5037"
+        ]
       }
     ]
   },
@@ -1947,47 +2304,6 @@
         "agencyId": "pasadena-transit",
         "stationName": "York & Avenue 64",
         "stationId": "york-avenue-64"
-      }
-    ]
-  },
-  {
-    "id": "ladot-santa-clarita-transit-7thstspringst",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "7th St & Spring St",
-        "stationId": "historic-core",
-        "feedStopIds": [
-          "428855",
-          "428856",
-          "433635",
-          "433911",
-          "433930",
-          "4688123",
-          "485113",
-          "6715819",
-          "6715820",
-          "6715821",
-          "6715963",
-          "6715992",
-          "6715993",
-          "6723385",
-          "6723387",
-          "6723388",
-          "6723390",
-          "6723472",
-          "6723474",
-          "6723476"
-        ]
-      },
-      {
-        "agencyId": "santa-clarita-transit",
-        "stationName": "West 7th St & Sth Broadway",
-        "feedStopIds": [
-          "829",
-          "830",
-          "893"
-        ]
       }
     ]
   },
