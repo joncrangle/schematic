@@ -160,6 +160,46 @@
     ]
   },
   {
+    "id": "amtrak-dash-alexandria-vre-alexandria",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Alexandria",
+        "feedStopIds": [
+          "ALX"
+        ]
+      },
+      {
+        "agencyId": "dash-alexandria",
+        "stationName": "King St-Old Town Station",
+        "stationId": "king-st",
+        "feedStopIds": [
+          "843",
+          "844",
+          "847",
+          "848",
+          "849",
+          "850"
+        ]
+      },
+      {
+        "agencyId": "vre",
+        "stationName": "Alexandria",
+        "stationId": "alexandria"
+      }
+    ],
+    "badgeOffsets": {
+      "dash-alexandria": {
+        "dx": 55.65,
+        "dy": -28
+      },
+      "vre": {
+        "dx": 55.5,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "amtrak-exo-rtl-via-saintlambert",
     "endpoints": [
       {
@@ -2388,23 +2428,6 @@
         "feedStopIds": [
           "366"
         ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-vre-alexandria",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Alexandria",
-        "feedStopIds": [
-          "ALX"
-        ]
-      },
-      {
-        "agencyId": "vre",
-        "stationName": "Alexandria",
-        "stationId": "alexandria"
       }
     ]
   },

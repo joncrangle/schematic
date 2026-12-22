@@ -16,9 +16,22 @@
     "goraleigh",
     "kalamazoo-metro",
     "link-transit-wenatchee",
-    "chapel-hill-transit"
+    "chapel-hill-transit",
+    "dash-alexandria"
   ],
   "hubs": [
+    {
+      "id": "amtrak-dash-alexandria-vre-alexandria",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Alexandria", "feedStopIds": ["ALX"] },
+        {
+          "agencyId": "dash-alexandria",
+          "stationId": "king-st",
+          "stationName": "King St-Old Town Station"
+        },
+        { "agencyId": "vre", "stationId": "alexandria", "stationName": "Alexandria" }
+      ]
+    },
     {
       "id": "chapel-hill-transit-flixbus-us-eubanks-park-and-ride",
       "endpoints": [
@@ -840,6 +853,18 @@
         "agencyId": "stanislaus-regional-transit",
         "stationName": "Turlock Transit Center",
         "stationId": "turlock"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "dash-alexandria",
+        "stationName": "5230 Eisenhower Av",
+        "feedStopIds": ["485", "513"]
+      },
+      "right": {
+        "agencyId": "fairfax-connector",
+        "stationId": "van-dorn",
+        "stationName": "Van Dorn Metro"
       }
     },
     {
