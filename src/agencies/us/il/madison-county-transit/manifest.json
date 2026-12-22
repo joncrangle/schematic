@@ -149,6 +149,7 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
     "lineIds": ["1", "07", "6", "4", "05", "2", "18", "19"],
     "routeLineMap": {
       "6531": "1",
