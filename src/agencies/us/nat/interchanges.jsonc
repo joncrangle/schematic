@@ -1571,6 +1571,41 @@
           "7653",
           "7852"
         ]
+      },
+      {
+        "agencyId": "madison-county-transit",
+        "stationName": "Spruce St & 13th St NE",
+        "feedStopIds": [
+          "9953889",
+          "9953890",
+          "9953891",
+          "9955608",
+          "9955609",
+          "9955610",
+          "9955611"
+        ]
+      }
+    ],
+    "excludedPairs": [
+      {
+        "left": {
+          "agencyId": "amtrak",
+          "stationName": "St. Louis",
+          "stationId": "st-louis"
+        },
+        "right": {
+          "agencyId": "madison-county-transit",
+          "stationName": "Spruce St & 13th St NE",
+          "feedStopIds": [
+            "9953889",
+            "9953890",
+            "9953891",
+            "9955608",
+            "9955609",
+            "9955610",
+            "9955611"
+          ]
+        }
       }
     ],
     "badgeOffsets": {
@@ -3604,6 +3639,32 @@
     ]
   },
   {
+    "id": "amtrak-valley-metro-roanoke-roanoke",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Roanoke",
+        "feedStopIds": [
+          "RNK"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-roanoke",
+        "stationName": "Roanoke Campbell Court",
+        "feedStopIds": [
+          "4227226",
+          "4227227",
+          "4402969",
+          "4420546",
+          "5696075",
+          "5696078",
+          "5696410",
+          "7631928"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-via-amsterdamamtrak",
     "endpoints": [
       {
@@ -4166,6 +4227,23 @@
         "agencyId": "green-bay-metro",
         "stationName": "Transit Center",
         "stationId": "transit-center"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-indygo-indianapolisairport",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Indianapolis International Airport",
+        "feedStopIds": [
+          "e6d1ead2-e1de-441d-abe3-0421899e1e2a"
+        ]
+      },
+      {
+        "agencyId": "indygo",
+        "stationName": "Indianapolis Airport",
+        "stationId": "airport"
       }
     ]
   },
@@ -4755,6 +4833,23 @@
     ]
   },
   {
+    "id": "flixbus-us-rvta-tradetransitcentre",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Williamsport (Fullington Trailways)",
+        "feedStopIds": [
+          "3d94fb10-b65a-4088-8eff-56c72fb71128"
+        ]
+      },
+      {
+        "agencyId": "rvta",
+        "stationName": "Trade & Transit Centre",
+        "stationId": "trade-and-transit-centre"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-rvtd-frontstreet",
     "endpoints": [
       {
@@ -5127,6 +5222,40 @@
     ]
   },
   {
+    "id": "flixbus-us-valley-metro-roanoke-hollinsrdorangeave",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Roanoke (Circle K)",
+        "feedStopIds": [
+          "9b6c25b7-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-roanoke",
+        "stationName": "Hollins Rd & Orange Ave",
+        "stationId": "hollins-orange"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-valley-metro-roanoke-roanoke",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Roanoke Bus Stop",
+        "feedStopIds": [
+          "7c194093-3b58-4d4b-a65b-13691cd30bb9"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-roanoke",
+        "stationName": "3rd Street Station",
+        "stationId": "third-street-station"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-vermont-translines-albany",
     "endpoints": [
       {
@@ -5416,83 +5545,6 @@
         "agencyId": "yamhill-county-transit",
         "stationName": "Spirit Mountain Casino",
         "stationId": "spirit-mountain-casino"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-indygo-indianapolisairport",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Indianapolis International Airport",
-        "feedStopIds": [
-          "e6d1ead2-e1de-441d-abe3-0421899e1e2a"
-        ]
-      },
-      {
-        "agencyId": "indygo",
-        "stationName": "Indianapolis Airport",
-        "stationId": "airport"
-      }
-    ]
-  },
-  {
-    "id": "amtrak-valley-metro-roanoke-roanoke",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Roanoke",
-        "feedStopIds": [
-          "RNK"
-        ]
-      },
-      {
-        "agencyId": "valley-metro-roanoke",
-        "stationName": "Roanoke Campbell Court",
-        "feedStopIds": [
-          "4227226",
-          "4227227",
-          "4402969",
-          "4420546",
-          "5696075",
-          "5696078",
-          "5696410",
-          "7631928"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-valley-metro-roanoke-hollinsrdorangeave",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Roanoke (Circle K)",
-        "feedStopIds": [
-          "9b6c25b7-3ecb-11ea-8017-02437075395e"
-        ]
-      },
-      {
-        "agencyId": "valley-metro-roanoke",
-        "stationName": "Hollins Rd & Orange Ave",
-        "stationId": "hollins-orange"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-valley-metro-roanoke-roanoke",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Roanoke Bus Stop",
-        "feedStopIds": [
-          "7c194093-3b58-4d4b-a65b-13691cd30bb9"
-        ]
-      },
-      {
-        "agencyId": "valley-metro-roanoke",
-        "stationName": "3rd Street Station",
-        "stationId": "third-street-station"
       }
     ]
   }

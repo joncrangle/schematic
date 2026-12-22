@@ -1736,18 +1736,11 @@
     },
     "montebello-bus-lines": {
       "sourceHash": "f10f3f5ff954f459a75eadc94d9d88ac370c7813958f5af02ed0c269c389e3fb",
-      "generation": "c6091ecd64250145851415c2de11027d8e3446e25c12a7111cee0adb31104018",
+      "generation": "109e0b1a1994173c123819c16d1be1b09448592eaa8012870946702f65efdd90",
       "scope": {
         "hash": "f589642c3efd09a012fccd0352528edb9a4f78338c53a56e7e299606838a7fcd",
         "bytes": 13765
-      },
-      "trips": {
-        "0": {
-          "hash": "60a8fb24f6d8993c8a6f979e44d592aa4ae5297768d867bd237a0ea887f37d5f",
-          "bytes": 13176
-        }
-      },
-      "tripBuckets": 1
+      }
     },
     "monterey-salinas-transit": {
       "sourceHash": "e9ad71aa1948255ea9dd6bc4d4d0eec9a7037edb704d2bd039abb85966c8d6d5",
