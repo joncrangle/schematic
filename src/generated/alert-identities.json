@@ -1240,6 +1240,17 @@
       },
       "tripBuckets": 1
     },
+    "metrolink-tulsa": {
+      "sourceHash": "f35800043e20ada00f1d4ab111111dd9494f5c2142be526300d95d908cdefec6",
+      "generation": "de3a0a572bd6849e5c3202c04d340b4cac44b4f17907674daf6ecc0e132a409b",
+      "trips": {
+        "0": {
+          "hash": "6323c90f57ce84db482d90b1b23a2127866b7f4e6c4a1cbb64aa29d0585d639c",
+          "bytes": 54123
+        }
+      },
+      "tripBuckets": 1
+    },
     "milton": {
       "sourceHash": "8fbf8b4aabb4269d40ffc5db875f015fd44b15b63d32cbe5c04c448e87c29f3b",
       "generation": "00c2ced878dfeecaf78d47575f5084c84b8a3bd367e91fca608aa720ef1950ba",

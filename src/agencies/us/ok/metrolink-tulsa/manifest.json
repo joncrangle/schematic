@@ -1,0 +1,271 @@
+{
+  "id": "metrolink-tulsa",
+  "name": "MetroLink Tulsa",
+  "shortName": "MetroLink Tulsa",
+  "serviceArea": "Tulsa, Jenks, and Sand Springs, Oklahoma",
+  "brandColor": "#007AC2",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ok"
+  },
+  "bounds": [
+    {
+      "minLat": 36.02,
+      "maxLat": 36.15389,
+      "minLon": -96.125,
+      "maxLon": -95.786
+    },
+    {
+      "minLat": 36.15395,
+      "maxLat": 36.249,
+      "minLon": -96.125,
+      "maxLon": -95.786
+    },
+    {
+      "minLat": 36.15389,
+      "maxLat": 36.15395,
+      "minLon": -96.125,
+      "maxLon": -95.98678
+    },
+    {
+      "minLat": 36.15389,
+      "maxLat": 36.15395,
+      "minLon": -95.98671,
+      "maxLon": -95.786
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Denver Avenue Station",
+      "lat": 36.1519,
+      "lon": -95.9939
+    },
+    {
+      "name": "Midtown Station",
+      "lat": 36.114,
+      "lon": -95.8888
+    }
+  ],
+  "popularSurfaceRoutes": ["700", "250", "140", "201", "110", "150", "470", "450"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "MetroLink Tulsa (Metropolitan Tulsa Transit Authority)",
+    "url": "https://www.metrolinkok.org/open-data/",
+    "license": "Published by the Metropolitan Tulsa Transit Authority on its Open Data page. No explicit open-data licence was found, and MTTA reserves its logo and maps.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "MetroLink Tulsa GTFS",
+        "url": "https://tulsa.rideralerts.com/InfoPoint/GTFS-Zip.ashx",
+        "cacheFileName": "metrolink-tulsa-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#007AC2",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://tulsa.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://tulsa.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://tulsa.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.metrolinkok.org/service-alerts/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".alert_item"
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "110",
+      "114",
+      "117",
+      "130",
+      "140",
+      "150",
+      "201",
+      "250",
+      "300",
+      "320",
+      "410",
+      "440",
+      "450",
+      "470",
+      "490",
+      "500",
+      "700",
+      "900"
+    ],
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (bus |train |transit )?service\\b",
+            "\\b(service|services|transit|buses|trains|routes?)\\b[^.]{0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(closed|suspended|cancell?ed|not (running|operating))\\b",
+            "\\b(service|services|buses|trains|routes?)\\b[^.]{0,40}\\b(will not|won['\u2019]t) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\breduced (holiday )?(schedule|service)\\b",
+            "\\b(weekend|saturday|sunday|holiday|modified) (service|schedule)\\b",
+            "\\bno longer (serv\\w+|run|runs|stop|stops)\\b",
+            "\\bservices? (will )?ends?\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moving|moved|(not|be) (be )?serv\\w+)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b",
+            "\\binclement weather\\b",
+            "\\bpilot modifications\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

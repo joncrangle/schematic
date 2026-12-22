@@ -1,0 +1,602 @@
+{
+  "viewBoxWidth": 1480,
+  "viewBoxHeight": 1120,
+  "lines": [
+    {
+      "id": "110",
+      "name": "110 MLK/Hartford",
+      "color": "#007AC2",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 560,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "114",
+      "name": "114 Charles Page/Sand Springs",
+      "color": "#009365",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 560
+        },
+        {
+          "x": 240,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "117",
+      "name": "117 Union/Southwest Blvd",
+      "color": "#5B2E91",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 560,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "140",
+      "name": "140 11th Street",
+      "color": "#EE1D23",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 640
+        },
+        {
+          "x": 1240,
+          "y": 640
+        },
+        {
+          "x": 1280,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "201",
+      "name": "201 Pine/Memorial",
+      "color": "#246932",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 680,
+          "y": 520
+        },
+        {
+          "x": 960,
+          "y": 520
+        },
+        {
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "x": 1000,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "250",
+      "name": "250 Crosstown",
+      "color": "#6E6E6E",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 640,
+          "y": 760
+        },
+        {
+          "x": 960,
+          "y": 760
+        },
+        {
+          "x": 1000,
+          "y": 800
+        },
+        {
+          "x": 1000,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "490",
+      "name": "490 West Tulsa/71st",
+      "color": "#F79433",
+      "points": [
+        {
+          "x": 560,
+          "y": 920
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 1000,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "700",
+      "name": "700 AERO Peoria",
+      "color": "#00A68A",
+      "points": [
+        {
+          "x": 720,
+          "y": 240
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 680,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 640
+        },
+        {
+          "x": 720,
+          "y": 840
+        },
+        {
+          "x": 800,
+          "y": 920
+        },
+        {
+          "x": 800,
+          "y": 1040
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "denver-avenue",
+      "name": "Denver Avenue Station",
+      "x": 600,
+      "y": 600,
+      "lines": ["110", "114", "117", "140", "201", "250", "700"],
+      "label": {
+        "x": 540,
+        "y": 626,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mlk-61st-north",
+      "name": "MLK Jr Blvd & 61st St N",
+      "x": 560,
+      "y": 200,
+      "lines": ["110"],
+      "label": {
+        "x": 560,
+        "y": 168,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "peoria-54th-north",
+      "name": "Peoria Ave & 54th St N",
+      "x": 720,
+      "y": 240,
+      "lines": ["700"],
+      "label": {
+        "x": 746,
+        "y": 242,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sand-springs",
+      "name": "Sand Springs Walmart",
+      "x": 240,
+      "y": 560,
+      "lines": ["114"],
+      "label": {
+        "x": 240,
+        "y": 528,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "olympia-avenue",
+      "name": "Olympia Ave",
+      "x": 560,
+      "y": 920,
+      "lines": ["117", "490"],
+      "label": {
+        "x": 534,
+        "y": 922,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "peoria-and-pine",
+      "name": "Peoria & Pine",
+      "x": 720,
+      "y": 520,
+      "lines": ["201", "700"],
+      "label": {
+        "x": 736,
+        "y": 498,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "peoria-and-11th",
+      "name": "Peoria & 11th",
+      "x": 720,
+      "y": 640,
+      "lines": ["140", "700"],
+      "label": {
+        "x": 736,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-gate",
+      "name": "East Gate SubHub",
+      "x": 1280,
+      "y": 680,
+      "lines": ["140"],
+      "label": {
+        "x": 1280,
+        "y": 716,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "midtown",
+      "name": "Midtown Station",
+      "x": 1000,
+      "y": 800,
+      "lines": ["201", "250"],
+      "label": {
+        "x": 1026,
+        "y": 800,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodland-hills",
+      "name": "Woodland Hills Walmart",
+      "x": 1000,
+      "y": 960,
+      "lines": ["250", "490"],
+      "label": {
+        "x": 1026,
+        "y": 962,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "81st-and-lewis",
+      "name": "81st & Lewis",
+      "x": 800,
+      "y": 1040,
+      "lines": ["700"],
+      "label": {
+        "x": 826,
+        "y": 1042,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "110",
+      "num": "110",
+      "x": 534,
+      "y": 340,
+      "color": "#007AC2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "114",
+      "num": "114",
+      "x": 400,
+      "y": 534,
+      "color": "#009365",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "117",
+      "num": "117",
+      "x": 530,
+      "y": 780,
+      "color": "#5B2E91",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "140",
+      "num": "140",
+      "x": 1140,
+      "y": 614,
+      "color": "#EE1D23",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "201",
+      "num": "201",
+      "x": 880,
+      "y": 494,
+      "color": "#246932",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "250",
+      "num": "250",
+      "x": 880,
+      "y": 734,
+      "color": "#6E6E6E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "490",
+      "num": "490",
+      "x": 680,
+      "y": 986,
+      "color": "#F79433",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "700",
+      "num": "700",
+      "x": 746,
+      "y": 340,
+      "color": "#00A68A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "110": ["denver-avenue", "mlk-61st-north"],
+    "114": ["sand-springs", "denver-avenue"],
+    "117": ["denver-avenue", "olympia-avenue"],
+    "140": ["denver-avenue", "peoria-and-11th", "east-gate"],
+    "201": ["denver-avenue", "peoria-and-pine", "midtown"],
+    "250": ["denver-avenue", "midtown", "woodland-hills"],
+    "490": ["olympia-avenue", "woodland-hills"],
+    "700": [
+      "81st-and-lewis",
+      "peoria-and-11th",
+      "denver-avenue",
+      "peoria-and-pine",
+      "peoria-54th-north"
+    ]
+  },
+  "stationAliases": {
+    "id:160": "denver-avenue",
+    "id:300": "denver-avenue",
+    "id:7098": "denver-avenue",
+    "id:7100": "denver-avenue",
+    "id:7101": "denver-avenue",
+    "id:7102": "denver-avenue",
+    "id:7103": "denver-avenue",
+    "id:8906": "denver-avenue",
+    "id:8960": "denver-avenue",
+    "id:8961": "denver-avenue",
+    "id:100": "mlk-61st-north",
+    "id:7008": "peoria-54th-north",
+    "id:6867": "sand-springs",
+    "id:354": "olympia-avenue",
+    "id:8999": "olympia-avenue",
+    "id:6980": "peoria-and-pine",
+    "id:6984": "peoria-and-pine",
+    "id:7011": "peoria-and-pine",
+    "id:7038": "peoria-and-pine",
+    "id:8248": "peoria-and-11th",
+    "id:8293": "peoria-and-11th",
+    "id:7015": "peoria-and-11th",
+    "id:7036": "peoria-and-11th",
+    "id:6999": "east-gate",
+    "id:3120": "midtown",
+    "id:7104": "midtown",
+    "id:7105": "midtown",
+    "id:7106": "midtown",
+    "id:7514": "midtown",
+    "id:8404": "midtown",
+    "id:6932": "woodland-hills",
+    "id:1360": "woodland-hills",
+    "id:6915": "81st-and-lewis"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1420,
+      "minY": 0,
+      "maxY": 1120
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -96.1202,
+    "refLonEast": -95.82,
+    "refXWest": 194,
+    "refXEast": 1247,
+    "refLatNorth": 36.243,
+    "refLatSouth": 36.0465,
+    "refYNorth": 208,
+    "refYSouth": 1027
+  },
+  "stationIndex": [
+    {
+      "id": "6915",
+      "schematicId": "81st-and-lewis",
+      "name": "81st & Lewis",
+      "lat": 36.0465,
+      "lon": -95.96081,
+      "lines": ["700"],
+      "platformIds": ["6915"],
+      "departureRouteIds": ["700"]
+    },
+    {
+      "id": "denver-avenue",
+      "schematicId": "denver-avenue",
+      "name": "Denver Avenue Station",
+      "lat": 36.1516704779,
+      "lon": -95.9939854919,
+      "lines": ["110", "114", "117", "140", "201", "250", "700"],
+      "platformIds": ["160", "300", "7098", "7100", "7101", "7102", "7103", "8906", "8960", "8961"],
+      "departureRouteIds": ["110", "114", "117", "130", "140", "150", "201", "250", "700"]
+    },
+    {
+      "id": "6999",
+      "schematicId": "east-gate",
+      "name": "East Gate SubHub",
+      "lat": 36.13333,
+      "lon": -95.819971,
+      "lines": ["140"],
+      "platformIds": ["6999"],
+      "departureRouteIds": ["140", "150", "300"]
+    },
+    {
+      "id": "midtown",
+      "schematicId": "midtown",
+      "name": "Midtown Station",
+      "lat": 36.1140682444,
+      "lon": -95.8890630846,
+      "lines": ["201", "250"],
+      "platformIds": ["3120", "7104", "7105", "7106", "7514", "8404"],
+      "departureRouteIds": ["201", "250", "300", "320"]
+    },
+    {
+      "id": "100",
+      "schematicId": "mlk-61st-north",
+      "name": "MLK Jr Blvd & 61st St N",
+      "lat": 36.2430099713,
+      "lon": -95.9935808004,
+      "lines": ["110"],
+      "platformIds": ["100"],
+      "departureRouteIds": ["110"]
+    },
+    {
+      "id": "olympia-avenue",
+      "schematicId": "olympia-avenue",
+      "name": "Olympia Ave",
+      "lat": 36.058479543,
+      "lon": -96.003293524,
+      "lines": ["117", "490"],
+      "platformIds": ["354", "8999"],
+      "departureRouteIds": ["117", "490", "500"]
+    },
+    {
+      "id": "peoria-and-11th",
+      "schematicId": "peoria-and-11th",
+      "name": "Peoria & 11th",
+      "lat": 36.14768,
+      "lon": -95.97569,
+      "lines": ["140", "700"],
+      "platformIds": ["7015", "7036", "8248", "8293"],
+      "departureRouteIds": ["140", "700"]
+    },
+    {
+      "id": "peoria-and-pine",
+      "schematicId": "peoria-and-pine",
+      "name": "Peoria & Pine",
+      "lat": 36.17701,
+      "lon": -95.9771,
+      "lines": ["201", "700"],
+      "platformIds": ["6980", "6984", "7011", "7038"],
+      "departureRouteIds": ["201", "700"]
+    },
+    {
+      "id": "7008",
+      "schematicId": "peoria-54th-north",
+      "name": "Peoria Ave & 54th St N",
+      "lat": 36.230601,
+      "lon": -95.975653,
+      "lines": ["700"],
+      "platformIds": ["7008"],
+      "departureRouteIds": ["700"]
+    },
+    {
+      "id": "6867",
+      "schematicId": "sand-springs",
+      "name": "Sand Springs Walmart",
+      "lat": 36.13393,
+      "lon": -96.12021,
+      "lines": ["114"],
+      "platformIds": ["6867"],
+      "departureRouteIds": ["114"]
+    },
+    {
+      "id": "woodland-hills",
+      "schematicId": "woodland-hills",
+      "name": "Woodland Hills Walmart",
+      "lat": 36.0678607789,
+      "lon": -95.8834898358,
+      "lines": ["250", "490"],
+      "platformIds": ["1360", "6932"],
+      "departureRouteIds": ["250", "450", "470", "490"]
+    }
+  ]
+}
