@@ -1,0 +1,1389 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1140,
+  "lines": [
+    {
+      "id": "60",
+      "name": "Passons Blvd",
+      "color": "#003DCC",
+      "points": [
+        {
+          "x": 1100,
+          "y": 420
+        },
+        {
+          "x": 1100,
+          "y": 520
+        },
+        {
+          "x": 1100,
+          "y": 580
+        },
+        {
+          "x": 1040,
+          "y": 640
+        },
+        {
+          "x": 1040,
+          "y": 760
+        },
+        {
+          "x": 1040,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Garfield Ave",
+      "color": "#EB0028",
+      "points": [
+        {
+          "x": 640,
+          "y": 100
+        },
+        {
+          "x": 640,
+          "y": 260
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 640
+        },
+        {
+          "x": 640,
+          "y": 760
+        },
+        {
+          "x": 640,
+          "y": 840
+        },
+        {
+          "x": 560,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "San Gabriel",
+      "color": "#0C572C",
+      "points": [
+        {
+          "x": 920,
+          "y": 100
+        },
+        {
+          "x": 920,
+          "y": 260
+        },
+        {
+          "x": 920,
+          "y": 440
+        },
+        {
+          "x": 840,
+          "y": 520
+        },
+        {
+          "x": 840,
+          "y": 520
+        },
+        {
+          "x": 840,
+          "y": 640
+        },
+        {
+          "x": 840,
+          "y": 760
+        },
+        {
+          "x": 780,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "name": "Wilcox Ave",
+      "color": "#6B00D6",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 740,
+          "y": 640
+        },
+        {
+          "x": 740,
+          "y": 520
+        },
+        {
+          "x": 740,
+          "y": 440
+        },
+        {
+          "x": 920,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "90",
+      "name": "MBL Express",
+      "color": "#C76000",
+      "points": [
+        {
+          "x": 100,
+          "y": 520
+        },
+        {
+          "x": 540,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 740,
+          "y": 520
+        },
+        {
+          "x": 840,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Beverly Blvd",
+      "color": "#AE006D",
+      "points": [
+        {
+          "x": 100,
+          "y": 520
+        },
+        {
+          "x": 300,
+          "y": 520
+        },
+        {
+          "x": 540,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 740,
+          "y": 520
+        },
+        {
+          "x": 840,
+          "y": 520
+        },
+        {
+          "x": 1100,
+          "y": 520
+        },
+        {
+          "x": 1240,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Whittier Blvd",
+      "color": "#2F8FB8",
+      "points": [
+        {
+          "x": 440,
+          "y": 220
+        },
+        {
+          "x": 440,
+          "y": 320
+        },
+        {
+          "x": 540,
+          "y": 420
+        },
+        {
+          "x": 540,
+          "y": 420
+        },
+        {
+          "x": 540,
+          "y": 520
+        },
+        {
+          "x": 540,
+          "y": 640
+        },
+        {
+          "x": 640,
+          "y": 640
+        },
+        {
+          "x": 740,
+          "y": 640
+        },
+        {
+          "x": 840,
+          "y": 640
+        },
+        {
+          "x": 1040,
+          "y": 640
+        },
+        {
+          "x": 1120,
+          "y": 640
+        },
+        {
+          "x": 1180,
+          "y": 700
+        },
+        {
+          "x": 1280,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "Washington Blvd",
+      "color": "#5E8C1F",
+      "points": [
+        {
+          "x": 100,
+          "y": 520
+        },
+        {
+          "x": 340,
+          "y": 760
+        },
+        {
+          "x": 340,
+          "y": 760
+        },
+        {
+          "x": 640,
+          "y": 760
+        },
+        {
+          "x": 840,
+          "y": 760
+        },
+        {
+          "x": 1040,
+          "y": 760
+        },
+        {
+          "x": 1120,
+          "y": 760
+        },
+        {
+          "x": 1180,
+          "y": 700
+        },
+        {
+          "x": 1180,
+          "y": 1040
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "fourth-and-figueroa",
+      "name": "4th & Figueroa",
+      "x": 100,
+      "y": 520,
+      "lines": ["40", "50", "90"],
+      "label": {
+        "x": 100,
+        "y": 490,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fourth-and-soto",
+      "name": "4th & Soto",
+      "x": 300,
+      "y": 520,
+      "lines": ["40"],
+      "label": {
+        "x": 300,
+        "y": 490,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cal-state-la",
+      "name": "Cal State LA",
+      "x": 440,
+      "y": 220,
+      "lines": ["10"],
+      "label": {
+        "x": 440,
+        "y": 190,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "atlantic-and-cesar-chavez",
+      "name": "Atlantic & Cesar Chavez",
+      "x": 540,
+      "y": 420,
+      "lines": ["10"],
+      "label": {
+        "x": 516,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beverly-and-atlantic",
+      "name": "Beverly & Atlantic",
+      "x": 540,
+      "y": 520,
+      "lines": ["10", "40", "90"],
+      "label": {
+        "x": 520,
+        "y": 498,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beverly-and-garfield",
+      "name": "Beverly & Garfield",
+      "x": 640,
+      "y": 520,
+      "lines": ["30", "40", "90"],
+      "label": {
+        "x": 625,
+        "y": 478,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beverly-and-wilcox",
+      "name": "Beverly & Wilcox",
+      "x": 740,
+      "y": 520,
+      "lines": ["40", "70", "90"],
+      "label": {
+        "x": 760,
+        "y": 548,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beverly-and-montebello",
+      "name": "Beverly & Montebello",
+      "x": 840,
+      "y": 520,
+      "lines": ["20", "40", "90"],
+      "label": {
+        "x": 860,
+        "y": 498,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beverly-and-durfee",
+      "name": "Beverly & Durfee",
+      "x": 1100,
+      "y": 520,
+      "lines": ["40", "60"],
+      "label": {
+        "x": 1120,
+        "y": 548,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beverly-and-norwalk",
+      "name": "Beverly & Norwalk",
+      "x": 1240,
+      "y": 520,
+      "lines": ["40"],
+      "label": {
+        "x": 1240,
+        "y": 490,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "whittier-and-atlantic",
+      "name": "Whittier & Atlantic",
+      "x": 540,
+      "y": 640,
+      "lines": ["10"],
+      "label": {
+        "x": 516,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "whittier-and-garfield",
+      "name": "Whittier & Garfield",
+      "x": 640,
+      "y": 640,
+      "lines": ["10", "30"],
+      "label": {
+        "x": 660,
+        "y": 668,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "whittier-and-wilcox",
+      "name": "Whittier & Wilcox",
+      "x": 740,
+      "y": 640,
+      "lines": ["10", "70"],
+      "label": {
+        "x": 720,
+        "y": 618,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "whittier-and-montebello",
+      "name": "Whittier & Montebello",
+      "x": 840,
+      "y": 640,
+      "lines": ["10", "20"],
+      "label": {
+        "x": 860,
+        "y": 668,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "whittier-and-rosemead",
+      "name": "Whittier & Rosemead",
+      "x": 1040,
+      "y": 640,
+      "lines": ["10", "60"],
+      "label": {
+        "x": 1020,
+        "y": 618,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "philadelphia-and-painter",
+      "name": "Philadelphia & Painter",
+      "x": 1180,
+      "y": 700,
+      "lines": ["10", "50"],
+      "label": {
+        "x": 1204,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "whittwood-mall",
+      "name": "Whittwood Mall",
+      "x": 1280,
+      "y": 800,
+      "lines": ["10"],
+      "label": {
+        "x": 1280,
+        "y": 832,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "olympic-and-soto",
+      "name": "Olympic & Soto",
+      "x": 340,
+      "y": 760,
+      "lines": ["50"],
+      "label": {
+        "x": 340,
+        "y": 792,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "washington-and-garfield",
+      "name": "Washington & Garfield",
+      "x": 640,
+      "y": 760,
+      "lines": ["30", "50"],
+      "label": {
+        "x": 660,
+        "y": 788,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-and-greenwood",
+      "name": "Washington & Greenwood",
+      "x": 840,
+      "y": 760,
+      "lines": ["20", "50"],
+      "label": {
+        "x": 860,
+        "y": 788,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-and-passons",
+      "name": "Washington & Passons",
+      "x": 1040,
+      "y": 760,
+      "lines": ["50", "60"],
+      "label": {
+        "x": 1060,
+        "y": 788,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "telegraph-and-arrington",
+      "name": "Telegraph & Arrington",
+      "x": 1040,
+      "y": 880,
+      "lines": ["60"],
+      "label": {
+        "x": 1040,
+        "y": 912,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "telegraph-and-gage",
+      "name": "Telegraph & Gage",
+      "x": 780,
+      "y": 820,
+      "lines": ["20"],
+      "label": {
+        "x": 756,
+        "y": 820,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mines-and-greenwood",
+      "name": "Mines & Greenwood",
+      "x": 800,
+      "y": 700,
+      "lines": ["70"],
+      "label": {
+        "x": 824,
+        "y": 700,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shops-at-montebello",
+      "name": "The Shops at Montebello",
+      "x": 920,
+      "y": 440,
+      "lines": ["20", "70"],
+      "label": {
+        "x": 940,
+        "y": 418,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-gabriel-and-garvey",
+      "name": "San Gabriel & Garvey",
+      "x": 920,
+      "y": 260,
+      "lines": ["20"],
+      "label": {
+        "x": 944,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-pine-and-live-oak",
+      "name": "South Pine & Live Oak",
+      "x": 920,
+      "y": 100,
+      "lines": ["20"],
+      "label": {
+        "x": 920,
+        "y": 70,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "garfield-and-garvey",
+      "name": "Garfield & Garvey",
+      "x": 640,
+      "y": 260,
+      "lines": ["30"],
+      "label": {
+        "x": 664,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "huntington-and-stoneman",
+      "name": "Huntington & Stoneman",
+      "x": 640,
+      "y": 100,
+      "lines": ["30"],
+      "label": {
+        "x": 640,
+        "y": 70,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "firestone-and-garfield",
+      "name": "Firestone & Garfield",
+      "x": 560,
+      "y": 920,
+      "lines": ["30"],
+      "label": {
+        "x": 560,
+        "y": 952,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "la-mirada-and-rosecrans",
+      "name": "La Mirada & Rosecrans",
+      "x": 1180,
+      "y": 1040,
+      "lines": ["50"],
+      "label": {
+        "x": 1204,
+        "y": 1040,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "san-gabriel-river-parkway",
+      "name": "San Gabriel River Pkwy",
+      "x": 1100,
+      "y": 420,
+      "lines": ["60"],
+      "label": {
+        "x": 1100,
+        "y": 390,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 405,
+      "y": 270,
+      "color": "#2F8FB8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 955,
+      "y": 180,
+      "color": "#0C572C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 605,
+      "y": 180,
+      "color": "#EB0028",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 200,
+      "y": 488,
+      "color": "#AE006D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 455,
+      "y": 795,
+      "color": "#5E8C1F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 1005,
+      "y": 830,
+      "color": "#003DCC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "70",
+      "num": "70",
+      "x": 790,
+      "y": 408,
+      "color": "#6B00D6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "90",
+      "num": "90",
+      "x": 420,
+      "y": 552,
+      "color": "#C76000",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "60": [
+      "san-gabriel-river-parkway",
+      "beverly-and-durfee",
+      "whittier-and-rosemead",
+      "washington-and-passons",
+      "telegraph-and-arrington"
+    ],
+    "30": [
+      "huntington-and-stoneman",
+      "garfield-and-garvey",
+      "beverly-and-garfield",
+      "whittier-and-garfield",
+      "washington-and-garfield",
+      "firestone-and-garfield"
+    ],
+    "20": [
+      "south-pine-and-live-oak",
+      "san-gabriel-and-garvey",
+      "shops-at-montebello",
+      "beverly-and-montebello",
+      "whittier-and-montebello",
+      "washington-and-greenwood",
+      "telegraph-and-gage"
+    ],
+    "70": [
+      "mines-and-greenwood",
+      "whittier-and-wilcox",
+      "beverly-and-wilcox",
+      "shops-at-montebello"
+    ],
+    "90": [
+      "fourth-and-figueroa",
+      "beverly-and-atlantic",
+      "beverly-and-garfield",
+      "beverly-and-wilcox",
+      "beverly-and-montebello"
+    ],
+    "40": [
+      "fourth-and-figueroa",
+      "fourth-and-soto",
+      "beverly-and-atlantic",
+      "beverly-and-garfield",
+      "beverly-and-wilcox",
+      "beverly-and-montebello",
+      "beverly-and-durfee",
+      "beverly-and-norwalk"
+    ],
+    "10": [
+      "cal-state-la",
+      "atlantic-and-cesar-chavez",
+      "beverly-and-atlantic",
+      "whittier-and-atlantic",
+      "whittier-and-garfield",
+      "whittier-and-wilcox",
+      "whittier-and-montebello",
+      "whittier-and-rosemead",
+      "philadelphia-and-painter",
+      "whittwood-mall"
+    ],
+    "50": [
+      "fourth-and-figueroa",
+      "olympic-and-soto",
+      "washington-and-garfield",
+      "washington-and-greenwood",
+      "washington-and-passons",
+      "philadelphia-and-painter",
+      "la-mirada-and-rosecrans"
+    ]
+  },
+  "stationAliases": {
+    "id:1002": "whittwood-mall",
+    "id:1003": "atlantic-and-cesar-chavez",
+    "id:1005": "beverly-and-atlantic",
+    "id:1006": "whittwood-mall",
+    "id:1009": "whittier-and-atlantic",
+    "id:10100": "whittier-and-garfield",
+    "id:1011": "whittier-and-atlantic",
+    "id:10118": "whittier-and-atlantic",
+    "id:10120": "whittier-and-atlantic",
+    "id:10122": "whittier-and-atlantic",
+    "id:10124": "whittier-and-atlantic",
+    "id:10125": "whittwood-mall",
+    "id:10127": "whittwood-mall",
+    "id:10128": "beverly-and-atlantic",
+    "id:1013": "whittier-and-atlantic",
+    "id:10130": "atlantic-and-cesar-chavez",
+    "id:10131": "atlantic-and-cesar-chavez",
+    "id:10148": "cal-state-la",
+    "id:1015": "whittier-and-atlantic",
+    "id:10167": "atlantic-and-cesar-chavez",
+    "id:1033": "whittier-and-garfield",
+    "id:1035": "whittier-and-wilcox",
+    "id:1036": "philadelphia-and-painter",
+    "id:1037": "whittier-and-montebello",
+    "id:1038": "philadelphia-and-painter",
+    "id:1039": "whittier-and-montebello",
+    "id:1040": "philadelphia-and-painter",
+    "id:1045": "whittier-and-montebello",
+    "id:1059": "whittier-and-rosemead",
+    "id:1061": "whittier-and-rosemead",
+    "id:1063": "whittier-and-rosemead",
+    "id:1072": "whittier-and-rosemead",
+    "id:1074": "whittier-and-rosemead",
+    "id:1076": "whittier-and-rosemead",
+    "id:1086": "whittier-and-montebello",
+    "id:1088": "whittier-and-montebello",
+    "id:1090": "whittier-and-montebello",
+    "id:1093": "philadelphia-and-painter",
+    "id:1095": "philadelphia-and-painter",
+    "id:1096": "whittier-and-montebello",
+    "id:1097": "philadelphia-and-painter",
+    "id:1098": "whittier-and-wilcox",
+    "id:2000": "south-pine-and-live-oak",
+    "id:2001": "telegraph-and-gage",
+    "id:2002": "south-pine-and-live-oak",
+    "id:2013": "washington-and-greenwood",
+    "id:2015": "washington-and-greenwood",
+    "id:2017": "washington-and-greenwood",
+    "id:2026": "san-gabriel-and-garvey",
+    "id:2035": "beverly-and-montebello",
+    "id:2037": "beverly-and-montebello",
+    "id:2039": "beverly-and-montebello",
+    "id:2041": "beverly-and-montebello",
+    "id:2048": "shops-at-montebello",
+    "id:2050": "shops-at-montebello",
+    "id:2055": "shops-at-montebello",
+    "id:2057": "shops-at-montebello",
+    "id:2060": "beverly-and-montebello",
+    "id:2062": "beverly-and-montebello",
+    "id:2064": "beverly-and-montebello",
+    "id:2066": "beverly-and-montebello",
+    "id:2072": "whittier-and-montebello",
+    "id:2083": "san-gabriel-and-garvey",
+    "id:2084": "washington-and-greenwood",
+    "id:2085": "san-gabriel-and-garvey",
+    "id:2086": "washington-and-greenwood",
+    "id:2088": "washington-and-greenwood",
+    "id:2126": "san-gabriel-and-garvey",
+    "id:3001": "firestone-and-garfield",
+    "id:3002": "huntington-and-stoneman",
+    "id:30121": "huntington-and-stoneman",
+    "id:30123": "huntington-and-stoneman",
+    "id:30125": "huntington-and-stoneman",
+    "id:30126": "firestone-and-garfield",
+    "id:3035": "washington-and-garfield",
+    "id:3042": "garfield-and-garvey",
+    "id:3043": "whittier-and-garfield",
+    "id:3044": "garfield-and-garvey",
+    "id:3045": "whittier-and-garfield",
+    "id:3048": "garfield-and-garvey",
+    "id:3049": "beverly-and-garfield",
+    "id:3051": "beverly-and-garfield",
+    "id:3053": "beverly-and-garfield",
+    "id:3076": "beverly-and-garfield",
+    "id:3078": "beverly-and-garfield",
+    "id:3080": "beverly-and-garfield",
+    "id:3081": "garfield-and-garvey",
+    "id:3084": "whittier-and-garfield",
+    "id:3085": "garfield-and-garvey",
+    "id:3086": "whittier-and-garfield",
+    "id:3087": "garfield-and-garvey",
+    "id:3094": "washington-and-garfield",
+    "id:4000": "beverly-and-norwalk",
+    "id:4001": "fourth-and-figueroa",
+    "id:4003": "fourth-and-figueroa",
+    "id:40101": "beverly-and-montebello",
+    "id:40102": "fourth-and-soto",
+    "id:40103": "beverly-and-montebello",
+    "id:4012": "beverly-and-durfee",
+    "id:40121": "beverly-and-durfee",
+    "id:4030": "beverly-and-montebello",
+    "id:4032": "beverly-and-montebello",
+    "id:4035": "fourth-and-soto",
+    "id:4042": "beverly-and-wilcox",
+    "id:4044": "beverly-and-wilcox",
+    "id:4046": "beverly-and-wilcox",
+    "id:4050": "beverly-and-garfield",
+    "id:4052": "beverly-and-garfield",
+    "id:4054": "beverly-and-garfield",
+    "id:4065": "beverly-and-atlantic",
+    "id:4067": "beverly-and-atlantic",
+    "id:4068": "beverly-and-atlantic",
+    "id:4081": "beverly-and-garfield",
+    "id:4083": "beverly-and-garfield",
+    "id:4087": "beverly-and-wilcox",
+    "id:4089": "beverly-and-wilcox",
+    "id:4099": "beverly-and-montebello",
+    "id:5001": "fourth-and-figueroa",
+    "id:5002": "la-mirada-and-rosecrans",
+    "id:5004": "la-mirada-and-rosecrans",
+    "id:5005": "fourth-and-figueroa",
+    "id:50100": "washington-and-passons",
+    "id:50101": "washington-and-garfield",
+    "id:50107": "washington-and-greenwood",
+    "id:50109": "washington-and-greenwood",
+    "id:50111": "washington-and-greenwood",
+    "id:50112": "washington-and-greenwood",
+    "id:50114": "washington-and-greenwood",
+    "id:50116": "washington-and-greenwood",
+    "id:50121": "washington-and-passons",
+    "id:50122": "washington-and-garfield",
+    "id:50124": "washington-and-garfield",
+    "id:50160": "olympic-and-soto",
+    "id:50162": "olympic-and-soto",
+    "id:50215": "la-mirada-and-rosecrans",
+    "id:50217": "la-mirada-and-rosecrans",
+    "id:50227": "la-mirada-and-rosecrans",
+    "id:5061": "olympic-and-soto",
+    "id:5063": "olympic-and-soto",
+    "id:5099": "washington-and-garfield",
+    "id:6000": "san-gabriel-river-parkway",
+    "id:6001": "telegraph-and-arrington",
+    "id:6004": "beverly-and-durfee",
+    "id:6024": "washington-and-passons",
+    "id:6026": "washington-and-passons",
+    "id:6027": "washington-and-passons",
+    "id:6047": "whittier-and-rosemead",
+    "id:6053": "beverly-and-durfee",
+    "id:6055": "beverly-and-durfee",
+    "id:6057": "beverly-and-durfee",
+    "id:7007": "mines-and-greenwood",
+    "id:7014": "beverly-and-wilcox",
+    "id:7016": "beverly-and-wilcox",
+    "id:7018": "whittier-and-wilcox",
+    "id:7020": "whittier-and-wilcox",
+    "id:7039": "whittier-and-wilcox",
+    "id:7041": "whittier-and-wilcox",
+    "id:7043": "beverly-and-wilcox",
+    "id:7045": "beverly-and-wilcox",
+    "id:7061": "shops-at-montebello",
+    "id:7063": "shops-at-montebello",
+    "id:9023": "beverly-and-montebello",
+    "id:9036": "beverly-and-montebello",
+    "id:9067": "beverly-and-atlantic"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1390,
+      "minY": 10,
+      "maxY": 1130
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -118.2562,
+    "refLonEast": -117.9984,
+    "refXWest": 100,
+    "refXEast": 1280,
+    "refLatNorth": 34.108,
+    "refLatSouth": 33.8982,
+    "refYNorth": 100,
+    "refYSouth": 1040
+  },
+  "stationIndex": [
+    {
+      "id": "fourth-and-figueroa",
+      "schematicId": "fourth-and-figueroa",
+      "name": "4th & Figueroa",
+      "lat": 34.054423,
+      "lon": -118.258446,
+      "lines": ["40", "50", "90"],
+      "platformIds": ["4001", "4003", "5001", "5005"],
+      "departureRouteIds": ["40", "50", "90"]
+    },
+    {
+      "id": "fourth-and-soto",
+      "schematicId": "fourth-and-soto",
+      "name": "4th & Soto",
+      "lat": 34.040585,
+      "lon": -118.211512,
+      "lines": ["40"],
+      "platformIds": ["40102", "4035"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "atlantic-and-cesar-chavez",
+      "schematicId": "atlantic-and-cesar-chavez",
+      "name": "Atlantic & Cesar Chavez",
+      "lat": 34.037396,
+      "lon": -118.146826,
+      "lines": ["10"],
+      "platformIds": ["1003", "10130", "10131", "10167"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "beverly-and-atlantic",
+      "schematicId": "beverly-and-atlantic",
+      "name": "Beverly & Atlantic",
+      "lat": 34.032938,
+      "lon": -118.153208,
+      "lines": ["10", "40", "90"],
+      "platformIds": ["1005", "10128", "4065", "4067", "4068", "9067"],
+      "departureRouteIds": ["10", "40", "90"]
+    },
+    {
+      "id": "beverly-and-durfee",
+      "schematicId": "beverly-and-durfee",
+      "name": "Beverly & Durfee",
+      "lat": 34.009326,
+      "lon": -118.07664,
+      "lines": ["40", "60"],
+      "platformIds": ["4012", "40121", "6004", "6053", "6055", "6057"],
+      "departureRouteIds": ["40", "60", "90"]
+    },
+    {
+      "id": "beverly-and-garfield",
+      "schematicId": "beverly-and-garfield",
+      "name": "Beverly & Garfield",
+      "lat": 34.019499,
+      "lon": -118.132842,
+      "lines": ["30", "40", "90"],
+      "platformIds": [
+        "3049",
+        "3051",
+        "3053",
+        "3076",
+        "3078",
+        "3080",
+        "4050",
+        "4052",
+        "4054",
+        "4081",
+        "4083"
+      ],
+      "departureRouteIds": ["30", "40", "90"]
+    },
+    {
+      "id": "beverly-and-montebello",
+      "schematicId": "beverly-and-montebello",
+      "name": "Beverly & Montebello",
+      "lat": 34.01691,
+      "lon": -118.105878,
+      "lines": ["20", "40", "90"],
+      "platformIds": [
+        "2035",
+        "2037",
+        "2039",
+        "2041",
+        "2060",
+        "2062",
+        "2064",
+        "2066",
+        "40101",
+        "40103",
+        "4030",
+        "4032",
+        "4099",
+        "9023",
+        "9036"
+      ],
+      "departureRouteIds": ["20", "40", "90"]
+    },
+    {
+      "id": "4000",
+      "schematicId": "beverly-and-norwalk",
+      "name": "Beverly & Norwalk",
+      "lat": 33.997969,
+      "lon": -118.054664,
+      "lines": ["40"],
+      "platformIds": ["4000"],
+      "departureRouteIds": ["40", "90"]
+    },
+    {
+      "id": "beverly-and-wilcox",
+      "schematicId": "beverly-and-wilcox",
+      "name": "Beverly & Wilcox",
+      "lat": 34.020357,
+      "lon": -118.120511,
+      "lines": ["40", "70", "90"],
+      "platformIds": ["4042", "4044", "4046", "4087", "4089", "7014", "7016", "7043", "7045"],
+      "departureRouteIds": ["40", "70", "90"]
+    },
+    {
+      "id": "10148",
+      "schematicId": "cal-state-la",
+      "name": "Cal State LA",
+      "lat": 34.0631122301,
+      "lon": -118.168773497,
+      "lines": ["10"],
+      "platformIds": ["10148"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "firestone-and-garfield",
+      "schematicId": "firestone-and-garfield",
+      "name": "Firestone & Garfield",
+      "lat": 33.950856,
+      "lon": -118.16522,
+      "lines": ["30"],
+      "platformIds": ["3001", "30126"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "garfield-and-garvey",
+      "schematicId": "garfield-and-garvey",
+      "name": "Garfield & Garvey",
+      "lat": 34.069461,
+      "lon": -118.123011,
+      "lines": ["30"],
+      "platformIds": ["3042", "3044", "3048", "3081", "3085", "3087"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "huntington-and-stoneman",
+      "schematicId": "huntington-and-stoneman",
+      "name": "Huntington & Stoneman",
+      "lat": 34.1089911951,
+      "lon": -118.1309596908,
+      "lines": ["30"],
+      "platformIds": ["3002", "30121", "30123", "30125"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "la-mirada-and-rosecrans",
+      "schematicId": "la-mirada-and-rosecrans",
+      "name": "La Mirada & Rosecrans",
+      "lat": 33.898806,
+      "lon": -118.007488,
+      "lines": ["50"],
+      "platformIds": ["5002", "5004", "50215", "50217", "50227"],
+      "departureRouteIds": ["50"]
+    },
+    {
+      "id": "7007",
+      "schematicId": "mines-and-greenwood",
+      "name": "Mines & Greenwood",
+      "lat": 34.003168,
+      "lon": -118.114194,
+      "lines": ["70"],
+      "platformIds": ["7007"],
+      "departureRouteIds": ["70"]
+    },
+    {
+      "id": "olympic-and-soto",
+      "schematicId": "olympic-and-soto",
+      "name": "Olympic & Soto",
+      "lat": 34.023382,
+      "lon": -118.217507,
+      "lines": ["50"],
+      "platformIds": ["50160", "50162", "5061", "5063"],
+      "departureRouteIds": ["50"]
+    },
+    {
+      "id": "philadelphia-and-painter",
+      "schematicId": "philadelphia-and-painter",
+      "name": "Philadelphia & Painter",
+      "lat": 33.977081,
+      "lon": -118.032604,
+      "lines": ["10", "50"],
+      "platformIds": ["1036", "1038", "1040", "1093", "1095", "1097"],
+      "departureRouteIds": ["10", "50"]
+    },
+    {
+      "id": "san-gabriel-and-garvey",
+      "schematicId": "san-gabriel-and-garvey",
+      "name": "San Gabriel & Garvey",
+      "lat": 34.062937,
+      "lon": -118.090683,
+      "lines": ["20"],
+      "platformIds": ["2026", "2083", "2085", "2126"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "6000",
+      "schematicId": "san-gabriel-river-parkway",
+      "name": "San Gabriel River Pkwy",
+      "lat": 34.011936,
+      "lon": -118.06842,
+      "lines": ["60"],
+      "platformIds": ["6000"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "south-pine-and-live-oak",
+      "schematicId": "south-pine-and-live-oak",
+      "name": "South Pine & Live Oak",
+      "lat": 34.101934,
+      "lon": -118.092191,
+      "lines": ["20"],
+      "platformIds": ["2000", "2002"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "6001",
+      "schematicId": "telegraph-and-arrington",
+      "name": "Telegraph & Arrington",
+      "lat": 33.960241,
+      "lon": -118.108305,
+      "lines": ["60"],
+      "platformIds": ["6001"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "2001",
+      "schematicId": "telegraph-and-gage",
+      "name": "Telegraph & Gage",
+      "lat": 33.976822,
+      "lon": -118.124346,
+      "lines": ["20"],
+      "platformIds": ["2001"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "shops-at-montebello",
+      "schematicId": "shops-at-montebello",
+      "name": "The Shops at Montebello",
+      "lat": 34.037037,
+      "lon": -118.080956,
+      "lines": ["20", "70"],
+      "platformIds": ["2048", "2050", "2055", "2057", "7061", "7063"],
+      "departureRouteIds": ["20", "70"]
+    },
+    {
+      "id": "washington-and-garfield",
+      "schematicId": "washington-and-garfield",
+      "name": "Washington & Garfield",
+      "lat": 34.000632,
+      "lon": -118.132605,
+      "lines": ["30", "50"],
+      "platformIds": ["3035", "3094", "50101", "50122", "50124", "5099"],
+      "departureRouteIds": ["30", "50"]
+    },
+    {
+      "id": "washington-and-greenwood",
+      "schematicId": "washington-and-greenwood",
+      "name": "Washington & Greenwood",
+      "lat": 33.993031,
+      "lon": -118.120501,
+      "lines": ["20", "50"],
+      "platformIds": [
+        "2013",
+        "2015",
+        "2017",
+        "2084",
+        "2086",
+        "2088",
+        "50107",
+        "50109",
+        "50111",
+        "50112",
+        "50114",
+        "50116"
+      ],
+      "departureRouteIds": ["20", "50", "70"]
+    },
+    {
+      "id": "washington-and-passons",
+      "schematicId": "washington-and-passons",
+      "name": "Washington & Passons",
+      "lat": 33.979313,
+      "lon": -118.089795,
+      "lines": ["50", "60"],
+      "platformIds": ["50100", "50121", "6024", "6026", "6027"],
+      "departureRouteIds": ["50", "60"]
+    },
+    {
+      "id": "whittier-and-atlantic",
+      "schematicId": "whittier-and-atlantic",
+      "name": "Whittier & Atlantic",
+      "lat": 34.027325,
+      "lon": -118.155311,
+      "lines": ["10"],
+      "platformIds": ["1009", "1011", "10118", "10120", "10122", "10124", "1013", "1015"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "whittier-and-garfield",
+      "schematicId": "whittier-and-garfield",
+      "name": "Whittier & Garfield",
+      "lat": 34.014896,
+      "lon": -118.130514,
+      "lines": ["10", "30"],
+      "platformIds": ["10100", "1033", "3043", "3045", "3084", "3086"],
+      "departureRouteIds": ["10", "20", "30", "50", "70"]
+    },
+    {
+      "id": "whittier-and-montebello",
+      "schematicId": "whittier-and-montebello",
+      "name": "Whittier & Montebello",
+      "lat": 34.01311,
+      "lon": -118.122982,
+      "lines": ["10", "20"],
+      "platformIds": ["1037", "1039", "1045", "1047", "1086", "1088", "1090", "1096", "2072"],
+      "departureRouteIds": ["10", "20"]
+    },
+    {
+      "id": "whittier-and-rosemead",
+      "schematicId": "whittier-and-rosemead",
+      "name": "Whittier & Rosemead",
+      "lat": 34.002357,
+      "lon": -118.086701,
+      "lines": ["10", "60"],
+      "platformIds": ["1059", "1061", "1063", "1072", "1074", "1076", "6047"],
+      "departureRouteIds": ["10", "60"]
+    },
+    {
+      "id": "whittier-and-wilcox",
+      "schematicId": "whittier-and-wilcox",
+      "name": "Whittier & Wilcox",
+      "lat": 34.013776,
+      "lon": -118.126196,
+      "lines": ["10", "70"],
+      "platformIds": ["1035", "1098", "7018", "7020", "7039", "7041"],
+      "departureRouteIds": ["10", "70"]
+    },
+    {
+      "id": "whittwood-mall",
+      "schematicId": "whittwood-mall",
+      "name": "Whittwood Mall",
+      "lat": 33.944394,
+      "lon": -117.995832,
+      "lines": ["10"],
+      "platformIds": ["1002", "1006", "10125", "10127"],
+      "departureRouteIds": ["10"]
+    }
+  ]
+}
