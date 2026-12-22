@@ -323,8 +323,25 @@ const releasedClientAccepts = (row: object) => {
 it.each([
   ["loops back to its first stop", { patternEnds: ["hub-a", "hub-a"] }, "Loop", true],
   ["loops back to another bay", { patternEnds: ["hub-b", "hub-a"] }, "Loop", true],
-  ["returns along a one-way pattern", { patternEnds: ["hub-a", "far"] }, "", undefined],
-  ["has no known pattern", {}, "", undefined],
+  [
+    "loops under the hub's own name",
+    { patternEnds: ["hub-b", "hub-a"], headsign: "FICTIONAL  HUB" },
+    "Loop",
+    true,
+  ],
+  [
+    "returns along a one-way pattern",
+    { patternEnds: ["hub-a", "far"] },
+    "→ Fictional Hub",
+    undefined,
+  ],
+  [
+    "ends at another bay under the hub's own name",
+    { stopId: "hub-b", patternEnds: ["far", "hub-b"], headsign: "Fictional Hub" },
+    "→ Fictional Hub",
+    undefined,
+  ],
+  ["has no known pattern", {}, "→ Fictional Hub", undefined],
   [
     "loops but signs a destination",
     { patternEnds: ["hub-a", "hub-a"], headsign: "Hillside" },
@@ -341,7 +358,13 @@ it.each([
   "labels a hub departure whose trip %s",
   async (_name, facts, label, isLoop) => {
     const now = 1_700_000_000_000;
-    const station = { ...unionStation, id: "HUB", lines: ["7"], platformIds: ["hub-a", "hub-b"] };
+    const station = {
+      ...unionStation,
+      id: "HUB",
+      name: "Fictional Hub",
+      lines: ["7"],
+      platformIds: ["hub-a", "hub-b"],
+    };
     const bytes = encodeFeed(now / 1000, [
       encodeSubwayTripUpdateEntity({
         entityId: "trip",
@@ -3307,7 +3330,7 @@ describe("nested station departures", () => {
 });
 
 it("names an unlabelled row by its trip's terminal station, then its scheduled headsign", async () => {
-  // A drawn terminal outranks the sign; a trip ending here names nothing.
+  // A drawn terminal outranks the sign, and a trip ending here says so.
   const main = {
     id: "main",
     schematicId: "main",
@@ -3336,8 +3359,8 @@ it("names an unlabelled row by its trip's terminal station, then its scheduled h
   const bytes = encodeFeed(1_700_000_000, [
     call("to-uptown", 2),
     call("to-harbour", 4),
-    call("loops-here", 6),
-    call("loops-here-styled", 7),
+    call("ends-here", 6),
+    call("ends-here-styled", 7),
     call("unknown-trip", 8),
   ]);
   const source = createGenericStationsSource({
@@ -3351,11 +3374,8 @@ it("names an unlabelled row by its trip's terminal station, then its scheduled h
         new Map([
           ["to-uptown", { stopId: "uptown-kerb", stopSequence: 9, headsign: "Downtown" }],
           ["to-harbour", { stopId: "harbour-kerb", stopSequence: 9, headsign: "Harbour" }],
-          ["loops-here", { stopId: "main-kerb", stopSequence: 9, headsign: "Main Street" }],
-          [
-            "loops-here-styled",
-            { stopId: "main-kerb", stopSequence: 9, headsign: "MAIN  STREET." },
-          ],
+          ["ends-here", { stopId: "main-kerb", stopSequence: 9, headsign: "Main Street" }],
+          ["ends-here-styled", { stopId: "main-kerb", stopSequence: 9, headsign: "MAIN  STREET." }],
         ]),
       ),
   });
@@ -3365,7 +3385,8 @@ it("names an unlabelled row by its trip's terminal station, then its scheduled h
   expect(card?.arrivals.map((arrival) => [arrival.label, arrival.times.length])).toEqual([
     ["→ Uptown Terminal", 1],
     ["→ Harbour", 1],
-    ["", 3],
+    ["→ Main Street", 2],
+    ["", 1],
   ]);
 });
 
