@@ -1,0 +1,885 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "11",
+      "name": "11 Sutherland/Kingston Pike",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 720,
+          "y": 640
+        },
+        {
+          "x": 260,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 Western Avenue",
+      "color": "#339900",
+      "points": [
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 700,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 260,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "20 Central/Clinton Hwy",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 740,
+          "y": 460
+        },
+        {
+          "x": 740,
+          "y": 300
+        },
+        {
+          "x": 660,
+          "y": 220
+        },
+        {
+          "x": 300,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "22 Broadway",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 820,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "31 Magnolia Avenue",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 920,
+          "y": 440
+        },
+        {
+          "x": 1300,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "name": "34 Burlington Shopper",
+      "color": "#002673",
+      "points": [
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 1040,
+          "y": 540
+        },
+        {
+          "x": 1140,
+          "y": 440
+        },
+        {
+          "x": 1300,
+          "y": 440
+        },
+        {
+          "x": 1360,
+          "y": 380
+        },
+        {
+          "x": 1360,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "41 Chapman Highway",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 820,
+          "y": 720
+        },
+        {
+          "x": 920,
+          "y": 820
+        },
+        {
+          "x": 1140,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "42 Fort Sanders/UT Medical",
+      "color": "#339900",
+      "points": [
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 720,
+          "y": 640
+        },
+        {
+          "x": 640,
+          "y": 720
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "knoxville-station",
+      "name": "Knoxville Station",
+      "x": 820,
+      "y": 540,
+      "lines": ["11", "12", "20", "22", "31", "34", "41", "42"],
+      "label": {
+        "x": 848,
+        "y": 576,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "western-texas",
+      "name": "Western Ave & Texas Ave",
+      "x": 560,
+      "y": 440,
+      "lines": ["12"],
+      "label": {
+        "x": 500,
+        "y": 470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "western-mckamey",
+      "name": "Western Ave & McKamey Rd",
+      "x": 260,
+      "y": 440,
+      "lines": ["12"],
+      "terminal": true,
+      "label": {
+        "x": 260,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fort-sanders",
+      "name": "Fort Sanders",
+      "x": 720,
+      "y": 640,
+      "lines": ["11", "42"],
+      "label": {
+        "x": 736,
+        "y": 664,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sutherland-concord",
+      "name": "Sutherland Ave & Concord St",
+      "x": 580,
+      "y": 640,
+      "lines": ["11"],
+      "label": {
+        "x": 580,
+        "y": 610,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kingston-pike",
+      "name": "Kingston Pike",
+      "x": 420,
+      "y": 640,
+      "lines": ["11"],
+      "label": {
+        "x": 420,
+        "y": 670,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-west",
+      "name": "Walmart (Walbrook Dr)",
+      "x": 260,
+      "y": 640,
+      "lines": ["11"],
+      "terminal": true,
+      "label": {
+        "x": 260,
+        "y": 610,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ut-medical",
+      "name": "UT Medical Center",
+      "x": 640,
+      "y": 720,
+      "lines": ["42"],
+      "terminal": true,
+      "label": {
+        "x": 616,
+        "y": 736,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "central-scott",
+      "name": "Central St & Scott Ave",
+      "x": 740,
+      "y": 340,
+      "lines": ["20"],
+      "label": {
+        "x": 712,
+        "y": 350,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "merchant-drive",
+      "name": "Merchant Dr",
+      "x": 540,
+      "y": 220,
+      "lines": ["20"],
+      "label": {
+        "x": 540,
+        "y": 190,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northwest-crossing",
+      "name": "Northwest Crossing",
+      "x": 300,
+      "y": 220,
+      "lines": ["20"],
+      "terminal": true,
+      "label": {
+        "x": 300,
+        "y": 190,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broadway-glenwood",
+      "name": "Broadway & Glenwood Ave",
+      "x": 820,
+      "y": 380,
+      "lines": ["22"],
+      "label": {
+        "x": 846,
+        "y": 388,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broadway-tazewell",
+      "name": "Broadway & Tazewell Pike",
+      "x": 820,
+      "y": 260,
+      "lines": ["22"],
+      "label": {
+        "x": 846,
+        "y": 268,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broadway-cedar",
+      "name": "Broadway & Cedar Lane",
+      "x": 820,
+      "y": 140,
+      "lines": ["22"],
+      "terminal": true,
+      "label": {
+        "x": 846,
+        "y": 148,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "magnolia-harrison",
+      "name": "Magnolia & Harrison",
+      "x": 980,
+      "y": 440,
+      "lines": ["31"],
+      "label": {
+        "x": 980,
+        "y": 470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "magnolia-beaman",
+      "name": "Magnolia & Beaman",
+      "x": 1140,
+      "y": 440,
+      "lines": ["31", "34"],
+      "label": {
+        "x": 1140,
+        "y": 404,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kirkwood-superstop",
+      "name": "Kirkwood Superstop",
+      "x": 1220,
+      "y": 440,
+      "lines": ["31", "34"],
+      "label": {
+        "x": 1220,
+        "y": 474,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "asheville-holston",
+      "name": "Asheville Hwy & Holston Dr",
+      "x": 1300,
+      "y": 440,
+      "lines": ["31", "34"],
+      "terminal": true,
+      "label": {
+        "x": 1320,
+        "y": 470,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chilhowee-walmart",
+      "name": "Walmart (Walker Blvd)",
+      "x": 1360,
+      "y": 240,
+      "lines": ["34"],
+      "terminal": true,
+      "label": {
+        "x": 1336,
+        "y": 230,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "burlington-wilson",
+      "name": "Wilson Ave & Chestnut St",
+      "x": 960,
+      "y": 540,
+      "lines": ["34"],
+      "label": {
+        "x": 960,
+        "y": 510,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chapman-moody",
+      "name": "Chapman Hwy & Moody Ave",
+      "x": 820,
+      "y": 720,
+      "lines": ["41"],
+      "label": {
+        "x": 794,
+        "y": 760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "chapman-redbud",
+      "name": "Chapman Hwy & Redbud Rd",
+      "x": 980,
+      "y": 820,
+      "lines": ["41"],
+      "label": {
+        "x": 980,
+        "y": 850,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-south",
+      "name": "Walmart (Chapman Hwy)",
+      "x": 1140,
+      "y": 820,
+      "lines": ["41"],
+      "terminal": true,
+      "label": {
+        "x": 1140,
+        "y": 790,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "11": [
+      "knoxville-station",
+      "fort-sanders",
+      "sutherland-concord",
+      "kingston-pike",
+      "walmart-west"
+    ],
+    "12": ["knoxville-station", "western-texas", "western-mckamey"],
+    "20": ["knoxville-station", "central-scott", "merchant-drive", "northwest-crossing"],
+    "22": ["knoxville-station", "broadway-glenwood", "broadway-tazewell", "broadway-cedar"],
+    "31": [
+      "knoxville-station",
+      "magnolia-harrison",
+      "magnolia-beaman",
+      "kirkwood-superstop",
+      "asheville-holston"
+    ],
+    "34": [
+      "knoxville-station",
+      "burlington-wilson",
+      "magnolia-beaman",
+      "kirkwood-superstop",
+      "asheville-holston",
+      "chilhowee-walmart"
+    ],
+    "41": ["knoxville-station", "chapman-moody", "chapman-redbud", "walmart-south"],
+    "42": ["knoxville-station", "fort-sanders", "ut-medical"]
+  },
+  "stationAliases": {
+    "id:7078629": "knoxville-station",
+    "id:7078653": "knoxville-station",
+    "id:7078659": "knoxville-station",
+    "id:7078660": "knoxville-station",
+    "id:7078675": "knoxville-station",
+    "id:7078681": "knoxville-station",
+    "id:7078685": "knoxville-station",
+    "id:7078692": "knoxville-station",
+    "id:7010420": "western-texas",
+    "id:7010421": "western-texas",
+    "id:9432800": "western-texas",
+    "id:12508695": "western-mckamey",
+    "id:9432684": "western-mckamey",
+    "id:7006712": "fort-sanders",
+    "id:7007214": "fort-sanders",
+    "id:7007216": "fort-sanders",
+    "id:7026901": "fort-sanders",
+    "id:7027165": "fort-sanders",
+    "id:9443163": "sutherland-concord",
+    "id:9443242": "sutherland-concord",
+    "id:7007865": "kingston-pike",
+    "id:7008902": "kingston-pike",
+    "id:7007884": "walmart-west",
+    "id:7026907": "ut-medical",
+    "id:7015089": "central-scott",
+    "id:7015885": "central-scott",
+    "id:10573110": "merchant-drive",
+    "id:10573201": "merchant-drive",
+    "id:12198992": "northwest-crossing",
+    "id:7015117": "northwest-crossing",
+    "id:7015118": "northwest-crossing",
+    "id:7016781": "broadway-glenwood",
+    "id:7017171": "broadway-glenwood",
+    "id:7017181": "broadway-tazewell",
+    "id:7017185": "broadway-cedar",
+    "id:7017186": "broadway-cedar",
+    "id:7018077": "broadway-cedar",
+    "id:7018078": "broadway-cedar",
+    "id:7022214": "magnolia-harrison",
+    "id:7022366": "magnolia-harrison",
+    "id:10553231": "magnolia-beaman",
+    "id:7022218": "magnolia-beaman",
+    "id:7022362": "magnolia-beaman",
+    "id:7024010": "magnolia-beaman",
+    "id:7022220": "kirkwood-superstop",
+    "id:7022360": "kirkwood-superstop",
+    "id:7022058": "asheville-holston",
+    "id:7022059": "asheville-holston",
+    "id:7022354": "asheville-holston",
+    "id:9354530": "asheville-holston",
+    "id:7018763": "chilhowee-walmart",
+    "id:7024640": "burlington-wilson",
+    "id:7024809": "burlington-wilson",
+    "id:7025193": "chapman-moody",
+    "id:7025970": "chapman-moody",
+    "id:7025975": "chapman-redbud",
+    "id:7026393": "chapman-redbud",
+    "id:7025981": "walmart-south",
+    "id:7025983": "walmart-south"
+  },
+  "badges": [
+    {
+      "line": "11",
+      "num": "11",
+      "x": 500,
+      "y": 674,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 420,
+      "y": 406,
+      "color": "#339900",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 420,
+      "y": 186,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 786,
+      "y": 190,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 1040,
+      "y": 406,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "34",
+      "num": "34",
+      "x": 1394,
+      "y": 310,
+      "color": "#002673",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "41",
+      "num": "41",
+      "x": 1040,
+      "y": 786,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "42",
+      "num": "42",
+      "x": 684,
+      "y": 716,
+      "color": "#339900",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 120,
+      "maxX": 1500,
+      "minY": 80,
+      "maxY": 900
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -84.061,
+    "refLonEast": -83.846,
+    "refXWest": 260,
+    "refXEast": 1360,
+    "refLatNorth": 36.034,
+    "refLatSouth": 35.911,
+    "refYNorth": 140,
+    "refYSouth": 820
+  },
+  "stationIndex": [
+    {
+      "id": "asheville-holston",
+      "schematicId": "asheville-holston",
+      "name": "Asheville Hwy & Holston Dr",
+      "lat": 36.004544,
+      "lon": -83.860476,
+      "lines": ["31", "34"],
+      "platformIds": ["7022058", "7022059", "7022354", "9354530"],
+      "departureRouteIds": ["5571", "5574"]
+    },
+    {
+      "id": "broadway-cedar",
+      "schematicId": "broadway-cedar",
+      "name": "Broadway & Cedar Lane",
+      "lat": 36.033025,
+      "lon": -83.930395,
+      "lines": ["22"],
+      "platformIds": ["7017185", "7017186", "7018077", "7018078"],
+      "departureRouteIds": ["5567"]
+    },
+    {
+      "id": "broadway-glenwood",
+      "schematicId": "broadway-glenwood",
+      "name": "Broadway & Glenwood Ave",
+      "lat": 35.986279,
+      "lon": -83.921523,
+      "lines": ["22"],
+      "platformIds": ["7016781", "7017171"],
+      "departureRouteIds": ["5567", "5569"]
+    },
+    {
+      "id": "7017181",
+      "schematicId": "broadway-tazewell",
+      "name": "Broadway & Tazewell Pike",
+      "lat": 36.023356,
+      "lon": -83.925569,
+      "lines": ["22"],
+      "platformIds": ["7017181"],
+      "departureRouteIds": ["5567"]
+    },
+    {
+      "id": "central-scott",
+      "schematicId": "central-scott",
+      "name": "Central St & Scott Ave",
+      "lat": 35.983196,
+      "lon": -83.931087,
+      "lines": ["20"],
+      "platformIds": ["7015089", "7015885"],
+      "departureRouteIds": ["5565"]
+    },
+    {
+      "id": "chapman-moody",
+      "schematicId": "chapman-moody",
+      "name": "Chapman Hwy & Moody Ave",
+      "lat": 35.935292,
+      "lon": -83.906261,
+      "lines": ["41"],
+      "platformIds": ["7025193", "7025970"],
+      "departureRouteIds": ["5575", "5576", "5579"]
+    },
+    {
+      "id": "chapman-redbud",
+      "schematicId": "chapman-redbud",
+      "name": "Chapman Hwy & Redbud Rd",
+      "lat": 35.925306,
+      "lon": -83.887708,
+      "lines": ["41"],
+      "platformIds": ["7025975", "7026393"],
+      "departureRouteIds": ["5576"]
+    },
+    {
+      "id": "fort-sanders",
+      "schematicId": "fort-sanders",
+      "name": "Fort Sanders",
+      "lat": 35.958137,
+      "lon": -83.928302,
+      "lines": ["11", "42"],
+      "platformIds": ["7006712", "7007214", "7007216", "7026901", "7027165"],
+      "departureRouteIds": ["5558", "5559", "5563", "5577", "6347"]
+    },
+    {
+      "id": "kingston-pike",
+      "schematicId": "kingston-pike",
+      "name": "Kingston Pike",
+      "lat": 35.932728,
+      "lon": -84.003836,
+      "lines": ["11"],
+      "platformIds": ["7007865", "7008902"],
+      "departureRouteIds": ["5559"]
+    },
+    {
+      "id": "kirkwood-superstop",
+      "schematicId": "kirkwood-superstop",
+      "name": "Kirkwood Superstop",
+      "lat": 35.997909,
+      "lon": -83.877499,
+      "lines": ["31", "34"],
+      "platformIds": ["7022220", "7022360"],
+      "departureRouteIds": ["5571", "5572", "5574"]
+    },
+    {
+      "id": "knoxville-station",
+      "schematicId": "knoxville-station",
+      "name": "Knoxville Station",
+      "lat": 35.965163,
+      "lon": -83.914118,
+      "lines": ["11", "12", "20", "22", "31", "34", "41", "42"],
+      "platformIds": [
+        "7078629",
+        "7078653",
+        "7078659",
+        "7078660",
+        "7078675",
+        "7078681",
+        "7078685",
+        "7078692"
+      ],
+      "departureRouteIds": ["5559", "5560", "5563", "5565", "5567", "5571", "5574", "5576", "5577"]
+    },
+    {
+      "id": "magnolia-beaman",
+      "schematicId": "magnolia-beaman",
+      "name": "Magnolia & Beaman",
+      "lat": 35.994126,
+      "lon": -83.88295,
+      "lines": ["31", "34"],
+      "platformIds": ["10553231", "7022218", "7022362", "7024010"],
+      "departureRouteIds": ["5571", "5574"]
+    },
+    {
+      "id": "magnolia-harrison",
+      "schematicId": "magnolia-harrison",
+      "name": "Magnolia & Harrison",
+      "lat": 35.988062,
+      "lon": -83.892454,
+      "lines": ["31"],
+      "platformIds": ["7022214", "7022366"],
+      "departureRouteIds": ["5571"]
+    },
+    {
+      "id": "merchant-drive",
+      "schematicId": "merchant-drive",
+      "name": "Merchant Dr",
+      "lat": 36.007823,
+      "lon": -83.976601,
+      "lines": ["20"],
+      "platformIds": ["10573110", "10573201"],
+      "departureRouteIds": ["5565"]
+    },
+    {
+      "id": "northwest-crossing",
+      "schematicId": "northwest-crossing",
+      "name": "Northwest Crossing",
+      "lat": 36.00694006183689,
+      "lon": -84.02648083372048,
+      "lines": ["20"],
+      "platformIds": ["12198992", "7015117", "7015118"],
+      "departureRouteIds": ["5565"]
+    },
+    {
+      "id": "sutherland-concord",
+      "schematicId": "sutherland-concord",
+      "name": "Sutherland Ave & Concord St",
+      "lat": 35.954677,
+      "lon": -83.948174,
+      "lines": ["11"],
+      "platformIds": ["9443163", "9443242"],
+      "departureRouteIds": ["5559", "5563"]
+    },
+    {
+      "id": "7026907",
+      "schematicId": "ut-medical",
+      "name": "UT Medical Center",
+      "lat": 35.939537,
+      "lon": -83.943142,
+      "lines": ["42"],
+      "platformIds": ["7026907"],
+      "departureRouteIds": ["5577"]
+    },
+    {
+      "id": "walmart-south",
+      "schematicId": "walmart-south",
+      "name": "Walmart (Chapman Hwy)",
+      "lat": 35.909005,
+      "lon": -83.847918,
+      "lines": ["41"],
+      "platformIds": ["7025981", "7025983"],
+      "departureRouteIds": ["5576"]
+    },
+    {
+      "id": "7007884",
+      "schematicId": "walmart-west",
+      "name": "Walmart (Walbrook Dr)",
+      "lat": 35.925264,
+      "lon": -84.061414,
+      "lines": ["11"],
+      "platformIds": ["7007884"],
+      "departureRouteIds": ["5559", "5562"]
+    },
+    {
+      "id": "7018763",
+      "schematicId": "chilhowee-walmart",
+      "name": "Walmart (Walker Blvd)",
+      "lat": 36.030412,
+      "lon": -83.8677,
+      "lines": ["34"],
+      "platformIds": ["7018763"],
+      "departureRouteIds": ["5568", "5574", "6347"]
+    },
+    {
+      "id": "western-mckamey",
+      "schematicId": "western-mckamey",
+      "name": "Western Ave & McKamey Rd",
+      "lat": 35.975079,
+      "lon": -84.008578,
+      "lines": ["12"],
+      "platformIds": ["12508695", "9432684"],
+      "departureRouteIds": ["5560"]
+    },
+    {
+      "id": "western-texas",
+      "schematicId": "western-texas",
+      "name": "Western Ave & Texas Ave",
+      "lat": 35.965959,
+      "lon": -83.943323,
+      "lines": ["12"],
+      "platformIds": ["7010420", "7010421", "9432800"],
+      "departureRouteIds": ["5560", "6347"]
+    },
+    {
+      "id": "burlington-wilson",
+      "schematicId": "burlington-wilson",
+      "name": "Wilson Ave & Chestnut St",
+      "lat": 35.981718,
+      "lon": -83.891654,
+      "lines": ["34"],
+      "platformIds": ["7024640", "7024809"],
+      "departureRouteIds": ["5574"]
+    }
+  ]
+}
