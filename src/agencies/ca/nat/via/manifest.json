@@ -2356,9 +2356,7 @@
     "lat": 43.64481,
     "lon": -79.38032
   },
-  "modes": [
-    "rail"
-  ],
+  "modes": ["rail"],
   "proximity": {
     "radiusMeters": 1500,
     "bucketMeters": 75
@@ -2407,19 +2405,7 @@
     }
   ],
   "alertInterpretation": {
-    "lineIds": [
-      "QW",
-      "OT",
-      "TS",
-      "ML",
-      "CA",
-      "OC",
-      "MS",
-      "MJ",
-      "WC",
-      "SK",
-      "SW"
-    ],
+    "lineIds": ["QW", "OT", "TS", "ML", "CA", "OC", "MS", "MJ", "WC", "SK", "SW"],
     "routeLineMap": {
       "119-93": "QW",
       "226-119": "QW",
@@ -3264,10 +3250,5 @@
       }
     ]
   },
-  "popularSurfaceRoutes": [
-    "226-119",
-    "617-119",
-    "8-119",
-    "226-620"
-  ]
+  "popularSurfaceRoutes": ["226-119", "617-119", "8-119", "226-620"]
 }

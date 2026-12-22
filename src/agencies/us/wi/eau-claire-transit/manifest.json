@@ -36,23 +36,13 @@
       "lon": -91.497459
     }
   ],
-  "popularSurfaceRoutes": [
-    "9",
-    "19",
-    "8",
-    "18",
-    "2",
-    "1",
-    "17"
-  ],
+  "popularSurfaceRoutes": ["9", "19", "8", "18", "2", "1", "17"],
   "routeShortNames": {
     "AM": "DRC Express",
     "PM": "DRC Express",
     "E10/PM": "Knight"
   },
-  "modes": [
-    "bus"
-  ],
+  "modes": ["bus"],
   "stationService": {
     "routeType": "bus"
   },
@@ -71,13 +61,7 @@
         "cacheFileName": "eau-claire-transit-gtfs.zip"
       }
     ],
-    "excludedRouteIds": [
-      "42",
-      "67",
-      "PoolA",
-      "PoolB",
-      "WINTERIM"
-    ],
+    "excludedRouteIds": ["42", "67", "PoolA", "PoolB", "WINTERIM"],
     "defaultColor": "#005BAB",
     "defaultTextColor": "#FFFFFF"
   },
@@ -644,9 +628,7 @@
       {
         "priority": 500,
         "match": {
-          "titleIncludes": [
-            "fare change"
-          ]
+          "titleIncludes": ["fare change"]
         },
         "result": {
           "kind": "information",
@@ -660,66 +642,26 @@
       "type": "web",
       "url": "https://www.eauclairewi.gov/682/Transit",
       "parser": "heading-service-notices",
-      "noticeSections": [
-        "Route Change",
-        "Fare Change"
-      ],
+      "noticeSections": ["Route Change", "Fare Change"],
       "routeNames": {
-        "1": [
-          "Route 1"
-        ],
-        "2": [
-          "Route 2"
-        ],
-        "3": [
-          "Route 3"
-        ],
-        "4": [
-          "Route 4"
-        ],
-        "5": [
-          "Route 5"
-        ],
-        "6": [
-          "Route 6"
-        ],
-        "7": [
-          "Route 7"
-        ],
-        "8": [
-          "Route 8"
-        ],
-        "9": [
-          "Route 9"
-        ],
-        "12": [
-          "Route 12"
-        ],
-        "15": [
-          "Route 15"
-        ],
-        "17": [
-          "Route 17"
-        ],
-        "18": [
-          "Route 18"
-        ],
-        "19": [
-          "Route 19"
-        ],
-        "20": [
-          "Route 20"
-        ],
-        "21": [
-          "Route 21"
-        ],
-        "25": [
-          "Route 25"
-        ],
-        "3/4": [
-          "Route 3/4",
-          "Route 3 / 4"
-        ]
+        "1": ["Route 1"],
+        "2": ["Route 2"],
+        "3": ["Route 3"],
+        "4": ["Route 4"],
+        "5": ["Route 5"],
+        "6": ["Route 6"],
+        "7": ["Route 7"],
+        "8": ["Route 8"],
+        "9": ["Route 9"],
+        "12": ["Route 12"],
+        "15": ["Route 15"],
+        "17": ["Route 17"],
+        "18": ["Route 18"],
+        "19": ["Route 19"],
+        "20": ["Route 20"],
+        "21": ["Route 21"],
+        "25": ["Route 25"],
+        "3/4": ["Route 3/4", "Route 3 / 4"]
       },
       "coverage": "partial"
     }

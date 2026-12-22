@@ -323,9 +323,7 @@
       "maxLon": -124.989808
     }
   ],
-  "modes": [
-    "ferry"
-  ],
+  "modes": ["ferry"],
   "stationService": {
     "routeType": "ferry"
   },
@@ -367,13 +365,7 @@
     "lat": 48.95,
     "lon": -123.5
   },
-  "popularSurfaceRoutes": [
-    "12443",
-    "12444",
-    "12394",
-    "12393",
-    "12422"
-  ],
+  "popularSurfaceRoutes": ["12443", "12444", "12394", "12393", "12422"],
   "alertInterpretation": {
     "lineIds": [
       "12443",
@@ -1162,110 +1154,29 @@
       "parser": "route-notice-index",
       "language": "en",
       "routeNames": {
-        "12393": [
-          "TSA-DUK",
-          "DUK-TSA"
-        ],
-        "12394": [
-          "HSB-LNG",
-          "LNG-HSB"
-        ],
-        "12395": [
-          "ERL-SLT",
-          "SLT-ERL"
-        ],
-        "12396": [
-          "CMX-PWR",
-          "PWR-CMX"
-        ],
-        "12397": [
-          "PWR-TEX",
-          "TEX-PWR"
-        ],
-        "12400": [
-          "HSB-BOW",
-          "BOW-HSB"
-        ],
-        "12401": [
-          "GAM-KTS-LNG",
-          "LNG-GAM-KTS"
-        ],
-        "12402": [
-          "BTW-MIL",
-          "MIL-BTW"
-        ],
-        "12405": [
-          "CHE-THT-KPR",
-          "CHM-THT-KPR",
-          "CHM-THT",
-          "CHM-PEN"
-        ],
-        "12422": [
-          "TSA-SGI",
-          "SGI-TSA",
-          "SWB-SGI",
-          "SGI-SWB"
-        ],
-        "12425": [
-          "NAH-GAB",
-          "GAB-NAH"
-        ],
-        "12426": [
-          "CFT-VSE",
-          "VSE-CFT",
-          "CFT-VES",
-          "VES-CFT"
-        ],
-        "12427": [
-          "SWB-FUL",
-          "FUL-SWB"
-        ],
-        "12428": [
-          "BKY-DNM",
-          "DNM-BKY"
-        ],
-        "12429": [
-          "DNE-HRN",
-          "HRN-DNE"
-        ],
-        "12430": [
-          "CAM-QDR",
-          "QDR-CAM"
-        ],
-        "12431": [
-          "HRB-COR",
-          "COR-HRB",
-          "QDR-COR"
-        ],
-        "12432": [
-          "MCN-ALR-SOI",
-          "PMN-ALR-SOI",
-          "MCN-ALR",
-          "MCN-SOI",
-          "ALR-SOI"
-        ],
-        "12434": [
-          "PPH-PPR",
-          "PPR-PPH"
-        ],
-        "12441": [
-          "PPR-PSK",
-          "PSK-PPR"
-        ],
-        "12442": [
-          "ALF-PSK",
-          "PSK-ALF"
-        ],
-        "12443": [
-          "TSA-SWB",
-          "SWB-TSA"
-        ],
-        "12444": [
-          "HSB-DEP",
-          "DEP-HSB",
-          "HSB-NAN",
-          "NAN-HSB"
-        ]
+        "12393": ["TSA-DUK", "DUK-TSA"],
+        "12394": ["HSB-LNG", "LNG-HSB"],
+        "12395": ["ERL-SLT", "SLT-ERL"],
+        "12396": ["CMX-PWR", "PWR-CMX"],
+        "12397": ["PWR-TEX", "TEX-PWR"],
+        "12400": ["HSB-BOW", "BOW-HSB"],
+        "12401": ["GAM-KTS-LNG", "LNG-GAM-KTS"],
+        "12402": ["BTW-MIL", "MIL-BTW"],
+        "12405": ["CHE-THT-KPR", "CHM-THT-KPR", "CHM-THT", "CHM-PEN"],
+        "12422": ["TSA-SGI", "SGI-TSA", "SWB-SGI", "SGI-SWB"],
+        "12425": ["NAH-GAB", "GAB-NAH"],
+        "12426": ["CFT-VSE", "VSE-CFT", "CFT-VES", "VES-CFT"],
+        "12427": ["SWB-FUL", "FUL-SWB"],
+        "12428": ["BKY-DNM", "DNM-BKY"],
+        "12429": ["DNE-HRN", "HRN-DNE"],
+        "12430": ["CAM-QDR", "QDR-CAM"],
+        "12431": ["HRB-COR", "COR-HRB", "QDR-COR"],
+        "12432": ["MCN-ALR-SOI", "PMN-ALR-SOI", "MCN-ALR", "MCN-SOI", "ALR-SOI"],
+        "12434": ["PPH-PPR", "PPR-PPH"],
+        "12441": ["PPR-PSK", "PSK-PPR"],
+        "12442": ["ALF-PSK", "PSK-ALF"],
+        "12443": ["TSA-SWB", "SWB-TSA"],
+        "12444": ["HSB-DEP", "DEP-HSB", "HSB-NAN", "NAN-HSB"]
       }
     }
   ]

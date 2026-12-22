@@ -778,9 +778,7 @@
     "lat": 43.644153,
     "lon": -79.377473
   },
-  "modes": [
-    "bus"
-  ],
+  "modes": ["bus"],
   "proximity": {
     "radiusMeters": 1500,
     "bucketMeters": 75
@@ -916,19 +914,7 @@
             "9b6b4ac2-3ecb-11ea-8017-02437075395e",
             "0e880928-b37e-44ed-828b-039512e66259"
           ],
-          "cityRegions": [
-            "AB",
-            "BC",
-            "MB",
-            "NB",
-            "NL",
-            "NS",
-            "ON",
-            "PE",
-            "PQ",
-            "QC",
-            "SK"
-          ],
+          "cityRegions": ["AB", "BC", "MB", "NB", "NL", "NS", "ON", "PE", "PQ", "QC", "SK"],
           "timeZone": "America/Toronto"
         }
       }
@@ -956,19 +942,7 @@
           "9b6b4ac2-3ecb-11ea-8017-02437075395e",
           "0e880928-b37e-44ed-828b-039512e66259"
         ],
-        "cityRegions": [
-          "AB",
-          "BC",
-          "MB",
-          "NB",
-          "NL",
-          "NS",
-          "ON",
-          "PE",
-          "PQ",
-          "QC",
-          "SK"
-        ],
+        "cityRegions": ["AB", "BC", "MB", "NB", "NL", "NS", "ON", "PE", "PQ", "QC", "SK"],
         "lookbackHours": 12,
         "lookaheadHours": 6,
         "directions": {
@@ -1184,10 +1158,5 @@
       }
     ]
   },
-  "popularSurfaceRoutes": [
-    "2700",
-    "2702",
-    "2704",
-    "2720"
-  ]
+  "popularSurfaceRoutes": ["2700", "2702", "2704", "2720"]
 }

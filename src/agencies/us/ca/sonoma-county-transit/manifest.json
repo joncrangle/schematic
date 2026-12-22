@@ -113,6 +113,7 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": [
       "10",
       "10T",

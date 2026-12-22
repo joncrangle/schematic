@@ -25,9 +25,7 @@
       "maxLon": -79.37
     }
   ],
-  "modes": [
-    "bus"
-  ],
+  "modes": ["bus"],
   "stationService": {
     "routeType": "bus"
   },
@@ -281,14 +279,7 @@
     }
   ],
   "alertInterpretation": {
-    "lineIds": [
-      "1",
-      "2",
-      "3",
-      "4",
-      "7",
-      "8"
-    ],
+    "lineIds": ["1", "2", "3", "4", "7", "8"],
     "routeLineMap": {
       "North": "1",
       "Laclie": "2",
@@ -301,10 +292,7 @@
       {
         "priority": 100,
         "match": {
-          "textIncludes": [
-            "platform has been moved",
-            "not be going down"
-          ]
+          "textIncludes": ["platform has been moved", "not be going down"]
         },
         "result": {
           "kind": "delay",
@@ -314,9 +302,7 @@
       {
         "priority": 90,
         "match": {
-          "titleIncludes": [
-            "Laclie route transit detour"
-          ]
+          "titleIncludes": ["Laclie route transit detour"]
         },
         "result": {
           "kind": "delay",
@@ -326,19 +312,10 @@
       }
     ],
     "routeNames": {
-      "2": [
-        "Laclie"
-      ]
+      "2": ["Laclie"]
     }
   },
-  "popularSurfaceRoutes": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "7",
-    "8"
-  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "7", "8"],
   "routeShortNames": {
     "1": "1",
     "2": "2",

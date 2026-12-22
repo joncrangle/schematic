@@ -3124,9 +3124,7 @@
     "lat": 40.750327,
     "lon": -73.994459
   },
-  "modes": [
-    "rail"
-  ],
+  "modes": ["rail"],
   "proximity": {
     "radiusMeters": 1500,
     "bucketMeters": 75
@@ -3216,155 +3214,62 @@
       "parser": "route-station-advisories",
       "language": "en",
       "routeNames": {
-        "51": [
-          "Southwest Chief"
-        ],
-        "54": [
-          "Hiawatha Service"
-        ],
-        "55": [
-          "Pere Marquette"
-        ],
-        "56": [
-          "Illini"
-        ],
-        "58": [
-          "Cardinal"
-        ],
-        "60": [
-          "Amtrak Cascades",
-          "Cascades"
-        ],
-        "61": [
-          "Downeaster"
-        ],
-        "63": [
-          "Saluki"
-        ],
-        "64": [
-          "Pennsylvanian"
-        ],
-        "68": [
-          "Maple Leaf"
-        ],
-        "69": [
-          "Palmetto"
-        ],
-        "72": [
-          "Carl Sandburg"
-        ],
-        "75": [
-          "Empire Builder"
-        ],
-        "77": [
-          "Auto Train"
-        ],
-        "78": [
-          "Pacific Surfliner"
-        ],
-        "79": [
-          "Piedmont"
-        ],
-        "80": [
-          "Wolverine"
-        ],
-        "81": [
-          "Lake Shore Limited"
-        ],
-        "84": [
-          "Capitol Corridor"
-        ],
-        "85": [
-          "Carolinian"
-        ],
-        "86": [
-          "Heartland Flyer"
-        ],
-        "87": [
-          "Texas Eagle"
-        ],
-        "88": [
-          "Northeast Regional"
-        ],
-        "90": [
-          "Vermonter"
-        ],
-        "94": [
-          "Keystone Service"
-        ],
-        "95": [
-          "Adirondack"
-        ],
-        "96": [
-          "California Zephyr"
-        ],
-        "36921": [
-          "Empire Service"
-        ],
-        "36923": [
-          "Crescent"
-        ],
-        "36924": [
-          "Coast Starlight"
-        ],
+        "51": ["Southwest Chief"],
+        "54": ["Hiawatha Service"],
+        "55": ["Pere Marquette"],
+        "56": ["Illini"],
+        "58": ["Cardinal"],
+        "60": ["Amtrak Cascades", "Cascades"],
+        "61": ["Downeaster"],
+        "63": ["Saluki"],
+        "64": ["Pennsylvanian"],
+        "68": ["Maple Leaf"],
+        "69": ["Palmetto"],
+        "72": ["Carl Sandburg"],
+        "75": ["Empire Builder"],
+        "77": ["Auto Train"],
+        "78": ["Pacific Surfliner"],
+        "79": ["Piedmont"],
+        "80": ["Wolverine"],
+        "81": ["Lake Shore Limited"],
+        "84": ["Capitol Corridor"],
+        "85": ["Carolinian"],
+        "86": ["Heartland Flyer"],
+        "87": ["Texas Eagle"],
+        "88": ["Northeast Regional"],
+        "90": ["Vermonter"],
+        "94": ["Keystone Service"],
+        "95": ["Adirondack"],
+        "96": ["California Zephyr"],
+        "36921": ["Empire Service"],
+        "36923": ["Crescent"],
+        "36924": ["Coast Starlight"],
         "36926": [
           "Lincoln Service Missouri River Runner",
           "Lincoln Service",
           "Missouri River Runner"
         ],
-        "36930": [
-          "Sunset Limited"
-        ],
-        "36948": [
-          "Missouri River Runner"
-        ],
-        "36949": [
-          "Ethan Allen Express"
-        ],
-        "40751": [
-          "Acela"
-        ],
-        "41042": [
-          "Amtrak Hartford Line",
-          "Hartford Line"
-        ],
-        "41044": [
-          "Valley Flyer"
-        ],
-        "42946": [
-          "City of New Orleans"
-        ],
-        "42947": [
-          "Silver Meteor"
-        ],
-        "42951": [
-          "Lincoln Service"
-        ],
-        "42956": [
-          "Blue Water"
-        ],
-        "42957": [
-          "Illinois Zephyr"
-        ],
-        "42991": [
-          "Borealis"
-        ],
-        "42994": [
-          "Floridian"
-        ],
-        "42996": [
-          "Amtrak Mardi Gras Service",
-          "Mardi Gras Service"
-        ]
+        "36930": ["Sunset Limited"],
+        "36948": ["Missouri River Runner"],
+        "36949": ["Ethan Allen Express"],
+        "40751": ["Acela"],
+        "41042": ["Amtrak Hartford Line", "Hartford Line"],
+        "41044": ["Valley Flyer"],
+        "42946": ["City of New Orleans"],
+        "42947": ["Silver Meteor"],
+        "42951": ["Lincoln Service"],
+        "42956": ["Blue Water"],
+        "42957": ["Illinois Zephyr"],
+        "42991": ["Borealis"],
+        "42994": ["Floridian"],
+        "42996": ["Amtrak Mardi Gras Service", "Mardi Gras Service"]
       }
     }
   ],
   "staticTopology": {
     "source": "seed",
     "routeIdField": "id",
-    "sourceAgencyIds": [
-      "51"
-    ],
+    "sourceAgencyIds": ["51"],
     "feeds": [
       {
         "name": "Amtrak GTFS",
@@ -8885,10 +8790,5 @@
       }
     ]
   },
-  "popularSurfaceRoutes": [
-    "88",
-    "40751",
-    "78",
-    "84"
-  ]
+  "popularSurfaceRoutes": ["88", "40751", "78", "84"]
 }
