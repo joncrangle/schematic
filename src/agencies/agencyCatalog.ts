@@ -58,6 +58,8 @@ import montebelloBusLinesManifestRaw from "./us/ca/montebello-bus-lines/manifest
 import montebelloBusLinesSchematicRaw from "./us/ca/montebello-bus-lines/schematic.json";
 import norwalkTransitSystemCaManifestRaw from "./us/ca/norwalk-transit-system-ca/manifest.json";
 import norwalkTransitSystemCaSchematicRaw from "./us/ca/norwalk-transit-system-ca/schematic.json";
+import kauaiBusManifestRaw from "./us/hi/kauai-bus/manifest.json";
+import kauaiBusSchematicRaw from "./us/hi/kauai-bus/schematic.json";
 import palmettoBreezeManifestRaw from "./us/sc/palmetto-breeze/manifest.json";
 import palmettoBreezeSchematicRaw from "./us/sc/palmetto-breeze/schematic.json";
 import cartaManifestRaw from "./us/sc/carta/manifest.json";
@@ -892,4 +894,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(mauiBusManifestRaw, mauiBusSchematicRaw),
   lazyDefinition(montebelloBusLinesManifestRaw, montebelloBusLinesSchematicRaw),
   lazyDefinition(norwalkTransitSystemCaManifestRaw, norwalkTransitSystemCaSchematicRaw),
+  lazyDefinition(kauaiBusManifestRaw, kauaiBusSchematicRaw),
 ];
