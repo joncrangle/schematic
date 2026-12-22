@@ -181,6 +181,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                     agencyId: manifest.id,
                     fetch: ctx.fetch,
                     now: ctx.now,
+                    getSecret: ctx.getSecret,
                     source: staticTopology.source ?? "nextbus",
                     nextbusSlug: staticTopology.agencySlug,
                     routeInterpretation: manifest.routeInterpretation,

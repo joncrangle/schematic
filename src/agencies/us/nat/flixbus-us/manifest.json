@@ -3979,7 +3979,12 @@
     "feeds": [
       {
         "name": "FlixBus station boards",
-        "url": "https://global.api.flixbus.com/gis/v2/timetable/{station}/{board}?from={from}&to={to}&apiKey=7781b8fa-07cf-4ab7-8b62-1f3178523ba0",
+        "url": "https://global.api.flixbus.com/gis/v2/timetable/{station}/{board}?from={from}&to={to}",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "apiKey",
+          "secretName": "FEED_FLIXBUS_API_KEY"
+        },
         "cacheFileName": "flixbus-us-boards.zip",
         "stationTimetables": {
           "stations": [
@@ -4056,7 +4061,12 @@
     "feeds": [
       {
         "kind": "station_timetables",
-        "url": "https://global.api.flixbus.com/gis/v2/timetable/{station}/{board}?from={from}&to={to}&apiKey=7781b8fa-07cf-4ab7-8b62-1f3178523ba0",
+        "url": "https://global.api.flixbus.com/gis/v2/timetable/{station}/{board}?from={from}&to={to}",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "apiKey",
+          "secretName": "FEED_FLIXBUS_API_KEY"
+        },
         "format": "json",
         "pollIntervalSeconds": 60,
         "stations": [

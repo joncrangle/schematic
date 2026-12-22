@@ -126,6 +126,9 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
   for (const [index, feed] of (provider.realtime?.feeds ?? []).entries()) {
     checkAuthSecret(feed.auth, `realtime.feeds[${index}].auth.secretName`);
   }
+  for (const [index, feed] of (provider.staticTopology.feeds ?? []).entries()) {
+    checkAuthSecret(feed.auth, `staticTopology.feeds[${index}].auth.secretName`);
+  }
   for (const [index, source] of (provider.alerts ?? []).entries()) {
     if (source.baseUrlSecretName && !isFeedSecretName(source.baseUrlSecretName)) {
       record(

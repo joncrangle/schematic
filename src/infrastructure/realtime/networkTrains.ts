@@ -32,6 +32,11 @@ export interface NetworkTrainProtocol {
   readonly prepare?: (bytes: Uint8Array) => Promise<Uint8Array>;
   /** Several requests per refresh, stored as one JSON array; any failure fails the refresh. */
   readonly requestUrls?: (now: number) => readonly string[];
+  /**
+   * The feed's credential names the app, not a rider, so every caller gets the same
+   * document and isolates can share it at the edge. The credential is never part of it.
+   */
+  readonly isPublicDocument?: true;
   /** Station card row label; trains default to their number. */
   readonly routeType?: "rail" | "bus";
   readonly label?: (arrival: ArrivalPrediction) => string;
@@ -70,14 +75,15 @@ function documentSource(options: SourceOptions) {
   if (!cache) {
     const ttlMs = (feed.pollIntervalSeconds ?? 300) * 1000;
     // Public documents can be shared across isolates at a Cloudflare edge.
-    // Authenticated feeds stay private to this process.
-    const edge = feed.auth
-      ? undefined
-      : (
-          globalThis as typeof globalThis & {
-            caches?: CacheStorage & { default?: Pick<Cache, "match" | "put"> };
-          }
-        ).caches?.default;
+    // Authenticated feeds stay private to this process unless their document is public.
+    const edge =
+      feed.auth && !protocol.isPublicDocument
+        ? undefined
+        : (
+            globalThis as typeof globalThis & {
+              caches?: CacheStorage & { default?: Pick<Cache, "match" | "put"> };
+            }
+          ).caches?.default;
     const edgeUrl = new URL("https://schematic-edge-cache.invalid/network-trains");
     edgeUrl.searchParams.set("agency", agencyId);
     edgeUrl.searchParams.set("url", feed.url);

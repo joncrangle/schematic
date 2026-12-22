@@ -144,6 +144,7 @@ workflow files, not these settings.
 | Secret | `TOPOLOGY_WRANGLER_CONFIG` | The plain JSON configuration above, with the existing transit database's name and UUID substituted. The asset job also uses it for station data |
 | Secret | `DEPLOY_WRANGLER_CONFIG` | Asset job: your whole private `wrangler.jsonc`, as used by `bun run deploy`. Update it whenever that file changes |
 | Secret | `GH_DEPLOY_KEY` | Asset job: the private half of an ed25519 SSH deploy key with write access to the GitHub repository |
+| Secret | `FEED_FLIXBUS_API_KEY` | Asset job: the key in [`.env.example`](../../.env.example), to rebuild both FlixBus schedules. Without it they are reported as failed feeds and keep their stored data |
 | Secret | `PUSH_TOKEN_FORGEJO` | Optional: a `write:repository` token, only if the automatic job token cannot push to Forgejo `main` |
 
 The workflow strips whitespace and surrounding quotes from both Cloudflare secrets, then requires the account ID to be 32 lowercase hex characters.

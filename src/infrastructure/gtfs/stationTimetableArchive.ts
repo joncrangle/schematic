@@ -9,6 +9,7 @@ import {
   type TimetableCall,
   type TimetableRide,
 } from "~/infrastructure/realtime/stationTimetables/stationTimetablesProtocol";
+import { applyFeedAuthRequest } from "~/infrastructure/realtime/feedAuth";
 import { processArchiveCsv, readGtfsArchive } from "./archive";
 import { writeStoredArchive } from "./archiveWriter";
 
@@ -114,6 +115,7 @@ export async function buildStationTimetableArchive(options: {
   readonly feed: BoardFeed;
   readonly fetch: typeof fetch;
   readonly now: number;
+  readonly getSecret?: (name: string) => string | undefined;
 }): Promise<Uint8Array> {
   const { feed } = options;
   const source = feed.stationTimetables;
@@ -126,10 +128,11 @@ export async function buildStationTimetableArchive(options: {
   );
   const boards: unknown[] = [];
   for (const url of urls) {
-    const response = await options.fetch(url, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(30_000),
+    const request = await applyFeedAuthRequest(url, feed.auth, {
+      getSecret: options.getSecret,
+      init: { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(30_000) },
     });
+    const response = await options.fetch(request.url, request.init);
     if (!response.ok) throw new Error(`HTTP ${response.status} fetching station board`);
     boards.push(await response.json());
   }
