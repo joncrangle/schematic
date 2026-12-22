@@ -1,0 +1,754 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1080,
+  "lines": [
+    {
+      "id": "BLU",
+      "name": "Blue Route",
+      "color": "#0A1BFF",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "name": "Brown Route",
+      "color": "#8C564B",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 340
+        },
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 800,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "GRN",
+      "name": "Green Route",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 1000,
+          "y": 320
+        },
+        {
+          "x": 1000,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "ORG",
+      "name": "Orange Route",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 1040,
+          "y": 760
+        },
+        {
+          "x": 1040,
+          "y": 800
+        },
+        {
+          "x": 960,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "PUR",
+      "name": "Purple Route",
+      "color": "#62269E",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 660
+        },
+        {
+          "x": 860,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "RED",
+      "name": "Red Route",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 260,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "YEL",
+      "name": "Yellow Route",
+      "color": "#FFDD00",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 440,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "CCX",
+      "name": "CCX Express",
+      "color": "#636363",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 620
+        },
+        {
+          "x": 700,
+          "y": 660
+        },
+        {
+          "x": 480,
+          "y": 880
+        },
+        {
+          "x": 380,
+          "y": 980
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "rider-transit-center",
+      "name": "Rider Transit Center",
+      "x": 800,
+      "y": 520,
+      "lines": ["BLU", "BRN", "GRN", "ORG", "PUR", "RED", "YEL", "CCX"],
+      "terminal": true,
+      "label": {
+        "x": 828,
+        "y": 526,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rt29-dale-earnhardt",
+      "name": "Rt 29 & Dale Earnhardt Blvd",
+      "x": 800,
+      "y": 400,
+      "lines": ["BLU"],
+      "label": {
+        "x": 776,
+        "y": 404,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kannapolis-train-station",
+      "name": "Kannapolis Train Station",
+      "x": 800,
+      "y": 260,
+      "lines": ["BLU", "BRN"],
+      "terminal": true,
+      "label": {
+        "x": 824,
+        "y": 252,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airport-highland",
+      "name": "Airport Rd & Highland Ave",
+      "x": 800,
+      "y": 140,
+      "lines": ["BLU"],
+      "terminal": true,
+      "label": {
+        "x": 824,
+        "y": 144,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oakwood-rogers-lake",
+      "name": "Oakwood Ave & Rogers Lake Rd",
+      "x": 520,
+      "y": 380,
+      "lines": ["BRN"],
+      "label": {
+        "x": 496,
+        "y": 384,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "northlite-walmart",
+      "name": "Northlite Walmart",
+      "x": 900,
+      "y": 420,
+      "lines": ["GRN"],
+      "label": {
+        "x": 924,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brantley-pearl",
+      "name": "Brantley Rd & Pearl Ave",
+      "x": 1000,
+      "y": 240,
+      "lines": ["GRN"],
+      "terminal": true,
+      "label": {
+        "x": 1024,
+        "y": 226,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "church-winecoff",
+      "name": "Church St & Winecoff Ave",
+      "x": 900,
+      "y": 620,
+      "lines": ["ORG"],
+      "label": {
+        "x": 924,
+        "y": 624,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mccachern-blvd",
+      "name": "McCachern Blvd",
+      "x": 1040,
+      "y": 760,
+      "lines": ["ORG"],
+      "label": {
+        "x": 1064,
+        "y": 764,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilshire-old-charlotte",
+      "name": "Wilshire Ave & Old Charlotte Rd",
+      "x": 960,
+      "y": 880,
+      "lines": ["ORG"],
+      "terminal": true,
+      "label": {
+        "x": 984,
+        "y": 892,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kerr-academy",
+      "name": "Kerr St & Academy Ave",
+      "x": 860,
+      "y": 720,
+      "lines": ["PUR"],
+      "label": {
+        "x": 836,
+        "y": 724,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "concord-commons",
+      "name": "Concord Commons & Walmart",
+      "x": 800,
+      "y": 780,
+      "lines": ["PUR"],
+      "terminal": true,
+      "label": {
+        "x": 800,
+        "y": 816,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "village-big-lots",
+      "name": "The Village",
+      "x": 700,
+      "y": 640,
+      "lines": ["CCX"],
+      "label": {
+        "x": 676,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "speedway",
+      "name": "Charlotte Motor Speedway",
+      "x": 480,
+      "y": 880,
+      "lines": ["CCX"],
+      "label": {
+        "x": 504,
+        "y": 892,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jw-clay",
+      "name": "JW Clay LYNX Station",
+      "x": 380,
+      "y": 980,
+      "lines": ["CCX"],
+      "terminal": true,
+      "label": {
+        "x": 404,
+        "y": 996,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rccc",
+      "name": "RCCC",
+      "x": 600,
+      "y": 520,
+      "lines": ["RED", "YEL"],
+      "label": {
+        "x": 600,
+        "y": 496,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "thunder-walmart",
+      "name": "Thunder Rd Walmart",
+      "x": 400,
+      "y": 720,
+      "lines": ["RED"],
+      "label": {
+        "x": 424,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "concord-mills",
+      "name": "Concord Mills AMC Theaters",
+      "x": 260,
+      "y": 720,
+      "lines": ["RED"],
+      "terminal": true,
+      "label": {
+        "x": 260,
+        "y": 686,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "afton-ridge",
+      "name": "Afton Ridge Target",
+      "x": 440,
+      "y": 520,
+      "lines": ["YEL"],
+      "terminal": true,
+      "label": {
+        "x": 416,
+        "y": 526,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "BLU": [
+      "rider-transit-center",
+      "rt29-dale-earnhardt",
+      "kannapolis-train-station",
+      "airport-highland"
+    ],
+    "BRN": ["rider-transit-center", "oakwood-rogers-lake", "kannapolis-train-station"],
+    "GRN": ["rider-transit-center", "northlite-walmart", "brantley-pearl"],
+    "ORG": ["rider-transit-center", "church-winecoff", "mccachern-blvd", "wilshire-old-charlotte"],
+    "PUR": ["rider-transit-center", "kerr-academy", "concord-commons"],
+    "RED": ["rider-transit-center", "rccc", "thunder-walmart", "concord-mills"],
+    "YEL": ["rider-transit-center", "rccc", "afton-ridge"],
+    "CCX": ["rider-transit-center", "village-big-lots", "speedway", "jw-clay"]
+  },
+  "stationAliases": {
+    "id:10759757": "rider-transit-center",
+    "id:10670360": "rider-transit-center",
+    "id:10759762": "rider-transit-center",
+    "id:10759763": "rider-transit-center",
+    "id:10759764": "rider-transit-center",
+    "id:10759765": "rider-transit-center",
+    "id:10759766": "rider-transit-center",
+    "id:10759767": "rider-transit-center",
+    "id:10727867": "rt29-dale-earnhardt",
+    "id:10727875": "kannapolis-train-station",
+    "id:10722488": "airport-highland",
+    "id:10731421": "oakwood-rogers-lake",
+    "id:10732021": "northlite-walmart",
+    "id:10732063": "brantley-pearl",
+    "id:10745181": "church-winecoff",
+    "id:10744352": "church-winecoff",
+    "id:10745187": "mccachern-blvd",
+    "id:10744346": "mccachern-blvd",
+    "id:10744336": "wilshire-old-charlotte",
+    "id:10754073": "kerr-academy",
+    "id:10754082": "concord-commons",
+    "id:10753871": "village-big-lots",
+    "id:10753872": "speedway",
+    "id:10753876": "speedway",
+    "id:10753874": "jw-clay",
+    "id:10732129": "rccc",
+    "id:10744322": "thunder-walmart",
+    "id:10732122": "concord-mills",
+    "id:10747191": "afton-ridge"
+  },
+  "badges": [
+    {
+      "line": "BLU",
+      "num": "BLU",
+      "x": 800,
+      "y": 190,
+      "color": "#0A1BFF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "BRN",
+      "num": "BRN",
+      "x": 640,
+      "y": 260,
+      "color": "#8C564B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "GRN",
+      "num": "GRN",
+      "x": 1000,
+      "y": 290,
+      "color": "#2CA02C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "ORG",
+      "num": "ORG",
+      "x": 980,
+      "y": 700,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "PUR",
+      "num": "PUR",
+      "x": 800,
+      "y": 590,
+      "color": "#62269E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "RED",
+      "num": "RED",
+      "x": 500,
+      "y": 620,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "YEL",
+      "num": "YEL",
+      "x": 520,
+      "y": 520,
+      "color": "#FFDD00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "CCX",
+      "num": "CCX",
+      "x": 590,
+      "y": 770,
+      "color": "#636363",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 180,
+      "maxX": 1240,
+      "minY": 90,
+      "maxY": 1030
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.7459,
+    "refLonEast": -80.5771,
+    "refXWest": 260,
+    "refXEast": 1040,
+    "refLatNorth": 35.5339,
+    "refLatSouth": 35.3114,
+    "refYNorth": 140,
+    "refYSouth": 980
+  },
+  "stationIndex": [
+    {
+      "id": "10747191",
+      "schematicId": "afton-ridge",
+      "name": "Afton Ridge Target",
+      "lat": 35.418206,
+      "lon": -80.675987,
+      "lines": ["YEL"],
+      "platformIds": ["10747191"],
+      "departureRouteIds": ["6733"]
+    },
+    {
+      "id": "10722488",
+      "schematicId": "airport-highland",
+      "name": "Airport Rd & Highland Ave",
+      "lat": 35.533937,
+      "lon": -80.618734,
+      "lines": ["BLU"],
+      "platformIds": ["10722488"],
+      "departureRouteIds": ["6726"]
+    },
+    {
+      "id": "10732063",
+      "schematicId": "brantley-pearl",
+      "name": "Brantley Rd & Pearl Ave",
+      "lat": 35.501518,
+      "lon": -80.60692,
+      "lines": ["GRN"],
+      "platformIds": ["10732063"],
+      "departureRouteIds": ["6729"]
+    },
+    {
+      "id": "speedway",
+      "schematicId": "speedway",
+      "name": "Charlotte Motor Speedway",
+      "lat": 35.35136,
+      "lon": -80.689408,
+      "lines": ["CCX"],
+      "platformIds": ["10753872", "10753876"],
+      "departureRouteIds": ["6748", "6749"]
+    },
+    {
+      "id": "church-winecoff",
+      "schematicId": "church-winecoff",
+      "name": "Church St & Winecoff Ave",
+      "lat": 35.42535,
+      "lon": -80.594658,
+      "lines": ["ORG"],
+      "platformIds": ["10744352", "10745181"],
+      "departureRouteIds": ["6730"]
+    },
+    {
+      "id": "10754082",
+      "schematicId": "concord-commons",
+      "name": "Concord Commons & Walmart",
+      "lat": 35.389658,
+      "lon": -80.62203,
+      "lines": ["PUR"],
+      "platformIds": ["10754082"],
+      "departureRouteIds": ["6731"]
+    },
+    {
+      "id": "10732122",
+      "schematicId": "concord-mills",
+      "name": "Concord Mills AMC Theaters",
+      "lat": 35.369571,
+      "lon": -80.725638,
+      "lines": ["RED"],
+      "platformIds": ["10732122"],
+      "departureRouteIds": ["6732"]
+    },
+    {
+      "id": "10753874",
+      "schematicId": "jw-clay",
+      "name": "JW Clay LYNX Station",
+      "lat": 35.311359,
+      "lon": -80.745929,
+      "lines": ["CCX"],
+      "platformIds": ["10753874"],
+      "departureRouteIds": ["6748", "6749"]
+    },
+    {
+      "id": "10727875",
+      "schematicId": "kannapolis-train-station",
+      "name": "Kannapolis Train Station",
+      "lat": 35.496482,
+      "lon": -80.624176,
+      "lines": ["BLU", "BRN"],
+      "platformIds": ["10727875"],
+      "departureRouteIds": ["6726", "6728"]
+    },
+    {
+      "id": "10754073",
+      "schematicId": "kerr-academy",
+      "name": "Kerr St & Academy Ave",
+      "lat": 35.410402,
+      "lon": -80.594191,
+      "lines": ["PUR"],
+      "platformIds": ["10754073"],
+      "departureRouteIds": ["6731"]
+    },
+    {
+      "id": "mccachern-blvd",
+      "schematicId": "mccachern-blvd",
+      "name": "McCachern Blvd",
+      "lat": 35.410531,
+      "lon": -80.577141,
+      "lines": ["ORG"],
+      "platformIds": ["10744346", "10745187"],
+      "departureRouteIds": ["6730"]
+    },
+    {
+      "id": "10732021",
+      "schematicId": "northlite-walmart",
+      "name": "Northlite Walmart",
+      "lat": 35.461995,
+      "lon": -80.593764,
+      "lines": ["GRN"],
+      "platformIds": ["10732021"],
+      "departureRouteIds": ["6729"]
+    },
+    {
+      "id": "10731421",
+      "schematicId": "oakwood-rogers-lake",
+      "name": "Oakwood Ave & Rogers Lake Rd",
+      "lat": 35.475873,
+      "lon": -80.637475,
+      "lines": ["BRN"],
+      "platformIds": ["10731421"],
+      "departureRouteIds": ["6728"]
+    },
+    {
+      "id": "10732129",
+      "schematicId": "rccc",
+      "name": "RCCC",
+      "lat": 35.437704,
+      "lon": -80.659231,
+      "lines": ["RED", "YEL"],
+      "platformIds": ["10732129"],
+      "departureRouteIds": ["6732", "6733"]
+    },
+    {
+      "id": "rider-transit-center",
+      "schematicId": "rider-transit-center",
+      "name": "Rider Transit Center",
+      "lat": 35.442413,
+      "lon": -80.609784,
+      "lines": ["BLU", "BRN", "CCX", "GRN", "ORG", "PUR", "RED", "YEL"],
+      "platformIds": [
+        "10670360",
+        "10759757",
+        "10759762",
+        "10759763",
+        "10759764",
+        "10759765",
+        "10759766",
+        "10759767"
+      ],
+      "departureRouteIds": ["6726", "6728", "6729", "6730", "6731", "6732", "6733", "6748", "6749"]
+    },
+    {
+      "id": "10727867",
+      "schematicId": "rt29-dale-earnhardt",
+      "name": "Rt 29 & Dale Earnhardt Blvd",
+      "lat": 35.474258,
+      "lon": -80.610778,
+      "lines": ["BLU"],
+      "platformIds": ["10727867"],
+      "departureRouteIds": ["6726"]
+    },
+    {
+      "id": "10753871",
+      "schematicId": "village-big-lots",
+      "name": "The Village",
+      "lat": 35.39887,
+      "lon": -80.609746,
+      "lines": ["CCX"],
+      "platformIds": ["10753871"],
+      "departureRouteIds": ["6748", "6749"]
+    },
+    {
+      "id": "10744322",
+      "schematicId": "thunder-walmart",
+      "name": "Thunder Rd Walmart",
+      "lat": 35.378606,
+      "lon": -80.723389,
+      "lines": ["RED"],
+      "platformIds": ["10744322"],
+      "departureRouteIds": ["6732"]
+    },
+    {
+      "id": "10744336",
+      "schematicId": "wilshire-old-charlotte",
+      "name": "Wilshire Ave & Old Charlotte Rd",
+      "lat": 35.376721,
+      "lon": -80.597618,
+      "lines": ["ORG"],
+      "platformIds": ["10744336"],
+      "departureRouteIds": ["6730"]
+    }
+  ]
+}
