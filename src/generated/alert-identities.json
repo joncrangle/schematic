@@ -3339,6 +3339,17 @@
       },
       "tripBuckets": 1
     },
+    "valley-metro-roanoke": {
+      "sourceHash": "80c97243184923822630f04445f4ed38dcfd603fa0fb54761913192c9ff17574",
+      "generation": "679e096996919d3d0417790dcb3b0bb1bef523da39dd865adb59239945417b2d",
+      "trips": {
+        "0": {
+          "hash": "fbd2913dd2e77b117f2210116afd7803c378af7bf51612888c290d8143084f2a",
+          "bytes": 5560
+        }
+      },
+      "tripBuckets": 1
+    },
     "victor-valley-transit": {
       "sourceHash": "b2cf3a0b537609e8abc4e7a314084d0a7a14982f4a5737f46054b19df4cbd700",
       "generation": "858fa9890826bcfd503a794573d513c626b1098d78ce6d8ed082cd9c8a699693",

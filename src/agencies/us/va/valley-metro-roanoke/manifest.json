@@ -1,0 +1,260 @@
+{
+  "id": "valley-metro-roanoke",
+  "name": "Valley Metro (Roanoke)",
+  "shortName": "Valley Metro",
+  "serviceArea": "Roanoke, Salem and Vinton, Virginia, with Smart Way to Blacksburg",
+  "brandColor": "#3D7DC3",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 37.133,
+      "maxLat": 37.325,
+      "minLon": -80.426,
+      "maxLon": -79.881
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "3rd Street Station",
+      "lat": 37.27256,
+      "lon": -79.94636
+    },
+    {
+      "name": "Roanoke-Blacksburg Regional Airport",
+      "lat": 37.32,
+      "lon": -79.969
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Valley Metro real-time data via vmgoapp.com (GMV Syncromatics)",
+    "url": "https://www.valleymetro.com/",
+    "license": "Published by Valley Metro (Greater Roanoke Transit Company) through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["4791", "4837", "4817", "4782", "3913", "4808"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Valley Metro GTFS",
+        "url": "https://vmgoapp.com/gtfs",
+        "cacheFileName": "valley-metro-roanoke-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#3D7DC3",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://vmgoapp.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://vmgoapp.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://vmgoapp.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.valleymetro.com/rider-alerts",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".alert_grid"
+      },
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["11-16", "25-26", "31-32", "35-36", "41-42", "55-56", "71-72", "91-92", "SWB"],
+    "routeLineMap": {
+      "4782": "11-16",
+      "4787": "11-16",
+      "4791": "25-26",
+      "4792": "25-26",
+      "4793": "31-32",
+      "4780": "31-32",
+      "4832": "35-36",
+      "4833": "35-36",
+      "4834": "41-42",
+      "4835": "41-42",
+      "4837": "55-56",
+      "4838": "55-56",
+      "4808": "71-72",
+      "4809": "71-72",
+      "4817": "91-92",
+      "4818": "91-92",
+      "3913": "SWB"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 65,
+        "match": {
+          "textIncludes": ["buses do not run"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "3894": "Trolley",
+    "3913": "SWB",
+    "4037": "Smart Way Express",
+    "4724": "12",
+    "4780": "32",
+    "4781": "86",
+    "4782": "11",
+    "4783": "15",
+    "4787": "16",
+    "4789": "21",
+    "4790": "22",
+    "4791": "25",
+    "4792": "26",
+    "4793": "31",
+    "4803": "51",
+    "4804": "61",
+    "4805": "62",
+    "4806": "65",
+    "4807": "66",
+    "4808": "71",
+    "4809": "72",
+    "4810": "75",
+    "4811": "76",
+    "4816": "85",
+    "4817": "91",
+    "4818": "92",
+    "4832": "35",
+    "4833": "36",
+    "4834": "41",
+    "4835": "42",
+    "4836": "52",
+    "4837": "55",
+    "4838": "56"
+  }
+}
