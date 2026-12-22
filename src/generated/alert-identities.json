@@ -1662,6 +1662,21 @@
       },
       "tripBuckets": 1
     },
+    "norwalk-transit-district": {
+      "sourceHash": "f2edfdf8c87530212b64a1f9a33e7c06748b6c06a641d8ddb34958d7d3ce61c9",
+      "generation": "21511d02b139cae904456c6368e0aac00360f3aca741f48493ae6a7c41fff002",
+      "scope": {
+        "hash": "52c7136a72ac49ae7cd63ca628446010bed2bded5de977a75b15bda054927231",
+        "bytes": 3514
+      },
+      "trips": {
+        "0": {
+          "hash": "9e1a535f62f47a39fd5aa23b3197ab7fcd171c6e26393c34e23e4be3d9d8d6af",
+          "bytes": 14687
+        }
+      },
+      "tripBuckets": 1
+    },
     "oakville": {
       "sourceHash": "c2c85b74239280d8c699074f6a0ca104808ef0873b521b5226546971c35d3f15",
       "generation": "0e35b35780409da60412bb53155e88e1ee4f8c30db1d15fc7e54de6eb2e90458",

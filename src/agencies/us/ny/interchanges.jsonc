@@ -1030,6 +1030,205 @@
     }
   },
   {
+    "id": "metro-north-norwalk-transit-district-eastnorwalk",
+    "endpoints": [
+      {
+        "agencyId": "metro-north",
+        "stationName": "East Norwalk Station",
+        "feedStopIds": [
+          "133"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "East Norwalk Station",
+        "stationId": "east-norwalk",
+        "feedStopIds": [
+          "247",
+          "248",
+          "252",
+          "27",
+          "3",
+          "4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-north-norwalk-transit-district-fairfield",
+    "endpoints": [
+      {
+        "agencyId": "metro-north",
+        "stationName": "Fairfield Station",
+        "feedStopIds": [
+          "138"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Fairfield Station",
+        "stationId": "fairfield",
+        "feedStopIds": [
+          "142",
+          "162"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-north-norwalk-transit-district-greenwich",
+    "endpoints": [
+      {
+        "agencyId": "metro-north",
+        "stationName": "Greenwich",
+        "feedStopIds": [
+          "116"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Greenwich Station",
+        "feedStopIds": [
+          "212"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-north-norwalk-transit-district-merritt7",
+    "endpoints": [
+      {
+        "agencyId": "metro-north",
+        "stationName": "Merritt 7 Station",
+        "feedStopIds": [
+          "158"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Merritt 7 Station",
+        "stationId": "merritt-7",
+        "feedStopIds": [
+          "77",
+          "78",
+          "93"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-north-norwalk-transit-district-milford",
+    "endpoints": [
+      {
+        "agencyId": "metro-north",
+        "stationName": "Milford Station",
+        "feedStopIds": [
+          "145"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Milford Station",
+        "stationId": "milford",
+        "feedStopIds": [
+          "151",
+          "154",
+          "193",
+          "199"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-north-norwalk-transit-district-southnorwalk",
+    "endpoints": [
+      {
+        "agencyId": "metro-north",
+        "stationName": "South Norwalk",
+        "stationId": "south-norwalk"
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "SoNo Station",
+        "stationId": "sono",
+        "feedStopIds": [
+          "1",
+          "105",
+          "274",
+          "275",
+          "282",
+          "38",
+          "39",
+          "57"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "norwalk-transit-district": {
+        "dx": 86.45,
+        "dy": -28
+      },
+      "metro-north": {
+        "dx": -78.6,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "metro-north-norwalk-transit-district-stratford",
+    "endpoints": [
+      {
+        "agencyId": "metro-north",
+        "stationName": "Stratford",
+        "stationId": "stratford"
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Stratford Station",
+        "stationId": "stratford"
+      }
+    ],
+    "badgeOffsets": {
+      "metro-north": {
+        "dx": -78.6,
+        "dy": -28
+      },
+      "norwalk-transit-district": {
+        "dx": -80.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "metro-north-norwalk-transit-district-wilton",
+    "endpoints": [
+      {
+        "agencyId": "metro-north",
+        "stationName": "Wilton",
+        "stationId": "wilton"
+      },
+      {
+        "agencyId": "norwalk-transit-district",
+        "stationName": "Wilton Center",
+        "stationId": "wilton",
+        "feedStopIds": [
+          "132",
+          "171"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metro-north": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "norwalk-transit-district": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "mta-bus-mta-subway-103st-2b853960e7ad",
     "endpoints": [
       {
