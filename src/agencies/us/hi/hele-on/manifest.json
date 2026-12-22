@@ -1,0 +1,153 @@
+{
+  "id": "hele-on",
+  "name": "Hele-On Bus",
+  "shortName": "Hele-On",
+  "serviceArea": "Hawaiʻi Island, Hawaii",
+  "brandColor": "#00695C",
+  "locale": "en-US",
+  "timezone": "Pacific/Honolulu",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "hi"
+  },
+  "bounds": [
+    {
+      "minLat": 19.05,
+      "maxLat": 20.25,
+      "minLon": -156.052,
+      "maxLon": -154.882
+    }
+  ],
+  "focus": {
+    "lat": 19.724044,
+    "lon": -155.084717
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data: County of Hawaiʻi Mass Transit Agency (Hele-On) and GMV Syncromatics",
+    "url": "https://www.heleonbus.hawaiicounty.gov/",
+    "license": "Published by Hele-On through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Moʻoheau Bus Terminal",
+      "lat": 19.724044,
+      "lon": -155.084717
+    },
+    {
+      "name": "Prince Kūhiō Plaza",
+      "lat": 19.697678,
+      "lon": -155.0615
+    },
+    {
+      "name": "Kailua-Kona Park & Ride",
+      "lat": 19.646333,
+      "lon": -156.002778
+    },
+    {
+      "name": "Waimea",
+      "lat": 20.021556,
+      "lon": -155.665944
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "101", "11", "40", "201", "75", "204", "102"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Hele-On GTFS",
+        "url": "https://myheleonbus.org/gtfs",
+        "cacheFileName": "hele-on-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00695C",
+    "defaultTextColor": "#FFFFFF",
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://myheleonbus.org/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://myheleonbus.org/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://myheleonbus.org/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "1",
+      "2",
+      "10",
+      "11",
+      "12",
+      "40",
+      "60",
+      "75",
+      "76",
+      "80",
+      "90",
+      "101",
+      "102",
+      "103",
+      "104",
+      "201",
+      "202",
+      "204",
+      "301",
+      "401",
+      "402",
+      "403"
+    ],
+    "routeLineMap": {
+      "7089": "102",
+      "7090": "201",
+      "7091": "202",
+      "7092": "80",
+      "7093": "403",
+      "7094": "60",
+      "7095": "101",
+      "7096": "301",
+      "7097": "2",
+      "7098": "40",
+      "7099": "11",
+      "7100": "103",
+      "7101": "204",
+      "7102": "402",
+      "7103": "401",
+      "7104": "75",
+      "7105": "104",
+      "7106": "90",
+      "7107": "76",
+      "7108": "12",
+      "7109": "10",
+      "7110": "1"
+    }
+  }
+}
