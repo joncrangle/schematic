@@ -604,6 +604,18 @@
     {
       "left": {
         "agencyId": "amtrak",
+        "stationName": "Elyria Amtrak",
+        "feedStopIds": ["ELY"]
+      },
+      "right": {
+        "agencyId": "lorain-county-transit",
+        "stationName": "Broad Street (by Gates Building)",
+        "feedStopIds": ["RT51_10"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
         "stationName": "Ferrisburgh"
       },
       "right": {

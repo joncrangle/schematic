@@ -117,6 +117,27 @@ describe("Swiftly JSON through Core ports", () => {
       { vehicleId: "2", routeId: "" },
     ]);
   });
+  it("asks for a stop by id when the directory gives it no code", async () => {
+    const { source, fetch } = setup();
+    const answer = fetch.getMockImplementation()!;
+    fetch.mockImplementation(async (input, init) =>
+      String(input).includes("/info/")
+        ? Response.json({
+            success: true,
+            data: {
+              routes: [
+                { id: "r1", shortName: "1", directions: [{ id: "0", stops: [{ id: "s1" }] }] },
+              ],
+            },
+          })
+        : answer(input, init),
+    );
+    const result = await Effect.runPromise(source.fetchRealtime(topology));
+    expect(result.arrivals).toHaveLength(1);
+    expect(fetch.mock.calls.map(([url]) => String(url))).toContainEqual(
+      expect.stringContaining("route=1&stop=s1"),
+    );
+  });
   it("excludes schedule-only and final arrival calls", async () => {
     const { source } = setup([
       { ...prediction, scheduleBased: true },

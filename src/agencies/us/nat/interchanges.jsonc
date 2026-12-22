@@ -2491,6 +2491,23 @@
     ]
   },
   {
+    "id": "flixbus-us-lorain-county-transit-communitycenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Lorain County Transportation & CS",
+        "feedStopIds": [
+          "6b7ade41-5c48-4dfe-a74a-53515b49ccec"
+        ]
+      },
+      {
+        "agencyId": "lorain-county-transit",
+        "stationName": "Community Center",
+        "stationId": "community-center"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-metro-north-whiteplains",
     "endpoints": [
       {

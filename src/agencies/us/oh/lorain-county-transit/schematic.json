@@ -1,0 +1,576 @@
+{
+  "viewBoxWidth": 1350,
+  "viewBoxHeight": 1450,
+  "lines": [
+    {
+      "id": "Rt1",
+      "name": "1 Washington",
+      "color": "#FF5733",
+      "points": [
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 560,
+          "y": 560
+        },
+        {
+          "x": 320,
+          "y": 560
+        },
+        {
+          "x": 320,
+          "y": 420
+        },
+        {
+          "x": 200,
+          "y": 300
+        },
+        {
+          "x": 200,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "Rt2",
+      "name": "2 Broadway",
+      "color": "#999900",
+      "points": [
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 720,
+          "y": 380
+        },
+        {
+          "x": 400,
+          "y": 380
+        },
+        {
+          "x": 320,
+          "y": 300
+        },
+        {
+          "x": 320,
+          "y": 220
+        },
+        {
+          "x": 240,
+          "y": 140
+        },
+        {
+          "x": 200,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "Rt51",
+      "name": "51 East Elyria / Broad Street",
+      "color": "#03E600",
+      "points": [
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 980
+        },
+        {
+          "x": 820,
+          "y": 1040
+        },
+        {
+          "x": 1040,
+          "y": 1040
+        },
+        {
+          "x": 1080,
+          "y": 1000
+        },
+        {
+          "x": 1080,
+          "y": 700
+        },
+        {
+          "x": 1040,
+          "y": 660
+        },
+        {
+          "x": 860,
+          "y": 660
+        },
+        {
+          "x": 760,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "Rt52",
+      "name": "52 East Elyria / Abbe Road",
+      "color": "#334FFF",
+      "points": [
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 860
+        },
+        {
+          "x": 960,
+          "y": 1060
+        },
+        {
+          "x": 960,
+          "y": 1220
+        },
+        {
+          "x": 920,
+          "y": 1260
+        },
+        {
+          "x": 640,
+          "y": 1260
+        },
+        {
+          "x": 600,
+          "y": 1220
+        },
+        {
+          "x": 600,
+          "y": 1020
+        },
+        {
+          "x": 760,
+          "y": 860
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-lorain",
+      "name": "Downtown Lorain",
+      "x": 200,
+      "y": 140,
+      "lines": ["Rt1", "Rt2"],
+      "label": {
+        "x": 170,
+        "y": 145,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "washington-20th",
+      "name": "Washington Ave & 20th St",
+      "x": 200,
+      "y": 270,
+      "lines": ["Rt1"],
+      "label": {
+        "x": 170,
+        "y": 275,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nord-center",
+      "name": "Nord Center",
+      "x": 320,
+      "y": 560,
+      "lines": ["Rt1"],
+      "label": {
+        "x": 320,
+        "y": 595,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "job-and-family-services",
+      "name": "Job & Family Services",
+      "x": 470,
+      "y": 560,
+      "lines": ["Rt1"],
+      "label": {
+        "x": 470,
+        "y": 532,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kennedy-plaza",
+      "name": "Kennedy Plaza",
+      "x": 320,
+      "y": 260,
+      "lines": ["Rt2"],
+      "label": {
+        "x": 345,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "haven-center",
+      "name": "Haven Center",
+      "x": 440,
+      "y": 380,
+      "lines": ["Rt2"],
+      "label": {
+        "x": 440,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lorain-public-library",
+      "name": "Lorain Public Library",
+      "x": 600,
+      "y": 380,
+      "lines": ["Rt2"],
+      "label": {
+        "x": 600,
+        "y": 352,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "transfer-point",
+      "name": "Transfer Point",
+      "x": 760,
+      "y": 760,
+      "lines": ["Rt1", "Rt2", "Rt51", "Rt52"],
+      "label": {
+        "x": 735,
+        "y": 775,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "griswold-tillotson",
+      "name": "Griswold Rd & Tillotson St",
+      "x": 760,
+      "y": 860,
+      "lines": ["Rt51", "Rt52"],
+      "label": {
+        "x": 735,
+        "y": 865,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "community-center",
+      "name": "Community Center",
+      "x": 820,
+      "y": 1040,
+      "lines": ["Rt51"],
+      "label": {
+        "x": 775,
+        "y": 1070,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lccc",
+      "name": "Lorain County Community College",
+      "x": 1080,
+      "y": 820,
+      "lines": ["Rt51"],
+      "label": {
+        "x": 1105,
+        "y": 825,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chestnut-commons",
+      "name": "Chestnut Commons",
+      "x": 960,
+      "y": 1220,
+      "lines": ["Rt52"],
+      "label": {
+        "x": 990,
+        "y": 1225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "midview-crossings",
+      "name": "Midview Crossings",
+      "x": 720,
+      "y": 1260,
+      "lines": ["Rt52"],
+      "label": {
+        "x": 720,
+        "y": 1295,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "county-administration",
+      "name": "County Administration",
+      "x": 600,
+      "y": 1100,
+      "lines": ["Rt52"],
+      "label": {
+        "x": 575,
+        "y": 1105,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "Rt1": [
+      "downtown-lorain",
+      "washington-20th",
+      "nord-center",
+      "job-and-family-services",
+      "transfer-point"
+    ],
+    "Rt2": [
+      "downtown-lorain",
+      "kennedy-plaza",
+      "haven-center",
+      "lorain-public-library",
+      "transfer-point"
+    ],
+    "Rt51": ["transfer-point", "griswold-tillotson", "community-center", "lccc"],
+    "Rt52": [
+      "transfer-point",
+      "griswold-tillotson",
+      "chestnut-commons",
+      "midview-crossings",
+      "county-administration"
+    ]
+  },
+  "stationAliases": {
+    "id:MP": "downtown-lorain",
+    "id:WASH_5TH": "downtown-lorain",
+    "id:RT1_18NB": "washington-20th",
+    "id:RT1_6SB": "washington-20th",
+    "id:RT1_10NB": "nord-center",
+    "id:RT1_15SB": "nord-center",
+    "id:1": "job-and-family-services",
+    "id:RT2_18NB": "kennedy-plaza",
+    "id:RT2_5SB": "kennedy-plaza",
+    "id:RT2_11NB": "haven-center",
+    "id:RT2_12SB": "haven-center",
+    "id:RT2_6NB": "lorain-public-library",
+    "id:RT2_17SB": "lorain-public-library",
+    "id:TP": "transfer-point",
+    "id:DENY": "griswold-tillotson",
+    "id:RT51_9": "community-center",
+    "id:RT51_20": "lccc",
+    "id:RT52_8": "chestnut-commons",
+    "id:RT52_11": "midview-crossings",
+    "id:RT52_15": "county-administration"
+  },
+  "badges": [
+    {
+      "line": "Rt1",
+      "num": "1",
+      "x": 234,
+      "y": 200,
+      "color": "#FF5733",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Rt2",
+      "num": "2",
+      "x": 795,
+      "y": 520,
+      "color": "#999900",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Rt51",
+      "num": "51",
+      "x": 1115,
+      "y": 920,
+      "color": "#03E600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Rt52",
+      "num": "52",
+      "x": 820,
+      "y": 1225,
+      "color": "#334FFF",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1350,
+      "minY": 60,
+      "maxY": 1400
+    },
+    "minZoom": 0.4,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -82.1797,
+    "refLonEast": -82.0739,
+    "refXWest": 200,
+    "refXEast": 1080,
+    "refLatNorth": 41.466,
+    "refLatSouth": 41.3459,
+    "refYNorth": 140,
+    "refYSouth": 1220
+  },
+  "stationIndex": [
+    {
+      "id": "RT52_8",
+      "schematicId": "chestnut-commons",
+      "name": "Chestnut Commons",
+      "lat": 41.345871,
+      "lon": -82.066934,
+      "lines": ["Rt52"],
+      "platformIds": ["RT52_8"],
+      "departureRouteIds": ["Rt52"]
+    },
+    {
+      "id": "RT51_9",
+      "schematicId": "community-center",
+      "name": "Community Center",
+      "lat": 41.3684297,
+      "lon": -82.1027374,
+      "lines": ["Rt51"],
+      "platformIds": ["RT51_9"],
+      "departureRouteIds": ["Elyria_Loop", "Rt51"]
+    },
+    {
+      "id": "RT52_15",
+      "schematicId": "county-administration",
+      "name": "County Administration",
+      "lat": 41.365869,
+      "lon": -82.106882,
+      "lines": ["Rt52"],
+      "platformIds": ["RT52_15"],
+      "departureRouteIds": ["Rt52"]
+    },
+    {
+      "id": "downtown-lorain",
+      "schematicId": "downtown-lorain",
+      "name": "Downtown Lorain",
+      "lat": 41.465964,
+      "lon": -82.178402,
+      "lines": ["Rt1", "Rt2"],
+      "platformIds": ["MP", "WASH_5TH"],
+      "departureRouteIds": ["Rt1", "Rt2"]
+    },
+    {
+      "id": "DENY",
+      "schematicId": "griswold-tillotson",
+      "name": "Griswold Rd & Tillotson St",
+      "lat": 41.400197,
+      "lon": -82.113253,
+      "lines": ["Rt51", "Rt52"],
+      "platformIds": ["DENY"],
+      "departureRouteIds": ["Rt51", "Rt52"]
+    },
+    {
+      "id": "haven-center",
+      "schematicId": "haven-center",
+      "name": "Haven Center",
+      "lat": 41.443314,
+      "lon": -82.147701,
+      "lines": ["Rt2"],
+      "platformIds": ["RT2_11NB", "RT2_12SB"],
+      "departureRouteIds": ["Rt2"]
+    },
+    {
+      "id": "1",
+      "schematicId": "job-and-family-services",
+      "name": "Job & Family Services",
+      "lat": 41.4176296,
+      "lon": -82.1465911,
+      "lines": ["Rt1"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["Rt1"]
+    },
+    {
+      "id": "kennedy-plaza",
+      "schematicId": "kennedy-plaza",
+      "name": "Kennedy Plaza",
+      "lat": 41.455105,
+      "lon": -82.166583,
+      "lines": ["Rt2"],
+      "platformIds": ["RT2_18NB", "RT2_5SB"],
+      "departureRouteIds": ["Rt2"]
+    },
+    {
+      "id": "RT51_20",
+      "schematicId": "lccc",
+      "name": "Lorain County Community College",
+      "lat": 41.414417,
+      "lon": -82.073848,
+      "lines": ["Rt51"],
+      "platformIds": ["RT51_20"],
+      "departureRouteIds": ["Rt51"]
+    },
+    {
+      "id": "lorain-public-library",
+      "schematicId": "lorain-public-library",
+      "name": "Lorain Public Library",
+      "lat": 41.435913,
+      "lon": -82.121653,
+      "lines": ["Rt2"],
+      "platformIds": ["RT2_17SB", "RT2_6NB"],
+      "departureRouteIds": ["Rt2"]
+    },
+    {
+      "id": "RT52_11",
+      "schematicId": "midview-crossings",
+      "name": "Midview Crossings",
+      "lat": 41.348207,
+      "lon": -82.107476,
+      "lines": ["Rt52"],
+      "platformIds": ["RT52_11"],
+      "departureRouteIds": ["Elyria_Loop", "Rt52"]
+    },
+    {
+      "id": "nord-center",
+      "schematicId": "nord-center",
+      "name": "Nord Center",
+      "lat": 41.418673,
+      "lon": -82.162737,
+      "lines": ["Rt1"],
+      "platformIds": ["RT1_10NB", "RT1_15SB"],
+      "departureRouteIds": ["Rt1"]
+    },
+    {
+      "id": "TP",
+      "schematicId": "transfer-point",
+      "name": "Transfer Point",
+      "lat": 41.401329,
+      "lon": -82.105964,
+      "lines": ["Rt1", "Rt2", "Rt51", "Rt52"],
+      "platformIds": ["TP"],
+      "departureRouteIds": ["Rt1", "Rt2", "Rt51", "Rt52"]
+    },
+    {
+      "id": "washington-20th",
+      "schematicId": "washington-20th",
+      "name": "Washington Ave & 20th St",
+      "lat": 41.451909,
+      "lon": -82.178972,
+      "lines": ["Rt1"],
+      "platformIds": ["RT1_18NB", "RT1_6SB"],
+      "departureRouteIds": ["Rt1"]
+    }
+  ]
+}
