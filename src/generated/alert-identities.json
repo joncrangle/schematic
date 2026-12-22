@@ -322,6 +322,14 @@
       },
       "tripBuckets": 1
     },
+    "camtran": {
+      "sourceHash": "6010fb08d20cf9c06c923562178034c5cfe5037092409b160150ca2c7e51763c",
+      "generation": "8d6360e7719a393deaa25be14443ae65e332e277163e43c3482b70e218829987",
+      "scope": {
+        "hash": "702c1b91f69ba56a026cde50fbda51ee4fe80f6ddcb27fe0af1fa09280d4e9b1",
+        "bytes": 8624
+      }
+    },
     "cape-girardeau-transit": {
       "sourceHash": "3ad47c568607421dd8fa4cef07f0dee539e72cb3b0d46c02680d6e039b52a856",
       "generation": "ec5da3d88295fa9006e4da7a7fea2c626e82d2cc9ff9159e9c835df8d951156f",

@@ -1,0 +1,585 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "12",
+      "name": "Hystone - Westwood",
+      "color": "#AA007F",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 600
+        },
+        {
+          "x": 340,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Arbutus - Belmont",
+      "color": "#FFAAFF",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 680,
+          "y": 800
+        },
+        {
+          "x": 680,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Moxham-Horner St",
+      "color": "#B9B600",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 560,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Galleria - Walmart",
+      "color": "#002F4D",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Scalp Avenue-Walmart",
+      "color": "#55007F",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 720
+        },
+        {
+          "x": 880,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Oakhurst",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 400,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Prospect",
+      "color": "#00FF26",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Woodvale Garage",
+      "color": "#BAA2FB",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 440
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 600,
+      "y": 600,
+      "lines": ["1", "11", "17", "13", "14", "12", "15", "16"],
+      "label": {
+        "x": 530,
+        "y": 578,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodvale",
+      "name": "Woodvale",
+      "x": 760,
+      "y": 440,
+      "lines": ["1"],
+      "label": {
+        "x": 760,
+        "y": 410,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "solomon-homes",
+      "name": "Solomon Homes",
+      "x": 760,
+      "y": 600,
+      "lines": ["11"],
+      "label": {
+        "x": 760,
+        "y": 572,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "richland",
+      "name": "Richland Town Centre",
+      "x": 880,
+      "y": 720,
+      "lines": ["11", "17"],
+      "label": {
+        "x": 906,
+        "y": 724,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "aspen-woods",
+      "name": "Aspen Woods",
+      "x": 680,
+      "y": 860,
+      "lines": ["13"],
+      "label": {
+        "x": 706,
+        "y": 864,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "moxham",
+      "name": "Moxham",
+      "x": 560,
+      "y": 740,
+      "lines": ["14"],
+      "label": {
+        "x": 536,
+        "y": 744,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "riverside",
+      "name": "Riverside Fire Hall",
+      "x": 560,
+      "y": 860,
+      "lines": ["14"],
+      "label": {
+        "x": 560,
+        "y": 896,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hystone",
+      "name": "Hystone",
+      "x": 420,
+      "y": 680,
+      "lines": ["12"],
+      "label": {
+        "x": 398,
+        "y": 672,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westwood",
+      "name": "Westwood Plaza",
+      "x": 340,
+      "y": 760,
+      "lines": ["12"],
+      "label": {
+        "x": 340,
+        "y": 796,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fairfield",
+      "name": "Fairfield Ave",
+      "x": 500,
+      "y": 500,
+      "lines": ["15"],
+      "label": {
+        "x": 476,
+        "y": 504,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oakhurst",
+      "name": "Oakhurst",
+      "x": 400,
+      "y": 400,
+      "lines": ["15"],
+      "label": {
+        "x": 400,
+        "y": 370,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "amtrak-johnstown",
+      "name": "Johnstown Amtrak",
+      "x": 600,
+      "y": 400,
+      "lines": ["16"],
+      "label": {
+        "x": 624,
+        "y": 404,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prospect",
+      "name": "Prospect Homes",
+      "x": 600,
+      "y": 320,
+      "lines": ["16"],
+      "label": {
+        "x": 600,
+        "y": 290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "16",
+      "num": "16",
+      "x": 567,
+      "y": 350,
+      "color": "#00FF26",
+      "textColor": "#000000"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 470,
+      "y": 424,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 718,
+      "y": 529,
+      "color": "#BAA2FB",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 848,
+      "y": 642,
+      "color": "#002F4D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 800,
+      "y": 754,
+      "color": "#55007F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 714,
+      "y": 830,
+      "color": "#FFAAFF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 526,
+      "y": 820,
+      "color": "#B9B600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 410,
+      "y": 744,
+      "color": "#AA007F",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "woodvale"],
+    "11": ["transit-center", "solomon-homes", "richland"],
+    "17": ["transit-center", "richland"],
+    "13": ["transit-center", "aspen-woods"],
+    "14": ["transit-center", "moxham", "riverside"],
+    "12": ["transit-center", "hystone", "westwood"],
+    "15": ["transit-center", "fairfield", "oakhurst"],
+    "16": ["transit-center", "amtrak-johnstown", "prospect"]
+  },
+  "stationAliases": {
+    "id:271": "transit-center",
+    "id:586": "woodvale",
+    "id:625": "woodvale",
+    "id:121": "solomon-homes",
+    "id:973": "solomon-homes",
+    "id:1201": "solomon-homes",
+    "id:946": "richland",
+    "id:175": "aspen-woods",
+    "id:176": "aspen-woods",
+    "id:131": "moxham",
+    "id:239": "moxham",
+    "id:325": "moxham",
+    "id:326": "moxham",
+    "id:301": "riverside",
+    "id:72": "hystone",
+    "id:73": "hystone",
+    "id:74": "hystone",
+    "id:13": "westwood",
+    "id:400": "fairfield",
+    "id:456": "fairfield",
+    "id:435": "oakhurst",
+    "id:484": "amtrak-johnstown",
+    "id:496": "prospect"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 230,
+      "maxX": 1050,
+      "minY": 250,
+      "maxY": 990
+    },
+    "minZoom": 0.7,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -78.9573,
+    "refLonEast": -78.8452,
+    "refXWest": 389,
+    "refXEast": 895,
+    "refLatNorth": 40.3594,
+    "refLatSouth": 40.2735,
+    "refYNorth": 367,
+    "refYSouth": 837
+  },
+  "stationIndex": [
+    {
+      "id": "aspen-woods",
+      "schematicId": "aspen-woods",
+      "name": "Aspen Woods",
+      "lat": 40.273452,
+      "lon": -78.875542,
+      "lines": ["13"],
+      "platformIds": ["175", "176"],
+      "departureRouteIds": ["1", "13"]
+    },
+    {
+      "id": "fairfield",
+      "schematicId": "fairfield",
+      "name": "Fairfield Ave",
+      "lat": 40.345247,
+      "lon": -78.950445,
+      "lines": ["15"],
+      "platformIds": ["400", "456"],
+      "departureRouteIds": ["15", "7"]
+    },
+    {
+      "id": "hystone",
+      "schematicId": "hystone",
+      "name": "Hystone",
+      "lat": 40.296898,
+      "lon": -78.924561,
+      "lines": ["12"],
+      "platformIds": ["72", "73", "74"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "484",
+      "schematicId": "amtrak-johnstown",
+      "name": "Johnstown Amtrak",
+      "lat": 40.329616,
+      "lon": -78.921922,
+      "lines": ["16"],
+      "platformIds": ["484"],
+      "departureRouteIds": ["16", "18"]
+    },
+    {
+      "id": "moxham",
+      "schematicId": "moxham",
+      "name": "Moxham",
+      "lat": 40.298331,
+      "lon": -78.9086,
+      "lines": ["14"],
+      "platformIds": ["131", "239", "325", "326"],
+      "departureRouteIds": ["13", "14"]
+    },
+    {
+      "id": "435",
+      "schematicId": "oakhurst",
+      "name": "Oakhurst",
+      "lat": 40.359447,
+      "lon": -78.945296,
+      "lines": ["15"],
+      "platformIds": ["435"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "496",
+      "schematicId": "prospect",
+      "name": "Prospect Homes",
+      "lat": 40.333092,
+      "lon": -78.910649,
+      "lines": ["16"],
+      "platformIds": ["496"],
+      "departureRouteIds": ["1", "16"]
+    },
+    {
+      "id": "946",
+      "schematicId": "richland",
+      "name": "Richland Town Centre",
+      "lat": 40.276791,
+      "lon": -78.845238,
+      "lines": ["11", "17"],
+      "platformIds": ["946"],
+      "departureRouteIds": ["1", "11", "17", "21", "9"]
+    },
+    {
+      "id": "301",
+      "schematicId": "riverside",
+      "name": "Riverside Fire Hall",
+      "lat": 40.284032,
+      "lon": -78.921605,
+      "lines": ["14"],
+      "platformIds": ["301"],
+      "departureRouteIds": ["1", "14"]
+    },
+    {
+      "id": "solomon-homes",
+      "schematicId": "solomon-homes",
+      "name": "Solomon Homes",
+      "lat": 40.3117100415,
+      "lon": -78.888659927,
+      "lines": ["11"],
+      "platformIds": ["1201", "121", "973"],
+      "departureRouteIds": ["1", "10", "11", "17", "9"]
+    },
+    {
+      "id": "271",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 40.3251162147,
+      "lon": -78.9166477288,
+      "lines": ["1", "11", "12", "13", "14", "15", "16", "17"],
+      "platformIds": ["271"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "30",
+        "7",
+        "9"
+      ]
+    },
+    {
+      "id": "13",
+      "schematicId": "westwood",
+      "name": "Westwood Plaza",
+      "lat": 40.3229058063,
+      "lon": -78.9573344027,
+      "lines": ["12"],
+      "platformIds": ["13"],
+      "departureRouteIds": ["12", "19"]
+    },
+    {
+      "id": "woodvale",
+      "schematicId": "woodvale",
+      "name": "Woodvale",
+      "lat": 40.333872,
+      "lon": -78.902286,
+      "lines": ["1"],
+      "platformIds": ["586", "625"],
+      "departureRouteIds": ["1"]
+    }
+  ]
+}

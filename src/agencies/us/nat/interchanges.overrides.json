@@ -23,6 +23,19 @@
   ],
   "hubs": [
     {
+      "id": "camtran-flixbus-us-ebensburg",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Ebensburg (A-Z Travel Agency)"
+        },
+        {
+          "agencyId": "camtran",
+          "stationName": "High St & Center St Ebensburg"
+        }
+      ]
+    },
+    {
       "id": "flixbus-us-mountain-line-flagstaff-busstation",
       "endpoints": [
         {
@@ -1211,10 +1224,6 @@
     {
       "agencyId": "flixbus-us",
       "stationName": "Greensburg Westmoreland Transit Ctr"
-    },
-    {
-      "agencyId": "flixbus-us",
-      "stationName": "Johnstown Bus Stop"
     },
     {
       "agencyId": "flixbus-us",
