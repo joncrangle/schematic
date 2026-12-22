@@ -773,6 +773,25 @@ describe("pushes for a split notice", () => {
     },
   );
 
+  it("pushes both severe notices when one only lists the other among its merged copies", async () => {
+    const first = {
+      ...notice,
+      id: "first",
+      title: "All service suspended downtown",
+      description: "Buses stop at the north terminal.",
+      effect: "NO_SERVICE",
+    };
+    const second = {
+      ...first,
+      id: "second",
+      title: "All service suspended across the bridge",
+      description: "Buses turn back at the river.",
+      copyIds: ["second", "first"],
+    };
+
+    expect(await replay([["2026-12-22T17:00:00Z", [first, second]]])).toEqual([[2, 0]]);
+  });
+
   describe("beside an added closure", () => {
     const closed = {
       ...notice,
