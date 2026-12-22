@@ -9,6 +9,7 @@ import national from "./ca/nat/interchanges.jsonc";
 import quebec from "./ca/qc/interchanges.jsonc";
 import ontario from "./ca/on/interchanges.jsonc";
 import unitedStatesNational from "./us/nat/interchanges.jsonc";
+import washington from "./us/wa/interchanges.jsonc";
 import california from "./us/ca/interchanges.jsonc";
 import wisconsin from "./us/wi/interchanges.jsonc";
 import illinois from "./us/il/interchanges.jsonc";
@@ -35,6 +36,7 @@ export const interchangeCatalog: readonly {
   { regionPath: "ca/nb", hubs: newBrunswick },
   { regionPath: "ca/mb", hubs: manitoba },
   { regionPath: "us/nat", hubs: unitedStatesNational },
+  { regionPath: "us/wa", hubs: washington },
   { regionPath: "us/ny", hubs: newYork },
   { regionPath: "us/ca", hubs: california },
   { regionPath: "us/wi", hubs: wisconsin },

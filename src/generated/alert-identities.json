@@ -974,6 +974,49 @@
       },
       "tripBuckets": 1
     },
+    "intercity-transit": {
+      "sourceHash": "05d4875e614121f2f913cc925220d3ad294f42e1cf7c4be43762aab3fde328d2",
+      "generation": "0ce017e422c4c7faf861ffd727a0d642bbb7ca8131c0b2f2c930ce106470665f",
+      "scope": {
+        "hash": "eaa80be8f53628e8e91c9436ea7d70f5fbf3a92687e7219529a75783251b770a",
+        "bytes": 16389
+      },
+      "trips": {
+        "0": {
+          "hash": "833c36b0c8b1d9e9899e2cc2c5b48bf1fa6a942c7cc74e553c6fb95b4f052291",
+          "bytes": 43557
+        },
+        "1": {
+          "hash": "e671c7e4ddc69ceaed5601e2cc2150d3a7fbb6a944bf2d230770ac8d5c86d239",
+          "bytes": 43600
+        },
+        "2": {
+          "hash": "257a5dd7f0fde80ee875ec4f34751f680998da218cc122533f50ffced41863e8",
+          "bytes": 43302
+        },
+        "3": {
+          "hash": "c410ddbfaea5610dde51c8e04adb7dcd32346db6efe70edeff4fdb5e1917569d",
+          "bytes": 43702
+        },
+        "4": {
+          "hash": "630e5cbcb73171893f9b44ce0ccbbf98711d67172fb1a285118763410dd9946c",
+          "bytes": 43686
+        },
+        "5": {
+          "hash": "f7ab3c6bb191315c1f67a8b058b98767ca80651aedd6f5116682f9d5690ef69c",
+          "bytes": 43909
+        },
+        "6": {
+          "hash": "1fb3859d168e7aadd39a4c3506483c4c66030751cd0a6d59d6c622b217b196e0",
+          "bytes": 43872
+        },
+        "7": {
+          "hash": "2ad4064d4ba3c23dfbdd7743a5ff3fa923ef1d8057b2907c9175ec1bd66cd9d6",
+          "bytes": 43428
+        }
+      },
+      "tripBuckets": 8
+    },
     "iowa-city-transit": {
       "sourceHash": "9d874b42434b7524c834215df9b3b76eb1cc8b20e5d386aa5cc5b36547bf4c13",
       "generation": "4d949c43bbfc41fc305d46d86c60a720a0c7b674ba7b12275e011ab9209d1195",

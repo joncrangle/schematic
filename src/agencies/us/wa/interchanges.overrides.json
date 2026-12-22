@@ -1,0 +1,35 @@
+{
+  "exclusions": [],
+  "hubs": [
+    {
+      "id": "intercity-transit-st-express-lakewood-station",
+      "endpoints": [
+        {
+          "agencyId": "intercity-transit",
+          "stationId": "lakewood-station",
+          "stationName": "Lakewood Station"
+        },
+        {
+          "agencyId": "st-express",
+          "stationId": "lakewood-station",
+          "stationName": "Lakewood Station"
+        }
+      ]
+    },
+    {
+      "id": "intercity-transit-st-express-sr-512-park-and-ride",
+      "endpoints": [
+        {
+          "agencyId": "intercity-transit",
+          "stationId": "sr-512-park-and-ride",
+          "stationName": "SR 512 Park & Ride"
+        },
+        {
+          "agencyId": "st-express",
+          "stationId": "sr-512-pr",
+          "stationName": "SR 512 Park & Ride"
+        }
+      ]
+    }
+  ]
+}

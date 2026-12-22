@@ -1,0 +1,716 @@
+{
+  "viewBoxWidth": 1700,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "9",
+      "name": "9X Crosstown Express",
+      "color": "#E27D1F",
+      "points": [
+        {
+          "x": 360,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 1040,
+          "y": 440
+        },
+        {
+          "x": 1280,
+          "y": 440
+        },
+        {
+          "x": 1400,
+          "y": 320
+        },
+        {
+          "x": 1400,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "13 Capitol Blvd",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 700
+        },
+        {
+          "x": 640,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "15 Littlerock Rd",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 700
+        },
+        {
+          "x": 540,
+          "y": 800
+        },
+        {
+          "x": 540,
+          "y": 840
+        },
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 640,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "32 SPSCC / Evergreen",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 360,
+          "y": 720
+        },
+        {
+          "x": 240,
+          "y": 600
+        },
+        {
+          "x": 240,
+          "y": 200
+        },
+        {
+          "x": 200,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "50 Martin Way",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 700,
+          "y": 380
+        },
+        {
+          "x": 1260,
+          "y": 380
+        },
+        {
+          "x": 1400,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "name": "52 College St / Yelm Hwy",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 840,
+          "y": 720
+        },
+        {
+          "x": 1040,
+          "y": 720
+        },
+        {
+          "x": 1040,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "90",
+      "name": "90 Yelm / Lacey",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 1040,
+          "y": 440
+        },
+        {
+          "x": 1040,
+          "y": 720
+        },
+        {
+          "x": 1160,
+          "y": 720
+        },
+        {
+          "x": 1240,
+          "y": 720
+        },
+        {
+          "x": 1440,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "600",
+      "name": "600 Lakewood Commuter",
+      "color": "#5F259F",
+      "points": [
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 300
+        },
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 880,
+          "y": 240
+        },
+        {
+          "x": 1080,
+          "y": 240
+        },
+        {
+          "x": 1220,
+          "y": 100
+        },
+        {
+          "x": 1260,
+          "y": 100
+        },
+        {
+          "x": 1460,
+          "y": 100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "evergreen-state-college",
+      "name": "The Evergreen State College",
+      "x": 200,
+      "y": 160,
+      "lines": ["32"],
+      "label": {
+        "x": 170,
+        "y": 128,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "capital-mall-station",
+      "name": "Capital Mall Station",
+      "x": 360,
+      "y": 440,
+      "lines": ["9"],
+      "label": {
+        "x": 360,
+        "y": 406,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "south-puget-sound-college",
+      "name": "South Puget Sound College",
+      "x": 360,
+      "y": 720,
+      "lines": ["32"],
+      "label": {
+        "x": 360,
+        "y": 756,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "olympia-transit-center",
+      "name": "Olympia Transit Center",
+      "x": 640,
+      "y": 440,
+      "lines": ["9", "13", "15", "50", "52", "600"],
+      "label": {
+        "x": 615,
+        "y": 400,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tumwater-square",
+      "name": "Tumwater Square",
+      "x": 640,
+      "y": 700,
+      "lines": ["13", "15"],
+      "label": {
+        "x": 668,
+        "y": 692,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "labor-and-industries",
+      "name": "Labor & Industries",
+      "x": 640,
+      "y": 900,
+      "lines": ["13", "15"],
+      "label": {
+        "x": 640,
+        "y": 938,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lacey-transit-center",
+      "name": "Lacey Transit Center",
+      "x": 1040,
+      "y": 440,
+      "lines": ["9", "52", "90"],
+      "label": {
+        "x": 1064,
+        "y": 476,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hawks-prairie",
+      "name": "Hawks Prairie Park & Ride",
+      "x": 1400,
+      "y": 240,
+      "lines": ["9", "50"],
+      "label": {
+        "x": 1426,
+        "y": 240,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "martin-way-park-and-ride",
+      "name": "Martin Way Park & Ride",
+      "x": 880,
+      "y": 240,
+      "lines": ["600"],
+      "label": {
+        "x": 880,
+        "y": 208,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lakewood-station",
+      "name": "Lakewood Station",
+      "x": 1260,
+      "y": 100,
+      "lines": ["600"],
+      "label": {
+        "x": 1240,
+        "y": 68,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sr-512-park-and-ride",
+      "name": "SR 512 Park & Ride",
+      "x": 1460,
+      "y": 100,
+      "lines": ["600"],
+      "label": {
+        "x": 1460,
+        "y": 136,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "amtrak-station",
+      "name": "Amtrak Centennial Station",
+      "x": 1160,
+      "y": 720,
+      "lines": ["90"],
+      "label": {
+        "x": 1160,
+        "y": 688,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yelm-walmart",
+      "name": "Yelm Walmart",
+      "x": 1440,
+      "y": 920,
+      "lines": ["90"],
+      "label": {
+        "x": 1440,
+        "y": 958,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "9",
+      "num": "9X",
+      "x": 500,
+      "y": 474,
+      "color": "#E27D1F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 674,
+      "y": 800,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 506,
+      "y": 820,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 206,
+      "y": 400,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 900,
+      "y": 346,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "52",
+      "num": "52",
+      "x": 900,
+      "y": 754,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "90",
+      "num": "90",
+      "x": 1366,
+      "y": 792,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "600",
+      "num": "600",
+      "x": 760,
+      "y": 206,
+      "color": "#5F259F",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "9": [
+      "capital-mall-station",
+      "olympia-transit-center",
+      "lacey-transit-center",
+      "hawks-prairie"
+    ],
+    "13": ["olympia-transit-center", "tumwater-square", "labor-and-industries"],
+    "15": ["olympia-transit-center", "tumwater-square", "labor-and-industries"],
+    "32": ["south-puget-sound-college", "evergreen-state-college"],
+    "50": ["olympia-transit-center", "hawks-prairie"],
+    "52": ["olympia-transit-center", "lacey-transit-center"],
+    "90": ["lacey-transit-center", "amtrak-station", "yelm-walmart"],
+    "600": [
+      "olympia-transit-center",
+      "martin-way-park-and-ride",
+      "lakewood-station",
+      "sr-512-park-and-ride"
+    ]
+  },
+  "stationAliases": {
+    "id:241": "evergreen-state-college",
+    "id:323": "capital-mall-station",
+    "id:88": "south-puget-sound-college",
+    "id:1500": "olympia-transit-center",
+    "id:1501": "olympia-transit-center",
+    "id:1502": "olympia-transit-center",
+    "id:1503": "olympia-transit-center",
+    "id:1504": "olympia-transit-center",
+    "id:1506": "olympia-transit-center",
+    "id:1507": "olympia-transit-center",
+    "id:1508": "olympia-transit-center",
+    "id:1509": "olympia-transit-center",
+    "id:1510": "olympia-transit-center",
+    "id:1511": "olympia-transit-center",
+    "id:893": "tumwater-square",
+    "id:48": "tumwater-square",
+    "id:29": "labor-and-industries",
+    "id:1600": "lacey-transit-center",
+    "id:1601": "lacey-transit-center",
+    "id:1602": "lacey-transit-center",
+    "id:1603": "lacey-transit-center",
+    "id:1604": "lacey-transit-center",
+    "id:1606": "lacey-transit-center",
+    "id:1607": "lacey-transit-center",
+    "id:1608": "lacey-transit-center",
+    "id:1609": "lacey-transit-center",
+    "id:1610": "lacey-transit-center",
+    "id:1611": "lacey-transit-center",
+    "id:1613": "lacey-transit-center",
+    "id:1007": "hawks-prairie",
+    "id:1076": "martin-way-park-and-ride",
+    "id:795": "martin-way-park-and-ride",
+    "id:522": "martin-way-park-and-ride",
+    "id:473": "lakewood-station",
+    "id:474": "lakewood-station",
+    "id:929": "sr-512-park-and-ride",
+    "id:590": "amtrak-station",
+    "id:999": "yelm-walmart"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1660,
+      "minY": 20,
+      "maxY": 1000
+    },
+    "minZoom": 0.7,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -122.9771,
+    "refLonEast": -122.4832,
+    "refXWest": 470,
+    "refXEast": 1584,
+    "refLatNorth": 47.1611,
+    "refLatSouth": 46.9336,
+    "refYNorth": -25,
+    "refYSouth": 945
+  },
+  "stationIndex": [
+    {
+      "id": "590",
+      "schematicId": "amtrak-station",
+      "name": "Amtrak Centennial Station",
+      "lat": 46.991245,
+      "lon": -122.794433,
+      "lines": ["90"],
+      "platformIds": ["590"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "323",
+      "schematicId": "capital-mall-station",
+      "name": "Capital Mall Station",
+      "lat": 47.042277,
+      "lon": -122.932533,
+      "lines": ["9"],
+      "platformIds": ["323"],
+      "departureRouteIds": ["30", "31", "33", "34", "35", "9"]
+    },
+    {
+      "id": "1007",
+      "schematicId": "hawks-prairie",
+      "name": "Hawks Prairie Park & Ride",
+      "lat": 47.068371,
+      "lon": -122.762062,
+      "lines": ["50", "9"],
+      "platformIds": ["1007"],
+      "departureRouteIds": ["50", "610", "71", "77", "78", "9"]
+    },
+    {
+      "id": "29",
+      "schematicId": "labor-and-industries",
+      "name": "Labor & Industries",
+      "lat": 46.982967,
+      "lon": -122.920608,
+      "lines": ["13", "15"],
+      "platformIds": ["29"],
+      "departureRouteIds": ["13", "15", "16", "70"]
+    },
+    {
+      "id": "lacey-transit-center",
+      "schematicId": "lacey-transit-center",
+      "name": "Lacey Transit Center",
+      "lat": 47.041974,
+      "lon": -122.829354,
+      "lines": ["52", "9", "90"],
+      "platformIds": [
+        "1600",
+        "1601",
+        "1602",
+        "1603",
+        "1604",
+        "1606",
+        "1607",
+        "1608",
+        "1609",
+        "1610",
+        "1611",
+        "1613"
+      ],
+      "departureRouteIds": ["51", "52", "610", "70", "71", "72", "73", "74", "75", "76", "9", "90"]
+    },
+    {
+      "id": "lakewood-station",
+      "schematicId": "lakewood-station",
+      "name": "Lakewood Station",
+      "lat": 47.152885,
+      "lon": -122.498665,
+      "lines": ["600"],
+      "platformIds": ["473", "474"],
+      "departureRouteIds": ["600", "610"]
+    },
+    {
+      "id": "martin-way-park-and-ride",
+      "schematicId": "martin-way-park-and-ride",
+      "name": "Martin Way Park & Ride",
+      "lat": 47.049626,
+      "lon": -122.816731,
+      "lines": ["600"],
+      "platformIds": ["1076", "522", "795"],
+      "departureRouteIds": ["50", "600", "610", "9"]
+    },
+    {
+      "id": "olympia-transit-center",
+      "schematicId": "olympia-transit-center",
+      "name": "Olympia Transit Center",
+      "lat": 47.04591,
+      "lon": -122.90025,
+      "lines": ["13", "15", "50", "52", "600", "9"],
+      "platformIds": [
+        "1500",
+        "1501",
+        "1502",
+        "1503",
+        "1504",
+        "1506",
+        "1507",
+        "1508",
+        "1509",
+        "1510",
+        "1511"
+      ],
+      "departureRouteIds": [
+        "13",
+        "15",
+        "20",
+        "21",
+        "22",
+        "24",
+        "30",
+        "31",
+        "41",
+        "50",
+        "51",
+        "52",
+        "600",
+        "610",
+        "9"
+      ]
+    },
+    {
+      "id": "88",
+      "schematicId": "south-puget-sound-college",
+      "name": "South Puget Sound College",
+      "lat": 47.02322,
+      "lon": -122.929276,
+      "lines": ["32"],
+      "platformIds": ["88"],
+      "departureRouteIds": ["24", "32", "76"]
+    },
+    {
+      "id": "929",
+      "schematicId": "sr-512-park-and-ride",
+      "name": "SR 512 Park & Ride",
+      "lat": 47.161066,
+      "lon": -122.483242,
+      "lines": ["600"],
+      "platformIds": ["929"],
+      "departureRouteIds": ["600", "610"]
+    },
+    {
+      "id": "241",
+      "schematicId": "evergreen-state-college",
+      "name": "The Evergreen State College",
+      "lat": 47.071983,
+      "lon": -122.977127,
+      "lines": ["32"],
+      "platformIds": ["241"],
+      "departureRouteIds": ["32", "34", "41"]
+    },
+    {
+      "id": "tumwater-square",
+      "schematicId": "tumwater-square",
+      "name": "Tumwater Square",
+      "lat": 47.018048,
+      "lon": -122.898545,
+      "lines": ["13", "15"],
+      "platformIds": ["48", "893"],
+      "departureRouteIds": ["13", "15", "76"]
+    },
+    {
+      "id": "999",
+      "schematicId": "yelm-walmart",
+      "name": "Yelm Walmart",
+      "lat": 46.933628,
+      "lon": -122.579292,
+      "lines": ["90"],
+      "platformIds": ["999"],
+      "departureRouteIds": ["90"]
+    }
+  ]
+}
