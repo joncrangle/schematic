@@ -1,0 +1,899 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 920,
+  "lines": [
+    {
+      "id": "WVG",
+      "name": "West Vail Green",
+      "color": "#4B9E3B",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 680,
+          "y": 640
+        },
+        {
+          "x": 300,
+          "y": 640
+        },
+        {
+          "x": 180,
+          "y": 520
+        },
+        {
+          "x": 300,
+          "y": 400
+        },
+        {
+          "x": 680,
+          "y": 400
+        },
+        {
+          "x": 800,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "WVR",
+      "name": "West Vail Red",
+      "color": "#E73B2A",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 680,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 400
+        },
+        {
+          "x": 624,
+          "y": 416
+        },
+        {
+          "x": 556,
+          "y": 416
+        },
+        {
+          "x": 540,
+          "y": 400
+        },
+        {
+          "x": 524,
+          "y": 416
+        },
+        {
+          "x": 436,
+          "y": 416
+        },
+        {
+          "x": 420,
+          "y": 400
+        },
+        {
+          "x": 404,
+          "y": 416
+        },
+        {
+          "x": 316,
+          "y": 416
+        },
+        {
+          "x": 300,
+          "y": 400
+        },
+        {
+          "x": 180,
+          "y": 520
+        },
+        {
+          "x": 300,
+          "y": 640
+        },
+        {
+          "x": 340,
+          "y": 640
+        },
+        {
+          "x": 356,
+          "y": 624
+        },
+        {
+          "x": 444,
+          "y": 624
+        },
+        {
+          "x": 460,
+          "y": 640
+        },
+        {
+          "x": 476,
+          "y": 624
+        },
+        {
+          "x": 644,
+          "y": 624
+        },
+        {
+          "x": 660,
+          "y": 640
+        },
+        {
+          "x": 680,
+          "y": 640
+        },
+        {
+          "x": 800,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "WVE",
+      "name": "West Vail Express",
+      "color": "#BAD532",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 680,
+          "y": 640
+        },
+        {
+          "x": 660,
+          "y": 640
+        },
+        {
+          "x": 420,
+          "y": 400
+        },
+        {
+          "x": 300,
+          "y": 400
+        },
+        {
+          "x": 200,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "SS",
+      "name": "Sandstone",
+      "color": "#8E62A6",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 680,
+          "y": 400
+        },
+        {
+          "x": 540,
+          "y": 400
+        },
+        {
+          "x": 540,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "LRL",
+      "name": "Lionsridge Loop",
+      "color": "#FF6186",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 680,
+          "y": 400
+        },
+        {
+          "x": 300,
+          "y": 400
+        },
+        {
+          "x": 300,
+          "y": 300
+        },
+        {
+          "x": 420,
+          "y": 300
+        },
+        {
+          "x": 520,
+          "y": 400
+        },
+        {
+          "x": 680,
+          "y": 400
+        },
+        {
+          "x": 800,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "EV",
+      "name": "East Vail",
+      "color": "#2A83CC",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 920,
+          "y": 400
+        },
+        {
+          "x": 1260,
+          "y": 400
+        },
+        {
+          "x": 1320,
+          "y": 460
+        },
+        {
+          "x": 1260,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "GC",
+      "name": "Golf Course",
+      "color": "#F9CA28",
+      "points": [
+        {
+          "x": 800,
+          "y": 520
+        },
+        {
+          "x": 940,
+          "y": 660
+        },
+        {
+          "x": 1140,
+          "y": 660
+        },
+        {
+          "x": 1200,
+          "y": 600
+        },
+        {
+          "x": 1120,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "INT",
+      "name": "Intown",
+      "color": "#9CA3AF",
+      "points": [
+        {
+          "x": 620,
+          "y": 740
+        },
+        {
+          "x": 860,
+          "y": 740
+        },
+        {
+          "x": 940,
+          "y": 660
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transportation-center",
+      "name": "Vail Transportation Center",
+      "x": 800,
+      "y": 520,
+      "lines": ["WVG", "WVR", "WVE", "SS", "LRL", "EV", "GC"],
+      "terminal": true,
+      "label": {
+        "x": 776,
+        "y": 526,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "middle-creek",
+      "name": "Middle Creek",
+      "x": 640,
+      "y": 400,
+      "lines": ["WVG", "WVR", "SS", "LRL"],
+      "label": {
+        "x": 640,
+        "y": 376,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sandstone-school",
+      "name": "Sandstone School",
+      "x": 540,
+      "y": 400,
+      "lines": ["WVG", "WVR", "SS", "LRL"],
+      "label": {
+        "x": 540,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "timber-ridge",
+      "name": "Timber Ridge",
+      "x": 420,
+      "y": 400,
+      "lines": ["WVG", "WVR", "WVE", "LRL"],
+      "label": {
+        "x": 420,
+        "y": 376,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-vail-mall",
+      "name": "West Vail Mall",
+      "x": 300,
+      "y": 400,
+      "lines": ["WVG", "WVR", "WVE", "LRL"],
+      "label": {
+        "x": 300,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "intermountain",
+      "name": "Intermountain",
+      "x": 180,
+      "y": 520,
+      "lines": ["WVG", "WVR"],
+      "label": {
+        "x": 156,
+        "y": 526,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "matterhorn",
+      "name": "Matterhorn",
+      "x": 340,
+      "y": 640,
+      "lines": ["WVG", "WVR"],
+      "label": {
+        "x": 340,
+        "y": 674,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cascade-village",
+      "name": "Cascade Village",
+      "x": 460,
+      "y": 640,
+      "lines": ["WVG", "WVR"],
+      "label": {
+        "x": 460,
+        "y": 674,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cascade-crossing",
+      "name": "Cascade Crossing",
+      "x": 660,
+      "y": 640,
+      "lines": ["WVG", "WVR", "WVE"],
+      "label": {
+        "x": 660,
+        "y": 674,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chamonix",
+      "name": "Chamonix",
+      "x": 200,
+      "y": 300,
+      "lines": ["WVE"],
+      "label": {
+        "x": 176,
+        "y": 306,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pine-ridge",
+      "name": "Pine Ridge",
+      "x": 300,
+      "y": 300,
+      "lines": ["LRL"],
+      "label": {
+        "x": 300,
+        "y": 276,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vail-view",
+      "name": "Vail View",
+      "x": 540,
+      "y": 220,
+      "lines": ["SS"],
+      "label": {
+        "x": 564,
+        "y": 226,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "booth-falls",
+      "name": "Booth Falls",
+      "x": 1080,
+      "y": 400,
+      "lines": ["EV"],
+      "label": {
+        "x": 1080,
+        "y": 376,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pitkin-creek",
+      "name": "Pitkin Creek",
+      "x": 1200,
+      "y": 400,
+      "lines": ["EV"],
+      "label": {
+        "x": 1200,
+        "y": 376,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bighorn-park",
+      "name": "Bighorn Park",
+      "x": 1320,
+      "y": 460,
+      "lines": ["EV"],
+      "label": {
+        "x": 1344,
+        "y": 466,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "golden-peak",
+      "name": "Golden Peak",
+      "x": 940,
+      "y": 660,
+      "lines": ["GC", "INT"],
+      "label": {
+        "x": 964,
+        "y": 690,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clubhouse",
+      "name": "Golf Clubhouse",
+      "x": 1140,
+      "y": 660,
+      "lines": ["GC"],
+      "label": {
+        "x": 1140,
+        "y": 694,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lionshead-village",
+      "name": "Lionshead Village",
+      "x": 620,
+      "y": 740,
+      "lines": ["INT"],
+      "terminal": true,
+      "label": {
+        "x": 596,
+        "y": 746,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "covered-bridge",
+      "name": "Covered Bridge",
+      "x": 820,
+      "y": 740,
+      "lines": ["INT"],
+      "label": {
+        "x": 820,
+        "y": 774,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "WVG": [
+      "transportation-center",
+      "cascade-crossing",
+      "cascade-village",
+      "matterhorn",
+      "intermountain",
+      "west-vail-mall",
+      "timber-ridge",
+      "sandstone-school",
+      "middle-creek"
+    ],
+    "WVR": [
+      "transportation-center",
+      "middle-creek",
+      "sandstone-school",
+      "timber-ridge",
+      "west-vail-mall",
+      "intermountain",
+      "matterhorn",
+      "cascade-village",
+      "cascade-crossing"
+    ],
+    "WVE": [
+      "transportation-center",
+      "cascade-crossing",
+      "timber-ridge",
+      "west-vail-mall",
+      "chamonix"
+    ],
+    "SS": ["transportation-center", "middle-creek", "sandstone-school", "vail-view"],
+    "LRL": [
+      "transportation-center",
+      "middle-creek",
+      "sandstone-school",
+      "timber-ridge",
+      "west-vail-mall",
+      "pine-ridge"
+    ],
+    "EV": ["transportation-center", "booth-falls", "pitkin-creek", "bighorn-park"],
+    "GC": ["transportation-center", "golden-peak", "clubhouse"],
+    "INT": ["lionshead-village", "covered-bridge", "golden-peak"]
+  },
+  "stationAliases": {
+    "id:6592187": "transportation-center",
+    "id:6592205": "middle-creek",
+    "id:6627630": "middle-creek",
+    "id:6592204": "sandstone-school",
+    "id:6627629": "sandstone-school",
+    "id:6592203": "timber-ridge",
+    "id:6631739": "timber-ridge",
+    "id:6593895": "west-vail-mall",
+    "id:6594909": "west-vail-mall",
+    "id:6592195": "intermountain",
+    "id:6592192": "matterhorn",
+    "id:6592191": "cascade-village",
+    "id:6592190": "cascade-crossing",
+    "id:6593897": "cascade-crossing",
+    "id:6592199": "chamonix",
+    "id:6592200": "pine-ridge",
+    "id:6593293": "vail-view",
+    "id:6592744": "booth-falls",
+    "id:6634115": "booth-falls",
+    "id:6592746": "pitkin-creek",
+    "id:6592762": "pitkin-creek",
+    "id:6592752": "bighorn-park",
+    "id:6594902": "golden-peak",
+    "id:6593017": "golden-peak",
+    "id:6594635": "golden-peak",
+    "id:6593023": "clubhouse",
+    "id:6594313": "lionshead-village",
+    "id:6594642": "lionshead-village",
+    "id:6594318": "covered-bridge",
+    "id:6594637": "covered-bridge"
+  },
+  "badges": [
+    {
+      "line": "WVG",
+      "num": "WVG",
+      "x": 240,
+      "y": 580,
+      "color": "#4B9E3B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "WVR",
+      "num": "WVR",
+      "x": 240,
+      "y": 460,
+      "color": "#E73B2A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "WVE",
+      "num": "WVE",
+      "x": 540,
+      "y": 520,
+      "color": "#BAD532",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SS",
+      "num": "SS",
+      "x": 540,
+      "y": 310,
+      "color": "#8E62A6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "LRL",
+      "num": "LRL",
+      "x": 370,
+      "y": 300,
+      "color": "#FF6186",
+      "textColor": "#000000"
+    },
+    {
+      "line": "EV",
+      "num": "EV",
+      "x": 980,
+      "y": 400,
+      "color": "#2A83CC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "GC",
+      "num": "GC",
+      "x": 1040,
+      "y": 660,
+      "color": "#F9CA28",
+      "textColor": "#000000"
+    },
+    {
+      "line": "INT",
+      "num": "INT",
+      "x": 710,
+      "y": 740,
+      "color": "#9CA3AF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1460,
+      "minY": 180,
+      "maxY": 860
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -106.4334,
+    "refLonEast": -106.282,
+    "refXWest": 180,
+    "refXEast": 1320,
+    "refLatNorth": 39.648,
+    "refLatSouth": 39.6185,
+    "refYNorth": 220,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "6592752",
+      "schematicId": "bighorn-park",
+      "name": "Bighorn Park",
+      "lat": 39.628755,
+      "lon": -106.288613,
+      "lines": ["EV"],
+      "platformIds": ["6592752"],
+      "departureRouteIds": ["5307"]
+    },
+    {
+      "id": "booth-falls",
+      "schematicId": "booth-falls",
+      "name": "Booth Falls",
+      "lat": 39.647686,
+      "lon": -106.321561,
+      "lines": ["EV"],
+      "platformIds": ["6592744", "6634115"],
+      "departureRouteIds": ["5307"]
+    },
+    {
+      "id": "cascade-crossing",
+      "schematicId": "cascade-crossing",
+      "name": "Cascade Crossing",
+      "lat": 39.64127,
+      "lon": -106.397363,
+      "lines": ["WVE", "WVG", "WVR"],
+      "platformIds": ["6592190", "6593897"],
+      "departureRouteIds": ["5306", "5310", "5335"]
+    },
+    {
+      "id": "6592191",
+      "schematicId": "cascade-village",
+      "name": "Cascade Village",
+      "lat": 39.63866,
+      "lon": -106.402258,
+      "lines": ["WVG", "WVR"],
+      "platformIds": ["6592191"],
+      "departureRouteIds": ["5306", "5310"]
+    },
+    {
+      "id": "6592199",
+      "schematicId": "chamonix",
+      "name": "Chamonix",
+      "lat": 39.625076,
+      "lon": -106.424491,
+      "lines": ["WVE"],
+      "platformIds": ["6592199"],
+      "departureRouteIds": ["5306", "5310", "5335"]
+    },
+    {
+      "id": "covered-bridge",
+      "schematicId": "covered-bridge",
+      "name": "Covered Bridge",
+      "lat": 39.641942,
+      "lon": -106.373573,
+      "lines": ["INT"],
+      "platformIds": ["6594318", "6594637"],
+      "departureRouteIds": ["5311"]
+    },
+    {
+      "id": "golden-peak",
+      "schematicId": "golden-peak",
+      "name": "Golden Peak",
+      "lat": 39.638693,
+      "lon": -106.368218,
+      "lines": ["GC", "INT"],
+      "platformIds": ["6593017", "6594635", "6594902"],
+      "departureRouteIds": ["5308", "5311"]
+    },
+    {
+      "id": "6593023",
+      "schematicId": "clubhouse",
+      "name": "Golf Clubhouse",
+      "lat": 39.641636,
+      "lon": -106.345488,
+      "lines": ["GC"],
+      "platformIds": ["6593023"],
+      "departureRouteIds": ["5308"]
+    },
+    {
+      "id": "6592195",
+      "schematicId": "intermountain",
+      "name": "Intermountain",
+      "lat": 39.618458,
+      "lon": -106.433354,
+      "lines": ["WVG", "WVR"],
+      "platformIds": ["6592195"],
+      "departureRouteIds": ["5306", "5310"]
+    },
+    {
+      "id": "lionshead-village",
+      "schematicId": "lionshead-village",
+      "name": "Lionshead Village",
+      "lat": 39.643947,
+      "lon": -106.387056,
+      "lines": ["INT"],
+      "platformIds": ["6594313", "6594642"],
+      "departureRouteIds": ["5311"]
+    },
+    {
+      "id": "6592192",
+      "schematicId": "matterhorn",
+      "name": "Matterhorn",
+      "lat": 39.633521,
+      "lon": -106.410369,
+      "lines": ["WVG", "WVR"],
+      "platformIds": ["6592192"],
+      "departureRouteIds": ["5306", "5310"]
+    },
+    {
+      "id": "middle-creek",
+      "schematicId": "middle-creek",
+      "name": "Middle Creek",
+      "lat": 39.645645,
+      "lon": -106.381129,
+      "lines": ["LRL", "SS", "WVG", "WVR"],
+      "platformIds": ["6592205", "6627630"],
+      "departureRouteIds": ["5306", "5309", "5310", "5334"]
+    },
+    {
+      "id": "6592200",
+      "schematicId": "pine-ridge",
+      "name": "Pine Ridge",
+      "lat": 39.630487,
+      "lon": -106.419631,
+      "lines": ["LRL"],
+      "platformIds": ["6592200"],
+      "departureRouteIds": ["5306", "5334"]
+    },
+    {
+      "id": "pitkin-creek",
+      "schematicId": "pitkin-creek",
+      "name": "Pitkin Creek",
+      "lat": 39.641307,
+      "lon": -106.304406,
+      "lines": ["EV"],
+      "platformIds": ["6592746", "6592762"],
+      "departureRouteIds": ["5307"]
+    },
+    {
+      "id": "sandstone-school",
+      "schematicId": "sandstone-school",
+      "name": "Sandstone School",
+      "lat": 39.645593,
+      "lon": -106.39029,
+      "lines": ["LRL", "SS", "WVG", "WVR"],
+      "platformIds": ["6592204", "6627629"],
+      "departureRouteIds": ["5306", "5309", "5310", "5334"]
+    },
+    {
+      "id": "timber-ridge",
+      "schematicId": "timber-ridge",
+      "name": "Timber Ridge",
+      "lat": 39.639203,
+      "lon": -106.404017,
+      "lines": ["LRL", "WVE", "WVG", "WVR"],
+      "platformIds": ["6592203", "6631739"],
+      "departureRouteIds": ["5306", "5310", "5334", "5335"]
+    },
+    {
+      "id": "6592187",
+      "schematicId": "transportation-center",
+      "name": "Vail Transportation Center",
+      "lat": 39.642418,
+      "lon": -106.373943,
+      "lines": ["EV", "GC", "LRL", "SS", "WVE", "WVG", "WVR"],
+      "platformIds": ["6592187"],
+      "departureRouteIds": ["5306", "5307", "5308", "5309", "5310", "5333", "5334", "5335"]
+    },
+    {
+      "id": "6593293",
+      "schematicId": "vail-view",
+      "name": "Vail View",
+      "lat": 39.647392,
+      "lon": -106.396163,
+      "lines": ["SS"],
+      "platformIds": ["6593293"],
+      "departureRouteIds": ["5309"]
+    },
+    {
+      "id": "west-vail-mall",
+      "schematicId": "west-vail-mall",
+      "name": "West Vail Mall",
+      "lat": 39.630904,
+      "lon": -106.416924,
+      "lines": ["LRL", "WVE", "WVG", "WVR"],
+      "platformIds": ["6593895", "6594909"],
+      "departureRouteIds": ["5306", "5310", "5334", "5335"]
+    }
+  ]
+}

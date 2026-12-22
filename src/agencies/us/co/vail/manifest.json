@@ -1,0 +1,247 @@
+{
+  "id": "vail",
+  "name": "Town of Vail Transit",
+  "shortName": "Vail",
+  "serviceArea": "Vail, Colorado",
+  "brandColor": "#2A83CC",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "co"
+  },
+  "bounds": [
+    {
+      "minLat": 39.6184084,
+      "maxLat": 39.642407,
+      "minLon": -106.4334035,
+      "maxLon": -106.2819946
+    },
+    {
+      "minLat": 39.642417,
+      "maxLat": 39.647896,
+      "minLon": -106.4334035,
+      "maxLon": -106.2819946
+    },
+    {
+      "minLat": 39.642407,
+      "maxLat": 39.642417,
+      "minLon": -106.4334035,
+      "maxLon": -106.373172
+    },
+    {
+      "minLat": 39.642407,
+      "maxLat": 39.642417,
+      "minLon": -106.373162,
+      "maxLon": -106.2819946
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Vail Transportation Center",
+      "lat": 39.642366,
+      "lon": -106.373917
+    },
+    {
+      "name": "West Vail Mall",
+      "lat": 39.630815,
+      "lon": -106.41708
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Town of Vail Transit, via GMV Syncromatics public GTFS and GTFS-RT feeds",
+    "url": "https://www.vail.gov/government/departments/transportation-services/bus-information",
+    "license": "Published without a key or terms gate. No explicit open-data licence or reuse terms were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["5311", "5307", "5310", "5306", "5335", "5309"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Town of Vail GTFS",
+        "url": "https://ride.vail.gov/gtfs",
+        "cacheFileName": "vail-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#2A83CC",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ride.vail.gov/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ride.vail.gov/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ride.vail.gov/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["WVG", "WVR", "WVE", "SS", "LRL", "EV", "GC", "INT", "FP"],
+    "routeLineMap": {
+      "5306": "WVG",
+      "5307": "EV",
+      "5308": "GC",
+      "5309": "SS",
+      "5310": "WVR",
+      "5311": "INT",
+      "5333": "FP",
+      "5334": "LRL",
+      "5335": "WVE"
+    },
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": ["\\bwill not serve\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|vail transit|buses|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

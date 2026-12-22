@@ -3289,6 +3289,17 @@
       },
       "tripBuckets": 32
     },
+    "vail": {
+      "sourceHash": "0020d08ccf94c79b3d84ec33e5bc25b8c4eec1cf392b49473dfa61e1dec6be32",
+      "generation": "2eaf00fa018f9894a1d21ef42ab0dc9af82cf0e979719b2b2dff5b6c4e850089",
+      "trips": {
+        "0": {
+          "hash": "b21a1e7414ae5a23a247e41538da83337df902af41443bc71198b8ab4fcc3dd6",
+          "bytes": 7724
+        }
+      },
+      "tripBuckets": 1
+    },
     "victor-valley-transit": {
       "sourceHash": "b2cf3a0b537609e8abc4e7a314084d0a7a14982f4a5737f46054b19df4cbd700",
       "generation": "858fa9890826bcfd503a794573d513c626b1098d78ce6d8ed082cd9c8a699693",
