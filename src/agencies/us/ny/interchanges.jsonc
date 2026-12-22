@@ -2202,6 +2202,667 @@
     }
   },
   {
+    "id": "lirr-suffolk-county-transit-amityville",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Amityville",
+        "feedStopIds": [
+          "8"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Amityville LIRR",
+        "stationId": "amityville",
+        "feedStopIds": [
+          "11259878",
+          "11260046",
+          "11260065",
+          "11284126",
+          "11284369",
+          "11350249",
+          "11350250",
+          "11449172",
+          "11449179",
+          "11449180"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-babylon",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Babylon",
+        "stationId": "babylon"
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Babylon LIRR",
+        "stationId": "babylon",
+        "feedStopIds": [
+          "11259843",
+          "11259846",
+          "11260022",
+          "11260251",
+          "11260278",
+          "11260279",
+          "11260362",
+          "11435289"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lirr": {
+        "dx": 51.65,
+        "dy": 28
+      },
+      "suffolk-county-transit": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "lirr-suffolk-county-transit-bellport",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Bellport",
+        "feedStopIds": [
+          "21"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Montauk Hwy/Station Rd",
+        "feedStopIds": [
+          "11283806",
+          "11284022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-brentwood",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Brentwood",
+        "feedStopIds": [
+          "29"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Brentwood LIRR",
+        "stationId": "brentwood",
+        "feedStopIds": [
+          "11259668",
+          "11260083",
+          "11260150",
+          "11260197",
+          "11260264",
+          "11260372",
+          "11260422",
+          "11283713",
+          "11284322",
+          "11284452",
+          "11284466",
+          "11284511",
+          "11284721",
+          "11284727",
+          "11284776"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-centralislip",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Central Islip",
+        "feedStopIds": [
+          "33"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Central Islip LIRR",
+        "stationId": "central-islip",
+        "feedStopIds": [
+          "11259921",
+          "11260051",
+          "11260163",
+          "11260262",
+          "11260304",
+          "11283667",
+          "11283908",
+          "11284061",
+          "11284290",
+          "11284733"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-deerpark",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Deer Park",
+        "feedStopIds": [
+          "44"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Deer Park LIRR",
+        "stationId": "deer-park",
+        "feedStopIds": [
+          "11259704",
+          "11259716",
+          "11260182",
+          "11260263",
+          "11260387",
+          "11607325"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-easthampton",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "East Hampton",
+        "stationId": "east-hampton"
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "East Hampton LIRR",
+        "stationId": "east-hampton"
+      }
+    ],
+    "badgeOffsets": {
+      "lirr": {
+        "dx": 49.65,
+        "dy": 28
+      },
+      "suffolk-county-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "lirr-suffolk-county-transit-hamptonbays",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Hampton Bays",
+        "feedStopIds": [
+          "83"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Hampton Bays",
+        "stationId": "hampton-bays",
+        "feedStopIds": [
+          "11333117",
+          "11335442"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-hicksville",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Hicksville",
+        "stationId": "hicksville"
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Hicksville LIRR",
+        "feedStopIds": [
+          "12664290",
+          "12666962"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-huntington",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Huntington",
+        "stationId": "huntington"
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Huntington LIRR",
+        "stationId": "huntington-lirr",
+        "feedStopIds": [
+          "11259869",
+          "11420857",
+          "11420858"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lirr": {
+        "dx": 49.65,
+        "dy": 28
+      },
+      "suffolk-county-transit": {
+        "dx": 53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "lirr-suffolk-county-transit-kingspark",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Kings Park",
+        "feedStopIds": [
+          "111"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Meadow Rd W/Indian Head Rd",
+        "feedStopIds": [
+          "11283918",
+          "11283943",
+          "11283964",
+          "11284050"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-lindenhurst",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Lindenhurst",
+        "feedStopIds": [
+          "117"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Lindenhurst LIRR",
+        "feedStopIds": [
+          "11259923",
+          "11260123",
+          "11260359",
+          "11260434"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-masticshirley",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Mastic-Shirley",
+        "feedStopIds": [
+          "140"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "William Floyd Pkwy/Surrey Cir",
+        "feedStopIds": [
+          "11283646",
+          "11284202"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-mattituck",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Mattituck",
+        "feedStopIds": [
+          "126"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Mattituck, Love Lane",
+        "stationId": "mattituck",
+        "feedStopIds": [
+          "11333144",
+          "11335416"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-medford",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Medford",
+        "feedStopIds": [
+          "129"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "NYS 112/Long Island Ave",
+        "feedStopIds": [
+          "11284191",
+          "11284758"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-northport",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Northport",
+        "feedStopIds": [
+          "153"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Northport LIRR",
+        "feedStopIds": [
+          "11260174"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-oakdale",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Oakdale",
+        "feedStopIds": [
+          "157"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Oakdale LIRR",
+        "stationId": "oakdale",
+        "feedStopIds": [
+          "11283923",
+          "11284340"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-patchogue",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Patchogue",
+        "stationId": "patchogue"
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Patchogue LIRR",
+        "stationId": "patchogue",
+        "feedStopIds": [
+          "11260413",
+          "11284261",
+          "11284334",
+          "11284341",
+          "11284535",
+          "11284705"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "suffolk-county-transit": {
+        "dx": 59.5,
+        "dy": 0
+      },
+      "lirr": {
+        "dx": 49.65,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "lirr-suffolk-county-transit-portjefferson",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Port Jefferson",
+        "stationId": "port-jefferson"
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Port Jefferson LIRR",
+        "stationId": "port-jefferson",
+        "feedStopIds": [
+          "11284140",
+          "11284410"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lirr": {
+        "dx": 0,
+        "dy": 28
+      },
+      "suffolk-county-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "lirr-suffolk-county-transit-riverhead",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Riverhead",
+        "feedStopIds": [
+          "176"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Riverhead LIRR",
+        "stationId": "riverhead",
+        "feedStopIds": [
+          "11283768",
+          "11283883",
+          "11284219",
+          "11284235",
+          "11284615",
+          "11284791",
+          "11322514",
+          "11333132",
+          "11333133",
+          "11335427",
+          "11335428"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-ronkonkoma",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Ronkonkoma",
+        "stationId": "ronkonkoma"
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Ronkonkoma LIRR",
+        "stationId": "ronkonkoma",
+        "feedStopIds": [
+          "11284107",
+          "11284315"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lirr": {
+        "dx": 49.65,
+        "dy": 0
+      },
+      "suffolk-county-transit": {
+        "dx": -53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "lirr-suffolk-county-transit-shore",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Bay Shore",
+        "feedStopIds": [
+          "26"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Bay Shore LIRR",
+        "stationId": "bay-shore",
+        "feedStopIds": [
+          "11260255",
+          "11260323",
+          "11260355",
+          "11283563",
+          "11284491",
+          "11284603",
+          "11284613"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-smithtown",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Smithtown",
+        "feedStopIds": [
+          "202"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Smithtown LIRR",
+        "feedStopIds": [
+          "11259866",
+          "11259976",
+          "11259989",
+          "11260441",
+          "11283819",
+          "11283862",
+          "11284024",
+          "11284756"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-southold",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Southold",
+        "feedStopIds": [
+          "190"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "NYS 25/Youngs Ave",
+        "feedStopIds": [
+          "11333152",
+          "11333153",
+          "11335407",
+          "11335408"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirr-suffolk-county-transit-stonybrook",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Stony Brook",
+        "stationId": "stony-brook"
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Stony Brook LIRR",
+        "stationId": "stony-brook",
+        "feedStopIds": [
+          "11283786",
+          "11283946"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lirr": {
+        "dx": 49.65,
+        "dy": 28
+      },
+      "suffolk-county-transit": {
+        "dx": -53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "lirr-suffolk-county-transit-wyandanch",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Wyandanch",
+        "feedStopIds": [
+          "220"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Wyandanch LIRR",
+        "feedStopIds": [
+          "11259749",
+          "11259801",
+          "11260016",
+          "11260035",
+          "11260052",
+          "11260232",
+          "11260249",
+          "11260446"
+        ]
+      }
+    ]
+  },
+  {
     "id": "metro-north-mta-bus-botanicalgarden",
     "endpoints": [
       {
