@@ -1,0 +1,764 @@
+{
+  "viewBoxWidth": 1800,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Green Line",
+      "color": "#00B259",
+      "points": [
+        {
+          "x": 400,
+          "y": 420
+        },
+        {
+          "x": 400,
+          "y": 580
+        },
+        {
+          "x": 520,
+          "y": 700
+        },
+        {
+          "x": 720,
+          "y": 700
+        },
+        {
+          "x": 780,
+          "y": 640
+        },
+        {
+          "x": 840,
+          "y": 640
+        },
+        {
+          "x": 960,
+          "y": 760
+        },
+        {
+          "x": 1040,
+          "y": 760
+        },
+        {
+          "x": 1240,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Blue Line",
+      "color": "#00A9E0",
+      "points": [
+        {
+          "x": 160,
+          "y": 900
+        },
+        {
+          "x": 320,
+          "y": 900
+        },
+        {
+          "x": 520,
+          "y": 700
+        },
+        {
+          "x": 720,
+          "y": 700
+        },
+        {
+          "x": 780,
+          "y": 640
+        },
+        {
+          "x": 840,
+          "y": 640
+        },
+        {
+          "x": 960,
+          "y": 760
+        },
+        {
+          "x": 1040,
+          "y": 760
+        },
+        {
+          "x": 1100,
+          "y": 760
+        },
+        {
+          "x": 1160,
+          "y": 700
+        },
+        {
+          "x": 1160,
+          "y": 520
+        },
+        {
+          "x": 1220,
+          "y": 460
+        },
+        {
+          "x": 1340,
+          "y": 460
+        },
+        {
+          "x": 1520,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "101",
+      "name": "Susquehanna St",
+      "color": "#5B6CC4",
+      "points": [
+        {
+          "x": 400,
+          "y": 700
+        },
+        {
+          "x": 520,
+          "y": 700
+        },
+        {
+          "x": 640,
+          "y": 820
+        },
+        {
+          "x": 1080,
+          "y": 820
+        },
+        {
+          "x": 1140,
+          "y": 880
+        },
+        {
+          "x": 1240,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "104",
+      "name": "Emmaus",
+      "color": "#B0308B",
+      "points": [
+        {
+          "x": 520,
+          "y": 700
+        },
+        {
+          "x": 520,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "106",
+      "name": "Easton",
+      "color": "#E0701F",
+      "points": [
+        {
+          "x": 1420,
+          "y": 200
+        },
+        {
+          "x": 1420,
+          "y": 360
+        },
+        {
+          "x": 1520,
+          "y": 460
+        },
+        {
+          "x": 1520,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "108",
+      "name": "Fountain Hill - East Hills",
+      "color": "#C0392B",
+      "points": [
+        {
+          "x": 960,
+          "y": 880
+        },
+        {
+          "x": 960,
+          "y": 720
+        },
+        {
+          "x": 1040,
+          "y": 640
+        },
+        {
+          "x": 1160,
+          "y": 520
+        },
+        {
+          "x": 1160,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "220",
+      "name": "NCC",
+      "color": "#832990",
+      "points": [
+        {
+          "x": 1040,
+          "y": 640
+        },
+        {
+          "x": 1380,
+          "y": 640
+        },
+        {
+          "x": 1520,
+          "y": 500
+        },
+        {
+          "x": 1520,
+          "y": 460
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "atc",
+      "name": "Allentown Transportation Center",
+      "x": 520,
+      "y": 700,
+      "lines": ["1", "2", "101", "104"],
+      "label": {
+        "x": 540,
+        "y": 668,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gateway",
+      "name": "Gateway",
+      "x": 840,
+      "y": 640,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 840,
+        "y": 610,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "btc",
+      "name": "Bethlehem Transportation Center",
+      "x": 1040,
+      "y": 640,
+      "lines": ["108", "220"],
+      "label": {
+        "x": 1070,
+        "y": 672,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "downtown-bethlehem",
+      "name": "Downtown Bethlehem",
+      "x": 1040,
+      "y": 760,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 1040,
+        "y": 794,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "casino",
+      "name": "Casino",
+      "x": 1240,
+      "y": 760,
+      "lines": ["1"],
+      "label": {
+        "x": 1265,
+        "y": 766,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "macarthur",
+      "name": "MacArthur",
+      "x": 400,
+      "y": 420,
+      "lines": ["1"],
+      "label": {
+        "x": 400,
+        "y": 388,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "trexlertown",
+      "name": "Trexlertown",
+      "x": 160,
+      "y": 900,
+      "lines": ["2"],
+      "label": {
+        "x": 160,
+        "y": 936,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jefferson-lehigh",
+      "name": "Jefferson at Lehigh",
+      "x": 400,
+      "y": 700,
+      "lines": ["101"],
+      "label": {
+        "x": 375,
+        "y": 706,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "spillman",
+      "name": "1555 Spillman",
+      "x": 1240,
+      "y": 880,
+      "lines": ["101"],
+      "label": {
+        "x": 1265,
+        "y": 886,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "weis-emmaus",
+      "name": "Weis Emmaus",
+      "x": 520,
+      "y": 1040,
+      "lines": ["104"],
+      "label": {
+        "x": 545,
+        "y": 1046,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stefko-shops",
+      "name": "Stefko Shops",
+      "x": 1160,
+      "y": 520,
+      "lines": ["2", "108"],
+      "label": {
+        "x": 1135,
+        "y": 512,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bethlehem-square",
+      "name": "Bethlehem Square",
+      "x": 1160,
+      "y": 320,
+      "lines": ["108"],
+      "label": {
+        "x": 1135,
+        "y": 326,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ostrum-mohican",
+      "name": "Ostrum at Mohican",
+      "x": 960,
+      "y": 880,
+      "lines": ["108"],
+      "label": {
+        "x": 935,
+        "y": 886,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "easton-hospital",
+      "name": "Easton Hospital",
+      "x": 1340,
+      "y": 460,
+      "lines": ["2"],
+      "label": {
+        "x": 1340,
+        "y": 430,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eitc",
+      "name": "Easton Intermodal Center",
+      "x": 1520,
+      "y": 460,
+      "lines": ["2", "106", "220"],
+      "label": {
+        "x": 1545,
+        "y": 466,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "forks-plaza",
+      "name": "Forks Plaza",
+      "x": 1520,
+      "y": 200,
+      "lines": ["106"],
+      "label": {
+        "x": 1545,
+        "y": 206,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "van-buren",
+      "name": "1620 Van Buren",
+      "x": 1420,
+      "y": 200,
+      "lines": ["106"],
+      "label": {
+        "x": 1395,
+        "y": 206,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "1",
+      "num": "GRN",
+      "x": 434,
+      "y": 500,
+      "color": "#00B259",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "BLU",
+      "x": 244,
+      "y": 868,
+      "color": "#00A9E0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "101",
+      "num": "101",
+      "x": 800,
+      "y": 852,
+      "color": "#5B6CC4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "104",
+      "num": "104",
+      "x": 554,
+      "y": 920,
+      "color": "#B0308B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "106",
+      "num": "106",
+      "x": 1386,
+      "y": 270,
+      "color": "#E0701F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "108",
+      "num": "108",
+      "x": 1194,
+      "y": 420,
+      "color": "#C0392B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "220",
+      "num": "220",
+      "x": 1470,
+      "y": 604,
+      "color": "#832990",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "1": ["macarthur", "atc", "gateway", "downtown-bethlehem", "casino"],
+    "2": [
+      "trexlertown",
+      "atc",
+      "gateway",
+      "downtown-bethlehem",
+      "stefko-shops",
+      "easton-hospital",
+      "eitc"
+    ],
+    "101": ["jefferson-lehigh", "atc", "spillman"],
+    "104": ["atc", "weis-emmaus"],
+    "106": ["van-buren", "eitc", "forks-plaza"],
+    "108": ["ostrum-mohican", "btc", "stefko-shops", "bethlehem-square"],
+    "220": ["btc", "eitc"]
+  },
+  "stationAliases": {
+    "id:1010": "atc",
+    "id:1011": "atc",
+    "id:1012": "atc",
+    "id:1013": "btc",
+    "id:1014": "btc",
+    "id:1015": "downtown-bethlehem",
+    "id:1016": "downtown-bethlehem",
+    "id:1405": "weis-emmaus",
+    "id:3000": "eitc",
+    "id:3902": "macarthur",
+    "id:4227": "jefferson-lehigh",
+    "id:4229": "jefferson-lehigh",
+    "id:4234": "jefferson-lehigh",
+    "id:4626": "gateway",
+    "id:4673": "gateway",
+    "id:4927": "easton-hospital",
+    "id:4938": "forks-plaza",
+    "id:5055": "bethlehem-square",
+    "id:5092": "stefko-shops",
+    "id:5112": "stefko-shops",
+    "id:5127": "ostrum-mohican",
+    "id:5725": "casino",
+    "id:5750": "trexlertown",
+    "id:5986": "macarthur",
+    "id:5987": "macarthur",
+    "id:5988": "macarthur",
+    "id:6232": "jefferson-lehigh",
+    "id:6318": "easton-hospital",
+    "id:6926": "van-buren",
+    "id:6929": "spillman"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1720,
+      "minY": 160,
+      "maxY": 1080
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -75.594,
+    "refLonEast": -75.21,
+    "refXWest": 160,
+    "refXEast": 1520,
+    "refLatNorth": 40.713,
+    "refLatSouth": 40.527,
+    "refYNorth": 200,
+    "refYSouth": 1040
+  },
+  "stationIndex": [
+    {
+      "id": "6929",
+      "schematicId": "spillman",
+      "name": "1555 Spillman",
+      "lat": 40.614909,
+      "lon": -75.352234,
+      "lines": ["101"],
+      "platformIds": ["6929"],
+      "departureRouteIds": ["101"]
+    },
+    {
+      "id": "6926",
+      "schematicId": "van-buren",
+      "name": "1620 Van Buren",
+      "lat": 40.7433846142,
+      "lon": -75.2739560774,
+      "lines": ["106"],
+      "platformIds": ["6926"],
+      "departureRouteIds": ["106"]
+    },
+    {
+      "id": "atc",
+      "schematicId": "atc",
+      "name": "Allentown Transportation Center",
+      "lat": 40.604901,
+      "lon": -75.471036,
+      "lines": ["1", "101", "104", "2"],
+      "platformIds": ["1010", "1011", "1012"],
+      "departureRouteIds": [
+        "1",
+        "101",
+        "102",
+        "104",
+        "107",
+        "2",
+        "209",
+        "210",
+        "211",
+        "218",
+        "319",
+        "324",
+        "402",
+        "403",
+        "422",
+        "423"
+      ]
+    },
+    {
+      "id": "5055",
+      "schematicId": "bethlehem-square",
+      "name": "Bethlehem Square",
+      "lat": 40.674842,
+      "lon": -75.342428,
+      "lines": ["108"],
+      "platformIds": ["5055"],
+      "departureRouteIds": ["108", "312", "327"]
+    },
+    {
+      "id": "btc",
+      "schematicId": "btc",
+      "name": "Bethlehem Transportation Center",
+      "lat": 40.62253,
+      "lon": -75.380592,
+      "lines": ["108", "220"],
+      "platformIds": ["1013", "1014"],
+      "departureRouteIds": ["102", "105", "107", "108", "220", "312", "324", "327", "601", "605"]
+    },
+    {
+      "id": "5725",
+      "schematicId": "casino",
+      "name": "Casino",
+      "lat": 40.61394822,
+      "lon": -75.35793833,
+      "lines": ["1"],
+      "platformIds": ["5725"],
+      "departureRouteIds": ["1", "102"]
+    },
+    {
+      "id": "downtown-bethlehem",
+      "schematicId": "downtown-bethlehem",
+      "name": "Downtown Bethlehem",
+      "lat": 40.6216255124,
+      "lon": -75.3787295708,
+      "lines": ["1", "2"],
+      "platformIds": ["1015", "1016"],
+      "departureRouteIds": ["1", "105", "108", "2", "220", "312", "327", "601", "605"]
+    },
+    {
+      "id": "easton-hospital",
+      "schematicId": "easton-hospital",
+      "name": "Easton Hospital",
+      "lat": 40.686673,
+      "lon": -75.244825,
+      "lines": ["2"],
+      "platformIds": ["4927", "6318"],
+      "departureRouteIds": ["106", "2"]
+    },
+    {
+      "id": "3000",
+      "schematicId": "eitc",
+      "name": "Easton Intermodal Center",
+      "lat": 40.688964,
+      "lon": -75.209638,
+      "lines": ["106", "2", "220"],
+      "platformIds": ["3000"],
+      "departureRouteIds": ["106", "2", "214", "216", "220", "606"]
+    },
+    {
+      "id": "4938",
+      "schematicId": "forks-plaza",
+      "name": "Forks Plaza",
+      "lat": 40.713208,
+      "lon": -75.221856,
+      "lines": ["106"],
+      "platformIds": ["4938"],
+      "departureRouteIds": ["106", "214"]
+    },
+    {
+      "id": "gateway",
+      "schematicId": "gateway",
+      "name": "Gateway",
+      "lat": 40.626175,
+      "lon": -75.420199,
+      "lines": ["1", "2"],
+      "platformIds": ["4626", "4673"],
+      "departureRouteIds": ["1", "102", "2"]
+    },
+    {
+      "id": "jefferson-lehigh",
+      "schematicId": "jefferson-lehigh",
+      "name": "Jefferson at Lehigh",
+      "lat": 40.579445,
+      "lon": -75.480688,
+      "lines": ["101"],
+      "platformIds": ["4227", "4229", "4234", "6232"],
+      "departureRouteIds": ["101", "209", "210", "403", "423"]
+    },
+    {
+      "id": "macarthur",
+      "schematicId": "macarthur",
+      "name": "MacArthur",
+      "lat": 40.646945,
+      "lon": -75.491374,
+      "lines": ["1"],
+      "platformIds": ["3902", "5986", "5987", "5988"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "5127",
+      "schematicId": "ostrum-mohican",
+      "name": "Ostrum at Mohican",
+      "lat": 40.609516,
+      "lon": -75.391861,
+      "lines": ["108"],
+      "platformIds": ["5127"],
+      "departureRouteIds": ["108"]
+    },
+    {
+      "id": "stefko-shops",
+      "schematicId": "stefko-shops",
+      "name": "Stefko Shops",
+      "lat": 40.638301,
+      "lon": -75.348711,
+      "lines": ["108", "2"],
+      "platformIds": ["5092", "5112"],
+      "departureRouteIds": ["108", "2"]
+    },
+    {
+      "id": "5750",
+      "schematicId": "trexlertown",
+      "name": "Trexlertown",
+      "lat": 40.550566,
+      "lon": -75.594043,
+      "lines": ["2"],
+      "platformIds": ["5750"],
+      "departureRouteIds": ["2", "322", "613"]
+    },
+    {
+      "id": "1405",
+      "schematicId": "weis-emmaus",
+      "name": "Weis Emmaus",
+      "lat": 40.527096,
+      "lon": -75.50841,
+      "lines": ["104"],
+      "platformIds": ["1405"],
+      "departureRouteIds": ["104"]
+    }
+  ]
+}

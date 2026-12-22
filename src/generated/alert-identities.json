@@ -1453,6 +1453,14 @@
       },
       "tripBuckets": 1
     },
+    "lanta": {
+      "sourceHash": "0dafbc8f8f648e401f8c92c371b420aecbf8a765f83db03dfacb23fe95a5aca3",
+      "generation": "d925cb7e01d07482ee0caff9ec20858eb821de0178c906d3fa2b64d92558a92c",
+      "scope": {
+        "hash": "c27355b41a11df8da90eb3d6e815c8b698a111068b8d7b4c270345fba87e9be3",
+        "bytes": 35266
+      }
+    },
     "las-cruces-roadrunner": {
       "sourceHash": "d6d792805b89d224c781a14b1b489fc1c7adf605f4e47c7a1a8f960138a62d83",
       "generation": "562c5ae33577f321e73d72035c3eb86cd823f18b34cafd8599882c554244e1c6",

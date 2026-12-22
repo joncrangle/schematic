@@ -1,0 +1,236 @@
+{
+  "id": "lanta",
+  "name": "LANTA",
+  "shortName": "LANTA",
+  "serviceArea": "Lehigh Valley, Pennsylvania",
+  "brandColor": "#00447C",
+  "timezone": "America/New_York",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.523,
+      "maxLat": 40.774,
+      "minLon": -75.638,
+      "maxLon": -75.201
+    },
+    {
+      "minLat": 40.806,
+      "maxLat": 40.839,
+      "minLon": -75.752,
+      "maxLon": -75.705
+    },
+    {
+      "minLat": 40.863,
+      "maxLat": 40.888,
+      "minLon": -75.223,
+      "maxLon": -75.202
+    },
+    {
+      "minLat": 40.859,
+      "maxLat": 40.885,
+      "minLon": -75.752,
+      "maxLon": -75.721
+    },
+    {
+      "minLat": 40.82,
+      "maxLat": 40.843,
+      "minLon": -75.899,
+      "maxLon": -75.857
+    },
+    {
+      "minLat": 40.813,
+      "maxLat": 40.856,
+      "minLon": -75.304,
+      "maxLon": -75.281
+    },
+    {
+      "minLat": 40.855,
+      "maxLat": 40.878,
+      "minLon": -75.278,
+      "maxLon": -75.228
+    },
+    {
+      "minLat": 40.84,
+      "maxLat": 40.871,
+      "minLon": -75.823,
+      "maxLon": -75.801
+    },
+    {
+      "minLat": 40.777,
+      "maxLat": 40.813,
+      "minLon": -75.292,
+      "maxLon": -75.274
+    },
+    {
+      "minLat": 40.778,
+      "maxLat": 40.806,
+      "minLon": -75.619,
+      "maxLon": -75.6
+    },
+    {
+      "minLat": 40.567,
+      "maxLat": 40.577,
+      "minLon": -75.655,
+      "maxLon": -75.639
+    },
+    {
+      "minLat": 40.85,
+      "maxLat": 40.858,
+      "minLon": -75.783,
+      "maxLon": -75.775
+    },
+    {
+      "minLat": 40.612,
+      "maxLat": 40.62,
+      "minLon": -75.663,
+      "maxLon": -75.655
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Allentown Transportation Center",
+      "lat": 40.6045,
+      "lon": -75.4715
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "101", "104", "106", "108", "220", "102"],
+  "locale": "en-US",
+  "status": "experimental",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "LANTA (Lehigh and Northampton Transportation Authority)",
+    "url": "https://lantabus.com/",
+    "license": "LANTA serves its GTFS and real-time feeds from its own keyless Avail InfoPoint service. No explicit licence or reuse terms were found on those feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "LANTA GTFS",
+        "url": "https://realtimelanta.availtec.com/InfoPoint/GTFS-Zip.ashx",
+        "cacheFileName": "lanta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00447C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtimelanta.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtimelanta.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://realtimelanta.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "101", "104", "106", "108", "220"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
