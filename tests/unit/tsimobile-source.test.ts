@@ -156,6 +156,33 @@ it("does not turn missing departure estimates or terminal arrivals into boarding
   expect(result.arrivals.length).toBeGreaterThan(0);
 });
 
+it("keeps every other train and stop when the document names an unknown one", async () => {
+  const document = JSON.parse(wire);
+  const known = document["668"];
+  const read = (body: unknown, agencyId: string) =>
+    Effect.runPromise(
+      createGenericGtfsRealtimeSource({
+        agencyId,
+        feeds: [feed],
+        fetch: vi.fn(async () => new Response(JSON.stringify(body))),
+        now: () => now,
+      }).fetchRealtime({ agencyId, generatedAt: now, routes: [] }),
+    );
+  const before = await read({ "668": known }, "known-only");
+  const detour = {
+    ...known,
+    times: known.times.map((stop: { code: string }) =>
+      stop.code === "KGON" ? { ...stop, code: "TEMP" } : stop,
+    ),
+  };
+  const after = await read({ "668": detour, "99999": known }, "with-unknowns");
+  expect(after.vehicles).toEqual(before.vehicles);
+  expect(after.arrivals.length).toBeGreaterThan(0);
+  expect(after.arrivals).toEqual(
+    before.arrivals.filter((arrival) => arrival.stopId !== gtfsIndex.stops.KGON),
+  );
+});
+
 it("accepts completed-only documents as quiet and rejects an unobserved empty document", async () => {
   const document = JSON.parse(wire);
   for (const train of Object.values(document) as { arrived: boolean }[]) train.arrived = true;
@@ -351,7 +378,10 @@ it("serves a feed-only interchange through the network adapter with exact GTFS r
       {
         provider,
         store,
-        identities: { hasTripIdentities: false, getRoutesForTrips: () => Effect.succeed(new Map()) },
+        identities: {
+          hasTripIdentities: false,
+          getRoutesForTrips: () => Effect.succeed(new Map()),
+        },
         fetch: vi.fn(async () => new Response(fixtureWire)),
         now: () => now,
       },

@@ -1517,7 +1517,8 @@ route scope, and explicit numbered stop references remain stop scope, joined
 through the seed-generated `stopCodeMap`.
 
 Communication and impact windows stay separate. Calendar dates in `YYYYMMDD`
-form resolve in the agency's time zone; epoch-millisecond fields remain exact.
+form resolve in the agency's time zone, and an end date lasts through that day;
+epoch-millisecond fields remain exact.
 The Rust daemon supports the same parser, with `timeZone` and optional
 `stopCodeMap`, and shares the synthetic message contract.
 

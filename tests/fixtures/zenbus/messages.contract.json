@@ -17,9 +17,7 @@
               "endsAt": 1794416430000
             }
           ],
-          "routeIds": [
-            "4839359833440256"
-          ],
+          "routeIds": ["4839359833440256"],
           "targets": [
             {
               "routeId": "4839359833440256"
@@ -82,9 +80,7 @@
               "stopId": "native-stop"
             }
           ],
-          "affectedStations": [
-            "native-stop"
-          ],
+          "affectedStations": ["native-stop"],
           "stopScoped": true,
           "sourceFields": {
             "priority": 0,
@@ -120,13 +116,37 @@
             }
           ],
           "stopScoped": true,
-          "affectedStations": [
-            "closed"
-          ],
+          "affectedStations": ["closed"],
           "sourceFields": {
             "priority": 0,
             "cause": 0,
             "stopScoped": true
+          },
+          "updatedAt": 1794416400000
+        }
+      ]
+    },
+    {
+      "name": "single-day calendar notice lasts through its day",
+      "hex": "0a27107b28ea99d50930ea99d50938ea99d50972144369726375697420353520726574617264c3a92e",
+      "alerts": [
+        {
+          "id": "123",
+          "title": "Circuit 55 retardé.",
+          "description": "Circuit 55 retardé.",
+          "startsAt": 0,
+          "endsAt": 1805083200000,
+          "impactPeriods": [
+            {
+              "startsAt": 1805000400000,
+              "endsAt": 1805083200000
+            }
+          ],
+          "routeIds": [],
+          "targets": [],
+          "sourceFields": {
+            "priority": 0,
+            "cause": 0
           },
           "updatedAt": 1794416400000
         }

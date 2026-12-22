@@ -82,8 +82,9 @@ export function decodeTsimobileDocument(
     if (timestamp === undefined || now - timestamp > 15 * 60_000 || timestamp > now + 60_000)
       continue;
     const trip = index.trains[number];
-    if (!trip)
-      throw new Error(`Active train ${number} is missing from the GTFS index; reseed topology`);
+    // Extra trains and temporary stops appear before the static feed lists them.
+    // One of them must not hide every other train.
+    if (!trip) continue;
     const identity = `${number}:${train.instance}`;
     const freshness = calculateFreshness(now, timestamp).state;
     if (typeof train.lat === "number" && typeof train.lng === "number") {
@@ -112,10 +113,7 @@ export function decodeTsimobileDocument(
       const predictedTime = stop.departure.estimated ? epoch(stop.departure.estimated) : undefined;
       if (predictedTime === undefined || predictedTime <= now) continue;
       const stopId = index.stops[stop.code];
-      if (!stopId)
-        throw new Error(
-          `Station code ${stop.code} is missing from the GTFS index; reseed topology`,
-        );
+      if (!stopId) continue;
       const scheduled = epoch(stop.departure.scheduled);
       if (scheduled === undefined) throw new Error(`Missing scheduled departure: ${stop.code}`);
       arrivals.push({

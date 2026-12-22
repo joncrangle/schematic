@@ -50,14 +50,28 @@ struct WallMessages {
 fn invalid() -> io::Error {
     io::Error::other("Invalid Zenbus message board")
 }
+/// An end given as a calendar date lasts through that day.
+fn end_date(value: Option<i64>, zone: &crate::util::zone::Zone) -> Result<Option<i64>, io::Error> {
+    date_after(value, zone, 1)
+}
 fn date(value: Option<i64>, zone: &crate::util::zone::Zone) -> Result<Option<i64>, io::Error> {
+    date_after(value, zone, 0)
+}
+fn date_after(
+    value: Option<i64>,
+    zone: &crate::util::zone::Zone,
+    days: u64,
+) -> Result<Option<i64>, io::Error> {
     use chrono::TimeZone;
     let Some(value) = value.filter(|v| *v != 0) else {
         return Ok(None);
     };
     let text = value.to_string();
     if text.len() == 8 && text.starts_with("20") {
-        let day = chrono::NaiveDate::parse_from_str(&text, "%Y%m%d").map_err(|_| invalid())?;
+        let day = chrono::NaiveDate::parse_from_str(&text, "%Y%m%d")
+            .map_err(|_| invalid())?
+            .checked_add_days(chrono::Days::new(days))
+            .ok_or_else(invalid)?;
         return zone
             .from_local_datetime(&day.and_hms_opt(0, 0, 0).ok_or_else(invalid)?)
             .single()
@@ -101,9 +115,9 @@ pub fn decode(
             return Err(invalid());
         }
         let start = date(message.notify_start, zone)?.unwrap_or(0);
-        let end = date(message.notify_end, zone)?;
+        let end = end_date(message.notify_end, zone)?;
         let event_start = date(message.event_start, zone)?;
-        let event_end = date(message.event_end, zone)?;
+        let event_end = end_date(message.event_end, zone)?;
         if end.is_some_and(|e| e < start) || event_start.zip(event_end).is_some_and(|(s, e)| e < s)
         {
             return Err(invalid());

@@ -500,7 +500,9 @@ endpoint) and a generated `gtfsIndex`. The seed command rebuilds the index from
 `stationIndex`, even ones the schematic omits. Change the drawn subset with
 aliases and sequences, then reseed. Never hand-copy opaque stop IDs into a
 prediction join. The adapter shares one document across station and vehicle
-queries and shows a tracked-trains-only notice. Omit `alerts` when the operator
+queries and shows a tracked-trains-only notice. Trains and station codes the
+archive does not know are skipped, not failed, so one temporary stop cannot hide
+every other train. Omit `alerts` when the operator
 has no live network alert feed.
 
 ## Train map
