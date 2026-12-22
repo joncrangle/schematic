@@ -1345,21 +1345,29 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     terminal: TripTerminal | undefined,
     station: SchematicStationIndexEntry,
     routeId: string | undefined,
+    isUnlabelled: boolean,
   ): string | undefined => {
     if (!terminal) return undefined;
     const end = stationByStop.get(terminal.stopId);
     if (end && end.id !== station.id) return end.name;
     const headsign = scheduledHeadsignDestination(terminal.headsign, routeId);
-    // A loop ends where it starts, so only its own headsign can name it; this station's name tells nothing.
-    return end && headsign && sameName(headsign, station.name) ? undefined : headsign;
+    if (!end || (headsign && !sameName(headsign, station.name))) return headsign;
+    // The trip calls at two of this station's stops, so its last stop is all a blank row can name.
+    return isUnlabelled && !closesPattern(terminal) ? station.name : undefined;
   };
-  /** Whether an unsigned trip runs a closed pattern back to the stop or station it left. */
-  const isUnsignedLoop = (terminal: TripTerminal | undefined): boolean => {
-    if (!terminal?.patternEnds || terminal.headsign) return false;
+  /** Whether a trip runs a closed pattern back to the stop or station it left. */
+  const closesPattern = (terminal: TripTerminal): boolean => {
+    if (!terminal.patternEnds) return false;
     const hubOf = (stopId: string) => stationByStop.get(stopId)?.id ?? `stop:${stopId}`;
     // The pattern must close too: a feed without direction ids files return trips under one pattern.
     const [first, last] = terminal.patternEnds.map(hubOf);
     return first === last && first === hubOf(terminal.stopId);
+  };
+  /** A loop whose sign is blank or only repeats the name of the station it returns to. */
+  const isUnsignedLoop = (terminal: TripTerminal | undefined): boolean => {
+    if (!terminal || !closesPattern(terminal)) return false;
+    const hub = stationByStop.get(terminal.stopId);
+    return !terminal.headsign || (hub !== undefined && sameName(terminal.headsign, hub.name));
   };
   const staticRouteId = (routeId: string): string => {
     if (canonicalDepartureRouteIds.has(routeId)) return routeId;
@@ -1729,7 +1737,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       const scheduledDestination =
         headsign || (label && opts.routeType !== "rail")
           ? undefined
-          : scheduledDestinationFor(terminal, station, targetRouteId);
+          : scheduledDestinationFor(terminal, station, targetRouteId, !label);
       const key = `${predLineId ?? ""}:${directionId}:${label}:${headsign ?? scheduledDestination ?? ""}`;
       const group = grouped.get(key) ?? {
         directionId,
