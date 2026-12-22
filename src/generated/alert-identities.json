@@ -756,16 +756,16 @@
       "tripBuckets": 1
     },
     "fraser-valley": {
-      "sourceHash": "dc1494131a40c134634a8e15a6299e45193910b82c1f84d97bbc3221d8aa97cd",
-      "generation": "89b85420f8603eb4524a4b63e705c4c9d2fc1baec3fb408e5391e5ac077ca16b",
+      "sourceHash": "b5c4623c9c2640dba1d3b8a20d611f2388ccba973933b751bd1c495529a3d30c",
+      "generation": "ff82fc55b77f58b9c1ae32f74d83b9d1b634888d7cb323741e691e5ba50e41ef",
       "trips": {
         "0": {
-          "hash": "0c729e6dccf92fe7db4ec8f1e89618680eb1c5cce93b1429dc04a530877acc55",
-          "bytes": 63710
+          "hash": "170446822a8664eaf8ea6f62010604304cadb0af2a68a0c61ce36cd9f61f6b88",
+          "bytes": 63626
         },
         "1": {
-          "hash": "b29fae9e8ebd905f328fb80be91a0c6bfcd9354473645e913cc75668d3059c70",
-          "bytes": 63502
+          "hash": "c5ba046ed0df7495cb3c5b9f82dc4fbf8cf2367b9e745a3484715e49bf3e10d2",
+          "bytes": 63474
         }
       },
       "tripBuckets": 2
@@ -2132,12 +2132,12 @@
       "tripBuckets": 1
     },
     "south-okanagan-similkameen": {
-      "sourceHash": "af24b1531e322751030dafb1c4d7a469dc10ba74139bc938c638032d7e6f7cd0",
-      "generation": "ad988a0ef21f68ce20e445d45aba8a90e3968bc82df7f85e0243d8592d2eae87",
+      "sourceHash": "7910dc008ea8b9f46bdd730531c0fdcba5c23004327c8e29d26db7b44e40a02e",
+      "generation": "2b278d3477206e95be1fbc5895dfe2ffdffb1962a87d86e84fb602b008be1a15",
       "trips": {
         "0": {
-          "hash": "d556d2b5318a48e0efaba52a18f4f14f4a9be720cb747246ae022d42dc2ce13c",
-          "bytes": 35447
+          "hash": "deceef2aff57f68050ff0e70b14d62711ab5a881a235b937fa04a69cd35ef754",
+          "bytes": 29287
         }
       },
       "tripBuckets": 1
