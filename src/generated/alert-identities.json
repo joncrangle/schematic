@@ -2080,6 +2080,14 @@
         "bytes": 9515
       }
     },
+    "red-rose-transit": {
+      "sourceHash": "da914b1d869e869b16dc28205d16b5d8cc99465e103d999347c6137956ba4e18",
+      "generation": "cbb98c6bd736b14277af5d5f0c8e461c122d541d7296ad0699a7a4eba622a3dd",
+      "scope": {
+        "hash": "0dba3a79586f5d04fe614f144e4844ecb4eebeceac95ebd7c5170369e526d1cb",
+        "bytes": 19249
+      }
+    },
     "redding-area-bus-authority": {
       "sourceHash": "53b9d4c7c6e5ffe4f4962dec32e0b5f6cd02cb465efa9fd5e82f7f9c4c4c49d2",
       "generation": "ec5e4518a595e8232ab7b5cccfd1a90a544e403cc371f4e889fd725213900d66",
