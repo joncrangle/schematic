@@ -928,6 +928,16 @@
       }
     },
     {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Indianapolis"
+      },
+      "right": {
+        "agencyId": "indygo",
+        "stationName": "Pennsylvania St & South St"
+      }
+    },
+    {
       "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
       "right": {
         "agencyId": "madison-county-transit",
