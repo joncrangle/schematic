@@ -180,6 +180,18 @@
         }
       },
       {
+        "priority": 255,
+        "match": {
+          "effects": ["NO_SERVICE"],
+          "titleIncludes": ["holiday schedule"],
+          "textPatterns": ["\\bexcept on the (?:following )?routes?\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
         "priority": 250,
         "match": {
           "effects": ["NO_SERVICE"]
@@ -345,6 +357,257 @@
         "871": "534",
         "900": "Union Station/Bunker Hill Shuttle"
       }
+    },
+    "routeNames": {
+      "142": ["Commuter Express 142 Missed Stop", "Commuter Express 142 Missed Stops"],
+      "409": ["Commuter Express 409 Missed Stop", "Commuter Express 409 Missed Stops"],
+      "419": ["Commuter Express 419 Missed Stop", "Commuter Express 419 Missed Stops"],
+      "422": ["Commuter Express 422 Missed Stop", "Commuter Express 422 Missed Stops"],
+      "423": ["Commuter Express 423 Missed Stop", "Commuter Express 423 Missed Stops"],
+      "431": ["Commuter Express 431 Missed Stop", "Commuter Express 431 Missed Stops"],
+      "431B": [
+        "Commuter Express 431B Missed Stop",
+        "Commuter Express 431B Missed Stops",
+        "Commuter Express 431 Missed Stop",
+        "Commuter Express 431 Missed Stops"
+      ],
+      "437A": [
+        "Commuter Express 437A Missed Stop",
+        "Commuter Express 437A Missed Stops",
+        "Commuter Express 437 Missed Stop",
+        "Commuter Express 437 Missed Stops"
+      ],
+      "437B": [
+        "Commuter Express 437B Missed Stop",
+        "Commuter Express 437B Missed Stops",
+        "Commuter Express 437 Missed Stop",
+        "Commuter Express 437 Missed Stops"
+      ],
+      "438": ["Commuter Express 438 Missed Stop", "Commuter Express 438 Missed Stops"],
+      "438B": [
+        "Commuter Express 438B Missed Stop",
+        "Commuter Express 438B Missed Stops",
+        "Commuter Express 438 Missed Stop",
+        "Commuter Express 438 Missed Stops"
+      ],
+      "439": ["Commuter Express 439 Missed Stop", "Commuter Express 439 Missed Stops"],
+      "448": ["Commuter Express 448 Missed Stop", "Commuter Express 448 Missed Stops"],
+      "534": ["Commuter Express 534 Missed Stop", "Commuter Express 534 Missed Stops"],
+      "549": ["Commuter Express 549 Missed Stop", "Commuter Express 549 Missed Stops"],
+      "573": ["Commuter Express 573 Missed Stop", "Commuter Express 573 Missed Stops"],
+      "574": ["Commuter Express 574 Missed Stop", "Commuter Express 574 Missed Stops"],
+      "A": ["DASH Downtown Route A Missed Stop", "DASH Downtown Route A Missed Stops"],
+      "B": ["DASH Downtown Route B Missed Stop", "DASH Downtown Route B Missed Stops"],
+      "Beachwood Canyon": [
+        "DASH Beachwood Canyon Missed Stop",
+        "DASH Beachwood Canyon Missed Stops"
+      ],
+      "Boyle Heights": ["DASH Boyle Heights Missed Stop", "DASH Boyle Heights Missed Stops"],
+      "Chesterfield Square": [
+        "DASH Chesterfield Square Missed Stop",
+        "DASH Chesterfield Square Missed Stops"
+      ],
+      "Crenshaw Clockwise": [
+        "DASH Crenshaw Missed Stop",
+        "DASH Crenshaw Missed Stops",
+        "DASH Crenshaw Clockwise Missed Stop",
+        "DASH Crenshaw Clockwise Missed Stops"
+      ],
+      "Crenshaw Counterclockwise": [
+        "DASH Crenshaw Missed Stop",
+        "DASH Crenshaw Missed Stops",
+        "DASH Crenshaw Counterclockwise Missed Stop",
+        "DASH Crenshaw Counterclockwise Missed Stops"
+      ],
+      "D": ["DASH Downtown Route D Missed Stop", "DASH Downtown Route D Missed Stops"],
+      "E": ["DASH Downtown Route E Missed Stop", "DASH Downtown Route E Missed Stops"],
+      "El Sereno/City Terrace": [
+        "DASH El Sereno/City Terrace Missed Stop",
+        "DASH El Sereno/City Terrace Missed Stops"
+      ],
+      "F": ["DASH Downtown Route F Missed Stop", "DASH Downtown Route F Missed Stops"],
+      "Fairfax": ["DASH Fairfax Missed Stop", "DASH Fairfax Missed Stops"],
+      "Highland Park/Eagle Rock": [
+        "DASH Highland Park/Eagle Rock Missed Stop",
+        "DASH Highland Park/Eagle Rock Missed Stops"
+      ],
+      "Hollywood Clockwise": [
+        "DASH Hollywood Missed Stop",
+        "DASH Hollywood Missed Stops",
+        "DASH Hollywood Clockwise Missed Stop",
+        "DASH Hollywood Clockwise Missed Stops"
+      ],
+      "Hollywood Counterclockwise": [
+        "DASH Hollywood Missed Stop",
+        "DASH Hollywood Missed Stops",
+        "DASH Hollywood Counterclockwise Missed Stop",
+        "DASH Hollywood Counterclockwise Missed Stops"
+      ],
+      "Hollywood/Wilshire": [
+        "DASH Hollywood/Wilshire Missed Stop",
+        "DASH Hollywood/Wilshire Missed Stops"
+      ],
+      "King East Clockwise": [
+        "DASH King East Missed Stop",
+        "DASH King East Missed Stops",
+        "DASH King East Clockwise Missed Stop",
+        "DASH King East Clockwise Missed Stops"
+      ],
+      "King East Counterclockwise": [
+        "DASH King East Missed Stop",
+        "DASH King East Missed Stops",
+        "DASH King East Counterclockwise Missed Stop",
+        "DASH King East Counterclockwise Missed Stops"
+      ],
+      "Leimert/Slauson Clockwise": [
+        "DASH Leimert/Slauson Missed Stop",
+        "DASH Leimert/Slauson Missed Stops",
+        "DASH Leimert/Slauson Clockwise Missed Stop",
+        "DASH Leimert/Slauson Clockwise Missed Stops"
+      ],
+      "Leimert/Slauson Counterclockwise": [
+        "DASH Leimert/Slauson Missed Stop",
+        "DASH Leimert/Slauson Missed Stops",
+        "DASH Leimert/Slauson Counterclockwise Missed Stop",
+        "DASH Leimert/Slauson Counterclockwise Missed Stops"
+      ],
+      "Lincoln Heights/Chinatown Clockwise": [
+        "DASH Lincoln Heights/Chinatown Missed Stop",
+        "DASH Lincoln Heights/Chinatown Missed Stops",
+        "DASH Lincoln Heights/Chinatown Clockwise Missed Stop",
+        "DASH Lincoln Heights/Chinatown Clockwise Missed Stops"
+      ],
+      "Lincoln Heights/Chinatown Counterclockwise": [
+        "DASH Lincoln Heights/Chinatown Missed Stop",
+        "DASH Lincoln Heights/Chinatown Missed Stops",
+        "DASH Lincoln Heights/Chinatown Counterclockwise Missed Stop",
+        "DASH Lincoln Heights/Chinatown Counterclockwise Missed Stops"
+      ],
+      "Midtown": ["DASH Midtown Missed Stop", "DASH Midtown Missed Stops"],
+      "North Hollywood Clockwise": [
+        "DASH North Hollywood Missed Stop",
+        "DASH North Hollywood Missed Stops",
+        "DASH North Hollywood Clockwise Missed Stop",
+        "DASH North Hollywood Clockwise Missed Stops"
+      ],
+      "North Hollywood Counterclockwise": [
+        "DASH North Hollywood Missed Stop",
+        "DASH North Hollywood Missed Stops",
+        "DASH North Hollywood Counterclockwise Missed Stop",
+        "DASH North Hollywood Counterclockwise Missed Stops"
+      ],
+      "Northridge": ["DASH Northridge Missed Stop", "DASH Northridge Missed Stops"],
+      "Observatory/Los Feliz": [
+        "DASH Observatory/Los Feliz Missed Stop",
+        "DASH Observatory/Los Feliz Missed Stops"
+      ],
+      "Pacoima Clockwise": [
+        "DASH Pacoima Missed Stop",
+        "DASH Pacoima Missed Stops",
+        "DASH Pacoima Clockwise Missed Stop",
+        "DASH Pacoima Clockwise Missed Stops"
+      ],
+      "Pacoima Counter-Clockwise": [
+        "DASH Pacoima Missed Stop",
+        "DASH Pacoima Missed Stops",
+        "DASH Pacoima Counter-Clockwise Missed Stop",
+        "DASH Pacoima Counter-Clockwise Missed Stops"
+      ],
+      "Panorama City/Van Nuys Clockwise": [
+        "DASH Panorama City/Van Nuys Missed Stop",
+        "DASH Panorama City/Van Nuys Missed Stops",
+        "DASH Panorama City/Van Nuys Clockwise Missed Stop",
+        "DASH Panorama City/Van Nuys Clockwise Missed Stops"
+      ],
+      "Panorama City/Van Nuys Counterclockwise": [
+        "DASH Panorama City/Van Nuys Missed Stop",
+        "DASH Panorama City/Van Nuys Missed Stops",
+        "DASH Panorama City/Van Nuys Counterclockwise Missed Stop",
+        "DASH Panorama City/Van Nuys Counterclockwise Missed Stops"
+      ],
+      "Pico Union/Echo Park": [
+        "DASH Pico Union/Echo Park Missed Stop",
+        "DASH Pico Union/Echo Park Missed Stops"
+      ],
+      "Pueblo Del Rio": ["DASH Pueblo Del Rio Missed Stop", "DASH Pueblo Del Rio Missed Stops"],
+      "San Pedro": ["DASH San Pedro Missed Stop", "DASH San Pedro Missed Stops"],
+      "Southeast Clockwise": [
+        "DASH Southeast Missed Stop",
+        "DASH Southeast Missed Stops",
+        "DASH Southeast Clockwise Missed Stop",
+        "DASH Southeast Clockwise Missed Stops"
+      ],
+      "Southeast Counterclockwise": [
+        "DASH Southeast Missed Stop",
+        "DASH Southeast Missed Stops",
+        "DASH Southeast Counterclockwise Missed Stop",
+        "DASH Southeast Counterclockwise Missed Stops"
+      ],
+      "Sylmar": ["DASH Sylmar Missed Stop", "DASH Sylmar Missed Stops"],
+      "Union Station/Bunker Hill Shuttle": [
+        "Commuter Express Union Station/Bunker Hill Shuttle Missed Stop",
+        "Commuter Express Union Station/Bunker Hill Shuttle Missed Stops"
+      ],
+      "Van Nuys/Studio City Clockwise": [
+        "DASH Van Nuys/Studio City Missed Stop",
+        "DASH Van Nuys/Studio City Missed Stops",
+        "DASH Van Nuys/Studio City Clockwise Missed Stop",
+        "DASH Van Nuys/Studio City Clockwise Missed Stops"
+      ],
+      "Van Nuys/Studio City Counterclockwise": [
+        "DASH Van Nuys/Studio City Missed Stop",
+        "DASH Van Nuys/Studio City Missed Stops",
+        "DASH Van Nuys/Studio City Counterclockwise Missed Stop",
+        "DASH Van Nuys/Studio City Counterclockwise Missed Stops"
+      ],
+      "Vermont/Main Clockwise": [
+        "DASH Vermont/Main Missed Stop",
+        "DASH Vermont/Main Missed Stops",
+        "DASH Vermont/Main Clockwise Missed Stop",
+        "DASH Vermont/Main Clockwise Missed Stops"
+      ],
+      "Vermont/Main Counterclockwise": [
+        "DASH Vermont/Main Missed Stop",
+        "DASH Vermont/Main Missed Stops",
+        "DASH Vermont/Main Counterclockwise Missed Stop",
+        "DASH Vermont/Main Counterclockwise Missed Stops"
+      ],
+      "Watts Clockwise": [
+        "DASH Watts Missed Stop",
+        "DASH Watts Missed Stops",
+        "DASH Watts Clockwise Missed Stop",
+        "DASH Watts Clockwise Missed Stops"
+      ],
+      "Watts Counterclockwise": [
+        "DASH Watts Missed Stop",
+        "DASH Watts Missed Stops",
+        "DASH Watts Counterclockwise Missed Stop",
+        "DASH Watts Counterclockwise Missed Stops"
+      ],
+      "Wilmington Clockwise": [
+        "DASH Wilmington Missed Stop",
+        "DASH Wilmington Missed Stops",
+        "DASH Wilmington Clockwise Missed Stop",
+        "DASH Wilmington Clockwise Missed Stops"
+      ],
+      "Wilmington Counterclockwise": [
+        "DASH Wilmington Missed Stop",
+        "DASH Wilmington Missed Stops",
+        "DASH Wilmington Counterclockwise Missed Stop",
+        "DASH Wilmington Counterclockwise Missed Stops"
+      ],
+      "Wilshire Center/Koreatown Clockwise": [
+        "DASH Wilshire Center/Koreatown Missed Stop",
+        "DASH Wilshire Center/Koreatown Missed Stops",
+        "DASH Wilshire Center/Koreatown Clockwise Missed Stop",
+        "DASH Wilshire Center/Koreatown Clockwise Missed Stops"
+      ],
+      "Wilshire Center/Koreatown Counterclockwise": [
+        "DASH Wilshire Center/Koreatown Missed Stop",
+        "DASH Wilshire Center/Koreatown Missed Stops",
+        "DASH Wilshire Center/Koreatown Counterclockwise Missed Stop",
+        "DASH Wilshire Center/Koreatown Counterclockwise Missed Stops"
+      ]
     }
   }
 }
