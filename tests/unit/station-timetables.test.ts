@@ -313,7 +313,7 @@ describe("station timetables credentials", () => {
       now,
     });
 
-    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalled();
     for (const [url] of fetch.mock.calls)
       expect(new URL(String(url)).searchParams.get("apiKey")).toBe("app-key");
   });
@@ -383,6 +383,36 @@ describe("station timetable archive", () => {
       "South Port",
     ]);
     expect(await rows(bytes, "stop_times.txt", "departure_time")).toContain("11:00:00");
+  });
+
+  it("keeps a line that next runs six days from now", async () => {
+    const sixDays = 6 * 24 * 60;
+    const weekly = ride("weekly", [
+      { stop: "a", city: "Lakeside, ON", departure: { scheduled: at(sixDays) } },
+      { stop: "c", city: "Far Point, ON", departure: { scheduled: at(sixDays + 60) } },
+    ]);
+    const bytes = await buildStationTimetableArchive({
+      feed: {
+        url: URL_TEMPLATE,
+        stationTimetables: {
+          stations: ["hub-a"],
+          cityRegions: ["ON"],
+          timeZone: "America/Toronto",
+        },
+      },
+      // Like the live API: 36 hours at most, and only rides inside the window.
+      fetch: vi.fn(async (input: RequestInfo | URL) => {
+        const query = new URL(String(input)).searchParams;
+        const from = Date.parse(query.get("from")!);
+        const to = Date.parse(query.get("to")!);
+        if (to - from > 36 * 3_600_000) return new Response("too long", { status: 400 });
+        const departure = now + sixDays * 60_000;
+        return Response.json({ rides: from <= departure && departure < to ? [weekly] : [] });
+      }) as typeof fetch,
+      now,
+    });
+
+    expect(await rows(bytes, "stops.txt", "stop_id")).toEqual(["a", "c"]);
   });
 
   it("orients a cross-border line by its full call order", async () => {
