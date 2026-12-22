@@ -1,0 +1,302 @@
+{
+  "id": "cascades-east-transit",
+  "name": "Cascades East Transit",
+  "shortName": "CET",
+  "serviceArea": "Bend, Redmond and Central Oregon",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 44.007,
+      "maxLat": 44.116,
+      "minLon": -121.359,
+      "maxLon": -121.26
+    },
+    {
+      "minLat": 44.245,
+      "maxLat": 44.295,
+      "minLon": -121.215,
+      "maxLon": -121.128
+    },
+    {
+      "minLat": 44.577,
+      "maxLat": 44.646,
+      "minLon": -121.18,
+      "maxLon": -121.116
+    },
+    {
+      "minLat": 43.989,
+      "maxLat": 43.995,
+      "minLon": -121.341,
+      "maxLon": -121.333
+    },
+    {
+      "minLat": 44.52,
+      "maxLat": 44.527,
+      "minLon": -121.214,
+      "maxLon": -121.207
+    },
+    {
+      "minLat": 44.66,
+      "maxLat": 44.667,
+      "minLon": -121.142,
+      "maxLon": -121.133
+    },
+    {
+      "minLat": 44.858,
+      "maxLat": 44.865,
+      "minLon": -121.204,
+      "maxLon": -121.195
+    },
+    {
+      "minLat": 44.35,
+      "maxLat": 44.358,
+      "minLon": -121.182,
+      "maxLon": -121.174
+    },
+    {
+      "minLat": 44.73,
+      "maxLat": 44.8,
+      "minLon": -121.295,
+      "maxLon": -121.2
+    },
+    {
+      "minLat": 44.95,
+      "maxLat": 44.978,
+      "minLon": -121.354,
+      "maxLon": -121.336
+    },
+    {
+      "minLat": 44.287,
+      "maxLat": 44.31,
+      "minLon": -120.87,
+      "maxLon": -120.835
+    },
+    {
+      "minLat": 44.281,
+      "maxLat": 44.304,
+      "minLon": -121.57,
+      "maxLon": -121.537
+    },
+    {
+      "minLat": 43.665,
+      "maxLat": 43.758,
+      "minLon": -121.51,
+      "maxLon": -121.475
+    },
+    {
+      "minLat": 43.991,
+      "maxLat": 44.005,
+      "minLon": -121.68,
+      "maxLon": -121.66
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Hawthorne Station",
+      "lat": 44.058,
+      "lon": -121.301
+    },
+    {
+      "name": "Redmond Transit Center",
+      "lat": 44.267,
+      "lon": -121.177
+    }
+  ],
+  "popularSurfaceRoutes": ["4384", "4394", "4387", "4393", "4397", "4957", "4385", "4396"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Cascades East Transit / Central Oregon Intergovernmental Council, via Passio Technologies",
+    "url": "https://cascadeseasttransit.com/gtfs/",
+    "license": "Cascades East Transit publishes these feeds for testing and production use in public applications. Data delivered by Passio Technologies.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Cascades East Transit GTFS",
+        "url": "https://passio3.com/cet/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "cascades-east-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#175EA1",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/cet/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/cet/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/cet/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://cascadeseasttransit.com/alerts/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".elementor-icon-box-content"
+      },
+      "runtimeUserAgent": true,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://cascadeseasttransit.com/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".swiper-slide-contents"
+      },
+      "runtimeUserAgent": true,
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "rules": [
+      {
+        "priority": 640,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "^tripcheck\\b",
+            "\\broad (&|and) traffic report\\b",
+            "^city of redmond events, street closures",
+            "^special events\\s+special events may cause",
+            "^special events may cause",
+            "\\bflex routes a and b discontinuing\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (bus |transit )?service\\b",
+            "\\b(service|services|transit|buses|routes?)\\b[^.]{0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(closed|suspended|cancell?ed|not (running|operating))\\b",
+            "\\b(service|services|buses|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\b(reduced|modified|holiday) (service|schedule|hours)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b",
+            "\\b(service|buses|routes?) only\\b",
+            "\\b(inclement|severe) weather\\b",
+            "\\bunable to (access|serve)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
