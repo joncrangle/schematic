@@ -1,0 +1,769 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "3",
+      "name": "3 Peach Street",
+      "color": "#11AA96",
+      "points": [
+        {
+          "x": 750,
+          "y": 260
+        },
+        {
+          "x": 750,
+          "y": 840
+        },
+        {
+          "x": 710,
+          "y": 880
+        },
+        {
+          "x": 710,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Liberty Street",
+      "color": "#00ADDC",
+      "points": [
+        {
+          "x": 750,
+          "y": 260
+        },
+        {
+          "x": 660,
+          "y": 350
+        },
+        {
+          "x": 660,
+          "y": 660
+        },
+        {
+          "x": 620,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "14 Edinboro",
+      "color": "#FF1919",
+      "points": [
+        {
+          "x": 810,
+          "y": 320
+        },
+        {
+          "x": 750,
+          "y": 380
+        },
+        {
+          "x": 750,
+          "y": 600
+        },
+        {
+          "x": 650,
+          "y": 700
+        },
+        {
+          "x": 620,
+          "y": 700
+        },
+        {
+          "x": 560,
+          "y": 760
+        },
+        {
+          "x": 560,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "22 Tacoma",
+      "color": "#0089C4",
+      "points": [
+        {
+          "x": 810,
+          "y": 320
+        },
+        {
+          "x": 880,
+          "y": 320
+        },
+        {
+          "x": 940,
+          "y": 380
+        },
+        {
+          "x": 1150,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "name": "26 E 26th Street",
+      "color": "#7030A0",
+      "points": [
+        {
+          "x": 750,
+          "y": 260
+        },
+        {
+          "x": 750,
+          "y": 380
+        },
+        {
+          "x": 810,
+          "y": 440
+        },
+        {
+          "x": 1090,
+          "y": 440
+        },
+        {
+          "x": 1150,
+          "y": 380
+        },
+        {
+          "x": 1210,
+          "y": 440
+        },
+        {
+          "x": 1300,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "name": "28 Erie Heights",
+      "color": "#52A40E",
+      "points": [
+        {
+          "x": 810,
+          "y": 320
+        },
+        {
+          "x": 750,
+          "y": 380
+        },
+        {
+          "x": 690,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 440
+        },
+        {
+          "x": 420,
+          "y": 540
+        },
+        {
+          "x": 420,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "name": "29 Asbury",
+      "color": "#BB7500",
+      "points": [
+        {
+          "x": 750,
+          "y": 260
+        },
+        {
+          "x": 690,
+          "y": 320
+        },
+        {
+          "x": 620,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 420
+        },
+        {
+          "x": 220,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "229",
+      "name": "229 Fairview",
+      "color": "#1634DD",
+      "points": [
+        {
+          "x": 750,
+          "y": 260
+        },
+        {
+          "x": 690,
+          "y": 320
+        },
+        {
+          "x": 620,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 420
+        },
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 320,
+          "y": 520
+        },
+        {
+          "x": 120,
+          "y": 520
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "intermodal",
+      "name": "Intermodal Transit Center",
+      "x": 750,
+      "y": 260,
+      "lines": ["3", "4", "26", "29", "229"],
+      "label": {
+        "x": 750,
+        "y": 232,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "seventh-french",
+      "name": "7th & French",
+      "x": 810,
+      "y": 320,
+      "lines": ["14", "22", "28"],
+      "label": {
+        "x": 810,
+        "y": 292,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "state-24th",
+      "name": "State St & W 24th St",
+      "x": 750,
+      "y": 480,
+      "lines": ["3", "14"],
+      "label": {
+        "x": 772,
+        "y": 486,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cherry-32nd",
+      "name": "Cherry St & W 32nd St",
+      "x": 750,
+      "y": 580,
+      "lines": ["3"],
+      "label": {
+        "x": 772,
+        "y": 586,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "robinson-road",
+      "name": "Robinson Rd (Summit Towne Centre)",
+      "x": 710,
+      "y": 920,
+      "lines": ["3"],
+      "label": {
+        "x": 732,
+        "y": 928,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "liberty-16th",
+      "name": "Liberty St & W 16th St",
+      "x": 660,
+      "y": 500,
+      "lines": ["4"],
+      "label": {
+        "x": 638,
+        "y": 506,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "millcreek-mall",
+      "name": "Millcreek Mall",
+      "x": 620,
+      "y": 700,
+      "lines": ["4", "14"],
+      "label": {
+        "x": 598,
+        "y": 706,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "edinboro",
+      "name": "Edinboro Walmart Plaza",
+      "x": 560,
+      "y": 1000,
+      "lines": ["14"],
+      "label": {
+        "x": 538,
+        "y": 1006,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "e10th-east",
+      "name": "E 10th St & East Ave",
+      "x": 940,
+      "y": 380,
+      "lines": ["22"],
+      "label": {
+        "x": 960,
+        "y": 362,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-east",
+      "name": "Walmart (East)",
+      "x": 1150,
+      "y": 380,
+      "lines": ["22", "26"],
+      "label": {
+        "x": 1150,
+        "y": 356,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "e26th-wayne",
+      "name": "E 26th St & Wayne St",
+      "x": 1010,
+      "y": 440,
+      "lines": ["26"],
+      "label": {
+        "x": 1010,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "behrend",
+      "name": "Penn State Behrend",
+      "x": 1300,
+      "y": 440,
+      "lines": ["26"],
+      "label": {
+        "x": 1300,
+        "y": 480,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "caughey-38th",
+      "name": "Caughey Rd & W 38th St",
+      "x": 420,
+      "y": 640,
+      "lines": ["28"],
+      "label": {
+        "x": 398,
+        "y": 646,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "w26th-greengarden",
+      "name": "W 26th St & Greengarden Blvd",
+      "x": 520,
+      "y": 420,
+      "lines": ["29", "229"],
+      "label": {
+        "x": 520,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "imbc",
+      "name": "W 26th St (IMBC)",
+      "x": 220,
+      "y": 420,
+      "lines": ["29"],
+      "label": {
+        "x": 220,
+        "y": 396,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-west",
+      "name": "Walmart West",
+      "x": 320,
+      "y": 520,
+      "lines": ["229"],
+      "label": {
+        "x": 320,
+        "y": 496,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lake-city",
+      "name": "Lake City (Maple Donuts)",
+      "x": 120,
+      "y": 520,
+      "lines": ["229"],
+      "label": {
+        "x": 120,
+        "y": 560,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "3": ["intermodal", "state-24th", "cherry-32nd", "robinson-road"],
+    "4": ["intermodal", "liberty-16th", "millcreek-mall"],
+    "14": ["seventh-french", "state-24th", "millcreek-mall", "edinboro"],
+    "22": ["seventh-french", "e10th-east", "walmart-east"],
+    "26": ["intermodal", "e26th-wayne", "walmart-east", "behrend"],
+    "28": ["seventh-french", "caughey-38th"],
+    "29": ["intermodal", "w26th-greengarden", "imbc"],
+    "229": ["intermodal", "w26th-greengarden", "walmart-west", "lake-city"]
+  },
+  "stationAliases": {
+    "id:896": "intermodal",
+    "id:2": "intermodal",
+    "id:9115": "seventh-french",
+    "id:2002": "seventh-french",
+    "id:910": "state-24th",
+    "id:539": "cherry-32nd",
+    "id:643": "robinson-road",
+    "id:613": "robinson-road",
+    "id:764": "liberty-16th",
+    "id:621": "millcreek-mall",
+    "id:8": "millcreek-mall",
+    "id:15": "edinboro",
+    "id:3029": "edinboro",
+    "id:436": "e10th-east",
+    "id:480": "walmart-east",
+    "id:508": "walmart-east",
+    "id:353": "e26th-wayne",
+    "id:332": "behrend",
+    "id:1131": "caughey-38th",
+    "id:161": "w26th-greengarden",
+    "id:201": "w26th-greengarden",
+    "id:179": "imbc",
+    "id:2041": "walmart-west",
+    "id:141": "walmart-west",
+    "id:2195": "walmart-west",
+    "id:9048": "lake-city"
+  },
+  "badges": [
+    {
+      "line": "3",
+      "num": "3",
+      "x": 678,
+      "y": 920,
+      "color": "#11AA96",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 628,
+      "y": 520,
+      "color": "#00ADDC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 594,
+      "y": 880,
+      "color": "#FF1919",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 1030,
+      "y": 346,
+      "color": "#0089C4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "26",
+      "num": "26",
+      "x": 1170,
+      "y": 484,
+      "color": "#7030A0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "28",
+      "num": "28",
+      "x": 454,
+      "y": 606,
+      "color": "#52A40E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "29",
+      "num": "29",
+      "x": 300,
+      "y": 386,
+      "color": "#BB7500",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "229",
+      "num": "229",
+      "x": 200,
+      "y": 484,
+      "color": "#1634DD",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1360,
+      "minY": 180,
+      "maxY": 1040
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.367,
+    "refLonEast": -79.611,
+    "refXWest": 120,
+    "refXEast": 1300,
+    "refLatNorth": 42.216,
+    "refLatSouth": 41.869,
+    "refYNorth": 200,
+    "refYSouth": 1000
+  },
+  "stationIndex": [
+    {
+      "id": "seventh-french",
+      "schematicId": "seventh-french",
+      "name": "7th & French",
+      "lat": 42.1282234192,
+      "lon": -80.082855,
+      "lines": ["14", "22", "28"],
+      "platformIds": ["2002", "9115"],
+      "departureRouteIds": [
+        "1",
+        "105",
+        "11",
+        "12",
+        "14",
+        "16",
+        "19",
+        "21",
+        "22",
+        "229",
+        "23",
+        "25",
+        "26",
+        "28",
+        "29",
+        "3",
+        "30",
+        "31",
+        "32",
+        "4"
+      ]
+    },
+    {
+      "id": "1131",
+      "schematicId": "caughey-38th",
+      "name": "Caughey Rd & W 38th St",
+      "lat": 42.073135376,
+      "lon": -80.147438,
+      "lines": ["28"],
+      "platformIds": ["1131"],
+      "departureRouteIds": ["28"]
+    },
+    {
+      "id": "539",
+      "schematicId": "cherry-32nd",
+      "name": "Cherry St & W 32nd St",
+      "lat": 42.1022377014,
+      "lon": -80.083748,
+      "lines": ["3"],
+      "platformIds": ["539"],
+      "departureRouteIds": ["1", "3"]
+    },
+    {
+      "id": "436",
+      "schematicId": "e10th-east",
+      "name": "E 10th St & East Ave",
+      "lat": 42.1334571838,
+      "lon": -80.060913,
+      "lines": ["22"],
+      "platformIds": ["436"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "353",
+      "schematicId": "e26th-wayne",
+      "name": "E 26th St & Wayne St",
+      "lat": 42.118347168,
+      "lon": -80.056,
+      "lines": ["26"],
+      "platformIds": ["353"],
+      "departureRouteIds": ["16", "26"]
+    },
+    {
+      "id": "edinboro",
+      "schematicId": "edinboro",
+      "name": "Edinboro Walmart Plaza",
+      "lat": 41.8772659302,
+      "lon": -80.174744,
+      "lines": ["14"],
+      "platformIds": ["15", "3029"],
+      "departureRouteIds": ["14", "52", "53"]
+    },
+    {
+      "id": "intermodal",
+      "schematicId": "intermodal",
+      "name": "Intermodal Transit Center",
+      "lat": 42.1371383667,
+      "lon": -80.085602,
+      "lines": ["229", "26", "29", "3", "4"],
+      "platformIds": ["2", "896"],
+      "departureRouteIds": ["20", "229", "23", "26", "27", "29", "3", "4", "5", "63"]
+    },
+    {
+      "id": "9048",
+      "schematicId": "lake-city",
+      "name": "Lake City (Maple Donuts)",
+      "lat": 42.015508,
+      "lon": -80.351603,
+      "lines": ["229"],
+      "platformIds": ["9048"],
+      "departureRouteIds": ["229"]
+    },
+    {
+      "id": "764",
+      "schematicId": "liberty-16th",
+      "name": "Liberty St & W 16th St",
+      "lat": 42.1138877869,
+      "lon": -80.096207,
+      "lines": ["4"],
+      "platformIds": ["764"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "millcreek-mall",
+      "schematicId": "millcreek-mall",
+      "name": "Millcreek Mall",
+      "lat": 42.069318,
+      "lon": -80.09688,
+      "lines": ["14", "4"],
+      "platformIds": ["621", "8"],
+      "departureRouteIds": ["1", "105", "12", "14", "15", "3", "4", "50", "52", "53"]
+    },
+    {
+      "id": "332",
+      "schematicId": "behrend",
+      "name": "Penn State Behrend",
+      "lat": 42.1199188232,
+      "lon": -79.983261,
+      "lines": ["26"],
+      "platformIds": ["332"],
+      "departureRouteIds": ["15", "18", "25", "26"]
+    },
+    {
+      "id": "robinson-road",
+      "schematicId": "robinson-road",
+      "name": "Robinson Rd (Summit Towne Centre)",
+      "lat": 42.0506973267,
+      "lon": -80.090508,
+      "lines": ["3"],
+      "platformIds": ["613", "643"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "910",
+      "schematicId": "state-24th",
+      "name": "State St & W 24th St",
+      "lat": 42.1136665344,
+      "lon": -80.074905,
+      "lines": ["14", "3"],
+      "platformIds": ["910"],
+      "departureRouteIds": ["1", "105", "14", "16", "26", "27", "3"]
+    },
+    {
+      "id": "179",
+      "schematicId": "imbc",
+      "name": "W 26th St (IMBC)",
+      "lat": 42.0608787537,
+      "lon": -80.203964,
+      "lines": ["29"],
+      "platformIds": ["179"],
+      "departureRouteIds": ["12", "229", "29", "31", "32"]
+    },
+    {
+      "id": "w26th-greengarden",
+      "schematicId": "w26th-greengarden",
+      "name": "W 26th St & Greengarden Blvd",
+      "lat": 42.0992431641,
+      "lon": -80.108185,
+      "lines": ["229", "29"],
+      "platformIds": ["161", "201"],
+      "departureRouteIds": ["12", "229", "29"]
+    },
+    {
+      "id": "walmart-east",
+      "schematicId": "walmart-east",
+      "name": "Walmart (East)",
+      "lat": 42.1224517822,
+      "lon": -80.040588,
+      "lines": ["22", "26"],
+      "platformIds": ["480", "508"],
+      "departureRouteIds": ["22", "24", "26"]
+    },
+    {
+      "id": "walmart-west",
+      "schematicId": "walmart-west",
+      "name": "Walmart West",
+      "lat": 42.0667381287,
+      "lon": -80.194275,
+      "lines": ["229"],
+      "platformIds": ["141", "2041", "2195"],
+      "departureRouteIds": ["12", "229", "29", "31", "32"]
+    }
+  ]
+}
