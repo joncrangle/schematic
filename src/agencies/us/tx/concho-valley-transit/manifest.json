@@ -98,6 +98,19 @@
       "coverage": "partial",
       "language": "en",
       "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "heading-service-notices",
+      "url": "https://cvtd.org/news-information/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeSections": ["Announcement!", "Announcements!", "Announcement", "Announcements"],
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
     }
   ],
   "alertInterpretation": {
