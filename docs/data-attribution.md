@@ -10,6 +10,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | --- | --- | --- |
 | BC Transit 100 Mile House | [BC Transit 100 Mile House](<https://www.bctransit.com/100-mile-house/>) | BC Transit Open Data Terms of Use |
 | Amtrak | [Amtrak](<https://www.amtrak.com>) | No published data licence. Static GTFS from Amtrak; live train positions and predictions from Amtrak Track a Train (https://www.amtrak.com/track-your-train.html). Use is subject to the amtrak.com Terms of Use. Anyone hosting an instance is responsible for complying with them. |
+| Anne Arundel County Transit | [Anne Arundel County Office of Transportation, data via Passio Technologies](<https://www.aacounty.org/transportation/transit>) | Published by Anne Arundel County through Passio Technologies. No explicit open-data licence or terms of reuse were found. |
 | Arlington Transit | [Arlington Transit (ART), Arlington County, Virginia](<https://www.arlingtontransit.com/>) | No explicit licence or reuse terms were found for these keyless feeds. |
 | BC Transit Ashcroft–Cache Creek–Clinton | [BC Transit Ashcroft–Cache Creek–Clinton / Consat Telematics AB](<https://www.bctransit.com/open-data/terms-of-use/>) | BC Transit Open Data Terms of Use |
 | Athens-Clarke County Transit | [Athens-Clarke County Transit (ACC Transit); data via Avail InfoPoint](<https://www.accgov.com/transit/>) | Published by Athens-Clarke County Transit through its Avail InfoPoint service. No explicit terms for reuse of its GTFS or real-time feeds were found. |
