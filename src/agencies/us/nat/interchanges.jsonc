@@ -3912,23 +3912,6 @@
     ]
   },
   {
-    "id": "flixbus-us-foothill-transit-elmonte",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "El Monte Bus Stop",
-        "feedStopIds": [
-          "b766c8eb-d533-4482-9c82-89c40c2ca3f3"
-        ]
-      },
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "El Monte Station",
-        "stationId": "el-monte"
-      }
-    ]
-  },
-  {
     "id": "flixbus-us-foothill-transit-montclairtransitcenter",
     "endpoints": [
       {
@@ -3944,6 +3927,48 @@
         "stationId": "montclair"
       }
     ]
+  },
+  {
+    "id": "flixbus-us-foothill-transit-norwalk-transit-system-ca-elmonte",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "El Monte Bus Stop",
+        "feedStopIds": [
+          "b766c8eb-d533-4482-9c82-89c40c2ca3f3"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "El Monte Station",
+        "stationId": "el-monte",
+        "feedStopIds": [
+          "1171-a1",
+          "1171-a2",
+          "1172-a1",
+          "1172-a2"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "El Monte Station",
+        "stationId": "el-monte",
+        "feedStopIds": [
+          "1069",
+          "1300"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "foothill-transit": {
+        "dx": 0,
+        "dy": -44
+      },
+      "norwalk-transit-system-ca": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "flixbus-us-fresno-area-express-fresno",
