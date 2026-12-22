@@ -1,6 +1,6 @@
 {
   "viewBoxWidth": 1480,
-  "viewBoxHeight": 1120,
+  "viewBoxHeight": 1180,
   "lines": [
     {
       "id": "BRT",
@@ -36,15 +36,15 @@
         },
         {
           "x": 820,
-          "y": 260
+          "y": 240
         },
         {
           "x": 860,
-          "y": 300
+          "y": 280
         },
         {
           "x": 940,
-          "y": 300
+          "y": 280
         }
       ]
     },
@@ -75,15 +75,15 @@
         },
         {
           "x": 940,
-          "y": 240
+          "y": 220
         },
         {
           "x": 1000,
-          "y": 180
+          "y": 160
         },
         {
           "x": 1060,
-          "y": 180
+          "y": 160
         }
       ]
     },
@@ -109,15 +109,15 @@
       "points": [
         {
           "x": 940,
-          "y": 300
+          "y": 280
         },
         {
           "x": 1300,
-          "y": 300
+          "y": 280
         },
         {
           "x": 1380,
-          "y": 380
+          "y": 360
         }
       ]
     },
@@ -128,7 +128,7 @@
       "points": [
         {
           "x": 940,
-          "y": 300
+          "y": 280
         },
         {
           "x": 940,
@@ -154,23 +154,15 @@
       "color": "#008578",
       "points": [
         {
-          "x": 900,
-          "y": 260
+          "x": 940,
+          "y": 280
         },
         {
           "x": 940,
-          "y": 300
-        },
-        {
-          "x": 900,
-          "y": 340
-        },
-        {
-          "x": 900,
           "y": 640
         },
         {
-          "x": 740,
+          "x": 780,
           "y": 800
         },
         {
@@ -185,19 +177,11 @@
       "color": "#633393",
       "points": [
         {
-          "x": 900,
-          "y": 220
+          "x": 880,
+          "y": 200
         },
         {
-          "x": 860,
-          "y": 260
-        },
-        {
-          "x": 860,
-          "y": 940
-        },
-        {
-          "x": 860,
+          "x": 880,
           "y": 1040
         }
       ]
@@ -308,9 +292,9 @@
       "y": 400,
       "lines": ["BRT"],
       "label": {
-        "x": 940,
-        "y": 436,
-        "anchor": "middle"
+        "x": 964,
+        "y": 440,
+        "anchor": "start"
       }
     },
     {
@@ -382,9 +366,9 @@
       "lines": ["1"],
       "terminal": true,
       "label": {
-        "x": 846,
+        "x": 794,
         "y": 104,
-        "anchor": "start"
+        "anchor": "end"
       }
     },
     {
@@ -394,20 +378,20 @@
       "y": 200,
       "lines": ["1"],
       "label": {
-        "x": 846,
+        "x": 794,
         "y": 204,
-        "anchor": "start"
+        "anchor": "end"
       }
     },
     {
       "id": "downtown-transfer-station",
       "name": "Downtown Transfer Station",
       "x": 940,
-      "y": 300,
+      "y": 280,
       "lines": ["1", "5", "7A", "1A", "2B"],
       "label": {
         "x": 964,
-        "y": 296,
+        "y": 316,
         "anchor": "start"
       }
     },
@@ -453,12 +437,12 @@
       "id": "whitcomb-court",
       "name": "Whitcomb Court",
       "x": 1060,
-      "y": 180,
+      "y": 160,
       "lines": ["5"],
       "terminal": true,
       "label": {
         "x": 1060,
-        "y": 148,
+        "y": 128,
         "anchor": "middle"
       }
     },
@@ -466,11 +450,11 @@
       "id": "eastgate",
       "name": "Eastern Henrico",
       "x": 1300,
-      "y": 300,
+      "y": 280,
       "lines": ["7A"],
       "label": {
         "x": 1300,
-        "y": 268,
+        "y": 248,
         "anchor": "middle"
       }
     },
@@ -478,12 +462,12 @@
       "id": "richmond-airport",
       "name": "Richmond Airport",
       "x": 1380,
-      "y": 380,
+      "y": 360,
       "lines": ["7A"],
       "terminal": true,
       "label": {
         "x": 1380,
-        "y": 416,
+        "y": 396,
         "anchor": "middle"
       }
     },
@@ -528,25 +512,25 @@
     {
       "id": "highland-park",
       "name": "Highland Park",
-      "x": 900,
-      "y": 220,
+      "x": 880,
+      "y": 200,
       "lines": ["3B"],
       "terminal": true,
       "label": {
-        "x": 890,
-        "y": 188,
+        "x": 880,
+        "y": 168,
         "anchor": "middle"
       }
     },
     {
       "id": "brightpoint",
       "name": "Brightpoint College",
-      "x": 860,
+      "x": 880,
       "y": 1040,
       "lines": ["3B"],
       "terminal": true,
       "label": {
-        "x": 860,
+        "x": 880,
         "y": 1076,
         "anchor": "middle"
       }
@@ -556,8 +540,8 @@
     {
       "line": "BRT",
       "num": "P",
-      "x": 300,
-      "y": 440,
+      "x": 1110,
+      "y": 600,
       "color": "#78BE20",
       "textColor": "#000000"
     },
@@ -572,24 +556,24 @@
     {
       "line": "1",
       "num": "1",
-      "x": 780,
-      "y": 160,
+      "x": 786,
+      "y": 150,
       "color": "#B01C2E",
       "textColor": "#FFFFFF"
     },
     {
       "line": "5",
       "num": "5",
-      "x": 600,
-      "y": 500,
+      "x": 700,
+      "y": 514,
       "color": "#E05A00",
       "textColor": "#FFFFFF"
     },
     {
       "line": "7A",
       "num": "7A",
-      "x": 1200,
-      "y": 270,
+      "x": 1180,
+      "y": 250,
       "color": "#C0185A",
       "textColor": "#FFFFFF"
     },
@@ -612,7 +596,7 @@
     {
       "line": "3B",
       "num": "3B",
-      "x": 826,
+      "x": 846,
       "y": 900,
       "color": "#633393",
       "textColor": "#FFFFFF"
@@ -705,8 +689,8 @@
     "bounds": {
       "minX": 20,
       "maxX": 1460,
-      "minY": 50,
-      "maxY": 1100
+      "minY": 0,
+      "maxY": 1180
     },
     "minZoom": 0.6,
     "maxZoom": 4
