@@ -755,6 +755,33 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-link-wenatchee-columbia-station",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Wenatchee Amtrak",
+        "feedStopIds": [
+          "WEN"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Wenatchee Columbia Station",
+        "feedStopIds": [
+          "63aedda5-7119-4833-b549-c2a0632ebc31"
+        ]
+      },
+      {
+        "agencyId": "link-transit-wenatchee",
+        "stationName": "Columbia Station",
+        "stationId": "columbia-station",
+        "feedStopIds": [
+          "1000"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-milwaukee",
     "endpoints": [
       {
@@ -1462,25 +1489,6 @@
         "stationName": "Wells Transportation Center",
         "feedStopIds": [
           "65d906db-6f4c-4c90-9967-d17f94da4e1d"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-wenatcheeamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Wenatchee Amtrak",
-        "feedStopIds": [
-          "WEN"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Wenatchee Columbia Station",
-        "feedStopIds": [
-          "63aedda5-7119-4833-b549-c2a0632ebc31"
         ]
       }
     ]
@@ -2667,6 +2675,23 @@
         "agencyId": "las-cruces-roadrunner",
         "stationName": "MVITT",
         "stationId": "mvitt"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-link-wenatchee-willkommen",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Leavenworth Wilkommen Park & Ride",
+        "feedStopIds": [
+          "9d7f95d1-a2db-44e7-851b-221cabcaf8aa"
+        ]
+      },
+      {
+        "agencyId": "link-transit-wenatchee",
+        "stationName": "Willkommen Park-and-Ride",
+        "stationId": "willkommen"
       }
     ]
   },
