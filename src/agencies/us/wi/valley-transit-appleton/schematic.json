@@ -1,0 +1,757 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1150,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1 Midway",
+      "color": "#FFEE11",
+      "points": [
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 700,
+          "y": 720
+        },
+        {
+          "x": 760,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3 Mason",
+      "color": "#FF99EE",
+      "points": [
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 700,
+          "y": 400
+        },
+        {
+          "x": 580,
+          "y": 280
+        },
+        {
+          "x": 580,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5 North Oneida",
+      "color": "#99BBBB",
+      "points": [
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 760,
+          "y": 390
+        },
+        {
+          "x": 760,
+          "y": 190
+        },
+        {
+          "x": 810,
+          "y": 140
+        },
+        {
+          "x": 860,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Route 12 Fox Valley Tech",
+      "color": "#99FF66",
+      "points": [
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 520,
+          "y": 450
+        },
+        {
+          "x": 420,
+          "y": 350
+        },
+        {
+          "x": 420,
+          "y": 250
+        },
+        {
+          "x": 340,
+          "y": 250
+        },
+        {
+          "x": 250,
+          "y": 340
+        },
+        {
+          "x": 250,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Route 15 West College",
+      "color": "#446677",
+      "points": [
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 250,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Route 20 Heart of the Valley",
+      "color": "#2266FF",
+      "points": [
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 1300,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Route 30 Neenah-Menasha",
+      "color": "#663311",
+      "points": [
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 610,
+          "y": 540
+        },
+        {
+          "x": 610,
+          "y": 890
+        },
+        {
+          "x": 500,
+          "y": 1000
+        },
+        {
+          "x": 360,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "Route 41 West Fox Valley",
+      "color": "#6633DD",
+      "points": [
+        {
+          "x": 360,
+          "y": 1000
+        },
+        {
+          "x": 250,
+          "y": 890
+        },
+        {
+          "x": 250,
+          "y": 450
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Appleton Transit Center",
+      "x": 700,
+      "y": 450,
+      "lines": ["1", "3", "5", "12", "15", "20", "30"],
+      "label": {
+        "x": 632,
+        "y": 495,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "oneida-calumet",
+      "name": "Oneida & Calumet",
+      "x": 700,
+      "y": 620,
+      "lines": ["1"],
+      "label": {
+        "x": 725,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "midway",
+      "name": "Midway",
+      "x": 760,
+      "y": 780,
+      "lines": ["1"],
+      "label": {
+        "x": 760,
+        "y": 820,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "northland-mall",
+      "name": "Northland Mall",
+      "x": 580,
+      "y": 180,
+      "lines": ["3"],
+      "label": {
+        "x": 580,
+        "y": 145,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mason-wisconsin",
+      "name": "Mason & Wisconsin",
+      "x": 580,
+      "y": 280,
+      "lines": ["3"],
+      "label": {
+        "x": 555,
+        "y": 285,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "xavier",
+      "name": "Oneida & Xavier School",
+      "x": 760,
+      "y": 260,
+      "lines": ["5"],
+      "label": {
+        "x": 785,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "florida-lawe",
+      "name": "Florida & Lawe",
+      "x": 860,
+      "y": 140,
+      "lines": ["5"],
+      "label": {
+        "x": 885,
+        "y": 145,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-high",
+      "name": "Badger & West High",
+      "x": 470,
+      "y": 400,
+      "lines": ["12"],
+      "label": {
+        "x": 495,
+        "y": 385,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fox-valley-tech",
+      "name": "Fox Valley Technical College",
+      "x": 370,
+      "y": 250,
+      "lines": ["12"],
+      "label": {
+        "x": 370,
+        "y": 215,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodmans",
+      "name": "Woodman's",
+      "x": 410,
+      "y": 450,
+      "lines": ["15"],
+      "label": {
+        "x": 410,
+        "y": 485,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fox-river-mall",
+      "name": "Fox River Mall",
+      "x": 250,
+      "y": 450,
+      "lines": ["12", "15", "41"],
+      "label": {
+        "x": 225,
+        "y": 455,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "college-rankin",
+      "name": "College & Rankin",
+      "x": 870,
+      "y": 450,
+      "lines": ["20"],
+      "label": {
+        "x": 870,
+        "y": 485,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kimberly",
+      "name": "Kimberly",
+      "x": 1080,
+      "y": 450,
+      "lines": ["20"],
+      "label": {
+        "x": 1080,
+        "y": 415,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kaukauna",
+      "name": "Kaukauna",
+      "x": 1300,
+      "y": 450,
+      "lines": ["20"],
+      "label": {
+        "x": 1300,
+        "y": 485,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "memorial-ravinia",
+      "name": "Memorial & Ravinia",
+      "x": 610,
+      "y": 620,
+      "lines": ["30"],
+      "label": {
+        "x": 585,
+        "y": 620,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "menasha",
+      "name": "Appleton Rd & Eighth",
+      "x": 610,
+      "y": 800,
+      "lines": ["30"],
+      "label": {
+        "x": 585,
+        "y": 800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "neenah-transit-center",
+      "name": "Neenah Transit Center",
+      "x": 360,
+      "y": 1000,
+      "lines": ["30", "41"],
+      "label": {
+        "x": 360,
+        "y": 1045,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cold-spring-westfield",
+      "name": "Cold Spring & Westfield",
+      "x": 250,
+      "y": 720,
+      "lines": ["41"],
+      "label": {
+        "x": 225,
+        "y": 720,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "oneida-calumet", "midway"],
+    "3": ["transit-center", "mason-wisconsin", "northland-mall"],
+    "5": ["transit-center", "xavier", "florida-lawe"],
+    "12": ["transit-center", "west-high", "fox-valley-tech", "fox-river-mall"],
+    "15": ["transit-center", "woodmans", "fox-river-mall"],
+    "20": ["transit-center", "college-rankin", "kimberly", "kaukauna"],
+    "30": ["transit-center", "memorial-ravinia", "menasha", "neenah-transit-center"],
+    "41": ["neenah-transit-center", "cold-spring-westfield", "fox-river-mall"]
+  },
+  "stationAliases": {
+    "id:8736170": "transit-center",
+    "id:8736396": "transit-center",
+    "id:8736813": "transit-center",
+    "id:8739182": "transit-center",
+    "id:8739263": "transit-center",
+    "id:8739625": "transit-center",
+    "id:8740152": "transit-center",
+    "id:8741639": "transit-center",
+    "id:8745710": "transit-center",
+    "id:8746557": "transit-center",
+    "id:8760224": "transit-center",
+    "id:8736178": "oneida-calumet",
+    "id:8736389": "oneida-calumet",
+    "id:8736193": "midway",
+    "id:8740990": "northland-mall",
+    "id:8740975": "mason-wisconsin",
+    "id:8745332": "xavier",
+    "id:8745497": "xavier",
+    "id:8745336": "florida-lawe",
+    "id:8736823": "west-high",
+    "id:8737319": "west-high",
+    "id:8736837": "fox-valley-tech",
+    "id:8737303": "fox-valley-tech",
+    "id:8737844": "woodmans",
+    "id:8736849": "fox-river-mall",
+    "id:8739187": "college-rankin",
+    "id:8740803": "college-rankin",
+    "id:8740175": "kimberly",
+    "id:12615243": "kaukauna",
+    "id:8741644": "memorial-ravinia",
+    "id:8742166": "memorial-ravinia",
+    "id:8741657": "menasha",
+    "id:8741678": "neenah-transit-center",
+    "id:8744410": "cold-spring-westfield",
+    "id:8745065": "cold-spring-westfield"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 732,
+      "y": 690,
+      "color": "#FFEE11",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 608,
+      "y": 340,
+      "color": "#FF99EE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 792,
+      "y": 340,
+      "color": "#99BBBB",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 300,
+      "y": 265,
+      "color": "#99FF66",
+      "textColor": "#000000"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 330,
+      "y": 482,
+      "color": "#446677",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 970,
+      "y": 482,
+      "color": "#2266FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 642,
+      "y": 720,
+      "color": "#663311",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "41",
+      "num": "41",
+      "x": 282,
+      "y": 830,
+      "color": "#6633DD",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1380,
+      "minY": 80,
+      "maxY": 1100
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -88.461,
+    "refLonEast": -88.2737,
+    "refXWest": 360,
+    "refXEast": 1300,
+    "refLatNorth": 44.2909,
+    "refLatSouth": 44.185,
+    "refYNorth": 140,
+    "refYSouth": 1000
+  },
+  "stationIndex": [
+    {
+      "id": "8741657",
+      "schematicId": "menasha",
+      "name": "Appleton Rd & Eighth",
+      "lat": 44.213014,
+      "lon": -88.435434,
+      "lines": ["30"],
+      "platformIds": ["8741657"],
+      "departureRouteIds": ["6094"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Appleton Transit Center",
+      "lat": 44.26310064175853,
+      "lon": -88.40554161226845,
+      "lines": ["1", "12", "15", "20", "3", "30", "5"],
+      "platformIds": [
+        "8736170",
+        "8736396",
+        "8736813",
+        "8739182",
+        "8739263",
+        "8739625",
+        "8740152",
+        "8741639",
+        "8745710",
+        "8746557",
+        "8760224"
+      ],
+      "departureRouteIds": [
+        "6087",
+        "6088",
+        "6089",
+        "6090",
+        "6091",
+        "6092",
+        "6093",
+        "6094",
+        "6097",
+        "6099",
+        "6100",
+        "6101",
+        "6103",
+        "6104",
+        "6105",
+        "6109",
+        "6110",
+        "6112"
+      ]
+    },
+    {
+      "id": "west-high",
+      "schematicId": "west-high",
+      "name": "Badger & West High",
+      "lat": 44.268631,
+      "lon": -88.429638,
+      "lines": ["12"],
+      "platformIds": ["8736823", "8737319"],
+      "departureRouteIds": ["6088", "6093", "6109"]
+    },
+    {
+      "id": "cold-spring-westfield",
+      "schematicId": "cold-spring-westfield",
+      "name": "Cold Spring & Westfield",
+      "lat": 44.217198,
+      "lon": -88.485259,
+      "lines": ["41"],
+      "platformIds": ["8744410", "8745065"],
+      "departureRouteIds": ["6098"]
+    },
+    {
+      "id": "college-rankin",
+      "schematicId": "college-rankin",
+      "name": "College & Rankin",
+      "lat": 44.261728,
+      "lon": -88.39314,
+      "lines": ["20"],
+      "platformIds": ["8739187", "8740803"],
+      "departureRouteIds": ["6090", "6092", "6101", "6103"]
+    },
+    {
+      "id": "8745336",
+      "schematicId": "florida-lawe",
+      "name": "Florida & Lawe",
+      "lat": 44.290893,
+      "lon": -88.397454,
+      "lines": ["5"],
+      "platformIds": ["8745336"],
+      "departureRouteIds": ["6099"]
+    },
+    {
+      "id": "8736849",
+      "schematicId": "fox-river-mall",
+      "name": "Fox River Mall",
+      "lat": 44.270368,
+      "lon": -88.469058,
+      "lines": ["12", "15", "41"],
+      "platformIds": ["8736849"],
+      "departureRouteIds": ["6088", "6089", "6098"]
+    },
+    {
+      "id": "fox-valley-tech",
+      "schematicId": "fox-valley-tech",
+      "name": "Fox Valley Technical College",
+      "lat": 44.283855,
+      "lon": -88.457869,
+      "lines": ["12"],
+      "platformIds": ["8736837", "8737303"],
+      "departureRouteIds": ["6088"]
+    },
+    {
+      "id": "12615243",
+      "schematicId": "kaukauna",
+      "name": "Kaukauna",
+      "lat": 44.261358,
+      "lon": -88.273661,
+      "lines": ["20"],
+      "platformIds": ["12615243"],
+      "departureRouteIds": ["6092"]
+    },
+    {
+      "id": "8740175",
+      "schematicId": "kimberly",
+      "name": "Kimberly",
+      "lat": 44.272372,
+      "lon": -88.327572,
+      "lines": ["20"],
+      "platformIds": ["8740175"],
+      "departureRouteIds": ["6092"]
+    },
+    {
+      "id": "8740975",
+      "schematicId": "mason-wisconsin",
+      "name": "Mason & Wisconsin",
+      "lat": 44.272919,
+      "lon": -88.425702,
+      "lines": ["3"],
+      "platformIds": ["8740975"],
+      "departureRouteIds": ["6093"]
+    },
+    {
+      "id": "memorial-ravinia",
+      "schematicId": "memorial-ravinia",
+      "name": "Memorial & Ravinia",
+      "lat": 44.247762,
+      "lon": -88.415771,
+      "lines": ["30"],
+      "platformIds": ["8741644", "8742166"],
+      "departureRouteIds": ["6094"]
+    },
+    {
+      "id": "8736193",
+      "schematicId": "midway",
+      "name": "Midway",
+      "lat": 44.229667,
+      "lon": -88.415094,
+      "lines": ["1"],
+      "platformIds": ["8736193"],
+      "departureRouteIds": ["6087"]
+    },
+    {
+      "id": "8741678",
+      "schematicId": "neenah-transit-center",
+      "name": "Neenah Transit Center",
+      "lat": 44.185008,
+      "lon": -88.461015,
+      "lines": ["30", "41"],
+      "platformIds": ["8741678"],
+      "departureRouteIds": ["6094", "6095", "6096", "6098"]
+    },
+    {
+      "id": "8740990",
+      "schematicId": "northland-mall",
+      "name": "Northland Mall",
+      "lat": 44.288324,
+      "lon": -88.420625,
+      "lines": ["3"],
+      "platformIds": ["8740990"],
+      "departureRouteIds": ["6093", "6097"]
+    },
+    {
+      "id": "oneida-calumet",
+      "schematicId": "oneida-calumet",
+      "name": "Oneida & Calumet",
+      "lat": 44.244415,
+      "lon": -88.404284,
+      "lines": ["1"],
+      "platformIds": ["8736178", "8736389"],
+      "departureRouteIds": ["6087"]
+    },
+    {
+      "id": "xavier",
+      "schematicId": "xavier",
+      "name": "Oneida & Xavier School",
+      "lat": 44.286511,
+      "lon": -88.405598,
+      "lines": ["5"],
+      "platformIds": ["8745332", "8745497"],
+      "departureRouteIds": ["6099", "6110", "6112"]
+    },
+    {
+      "id": "8737844",
+      "schematicId": "woodmans",
+      "name": "Woodman's",
+      "lat": 44.267062,
+      "lon": -88.462879,
+      "lines": ["15"],
+      "platformIds": ["8737844"],
+      "departureRouteIds": ["6089"]
+    }
+  ]
+}

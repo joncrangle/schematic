@@ -5462,6 +5462,36 @@
     ]
   },
   {
+    "id": "flixbus-us-valley-transit-appleton-appletontransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Appleton Transit Center",
+        "feedStopIds": [
+          "edd79069-19cc-4d15-918f-8d48f94b4829"
+        ]
+      },
+      {
+        "agencyId": "valley-transit-appleton",
+        "stationName": "Appleton Transit Center",
+        "stationId": "transit-center",
+        "feedStopIds": [
+          "8736170",
+          "8736396",
+          "8736813",
+          "8739182",
+          "8739263",
+          "8739625",
+          "8740152",
+          "8741639",
+          "8745710",
+          "8746557",
+          "8760224"
+        ]
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-vermont-translines-albany",
     "endpoints": [
       {
