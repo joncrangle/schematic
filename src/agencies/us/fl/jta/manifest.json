@@ -1,0 +1,573 @@
+{
+  "id": "jta",
+  "name": "Jacksonville Transportation Authority",
+  "shortName": "JTA",
+  "serviceArea": "Jacksonville and Northeast Florida",
+  "brandColor": "#00558C",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 30.14,
+      "maxLat": 30.5,
+      "minLon": -81.9,
+      "maxLon": -81.38
+    },
+    {
+      "minLat": 29.97,
+      "maxLat": 30.14,
+      "minLon": -81.9,
+      "maxLon": -81.5
+    },
+    {
+      "minLat": 29.644,
+      "maxLat": 29.648,
+      "minLon": -82.325,
+      "maxLon": -82.32
+    },
+    {
+      "minLat": 29.715,
+      "maxLat": 29.719,
+      "minLon": -82.141,
+      "maxLon": -82.137
+    },
+    {
+      "minLat": 29.768,
+      "maxLat": 29.789,
+      "minLon": -82.031,
+      "maxLon": -82.008
+    },
+    {
+      "minLat": 29.934,
+      "maxLat": 29.938,
+      "minLon": -81.34,
+      "maxLon": -81.335
+    },
+    {
+      "minLat": 30.264,
+      "maxLat": 30.285,
+      "minLon": -82.126,
+      "maxLon": -82.116
+    },
+    {
+      "minLat": 30.301,
+      "maxLat": 30.305,
+      "minLon": -81.986,
+      "maxLon": -81.981
+    },
+    {
+      "minLat": 30.623,
+      "maxLat": 30.627,
+      "minLon": -81.547,
+      "maxLon": -81.542
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "JRTC",
+      "lat": 30.329376,
+      "lon": -81.672802
+    },
+    {
+      "name": "Gateway Hub",
+      "lat": 30.370084,
+      "lon": -81.665104
+    },
+    {
+      "name": "Regency Square Hub",
+      "lat": 30.321835,
+      "lon": -81.552473
+    }
+  ],
+  "modes": ["bus", "ferry"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "ferry",
+        "routeIds": ["500"]
+      }
+    ]
+  },
+  "attribution": {
+    "name": "Jacksonville Transportation Authority (JTA)",
+    "url": "https://www.jtafla.com",
+    "license": "Published by the Jacksonville Transportation Authority without a key. No explicit reuse terms were found for its GTFS, real-time feeds or advisory pages.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["107", "109", "105", "102", "1", "3"],
+  "routeShortNames": {
+    "102": "Green",
+    "105": "Orange",
+    "107": "Blue",
+    "109": "Red"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Jacksonville Transportation Authority GTFS",
+        "url": "https://ride.jtafla.com/gtfs-archive/gtfs.zip",
+        "cacheFileName": "jta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00558C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://bustime.jtafla.com/gtfsrt/vehicles",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://bustime.jtafla.com/gtfsrt/trips",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://bustime.jtafla.com/gtfsrt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.jtafla.com/rider-guide/current-detours/",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".detour",
+        "routes": ".dev-header"
+      },
+      "routeNames": {
+        "1": [
+          "Route 1",
+          "Route 1 (Detour #1)",
+          "Route 1 (Detour #2)",
+          "Route 1 (Detour #3)",
+          "Route 1 (Detour #4)",
+          "Route 1A"
+        ],
+        "10": [
+          "Route 10",
+          "Route 10 (Detour #1)",
+          "Route 10 (Detour #2)",
+          "Route 10 (Detour #3)",
+          "Route 10 (Detour #4)"
+        ],
+        "102": [
+          "Route 102",
+          "Route 102 (Detour #1)",
+          "Route 102 (Detour #2)",
+          "Route 102 (Detour #3)",
+          "Route 102 (Detour #4)",
+          "Route 102 (Green Line)",
+          "Green Line"
+        ],
+        "105": [
+          "Route 105",
+          "Route 105 (Detour #1)",
+          "Route 105 (Detour #2)",
+          "Route 105 (Detour #3)",
+          "Route 105 (Detour #4)",
+          "Route 105 (Orange Line)",
+          "Orange Line"
+        ],
+        "107": [
+          "Route 107",
+          "Route 107 (Detour #1)",
+          "Route 107 (Detour #2)",
+          "Route 107 (Detour #3)",
+          "Route 107 (Detour #4)",
+          "Route 107 (Blue Line)",
+          "Blue Line"
+        ],
+        "109": [
+          "Route 109",
+          "Route 109 (Detour #1)",
+          "Route 109 (Detour #2)",
+          "Route 109 (Detour #3)",
+          "Route 109 (Detour #4)",
+          "Route 109 (Red Line)",
+          "Red Line"
+        ],
+        "11": [
+          "Route 11",
+          "Route 11 (Detour #1)",
+          "Route 11 (Detour #2)",
+          "Route 11 (Detour #3)",
+          "Route 11 (Detour #4)"
+        ],
+        "12": [
+          "Route 12",
+          "Route 12 (Detour #1)",
+          "Route 12 (Detour #2)",
+          "Route 12 (Detour #3)",
+          "Route 12 (Detour #4)"
+        ],
+        "13": [
+          "Route 13",
+          "Route 13 (Detour #1)",
+          "Route 13 (Detour #2)",
+          "Route 13 (Detour #3)",
+          "Route 13 (Detour #4)"
+        ],
+        "14": [
+          "Route 14",
+          "Route 14 (Detour #1)",
+          "Route 14 (Detour #2)",
+          "Route 14 (Detour #3)",
+          "Route 14 (Detour #4)"
+        ],
+        "16": [
+          "Route 16",
+          "Route 16 (Detour #1)",
+          "Route 16 (Detour #2)",
+          "Route 16 (Detour #3)",
+          "Route 16 (Detour #4)"
+        ],
+        "17": [
+          "Route 17",
+          "Route 17 (Detour #1)",
+          "Route 17 (Detour #2)",
+          "Route 17 (Detour #3)",
+          "Route 17 (Detour #4)"
+        ],
+        "19": [
+          "Route 19",
+          "Route 19 (Detour #1)",
+          "Route 19 (Detour #2)",
+          "Route 19 (Detour #3)",
+          "Route 19 (Detour #4)"
+        ],
+        "202": [
+          "Route 202",
+          "Route 202 (Detour #1)",
+          "Route 202 (Detour #2)",
+          "Route 202 (Detour #3)",
+          "Route 202 (Detour #4)"
+        ],
+        "21": [
+          "Route 21",
+          "Route 21 (Detour #1)",
+          "Route 21 (Detour #2)",
+          "Route 21 (Detour #3)",
+          "Route 21 (Detour #4)"
+        ],
+        "22": [
+          "Route 22",
+          "Route 22 (Detour #1)",
+          "Route 22 (Detour #2)",
+          "Route 22 (Detour #3)",
+          "Route 22 (Detour #4)"
+        ],
+        "23": [
+          "Route 23",
+          "Route 23 (Detour #1)",
+          "Route 23 (Detour #2)",
+          "Route 23 (Detour #3)",
+          "Route 23 (Detour #4)"
+        ],
+        "24": [
+          "Route 24",
+          "Route 24 (Detour #1)",
+          "Route 24 (Detour #2)",
+          "Route 24 (Detour #3)",
+          "Route 24 (Detour #4)"
+        ],
+        "27": [
+          "Route 27",
+          "Route 27 (Detour #1)",
+          "Route 27 (Detour #2)",
+          "Route 27 (Detour #3)",
+          "Route 27 (Detour #4)"
+        ],
+        "28": [
+          "Route 28",
+          "Route 28 (Detour #1)",
+          "Route 28 (Detour #2)",
+          "Route 28 (Detour #3)",
+          "Route 28 (Detour #4)"
+        ],
+        "3": [
+          "Route 3",
+          "Route 3 (Detour #1)",
+          "Route 3 (Detour #2)",
+          "Route 3 (Detour #3)",
+          "Route 3 (Detour #4)"
+        ],
+        "30": [
+          "Route 30",
+          "Route 30 (Detour #1)",
+          "Route 30 (Detour #2)",
+          "Route 30 (Detour #3)",
+          "Route 30 (Detour #4)"
+        ],
+        "31": [
+          "Route 31",
+          "Route 31 (Detour #1)",
+          "Route 31 (Detour #2)",
+          "Route 31 (Detour #3)",
+          "Route 31 (Detour #4)"
+        ],
+        "34": [
+          "Route 34",
+          "Route 34 (Detour #1)",
+          "Route 34 (Detour #2)",
+          "Route 34 (Detour #3)",
+          "Route 34 (Detour #4)"
+        ],
+        "4": [
+          "Route 4",
+          "Route 4 (Detour #1)",
+          "Route 4 (Detour #2)",
+          "Route 4 (Detour #3)",
+          "Route 4 (Detour #4)"
+        ],
+        "50": [
+          "Route 50",
+          "Route 50 (Detour #1)",
+          "Route 50 (Detour #2)",
+          "Route 50 (Detour #3)",
+          "Route 50 (Detour #4)"
+        ],
+        "51": [
+          "Route 51",
+          "Route 51 (Detour #1)",
+          "Route 51 (Detour #2)",
+          "Route 51 (Detour #3)",
+          "Route 51 (Detour #4)"
+        ],
+        "53": [
+          "Route 53",
+          "Route 53 (Detour #1)",
+          "Route 53 (Detour #2)",
+          "Route 53 (Detour #3)",
+          "Route 53 (Detour #4)"
+        ],
+        "8": [
+          "Route 8",
+          "Route 8 (Detour #1)",
+          "Route 8 (Detour #2)",
+          "Route 8 (Detour #3)",
+          "Route 8 (Detour #4)"
+        ],
+        "80": [
+          "Route 80",
+          "Route 80 (Detour #1)",
+          "Route 80 (Detour #2)",
+          "Route 80 (Detour #3)",
+          "Route 80 (Detour #4)"
+        ],
+        "81": [
+          "Route 81",
+          "Route 81 (Detour #1)",
+          "Route 81 (Detour #2)",
+          "Route 81 (Detour #3)",
+          "Route 81 (Detour #4)"
+        ],
+        "400": [
+          "Route 400",
+          "Route 400 (Detour #1)",
+          "Route 400 (Detour #2)",
+          "Route 400 (Detour #3)",
+          "Route 400 (Detour #4)"
+        ],
+        "500": [
+          "Route 500",
+          "Route 500 (Detour #1)",
+          "Route 500 (Detour #2)",
+          "Route 500 (Detour #3)",
+          "Route 500 (Detour #4)"
+        ],
+        "800": [
+          "Route 800",
+          "Route 800 (Detour #1)",
+          "Route 800 (Detour #2)",
+          "Route 800 (Detour #3)",
+          "Route 800 (Detour #4)"
+        ],
+        "801": [
+          "Route 200",
+          "Route 200 (Detour #1)",
+          "Route 200 (Detour #2)",
+          "Route 200 (Detour #3)",
+          "Route 200 (Detour #4)"
+        ],
+        "811": [
+          "Route 811",
+          "Route 811 (Detour #1)",
+          "Route 811 (Detour #2)",
+          "Route 811 (Detour #3)",
+          "Route 811 (Detour #4)"
+        ],
+        "900": [
+          "Route 900",
+          "Route 900 (Detour #1)",
+          "Route 900 (Detour #2)",
+          "Route 900 (Detour #3)",
+          "Route 900 (Detour #4)"
+        ],
+        "902": [
+          "Route 902",
+          "Route 902 (Detour #1)",
+          "Route 902 (Detour #2)",
+          "Route 902 (Detour #3)",
+          "Route 902 (Detour #4)"
+        ],
+        "903": [
+          "Route 903",
+          "Route 903 (Detour #1)",
+          "Route 903 (Detour #2)",
+          "Route 903 (Detour #3)",
+          "Route 903 (Detour #4)"
+        ],
+        "904": [
+          "Route 904",
+          "Route 904 (Detour #1)",
+          "Route 904 (Detour #2)",
+          "Route 904 (Detour #3)",
+          "Route 904 (Detour #4)"
+        ]
+      },
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 600
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.jtafla.com/media-center/service-alerts/",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".notice-card",
+        "title": ".event-title"
+      },
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["102", "105", "107", "109", "1", "4", "10"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "detour",
+            "detours",
+            "detoured",
+            "reroute",
+            "reroutes",
+            "rerouted",
+            "stops not serviced",
+            "not be able to service"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

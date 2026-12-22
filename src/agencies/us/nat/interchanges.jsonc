@@ -1693,6 +1693,34 @@
     ]
   },
   {
+    "id": "amtrak-jta-jacksonville",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Jacksonville",
+        "stationId": "jacksonville"
+      },
+      {
+        "agencyId": "jta",
+        "stationName": "Amtrak Station",
+        "stationId": "amtrak",
+        "feedStopIds": [
+          "2132"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": -38.65,
+        "dy": 0
+      },
+      "jta": {
+        "dx": 56,
+        "dy": -8
+      }
+    }
+  },
+  {
     "id": "amtrak-ladot-chatsworth",
     "endpoints": [
       {
@@ -2852,6 +2880,31 @@
         "stationId": "court-street-transportation-center"
       }
     ]
+  },
+  {
+    "id": "flixbus-us-jta-jacksonville",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Jacksonville",
+        "stationId": "jacksonville"
+      },
+      {
+        "agencyId": "jta",
+        "stationName": "Jacksonville Regional Transportation Center",
+        "stationId": "jrtc"
+      }
+    ],
+    "badgeOffsets": {
+      "jta": {
+        "dx": 0,
+        "dy": 60
+      },
+      "flixbus-us": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "flixbus-us-ladot-torrance-transit-downtownlongbeach",

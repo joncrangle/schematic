@@ -332,6 +332,8 @@ import orangevilleSchematicRaw from "./ca/on/orangeville/schematic.json";
 import owenSoundManifestRaw from "./ca/on/owen-sound/manifest.json";
 import owenSoundSchematicRaw from "./ca/on/owen-sound/schematic.json";
 
+import jtaManifestRaw from "./us/fl/jta/manifest.json";
+import jtaSchematicRaw from "./us/fl/jta/schematic.json";
 import lynxManifestRaw from "./us/fl/lynx/manifest.json";
 import lynxSchematicRaw from "./us/fl/lynx/schematic.json";
 import mcatManifestRaw from "./us/fl/mcat/manifest.json";
@@ -695,6 +697,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(mtaSubwayManifestRaw, mtaSubwaySchematicRaw),
   lazyDefinition(mtaBusManifestRaw, mtaBusSchematicRaw),
   lazyDefinition(lynxManifestRaw, lynxSchematicRaw),
+  lazyDefinition(jtaManifestRaw, jtaSchematicRaw),
   lazyDefinition(mckinneyAvenueStreetcarManifestRaw, mckinneyAvenueStreetcarSchematicRaw),
   lazyDefinition(elPasoEtaManifestRaw, elPasoEtaSchematicRaw),
   lazyDefinition(pstaManifestRaw, pstaSchematicRaw),
