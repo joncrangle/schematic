@@ -334,7 +334,7 @@ it.each([
   [
     "loops but signs a bare direction",
     { patternEnds: ["hub-a", "hub-a"], headsign: "West" },
-    "",
+    "Westbound",
     undefined,
   ],
 ] satisfies [string, Partial<TripTerminal>, string, true | undefined][])(
@@ -3458,4 +3458,201 @@ it("uses each rail trip's scheduled destination ahead of the schematic endpoint"
     ["→ Harbour Terminal", 1],
     ["→ Drawn End", 1],
   ]);
+});
+
+const townStop = (id: string, name: string, lat: number) => ({
+  id,
+  schematicId: id,
+  name,
+  lat,
+  lon: -76,
+  lines: ["4"],
+  platformIds: [`${id}-kerb`],
+});
+
+/** One trip update; a call is its stop, sequence and minutes from now. */
+function townTrip(
+  descriptor: Uint8Array,
+  calls: readonly (readonly [stopId: string, sequence: number, minutes: number])[],
+  entityId = "trip",
+) {
+  return encodeMessage(
+    2,
+    concatBuffers(
+      encodeString(1, entityId),
+      encodeMessage(
+        3,
+        concatBuffers(
+          encodeMessage(1, descriptor),
+          ...calls.map(([stopId, sequence, minutes]) =>
+            encodeMessage(
+              2,
+              concatBuffers(
+                encodeVarintField(1, sequence),
+                encodeMessage(3, encodeVarintField(2, 1_700_000_000 + minutes * 60)),
+                encodeString(4, stopId),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+const tripDescriptor = (tripId: string, relationship = 0) =>
+  concatBuffers(
+    encodeString(1, tripId),
+    encodeVarintField(4, relationship),
+    encodeString(5, "4"),
+    encodeVarintField(6, 0),
+  );
+
+async function townRows(
+  entities: readonly Uint8Array[],
+  options: Partial<Parameters<typeof createGenericStationsSource>[0]> = {},
+) {
+  const bytes = encodeFeed(1_700_000_000, [...entities]);
+  const source = createGenericStationsSource({
+    agencyId: "town",
+    routeType: "bus",
+    stations: [townStop("main", "Main Street", 44), townStop("uptown", "Uptown Terminal", 44.05)],
+    feeds: [{ kind: "trip_updates", url: "https://example.test/town-trips", format: "protobuf" }],
+    fetch: vi.fn(async () => new Response(new Uint8Array(bytes))) as typeof fetch,
+    now: () => 1_700_000_000_000,
+    getTripTerminals: () => Effect.succeed(new Map()),
+    ...options,
+  });
+  const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["main"] }));
+  return card.arrivals.map(({ label, generatedLabel, isLoop, times }) => ({
+    label,
+    ...(generatedLabel ? { generatedLabel } : {}),
+    ...(isLoop ? { isLoop } : {}),
+    minutes: times.map((time) => (time - 1_700_000_000_000) / 60_000),
+  }));
+}
+
+it.each([
+  ["Eastbound", { label: "Eastbound", generatedLabel: "eastbound" }],
+  ["4 North", { label: "Northbound", generatedLabel: "northbound" }],
+  ["Ouest", { label: "Westbound", generatedLabel: "westbound" }],
+])("labels a trip whose static sign states only %s", async (headsign, expected) => {
+  const rows = await townRows([townTrip(tripDescriptor("signed"), [["main-kerb", 3, 5]])], {
+    getTripTerminals: () =>
+      Effect.succeed(new Map([["signed", { stopId: "harbour-kerb", stopSequence: 9, headsign }]])),
+  });
+
+  expect(rows).toEqual([{ ...expected, minutes: [5] }]);
+});
+
+it("keeps an unknown trip apart from one whose sign states a direction", async () => {
+  const rows = await townRows(
+    [
+      townTrip(tripDescriptor("signed"), [["main-kerb", 3, 5]], "a"),
+      townTrip(tripDescriptor("unknown"), [["main-kerb", 3, 15]], "b"),
+    ],
+    {
+      getTripTerminals: () =>
+        Effect.succeed(
+          new Map([["signed", { stopId: "harbour-kerb", stopSequence: 9, headsign: "South" }]]),
+        ),
+    },
+  );
+
+  expect(rows).toEqual([
+    { label: "Southbound", generatedLabel: "southbound", minutes: [5] },
+    { label: "", minutes: [15] },
+  ]);
+});
+
+describe("trips the timetable lacks", () => {
+  const getStopNames = () => Effect.succeed(new Map([["harbour-kerb", "Harbour"]]));
+  const [scheduled, added, replacedAdded] = [0, 1, 8];
+
+  it.each([
+    ["ends at another station", added, ["uptown-kerb", 9, 20], { label: "→ Uptown Terminal" }],
+    ["ends at a stop no station covers", added, ["harbour-kerb", 9, 20], { label: "→ Harbour" }],
+    ["is marked NEW", replacedAdded, ["harbour-kerb", 9, 20], { label: "→ Harbour" }],
+    ["comes back here", added, ["main-kerb", 9, 20], { label: "Loop", isLoop: true }],
+    // A timetabled trip may list only its next few calls.
+    ["is timetabled but unseeded", scheduled, ["uptown-kerb", 9, 20], { label: "" }],
+  ] as const)("labels a trip that %s", async (_name, relationship, end, expected) => {
+    const [first] = await townRows(
+      [townTrip(tripDescriptor("extra", relationship), [["main-kerb", 3, 5], end])],
+      { getStopNames },
+    );
+
+    expect(first).toMatchObject(expected);
+    expect(first.minutes[0]).toBe(5);
+  });
+
+  it("keeps a call listed last, named as the end", async () => {
+    const rows = await townRows([
+      townTrip(tripDescriptor("extra", added), [
+        ["uptown-kerb", 1, 5],
+        ["main-kerb", 9, 20],
+      ]),
+    ]);
+
+    expect(rows).toEqual([{ label: "→ Main Street", minutes: [20] }]);
+  });
+
+  it("claims no destination from a trip that lists one call", async () => {
+    const rows = await townRows([townTrip(tripDescriptor("extra", added), [["main-kerb", 3, 5]])]);
+
+    expect(rows).toEqual([{ label: "", minutes: [5] }]);
+  });
+
+  it("keeps the departure when stop names can't be read", async () => {
+    const rows = await townRows(
+      [
+        townTrip(tripDescriptor("extra", added), [
+          ["main-kerb", 3, 5],
+          ["harbour-kerb", 9, 20],
+        ]),
+      ],
+      { getStopNames: () => Effect.fail(new Error("store unavailable")) },
+    );
+
+    expect(rows).toEqual([{ label: "", minutes: [5] }]);
+  });
+});
+
+describe("a detoured trip listed twice", () => {
+  // The detour's copy names its trip only in the modified-trip selector.
+  const detoured = encodeMessage(
+    7,
+    concatBuffers(encodeString(1, "detour"), encodeString(2, "north")),
+  );
+  const options = {
+    getRoutesForTrips: () => Effect.succeed(new Map([["north", { routeId: "4", directionId: 0 }]])),
+    getTripTerminals: () =>
+      Effect.succeed(
+        new Map([["north", { stopId: "main-kerb", stopSequence: 62, headsign: "Northbound" }]]),
+      ),
+  };
+
+  it("drops the renumbered copy of the trip's final call", async () => {
+    const rows = await townRows(
+      [
+        townTrip(tripDescriptor("north"), [["main-kerb", 62, 16]], "plain"),
+        townTrip(detoured, [["main-kerb", 61, 16]], "detour"),
+      ],
+      options,
+    );
+
+    expect(rows).toEqual([]);
+  });
+
+  it("keeps an earlier pass of the terminal stop", async () => {
+    const rows = await townRows(
+      [
+        townTrip(tripDescriptor("north"), [["main-kerb", 62, 16]], "plain"),
+        townTrip(detoured, [["main-kerb", 40, 12]], "detour"),
+      ],
+      options,
+    );
+
+    expect(rows).toEqual([{ label: "Northbound", generatedLabel: "northbound", minutes: [12] }]);
+  });
 });

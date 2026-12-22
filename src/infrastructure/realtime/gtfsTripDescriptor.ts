@@ -21,6 +21,7 @@ export function decodeTripDescriptor(
   let extensionDirection: 0 | 1 | undefined;
   let canceled = false;
   let deleted = false;
+  let added = false;
   let startDate: string | undefined, startTime: string | undefined;
   while (reader.hasMore()) {
     const tag = reader.readTag();
@@ -35,6 +36,8 @@ export function decodeTripDescriptor(
       const relationship = reader.readVarint();
       canceled = relationship === 3;
       deleted = relationship === 7;
+      // ADDED and its successor NEW both mark a trip the timetable lacks.
+      added = relationship === 1 || relationship === 8;
     } else if (field === directionExtension?.fieldNumber && wire === 2) {
       const extension = reader.readSubReader();
       while (extension.hasMore()) {
@@ -66,6 +69,7 @@ export function decodeTripDescriptor(
     directionId: joined?.directionId ?? directionId ?? extensionDirection,
     canceled,
     deleted,
+    added,
     affectedTripId,
     startDate,
     startTime,

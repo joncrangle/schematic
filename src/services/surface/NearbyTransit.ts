@@ -1,4 +1,4 @@
-import { isTerminatingPrediction } from "~/domain/surface/boarding";
+import { terminatingPredictions } from "~/domain/surface/boarding";
 import { toClientAlert } from "~/domain/snapshotWire";
 import * as Context from "effect/Context";
 import * as Cache from "effect/Cache";
@@ -1051,6 +1051,9 @@ export const NearbyTransitLive = Layer.effect(
               const routeTripFacts = tripFactsByRoute.get(routeId);
               const tripTerminals = pickTripFacts(routeTripFacts?.terminals, stopTripIds);
               const directionByTrip = pickTripFacts(routeTripFacts?.directions, stopTripIds);
+              const terminating = terminatingPredictions(matchingPreds, (p) =>
+                tripTerminals.get(p.tripId),
+              );
               // A live call proves its trip serves this stop, even when the
               // representative static trip omits this branch. Prefer the
               // static trip's direction to the decoder's inferred sentinel.
@@ -1094,9 +1097,7 @@ export const NearbyTransitLive = Layer.effect(
                   }
                   return true;
                 });
-                const boardable = directionPredictions.filter(
-                  (p) => !isTerminatingPrediction(p, tripTerminals.get(p.tripId)),
-                );
+                const boardable = directionPredictions.filter((p) => !terminating.has(p));
                 const endsHere =
                   directionPredictions.length > 0 ? boardable.length === 0 : topologyEndsHere;
                 const routePredictions = boardable

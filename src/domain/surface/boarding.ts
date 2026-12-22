@@ -79,6 +79,27 @@ export function isTerminatingPrediction(
   return hasNoSequence || prediction.stopSequence >= terminal.stopSequence;
 }
 
+/**
+ * Every prediction that ends its trip here. A detoured trip can be listed twice under one trip
+ * ID, once with renumbered calls, so a copy timed exactly as the final call is that same call.
+ */
+export function terminatingPredictions(
+  predictions: readonly ArrivalPrediction[],
+  terminalOf: (prediction: ArrivalPrediction) => TripTerminal | undefined,
+): ReadonlySet<ArrivalPrediction> {
+  const callKey = ({ tripId, stopId, predictedTime }: ArrivalPrediction) =>
+    JSON.stringify([tripId, stopId, predictedTime]);
+  const ending = new Set(
+    predictions.filter((prediction) => isTerminatingPrediction(prediction, terminalOf(prediction))),
+  );
+  const endingCalls = new Set([...ending].map(callKey));
+  for (const prediction of predictions) {
+    if (prediction.departureConfirmed || prediction.isTerminalCall === false) continue;
+    if (endingCalls.has(callKey(prediction))) ending.add(prediction);
+  }
+  return ending;
+}
+
 /** Seeded membership used to scope shared upstream alert selectors. */
 export interface SourceAgencyScope {
   /** Absent when the manifest selects no source operator. */
@@ -96,6 +117,11 @@ export type SourceAgencyScopeLookup = () => Effect.Effect<
   Omit<SourceAgencyScope, "agencyIds" | "includedRouteIds" | "excludedRouteIds">,
   unknown
 >;
+
+/** Names of seeded stops, for trip ends no station covers. */
+export type StopNameLookup = (
+  stopIds: readonly string[],
+) => Effect.Effect<ReadonlyMap<string, string>, unknown>;
 
 /** Every stop id the agency has seeded. */
 export type NetworkStopLookup = () => Effect.Effect<readonly string[], unknown>;
