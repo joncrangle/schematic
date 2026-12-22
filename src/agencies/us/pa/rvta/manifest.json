@@ -1,0 +1,190 @@
+{
+  "id": "rvta",
+  "name": "River Valley Transit Authority",
+  "shortName": "RVT",
+  "serviceArea": "Williamsport, Pennsylvania",
+  "brandColor": "#231EE4",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 41.2227,
+      "maxLat": 41.266,
+      "minLon": -77.07,
+      "maxLon": -76.95
+    },
+    {
+      "minLat": 41.194,
+      "maxLat": 41.247,
+      "minLon": -77.297,
+      "maxLon": -77.07
+    },
+    {
+      "minLat": 41.168,
+      "maxLat": 41.277,
+      "minLon": -76.95,
+      "maxLon": -76.717
+    },
+    {
+      "minLat": 41.23768,
+      "maxLat": 41.24372,
+      "minLon": -77.00698,
+      "maxLon": -76.99927
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Trade & Transit Centre",
+      "lat": 41.240385,
+      "lon": -77.003258
+    }
+  ],
+  "popularSurfaceRoutes": ["10", "15", "36", "24", "68", "54", "84", "102"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "River Valley Transit Authority (RVTA)",
+    "url": "https://ridervt.com/",
+    "license": "Data: River Valley Transit Authority (RVTA), via its public my.ridervt.com GTFS and GTFS-Realtime feeds. No explicit terms for reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RVTA GTFS",
+        "url": "https://my.ridervt.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "rvta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#231EE4",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://my.ridervt.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://my.ridervt.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://my.ridervt.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://my.ridervt.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["10", "15", "24", "36", "54", "68", "84", "102"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

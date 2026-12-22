@@ -1,0 +1,1343 @@
+{
+  "viewBoxWidth": 1800,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "10",
+      "name": "Newberry",
+      "color": "#C8190A",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 580,
+          "y": 700
+        },
+        {
+          "x": 420,
+          "y": 700
+        },
+        {
+          "x": 280,
+          "y": 700
+        },
+        {
+          "x": 160,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "name": "West Third Street Reach Road",
+      "color": "#007A00",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 580,
+          "y": 700
+        },
+        {
+          "x": 500,
+          "y": 700
+        },
+        {
+          "x": 500,
+          "y": 780
+        },
+        {
+          "x": 420,
+          "y": 780
+        },
+        {
+          "x": 360,
+          "y": 780
+        },
+        {
+          "x": 360,
+          "y": 840
+        },
+        {
+          "x": 300,
+          "y": 840
+        },
+        {
+          "x": 160,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "Park Ave-Garden View",
+      "color": "#231EE4",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 580,
+          "y": 580
+        },
+        {
+          "x": 500,
+          "y": 580
+        },
+        {
+          "x": 460,
+          "y": 580
+        },
+        {
+          "x": 460,
+          "y": 520
+        },
+        {
+          "x": 400,
+          "y": 460
+        },
+        {
+          "x": 400,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "68",
+      "name": "South Side Duboistown",
+      "color": "#742BC9",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 830
+        },
+        {
+          "x": 690,
+          "y": 830
+        },
+        {
+          "x": 600,
+          "y": 920
+        },
+        {
+          "x": 440,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "name": "Loyalsock",
+      "color": "#4E9A1F",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 540
+        },
+        {
+          "x": 1000,
+          "y": 540
+        },
+        {
+          "x": 1060,
+          "y": 480
+        },
+        {
+          "x": 1140,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "84",
+      "name": "East End Warren Avenue",
+      "color": "#008C8C",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 760,
+          "y": 540
+        },
+        {
+          "x": 900,
+          "y": 540
+        },
+        {
+          "x": 900,
+          "y": 440
+        },
+        {
+          "x": 900,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "102",
+      "name": "The District - Lycoming Crossing",
+      "color": "#6506E4",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 640
+        },
+        {
+          "x": 1040,
+          "y": 640
+        },
+        {
+          "x": 1200,
+          "y": 640
+        },
+        {
+          "x": 1340,
+          "y": 640
+        },
+        {
+          "x": 1480,
+          "y": 640
+        },
+        {
+          "x": 1600,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Montoursville",
+      "color": "#7C4367",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 980,
+          "y": 700
+        },
+        {
+          "x": 1140,
+          "y": 700
+        },
+        {
+          "x": 1200,
+          "y": 640
+        },
+        {
+          "x": 1200,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "trade-and-transit-centre",
+      "name": "Trade & Transit Centre",
+      "x": 700,
+      "y": 700,
+      "lines": ["10", "15", "24", "36", "54", "68", "84", "102"],
+      "label": {
+        "x": 678,
+        "y": 734,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "campbell-street",
+      "name": "Campbell St",
+      "x": 580,
+      "y": 700,
+      "lines": ["10", "54"],
+      "label": {
+        "x": 580,
+        "y": 670,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fourth-and-arch",
+      "name": "4th St & Arch St",
+      "x": 420,
+      "y": 700,
+      "lines": ["10"],
+      "label": {
+        "x": 420,
+        "y": 670,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fourth-and-millionaires",
+      "name": "4th St & Millionaires Ln",
+      "x": 280,
+      "y": 700,
+      "lines": ["10"],
+      "label": {
+        "x": 280,
+        "y": 670,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fairfield-ford",
+      "name": "Fairfield Ford",
+      "x": 160,
+      "y": 700,
+      "lines": ["10"],
+      "label": {
+        "x": 160,
+        "y": 670,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "third-and-arch",
+      "name": "3rd St & Arch St",
+      "x": 420,
+      "y": 780,
+      "lines": ["54"],
+      "label": {
+        "x": 420,
+        "y": 810,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "reach-road-catawissa",
+      "name": "Reach Rd & Catawissa Ave",
+      "x": 300,
+      "y": 840,
+      "lines": ["54"],
+      "label": {
+        "x": 300,
+        "y": 810,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "end-of-reach-road",
+      "name": "End of Reach Rd",
+      "x": 160,
+      "y": 840,
+      "lines": ["54"],
+      "label": {
+        "x": 160,
+        "y": 870,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "park-and-campbell",
+      "name": "Park Ave & Campbell St",
+      "x": 580,
+      "y": 580,
+      "lines": ["24"],
+      "label": {
+        "x": 604,
+        "y": 568,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "park-and-cemetery",
+      "name": "Park Ave & Cemetery St",
+      "x": 500,
+      "y": 580,
+      "lines": ["24"],
+      "label": {
+        "x": 500,
+        "y": 610,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "garden-view-plaza",
+      "name": "Garden View Plaza",
+      "x": 400,
+      "y": 460,
+      "lines": ["24"],
+      "label": {
+        "x": 375,
+        "y": 460,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "berry-and-misner",
+      "name": "Berry Ave & Misner Rd",
+      "x": 400,
+      "y": 320,
+      "lines": ["24"],
+      "label": {
+        "x": 400,
+        "y": 290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "market-and-southern",
+      "name": "Market St & Southern Ave",
+      "x": 700,
+      "y": 830,
+      "lines": ["68"],
+      "label": {
+        "x": 725,
+        "y": 830,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "riverside-and-factory",
+      "name": "Riverside Dr & Factory St",
+      "x": 600,
+      "y": 920,
+      "lines": ["68"],
+      "label": {
+        "x": 620,
+        "y": 944,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "valley-and-euclid",
+      "name": "Valley St & Euclid Ave",
+      "x": 440,
+      "y": 920,
+      "lines": ["68"],
+      "label": {
+        "x": 440,
+        "y": 950,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "washington-and-mulberry",
+      "name": "Washington Blvd & Mulberry St",
+      "x": 760,
+      "y": 640,
+      "lines": ["36", "84", "102"],
+      "label": {
+        "x": 735,
+        "y": 632,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-and-almond",
+      "name": "Washington Blvd & Almond St",
+      "x": 900,
+      "y": 640,
+      "lines": ["36", "102"],
+      "label": {
+        "x": 925,
+        "y": 670,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "almond-and-sheridan",
+      "name": "Almond St & Sheridan St",
+      "x": 900,
+      "y": 540,
+      "lines": ["36", "84"],
+      "label": {
+        "x": 925,
+        "y": 570,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "almond-and-grampian",
+      "name": "Almond St & Grampian Blvd",
+      "x": 900,
+      "y": 440,
+      "lines": ["84"],
+      "label": {
+        "x": 875,
+        "y": 440,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bedrock-care-north",
+      "name": "Bedrock Care North",
+      "x": 900,
+      "y": 320,
+      "lines": ["84"],
+      "label": {
+        "x": 900,
+        "y": 290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "loyalsock-drive",
+      "name": "Loyalsock Dr",
+      "x": 1060,
+      "y": 480,
+      "lines": ["36"],
+      "label": {
+        "x": 1035,
+        "y": 480,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wecare-nursing-center",
+      "name": "WeCare Nursing Center",
+      "x": 1140,
+      "y": 400,
+      "lines": ["36"],
+      "label": {
+        "x": 1140,
+        "y": 370,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "third-and-penn",
+      "name": "3rd St & Penn St",
+      "x": 800,
+      "y": 700,
+      "lines": ["15"],
+      "label": {
+        "x": 800,
+        "y": 730,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "third-and-northway",
+      "name": "3rd St & Northway Rd",
+      "x": 980,
+      "y": 700,
+      "lines": ["15"],
+      "label": {
+        "x": 980,
+        "y": 730,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shiffler-avenue",
+      "name": "Washington Blvd & Shiffler Ave",
+      "x": 1040,
+      "y": 640,
+      "lines": ["102"],
+      "label": {
+        "x": 1040,
+        "y": 610,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "montoursville",
+      "name": "Broad St & Montour St",
+      "x": 1200,
+      "y": 640,
+      "lines": ["15", "102"],
+      "label": {
+        "x": 1225,
+        "y": 670,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 1200,
+      "y": 480,
+      "lines": ["15"],
+      "label": {
+        "x": 1200,
+        "y": 450,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broad-and-fairfield",
+      "name": "Broad St & Fairfield Rd",
+      "x": 1340,
+      "y": 640,
+      "lines": ["102"],
+      "label": {
+        "x": 1340,
+        "y": 610,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lycoming-crossing",
+      "name": "Lycoming Crossing",
+      "x": 1480,
+      "y": 640,
+      "lines": ["102"],
+      "label": {
+        "x": 1480,
+        "y": 670,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mall-parkway",
+      "name": "Mall Pkwy",
+      "x": 1600,
+      "y": 640,
+      "lines": ["102"],
+      "label": {
+        "x": 1600,
+        "y": 610,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 350,
+      "y": 732,
+      "color": "#C8190A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "54",
+      "num": "54",
+      "x": 240,
+      "y": 872,
+      "color": "#007A00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "24",
+      "num": "24",
+      "x": 432,
+      "y": 390,
+      "color": "#231EE4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "68",
+      "num": "68",
+      "x": 520,
+      "y": 952,
+      "color": "#742BC9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "36",
+      "num": "36",
+      "x": 1125,
+      "y": 450,
+      "color": "#4E9A1F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "84",
+      "num": "84",
+      "x": 868,
+      "y": 380,
+      "color": "#008C8C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "102",
+      "num": "102",
+      "x": 1410,
+      "y": 672,
+      "color": "#6506E4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 890,
+      "y": 732,
+      "color": "#7C4367",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "10": [
+      "trade-and-transit-centre",
+      "campbell-street",
+      "fourth-and-arch",
+      "fourth-and-millionaires",
+      "fairfield-ford"
+    ],
+    "54": [
+      "trade-and-transit-centre",
+      "campbell-street",
+      "third-and-arch",
+      "reach-road-catawissa",
+      "end-of-reach-road"
+    ],
+    "24": [
+      "trade-and-transit-centre",
+      "park-and-campbell",
+      "park-and-cemetery",
+      "garden-view-plaza",
+      "berry-and-misner"
+    ],
+    "68": [
+      "trade-and-transit-centre",
+      "market-and-southern",
+      "riverside-and-factory",
+      "valley-and-euclid"
+    ],
+    "36": [
+      "trade-and-transit-centre",
+      "washington-and-mulberry",
+      "washington-and-almond",
+      "almond-and-sheridan",
+      "loyalsock-drive",
+      "wecare-nursing-center"
+    ],
+    "84": [
+      "trade-and-transit-centre",
+      "washington-and-mulberry",
+      "almond-and-sheridan",
+      "almond-and-grampian",
+      "bedrock-care-north"
+    ],
+    "102": [
+      "trade-and-transit-centre",
+      "washington-and-mulberry",
+      "washington-and-almond",
+      "shiffler-avenue",
+      "montoursville",
+      "broad-and-fairfield",
+      "lycoming-crossing",
+      "mall-parkway"
+    ],
+    "15": [
+      "trade-and-transit-centre",
+      "third-and-penn",
+      "third-and-northway",
+      "montoursville",
+      "walmart"
+    ]
+  },
+  "stationAliases": {
+    "id:1018": "garden-view-plaza",
+    "id:1049": "third-and-arch",
+    "id:1060": "third-and-arch",
+    "id:1068": "third-and-arch",
+    "id:1069": "third-and-arch",
+    "id:1077": "campbell-street",
+    "id:1079": "campbell-street",
+    "id:1080": "campbell-street",
+    "id:1081": "campbell-street",
+    "id:1082": "campbell-street",
+    "id:1114": "reach-road-catawissa",
+    "id:1115": "reach-road-catawissa",
+    "id:1120": "end-of-reach-road",
+    "id:1122": "reach-road-catawissa",
+    "id:1145": "campbell-street",
+    "id:1156": "almond-and-grampian",
+    "id:1270": "bedrock-care-north",
+    "id:1282": "third-and-arch",
+    "id:1515": "wecare-nursing-center",
+    "id:1518": "broad-and-fairfield",
+    "id:1520": "broad-and-fairfield",
+    "id:1521": "broad-and-fairfield",
+    "id:1522": "broad-and-fairfield",
+    "id:1523": "broad-and-fairfield",
+    "id:1524": "broad-and-fairfield",
+    "id:1525": "broad-and-fairfield",
+    "id:1539": "mall-parkway",
+    "id:1541": "mall-parkway",
+    "id:1546": "lycoming-crossing",
+    "id:1550": "broad-and-fairfield",
+    "id:1556": "montoursville",
+    "id:1557": "montoursville",
+    "id:1666": "almond-and-sheridan",
+    "id:1667": "campbell-street",
+    "id:168": "lycoming-crossing",
+    "id:1691": "almond-and-sheridan",
+    "id:1692": "almond-and-sheridan",
+    "id:1693": "washington-and-mulberry",
+    "id:1983": "washington-and-mulberry",
+    "id:1986": "washington-and-almond",
+    "id:1987": "washington-and-almond",
+    "id:1992": "shiffler-avenue",
+    "id:1993": "shiffler-avenue",
+    "id:1994": "shiffler-avenue",
+    "id:2000": "washington-and-almond",
+    "id:212": "lycoming-crossing",
+    "id:220": "lycoming-crossing",
+    "id:26": "fairfield-ford",
+    "id:270": "almond-and-sheridan",
+    "id:289": "third-and-arch",
+    "id:292": "almond-and-grampian",
+    "id:293": "almond-and-grampian",
+    "id:295": "almond-and-grampian",
+    "id:297": "almond-and-grampian",
+    "id:298": "almond-and-grampian",
+    "id:300": "almond-and-grampian",
+    "id:301": "almond-and-grampian",
+    "id:313": "almond-and-sheridan",
+    "id:314": "almond-and-sheridan",
+    "id:315": "almond-and-sheridan",
+    "id:316": "almond-and-sheridan",
+    "id:318": "almond-and-grampian",
+    "id:320": "almond-and-grampian",
+    "id:322": "almond-and-grampian",
+    "id:337": "almond-and-grampian",
+    "id:344": "almond-and-grampian",
+    "id:36": "market-and-southern",
+    "id:365": "washington-and-mulberry",
+    "id:367": "washington-and-mulberry",
+    "id:372": "bedrock-care-north",
+    "id:400": "market-and-southern",
+    "id:431": "valley-and-euclid",
+    "id:432": "valley-and-euclid",
+    "id:447": "riverside-and-factory",
+    "id:449": "riverside-and-factory",
+    "id:450": "riverside-and-factory",
+    "id:451": "riverside-and-factory",
+    "id:452": "riverside-and-factory",
+    "id:453": "riverside-and-factory",
+    "id:454": "riverside-and-factory",
+    "id:468": "market-and-southern",
+    "id:470": "market-and-southern",
+    "id:471": "market-and-southern",
+    "id:478": "almond-and-sheridan",
+    "id:504": "wecare-nursing-center",
+    "id:518": "loyalsock-drive",
+    "id:519": "loyalsock-drive",
+    "id:552": "almond-and-sheridan",
+    "id:553": "almond-and-sheridan",
+    "id:561": "washington-and-almond",
+    "id:562": "washington-and-almond",
+    "id:563": "washington-and-almond",
+    "id:564": "washington-and-almond",
+    "id:565": "washington-and-almond",
+    "id:566": "washington-and-almond",
+    "id:567": "washington-and-almond",
+    "id:568": "washington-and-almond",
+    "id:575": "washington-and-mulberry",
+    "id:577": "washington-and-mulberry",
+    "id:578": "washington-and-mulberry",
+    "id:581": "washington-and-mulberry",
+    "id:62": "trade-and-transit-centre",
+    "id:637": "garden-view-plaza",
+    "id:639": "garden-view-plaza",
+    "id:646": "berry-and-misner",
+    "id:647": "berry-and-misner",
+    "id:65": "walmart",
+    "id:654": "garden-view-plaza",
+    "id:662": "park-and-cemetery",
+    "id:663": "park-and-cemetery",
+    "id:664": "park-and-cemetery",
+    "id:665": "park-and-cemetery",
+    "id:666": "park-and-cemetery",
+    "id:667": "park-and-cemetery",
+    "id:687": "park-and-campbell",
+    "id:688": "park-and-campbell",
+    "id:689": "park-and-campbell",
+    "id:690": "park-and-campbell",
+    "id:692": "park-and-campbell",
+    "id:730": "berry-and-misner",
+    "id:736": "park-and-campbell",
+    "id:738": "park-and-campbell",
+    "id:749": "third-and-penn",
+    "id:750": "third-and-penn",
+    "id:759": "third-and-northway",
+    "id:760": "third-and-northway",
+    "id:761": "third-and-northway",
+    "id:762": "third-and-northway",
+    "id:763": "third-and-northway",
+    "id:772": "montoursville",
+    "id:773": "montoursville",
+    "id:774": "montoursville",
+    "id:775": "montoursville",
+    "id:776": "montoursville",
+    "id:792": "walmart",
+    "id:8": "campbell-street",
+    "id:823": "montoursville",
+    "id:824": "montoursville",
+    "id:825": "montoursville",
+    "id:826": "montoursville",
+    "id:835": "third-and-northway",
+    "id:837": "third-and-northway",
+    "id:838": "third-and-northway",
+    "id:839": "third-and-northway",
+    "id:845": "montoursville",
+    "id:849": "third-and-penn",
+    "id:859": "campbell-street",
+    "id:860": "campbell-street",
+    "id:883": "fourth-and-arch",
+    "id:895": "fourth-and-millionaires",
+    "id:901": "fourth-and-arch",
+    "id:902": "campbell-street",
+    "id:909": "fourth-and-millionaires",
+    "id:918": "fourth-and-arch",
+    "id:934": "campbell-street",
+    "id:98": "third-and-arch",
+    "id:998": "fourth-and-arch"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1720,
+      "minY": 240,
+      "maxY": 1000
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -77.0896,
+    "refLonEast": -76.8261,
+    "refXWest": 160,
+    "refXEast": 1600,
+    "refLatNorth": 41.2656,
+    "refLatSouth": 41.2227,
+    "refYNorth": 320,
+    "refYSouth": 920
+  },
+  "stationIndex": [
+    {
+      "id": "third-and-arch",
+      "schematicId": "third-and-arch",
+      "name": "3rd St & Arch St",
+      "lat": 41.235404,
+      "lon": -77.049877,
+      "lines": ["54"],
+      "platformIds": ["1049", "1060", "1068", "1069", "1282", "289", "98"],
+      "departureRouteIds": ["188", "54", "57"]
+    },
+    {
+      "id": "third-and-northway",
+      "schematicId": "third-and-northway",
+      "name": "3rd St & Northway Rd",
+      "lat": 41.249738,
+      "lon": -76.978938,
+      "lines": ["15"],
+      "platformIds": ["759", "760", "761", "762", "763", "835", "837", "838", "839"],
+      "departureRouteIds": ["102", "108", "15", "316", "318", "421", "90"]
+    },
+    {
+      "id": "third-and-penn",
+      "schematicId": "third-and-penn",
+      "name": "3rd St & Penn St",
+      "lat": 41.243211,
+      "lon": -76.99689,
+      "lines": ["15"],
+      "platformIds": ["749", "750", "849"],
+      "departureRouteIds": ["108", "15", "316", "318", "421"]
+    },
+    {
+      "id": "fourth-and-arch",
+      "schematicId": "fourth-and-arch",
+      "name": "4th St & Arch St",
+      "lat": 41.2396851745,
+      "lon": -77.0531064774,
+      "lines": ["10"],
+      "platformIds": ["883", "901", "918", "998"],
+      "departureRouteIds": ["10", "54", "87"]
+    },
+    {
+      "id": "fourth-and-millionaires",
+      "schematicId": "fourth-and-millionaires",
+      "name": "4th St & Millionaires Ln",
+      "lat": 41.236789,
+      "lon": -77.071116,
+      "lines": ["10"],
+      "platformIds": ["895", "909"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "almond-and-grampian",
+      "schematicId": "almond-and-grampian",
+      "name": "Almond St & Grampian Blvd",
+      "lat": 41.260491,
+      "lon": -76.986918,
+      "lines": ["84"],
+      "platformIds": [
+        "1156",
+        "292",
+        "293",
+        "295",
+        "297",
+        "298",
+        "300",
+        "301",
+        "318",
+        "320",
+        "322",
+        "337",
+        "344"
+      ],
+      "departureRouteIds": ["109", "84", "85"]
+    },
+    {
+      "id": "almond-and-sheridan",
+      "schematicId": "almond-and-sheridan",
+      "name": "Almond St & Sheridan St",
+      "lat": 41.253264,
+      "lon": -76.987837,
+      "lines": ["36", "84"],
+      "platformIds": [
+        "1666",
+        "1691",
+        "1692",
+        "270",
+        "313",
+        "314",
+        "315",
+        "316",
+        "478",
+        "552",
+        "553"
+      ],
+      "departureRouteIds": ["36", "84", "85", "90"]
+    },
+    {
+      "id": "bedrock-care-north",
+      "schematicId": "bedrock-care-north",
+      "name": "Bedrock Care North",
+      "lat": 41.26324,
+      "lon": -76.978244,
+      "lines": ["84"],
+      "platformIds": ["1270", "372"],
+      "departureRouteIds": ["84"]
+    },
+    {
+      "id": "berry-and-misner",
+      "schematicId": "berry-and-misner",
+      "name": "Berry Ave & Misner Rd",
+      "lat": 41.26479,
+      "lon": -77.045729,
+      "lines": ["24"],
+      "platformIds": ["646", "647", "730"],
+      "departureRouteIds": ["24", "87"]
+    },
+    {
+      "id": "broad-and-fairfield",
+      "schematicId": "broad-and-fairfield",
+      "name": "Broad St & Fairfield Rd",
+      "lat": 41.246641,
+      "lon": -76.904263,
+      "lines": ["102"],
+      "platformIds": ["1518", "1520", "1521", "1522", "1523", "1524", "1525", "1550"],
+      "departureRouteIds": ["102", "316", "421", "90"]
+    },
+    {
+      "id": "montoursville",
+      "schematicId": "montoursville",
+      "name": "Broad St & Montour St",
+      "lat": 41.248831,
+      "lon": -76.920176,
+      "lines": ["102", "15"],
+      "platformIds": [
+        "1556",
+        "1557",
+        "2008",
+        "2099",
+        "772",
+        "773",
+        "774",
+        "775",
+        "776",
+        "823",
+        "824",
+        "825",
+        "826",
+        "845"
+      ],
+      "departureRouteIds": ["102", "15", "316", "318", "421", "90"]
+    },
+    {
+      "id": "campbell-street",
+      "schematicId": "campbell-street",
+      "name": "Campbell St",
+      "lat": 41.239619,
+      "lon": -77.017059,
+      "lines": ["10", "54"],
+      "platformIds": [
+        "1077",
+        "1079",
+        "1080",
+        "1081",
+        "1082",
+        "1145",
+        "1667",
+        "8",
+        "859",
+        "860",
+        "902",
+        "934"
+      ],
+      "departureRouteIds": ["10", "137", "188", "206", "54", "57", "87"]
+    },
+    {
+      "id": "1120",
+      "schematicId": "end-of-reach-road",
+      "name": "End of Reach Rd",
+      "lat": 41.22722,
+      "lon": -77.077212,
+      "lines": ["54"],
+      "platformIds": ["1120"],
+      "departureRouteIds": ["54", "87"]
+    },
+    {
+      "id": "26",
+      "schematicId": "fairfield-ford",
+      "name": "Fairfield Ford",
+      "lat": 41.234491,
+      "lon": -77.089569,
+      "lines": ["10"],
+      "platformIds": ["26"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "garden-view-plaza",
+      "schematicId": "garden-view-plaza",
+      "name": "Garden View Plaza",
+      "lat": 41.254536,
+      "lon": -77.0429,
+      "lines": ["24"],
+      "platformIds": ["1018", "17", "637", "639", "654"],
+      "departureRouteIds": ["23", "24", "87"]
+    },
+    {
+      "id": "loyalsock-drive",
+      "schematicId": "loyalsock-drive",
+      "name": "Loyalsock Dr",
+      "lat": 41.260094,
+      "lon": -76.963472,
+      "lines": ["36"],
+      "platformIds": ["518", "519"],
+      "departureRouteIds": ["36"]
+    },
+    {
+      "id": "lycoming-crossing",
+      "schematicId": "lycoming-crossing",
+      "name": "Lycoming Crossing",
+      "lat": 41.2431305049,
+      "lon": -76.8353201076,
+      "lines": ["102"],
+      "platformIds": ["1546", "168", "212", "220"],
+      "departureRouteIds": ["102", "316", "318", "90"]
+    },
+    {
+      "id": "mall-parkway",
+      "schematicId": "mall-parkway",
+      "name": "Mall Pkwy",
+      "lat": 41.2381507207,
+      "lon": -76.8293266123,
+      "lines": ["102"],
+      "platformIds": ["1539", "1541"],
+      "departureRouteIds": ["102", "316", "318"]
+    },
+    {
+      "id": "market-and-southern",
+      "schematicId": "market-and-southern",
+      "name": "Market St & Southern Ave",
+      "lat": 41.2338914699,
+      "lon": -76.995041335,
+      "lines": ["68"],
+      "platformIds": ["36", "400", "468", "470", "471"],
+      "departureRouteIds": ["137", "68", "76"]
+    },
+    {
+      "id": "park-and-campbell",
+      "schematicId": "park-and-campbell",
+      "name": "Park Ave & Campbell St",
+      "lat": 41.243857,
+      "lon": -77.018968,
+      "lines": ["24"],
+      "platformIds": ["687", "688", "689", "690", "692", "736", "738"],
+      "departureRouteIds": ["109", "188", "206", "23", "24", "87"]
+    },
+    {
+      "id": "park-and-cemetery",
+      "schematicId": "park-and-cemetery",
+      "name": "Park Ave & Cemetery St",
+      "lat": 41.242946,
+      "lon": -77.035747,
+      "lines": ["24"],
+      "platformIds": ["662", "663", "664", "665", "666", "667"],
+      "departureRouteIds": ["23", "24"]
+    },
+    {
+      "id": "reach-road-catawissa",
+      "schematicId": "reach-road-catawissa",
+      "name": "Reach Rd & Catawissa Ave",
+      "lat": 41.22549,
+      "lon": -77.06508,
+      "lines": ["54"],
+      "platformIds": ["1114", "1115", "1122"],
+      "departureRouteIds": ["54", "87"]
+    },
+    {
+      "id": "riverside-and-factory",
+      "schematicId": "riverside-and-factory",
+      "name": "Riverside Dr & Factory St",
+      "lat": 41.226776,
+      "lon": -77.018646,
+      "lines": ["68"],
+      "platformIds": ["447", "449", "450", "451", "452", "453", "454"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "62",
+      "schematicId": "trade-and-transit-centre",
+      "name": "Trade & Transit Centre",
+      "lat": 41.2403851604,
+      "lon": -77.0032581294,
+      "lines": ["10", "102", "15", "24", "36", "54", "68", "84"],
+      "platformIds": ["62"],
+      "departureRouteIds": [
+        "10",
+        "102",
+        "108",
+        "137",
+        "15",
+        "188",
+        "206",
+        "23",
+        "24",
+        "316",
+        "318",
+        "36",
+        "421",
+        "52",
+        "54",
+        "57",
+        "68",
+        "76",
+        "84",
+        "85",
+        "87",
+        "90"
+      ]
+    },
+    {
+      "id": "valley-and-euclid",
+      "schematicId": "valley-and-euclid",
+      "name": "Valley St & Euclid Ave",
+      "lat": 41.222719,
+      "lon": -77.037008,
+      "lines": ["68"],
+      "platformIds": ["431", "432"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 41.262092,
+      "lon": -76.918566,
+      "lines": ["15"],
+      "platformIds": ["65", "792"],
+      "departureRouteIds": ["15", "90"]
+    },
+    {
+      "id": "washington-and-almond",
+      "schematicId": "washington-and-almond",
+      "name": "Washington Blvd & Almond St",
+      "lat": 41.248123,
+      "lon": -76.987212,
+      "lines": ["102", "36"],
+      "platformIds": [
+        "1986",
+        "1987",
+        "2000",
+        "561",
+        "562",
+        "563",
+        "564",
+        "565",
+        "566",
+        "567",
+        "568",
+        "66"
+      ],
+      "departureRouteIds": ["102", "36", "90"]
+    },
+    {
+      "id": "washington-and-mulberry",
+      "schematicId": "washington-and-mulberry",
+      "name": "Washington Blvd & Mulberry St",
+      "lat": 41.245777,
+      "lon": -77.002042,
+      "lines": ["102", "36", "84"],
+      "platformIds": ["1693", "1983", "365", "367", "575", "577", "578", "581"],
+      "departureRouteIds": ["102", "36", "84", "90"]
+    },
+    {
+      "id": "shiffler-avenue",
+      "schematicId": "shiffler-avenue",
+      "name": "Washington Blvd & Shiffler Ave",
+      "lat": 41.2510881821,
+      "lon": -76.9759169534,
+      "lines": ["102"],
+      "platformIds": ["1992", "1993", "1994"],
+      "departureRouteIds": ["102", "90"]
+    },
+    {
+      "id": "wecare-nursing-center",
+      "schematicId": "wecare-nursing-center",
+      "name": "WeCare Nursing Center",
+      "lat": 41.258165,
+      "lon": -76.950545,
+      "lines": ["36"],
+      "platformIds": ["1515", "504"],
+      "departureRouteIds": ["36"]
+    }
+  ]
+}
