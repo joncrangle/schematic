@@ -1,0 +1,191 @@
+{
+  "id": "norwalk-transit-district",
+  "name": "Norwalk Transit District",
+  "shortName": "Norwalk CT",
+  "serviceArea": "Norwalk, Connecticut",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "bounds": [
+    {
+      "minLat": 41.074,
+      "maxLat": 41.198,
+      "minLon": -73.456,
+      "maxLon": -73.389
+    },
+    {
+      "minLat": 41.115,
+      "maxLat": 41.239,
+      "minLon": -73.416,
+      "maxLon": -73.031
+    },
+    {
+      "minLat": 41.02,
+      "maxLat": 41.035,
+      "minLon": -73.633,
+      "maxLon": -73.623
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Norwalk Transit District; data via Avail InfoPoint",
+    "url": "https://norwalktransit.com/",
+    "license": "Published by Norwalk Transit District through its Avail InfoPoint service. No explicit terms for reuse of its GTFS or real-time feeds were found.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ct"
+  },
+  "cityPresets": [
+    {
+      "name": "SoNo Station",
+      "lat": 41.0959,
+      "lon": -73.4224
+    },
+    {
+      "name": "Burnell Boulevard Hub",
+      "lat": 41.1183,
+      "lon": -73.415
+    }
+  ],
+  "popularSurfaceRoutes": ["7", "3", "8", "1", "2", "4"],
+  "routeShortNames": {
+    "8": "CL"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Norwalk Transit District GTFS",
+        "url": "https://mystop.norwalktransit.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "norwalk-transit-district.zip"
+      }
+    ],
+    "defaultColor": "#20417C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mystop.norwalktransit.com/InfoPoint/gtfs-realtime.ashx?type=vehicleposition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mystop.norwalktransit.com/InfoPoint/gtfs-realtime.ashx?type=tripupdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://mystop.norwalktransit.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://mystop.norwalktransit.com/InfoPoint/gtfs-realtime.ashx?type=alert",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

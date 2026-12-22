@@ -500,6 +500,8 @@ import sonomaCountyTransitManifestRaw from "./us/ca/sonoma-county-transit/manife
 import sonomaCountyTransitSchematicRaw from "./us/ca/sonoma-county-transit/schematic.json";
 import athensClarkeCountyTransitManifestRaw from "./us/ga/athens-clarke-county-transit/manifest.json";
 import athensClarkeCountyTransitSchematicRaw from "./us/ga/athens-clarke-county-transit/schematic.json";
+import norwalkTransitDistrictManifestRaw from "./us/ct/norwalk-transit-district/manifest.json";
+import norwalkTransitDistrictSchematicRaw from "./us/ct/norwalk-transit-district/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -781,4 +783,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(vermontTranslinesManifestRaw, vermontTranslinesSchematicRaw),
   lazyDefinition(sonomaCountyTransitManifestRaw, sonomaCountyTransitSchematicRaw),
   lazyDefinition(athensClarkeCountyTransitManifestRaw, athensClarkeCountyTransitSchematicRaw),
+  lazyDefinition(norwalkTransitDistrictManifestRaw, norwalkTransitDistrictSchematicRaw),
 ];
