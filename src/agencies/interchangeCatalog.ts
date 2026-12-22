@@ -61,4 +61,5 @@ export const interchangeCatalog: readonly {
   { regionPath: "us/ga", hubs: georgia },
   { regionPath: "us/nd", hubs: northDakota },
   { regionPath: "us/tx", hubs: texas },
+  { regionPath: "us/pa", hubs: pennsylvania },
 ];
