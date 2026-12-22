@@ -1,0 +1,325 @@
+{
+  "id": "c-tran",
+  "name": "C-TRAN",
+  "shortName": "C-TRAN",
+  "serviceArea": "Vancouver and Clark County, Washington, with routes to Portland",
+  "brandColor": "#3777BC",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 45.6,
+      "maxLat": 45.628831,
+      "minLon": -122.7,
+      "maxLon": -122.47
+    },
+    {
+      "minLat": 45.628971,
+      "maxLat": 45.74,
+      "minLon": -122.7,
+      "maxLon": -122.47
+    },
+    {
+      "minLat": 45.628831,
+      "maxLat": 45.628971,
+      "minLon": -122.7,
+      "maxLon": -122.686614
+    },
+    {
+      "minLat": 45.628831,
+      "maxLat": 45.628971,
+      "minLon": -122.686474,
+      "maxLon": -122.47
+    },
+    {
+      "minLat": 45.57,
+      "maxLat": 45.6,
+      "minLon": -122.47,
+      "maxLon": -122.3
+    },
+    {
+      "minLat": 45.765741,
+      "maxLat": 45.785197,
+      "minLon": -122.562428,
+      "maxLon": -122.523062
+    },
+    {
+      "minLat": 45.703122,
+      "maxLat": 45.725729,
+      "minLon": -122.712257,
+      "maxLon": -122.69869
+    },
+    {
+      "minLat": 45.811606,
+      "maxLat": 45.821047,
+      "minLon": -122.704055,
+      "maxLon": -122.674441
+    },
+    {
+      "minLat": 45.590267,
+      "maxLat": 45.603476,
+      "minLon": -122.509912,
+      "maxLon": -122.47402
+    },
+    {
+      "minLat": 45.492521,
+      "maxLat": 45.528654,
+      "minLon": -122.692156,
+      "maxLon": -122.661656
+    },
+    {
+      "minLat": 45.528794,
+      "maxLat": 45.530344,
+      "minLon": -122.692156,
+      "maxLon": -122.661656
+    },
+    {
+      "minLat": 45.530484,
+      "maxLat": 45.535364,
+      "minLon": -122.692156,
+      "maxLon": -122.661656
+    },
+    {
+      "minLat": 45.530344,
+      "maxLat": 45.530484,
+      "minLon": -122.692156,
+      "maxLon": -122.678262
+    },
+    {
+      "minLat": 45.530344,
+      "maxLat": 45.530484,
+      "minLon": -122.678122,
+      "maxLon": -122.661656
+    },
+    {
+      "minLat": 45.528654,
+      "maxLat": 45.528794,
+      "minLon": -122.692156,
+      "maxLon": -122.676876
+    },
+    {
+      "minLat": 45.528654,
+      "maxLat": 45.528794,
+      "minLon": -122.676736,
+      "maxLon": -122.661656
+    },
+    {
+      "minLat": 45.846853,
+      "maxLat": 45.854853,
+      "minLon": -122.711379,
+      "maxLon": -122.703379
+    },
+    {
+      "minLat": 45.592157,
+      "maxLat": 45.600157,
+      "minLon": -122.689493,
+      "maxLon": -122.681493
+    },
+    {
+      "minLat": 45.583835,
+      "maxLat": 45.591835,
+      "minLon": -122.597018,
+      "maxLon": -122.589018
+    },
+    {
+      "minLat": 45.554762,
+      "maxLat": 45.562762,
+      "minLon": -122.568507,
+      "maxLon": -122.560507
+    },
+    {
+      "minLat": 45.86001,
+      "maxLat": 45.86801,
+      "minLon": -122.67432,
+      "maxLon": -122.66632
+    },
+    {
+      "minLat": 45.86286,
+      "maxLat": 45.87086,
+      "minLon": -122.412349,
+      "maxLon": -122.404349
+    },
+    {
+      "minLat": 45.525412,
+      "maxLat": 45.533412,
+      "minLon": -122.652146,
+      "maxLon": -122.644146
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Turtle Place",
+      "lat": 45.626637,
+      "lon": -122.672005
+    },
+    {
+      "name": "Van Mall Transit Center",
+      "lat": 45.656271,
+      "lon": -122.584357
+    },
+    {
+      "name": "Fisher's Landing Transit Center",
+      "lat": 45.594267,
+      "lon": -122.504928
+    },
+    {
+      "name": "99th Street Transit Center",
+      "lat": 45.690516,
+      "lon": -122.663869
+    }
+  ],
+  "routeShortNames": {
+    "050": "Green",
+    "051": "Red"
+  },
+  "popularSurfaceRoutes": ["050", "051", "060", "071", "080", "012", "025"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "C-TRAN",
+    "url": "https://www.catchthevine.com/about-c-tran/business/c-tran-gtfs-data",
+    "license": "Reproduced with permission granted by C-TRAN. The information has been provided by means of a nonexclusive, limited, and revocable license granted by C-TRAN.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "C-TRAN GTFS",
+        "url": "https://c-tran.com/images/Google/GoogleTransitUpload.zip",
+        "cacheFileName": "c-tran.zip"
+      }
+    ],
+    "defaultColor": "#3777BC",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "http://gtfs-rt.c-tran.org/gtfsrealtime/VehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "http://gtfs-rt.c-tran.org/gtfsrealtime/TripUpdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "stopSequenceZero": "published",
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.catchthevine.com/about-c-tran/news/rider-alerts",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": "[class^=\"cat-list-row\"]",
+        "title": ".list-title"
+      },
+      "pollIntervalSeconds": 600,
+      "requestTimeoutMs": 8000
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["050", "051", "012", "025", "060", "071", "072", "080"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b(?!\\s+to\\b)",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
