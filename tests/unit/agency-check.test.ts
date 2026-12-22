@@ -1,6 +1,17 @@
 vi.mock("../../src/agencies/agencyCatalog", async () => {
   const { makeTestManifest, makeTestSchematic } = await import("../helpers/agency-fixtures");
-  return { agencyCatalog: [{ manifest: makeTestManifest(), schematic: makeTestSchematic() }] };
+  const drawn = makeTestSchematic();
+  const stationIndex = drawn.stations.map(({ id, name, lines }) => ({
+    id: `feed-${id}`,
+    schematicId: id,
+    name,
+    lines,
+    platformIds: [`platform-${id}`],
+    lat: 44,
+    lon: -80,
+  }));
+  const schematic = { ...drawn, stationIndex };
+  return { agencyCatalog: [{ manifest: makeTestManifest(), schematic }] };
 });
 import { describe, expect, it, vi } from "vitest";
 import { getAgencyById } from "../../src/agencies/registry";
@@ -155,6 +166,20 @@ describe("agency:check", () => {
 
     expect(stale.issues.map((issue) => issue.check)).toContain("request-stop-id-pattern");
     expect(current.issues.map((issue) => issue.check)).not.toContain("request-stop-id-pattern");
+  });
+
+  it("rejects a drawn schematic whose station index was never seeded", () => {
+    const provider = getAgencyById("sample")!;
+    const unseeded: AgencyProvider = {
+      ...provider,
+      schematic: { ...provider.schematic!, stationIndex: [] },
+    };
+
+    const checks = (candidate: AgencyProvider) =>
+      checkAgencyProvider(candidate).issues.map((issue) => issue.check);
+
+    expect(checks(unseeded)).toContain("station-index");
+    expect(checks(provider)).not.toContain("station-index");
   });
 
   it("reports an unknown agency id", () => {

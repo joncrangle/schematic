@@ -180,6 +180,18 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
     }
   }
 
+  // Station lookups and interchanges read this index; a drawn map alone hides that it is empty.
+  if (
+    typeof provider.createTopologySource === "function" &&
+    provider.schematic?.stations.length &&
+    !provider.schematic.stationIndex?.length
+  ) {
+    record(
+      "station-index",
+      `the schematic draws stations but its stationIndex is empty; run bun scripts/seed.ts --agency=${agencyId} --db=sqlite and commit the result`,
+    );
+  }
+
   const overlaps = provider.schematic ? findOverlappingLines(provider.schematic) : [];
   if (overlaps.length > 0) {
     const shown = overlaps
