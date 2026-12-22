@@ -1,0 +1,264 @@
+{
+  "id": "foothill-transit",
+  "name": "Foothill Transit",
+  "shortName": "Foothill",
+  "serviceArea": "San Gabriel and Pomona Valleys, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 33.885,
+      "maxLat": 34.175,
+      "minLon": -118.29,
+      "maxLon": -117.65
+    }
+  ],
+  "focus": {
+    "lat": 34.0594,
+    "lon": -117.8918
+  },
+  "cityPresets": [
+    {
+      "name": "El Monte Station",
+      "lat": 34.072235,
+      "lon": -118.044371
+    },
+    {
+      "name": "Pomona Transit Center",
+      "lat": 34.059396,
+      "lon": -117.75141
+    },
+    {
+      "name": "Azusa Intermodal Transit Center",
+      "lat": 34.135968,
+      "lon": -117.907122
+    },
+    {
+      "name": "Montclair Transit Center",
+      "lat": 34.094501,
+      "lon": -117.694932
+    }
+  ],
+  "popularSurfaceRoutes": ["707", "187", "188", "190", "280", "486", "488", "291"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeShortNames": {
+    "707": "Silver Streak"
+  },
+  "attribution": {
+    "name": "Foothill Transit",
+    "url": "https://www.foothilltransit.org/developer-resources",
+    "license": "Data provided by Foothill Transit under its Developer License Agreement.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Foothill Transit GTFS",
+        "url": "https://foothilltransit.rideralerts.com/myStop/gtfs-zip.ashx",
+        "cacheFileName": "foothill-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#007A53",
+    "defaultTextColor": "#FFFFFF",
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfs-rt.myavail.cloud/GtfsProtoBuf?FeedLabel=Foothill&FeedType=VehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfs-rt.myavail.cloud/GtfsProtoBuf?FeedLabel=Foothill&FeedType=TripUpdates",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfs-rt.myavail.cloud/GtfsProtoBuf?FeedLabel=Foothill&FeedType=Alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["707", "187", "188", "190", "280", "291", "486", "488"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "routeLineMap": {
+      "10195": "195",
+      "10197": "197",
+      "10282": "282",
+      "10285": "285",
+      "10286": "286",
+      "10289": "289",
+      "10291": "291",
+      "10292": "292",
+      "10482": "482",
+      "10486": "486",
+      "10488": "488",
+      "10490": "490",
+      "10492": "492",
+      "10495": "495",
+      "10499": "499",
+      "10699": "699",
+      "10853": "853",
+      "20178": "178",
+      "20185": "185",
+      "20187": "187",
+      "20188": "188",
+      "20190": "190",
+      "20194": "194",
+      "20269": "269",
+      "20270": "270",
+      "20272": "272",
+      "20274": "274",
+      "20280": "280",
+      "20281": "281",
+      "20284": "284",
+      "20295": "295",
+      "20480": "480",
+      "20493": "493",
+      "20498": "498",
+      "20707": "707",
+      "20861": "861"
+    },
+    "routeIdNormalization": {
+      "aliases": {
+        "10195": "195",
+        "10197": "197",
+        "10282": "282",
+        "10285": "285",
+        "10286": "286",
+        "10289": "289",
+        "10291": "291",
+        "10292": "292",
+        "10482": "482",
+        "10486": "486",
+        "10488": "488",
+        "10490": "490",
+        "10492": "492",
+        "10495": "495",
+        "10499": "499",
+        "10699": "699",
+        "10853": "853",
+        "20178": "178",
+        "20185": "185",
+        "20187": "187",
+        "20188": "188",
+        "20190": "190",
+        "20194": "194",
+        "20269": "269",
+        "20270": "270",
+        "20272": "272",
+        "20274": "274",
+        "20280": "280",
+        "20281": "281",
+        "20284": "284",
+        "20295": "295",
+        "20480": "480",
+        "20493": "493",
+        "20498": "498",
+        "20707": "707",
+        "20861": "861"
+      }
+    }
+  }
+}
