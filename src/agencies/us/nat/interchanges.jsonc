@@ -38,6 +38,135 @@
     ]
   },
   {
+    "id": "amtrak-bee-line-metro-north-newrochelleamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "New Rochelle Amtrak Station",
+        "feedStopIds": [
+          "NRO"
+        ]
+      },
+      {
+        "agencyId": "bee-line",
+        "stationName": "New Rochelle Transit Center",
+        "stationId": "new-rochelle",
+        "feedStopIds": [
+          "1492",
+          "2574",
+          "2582",
+          "4981",
+          "4982",
+          "4983",
+          "921",
+          "922",
+          "926",
+          "928",
+          "930",
+          "932"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "New Rochelle",
+        "stationId": "new-rochelle"
+      }
+    ],
+    "badgeOffsets": {
+      "bee-line": {
+        "dx": -82,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "metro-north": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "amtrak-bee-line-metro-north-via-crotonharmonamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Croton-Harmon Amtrak Station",
+        "feedStopIds": [
+          "CRT"
+        ]
+      },
+      {
+        "agencyId": "bee-line",
+        "stationName": "CROTON HARMON RAILROAD STATION",
+        "feedStopIds": [
+          "1980"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Croton-Harmon",
+        "stationId": "croton-harmon"
+      },
+      {
+        "agencyId": "via",
+        "stationName": "Croton-Harmon",
+        "feedStopIds": [
+          "210"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-bee-line-metro-north-via-yonkersamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Yonkers Amtrak Station",
+        "feedStopIds": [
+          "YNY"
+        ]
+      },
+      {
+        "agencyId": "bee-line",
+        "stationName": "Getty Square",
+        "stationId": "getty-square",
+        "feedStopIds": [
+          "118",
+          "119",
+          "1300",
+          "3143",
+          "3317",
+          "59",
+          "61",
+          "647",
+          "775",
+          "995"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Yonkers",
+        "stationId": "yonkers"
+      },
+      {
+        "agencyId": "via",
+        "stationName": "Yonkers",
+        "feedStopIds": [
+          "345"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bee-line": {
+        "dx": -82.45,
+        "dy": -28
+      },
+      "metro-north": {
+        "dx": -68.9,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "amtrak-benton-area-transit-lincoln-county-transit-linn-shuttle-albanyamtrak",
     "endpoints": [
       {
@@ -2606,23 +2735,6 @@
     }
   },
   {
-    "id": "amtrak-metro-north-newrochelleamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "New Rochelle Amtrak Station",
-        "feedStopIds": [
-          "NRO"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "New Rochelle",
-        "stationId": "new-rochelle"
-      }
-    ]
-  },
-  {
     "id": "amtrak-metro-north-norwalk-transit-district-bridgeport-station",
     "endpoints": [
       {
@@ -2664,30 +2776,6 @@
     ]
   },
   {
-    "id": "amtrak-metro-north-via-crotonharmonamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Croton-Harmon Amtrak Station",
-        "feedStopIds": [
-          "CRT"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "Croton-Harmon",
-        "stationId": "croton-harmon"
-      },
-      {
-        "agencyId": "via",
-        "stationName": "Croton-Harmon",
-        "feedStopIds": [
-          "210"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-metro-north-via-poughkeepsieamtrak",
     "endpoints": [
       {
@@ -2707,30 +2795,6 @@
         "stationName": "Poughkeepsie",
         "feedStopIds": [
           "240"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-metro-north-via-yonkersamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Yonkers Amtrak Station",
-        "feedStopIds": [
-          "YNY"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "Yonkers",
-        "stationId": "yonkers"
-      },
-      {
-        "agencyId": "via",
-        "stationName": "Yonkers",
-        "feedStopIds": [
-          "345"
         ]
       }
     ]
