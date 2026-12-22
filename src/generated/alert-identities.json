@@ -1408,6 +1408,17 @@
       },
       "tripBuckets": 1
     },
+    "lane-transit": {
+      "sourceHash": "c67a70ec727a6bfcdb8ba8b02aabfe237a8c004c21a8ca8f81eeeaa950b93edf",
+      "generation": "3bf20fdf8d028f9223c2dc865351af85605e6c6ba93f6a5daa12eb37476a84ba",
+      "trips": {
+        "0": {
+          "hash": "da522a4f313408abe22626d2e37fea2f276b0b6419d7826a54e6b11f2a753f06",
+          "bytes": 26611
+        }
+      },
+      "tripBuckets": 1
+    },
     "las-cruces-roadrunner": {
       "sourceHash": "d6d792805b89d224c781a14b1b489fc1c7adf605f4e47c7a1a8f960138a62d83",
       "generation": "562c5ae33577f321e73d72035c3eb86cd823f18b34cafd8599882c554244e1c6",

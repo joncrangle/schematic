@@ -25,6 +25,27 @@
   ],
   "hubs": [
     {
+      "id": "amtrak-flixbus-us-eugene",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationId": "eugene", "stationName": "Eugene" },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Eugene Train Station",
+          "feedStopIds": ["d4fe92bd-49df-4b99-803b-43071802c14f"]
+        },
+        {
+          "agencyId": "lane-transit",
+          "stationName": "N/S of 5th E of Willamette",
+          "feedStopIds": ["01058"]
+        },
+        {
+          "agencyId": "lane-transit",
+          "stationName": "S/S of 5th E of Olive",
+          "feedStopIds": ["02123"]
+        }
+      ]
+    },
+    {
       "id": "amtrak-flixbus-us-metro-stl-st-louis",
       "endpoints": [
         { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
@@ -919,6 +940,30 @@
     }
   ],
   "exclusions": [
+    {
+      "left": { "agencyId": "flixbus-us", "stationId": "eugene", "stationName": "Eugene" },
+      "right": {
+        "agencyId": "lane-transit",
+        "stationId": "agate-station",
+        "stationName": "Agate Station"
+      }
+    },
+    {
+      "left": { "agencyId": "flixbus-us", "stationId": "eugene", "stationName": "Eugene" },
+      "right": {
+        "agencyId": "lane-transit",
+        "stationName": "N/S of Franklin Blvd W of Agate",
+        "feedStopIds": ["01068", "09965"]
+      }
+    },
+    {
+      "left": { "agencyId": "flixbus-us", "stationId": "eugene", "stationName": "Eugene" },
+      "right": {
+        "agencyId": "lane-transit",
+        "stationName": "EmX Agate Station Inbound",
+        "feedStopIds": ["09965"]
+      }
+    },
     {
       "left": { "agencyId": "flixbus-us", "stationName": "Vail (Eco Transit)" },
       "right": {

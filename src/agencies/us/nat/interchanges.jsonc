@@ -941,6 +941,20 @@
         "feedStopIds": [
           "d4fe92bd-49df-4b99-803b-43071802c14f"
         ]
+      },
+      {
+        "agencyId": "lane-transit",
+        "stationName": "N/S of 5th E of Willamette",
+        "feedStopIds": [
+          "01058"
+        ]
+      },
+      {
+        "agencyId": "lane-transit",
+        "stationName": "S/S of 5th E of Olive",
+        "feedStopIds": [
+          "02123"
+        ]
       }
     ]
   },
