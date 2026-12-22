@@ -1,0 +1,832 @@
+{
+  "viewBoxWidth": 1700,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Castaic",
+      "color": "#F59BBA",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 480,
+          "y": 420
+        },
+        {
+          "x": 300,
+          "y": 240
+        },
+        {
+          "x": 300,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Val Verde",
+      "color": "#BC8CBF",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 480,
+          "y": 420
+        },
+        {
+          "x": 120,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Seco Canyon",
+      "color": "#8BB4E0",
+      "points": [
+        {
+          "x": 360,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 820,
+          "y": 300
+        },
+        {
+          "x": 880,
+          "y": 300
+        },
+        {
+          "x": 880,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Copper Hill",
+      "color": "#ADD365",
+      "points": [
+        {
+          "x": 360,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 820,
+          "y": 300
+        },
+        {
+          "x": 880,
+          "y": 300
+        },
+        {
+          "x": 880,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Bouquet Canyon",
+      "color": "#F05E81",
+      "points": [
+        {
+          "x": 1120,
+          "y": 140
+        },
+        {
+          "x": 960,
+          "y": 300
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 600,
+          "y": 860
+        },
+        {
+          "x": 860,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Stevenson Ranch / Vasquez Canyon",
+      "color": "#FDB716",
+      "points": [
+        {
+          "x": 260,
+          "y": 860
+        },
+        {
+          "x": 860,
+          "y": 860
+        },
+        {
+          "x": 860,
+          "y": 720
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 1300,
+          "y": 560
+        },
+        {
+          "x": 1420,
+          "y": 440
+        },
+        {
+          "x": 1420,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Stevenson Ranch / Shadow Pines",
+      "color": "#B9784D",
+      "points": [
+        {
+          "x": 260,
+          "y": 860
+        },
+        {
+          "x": 860,
+          "y": 860
+        },
+        {
+          "x": 860,
+          "y": 720
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 1440,
+          "y": 560
+        },
+        {
+          "x": 1540,
+          "y": 460
+        },
+        {
+          "x": 1540,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Whites Canyon",
+      "color": "#9685BE",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 860,
+          "y": 560
+        },
+        {
+          "x": 860,
+          "y": 980
+        },
+        {
+          "x": 1100,
+          "y": 980
+        },
+        {
+          "x": 1220,
+          "y": 860
+        },
+        {
+          "x": 1220,
+          "y": 300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mrtc",
+      "name": "McBean Regional Transit Center",
+      "x": 700,
+      "y": 560,
+      "lines": ["1", "2", "3", "4", "5", "6", "7", "12"],
+      "label": {
+        "x": 680,
+        "y": 530,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mcbean-newhall-ranch",
+      "name": "McBean & Newhall Ranch",
+      "x": 700,
+      "y": 420,
+      "lines": ["1", "2", "3", "7"],
+      "label": {
+        "x": 725,
+        "y": 425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rye-canyon-scott",
+      "name": "Rye Canyon & Ave Scott",
+      "x": 480,
+      "y": 420,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 480,
+        "y": 455,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "castaic",
+      "name": "Sloan Canyon & The Old Rd",
+      "x": 300,
+      "y": 120,
+      "lines": ["1"],
+      "label": {
+        "x": 275,
+        "y": 125,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "val-verde",
+      "name": "Val Verde",
+      "x": 120,
+      "y": 420,
+      "lines": ["2"],
+      "label": {
+        "x": 120,
+        "y": 385,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "middleton-ramblewood",
+      "name": "Middleton & Ramblewood",
+      "x": 360,
+      "y": 560,
+      "lines": ["3", "7"],
+      "label": {
+        "x": 360,
+        "y": 600,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tamarack-seco",
+      "name": "Tamarack & Seco Canyon",
+      "x": 880,
+      "y": 150,
+      "lines": ["3", "7"],
+      "label": {
+        "x": 855,
+        "y": 135,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "larc-ranch",
+      "name": "LARC Ranch",
+      "x": 1120,
+      "y": 140,
+      "lines": ["4"],
+      "label": {
+        "x": 1145,
+        "y": 145,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "soledad-bouquet",
+      "name": "Soledad & Bouquet",
+      "x": 960,
+      "y": 560,
+      "lines": ["4", "5", "6"],
+      "label": {
+        "x": 975,
+        "y": 530,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "college-of-the-canyons",
+      "name": "College of the Canyons",
+      "x": 700,
+      "y": 760,
+      "lines": ["4"],
+      "label": {
+        "x": 675,
+        "y": 765,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lyons-wiley",
+      "name": "Lyons & Wiley Canyon",
+      "x": 600,
+      "y": 860,
+      "lines": ["4", "5", "6"],
+      "label": {
+        "x": 600,
+        "y": 900,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "newhall-metrolink",
+      "name": "Newhall Metrolink",
+      "x": 860,
+      "y": 860,
+      "lines": ["4", "5", "6", "12"],
+      "label": {
+        "x": 885,
+        "y": 900,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stevenson-ranch",
+      "name": "Stevenson Ranch",
+      "x": 260,
+      "y": 860,
+      "lines": ["5", "6"],
+      "label": {
+        "x": 260,
+        "y": 900,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vasquez-canyon",
+      "name": "Sierra Hwy & Vasquez Canyon",
+      "x": 1420,
+      "y": 240,
+      "lines": ["5"],
+      "label": {
+        "x": 1420,
+        "y": 205,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vista-canyon",
+      "name": "Vista Canyon",
+      "x": 1380,
+      "y": 560,
+      "lines": ["6"],
+      "label": {
+        "x": 1370,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shadow-pines",
+      "name": "Shadow Pines",
+      "x": 1540,
+      "y": 380,
+      "lines": ["6"],
+      "label": {
+        "x": 1540,
+        "y": 345,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "via-princessa",
+      "name": "Via Princessa Metrolink",
+      "x": 1220,
+      "y": 760,
+      "lines": ["12"],
+      "label": {
+        "x": 1245,
+        "y": 765,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "heller-circle",
+      "name": "Heller Circle",
+      "x": 1220,
+      "y": 300,
+      "lines": ["12"],
+      "label": {
+        "x": 1220,
+        "y": 265,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["mrtc", "mcbean-newhall-ranch", "rye-canyon-scott", "castaic"],
+    "2": ["mrtc", "mcbean-newhall-ranch", "rye-canyon-scott", "val-verde"],
+    "3": ["middleton-ramblewood", "mrtc", "mcbean-newhall-ranch", "tamarack-seco"],
+    "7": ["middleton-ramblewood", "mrtc", "mcbean-newhall-ranch", "tamarack-seco"],
+    "4": [
+      "larc-ranch",
+      "soledad-bouquet",
+      "mrtc",
+      "college-of-the-canyons",
+      "lyons-wiley",
+      "newhall-metrolink"
+    ],
+    "5": [
+      "stevenson-ranch",
+      "lyons-wiley",
+      "newhall-metrolink",
+      "mrtc",
+      "soledad-bouquet",
+      "vasquez-canyon"
+    ],
+    "6": [
+      "stevenson-ranch",
+      "lyons-wiley",
+      "newhall-metrolink",
+      "mrtc",
+      "soledad-bouquet",
+      "vista-canyon",
+      "shadow-pines"
+    ],
+    "12": ["mrtc", "newhall-metrolink", "via-princessa", "heller-circle"]
+  },
+  "stationAliases": {
+    "id:844": "mrtc",
+    "id:871": "mrtc",
+    "id:456": "mcbean-newhall-ranch",
+    "id:458": "mcbean-newhall-ranch",
+    "id:224": "rye-canyon-scott",
+    "id:225": "rye-canyon-scott",
+    "id:163": "castaic",
+    "id:172": "val-verde",
+    "id:972": "middleton-ramblewood",
+    "id:585": "tamarack-seco",
+    "id:514": "larc-ranch",
+    "id:482": "soledad-bouquet",
+    "id:483": "soledad-bouquet",
+    "id:484": "soledad-bouquet",
+    "id:485": "soledad-bouquet",
+    "id:379": "college-of-the-canyons",
+    "id:847": "college-of-the-canyons",
+    "id:251": "lyons-wiley",
+    "id:253": "lyons-wiley",
+    "id:254": "lyons-wiley",
+    "id:288": "newhall-metrolink",
+    "id:290": "newhall-metrolink",
+    "id:315": "stevenson-ranch",
+    "id:738": "vasquez-canyon",
+    "id:940": "vista-canyon",
+    "id:991": "vista-canyon",
+    "id:739": "shadow-pines",
+    "id:653": "via-princessa",
+    "id:858": "heller-circle"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 340,
+      "y": 200,
+      "color": "#F59BBA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 250,
+      "y": 388,
+      "color": "#BC8CBF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 470,
+      "y": 590,
+      "color": "#8BB4E0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 530,
+      "y": 590,
+      "color": "#ADD365",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1070,
+      "y": 230,
+      "color": "#F05E81",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 1460,
+      "y": 400,
+      "color": "#FDB716",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1500,
+      "y": 540,
+      "color": "#B9784D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 1180,
+      "y": 450,
+      "color": "#9685BE",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1700,
+      "minY": 60,
+      "maxY": 1040
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.596,
+    "refLonEast": -118.434,
+    "refXWest": 260,
+    "refXEast": 1380,
+    "refLatNorth": 34.47,
+    "refLatSouth": 34.379,
+    "refYNorth": 150,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "college-of-the-canyons",
+      "schematicId": "college-of-the-canyons",
+      "name": "College of the Canyons",
+      "lat": 34.404556,
+      "lon": -118.566775,
+      "lines": ["4"],
+      "platformIds": ["379", "847"],
+      "departureRouteIds": ["14", "4", "757"]
+    },
+    {
+      "id": "858",
+      "schematicId": "heller-circle",
+      "name": "Heller Circle",
+      "lat": 34.443961,
+      "lon": -118.473744,
+      "lines": ["12"],
+      "platformIds": ["858"],
+      "departureRouteIds": ["12", "14", "621", "638"]
+    },
+    {
+      "id": "514",
+      "schematicId": "larc-ranch",
+      "name": "LARC Ranch",
+      "lat": 34.47765,
+      "lon": -118.465017,
+      "lines": ["4"],
+      "platformIds": ["514"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "lyons-wiley",
+      "schematicId": "lyons-wiley",
+      "name": "Lyons & Wiley Canyon",
+      "lat": 34.37805,
+      "lon": -118.558355,
+      "lines": ["4", "5", "6"],
+      "platformIds": ["251", "253", "254"],
+      "departureRouteIds": ["14", "4", "5", "6", "634", "641"]
+    },
+    {
+      "id": "mcbean-newhall-ranch",
+      "schematicId": "mcbean-newhall-ranch",
+      "name": "McBean & Newhall Ranch",
+      "lat": 34.430806,
+      "lon": -118.558367,
+      "lines": ["1", "2", "3", "7"],
+      "platformIds": ["456", "458"],
+      "departureRouteIds": ["1", "2", "3", "622", "636", "7", "791", "792", "794"]
+    },
+    {
+      "id": "mrtc",
+      "schematicId": "mrtc",
+      "name": "McBean Regional Transit Center",
+      "lat": 34.413992,
+      "lon": -118.562001,
+      "lines": ["1", "12", "2", "3", "4", "5", "6", "7"],
+      "platformIds": ["844", "871"],
+      "departureRouteIds": [
+        "1",
+        "12",
+        "14",
+        "2",
+        "3",
+        "4",
+        "5",
+        "501",
+        "6",
+        "636",
+        "7",
+        "757",
+        "791",
+        "792",
+        "794",
+        "796",
+        "797",
+        "799"
+      ]
+    },
+    {
+      "id": "972",
+      "schematicId": "middleton-ramblewood",
+      "name": "Middleton & Ramblewood",
+      "lat": 34.42139,
+      "lon": -118.611821,
+      "lines": ["3", "7"],
+      "platformIds": ["972"],
+      "departureRouteIds": ["3", "635", "7"]
+    },
+    {
+      "id": "newhall-metrolink",
+      "schematicId": "newhall-metrolink",
+      "name": "Newhall Metrolink",
+      "lat": 34.379466,
+      "lon": -118.527349,
+      "lines": ["12", "4", "5", "6"],
+      "platformIds": ["288", "290"],
+      "departureRouteIds": ["12", "14", "4", "5", "6", "627", "797", "799"]
+    },
+    {
+      "id": "rye-canyon-scott",
+      "schematicId": "rye-canyon-scott",
+      "name": "Rye Canyon & Ave Scott",
+      "lat": 34.437979,
+      "lon": -118.577643,
+      "lines": ["1", "2"],
+      "platformIds": ["224", "225"],
+      "departureRouteIds": ["1", "2", "502", "791", "792", "794"]
+    },
+    {
+      "id": "739",
+      "schematicId": "shadow-pines",
+      "name": "Shadow Pines",
+      "lat": 34.44318,
+      "lon": -118.392099,
+      "lines": ["6"],
+      "platformIds": ["739"],
+      "departureRouteIds": ["6", "632"]
+    },
+    {
+      "id": "738",
+      "schematicId": "vasquez-canyon",
+      "name": "Sierra Hwy & Vasquez Canyon",
+      "lat": 34.454744,
+      "lon": -118.420334,
+      "lines": ["5"],
+      "platformIds": ["738"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "163",
+      "schematicId": "castaic",
+      "name": "Sloan Canyon & The Old Rd",
+      "lat": 34.495362,
+      "lon": -118.625084,
+      "lines": ["1"],
+      "platformIds": ["163"],
+      "departureRouteIds": ["1", "623"]
+    },
+    {
+      "id": "soledad-bouquet",
+      "schematicId": "soledad-bouquet",
+      "name": "Soledad & Bouquet",
+      "lat": 34.422172,
+      "lon": -118.541517,
+      "lines": ["4", "5", "6"],
+      "platformIds": ["482", "483", "484", "485"],
+      "departureRouteIds": ["14", "4", "5", "501", "502", "6"]
+    },
+    {
+      "id": "315",
+      "schematicId": "stevenson-ranch",
+      "name": "Stevenson Ranch",
+      "lat": 34.390261,
+      "lon": -118.596047,
+      "lines": ["5", "6"],
+      "platformIds": ["315"],
+      "departureRouteIds": ["5", "6", "634"]
+    },
+    {
+      "id": "585",
+      "schematicId": "tamarack-seco",
+      "name": "Tamarack & Seco Canyon",
+      "lat": 34.469563,
+      "lon": -118.530237,
+      "lines": ["3", "7"],
+      "platformIds": ["585"],
+      "departureRouteIds": ["3", "622", "624", "633", "640", "7"]
+    },
+    {
+      "id": "172",
+      "schematicId": "val-verde",
+      "name": "Val Verde",
+      "lat": 34.447069,
+      "lon": -118.663724,
+      "lines": ["2"],
+      "platformIds": ["172"],
+      "departureRouteIds": ["2", "623"]
+    },
+    {
+      "id": "653",
+      "schematicId": "via-princessa",
+      "name": "Via Princessa Metrolink",
+      "lat": 34.408703,
+      "lon": -118.469979,
+      "lines": ["12"],
+      "platformIds": ["653"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "vista-canyon",
+      "schematicId": "vista-canyon",
+      "name": "Vista Canyon",
+      "lat": 34.41353,
+      "lon": -118.433935,
+      "lines": ["6"],
+      "platformIds": ["940", "991"],
+      "departureRouteIds": ["6", "631", "632"]
+    }
+  ]
+}
