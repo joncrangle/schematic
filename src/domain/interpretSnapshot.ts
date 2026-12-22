@@ -213,6 +213,18 @@ function isStandingNotice(alert: GenericAlert, notices: readonly string[] | unde
   );
 }
 
+const normalizedRuleTerms = new Map<string, string>();
+
+/** Rule terms come from manifests, so the cache stays small. */
+function normalizedRuleTerm(term: string): string {
+  let normalized = normalizedRuleTerms.get(term);
+  if (normalized === undefined) {
+    normalized = normalizeText(term);
+    normalizedRuleTerms.set(term, normalized);
+  }
+  return normalized;
+}
+
 function ruleMatches(alert: GenericAlert, rule: AlertInterpretationRule): boolean {
   const { effects, sourceField, sourceValue, textIncludes, titleIncludes, textPatterns } =
     rule.match;
@@ -267,7 +279,7 @@ function ruleMatches(alert: GenericAlert, rule: AlertInterpretationRule): boolea
         : normalizeText(fields.map((field) => field ?? "").join(" "));
     if (
       !terms.some((term) => {
-        const normalizedTerm = normalizeText(term);
+        const normalizedTerm = normalizedRuleTerm(term);
         if (normalizedTerm.length === 0) return false;
         return rulePhrasePattern(normalizedTerm).test(text);
       })
@@ -2248,14 +2260,27 @@ function isPlaceholderTitle(title: string, stripLinePrefixFromTitle: boolean): b
   );
 }
 
+const normalizedDescriptions = new WeakMap<GenericAlert, string>();
+
+/** Merging compares alerts pairwise, so a feed of thousands reads each text thousands of times. */
+function normalizedDescription(alert: GenericAlert): string {
+  let text = normalizedDescriptions.get(alert);
+  if (text === undefined) {
+    text = normalizedAlertText(alert.description);
+    normalizedDescriptions.set(alert, text);
+  }
+  return text;
+}
+
 /**
  * A shared title can be a publisher's category label ("Information"), so two
  * alerts that share it and publish different text are distinct advisories
  * rather than parallel copies of one.
  */
 function haveDistinctText(first: GenericAlert, second: GenericAlert): boolean {
-  const firstText = normalizedAlertText(first.description);
-  const secondText = normalizedAlertText(second.description);
+  if (first.description === second.description) return false;
+  const firstText = normalizedDescription(first);
+  const secondText = normalizedDescription(second);
   return firstText !== "" && secondText !== "" && firstText !== secondText;
 }
 
@@ -2274,26 +2299,34 @@ function spatialReferences(
   });
 }
 
+const directionScopes = new WeakMap<GenericAlert, { key: string; hasDirection: boolean }>();
+
+function directionScope(alert: GenericAlert) {
+  let scope = directionScopes.get(alert);
+  if (!scope) {
+    const targets = alert.targets ?? [];
+    scope = {
+      key: [
+        ...new Set(
+          targets.map((t) => `${t.routeId ?? ""}|${t.directionId ?? t.directionText ?? ""}`),
+        ),
+      ]
+        .sort()
+        .join(";"),
+      hasDirection: targets.some(
+        (t) => t.directionId !== undefined || t.directionText !== undefined,
+      ),
+    };
+    directionScopes.set(alert, scope);
+  }
+  return scope;
+}
+
 function directionScopesCanMerge(first: GenericAlert, second: GenericAlert): boolean {
   if (Boolean(first.stopScoped) !== Boolean(second.stopScoped)) return false;
-  const directions = (alert: GenericAlert) =>
-    [
-      ...new Set(
-        (alert.targets ?? []).map(
-          (t) => `${t.routeId ?? ""}|${t.directionId ?? t.directionText ?? ""}`,
-        ),
-      ),
-    ]
-      .sort()
-      .join(";");
-  if (
-    directions(first) !== directions(second) &&
-    [...(first.targets ?? []), ...(second.targets ?? [])].some(
-      (t) => t.directionId !== undefined || t.directionText !== undefined,
-    )
-  )
-    return false;
-  return true;
+  const left = directionScope(first);
+  const right = directionScope(second);
+  return left.key === right.key || !(left.hasDirection || right.hasDirection);
 }
 
 /**
@@ -2303,7 +2336,7 @@ function directionScopesCanMerge(first: GenericAlert, second: GenericAlert): boo
 function spatialVariantsCanMerge(
   first: GenericAlert,
   second: GenericAlert,
-  options: StationReferenceResolutionOptions,
+  referencesOf: (alert: GenericAlert) => readonly AgencyStationReference[],
 ): boolean {
   // Alerts that name trips are about those departures only, so two of them
   // are the same advisory only when they name the same trips.
@@ -2315,8 +2348,8 @@ function spatialVariantsCanMerge(
     return false;
   }
   if (!directionScopesCanMerge(first, second)) return false;
-  const firstReferences = spatialReferences(first, options);
-  const secondReferences = spatialReferences(second, options);
+  const firstReferences = referencesOf(first);
+  const secondReferences = referencesOf(second);
   if (firstReferences.length === 0 || secondReferences.length === 0) return true;
 
   const firstIds = firstReferences.flatMap((station) =>
@@ -2357,6 +2390,15 @@ export function deduplicateDecodedAlerts(
   stripLinePrefixFromTitle = false,
 ): readonly GenericAlert[] {
   const options = stationResolutionOptions({ stationIndex, schematic });
+  const references = new Map<GenericAlert, readonly AgencyStationReference[]>();
+  const referencesOf = (alert: GenericAlert) => {
+    let found = references.get(alert);
+    if (!found) {
+      found = spatialReferences(alert, options);
+      references.set(alert, found);
+    }
+    return found;
+  };
   const seenIds = new Map<string, number>();
   const seenSignatures = new Map<string, number>();
   const semanticCandidates = new Map<string, number[]>();
@@ -2424,7 +2466,7 @@ export function deduplicateDecodedAlerts(
         !differingBoardNotices(unique[index]!, alert) &&
         !haveDistinctText(unique[index]!, alert) &&
         alertWindowsCanMerge(unique[index]!, alert) &&
-        spatialVariantsCanMerge(unique[index]!, alert, options),
+        spatialVariantsCanMerge(unique[index]!, alert, referencesOf),
     );
     if (mergeIndex !== undefined) {
       unique[mergeIndex] = mergeDecodedAlerts(
