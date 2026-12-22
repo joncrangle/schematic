@@ -1,0 +1,111 @@
+{
+  "id": "waukesha-metro",
+  "name": "Waukesha Metro Transit",
+  "shortName": "Waukesha Metro",
+  "serviceArea": "Waukesha and Brookfield, Wisconsin",
+  "brandColor": "#1D4F91",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.975,
+      "maxLat": 43.076,
+      "minLon": -88.285,
+      "maxLon": -88.17
+    },
+    {
+      "minLat": 43.028,
+      "maxLat": 43.056,
+      "minLon": -88.17,
+      "maxLon": -88.015
+    }
+  ],
+  "focus": {
+    "lat": 43.0139,
+    "lon": -88.2336
+  },
+  "cityPresets": [
+    {
+      "name": "Waukesha Metro Transit Center",
+      "lat": 43.0139,
+      "lon": -88.2336
+    },
+    {
+      "name": "Goerkes Corners",
+      "lat": 43.0344,
+      "lon": -88.1678
+    }
+  ],
+  "popularSurfaceRoutes": ["5404", "5403", "5410", "5414", "5402", "5400", "5408", "5401"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Waukesha Metro Transit (City of Waukesha), data via GMV Syncromatics",
+    "url": "https://mywaukeshametro.com/gtfs",
+    "license": "Published by the City of Waukesha through GMV Syncromatics. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Waukesha Metro Transit GTFS",
+        "url": "https://mywaukeshametro.com/gtfs",
+        "cacheFileName": "waukesha-metro-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1D4F91",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mywaukeshametro.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mywaukeshametro.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://mywaukeshametro.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "3", "4", "5", "6", "8", "9", "15"],
+    "routeLineMap": {
+      "5404": "1",
+      "5403": "3",
+      "5410": "4",
+      "5414": "5",
+      "5402": "6",
+      "5400": "8",
+      "5408": "9",
+      "5401": "15"
+    }
+  }
+}
