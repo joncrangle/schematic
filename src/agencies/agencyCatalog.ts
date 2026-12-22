@@ -358,6 +358,8 @@ import uclaBruinbusManifestRaw from "./us/ca/ucla-bruinbus/manifest.json";
 import uclaBruinbusSchematicRaw from "./us/ca/ucla-bruinbus/schematic.json";
 import torranceTransitManifestRaw from "./us/ca/torrance-transit/manifest.json";
 import torranceTransitSchematicRaw from "./us/ca/torrance-transit/schematic.json";
+import metrolinkTulsaManifestRaw from "./us/ok/metrolink-tulsa/manifest.json";
+import metrolinkTulsaSchematicRaw from "./us/ok/metrolink-tulsa/schematic.json";
 import intercityTransitManifestRaw from "./us/wa/intercity-transit/manifest.json";
 import intercityTransitSchematicRaw from "./us/wa/intercity-transit/schematic.json";
 import spokaneTransitManifestRaw from "./us/wa/spokane-transit/manifest.json";
@@ -721,6 +723,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(pierceCountyFerryManifestRaw, pierceCountyFerrySchematicRaw),
   lazyDefinition(stExpressManifestRaw, stExpressSchematicRaw),
   lazyDefinition(spokaneTransitManifestRaw, spokaneTransitSchematicRaw),
+  lazyDefinition(metrolinkTulsaManifestRaw, metrolinkTulsaSchematicRaw),
   lazyDefinition(intercityTransitManifestRaw, intercityTransitSchematicRaw),
   lazyDefinition(ozarkRegionalTransitManifestRaw, ozarkRegionalTransitSchematicRaw),
   lazyDefinition(bustangSouthLineManifestRaw, bustangSouthLineSchematicRaw),
