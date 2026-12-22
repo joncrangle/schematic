@@ -1,0 +1,83 @@
+{
+  "id": "lorain-county-transit",
+  "name": "Lorain County Transit",
+  "shortName": "LCT",
+  "serviceArea": "Lorain and Elyria, Ohio",
+  "brandColor": "#FF5733",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "bounds": [
+    {
+      "minLat": 41.344,
+      "maxLat": 41.467,
+      "minLon": -82.181,
+      "maxLon": -82.066
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Lorain County Transit; Swiftly",
+    "url": "https://www.loraincountyohio.gov/280/Transit",
+    "license": "No explicit terms were found for the Lorain County Transit GTFS feed. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "oh"
+  },
+  "cityPresets": [
+    {
+      "name": "Transfer Point",
+      "lat": 41.40133,
+      "lon": -82.10596
+    },
+    {
+      "name": "Downtown Lorain",
+      "lat": 41.46596,
+      "lon": -82.1784
+    },
+    {
+      "name": "Community Center",
+      "lat": 41.36843,
+      "lon": -82.10274
+    }
+  ],
+  "popularSurfaceRoutes": ["Rt1", "Rt2", "Rt51", "Rt52"],
+  "routeShortNames": {
+    "Rt1": "1",
+    "Rt2": "2",
+    "Rt51": "51",
+    "Rt52": "52",
+    "Elyria_Loop": "Downtown"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Lorain County Transit GTFS",
+        "url": "https://gtfs.remix.com/Lorain_County_Transit_US.zip",
+        "cacheFileName": "lorain-county-transit.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/lorain-county",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  }
+}

@@ -65,7 +65,10 @@ const routesSchema = Schema.Struct({
         Schema.Struct({
           id: direction,
           stops: Schema.Array(
-            Schema.Struct({ id, code: Schema.Union([Schema.String, Schema.Number]) }),
+            Schema.Struct({
+              id,
+              code: Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number]))),
+            }),
           ),
         }),
       ),
@@ -170,7 +173,8 @@ export async function fetchSwiftlyArrivals(
         Effect.promise(async () => {
           const url = new URL(endpoint(feed, "predictions"));
           url.searchParams.set("route", route.shortName);
-          url.searchParams.set("stop", String(stop.code));
+          // Swiftly takes a stop id or code here, and some agencies publish no codes.
+          url.searchParams.set("stop", String(stop.code ?? stop.id));
           try {
             const data = await poll(feed, url.toString(), predictionsSchema, options);
             const arrivals: ArrivalPrediction[] = [];

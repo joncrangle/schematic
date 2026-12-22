@@ -396,6 +396,8 @@ import bustangSouthLineManifestRaw from "./us/co/bustang-south-line/manifest.jso
 import bustangSouthLineSchematicRaw from "./us/co/bustang-south-line/schematic.json";
 import vermontTranslinesManifestRaw from "./us/vt/vermont-translines/manifest.json";
 import vermontTranslinesSchematicRaw from "./us/vt/vermont-translines/schematic.json";
+import lorainCountyTransitManifestRaw from "./us/oh/lorain-county-transit/manifest.json";
+import lorainCountyTransitSchematicRaw from "./us/oh/lorain-county-transit/schematic.json";
 import rydeRacineManifestRaw from "./us/wi/ryde-racine/manifest.json";
 import rydeRacineSchematicRaw from "./us/wi/ryde-racine/schematic.json";
 import sportranManifestRaw from "./us/la/sportran/manifest.json";
@@ -735,6 +737,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(intercityTransitManifestRaw, intercityTransitSchematicRaw),
   lazyDefinition(ozarkRegionalTransitManifestRaw, ozarkRegionalTransitSchematicRaw),
   lazyDefinition(bustangSouthLineManifestRaw, bustangSouthLineSchematicRaw),
+  lazyDefinition(lorainCountyTransitManifestRaw, lorainCountyTransitSchematicRaw),
   lazyDefinition(humboldtTransitManifestRaw, humboldtTransitSchematicRaw),
   lazyDefinition(santaCruzMetroManifestRaw, santaCruzMetroSchematicRaw),
   lazyDefinition(montereySalinasManifestRaw, montereySalinasSchematicRaw),
