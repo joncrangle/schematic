@@ -534,6 +534,115 @@ describe("a full closure stated in a notice that can't be split", () => {
     });
   });
 
+  describe("a card whose own wording reads as a suspension", () => {
+    const both = {
+      title: "No Service on Christmas Day or New Year\u2019s Day",
+      description:
+        "All Routes\nAll Fictional Transit services will not operate on Friday, December 25, 2026, or Friday, January 1, 2027, in observance of Christmas Day and New Year\u2019s Day. Christmas Eve and New Year\u2019s Eve both have regular service hours. Happy Holidays!\n12/25/26 - 1/2/27\n[Details](https://www.example.com/announcements)",
+    };
+    const FARES =
+      "Fictional Transit is making it easier to get around with three free-fare periods.\nPassengers who already ride fare-free should continue to show their identification cards.\nGet free rides on all fixed-route services and The Micro Bus for the entire month of December 1\u201331, 2026!";
+    const HEADING = "Note the following holiday service schedule exceptions:";
+    const ROWS =
+      "- Thursday, December 24th | Sunday Service Schedule\n- Friday, December 25th | No Service\n- Thursday, December 31st | Sunday Service Schedule";
+    const listed = {
+      title: "Free Fare Schedule for December 2026",
+      description: `${FARES}\n${HEADING}\n${ROWS}\n[Details](https://www.example.com/fares)`,
+    };
+    const lowered: AlertInterpretationConfig = {
+      ...dated,
+      rules: [
+        {
+          match: { sourceField: "closedDaysRead", sourceValue: true },
+          result: { kind: "delay", severity: "degraded" },
+        },
+      ],
+    };
+    const ratings = (now: string, overrides: Partial<GenericAlert>) =>
+      interpretSnapshot(
+        {
+          header: { version: "2.0", timestamp: at(now) },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: [
+            {
+              ...board,
+              effect: undefined,
+              startsAt: 0,
+              endsAt: undefined,
+              updatedAt: at(now),
+              ...overrides,
+            },
+          ],
+        },
+        {
+          agencyId: "fictional",
+          now: at(now),
+          manifest: {
+            name: "Fictional Transit",
+            modes: ["bus"],
+            alertInterpretation: lowered,
+          },
+        },
+      )
+        .alerts.filter(({ lifecycle }) => lifecycle === "active")
+        .map(({ id, severity }) => `${id.split("#date-")[1] ?? "notice"} ${severity}`);
+
+    it.each<[string, string[], string[]]>([
+      ["2026-12-22T17:00:00Z", [], []],
+      ["2026-12-25T04:59:00Z", [], []],
+      ["2026-12-25T05:00:00Z", ["2026-12-25 severe"], ["2026-12-25 severe"]],
+      ["2026-12-26T05:00:00Z", [], []],
+      ["2027-01-01T17:00:00Z", ["2027-01-01 severe"], []],
+      ["2027-01-02T17:00:00Z", [], []],
+    ])("suspends only the closed days and stays a warning at %s", (now, bothDays, listedDays) => {
+      expect(ratings(now, both).sort()).toEqual([...bothDays, "notice degraded"]);
+      expect(ratings(now, listed).sort()).toEqual([...listedDays, "notice degraded"]);
+    });
+
+    it.each<[string, Partial<GenericAlert>]>([
+      ["another agency", { ...both, description: both.description.replace("Fictional", "Other") }],
+      [
+        "a posted range that isn't the last line",
+        {
+          ...both,
+          description: both.description.replace("12/25/26", "12/24/26 - 1/2/27\nHello.\n12/25/26"),
+        },
+      ],
+      [
+        "posted days that miss a closed day",
+        { ...both, description: both.description.replace("12/25/26 -", "12/28/26 -") },
+      ],
+      ["a title about a route", { ...both, title: "Route 5: No Service on Christmas Day" }],
+      ...(
+        [
+          ["a route on the closed day", "No Service", "No Service on Route 5"],
+          ["a wrong weekday", "Friday, December 25th", "Thursday, December 25th"],
+          ["a later exception", "\n[Details]", "\nThe Micro Bus will operate.\n[Details]"],
+          ["a heading for one route", "Note the", "Route 5: note the"],
+          ["fares on the closed day", "three free-fare periods", "free rides on Christmas Day"],
+          [
+            "a month's fares that name the day",
+            "31, 2026!",
+            "31, 2026, and free rides on December 25!",
+          ],
+          ["wording about what runs", "three free-fare periods", "free rides. Shuttles run daily"],
+        ] as const
+      ).map(([name, from, to]): [string, Partial<GenericAlert>] => [
+        name,
+        { ...listed, description: listed.description.replace(from, to) },
+      ]),
+      ["a title about one service", { ...listed, title: "Micro Bus Schedule for December 2026" }],
+    ])("stays severe with %s", (_name, overrides) => {
+      expect(ratings("2026-12-22T17:00:00Z", overrides)).toEqual(["notice severe"]);
+    });
+
+    it("stays a warning while a board keeps it long after its days", () => {
+      expect(ratings("2027-02-20T17:00:00Z", both)).toEqual(["notice degraded"]);
+      expect(ratings("2027-02-20T17:00:00Z", listed)).toEqual(["notice degraded"]);
+    });
+  });
+
   it("adds a closed day that only the title gives", () => {
     const title = "No Service on Christmas Day (December 25th) and New Years Day (January 1st)";
     const description = "There will be no service on Christmas Day.";

@@ -55,6 +55,21 @@ function compile() {
       String.raw`(?<date>${WEEKDAY}, ${MONTH} \d{1,2}(?:, \d{4})?) ?[-\u2013\u2014] ?(?<holiday>${FIXED_HOLIDAY})`,
       "giu",
     ),
+    /** Rows under this heading are the exceptions to the wording above it. */
+    exceptionList: new RegExp(
+      String.raw`^(?<before>[^]*?)^(?:please )?(?:note )?the following holiday (?:service )?(?:schedule )?exceptions:[ \t]*\n(?<rows>(?:[-*\u2022][ \t]*(?:${WEEKDAY},? )?${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})? ?\| ?[^\n|]+(?:\n|$))+)`,
+      "imu",
+    ),
+    /** Wording about what a ride costs. */
+    fare: /\b(?:fares?|free (?:rides?|(?:access|service)\b)|free-fare|identification cards?)\b/iu,
+    /** Wording that says more than a fare, so a sentence with it is never only about one. */
+    beyondFare:
+      /\b(?:operat\w*|runs?|running|(?:re)?open\w*|clos\w+|cancel\w*|suspen\w*|resum\w*|extend\w*|chang\w*|except\w*|unless|however|but|although|instead|only|limited|reduced|modified|regular\w*|normal\w*)\b/iu,
+    /** A category that covers every route. */
+    allRoutes: /^all routes$/iu,
+    /** A caption of the days a notice is posted for. */
+    postedRange: /^(\d{1,2}\/\d{1,2}\/\d{2}) ?[-\u2013\u2014] ?(\d{1,2}\/\d{1,2}\/\d{2})$/u,
+    allOf: /^all (?<name>.+?) (?:services?|routes|buses)$/iu,
     /** Page furniture and pointers that state nothing about service. */
     pointer:
       /^(?:close (?:banner|alert|notice|message)|if you have any questions,? please (?:contact|call) [\p{L} ]+(?: at)?|please (?:find|see|view) the (?:[\p{L}]+ )?schedules? below)$/iu,
@@ -100,7 +115,7 @@ function compile() {
     everyDay:
       /\b(?:(?:these|those|both|each|all|that|said|same|either|other|the) (?:two )?(?:days?|dates?|holidays?)|daily|every ?day|week(?:day|end)s?)\b|:$/iu,
     /** Wording that names part of the service, so a notice about it is not about all of it. */
-    part: /\b(?:routes?|stops?|lines?|stations?|terminals?|cent(?:er|re)s?|offices?|lobby|counters?|garage|shuttles?|trolleys?|paratransit|dial-a-ride|on-demand|microtransit|express|trips?)\b/iu,
+    part: /\b(?:routes?|stops?|lines?|stations?|terminals?|cent(?:er|re)s?|offices?|lobby|counters?|garage|shuttles?|trolleys?|paratransit|dial-a-ride|on-demand|micro(?:transit| ?bus)|express|trips?)\b/iu,
     /** Service wording with no date of its own may be about the closed day. */
     undated:
       /\b(?:operat\w*|runs?|running|serv(?:e|es|ed|ing)|(?:re)?open\w*|clos\w+|available|provid\w*|resum\w*|continu\w*|still|extend\w*|cancel\w*|postpon\w*|reschedul\w*|chang\w*|except\w*|exclud\w*|unless|however|but|although|instead|only|limited|reduced|modified|normal\w*|regular\w*|no|not|never|cannot|\w+n't|may|might|if|pending|tentative\w*|subject|correction|today|tonight|tomorrow|now|currently)\b/iu,
@@ -142,7 +157,9 @@ function isWholeService(core: string | undefined, agency: Agency): boolean {
   const closed = closedAgency.exec(core)?.groups?.subject;
   if (closed !== undefined) return namesAgency(closed, agency);
   const named = subject.exec(core)?.groups?.subject;
-  return named !== undefined && (everything.test(named) || namesAgency(named, agency));
+  if (named === undefined) return false;
+  const all = compiled!.allOf.exec(named)?.groups?.name;
+  return everything.test(named) || namesAgency(all ?? named, agency);
 }
 
 /** The day a holiday's name states, undefined for one that moves each year. */
@@ -158,9 +175,9 @@ function holidayDate(name: string): string | undefined {
 function mayQualify(sentence: string, day: number): boolean {
   const { aside, dated, range, holiday, datedWeekday, weekday, everyDay, part, undated } =
     compiled!;
-  const { pointer, twoEves, schedule } = compiled!;
+  const { pointer, allRoutes, twoEves, schedule } = compiled!;
   const whole = plain(sentence.replace(aside, " ").replace(/[.!]$/u, ""));
-  if (pointer.test(whole)) return false;
+  if (pointer.test(whole) || allRoutes.test(whole)) return false;
   const eves = whole.replace(twoEves, "Christmas Eve and ");
   const withoutSchedule = eves.replace(schedule, " ");
   const text = dated.test(withoutSchedule) ? withoutSchedule : eves;
@@ -193,6 +210,47 @@ function withoutDayLists(text: string): string {
   });
 }
 
+/**
+ * Reads each row of a list of holiday exceptions as a sentence. Fares described above the list
+ * say nothing about whether buses run on its days, unless they name one of them.
+ */
+function withoutExceptionList(text: string): string {
+  const { exceptionList, fare, beyondFare, holiday } = compiled!;
+  const listed = exceptionList.exec(text);
+  if (!listed) return text;
+  const { before, rows } = listed.groups as { before: string; rows: string };
+  const dates = [...rows.matchAll(/ (\d{1,2})(?:st|nd|rd|th)?(?:, \d{4})? ?\|/gu)].map(([, date]) =>
+    Number(date),
+  );
+  const kept = sentencesOf(before).filter((sentence) => {
+    // A fare's whole month ends on a number that may also be a listed day.
+    const words = plain(sentence).replace(
+      /\bentire month of \p{L}+ 1 ?[-\u2013\u2014] ?(?:28|29|30|31)\b/iu,
+      " ",
+    );
+    const namesDay =
+      words.search(holiday) >= 0 ||
+      [...words.matchAll(/(?<!\d)\d{1,2}(?!\d)/gu)].some(([date]) => dates.includes(Number(date)));
+    return !fare.test(words) || beyondFare.test(words) || namesDay;
+  });
+  const sentences = rows
+    .split("\n")
+    .filter(Boolean)
+    .map((row) => row.replace(/^[-*\u2022]\s*/u, "").replace(/ ?\| ?/u, ", "));
+  return [...kept, ...sentences, text.slice(listed[0].length)].join("\n");
+}
+
+/** True for a caption whose posted days include the closed one, so it says nothing more. */
+function isPostedOver(sentence: string, day: number): boolean {
+  const [, first, last] = compiled!.postedRange.exec(sentence) ?? [];
+  if (!first || !last) return false;
+  const [from, to] = [first, last].map((date) => {
+    const [month, dayOfMonth, year] = date.split("/").map(Number);
+    return Date.UTC(2000 + year!, month! - 1, dayOfMonth);
+  });
+  return from! <= day && day <= to!;
+}
+
 /** When buses the day before run past midnight, the closure starts once they stop. */
 function lateRunEnd(text: string, day: number): number {
   const eve = new Date(day - DAY);
@@ -221,11 +279,11 @@ function sentenceClosures(
   text: string,
   publication: Publication,
   agency: Agency,
-): ReadonlyMap<number, string> {
+): { readonly closures: ReadonlyMap<number, string>; readonly isDoubted: boolean } {
   const { part } = compiled!;
-  const readOne = (sentence: string) => {
-    const closed = readSentence(sentence, publication, ["closed"]);
-    const reading = typeof closed === "object" ? closed : readSentence(sentence, publication);
+  const readOne = (sentence: string, reference = publication) => {
+    const closed = readSentence(sentence, reference, ["closed"]);
+    const reading = typeof closed === "object" ? closed : readSentence(sentence, reference);
     const isClosure =
       typeof reading === "object" &&
       (reading.kind === "closed" || reading.kind === "loss") &&
@@ -237,10 +295,29 @@ function sentenceClosures(
   const isTitleRead =
     key(text).startsWith(key(title)) ||
     isHolidayLabel(title.replace(/\bclos(?:ed|ures?)\b/giu, "holiday"));
-  const heading = isTitleRead ? undefined : readOne(title);
+  const body = sentencesOf(withoutDayLists(withoutExceptionList(text))).map((sentence) =>
+    readOne(sentence),
+  );
+  const bodyDays = body.flatMap(({ reading, isClosure }) =>
+    isClosure && typeof reading === "object" ? reading.days : [],
+  );
+  const readTitle = () => {
+    const now = readOne(title);
+    if (now.isClosure || bodyDays.length === 0) return now;
+    // Once its holidays pass, a title that names them alone still means the text's days.
+    const since = Math.min(...bodyDays);
+    const then = readOne(title, { since, updated: since });
+    return then.isClosure &&
+      typeof then.reading === "object" &&
+      then.reading.days.every((day) => bodyDays.includes(day))
+      ? then
+      : now;
+  };
+  const heading = isTitleRead ? undefined : readTitle();
   // A heading that names part of the service bounds everything under it.
-  if (heading && !heading.isClosure && part.test(title)) return new Map();
-  const read = [...sentencesOf(withoutDayLists(text)).map(readOne), ...(heading ? [heading] : [])];
+  if (heading && !heading.isClosure && part.test(title))
+    return { closures: new Map(), isDoubted: true };
+  const read = [...body, ...(heading ? [heading] : [])];
   const closures = new Map<number, string>();
   for (const { reading, isClosure } of read)
     if (isClosure && typeof reading === "object")
@@ -248,18 +325,23 @@ function sentenceClosures(
         if (!closures.has(day)) closures.set(day, plain(reading.text));
 
   const others = read.filter(({ reading, isClosure }) => !isClosure && reading !== "harmless");
+  // Posted days close a notice. Anywhere else a range may be about what follows it.
+  const last = body.filter(({ sentence }) => !/^\[[^\]]*\]\([^)]*\)$/u.test(sentence)).at(-1);
+  const stated = closures.size;
   for (const day of closures.keys()) {
     const isDoubted = others.some(
       ({ sentence, reading }) =>
+        !(sentence === last?.sentence && isPostedOver(sentence, day)) &&
         !(
           typeof reading === "object" &&
           reading.kind === "spanishLoss" &&
           reading.days.includes(day)
-        ) && mayQualify(sentence, day),
+        ) &&
+        mayQualify(sentence, day),
     );
     if (isDoubted) closures.delete(day);
   }
-  return closures;
+  return { closures, isDoubted: closures.size < stated };
 }
 
 /**
@@ -339,6 +421,8 @@ function nearestDay(month: number, date: number, reference: number): number | un
 /**
  * Splits a notice into its days when every sentence reads plainly. Otherwise the notice stays
  * exactly as published, with a severe part beside it for each day it plainly has no service.
+ * When every closed day it states was read, it carries `sourceFields.closedDaysRead` for a
+ * manifest rule to rate its other days.
  */
 export function datedNotices(
   alert: GenericAlert,
@@ -346,12 +430,17 @@ export function datedNotices(
   agency: Agency = {},
 ): readonly DatedPart[] {
   const parts = splitDatedSentences(alert, timeZone);
-  return parts.length === 1 && parts[0] === alert
-    ? [alert, ...addedClosures(alert, timeZone, agency)]
-    : parts;
+  if (parts.length !== 1 || parts[0] !== alert) return parts;
+  const { added, isEveryDayRead } = addedClosures(alert, timeZone, agency);
+  if (!isEveryDayRead) return [alert, ...added];
+  return [{ ...alert, sourceFields: { ...alert.sourceFields, closedDaysRead: true } }, ...added];
 }
 
-function addedClosures(alert: GenericAlert, timeZone: string, agency: Agency): DatedPart[] {
+function addedClosures(
+  alert: GenericAlert,
+  timeZone: string,
+  agency: Agency,
+): { readonly added: readonly DatedPart[]; readonly isEveryDayRead: boolean } {
   const text = readableText(alert);
   // A notice about trips, stops or equipment never closes the whole service.
   if (
@@ -365,17 +454,18 @@ function addedClosures(alert: GenericAlert, timeZone: string, agency: Agency): D
     alert.equipmentOutages?.length ||
     alert.targets?.some((target) => target.stopId)
   )
-    return [];
+    return { added: [], isEveryDayRead: false };
   compiled ??= compile();
   const publication = withinFeedPeriod(alert, publicationOf(alert, timeZone), timeZone);
   const hasRoutes =
     Boolean(alert.routeIds?.length || alert.lineId) ||
     alert.targets?.some((target) => target.routeId) === true;
+  const stated = sentenceClosures(alert, text, publication, agency);
   const closures = new Map([
     ...labelledClosures(alert, text, publication, agency),
-    ...sentenceClosures(alert, text, publication, agency),
+    ...stated.closures,
   ]);
-  return [...closures].flatMap(([day, sentence]): DatedPart[] => {
+  const added = [...closures].flatMap(([day, sentence]): DatedPart[] => {
     const wholeDay = dayPeriod(alert, day, timeZone);
     // A board that keeps old notices would otherwise list last year's closures.
     if (!wholeDay || day < publication.updated - NEAR) return [];
@@ -404,6 +494,7 @@ function addedClosures(alert: GenericAlert, timeZone: string, agency: Agency): D
       },
     ];
   });
+  return { added, isEveryDayRead: stated.closures.size > 0 && !stated.isDoubted };
 }
 
 /** A date without a year is the one nearest the notice's update, within the feed's period. */
