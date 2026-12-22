@@ -1,0 +1,206 @@
+{
+  "id": "the-rapid",
+  "name": "The Rapid",
+  "shortName": "The Rapid",
+  "serviceArea": "Grand Rapids, Michigan",
+  "brandColor": "#2B4F9E",
+  "locale": "en-US",
+  "timezone": "America/Detroit",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.88,
+      "maxLat": 43.019,
+      "minLon": -85.785,
+      "maxLon": -85.581
+    },
+    {
+      "minLat": 42.955,
+      "maxLat": 42.976,
+      "minLon": -85.91,
+      "maxLon": -85.781
+    },
+    {
+      "minLat": 42.837,
+      "maxLat": 42.88,
+      "minLon": -85.753,
+      "maxLon": -85.596
+    },
+    {
+      "minLat": 43.019,
+      "maxLat": 43.046,
+      "minLon": -85.766,
+      "maxLon": -85.62
+    },
+    {
+      "minLat": 42.876,
+      "maxLat": 42.93,
+      "minLon": -85.581,
+      "maxLon": -85.527
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Rapid Central Station",
+      "lat": 42.9580169141,
+      "lon": -85.672455
+    },
+    {
+      "name": "Kentwood Station",
+      "lat": 42.9135241019,
+      "lon": -85.5873351399
+    }
+  ],
+  "popularSurfaceRoutes": ["90", "46", "2", "4", "9", "11", "28"],
+  "routeShortNames": {
+    "46": "LL",
+    "51": "DASH",
+    "101": "Express"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "The Rapid (Interurban Transit Partnership)",
+    "url": "https://www.ridetherapid.org/",
+    "license": "The Rapid publishes its GTFS and GTFS Realtime feeds. No explicit licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "The Rapid GTFS",
+        "url": "https://connect.ridetherapid.org/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "the-rapid-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#2B4F9E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://connect.ridetherapid.org/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://connect.ridetherapid.org/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://connect.ridetherapid.org/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://connect.ridetherapid.org/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["90", "46", "2", "4", "9", "11", "28"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

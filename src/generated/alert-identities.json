@@ -2475,6 +2475,25 @@
       },
       "tripBuckets": 2
     },
+    "the-rapid": {
+      "sourceHash": "f631fb8e54640bd61674b8fb262759f3004cd23388f50d04aaf69f3cde17c577",
+      "generation": "98ef4f35d32de9e292786f77fd84d8b7900a3f4b32747a43418628b02dd1f5db",
+      "scope": {
+        "hash": "ec63c06d0ce6b760ce0e4f6302a778ccb72a32b17396811337fb5beeee0ee365",
+        "bytes": 24448
+      },
+      "trips": {
+        "0": {
+          "hash": "8059d941401eb1d0f3bf3a2cac65867a4fe6c2bc326cfe888486bae62a1e74b1",
+          "bytes": 40477
+        },
+        "1": {
+          "hash": "6adbe9aa6f9fddb40f3cfd2303549ffa4f174529076c47a8b0ace86bfbfec46a",
+          "bytes": 38990
+        }
+      },
+      "tripBuckets": 2
+    },
     "thunder-bay": {
       "sourceHash": "d2270db8c2735bb84990c51386d74c00ec81d671c9a30d8d5b0f09626b103057",
       "generation": "22595a3d53bd63d5cfb0929946130f1438e7d18ca1e8322d3eb139c32237ecd9",
