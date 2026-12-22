@@ -324,8 +324,10 @@ A trip the feed marks as added has no seeded facts, so its row names the last of
 two or more calls the feed lists, or shows `Loop` when that call is back at this
 station. All-capitals headsigns are title-cased. Rows the
 feed already names, or that carry a direction word, are unchanged. A loop whose last stop is this
-station, such as a hub's circulator, uses its headsign too, unless that repeats the
-station's own name.
+station, such as a hub's circulator, uses its headsign too, or reads `Loop` when
+that is blank or repeats the station's own name. Any other trip that ends at this
+station, such as a bus calling at one bay before finishing at the next, names the
+station.
 
 Seeding groups trips by `direction_id`, so a row is one way to travel. A route
 with three northbound variants is one northbound row with the next times, not
