@@ -1740,6 +1740,17 @@
         "bytes": 9515
       }
     },
+    "redding-area-bus-authority": {
+      "sourceHash": "53b9d4c7c6e5ffe4f4962dec32e0b5f6cd02cb465efa9fd5e82f7f9c4c4c49d2",
+      "generation": "ec5e4518a595e8232ab7b5cccfd1a90a544e403cc371f4e889fd725213900d66",
+      "trips": {
+        "0": {
+          "hash": "388862dc26417f91246c2eb218e4f72c94bc6ed198438fe8b0521b31ad144ae0",
+          "bytes": 14113
+        }
+      },
+      "tripBuckets": 1
+    },
     "regina-transit": {
       "sourceHash": "0658b6543095cbe857e68252edea89c10ea6ec79d9fb8456b26ce764eab29d5f",
       "generation": "37c17c7afecc06d4dbbe1b280d2de9e5929bedecbf387d09e458bf31d329c87c",

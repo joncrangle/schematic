@@ -714,6 +714,30 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-redding-area-bus-authority-redding",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Redding Amtrak",
+        "feedStopIds": [
+          "RDD"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Redding Bus Station",
+        "feedStopIds": [
+          "00fc1ff4-6d4e-4e74-aa93-aba3b8d999a8"
+        ]
+      },
+      {
+        "agencyId": "redding-area-bus-authority",
+        "stationName": "Downtown Passenger Terminal",
+        "stationId": "dpt"
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-richmondmainstreetamtrak",
     "endpoints": [
       {
@@ -1722,6 +1746,31 @@
       "path": {
         "dx": 55,
         "dy": 40
+      }
+    }
+  },
+  {
+    "id": "amtrak-redding-area-bus-authority-sacramento",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Sacramento",
+        "stationId": "sacramento"
+      },
+      {
+        "agencyId": "redding-area-bus-authority",
+        "stationName": "Sacramento Valley Station",
+        "stationId": "sacramento"
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": -55.5,
+        "dy": -28
+      },
+      "redding-area-bus-authority": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },
