@@ -3632,6 +3632,33 @@ it("keeps an unknown trip apart from one whose sign states a direction", async (
   ]);
 });
 
+describe("a timetabled trip with no sign ending at a stop no station covers", () => {
+  const end = { stopId: "harbour-kerb", stopSequence: 9 };
+  const rowsFor = (
+    terminal: object,
+    getStopNames: () => Effect.Effect<Map<string, string>, Error>,
+  ) =>
+    townRows([townTrip(tripDescriptor("plain"), [["main-kerb", 3, 5]])], {
+      getTripTerminals: () => Effect.succeed(new Map([["plain", { ...end, ...terminal }]])),
+      getStopNames,
+    });
+  const named = () => Effect.succeed(new Map([["harbour-kerb", "Harbour"]]));
+
+  it.each([
+    ["names its last stop", {}, "→ Harbour"],
+    ["keeps a sign over the stop name", { headsign: "Old Port" }, "→ Old Port"],
+    ["claims no end for a loop", { patternEnds: ["harbour-kerb", "harbour-kerb"] }, "Loop"],
+  ])("%s", async (_name, terminal, label) => {
+    expect(await rowsFor(terminal, named)).toMatchObject([{ label, minutes: [5] }]);
+  });
+
+  it("keeps the departure when stop names can't be read", async () => {
+    const rows = await rowsFor({}, () => Effect.fail(new Error("store unavailable")));
+
+    expect(rows).toEqual([{ label: "", minutes: [5] }]);
+  });
+});
+
 describe("trips the timetable lacks", () => {
   const getStopNames = () => Effect.succeed(new Map([["harbour-kerb", "Harbour"]]));
   const [scheduled, added, replacedAdded] = [0, 1, 8];

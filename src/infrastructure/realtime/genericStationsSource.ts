@@ -1335,7 +1335,6 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   for (const station of opts.stations)
     for (const stopId of station.platformIds)
       if (!stationByStop.has(stopId)) stationByStop.set(stopId, station);
-  /** A trip's end as a rider names it: its terminal station, else its scheduled headsign. */
   const foldName = (name: string) =>
     name
       .normalize("NFKD")
@@ -1344,16 +1343,19 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       .replace(/[^\p{L}\p{N}]+/gu, " ")
       .trim();
   const sameName = (a: string, b: string) => foldName(a) === foldName(b);
+  /** A trip's end as a rider names it: its terminal station, scheduled headsign, or last stop. */
   const scheduledDestinationFor = (
     terminal: TripTerminal | undefined,
     station: SchematicStationIndexEntry,
     routeId: string | undefined,
     isUnlabelled: boolean,
+    stopNames: ReadonlyMap<string, string>,
   ): string | undefined => {
     if (!terminal) return undefined;
     const end = stationByStop.get(terminal.stopId);
     if (end && end.id !== station.id) return end.name;
     const headsign = scheduledHeadsignDestination(terminal.headsign, routeId);
+    if (!end && isUnlabelled && endsUnnamed(terminal)) return stopNames.get(terminal.stopId);
     if (!end || (headsign && !sameName(headsign, station.name))) return headsign;
     // The trip calls at two of this station's stops, so its last stop is all a blank row can name.
     const isBlank = isUnlabelled && !scheduledHeadsignDirection(terminal.headsign, routeId);
@@ -1367,6 +1369,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const [first, last] = terminal.patternEnds.map(hubOf);
     return first === last && first === hubOf(terminal.stopId);
   };
+  /** Whether neither the drawing nor the feed names where the trip goes. */
+  const endsUnnamed = (terminal: TripTerminal): boolean =>
+    !terminal.headsign?.trim() && !stationByStop.has(terminal.stopId) && !closesPattern(terminal);
   /** The added trip's last listed stop; naming this station says the trip goes no further. */
   const addedDestinationFor = (
     { addedTripEnd: end }: ArrivalPrediction,
@@ -1473,11 +1478,6 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           if (addedTripEnd && !stationByStop.has(addedTripEnd.stopId))
             unnamedEnds.add(addedTripEnd.stopId);
       }
-      // A failed name read leaves rows unlabelled rather than failing the board.
-      const stopNames: ReadonlyMap<string, string> =
-        unnamedEnds.size > 0 && opts.getStopNames
-          ? yield* opts.getStopNames([...unnamedEnds]).pipe(Effect.orElseSucceed(() => new Map()))
-          : new Map();
       if (opts.getTripTerminals || opts.getDirectionsForTrips) {
         const tripsByRoute = new Map<string, Set<string>>();
         for (const [stopId, predictions] of byStop) {
@@ -1520,6 +1520,14 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           { concurrency: 4 },
         );
       }
+      for (const terminals of terminalsByRoute.values())
+        for (const terminal of terminals.values())
+          if (endsUnnamed(terminal)) unnamedEnds.add(terminal.stopId);
+      // A failed name read leaves rows unlabelled rather than failing the board.
+      const stopNames: ReadonlyMap<string, string> =
+        unnamedEnds.size > 0 && opts.getStopNames
+          ? yield* opts.getStopNames([...unnamedEnds]).pipe(Effect.orElseSucceed(() => new Map()))
+          : new Map();
       return {
         byStop,
         terminalsByRoute,
@@ -1777,7 +1785,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       const scheduledDestination =
         headsign || (label && opts.routeType !== "rail")
           ? undefined
-          : (scheduledDestinationFor(terminal, station, targetRouteId, !label) ??
+          : (scheduledDestinationFor(terminal, station, targetRouteId, !label, stopNames) ??
             (terminal ? undefined : addedDestinationFor(prediction, station, stopNames)));
       const signedDirection =
         headsign || label || scheduledDestination
