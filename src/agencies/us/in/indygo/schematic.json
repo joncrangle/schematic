@@ -1,0 +1,875 @@
+{
+  "viewBoxWidth": 1800,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "8",
+      "name": "Washington",
+      "color": "#49AC48",
+      "points": [
+        {
+          "x": 340,
+          "y": 880
+        },
+        {
+          "x": 460,
+          "y": 760
+        },
+        {
+          "x": 640,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 1200,
+          "y": 760
+        },
+        {
+          "x": 1500,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10th Street",
+      "color": "#00788C",
+      "points": [
+        {
+          "x": 440,
+          "y": 480
+        },
+        {
+          "x": 440,
+          "y": 580
+        },
+        {
+          "x": 520,
+          "y": 660
+        },
+        {
+          "x": 700,
+          "y": 660
+        },
+        {
+          "x": 900,
+          "y": 660
+        },
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 660
+        },
+        {
+          "x": 1200,
+          "y": 660
+        },
+        {
+          "x": 1400,
+          "y": 660
+        },
+        {
+          "x": 1500,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "name": "ML King / Michigan Rd",
+      "color": "#B35C00",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 780,
+          "y": 640
+        },
+        {
+          "x": 780,
+          "y": 480
+        },
+        {
+          "x": 780,
+          "y": 240
+        },
+        {
+          "x": 700,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "name": "West 38th St",
+      "color": "#1F5FBF",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 980,
+          "y": 680
+        },
+        {
+          "x": 980,
+          "y": 380
+        },
+        {
+          "x": 900,
+          "y": 380
+        },
+        {
+          "x": 640,
+          "y": 380
+        },
+        {
+          "x": 420,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "92",
+      "name": "Purple Line",
+      "color": "#84659E",
+      "points": [
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 580
+        },
+        {
+          "x": 900,
+          "y": 380
+        },
+        {
+          "x": 980,
+          "y": 380
+        },
+        {
+          "x": 1200,
+          "y": 380
+        },
+        {
+          "x": 1440,
+          "y": 380
+        },
+        {
+          "x": 1440,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "90",
+      "name": "Red Line",
+      "color": "#E03127",
+      "points": [
+        {
+          "x": 900,
+          "y": 1080
+        },
+        {
+          "x": 900,
+          "y": 930
+        },
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 580
+        },
+        {
+          "x": 900,
+          "y": 380
+        },
+        {
+          "x": 980,
+          "y": 380
+        },
+        {
+          "x": 980,
+          "y": 220
+        },
+        {
+          "x": 980,
+          "y": 120
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ctc",
+      "name": "Julia M. Carson Transit Center",
+      "x": 900,
+      "y": 760,
+      "lines": ["8", "10", "34", "38", "90", "92"],
+      "label": {
+        "x": 875,
+        "y": 795,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meridian-18th",
+      "name": "Meridian & 18th",
+      "x": 900,
+      "y": 580,
+      "lines": ["90", "92"],
+      "label": {
+        "x": 875,
+        "y": 590,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "meridian-38th",
+      "name": "Meridian & 38th",
+      "x": 900,
+      "y": 380,
+      "lines": ["90", "92", "38"],
+      "label": {
+        "x": 880,
+        "y": 348,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broad-ripple",
+      "name": "Broad Ripple",
+      "x": 980,
+      "y": 220,
+      "lines": ["90"],
+      "label": {
+        "x": 1005,
+        "y": 226,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "66th-station",
+      "name": "66th Station",
+      "x": 980,
+      "y": 120,
+      "lines": ["90"],
+      "label": {
+        "x": 1005,
+        "y": 126,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fountain-square",
+      "name": "Fountain Square",
+      "x": 900,
+      "y": 930,
+      "lines": ["90"],
+      "label": {
+        "x": 925,
+        "y": 936,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university",
+      "name": "University Station",
+      "x": 900,
+      "y": 1080,
+      "lines": ["90"],
+      "label": {
+        "x": 925,
+        "y": 1086,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meadows",
+      "name": "38th & Meadows",
+      "x": 1200,
+      "y": 380,
+      "lines": ["92"],
+      "label": {
+        "x": 1200,
+        "y": 418,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "post-38th",
+      "name": "Post & 38th",
+      "x": 1440,
+      "y": 380,
+      "lines": ["92"],
+      "label": {
+        "x": 1440,
+        "y": 418,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fort-harrison",
+      "name": "Fort Harrison",
+      "x": 1440,
+      "y": 220,
+      "lines": ["92"],
+      "label": {
+        "x": 1465,
+        "y": 226,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lafayette-square",
+      "name": "Lafayette Square",
+      "x": 640,
+      "y": 380,
+      "lines": ["38"],
+      "label": {
+        "x": 640,
+        "y": 418,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eagle-creek",
+      "name": "Eagle Creek",
+      "x": 420,
+      "y": 380,
+      "lines": ["38"],
+      "label": {
+        "x": 420,
+        "y": 348,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harcourt",
+      "name": "86th & Harcourt",
+      "x": 700,
+      "y": 160,
+      "lines": ["34"],
+      "label": {
+        "x": 675,
+        "y": 166,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "michigan-kessler",
+      "name": "Michigan & Kessler",
+      "x": 780,
+      "y": 480,
+      "lines": ["34"],
+      "label": {
+        "x": 755,
+        "y": 486,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Indianapolis Airport",
+      "x": 340,
+      "y": 880,
+      "lines": ["8"],
+      "label": {
+        "x": 340,
+        "y": 918,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "washington-harding",
+      "name": "Washington & Harding",
+      "x": 640,
+      "y": 760,
+      "lines": ["8"],
+      "label": {
+        "x": 640,
+        "y": 798,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "washington-emerson",
+      "name": "Washington & Emerson",
+      "x": 1200,
+      "y": 760,
+      "lines": ["8"],
+      "label": {
+        "x": 1200,
+        "y": 798,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meijer-east",
+      "name": "Meijer East Washington",
+      "x": 1500,
+      "y": 760,
+      "lines": ["8", "10"],
+      "label": {
+        "x": 1500,
+        "y": 798,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gateway-high-school",
+      "name": "Gateway & High School Rd",
+      "x": 440,
+      "y": 480,
+      "lines": ["10"],
+      "label": {
+        "x": 415,
+        "y": 486,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "10th-goodlet",
+      "name": "10th & Goodlet",
+      "x": 700,
+      "y": 660,
+      "lines": ["10"],
+      "label": {
+        "x": 700,
+        "y": 630,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "10th-emerson",
+      "name": "10th & Emerson",
+      "x": 1200,
+      "y": 660,
+      "lines": ["10"],
+      "label": {
+        "x": 1200,
+        "y": 630,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "badges": [
+    {
+      "line": "8",
+      "num": "8",
+      "x": 780,
+      "y": 728,
+      "color": "#49AC48",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 540,
+      "y": 628,
+      "color": "#00788C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "34",
+      "num": "34",
+      "x": 746,
+      "y": 330,
+      "color": "#B35C00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "38",
+      "num": "38",
+      "x": 540,
+      "y": 348,
+      "color": "#1F5FBF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "92",
+      "num": "92",
+      "x": 1320,
+      "y": 348,
+      "color": "#84659E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "90",
+      "num": "90",
+      "x": 866,
+      "y": 1005,
+      "color": "#E03127",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "8": ["airport", "washington-harding", "ctc", "washington-emerson", "meijer-east"],
+    "10": ["gateway-high-school", "10th-goodlet", "ctc", "10th-emerson", "meijer-east"],
+    "34": ["ctc", "michigan-kessler", "harcourt"],
+    "38": ["ctc", "meridian-38th", "lafayette-square", "eagle-creek"],
+    "92": ["ctc", "meridian-18th", "meridian-38th", "meadows", "post-38th", "fort-harrison"],
+    "90": [
+      "university",
+      "fountain-square",
+      "ctc",
+      "meridian-18th",
+      "meridian-38th",
+      "broad-ripple",
+      "66th-station"
+    ]
+  },
+  "stationAliases": {
+    "id:10300": "meridian-38th",
+    "id:10307": "lafayette-square",
+    "id:10326": "eagle-creek",
+    "id:10365": "meridian-38th",
+    "id:10736": "10th-emerson",
+    "id:10839": "10th-emerson",
+    "id:10897": "10th-goodlet",
+    "id:10944": "gateway-high-school",
+    "id:11024": "10th-goodlet",
+    "id:50635": "washington-emerson",
+    "id:50674": "meijer-east",
+    "id:50712": "washington-emerson",
+    "id:50753": "washington-harding",
+    "id:50822": "washington-harding",
+    "id:50857": "airport",
+    "id:50885": "washington-harding",
+    "id:50932": "michigan-kessler",
+    "id:50975": "harcourt",
+    "id:50976": "harcourt",
+    "id:51030": "michigan-kessler",
+    "id:70001": "66th-station",
+    "id:70002": "broad-ripple",
+    "id:70003": "broad-ripple",
+    "id:70016": "meridian-38th",
+    "id:70017": "meridian-38th",
+    "id:70026": "meridian-18th",
+    "id:70027": "meridian-18th",
+    "id:70042": "fountain-square",
+    "id:70043": "fountain-square",
+    "id:70052": "university",
+    "id:70053": "university",
+    "id:70066": "meadows",
+    "id:70067": "meadows",
+    "id:70086": "post-38th",
+    "id:70087": "post-38th",
+    "id:70094": "fort-harrison",
+    "id:90001": "ctc",
+    "id:90002": "ctc",
+    "id:90003": "ctc",
+    "id:90004": "ctc",
+    "id:90005": "ctc",
+    "id:90006": "ctc",
+    "id:90007": "ctc",
+    "id:90008": "ctc",
+    "id:90009": "ctc",
+    "id:90010": "ctc",
+    "id:90011": "ctc",
+    "id:90012": "ctc",
+    "id:90014": "ctc",
+    "id:90015": "ctc",
+    "id:90016": "ctc",
+    "id:90017": "ctc",
+    "id:90018": "ctc",
+    "id:90019": "ctc"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 200,
+      "maxX": 1680,
+      "minY": 60,
+      "maxY": 1130
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -86.284,
+    "refLonEast": -85.962,
+    "refXWest": 420,
+    "refXEast": 1500,
+    "refLatNorth": 39.875,
+    "refLatSouth": 39.709,
+    "refYNorth": 120,
+    "refYSouth": 1080
+  },
+  "stationIndex": [
+    {
+      "id": "10th-emerson",
+      "schematicId": "10th-emerson",
+      "name": "10th & Emerson",
+      "lat": 39.781456,
+      "lon": -86.083686,
+      "lines": ["10"],
+      "platformIds": ["10736", "10839"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "10th-goodlet",
+      "schematicId": "10th-goodlet",
+      "name": "10th & Goodlet",
+      "lat": 39.780655,
+      "lon": -86.21177,
+      "lines": ["10"],
+      "platformIds": ["10897", "11024"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "meadows",
+      "schematicId": "meadows",
+      "name": "38th & Meadows",
+      "lat": 39.825256,
+      "lon": -86.114604,
+      "lines": ["92"],
+      "platformIds": ["70066", "70067"],
+      "departureRouteIds": ["92"]
+    },
+    {
+      "id": "70001",
+      "schematicId": "66th-station",
+      "name": "66th Station",
+      "lat": 39.875839,
+      "lon": -86.145994,
+      "lines": ["90"],
+      "platformIds": ["70001"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "harcourt",
+      "schematicId": "harcourt",
+      "name": "86th & Harcourt",
+      "lat": 39.911918,
+      "lon": -86.195212,
+      "lines": ["34"],
+      "platformIds": ["50975", "50976"],
+      "departureRouteIds": ["28", "34"]
+    },
+    {
+      "id": "broad-ripple",
+      "schematicId": "broad-ripple",
+      "name": "Broad Ripple",
+      "lat": 39.869323,
+      "lon": -86.146119,
+      "lines": ["90"],
+      "platformIds": ["70002", "70003"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "10326",
+      "schematicId": "eagle-creek",
+      "name": "Eagle Creek",
+      "lat": 39.829103,
+      "lon": -86.283754,
+      "lines": ["38"],
+      "platformIds": ["10326"],
+      "departureRouteIds": ["15", "38"]
+    },
+    {
+      "id": "70094",
+      "schematicId": "fort-harrison",
+      "name": "Fort Harrison",
+      "lat": 39.860817,
+      "lon": -86.00624,
+      "lines": ["92"],
+      "platformIds": ["70094"],
+      "departureRouteIds": ["92"]
+    },
+    {
+      "id": "fountain-square",
+      "schematicId": "fountain-square",
+      "name": "Fountain Square",
+      "lat": 39.753283,
+      "lon": -86.14121,
+      "lines": ["90"],
+      "platformIds": ["70042", "70043"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "10944",
+      "schematicId": "gateway-high-school",
+      "name": "Gateway & High School Rd",
+      "lat": 39.828531,
+      "lon": -86.271274,
+      "lines": ["10"],
+      "platformIds": ["10944"],
+      "departureRouteIds": ["10", "15"]
+    },
+    {
+      "id": "50857",
+      "schematicId": "airport",
+      "name": "Indianapolis Airport",
+      "lat": 39.714805,
+      "lon": -86.300244,
+      "lines": ["8"],
+      "platformIds": ["50857"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "ctc",
+      "schematicId": "ctc",
+      "name": "Julia M. Carson Transit Center",
+      "lat": 39.766753,
+      "lon": -86.152698,
+      "lines": ["10", "34", "38", "8", "90", "92"],
+      "platformIds": [
+        "90001",
+        "90002",
+        "90003",
+        "90004",
+        "90005",
+        "90006",
+        "90007",
+        "90008",
+        "90009",
+        "90010",
+        "90011",
+        "90012",
+        "90014",
+        "90015",
+        "90016",
+        "90017",
+        "90018",
+        "90019"
+      ],
+      "departureRouteIds": [
+        "10",
+        "11",
+        "13",
+        "15",
+        "16",
+        "19",
+        "2",
+        "24",
+        "25",
+        "26",
+        "28",
+        "3",
+        "31",
+        "34",
+        "37",
+        "38",
+        "56",
+        "6",
+        "7",
+        "8",
+        "90",
+        "92"
+      ]
+    },
+    {
+      "id": "10307",
+      "schematicId": "lafayette-square",
+      "name": "Lafayette Square",
+      "lat": 39.827013,
+      "lon": -86.237755,
+      "lines": ["38"],
+      "platformIds": ["10307"],
+      "departureRouteIds": ["37", "38"]
+    },
+    {
+      "id": "50674",
+      "schematicId": "meijer-east",
+      "name": "Meijer East Washington",
+      "lat": 39.775,
+      "lon": -85.962257,
+      "lines": ["10", "8"],
+      "platformIds": ["50674"],
+      "departureRouteIds": ["10", "21", "8", "87"]
+    },
+    {
+      "id": "meridian-18th",
+      "schematicId": "meridian-18th",
+      "name": "Meridian & 18th",
+      "lat": 39.791027,
+      "lon": -86.157321,
+      "lines": ["90", "92"],
+      "platformIds": ["70026", "70027"],
+      "departureRouteIds": ["90", "92"]
+    },
+    {
+      "id": "meridian-38th",
+      "schematicId": "meridian-38th",
+      "name": "Meridian & 38th",
+      "lat": 39.824993,
+      "lon": -86.158003,
+      "lines": ["38", "90", "92"],
+      "platformIds": ["10300", "10365", "70016", "70017"],
+      "departureRouteIds": ["28", "38", "90", "92"]
+    },
+    {
+      "id": "michigan-kessler",
+      "schematicId": "michigan-kessler",
+      "name": "Michigan & Kessler",
+      "lat": 39.856445,
+      "lon": -86.195952,
+      "lines": ["34"],
+      "platformIds": ["50932", "51030"],
+      "departureRouteIds": ["34"]
+    },
+    {
+      "id": "post-38th",
+      "schematicId": "post-38th",
+      "name": "Post & 38th",
+      "lat": 39.826585,
+      "lon": -86.00988,
+      "lines": ["92"],
+      "platformIds": ["70086", "70087"],
+      "departureRouteIds": ["92"]
+    },
+    {
+      "id": "university",
+      "schematicId": "university",
+      "name": "University Station",
+      "lat": 39.709883,
+      "lon": -86.139434,
+      "lines": ["90"],
+      "platformIds": ["70052", "70053"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "washington-emerson",
+      "schematicId": "washington-emerson",
+      "name": "Washington & Emerson",
+      "lat": 39.770116,
+      "lon": -86.082586,
+      "lines": ["8"],
+      "platformIds": ["50635", "50712"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "washington-harding",
+      "schematicId": "washington-harding",
+      "name": "Washington & Harding",
+      "lat": 39.76726,
+      "lon": -86.187768,
+      "lines": ["8"],
+      "platformIds": ["50753", "50822", "50885"],
+      "departureRouteIds": ["8"]
+    }
+  ]
+}
