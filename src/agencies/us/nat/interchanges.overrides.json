@@ -39,6 +39,28 @@
       ]
     },
     {
+      "id": "amtrak-flixbus-us-st-express-everettamtrak",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Everett Amtrak Station", "feedStopIds": ["EVR"] },
+        {
+          "agencyId": "everett-transit",
+          "stationName": "Everett Station",
+          "stationId": "everett",
+          "feedStopIds": ["30310", "30312", "30326", "30340"]
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Everett Bus Stop",
+          "feedStopIds": ["95907a34-10c9-410d-9195-5234cd0232b4"]
+        },
+        {
+          "agencyId": "st-express",
+          "stationName": "Everett Station",
+          "stationId": "everett-station"
+        }
+      ]
+    },
+    {
       "id": "amtrak-jta-jacksonville",
       "endpoints": [
         { "agencyId": "amtrak", "stationId": "jacksonville", "stationName": "Jacksonville" },

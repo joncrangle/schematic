@@ -1,0 +1,191 @@
+{
+  "id": "everett-transit",
+  "name": "Everett Transit",
+  "serviceArea": "Everett, Washington",
+  "shortName": "ET",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "bounds": [
+    {
+      "minLat": 47.964,
+      "maxLat": 47.975,
+      "minLon": -122.221,
+      "maxLon": -122.182
+    },
+    {
+      "minLat": 47.976,
+      "maxLat": 48.012,
+      "minLon": -122.221,
+      "maxLon": -122.182
+    },
+    {
+      "minLat": 47.975,
+      "maxLat": 47.976,
+      "minLon": -122.221,
+      "maxLon": -122.1984
+    },
+    {
+      "minLat": 47.975,
+      "maxLat": 47.976,
+      "minLon": -122.1973,
+      "maxLon": -122.182
+    },
+    {
+      "minLat": 47.878,
+      "maxLat": 47.965,
+      "minLon": -122.28,
+      "maxLon": -122.184
+    },
+    {
+      "minLat": 47.92,
+      "maxLat": 47.961,
+      "minLon": -122.308,
+      "maxLon": -122.28
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Everett / Everett Transit / Strategic Mapping",
+    "url": "https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/otd-downloads",
+    "license": "Transit data terms of the regional open data portal. No separate licence accompanies the feeds. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "cityPresets": [
+    {
+      "name": "Everett Station",
+      "lat": 47.9744,
+      "lon": -122.198
+    },
+    {
+      "name": "College Station",
+      "lat": 48.0055,
+      "lon": -122.2003
+    },
+    {
+      "name": "Mall Station",
+      "lat": 47.9085,
+      "lon": -122.2157
+    },
+    {
+      "name": "Seaway Transit Center",
+      "lat": 47.9302,
+      "lon": -122.2597
+    }
+  ],
+  "popularSurfaceRoutes": ["19", "24", "16", "30", "20"],
+  "alertInterpretation": {
+    "lineIds": ["15", "16", "18", "19", "20", "21", "23", "24", "30", "857"],
+    "routeNames": {
+      "15": ["Route 2"],
+      "16": ["Route 3"],
+      "30": ["Route 4"],
+      "18": ["Route 6"],
+      "19": ["Route 7"],
+      "20": ["Route 8"],
+      "21": ["Route 12"],
+      "23": ["Route 18"],
+      "857": ["Route 19"],
+      "24": ["Route 29"]
+    },
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["fare-free", "fare free"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["snow route", "detour", "reroute"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "textIncludes": ["no bus service", "no service"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Everett Transit GTFS",
+        "url": "http://everett.prod.mapstrat.com/current/google_transit.zip",
+        "cacheFileName": "everett-transit.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://everett.mapstrat.com/current/gtfrealtime_VehiclePositions.bin",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static",
+        "accept": "application/octet-stream"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://everett.mapstrat.com/current/gtfrealtime_TripUpdates.bin",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static",
+        "accept": "application/octet-stream"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://everett.mapstrat.com/current/gtfrealtime_ServiceAlerts.bin",
+      "format": "protobuf",
+      "accept": "application/octet-stream"
+    },
+    {
+      "type": "rss",
+      "url": "https://everetttransit.org/RSSFeed.aspx?ModID=63&CID=Rider-Alerts-4",
+      "expiryPolicy": "feed-presence",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true
+    }
+  ],
+  "routeShortNames": {
+    "15": "2",
+    "16": "3",
+    "30": "4",
+    "18": "6",
+    "19": "7",
+    "20": "8",
+    "21": "12",
+    "23": "18",
+    "857": "19",
+    "24": "29"
+  }
+}

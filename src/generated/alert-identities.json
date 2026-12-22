@@ -726,6 +726,17 @@
       },
       "tripBuckets": 16
     },
+    "everett-transit": {
+      "sourceHash": "764d303d315c47478e2560e8dd05eb7cccfa6c8fa7c886bc4414a23f63a31381",
+      "generation": "841777c26a79b0408cddce0d5f5b333fb0610639d91077c813baf867816b7a19",
+      "trips": {
+        "0": {
+          "hash": "e59ccb9409a95c612ccb583c82fa29e09457dadea652e0c13f209693abf7c25c",
+          "bytes": 10169
+        }
+      },
+      "tripBuckets": 1
+    },
     "exo": {
       "sourceHash": "a759987f45b7bb7337726fcb1713fa6d86999768cf6bce0685e15ba9a9b5ceda",
       "generation": "a691d106619da2a79ea6cd20884fe8458b11922329646e6043fb018d4bce7bf3",
