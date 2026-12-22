@@ -5,6 +5,7 @@ import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
+import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import {
   createMemorySubscriptionRepository,
@@ -491,6 +492,10 @@ describe("a full closure stated in a notice that can't be split", () => {
         "Fictional Transit and Sweet Valley Coastal Transportation will not be running on Christmas Eve and Christmas Day. We will be running the Trips 1-7 on New Years Eve and Closed New Years Day.\nClose banner",
         [EVE_24, DAY_25, DAY_1],
       ],
+      [
+        "December 1, 2026\nSome FTA routes will stop service early on Christmas Eve – Thursday, December 24, 2026.\nThere will be NO FTA service and the FTA Offices will be CLOSED on Christmas Day – Friday, December 25, 2026.\nRegular Saturday service on Saturday, December 26, 2026.\nThere will be NO FTA service and the FTA Offices will be CLOSED on New Year’s Day – Friday, January 1, 2027.\nView the FTA Holiday Rider Alert below for the last departure time of each route that is ending service early.",
+        [DAY_25, DAY_1],
+      ],
     ])("adds each closed day of %j", (description, days) => {
       expect(daysFor(description)).toEqual(days);
     });
@@ -525,6 +530,12 @@ describe("a full closure stated in a notice that can't be split", () => {
       "Fictional will be closed on the following days: Thursday, December 25 – Christmas Day",
       "Fictional will be closed on the following days: Friday, December 25 – New Year's Day",
       "There will be NO FTA service and the FTA Offices will be CLOSED on Christmas Day – Friday, December 25,…",
+      "There will be NO XYZ service and the XYZ Offices will be CLOSED on Christmas Day – Friday, December 25, 2026. Cheers.",
+      "There will be NO Route 5 service and the FTA Offices will be CLOSED on Christmas Day – Friday, December 25, 2026. Cheers.",
+      "The FTA Offices will be CLOSED on Christmas Day – Friday, December 25, 2026. Cheers.",
+      "There will be NO FTA service and the FTA Offices will be CLOSED on Christmas Day – Thursday, December 24, 2026. Cheers.",
+      "There will be NO FTA service and the FTA Offices will be CLOSED on Christmas Day – Friday, December 25, 2026, until noon. Cheers.",
+      "There will be NO FTA service and the FTA Offices will be CLOSED on Christmas Day – Friday, December 25, 2026.\nDecember 25, 2026\nSunday schedule",
       "Fictional Transit will be closed on December 25 or December 26. Cheers.",
       "Fictional Transit will be closed on December 25. Modified schedules run on Christmas and New Year's Eve.",
       // A board that keeps last year's notice.
@@ -640,6 +651,102 @@ describe("a full closure stated in a notice that can't be split", () => {
     it("stays a warning while a board keeps it long after its days", () => {
       expect(ratings("2027-02-20T17:00:00Z", both)).toEqual(["notice degraded"]);
       expect(ratings("2027-02-20T17:00:00Z", listed)).toEqual(["notice degraded"]);
+    });
+  });
+
+  describe("read from a page", () => {
+    const url = "https://www.example.com/news";
+    const lossRule = (...textPatterns: [string, ...string[]]) => ({
+      match: { sourceField: "closedDaysRead", sourceValue: true, textPatterns },
+      result: { kind: "delay", severity: "degraded" } as const,
+    });
+    const ONE_LOSS =
+      "^(?!.*\\bno service\\b.*\\bno service\\b).*\\bdecember 25th \\| no service\\b";
+    const CARD =
+      '<div class="card"><h2>No Service on Christmas Day or New Year\u2019s Day</h2><p>All Routes</p><p>All Fictional Transit services will not operate on Friday, December 25, 2026, or Friday, January 1, 2027, in observance of Christmas Day and New Year\u2019s Day. Christmas Eve and New Year\u2019s Eve both have regular service hours. Happy Holidays!</p><p>12/25/26 - 1/2/27</p></div>';
+    const LIST =
+      '<div class="card"><h2>Free Fare Schedule for December 2026</h2><p>Get free rides on all fixed-route services for the entire month of December 1\u201331, 2026!</p><p>Note the following holiday service schedule exceptions:</p><ul><li>Thursday, December 24th | Sunday Service Schedule</li><li>Friday, December 25th | No Service</li></ul></div>';
+    const ARTICLE =
+      '<div class="card"><h1>Holiday Service Changes Rider Alert</h1><time>December 1, 2026</time><p>Some FT routes will stop service early on Christmas Eve \u2013 Thursday, December 24, 2026.<br /> There will be NO FT service and the FT Offices will be CLOSED on Christmas Day \u2013 Friday, December 25, 2026.</p><hr><p>There will be NO FT service and the FT Offices will be CLOSED on New Year\u2019s Day \u2013 Friday, January 1, 2027.</p><h3>View the FT Holiday Rider Alert below for the last departure time of each route that is ending service early.</h3><p><a href="/alert.pdf">FT Holiday Rider Alert (English)</a></p></div>';
+    const CARD_RULE = lossRule(
+      "^no service on christmas day or new year['\\u2019]s day all routes all fictional transit services will not operate on [^.]+\\. (?!.*\\b(?:no|not|suspen\\w*)\\b)",
+    );
+
+    const activeOn = async (
+      now: string,
+      card: string,
+      rules: NonNullable<AlertInterpretationConfig["rules"]>,
+    ) => {
+      const snapshot = await Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "fictional",
+          sources: [
+            {
+              type: "web",
+              parser: "notice-blocks",
+              url,
+              language: "en",
+              coverage: "partial",
+              noticeBlocks: { block: ".card" },
+            },
+          ],
+          fetch: (async () =>
+            new Response(`<html><body>${card}</body></html>`, {
+              headers: { "content-type": "text/html" },
+            })) as unknown as typeof fetch,
+          now: () => at(now),
+          timeZone: "America/New_York",
+          manifest: {
+            name: "Fictional Transit",
+            shortName: "FT",
+            modes: ["bus"],
+            alertInterpretation: { ...dated, rules },
+          },
+        }),
+      );
+      return snapshot.alerts
+        .filter(({ lifecycle }) => lifecycle === "active")
+        .map(({ id, severity }) => `${id.split("#date-")[1] ?? "notice"} ${severity}`)
+        .sort();
+    };
+
+    it.each([
+      ["a card", CARD, [CARD_RULE], true],
+      ["a list of exceptions", LIST, [lossRule(ONE_LOSS)], false],
+      [
+        "an article",
+        ARTICLE,
+        [
+          {
+            match: { titleIncludes: ["holiday service changes"] },
+            result: { kind: "delay", severity: "degraded" } as const,
+          },
+        ],
+        true,
+      ],
+    ] as const)("suspends only the closed days of %s", async (_name, card, rules, isJanuary) => {
+      const open = ["notice degraded"];
+      expect(await activeOn("2026-12-22T17:00:00Z", card, rules)).toEqual(open);
+      expect(await activeOn("2026-12-25T17:00:00Z", card, rules)).toEqual([
+        "2026-12-25 severe",
+        ...open,
+      ]);
+      expect(await activeOn("2026-12-26T17:00:00Z", card, rules)).toEqual(open);
+      expect(await activeOn("2027-01-01T17:00:00Z", card, rules)).toEqual([
+        ...(isJanuary ? ["2027-01-01 severe"] : []),
+        ...open,
+      ]);
+    });
+
+    it.each([
+      ["a card", CARD.replace("Happy Holidays!", "Route 5 has no service today."), [CARD_RULE]],
+      [
+        "a list",
+        LIST.replace("</ul>", "</ul><p>Route 5 has no service today.</p>"),
+        [lossRule(ONE_LOSS)],
+      ],
+    ] as const)("keeps %s with a second loss a suspension", async (_name, card, rules) => {
+      expect(await activeOn("2026-12-22T17:00:00Z", card, rules)).toEqual(["notice severe"]);
     });
   });
 

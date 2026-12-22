@@ -165,9 +165,27 @@
       "requestTimeoutMs": 8000,
       "cloudflareMaxCrawlPages": 1,
       "pollIntervalSeconds": 600
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.redrosetransit.com/news-updates/rrta-holiday-service-changes-rider-alert",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": "[id^=\"news_details\"]",
+        "title": ".subpage__title",
+        "body": ".subpage__top__content"
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
     "lineIds": ["6", "8", "10", "11", "14", "16", "17", "18"],
     "rules": [
       {
