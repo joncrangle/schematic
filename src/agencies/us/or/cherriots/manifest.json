@@ -1,6 +1,7 @@
 {
   "id": "cherriots",
   "name": "Cherriots",
+  "shortName": "Cherriots",
   "serviceArea": "Salem and Keizer, Oregon, with regional routes in Marion and Polk counties",
   "brandColor": "#0080BB",
   "locale": "en-US",
