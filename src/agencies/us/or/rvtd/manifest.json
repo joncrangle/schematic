@@ -1,0 +1,152 @@
+{
+  "id": "rvtd",
+  "name": "Rogue Valley Transportation District",
+  "serviceArea": "Medford and Ashland, Oregon",
+  "shortName": "RVTD",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "bounds": [
+    {
+      "minLat": 42.173169,
+      "maxLat": 42.230513,
+      "minLon": -122.756227,
+      "maxLon": -122.667599
+    },
+    {
+      "minLat": 42.23221,
+      "maxLat": 42.292391,
+      "minLon": -122.839867,
+      "maxLon": -122.762187
+    },
+    {
+      "minLat": 42.287107,
+      "maxLat": 42.392608,
+      "minLon": -122.923764,
+      "maxLon": -122.825019
+    },
+    {
+      "minLat": 42.399318,
+      "maxLat": 42.446725,
+      "minLon": -122.860322,
+      "maxLon": -122.814568
+    },
+    {
+      "minLat": 42.309,
+      "maxLat": 42.3265,
+      "minLon": -122.972,
+      "maxLon": -122.923764
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Rogue Valley Transportation District",
+    "url": "https://www.rvtd.org/data-resources/gtfs-files/",
+    "license": "Published by RVTD's developer feed catalog with no stated licence terms. Real-time data is served by its CAD/AVL vendor. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "cityPresets": [
+    {
+      "name": "Front Street Station",
+      "lat": 42.324,
+      "lon": -122.872
+    },
+    {
+      "name": "Ashland Plaza",
+      "lat": 42.197,
+      "lon": -122.715
+    },
+    {
+      "name": "White City",
+      "lat": 42.426,
+      "lon": -122.85
+    }
+  ],
+  "popularSurfaceRoutes": ["10", "60", "40", "4", "24"],
+  "alertInterpretation": {
+    "lineIds": ["4", "10", "21", "24", "30", "40", "60"],
+    "routeNames": {
+      "4": ["Route 4"],
+      "10": ["Route 10"],
+      "21": ["Route 21"],
+      "24": ["Route 24"],
+      "30": ["Route 30"],
+      "40": ["Route 40"],
+      "60": ["Route 60"]
+    },
+    "rules": [
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour", "reroute"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "textIncludes": ["no bus service", "no service"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RVTD GTFS",
+        "url": "https://gtfs.rvtd.cadavl.com/RVTD/GTFS/GTFS_RVTD.zip",
+        "cacheFileName": "rvtd.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsrt.rvtd.cadavl.com/ProfilGtfsRt2_0RSProducer-RVTD/VehiclePosition.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsrt.rvtd.cadavl.com/ProfilGtfsRt2_0RSProducer-RVTD/TripUpdate.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsrt.rvtd.cadavl.com/ProfilGtfsRt2_0RSProducer-RVTD/Alert.pb",
+      "format": "protobuf"
+    },
+    {
+      "type": "rss",
+      "url": "https://www.rvtd.org/alerts/feed/",
+      "expiryPolicy": "feed-presence",
+      "feedCapacity": 10,
+      "descriptionField": "content:encoded",
+      "language": "en"
+    }
+  ]
+}
