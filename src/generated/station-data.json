@@ -12,17 +12,14 @@
       }
     },
     "bart": {
-      "waiting": {
-        "feedHash": "420076a726a270cb99b5b93553a54e80317f77e62c9b98a6e6bb491fe6b4f0d5",
-        "since": "2026-12-22",
-        "runs": 3
-      }
+      "feedHash": "420076a726a270cb99b5b93553a54e80317f77e62c9b98a6e6bb491fe6b4f0d5",
+      "lastServiceDate": "20270110"
     },
     "bata": {
       "waiting": {
         "feedHash": "ae6b811f9446bc8a8b8a44d67fac88063fd0e9003e6bd2764e48bb761c3796ba",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "belleville": {
@@ -31,9 +28,9 @@
     },
     "beloit-transit": {
       "waiting": {
-        "feedHash": "7052d8c2fd2a003aee32d10b70601f4704bbf87ecaf4b30ced07a0223da7db2e",
+        "feedHash": "fad70d09dfdf1b1bb78272f8055b5364769a8d21592c952e9506ee6ff98a65a6",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "brampton": {
@@ -90,14 +87,14 @@
       "waiting": {
         "feedHash": "890ee2629d27bf0bd0f26a7d28b90f2a170d6ff0ba84ce099502705047253c7a",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "citylink-edmond": {
       "waiting": {
-        "feedHash": "4ce81a9eff84fffcb7e65a359547a732ad549c4ad80077c94137a690d5b24098",
+        "feedHash": "a73026740f35515351664e8540349e9abbe862cd47f89ddf0551dde2181ffdbb",
         "since": "2026-12-22",
-        "runs": 2
+        "runs": 3
       }
     },
     "clearwater": {
@@ -114,16 +111,16 @@
     },
     "concho-valley-transit": {
       "waiting": {
-        "feedHash": "8b50bcee964a3ba77513da7f9a17d873de02001fcf863e14ed7d2c61e6c1dec5",
+        "feedHash": "919278c36d6c508366da20eef3b0934a4d595828ae5394cc70d5e730e8945bfa",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "coralville-transit": {
       "waiting": {
         "feedHash": "1a1db3bccab596c12af286ecc00c58d9a0490a6a92c7c9642dd5ae94f79df3cb",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "cornwall": {
@@ -134,7 +131,7 @@
       "waiting": {
         "feedHash": "185d4c87f60b9da094d6245c2f9f0a073f8b8646bddcca6214f26a0b4c1d5da4",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "cowichan-valley": {
@@ -153,7 +150,7 @@
       "waiting": {
         "feedHash": "1275a9b2530be44e2c45dd11e10d3955c09088e9ca5d5e4c11aa1562f67dbc76",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "danville-mass-transit": {
@@ -176,14 +173,14 @@
       "waiting": {
         "feedHash": "a6e198d776d9deab93c2090085dcfe71d379fd67334747ba5074170dc622b920",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "exo": {
       "waiting": {
         "feedHash": "a759987f45b7bb7337726fcb1713fa6d86999768cf6bce0685e15ba9a9b5ceda",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "fort-saskatchewan-transit": {
@@ -230,42 +227,42 @@
       "waiting": {
         "feedHash": "460602b583b56a990104168d159a4d12b4dc3143e830303c0935e92c2cae6eed",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "harford-transit-link": {
       "waiting": {
-        "feedHash": "f81c0c32661807207090e1b022da18993addb359d9a1102eb6e2eab909604764",
+        "feedHash": "e7eee9d7a4d2589f6452250fab8788280bee9ea5bc90aa489f12b9cb4c1723ac",
         "since": "2026-12-22",
-        "runs": 2
+        "runs": 3
       }
     },
     "harrisonburg-transit": {
       "waiting": {
         "feedHash": "af06063145ac34025625e223c1b28d826bda46da4eeffd92df5011c6890890ac",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "iowa-city-transit": {
       "waiting": {
         "feedHash": "9d874b42434b7524c834215df9b3b76eb1cc8b20e5d386aa5cc5b36547bf4c13",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "kamloops": {
       "waiting": {
-        "feedHash": "0828fa989d3b0d16ababf49e6252696586d82b28120cb4d6971d3038cf320e7e",
+        "feedHash": "42f5e95d616a922fe06a01826b2229f259cfef635c788bdfa133a1d400c7cd62",
         "since": "2026-12-22",
-        "runs": 4
+        "runs": 5
       }
     },
     "kelowna": {
       "waiting": {
-        "feedHash": "e6b3fd3a02d71a5c1622e9a0077feb86931fbc3bac3e8ba98de737f652fd72ee",
+        "feedHash": "e58821d45286ebe0ba0e26b21e2272e8ce4490f7cc5b4bcf18cc375a4804858f",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "kingston": {
@@ -277,17 +274,14 @@
       "lastServiceDate": "20270626"
     },
     "lafayette-transit": {
-      "waiting": {
-        "feedHash": "e1e26cece8818c5d4bddc8b1fe8b790ab1f6431ec77d8fe513c67178c7e69ea0",
-        "since": "2026-12-22",
-        "runs": 3
-      }
+      "feedHash": "e1e26cece8818c5d4bddc8b1fe8b790ab1f6431ec77d8fe513c67178c7e69ea0",
+      "lastServiceDate": "20991231"
     },
     "las-cruces-roadrunner": {
       "waiting": {
-        "feedHash": "d981061b2a4adb9cd2df4ab2ecdacb2a98a422f55947f807194051f0d9388180",
+        "feedHash": "d509b25dfab05d02380617f663e2d05ee2a40bcac3c49d4c2b24bcf301586be0",
         "since": "2026-12-22",
-        "runs": 2
+        "runs": 3
       }
     },
     "lethbridge": {
@@ -310,7 +304,7 @@
       "waiting": {
         "feedHash": "c7cd5e296fde9bdf86508daad59c4eaa059f9aa9856c0f8531d5f20b628c414b",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "mckinney-avenue-streetcar": {
@@ -349,28 +343,28 @@
       "waiting": {
         "feedHash": "01368a06073981622ad49cbcde9cba19498519aaf0edc03384b8c964d40210a8",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "nanaimo": {
       "waiting": {
-        "feedHash": "f601a19f31a440d574c166cb1a3a330fce3bc8309ada8e76f374c5a4a7c4dcce",
+        "feedHash": "165c102c5cb5973a98f7eccd37975d8ffdcfeea45abf0d1f0b8b4560f771ed11",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "north-okanagan": {
       "waiting": {
         "feedHash": "1d45d9276dc6eb7430d929205786014887b03cef40d6134ec5e5312d47e4ba77",
         "since": "2026-12-22",
-        "runs": 4
+        "runs": 5
       }
     },
     "oc-transpo": {
       "waiting": {
         "feedHash": "ceb7b36ccbca2e916f12e946e7e2179bb8e30c65911f14281d4ba1c5175e11bd",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "ontario-northland": {
@@ -387,16 +381,16 @@
     },
     "ozark-regional-transit": {
       "waiting": {
-        "feedHash": "86d818b40bdf3f4c130234b9f63bf4eb6a7eef53e849216a84db39a95b7b7233",
+        "feedHash": "3c0f334ea572049c8a9a6ac5d71d2f4979ccb0b1d1b97a240237f76dfd9f7212",
         "since": "2026-12-22",
-        "runs": 2
+        "runs": 3
       }
     },
     "parta": {
       "waiting": {
-        "feedHash": "60faba5dd1a5106da0aeee5c301ae20cae755c8f8a972dfccaa7f2a0fc519c98",
+        "feedHash": "a9a97f17701e0896b89cfdd0a85199cb6989901d92e7dd1b62417473e3dd7715",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "pasadena-transit": {
@@ -415,7 +409,7 @@
       "waiting": {
         "feedHash": "89a395f958259b25e2f5e53446f7e1690b1b1f37a661f652c21a3da2638264d5",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "plumobile": {
@@ -488,14 +482,14 @@
       "waiting": {
         "feedHash": "9b6fd2a439113d2be992c8fa0feef6839478c238c2ea65b88fad4f02c731a0fa",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "saguenay": {
       "waiting": {
-        "feedHash": "fa653b5cbb8bdeb88ac74b36465a31ce9c2d65f18f500cd32d789ae199e43a7e",
+        "feedHash": "f5d2bee7369e9d8d426d361eb8aaf224f0e730ca1c671af0d2c01fa7ce221d88",
         "since": "2026-12-22",
-        "runs": 4
+        "runs": 5
       }
     },
     "saint-jean-sur-richelieu": {
@@ -510,7 +504,7 @@
       "waiting": {
         "feedHash": "206b8a95f2e5ea8c7e7d6a1ab1e2c6bf42b7c6d6a7b2a7c5ac2a9555dcd70091",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "sarnia": {
@@ -541,9 +535,9 @@
     },
     "south-bend-transpo": {
       "waiting": {
-        "feedHash": "c81d9141409b0e2ea7f2f005da3a11b6338360f84a13c95ff7216e7ad0bdfe54",
+        "feedHash": "1c128fef05e0e4c2a617d25dcd5916408dd5c87ee2b8acb4f60a946d16677339",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "south-okanagan-similkameen": {
@@ -583,16 +577,16 @@
     },
     "stl": {
       "waiting": {
-        "feedHash": "ce865a4bcf623a90ccd4a762b2a1329c4abf3b98d385ed9c00094c186ca576e7",
+        "feedHash": "f1a9e92d10bac9614656336fa921da0c5af3d129ac7a2b858fe9168d21a9aa3f",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "stm": {
       "waiting": {
         "feedHash": "89485f1bcab9b823a85a9ba3cbed000ae874d02cbb8390a9e75da5ad83e9d0f6",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "sto": {
@@ -642,21 +636,18 @@
       "waiting": {
         "feedHash": "a8a554a8deda5ea891226a193e6f896bec4969cbaa2917bd18f9cd2d80d13714",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "ucla-bruinbus": {
-      "waiting": {
-        "feedHash": "514280dd31f6d66fb50645b161558a081927e2e10719a3a9036e09935eba4331",
-        "since": "2026-12-22",
-        "runs": 3
-      }
+      "feedHash": "7cc5164f9e154bfa0ec4c0464145132483b405fdb7da0eb2d1552ef05d4e8279",
+      "lastServiceDate": "20270921"
     },
     "victoria": {
       "waiting": {
-        "feedHash": "adcccf1ae41934f892035ff21f52eeb32b6d05663b7956bc3144449cdfa5ef93",
+        "feedHash": "888491ff4b29abc619a3f64aa0aa3225bda44e2d331425e43806f899483f7b7d",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "vre": {
@@ -667,7 +658,7 @@
       "waiting": {
         "feedHash": "416639df0379dff563673835383e1cf3032d5d8dc11192a866ab486492c39ae6",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     },
     "west-coast": {
@@ -702,14 +693,14 @@
       "waiting": {
         "feedHash": "1c2f06a07e4f5c13398f8d0306be33ee4d14e73249b9aa8f1e7cf3e263d35b47",
         "since": "2026-12-22",
-        "runs": 4
+        "runs": 5
       }
     },
     "yrt": {
       "waiting": {
         "feedHash": "d2c9455ac620e851f2a407109286122c21fb911920950f78a752b5c5f0998c4f",
         "since": "2026-12-22",
-        "runs": 3
+        "runs": 4
       }
     }
   }

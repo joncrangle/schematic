@@ -273,8 +273,8 @@
       "id": "acfa886f-809a-4eb0-8fab-31683dbdcb99",
       "schematicId": "molecular-science",
       "name": "Molecular Science",
-      "lat": 34.067942,
-      "lon": -118.440483,
+      "lat": 34.0680103225341,
+      "lon": -118.440523233135,
       "lines": ["U1", "U5"],
       "platformIds": ["acfa886f-809a-4eb0-8fab-31683dbdcb99"],
       "departureRouteIds": ["c4db64b5-a472-4c40-8772-5f5e7baab846"]
