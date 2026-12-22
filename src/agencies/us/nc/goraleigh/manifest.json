@@ -1,0 +1,767 @@
+{
+  "id": "goraleigh",
+  "name": "GoRaleigh",
+  "shortName": "GoRaleigh",
+  "serviceArea": "Raleigh, North Carolina",
+  "brandColor": "#D92A1C",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 35.64891,
+      "maxLat": 35.64951,
+      "minLon": -78.70623,
+      "maxLon": -78.70563
+    },
+    {
+      "minLat": 35.685798,
+      "maxLat": 35.697896,
+      "minLon": -78.61739,
+      "maxLon": -78.602955
+    },
+    {
+      "minLat": 35.685972,
+      "maxLat": 35.698129,
+      "minLon": -78.600092,
+      "maxLon": -78.579872
+    },
+    {
+      "minLat": 35.681033,
+      "maxLat": 35.688691,
+      "minLon": -78.577464,
+      "maxLon": -78.571701
+    },
+    {
+      "minLat": 35.71746,
+      "maxLat": 35.71806,
+      "minLon": -78.659859,
+      "maxLon": -78.659259
+    },
+    {
+      "minLat": 35.704928,
+      "maxLat": 35.716993,
+      "minLon": -78.625012,
+      "maxLon": -78.620109
+    },
+    {
+      "minLat": 35.702611,
+      "maxLat": 35.711507,
+      "minLon": -78.61893,
+      "maxLon": -78.60202
+    },
+    {
+      "minLat": 35.700927,
+      "maxLat": 35.704024,
+      "minLon": -78.591368,
+      "maxLon": -78.588187
+    },
+    {
+      "minLat": 35.721954,
+      "maxLat": 35.722554,
+      "minLon": -78.662928,
+      "maxLon": -78.662328
+    },
+    {
+      "minLat": 35.724383,
+      "maxLat": 35.736246,
+      "minLon": -78.659254,
+      "maxLon": -78.639796
+    },
+    {
+      "minLat": 35.720682,
+      "maxLat": 35.740218,
+      "minLon": -78.629955,
+      "maxLon": -78.623824
+    },
+    {
+      "minLat": 35.738371,
+      "maxLat": 35.73929,
+      "minLon": -78.614649,
+      "maxLon": -78.612213
+    },
+    {
+      "minLat": 35.733166,
+      "maxLat": 35.736475,
+      "minLon": -78.564646,
+      "maxLon": -78.560161
+    },
+    {
+      "minLat": 35.72333,
+      "maxLat": 35.737443,
+      "minLon": -78.560154,
+      "maxLon": -78.546678
+    },
+    {
+      "minLat": 35.742888,
+      "maxLat": 35.75797,
+      "minLon": -78.70019,
+      "maxLon": -78.680159
+    },
+    {
+      "minLat": 35.74365,
+      "maxLat": 35.752514,
+      "minLon": -78.679682,
+      "maxLon": -78.65992
+    },
+    {
+      "minLat": 35.742679,
+      "maxLat": 35.75994,
+      "minLon": -78.659688,
+      "maxLon": -78.642323
+    },
+    {
+      "minLat": 35.739756,
+      "maxLat": 35.759403,
+      "minLon": -78.639849,
+      "maxLon": -78.620223
+    },
+    {
+      "minLat": 35.73993,
+      "maxLat": 35.75544,
+      "minLon": -78.61977,
+      "maxLon": -78.601689
+    },
+    {
+      "minLat": 35.744006,
+      "maxLat": 35.747945,
+      "minLon": -78.598885,
+      "maxLon": -78.579985
+    },
+    {
+      "minLat": 35.742301,
+      "maxLat": 35.744216,
+      "minLon": -78.580072,
+      "maxLon": -78.575986
+    },
+    {
+      "minLat": 35.74035,
+      "maxLat": 35.75863,
+      "minLon": -78.54809,
+      "maxLon": -78.5422
+    },
+    {
+      "minLat": 35.744576,
+      "maxLat": 35.755844,
+      "minLon": -78.539352,
+      "maxLon": -78.53495
+    },
+    {
+      "minLat": 35.769336,
+      "maxLat": 35.780155,
+      "minLon": -78.732987,
+      "maxLon": -78.720641
+    },
+    {
+      "minLat": 35.766444,
+      "maxLat": 35.778714,
+      "minLon": -78.719909,
+      "maxLon": -78.700734
+    },
+    {
+      "minLat": 35.761946,
+      "maxLat": 35.780039,
+      "minLon": -78.698678,
+      "maxLon": -78.680146
+    },
+    {
+      "minLat": 35.776589,
+      "maxLat": 35.779884,
+      "minLon": -78.679049,
+      "maxLon": -78.661936
+    },
+    {
+      "minLat": 35.760275,
+      "maxLat": 35.777159,
+      "minLon": -78.659855,
+      "maxLon": -78.639877
+    },
+    {
+      "minLat": 35.777259,
+      "maxLat": 35.780255,
+      "minLon": -78.659855,
+      "maxLon": -78.639877
+    },
+    {
+      "minLat": 35.75999,
+      "maxLat": 35.78029,
+      "minLon": -78.640274,
+      "maxLon": -78.620604
+    },
+    {
+      "minLat": 35.76075,
+      "maxLat": 35.7802,
+      "minLon": -78.620137,
+      "maxLon": -78.60005
+    },
+    {
+      "minLat": 35.76263,
+      "maxLat": 35.78021,
+      "minLon": -78.59986,
+      "maxLon": -78.579795
+    },
+    {
+      "minLat": 35.766368,
+      "maxLat": 35.77553,
+      "minLon": -78.57788,
+      "maxLon": -78.5598
+    },
+    {
+      "minLat": 35.7603,
+      "maxLat": 35.77067,
+      "minLon": -78.559831,
+      "maxLon": -78.55181
+    },
+    {
+      "minLat": 35.78138,
+      "maxLat": 35.798233,
+      "minLon": -78.727612,
+      "maxLon": -78.720393
+    },
+    {
+      "minLat": 35.781488,
+      "maxLat": 35.79917,
+      "minLon": -78.71817,
+      "maxLon": -78.701097
+    },
+    {
+      "minLat": 35.781575,
+      "maxLat": 35.795267,
+      "minLon": -78.699906,
+      "maxLon": -78.681854
+    },
+    {
+      "minLat": 35.779773,
+      "maxLat": 35.800138,
+      "minLon": -78.679669,
+      "maxLon": -78.660127
+    },
+    {
+      "minLat": 35.780165,
+      "maxLat": 35.798938,
+      "minLon": -78.66021,
+      "maxLon": -78.639778
+    },
+    {
+      "minLat": 35.779719,
+      "maxLat": 35.79652,
+      "minLon": -78.640275,
+      "maxLon": -78.619718
+    },
+    {
+      "minLat": 35.779705,
+      "maxLat": 35.797372,
+      "minLon": -78.619772,
+      "maxLon": -78.60029
+    },
+    {
+      "minLat": 35.779937,
+      "maxLat": 35.799337,
+      "minLon": -78.599264,
+      "maxLon": -78.580452
+    },
+    {
+      "minLat": 35.780928,
+      "maxLat": 35.797168,
+      "minLon": -78.577499,
+      "maxLon": -78.56012
+    },
+    {
+      "minLat": 35.797268,
+      "maxLat": 35.80006,
+      "minLon": -78.577499,
+      "maxLon": -78.56012
+    },
+    {
+      "minLat": 35.792623,
+      "maxLat": 35.796926,
+      "minLon": -78.554559,
+      "maxLon": -78.546912
+    },
+    {
+      "minLat": 35.795088,
+      "maxLat": 35.796925,
+      "minLon": -78.529123,
+      "maxLon": -78.520985
+    },
+    {
+      "minLat": 35.794858,
+      "maxLat": 35.797842,
+      "minLon": -78.519325,
+      "maxLon": -78.503037
+    },
+    {
+      "minLat": 35.789378,
+      "maxLat": 35.799435,
+      "minLon": -78.496897,
+      "maxLon": -78.480387
+    },
+    {
+      "minLat": 35.79598,
+      "maxLat": 35.799772,
+      "minLon": -78.47586,
+      "maxLon": -78.472675
+    },
+    {
+      "minLat": 35.800411,
+      "maxLat": 35.820027,
+      "minLon": -78.707817,
+      "maxLon": -78.700723
+    },
+    {
+      "minLat": 35.80072,
+      "maxLat": 35.816117,
+      "minLon": -78.699894,
+      "maxLon": -78.68223
+    },
+    {
+      "minLat": 35.816298,
+      "maxLat": 35.816924,
+      "minLon": -78.661112,
+      "maxLon": -78.659883
+    },
+    {
+      "minLat": 35.799913,
+      "maxLat": 35.81819,
+      "minLon": -78.660219,
+      "maxLon": -78.641184
+    },
+    {
+      "minLat": 35.799877,
+      "maxLat": 35.819735,
+      "minLon": -78.639191,
+      "maxLon": -78.61973
+    },
+    {
+      "minLat": 35.8004,
+      "maxLat": 35.805941,
+      "minLon": -78.620185,
+      "maxLon": -78.60148
+    },
+    {
+      "minLat": 35.806041,
+      "maxLat": 35.817391,
+      "minLon": -78.620185,
+      "maxLon": -78.60148
+    },
+    {
+      "minLat": 35.801097,
+      "maxLat": 35.818987,
+      "minLon": -78.599992,
+      "maxLon": -78.580275
+    },
+    {
+      "minLat": 35.79987,
+      "maxLat": 35.818642,
+      "minLon": -78.578732,
+      "maxLon": -78.561239
+    },
+    {
+      "minLat": 35.801334,
+      "maxLat": 35.805383,
+      "minLon": -78.47071,
+      "maxLon": -78.465765
+    },
+    {
+      "minLat": 35.806128,
+      "maxLat": 35.806728,
+      "minLon": -78.417527,
+      "maxLon": -78.416927
+    },
+    {
+      "minLat": 35.820596,
+      "maxLat": 35.831589,
+      "minLon": -78.706514,
+      "maxLon": -78.699971
+    },
+    {
+      "minLat": 35.823308,
+      "maxLat": 35.839472,
+      "minLon": -78.70013,
+      "maxLon": -78.679806
+    },
+    {
+      "minLat": 35.82019,
+      "maxLat": 35.838368,
+      "minLon": -78.678378,
+      "maxLon": -78.663435
+    },
+    {
+      "minLat": 35.821749,
+      "maxLat": 35.84017,
+      "minLon": -78.65152,
+      "maxLon": -78.641369
+    },
+    {
+      "minLat": 35.820987,
+      "maxLat": 35.838573,
+      "minLon": -78.639206,
+      "maxLon": -78.619788
+    },
+    {
+      "minLat": 35.823348,
+      "maxLat": 35.839442,
+      "minLon": -78.619451,
+      "maxLon": -78.60185
+    },
+    {
+      "minLat": 35.82018,
+      "maxLat": 35.839231,
+      "minLon": -78.60019,
+      "maxLon": -78.58074
+    },
+    {
+      "minLat": 35.82068,
+      "maxLat": 35.8321,
+      "minLon": -78.579792,
+      "maxLon": -78.569025
+    },
+    {
+      "minLat": 35.852531,
+      "maxLat": 35.859879,
+      "minLon": -78.713051,
+      "maxLon": -78.700098
+    },
+    {
+      "minLat": 35.840703,
+      "maxLat": 35.858536,
+      "minLon": -78.698714,
+      "maxLon": -78.679732
+    },
+    {
+      "minLat": 35.841735,
+      "maxLat": 35.85791,
+      "minLon": -78.674816,
+      "maxLon": -78.66545
+    },
+    {
+      "minLat": 35.84143,
+      "maxLat": 35.85699,
+      "minLon": -78.65632,
+      "maxLon": -78.63981
+    },
+    {
+      "minLat": 35.851255,
+      "maxLat": 35.85958,
+      "minLon": -78.63972,
+      "maxLon": -78.624935
+    },
+    {
+      "minLat": 35.840929,
+      "maxLat": 35.859903,
+      "minLon": -78.620242,
+      "maxLon": -78.601825
+    },
+    {
+      "minLat": 35.841651,
+      "maxLat": 35.8559,
+      "minLon": -78.59975,
+      "maxLon": -78.579813
+    },
+    {
+      "minLat": 35.8428,
+      "maxLat": 35.85564,
+      "minLon": -78.58012,
+      "maxLon": -78.574197
+    },
+    {
+      "minLat": 35.859702,
+      "maxLat": 35.872528,
+      "minLon": -78.719343,
+      "maxLon": -78.712321
+    },
+    {
+      "minLat": 35.862524,
+      "maxLat": 35.865999,
+      "minLon": -78.68123,
+      "maxLon": -78.680012
+    },
+    {
+      "minLat": 35.86987,
+      "maxLat": 35.878581,
+      "minLon": -78.68005,
+      "maxLon": -78.678404
+    },
+    {
+      "minLat": 35.87119,
+      "maxLat": 35.87904,
+      "minLon": -78.64625,
+      "maxLon": -78.64109
+    },
+    {
+      "minLat": 35.861402,
+      "maxLat": 35.87747,
+      "minLon": -78.63895,
+      "maxLon": -78.620277
+    },
+    {
+      "minLat": 35.86074,
+      "maxLat": 35.86933,
+      "minLon": -78.62028,
+      "maxLon": -78.600497
+    },
+    {
+      "minLat": 35.860442,
+      "maxLat": 35.870369,
+      "minLon": -78.600211,
+      "maxLon": -78.581297
+    },
+    {
+      "minLat": 35.863139,
+      "maxLat": 35.868872,
+      "minLon": -78.576937,
+      "maxLon": -78.560159
+    },
+    {
+      "minLat": 35.867025,
+      "maxLat": 35.879231,
+      "minLon": -78.56012,
+      "maxLon": -78.5405
+    },
+    {
+      "minLat": 35.882069,
+      "maxLat": 35.88827,
+      "minLon": -78.747265,
+      "maxLon": -78.740439
+    },
+    {
+      "minLat": 35.884395,
+      "maxLat": 35.88736,
+      "minLon": -78.737623,
+      "maxLon": -78.736392
+    },
+    {
+      "minLat": 35.89318,
+      "maxLat": 35.900092,
+      "minLon": -78.682,
+      "maxLon": -78.679911
+    },
+    {
+      "minLat": 35.882289,
+      "maxLat": 35.89218,
+      "minLon": -78.68023,
+      "maxLon": -78.678685
+    },
+    {
+      "minLat": 35.88129,
+      "maxLat": 35.89862,
+      "minLon": -78.65098,
+      "maxLon": -78.64574
+    },
+    {
+      "minLat": 35.88056,
+      "maxLat": 35.89584,
+      "minLon": -78.62796,
+      "maxLon": -78.6204
+    },
+    {
+      "minLat": 35.893518,
+      "maxLat": 35.897876,
+      "minLon": -78.570904,
+      "maxLon": -78.561212
+    },
+    {
+      "minLat": 35.881727,
+      "maxLat": 35.892275,
+      "minLon": -78.558473,
+      "maxLon": -78.549373
+    },
+    {
+      "minLat": 35.905187,
+      "maxLat": 35.91428,
+      "minLon": -78.785875,
+      "maxLon": -78.780243
+    },
+    {
+      "minLat": 35.905768,
+      "maxLat": 35.913628,
+      "minLon": -78.778628,
+      "maxLon": -78.776734
+    },
+    {
+      "minLat": 35.900382,
+      "maxLat": 35.900982,
+      "minLon": -78.65157,
+      "maxLon": -78.65097
+    },
+    {
+      "minLat": 35.902045,
+      "maxLat": 35.916737,
+      "minLon": -78.5997,
+      "maxLon": -78.581447
+    },
+    {
+      "minLat": 35.90008,
+      "maxLat": 35.901429,
+      "minLon": -78.579236,
+      "maxLon": -78.577324
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "GoRaleigh Station",
+      "lat": 35.7775,
+      "lon": -78.6372
+    },
+    {
+      "name": "Crabtree Valley Mall",
+      "lat": 35.8381,
+      "lon": -78.6781
+    },
+    {
+      "name": "Triangle Town Center",
+      "lat": 35.8637,
+      "lon": -78.5766
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "7", "5", "15", "6"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "GoRaleigh / City of Raleigh Transportation; live data via GoRaleighLive",
+    "url": "https://goraleigh.org/",
+    "license": "Published by GoRaleigh and its GoRaleighLive service. No explicit terms for reuse of the GTFS or real-time feeds were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "GoRaleigh GTFS",
+        "url": "https://goraleigh.org/gr_gtfs",
+        "cacheFileName": "goraleigh-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#D92A1C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www.goraleighlive.org/gtfsrt/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://www.goraleighlive.org/gtfsrt/trips",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www.goraleighlive.org/gtfsrt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "4", "6", "9", "11", "15"],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "titleIncludes": ["all service alerts"],
+          "textIncludes": ["for a complete list of active service alerts"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
