@@ -2280,6 +2280,17 @@
       },
       "tripBuckets": 1
     },
+    "rider-transit": {
+      "sourceHash": "4e16d1c86dd543ac48425210787fdfc284a5af66ad30a06791847827b5ef2299",
+      "generation": "0b4ae06dcfbed7c6b00d76975f2e0a53f8d8782c03eda77e9dac3e696f9b22be",
+      "trips": {
+        "0": {
+          "hash": "6ec7ae581888524e37eeb60d6cbc73bb5494ea83bde69745995de7ab3b70a07e",
+          "bytes": 4622
+        }
+      },
+      "tripBuckets": 1
+    },
     "roam": {
       "sourceHash": "6324adf11d0d53e375a181122ec40a1e489d4bd169bf7670251de48656b92128",
       "generation": "25e1cf3c8de9f2de34c22c73e6df6fccac465902e5e542e46c97489417722d57",

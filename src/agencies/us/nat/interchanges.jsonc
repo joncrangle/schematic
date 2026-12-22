@@ -3348,6 +3348,26 @@
     }
   },
   {
+    "id": "amtrak-rider-transit-kannapolis",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Kannapolis",
+        "feedStopIds": [
+          "KAN"
+        ]
+      },
+      {
+        "agencyId": "rider-transit",
+        "stationName": "Kannapolis Train Station",
+        "stationId": "kannapolis-train-station",
+        "feedStopIds": [
+          "10727875"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-santa-clarita-transit-burbank",
     "endpoints": [
       {
