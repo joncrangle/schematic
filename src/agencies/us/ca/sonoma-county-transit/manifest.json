@@ -1,0 +1,145 @@
+{
+  "id": "sonoma-county-transit",
+  "name": "Sonoma County Transit",
+  "shortName": "SCT",
+  "serviceArea": "Sonoma County, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "bounds": [
+    {
+      "minLat": 38.36,
+      "maxLat": 38.52,
+      "minLon": -122.8,
+      "maxLon": -122.6
+    },
+    {
+      "minLat": 38.22,
+      "maxLat": 38.36,
+      "minLon": -122.8,
+      "maxLon": -122.56
+    },
+    {
+      "minLat": 38.52,
+      "maxLat": 38.82,
+      "minLon": -123.06,
+      "maxLon": -122.76
+    },
+    {
+      "minLat": 38.36,
+      "maxLat": 38.52,
+      "minLon": -123.06,
+      "maxLon": -122.8
+    },
+    {
+      "minLat": 38.22,
+      "maxLat": 38.44,
+      "minLon": -122.56,
+      "maxLon": -122.43
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Sonoma County Transit and GMV Syncromatics",
+    "url": "https://sctransit.com/",
+    "license": "Schedule and live data published by Sonoma County Transit through GMV Syncromatics. No separate open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "cityPresets": [
+    {
+      "name": "Santa Rosa Transit Mall",
+      "lat": 38.4388,
+      "lon": -122.713
+    },
+    {
+      "name": "Petaluma Transit Mall",
+      "lat": 38.2367,
+      "lon": -122.636
+    },
+    {
+      "name": "Sonoma Plaza",
+      "lat": 38.2922,
+      "lon": -122.458
+    }
+  ],
+  "popularSurfaceRoutes": ["20", "30", "44", "48", "60", "10"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Sonoma County Transit GTFS",
+        "url": "https://ridesctransit.com/gtfs",
+        "cacheFileName": "sonoma-county-transit.zip"
+      }
+    ],
+    "defaultColor": "#007363",
+    "defaultTextColor": "#FFFFFF",
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ridesctransit.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ridesctransit.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "stopSequenceZero": "published",
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ridesctransit.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "10",
+      "10T",
+      "12",
+      "12T",
+      "14",
+      "20",
+      "20X",
+      "24",
+      "26",
+      "28",
+      "30",
+      "30X",
+      "32",
+      "34",
+      "36",
+      "40x",
+      "42",
+      "44",
+      "48",
+      "48X",
+      "60",
+      "60X",
+      "62",
+      "66",
+      "67",
+      "68"
+    ]
+  }
+}
