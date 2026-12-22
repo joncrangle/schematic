@@ -26,6 +26,42 @@
   ],
   "hubs": [
     {
+      "id": "amtrak-flixbus-us-whatcom-transit-bellingham",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationId": "bellingham", "stationName": "Bellingham" },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Bellingham Bus Stop",
+          "feedStopIds": ["c6d122e1-3271-4f53-8f5e-530ad2db90cf"]
+        },
+        {
+          "agencyId": "whatcom-transit",
+          "stationId": "fairhaven",
+          "stationName": "Fairhaven Transportation Center"
+        }
+      ]
+    },
+    {
+      "id": "amtrak-flixbus-us-whatcom-transit-mountvernon",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Mount Vernon Amtrak Station",
+          "feedStopIds": ["MVW"]
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Mount Vernon Bus Stop",
+          "feedStopIds": ["466b3cb7-9b43-4934-bf4b-61a5099a91eb"]
+        },
+        {
+          "agencyId": "whatcom-transit",
+          "stationId": "skagit-station",
+          "stationName": "Skagit Station"
+        }
+      ]
+    },
+    {
       "id": "amtrak-flixbus-us-eugene",
       "endpoints": [
         { "agencyId": "amtrak", "stationId": "eugene", "stationName": "Eugene" },

@@ -2811,6 +2811,62 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-whatcom-transit-bellingham",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Bellingham",
+        "stationId": "bellingham"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Bellingham Bus Stop",
+        "feedStopIds": [
+          "c6d122e1-3271-4f53-8f5e-530ad2db90cf"
+        ]
+      },
+      {
+        "agencyId": "whatcom-transit",
+        "stationName": "Fairhaven Transportation Center",
+        "stationId": "fairhaven"
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": 49.65,
+        "dy": 0
+      },
+      "whatcom-transit": {
+        "dx": -63.2,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "amtrak-flixbus-us-whatcom-transit-mountvernon",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Mount Vernon Amtrak Station",
+        "feedStopIds": [
+          "MVW"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Mount Vernon Bus Stop",
+        "feedStopIds": [
+          "466b3cb7-9b43-4934-bf4b-61a5099a91eb"
+        ]
+      },
+      {
+        "agencyId": "whatcom-transit",
+        "stationName": "Skagit Station",
+        "stationId": "skagit-station"
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-wilson",
     "endpoints": [
       {
@@ -5751,6 +5807,23 @@
           "LAF5AEN",
           "LAF5AWN"
         ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-whatcom-transit-lincolncreekparkride",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Bellingham (WWU - Lincoln Creek Park & Ride)",
+        "feedStopIds": [
+          "09442cbb-6d1a-462a-a88c-1ba6129e8c9f"
+        ]
+      },
+      {
+        "agencyId": "whatcom-transit",
+        "stationName": "Lincoln Creek Park & Ride",
+        "stationId": "lincoln-creek"
       }
     ]
   },

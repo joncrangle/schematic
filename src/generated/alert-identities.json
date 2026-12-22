@@ -3601,6 +3601,17 @@
       },
       "tripBuckets": 1
     },
+    "whatcom-transit": {
+      "sourceHash": "1be6a789233ab6027623d0e8f87ae31b989cfbc83b366946fc9e86fcba063475",
+      "generation": "674b1721650d89a01892dab1911ade9beccaea10b0667d6e476c7e23467776b5",
+      "trips": {
+        "0": {
+          "hash": "35f385690eb49871e6a9dc73c3fcc42c826d4147acd994c5585a9c47ad143c06",
+          "bytes": 37424
+        }
+      },
+      "tripBuckets": 1
+    },
     "whistler": {
       "sourceHash": "ed9f1eb14760cfff9a28b879b8e954523762582fdd84d8348c147759269083f3",
       "generation": "16b0e4e3b7b6cd8617127af40c52dd814f65149e378128742c1807daf4d6992a",

@@ -285,6 +285,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit West Coast | [BC Transit West Coast](<https://www.bctransit.com/west-coast/>) | BC Transit Open Data Terms of Use |
 | West Hollywood Cityline | [Cityline (City of West Hollywood), data via TripShot](<https://www.weho.org/city-government/city-departments/public-works/transportation-mobility/public-transportation-transit-services/cityline-commuter-and-local>) | No licence or reuse terms were found for these keyless feeds. |
 | BC Transit West Kootenay | [BC Transit West Kootenay](<https://www.bctransit.com/west-kootenay/>) | BC Transit Open Data Terms of Use |
+| Whatcom Transportation Authority | [WTA Transit Data, Whatcom Transportation Authority](<https://transitdata.ridewta.com/gtfs/>) | Published by Whatcom Transportation Authority. No explicit licence or reuse terms were found. |
 | BC Transit Whistler | [BC Transit Whistler](<https://www.bctransit.com/whistler/>) | BC Transit Open Data Terms of Use |
 | Whitecourt Transit | [Town of Whitecourt / Whitecourt Transit / TransLoc](<https://www.whitecourt.ca/live/town-services/whitecourt-transit>) | No explicit reuse terms were found for the operator-published GTFS and TransLoc feeds. |
 | Whitehorse Transit | [Whitehorse Transit / City of Whitehorse / TransLoc](<https://www.whitehorse.ca/transit-apps/>) | No explicit reuse terms were found for the published GTFS and TransLoc feeds. |
