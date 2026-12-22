@@ -789,6 +789,25 @@
         "bytes": 983
       }
     },
+    "godurham": {
+      "sourceHash": "6c86f9307a855d5022bfa1f0018b75067c3cce70dca07447c758a4b384ed76b0",
+      "generation": "61db53c1833f9e854ea8144cfe30424cbd44ebf0b6c5c28685f6b329f7027133",
+      "scope": {
+        "hash": "1ce03b9785cf8f3227b6d92e3f937994b23e352d7e7bca53f5724faba900cb7d",
+        "bytes": 13860
+      },
+      "trips": {
+        "0": {
+          "hash": "e157fe52cab8ca296100e62f5a371ad9f37a684972482a9d5b67c0e558933cd3",
+          "bytes": 46447
+        },
+        "1": {
+          "hash": "02819fc42a2a3d37d8616223b624b484c8ecd10cb0520ebf68a567b7007a0560",
+          "bytes": 47477
+        }
+      },
+      "tripBuckets": 2
+    },
     "golden-empire-transit": {
       "sourceHash": "a1db29f139a14dfb0f6e6518abb260c2ba70b79b7945ba90fa60d844d8a4e384",
       "generation": "315b587a02621ab8f84120d3c1c289815e05708a5e72e2701f291f64af0e770d",

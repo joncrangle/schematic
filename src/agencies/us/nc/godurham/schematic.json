@@ -1,0 +1,691 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 Guess Rd / Horton Rd",
+      "color": "#ed5328",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 300
+        },
+        {
+          "x": 660,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 E Main / Angier / Brier Creek",
+      "color": "#0047ba",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 1120,
+          "y": 600
+        },
+        {
+          "x": 1240,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Holloway St / Glenview",
+      "color": "#4aa237",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 1080,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 N Roxboro / Milton Rd",
+      "color": "#8743bf",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Fayetteville St / Southpoint",
+      "color": "#862633",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 460,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10 Chapel Hill Rd / New Hope",
+      "color": "#f08bc5",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "11 W Main / Hillsborough",
+      "color": "#7C83D6",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 300,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 E Main / NCCU / Falls Pointe",
+      "color": "#00a2e8",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 940
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "durham-station",
+      "name": "Durham Station",
+      "x": 800,
+      "y": 600,
+      "lines": ["1", "2", "3", "4", "5", "10", "11", "12"],
+      "label": {
+        "x": 840,
+        "y": 578,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "club-clarendon",
+      "name": "W Club Blvd & Clarendon",
+      "x": 760,
+      "y": 400,
+      "lines": ["1"],
+      "label": {
+        "x": 734,
+        "y": 406,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "horton-guess",
+      "name": "Horton Rd & Guess Rd",
+      "x": 660,
+      "y": 200,
+      "lines": ["1"],
+      "label": {
+        "x": 660,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "duke-carver",
+      "name": "Duke St & Carver St",
+      "x": 800,
+      "y": 400,
+      "lines": ["4"],
+      "label": {
+        "x": 826,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tom-wilkinson",
+      "name": "Tom Wilkinson Rd",
+      "x": 800,
+      "y": 200,
+      "lines": ["4"],
+      "label": {
+        "x": 800,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "the-village",
+      "name": "The Village",
+      "x": 960,
+      "y": 440,
+      "lines": ["3"],
+      "label": {
+        "x": 986,
+        "y": 446,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glenn-view",
+      "name": "Glenn View Station",
+      "x": 1080,
+      "y": 320,
+      "lines": ["3"],
+      "label": {
+        "x": 1080,
+        "y": 290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "angier-driver",
+      "name": "Angier Ave & Driver St",
+      "x": 980,
+      "y": 600,
+      "lines": ["2"],
+      "label": {
+        "x": 980,
+        "y": 640,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tw-alexander",
+      "name": "TW Alexander & Glenwood",
+      "x": 1240,
+      "y": 720,
+      "lines": ["2"],
+      "label": {
+        "x": 1240,
+        "y": 760,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "alston-dupree",
+      "name": "Alston Ave & Dupree St",
+      "x": 800,
+      "y": 780,
+      "lines": ["12"],
+      "label": {
+        "x": 826,
+        "y": 786,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nc55-nc54",
+      "name": "NC 55 & NC 54",
+      "x": 800,
+      "y": 940,
+      "lines": ["12"],
+      "label": {
+        "x": 800,
+        "y": 980,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nccu",
+      "name": "NC Central University",
+      "x": 680,
+      "y": 720,
+      "lines": ["5"],
+      "label": {
+        "x": 654,
+        "y": 726,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southpoint",
+      "name": "Southpoint Mall",
+      "x": 460,
+      "y": 940,
+      "lines": ["5"],
+      "label": {
+        "x": 460,
+        "y": 980,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-academy",
+      "name": "University Dr & Academy Rd",
+      "x": 520,
+      "y": 600,
+      "lines": ["10"],
+      "label": {
+        "x": 520,
+        "y": 640,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "new-hope-commons",
+      "name": "New Hope Commons",
+      "x": 300,
+      "y": 600,
+      "lines": ["10"],
+      "label": {
+        "x": 300,
+        "y": 640,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "duke-hospital",
+      "name": "Duke & VA Hospitals",
+      "x": 520,
+      "y": 520,
+      "lines": ["11"],
+      "label": {
+        "x": 520,
+        "y": 490,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hillsborough-cole-mill",
+      "name": "Hillsborough & Cole Mill",
+      "x": 300,
+      "y": 520,
+      "lines": ["11"],
+      "label": {
+        "x": 300,
+        "y": 490,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["durham-station", "club-clarendon", "horton-guess"],
+    "2": ["durham-station", "angier-driver", "tw-alexander"],
+    "3": ["durham-station", "the-village", "glenn-view"],
+    "4": ["durham-station", "duke-carver", "tom-wilkinson"],
+    "5": ["durham-station", "nccu", "southpoint"],
+    "10": ["durham-station", "university-academy", "new-hope-commons"],
+    "11": ["durham-station", "duke-hospital", "hillsborough-cole-mill"],
+    "12": ["durham-station", "alston-dupree", "nc55-nc54"]
+  },
+  "stationAliases": {
+    "code:7002": "durham-station",
+    "code:7003": "durham-station",
+    "code:7004": "durham-station",
+    "code:7005": "durham-station",
+    "code:7006": "durham-station",
+    "code:7007": "durham-station",
+    "code:7008": "durham-station",
+    "code:7009": "durham-station",
+    "code:7010": "durham-station",
+    "code:7011": "durham-station",
+    "code:7012": "durham-station",
+    "code:7013": "durham-station",
+    "code:7014": "durham-station",
+    "id:5495": "club-clarendon",
+    "id:5684": "club-clarendon",
+    "id:6203": "horton-guess",
+    "id:5516": "duke-carver",
+    "id:5407": "tom-wilkinson",
+    "id:5445": "the-village",
+    "id:6489": "the-village",
+    "id:6291": "glenn-view",
+    "id:5057": "angier-driver",
+    "id:5138": "angier-driver",
+    "id:6226": "tw-alexander",
+    "id:5204": "alston-dupree",
+    "id:5532": "alston-dupree",
+    "id:5822": "nc55-nc54",
+    "id:5518": "nccu",
+    "id:6077": "nccu",
+    "id:1406": "southpoint",
+    "id:5823": "university-academy",
+    "id:5663": "new-hope-commons",
+    "id:6104": "duke-hospital",
+    "id:5292": "hillsborough-cole-mill"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 726,
+      "y": 320,
+      "color": "#ed5328",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1090,
+      "y": 568,
+      "color": "#0047ba",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1036,
+      "y": 316,
+      "color": "#4aa237",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 834,
+      "y": 270,
+      "color": "#8743bf",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 500,
+      "y": 858,
+      "color": "#862633",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 400,
+      "y": 632,
+      "color": "#f08bc5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 400,
+      "y": 490,
+      "color": "#7C83D6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 834,
+      "y": 870,
+      "color": "#00a2e8",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 160,
+      "maxX": 1380,
+      "minY": 120,
+      "maxY": 1070
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -78.9966,
+    "refLonEast": -78.7866,
+    "refXWest": 300,
+    "refXEast": 1240,
+    "refLatNorth": 36.0951,
+    "refLatSouth": 35.9035,
+    "refYNorth": 200,
+    "refYSouth": 940
+  },
+  "stationIndex": [
+    {
+      "id": "alston-dupree",
+      "schematicId": "alston-dupree",
+      "name": "Alston Ave & Dupree St",
+      "lat": 35.976622,
+      "lon": -78.892977,
+      "lines": ["12"],
+      "platformIds": ["5204", "5532"],
+      "departureRouteIds": ["12", "1311"]
+    },
+    {
+      "id": "angier-driver",
+      "schematicId": "angier-driver",
+      "name": "Angier Ave & Driver St",
+      "lat": 35.9821,
+      "lon": -78.87797,
+      "lines": ["2"],
+      "platformIds": ["5057", "5138"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "6104",
+      "schematicId": "duke-hospital",
+      "name": "Duke & VA Hospitals",
+      "lat": 36.008773,
+      "lon": -78.937102,
+      "lines": ["11"],
+      "platformIds": ["6104"],
+      "departureRouteIds": ["11", "6"]
+    },
+    {
+      "id": "5516",
+      "schematicId": "duke-carver",
+      "name": "Duke St & Carver St",
+      "lat": 36.04005,
+      "lon": -78.90587,
+      "lines": ["4"],
+      "platformIds": ["5516"],
+      "departureRouteIds": ["4", "412", "6"]
+    },
+    {
+      "id": "durham-station",
+      "schematicId": "durham-station",
+      "name": "Durham Station",
+      "lat": 35.9957851188,
+      "lon": -78.9059430352,
+      "lines": ["1", "10", "11", "12", "2", "3", "4", "5"],
+      "platformIds": [
+        "7002",
+        "7003",
+        "7004",
+        "7005",
+        "7006",
+        "7007",
+        "7008",
+        "7009",
+        "7010",
+        "7011",
+        "7012",
+        "7013",
+        "7014"
+      ],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "1012",
+        "11",
+        "112",
+        "12",
+        "161",
+        "2",
+        "3",
+        "4",
+        "412",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "6291",
+      "schematicId": "glenn-view",
+      "name": "Glenn View Station",
+      "lat": 36.027267,
+      "lon": -78.843064,
+      "lines": ["3"],
+      "platformIds": ["6291"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "5292",
+      "schematicId": "hillsborough-cole-mill",
+      "name": "Hillsborough & Cole Mill",
+      "lat": 36.0232231,
+      "lon": -78.9550314,
+      "lines": ["11"],
+      "platformIds": ["5292"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "6203",
+      "schematicId": "horton-guess",
+      "name": "Horton Rd & Guess Rd",
+      "lat": 36.05737,
+      "lon": -78.93069,
+      "lines": ["1"],
+      "platformIds": ["6203"],
+      "departureRouteIds": ["1", "6"]
+    },
+    {
+      "id": "5822",
+      "schematicId": "nc55-nc54",
+      "name": "NC 55 & NC 54",
+      "lat": 35.90347,
+      "lon": -78.89507,
+      "lines": ["12"],
+      "platformIds": ["5822"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "nccu",
+      "schematicId": "nccu",
+      "name": "NC Central University",
+      "lat": 35.9733322,
+      "lon": -78.9011141,
+      "lines": ["5"],
+      "platformIds": ["5518", "6077"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "5663",
+      "schematicId": "new-hope-commons",
+      "name": "New Hope Commons",
+      "lat": 35.954424,
+      "lon": -78.996621,
+      "lines": ["10"],
+      "platformIds": ["5663"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "1406",
+      "schematicId": "southpoint",
+      "name": "Southpoint Mall",
+      "lat": 35.9036647,
+      "lon": -78.9466721,
+      "lines": ["5"],
+      "platformIds": ["1406"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "the-village",
+      "schematicId": "the-village",
+      "name": "The Village",
+      "lat": 35.994284,
+      "lon": -78.869756,
+      "lines": ["3"],
+      "platformIds": ["5445", "6489"],
+      "departureRouteIds": ["1311", "161", "3"]
+    },
+    {
+      "id": "5407",
+      "schematicId": "tom-wilkinson",
+      "name": "Tom Wilkinson Rd",
+      "lat": 36.0950678,
+      "lon": -78.9116757,
+      "lines": ["4"],
+      "platformIds": ["5407"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "6226",
+      "schematicId": "tw-alexander",
+      "name": "TW Alexander & Glenwood",
+      "lat": 35.9183079,
+      "lon": -78.7865754,
+      "lines": ["2"],
+      "platformIds": ["6226"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "5823",
+      "schematicId": "university-academy",
+      "name": "University Dr & Academy Rd",
+      "lat": 35.96737,
+      "lon": -78.94497,
+      "lines": ["10"],
+      "platformIds": ["5823"],
+      "departureRouteIds": ["10", "1012"]
+    },
+    {
+      "id": "club-clarendon",
+      "schematicId": "club-clarendon",
+      "name": "W Club Blvd & Clarendon",
+      "lat": 36.017198,
+      "lon": -78.918167,
+      "lines": ["1"],
+      "platformIds": ["5495", "5684"],
+      "departureRouteIds": ["1"]
+    }
+  ]
+}

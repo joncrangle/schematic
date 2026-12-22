@@ -487,6 +487,45 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-godurham-durham-station",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Durham Amtrak Station",
+        "feedStopIds": [
+          "DNC"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Durham",
+        "feedStopIds": [
+          "9b6c1fbe-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "godurham",
+        "stationName": "Durham Station",
+        "stationId": "durham-station",
+        "feedStopIds": [
+          "7002",
+          "7003",
+          "7004",
+          "7005",
+          "7006",
+          "7007",
+          "7008",
+          "7009",
+          "7010",
+          "7011",
+          "7012",
+          "7013",
+          "7014"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-greenfieldamtrak",
     "endpoints": [
       {
