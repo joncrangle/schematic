@@ -4,6 +4,25 @@
 
 [
   {
+    "id": "amtrak-anne-arundel-transit-newcarrolltonamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "New Carrollton Amtrak Station",
+        "feedStopIds": [
+          "NCR"
+        ]
+      },
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "New Carrollton Metro (Bay E)",
+        "feedStopIds": [
+          "222515"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-bart-oaklandcoliseumairportamtrak",
     "endpoints": [
       {

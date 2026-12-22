@@ -18,6 +18,7 @@ import iowa from "./us/ia/interchanges.jsonc";
 import oregon from "./us/or/interchanges.jsonc";
 import ohio from "./us/oh/interchanges.jsonc";
 import virginia from "./us/va/interchanges.jsonc";
+import maryland from "./us/md/interchanges.jsonc";
 import arkansas from "./us/ar/interchanges.jsonc";
 import colorado from "./us/co/interchanges.jsonc";
 import minnesota from "./us/mn/interchanges.jsonc";
@@ -48,6 +49,7 @@ export const interchangeCatalog: readonly {
   { regionPath: "us/or", hubs: oregon },
   { regionPath: "us/oh", hubs: ohio },
   { regionPath: "us/va", hubs: virginia },
+  { regionPath: "us/md", hubs: maryland },
   { regionPath: "us/ar", hubs: arkansas },
   { regionPath: "us/pa", hubs: pennsylvania },
   { regionPath: "us/co", hubs: colorado },

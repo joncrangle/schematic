@@ -20,6 +20,17 @@
         "bytes": 7989
       }
     },
+    "anne-arundel-transit": {
+      "sourceHash": "e38bc474977b3dc9467b6a47e71d639f025a1b22b47212c60cf62e92788d09c5",
+      "generation": "4e721800b597978ade582e9638982cc222f2c1ff980dca177a23403671291e36",
+      "trips": {
+        "0": {
+          "hash": "4db5b57a447e71b258d173e9548f89d215caf93f02b7483a5561b6b0f02b75bf",
+          "bytes": 2252
+        }
+      },
+      "tripBuckets": 1
+    },
     "arlington-transit": {
       "sourceHash": "c91bd7eb395b3ad527c02523dd56d599f09a64184591fb7f5450d3c12b77a9ba",
       "generation": "946c41a7f005bb5aa17560c9ed64c64cd942c04980ecf86282ab37d865176602",
