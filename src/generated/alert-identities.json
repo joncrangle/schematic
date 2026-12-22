@@ -1472,6 +1472,17 @@
       },
       "tripBuckets": 2
     },
+    "maui-bus": {
+      "sourceHash": "3c48f1a79b65cb3a1185173a1632f11f03404c1be731c36e40a7a2c0a5cfd62a",
+      "generation": "de174d007f65299400d374a4693ac19d2dcd5cd1808bd6743bc9fdd364b07fee",
+      "trips": {
+        "0": {
+          "hash": "f0932bc22af356413c1c3827bb7b72d300b20f533d6391029ef688fbf2f33263",
+          "bytes": 2858
+        }
+      },
+      "tripBuckets": 1
+    },
     "mcat": {
       "sourceHash": "72f3bc826dafdb33b1587ab75652aafca95fa619f27aa9354196edae8b24153e",
       "generation": "a76f73d1df35cdfd7dc9d4ed8bdd9f45459b05777105a3a42ae298f0b3cf8462",
