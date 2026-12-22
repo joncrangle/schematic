@@ -539,7 +539,10 @@ Without a published GTFS, declare the static feed with `stationTimetables`
 (`stations`, `cityRegions`, `timeZone`) and the same URL. The seed and the weekly
 refresh build a GTFS archive from two days of boards: routes from line codes,
 stops from owned calls, one trip per stop pattern, and directions oriented by
-each ride's full call order.
+each ride's full call order. A board API that needs a key takes the same `auth` on
+both feeds, never a key in the URL; seeding and the refresh jobs read it from the
+environment. The boards are the same for every caller, so isolates still share them
+at the edge, without the key.
 
 ## Ferry sailing boards
 

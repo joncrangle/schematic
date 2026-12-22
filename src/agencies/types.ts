@@ -1453,7 +1453,15 @@ export const StaticGtfsFeedSchema = Schema.Struct({
       timeZone: TimeZoneSchema,
     }),
   ),
-});
+  /** Credentials for the station board requests; no other static source reads them. */
+  auth: Schema.optional(FeedAuthSchema),
+}).check(
+  Schema.makeFilter((feed) =>
+    feed.auth && !feed.stationTimetables
+      ? { path: ["auth"], issue: "requires stationTimetables" }
+      : undefined,
+  ),
+);
 export type StaticGtfsFeed = Schema.Schema.Type<typeof StaticGtfsFeedSchema>;
 
 export const StaticTopologySourceSchema = Schema.Struct({

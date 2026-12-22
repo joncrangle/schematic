@@ -26,6 +26,7 @@ const HOUR_MS = 3_600_000;
 
 const protocol = (feed: StationTimetablesFeed): NetworkTrainProtocol => ({
   wireFormat: "json",
+  isPublicDocument: true,
   // Whole-hour windows keep consecutive refreshes asking for the same boards.
   requestUrls: (now) => {
     const hour = Math.floor(now / HOUR_MS) * HOUR_MS;

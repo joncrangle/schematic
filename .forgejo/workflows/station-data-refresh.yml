@@ -49,6 +49,7 @@ jobs:
         # A publisher's failed feed only warns until its calendar has ended.
         # D1 is read here for applied feed hashes and interchange peers, never written.
         env:
+          FEED_FLIXBUS_API_KEY: ${{ secrets.FEED_FLIXBUS_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           TOPOLOGY_WRANGLER_CONFIG: ${{ secrets.TOPOLOGY_WRANGLER_CONFIG }}

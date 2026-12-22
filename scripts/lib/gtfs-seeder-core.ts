@@ -79,6 +79,7 @@ export interface GtfsFeedSource {
   readonly passio?: StaticGtfsFeed["passio"];
   readonly samsaraStations?: StaticGtfsFeed["samsaraStations"];
   readonly stationTimetables?: StaticGtfsFeed["stationTimetables"];
+  readonly auth?: StaticGtfsFeed["auth"];
 }
 
 export interface AgencySeedConfig {
@@ -137,6 +138,7 @@ export function deriveAgencySeedConfig(provider: AgencyProvider): AgencySeedConf
     ...(feed.passio ? { passio: feed.passio } : {}),
     ...(feed.samsaraStations ? { samsaraStations: feed.samsaraStations } : {}),
     ...(feed.stationTimetables ? { stationTimetables: feed.stationTimetables } : {}),
+    ...(feed.auth ? { auth: feed.auth } : {}),
   }));
 
   const primary = feeds[0] ?? {
@@ -406,6 +408,7 @@ export async function fetchFeedArchive(
         feed: { ...feed, stationTimetables },
         fetch,
         now: Date.now(),
+        getSecret: (name) => process.env[name]?.trim() || undefined,
       });
     } catch (err) {
       return cachedArchiveOrSkip(agencyId, feed, localCachePath, describeFailure(err));

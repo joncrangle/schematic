@@ -46,6 +46,7 @@ export type D1TopologySourceOptions = D1TopologyReaderOptions & {
    */
   readonly nextbusSlug?: string;
   readonly fetch?: typeof fetch;
+  readonly getSecret?: (name: string) => string | undefined;
   readonly writer?: SurfaceTopologyWriter;
   readonly routeInterpretation?: RouteInterpretationConfig;
   readonly defaultRouteColor?: string;
@@ -57,6 +58,7 @@ export type D1TopologySourceOptions = D1TopologyReaderOptions & {
             StaticGtfsFeed,
             | "url"
             | "name"
+            | "auth"
             | "requestProfile"
             | "stationTimetables"
             | "zenbus"
@@ -169,6 +171,7 @@ export function createD1TopologySource(opts: D1TopologySourceOptions): TopologyS
                         feed: { ...feed, stationTimetables: feed.stationTimetables },
                         fetch: fetchFn,
                         now: now(),
+                        getSecret: opts.getSecret,
                       }),
                     );
                     continue;

@@ -248,6 +248,77 @@ describe("station timetables source", () => {
   });
 });
 
+describe("station timetables credentials", () => {
+  const keyed: Feed = {
+    ...feed,
+    auth: { type: "query_param", parameterName: "apiKey", secretName: "FEED_FIXTURE_API_KEY" },
+  };
+  const getSecret = (name: string) => (name === "FEED_FIXTURE_API_KEY" ? "app-key" : undefined);
+  const board = {
+    rides: [
+      ride("r1", [{ stop: "owned", city: "Lakeside, ON", departure: { scheduled: at(28) } }]),
+    ],
+  };
+
+  it("shares the boards at the edge without the key that fetched them", async () => {
+    const stored: { key: string; body: string }[] = [];
+    vi.stubGlobal("caches", {
+      default: {
+        match: async () => undefined,
+        put: async (request: Request, response: Response) => {
+          stored.push({ key: request.url, body: await response.text() });
+        },
+      },
+    });
+    const fetch = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) =>
+      Response.json(board),
+    );
+    const source = createStationTimetablesStationsSource({
+      agencyId: "fixture-keyed-coach",
+      feed: keyed,
+      fetch,
+      getSecret,
+      now: () => now,
+      stations: [
+        { id: "OWNED", name: "Lakeside", lat: 43, lon: -79, lines: ["L1"], platformIds: ["owned"] },
+      ],
+    });
+
+    await Effect.runPromise(source.fetchByIds({ stationIds: ["OWNED"] }));
+    vi.unstubAllGlobals();
+
+    expect(fetch).toHaveBeenCalledTimes(4);
+    for (const [url] of fetch.mock.calls)
+      expect(new URL(String(url)).searchParams.get("apiKey")).toBe("app-key");
+    expect(stored).toHaveLength(1);
+    expect(JSON.stringify(stored)).not.toContain("app-key");
+  });
+
+  it("builds the archive with the declared key", async () => {
+    const fetch = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) =>
+      Response.json(board),
+    );
+    await buildStationTimetableArchive({
+      feed: {
+        url: URL_TEMPLATE,
+        auth: keyed.auth,
+        stationTimetables: {
+          stations: ["hub-a"],
+          cityRegions: ["ON"],
+          timeZone: "America/Toronto",
+        },
+      },
+      fetch,
+      getSecret,
+      now,
+    });
+
+    expect(fetch).toHaveBeenCalledTimes(2);
+    for (const [url] of fetch.mock.calls)
+      expect(new URL(String(url)).searchParams.get("apiKey")).toBe("app-key");
+  });
+});
+
 describe("station timetable archive", () => {
   const boards: Record<string, unknown> = {
     departures: {
