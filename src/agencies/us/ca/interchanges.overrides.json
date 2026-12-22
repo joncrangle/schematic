@@ -1,6 +1,64 @@
 {
   "hubs": [
     {
+      "id": "santa-rosa-citybus-sonoma-county-transit-coddingtown",
+      "endpoints": [
+        {
+          "agencyId": "santa-rosa-citybus",
+          "stationId": "coddingtown",
+          "stationName": "Coddingtown Transit Hub",
+          "feedStopIds": ["8811592", "8811593"]
+        },
+        {
+          "agencyId": "sonoma-county-transit",
+          "stationId": "coddingtown",
+          "stationName": "Coddingtown",
+          "feedStopIds": ["11657321", "12200795"]
+        }
+      ]
+    },
+    {
+      "id": "santa-rosa-citybus-smart-santarosadowntownsmart",
+      "endpoints": [
+        {
+          "agencyId": "santa-rosa-citybus",
+          "stationId": "downtown-smart",
+          "stationName": "Santa Rosa Downtown SMART",
+          "feedStopIds": [
+            "8811960",
+            "8812042",
+            "8813156",
+            "8813346",
+            "9112005",
+            "9112007",
+            "9112008"
+          ]
+        },
+        {
+          "agencyId": "smart",
+          "stationId": "santa-rosa-downtown",
+          "stationName": "Santa Rosa Downtown"
+        },
+        {
+          "agencyId": "sonoma-county-transit",
+          "stationName": "West Third St & Railroad St",
+          "feedStopIds": ["11657310", "11659677"]
+        }
+      ]
+    },
+    {
+      "id": "santa-rosa-citybus-smart-santarosanorthsmart",
+      "endpoints": [
+        {
+          "agencyId": "santa-rosa-citybus",
+          "stationId": "santa-rosa-north",
+          "stationName": "Santa Rosa North SMART",
+          "feedStopIds": ["8816108", "8816109", "8816219", "9269784"]
+        },
+        { "agencyId": "smart", "stationId": "santa-rosa-north", "stationName": "Santa Rosa North" }
+      ]
+    },
+    {
       "id": "caltrain-monterey-salinas-transit-gilroy",
       "endpoints": [
         { "agencyId": "caltrain", "stationId": "gilroy", "stationName": "Gilroy" },
@@ -175,6 +233,12 @@
     }
   ],
   "isolated": [
+    { "agencyId": "smart", "stationId": "santa-rosa-north", "stationName": "Santa Rosa North" },
+    {
+      "agencyId": "santa-rosa-citybus",
+      "stationId": "santa-rosa-avenue",
+      "stationName": "Santa Rosa Ave at Elsa Dr"
+    },
     { "agencyId": "bart", "stationName": "Embarcadero", "stationId": "embarcadero" },
     { "agencyId": "bart", "stationName": "Montgomery Street", "stationId": "montgomery-street" },
     { "agencyId": "bart", "stationName": "Powell Street", "stationId": "powell-street" },
