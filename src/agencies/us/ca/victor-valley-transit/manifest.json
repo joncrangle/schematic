@@ -1,0 +1,275 @@
+{
+  "id": "victor-valley-transit",
+  "name": "Victor Valley Transit Authority",
+  "shortName": "VVTA",
+  "serviceArea": "Victor Valley and Barstow, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.39,
+      "maxLat": 34.64,
+      "minLon": -117.45,
+      "maxLon": -117.15
+    },
+    {
+      "minLat": 34.83,
+      "maxLat": 34.94,
+      "minLon": -117.19,
+      "maxLon": -116.98
+    },
+    {
+      "minLat": 34.34,
+      "maxLat": 34.49,
+      "minLon": -117.66,
+      "maxLon": -117.449
+    },
+    {
+      "minLat": 34.6,
+      "maxLat": 34.77,
+      "minLon": -117.36,
+      "maxLon": -117.2
+    },
+    {
+      "minLat": 34.42,
+      "maxLat": 34.46,
+      "minLon": -116.98,
+      "maxLon": -116.93
+    },
+    {
+      "minLat": 35.23,
+      "maxLat": 35.29,
+      "minLon": -116.72,
+      "maxLon": -116.65
+    },
+    {
+      "minLat": 34.09,
+      "maxLat": 34.11,
+      "minLon": -117.306,
+      "maxLon": -117.286
+    },
+    {
+      "minLat": 34.06,
+      "maxLat": 34.19,
+      "minLon": -117.45,
+      "maxLon": -117.3
+    },
+    {
+      "minLat": 34.82,
+      "maxLat": 34.93,
+      "minLon": -116.9,
+      "maxLon": -116.65
+    },
+    {
+      "minLat": 34.54,
+      "maxLat": 34.6,
+      "minLon": -117.47,
+      "maxLon": -117.44
+    },
+    {
+      "minLat": 34.9,
+      "maxLat": 34.93,
+      "minLon": -117.23,
+      "maxLon": -117.19
+    }
+  ],
+  "focus": {
+    "lat": 34.5381,
+    "lon": -117.2944
+  },
+  "cityPresets": [
+    {
+      "name": "Victor Valley Transportation Center",
+      "lat": 34.5381,
+      "lon": -117.2944
+    },
+    {
+      "name": "Victor Valley Mall",
+      "lat": 34.4745,
+      "lon": -117.3462
+    },
+    {
+      "name": "Victor Valley College",
+      "lat": 34.4735,
+      "lon": -117.265
+    },
+    {
+      "name": "Barstow City Hall",
+      "lat": 34.8931,
+      "lon": -117.0252
+    }
+  ],
+  "popularSurfaceRoutes": ["15", "31", "41", "43", "50", "52", "53", "68"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Victor Valley Transit Authority and GMV Syncromatics",
+    "url": "https://vvta.org/",
+    "license": "Schedule, live and advisory data published by Victor Valley Transit Authority through GMV Syncromatics. VVTA states Creative Commons Attribution 3.0 Unported for its developer GTFS link; no separate terms were found for the live-compatible feed.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "VVTA GTFS",
+        "url": "https://ontime.vvta.org/gtfs",
+        "cacheFileName": "victor-valley-transit.zip"
+      }
+    ],
+    "defaultColor": "#005596",
+    "defaultTextColor": "#FFFFFF",
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ontime.vvta.org/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ontime.vvta.org/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "stopSequenceZero": "published",
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ontime.vvta.org/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["15", "31", "41", "43", "50", "52", "53", "68"],
+    "routeLineMap": {
+      "3203": "50",
+      "3204": "22",
+      "3205": "23",
+      "3206": "31",
+      "3207": "32",
+      "3208": "33",
+      "3209": "40",
+      "3210": "41",
+      "3211": "43",
+      "3212": "66",
+      "3213": "47",
+      "3215": "53",
+      "3218": "52",
+      "3219": "55",
+      "3220": "15",
+      "3224": "42",
+      "3226": "28",
+      "3227": "29",
+      "3228": "68",
+      "3240": "2",
+      "3241": "3",
+      "4500": "64",
+      "5330": "56",
+      "5698": "111",
+      "5699": "114",
+      "6561": "20",
+      "6562": "21",
+      "6567": "27",
+      "6569": "49",
+      "6571": "6",
+      "6572": "1",
+      "7160": "52S"
+    },
+    "routeIdNormalization": {
+      "aliases": {
+        "3203": "50",
+        "3204": "22",
+        "3205": "23",
+        "3206": "31",
+        "3207": "32",
+        "3208": "33",
+        "3209": "40",
+        "3210": "41",
+        "3211": "43",
+        "3212": "66",
+        "3213": "47",
+        "3215": "53",
+        "3218": "52",
+        "3219": "55",
+        "3220": "15",
+        "3224": "42",
+        "3226": "28",
+        "3227": "29",
+        "3228": "68",
+        "3240": "2",
+        "3241": "3",
+        "4500": "64",
+        "5330": "56",
+        "5698": "111",
+        "5699": "114",
+        "6561": "20",
+        "6562": "21",
+        "6567": "27",
+        "6569": "49",
+        "6571": "6",
+        "6572": "1",
+        "7160": "52S"
+      }
+    },
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "effects": ["NO_SERVICE"],
+          "textPatterns": ["\\bstops? #\\d+[^.]{0,80}\\bwill be discontinued\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "DETOUR",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE",
+            "STOP_MOVED",
+            "OTHER_EFFECT",
+            "UNKNOWN_EFFECT"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
