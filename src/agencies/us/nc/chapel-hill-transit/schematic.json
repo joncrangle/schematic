@@ -1,0 +1,714 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "6033",
+      "name": "NS Eubanks / Southern Village",
+      "color": "#00AFAB",
+      "points": [
+        {
+          "x": 760,
+          "y": 140
+        },
+        {
+          "x": 760,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "6045",
+      "name": "A MLK Jr. Blvd / University Place",
+      "color": "#EC1D4D",
+      "points": [
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 660
+        },
+        {
+          "x": 840,
+          "y": 660
+        },
+        {
+          "x": 940,
+          "y": 560
+        },
+        {
+          "x": 940,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "6028",
+      "name": "D Franklin St / Old Durham Rd",
+      "color": "#00AEEF",
+      "points": [
+        {
+          "x": 760,
+          "y": 660
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 880,
+          "y": 560
+        },
+        {
+          "x": 1120,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "6050",
+      "name": "F Colony Woods / Franklin St",
+      "color": "#21409A",
+      "points": [
+        {
+          "x": 340,
+          "y": 700
+        },
+        {
+          "x": 340,
+          "y": 620
+        },
+        {
+          "x": 400,
+          "y": 560
+        },
+        {
+          "x": 880,
+          "y": 560
+        },
+        {
+          "x": 940,
+          "y": 500
+        },
+        {
+          "x": 1140,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "6036",
+      "name": "J Carrboro / Jones Ferry Rd",
+      "color": "#FADC00",
+      "points": [
+        {
+          "x": 760,
+          "y": 660
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 520,
+          "y": 560
+        },
+        {
+          "x": 400,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "6049",
+      "name": "CW Carrboro / Weaver Street",
+      "color": "#057588",
+      "points": [
+        {
+          "x": 760,
+          "y": 660
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 460,
+          "y": 560
+        },
+        {
+          "x": 340,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "6026",
+      "name": "N Estes Park / Meadowmont",
+      "color": "#95C942",
+      "points": [
+        {
+          "x": 640,
+          "y": 320
+        },
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 660
+        },
+        {
+          "x": 860,
+          "y": 660
+        },
+        {
+          "x": 1000,
+          "y": 800
+        },
+        {
+          "x": 1100,
+          "y": 800
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "franklin-columbia",
+      "name": "Franklin & Columbia",
+      "x": 760,
+      "y": 560,
+      "lines": ["6033", "6045", "6028", "6050", "6036", "6049", "6026"],
+      "label": {
+        "x": 778,
+        "y": 595,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "unc-hospitals",
+      "name": "UNC Hospitals",
+      "x": 760,
+      "y": 660,
+      "lines": ["6033", "6045", "6028", "6036", "6049", "6026"],
+      "label": {
+        "x": 735,
+        "y": 685,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "eubanks-park-and-ride",
+      "name": "Eubanks Park & Ride",
+      "x": 760,
+      "y": 140,
+      "lines": ["6033"],
+      "label": {
+        "x": 760,
+        "y": 110,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mlk-timberlyne",
+      "name": "MLK Jr. Blvd & Timberlyne",
+      "x": 760,
+      "y": 240,
+      "lines": ["6033"],
+      "label": {
+        "x": 785,
+        "y": 245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southern-village",
+      "name": "Southern Village Park & Ride",
+      "x": 760,
+      "y": 900,
+      "lines": ["6033"],
+      "label": {
+        "x": 778,
+        "y": 904,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "weiner-severin",
+      "name": "Weiner St & Severin St",
+      "x": 640,
+      "y": 440,
+      "lines": ["6045"],
+      "label": {
+        "x": 615,
+        "y": 445,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-place",
+      "name": "University Place",
+      "x": 940,
+      "y": 500,
+      "lines": ["6045", "6050"],
+      "label": {
+        "x": 918,
+        "y": 478,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "old-durham-huse",
+      "name": "Old Durham Rd & Huse St",
+      "x": 1120,
+      "y": 320,
+      "lines": ["6028"],
+      "label": {
+        "x": 1120,
+        "y": 290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "colony-woods",
+      "name": "Colony Woods",
+      "x": 1140,
+      "y": 500,
+      "lines": ["6050"],
+      "label": {
+        "x": 1140,
+        "y": 535,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "carrboro",
+      "name": "Carrboro Weaver St Market",
+      "x": 540,
+      "y": 560,
+      "lines": ["6050", "6036", "6049"],
+      "label": {
+        "x": 550,
+        "y": 530,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jones-ferry-park-and-ride",
+      "name": "Jones Ferry Park & Ride",
+      "x": 340,
+      "y": 700,
+      "lines": ["6050"],
+      "label": {
+        "x": 340,
+        "y": 735,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rock-haven",
+      "name": "Rock Haven Rd",
+      "x": 400,
+      "y": 680,
+      "lines": ["6036"],
+      "label": {
+        "x": 425,
+        "y": 700,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "old-fayetteville-nc54",
+      "name": "Old Fayetteville Rd & NC 54",
+      "x": 340,
+      "y": 440,
+      "lines": ["6049"],
+      "label": {
+        "x": 340,
+        "y": 410,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "estes-park",
+      "name": "Estes Park Apartments",
+      "x": 640,
+      "y": 320,
+      "lines": ["6026"],
+      "label": {
+        "x": 615,
+        "y": 325,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "friday-center",
+      "name": "Friday Center Park & Ride",
+      "x": 1000,
+      "y": 800,
+      "lines": ["6026"],
+      "label": {
+        "x": 975,
+        "y": 825,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "meadowmont",
+      "name": "Meadowmont Village",
+      "x": 1100,
+      "y": 800,
+      "lines": ["6026"],
+      "label": {
+        "x": 1100,
+        "y": 770,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "6033": [
+      "eubanks-park-and-ride",
+      "mlk-timberlyne",
+      "franklin-columbia",
+      "unc-hospitals",
+      "southern-village"
+    ],
+    "6045": ["weiner-severin", "franklin-columbia", "unc-hospitals", "university-place"],
+    "6028": ["unc-hospitals", "franklin-columbia", "old-durham-huse"],
+    "6050": [
+      "jones-ferry-park-and-ride",
+      "carrboro",
+      "franklin-columbia",
+      "university-place",
+      "colony-woods"
+    ],
+    "6036": ["unc-hospitals", "franklin-columbia", "carrboro", "rock-haven"],
+    "6049": ["unc-hospitals", "franklin-columbia", "carrboro", "old-fayetteville-nc54"],
+    "6026": ["estes-park", "franklin-columbia", "unc-hospitals", "friday-center", "meadowmont"]
+  },
+  "stationAliases": {
+    "id:8552203": "franklin-columbia",
+    "id:8552204": "franklin-columbia",
+    "id:8524163": "franklin-columbia",
+    "id:8526631": "franklin-columbia",
+    "id:8552289": "franklin-columbia",
+    "id:8554548": "franklin-columbia",
+    "id:8514178": "unc-hospitals",
+    "id:8554875": "unc-hospitals",
+    "id:8508184": "unc-hospitals",
+    "id:8515464": "unc-hospitals",
+    "id:8509024": "unc-hospitals",
+    "id:8518481": "eubanks-park-and-ride",
+    "id:8553511": "mlk-timberlyne",
+    "id:8518482": "southern-village",
+    "id:8539038": "weiner-severin",
+    "id:8539039": "university-place",
+    "id:8552238": "university-place",
+    "id:8509025": "old-durham-huse",
+    "id:8544607": "colony-woods",
+    "id:8555178": "carrboro",
+    "id:8552285": "carrboro",
+    "id:8554884": "carrboro",
+    "id:8552286": "carrboro",
+    "id:8515463": "jones-ferry-park-and-ride",
+    "id:8523948": "rock-haven",
+    "id:8543554": "old-fayetteville-nc54",
+    "id:8555238": "old-fayetteville-nc54",
+    "id:8507534": "estes-park",
+    "id:8554307": "friday-center",
+    "id:8507920": "meadowmont"
+  },
+  "badges": [
+    {
+      "line": "6033",
+      "num": "NS",
+      "x": 725,
+      "y": 790,
+      "color": "#00AFAB",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6045",
+      "num": "A",
+      "x": 905,
+      "y": 630,
+      "color": "#EC1D4D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6028",
+      "num": "D",
+      "x": 1085,
+      "y": 390,
+      "color": "#00AEEF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6050",
+      "num": "F",
+      "x": 1050,
+      "y": 532,
+      "color": "#21409A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6036",
+      "num": "J",
+      "x": 490,
+      "y": 625,
+      "color": "#FADC00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6049",
+      "num": "CW",
+      "x": 400,
+      "y": 470,
+      "color": "#057588",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6026",
+      "num": "N",
+      "x": 915,
+      "y": 750,
+      "color": "#95C942",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 180,
+      "maxX": 1300,
+      "minY": 70,
+      "maxY": 970
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -79.0995,
+    "refLonEast": -78.9967,
+    "refXWest": 340,
+    "refXEast": 1120,
+    "refLatNorth": 35.9707,
+    "refLatSouth": 35.8791,
+    "refYNorth": 140,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "carrboro",
+      "schematicId": "carrboro",
+      "name": "Carrboro Weaver St Market",
+      "lat": 35.910899,
+      "lon": -79.071792,
+      "lines": ["6036", "6049", "6050"],
+      "platformIds": ["8552285", "8552286", "8554884", "8555178"],
+      "departureRouteIds": ["6036", "6049", "6050", "6154"]
+    },
+    {
+      "id": "8544607",
+      "schematicId": "colony-woods",
+      "name": "Colony Woods",
+      "lat": 35.936758,
+      "lon": -79.008201,
+      "lines": ["6050"],
+      "platformIds": ["8544607"],
+      "departureRouteIds": ["6050", "6154"]
+    },
+    {
+      "id": "8507534",
+      "schematicId": "estes-park",
+      "name": "Estes Park Apartments",
+      "lat": 35.921817,
+      "lon": -79.071184,
+      "lines": ["6026"],
+      "platformIds": ["8507534"],
+      "departureRouteIds": ["6026"]
+    },
+    {
+      "id": "8518481",
+      "schematicId": "eubanks-park-and-ride",
+      "name": "Eubanks Park & Ride",
+      "lat": 35.970835,
+      "lon": -79.070605,
+      "lines": ["6033"],
+      "platformIds": ["8518481"],
+      "departureRouteIds": ["6033"]
+    },
+    {
+      "id": "franklin-columbia",
+      "schematicId": "franklin-columbia",
+      "name": "Franklin & Columbia",
+      "lat": 35.912977,
+      "lon": -79.056506,
+      "lines": ["6026", "6028", "6033", "6036", "6045", "6049", "6050"],
+      "platformIds": ["8524163", "8526631", "8552203", "8552204", "8552289", "8554548"],
+      "departureRouteIds": [
+        "6026",
+        "6028",
+        "6032",
+        "6033",
+        "6034",
+        "6036",
+        "6045",
+        "6048",
+        "6049",
+        "6050",
+        "6056",
+        "6057",
+        "6154"
+      ]
+    },
+    {
+      "id": "8554307",
+      "schematicId": "friday-center",
+      "name": "Friday Center Park & Ride",
+      "lat": 35.900574,
+      "lon": -79.011502,
+      "lines": ["6026"],
+      "platformIds": ["8554307"],
+      "departureRouteIds": ["6026", "6027", "6051"]
+    },
+    {
+      "id": "8515463",
+      "schematicId": "jones-ferry-park-and-ride",
+      "name": "Jones Ferry Park & Ride",
+      "lat": 35.901507,
+      "lon": -79.090337,
+      "lines": ["6050"],
+      "platformIds": ["8515463"],
+      "departureRouteIds": ["6030", "6035", "6050", "6154"]
+    },
+    {
+      "id": "8507920",
+      "schematicId": "meadowmont",
+      "name": "Meadowmont Village",
+      "lat": 35.906056,
+      "lon": -79.01025,
+      "lines": ["6026"],
+      "platformIds": ["8507920"],
+      "departureRouteIds": ["6026"]
+    },
+    {
+      "id": "8553511",
+      "schematicId": "mlk-timberlyne",
+      "name": "MLK Jr. Blvd & Timberlyne",
+      "lat": 35.940243,
+      "lon": -79.057279,
+      "lines": ["6033"],
+      "platformIds": ["8553511"],
+      "departureRouteIds": ["6032", "6033", "6056"]
+    },
+    {
+      "id": "8509025",
+      "schematicId": "old-durham-huse",
+      "name": "Old Durham Rd & Huse St",
+      "lat": 35.945704,
+      "lon": -78.996651,
+      "lines": ["6028"],
+      "platformIds": ["8509025"],
+      "departureRouteIds": ["6028"]
+    },
+    {
+      "id": "old-fayetteville-nc54",
+      "schematicId": "old-fayetteville-nc54",
+      "name": "Old Fayetteville Rd & NC 54",
+      "lat": 35.918612,
+      "lon": -79.098634,
+      "lines": ["6049"],
+      "platformIds": ["8543554", "8555238"],
+      "departureRouteIds": ["6049", "6050", "6154"]
+    },
+    {
+      "id": "8523948",
+      "schematicId": "rock-haven",
+      "name": "Rock Haven Rd",
+      "lat": 35.891964,
+      "lon": -79.083095,
+      "lines": ["6036"],
+      "platformIds": ["8523948"],
+      "departureRouteIds": ["6036", "6657"]
+    },
+    {
+      "id": "8518482",
+      "schematicId": "southern-village",
+      "name": "Southern Village Park & Ride",
+      "lat": 35.878775,
+      "lon": -79.066058,
+      "lines": ["6033"],
+      "platformIds": ["8518482"],
+      "departureRouteIds": ["6033", "6047"]
+    },
+    {
+      "id": "unc-hospitals",
+      "schematicId": "unc-hospitals",
+      "name": "UNC Hospitals",
+      "lat": 35.905524,
+      "lon": -79.053281,
+      "lines": ["6026", "6028", "6033", "6036", "6045", "6049"],
+      "platformIds": ["8508184", "8509024", "8514178", "8515464", "8554875"],
+      "departureRouteIds": [
+        "6026",
+        "6027",
+        "6028",
+        "6030",
+        "6033",
+        "6034",
+        "6035",
+        "6036",
+        "6045",
+        "6046",
+        "6047",
+        "6048",
+        "6049",
+        "6051",
+        "6052",
+        "6053",
+        "6056",
+        "6057",
+        "6657"
+      ]
+    },
+    {
+      "id": "university-place",
+      "schematicId": "university-place",
+      "name": "University Place",
+      "lat": 35.930041,
+      "lon": -79.027728,
+      "lines": ["6045", "6050"],
+      "platformIds": ["8539039", "8552238"],
+      "departureRouteIds": ["6045", "6050", "6154"]
+    },
+    {
+      "id": "8539038",
+      "schematicId": "weiner-severin",
+      "name": "Weiner St & Severin St",
+      "lat": 35.926847,
+      "lon": -79.063424,
+      "lines": ["6045"],
+      "platformIds": ["8539038"],
+      "departureRouteIds": ["6045"]
+    }
+  ]
+}
