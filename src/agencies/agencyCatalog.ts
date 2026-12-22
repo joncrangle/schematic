@@ -56,6 +56,8 @@ import victorValleyTransitManifestRaw from "./us/ca/victor-valley-transit/manife
 import victorValleyTransitSchematicRaw from "./us/ca/victor-valley-transit/schematic.json";
 import ladotManifestRaw from "./us/ca/ladot/manifest.json";
 import ladotSchematicRaw from "./us/ca/ladot/schematic.json";
+import clovisTransitManifestRaw from "./us/ca/clovis-transit/manifest.json";
+import clovisTransitSchematicRaw from "./us/ca/clovis-transit/schematic.json";
 import soltransManifestRaw from "./us/ca/soltrans/manifest.json";
 import soltransSchematicRaw from "./us/ca/soltrans/schematic.json";
 import santaClaritaTransitManifestRaw from "./us/ca/santa-clarita-transit/manifest.json";
@@ -750,6 +752,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(pasadenaTransitManifestRaw, pasadenaTransitSchematicRaw),
   lazyDefinition(soltransManifestRaw, soltransSchematicRaw),
   lazyDefinition(santaClaritaTransitManifestRaw, santaClaritaTransitSchematicRaw),
+  lazyDefinition(clovisTransitManifestRaw, clovisTransitSchematicRaw),
   lazyDefinition(ladotManifestRaw, ladotSchematicRaw),
   lazyDefinition(foothillTransitManifestRaw, foothillTransitSchematicRaw),
   lazyDefinition(victorValleyTransitManifestRaw, victorValleyTransitSchematicRaw),
