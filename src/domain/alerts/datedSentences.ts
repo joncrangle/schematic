@@ -181,7 +181,7 @@ function readableParts(alert: GenericAlert, timeZone: string): readonly DatedPar
   return parts;
 }
 
-function localDate(timestamp: number, timeZone: string): number {
+export function localDate(timestamp: number, timeZone: string): number {
   const parts = zonedFormatter(timeZone).formatToParts(timestamp);
   const part = (type: Intl.DateTimeFormatPartTypes) =>
     Number(parts.find((entry) => entry.type === type)?.value);

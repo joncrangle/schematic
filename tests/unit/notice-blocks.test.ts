@@ -13,11 +13,19 @@ type Case = {
   html: string;
   noticeBlocks: NoticeBlocks;
   notices?: readonly ({ id: string; category?: string } & Record<string, unknown>)[];
+  now?: number;
   error?: boolean;
 };
 const cases = contract.cases as readonly Case[];
 const decode = (entry: Case) =>
-  decodeNoticeBlocks(entry.html, source, now, timeZone, entry.noticeBlocks, routeNames);
+  decodeNoticeBlocks(
+    entry.html,
+    source,
+    entry.now ?? now,
+    timeZone,
+    entry.noticeBlocks,
+    routeNames,
+  );
 
 describe("notice blocks", () => {
   it.each(cases.filter((entry) => !entry.error))("$name", (entry) => {
@@ -28,7 +36,7 @@ describe("notice blocks", () => {
         ...shared,
         ...notice,
         sourceFields: { category: notice.category ?? shared.category },
-        updatedAt: now,
+        updatedAt: entry.now ?? now,
       })),
     );
   });

@@ -756,6 +756,8 @@ export const AlertSourceSchema = Schema.Union([
      */
     noticeSectionWrappers: Schema.optional(Schema.Literal(true)),
     noticeBlocks: Schema.optional(NoticeBlocksSchema),
+    /** The zone `notice-blocks` dates are in, when the publisher's differs from the agency's. */
+    timeZone: Schema.optional(TimeZoneSchema),
     /**
      * The only routes this publisher runs. Its notices cover exactly these, whatever they
      * say, and push although no source covers the agency's other routes.
@@ -798,6 +800,8 @@ export const AlertSourceSchema = Schema.Union([
         return { path: ["publisherRouteIds"], issue: "requires partial coverage" };
       if ((source.noticeBlocks !== undefined) !== (source.parser === "notice-blocks"))
         return { path: ["noticeBlocks"], issue: "is required by, and only for, notice-blocks" };
+      if (source.timeZone !== undefined && source.parser !== "notice-blocks")
+        return { path: ["timeZone"], issue: "is only valid for notice-blocks" };
       if (source.parser === "notice-blocks" && source.coverage !== "partial")
         return { path: ["coverage"], issue: "must be partial for notice-blocks" };
       if (source.noticeBlocks?.routes !== undefined && source.routeNames === undefined)

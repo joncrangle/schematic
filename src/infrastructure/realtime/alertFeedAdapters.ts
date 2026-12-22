@@ -1229,7 +1229,7 @@ const webAdapter = (
                   decodeAlertText(bytes),
                   url,
                   ctx.now(),
-                  ctx.timeZone,
+                  source.timeZone ?? ctx.timeZone,
                   source.noticeBlocks,
                   source.routeNames,
                 ),

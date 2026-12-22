@@ -24,6 +24,7 @@ pub mod route_station_advisories;
 pub mod route_status_table;
 pub mod rss;
 pub mod service_announcements;
+mod stated_days;
 pub mod strip_html;
 mod tripshot_rider_notices;
 mod unrouted_trips;

@@ -1009,14 +1009,34 @@ Dates come only from a line that is wholly a caption: `Effective 12/25/2026`,
 `Published: Nov 24, 2026`, or `Starts Aug. 9, 2026 at 11:00 am EDT · Ends …`, in the
 agency time zone. A repeated, reversed or unreadable caption leaves the notice open. A notice
 whose title names the same day as its `Expires 12/25/2026` caption starts that day, unless
-its wording names any other time. Every notice sets `stopScoped: false`, carries `UNKNOWN_EFFECT` and has the category
+its wording names any other time.
+
+Otherwise, a notice that is clearly about one day or range takes that period, from local
+midnight through the end of its last day, so it is upcoming until then and pushes when it
+starts. `December 23–25, 2026`, `from Dec. 30 to January 2`, `12/24/26 - 12/26/26` and
+`Friday, January 1` all read, and a date without a year is the nearest one. Every date in
+the title and wording must agree, and every sentence must be about those days or harmless.
+The notice stays open, applying now, when it:
+
+- names other days, a clock time, a month alone, a start without an end, or words such as
+  `until`, `ongoing`, `currently` or `remain`
+- names a weekday that does not match, a date without a year over 90 days away, or days that
+  ended over 90 days ago
+- states a disruption without a date, unless its title is dated and it says what `will` happen
+- dates something administrative, such as a posting, update, comment deadline or ticket sale
+
+A stated period replaces a `Published` date, never a caption or fragment period. Dates are in
+the agency time zone. Declare the source's `timeZone` when its publisher is in another, as
+for Amtrak's Pacific partners, so the last day does not end hours early.
+
+A line holding only `+-`, the text of an expand control, is dropped. Every notice sets `stopScoped: false`, carries `UNKNOWN_EFFECT` and has the category
 `notice-blocks`, so rate that category with rules.
 
 Every read is partial, and the manifest must declare `coverage: "partial"`, so these
 notices never clear, and are displayed but never pushed unless the source declares
 [`publisherRouteIds`](#publishers-of-some-routes). A page without a readable block, or
 one without its closing tag, fails. The daemon uses the same parser name, takes the same
-`noticeBlocks` and `routeNames`, and requires `timeZone`.
+`noticeBlocks` and `routeNames`, and requires `timeZone`, the publisher's own.
 
 ## Keyed service notice boards
 
