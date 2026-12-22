@@ -165,6 +165,7 @@
     }
   ],
   "alertInterpretation": {
+    "titleDateTimezone": "America/Los_Angeles",
     "lineIds": ["A", "B", "D", "E", "F"],
     "rules": [
       {
