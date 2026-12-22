@@ -1,0 +1,935 @@
+{
+  "viewBoxWidth": 1520,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Lee Hall",
+      "color": "#848486",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 1240,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Richmond",
+      "color": "#0098CD",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 480
+        },
+        {
+          "x": 640,
+          "y": 340
+        },
+        {
+          "x": 640,
+          "y": 320
+        },
+        {
+          "x": 760,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Merrimac",
+      "color": "#D96E09",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 1040,
+          "y": 480
+        },
+        {
+          "x": 1120,
+          "y": 480
+        },
+        {
+          "x": 1120,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Longhill",
+      "color": "#813D97",
+      "points": [
+        {
+          "x": 400,
+          "y": 480
+        },
+        {
+          "x": 400,
+          "y": 400
+        },
+        {
+          "x": 320,
+          "y": 320
+        },
+        {
+          "x": 320,
+          "y": 280
+        },
+        {
+          "x": 400,
+          "y": 200
+        },
+        {
+          "x": 760,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Monticello",
+      "color": "#C32032",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Jamestown",
+      "color": "#6E0E3A",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 720
+        },
+        {
+          "x": 520,
+          "y": 720
+        },
+        {
+          "x": 360,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Mooretown",
+      "color": "#A47842",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 800,
+          "y": 480
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 240
+        },
+        {
+          "x": 760,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Toano",
+      "color": "#592D5F",
+      "points": [
+        {
+          "x": 320,
+          "y": 80
+        },
+        {
+          "x": 520,
+          "y": 80
+        },
+        {
+          "x": 640,
+          "y": 80
+        },
+        {
+          "x": 760,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Lackey",
+      "color": "#382F8E",
+      "points": [
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 920,
+          "y": 840
+        },
+        {
+          "x": 1080,
+          "y": 1000
+        },
+        {
+          "x": 1240,
+          "y": 1000
+        },
+        {
+          "x": 1400,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Ironbound",
+      "color": "#0D8A67",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 480
+        },
+        {
+          "x": 400,
+          "y": 480
+        },
+        {
+          "x": 160,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Colonial",
+      "color": "#7B5E1A",
+      "points": [
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 880,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "williamsburg-tc",
+      "name": "Williamsburg TC",
+      "x": 800,
+      "y": 560,
+      "lines": ["1", "2", "3", "5", "6", "7", "12", "15"],
+      "label": {
+        "x": 784,
+        "y": 522,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "peter-chang",
+      "name": "Richmond Rd at Peter Chang",
+      "x": 640,
+      "y": 480,
+      "lines": ["2", "5", "12"],
+      "label": {
+        "x": 614,
+        "y": 452,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "premium-outlets",
+      "name": "Premium Outlets",
+      "x": 640,
+      "y": 340,
+      "lines": ["2"],
+      "label": {
+        "x": 614,
+        "y": 340,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-rochambeau",
+      "name": "Rochambeau Dr Walmart",
+      "x": 760,
+      "y": 200,
+      "lines": ["2", "4", "7", "9"],
+      "label": {
+        "x": 776,
+        "y": 170,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "governors-green",
+      "name": "Governors Green",
+      "x": 800,
+      "y": 360,
+      "lines": ["7"],
+      "label": {
+        "x": 826,
+        "y": 360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "new-town",
+      "name": "New Town",
+      "x": 400,
+      "y": 480,
+      "lines": ["4", "12"],
+      "label": {
+        "x": 400,
+        "y": 516,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "steeplechase",
+      "name": "Steeplechase",
+      "x": 160,
+      "y": 480,
+      "lines": ["12"],
+      "label": {
+        "x": 160,
+        "y": 448,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jcc-rec-center",
+      "name": "JCC Rec Center",
+      "x": 400,
+      "y": 400,
+      "lines": ["4"],
+      "label": {
+        "x": 426,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lafayette-high",
+      "name": "Lafayette High",
+      "x": 320,
+      "y": 320,
+      "lines": ["4"],
+      "label": {
+        "x": 294,
+        "y": 320,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lagrange-parkway",
+      "name": "LaGrange Pkwy",
+      "x": 320,
+      "y": 80,
+      "lines": ["9"],
+      "label": {
+        "x": 294,
+        "y": 80,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "norge",
+      "name": "Norge",
+      "x": 520,
+      "y": 80,
+      "lines": ["9"],
+      "label": {
+        "x": 520,
+        "y": 48,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "settlers-market",
+      "name": "Settlers Market",
+      "x": 520,
+      "y": 600,
+      "lines": ["5"],
+      "label": {
+        "x": 494,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "queens-path",
+      "name": "Queens Path",
+      "x": 520,
+      "y": 720,
+      "lines": ["5", "6"],
+      "label": {
+        "x": 494,
+        "y": 712,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "the-settlement",
+      "name": "The Settlement",
+      "x": 360,
+      "y": 880,
+      "lines": ["6"],
+      "label": {
+        "x": 360,
+        "y": 916,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cw-visitor-center",
+      "name": "CW Visitor Center",
+      "x": 880,
+      "y": 560,
+      "lines": ["15"],
+      "label": {
+        "x": 892,
+        "y": 532,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "market-house",
+      "name": "Market House",
+      "x": 960,
+      "y": 640,
+      "lines": ["15"],
+      "label": {
+        "x": 986,
+        "y": 640,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "capitol-landing",
+      "name": "Capitol Landing Rd",
+      "x": 1040,
+      "y": 480,
+      "lines": ["3"],
+      "label": {
+        "x": 1040,
+        "y": 448,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tam-o-shanter",
+      "name": "Tam-O-Shanter Blvd",
+      "x": 1120,
+      "y": 720,
+      "lines": ["3"],
+      "label": {
+        "x": 1146,
+        "y": 720,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "riverside-hospital",
+      "name": "Riverside Hospital",
+      "x": 1000,
+      "y": 760,
+      "lines": ["1", "11"],
+      "label": {
+        "x": 974,
+        "y": 772,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "jcc-gov-center",
+      "name": "JCC Government Center",
+      "x": 920,
+      "y": 840,
+      "lines": ["11"],
+      "label": {
+        "x": 894,
+        "y": 850,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lee-hall",
+      "name": "Lee Hall",
+      "x": 1240,
+      "y": 1000,
+      "lines": ["1", "11"],
+      "label": {
+        "x": 1240,
+        "y": 1038,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rivermeade",
+      "name": "Rivermeade",
+      "x": 1400,
+      "y": 840,
+      "lines": ["11"],
+      "label": {
+        "x": 1400,
+        "y": 808,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["williamsburg-tc", "riverside-hospital", "lee-hall"],
+    "2": ["williamsburg-tc", "peter-chang", "premium-outlets", "walmart-rochambeau"],
+    "3": ["williamsburg-tc", "capitol-landing", "tam-o-shanter"],
+    "4": ["new-town", "jcc-rec-center", "lafayette-high", "walmart-rochambeau"],
+    "5": ["williamsburg-tc", "peter-chang", "settlers-market", "queens-path"],
+    "6": ["williamsburg-tc", "queens-path", "the-settlement"],
+    "7": ["williamsburg-tc", "governors-green", "walmart-rochambeau"],
+    "9": ["lagrange-parkway", "norge", "walmart-rochambeau"],
+    "11": ["riverside-hospital", "jcc-gov-center", "lee-hall", "rivermeade"],
+    "12": ["williamsburg-tc", "peter-chang", "new-town", "steeplechase"],
+    "15": ["williamsburg-tc", "cw-visitor-center", "market-house"]
+  },
+  "stationAliases": {
+    "id:1_1000": "williamsburg-tc",
+    "id:1_1004": "peter-chang",
+    "id:1_1012": "premium-outlets",
+    "id:1_1256": "walmart-rochambeau",
+    "id:1_1249": "governors-green",
+    "id:1_1128": "new-town",
+    "id:1_1222": "steeplechase",
+    "id:1_1132": "jcc-rec-center",
+    "id:1_1137": "lafayette-high",
+    "id:1_1161": "lafayette-high",
+    "id:1_1171": "lagrange-parkway",
+    "id:1_1188": "norge",
+    "id:1_2233": "settlers-market",
+    "id:1_2234": "settlers-market",
+    "id:1_1232": "queens-path",
+    "id:1_1303": "the-settlement",
+    "id:1_1290": "cw-visitor-center",
+    "id:1_9000": "cw-visitor-center",
+    "id:1_9004": "market-house",
+    "id:1_1097": "capitol-landing",
+    "id:1_1124": "capitol-landing",
+    "id:1_1107": "tam-o-shanter",
+    "id:1_1292": "riverside-hospital",
+    "id:1_1326": "jcc-gov-center",
+    "id:1_1060": "lee-hall",
+    "id:1_1329": "rivermeade"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1155,
+      "y": 885,
+      "color": "#848486",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 610,
+      "y": 410,
+      "color": "#0098CD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1150,
+      "y": 590,
+      "color": "#D96E09",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 520,
+      "y": 230,
+      "color": "#813D97",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 552,
+      "y": 655,
+      "color": "#C32032",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 680,
+      "y": 710,
+      "color": "#6E0E3A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 830,
+      "y": 280,
+      "color": "#A47842",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 420,
+      "y": 110,
+      "color": "#592D5F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 1350,
+      "y": 930,
+      "color": "#382F8E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 250,
+      "y": 450,
+      "color": "#0D8A67",
+      "textColor": "#000000"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 900,
+      "y": 620,
+      "color": "#7B5E1A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1480,
+      "minY": 20,
+      "maxY": 1080
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.822,
+    "refLonEast": -76.519,
+    "refXWest": 160,
+    "refXEast": 1400,
+    "refLatNorth": 37.409,
+    "refLatSouth": 37.193,
+    "refYNorth": 80,
+    "refYSouth": 1000
+  },
+  "stationIndex": [
+    {
+      "id": "capitol-landing",
+      "schematicId": "capitol-landing",
+      "name": "Capitol Landing Rd",
+      "lat": 37.28618,
+      "lon": -76.68654,
+      "lines": ["3"],
+      "platformIds": ["0_2576846", "0_2576848"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "cw-visitor-center",
+      "schematicId": "cw-visitor-center",
+      "name": "CW Visitor Center",
+      "lat": 37.27879,
+      "lon": -76.69836,
+      "lines": ["15"],
+      "platformIds": ["0_2577053", "0_3423000"],
+      "departureRouteIds": ["15", "3"]
+    },
+    {
+      "id": "1_1249",
+      "schematicId": "governors-green",
+      "name": "Governors Green",
+      "lat": 37.2955,
+      "lon": -76.723704,
+      "lines": ["7"],
+      "platformIds": ["0_2576948"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "1_1326",
+      "schematicId": "jcc-gov-center",
+      "name": "JCC Government Center",
+      "lat": 37.24485,
+      "lon": -76.68265,
+      "lines": ["11"],
+      "platformIds": ["0_2576876"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "1_1132",
+      "schematicId": "jcc-rec-center",
+      "name": "JCC Rec Center",
+      "lat": 37.29754,
+      "lon": -76.73755,
+      "lines": ["4"],
+      "platformIds": ["0_2577022"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "lafayette-high",
+      "schematicId": "lafayette-high",
+      "name": "Lafayette High",
+      "lat": 37.31456,
+      "lon": -76.76338,
+      "lines": ["4"],
+      "platformIds": ["0_2577018", "0_2577033"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "1_1171",
+      "schematicId": "lagrange-parkway",
+      "name": "LaGrange Pkwy",
+      "lat": 37.4091019,
+      "lon": -76.8101708,
+      "lines": ["9"],
+      "platformIds": ["0_2577001"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "1_1060",
+      "schematicId": "lee-hall",
+      "name": "Lee Hall",
+      "lat": 37.19292,
+      "lon": -76.57408,
+      "lines": ["1", "11"],
+      "platformIds": ["0_2577081"],
+      "departureRouteIds": ["1", "11"]
+    },
+    {
+      "id": "1_9004",
+      "schematicId": "market-house",
+      "name": "Market House",
+      "lat": 37.270365,
+      "lon": -76.6992992,
+      "lines": ["15"],
+      "platformIds": ["0_3423007"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "1_1128",
+      "schematicId": "new-town",
+      "name": "New Town",
+      "lat": 37.28189,
+      "lon": -76.73823,
+      "lines": ["12", "4"],
+      "platformIds": ["0_2577026"],
+      "departureRouteIds": ["12", "4"]
+    },
+    {
+      "id": "1_1188",
+      "schematicId": "norge",
+      "name": "Norge",
+      "lat": 37.37246,
+      "lon": -76.77693,
+      "lines": ["9"],
+      "platformIds": ["0_2576916"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "1_1012",
+      "schematicId": "premium-outlets",
+      "name": "Premium Outlets",
+      "lat": 37.32034,
+      "lon": -76.73538,
+      "lines": ["2"],
+      "platformIds": ["0_2576820"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "1_1232",
+      "schematicId": "queens-path",
+      "name": "Queens Path",
+      "lat": 37.25668,
+      "lon": -76.74143,
+      "lines": ["5", "6"],
+      "platformIds": ["0_2576832"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "1_1004",
+      "schematicId": "peter-chang",
+      "name": "Richmond Rd at Peter Chang",
+      "lat": 37.28072,
+      "lon": -76.71855,
+      "lines": ["12", "2", "5"],
+      "platformIds": ["0_2576865"],
+      "departureRouteIds": ["12", "2", "5"]
+    },
+    {
+      "id": "1_1329",
+      "schematicId": "rivermeade",
+      "name": "Rivermeade",
+      "lat": 37.22678,
+      "lon": -76.51867,
+      "lines": ["11"],
+      "platformIds": ["0_2576885"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "1_1292",
+      "schematicId": "riverside-hospital",
+      "name": "Riverside Hospital",
+      "lat": 37.25355,
+      "lon": -76.66654,
+      "lines": ["1", "11"],
+      "platformIds": ["0_2576815"],
+      "departureRouteIds": ["1", "11"]
+    },
+    {
+      "id": "1_1256",
+      "schematicId": "walmart-rochambeau",
+      "name": "Rochambeau Dr Walmart",
+      "lat": 37.344645,
+      "lon": -76.737993,
+      "lines": ["2", "4", "7", "9"],
+      "platformIds": ["0_2576942"],
+      "departureRouteIds": ["2", "4", "7", "9"]
+    },
+    {
+      "id": "settlers-market",
+      "schematicId": "settlers-market",
+      "name": "Settlers Market",
+      "lat": 37.277357,
+      "lon": -76.749429,
+      "lines": ["5"],
+      "platformIds": ["0_4160736", "0_4160737"],
+      "departureRouteIds": ["12", "5"]
+    },
+    {
+      "id": "1_1222",
+      "schematicId": "steeplechase",
+      "name": "Steeplechase",
+      "lat": 37.26711,
+      "lon": -76.76319,
+      "lines": ["12"],
+      "platformIds": ["0_2576980"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "1_1107",
+      "schematicId": "tam-o-shanter",
+      "name": "Tam-O-Shanter Blvd",
+      "lat": 37.2440086,
+      "lon": -76.6510569,
+      "lines": ["3"],
+      "platformIds": ["0_2577048"],
+      "departureRouteIds": ["11", "3"]
+    },
+    {
+      "id": "1_1303",
+      "schematicId": "the-settlement",
+      "name": "The Settlement",
+      "lat": 37.22652,
+      "lon": -76.78241,
+      "lines": ["6"],
+      "platformIds": ["0_2576896"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "1_1000",
+      "schematicId": "williamsburg-tc",
+      "name": "Williamsburg TC",
+      "lat": 37.2763952,
+      "lon": -76.7084801,
+      "lines": ["1", "12", "15", "2", "3", "5", "6", "7"],
+      "platformIds": ["0_2577091"],
+      "departureRouteIds": ["1", "12", "15", "2", "3", "5", "6", "7"]
+    }
+  ]
+}

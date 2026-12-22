@@ -267,5 +267,64 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "hrt-williamsburg-wata-capitollandingrd-82e60861669a",
+    "endpoints": [
+      {
+        "agencyId": "hrt",
+        "stationName": "CAPITOL LANDING & MERRIMAC",
+        "feedStopIds": [
+          "5450"
+        ]
+      },
+      {
+        "agencyId": "williamsburg-wata",
+        "stationName": "Capitol Landing Rd",
+        "stationId": "capitol-landing"
+      }
+    ]
+  },
+  {
+    "id": "hrt-williamsburg-wata-capitollandingrd-e8f9b2a734cb",
+    "endpoints": [
+      {
+        "agencyId": "hrt",
+        "stationName": "CAPITOL LANDING & MERRIMAC",
+        "feedStopIds": [
+          "5451"
+        ]
+      },
+      {
+        "agencyId": "williamsburg-wata",
+        "stationName": "Capitol Landing Rd",
+        "stationId": "capitol-landing"
+      }
+    ]
+  },
+  {
+    "id": "hrt-williamsburg-wata-elmhurstwarwick",
+    "endpoints": [
+      {
+        "agencyId": "hrt",
+        "stationName": "Elmhurst & Warwick",
+        "stationId": "elmhurst-warwick"
+      },
+      {
+        "agencyId": "williamsburg-wata",
+        "stationName": "Lee Hall",
+        "stationId": "lee-hall"
+      }
+    ],
+    "badgeOffsets": {
+      "williamsburg-wata": {
+        "dx": 0,
+        "dy": 36
+      },
+      "hrt": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   }
 ]

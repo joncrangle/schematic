@@ -1,0 +1,125 @@
+{
+  "id": "williamsburg-wata",
+  "name": "Williamsburg Area Transit Authority",
+  "shortName": "WATA",
+  "serviceArea": "Williamsburg, James City County and York County, Virginia",
+  "brandColor": "#0098CD",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 37.19,
+      "maxLat": 37.412,
+      "minLon": -76.825,
+      "maxLon": -76.515
+    }
+  ],
+  "focus": {
+    "lat": 37.276395,
+    "lon": -76.70848
+  },
+  "cityPresets": [
+    {
+      "name": "Williamsburg Transportation Center",
+      "lat": 37.276395,
+      "lon": -76.70848
+    },
+    {
+      "name": "Rochambeau Dr Walmart",
+      "lat": 37.344645,
+      "lon": -76.737993
+    },
+    {
+      "name": "Lee Hall",
+      "lat": 37.19292,
+      "lon": -76.57408
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "5", "12", "15", "7", "3"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Williamsburg Area Transit Authority (WATA)",
+    "url": "https://www.gowata.org/",
+    "license": "Published by WATA through its Cadavl GTFS and GTFS-RT hosts. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "WATA GTFS",
+        "url": "https://gtfs.wata.cadavl.com/WATA/GTFS/GTFS_WATA.zip",
+        "cacheFileName": "williamsburg-wata-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0098CD",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsrt.wata.cadavl.com/ProfilGtfsRt2_0RSProducer-WATA/VehiclePosition.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsrt.wata.cadavl.com/ProfilGtfsRt2_0RSProducer-WATA/TripUpdate.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsrt.wata.cadavl.com/ProfilGtfsRt2_0RSProducer-WATA/Alert.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.gowata.org/AlertCenter.aspx",
+      "noticeBlocks": {
+        "block": ".alert"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "9", "11", "12", "15"],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
