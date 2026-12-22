@@ -1,0 +1,243 @@
+{
+  "id": "colts",
+  "name": "COLTS",
+  "shortName": "COLTS",
+  "serviceArea": "Scranton and Lackawanna County, Pennsylvania",
+  "brandColor": "#1F4E9C",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 41.2452,
+      "maxLat": 41.2712,
+      "minLon": -75.841,
+      "maxLon": -75.8167
+    },
+    {
+      "minLat": 41.3027,
+      "maxLat": 41.3298,
+      "minLon": -75.7952,
+      "maxLon": -75.7411
+    },
+    {
+      "minLat": 41.3298,
+      "maxLat": 41.376,
+      "minLon": -75.7539,
+      "maxLon": -75.7236
+    },
+    {
+      "minLat": 41.346,
+      "maxLat": 41.4276,
+      "minLon": -75.7316,
+      "maxLon": -75.6631
+    },
+    {
+      "minLat": 41.3869,
+      "maxLat": 41.4576,
+      "minLon": -75.693,
+      "maxLon": -75.5989
+    },
+    {
+      "minLat": 41.4483,
+      "maxLat": 41.4942,
+      "minLon": -75.662,
+      "maxLon": -75.547
+    },
+    {
+      "minLat": 41.466,
+      "maxLat": 41.4981,
+      "minLon": -75.7115,
+      "maxLon": -75.6699
+    },
+    {
+      "minLat": 41.47,
+      "maxLat": 41.4856,
+      "minLon": -75.5354,
+      "maxLon": -75.5195
+    },
+    {
+      "minLat": 41.4893,
+      "maxLat": 41.5389,
+      "minLon": -75.554,
+      "maxLon": -75.5362
+    },
+    {
+      "minLat": 41.5331,
+      "maxLat": 41.5543,
+      "minLon": -75.5475,
+      "maxLon": -75.5201
+    },
+    {
+      "minLat": 41.5529,
+      "maxLat": 41.5846,
+      "minLon": -75.5251,
+      "maxLon": -75.495
+    },
+    {
+      "minLat": 41.5568,
+      "maxLat": 41.5628,
+      "minLon": -75.7814,
+      "maxLon": -75.7734
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "COLTS Transit Center, Scranton",
+      "lat": 41.410055,
+      "lon": -75.671058
+    }
+  ],
+  "popularSurfaceRoutes": ["52", "31", "12", "28", "25", "55", "18", "54"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "County of Lackawanna Transit System (COLTS) via Avail InfoPoint",
+    "url": "https://coltsbus.com/",
+    "license": "Published by COLTS through its keyless Avail InfoPoint service. No explicit terms for reuse of its GTFS or real-time feeds were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "COLTS GTFS",
+        "url": "https://coltsivl.availtec.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "colts-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E9C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://coltsivl.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://coltsivl.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://coltsivl.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["12", "18", "25", "28", "31", "52", "54", "55"],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": [
+            "^see something say something",
+            "^see colts mystop app for realtime detour info"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
