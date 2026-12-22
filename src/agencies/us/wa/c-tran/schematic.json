@@ -1,0 +1,505 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "071",
+      "name": "71 Highway 99",
+      "color": "#E066A6",
+      "points": [
+        {
+          "x": 400,
+          "y": 700
+        },
+        {
+          "x": 400,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "025",
+      "name": "25 St. Johns",
+      "color": "#8E8E93",
+      "points": [
+        {
+          "x": 400,
+          "y": 700
+        },
+        {
+          "x": 500,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 400
+        },
+        {
+          "x": 400,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "072",
+      "name": "72 Orchards",
+      "color": "#F5A623",
+      "points": [
+        {
+          "x": 800,
+          "y": 580
+        },
+        {
+          "x": 800,
+          "y": 440
+        },
+        {
+          "x": 920,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "012",
+      "name": "12 112th Avenue",
+      "color": "#9B6BD6",
+      "points": [
+        {
+          "x": 800,
+          "y": 580
+        },
+        {
+          "x": 880,
+          "y": 660
+        },
+        {
+          "x": 880,
+          "y": 800
+        },
+        {
+          "x": 960,
+          "y": 880
+        },
+        {
+          "x": 1020,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "080",
+      "name": "80 Van Mall / Fisher's",
+      "color": "#3777BC",
+      "points": [
+        {
+          "x": 800,
+          "y": 580
+        },
+        {
+          "x": 940,
+          "y": 580
+        },
+        {
+          "x": 1020,
+          "y": 660
+        },
+        {
+          "x": 1020,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "060",
+      "name": "60 Delta Park Regional",
+      "color": "#50A0C8",
+      "points": [
+        {
+          "x": 400,
+          "y": 700
+        },
+        {
+          "x": 400,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "050",
+      "name": "The Vine on Fourth Plain",
+      "color": "#2D9A47",
+      "points": [
+        {
+          "x": 400,
+          "y": 700
+        },
+        {
+          "x": 520,
+          "y": 580
+        },
+        {
+          "x": 800,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "051",
+      "name": "The Vine on Mill Plain",
+      "color": "#D2232A",
+      "points": [
+        {
+          "x": 400,
+          "y": 700
+        },
+        {
+          "x": 460,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 760
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-vancouver",
+      "name": "Downtown Vancouver",
+      "x": 400,
+      "y": 700,
+      "lines": ["071", "025", "060", "050", "051"],
+      "label": {
+        "x": 372,
+        "y": 705,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "99th-street-transit-center",
+      "name": "99th Street Transit Center",
+      "x": 400,
+      "y": 300,
+      "lines": ["071", "025"],
+      "label": {
+        "x": 400,
+        "y": 265,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "van-mall-transit-center",
+      "name": "Van Mall Transit Center",
+      "x": 800,
+      "y": 580,
+      "lines": ["050", "012", "080", "072"],
+      "label": {
+        "x": 772,
+        "y": 618,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "orchards",
+      "name": "Orchards · 152nd & 80th",
+      "x": 920,
+      "y": 320,
+      "lines": ["072"],
+      "label": {
+        "x": 920,
+        "y": 285,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mill-plain-transit-center",
+      "name": "Mill Plain Transit Center",
+      "x": 760,
+      "y": 760,
+      "lines": ["051"],
+      "label": {
+        "x": 760,
+        "y": 798,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fishers-landing-transit-center",
+      "name": "Fisher's Landing Transit Center",
+      "x": 1020,
+      "y": 880,
+      "lines": ["012", "080"],
+      "label": {
+        "x": 1020,
+        "y": 914,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "delta-park",
+      "name": "Delta Park / Vanport",
+      "x": 400,
+      "y": 900,
+      "lines": ["060"],
+      "label": {
+        "x": 428,
+        "y": 905,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "071": ["downtown-vancouver", "99th-street-transit-center"],
+    "025": ["downtown-vancouver", "99th-street-transit-center"],
+    "072": ["van-mall-transit-center", "orchards"],
+    "012": ["van-mall-transit-center", "fishers-landing-transit-center"],
+    "080": ["van-mall-transit-center", "fishers-landing-transit-center"],
+    "060": ["downtown-vancouver", "delta-park"],
+    "050": ["downtown-vancouver", "van-mall-transit-center"],
+    "051": ["downtown-vancouver", "mill-plain-transit-center"]
+  },
+  "stationAliases": {
+    "id:6136": "downtown-vancouver",
+    "id:631": "downtown-vancouver",
+    "id:632": "downtown-vancouver",
+    "id:633": "downtown-vancouver",
+    "id:6154": "downtown-vancouver",
+    "id:6153": "downtown-vancouver",
+    "id:6155": "downtown-vancouver",
+    "id:6156": "downtown-vancouver",
+    "id:6053": "downtown-vancouver",
+    "id:6209": "downtown-vancouver",
+    "id:579": "downtown-vancouver",
+    "id:1384": "downtown-vancouver",
+    "id:8100": "downtown-vancouver",
+    "id:8137": "downtown-vancouver",
+    "id:6195": "downtown-vancouver",
+    "id:6196": "downtown-vancouver",
+    "id:6070": "downtown-vancouver",
+    "id:6256": "downtown-vancouver",
+    "id:9015": "99th-street-transit-center",
+    "id:9017": "99th-street-transit-center",
+    "id:9013": "99th-street-transit-center",
+    "id:9019": "99th-street-transit-center",
+    "id:9010": "99th-street-transit-center",
+    "id:9012": "99th-street-transit-center",
+    "id:9014": "99th-street-transit-center",
+    "id:9025": "van-mall-transit-center",
+    "id:9024": "van-mall-transit-center",
+    "id:9027": "van-mall-transit-center",
+    "id:9026": "van-mall-transit-center",
+    "id:9021": "van-mall-transit-center",
+    "id:9023": "van-mall-transit-center",
+    "id:9022": "van-mall-transit-center",
+    "id:9029": "mill-plain-transit-center",
+    "id:9028": "mill-plain-transit-center",
+    "id:9030": "mill-plain-transit-center",
+    "id:9008": "fishers-landing-transit-center",
+    "id:9007": "fishers-landing-transit-center",
+    "id:9006": "fishers-landing-transit-center",
+    "id:9004": "fishers-landing-transit-center",
+    "id:9003": "fishers-landing-transit-center",
+    "id:9002": "fishers-landing-transit-center",
+    "id:9001": "fishers-landing-transit-center",
+    "id:9000": "fishers-landing-transit-center",
+    "id:9009": "fishers-landing-transit-center",
+    "id:3352": "orchards",
+    "id:111": "delta-park"
+  },
+  "badges": [
+    {
+      "line": "071",
+      "num": "71",
+      "x": 366,
+      "y": 480,
+      "color": "#E066A6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "025",
+      "num": "25",
+      "x": 533,
+      "y": 480,
+      "color": "#8E8E93",
+      "textColor": "#000000"
+    },
+    {
+      "line": "072",
+      "num": "72",
+      "x": 895,
+      "y": 405,
+      "color": "#F5A623",
+      "textColor": "#000000"
+    },
+    {
+      "line": "012",
+      "num": "12",
+      "x": 848,
+      "y": 730,
+      "color": "#9B6BD6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "080",
+      "num": "80",
+      "x": 1053,
+      "y": 730,
+      "color": "#3777BC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "060",
+      "num": "60",
+      "x": 366,
+      "y": 820,
+      "color": "#50A0C8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "050",
+      "num": "Green",
+      "x": 650,
+      "y": 547,
+      "color": "#2D9A47",
+      "textColor": "#000000"
+    },
+    {
+      "line": "051",
+      "num": "Red",
+      "x": 650,
+      "y": 793,
+      "color": "#D2232A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 180,
+      "maxX": 1180,
+      "minY": 230,
+      "maxY": 950
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.672,
+    "refLonEast": -122.484,
+    "refXWest": 400,
+    "refXEast": 1000,
+    "refLatNorth": 45.691,
+    "refLatSouth": 45.596,
+    "refYNorth": 300,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "110",
+      "schematicId": "99th-street-transit-center",
+      "name": "99th Street Transit Center",
+      "lat": 45.690281,
+      "lon": -122.663864,
+      "lines": ["025", "071"],
+      "platformIds": ["9010", "9012", "9013", "9014", "9015", "9017", "9019"],
+      "departureRouteIds": ["002", "009", "019", "025", "031", "048", "071", "078", "105", "106"]
+    },
+    {
+      "id": "111",
+      "schematicId": "delta-park",
+      "name": "Delta Park / Vanport",
+      "lat": 45.596157,
+      "lon": -122.685493,
+      "lines": ["060"],
+      "platformIds": ["111"],
+      "departureRouteIds": ["060"]
+    },
+    {
+      "id": "downtown-vancouver",
+      "schematicId": "downtown-vancouver",
+      "name": "Downtown Vancouver",
+      "lat": 45.625613,
+      "lon": -122.67243,
+      "lines": ["025", "050", "051", "060", "071"],
+      "platformIds": [
+        "1384",
+        "579",
+        "6053",
+        "6070",
+        "6136",
+        "6153",
+        "6154",
+        "6155",
+        "6156",
+        "6195",
+        "6196",
+        "6209",
+        "6256",
+        "631",
+        "632",
+        "633",
+        "8100",
+        "8137"
+      ],
+      "departureRouteIds": [
+        "002",
+        "025",
+        "030",
+        "031",
+        "032",
+        "041",
+        "050",
+        "051",
+        "060",
+        "071",
+        "105",
+        "899"
+      ]
+    },
+    {
+      "id": "106",
+      "schematicId": "fishers-landing-transit-center",
+      "name": "Fisher's Landing Transit Center",
+      "lat": 45.594491,
+      "lon": -122.505409,
+      "lines": ["012", "080"],
+      "platformIds": ["9000", "9001", "9002", "9003", "9004", "9006", "9007", "9008", "9009"],
+      "departureRouteIds": ["012", "030", "034", "041", "065", "067", "080", "092", "164", "190"]
+    },
+    {
+      "id": "8119",
+      "schematicId": "mill-plain-transit-center",
+      "name": "Mill Plain Transit Center",
+      "lat": 45.6174,
+      "lon": -122.4839,
+      "lines": ["051"],
+      "platformIds": ["9028", "9029", "9030"],
+      "departureRouteIds": ["034", "051", "074"]
+    },
+    {
+      "id": "3352",
+      "schematicId": "orchards",
+      "name": "Orchards · 152nd & 80th",
+      "lat": 45.680771,
+      "lon": -122.516411,
+      "lines": ["072"],
+      "platformIds": ["3352"],
+      "departureRouteIds": ["072"]
+    },
+    {
+      "id": "6137",
+      "schematicId": "van-mall-transit-center",
+      "name": "Van Mall Transit Center",
+      "lat": 45.656179,
+      "lon": -122.584719,
+      "lines": ["012", "050", "072", "080"],
+      "platformIds": ["9021", "9022", "9023", "9024", "9025", "9026", "9027"],
+      "departureRouteIds": ["007", "012", "032", "047", "050", "072", "074", "078", "080"]
+    }
+  ]
+}
