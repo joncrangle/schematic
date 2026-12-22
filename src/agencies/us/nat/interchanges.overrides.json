@@ -19,7 +19,8 @@
     "link-transit-wenatchee",
     "chapel-hill-transit",
     "dash-alexandria",
-    "jta"
+    "jta",
+    "rider-transit"
   ],
   "hubs": [
     {
