@@ -175,27 +175,27 @@ it.each([
   ["rail", 2],
   ["streetcar", 0],
 ] as const)(
-  "keeps undrawn %s stations in the geographic index with their own boarding stops",
+  "keeps undrawn %s stations, but not bus-only stops, in the geographic index",
   async (mode, gtfsType) => {
     const provider = allProviders().find((p) => p.manifest.id === "regional")!;
     const originalService = {
       modes: provider.manifest.modes,
       stationService: provider.manifest.stationService,
     };
-    Object.assign(provider.manifest, { modes: [mode], stationService: { routeType: mode } });
+    Object.assign(provider.manifest, { modes: [mode, "bus"], stationService: { routeType: mode } });
     onTestFinished(() => {
       Object.assign(provider.manifest, originalService);
     });
     const config = getAgencySeedConfig("regional")!;
     const archive = gtfsZip(
       {
-        "routes.txt": `route_id,route_short_name,route_long_name,route_type\n1,1,Main,${gtfsType}\n3,3,Harbour,${gtfsType}\n`,
+        "routes.txt": `route_id,route_short_name,route_long_name,route_type\n1,1,Main,${gtfsType}\n3,3,Harbour,${gtfsType}\nB,B,Bus,3\n`,
         "trips.txt":
-          "route_id,service_id,trip_id,direction_id\n1,weekday,main-trip,0\n3,weekday,harbour-trip,0\n",
+          "route_id,service_id,trip_id,direction_id\n1,weekday,main-trip,0\n3,weekday,harbour-trip,0\nB,weekday,bus-trip,0\n",
         "stop_times.txt":
-          "trip_id,arrival_time,departure_time,stop_id,stop_sequence\nmain-trip,08:00:00,08:00:00,hub-platform,1\nmain-trip,08:10:00,08:10:00,depot,2\nharbour-trip,08:00:00,08:00:00,harbour-north,1\nharbour-trip,08:10:00,08:10:00,harbour-south,2\n",
+          "trip_id,arrival_time,departure_time,stop_id,stop_sequence\nmain-trip,08:00:00,08:00:00,hub-platform,1\nmain-trip,08:10:00,08:10:00,depot,2\nharbour-trip,08:00:00,08:00:00,harbour-north,1\nharbour-trip,08:10:00,08:10:00,harbour-south,2\nbus-trip,08:00:00,08:00:00,depot,1\nbus-trip,08:10:00,08:10:00,carpool,2\n",
         "stops.txt":
-          "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station\nhub-parent,Hub,43.65,-79.38,1,\nhub-platform,Hub Platform,43.651,-79.381,0,hub-parent\nharbour-parent,Harbour,43.66,-79.39,1,\nharbour-north,Harbour North,43.661,-79.391,0,harbour-parent\nharbour-south,Harbour South,43.662,-79.392,0,harbour-parent\ndepot,Depot,43.67,-79.40,0,\n",
+          "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station\nhub-parent,Hub,43.65,-79.38,1,\nhub-platform,Hub Platform,43.651,-79.381,0,hub-parent\nharbour-parent,Harbour,43.66,-79.39,1,\nharbour-north,Harbour North,43.661,-79.391,0,harbour-parent\nharbour-south,Harbour South,43.662,-79.392,0,harbour-parent\ndepot,Depot,43.67,-79.40,0,\ncarpool,Carpool Lot,43.68,-79.41,0,\n",
       },
       true,
     );
@@ -236,9 +236,12 @@ it.each([
             lon: -79.4,
             lines: ["1"],
             platformIds: ["depot"],
-            departureRouteIds: ["1"],
+            departureRouteIds: ["1", "B"],
           },
         ]),
+      );
+      expect(result.stationIndex.map((station: { id: string }) => station.id)).not.toContain(
+        "carpool",
       );
     } finally {
       rmSync(tempRoot, { recursive: true, force: true });
