@@ -17,9 +17,31 @@
     "kalamazoo-metro",
     "link-transit-wenatchee",
     "chapel-hill-transit",
-    "dash-alexandria"
+    "dash-alexandria",
+    "jta"
   ],
   "hubs": [
+    {
+      "id": "amtrak-jta-jacksonville",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationId": "jacksonville", "stationName": "Jacksonville" },
+        { "agencyId": "jta", "stationId": "amtrak", "stationName": "Amtrak Station" }
+      ],
+      "badgeOffsets": { "jta": { "dx": 56, "dy": -8 } }
+    },
+    {
+      "id": "flixbus-us-jta-jacksonville",
+      "endpoints": [
+        { "agencyId": "flixbus-us", "stationId": "jacksonville", "stationName": "Jacksonville" },
+        {
+          "agencyId": "jta",
+          "stationId": "jrtc",
+          "stationName": "Jacksonville Regional Transportation Center"
+        }
+      ],
+      "badgeOffsets": { "jta": { "dx": 0, "dy": 60 } }
+    },
+
     {
       "id": "flixbus-us-meva-robert-b-kennedy-transfer-center",
       "endpoints": [
