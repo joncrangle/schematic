@@ -33,6 +33,22 @@
       ]
     },
     {
+      "id": "flixbus-us-vail-transportationcenter",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Vail (Eco Transit)",
+          "feedStopIds": ["241fa75f-6037-4fc2-b950-8997f13091d8"]
+        },
+        {
+          "agencyId": "vail",
+          "stationName": "Vail Transportation Center",
+          "stationId": "transportation-center",
+          "feedStopIds": ["6592187"]
+        }
+      ]
+    },
+    {
       "id": "camtran-flixbus-us-ebensburg",
       "endpoints": [
         {
@@ -903,6 +919,14 @@
     }
   ],
   "exclusions": [
+    {
+      "left": { "agencyId": "flixbus-us", "stationName": "Vail (Eco Transit)" },
+      "right": {
+        "agencyId": "vail",
+        "stationId": "covered-bridge",
+        "stationName": "Covered Bridge"
+      }
+    },
     {
       "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
       "right": {
