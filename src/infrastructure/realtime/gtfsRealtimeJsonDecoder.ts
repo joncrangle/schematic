@@ -342,7 +342,8 @@ function toGenericAlert(
     communication: toRanges(alert.communication_period),
     impact: toRanges(alert.impact_period),
   });
-  const timing = summarizeAlertPeriods(selectedPeriods, feedTimestamp);
+  // A publisher's clock running fast must not date an alert with no period in the future.
+  const timing = summarizeAlertPeriods(selectedPeriods, Math.min(feedTimestamp, Date.now()));
   // A route named by the selector itself wins over one resolved from its trip.
   const selectedRoute = (selector: Schema.Schema.Type<typeof EntitySelectorSchema>) =>
     selector.route_id?.trim() ||

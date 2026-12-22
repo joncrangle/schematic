@@ -772,7 +772,8 @@ function decodeAlert(
     communication: communicationPeriods,
     impact: impactPeriodsFromFeed,
   });
-  const timing = summarizeAlertPeriods(selectedPeriods, feedTimestamp);
+  // A publisher's clock running fast must not date an alert with no period in the future.
+  const timing = summarizeAlertPeriods(selectedPeriods, Math.min(feedTimestamp, Date.now()));
 
   // equipment-outage mining are agency interpretation (interpretSnapshot),
   // driven by the agency manifest.

@@ -542,6 +542,35 @@ describe("gtfsRealtimeDecoder (Core, D1)", () => {
       expect(decoded.alerts[0]?.endsAt).toBe(1_700_003_600_000);
     });
 
+    it("starts an undated alert now when the publisher's clock runs fast", async () => {
+      const header = Math.ceil(Date.now() / 1_000) + 40;
+      const alertContent = encodeMessage(10, encodeMessage(1, encodeString(1, "Station Closed")));
+      const feed = encodeFeed(header, [
+        encodeMessage(
+          2,
+          concatBuffers(encodeString(1, "alert-undated"), encodeMessage(5, alertContent)),
+        ),
+      ]);
+      const json = decodeGtfsRealtimeJsonAlertFeed(
+        new TextEncoder().encode(
+          JSON.stringify({
+            header: { gtfs_realtime_version: "2.0", timestamp: header },
+            entity: [
+              {
+                id: "alert-undated",
+                alert: { header_text: { translation: [{ text: "Station Closed" }] } },
+              },
+            ],
+          }),
+        ),
+      );
+
+      const decoded = await Effect.runPromise(decodeGtfsRealtimeFeed(feed));
+
+      expect(decoded.alerts[0]?.startsAt).toBeLessThanOrEqual(Date.now());
+      expect((await Effect.runPromise(json)).alerts[0]?.startsAt).toBeLessThanOrEqual(Date.now());
+    });
+
     it("builds stable source-scoped ids when a protobuf alert entity has no id", async () => {
       const alertContent = encodeMessage(
         10,
