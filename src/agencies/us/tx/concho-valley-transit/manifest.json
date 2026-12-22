@@ -1,0 +1,155 @@
+{
+  "id": "concho-valley-transit",
+  "name": "Concho Valley Transit",
+  "shortName": "CVT",
+  "serviceArea": "San Angelo, Texas",
+  "brandColor": "#182452",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tx"
+  },
+  "bounds": [
+    {
+      "minLat": 31.4135,
+      "maxLat": 31.512,
+      "minLon": -100.5145,
+      "maxLon": -100.3765
+    }
+  ],
+  "focus": {
+    "lat": 31.469072,
+    "lon": -100.439762
+  },
+  "cityPresets": [
+    {
+      "name": "San Angelo Transit Center",
+      "lat": 31.469072,
+      "lon": -100.439762
+    },
+    {
+      "name": "Sunset Mall",
+      "lat": 31.426577,
+      "lon": -100.498939
+    }
+  ],
+  "routeShortNames": {
+    "4367": "1",
+    "4361": "2",
+    "4365": "3",
+    "4368": "4",
+    "4369": "5",
+    "4366": "6",
+    "4370": "7",
+    "4362": "20",
+    "4363": "21"
+  },
+  "popularSurfaceRoutes": ["4367", "4361", "4365", "4368", "4369", "4370", "4363"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Concho Valley Transit District, data via Passio Technologies",
+    "url": "https://cvtd.org/",
+    "license": "Published by Concho Valley Transit District through Passio Technologies. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Concho Valley Transit GTFS (Passio)",
+        "url": "https://passio3.com/conchovt/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "concho-valley-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#182452",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/conchovt/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/conchovt/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/conchovt/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "7", "21"],
+    "routeLineMap": {
+      "4367": "1",
+      "4361": "2",
+      "4365": "3",
+      "4368": "4",
+      "4369": "5",
+      "4370": "7",
+      "4363": "21"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bwill (not be in service|be closed)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service)|delay(s|ed)?|out of service|not currently trackable)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,903 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#E86E10",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 660
+        },
+        {
+          "x": 720,
+          "y": 700
+        },
+        {
+          "x": 580,
+          "y": 700
+        },
+        {
+          "x": 480,
+          "y": 800
+        },
+        {
+          "x": 480,
+          "y": 860
+        },
+        {
+          "x": 500,
+          "y": 880
+        },
+        {
+          "x": 700,
+          "y": 880
+        },
+        {
+          "x": 740,
+          "y": 840
+        },
+        {
+          "x": 740,
+          "y": 460
+        },
+        {
+          "x": 760,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#ED0000",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 800,
+          "y": 480
+        },
+        {
+          "x": 940,
+          "y": 480
+        },
+        {
+          "x": 1000,
+          "y": 540
+        },
+        {
+          "x": 1000,
+          "y": 600
+        },
+        {
+          "x": 1080,
+          "y": 680
+        },
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 880,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 760,
+          "y": 580
+        },
+        {
+          "x": 820,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#2812EB",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 900,
+          "y": 440
+        },
+        {
+          "x": 1000,
+          "y": 540
+        },
+        {
+          "x": 1160,
+          "y": 380
+        },
+        {
+          "x": 1160,
+          "y": 340
+        },
+        {
+          "x": 1120,
+          "y": 300
+        },
+        {
+          "x": 920,
+          "y": 300
+        },
+        {
+          "x": 740,
+          "y": 120
+        },
+        {
+          "x": 660,
+          "y": 120
+        },
+        {
+          "x": 660,
+          "y": 260
+        },
+        {
+          "x": 720,
+          "y": 320
+        },
+        {
+          "x": 840,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#308017",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 520,
+          "y": 260
+        },
+        {
+          "x": 520,
+          "y": 460
+        },
+        {
+          "x": 170,
+          "y": 810
+        },
+        {
+          "x": 170,
+          "y": 880
+        },
+        {
+          "x": 170,
+          "y": 810
+        },
+        {
+          "x": 520,
+          "y": 460
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#C42FC4",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 260,
+          "y": 780
+        },
+        {
+          "x": 250,
+          "y": 780
+        },
+        {
+          "x": 250,
+          "y": 720
+        },
+        {
+          "x": 310,
+          "y": 660
+        },
+        {
+          "x": 580,
+          "y": 660
+        },
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7",
+      "color": "#FF0099",
+      "points": [
+        {
+          "x": 250,
+          "y": 780
+        },
+        {
+          "x": 330,
+          "y": 860
+        },
+        {
+          "x": 500,
+          "y": 860
+        },
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 600,
+          "y": 690
+        },
+        {
+          "x": 570,
+          "y": 660
+        },
+        {
+          "x": 440,
+          "y": 660
+        },
+        {
+          "x": 320,
+          "y": 780
+        },
+        {
+          "x": 250,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Route 21",
+      "color": "#BDAA18",
+      "points": [
+        {
+          "x": 580,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 600
+        },
+        {
+          "x": 150,
+          "y": 750
+        },
+        {
+          "x": 150,
+          "y": 800
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "san-angelo-transit-center",
+      "name": "San Angelo Transit Center",
+      "x": 760,
+      "y": 440,
+      "lines": ["1", "2", "3", "4", "5"],
+      "label": {
+        "x": 780,
+        "y": 410,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "station-618",
+      "name": "Station 618",
+      "x": 760,
+      "y": 620,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 785,
+        "y": 630,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mhmr",
+      "name": "MHMR",
+      "x": 820,
+      "y": 520,
+      "lines": ["2"],
+      "label": {
+        "x": 845,
+        "y": 525,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nelson-paint-rock",
+      "name": "Nelson Ave & Paint Rock Rd",
+      "x": 1080,
+      "y": 680,
+      "lines": ["2"],
+      "label": {
+        "x": 1105,
+        "y": 684,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "schwartz-bell",
+      "name": "Schwartz St & S Bell St",
+      "x": 1000,
+      "y": 540,
+      "lines": ["2", "3"],
+      "label": {
+        "x": 1028,
+        "y": 550,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "parole-office",
+      "name": "Parole Office",
+      "x": 1160,
+      "y": 360,
+      "lines": ["3"],
+      "label": {
+        "x": 1135,
+        "y": 366,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lincoln-middle-school",
+      "name": "Lincoln Middle School",
+      "x": 700,
+      "y": 120,
+      "lines": ["3"],
+      "label": {
+        "x": 700,
+        "y": 90,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "baptist-memorials",
+      "name": "Baptist Memorials Center",
+      "x": 840,
+      "y": 320,
+      "lines": ["3"],
+      "label": {
+        "x": 840,
+        "y": 355,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-north",
+      "name": "Walmart North",
+      "x": 560,
+      "y": 260,
+      "lines": ["4"],
+      "label": {
+        "x": 560,
+        "y": 230,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "austin-elementary",
+      "name": "Austin Elementary School",
+      "x": 520,
+      "y": 380,
+      "lines": ["4"],
+      "label": {
+        "x": 495,
+        "y": 385,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "central-high-school",
+      "name": "Central High School",
+      "x": 640,
+      "y": 500,
+      "lines": ["4"],
+      "label": {
+        "x": 640,
+        "y": 470,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "heb-south",
+      "name": "HEB South",
+      "x": 170,
+      "y": 880,
+      "lines": ["4"],
+      "label": {
+        "x": 170,
+        "y": 915,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-bryant",
+      "name": "Walmart (Bryant Blvd)",
+      "x": 740,
+      "y": 790,
+      "lines": ["1"],
+      "label": {
+        "x": 765,
+        "y": 796,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tuscany-asu",
+      "name": "Tuscany Apts & ASU",
+      "x": 600,
+      "y": 700,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 618,
+        "y": 734,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southwest-plaza",
+      "name": "Southwest Plaza",
+      "x": 480,
+      "y": 860,
+      "lines": ["1", "7"],
+      "label": {
+        "x": 480,
+        "y": 910,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sunset-mall",
+      "name": "Sunset Mall",
+      "x": 250,
+      "y": 780,
+      "lines": ["5", "7"],
+      "label": {
+        "x": 292,
+        "y": 812,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-pecos",
+      "name": "Walmart Neighborhood Market",
+      "x": 480,
+      "y": 560,
+      "lines": ["5"],
+      "label": {
+        "x": 500,
+        "y": 548,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "asu",
+      "name": "ASU",
+      "x": 520,
+      "y": 660,
+      "lines": ["5", "7"],
+      "label": {
+        "x": 520,
+        "y": 635,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "plaza-verde",
+      "name": "Plaza Verde",
+      "x": 580,
+      "y": 600,
+      "lines": ["21"],
+      "label": {
+        "x": 580,
+        "y": 575,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-super-center",
+      "name": "Walmart Super Center",
+      "x": 150,
+      "y": 800,
+      "lines": ["21"],
+      "label": {
+        "x": 128,
+        "y": 805,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "san-angelo-transit-center",
+      "station-618",
+      "tuscany-asu",
+      "southwest-plaza",
+      "walmart-bryant"
+    ],
+    "2": ["san-angelo-transit-center", "schwartz-bell", "nelson-paint-rock", "station-618", "mhmr"],
+    "3": [
+      "san-angelo-transit-center",
+      "schwartz-bell",
+      "parole-office",
+      "lincoln-middle-school",
+      "baptist-memorials"
+    ],
+    "4": [
+      "san-angelo-transit-center",
+      "walmart-north",
+      "austin-elementary",
+      "heb-south",
+      "central-high-school"
+    ],
+    "5": ["san-angelo-transit-center", "walmart-pecos", "sunset-mall", "asu"],
+    "7": ["sunset-mall", "southwest-plaza", "tuscany-asu", "asu"],
+    "21": ["plaza-verde", "walmart-super-center"]
+  },
+  "stationAliases": {
+    "id:133100": "san-angelo-transit-center",
+    "id:133185": "station-618",
+    "id:133121": "station-618",
+    "id:133125": "mhmr",
+    "id:133112": "nelson-paint-rock",
+    "id:133108": "schwartz-bell",
+    "id:133155": "parole-office",
+    "id:133166": "lincoln-middle-school",
+    "id:133175": "baptist-memorials",
+    "id:133208": "walmart-north",
+    "id:133214": "austin-elementary",
+    "id:133229": "central-high-school",
+    "id:133224": "heb-south",
+    "id:133198": "walmart-bryant",
+    "id:133187": "tuscany-asu",
+    "id:133137": "southwest-plaza",
+    "id:133129": "sunset-mall",
+    "id:133232": "walmart-pecos",
+    "id:133239": "asu",
+    "id:197640": "asu",
+    "id:133131": "plaza-verde",
+    "id:133144": "walmart-super-center"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 710,
+      "y": 610,
+      "color": "#E86E10",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1088,
+      "y": 608,
+      "color": "#ED0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1040,
+      "y": 268,
+      "color": "#2812EB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 488,
+      "y": 330,
+      "color": "#308017",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 650,
+      "y": 412,
+      "color": "#C42FC4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 400,
+      "y": 895,
+      "color": "#FF0099",
+      "textColor": "#000000"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 345,
+      "y": 568,
+      "color": "#BDAA18",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 10,
+      "maxX": 1240,
+      "minY": 20,
+      "maxY": 960
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -100.498939,
+    "refLonEast": -100.379889,
+    "refXWest": 250,
+    "refXEast": 1160,
+    "refLatNorth": 31.5086,
+    "refLatSouth": 31.4266,
+    "refYNorth": 120,
+    "refYSouth": 780
+  },
+  "stationIndex": [
+    {
+      "id": "asu",
+      "schematicId": "asu",
+      "name": "ASU",
+      "lat": 31.443371218,
+      "lon": -100.466355503,
+      "lines": ["5", "7"],
+      "platformIds": ["133239", "197640"],
+      "departureRouteIds": ["4369", "4370"]
+    },
+    {
+      "id": "133214",
+      "schematicId": "austin-elementary",
+      "name": "Austin Elementary School",
+      "lat": 31.461940537,
+      "lon": -100.464029422,
+      "lines": ["4"],
+      "platformIds": ["133214"],
+      "departureRouteIds": ["4368"]
+    },
+    {
+      "id": "133175",
+      "schematicId": "baptist-memorials",
+      "name": "Baptist Memorials Center",
+      "lat": 31.478817897,
+      "lon": -100.432082431,
+      "lines": ["3"],
+      "platformIds": ["133175"],
+      "departureRouteIds": ["4365"]
+    },
+    {
+      "id": "133229",
+      "schematicId": "central-high-school",
+      "name": "Central High School",
+      "lat": 31.464463759,
+      "lon": -100.451536335,
+      "lines": ["4"],
+      "platformIds": ["133229"],
+      "departureRouteIds": ["4368"]
+    },
+    {
+      "id": "133224",
+      "schematicId": "heb-south",
+      "name": "HEB South",
+      "lat": 31.430611794,
+      "lon": -100.509971534,
+      "lines": ["4"],
+      "platformIds": ["133224"],
+      "departureRouteIds": ["4368"]
+    },
+    {
+      "id": "133166",
+      "schematicId": "lincoln-middle-school",
+      "name": "Lincoln Middle School",
+      "lat": 31.508585828,
+      "lon": -100.451576748,
+      "lines": ["3"],
+      "platformIds": ["133166"],
+      "departureRouteIds": ["4365"]
+    },
+    {
+      "id": "133125",
+      "schematicId": "mhmr",
+      "name": "MHMR",
+      "lat": 31.468012436,
+      "lon": -100.431794146,
+      "lines": ["2"],
+      "platformIds": ["133125"],
+      "departureRouteIds": ["4361"]
+    },
+    {
+      "id": "133112",
+      "schematicId": "nelson-paint-rock",
+      "name": "Nelson Ave & Paint Rock Rd",
+      "lat": 31.440911452,
+      "lon": -100.39699316,
+      "lines": ["2"],
+      "platformIds": ["133112"],
+      "departureRouteIds": ["4361"]
+    },
+    {
+      "id": "133155",
+      "schematicId": "parole-office",
+      "name": "Parole Office",
+      "lat": 31.476282338,
+      "lon": -100.379862889,
+      "lines": ["3"],
+      "platformIds": ["133155"],
+      "departureRouteIds": ["4365"]
+    },
+    {
+      "id": "133131",
+      "schematicId": "plaza-verde",
+      "name": "Plaza Verde",
+      "lat": 31.441135724,
+      "lon": -100.457455255,
+      "lines": ["21"],
+      "platformIds": ["133131"],
+      "departureRouteIds": ["4362", "4363"]
+    },
+    {
+      "id": "133100",
+      "schematicId": "san-angelo-transit-center",
+      "name": "San Angelo Transit Center",
+      "lat": 31.469072241,
+      "lon": -100.439762325,
+      "lines": ["1", "2", "3", "4", "5"],
+      "platformIds": ["133100"],
+      "departureRouteIds": ["4361", "4365", "4367", "4368", "4369"]
+    },
+    {
+      "id": "133108",
+      "schematicId": "schwartz-bell",
+      "name": "Schwartz St & S Bell St",
+      "lat": 31.456745864,
+      "lon": -100.413644314,
+      "lines": ["2", "3"],
+      "platformIds": ["133108"],
+      "departureRouteIds": ["4361", "4365"]
+    },
+    {
+      "id": "133137",
+      "schematicId": "southwest-plaza",
+      "name": "Southwest Plaza",
+      "lat": 31.421024097,
+      "lon": -100.471432632,
+      "lines": ["1", "7"],
+      "platformIds": ["133137"],
+      "departureRouteIds": ["4362", "4367", "4370"]
+    },
+    {
+      "id": "station-618",
+      "schematicId": "station-618",
+      "name": "Station 618",
+      "lat": 31.454280584,
+      "lon": -100.434358361,
+      "lines": ["1", "2"],
+      "platformIds": ["133121", "133185"],
+      "departureRouteIds": ["4361", "4367"]
+    },
+    {
+      "id": "133129",
+      "schematicId": "sunset-mall",
+      "name": "Sunset Mall",
+      "lat": 31.426576598,
+      "lon": -100.49893933,
+      "lines": ["5", "7"],
+      "platformIds": ["133129"],
+      "departureRouteIds": ["4362", "4369", "4370"]
+    },
+    {
+      "id": "133187",
+      "schematicId": "tuscany-asu",
+      "name": "Tuscany Apts & ASU",
+      "lat": 31.441964209,
+      "lon": -100.45622246,
+      "lines": ["1", "7"],
+      "platformIds": ["133187"],
+      "departureRouteIds": ["4367", "4370"]
+    },
+    {
+      "id": "133198",
+      "schematicId": "walmart-bryant",
+      "name": "Walmart (Bryant Blvd)",
+      "lat": 31.426836529,
+      "lon": -100.441288258,
+      "lines": ["1"],
+      "platformIds": ["133198"],
+      "departureRouteIds": ["4367"]
+    },
+    {
+      "id": "133232",
+      "schematicId": "walmart-pecos",
+      "name": "Walmart Neighborhood Market",
+      "lat": 31.454873477,
+      "lon": -100.462363153,
+      "lines": ["5"],
+      "platformIds": ["133232"],
+      "departureRouteIds": ["4369"]
+    },
+    {
+      "id": "133208",
+      "schematicId": "walmart-north",
+      "name": "Walmart North",
+      "lat": 31.488238493,
+      "lon": -100.462117389,
+      "lines": ["4"],
+      "platformIds": ["133208"],
+      "departureRouteIds": ["4368"]
+    },
+    {
+      "id": "133144",
+      "schematicId": "walmart-super-center",
+      "name": "Walmart Super Center",
+      "lat": 31.42618937,
+      "lon": -100.511307199,
+      "lines": ["21"],
+      "platformIds": ["133144"],
+      "departureRouteIds": ["4363"]
+    }
+  ]
+}
