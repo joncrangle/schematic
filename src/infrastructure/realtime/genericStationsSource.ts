@@ -35,7 +35,7 @@ import {
   generatedDirectionLabelText,
   isNorthSouthDirectionIdsInverted,
   scheduledHeadsignDestination,
-  type GeneratedDirectionLabel,
+  type GeneratedBearingLabel,
 } from "~/domain/surface/direction";
 import { lineNameFor, type LineMetadata } from "~/domain/lineColors";
 import { calculateWalkingMinutes } from "~/domain/proximity";
@@ -245,7 +245,7 @@ function railTerminalForDirection(
 interface TerminusConfig {
   readonly departingDirectionId: 0 | 1;
   readonly departingLabel: string;
-  readonly departingGeneratedLabel?: GeneratedDirectionLabel;
+  readonly departingGeneratedLabel?: GeneratedBearingLabel;
   readonly terminatingDirectionId: 0 | 1;
 }
 
@@ -288,7 +288,7 @@ function resolveTerminusConfig(
       lineSequences,
       allStations,
     );
-    const generatedLabel: GeneratedDirectionLabel =
+    const generatedLabel: GeneratedBearingLabel =
       departingDirectionId === 0 ? "outbound" : "inbound";
     const configuredLabel =
       departingDirectionId === 0 ? directionLiterals?.outbound : directionLiterals?.inbound;
@@ -439,13 +439,13 @@ function resolveStationDirection(
 ): {
   directionId: 0 | 1;
   label: string;
-  generatedLabel?: GeneratedDirectionLabel;
+  generatedLabel?: GeneratedBearingLabel;
   /** False when nothing stated a direction, so the index alone decided the bucket. */
   stated: boolean;
 } {
   let directionId: 0 | 1;
   let label: string | undefined;
-  let generatedLabel: GeneratedDirectionLabel | undefined;
+  let generatedLabel: GeneratedBearingLabel | undefined;
 
   if (rawDirection === "outbound") {
     directionId = 0;
@@ -486,7 +486,7 @@ function resolveStationDirection(
   }
 
   if (!label) {
-    let fallbackLabel: GeneratedDirectionLabel;
+    let fallbackLabel: GeneratedBearingLabel;
     let configuredLabel: string | undefined;
     if (routeType === "rail") {
       fallbackLabel = directionId === 0 ? "outbound" : "inbound";
@@ -1353,6 +1353,14 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     // A loop ends where it starts, so only its own headsign can name it; this station's name tells nothing.
     return end && headsign && sameName(headsign, station.name) ? undefined : headsign;
   };
+  /** Whether an unsigned trip runs a closed pattern back to the stop or station it left. */
+  const isUnsignedLoop = (terminal: TripTerminal | undefined): boolean => {
+    if (!terminal?.patternEnds || terminal.headsign) return false;
+    const hubOf = (stopId: string) => stationByStop.get(stopId)?.id ?? `stop:${stopId}`;
+    // The pattern must close too: a feed without direction ids files return trips under one pattern.
+    const [first, last] = terminal.patternEnds.map(hubOf);
+    return first === last && first === hubOf(terminal.stopId);
+  };
   const staticRouteId = (routeId: string): string => {
     if (canonicalDepartureRouteIds.has(routeId)) return routeId;
     const canonical = opts.routeLineMap?.[routeId];
@@ -1555,7 +1563,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     type DepartureBucket = {
       directionId: 0 | 1;
       label: string;
-      generatedLabel?: GeneratedDirectionLabel;
+      generatedLabel?: GeneratedBearingLabel;
       directionName: string;
       lineId?: string;
       headsign?: string;
@@ -1568,6 +1576,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       headsignPreferred: boolean;
       /** Where the trips go by the static schedule, for rows the feed leaves unnamed. */
       scheduledDestination?: string;
+      /** Every trip in this bucket is an unsigned loop. */
+      loops?: boolean;
     };
     const grouped = new Map<string, DepartureBucket>();
     const turnaroundArrivals = new Map<string, number[]>();
@@ -1732,7 +1742,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         directionInferred: prediction.directionInferred === true,
         headsignPreferred: prediction.headsignPreferred === true || !stated,
         ...(scheduledDestination ? { scheduledDestination } : {}),
+        loops: true,
       };
+      group.loops &&= isUnsignedLoop(terminal);
       group.times.push(prediction.predictedTime);
       grouped.set(key, group);
     }
@@ -1830,12 +1842,18 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             : undefined;
         const destination =
           liveDestination ?? group.scheduledDestination ?? terminal ?? railDestination;
+        const isLoop = !destination && !group.label && group.loops === true;
         const isTerminalDeparture =
           getTerminusConfigForRoute(group.lineId)?.departingDirectionId === group.directionId;
         return {
           directionId: group.directionId,
-          label: destination ? `→ ${destination}` : group.label,
+          label: destination
+            ? `→ ${destination}`
+            : isLoop
+              ? generatedDirectionLabelText("loop")
+              : group.label,
           ...(!destination && group.generatedLabel ? { generatedLabel: group.generatedLabel } : {}),
+          ...(isLoop ? { isLoop } : {}),
           times: deduped.slice(0, 3),
           directionName: group.directionName,
           lineId: group.lineId,
@@ -1854,13 +1872,15 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         }
         return a.times[0] - b.times[0];
       })
-      .map(({ directionId, label, generatedLabel, times, lineId: rowLineId, needsLineBadge }) => ({
-        directionId,
-        label,
-        ...(generatedLabel ? { generatedLabel } : {}),
-        times,
-        ...(rowLineId && (isTransfer || needsLineBadge || opts.predictionFilter !== undefined)
-          ? { lineId: rowLineId }
+      .map((group) => ({
+        directionId: group.directionId,
+        label: group.label,
+        ...(group.generatedLabel ? { generatedLabel: group.generatedLabel } : {}),
+        ...(group.isLoop ? { isLoop: true } : {}),
+        times: group.times,
+        ...(group.lineId &&
+        (isTransfer || group.needsLineBadge || opts.predictionFilter !== undefined)
+          ? { lineId: group.lineId }
           : {}),
       }));
     const distanceMeters = calculateHaversineMeters(lat, lon, station.lat, station.lon);

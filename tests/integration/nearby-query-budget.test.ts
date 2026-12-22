@@ -168,6 +168,8 @@ describe.skipIf(!DatabaseSync)("batched surface reads", () => {
         headsign: "Downtown",
         trip_ids: JSON.stringify(["shared"]),
       });
+      insertRouteStop(sqlite, "one", 0, 2, "middle");
+      insertRouteStop(sqlite, "one", 0, 1, "start-one");
       const reads = makeD1Reads(createSyncSqliteBinding(sqlite), { agencyId });
       const requested = new Map([
         ["one", ["shared", "only-one", "unknown"]],
@@ -182,6 +184,11 @@ describe.skipIf(!DatabaseSync)("batched surface reads", () => {
           directions: await Effect.runPromise(reads.readDirectionsForTrips(routeId, tripIds)),
         });
       }
+      expect(facts.get("one")?.terminals.get("shared")?.patternEnds).toEqual([
+        "start-one",
+        "middle",
+      ]);
+      expect(facts.get("two")?.terminals.get("shared")).not.toHaveProperty("patternEnds");
     } finally {
       sqlite.close();
     }

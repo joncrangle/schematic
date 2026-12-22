@@ -15,6 +15,7 @@
  */
 export type {
   DirectionAxis,
+  GeneratedBearingLabel,
   GeneratedDirectionLabel,
   ParsedHeadsign,
   RiderStop,

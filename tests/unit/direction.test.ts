@@ -18,6 +18,7 @@ import {
   resolveDirectionId,
   scheduledHeadsignDestination,
 } from "~/domain/surface/direction";
+import { encodePolyline } from "~/domain/map/MapGeometry";
 import { inferDestination } from "~/domain/surface/direction/options";
 import type { RouteInterpretationConfig } from "~/agencies";
 import {
@@ -1047,6 +1048,52 @@ describe("direction axis (agency directionInference policy)", () => {
     expect(result).toEqual({
       0: { label: "", destination: "" },
       1: { label: "", destination: "" },
+    });
+  });
+
+  const patternStop = (id: string, lat: number, parentStationId?: string) => ({
+    id,
+    lat,
+    lon: -79.4,
+    ...(parentStationId ? { parentStationId } : {}),
+  });
+  const farStop = patternStop("far", 43.72);
+  const northward = encodePolyline([
+    [43.7, -79.4],
+    [43.71, -79.4],
+  ]);
+
+  it.each([
+    ["the same stop", patternStop("hub", 43.7), patternStop("hub", 43.7)],
+    ["bays of one hub", patternStop("a", 43.7, "hub"), patternStop("b", 43.701, "hub")],
+    ["adjacent kerbs", patternStop("a", 43.7), patternStop("b", 43.7001)],
+  ])("names an unsigned pattern that starts and ends at %s a loop", (_name, first, last) => {
+    // The shape stops short of closing, so its bearing is not a direction of travel.
+    const result = buildDirectionLabels(
+      new Map([
+        [0, { shape: { headsign: "", polyline: northward }, stops: [first, farStop, last] }],
+      ]),
+    );
+    expect(result[0]).toEqual({ label: "Loop", destination: "", generatedLabel: "loop" });
+  });
+
+  it.each([
+    ["states a destination", "Harbour Loop", "far", { label: "", destination: "Harbour Loop" }],
+    ["states a bearing", "Westbound", "far", { label: "Westbound", destination: "" }],
+    ["never leaves its hub", "", "hub", { label: "", destination: "" }],
+  ])("does not call a closed pattern a loop when it %s", (_name, headsign, middle, expected) => {
+    const hub = patternStop("hub", 43.7);
+    const stops = [hub, middle === "hub" ? hub : farStop, hub];
+    expect(buildDirectionLabels(new Map([[0, { shape: { headsign }, stops }]]))[0]).toEqual(
+      expected,
+    );
+  });
+
+  it("leaves an unsigned one-way pattern without a loop label", () => {
+    const stops = [patternStop("hub", 43.7), farStop, patternStop("end", 43.74)];
+    expect(buildDirectionLabels(new Map([[0, { shape: { headsign: "" }, stops }]]))[0]).toEqual({
+      label: "",
+      destination: "",
     });
   });
 

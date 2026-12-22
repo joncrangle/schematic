@@ -211,6 +211,38 @@ describe("StationDeparturesSection", () => {
     expect(rows[1]?.querySelector('[aria-label="Line 57"]')).not.toBeNull();
   });
 
+  it("numbers a line's two loop directions but not another line's single loop", async () => {
+    const loop = { label: "Loop", isLoop: true, times: [Date.now() + 60_000] };
+    stubFetch([
+      {
+        lineIds: ["42", "57"],
+        arrivals: [
+          { ...loop, directionId: 0, lineId: "42" },
+          { ...loop, directionId: 1, lineId: "42" },
+          { ...loop, directionId: 0, lineId: "57" },
+        ],
+      },
+    ]);
+    render(() => <StationDeparturesSection agencyId="regional" stationId="campus" />);
+
+    expect(await screen.findByText("Loop 1")).toBeDefined();
+    expect(screen.getByText("Loop 2")).toBeDefined();
+    expect(screen.getByText("Loop")).toBeDefined();
+  });
+
+  it("shows a row's plain label when its generated marker is unknown", async () => {
+    const times = [Date.now() + 60_000];
+    stubFetch([
+      {
+        lineIds: ["42"],
+        arrivals: [{ directionId: 0, label: "Clockwise", generatedLabel: "added-later", times }],
+      },
+    ]);
+    render(() => <StationDeparturesSection agencyId="regional" stationId="campus" />);
+
+    expect(await screen.findByText("Clockwise")).toBeDefined();
+  });
+
   it("heads only the sections that have departures", async () => {
     stubFetch([
       { lineIds: ["R1"], lineName: "Daytime", arrivals: liveGroups[0].arrivals },

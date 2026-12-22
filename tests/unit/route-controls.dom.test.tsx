@@ -118,6 +118,35 @@ describe("enlarged route direction indicator", () => {
     ).toContain("Direction 2");
   });
 
+  it("tells two loop directions apart without a compass arrow", () => {
+    const { getByRole } = render(() => (
+      <RouteControls
+        routeId="L"
+        routeShortName="L"
+        routeLongName="Circulator"
+        onClearRoute={() => {}}
+        availableDirectionIds={[0, 1]}
+        directionLabels={{
+          0: { label: "Loop", destination: "", generatedLabel: "loop" },
+          1: { label: "Loop", destination: "", generatedLabel: "loop" },
+        }}
+        tracking={{
+          data: () => null,
+          isStaleForDirection: () => false,
+          nearestStopId: () => undefined,
+          onDataArrival: () => () => {},
+          selectDirection: () => {},
+          selectedDirectionId: () => 0,
+        }}
+      />
+    ));
+    expect(getByRole("tab", { name: "Loop 1" })).toBeDefined();
+    expect(getByRole("tab", { name: "Loop 2" })).toBeDefined();
+    const indicator = getByRole("button", { name: "Switch route direction (currently Loop 1)" });
+    expect(indicator.textContent).toContain("Loop 1");
+    expect(indicator.querySelector("svg")).toBeNull();
+  });
+
   it("shows the operator destination for a loop and updates when switching direction", async () => {
     const { getByRole } = render(() => {
       const [direction, setDirection] = createSignal(0);

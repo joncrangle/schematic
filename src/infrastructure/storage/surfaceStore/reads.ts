@@ -57,6 +57,41 @@ export interface D1ReadsOptions {
   readonly routeInterpretation?: RouteInterpretationConfig;
 }
 
+/** Correlated to an `ends` row: one primary-key seek for each end of its direction's pattern. */
+const PATTERN_ENDS = [
+  ["first", "ASC"],
+  ["last", "DESC"],
+]
+  .map(
+    ([end, order]) => `(SELECT rs.stop_id FROM route_stops rs
+      WHERE rs.agency_id = ends.agency_id AND rs.route_id = ends.route_id
+        AND rs.direction_id = ends.direction_id
+      ORDER BY rs.stop_sequence ${order} LIMIT 1) AS pattern_${end}_stop_id`,
+  )
+  .join(", ");
+
+interface TripTerminalRow {
+  readonly trip_id: string;
+  readonly direction_id: number | string;
+  readonly terminal_stop_id: string;
+  readonly terminal_stop_sequence: number;
+  readonly headsign: string | null;
+  readonly pattern_first_stop_id: string | null;
+  readonly pattern_last_stop_id: string | null;
+}
+
+function mapRowToTripTerminal(row: TripTerminalRow): TripTerminal {
+  return {
+    stopId: row.terminal_stop_id,
+    stopSequence: Number(row.terminal_stop_sequence),
+    directionId: Number(row.direction_id),
+    ...(row.headsign ? { headsign: row.headsign } : {}),
+    ...(row.pattern_first_stop_id && row.pattern_last_stop_id
+      ? { patternEnds: [row.pattern_first_stop_id, row.pattern_last_stop_id] as const }
+      : {}),
+  };
+}
+
 /** Labels for every direction of one route from a single shared facts map. */
 export function labelsForRoute(
   shapes: readonly {
@@ -285,31 +320,19 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
       await ensureSurfaceSchema(db);
       const res = await db
         .prepare(`WITH wanted AS (SELECT value AS trip_id FROM json_each(?)),
-        ends AS (SELECT j.value AS trip_id, r.direction_id, r.terminal_stop_id,
-            r.terminal_stop_sequence
+        ends AS (SELECT r.agency_id, r.route_id, j.value AS trip_id, r.direction_id,
+            r.terminal_stop_id, r.terminal_stop_sequence
           FROM route_trip_terminals r, json_each(r.trip_ids) j
           WHERE r.agency_id = ? AND r.route_id = ? AND j.value IN (SELECT trip_id FROM wanted)),
         signs AS (SELECT k.value AS trip_id, h.headsign
           FROM route_trip_headsigns h, json_each(h.trip_ids) k
           WHERE h.agency_id = ? AND h.route_id = ? AND k.value IN (SELECT trip_id FROM wanted))
         SELECT ends.trip_id, ends.direction_id, ends.terminal_stop_id,
-          ends.terminal_stop_sequence, signs.headsign
+          ends.terminal_stop_sequence, signs.headsign, ${PATTERN_ENDS}
         FROM ends LEFT JOIN signs ON signs.trip_id = ends.trip_id`)
         .bind(JSON.stringify(tripIds), agencyId, routeId, agencyId, routeId)
-        .all<{
-          trip_id: string;
-          direction_id: number | string;
-          terminal_stop_id: string;
-          terminal_stop_sequence: number;
-          headsign: string | null;
-        }>();
-      for (const row of res.results ?? [])
-        terminals.set(row.trip_id, {
-          stopId: row.terminal_stop_id,
-          stopSequence: Number(row.terminal_stop_sequence),
-          directionId: Number(row.direction_id),
-          ...(row.headsign ? { headsign: row.headsign } : {}),
-        });
+        .all<TripTerminalRow>();
+      for (const row of res.results ?? []) terminals.set(row.trip_id, mapRowToTripTerminal(row));
       return terminals;
     });
 
@@ -345,8 +368,8 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
         db
           .prepare(`WITH wanted AS (SELECT value AS trip_id FROM json_each(?)),
           wanted_routes AS (SELECT value AS route_id FROM json_each(?)),
-          ends AS (SELECT r.route_id, j.value AS trip_id, r.direction_id, r.terminal_stop_id,
-              r.terminal_stop_sequence
+          ends AS (SELECT r.agency_id, r.route_id, j.value AS trip_id, r.direction_id,
+              r.terminal_stop_id, r.terminal_stop_sequence
             FROM route_trip_terminals r, json_each(r.trip_ids) j
             WHERE r.agency_id = ? AND r.route_id IN (SELECT route_id FROM wanted_routes)
               AND j.value IN (SELECT trip_id FROM wanted)),
@@ -355,18 +378,11 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
             WHERE h.agency_id = ? AND h.route_id IN (SELECT route_id FROM wanted_routes)
               AND k.value IN (SELECT trip_id FROM wanted))
           SELECT ends.route_id, ends.trip_id, ends.direction_id, ends.terminal_stop_id,
-            ends.terminal_stop_sequence, signs.headsign
+            ends.terminal_stop_sequence, signs.headsign, ${PATTERN_ENDS}
           FROM ends LEFT JOIN signs
             ON signs.route_id = ends.route_id AND signs.trip_id = ends.trip_id`)
           .bind(tripsJson, routesJson, agencyId, agencyId)
-          .all<{
-            route_id: string;
-            trip_id: string;
-            direction_id: number | string;
-            terminal_stop_id: string;
-            terminal_stop_sequence: number;
-            headsign: string | null;
-          }>(),
+          .all<TripTerminalRow & { route_id: string }>(),
       ]);
       for (const row of directions.results ?? []) {
         if (wantedByRoute.get(row.route_id)?.has(row.trip_id)) {
@@ -375,12 +391,7 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
       }
       for (const row of terminals.results ?? []) {
         if (wantedByRoute.get(row.route_id)?.has(row.trip_id)) {
-          facts.get(row.route_id)?.terminals.set(row.trip_id, {
-            stopId: row.terminal_stop_id,
-            stopSequence: Number(row.terminal_stop_sequence),
-            directionId: Number(row.direction_id),
-            ...(row.headsign ? { headsign: row.headsign } : {}),
-          });
+          facts.get(row.route_id)?.terminals.set(row.trip_id, mapRowToTripTerminal(row));
         }
       }
       return facts;

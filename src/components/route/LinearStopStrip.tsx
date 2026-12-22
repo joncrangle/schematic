@@ -216,7 +216,7 @@ export function LinearStopStrip(props: LinearStopStripProps) {
                     }
                   >
                     <div class="truncate text-[11.5px] font-semibold">
-                      {presentDirectionLabel(dir.label, dir.generatedLabel, t)}
+                      {presentDirectionLabel(dir, directions(), t)}
                     </div>
                     <Show when={dir.destination}>
                       <div class="truncate text-[10px] text-muted-foreground font-normal">

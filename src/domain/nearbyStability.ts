@@ -108,6 +108,7 @@ export function stationArrivalEqual(a: NearbyStationArrival, b: NearbyStationArr
         group.directionId === b.arrivals[i]?.directionId &&
         group.label === b.arrivals[i]?.label &&
         group.generatedLabel === b.arrivals[i]?.generatedLabel &&
+        group.isLoop === b.arrivals[i]?.isLoop &&
         group.lineId === b.arrivals[i]?.lineId &&
         numberListEqual(group.times, b.arrivals[i]?.times ?? []),
     )

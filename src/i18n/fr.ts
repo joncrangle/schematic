@@ -534,6 +534,8 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   "Equipment outage group heading": "{{title}} ({{count}})",
   Outbound: "Direction sortante",
   Inbound: "Direction entrante",
+  Loop: "Boucle",
+  "Loop {{number}}": "Boucle {{number}}",
   "{{mode}} {{route}}": "{{route}} — {{mode}}",
   "In Service": "En service",
   "Vehicle with no route reported": "Véhicule sans ligne indiquée",

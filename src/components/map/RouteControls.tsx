@@ -94,10 +94,8 @@ export function RouteControls(props: RouteControlsProps) {
         ? t("Last known vehicle positions")
         : t("Live vehicle positions");
   const canSwitchDirection = () => !props.vehiclePositionsOnly && directions().length > 1;
-  const directionLabel = (direction: {
-    label: string;
-    generatedLabel?: ParsedHeadsign["generatedLabel"];
-  }) => presentDirectionLabel(direction.label, direction.generatedLabel, t);
+  const directionLabel = (direction: RouteDirectionOption) =>
+    presentDirectionLabel(direction, directions(), t);
 
   // Listen for Escape key to clear targeted route mode
   useEscapeKey(() => props.onClearRoute());
@@ -119,6 +117,9 @@ export function RouteControls(props: RouteControlsProps) {
     return directions().find((d) => d.directionId === selectedDirId()) || directions()[0];
   });
 
+  // A loop names a direction but has no bearing to point the arrow along.
+  const hasBearing = () =>
+    Boolean(activeDirection()?.label) && activeDirection()?.generatedLabel !== "loop";
   const compassMeta = createMemo(() => getDirectionCompassMeta(activeDirection()?.label || ""));
   const directionAngle = () => compassMeta().angle;
   const directionText = (direction: RouteDirectionOption | undefined) =>
@@ -134,7 +135,7 @@ export function RouteControls(props: RouteControlsProps) {
           : t("Route direction unavailable"))
       : t("Route direction unavailable");
   const indicatorText = () =>
-    activeDirection()?.label ? compassMeta().shortCode : directionText(activeDirection());
+    hasBearing() ? compassMeta().shortCode : directionText(activeDirection());
 
   const oppositeDirection = createMemo(() => {
     const all = directions();
@@ -290,7 +291,7 @@ export function RouteControls(props: RouteControlsProps) {
               isDataPending() && !props.prefersReducedMotion && "animate-pulse",
             )}
           >
-            <Show when={activeDirection()?.label}>
+            <Show when={hasBearing()}>
               <div class="relative flex h-10.5 w-10.5 items-center justify-center rounded-xl bg-muted border border-border shadow-inner group-hover:border-live/40">
                 <div
                   class="flex items-center justify-center transition-transform duration-500 ease-out"
