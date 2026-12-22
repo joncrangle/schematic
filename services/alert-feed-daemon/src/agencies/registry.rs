@@ -51,6 +51,9 @@ struct FeedFile {
     // The static route IDs a notice's listed routes must belong to.
     #[serde(default)]
     route_ids: PresentJsonValue,
+    // Canonical routes by the vendor's own route ID.
+    #[serde(default)]
+    route_line_map: PresentJsonValue,
     // The Connexionz project whose service alerts a feed reads.
     #[serde(default)]
     project_tag: PresentJsonValue,
@@ -285,6 +288,7 @@ pub enum ConfiguredParser {
     InfoPointPublicMessages {
         time_zone: Zone,
         route_ids: std::collections::BTreeSet<String>,
+        route_line_map: std::collections::BTreeMap<String, String>,
     },
     ConnexionzServiceAlerts {
         time_zone: Zone,
@@ -431,6 +435,11 @@ pub fn parse_registry_config_with_secrets(
             return Err(
                 "routeIds requires infopoint-public-messages or connexionz-service-alerts".into(),
             );
+        }
+        if feed.route_line_map.0.is_some()
+            && !matches!(feed.parser, ParserKind::InfopointPublicMessages)
+        {
+            return Err("routeLineMap requires infopoint-public-messages".into());
         }
         if feed.project_tag.0.is_some()
             && !matches!(feed.parser, ParserKind::ConnexionzServiceAlerts)
@@ -1062,6 +1071,10 @@ fn infopoint_config(feed: &FeedFile) -> Result<ConfiguredParser, String> {
         time_zone: Zone::from_str(&zone)
             .map_err(|_| format!("feed {:?}: invalid timeZone", feed.id))?,
         route_ids,
+        route_line_map: match feed.route_line_map.0.as_ref() {
+            None => Default::default(),
+            map => decode_required_option(map, "routeLineMap", &feed.id)?,
+        },
     })
 }
 
@@ -1671,6 +1684,10 @@ mod tests {
         assert!(
             parse_registry_config(&feed("infopoint-public-messages", valid), None, None).is_ok()
         );
+        let mapped = format!(r#"{valid},"routeLineMap":{{"2007":"7"}}"#);
+        assert!(
+            parse_registry_config(&feed("infopoint-public-messages", &mapped), None, None).is_ok()
+        );
         for (parser, options) in [
             ("infopoint-public-messages", r#","routeIds":["7"]"#),
             (
@@ -1681,7 +1698,12 @@ mod tests {
                 "infopoint-public-messages",
                 r#","timeZone":"America/Chicago","routeIds":[]"#,
             ),
+            (
+                "infopoint-public-messages",
+                r#","timeZone":"America/Chicago","routeIds":["7"],"routeLineMap":["7"]"#,
+            ),
             ("generic-alert-feed", r#","routeIds":["7"]"#),
+            ("generic-alert-feed", r#","routeLineMap":{"2007":"7"}"#),
         ] {
             assert!(
                 parse_registry_config(&feed(parser, options), None, None).is_err(),

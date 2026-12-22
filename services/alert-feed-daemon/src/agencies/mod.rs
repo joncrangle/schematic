@@ -563,12 +563,14 @@ fn scrape_configured_feed(
             registry::ConfiguredParser::InfoPointPublicMessages {
                 time_zone,
                 route_ids,
+                route_line_map,
             } => {
                 crate::parsers::infopoint_messages::scrape(
                     &client,
                     &feed.upstream_url,
                     *time_zone,
                     route_ids,
+                    route_line_map,
                 )
                 .await
             }

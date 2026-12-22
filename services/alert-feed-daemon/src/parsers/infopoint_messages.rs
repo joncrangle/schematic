@@ -87,14 +87,28 @@ fn rfc3339(millis: i64) -> Result<String, io::Error> {
 }
 
 /// Every listed route, or `None` for the whole system: a message listing none,
-/// or any route the static feed lacks, is never narrowed to the rest.
-fn mapped_routes(listed: &[Value], known: Option<&BTreeSet<String>>) -> Option<Vec<String>> {
+/// or any route the static feed lacks, is never narrowed to the rest. An ID naming
+/// one static route and mapped to another keeps both.
+fn mapped_routes(
+    listed: &[Value],
+    known: Option<&BTreeSet<String>>,
+    route_line_map: &BTreeMap<String, String>,
+) -> Option<Vec<String>> {
     let known = known?;
     let mut routes: Vec<String> = Vec::new();
     for value in listed {
-        let route = token(value).filter(|route| known.contains(route))?;
-        if !routes.contains(&route) {
-            routes.push(route);
+        let token = token(value)?;
+        let mapped = route_line_map.get(&token);
+        let mut named = [Some(&token), mapped]
+            .into_iter()
+            .flatten()
+            .filter(|route| known.contains(*route))
+            .peekable();
+        named.peek()?;
+        for route in named {
+            if !routes.contains(route) {
+                routes.push(route.clone());
+            }
         }
     }
     (!routes.is_empty()).then_some(routes)
@@ -105,6 +119,7 @@ pub fn normalize(
     payload: &Value,
     zone: Zone,
     route_ids: Option<&BTreeSet<String>>,
+    route_line_map: &BTreeMap<String, String>,
 ) -> Result<(Value, bool), io::Error> {
     let messages = payload.as_array().ok_or_else(invalid)?;
     // No capture shows how a quiet board answers, so an empty list never proves one.
@@ -159,7 +174,7 @@ pub fn normalize(
         if matches!((start, end), (Some(start), Some(end)) if end <= start) {
             (start, end) = (None, None);
         }
-        let routes = mapped_routes(listed, route_ids);
+        let routes = mapped_routes(listed, route_ids, route_line_map);
         // Messages select no stops, so wording never bounds one to a station.
         let mut alert = json!({"id": id, "title": title, "stopScoped": false});
         if !description.is_empty() {
@@ -191,6 +206,7 @@ pub async fn scrape(
     url: &str,
     zone: Zone,
     route_ids: &BTreeSet<String>,
+    route_line_map: &BTreeMap<String, String>,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
     let bytes = client
         .get(url)
@@ -204,7 +220,7 @@ pub async fn scrape(
     let text = String::from_utf8_lossy(&bytes);
     let (document, partial) = serde_json::from_str(text.strip_prefix('\u{feff}').unwrap_or(&text))
         .map_err(io::Error::from)
-        .and_then(|payload| normalize(&payload, zone, Some(route_ids)))
+        .and_then(|payload| normalize(&payload, zone, Some(route_ids), route_line_map))
         .map_err(|_| crate::upstream::Failure::Decode)?;
     Ok(ScrapeOutcome {
         bytes: Bytes::from(serde_json::to_vec(&document)?),
@@ -232,7 +248,11 @@ mod tests {
                     .map(|id| id.as_str().unwrap().to_owned())
                     .collect()
             });
-            normalize(&case["payload"], zone, routes.as_ref())
+            let route_line_map: BTreeMap<String, String> = case
+                .get("routeLineMap")
+                .map(|map| serde_json::from_value(map.clone()).unwrap())
+                .unwrap_or_default();
+            normalize(&case["payload"], zone, routes.as_ref(), &route_line_map)
         };
         for case in contract["valid"].as_array().unwrap() {
             let (alerts, partial) = read(case).unwrap();
@@ -280,6 +300,7 @@ mod tests {
                 &format!("http://{address}/messages"),
                 Zone::from_str("America/Chicago").unwrap(),
                 &BTreeSet::from(["7".to_owned()]),
+                &BTreeMap::new(),
             )
             .await;
             assert_eq!(
