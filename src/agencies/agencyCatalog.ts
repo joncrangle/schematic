@@ -332,6 +332,8 @@ import triRailManifestRaw from "./us/fl/tri-rail/manifest.json";
 import triRailSchematicRaw from "./us/fl/tri-rail/schematic.json";
 import beloitTransitManifestRaw from "./us/wi/beloit-transit/manifest.json";
 import beloitTransitSchematicRaw from "./us/wi/beloit-transit/schematic.json";
+import conchoValleyTransitManifestRaw from "./us/tx/concho-valley-transit/manifest.json";
+import conchoValleyTransitSchematicRaw from "./us/tx/concho-valley-transit/schematic.json";
 import eauClaireTransitManifestRaw from "./us/wi/eau-claire-transit/manifest.json";
 import eauClaireTransitSchematicRaw from "./us/wi/eau-claire-transit/schematic.json";
 import cobblincManifestRaw from "./us/ga/cobblinc/manifest.json";
@@ -656,6 +658,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(coralvilleTransitManifestRaw, coralvilleTransitSchematicRaw),
   lazyDefinition(cyrideManifestRaw, cyrideSchematicRaw),
   lazyDefinition(beloitTransitManifestRaw, beloitTransitSchematicRaw),
+  lazyDefinition(conchoValleyTransitManifestRaw, conchoValleyTransitSchematicRaw),
   lazyDefinition(eauClaireTransitManifestRaw, eauClaireTransitSchematicRaw),
   lazyDefinition(fresnoAreaExpressManifestRaw, fresnoAreaExpressSchematicRaw),
   lazyDefinition(sartaManifestRaw, sartaSchematicRaw),

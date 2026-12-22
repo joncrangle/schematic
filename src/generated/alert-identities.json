@@ -397,6 +397,17 @@
       },
       "tripBuckets": 1
     },
+    "concho-valley-transit": {
+      "sourceHash": "bb17c4804d43c518e5372d978bb39b5b3c8b2bed3bb2d8c27de3e4031bb1df30",
+      "generation": "836d5ca96ddf98bd5f8603534524053a431d736cd88eced051793f66e85e2dde",
+      "trips": {
+        "0": {
+          "hash": "969b6291ccd034d2d9601daf070dd5125f8b16fe3f387a47d5e36de4f07067a9",
+          "bytes": 1696
+        }
+      },
+      "tripBuckets": 1
+    },
     "coralville-transit": {
       "sourceHash": "f1c1ffc88a1060c8cb11f3a00978f1d523403ca6b1e6b3197c3ef907acdf3c81",
       "generation": "4b017d01edbd9bf80c1f4a089642039fa931eff56167ffce2fb462c293cedd23",
