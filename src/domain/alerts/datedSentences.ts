@@ -53,7 +53,7 @@ function compile() {
     String.raw`(?:(?<weekday${n}>${WEEKDAY}),? )?(?<month${n}>${MONTH}) (?<day${n}>\d{1,2})(?:st|nd|rd|th)?(?:,? (?<year${n}>\d{4}))?`;
   // A matching holiday beside a numeric date shows which number is the month.
   const numeric = (n: number) =>
-    String.raw`(?<numericHoliday${n}>${FIXED_HOLIDAY})(?:,? | ?\( ?)(?<numericMonth${n}>\d{1,2})/(?<numericDay${n}>\d{1,2})/(?<numericYear${n}>\d{4}|\d{2})(?: ?\))?`;
+    String.raw`(?<numericHoliday${n}>${FIXED_HOLIDAY})(?:,? (?<numericWeekday${n}>${WEEKDAY}))?(?:,? | ?\( ?)(?<numericMonth${n}>\d{1,2})/(?<numericDay${n}>\d{1,2})/(?<numericYear${n}>\d{4}|\d{2})(?: ?\))?`;
   const day = (n: number) =>
     String.raw`(?:(?:(?<holiday${n}>${HOLIDAY})(?:,? | ?\( ?))?${date(n)}(?: ?\))?|${numeric(n)}|(?<named${n}>${FIXED_HOLIDAY}))`;
   const when = String.raw`(?:on )?${day(1)}(?:,? (?:and|&) (?:on )?${day(2)})?`;
@@ -92,7 +92,7 @@ function compile() {
       ),
     ],
     courtesy:
-      /^(?:please plan (?:your trips? |ahead ?)?(?:accordingly)?|thank you for riding [\p{L} ]+|we apologi[sz]e for any inconvenience|https?:\/\/\S+)$/iu,
+      /^(?:please plan (?:your trips? |ahead ?)?(?:accordingly)?|thank you for riding [\p{L} ]+|we apologi[sz]e for any inconvenience|https?:\/\/\S+|\d{3}[.-]\d{3}[.-]\d{4})$/iu,
     // Offices alone. An agency's name must end in a word that can't be its vehicles or stops.
     office: new RegExp(
       String.raw`^(?:all |the |our ){0,2}(?:(?:(?!(?:and|or|bus(?:es)?|trains?|routes?|services?|lines?|stops?|stations?|terminals?)\b)[\p{L}'-]+ ){1,3}(?:transit|transportation) )?${office}(?: and (?:the |our )?${office})? will be closed$`,
@@ -118,7 +118,8 @@ function sentencesOf(text: string): string[] {
     text
       // An abbreviation's full stop ends no sentence.
       .replace(new RegExp(String.raw`\b(${WEEKDAY}|${MONTH}|jr)\.(?=,?[ \t])`, "giu"), "$1")
-      .split(/(?<=[.!])\s+|[\r\n]+/u)
+      // A sign-off phone number stands apart, with or without a full stop before it.
+      .split(/(?<=[.!])\s+|[\r\n]+|\s+(?=\d{3}[.-]\d{3}[.-]\d{4}\.?\s*$)/u)
       .map((sentence) => plain(sentence))
       .filter(Boolean)
   );
@@ -147,6 +148,13 @@ function nextHoliday(name: string, reference: number): number | undefined {
   return next - reference <= NEAR ? next : undefined;
 }
 
+/** True when a sentence names no weekday, or the one its date falls on. */
+function fitsWeekday(named: string | undefined, day: number): boolean {
+  const weekday = named?.toLowerCase();
+  const index = new Date(day).getUTCDay();
+  return !weekday || weekday.startsWith(WEEKDAYS[index]!) || weekday === SPANISH_WEEKDAYS[index];
+}
+
 /** A day the sentence names, undefined when its date, weekday and holiday don't agree. */
 function readDay(groups: Groups, n: number, notice: Publication): number | undefined {
   const named = groups[`named${n}`];
@@ -155,9 +163,11 @@ function readDay(groups: Groups, n: number, notice: Publication): number | undef
   if (numericHoliday) {
     const [month, date] = fixedHoliday(numericHoliday)!;
     const year = Number(groups[`numericYear${n}`]);
+    const day = Date.UTC(year < 100 ? 2000 + year : year, month, date);
     return month === Number(groups[`numericMonth${n}`]) - 1 &&
-      date === Number(groups[`numericDay${n}`])
-      ? Date.UTC(year < 100 ? 2000 + year : year, month, date)
+      date === Number(groups[`numericDay${n}`]) &&
+      fitsWeekday(groups[`numericWeekday${n}`], day)
+      ? day
       : undefined;
   }
   const [month, date, year] = [groups[`month${n}`]!, groups[`day${n}`], groups[`year${n}`]];
@@ -169,13 +179,7 @@ function readDay(groups: Groups, n: number, notice: Publication): number | undef
   );
   if (!calendar) return undefined;
   const day = new Date(calendar.startsAt);
-  const weekday = groups[`weekday${n}`]?.toLowerCase();
-  if (
-    weekday &&
-    !weekday.startsWith(WEEKDAYS[day.getUTCDay()]!) &&
-    weekday !== SPANISH_WEEKDAYS[day.getUTCDay()]
-  )
-    return undefined;
+  if (!fitsWeekday(groups[`weekday${n}`], calendar.startsAt)) return undefined;
   const holiday = fixedHoliday(groups[`holiday${n}`] ?? "");
   if (holiday && (holiday[0] !== day.getUTCMonth() || holiday[1] !== day.getUTCDate()))
     return undefined;
