@@ -1,0 +1,756 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1940,
+  "lines": [
+    {
+      "id": "NSE299",
+      "name": "North State Express 299",
+      "color": "#FF7200",
+      "points": [
+        {
+          "x": 500,
+          "y": 540
+        },
+        {
+          "x": 500,
+          "y": 310
+        },
+        {
+          "x": 960,
+          "y": 310
+        }
+      ]
+    },
+    {
+      "id": "A Gold",
+      "name": "Arcata Gold Loop",
+      "color": "#FFCC33",
+      "points": [
+        {
+          "x": 500,
+          "y": 540
+        },
+        {
+          "x": 500,
+          "y": 310
+        },
+        {
+          "x": 420,
+          "y": 390
+        },
+        {
+          "x": 420,
+          "y": 460
+        },
+        {
+          "x": 500,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "E Red",
+      "name": "Eureka Red Loop",
+      "color": "#CC0000",
+      "points": [
+        {
+          "x": 500,
+          "y": 800
+        },
+        {
+          "x": 500,
+          "y": 920
+        },
+        {
+          "x": 360,
+          "y": 920
+        },
+        {
+          "x": 360,
+          "y": 800
+        },
+        {
+          "x": 500,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "NSE101",
+      "name": "North State Express 101",
+      "color": "#3A9645",
+      "points": [
+        {
+          "x": 500,
+          "y": 800
+        },
+        {
+          "x": 560,
+          "y": 860
+        },
+        {
+          "x": 560,
+          "y": 1100
+        },
+        {
+          "x": 500,
+          "y": 1160
+        },
+        {
+          "x": 560,
+          "y": 1220
+        },
+        {
+          "x": 560,
+          "y": 1340
+        },
+        {
+          "x": 500,
+          "y": 1400
+        },
+        {
+          "x": 560,
+          "y": 1460
+        },
+        {
+          "x": 560,
+          "y": 1840
+        }
+      ]
+    },
+    {
+      "id": "SHI",
+      "name": "Southern Humboldt Line",
+      "color": "#C478D9",
+      "points": [
+        {
+          "x": 500,
+          "y": 800
+        },
+        {
+          "x": 500,
+          "y": 1500
+        }
+      ]
+    },
+    {
+      "id": "RTS",
+      "name": "Redwood Transit System",
+      "color": "#3B9700",
+      "points": [
+        {
+          "x": 500,
+          "y": 90
+        },
+        {
+          "x": 500,
+          "y": 1160
+        },
+        {
+          "x": 440,
+          "y": 1220
+        },
+        {
+          "x": 340,
+          "y": 1220
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "airport",
+      "name": "Arcata/Eureka Airport",
+      "x": 500,
+      "y": 90,
+      "lines": ["RTS"],
+      "label": {
+        "x": 525,
+        "y": 95,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mckinleyville",
+      "name": "McKinleyville High School",
+      "x": 500,
+      "y": 200,
+      "lines": ["RTS"],
+      "label": {
+        "x": 525,
+        "y": 205,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "valley-west",
+      "name": "Valley West",
+      "x": 500,
+      "y": 310,
+      "lines": ["RTS", "A Gold", "NSE299"],
+      "label": {
+        "x": 475,
+        "y": 315,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cal-poly",
+      "name": "Cal Poly Humboldt",
+      "x": 500,
+      "y": 420,
+      "lines": ["RTS", "A Gold"],
+      "label": {
+        "x": 525,
+        "y": 425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arcata-transit-center",
+      "name": "Arcata Transit Center",
+      "x": 500,
+      "y": 540,
+      "lines": ["RTS", "A Gold", "NSE299"],
+      "label": {
+        "x": 525,
+        "y": 545,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "blue-lake",
+      "name": "Blue Lake",
+      "x": 730,
+      "y": 310,
+      "lines": ["NSE299"],
+      "label": {
+        "x": 730,
+        "y": 280,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "willow-creek",
+      "name": "Willow Creek",
+      "x": 960,
+      "y": 310,
+      "lines": ["NSE299"],
+      "label": {
+        "x": 960,
+        "y": 280,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "downtown-eureka",
+      "name": "Downtown Eureka",
+      "x": 500,
+      "y": 800,
+      "lines": ["RTS", "SHI", "NSE101", "E Red"],
+      "label": {
+        "x": 525,
+        "y": 805,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "henderson-transfer-center",
+      "name": "Henderson Transfer Center",
+      "x": 360,
+      "y": 920,
+      "lines": ["E Red"],
+      "label": {
+        "x": 360,
+        "y": 958,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bayshore-mall",
+      "name": "Bayshore Mall",
+      "x": 500,
+      "y": 920,
+      "lines": ["RTS", "SHI", "E Red"],
+      "label": {
+        "x": 478,
+        "y": 895,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "college-of-the-redwoods",
+      "name": "College of the Redwoods",
+      "x": 500,
+      "y": 1040,
+      "lines": ["RTS", "SHI"],
+      "label": {
+        "x": 475,
+        "y": 1045,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fortuna",
+      "name": "Fortuna",
+      "x": 500,
+      "y": 1160,
+      "lines": ["RTS", "SHI", "NSE101"],
+      "label": {
+        "x": 475,
+        "y": 1165,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "riverwalk",
+      "name": "Fortuna Overlook",
+      "x": 340,
+      "y": 1220,
+      "lines": ["RTS"],
+      "label": {
+        "x": 340,
+        "y": 1258,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "myers-flat",
+      "name": "Myers Flat",
+      "x": 500,
+      "y": 1290,
+      "lines": ["SHI"],
+      "label": {
+        "x": 475,
+        "y": 1295,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "garberville",
+      "name": "Garberville",
+      "x": 500,
+      "y": 1400,
+      "lines": ["SHI", "NSE101"],
+      "label": {
+        "x": 475,
+        "y": 1405,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "benbow",
+      "name": "Benbow",
+      "x": 500,
+      "y": 1500,
+      "lines": ["SHI"],
+      "label": {
+        "x": 475,
+        "y": 1505,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "leggett",
+      "name": "Leggett",
+      "x": 560,
+      "y": 1510,
+      "lines": ["NSE101"],
+      "label": {
+        "x": 585,
+        "y": 1515,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "laytonville",
+      "name": "Laytonville",
+      "x": 560,
+      "y": 1620,
+      "lines": ["NSE101"],
+      "label": {
+        "x": 585,
+        "y": 1625,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "willits",
+      "name": "Willits",
+      "x": 560,
+      "y": 1730,
+      "lines": ["NSE101"],
+      "label": {
+        "x": 585,
+        "y": 1735,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ukiah",
+      "name": "Ukiah",
+      "x": 560,
+      "y": 1840,
+      "lines": ["NSE101"],
+      "label": {
+        "x": 585,
+        "y": 1845,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "RTS": [
+      "airport",
+      "mckinleyville",
+      "valley-west",
+      "cal-poly",
+      "arcata-transit-center",
+      "downtown-eureka",
+      "bayshore-mall",
+      "college-of-the-redwoods",
+      "fortuna",
+      "riverwalk"
+    ],
+    "SHI": [
+      "downtown-eureka",
+      "bayshore-mall",
+      "college-of-the-redwoods",
+      "fortuna",
+      "myers-flat",
+      "garberville",
+      "benbow"
+    ],
+    "NSE101": [
+      "downtown-eureka",
+      "fortuna",
+      "garberville",
+      "leggett",
+      "laytonville",
+      "willits",
+      "ukiah"
+    ],
+    "NSE299": ["arcata-transit-center", "valley-west", "blue-lake", "willow-creek"],
+    "A Gold": ["arcata-transit-center", "cal-poly", "valley-west"],
+    "E Red": ["henderson-transfer-center", "downtown-eureka", "bayshore-mall"]
+  },
+  "badges": [
+    {
+      "line": "RTS",
+      "num": "RTS",
+      "x": 462,
+      "y": 145,
+      "color": "#3B9700",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SHI",
+      "num": "SHI",
+      "x": 462,
+      "y": 1345,
+      "color": "#C478D9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "NSE101",
+      "num": "101",
+      "x": 595,
+      "y": 1780,
+      "color": "#3A9645",
+      "textColor": "#000000"
+    },
+    {
+      "line": "NSE299",
+      "num": "299",
+      "x": 845,
+      "y": 345,
+      "color": "#FF7200",
+      "textColor": "#000000"
+    },
+    {
+      "line": "A Gold",
+      "num": "Gold",
+      "x": 385,
+      "y": 425,
+      "color": "#FFCC33",
+      "textColor": "#000000"
+    },
+    {
+      "line": "E Red",
+      "num": "Red",
+      "x": 325,
+      "y": 850,
+      "color": "#CC0000",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 170,
+      "maxX": 1040,
+      "minY": 40,
+      "maxY": 1890
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -124.2,
+    "refLonEast": -123.63,
+    "refXWest": 400,
+    "refXEast": 960,
+    "refLatNorth": 40.97,
+    "refLatSouth": 39.15,
+    "refYNorth": 90,
+    "refYSouth": 1840
+  },
+  "stationAliases": {
+    "id:1270": "airport",
+    "id:1268": "mckinleyville",
+    "id:3997": "mckinleyville",
+    "id:1264": "valley-west",
+    "id:1461": "valley-west",
+    "id:1462": "valley-west",
+    "id:1262": "cal-poly",
+    "id:1290": "arcata-transit-center",
+    "id:3451959": "arcata-transit-center",
+    "id:3451960": "arcata-transit-center",
+    "id:3451961": "arcata-transit-center",
+    "id:3451962": "arcata-transit-center",
+    "id:2506234": "blue-lake",
+    "id:1283": "willow-creek",
+    "id:55": "downtown-eureka",
+    "id:64": "downtown-eureka",
+    "id:1255": "downtown-eureka",
+    "id:1276": "downtown-eureka",
+    "id:1415": "downtown-eureka",
+    "id:56": "henderson-transfer-center",
+    "id:759024": "henderson-transfer-center",
+    "id:1367": "henderson-transfer-center",
+    "id:1252": "bayshore-mall",
+    "id:1250": "college-of-the-redwoods",
+    "id:1246": "fortuna",
+    "id:3983": "fortuna",
+    "id:1273": "riverwalk",
+    "id:10017": "myers-flat",
+    "id:10065": "garberville",
+    "id:10079": "garberville",
+    "id:29511": "benbow",
+    "id:42": "leggett",
+    "id:40": "laytonville",
+    "id:41": "laytonville",
+    "id:43": "willits",
+    "id:44": "willits",
+    "id:39": "ukiah",
+    "id:46": "ukiah"
+  },
+  "stationIndex": [
+    {
+      "id": "3451959",
+      "schematicId": "arcata-transit-center",
+      "name": "Arcata Transit Center",
+      "lat": 40.8685877043962,
+      "lon": -124.083961590308,
+      "lines": ["A Gold", "NSE299", "RTS"],
+      "platformIds": ["1290", "3451960", "3451961", "3451962"],
+      "departureRouteIds": ["A Gold", "A Orng", "A Red", "NSE299", "RTS"]
+    },
+    {
+      "id": "1270",
+      "schematicId": "airport",
+      "name": "Arcata/Eureka Airport",
+      "lat": 40.970563,
+      "lon": -124.106561,
+      "lines": ["RTS"],
+      "platformIds": ["1270"],
+      "departureRouteIds": ["RTS"]
+    },
+    {
+      "id": "1252",
+      "schematicId": "bayshore-mall",
+      "name": "Bayshore Mall",
+      "lat": 40.780443,
+      "lon": -124.188823,
+      "lines": ["E Red", "RTS", "SHI"],
+      "platformIds": ["1252"],
+      "departureRouteIds": ["E Gold", "E Grn", "E Red", "E Rnbw", "RTS", "SHI"]
+    },
+    {
+      "id": "29511",
+      "schematicId": "benbow",
+      "name": "Benbow",
+      "lat": 40.067616296902735,
+      "lon": -123.78764120992383,
+      "lines": ["SHI"],
+      "platformIds": ["29511"],
+      "departureRouteIds": ["SHI"]
+    },
+    {
+      "id": "2506234",
+      "schematicId": "blue-lake",
+      "name": "Blue Lake",
+      "lat": 40.88259093531884,
+      "lon": -123.99167372383185,
+      "lines": ["NSE299"],
+      "platformIds": ["2506234"],
+      "departureRouteIds": ["NSE299"]
+    },
+    {
+      "id": "1262",
+      "schematicId": "cal-poly",
+      "name": "Cal Poly Humboldt",
+      "lat": 40.87709416037406,
+      "lon": -124.08047848162073,
+      "lines": ["A Gold", "RTS"],
+      "platformIds": ["1262"],
+      "departureRouteIds": ["A Gold", "A Orng", "A Red", "HHM", "RTS"]
+    },
+    {
+      "id": "1250",
+      "schematicId": "college-of-the-redwoods",
+      "name": "College of the Redwoods",
+      "lat": 40.6980697597394,
+      "lon": -124.195865659449,
+      "lines": ["RTS", "SHI"],
+      "platformIds": ["1250"],
+      "departureRouteIds": ["RTS", "SHI"]
+    },
+    {
+      "id": "downtown-eureka",
+      "schematicId": "downtown-eureka",
+      "name": "Downtown Eureka",
+      "lat": 40.80334775973033,
+      "lon": -124.16265901321411,
+      "lines": ["E Red", "NSE101", "RTS", "SHI"],
+      "platformIds": ["1255", "1276", "1415", "64"],
+      "departureRouteIds": ["E Gold", "E Prpl", "E Red", "E Rnbw", "NSE101", "RTS", "SHI"]
+    },
+    {
+      "id": "fortuna",
+      "schematicId": "fortuna",
+      "name": "Fortuna",
+      "lat": 40.59892332901684,
+      "lon": -124.15512203802871,
+      "lines": ["NSE101", "RTS", "SHI"],
+      "platformIds": ["1246", "3983"],
+      "departureRouteIds": ["NSE101", "RTS", "SHI"]
+    },
+    {
+      "id": "1273",
+      "schematicId": "riverwalk",
+      "name": "Fortuna Overlook",
+      "lat": 40.577668,
+      "lon": -124.154495,
+      "lines": ["RTS"],
+      "platformIds": ["1273"],
+      "departureRouteIds": ["RTS"]
+    },
+    {
+      "id": "garberville",
+      "schematicId": "garberville",
+      "name": "Garberville",
+      "lat": 40.09997458,
+      "lon": -123.79516572,
+      "lines": ["NSE101", "SHI"],
+      "platformIds": ["10065", "10079"],
+      "departureRouteIds": ["NSE101", "SHI"]
+    },
+    {
+      "id": "56",
+      "schematicId": "henderson-transfer-center",
+      "name": "Henderson Transfer Center",
+      "lat": 40.78034084510845,
+      "lon": -124.163453942036,
+      "lines": ["E Red"],
+      "platformIds": ["1367", "759024"],
+      "departureRouteIds": ["E Gold", "E Grn", "E Prpl", "E Red", "E Rnbw"]
+    },
+    {
+      "id": "laytonville",
+      "schematicId": "laytonville",
+      "name": "Laytonville",
+      "lat": 39.68558946173635,
+      "lon": -123.48011761420828,
+      "lines": ["NSE101"],
+      "platformIds": ["40", "41"],
+      "departureRouteIds": ["NSE101"]
+    },
+    {
+      "id": "42",
+      "schematicId": "leggett",
+      "name": "Leggett",
+      "lat": 39.87831895139375,
+      "lon": -123.72774857324544,
+      "lines": ["NSE101"],
+      "platformIds": ["42"],
+      "departureRouteIds": ["NSE101"]
+    },
+    {
+      "id": "mckinleyville",
+      "schematicId": "mckinleyville",
+      "name": "McKinleyville High School",
+      "lat": 40.95447624030265,
+      "lon": -124.11037286011887,
+      "lines": ["RTS"],
+      "platformIds": ["1268", "3997"],
+      "departureRouteIds": ["RTS"]
+    },
+    {
+      "id": "10017",
+      "schematicId": "myers-flat",
+      "name": "Myers Flat",
+      "lat": 40.26610163,
+      "lon": -123.8708116,
+      "lines": ["SHI"],
+      "platformIds": ["10017"],
+      "departureRouteIds": ["SHI"]
+    },
+    {
+      "id": "ukiah",
+      "schematicId": "ukiah",
+      "name": "Ukiah",
+      "lat": 39.15405141326264,
+      "lon": -123.19884215396729,
+      "lines": ["NSE101"],
+      "platformIds": ["39", "46"],
+      "departureRouteIds": ["NSE101"]
+    },
+    {
+      "id": "valley-west",
+      "schematicId": "valley-west",
+      "name": "Valley West",
+      "lat": 40.902639781915376,
+      "lon": -124.08355199422651,
+      "lines": ["A Gold", "NSE299", "RTS"],
+      "platformIds": ["1264", "1461", "1462"],
+      "departureRouteIds": ["A Gold", "A Orng", "NSE299", "RTS"]
+    },
+    {
+      "id": "willits",
+      "schematicId": "willits",
+      "name": "Willits",
+      "lat": 39.4092836,
+      "lon": -123.353866,
+      "lines": ["NSE101"],
+      "platformIds": ["43", "44"],
+      "departureRouteIds": ["NSE101"]
+    },
+    {
+      "id": "1283",
+      "schematicId": "willow-creek",
+      "name": "Willow Creek",
+      "lat": 40.939714,
+      "lon": -123.631606,
+      "lines": ["NSE299"],
+      "platformIds": ["1283"],
+      "departureRouteIds": ["NSE299"]
+    }
+  ]
+}

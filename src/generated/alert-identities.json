@@ -957,6 +957,17 @@
       },
       "tripBuckets": 4
     },
+    "humboldt-transit": {
+      "sourceHash": "0b8b259c56ef2d4738891bb220d6531a6015517f03c6e5a30da725ef810cd178",
+      "generation": "9c598d60344961d644b8fd7eafe3f745e2209e4b4bc04bb17adcf1370ff66922",
+      "trips": {
+        "0": {
+          "hash": "460d2db51cc1cf47c273b5c19f89198fafde6631d9b77c5e3b20bbf1113ce3fd",
+          "bytes": 15616
+        }
+      },
+      "tripBuckets": 1
+    },
     "iowa-city-transit": {
       "sourceHash": "d02c40625242d289c2e481cdd3f328308c6c88eb6261f2a4dd7ed3b604fce597",
       "generation": "0ac6dc984e2cb66e87cb1f7f3afced6f75e84736ab08eebed553f968eb6899d6",
