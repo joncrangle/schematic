@@ -1,0 +1,254 @@
+{
+  "id": "suffolk-county-transit",
+  "name": "Suffolk County Transit",
+  "shortName": "SCT",
+  "serviceArea": "Suffolk County, New York",
+  "brandColor": "#0454A2",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 40.66,
+      "maxLat": 40.93,
+      "minLon": -73.445,
+      "maxLon": -73.2
+    },
+    {
+      "minLat": 40.72,
+      "maxLat": 40.975,
+      "minLon": -73.2,
+      "maxLon": -72.85
+    },
+    {
+      "minLat": 40.75,
+      "maxLat": 40.97,
+      "minLon": -72.85,
+      "maxLon": -72.58
+    },
+    {
+      "minLat": 40.86,
+      "maxLat": 40.985,
+      "minLon": -72.58,
+      "maxLon": -72.18
+    },
+    {
+      "minLat": 40.97,
+      "maxLat": 41.165,
+      "minLon": -72.62,
+      "maxLon": -72.23
+    },
+    {
+      "minLat": 40.735,
+      "maxLat": 40.79,
+      "minLon": -73.57,
+      "maxLon": -73.48
+    },
+    {
+      "minLat": 40.62,
+      "maxLat": 40.66,
+      "minLon": -73.27,
+      "maxLon": -73.245
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Patchogue LIRR",
+      "lat": 40.761605,
+      "lon": -73.015017
+    },
+    {
+      "name": "Amityville LIRR",
+      "lat": 40.680173,
+      "lon": -73.420584
+    },
+    {
+      "name": "Riverhead LIRR",
+      "lat": 40.919427,
+      "lon": -72.668228
+    },
+    {
+      "name": "Walt Whitman Shops",
+      "lat": 40.819339,
+      "lon": -73.409852
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "5", "6", "51", "58"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Suffolk County Transit (Suffolk County Department of Public Works)",
+    "url": "https://www.suffolkcountyny.gov/Departments/Public-Works/Transportation/General-Transit-Feed-Specification-Details",
+    "license": "Public GTFS and GTFS-Realtime feeds published for Suffolk County Transit. No explicit licence or reuse terms were confirmed.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Suffolk County Transit GTFS",
+        "url": "https://tracksctbus.org/gtfs",
+        "cacheFileName": "suffolk-county-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0454A2",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "6859": "1",
+    "6860": "12",
+    "6861": "10",
+    "6862": "4",
+    "6863": "6",
+    "6864": "7",
+    "6865": "3",
+    "6866": "5",
+    "6868": "51",
+    "6869": "2",
+    "6870": "58",
+    "6871": "62",
+    "6872": "55",
+    "6874": "17",
+    "6875": "56",
+    "6876": "52B",
+    "6877": "66",
+    "6878": "52A",
+    "6879": "15",
+    "6880": "11",
+    "6887": "80",
+    "6892": "92",
+    "6896": "53",
+    "7184": "495"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://tracksctbus.org/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://tracksctbus.org/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://tracksctbus.org/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "5", "6", "51", "58", "66", "92"],
+    "routeLineMap": {
+      "6859": "1",
+      "6869": "2",
+      "6866": "5",
+      "6863": "6",
+      "6868": "51",
+      "6870": "58",
+      "6877": "66",
+      "6892": "92"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

@@ -42,6 +42,8 @@ import redRoseTransitManifestRaw from "./us/pa/red-rose-transit/manifest.json";
 import redRoseTransitSchematicRaw from "./us/pa/red-rose-transit/schematic.json";
 import rvtaManifestRaw from "./us/pa/rvta/manifest.json";
 import rvtaSchematicRaw from "./us/pa/rvta/schematic.json";
+import suffolkCountyTransitManifestRaw from "./us/ny/suffolk-county-transit/manifest.json";
+import suffolkCountyTransitSchematicRaw from "./us/ny/suffolk-county-transit/schematic.json";
 import palmettoBreezeManifestRaw from "./us/sc/palmetto-breeze/manifest.json";
 import palmettoBreezeSchematicRaw from "./us/sc/palmetto-breeze/schematic.json";
 import cartaManifestRaw from "./us/sc/carta/manifest.json";
@@ -859,4 +861,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(beeLineManifestRaw, beeLineSchematicRaw),
   lazyDefinition(mountainLineFlagstaffManifestRaw, mountainLineFlagstaffSchematicRaw),
   lazyDefinition(rvtaManifestRaw, rvtaSchematicRaw),
+  lazyDefinition(suffolkCountyTransitManifestRaw, suffolkCountyTransitSchematicRaw),
 ];
