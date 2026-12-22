@@ -368,6 +368,8 @@ import conchoValleyTransitManifestRaw from "./us/tx/concho-valley-transit/manife
 import conchoValleyTransitSchematicRaw from "./us/tx/concho-valley-transit/schematic.json";
 import kenoshaAreaTransitManifestRaw from "./us/wi/kenosha-area-transit/manifest.json";
 import kenoshaAreaTransitSchematicRaw from "./us/wi/kenosha-area-transit/schematic.json";
+import waukeshaMetroManifestRaw from "./us/wi/waukesha-metro/manifest.json";
+import waukeshaMetroSchematicRaw from "./us/wi/waukesha-metro/schematic.json";
 import eauClaireTransitManifestRaw from "./us/wi/eau-claire-transit/manifest.json";
 import eauClaireTransitSchematicRaw from "./us/wi/eau-claire-transit/schematic.json";
 import metraColumbusManifestRaw from "./us/ga/metra-columbus/manifest.json";
@@ -809,6 +811,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(beloitTransitManifestRaw, beloitTransitSchematicRaw),
   lazyDefinition(conchoValleyTransitManifestRaw, conchoValleyTransitSchematicRaw),
   lazyDefinition(kenoshaAreaTransitManifestRaw, kenoshaAreaTransitSchematicRaw),
+  lazyDefinition(waukeshaMetroManifestRaw, waukeshaMetroSchematicRaw),
   lazyDefinition(eauClaireTransitManifestRaw, eauClaireTransitSchematicRaw),
   lazyDefinition(fresnoAreaExpressManifestRaw, fresnoAreaExpressSchematicRaw),
   lazyDefinition(reddingAreaBusAuthorityManifestRaw, reddingAreaBusAuthoritySchematicRaw),

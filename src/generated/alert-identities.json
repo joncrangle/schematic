@@ -3293,6 +3293,17 @@
       },
       "tripBuckets": 1
     },
+    "waukesha-metro": {
+      "sourceHash": "989d40a07026f31c76bca7ae044c625a7ef3e6d52bf282c43b97dc56347b05f6",
+      "generation": "da1e494265453e5507363ecf301330b6de1533007b38387e13b7ecee6d9e26be",
+      "trips": {
+        "0": {
+          "hash": "25954b943d28fc921e98fc6584ddf69813bfc96ab58d93fedc4406274f6adf81",
+          "bytes": 40701
+        }
+      },
+      "tripBuckets": 1
+    },
     "wave-transit": {
       "sourceHash": "17e393e1c4a11a567a06472e4e46ffcab62b981e4edb7e65fa4f02b55d057a91",
       "generation": "394ecb876b5d8d939c24f11e5365c928846699ba0e2c8bb805a417e58f367c99",
