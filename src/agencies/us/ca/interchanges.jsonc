@@ -779,6 +779,13 @@
         "agencyId": "tehama-trax",
         "stationName": "Anderson Walmart",
         "stationId": "anderson-walmart"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Anderson",
+        "feedStopIds": [
+          "4acd5db0-4ed7-4e43-888e-4df9363eb795"
+        ]
       }
     ],
     "badgeOffsets": {

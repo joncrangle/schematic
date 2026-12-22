@@ -96,7 +96,7 @@
     ]
   },
   {
-    "id": "amtrak-carta-charlestonsc",
+    "id": "amtrak-carta-flixbus-us-charlestonsc",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -107,6 +107,13 @@
         "agencyId": "carta",
         "stationName": "North Charleston Transit Center",
         "stationId": "north-charleston-transit-center"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Charleston Bus Station",
+        "feedStopIds": [
+          "6acd686c-963a-4733-b139-34875dd548c4"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -272,6 +279,25 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-alpineamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Alpine Amtrak Station",
+        "feedStopIds": [
+          "ALP"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Alpine (KCS Quick Stop)",
+        "feedStopIds": [
+          "4a8e1db3-2207-4769-817f-1c6b2e3f8a50"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-anaheim",
     "endpoints": [
       {
@@ -286,6 +312,99 @@
         "stationName": "Anaheim Regional Transportation Intermodal Center",
         "feedStopIds": [
           "522211a4-f03a-47cf-b6e5-2808ceb25828"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-annistonamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Anniston Amtrak Station",
+        "feedStopIds": [
+          "ATN"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Anniston (Amtrak Train Station)",
+        "feedStopIds": [
+          "7de66566-d8e1-484b-8a2a-a7cdf9ec0613"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-ashlandamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Ashland Amtrak Station",
+        "feedStopIds": [
+          "AKY"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ashland Bus Station",
+        "feedStopIds": [
+          "df1ffaf6-26c3-41da-83ac-3602113796ec"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-barstow",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Barstow",
+        "feedStopIds": [
+          "BAR"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Barstow (N 1st Ave)",
+        "feedStopIds": [
+          "b4446287-ecaa-4b00-bca8-640ecdd404c0"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-biloxiamtraksta",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Biloxi Amtrak Sta",
+        "feedStopIds": [
+          "BIX"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Biloxi Transit Center",
+        "feedStopIds": [
+          "02cce683-75f8-49b9-ac7f-a3dbf777b078"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-birmingham",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Birmingham",
+        "stationId": "birmingham"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Birmingham Intermodal Facility",
+        "feedStopIds": [
+          "489c7fe5-16c2-4659-b0c8-addac8a8ec08"
         ]
       }
     ]
@@ -330,6 +449,42 @@
         "stationName": "Brunswick Station (Maine)",
         "feedStopIds": [
           "90d4741b-f590-4f4d-8d41-1a56218f0f31"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-carbondale",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Carbondale",
+        "stationId": "carbondale"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Carbondale Intermodal Station",
+        "feedStopIds": [
+          "f64480af-97fa-4270-a02b-bfd25f1a6b8c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-carpinteriaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Carpinteria Amtrak",
+        "feedStopIds": [
+          "CPN"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Carpinteria (Linden Ave & 5th St)",
+        "feedStopIds": [
+          "791f2c62-d011-44ed-ac12-d64a83e6770b"
         ]
       }
     ]
@@ -401,6 +556,25 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-chemult",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Chemult",
+        "feedStopIds": [
+          "CMO"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chemult Train Station",
+        "feedStopIds": [
+          "ce870a3e-6de2-4029-a59c-71a12c0471ac"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-chicago",
     "endpoints": [
       {
@@ -413,6 +587,25 @@
         "stationName": "Chicago Train Station",
         "feedStopIds": [
           "35b86845-c364-4f30-8bcb-45fe201e4c3d"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-cumberlandamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Cumberland Amtrak Station",
+        "feedStopIds": [
+          "CUM"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Cumberland (Train Rail Station)",
+        "feedStopIds": [
+          "c3130aa5-11f9-4295-9f23-7749651b5f09"
         ]
       }
     ]
@@ -488,6 +681,25 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-detroitlakesamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Detroit Lakes Amtrak Station",
+        "feedStopIds": [
+          "DLK"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Detroit Lakes (Amtrak)",
+        "feedStopIds": [
+          "7180d78c-a1ae-493b-a503-7999857cdcb1"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-edmonds",
     "endpoints": [
       {
@@ -508,6 +720,57 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-eugene",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Eugene",
+        "stationId": "eugene"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Eugene Train Station",
+        "feedStopIds": [
+          "d4fe92bd-49df-4b99-803b-43071802c14f"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-flagstaff",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Flagstaff",
+        "stationId": "flagstaff"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Flagstaff Train Station",
+        "feedStopIds": [
+          "ab47b191-801d-4cc3-83d4-0f4e3b514b88"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-fortworth",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Fort Worth",
+        "stationId": "fort-worth"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Fort Worth Downtown",
+        "feedStopIds": [
+          "6b7c6c28-7b65-43bf-8fe1-ae6c7e87ec62"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-framinghamamtrak",
     "endpoints": [
       {
@@ -522,6 +785,25 @@
         "stationName": "Framingham (Framingham Intermodal)",
         "feedStopIds": [
           "ba3eeb98-f7c2-4f64-8187-96e0386524e1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-galesburgamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Galesburg Amtrak Station",
+        "feedStopIds": [
+          "GBB"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Galesburg",
+        "feedStopIds": [
+          "cffb3358-c406-463a-b485-63fa2f14024e"
         ]
       }
     ]
@@ -730,6 +1012,25 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-highpoint",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "High Point",
+        "feedStopIds": [
+          "HPT"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "High Point Transportation Terminal",
+        "feedStopIds": [
+          "74e453e9-7f5b-41d3-94a2-3ab2ba6660f5"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-hrt-williamsburgamtrak",
     "endpoints": [
       {
@@ -751,6 +1052,23 @@
         "stationName": "BOUNDARY & ARMISTEAD",
         "feedStopIds": [
           "2285"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-jacksonms",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Jackson, MS",
+        "stationId": "jackson-ms"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Jackson (Union Station)",
+        "feedStopIds": [
+          "87a9cec7-53a2-4aef-b94b-a43b1b1d9ffa"
         ]
       }
     ]
@@ -795,6 +1113,71 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-klamathfalls",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Klamath Falls",
+        "feedStopIds": [
+          "KFS"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Klamath Falls Train Station",
+        "feedStopIds": [
+          "8334bec8-7d57-4278-8110-8f1b77816aeb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-lafayette-transit-lafayetteamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Lafayette Amtrak Station",
+        "feedStopIds": [
+          "LFT"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Lafayette Transit System",
+        "feedStopIds": [
+          "69d4fabf-9a36-45f3-b65b-c4b753b84508"
+        ]
+      },
+      {
+        "agencyId": "lafayette-transit",
+        "stationName": "Terminal",
+        "stationId": "terminal",
+        "feedStopIds": [
+          "1632110"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-lamaramtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Lamar Amtrak",
+        "feedStopIds": [
+          "LMR"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Lamar Station",
+        "feedStopIds": [
+          "8a1e7faa-dfb5-47fd-8d7b-43b8a1802226"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-link-wenatchee-columbia-station",
     "endpoints": [
       {
@@ -817,6 +1200,44 @@
         "stationId": "columbia-station",
         "feedStopIds": [
           "1000"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-longview",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Longview",
+        "feedStopIds": [
+          "LVW"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Longview Bus Station",
+        "feedStopIds": [
+          "e3353c0b-d6ea-4993-be85-85dccb3840bc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-meridianunion",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Meridian Union Station",
+        "feedStopIds": [
+          "MEI"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Meridian Bus Stop",
+        "feedStopIds": [
+          "7aa2a4ad-52f3-4560-97d4-aa69edfe58b7"
         ]
       }
     ]
@@ -885,6 +1306,42 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-neworleans",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "New Orleans",
+        "stationId": "new-orleans"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "New Orleans",
+        "feedStopIds": [
+          "00a18e5c-8da5-4f97-9000-590e19d0f2b5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-newton",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Newton",
+        "feedStopIds": [
+          "NEW"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Newton Train Station",
+        "feedStopIds": [
+          "7c64adc3-ac23-48cc-9a10-8de2350ac1a1"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-oceanside",
     "endpoints": [
       {
@@ -899,6 +1356,83 @@
         "stationName": "Oceanside Transportation Center",
         "feedStopIds": [
           "6f4171eb-cd41-4bc9-b9bd-50fa794cb9db"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-oklahomacity",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Oklahoma City",
+        "feedStopIds": [
+          "OKC"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Oklahoma City Train Station",
+        "feedStopIds": [
+          "9a35d8cb-e72c-4fb3-a68f-2024a590134b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-ottumwaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Ottumwa Amtrak Station",
+        "feedStopIds": [
+          "OTM"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ottumwa Bus Stop",
+        "feedStopIds": [
+          "2fe647d9-4a35-4b6f-b968-3cbabbbfaadb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-palatkaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Palatka Amtrak",
+        "feedStopIds": [
+          "PAK"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Palatka Amtrak Station",
+        "feedStopIds": [
+          "8d1d5d1a-bd12-4ee2-914a-c5f1f24fb9a1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-pascoamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Pasco Amtrak Station",
+        "feedStopIds": [
+          "PSC"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Pasco Transit Center",
+        "feedStopIds": [
+          "38d4ba95-db96-4de5-b38b-0d060f0a9fb7",
+          "d1f398e6-34e1-4e0f-98f7-f23551ed8d81"
         ]
       }
     ]
@@ -964,6 +1498,23 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-portlandor",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Portland, OR",
+        "stationId": "portland"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Portland Train Station",
+        "feedStopIds": [
+          "524cb9ae-b174-4921-9b37-2a9d96f7d9ab"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-provoamtrak",
     "endpoints": [
       {
@@ -978,6 +1529,25 @@
         "stationName": "Provo Intermodal Hub",
         "feedStopIds": [
           "bd3aece7-b67b-402f-a2f7-0d6abecda2de"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-raton",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Raton",
+        "feedStopIds": [
+          "RAT"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Raton (Amtrak Station)",
+        "feedStopIds": [
+          "9455942b-3749-4250-9d79-336bd4897b6b"
         ]
       }
     ]
@@ -1003,6 +1573,78 @@
         "agencyId": "redding-area-bus-authority",
         "stationName": "Downtown Passenger Terminal",
         "stationId": "dpt"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-reno",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Reno",
+        "stationId": "reno"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Reno Amtrak",
+        "feedStopIds": [
+          "454980b1-6293-4ed8-98bc-51570e651e39"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-rockymount",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Rocky Mount",
+        "feedStopIds": [
+          "RMT"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Rocky Mount Bus Stop",
+        "feedStopIds": [
+          "82c4d19c-649e-4e9a-8516-a5c7260f199b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-rosevilleamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Roseville Amtrak",
+        "feedStopIds": [
+          "RSV"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Roseville Bus Stop",
+        "feedStopIds": [
+          "77828001-5a2d-4769-8a09-59df7e3025d8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-salem",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Salem",
+        "stationId": "salem"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Salem (Amtrak Station)",
+        "feedStopIds": [
+          "d41b5013-e0c7-4572-8c22-e145c542b88f"
+        ]
       }
     ]
   },
@@ -1155,6 +1797,42 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-sanmarcosamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "San Marcos Amtrak",
+        "feedStopIds": [
+          "SMC"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Marcos (CARTS)",
+        "feedStopIds": [
+          "0e7db49b-404a-475c-944f-1689c1326fe0"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-santabarbara",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Santa Barbara",
+        "stationId": "santa-barbara"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Santa Barbara (Train Station)",
+        "feedStopIds": [
+          "f3793355-23f6-4b42-bd61-75d54597eea4"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-saratogasprings",
     "endpoints": [
       {
@@ -1300,6 +1978,25 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-suisunfairfield",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Suisun-Fairfield",
+        "feedStopIds": [
+          "SUI"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Suisun City Bus Stop",
+        "feedStopIds": [
+          "7fb24630-a943-48e0-825e-833f8085327a"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-torrance-transit-losangeles",
     "endpoints": [
       {
@@ -1416,6 +2113,85 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-truckeeamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Truckee Amtrak Station",
+        "feedStopIds": [
+          "TRU"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Truckee (Chamber Of Commerce)",
+        "feedStopIds": [
+          "4d7fa57a-7df5-4352-8237-4578dfea3f46"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-tucson",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Tucson",
+        "stationId": "tucson"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tucson Downtown",
+        "feedStopIds": [
+          "9b6b7af4-3ecb-11ea-8017-02437075395e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-venturaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Ventura Amtrak",
+        "feedStopIds": [
+          "VEC"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ventura Station",
+        "feedStopIds": [
+          "a622cb65-52eb-4935-9610-bc1549354572"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-vermont-translines-rutland",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Rutland",
+        "feedStopIds": [
+          "RUD"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Rutland Marble Valley Reg Trans Ctr",
+        "feedStopIds": [
+          "2d858147-83cc-4b3c-9567-36353990fb29"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Rutland Transit Center",
+        "stationId": "rutland"
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-vermont-translines-via-albanyrensselaer",
     "endpoints": [
       {
@@ -1450,6 +2226,38 @@
       },
       "vermont-translines": {
         "dx": 61.2,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "amtrak-flixbus-us-via-rochester",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Rochester",
+        "stationId": "rochester"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Rochester",
+        "stationId": "rochester"
+      },
+      {
+        "agencyId": "via",
+        "stationName": "Rochester",
+        "feedStopIds": [
+          "191"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": 0,
+        "dy": 36
+      },
+      "flixbus-us": {
+        "dx": 0,
         "dy": 28
       }
     }
@@ -1515,6 +2323,25 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-warrensburgamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Warrensburg Amtrak Station",
+        "feedStopIds": [
+          "WAR"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Warrensburg Chamber Of Commerce",
+        "feedStopIds": [
+          "7c830901-a422-4c5d-9df7-17f4dee9bd5a"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-wells",
     "endpoints": [
       {
@@ -1529,6 +2356,25 @@
         "stationName": "Wells Transportation Center",
         "feedStopIds": [
           "65d906db-6f4c-4c90-9967-d17f94da4e1d"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-wilson",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Wilson",
+        "feedStopIds": [
+          "WLN"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Wilson Bus Stop",
+        "feedStopIds": [
+          "de3e90c2-abad-4730-ad34-376d1b74bcf5"
         ]
       }
     ]
@@ -1626,26 +2472,6 @@
     ]
   },
   {
-    "id": "amtrak-lafayette-transit-lafayetteamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Lafayette Amtrak Station",
-        "feedStopIds": [
-          "LFT"
-        ]
-      },
-      {
-        "agencyId": "lafayette-transit",
-        "stationName": "Terminal",
-        "stationId": "terminal",
-        "feedStopIds": [
-          "1632110"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-lynx-kissimmeeamtrak",
     "endpoints": [
       {
@@ -1661,6 +2487,23 @@
         "stationId": "kissimmee",
         "feedStopIds": [
           "6934"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-goraleigh-raleigh",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Raleigh",
+        "stationId": "raleigh"
+      },
+      {
+        "agencyId": "goraleigh",
+        "stationName": "Capital Blvd at Crabtree Blvd (NB)",
+        "feedStopIds": [
+          "131"
         ]
       }
     ]
@@ -2214,23 +3057,6 @@
     ]
   },
   {
-    "id": "amtrak-vermont-translines-rutland",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Rutland",
-        "feedStopIds": [
-          "RUD"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Rutland Transit Center",
-        "stationId": "rutland"
-      }
-    ]
-  },
-  {
     "id": "amtrak-via-amsterdamamtrak",
     "endpoints": [
       {
@@ -2336,23 +3162,6 @@
         "stationName": "Rhinecliff",
         "feedStopIds": [
           "222"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-via-rochester",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Rochester",
-        "stationId": "rochester"
-      },
-      {
-        "agencyId": "via",
-        "stationName": "Rochester",
-        "feedStopIds": [
-          "191"
         ]
       }
     ]
@@ -2630,23 +3439,6 @@
     ]
   },
   {
-    "id": "flixbus-us-goraleigh-raleigh",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Raleigh",
-        "stationId": "raleigh"
-      },
-      {
-        "agencyId": "goraleigh",
-        "stationName": "Capital Blvd at Crabtree Blvd (NB)",
-        "feedStopIds": [
-          "131"
-        ]
-      }
-    ]
-  },
-  {
     "id": "flixbus-us-goraleigh-raleigh-bus-station",
     "endpoints": [
       {
@@ -2709,6 +3501,40 @@
     ]
   },
   {
+    "id": "flixbus-us-kitsap-transit-kingstonferry",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Kingston Ferry Terminal",
+        "feedStopIds": [
+          "f27f904d-33c8-431c-8b02-14f10e3dbb56"
+        ]
+      },
+      {
+        "agencyId": "kitsap-transit",
+        "stationName": "Kingston Ferry Terminal",
+        "stationId": "kingston"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-lacrosse-mtu-grandriver",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "La Crosse MTU Transit Center",
+        "feedStopIds": [
+          "75f084b8-755d-4ba7-bc0e-4d9942a75920"
+        ]
+      },
+      {
+        "agencyId": "lacrosse-mtu",
+        "stationName": "Grand River Station",
+        "stationId": "grand-river-station"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-las-cruces-roadrunner-mvitt",
     "endpoints": [
       {
@@ -2722,6 +3548,57 @@
         "agencyId": "las-cruces-roadrunner",
         "stationName": "MVITT",
         "stationId": "mvitt"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-lincoln-county-transit-chinookwindscasino",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Lincoln City (Chinook Winds)",
+        "feedStopIds": [
+          "e226a7c8-704e-461b-92eb-d97d60729ace"
+        ]
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Chinook Winds Casino",
+        "stationId": "chinook-winds-casino"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-lincoln-county-transit-roselodge",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Otis (Rose Lodge)",
+        "feedStopIds": [
+          "ec87e72c-6152-4df8-b07d-7f868e1a384d"
+        ]
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Rose Lodge",
+        "stationId": "rose-lodge"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-link-transit-wenatchee-orondostore",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Orondo (The Market Place)",
+        "feedStopIds": [
+          "b95c4e3c-58de-46c5-95f5-e220a4da3459"
+        ]
+      },
+      {
+        "agencyId": "link-transit-wenatchee",
+        "stationName": "Orondo Store",
+        "stationId": "orondo"
       }
     ]
   },
@@ -2766,7 +3643,6 @@
         "agencyId": "flixbus-us",
         "stationName": "White Plains",
         "feedStopIds": [
-          "56cdf36b-3172-4e64-9334-12cb00176dc0",
           "dbae4f78-c80e-47f9-b10e-b13c750fed8f"
         ]
       },
@@ -2992,6 +3868,63 @@
     }
   },
   {
+    "id": "flixbus-us-peoria-citylink-citylinktransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Peoria (City Link Building)",
+        "feedStopIds": [
+          "7cbd8bee-1a19-48ed-ad77-f9adf1300704"
+        ]
+      },
+      {
+        "agencyId": "peoria-citylink",
+        "stationName": "CityLink Transit Center",
+        "stationId": "transit-center"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-redding-area-bus-authority-canbytransfercenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Canby Transfer Center",
+        "feedStopIds": [
+          "2dfac94d-7119-40be-aa96-46d5e45cf0a5"
+        ]
+      },
+      {
+        "agencyId": "redding-area-bus-authority",
+        "stationName": "Canby Transfer Center",
+        "stationId": "canby",
+        "feedStopIds": [
+          "1421",
+          "1422",
+          "4000",
+          "4059"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-redding-area-bus-authority-shastacollege",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Shasta College",
+        "feedStopIds": [
+          "651b209b-a68c-4852-bcf9-617afc28e992"
+        ]
+      },
+      {
+        "agencyId": "redding-area-bus-authority",
+        "stationName": "Shasta College",
+        "stationId": "college"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-rfta-westglenwoodmall",
     "endpoints": [
       {
@@ -3033,6 +3966,23 @@
     ]
   },
   {
+    "id": "flixbus-us-sarta-cornerstonetransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Canton (Canton Bus Stop)",
+        "feedStopIds": [
+          "714b4a2a-c0f5-400e-9a1d-9faeba1db024"
+        ]
+      },
+      {
+        "agencyId": "sarta",
+        "stationName": "Cornerstone Transit Center",
+        "stationId": "cornerstone"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-shore-transit-umes",
     "endpoints": [
       {
@@ -3067,6 +4017,23 @@
     ]
   },
   {
+    "id": "flixbus-us-southwest-transit-msp1",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Minneapolis St Paul Airport",
+        "feedStopIds": [
+          "fc4988d1-b6d1-4185-8d79-f3a985b5bc3b"
+        ]
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "MSP Terminal 1",
+        "stationId": "msp-terminal-1"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-spokane-transit-airport",
     "endpoints": [
       {
@@ -3083,6 +4050,40 @@
         "feedStopIds": [
           "SIA"
         ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-spokane-transit-cheneykstreet",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Harvest Foods (EWU)",
+        "feedStopIds": [
+          "47cc83d9-f76c-4816-a00e-4b8a47513266"
+        ]
+      },
+      {
+        "agencyId": "spokane-transit",
+        "stationName": "Cheney (K Street Station)",
+        "stationId": "k-street-station"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-sportran-intermodal",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Shreveport Bus Station",
+        "feedStopIds": [
+          "b987d31c-d740-4ae0-a011-3f64e753e768"
+        ]
+      },
+      {
+        "agencyId": "sportran",
+        "stationName": "Intermodal",
+        "stationId": "intermodal"
       }
     ]
   },
@@ -3119,6 +4120,40 @@
         "agencyId": "sunline-transit",
         "stationName": "Indio",
         "stationId": "indio"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-sunline-transit-sanbernardinotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Bernardino Downtown Transit Center",
+        "feedStopIds": [
+          "211dd3c5-6b7b-4fec-9d51-ca64cadecb59"
+        ]
+      },
+      {
+        "agencyId": "sunline-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "san-bernardino"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-tank-covingtontransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Covington Bus Stop",
+        "feedStopIds": [
+          "43c051a4-4f8f-4872-bae7-9916ebc35c13"
+        ]
+      },
+      {
+        "agencyId": "tank",
+        "stationName": "Covington Transit Center",
+        "stationId": "covington-transit-center"
       }
     ]
   },
@@ -3228,6 +4263,57 @@
     }
   },
   {
+    "id": "flixbus-us-vermont-translines-albanyinternationalairport",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Albany International Airport",
+        "feedStopIds": [
+          "cead898a-7afd-4029-baa9-7ce917963586"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Albany International Airport",
+        "stationId": "albany-airport"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-bennington",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Bennington (Green Mountain Express)",
+        "feedStopIds": [
+          "4680f777-94e2-4209-be5d-78208d64d53e"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Bennington",
+        "stationId": "bennington"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-brandon",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Brandon, VT Bus Stop",
+        "feedStopIds": [
+          "1922df7b-74d6-45f8-b46f-c195071972be"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Brandon",
+        "stationId": "brandon"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-vermont-translines-burlington",
     "endpoints": [
       {
@@ -3251,6 +4337,125 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "flixbus-us-vermont-translines-burlingtoninternationalairport",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Burlington Bus Stop",
+        "feedStopIds": [
+          "2a1c96f9-4215-49f6-abc8-062c1b99e427"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Burlington International Airport",
+        "stationId": "burlington-airport"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-colchesterparkride",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Colchester (VT Park & Ride)",
+        "feedStopIds": [
+          "9a85fa95-2773-4a6d-b887-6fd6cc881172"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Colchester Park & Ride",
+        "stationId": "colchester-park-and-ride"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-ferrisburghparkride",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Vergennes Ferrisburgh Park & Ride",
+        "feedStopIds": [
+          "fb5df068-f0c4-4af1-8204-55af7068fdbe"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Ferrisburgh Park & Ride",
+        "stationId": "ferrisburgh-park-and-ride"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-manchester",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Manchester Bus Stop",
+        "feedStopIds": [
+          "c47f0747-d9fc-45b3-a9fa-2c074af6dfd1"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Manchester",
+        "stationId": "manchester"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-middlebury",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Middlebury (Middlebury Bus Stop)",
+        "feedStopIds": [
+          "49f63af9-aca1-4ac7-bf15-5b89c877f07d"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Middlebury",
+        "stationId": "middlebury"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-wallingford",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Wallingford (Cumberland Farms)",
+        "feedStopIds": [
+          "e2033a7b-a8e4-4821-8fbe-8d07a2cfddaa"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Wallingford",
+        "stationId": "wallingford"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-wave-transit-forden",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Wilmington Cape Fear Public Transit",
+        "feedStopIds": [
+          "269aa0bc-0432-481d-b922-5e3578764986"
+        ]
+      },
+      {
+        "agencyId": "wave-transit",
+        "stationName": "Forden Station",
+        "stationId": "forden-station"
+      }
+    ]
   },
   {
     "id": "flixbus-us-wego-nashville",
@@ -3284,6 +4489,40 @@
         "agencyId": "winston-salem-transit",
         "stationName": "Transit Center",
         "stationId": "transit-center"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-yamhill-county-transit-grandronde",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Grand Ronde(Community Center)",
+        "feedStopIds": [
+          "d3bb41e9-5e50-4414-b944-722f61fbac65"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Grand Ronde",
+        "stationId": "grand-ronde"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-yamhill-county-transit-spiritmountaincasino",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Grand Ronde(Spirit Mountain Casino)",
+        "feedStopIds": [
+          "0e526b79-7c42-4491-a73a-f7d514cb883e"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Spirit Mountain Casino",
+        "stationId": "spirit-mountain-casino"
       }
     ]
   }
