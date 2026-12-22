@@ -745,12 +745,12 @@
       "tripBuckets": 1
     },
     "fort-st-john": {
-      "sourceHash": "0e1218a328be5a4fda7b893fd9742c63a377a45dc866700b88055a079f631e28",
-      "generation": "348e557c7d708ce8766b80ed3fc9905ca6845df673a1f4bf6bf3e15d0f99b91e",
+      "sourceHash": "e81735531d6795cc30b37fd951e0bffe66e205369f2752d832a972c2c8ec8452",
+      "generation": "ea8a786c59e1bb99bbd5556ccdc010c25f5dea190159629da038a98d02991ee6",
       "trips": {
         "0": {
-          "hash": "fefed62600df6859c85e2466ace9e2151acc5533e42e0ae8bce0ca572b30ce9c",
-          "bytes": 10716
+          "hash": "b0d11b34554c2c147acf1e865c3e694e747a0e70fad03f38fb63ab4912884493",
+          "bytes": 7188
         }
       },
       "tripBuckets": 1
@@ -1694,12 +1694,12 @@
       "tripBuckets": 2
     },
     "prince-rupert": {
-      "sourceHash": "bdf4f4d69718f713753b4efe5ddf778aa6a255b74cd952b8f4120a98e3502453",
-      "generation": "c8911ff56d7a9c53276e9a060c6ee9c7982e0899b1952f64fd798cee681c9033",
+      "sourceHash": "7d63f085f3eb5efa6a5696d5bd168731fc1487ba062654532ed03cc69ebde7bc",
+      "generation": "ccb390e1fc6decb72e89c0d0c51fc31d312cd1b8f6e8e56a77656b844c904c5d",
       "trips": {
         "0": {
-          "hash": "e1abf84d630fbec826a7b2e8b5461ae55b8509a2d7b43cffaaf51c951e104288",
-          "bytes": 25818
+          "hash": "d467f7cbf7354d8b164a74367b0792ef9b1fb7952f4501891e830c4a1f7c3002",
+          "bytes": 19546
         }
       },
       "tripBuckets": 1

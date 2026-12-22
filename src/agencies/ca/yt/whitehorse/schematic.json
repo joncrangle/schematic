@@ -362,7 +362,7 @@
       "lon": -135.0984493,
       "lines": ["101"],
       "platformIds": ["TL-239"],
-      "departureRouteIds": ["TL-46", "TL-50", "TL-63"]
+      "departureRouteIds": ["TL-46", "TL-50", "TL-63", "TL-64"]
     },
     {
       "id": "TL-236",
@@ -402,7 +402,7 @@
       "lon": -135.11949,
       "lines": ["201"],
       "platformIds": ["TL-219", "TL-393", "TL-50"],
-      "departureRouteIds": ["TL-48", "TL-51", "TL-63"]
+      "departureRouteIds": ["TL-48", "TL-51", "TL-63", "TL-64"]
     },
     {
       "id": "TL-332",

@@ -361,7 +361,7 @@
       "lon": -111.3277796,
       "lines": ["Route 1"],
       "platformIds": ["06041"],
-      "departureRouteIds": ["400_FMAM", "Route 1"]
+      "departureRouteIds": ["Route 1"]
     },
     {
       "id": "keyano-college",
@@ -391,7 +391,7 @@
       "lon": -111.462416,
       "lines": ["Route 9"],
       "platformIds": ["73010"],
-      "departureRouteIds": ["Route 9"]
+      "departureRouteIds": ["Route 6"]
     },
     {
       "id": "102",
@@ -411,7 +411,7 @@
       "lon": -111.454614,
       "lines": ["Route 2", "Route 6", "Route 9"],
       "platformIds": ["101"],
-      "departureRouteIds": ["Route 2", "Route 5", "Route 6", "Route 8", "Route 9"]
+      "departureRouteIds": ["Route 2", "Route 5", "Route 6", "Route 8"]
     },
     {
       "id": "10077",

@@ -518,8 +518,8 @@
       "id": "11000",
       "schematicId": "sherring",
       "name": "Sherring Station",
-      "lat": 49.728969468413,
-      "lon": -112.793255316809,
+      "lat": 49.730266290039,
+      "lon": -112.793267625024,
       "lines": ["1", "3"],
       "platformIds": ["11000"],
       "departureRouteIds": ["1", "3", "60A", "60B", "60C", "61A", "61B"]

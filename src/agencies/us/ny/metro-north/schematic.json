@@ -1254,7 +1254,7 @@
       "lon": -73.9299,
       "lines": ["1"],
       "platformIds": ["622"],
-      "departureRouteIds": ["1", "2", "3"]
+      "departureRouteIds": ["1"]
     },
     {
       "id": "18",

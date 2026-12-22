@@ -1083,7 +1083,7 @@
       "lon": -73.58232401,
       "lines": ["1"],
       "platformIds": ["64"],
-      "departureRouteIds": ["1"]
+      "departureRouteIds": ["1", "5"]
     },
     {
       "id": "68",
@@ -1253,7 +1253,7 @@
       "lon": -73.64654935,
       "lines": ["1"],
       "platformIds": ["183"],
-      "departureRouteIds": ["1"]
+      "departureRouteIds": ["1", "5"]
     },
     {
       "id": "179",
@@ -1383,9 +1383,9 @@
       "name": "Lindenhurst",
       "lat": 40.68826504,
       "lon": -73.36921149,
-      "lines": ["1"],
+      "lines": ["1", "5"],
       "platformIds": ["117"],
-      "departureRouteIds": ["1"]
+      "departureRouteIds": ["1", "5"]
     },
     {
       "id": "118",
@@ -1446,9 +1446,9 @@
       "name": "Mattituck",
       "lat": 40.99179354,
       "lon": -72.53606243,
-      "lines": [],
+      "lines": ["4"],
       "platformIds": ["126"],
-      "departureRouteIds": ["13"]
+      "departureRouteIds": ["13", "4"]
     },
     {
       "id": "127",
@@ -1464,9 +1464,9 @@
       "name": "Medford",
       "lat": 40.81739665,
       "lon": -72.99890946,
-      "lines": [],
+      "lines": ["4"],
       "platformIds": ["129"],
-      "departureRouteIds": ["13"]
+      "departureRouteIds": ["13", "4"]
     },
     {
       "id": "13",
@@ -1500,18 +1500,18 @@
       "name": "Massapequa Park",
       "lat": 40.6778591,
       "lon": -73.45473724,
-      "lines": ["1"],
+      "lines": ["1", "5"],
       "platformIds": ["135"],
-      "departureRouteIds": ["1"]
+      "departureRouteIds": ["1", "5"]
     },
     {
       "id": "136",
       "name": "Massapequa",
       "lat": 40.67693014,
       "lon": -73.46905552,
-      "lines": ["1"],
+      "lines": ["1", "5"],
       "platformIds": ["136"],
-      "departureRouteIds": ["1"]
+      "departureRouteIds": ["1", "5"]
     },
     {
       "id": "140",
@@ -1590,9 +1590,9 @@
       "name": "Bellmore",
       "lat": 40.66880043,
       "lon": -73.52886016,
-      "lines": ["1"],
+      "lines": ["1", "5"],
       "platformIds": ["16"],
-      "departureRouteIds": ["1"]
+      "departureRouteIds": ["1", "5"]
     },
     {
       "id": "162",
@@ -1626,9 +1626,9 @@
       "name": "Riverhead",
       "lat": 40.91983928,
       "lon": -72.66691054,
-      "lines": [],
+      "lines": ["4"],
       "platformIds": ["176"],
-      "departureRouteIds": ["13"]
+      "departureRouteIds": ["13", "4"]
     },
     {
       "id": "180",
@@ -1671,18 +1671,18 @@
       "name": "Seaford",
       "lat": 40.67572393,
       "lon": -73.48656847,
-      "lines": ["1"],
+      "lines": ["1", "5"],
       "platformIds": ["187"],
-      "departureRouteIds": ["1"]
+      "departureRouteIds": ["1", "5"]
     },
     {
       "id": "190",
       "name": "Southold",
       "lat": 41.06632089,
       "lon": -72.4278803,
-      "lines": [],
+      "lines": ["4"],
       "platformIds": ["190"],
-      "departureRouteIds": ["13"]
+      "departureRouteIds": ["13", "4"]
     },
     {
       "id": "193",
@@ -1779,9 +1779,9 @@
       "name": "Wantagh",
       "lat": 40.67299016,
       "lon": -73.50896484,
-      "lines": ["1"],
+      "lines": ["1", "5"],
       "platformIds": ["215"],
-      "departureRouteIds": ["1"]
+      "departureRouteIds": ["1", "5"]
     },
     {
       "id": "216",
@@ -1824,27 +1824,27 @@
       "name": "Yaphank-BNL",
       "lat": 40.849270453967,
       "lon": -72.864465900794,
-      "lines": [],
+      "lines": ["4"],
       "platformIds": ["223"],
-      "departureRouteIds": ["13"]
+      "departureRouteIds": ["13", "4"]
     },
     {
       "id": "225",
       "name": "Baldwin",
       "lat": 40.65673224,
       "lon": -73.60716245,
-      "lines": ["1"],
+      "lines": ["1", "5"],
       "platformIds": ["225"],
-      "departureRouteIds": ["1"]
+      "departureRouteIds": ["1", "5"]
     },
     {
       "id": "226",
       "name": "Merrick",
       "lat": 40.6638004,
       "lon": -73.55062102,
-      "lines": ["1"],
+      "lines": ["1", "5"],
       "platformIds": ["226"],
-      "departureRouteIds": ["1"]
+      "departureRouteIds": ["1", "5"]
     },
     {
       "id": "23",
@@ -1932,9 +1932,9 @@
       "name": "Copiague",
       "lat": 40.68101528,
       "lon": -73.39834027,
-      "lines": ["1"],
+      "lines": ["1", "5"],
       "platformIds": ["38"],
-      "departureRouteIds": ["1"]
+      "departureRouteIds": ["1", "5"]
     },
     {
       "id": "39",
@@ -2040,9 +2040,9 @@
       "name": "Greenport",
       "lat": 41.09970991,
       "lon": -72.36310396,
-      "lines": [],
+      "lines": ["4"],
       "platformIds": ["73"],
-      "departureRouteIds": ["13"]
+      "departureRouteIds": ["13", "4"]
     },
     {
       "id": "74",
@@ -2085,9 +2085,9 @@
       "name": "Amityville",
       "lat": 40.68024859,
       "lon": -73.42031192,
-      "lines": ["1"],
+      "lines": ["1", "5"],
       "platformIds": ["8"],
-      "departureRouteIds": ["1"]
+      "departureRouteIds": ["1", "5"]
     },
     {
       "id": "83",

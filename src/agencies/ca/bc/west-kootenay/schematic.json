@@ -486,6 +486,7 @@
         "44-WKT",
         "45-WKT",
         "46-WKT",
+        "48-WKT",
         "98-WKT"
       ]
     },
@@ -507,7 +508,7 @@
       "lon": -117.80165,
       "lines": ["46-WKT"],
       "platformIds": ["160057", "160058"],
-      "departureRouteIds": ["45-WKT", "46-WKT"]
+      "departureRouteIds": ["45-WKT", "46-WKT", "48-WKT"]
     },
     {
       "id": "160407",
@@ -642,7 +643,7 @@
       "lon": -117.63378,
       "lines": ["43-WKT"],
       "platformIds": ["160023", "160382"],
-      "departureRouteIds": ["43-WKT", "43X-WKT"]
+      "departureRouteIds": ["43-WKT", "43X-WKT", "48-WKT"]
     },
     {
       "id": "winlaw",

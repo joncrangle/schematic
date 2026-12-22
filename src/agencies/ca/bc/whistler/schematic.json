@@ -721,7 +721,7 @@
       "lon": -122.96328,
       "lines": ["30-WHI", "31-WHI"],
       "platformIds": ["102622"],
-      "departureRouteIds": ["30-WHI", "31-WHI"]
+      "departureRouteIds": ["30-WHI", "31-WHI", "33-WHI"]
     },
     {
       "id": "alta-vista",
@@ -731,7 +731,7 @@
       "lon": -122.97529,
       "lines": ["10-WHI", "20-WHI", "21-WHI"],
       "platformIds": ["102523", "102533"],
-      "departureRouteIds": ["10-WHI", "20-WHI", "20X-WHI", "21-WHI"]
+      "departureRouteIds": ["10-WHI", "20-WHI", "20X-WHI", "21-WHI", "25-WHI"]
     },
     {
       "id": "bayshores",
@@ -811,7 +811,7 @@
       "lon": -122.96024,
       "lines": ["30-WHI", "31-WHI"],
       "platformIds": ["102600"],
-      "departureRouteIds": ["30-WHI", "31-WHI", "32-WHI"]
+      "departureRouteIds": ["30-WHI", "31-WHI", "32-WHI", "33-WHI"]
     },
     {
       "id": "nesters-mall",
@@ -831,7 +831,7 @@
       "lon": -122.98177,
       "lines": ["20-WHI", "21-WHI"],
       "platformIds": ["102545", "102547"],
-      "departureRouteIds": ["20-WHI", "21-WHI"]
+      "departureRouteIds": ["20-WHI", "21-WHI", "25-WHI"]
     },
     {
       "id": "102703",
@@ -901,7 +901,7 @@
       "lon": -122.99016,
       "lines": ["10-WHI", "20-WHI", "21-WHI"],
       "platformIds": ["102596", "102599", "130002", "130003"],
-      "departureRouteIds": ["10-WHI", "20-WHI", "20X-WHI", "21-WHI"]
+      "departureRouteIds": ["10-WHI", "20-WHI", "20X-WHI", "21-WHI", "25-WHI"]
     },
     {
       "id": "whistler-village",
@@ -926,9 +926,12 @@
         "20-WHI",
         "20X-WHI",
         "21-WHI",
+        "25-WHI",
         "30-WHI",
         "31-WHI",
         "32-WHI",
+        "33-WHI",
+        "4-WHI",
         "5-WHI",
         "6-WHI",
         "7-WHI"

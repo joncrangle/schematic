@@ -663,10 +663,10 @@
       "id": "2nd-victoria",
       "schematicId": "2nd-victoria",
       "name": "2nd St S at Victoria Ave S",
-      "lat": 49.50847,
-      "lon": -115.7525,
+      "lat": 49.50849,
+      "lon": -115.75106,
       "lines": ["14-EKT", "2-EKT"],
-      "platformIds": ["170464", "170524"],
+      "platformIds": ["170348", "170464", "170524"],
       "departureRouteIds": ["14-EKT", "2-EKT"]
     },
     {
