@@ -79,6 +79,17 @@
       },
       "tripBuckets": 1
     },
+    "benton-area-transit": {
+      "sourceHash": "eed7d80ac6a817c1e9a8c79acd0cb528d87d5283e2bd66801f6cc56924b1a60e",
+      "generation": "5458871745cf1f8110699eb5509ae1d10db503ea525cd067883bb351a27254ad",
+      "trips": {
+        "0": {
+          "hash": "df66bd9ef8560a14e4504d07b1995ec18deb66029c636cbb362f3bd292afaed7",
+          "bytes": 492
+        }
+      },
+      "tripBuckets": 1
+    },
     "brampton": {
       "sourceHash": "a0c6ad44a6ca56842ba94fb9504301b7d34d8217a6ae4d7d4684a9e8169bab7c",
       "generation": "5b31d640b43a8089b067cfbe57fcbd46c9f7659ae01b71352e32788d55516b4c",

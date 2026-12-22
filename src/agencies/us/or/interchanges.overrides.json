@@ -18,10 +18,16 @@
           "agencyId": "lincoln-county-transit",
           "stationId": "corvallis-transit-center",
           "stationName": "Corvallis Transit Center"
+        },
+        {
+          "agencyId": "benton-area-transit",
+          "stationId": "corvallis-downtown-transit-center",
+          "stationName": "Corvallis Transit Center"
         }
       ],
       "badgeOffsets": {
-        "lincoln-county-transit": { "dx": 0, "dy": 60 }
+        "lincoln-county-transit": { "dx": 0, "dy": 60 },
+        "benton-area-transit": { "dx": 0, "dy": 60 }
       }
     },
     {

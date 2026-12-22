@@ -4,8 +4,85 @@
 
 [
   {
-    "id": "corvallis-transit-lincoln-county-transit-philomath-connection-osu15thst",
+    "id": "benton-area-transit-corvallis-transit-9thcircle-7ea7dc563c83",
     "endpoints": [
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Circle Blvd & 9th St",
+        "feedStopIds": [
+          "26307"
+        ]
+      },
+      {
+        "agencyId": "corvallis-transit",
+        "stationName": "9th & Circle",
+        "stationId": "9th-st-circle-blvd"
+      }
+    ]
+  },
+  {
+    "id": "benton-area-transit-corvallis-transit-9thcircle-91792b57e312",
+    "endpoints": [
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "NW Circle Blvd & NW Janssen St",
+        "feedStopIds": [
+          "2662818"
+        ]
+      },
+      {
+        "agencyId": "corvallis-transit",
+        "stationName": "9th & Circle",
+        "stationId": "9th-st-circle-blvd"
+      }
+    ]
+  },
+  {
+    "id": "benton-area-transit-corvallis-transit-9thstbuchananave",
+    "endpoints": [
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "NW 9th St & NW Buchanan Ave",
+        "feedStopIds": [
+          "26310",
+          "3879417"
+        ]
+      },
+      {
+        "agencyId": "corvallis-transit",
+        "stationName": "9th St & Buchanan Ave",
+        "stationId": "9th-st-buchanan-ave"
+      }
+    ]
+  },
+  {
+    "id": "benton-area-transit-corvallis-transit-highlandcircle",
+    "endpoints": [
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Highland Dr & Spruce Ave",
+        "feedStopIds": [
+          "2619244",
+          "2619245"
+        ]
+      },
+      {
+        "agencyId": "corvallis-transit",
+        "stationName": "Highland & Circle",
+        "stationId": "highland-dr-circle-blvd"
+      }
+    ]
+  },
+  {
+    "id": "benton-area-transit-corvallis-transit-lincoln-county-transit-philomath-connection-osu15thst",
+    "endpoints": [
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Oregon State University (McNary Hall)",
+        "feedStopIds": [
+          "3204054"
+        ]
+      },
       {
         "agencyId": "corvallis-transit",
         "stationName": "OSU · 15th St",
@@ -40,8 +117,16 @@
     }
   },
   {
-    "id": "corvallis-transit-lincoln-county-transit-philomath-connection-philomathblvd53rdst",
+    "id": "benton-area-transit-corvallis-transit-lincoln-county-transit-philomath-connection-philomathblvd53rdst",
     "endpoints": [
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Bi-Mart 53rd St.",
+        "feedStopIds": [
+          "2619557",
+          "27976"
+        ]
+      },
       {
         "agencyId": "corvallis-transit",
         "stationName": "Philomath Blvd & 53rd St",
@@ -80,6 +165,112 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "benton-area-transit-lincoln-county-transit-newportcityhall",
+    "endpoints": [
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Newport City Hall",
+        "stationId": "newport-city-hall"
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Newport City Hall",
+        "stationId": "newport-city-hall",
+        "feedStopIds": [
+          "15889",
+          "16034",
+          "16039",
+          "16061",
+          "16194"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lincoln-county-transit": {
+        "dx": 56,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "benton-area-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "benton-area-transit-lincoln-county-transit-philomath-connection-philomathlibrary",
+    "endpoints": [
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Philomath - Applegate & 11th",
+        "feedStopIds": [
+          "26323"
+        ]
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Applegate Street and 11th Street",
+        "feedStopIds": [
+          "2483496"
+        ]
+      },
+      {
+        "agencyId": "philomath-connection",
+        "stationName": "Philomath Library",
+        "stationId": "philomath-library"
+      }
+    ]
+  },
+  {
+    "id": "benton-area-transit-lincoln-county-transit-southbeachhatfieldmsc",
+    "endpoints": [
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "South Beach Hatfield MSC",
+        "stationId": "south-beach-hatfield-msc"
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "South Beach Hatfield MSC",
+        "stationId": "south-beach-hatfield-msc",
+        "feedStopIds": [
+          "16051",
+          "16052",
+          "2501904"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "benton-area-transit": {
+        "dx": -49.65,
+        "dy": 0
+      },
+      "lincoln-county-transit": {
+        "dx": 49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "benton-area-transit-lincoln-county-transit-toledoparkride",
+    "endpoints": [
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Toledo Park & Ride",
+        "stationId": "toledo-park-ride"
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Toledo Park N' Ride",
+        "feedStopIds": [
+          "15885",
+          "15892",
+          "2501902"
+        ]
+      }
+    ]
   },
   {
     "id": "corvallis-transit-philomath-connection-15thstwesternblvd-760f14c8a42f",
@@ -153,6 +344,11 @@
         "agencyId": "lincoln-county-transit",
         "stationName": "Corvallis Transit Center",
         "stationId": "corvallis-transit-center"
+      },
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Corvallis Transit Center",
+        "stationId": "corvallis-downtown-transit-center"
       }
     ],
     "badgeOffsets": {
@@ -166,6 +362,10 @@
         "dy": 28
       },
       "lincoln-county-transit": {
+        "dx": 0,
+        "dy": 60
+      },
+      "benton-area-transit": {
         "dx": 0,
         "dy": 60
       }
@@ -357,22 +557,5 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "lincoln-county-transit-philomath-connection-philomathlibrary",
-    "endpoints": [
-      {
-        "agencyId": "lincoln-county-transit",
-        "stationName": "Applegate Street and 11th Street",
-        "feedStopIds": [
-          "2483496"
-        ]
-      },
-      {
-        "agencyId": "philomath-connection",
-        "stationName": "Philomath Library",
-        "stationId": "philomath-library"
-      }
-    ]
   }
 ]
