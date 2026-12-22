@@ -336,11 +336,11 @@ function HomeContent(props: HomeProps) {
                     agency: resolvedAgency()?.manifest.name ?? "Schematic",
                   })
             }
-            class="pointer-events-none fixed inset-x-0 top-4 z-30 flex items-center justify-between px-4"
+            class="pointer-events-none fixed inset-x-0 top-4 z-30 flex items-center justify-between gap-1 px-4"
           >
-            <div class="h-8.5 w-8.5 shrink-0" aria-hidden="true" />
+            <div class="hidden h-8.5 w-8.5 shrink-0 min-[430px]:block" aria-hidden="true" />
 
-            <div class="pointer-events-auto flex h-8.5 items-center gap-2.5 rounded-full border border-border bg-card/90 px-3.5 text-[11px] shadow-lg backdrop-blur-md">
+            <div class="pointer-events-auto flex h-8.5 min-w-0 items-center gap-1.5 rounded-full border border-border bg-card/90 px-2.5 text-[11px] min-[430px]:gap-2.5 min-[430px]:px-3.5 shadow-lg backdrop-blur-md">
               <button
                 type="button"
                 onClick={() => setIsCoverageOpen(true)}
@@ -448,7 +448,7 @@ function HomeContent(props: HomeProps) {
 
               <Show when={resolvedAgency()}>
                 <div
-                  class="flex items-center gap-1.5 text-muted-foreground/70"
+                  class="flex shrink-0 items-center gap-1.5 text-muted-foreground/70"
                   role="img"
                   aria-label={t("Live status: {{state}}, {{time}}", {
                     state: t(freshness().state),
@@ -482,7 +482,10 @@ function HomeContent(props: HomeProps) {
                       )}
                     />
                   </span>
-                  <span aria-hidden="true" class="min-w-14 max-w-32 text-center tabular-nums">
+                  <span
+                    aria-hidden="true"
+                    class="min-w-14 max-w-32 text-center tabular-nums max-[374px]:hidden"
+                  >
                     {freshness().shortText}
                   </span>
                 </div>
