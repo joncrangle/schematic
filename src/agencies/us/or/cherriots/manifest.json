@@ -287,28 +287,14 @@
   },
   "alerts": [
     {
-      "type": "gtfs-rt",
-      "url": "https://cherriots.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
-      "format": "protobuf",
-      "language": "en",
-      "coverage": "partial"
-    },
-    {
-      "type": "web",
-      "parser": "notice-blocks",
-      "url": "https://www.cherriots.org/alerts/",
-      "coverage": "partial",
-      "partialOnFailure": true,
-      "retireWhileFailed": true,
-      "language": "en",
-      "noticeBlocks": {
-        "block": ".alerts--alert"
-      },
-      "pollIntervalSeconds": 600,
-      "requestTimeoutMs": 8000
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://cherriots.rideralerts.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en"
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["1", "5", "8", "11", "17", "19", "21", "80"],
     "rules": [
       {
