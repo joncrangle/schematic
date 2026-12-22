@@ -1,0 +1,1020 @@
+{
+  "viewBoxWidth": 1480,
+  "viewBoxHeight": 1180,
+  "lines": [
+    {
+      "id": "BRT",
+      "name": "Pulse",
+      "color": "#78BE20",
+      "points": [
+        {
+          "x": 260,
+          "y": 400
+        },
+        {
+          "x": 1060,
+          "y": 400
+        },
+        {
+          "x": 1140,
+          "y": 480
+        },
+        {
+          "x": 1140,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Chamberlayne/Downtown",
+      "color": "#B01C2E",
+      "points": [
+        {
+          "x": 820,
+          "y": 100
+        },
+        {
+          "x": 820,
+          "y": 240
+        },
+        {
+          "x": 860,
+          "y": 280
+        },
+        {
+          "x": 940,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Cary/Main/Whitcomb",
+      "color": "#E05A00",
+      "points": [
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 560,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 940,
+          "y": 420
+        },
+        {
+          "x": 940,
+          "y": 220
+        },
+        {
+          "x": 1000,
+          "y": 160
+        },
+        {
+          "x": 1060,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "West Broad Street",
+      "color": "#8C1D40",
+      "points": [
+        {
+          "x": 80,
+          "y": 220
+        },
+        {
+          "x": 260,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "7A",
+      "name": "Nine Mile/Airport",
+      "color": "#C0185A",
+      "points": [
+        {
+          "x": 940,
+          "y": 280
+        },
+        {
+          "x": 1300,
+          "y": 280
+        },
+        {
+          "x": 1380,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "1A",
+      "name": "Hull/Midlothian",
+      "color": "#0057A8",
+      "points": [
+        {
+          "x": 940,
+          "y": 280
+        },
+        {
+          "x": 940,
+          "y": 680
+        },
+        {
+          "x": 820,
+          "y": 800
+        },
+        {
+          "x": 540,
+          "y": 800
+        },
+        {
+          "x": 420,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "2B",
+      "name": "North Ave/Jahnke/Midlothian",
+      "color": "#008578",
+      "points": [
+        {
+          "x": 940,
+          "y": 280
+        },
+        {
+          "x": 940,
+          "y": 640
+        },
+        {
+          "x": 780,
+          "y": 800
+        },
+        {
+          "x": 460,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "3B",
+      "name": "Highland Park/Brightpoint",
+      "color": "#633393",
+      "points": [
+        {
+          "x": 880,
+          "y": 200
+        },
+        {
+          "x": 880,
+          "y": 1040
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "willow-lawn",
+      "name": "Willow Lawn",
+      "x": 260,
+      "y": 400,
+      "lines": ["BRT", "19"],
+      "terminal": true,
+      "label": {
+        "x": 260,
+        "y": 436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "staples-mill",
+      "name": "Staples Mill",
+      "x": 340,
+      "y": 400,
+      "lines": ["BRT"],
+      "label": {
+        "x": 340,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "scotts-addition",
+      "name": "Scott's Addition",
+      "x": 420,
+      "y": 400,
+      "lines": ["BRT"],
+      "label": {
+        "x": 420,
+        "y": 436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "science-museum",
+      "name": "Science Museum",
+      "x": 500,
+      "y": 400,
+      "lines": ["BRT"],
+      "label": {
+        "x": 500,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "allison-street",
+      "name": "Allison Street",
+      "x": 580,
+      "y": 400,
+      "lines": ["BRT"],
+      "label": {
+        "x": 580,
+        "y": 436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vcu-and-vuu",
+      "name": "VCU & VUU",
+      "x": 660,
+      "y": 400,
+      "lines": ["BRT"],
+      "label": {
+        "x": 660,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "arts-district",
+      "name": "Arts District",
+      "x": 740,
+      "y": 400,
+      "lines": ["BRT"],
+      "label": {
+        "x": 740,
+        "y": 436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "convention-center",
+      "name": "Convention Center",
+      "x": 820,
+      "y": 400,
+      "lines": ["BRT"],
+      "label": {
+        "x": 820,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "government-center",
+      "name": "Government Center",
+      "x": 940,
+      "y": 400,
+      "lines": ["BRT"],
+      "label": {
+        "x": 964,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vcu-medical-center",
+      "name": "VCU Medical Center",
+      "x": 1060,
+      "y": 400,
+      "lines": ["BRT"],
+      "label": {
+        "x": 1060,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-street-station",
+      "name": "Main Street Station",
+      "x": 1140,
+      "y": 480,
+      "lines": ["BRT"],
+      "label": {
+        "x": 1164,
+        "y": 484,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shockoe-bottom",
+      "name": "Shockoe Bottom",
+      "x": 1140,
+      "y": 560,
+      "lines": ["BRT"],
+      "label": {
+        "x": 1164,
+        "y": 564,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-riverfront",
+      "name": "East Riverfront",
+      "x": 1140,
+      "y": 640,
+      "lines": ["BRT"],
+      "label": {
+        "x": 1164,
+        "y": 644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rocketts-landing",
+      "name": "Rocketts Landing",
+      "x": 1140,
+      "y": 720,
+      "lines": ["BRT"],
+      "terminal": true,
+      "label": {
+        "x": 1164,
+        "y": 724,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "virginia-center-commons",
+      "name": "Virginia Center",
+      "x": 820,
+      "y": 100,
+      "lines": ["1"],
+      "terminal": true,
+      "label": {
+        "x": 794,
+        "y": 104,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brookhill-azalea",
+      "name": "Brookhill Azalea",
+      "x": 820,
+      "y": 200,
+      "lines": ["1"],
+      "label": {
+        "x": 794,
+        "y": 204,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "downtown-transfer-station",
+      "name": "Downtown Transfer Station",
+      "x": 940,
+      "y": 280,
+      "lines": ["1", "5", "7A", "1A", "2B"],
+      "label": {
+        "x": 964,
+        "y": 316,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sheltering-arms",
+      "name": "Sheltering Arms",
+      "x": 80,
+      "y": 220,
+      "lines": ["19"],
+      "terminal": true,
+      "label": {
+        "x": 80,
+        "y": 188,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "short-pump",
+      "name": "Short Pump",
+      "x": 140,
+      "y": 280,
+      "lines": ["19"],
+      "label": {
+        "x": 164,
+        "y": 278,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "carytown",
+      "name": "Carytown",
+      "x": 420,
+      "y": 560,
+      "lines": ["5"],
+      "terminal": true,
+      "label": {
+        "x": 396,
+        "y": 564,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "whitcomb-court",
+      "name": "Whitcomb Court",
+      "x": 1060,
+      "y": 160,
+      "lines": ["5"],
+      "terminal": true,
+      "label": {
+        "x": 1060,
+        "y": 128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastgate",
+      "name": "Eastern Henrico",
+      "x": 1300,
+      "y": 280,
+      "lines": ["7A"],
+      "label": {
+        "x": 1300,
+        "y": 248,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "richmond-airport",
+      "name": "Richmond Airport",
+      "x": 1380,
+      "y": 360,
+      "lines": ["7A"],
+      "terminal": true,
+      "label": {
+        "x": 1380,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "southside-plaza",
+      "name": "Southside Plaza",
+      "x": 700,
+      "y": 800,
+      "lines": ["1A", "2B"],
+      "label": {
+        "x": 724,
+        "y": 812,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chesterfield-walmart",
+      "name": "Chesterfield Walmart",
+      "x": 420,
+      "y": 920,
+      "lines": ["1A"],
+      "terminal": true,
+      "label": {
+        "x": 420,
+        "y": 956,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chippenham-hospital",
+      "name": "Chippenham Hospital",
+      "x": 460,
+      "y": 800,
+      "lines": ["2B"],
+      "terminal": true,
+      "label": {
+        "x": 436,
+        "y": 792,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "highland-park",
+      "name": "Highland Park",
+      "x": 880,
+      "y": 200,
+      "lines": ["3B"],
+      "terminal": true,
+      "label": {
+        "x": 880,
+        "y": 168,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brightpoint",
+      "name": "Brightpoint College",
+      "x": 880,
+      "y": 1040,
+      "lines": ["3B"],
+      "terminal": true,
+      "label": {
+        "x": 880,
+        "y": 1076,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "badges": [
+    {
+      "line": "BRT",
+      "num": "P",
+      "x": 1110,
+      "y": 600,
+      "color": "#78BE20",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 130,
+      "y": 220,
+      "color": "#8C1D40",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 786,
+      "y": 150,
+      "color": "#B01C2E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 700,
+      "y": 514,
+      "color": "#E05A00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7A",
+      "num": "7A",
+      "x": 1180,
+      "y": 250,
+      "color": "#C0185A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1A",
+      "num": "1A",
+      "x": 560,
+      "y": 835,
+      "color": "#0057A8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2B",
+      "num": "2B",
+      "x": 500,
+      "y": 766,
+      "color": "#008578",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3B",
+      "num": "3B",
+      "x": 846,
+      "y": 900,
+      "color": "#633393",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "BRT": [
+      "willow-lawn",
+      "staples-mill",
+      "scotts-addition",
+      "science-museum",
+      "allison-street",
+      "vcu-and-vuu",
+      "arts-district",
+      "convention-center",
+      "government-center",
+      "vcu-medical-center",
+      "main-street-station",
+      "shockoe-bottom",
+      "east-riverfront",
+      "rocketts-landing"
+    ],
+    "19": ["willow-lawn", "short-pump", "sheltering-arms"],
+    "1": ["virginia-center-commons", "brookhill-azalea", "downtown-transfer-station"],
+    "5": ["carytown", "downtown-transfer-station", "whitcomb-court"],
+    "7A": ["downtown-transfer-station", "eastgate", "richmond-airport"],
+    "1A": ["downtown-transfer-station", "southside-plaza", "chesterfield-walmart"],
+    "2B": ["downtown-transfer-station", "southside-plaza", "chippenham-hospital"],
+    "3B": ["highland-park", "brightpoint"]
+  },
+  "stationAliases": {
+    "id:3025": "willow-lawn",
+    "id:3040": "staples-mill",
+    "id:3093": "staples-mill",
+    "id:3027": "scotts-addition",
+    "id:3023": "scotts-addition",
+    "id:3028": "science-museum",
+    "id:3022": "science-museum",
+    "id:3029": "allison-street",
+    "id:3021": "allison-street",
+    "id:3030": "vcu-and-vuu",
+    "id:3092": "vcu-and-vuu",
+    "id:3031": "arts-district",
+    "id:3091": "arts-district",
+    "id:3085": "convention-center",
+    "id:3090": "convention-center",
+    "id:3086": "government-center",
+    "id:3017": "government-center",
+    "id:3087": "vcu-medical-center",
+    "id:3089": "vcu-medical-center",
+    "id:3035": "main-street-station",
+    "id:3088": "main-street-station",
+    "id:3036": "shockoe-bottom",
+    "id:3014": "shockoe-bottom",
+    "id:3037": "east-riverfront",
+    "id:3013": "east-riverfront",
+    "id:3012": "rocketts-landing",
+    "id:3829": "virginia-center-commons",
+    "id:2178": "brookhill-azalea",
+    "id:2616": "downtown-transfer-station",
+    "id:2617": "downtown-transfer-station",
+    "id:2626": "downtown-transfer-station",
+    "id:2628": "downtown-transfer-station",
+    "id:2632": "downtown-transfer-station",
+    "id:2635": "downtown-transfer-station",
+    "id:2641": "downtown-transfer-station",
+    "id:2642": "downtown-transfer-station",
+    "id:2643": "downtown-transfer-station",
+    "id:2644": "downtown-transfer-station",
+    "id:3761": "downtown-transfer-station",
+    "id:3762": "downtown-transfer-station",
+    "id:3792": "sheltering-arms",
+    "id:3652": "short-pump",
+    "id:3609": "carytown",
+    "id:425": "carytown",
+    "id:1006": "whitcomb-court",
+    "id:1009": "whitcomb-court",
+    "id:1809": "eastgate",
+    "id:1303": "richmond-airport",
+    "id:2972": "southside-plaza",
+    "id:2883": "southside-plaza",
+    "id:3386": "southside-plaza",
+    "id:3789": "chesterfield-walmart",
+    "id:3795": "chesterfield-walmart",
+    "id:1951": "chippenham-hospital",
+    "id:1193": "highland-park",
+    "id:3728": "brightpoint"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1460,
+      "minY": 0,
+      "maxY": 1180
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -77.65,
+    "refLonEast": -77.334,
+    "refXWest": 80,
+    "refXEast": 1380,
+    "refLatNorth": 37.673,
+    "refLatSouth": 37.348,
+    "refYNorth": 100,
+    "refYSouth": 1040
+  },
+  "stationIndex": [
+    {
+      "id": "allison-street",
+      "schematicId": "allison-street",
+      "name": "Allison Street",
+      "lat": 37.558318,
+      "lon": -77.463117,
+      "lines": ["BRT"],
+      "platformIds": ["3021", "3029"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "arts-district",
+      "schematicId": "arts-district",
+      "name": "Arts District",
+      "lat": 37.54584,
+      "lon": -77.442247,
+      "lines": ["BRT"],
+      "platformIds": ["3031", "3091"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "3728",
+      "schematicId": "brightpoint",
+      "name": "Brightpoint College",
+      "lat": 37.347818,
+      "lon": -77.408503,
+      "lines": ["3B"],
+      "platformIds": ["3728"],
+      "departureRouteIds": ["3B", "95"]
+    },
+    {
+      "id": "2178",
+      "schematicId": "brookhill-azalea",
+      "name": "Brookhill Azalea",
+      "lat": 37.603894,
+      "lon": -77.450631,
+      "lines": ["1"],
+      "platformIds": ["2178"],
+      "departureRouteIds": ["1", "14"]
+    },
+    {
+      "id": "carytown",
+      "schematicId": "carytown",
+      "name": "Carytown",
+      "lat": 37.555349,
+      "lon": -77.486931,
+      "lines": ["5"],
+      "platformIds": ["3609", "425"],
+      "departureRouteIds": ["20", "5", "78"]
+    },
+    {
+      "id": "chesterfield-walmart",
+      "schematicId": "chesterfield-walmart",
+      "name": "Chesterfield Walmart",
+      "lat": 37.505706,
+      "lon": -77.63119,
+      "lines": ["1A"],
+      "platformIds": ["3789", "3795"],
+      "departureRouteIds": ["1A"]
+    },
+    {
+      "id": "1951",
+      "schematicId": "chippenham-hospital",
+      "name": "Chippenham Hospital",
+      "lat": 37.512542,
+      "lon": -77.526433,
+      "lines": ["2B"],
+      "platformIds": ["1951"],
+      "departureRouteIds": ["2B"]
+    },
+    {
+      "id": "convention-center",
+      "schematicId": "convention-center",
+      "name": "Convention Center",
+      "lat": 37.543058,
+      "lon": -77.43775,
+      "lines": ["BRT"],
+      "platformIds": ["3085", "3090"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "downtown-transfer-station",
+      "schematicId": "downtown-transfer-station",
+      "name": "Downtown Transfer Station",
+      "lat": 37.543088,
+      "lon": -77.432244,
+      "lines": ["1", "1A", "2B", "5", "7A"],
+      "platformIds": [
+        "2616",
+        "2617",
+        "2626",
+        "2628",
+        "2632",
+        "2635",
+        "2641",
+        "2642",
+        "2643",
+        "2644",
+        "3761",
+        "3762"
+      ],
+      "departureRouteIds": [
+        "1",
+        "12",
+        "14",
+        "1A",
+        "1B",
+        "1C",
+        "2A",
+        "2B",
+        "2C",
+        "3C",
+        "5",
+        "50",
+        "78",
+        "7A",
+        "7B",
+        "87"
+      ]
+    },
+    {
+      "id": "east-riverfront",
+      "schematicId": "east-riverfront",
+      "name": "East Riverfront",
+      "lat": 37.521763,
+      "lon": -77.416347,
+      "lines": ["BRT"],
+      "platformIds": ["3013", "3037"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "1809",
+      "schematicId": "eastgate",
+      "name": "Eastern Henrico",
+      "lat": 37.542303,
+      "lon": -77.382658,
+      "lines": ["7A"],
+      "platformIds": ["1809"],
+      "departureRouteIds": ["7A", "7B"]
+    },
+    {
+      "id": "government-center",
+      "schematicId": "government-center",
+      "name": "Government Center",
+      "lat": 37.540598,
+      "lon": -77.433323,
+      "lines": ["BRT"],
+      "platformIds": ["3017", "3086"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "1193",
+      "schematicId": "highland-park",
+      "name": "Highland Park",
+      "lat": 37.57993,
+      "lon": -77.421425,
+      "lines": ["3B"],
+      "platformIds": ["1193"],
+      "departureRouteIds": ["3A", "3B", "3C"]
+    },
+    {
+      "id": "main-street-station",
+      "schematicId": "main-street-station",
+      "name": "Main Street Station",
+      "lat": 37.533717,
+      "lon": -77.429007,
+      "lines": ["BRT"],
+      "platformIds": ["3035", "3088"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "1303",
+      "schematicId": "richmond-airport",
+      "name": "Richmond Airport",
+      "lat": 37.507498,
+      "lon": -77.333703,
+      "lines": ["7A"],
+      "platformIds": ["1303"],
+      "departureRouteIds": ["7A", "7B"]
+    },
+    {
+      "id": "3012",
+      "schematicId": "rocketts-landing",
+      "name": "Rocketts Landing",
+      "lat": 37.517703,
+      "lon": -77.414765,
+      "lines": ["BRT"],
+      "platformIds": ["3012"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "science-museum",
+      "schematicId": "science-museum",
+      "name": "Science Museum",
+      "lat": 37.560948,
+      "lon": -77.467503,
+      "lines": ["BRT"],
+      "platformIds": ["3022", "3028"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "scotts-addition",
+      "schematicId": "scotts-addition",
+      "name": "Scott's Addition",
+      "lat": 37.56462,
+      "lon": -77.473083,
+      "lines": ["BRT"],
+      "platformIds": ["3023", "3027"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "3792",
+      "schematicId": "sheltering-arms",
+      "name": "Sheltering Arms",
+      "lat": 37.659331,
+      "lon": -77.655376,
+      "lines": ["19"],
+      "platformIds": ["3792"],
+      "departureRouteIds": ["19"]
+    },
+    {
+      "id": "shockoe-bottom",
+      "schematicId": "shockoe-bottom",
+      "name": "Shockoe Bottom",
+      "lat": 37.529548,
+      "lon": -77.421998,
+      "lines": ["BRT"],
+      "platformIds": ["3014", "3036"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "3652",
+      "schematicId": "short-pump",
+      "name": "Short Pump",
+      "lat": 37.655898,
+      "lon": -77.626493,
+      "lines": ["19"],
+      "platformIds": ["3652"],
+      "departureRouteIds": ["19"]
+    },
+    {
+      "id": "southside-plaza",
+      "schematicId": "southside-plaza",
+      "name": "Southside Plaza",
+      "lat": 37.503387,
+      "lon": -77.47588,
+      "lines": ["1A", "2B"],
+      "platformIds": ["2883", "2972", "3386"],
+      "departureRouteIds": ["1A", "1B", "1C", "20", "2C", "86", "87"]
+    },
+    {
+      "id": "staples-mill",
+      "schematicId": "staples-mill",
+      "name": "Staples Mill",
+      "lat": 37.57956,
+      "lon": -77.49111,
+      "lines": ["BRT"],
+      "platformIds": ["3040", "3093"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "vcu-and-vuu",
+      "schematicId": "vcu-and-vuu",
+      "name": "VCU & VUU",
+      "lat": 37.550703,
+      "lon": -77.450322,
+      "lines": ["BRT"],
+      "platformIds": ["3030", "3092"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "vcu-medical-center",
+      "schematicId": "vcu-medical-center",
+      "name": "VCU Medical Center",
+      "lat": 37.53901,
+      "lon": -77.430938,
+      "lines": ["BRT"],
+      "platformIds": ["3087", "3089"],
+      "departureRouteIds": ["BRT"]
+    },
+    {
+      "id": "3829",
+      "schematicId": "virginia-center-commons",
+      "name": "Virginia Center",
+      "lat": 37.67353,
+      "lon": -77.460966,
+      "lines": ["1"],
+      "platformIds": ["3829"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "whitcomb-court",
+      "schematicId": "whitcomb-court",
+      "name": "Whitcomb Court",
+      "lat": 37.554111,
+      "lon": -77.412237,
+      "lines": ["5"],
+      "platformIds": ["1006", "1009"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "3025",
+      "schematicId": "willow-lawn",
+      "name": "Willow Lawn",
+      "lat": 37.58458,
+      "lon": -77.49725,
+      "lines": ["19", "BRT"],
+      "platformIds": ["3025"],
+      "departureRouteIds": ["BRT"]
+    }
+  ]
+}

@@ -160,6 +160,7 @@ function decodeSync(buffer: Uint8Array, options: GtfsRealtimeDecodeOptions = {})
   const vehiclePositions: LiveVehiclePosition[] = [];
   const decodedFixes: DecodedFix[] = [];
   const alerts: GenericAlert[] = [];
+  const readAt = Date.now();
   let sourceScopeIncomplete = false;
   const entityOptions: EntityDecodeOptions = {
     ...options,
@@ -182,6 +183,8 @@ function decodeSync(buffer: Uint8Array, options: GtfsRealtimeDecodeOptions = {})
       decodeFeedEntity(
         entity,
         header.timestamp,
+        // A fast publisher clock must not date an alert with no period in the future.
+        Math.min(header.timestamp, readAt),
         entityTrips,
         entityVehicles,
         entityAlerts,
@@ -268,6 +271,7 @@ function decodeFeedHeader(reader: ProtobufReader): DecodedFeedHeader {
 function decodeFeedEntity(
   reader: ProtobufReader,
   feedTimestamp: number,
+  alertTimestamp: number,
   tripUpdates: ArrivalPrediction[],
   vehiclePositions: LiveVehiclePosition[],
   alerts: GenericAlert[],
@@ -305,7 +309,7 @@ function decodeFeedEntity(
     }
   }
   for (const notice of notices) {
-    const alert = decodeAlert(notice, entityId, feedTimestamp, options, scopeState);
+    const alert = decodeAlert(notice, entityId, alertTimestamp, options, scopeState);
     if (alert) alerts.push(alert);
   }
 }

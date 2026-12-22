@@ -280,13 +280,15 @@ export function decodeValidatedGtfsRealtimeJsonAlerts(
   inclusiveEndTimeZone?: string,
 ): DecodedFeed {
   const timestamp = epochMillis(feed.header.timestamp, now);
+  // A fast publisher clock must not date an alert with no period in the future.
+  const alertTimestamp = Math.min(timestamp, Date.now());
   const alerts = (feed.entity ?? []).flatMap((entity) => {
     if (entity.is_deleted || !entity.alert) return [];
     return [
       toGenericAlert(
         entity.alert,
         entity.id,
-        timestamp,
+        alertTimestamp,
         descriptionField,
         locale,
         agencyLocale,

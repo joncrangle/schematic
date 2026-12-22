@@ -567,6 +567,42 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-grtc-richmondmainstreet",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Richmond Main Street Amtrak Station",
+        "feedStopIds": [
+          "RVM"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Richmond",
+        "stationId": "richmond"
+      },
+      {
+        "agencyId": "grtc",
+        "stationName": "Main Street Station",
+        "stationId": "main-street-station",
+        "feedStopIds": [
+          "3035",
+          "3088"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "flixbus-us": {
+        "dx": -53.5,
+        "dy": -28
+      },
+      "grtc": {
+        "dx": 65.05,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-harford-transit-link-aberdeenamtrak",
     "endpoints": [
       {
@@ -822,23 +858,6 @@
         "agencyId": "redding-area-bus-authority",
         "stationName": "Downtown Passenger Terminal",
         "stationId": "dpt"
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-richmondmainstreetamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Richmond Main Street Amtrak Station",
-        "feedStopIds": [
-          "RVM"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Richmond",
-        "stationId": "richmond"
       }
     ]
   },
@@ -1403,6 +1422,23 @@
         "stationName": "Worcester Union Station",
         "feedStopIds": [
           "f0220601-d819-4965-bc21-68d2b0141312"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-grtc-richmondva",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Richmond, VA",
+        "stationId": "richmond"
+      },
+      {
+        "agencyId": "grtc",
+        "stationName": "Staples Mill & Amtrak Richmond Station",
+        "feedStopIds": [
+          "3687"
         ]
       }
     ]

@@ -1,0 +1,277 @@
+{
+  "id": "grtc",
+  "name": "GRTC Transit System",
+  "shortName": "GRTC",
+  "serviceArea": "Richmond, Virginia",
+  "brandColor": "#633393",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 37.5,
+      "maxLat": 37.57,
+      "minLon": -77.48,
+      "maxLon": -77.4
+    },
+    {
+      "minLat": 37.57,
+      "maxLat": 37.68,
+      "minLon": -77.66,
+      "maxLon": -77.4
+    },
+    {
+      "minLat": 37.49,
+      "maxLat": 37.57,
+      "minLon": -77.66,
+      "maxLon": -77.48
+    },
+    {
+      "minLat": 37.22,
+      "maxLat": 37.5,
+      "minLon": -77.66,
+      "maxLon": -77.38
+    },
+    {
+      "minLat": 37.46,
+      "maxLat": 37.68,
+      "minLon": -77.4,
+      "maxLon": -77.3
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown Transfer Station",
+      "lat": 37.54336,
+      "lon": -77.43195
+    },
+    {
+      "name": "Willow Lawn Station",
+      "lat": 37.58458,
+      "lon": -77.49725
+    }
+  ],
+  "popularSurfaceRoutes": ["BRT", "1", "5", "19", "7A", "1A", "2B", "3B"],
+  "routeShortNames": {
+    "BRT": "Pulse",
+    "29": "29x",
+    "64": "64x",
+    "82": "82x",
+    "95": "95x"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "GRTC Transit System",
+    "url": "https://www.ridegrtc.com/maps-and-schedules/",
+    "license": "GRTC publishes its GTFS download and bus tracker. No explicit licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "GRTC GTFS",
+        "url": "https://www.ridegrtc.com/wp-content/uploads/2025/02/gtfs.zip",
+        "cacheFileName": "grtc-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#633393",
+    "defaultTextColor": "#FFFFFF",
+    "ignoreFeedRouteColors": true
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "http://grtcbustracker.com/gtfsrt/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "http://grtcbustracker.com/gtfsrt/trips",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://grtcbustracker.com/gtfsrt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.ridegrtc.com/maps-and-schedules/alerts-detours/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".accordion_bk"
+      },
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "rss",
+      "url": "https://www.ridegrtc.com/feed/",
+      "maxAgeMinutes": 43200,
+      "descriptionField": "content:encoded",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["BRT", "1", "5", "19", "7A", "1A", "2B", "3B"],
+    "rules": [
+      {
+        "priority": 600,
+        "match": {
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        },
+        "raisesOnly": true
+      },
+      {
+        "priority": 520,
+        "match": {
+          "sourceField": "rssCategory",
+          "sourceValue": "GRTC News",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*|cancel\\w*|suspend\\w*|suspensions?)\\b",
+            "\\b(holiday|modified|reduced|weekend|saturday|sunday) (service|schedule)\\b",
+            "\\binclement weather\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "rssCategory",
+          "sourceValue": "GRTC News"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 519,
+        "match": {
+          "sourceField": "rssCategory",
+          "sourceValue": "Press Releases",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*|cancel\\w*|suspend\\w*|suspensions?)\\b",
+            "\\b(holiday|modified|reduced|weekend|saturday|sunday) (service|schedule)\\b",
+            "\\binclement weather\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 499,
+        "match": {
+          "sourceField": "rssCategory",
+          "sourceValue": "Press Releases"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 520,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*|cancel\\w*|suspend\\w*|suspensions?)\\b",
+            "\\b(holiday|modified|reduced|weekend|saturday|sunday) (service|schedule)\\b",
+            "\\binclement weather\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR", "STOP_MOVED"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE",
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
