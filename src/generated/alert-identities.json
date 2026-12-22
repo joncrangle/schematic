@@ -2430,6 +2430,21 @@
       },
       "tripBuckets": 16
     },
+    "rvta": {
+      "sourceHash": "18091e6e469de9deddb916ceb1aa3aef8394fc739f3b916b5fcd2e3a70d2d715",
+      "generation": "ac276843cd9e1dc0c50c6969c8f7f822b47f5fdd660dce61e81718ec1b832729",
+      "scope": {
+        "hash": "c7b685cc6ebcfbc5ab9ee650e4289872c165f905380fb9261b6370345242a440",
+        "bytes": 18999
+      },
+      "trips": {
+        "0": {
+          "hash": "796a355d83900d423850494e82750f4084681c0f67e8850dcdbdde731a6faa90",
+          "bytes": 60111
+        }
+      },
+      "tripBuckets": 1
+    },
     "rvtd": {
       "sourceHash": "5bfb2373bd2975edf8ad66b8208fb470ccc2e19d128f6e2461f465f784904437",
       "generation": "7f5537d74bf7404826bee37b397d07071a0c7a29e42e65f0d97b85fe50986a3e",
