@@ -134,12 +134,14 @@ describe("a notice that is not plain", () => {
   it.each<[string, Partial<GenericAlert>]>([
     ["has a sentence without a date", { description: `${loss} There is no service today.` }],
     ["states a range", { description: "There will be no service on January 1 - 3, 2027." }],
-    ["states two dates at once", { description: "No service on December 25 and January 1." }],
+    [
+      "says two things about one date",
+      { description: `${loss} Buses will not run on January 1, 2027.` },
+    ],
     ["runs until a date", { description: "There is no service until January 1, 2027." }],
     ["starts from a date", { description: "Starting January 1, 2027, there will be no service." }],
     ["names the wrong weekday", { description: "No service on Monday, January 1, 2027." }],
     ["names an impossible date", { description: "No service on February 30, 2027." }],
-    ["says two things about one date", { description: `${loss} ${loss}` }],
     [
       "leaves days before service resumes unstated",
       { description: `${loss} Service resumes January 4, 2027.` },
@@ -161,6 +163,147 @@ describe("a notice that is not plain", () => {
 
     expect(read(now, overrides)).toEqual(read(now, overrides, {}));
     expect(read(now, overrides)).toEqual([["holiday", "active", expect.any(String)]]);
+  });
+});
+
+describe("a holiday notice posted days ahead", () => {
+  const inObservance =
+    "In observance of Christmas Day, there will be no bus service. All Fictional Transit customer service centers and administrative offices will be closed.";
+  const twoDays =
+    "There will be no bus service on Christmas Day (Friday, December 25th) and New Years Day ( Friday, January 1st).";
+  const spanish =
+    "No habrá servicio de autobús el día de Navidad (25 de diciembre) ni el día de Año Nuevo (1 de enero).";
+  const posted = {
+    title: "Holiday Service: Christmas & New Year",
+    effect: "UNKNOWN_EFFECT",
+    startsAt: at("2026-12-18T20:00:00Z"),
+    updatedAt: at("2026-12-18T20:00:00Z"),
+    endsAt: undefined,
+  };
+  const twoDayTitle = "No Service on Christmas Day (December 25th) and New Years Day (January 1st)";
+  const lossRule: AlertInterpretationConfig = {
+    rules: [
+      {
+        raisesOnly: true,
+        match: { textPatterns: ["\\bno (bus )?service\\b"] },
+        result: { kind: "suspension", severity: "severe" },
+      },
+    ],
+  };
+  /** The days, of the 20 from its posting, that a notice is a severe loss. */
+  const lossDays = (overrides: Partial<GenericAlert>) =>
+    Array.from({ length: 20 }, (_, day) => at("2026-12-18T21:00:00Z") + day * 86_400_000)
+      .filter((now) =>
+        snapshotAt(now, [{ ...notice, ...posted, ...overrides }], {
+          ...lossRule,
+          ...dated,
+        }).alerts.some(
+          ({ lifecycle, kind, severity }) =>
+            lifecycle === "active" && kind === "suspension" && severity === "severe",
+        ),
+      )
+      .map((now) => new Date(now).toISOString().slice(5, 10));
+
+  it.each<[string, Partial<GenericAlert>, string[]]>([
+    ["a holiday without a date", { description: inObservance }, ["12-25"]],
+    ["two dates in one sentence", { title: twoDayTitle, description: twoDays }, ["12-25", "01-01"]],
+    [
+      "its text twice with a Spanish copy",
+      { title: twoDayTitle, description: `${twoDays}\n${spanish}\n${twoDays} ${spanish}` },
+      ["12-25", "01-01"],
+    ],
+    [
+      "two holidays without dates",
+      { description: "No service on Christmas Eve and Christmas Day." },
+      ["12-24", "12-25"],
+    ],
+    [
+      "two bare dates",
+      { description: "No service on December 25 and January 1." },
+      ["12-25", "01-01"],
+    ],
+    [
+      "a holiday on the day it is posted",
+      {
+        description: inObservance,
+        startsAt: at("2026-12-25T17:00:00Z"),
+        updatedAt: at("2026-12-25T17:00:00Z"),
+      },
+      ["12-25"],
+    ],
+    [
+      "a holiday in a feed that restamps each read",
+      { description: inObservance, updatedAt: at("2026-12-27T17:00:00Z") },
+      ["12-25"],
+    ],
+  ])("is a loss only on the days it names when it states %s", (_name, overrides, days) => {
+    expect(lossDays(overrides)).toEqual(days);
+  });
+
+  it.each<[string, Partial<GenericAlert>]>([
+    ...[
+      "There will be no service until Christmas Day.",
+      "There will be no service until after Christmas Day.",
+      "There will be no service after Christmas Day.",
+      "There will be no service starting Christmas Eve.",
+      "Starting Christmas Eve, there will be no service.",
+      "There will be no service Christmas Eve through New Year's Day.",
+      "There will be no service from Christmas Eve to New Year's Day.",
+      "There will be no service on Christmas Eve or Christmas Day.",
+      "There will be no service on Christmas Eve, Christmas Day and New Year's Day.",
+      "There will be no service on Christmas Day or on Route 5 until further notice.",
+      "There will be no service on Christmas Day and until further notice.",
+      "There will be no service on Christmas.",
+      "There will be no service over the New Year.",
+      "There will be no service on Christmas Day (Thursday, December 25th).",
+      "There will be no service on Christmas Day (December 26th).",
+      "There will be no service on January 1 and December 25.",
+      "There will be no service on Christmas Day. Service resumes January 2.",
+      `${inObservance} There is no service today.`,
+    ].map((description): [string, Partial<GenericAlert>] => [description, { description }]),
+    ...[
+      "All offices and buses will be closed.",
+      "All buses and customer service centers will be closed.",
+      "The downtown terminal will be closed.",
+      "The bus station customer service center will be closed.",
+      "Customer service offices and Route 5 will be closed.",
+      "Administrative offices will be closed until further notice.",
+    ].map((closure): [string, Partial<GenericAlert>] => [
+      closure,
+      { description: `No service on Christmas Day. ${closure}` },
+    ]),
+    ...[
+      spanish.replace("25 de", "24 de"),
+      spanish.replace("1 de enero", "2 de enero"),
+      spanish.replace(" (1 de enero)", ""),
+      "No habrá servicio de autobús el día de Navidad (25 de diciembre).",
+      "No habrá servicio de autobús el jueves 25 de diciembre y el 1 de enero.",
+      "No habrá servicio de autobús desde el 25 de diciembre hasta el 1 de enero.",
+      "No hay servicio hoy.",
+    ].map((copy): [string, Partial<GenericAlert>] => [copy, { description: `${twoDays} ${copy}` }]),
+    [
+      "a title naming a loss the text leaves out",
+      { title: twoDayTitle, description: "There will be no service on Christmas Day." },
+    ],
+    [
+      "a holiday observed on a weekend",
+      {
+        description: inObservance,
+        startsAt: at("2027-12-18T20:00:00Z"),
+        updatedAt: at("2027-12-18T20:00:00Z"),
+      },
+    ],
+    [
+      "a notice posted after its holiday",
+      { description: inObservance, updatedAt: at("2025-12-26T20:00:00Z"), startsAt: undefined },
+    ],
+  ])("stays whole on its feed times: %s", (_name, overrides) => {
+    const at = (overrides.updatedAt ?? posted.updatedAt) + 60_000;
+    const readWith = (interpretation: AlertInterpretationConfig) =>
+      snapshotAt(at, [{ ...notice, ...posted, ...overrides }], interpretation).alerts;
+
+    expect(readWith(dated)).toEqual(readWith({}));
+    expect(readWith(dated)).toMatchObject([{ id: "holiday", lifecycle: "active" }]);
   });
 });
 
@@ -241,6 +384,28 @@ describe("pushes for a split notice", () => {
       [0, 0],
       [0, 1],
       [0, 0],
+    ]);
+  });
+
+  it("holds the all-clear of a push sent before one sentence's two days were read", async () => {
+    const both = { ...notice, description: "No service on December 25 and January 1." };
+
+    expect(
+      await replay([
+        ["2026-12-22T17:00:00Z", [both], {}],
+        ["2026-12-23T17:00:00Z", [both]],
+        ["2026-12-25T17:00:00Z", [both]],
+        ["2026-12-26T17:00:00Z", [both]],
+        ["2027-01-01T17:00:00Z", [both]],
+        ["2027-01-02T17:00:00Z", [both]],
+      ]),
+    ).toEqual([
+      [1, 0],
+      [0, 0],
+      [1, 0],
+      [0, 0],
+      [1, 0],
+      [0, 1],
     ]);
   });
 
