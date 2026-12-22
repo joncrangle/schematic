@@ -443,5 +443,138 @@
     "refYNorth": 100,
     "refYSouth": 840
   },
-  "stationIndex": []
+  "stationIndex": [
+    {
+      "id": "1017",
+      "schematicId": "bainbridge-tc",
+      "name": "Bainbridge Island Transit Center",
+      "lat": 47.623693,
+      "lon": -122.511537,
+      "lines": ["390"],
+      "platformIds": ["1017"],
+      "departureRouteIds": [
+        "333",
+        "385",
+        "389",
+        "390",
+        "391",
+        "393",
+        "394",
+        "395",
+        "396",
+        "397",
+        "398",
+        "399",
+        "TA034"
+      ]
+    },
+    {
+      "id": "bremerton-tc",
+      "schematicId": "bremerton-tc",
+      "name": "Bremerton Transportation Center",
+      "lat": 47.562924,
+      "lon": -122.625043,
+      "lines": ["212", "228", "301", "400", "500"],
+      "platformIds": ["1", "230", "82"],
+      "departureRouteIds": [
+        "212",
+        "215",
+        "217",
+        "220",
+        "221",
+        "222",
+        "224",
+        "225",
+        "226",
+        "228",
+        "229",
+        "238",
+        "301",
+        "400",
+        "403",
+        "500",
+        "501"
+      ]
+    },
+    {
+      "id": "kingston",
+      "schematicId": "kingston",
+      "name": "Kingston Ferry Terminal",
+      "lat": 47.793988,
+      "lon": -122.495485,
+      "lines": ["307", "401"],
+      "platformIds": ["246", "247"],
+      "departureRouteIds": ["302", "307", "391", "401", "404"]
+    },
+    {
+      "id": "61",
+      "schematicId": "north-viking-tc",
+      "name": "North Viking Transit Center",
+      "lat": 47.75944,
+      "lon": -122.651086,
+      "lines": ["301", "307", "390"],
+      "platformIds": ["61"],
+      "departureRouteIds": ["301", "307", "331", "332", "344", "390", "621", "626", "633"]
+    },
+    {
+      "id": "port-orchard",
+      "schematicId": "port-orchard",
+      "name": "Port Orchard Ferry",
+      "lat": 47.542591,
+      "lon": -122.635696,
+      "lines": ["500"],
+      "platformIds": ["226", "83"],
+      "departureRouteIds": ["104", "105", "108", "109", "186", "500", "501"]
+    },
+    {
+      "id": "261",
+      "schematicId": "pier-50",
+      "name": "Seattle Pier 50",
+      "lat": 47.601183,
+      "lon": -122.338923,
+      "lines": ["400", "401", "402"],
+      "platformIds": ["261"],
+      "departureRouteIds": ["400", "401", "402", "403", "404", "405"]
+    },
+    {
+      "id": "1215",
+      "schematicId": "silverdale-tc",
+      "name": "Silverdale Transit Center",
+      "lat": 47.65543,
+      "lon": -122.67143,
+      "lines": ["212", "301"],
+      "platformIds": ["1215"],
+      "departureRouteIds": ["212", "217", "223", "265", "266", "301", "331", "332", "333"]
+    },
+    {
+      "id": "969",
+      "schematicId": "southworth",
+      "name": "Southworth Ferry Dock",
+      "lat": 47.51289,
+      "lon": -122.495953,
+      "lines": ["402"],
+      "platformIds": ["969"],
+      "departureRouteIds": ["402", "405"]
+    },
+    {
+      "id": "512",
+      "schematicId": "west-bremerton-tc",
+      "name": "West Bremerton Transit Center",
+      "lat": 47.566711,
+      "lon": -122.68354,
+      "lines": ["212", "228"],
+      "platformIds": ["512"],
+      "departureRouteIds": ["212", "220", "224", "226", "228"]
+    },
+    {
+      "id": "wheaton-way-tc",
+      "schematicId": "wheaton-way-tc",
+      "name": "Wheaton Way Transit Center",
+      "lat": 47.600608,
+      "lon": -122.629975,
+      "lines": ["301"],
+      "platformIds": ["262", "270"],
+      "departureRouteIds": ["215", "217", "219", "221", "223", "225", "229", "301", "623", "626"]
+    }
+  ]
 }
