@@ -2381,6 +2381,17 @@
       },
       "tripBuckets": 16
     },
+    "rvtd": {
+      "sourceHash": "5bfb2373bd2975edf8ad66b8208fb470ccc2e19d128f6e2461f465f784904437",
+      "generation": "7f5537d74bf7404826bee37b397d07071a0c7a29e42e65f0d97b85fe50986a3e",
+      "trips": {
+        "0": {
+          "hash": "ad319da97d803b73e16514f38f42f6d03873fddff40812eeecbbaa28973e08fa",
+          "bytes": 17486
+        }
+      },
+      "tripBuckets": 1
+    },
     "ryde-racine": {
       "sourceHash": "e510da7629f0975eff2fd0e18e554296ad5aca43dd20f0afcb535ae005f47c55",
       "generation": "f9f884e206728584bd45376448b0212964c9d0928e4a0ee6fb73a99d7259b439",
