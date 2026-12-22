@@ -72,6 +72,7 @@
   ],
   "popularSurfaceRoutes": ["10", "60", "40", "4", "24"],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["4", "10", "21", "24", "30", "40", "60"],
     "routeNames": {
       "4": ["Route 4"],
@@ -84,6 +85,12 @@
     },
     "rules": [
       {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": { "textPatterns": ["\\bno (?:bus )?service\\b"] },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
         "priority": 50,
         "match": {
           "textIncludes": ["detour", "reroute"]
@@ -92,16 +99,6 @@
           "kind": "delay",
           "severity": "degraded",
           "serviceChange": "detour"
-        }
-      },
-      {
-        "priority": 40,
-        "match": {
-          "textIncludes": ["no bus service", "no service"]
-        },
-        "result": {
-          "kind": "information",
-          "severity": "degraded"
         }
       }
     ]
