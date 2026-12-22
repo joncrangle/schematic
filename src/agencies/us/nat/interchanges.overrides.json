@@ -23,6 +23,22 @@
   ],
   "hubs": [
     {
+      "id": "flixbus-us-mountain-line-flagstaff-busstation",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Flagstaff Bus Station",
+          "feedStopIds": ["4a9cb1c9-6496-4a39-a36b-593c4ea938c0"]
+        },
+        {
+          "agencyId": "mountain-line-flagstaff",
+          "stationName": "Butler & Sawmill",
+          "stationId": "butler-sawmill",
+          "feedStopIds": ["9165109"]
+        }
+      ]
+    },
+    {
       "id": "amtrak-jta-jacksonville",
       "endpoints": [
         { "agencyId": "amtrak", "stationId": "jacksonville", "stationName": "Jacksonville" },
@@ -1060,6 +1076,7 @@
     }
   ],
   "isolated": [
+    { "agencyId": "amtrak", "stationName": "Flagstaff", "stationId": "flagstaff" },
     { "agencyId": "amtrak", "stationName": "High Point", "feedStopIds": ["HPT"] },
     { "agencyId": "bee-line", "stationName": "5TH AVE @ 35TH ST", "feedStopIds": ["1945"] },
     { "agencyId": "amtrak", "stationName": "Haverhill Amtrak", "feedStopIds": ["HHL"] },

@@ -1,0 +1,167 @@
+{
+  "id": "mountain-line-flagstaff",
+  "name": "Mountain Line",
+  "serviceArea": "Flagstaff, Arizona",
+  "shortName": "Mountain Line",
+  "locale": "en-US",
+  "timezone": "America/Phoenix",
+  "bounds": [
+    {
+      "minLat": 35.160292,
+      "maxLat": 35.197274,
+      "minLon": -111.679669,
+      "maxLon": -111.640192
+    },
+    {
+      "minLat": 35.18449407,
+      "maxLat": 35.188721,
+      "minLon": -111.695581,
+      "maxLon": -111.684466
+    },
+    {
+      "minLat": 35.191514,
+      "maxLat": 35.199166,
+      "minLon": -111.635636,
+      "maxLon": -111.607291
+    },
+    {
+      "minLat": 35.196904,
+      "maxLat": 35.196959,
+      "minLon": -111.598827,
+      "maxLon": -111.598412
+    },
+    {
+      "minLat": 35.197474,
+      "maxLat": 35.199873,
+      "minLon": -111.679669,
+      "maxLon": -111.640192
+    },
+    {
+      "minLat": 35.200611,
+      "maxLat": 35.218479,
+      "minLon": -111.639343,
+      "maxLon": -111.600439
+    },
+    {
+      "minLat": 35.201582,
+      "maxLat": 35.238633,
+      "minLon": -111.674384,
+      "maxLon": -111.644669
+    },
+    {
+      "minLat": 35.207622,
+      "maxLat": 35.23897,
+      "minLon": -111.599802,
+      "maxLon": -111.573352
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Mountain Line (Northern Arizona Intergovernmental Public Transportation Authority) and GMV Syncromatics",
+    "url": "https://mountainline.az.gov/",
+    "license": "No explicit data licence or reuse terms were found. Schedules and real-time data are published by GMV Syncromatics for Mountain Line. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "az"
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Connection Center",
+      "lat": 35.1969,
+      "lon": -111.6527
+    },
+    {
+      "name": "Flagstaff Mall",
+      "lat": 35.2243,
+      "lon": -111.5783
+    },
+    {
+      "name": "Northern Arizona University",
+      "lat": 35.1889,
+      "lon": -111.6541
+    }
+  ],
+  "popularSurfaceRoutes": ["6269", "6270", "6262", "6263", "6264"],
+  "routeShortNames": {
+    "6262": "2",
+    "6263": "3",
+    "6264": "4",
+    "6265": "5",
+    "6266": "14",
+    "6267": "7",
+    "6269": "10",
+    "6270": "66",
+    "6712": "8"
+  },
+  "alertInterpretation": {
+    "lineIds": ["6262", "6263", "6264", "6265", "6266", "6267", "6269", "6270", "6712"],
+    "routeNames": {
+      "6262": ["Route 2"],
+      "6263": ["Route 3"],
+      "6264": ["Route 4"],
+      "6265": ["Route 5"],
+      "6266": ["Route 14"],
+      "6267": ["Route 7"],
+      "6269": ["Route 10"],
+      "6270": ["Route 66"],
+      "6712": ["Route 8"]
+    },
+    "rules": [
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour", "stop closed", "relocated"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Mountain Line GTFS",
+        "url": "https://mountainline.syncromatics.com/gtfs",
+        "cacheFileName": "mountain-line-flagstaff.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mountainline.syncromatics.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mountainline.syncromatics.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://mountainline.syncromatics.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ]
+}
