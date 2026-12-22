@@ -29,6 +29,36 @@
       ]
     },
     {
+      "id": "amtrak-intercity-transit-olympia-lacey",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Olympia-Lacey Amtrak Station",
+          "feedStopIds": ["OLW"]
+        },
+        {
+          "agencyId": "intercity-transit",
+          "stationId": "amtrak-station",
+          "stationName": "Amtrak Centennial Station"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-intercity-transit-olympia-transit-center",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Olympia (Intercity Transit Center)",
+          "feedStopIds": ["b9012d89-0805-44de-9402-471a718fec5e"]
+        },
+        {
+          "agencyId": "intercity-transit",
+          "stationId": "olympia-transit-center",
+          "stationName": "Olympia Transit Center"
+        }
+      ]
+    },
+    {
       "id": "amtrak-flixbus-us-redding-area-bus-authority-redding",
       "endpoints": [
         { "agencyId": "amtrak", "stationName": "Redding Amtrak", "feedStopIds": ["RDD"] },

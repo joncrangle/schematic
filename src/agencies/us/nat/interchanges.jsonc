@@ -1409,6 +1409,23 @@
     ]
   },
   {
+    "id": "amtrak-intercity-transit-olympia-lacey",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Olympia-Lacey Amtrak Station",
+        "feedStopIds": [
+          "OLW"
+        ]
+      },
+      {
+        "agencyId": "intercity-transit",
+        "stationName": "Amtrak Centennial Station",
+        "stationId": "amtrak-station"
+      }
+    ]
+  },
+  {
     "id": "amtrak-lafayette-transit-lafayetteamtrak",
     "endpoints": [
       {
@@ -2379,6 +2396,23 @@
         "feedStopIds": [
           "1004"
         ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-intercity-transit-olympia-transit-center",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Olympia (Intercity Transit Center)",
+        "feedStopIds": [
+          "b9012d89-0805-44de-9402-471a718fec5e"
+        ]
+      },
+      {
+        "agencyId": "intercity-transit",
+        "stationName": "Olympia Transit Center",
+        "stationId": "olympia-transit-center"
       }
     ]
   },
