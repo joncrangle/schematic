@@ -213,6 +213,22 @@ describe("a holiday notice posted days ahead", () => {
       ["12-25", "01-01"],
     ],
     [
+      "a holiday with a numeric date",
+      {
+        title: "No Service Christmas Day",
+        description: "Transit will not operate on Christmas Day, 12/25/26.",
+      },
+      ["12-25"],
+    ],
+    [
+      "a numeric date without the word on",
+      {
+        title: "No Service New Year's Day",
+        description: "Transit will not operate New Year's Day, 1/1/2027.",
+      },
+      ["01-01"],
+    ],
+    [
       "two holidays without dates",
       { description: "No service on Christmas Eve and Christmas Day." },
       ["12-24", "12-25"],
@@ -257,6 +273,10 @@ describe("a holiday notice posted days ahead", () => {
       "There will be no service over the New Year.",
       "There will be no service on Christmas Day (Thursday, December 25th).",
       "There will be no service on Christmas Day (December 26th).",
+      "There will be no service on Christmas Day, 12/26/26.",
+      "There will be no service on Christmas Day, 25/12/26.",
+      "There will be no service on 12/25/26.",
+      "There will be no service on Christmas Day, 12/25/26 - 12/27/26.",
       "There will be no service on January 1 and December 25.",
       "There will be no service on Christmas Day. Service resumes January 2.",
       `${inObservance} There is no service today.`,
