@@ -348,6 +348,8 @@ import goapexManifestRaw from "./us/nc/goapex/manifest.json";
 import goapexSchematicRaw from "./us/nc/goapex/schematic.json";
 import godurhamManifestRaw from "./us/nc/godurham/manifest.json";
 import godurhamSchematicRaw from "./us/nc/godurham/schematic.json";
+import goraleighManifestRaw from "./us/nc/goraleigh/manifest.json";
+import goraleighSchematicRaw from "./us/nc/goraleigh/schematic.json";
 import greensboroTransitManifestRaw from "./us/nc/greensboro-transit/manifest.json";
 import greensboroTransitSchematicRaw from "./us/nc/greensboro-transit/schematic.json";
 import winstonSalemTransitManifestRaw from "./us/nc/winston-salem-transit/manifest.json";
@@ -682,6 +684,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(pasadenaTransitManifestRaw, pasadenaTransitSchematicRaw),
   lazyDefinition(goapexManifestRaw, goapexSchematicRaw),
   lazyDefinition(godurhamManifestRaw, godurhamSchematicRaw),
+  lazyDefinition(goraleighManifestRaw, goraleighSchematicRaw),
   lazyDefinition(greensboroTransitManifestRaw, greensboroTransitSchematicRaw),
   lazyDefinition(winstonSalemTransitManifestRaw, winstonSalemTransitSchematicRaw),
   lazyDefinition(wegoManifestRaw, wegoSchematicRaw),
