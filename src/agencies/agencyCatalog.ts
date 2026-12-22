@@ -386,6 +386,8 @@ import fairfaxConnectorManifestRaw from "./us/va/fairfax-connector/manifest.json
 import fairfaxConnectorSchematicRaw from "./us/va/fairfax-connector/schematic.json";
 import arlingtonTransitManifestRaw from "./us/va/arlington-transit/manifest.json";
 import arlingtonTransitSchematicRaw from "./us/va/arlington-transit/schematic.json";
+import dashAlexandriaManifestRaw from "./us/va/dash-alexandria/manifest.json";
+import dashAlexandriaSchematicRaw from "./us/va/dash-alexandria/schematic.json";
 import vreManifestRaw from "./us/va/vre/manifest.json";
 import vreSchematicRaw from "./us/va/vre/schematic.json";
 import bartManifestRaw from "./us/ca/bart/manifest.json";
@@ -717,6 +719,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(torranceTransitManifestRaw, torranceTransitSchematicRaw),
   lazyDefinition(fairfaxConnectorManifestRaw, fairfaxConnectorSchematicRaw),
   lazyDefinition(arlingtonTransitManifestRaw, arlingtonTransitSchematicRaw),
+  lazyDefinition(dashAlexandriaManifestRaw, dashAlexandriaSchematicRaw),
   lazyDefinition(vreManifestRaw, vreSchematicRaw),
   lazyDefinition(samtransManifestRaw, samtransSchematicRaw),
   lazyDefinition(champaignUrbanaMtdManifestRaw, champaignUrbanaMtdSchematicRaw),
