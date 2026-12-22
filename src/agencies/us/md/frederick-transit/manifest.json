@@ -1,0 +1,289 @@
+{
+  "id": "frederick-transit",
+  "name": "TransIT Services of Frederick County",
+  "shortName": "TransIT",
+  "serviceArea": "Frederick County, Maryland",
+  "brandColor": "#0F77C7",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 39.34,
+      "maxLat": 39.5,
+      "minLon": -77.5,
+      "maxLon": -77.31
+    },
+    {
+      "minLat": 39.3,
+      "maxLat": 39.34,
+      "minLon": -77.67,
+      "maxLon": -77.6
+    },
+    {
+      "minLat": 39.34,
+      "maxLat": 39.4,
+      "minLon": -77.57,
+      "maxLon": -77.5
+    },
+    {
+      "minLat": 39.265,
+      "maxLat": 39.285,
+      "minLon": -77.545,
+      "maxLon": -77.52
+    },
+    {
+      "minLat": 39.58,
+      "maxLat": 39.72,
+      "minLon": -77.45,
+      "maxLon": -77.3
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Frederick Transit Center",
+      "lat": 39.4117,
+      "lon": -77.4057
+    },
+    {
+      "name": "Waverley Transfer Facility",
+      "lat": 39.4208,
+      "lon": -77.4606
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "TransIT Services of Frederick County (Frederick County, Maryland)",
+    "url": "https://www.frederickcountymd.gov/105/Transit",
+    "license": "Schedules and live data are published through Passio Technologies without a key or terms gate. No published licence was found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["6156", "6157", "6158", "6155", "6159", "6161"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "TransIT Frederick GTFS",
+        "url": "https://passio3.com/frederick/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "frederick-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0F77C7",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/frederick/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/frederick/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/frederick/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.frederickcountymd.gov/225/Rider-Bulletins-News-Updates-Publication",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": "[id^=\"divEditor69227181\"]"
+      },
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "10",
+      "15",
+      "20",
+      "40",
+      "50",
+      "51",
+      "60",
+      "65",
+      "61",
+      "80",
+      "85",
+      "EFS",
+      "NFS",
+      "ETS",
+      "BJS",
+      "POR",
+      "WLK"
+    ],
+    "routeLineMap": {
+      "6154": "10",
+      "9349": "15",
+      "6155": "20",
+      "6156": "40",
+      "6157": "50",
+      "6158": "51",
+      "6159": "60",
+      "6160": "61",
+      "6161": "65",
+      "6162": "80",
+      "6167": "85",
+      "6168": "EFS",
+      "6169": "NFS",
+      "6163": "ETS",
+      "6164": "BJS",
+      "6165": "POR",
+      "6166": "WLK"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|transit services|buses|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
