@@ -1,0 +1,943 @@
+{
+  "id": "bee-line",
+  "name": "Bee-Line Bus System",
+  "shortName": "Bee-Line",
+  "serviceArea": "Westchester County, New York",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 40.9045,
+      "maxLat": 40.9508,
+      "minLon": -73.9088,
+      "maxLon": -73.8952
+    },
+    {
+      "minLat": 40.9045,
+      "maxLat": 40.9958,
+      "minLon": -73.8728,
+      "maxLon": -73.8592
+    },
+    {
+      "minLat": 40.9045,
+      "maxLat": 40.9238,
+      "minLon": -73.8968,
+      "maxLon": -73.8712
+    },
+    {
+      "minLat": 40.9045,
+      "maxLat": 40.9598,
+      "minLon": -73.8608,
+      "maxLon": -73.8352
+    },
+    {
+      "minLat": 40.9222,
+      "maxLat": 40.9868,
+      "minLon": -73.8968,
+      "maxLon": -73.8832
+    },
+    {
+      "minLat": 40.9312,
+      "maxLat": 41.0318,
+      "minLon": -73.8848,
+      "maxLon": -73.8712
+    },
+    {
+      "minLat": 40.9582,
+      "maxLat": 40.9688,
+      "minLon": -73.8608,
+      "maxLon": -73.8472
+    },
+    {
+      "minLat": 40.9942,
+      "maxLat": 41.0228,
+      "minLon": -73.8608,
+      "maxLon": -73.8472
+    },
+    {
+      "minLat": 41.0032,
+      "maxLat": 41.1128,
+      "minLon": -73.8728,
+      "maxLon": -73.8592
+    },
+    {
+      "minLat": 41.0032,
+      "maxLat": 41.0138,
+      "minLon": -73.8488,
+      "maxLon": -73.8352
+    },
+    {
+      "minLat": 41.0572,
+      "maxLat": 41.0678,
+      "minLon": -73.8608,
+      "maxLon": -73.8352
+    },
+    {
+      "minLat": 41.0662,
+      "maxLat": 41.0948,
+      "minLon": -73.8608,
+      "maxLon": -73.8472
+    },
+    {
+      "minLat": 41.1202,
+      "maxLat": 41.1308,
+      "minLon": -73.8728,
+      "maxLon": -73.8592
+    },
+    {
+      "minLat": 41.1382,
+      "maxLat": 41.1848,
+      "minLon": -73.8728,
+      "maxLon": -73.8592
+    },
+    {
+      "minLat": 41.1472,
+      "maxLat": 41.1758,
+      "minLon": -73.8608,
+      "maxLon": -73.8472
+    },
+    {
+      "minLat": 41.1832,
+      "maxLat": 41.2118,
+      "minLon": -73.8848,
+      "maxLon": -73.8712
+    },
+    {
+      "minLat": 41.2012,
+      "maxLat": 41.2118,
+      "minLon": -73.9088,
+      "maxLon": -73.8832
+    },
+    {
+      "minLat": 41.2102,
+      "maxLat": 41.2208,
+      "minLon": -73.9088,
+      "maxLon": -73.8952
+    },
+    {
+      "minLat": 41.2192,
+      "maxLat": 41.2388,
+      "minLon": -73.9208,
+      "maxLon": -73.9072
+    },
+    {
+      "minLat": 41.2282,
+      "maxLat": 41.2568,
+      "minLon": -73.9328,
+      "maxLon": -73.9192
+    },
+    {
+      "minLat": 41.2372,
+      "maxLat": 41.2838,
+      "minLon": -73.9448,
+      "maxLon": -73.9312
+    },
+    {
+      "minLat": 41.2462,
+      "maxLat": 41.2568,
+      "minLon": -73.9688,
+      "maxLon": -73.9432
+    },
+    {
+      "minLat": 41.2642,
+      "maxLat": 41.2928,
+      "minLon": -73.9328,
+      "maxLon": -73.9192
+    },
+    {
+      "minLat": 41.2822,
+      "maxLat": 41.3018,
+      "minLon": -73.9208,
+      "maxLon": -73.8832
+    },
+    {
+      "minLat": 41.2822,
+      "maxLat": 41.3378,
+      "minLon": -73.8608,
+      "maxLon": -73.8472
+    },
+    {
+      "minLat": 41.2912,
+      "maxLat": 41.3288,
+      "minLon": -73.8848,
+      "maxLon": -73.8712
+    },
+    {
+      "minLat": 41.3002,
+      "maxLat": 41.3198,
+      "minLon": -73.9208,
+      "maxLon": -73.9072
+    },
+    {
+      "minLat": 41.3002,
+      "maxLat": 41.3288,
+      "minLon": -73.8728,
+      "maxLon": -73.8592
+    },
+    {
+      "minLat": 41.3092,
+      "maxLat": 41.3198,
+      "minLon": -73.9088,
+      "maxLon": -73.8952
+    },
+    {
+      "minLat": 41.3182,
+      "maxLat": 41.3288,
+      "minLon": -73.8968,
+      "maxLon": -73.8832
+    },
+    {
+      "minLat": 40.89,
+      "maxLat": 40.9598,
+      "minLon": -73.8368,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 40.8952,
+      "maxLat": 40.9778,
+      "minLon": -73.8488,
+      "maxLon": -73.8352
+    },
+    {
+      "minLat": 40.9672,
+      "maxLat": 41.0228,
+      "minLon": -73.8368,
+      "maxLon": -73.8232
+    },
+    {
+      "minLat": 40.9852,
+      "maxLat": 41.0048,
+      "minLon": -73.8248,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 41.0032,
+      "maxLat": 41.0408,
+      "minLon": -73.8488,
+      "maxLon": -73.8352
+    },
+    {
+      "minLat": 41.0302,
+      "maxLat": 41.0678,
+      "minLon": -73.8368,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 41.0572,
+      "maxLat": 41.0678,
+      "minLon": -73.8488,
+      "maxLon": -73.8352
+    },
+    {
+      "minLat": 41.0662,
+      "maxLat": 41.0948,
+      "minLon": -73.8248,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 41.1382,
+      "maxLat": 41.1488,
+      "minLon": -73.8368,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 41.1472,
+      "maxLat": 41.1668,
+      "minLon": -73.8368,
+      "maxLon": -73.8232
+    },
+    {
+      "minLat": 41.1562,
+      "maxLat": 41.1758,
+      "minLon": -73.8488,
+      "maxLon": -73.8352
+    },
+    {
+      "minLat": 41.1652,
+      "maxLat": 41.1758,
+      "minLon": -73.8248,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 41.2822,
+      "maxLat": 41.2928,
+      "minLon": -73.8368,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 41.2912,
+      "maxLat": 41.3018,
+      "minLon": -73.8248,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 41.3182,
+      "maxLat": 41.3378,
+      "minLon": -73.8488,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 40.8592,
+      "maxLat": 40.8698,
+      "minLon": -73.8248,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 40.8682,
+      "maxLat": 40.8788,
+      "minLon": -73.8128,
+      "maxLon": -73.7992
+    },
+    {
+      "minLat": 40.8862,
+      "maxLat": 40.9328,
+      "minLon": -73.8128,
+      "maxLon": -73.7752
+    },
+    {
+      "minLat": 40.8952,
+      "maxLat": 40.9418,
+      "minLon": -73.8248,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 40.8952,
+      "maxLat": 41.0048,
+      "minLon": -73.7768,
+      "maxLon": -73.7632
+    },
+    {
+      "minLat": 40.9132,
+      "maxLat": 40.9508,
+      "minLon": -73.7648,
+      "maxLon": -73.7392
+    },
+    {
+      "minLat": 40.9312,
+      "maxLat": 40.9598,
+      "minLon": -73.8008,
+      "maxLon": -73.7872
+    },
+    {
+      "minLat": 40.9402,
+      "maxLat": 40.9688,
+      "minLon": -73.7408,
+      "maxLon": -73.7272
+    },
+    {
+      "minLat": 40.9492,
+      "maxLat": 40.9688,
+      "minLon": -73.8248,
+      "maxLon": -73.7992
+    },
+    {
+      "minLat": 40.9492,
+      "maxLat": 40.9868,
+      "minLon": -73.7888,
+      "maxLon": -73.7752
+    },
+    {
+      "minLat": 40.9582,
+      "maxLat": 40.9688,
+      "minLon": -73.7288,
+      "maxLon": -73.7032
+    },
+    {
+      "minLat": 40.9582,
+      "maxLat": 41.0138,
+      "minLon": -73.6928,
+      "maxLon": -73.6672
+    },
+    {
+      "minLat": 40.9672,
+      "maxLat": 40.9958,
+      "minLon": -73.8128,
+      "maxLon": -73.7872
+    },
+    {
+      "minLat": 40.9672,
+      "maxLat": 41.0138,
+      "minLon": -73.7528,
+      "maxLon": -73.7392
+    },
+    {
+      "minLat": 40.9672,
+      "maxLat": 40.9868,
+      "minLon": -73.7168,
+      "maxLon": -73.6912
+    },
+    {
+      "minLat": 40.9762,
+      "maxLat": 40.9868,
+      "minLon": -73.8248,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 40.9852,
+      "maxLat": 40.9958,
+      "minLon": -73.7288,
+      "maxLon": -73.7032
+    },
+    {
+      "minLat": 40.9942,
+      "maxLat": 41.0138,
+      "minLon": -73.8248,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 40.9942,
+      "maxLat": 41.0228,
+      "minLon": -73.8008,
+      "maxLon": -73.7752
+    },
+    {
+      "minLat": 40.9942,
+      "maxLat": 41.0498,
+      "minLon": -73.7648,
+      "maxLon": -73.7512
+    },
+    {
+      "minLat": 40.9942,
+      "maxLat": 41.0318,
+      "minLon": -73.7408,
+      "maxLon": -73.7152
+    },
+    {
+      "minLat": 40.9942,
+      "maxLat": 41.0138,
+      "minLon": -73.6688,
+      "maxLon": -73.6552
+    },
+    {
+      "minLat": 41.0032,
+      "maxLat": 41.0588,
+      "minLon": -73.8128,
+      "maxLon": -73.7992
+    },
+    {
+      "minLat": 41.0032,
+      "maxLat": 41.0228,
+      "minLon": -73.7048,
+      "maxLon": -73.6912
+    },
+    {
+      "minLat": 41.0122,
+      "maxLat": 41.0768,
+      "minLon": -73.7768,
+      "maxLon": -73.7632
+    },
+    {
+      "minLat": 41.0122,
+      "maxLat": 41.0588,
+      "minLon": -73.7168,
+      "maxLon": -73.7032
+    },
+    {
+      "minLat": 41.0212,
+      "maxLat": 41.1038,
+      "minLon": -73.8248,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 41.0212,
+      "maxLat": 41.0318,
+      "minLon": -73.8008,
+      "maxLon": -73.7872
+    },
+    {
+      "minLat": 41.0212,
+      "maxLat": 41.0498,
+      "minLon": -73.7528,
+      "maxLon": -73.7392
+    },
+    {
+      "minLat": 41.0302,
+      "maxLat": 41.0408,
+      "minLon": -73.7888,
+      "maxLon": -73.7752
+    },
+    {
+      "minLat": 41.0302,
+      "maxLat": 41.0408,
+      "minLon": -73.7048,
+      "maxLon": -73.6912
+    },
+    {
+      "minLat": 41.0392,
+      "maxLat": 41.0948,
+      "minLon": -73.8008,
+      "maxLon": -73.7872
+    },
+    {
+      "minLat": 41.0392,
+      "maxLat": 41.0588,
+      "minLon": -73.6928,
+      "maxLon": -73.6792
+    },
+    {
+      "minLat": 41.0482,
+      "maxLat": 41.0588,
+      "minLon": -73.7408,
+      "maxLon": -73.7272
+    },
+    {
+      "minLat": 41.0572,
+      "maxLat": 41.1578,
+      "minLon": -73.7888,
+      "maxLon": -73.7752
+    },
+    {
+      "minLat": 41.0572,
+      "maxLat": 41.0768,
+      "minLon": -73.7048,
+      "maxLon": -73.6912
+    },
+    {
+      "minLat": 41.0662,
+      "maxLat": 41.1128,
+      "minLon": -73.8128,
+      "maxLon": -73.7992
+    },
+    {
+      "minLat": 41.0752,
+      "maxLat": 41.0858,
+      "minLon": -73.7168,
+      "maxLon": -73.7032
+    },
+    {
+      "minLat": 41.0842,
+      "maxLat": 41.0948,
+      "minLon": -73.7288,
+      "maxLon": -73.7152
+    },
+    {
+      "minLat": 41.0932,
+      "maxLat": 41.1038,
+      "minLon": -73.7408,
+      "maxLon": -73.7272
+    },
+    {
+      "minLat": 41.1022,
+      "maxLat": 41.1398,
+      "minLon": -73.8008,
+      "maxLon": -73.7872
+    },
+    {
+      "minLat": 41.1022,
+      "maxLat": 41.1308,
+      "minLon": -73.7768,
+      "maxLon": -73.7632
+    },
+    {
+      "minLat": 41.1022,
+      "maxLat": 41.1218,
+      "minLon": -73.7288,
+      "maxLon": -73.7152
+    },
+    {
+      "minLat": 41.1112,
+      "maxLat": 41.1308,
+      "minLon": -73.7168,
+      "maxLon": -73.7032
+    },
+    {
+      "minLat": 41.1202,
+      "maxLat": 41.1398,
+      "minLon": -73.8128,
+      "maxLon": -73.7992
+    },
+    {
+      "minLat": 41.1382,
+      "maxLat": 41.1488,
+      "minLon": -73.8248,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 41.1472,
+      "maxLat": 41.1668,
+      "minLon": -73.7768,
+      "maxLon": -73.7632
+    },
+    {
+      "minLat": 41.1562,
+      "maxLat": 41.1758,
+      "minLon": -73.7648,
+      "maxLon": -73.7512
+    },
+    {
+      "minLat": 41.1742,
+      "maxLat": 41.1848,
+      "minLon": -73.8248,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 41.1742,
+      "maxLat": 41.1848,
+      "minLon": -73.7528,
+      "maxLon": -73.7392
+    },
+    {
+      "minLat": 41.1832,
+      "maxLat": 41.1938,
+      "minLon": -73.8128,
+      "maxLon": -73.7872
+    },
+    {
+      "minLat": 41.1832,
+      "maxLat": 41.1938,
+      "minLon": -73.7408,
+      "maxLon": -73.7272
+    },
+    {
+      "minLat": 41.1922,
+      "maxLat": 41.2118,
+      "minLon": -73.8008,
+      "maxLon": -73.7872
+    },
+    {
+      "minLat": 41.1922,
+      "maxLat": 41.2298,
+      "minLon": -73.7288,
+      "maxLon": -73.7152
+    },
+    {
+      "minLat": 41.2012,
+      "maxLat": 41.2118,
+      "minLon": -73.7888,
+      "maxLon": -73.7752
+    },
+    {
+      "minLat": 41.2012,
+      "maxLat": 41.2118,
+      "minLon": -73.7408,
+      "maxLon": -73.7272
+    },
+    {
+      "minLat": 41.2192,
+      "maxLat": 41.2298,
+      "minLon": -73.7168,
+      "maxLon": -73.7032
+    },
+    {
+      "minLat": 41.2282,
+      "maxLat": 41.2388,
+      "minLon": -73.7888,
+      "maxLon": -73.7632
+    },
+    {
+      "minLat": 41.2282,
+      "maxLat": 41.2388,
+      "minLon": -73.7048,
+      "maxLon": -73.6912
+    },
+    {
+      "minLat": 41.2372,
+      "maxLat": 41.2568,
+      "minLon": -73.8008,
+      "maxLon": -73.7872
+    },
+    {
+      "minLat": 41.2372,
+      "maxLat": 41.2658,
+      "minLon": -73.6928,
+      "maxLon": -73.6792
+    },
+    {
+      "minLat": 41.2552,
+      "maxLat": 41.2838,
+      "minLon": -73.7888,
+      "maxLon": -73.7752
+    },
+    {
+      "minLat": 41.2732,
+      "maxLat": 41.2928,
+      "minLon": -73.8008,
+      "maxLon": -73.7872
+    },
+    {
+      "minLat": 41.2912,
+      "maxLat": 41.3108,
+      "minLon": -73.8128,
+      "maxLon": -73.7992
+    },
+    {
+      "minLat": 41.3092,
+      "maxLat": 41.3288,
+      "minLon": -73.8248,
+      "maxLon": -73.8112
+    },
+    {
+      "minLat": 41.3182,
+      "maxLat": 41.3378,
+      "minLon": -73.8128,
+      "maxLon": -73.7992
+    },
+    {
+      "minLat": 41.3272,
+      "maxLat": 41.3378,
+      "minLon": -73.8008,
+      "maxLon": -73.7752
+    },
+    {
+      "minLat": 41.3362,
+      "maxLat": 41.3468,
+      "minLon": -73.7888,
+      "maxLon": -73.7512
+    },
+    {
+      "minLat": 41.3452,
+      "maxLat": 41.3558,
+      "minLon": -73.7648,
+      "maxLon": -73.7512
+    },
+    {
+      "minLat": 41.3632,
+      "maxLat": 41.3738,
+      "minLon": -73.7408,
+      "maxLon": -73.7272
+    },
+    {
+      "minLat": 41.3902,
+      "maxLat": 41.4008,
+      "minLon": -73.7168,
+      "maxLon": -73.7032
+    },
+    {
+      "minLat": 41.4082,
+      "maxLat": 41.4278,
+      "minLon": -73.6808,
+      "maxLon": -73.6672
+    },
+    {
+      "minLat": 40.7402,
+      "maxLat": 40.9044,
+      "minLon": -73.9909,
+      "maxLon": -73.826
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "White Plains TransCenter",
+      "lat": 41.0337467,
+      "lon": -73.7734991
+    },
+    {
+      "name": "Getty Square",
+      "lat": 40.933627,
+      "lon": -73.897843
+    },
+    {
+      "name": "New Rochelle Transit Center",
+      "lat": 40.9121298,
+      "lon": -73.7841851
+    },
+    {
+      "name": "Mount Vernon",
+      "lat": 40.9126734,
+      "lon": -73.8354313
+    }
+  ],
+  "popularSurfaceRoutes": ["20", "1", "7", "60", "40", "13", "2"],
+  "routeShortNames": {
+    "28": "BxM4C",
+    "80": "H",
+    "81": "A",
+    "82": "B",
+    "83": "C",
+    "85": "D",
+    "87": "F"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Westchester County Department of Public Works and Transportation, Bee-Line System",
+    "url": "https://planning.westchestercountyny.gov/transportation-planning/gfts-developers-transit-api",
+    "license": "Published under the County's Transit API terms of use at https://planning.westchestercountyny.gov/transportation-planning/gfts-developers-transit-api/transit-api-service-terms-of-service.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Bee-Line GTFS",
+        "url": "https://westchester-win.gmv.com:8443/repository/gtfs-public/GTFS_GMV_WCDOT.zip",
+        "cacheFileName": "bee-line-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0080C0",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://westchester.gmv.com/gtfsrtapi/api/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://westchester.gmv.com/gtfsrtapi/api/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://westchester.gmv.com/gtfsrtapi/api/servicealerts",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://transportation.westchestercountyny.gov/servicealerts",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "runtimeUserAgent": true,
+      "noticeBlocks": {
+        "block": ".table"
+      },
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "25",
+      "26",
+      "27",
+      "28",
+      "30",
+      "31",
+      "32",
+      "34",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "45",
+      "52",
+      "53",
+      "54",
+      "55",
+      "60",
+      "61",
+      "62",
+      "63",
+      "64",
+      "65",
+      "66",
+      "70",
+      "71",
+      "77",
+      "78",
+      "80",
+      "81",
+      "82",
+      "83",
+      "85",
+      "87"
+    ],
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (bus |train |transit )?service\\b",
+            "\\b(service|services|transit|buses|trains|routes?)\\b[^.]{0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(closed|suspended|cancell?ed|not (running|operating))\\b",
+            "\\b(service|services|buses|trains|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\breduced (holiday )?(schedule|service)\\b",
+            "\\b(weekend|saturday|sunday|holiday|modified) (service|schedule)\\b",
+            "\\bno longer (serv\\w+|run|runs|stop|stops)\\b",
+            "\\bservices? (will )?ends?\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moving|moved|(not|be) (be )?serv\\w+)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b",
+            "\\binclement weather\\b",
+            "\\bpilot modifications\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

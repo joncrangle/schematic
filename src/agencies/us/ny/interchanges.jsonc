@@ -4,6 +4,1448 @@
 
 [
   {
+    "id": "bee-line-flixbus-us-metro-north-whiteplainstranscenter",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "White Plains TransCenter",
+        "stationId": "white-plains",
+        "feedStopIds": [
+          "33",
+          "34",
+          "4374",
+          "4990",
+          "4991",
+          "4992",
+          "4994",
+          "4995",
+          "4996",
+          "5033",
+          "553"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "White Plains",
+        "feedStopIds": [
+          "56cdf36b-3172-4e64-9334-12cb00176dc0",
+          "dbae4f78-c80e-47f9-b10e-b13c750fed8f"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "White Plains",
+        "stationId": "white-plains"
+      }
+    ],
+    "badgeOffsets": {
+      "bee-line": {
+        "dx": 86.45,
+        "dy": -28
+      },
+      "metro-north": {
+        "dx": -68.9,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "bee-line-metro-north-bedfordhills",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "BEDFORD HILLS RAILROAD STATION",
+        "feedStopIds": [
+          "1884",
+          "1890"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Bedford Hills",
+        "feedStopIds": [
+          "85"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-bronxville",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "BRONXVILLE RAILROAD STATION EAST",
+        "feedStopIds": [
+          "1234",
+          "1281",
+          "2576",
+          "2577"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Bronxville",
+        "feedStopIds": [
+          "65"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-chappaqua",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "S GREELEY AVE @ WOODBURN AVE",
+        "feedStopIds": [
+          "1865",
+          "1866",
+          "1867",
+          "1894",
+          "1895",
+          "1896"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Chappaqua",
+        "feedStopIds": [
+          "83"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-dobbsferry",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "DOBBS FERRY RR STATION",
+        "feedStopIds": [
+          "3270",
+          "85",
+          "86",
+          "92",
+          "93"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Dobbs Ferry",
+        "feedStopIds": [
+          "23"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-fleetwood",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "LOCUST ST @ W GRAND ST",
+        "feedStopIds": [
+          "2316",
+          "2351",
+          "3291"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Fleetwood",
+        "feedStopIds": [
+          "64"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-glenwood",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "442 WARBURTON AV @ TREVOR PARK",
+        "feedStopIds": [
+          "113",
+          "3145",
+          "69",
+          "70"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Glenwood",
+        "feedStopIds": [
+          "19"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-greystone",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "1085 WARBURTON AVE",
+        "feedStopIds": [
+          "104",
+          "105",
+          "5022",
+          "76",
+          "77",
+          "78"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Greystone",
+        "feedStopIds": [
+          "20"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-harrison",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "HARRISON AVE @ HALSTEAD AVE",
+        "feedStopIds": [
+          "2458",
+          "2459",
+          "2765",
+          "2772",
+          "2848",
+          "525",
+          "526",
+          "529"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Harrison",
+        "feedStopIds": [
+          "112"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-hartsdale",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "HARTSDALE RAILROAD STATION",
+        "feedStopIds": [
+          "1399",
+          "3391"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Hartsdale",
+        "feedStopIds": [
+          "72"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-hastingsonhudson",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "WARBURTON AVE @ SPRING ST",
+        "feedStopIds": [
+          "80",
+          "99"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Hastings-on-Hudson",
+        "feedStopIds": [
+          "22"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-hawthorne",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "ELWOOD AV @ HAWTHORNE RR STATION",
+        "feedStopIds": [
+          "582",
+          "583",
+          "586",
+          "587"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Hawthorne",
+        "feedStopIds": [
+          "80"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-katonah",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "KATONAH RAILROAD STATION",
+        "feedStopIds": [
+          "1887"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Katonah",
+        "feedStopIds": [
+          "86"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-larchmont",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "MYRTLE BLVD @ CHATSWORTH AVE",
+        "feedStopIds": [
+          "1642",
+          "1644",
+          "1647",
+          "1649",
+          "2356",
+          "2395",
+          "2454",
+          "2628",
+          "4030",
+          "4046",
+          "4067",
+          "4567"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Larchmont",
+        "feedStopIds": [
+          "110"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-ludlow",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "HAWTHORNE AVE @ DOWNING ST",
+        "feedStopIds": [
+          "1320",
+          "1321",
+          "1322",
+          "2724",
+          "992",
+          "997"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Ludlow",
+        "feedStopIds": [
+          "17"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-mamaroneck",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "Mamaroneck",
+        "stationId": "mamaroneck",
+        "feedStopIds": [
+          "348",
+          "349",
+          "350",
+          "351"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Mamaroneck",
+        "feedStopIds": [
+          "111"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-mountkisco",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "S MOGER AVE @ KIRBY PLZ",
+        "feedStopIds": [
+          "1795",
+          "1837",
+          "4325"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Mount Kisco",
+        "stationId": "mount-kisco"
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-mountvernon",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "Mount Vernon",
+        "stationId": "mount-vernon",
+        "feedStopIds": [
+          "3303",
+          "895",
+          "897",
+          "956",
+          "957"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Mount Vernon East",
+        "stationId": "mount-vernon-east"
+      }
+    ],
+    "badgeOffsets": {
+      "bee-line": {
+        "dx": -82.45,
+        "dy": -28
+      },
+      "metro-north": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "bee-line-metro-north-mountvernonwest",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "Mount Vernon West",
+        "stationId": "mount-vernon-west",
+        "feedStopIds": [
+          "1203",
+          "1215",
+          "1216",
+          "883",
+          "884",
+          "885",
+          "966",
+          "967",
+          "968"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Mount Vernon West",
+        "stationId": "mount-vernon-west"
+      }
+    ],
+    "badgeOffsets": {
+      "bee-line": {
+        "dx": 80.45,
+        "dy": 0
+      },
+      "metro-north": {
+        "dx": -68.9,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "bee-line-metro-north-mta-bus-fordhamroad",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "Fordham Road",
+        "stationId": "fordham-rd",
+        "feedStopIds": [
+          "2427",
+          "2428",
+          "2429",
+          "2437",
+          "2438",
+          "2640",
+          "5152"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Fordham",
+        "stationId": "fordham"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "EAST FORDHAM RD/BATHGATE AV",
+        "feedStopIds": [
+          "100567",
+          "100636"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metro-north": {
+        "dx": -70.9,
+        "dy": -28
+      },
+      "bee-line": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "bee-line-metro-north-northwhiteplains",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "N BROADWAY @ GLENN ST",
+        "feedStopIds": [
+          "559",
+          "560",
+          "561",
+          "619",
+          "620"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "North White Plains",
+        "stationId": "north-white-plains"
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-ossining",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "Ossining",
+        "stationId": "ossining",
+        "feedStopIds": [
+          "2813",
+          "3382"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Ossining",
+        "stationId": "ossining"
+      }
+    ],
+    "badgeOffsets": {
+      "metro-north": {
+        "dx": 68.9,
+        "dy": 0
+      },
+      "bee-line": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "bee-line-metro-north-peekskill",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "PEEKSKILL RAILROAD STATION",
+        "feedStopIds": [
+          "1083",
+          "3319"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Peekskill",
+        "stationId": "peekskill"
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-pelham",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "5TH AVE @ PELHAMWOOD AV PELHAM RR",
+        "feedStopIds": [
+          "2208",
+          "2209"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Pelham",
+        "feedStopIds": [
+          "106"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-pleasantville",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "MEMORIAL PLAZA @ BEDFORD RD",
+        "feedStopIds": [
+          "1857",
+          "197",
+          "198",
+          "597"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Pleasantville",
+        "feedStopIds": [
+          "81"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-portchester",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "Port Chester",
+        "stationId": "port-chester",
+        "feedStopIds": [
+          "1692",
+          "1693",
+          "1699",
+          "2471",
+          "2666",
+          "296",
+          "297",
+          "298",
+          "3384",
+          "4288"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Port Chester",
+        "feedStopIds": [
+          "115"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-rye",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "Rye Railroad Station W",
+        "feedStopIds": [
+          "1696",
+          "16962",
+          "2467",
+          "2483",
+          "2484",
+          "2766",
+          "3308"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Rye",
+        "feedStopIds": [
+          "114"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-scarsdale",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "SCARSDALE RR STATION WEST",
+        "feedStopIds": [
+          "1606",
+          "2871",
+          "2979",
+          "3029",
+          "3360"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Scarsdale",
+        "feedStopIds": [
+          "71"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-tarrytown",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "Tarrytown",
+        "stationId": "tarrytown"
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Tarrytown",
+        "stationId": "tarrytown"
+      }
+    ],
+    "badgeOffsets": {
+      "bee-line": {
+        "dx": 82,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "metro-north": {
+        "dx": 68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "bee-line-metro-north-tuckahoe",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "ARMOUR VILLA AVE @ LAKE AVE",
+        "feedStopIds": [
+          "1028",
+          "10282",
+          "1032",
+          "2686"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Tuckahoe",
+        "feedStopIds": [
+          "66"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-valhalla",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "BROADWAY @ CLEVELAND ST",
+        "feedStopIds": [
+          "564",
+          "565",
+          "615",
+          "616"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Valhalla",
+        "feedStopIds": [
+          "78"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-metro-north-wakefield",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "BRONX RIVER RD @ GLEN RD",
+        "feedStopIds": [
+          "2519",
+          "2727",
+          "4536",
+          "5175"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Wakefield",
+        "feedStopIds": [
+          "61"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-gettysquare",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "Getty Square",
+        "stationId": "getty-square"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "S BROADWAY/NEW MAIN ST",
+        "feedStopIds": [
+          "985005"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-233st",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "WHITE PLAINS RD @ E 233RD ST",
+        "feedStopIds": [
+          "1418",
+          "1422",
+          "2506"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "WHITE PLAINS RD/E 233 ST",
+        "feedStopIds": [
+          "102766",
+          "102782"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "233 St",
+        "feedStopIds": [
+          "205N",
+          "205S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-23st",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "23RD ST @ 5TH AVE",
+        "feedStopIds": [
+          "1946",
+          "1947"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "E 23 ST/BROADWAY",
+        "feedStopIds": [
+          "402130",
+          "404942",
+          "405231"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "23 St",
+        "feedStopIds": [
+          "R19N",
+          "R19S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-242ndstreet",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "242nd Street",
+        "stationId": "van-cortlandt-242-st",
+        "feedStopIds": [
+          "140",
+          "141",
+          "39",
+          "40"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "BROADWAY/W 246 ST",
+        "feedStopIds": [
+          "100588",
+          "100615"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Van Cortlandt Park-242 St",
+        "stationId": "van-cortlandt"
+      }
+    ],
+    "badgeOffsets": {
+      "bee-line": {
+        "dx": 0,
+        "dy": 36
+      },
+      "mta-subway": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-28st",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "MADISON AVE @ 26TH ST",
+        "feedStopIds": [
+          "1962"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MADISON AV/ E 27 ST",
+        "feedStopIds": [
+          "450081"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "28 St",
+        "feedStopIds": [
+          "633N",
+          "633S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-33st",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "MADISON AVE @ 32ND ST",
+        "feedStopIds": [
+          "1963"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MADISON AV/E 31 ST",
+        "feedStopIds": [
+          "450087"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "33 St",
+        "feedStopIds": [
+          "632N",
+          "632S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-5av",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "5TH AVE @ 43RD ST",
+        "feedStopIds": [
+          "1944"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "5 AV/W 43 ST",
+        "feedStopIds": [
+          "450060"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "5 Av",
+        "feedStopIds": [
+          "724N",
+          "724S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-5av53st",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "MADISON AVE @ 54TH ST",
+        "feedStopIds": [
+          "1943",
+          "1966"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MADISON AV/E 54 ST",
+        "feedStopIds": [
+          "404300",
+          "450106"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "5 Av/53 St",
+        "feedStopIds": [
+          "F12N",
+          "F12S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-5av59st",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "5TH AVE @ 59TH ST",
+        "feedStopIds": [
+          "1942"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "5 AV/W 59 ST",
+        "feedStopIds": [
+          "400512",
+          "450119"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "5 Av/59 St",
+        "feedStopIds": [
+          "R13N",
+          "R13S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-68sthuntercollege",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "MADISON AVE @ 69TH ST",
+        "feedStopIds": [
+          "2969"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MADISON AV/E 69 ST",
+        "feedStopIds": [
+          "400029",
+          "404905"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "68 St-Hunter College",
+        "feedStopIds": [
+          "628N",
+          "628S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-allertonav",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "BOSTON RD @ HOLLAND AVE",
+        "feedStopIds": [
+          "2376",
+          "4409"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "BOSTON RD/HOLLAND AV",
+        "feedStopIds": [
+          "150015",
+          "150016"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Allerton Av",
+        "feedStopIds": [
+          "210N",
+          "210S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-baychesterav",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "BOSTON RD @ BAYCHESTER AVE",
+        "feedStopIds": [
+          "2621",
+          "2622",
+          "2633",
+          "2634",
+          "2635",
+          "4392"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "BOSTON RD/BAYCHESTER AV",
+        "feedStopIds": [
+          "101971",
+          "102011"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Baychester Av",
+        "feedStopIds": [
+          "502N",
+          "502S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-bedfordparkblvd",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "Bedford Park Blvd",
+        "stationId": "bedford-park",
+        "feedStopIds": [
+          "2963",
+          "697"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "JEROME AV/E 205 ST",
+        "feedStopIds": [
+          "100657",
+          "100726"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Bedford Park Blvd-Lehman College",
+        "feedStopIds": [
+          "405N",
+          "405S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-eastchesterdyreav",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "DYRE AVE @ LIGHT ST",
+        "feedStopIds": [
+          "2228",
+          "2229",
+          "2261",
+          "2299",
+          "2601"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "DYRE AV/LIGHT ST",
+        "feedStopIds": [
+          "101158",
+          "101170"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Eastchester-Dyre Av",
+        "feedStopIds": [
+          "501N",
+          "501S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-eastfordhamrdvalentineav",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "FORDHAM RD @ TIEBOUT AVE",
+        "feedStopIds": [
+          "2426",
+          "3227"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "East Fordham Rd / Valentine Av",
+        "stationId": "bx12-sbs-east-fordham-rd-valentine-av",
+        "feedStopIds": [
+          "100799",
+          "100849",
+          "104235",
+          "902239"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Fordham Rd",
+        "feedStopIds": [
+          "D05N",
+          "D05S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-lexingtonav63st",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "MADISON AVE @ 63RD ST",
+        "feedStopIds": [
+          "1967"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MADISON AV/E 63 ST",
+        "feedStopIds": [
+          "400026",
+          "405490",
+          "450111"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Lexington Av/63 St",
+        "feedStopIds": [
+          "B08N",
+          "B08S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-mosholupkwy",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "JEROME AVE @ W MOSHULU PKWY",
+        "feedStopIds": [
+          "693",
+          "701"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "JEROME AV/EAST MOSHOLU PKWY NORTH",
+        "feedStopIds": [
+          "100727",
+          "103934"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Mosholu Pkwy",
+        "feedStopIds": [
+          "402N",
+          "402S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-nereidav",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "WHITE PLAINS RD @ E 239TH ST",
+        "feedStopIds": [
+          "1137",
+          "1147",
+          "1323",
+          "1335",
+          "1419",
+          "1420"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "WHITE PLAINS RD/E 239 ST",
+        "feedStopIds": [
+          "102778"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Nereid Av",
+        "feedStopIds": [
+          "204N",
+          "204S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-pelhampark",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "BRUCKNER BLVD @ WESTCHESTER AVE",
+        "feedStopIds": [
+          "1470"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "BRUCKNER BLVD/WILKINSON AV",
+        "feedStopIds": [
+          "103946",
+          "150038",
+          "150138",
+          "150139",
+          "802158",
+          "984066",
+          "984067"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Pelham Bay Park",
+        "feedStopIds": [
+          "601N",
+          "601S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-pelhampkwy",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "BOSTON RD @ PELHAM PKWY",
+        "feedStopIds": [
+          "2375",
+          "2404",
+          "2433",
+          "2642"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "BOSTON RD/PELHAM PKWY",
+        "feedStopIds": [
+          "103362",
+          "984009"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Pelham Pkwy",
+        "feedStopIds": [
+          "211N",
+          "211S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-wakefield241st",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "WHITE PLAINS RD @ E 241ST ST",
+        "feedStopIds": [
+          "1326",
+          "1332",
+          "1333"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "E 241 ST/CRANFORD AV",
+        "feedStopIds": [
+          "103997",
+          "802009"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Wakefield-241 St",
+        "feedStopIds": [
+          "201N",
+          "201S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee-line-mta-bus-mta-subway-woodlawn",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "JEROME AVE @ BAINBRIDGE AVE",
+        "feedStopIds": [
+          "691",
+          "703"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "BAINBRIDGE AV/JEROME AV",
+        "feedStopIds": [
+          "101138",
+          "101193"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Woodlawn",
+        "stationId": "woodlawn"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-metro-north-unionavenue",
     "endpoints": [
       {
@@ -142,6 +1584,13 @@
         "agencyId": "metro-north",
         "stationName": "Grand Central Terminal",
         "stationId": "grand-central-terminal"
+      },
+      {
+        "agencyId": "bee-line",
+        "stationName": "MADISON AVE @ 47TH ST",
+        "feedStopIds": [
+          "1965"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -2554,27 +4003,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-233st",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "WHITE PLAINS RD/E 233 ST",
-        "feedStopIds": [
-          "102766",
-          "102782"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "233 St",
-        "feedStopIds": [
-          "205N",
-          "205S"
-        ]
-      }
-    ]
-  },
-  {
     "id": "mta-bus-mta-subway-238st",
     "endpoints": [
       {
@@ -2591,28 +4019,6 @@
         "feedStopIds": [
           "103N",
           "103S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-23st-b1c258e20d69",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "E 23 ST/BROADWAY",
-        "feedStopIds": [
-          "402130",
-          "404942",
-          "405231"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "23 St",
-        "feedStopIds": [
-          "R19N",
-          "R19S"
         ]
       }
     ]
@@ -3405,27 +4811,6 @@
         "feedStopIds": [
           "F12N",
           "F12S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-5av59st",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "5 AV/W 59 ST",
-        "feedStopIds": [
-          "400512",
-          "450119"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "5 Av/59 St",
-        "feedStopIds": [
-          "R13N",
-          "R13S"
         ]
       }
     ]
@@ -4427,27 +5812,6 @@
         "feedStopIds": [
           "F38N",
           "F38S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-baychesterav",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "BOSTON RD/BAYCHESTER AV",
-        "feedStopIds": [
-          "101971",
-          "102011"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Baychester Av",
-        "feedStopIds": [
-          "502N",
-          "502S"
         ]
       }
     ]
@@ -6184,27 +7548,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-eastchesterdyreav",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "DYRE AV/LIGHT ST",
-        "feedStopIds": [
-          "101158",
-          "101170"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Eastchester-Dyre Av",
-        "feedStopIds": [
-          "501N",
-          "501S"
-        ]
-      }
-    ]
-  },
-  {
     "id": "mta-bus-mta-subway-easternpkwybrooklynmuseum",
     "endpoints": [
       {
@@ -6220,30 +7563,6 @@
         "feedStopIds": [
           "238N",
           "238S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-eastfordhamrdvalentineav",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "East Fordham Rd / Valentine Av",
-        "stationId": "bx12-sbs-east-fordham-rd-valentine-av",
-        "feedStopIds": [
-          "100799",
-          "100849",
-          "104235",
-          "902239"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Fordham Rd",
-        "feedStopIds": [
-          "D05N",
-          "D05S"
         ]
       }
     ]
@@ -7856,27 +9175,6 @@
         "feedStopIds": [
           "505N",
           "505S"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-mosholupkwy",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "JEROME AV/EAST MOSHOLU PKWY NORTH",
-        "feedStopIds": [
-          "100727",
-          "103934"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Mosholu Pkwy",
-        "feedStopIds": [
-          "402N",
-          "402S"
         ]
       }
     ]
@@ -9750,27 +11048,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-wakefield241st",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "E 241 ST/CRANFORD AV",
-        "feedStopIds": [
-          "103997",
-          "802009"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Wakefield-241 St",
-        "feedStopIds": [
-          "201N",
-          "201S"
-        ]
-      }
-    ]
-  },
-  {
     "id": "mta-bus-mta-subway-wallst-c502b4701639",
     "endpoints": [
       {
@@ -9959,24 +11236,6 @@
           "J15N",
           "J15S"
         ]
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-mta-subway-woodlawn",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "BAINBRIDGE AV/JEROME AV",
-        "feedStopIds": [
-          "101138",
-          "101193"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Woodlawn",
-        "stationId": "woodlawn"
       }
     ]
   },
