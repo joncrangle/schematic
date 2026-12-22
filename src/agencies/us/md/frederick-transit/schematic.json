@@ -607,7 +607,7 @@
       "name": "New Design Rd Food Bank",
       "lat": 39.39924096,
       "lon": -77.416577656,
-      "lines": ["15"],
+      "lines": ["15", "20"],
       "platformIds": ["187118"],
       "departureRouteIds": ["6155", "9349"]
     },

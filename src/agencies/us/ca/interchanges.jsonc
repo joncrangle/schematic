@@ -1357,13 +1357,8 @@
         "agencyId": "ladot",
         "stationName": "Olympic Blvd & Olive St (Westbound)",
         "feedStopIds": [
-          "433927",
           "4688102",
-          "4688122",
-          "468992",
-          "468993",
-          "469006",
-          "469007"
+          "4688122"
         ]
       }
     ]
@@ -1644,9 +1639,7 @@
         "stationName": "Figueroa St and 5th St E",
         "feedStopIds": [
           "1185-a1",
-          "1185-a2",
-          "3162-a1",
-          "3162-a2"
+          "1185-a2"
         ]
       },
       {
@@ -1779,7 +1772,25 @@
       {
         "agencyId": "ladot",
         "stationName": "Central Library",
-        "stationId": "central-library"
+        "stationId": "central-library",
+        "feedStopIds": [
+          "433633",
+          "433634",
+          "446728",
+          "447809",
+          "4667733",
+          "4668077",
+          "4668078",
+          "468997",
+          "469004",
+          "469271",
+          "4896693",
+          "4896793",
+          "4896794",
+          "4896834",
+          "4896850",
+          "4896867"
+        ]
       },
       {
         "agencyId": "santa-clarita-transit",
@@ -1794,8 +1805,30 @@
         "feedStopIds": [
           "876"
         ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "4th & Figueroa",
+        "stationId": "fourth-and-figueroa",
+        "feedStopIds": [
+          "4001",
+          "4003",
+          "40134",
+          "5001",
+          "5005"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "ladot": {
+        "dx": 51.65,
+        "dy": 0
+      },
+      "montebello-bus-lines": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
   },
   {
     "id": "foothill-transit-ladot-santa-clarita-transit-torrance-transit-cityhall",
@@ -1884,23 +1917,6 @@
     ]
   },
   {
-    "id": "foothill-transit-montebello-bus-lines-beverlynorwalk",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Beverly Dr and Norwalk Blvd N",
-        "feedStopIds": [
-          "847-a2"
-        ]
-      },
-      {
-        "agencyId": "montebello-bus-lines",
-        "stationName": "Beverly & Norwalk",
-        "stationId": "beverly-and-norwalk"
-      }
-    ]
-  },
-  {
     "id": "foothill-transit-montebello-bus-lines-calstatela",
     "endpoints": [
       {
@@ -1917,6 +1933,33 @@
         "agencyId": "montebello-bus-lines",
         "stationName": "Cal State LA",
         "stationId": "cal-state-la"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-montebello-bus-lines-norwalk-transit-system-ca-beverlynorwalk",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Beverly Dr and Norwalk Blvd N",
+        "feedStopIds": [
+          "847-a2"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Beverly & Norwalk",
+        "stationId": "beverly-and-norwalk"
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Beverly Boulevard and Palm Avenue",
+        "feedStopIds": [
+          "1032",
+          "1033",
+          "1181",
+          "1182"
+        ]
       }
     ]
   },
@@ -2020,6 +2063,41 @@
         "agencyId": "montebello-bus-lines",
         "stationName": "Whittwood Mall",
         "stationId": "whittwood-mall"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-norwalk-transit-system-ca-riohondocollege-1fb74ec269bc",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Workman Mill and Rio Hondo College N",
+        "feedStopIds": [
+          "2758-a2"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Rio Hondo College",
+        "stationId": "rio-hondo"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-norwalk-transit-system-ca-riohondocollege-1fc648781a23",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Workman Mill Rd. and Rio Hondo College S",
+        "feedStopIds": [
+          "2767-a2",
+          "2868-a2"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Rio Hondo College",
+        "stationId": "rio-hondo"
       }
     ]
   },
@@ -2694,6 +2772,187 @@
     ]
   },
   {
+    "id": "montebello-bus-lines-norwalk-transit-system-ca-adelfasantagertrudes",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Adelfa & Santa Gertrudes",
+        "feedStopIds": [
+          "50221"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Adelfa & Santa Gertrudes",
+        "stationId": "la-mirada",
+        "feedStopIds": [
+          "1007",
+          "1373"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "montebello-bus-lines-norwalk-transit-system-ca-lamiradarosecrans-3ec88b68cabd",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "La Mirada & Rosecrans",
+        "stationId": "la-mirada-and-rosecrans"
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Rosecrans Avenue and Jalon Road N/E Corn",
+        "feedStopIds": [
+          "1342"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "montebello-bus-lines-norwalk-transit-system-ca-lamiradarosecrans-7f61312927a9",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "La Mirada & Rosecrans",
+        "stationId": "la-mirada-and-rosecrans"
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Rosecrans Avenue and Adelfa Drive S/W Co",
+        "feedStopIds": [
+          "1308",
+          "1309"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "montebello-bus-lines-norwalk-transit-system-ca-lamiradarosecrans-99d94b71cd67",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "La Mirada & Rosecrans",
+        "stationId": "la-mirada-and-rosecrans"
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Rosecrans Avenue and Figueras Road N/E C",
+        "feedStopIds": [
+          "1329"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "montebello-bus-lines-norwalk-transit-system-ca-lamiradarosecrans-a366fdbe01b4",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "La Mirada & Rosecrans",
+        "stationId": "la-mirada-and-rosecrans"
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Rosecrans Avenue and La Mirada Boulevard",
+        "feedStopIds": [
+          "1345",
+          "1346"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "montebello-bus-lines-norwalk-transit-system-ca-norwalkwashington-45267f127948",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Washington/Norwalk",
+        "feedStopIds": [
+          "50127",
+          "5092",
+          "5094"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Norwalk & Washington",
+        "stationId": "washington"
+      }
+    ]
+  },
+  {
+    "id": "montebello-bus-lines-norwalk-transit-system-ca-norwalkwashington-979d9e946d2c",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Washington/Norwalk",
+        "feedStopIds": [
+          "50129"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Norwalk & Washington",
+        "stationId": "washington"
+      }
+    ]
+  },
+  {
+    "id": "montebello-bus-lines-norwalk-transit-system-ca-philadelphiapainter-0a858b3cef9a",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Philadelphia & Painter",
+        "stationId": "philadelphia-and-painter"
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Painter Avenue and Wardman Street",
+        "feedStopIds": [
+          "1234",
+          "1235",
+          "1238"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "montebello-bus-lines-norwalk-transit-system-ca-philadelphiapainter-0dcb4893a56b",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Philadelphia & Painter",
+        "stationId": "philadelphia-and-painter"
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Painter Avenue and Wardman Street",
+        "feedStopIds": [
+          "1239"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "montebello-bus-lines-norwalk-transit-system-ca-philadelphiapainter-abe1211510e8",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Philadelphia & Painter",
+        "stationId": "philadelphia-and-painter"
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Painter Avenue and Philadelphia Street",
+        "feedStopIds": [
+          "1236",
+          "1237"
+        ]
+      }
+    ]
+  },
+  {
     "id": "monterey-salinas-transit-santa-cruz-metro-watsonville",
     "endpoints": [
       {
@@ -3211,41 +3470,6 @@
         "agencyId": "victor-valley-transit",
         "stationName": "Cal State San Bernardino",
         "stationId": "csusb"
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-norwalk-transit-system-ca-riohondocollege-1fb74ec269bc",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Workman Mill and Rio Hondo College N",
-        "feedStopIds": [
-          "2758-a2"
-        ]
-      },
-      {
-        "agencyId": "norwalk-transit-system-ca",
-        "stationName": "Rio Hondo College",
-        "stationId": "rio-hondo"
-      }
-    ]
-  },
-  {
-    "id": "foothill-transit-norwalk-transit-system-ca-riohondocollege-1fc648781a23",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Workman Mill Rd. and Rio Hondo College S",
-        "feedStopIds": [
-          "2767-a2",
-          "2868-a2"
-        ]
-      },
-      {
-        "agencyId": "norwalk-transit-system-ca",
-        "stationName": "Rio Hondo College",
-        "stationId": "rio-hondo"
       }
     ]
   }

@@ -21,6 +21,23 @@
     ]
   },
   {
+    "id": "emta-flixbus-us-intermodaltransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "emta",
+        "stationName": "Intermodal Transit Center",
+        "stationId": "intermodal"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Erie (Erie Bus Stop)",
+        "feedStopIds": [
+          "4726acaa-9ffa-445e-903b-2166eb84bdaa"
+        ]
+      }
+    ]
+  },
+  {
     "id": "rvta-flixbus-us-williamsport",
     "endpoints": [
       {
