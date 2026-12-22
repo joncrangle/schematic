@@ -1,0 +1,235 @@
+{
+  "id": "spokane-transit",
+  "name": "Spokane Transit Authority",
+  "shortName": "Spokane Transit",
+  "serviceArea": "Spokane, Cheney and Liberty Lake, Washington",
+  "brandColor": "#3155A6",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 47.476684,
+      "maxLat": 47.62738806,
+      "minLon": -117.705755,
+      "maxLon": -117.49
+    },
+    {
+      "minLat": 47.62748806,
+      "maxLat": 47.756386,
+      "minLon": -117.705755,
+      "maxLon": -117.49
+    },
+    {
+      "minLat": 47.62738806,
+      "maxLat": 47.62748806,
+      "minLon": -117.705755,
+      "maxLon": -117.53686372
+    },
+    {
+      "minLat": 47.62738806,
+      "maxLat": 47.62748806,
+      "minLon": -117.53676372,
+      "maxLon": -117.49
+    },
+    {
+      "minLat": 47.60208,
+      "maxLat": 47.65635,
+      "minLon": -117.49,
+      "maxLon": -117.35
+    },
+    {
+      "minLat": 47.65645,
+      "maxLat": 47.65667,
+      "minLon": -117.49,
+      "maxLon": -117.35
+    },
+    {
+      "minLat": 47.65635,
+      "maxLat": 47.65645,
+      "minLon": -117.49,
+      "maxLon": -117.415004
+    },
+    {
+      "minLat": 47.65635,
+      "maxLat": 47.65645,
+      "minLon": -117.414904,
+      "maxLon": -117.35
+    },
+    {
+      "minLat": 47.65677,
+      "maxLat": 47.768885,
+      "minLon": -117.49,
+      "maxLon": -117.35
+    },
+    {
+      "minLat": 47.65667,
+      "maxLat": 47.65677,
+      "minLon": -117.49,
+      "maxLon": -117.415505
+    },
+    {
+      "minLat": 47.65667,
+      "maxLat": 47.65677,
+      "minLon": -117.415405,
+      "maxLon": -117.35
+    },
+    {
+      "minLat": 47.627784,
+      "maxLat": 47.700388,
+      "minLon": -117.35,
+      "maxLon": -117.07599
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "STA Plaza",
+      "lat": 47.6578,
+      "lon": -117.4231
+    },
+    {
+      "name": "Spokane International Airport",
+      "lat": 47.6273,
+      "lon": -117.5368
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "4", "6", "7", "9", "25", "33", "66"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Spokane Transit Authority (STA), GTFS and realtime data",
+    "url": "https://www.spokanetransit.com/",
+    "license": "Published by Spokane Transit Authority. No explicit terms for reuse of its GTFS or real-time feeds were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Spokane Transit GTFS",
+        "url": "https://www.spokanetransit.com/gtfs",
+        "cacheFileName": "spokane-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#3155A6",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsbridge.spokanetransit.com/realtime/Vehicle/VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsbridge.spokanetransit.com/realtime/TripUpdate/TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsbridge.spokanetransit.com/realtime/Alert/Alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "4", "6", "7", "9", "25", "33", "66"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

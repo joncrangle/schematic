@@ -2222,6 +2222,29 @@
       },
       "tripBuckets": 1
     },
+    "spokane-transit": {
+      "sourceHash": "9c3a60ff387d9a9aeb8f87ded8b1f79429d4463feca79344aea75d9a18a0aa6b",
+      "generation": "4828cf896c11ec34eaf1972e43f36c4554437e543de830b721303424356cd0fb",
+      "trips": {
+        "0": {
+          "hash": "825177366a57a1c07b76434ea080f9934feaf119a20f1572d5c85929cd0ceddb",
+          "bytes": 39412
+        },
+        "1": {
+          "hash": "e84c280672c982e4b5a619d9e5461690eafb276b0835c0bc62ec8f2bf2f4e08d",
+          "bytes": 39370
+        },
+        "2": {
+          "hash": "3a62bb216ece32c3acbfb53f3ee9fc27c83e5d440d97c3b69c0528e4d50c6dfd",
+          "bytes": 39506
+        },
+        "3": {
+          "hash": "8b6275d5a2d373cf7a17819209a3c4713c90810ac109c2ee2a0bfa9aa20d58d5",
+          "bytes": 39392
+        }
+      },
+      "tripBuckets": 4
+    },
     "sportran": {
       "sourceHash": "5977e05b94f35a086957204613d271759f89c2059e9bba759bdb4acb737c041e",
       "generation": "c5dd506668ab5acd11349e36cd5cfc3bba6c999891fbf0e771e3b1fb70a1ab5b",
