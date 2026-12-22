@@ -1,0 +1,246 @@
+{
+  "id": "madison-county-transit",
+  "name": "Madison County Transit",
+  "shortName": "MCT",
+  "serviceArea": "Madison County, Illinois",
+  "brandColor": "#009A5A",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "il"
+  },
+  "bounds": [
+    {
+      "minLat": 38.655,
+      "maxLat": 38.93,
+      "minLon": -90.207,
+      "maxLon": -89.93
+    },
+    {
+      "minLat": 38.93,
+      "maxLat": 38.969,
+      "minLon": -90.207,
+      "maxLon": -90.176
+    },
+    {
+      "minLat": 38.627,
+      "maxLat": 38.655,
+      "minLon": -90.162,
+      "maxLon": -90.095
+    },
+    {
+      "minLat": 38.625,
+      "maxLat": 38.668,
+      "minLon": -90.22,
+      "maxLon": -90.183
+    },
+    {
+      "minLat": 38.6244,
+      "maxLat": 38.625,
+      "minLon": -90.2025,
+      "maxLon": -90.183
+    },
+    {
+      "minLat": 38.718,
+      "maxLat": 38.742,
+      "minLon": -89.93,
+      "maxLon": -89.69
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Alton Station",
+      "lat": 38.894127,
+      "lon": -90.186725
+    },
+    {
+      "name": "Edwardsville Station",
+      "lat": 38.813626,
+      "lon": -89.957201
+    },
+    {
+      "name": "Granite City Station",
+      "lat": 38.699639,
+      "lon": -90.15089
+    },
+    {
+      "name": "Collinsville Station",
+      "lat": 38.670527,
+      "lon": -89.987248
+    }
+  ],
+  "popularSurfaceRoutes": ["05", "19", "1", "4", "2", "18"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Madison County Transit",
+    "url": "https://mct.org/",
+    "license": "Public GTFS and GTFS-Realtime feeds published for Madison County Transit. No explicit licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Madison County Transit GTFS",
+        "url": "https://nextmctbus.org/gtfs",
+        "cacheFileName": "madison-county-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#009A5A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "6531": "1",
+    "6532": "2",
+    "6533": "4",
+    "6534": "05",
+    "6535": "6",
+    "6536": "07",
+    "6537": "8",
+    "6538": "09",
+    "6539": "10",
+    "6540": "11",
+    "6544": "16",
+    "6545": "18",
+    "6546": "19",
+    "6548": "21",
+    "6549": "1X",
+    "6550": "14",
+    "6551": "14X",
+    "6552": "16X",
+    "6553": "20",
+    "6554": "17",
+    "6555": "22",
+    "6810": "23"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://nextmctbus.org/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://nextmctbus.org/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://nextmctbus.org/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "07", "6", "4", "05", "2", "18", "19"],
+    "routeLineMap": {
+      "6531": "1",
+      "6536": "07",
+      "6535": "6",
+      "6533": "4",
+      "6534": "05",
+      "6532": "2",
+      "6545": "18",
+      "6546": "19"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
