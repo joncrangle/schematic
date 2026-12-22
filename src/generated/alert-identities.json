@@ -2037,6 +2037,17 @@
       },
       "tripBuckets": 2
     },
+    "shore-transit": {
+      "sourceHash": "d0e1425b7438bf76aea7def47697e2d98344878b6b7f899745fff8c8c5f52c91",
+      "generation": "cfbd0c36bee3a5854c3d23eb5d65750358feeb7f0bfafb07bdf22721a0d7387a",
+      "trips": {
+        "0": {
+          "hash": "a5a3de2e0b6afbaf38ffd09b7c72d977275a330dfab089edde6338bef9d3089b",
+          "bytes": 3866
+        }
+      },
+      "tripBuckets": 1
+    },
     "smithers": {
       "sourceHash": "79ac7707cab1de9546a1cec6e618800b1975f8c7ab976449d57f3b7dfca56844",
       "generation": "903c82d7a8ee4348e69a8af394df71ecb9acf16e7af5064f0db4bc062bab148d",
