@@ -21,6 +21,7 @@ import {
   statedNoServiceDay,
   splitPublishedCancellations,
 } from "~/domain/alerts/publishedImpactPeriod";
+import { splitDatedSentences } from "~/domain/alerts/datedSentences";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
 import {
@@ -510,6 +511,9 @@ function interpretationConfig(options: InterpretSnapshotOptions): AlertInterpret
     noServiceDateTimezone:
       options.interpretation?.noServiceDateTimezone ??
       options.manifest?.alertInterpretation?.noServiceDateTimezone,
+    datedSentencesTimezone:
+      options.interpretation?.datedSentencesTimezone ??
+      options.manifest?.alertInterpretation?.datedSentencesTimezone,
     preserveFeedPeriods:
       options.interpretation?.preserveFeedPeriods ??
       options.manifest?.alertInterpretation?.preserveFeedPeriods,
@@ -749,6 +753,8 @@ interface AlertWording {
 
 /** Core evidence about a decoded alert that no source publishes. */
 type PreparedAlert = GenericAlert & {
+  /** The whole notice, shown to riders where only one of its dated sentences is rated. */
+  readonly noticeText?: string;
   readonly mergedWording?: readonly AlertWording[];
   /** A merged copy forbade stop scope; kept apart so deduplication still reads each source mark. */
   readonly stopScopeDenied?: boolean;
@@ -1273,7 +1279,7 @@ function toAgencyAlert(
       return location ? { ...outage, location } : outage;
     }),
     title: readableAlertTitle(normalizedAlert),
-    description: normalizedAlert.description,
+    description: normalizedAlert.noticeText ?? normalizedAlert.description,
     startsAt: timedAlert.startsAt,
     endsAt: timedAlert.endsAt,
     activePeriods: timedAlert.activePeriods,
@@ -1653,12 +1659,15 @@ export function interpretSnapshot(
   const stationCandidates =
     feed.alerts.length === 0 ? [] : stationTextCandidates(options.schematic);
   const config = interpretationConfig(options);
+  const datedAlerts = config.datedSentencesTimezone
+    ? feed.alerts.flatMap((alert) => splitDatedSentences(alert, config.datedSentencesTimezone!))
+    : feed.alerts;
   const sourceAlerts = deduplicateDecodedAlerts(
     config.titleDateTimezone
-      ? feed.alerts.flatMap((alert) =>
+      ? datedAlerts.flatMap((alert) =>
           splitPublishedCancellations(alert, config.titleDateTimezone!),
         )
-      : feed.alerts,
+      : datedAlerts,
     options.stationIndex,
     options.schematic,
     config.stripLinePrefixFromTitle ?? false,

@@ -1232,6 +1232,17 @@ These run after decoding, for direct and daemon sources alike:
   until then and severe on the day. It needs one such sentence ending in a
   month/day/year date, no stated effect and no other `no`, `not` or loss wording
   in the notice. Anything else keeps its feed period.
+- **`datedSentencesTimezone`** for English notices posted days ahead that give
+  each holiday its own sentence, such as "On New Year's Eve, December 31, 2026,
+  the agency will operate a Saturday schedule. There will be no service on New
+  Year's Day, January 1, 2027." Each sentence becomes its own notice on its own
+  local day and shows the whole original text. Its ID is the notice's ID plus
+  the date. It also carries the notice's own ID, so a push already sent for the
+  whole notice is held until the last day ends. Every sentence must state one
+  date with no service or a reduced schedule, the return of service on the next
+  day, or a courtesy. A range, an unlisted holiday name, a wrong weekday, two
+  sentences for one date, other wording, or a title that says more keeps the
+  whole notice on its feed period.
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.

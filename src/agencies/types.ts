@@ -1694,6 +1694,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   titleDateTimezone: Schema.optional(TimeZoneSchema),
   /** A notice stating one numeric month/day/year without service applies on that day alone. */
   noServiceDateTimezone: Schema.optional(TimeZoneSchema),
+  /** Each sentence naming one date applies on that local day, when every sentence reads plainly. */
+  datedSentencesTimezone: Schema.optional(TimeZoneSchema),
   /** Preserve verified machine service windows when title dates are publication captions. */
   preserveFeedPeriods: Schema.optional(Schema.Boolean),
   /** Exact publisher timestamp used to mean an unknown retirement. */
