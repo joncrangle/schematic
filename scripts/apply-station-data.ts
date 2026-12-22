@@ -54,10 +54,10 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
   if (!entries.length) return 0;
   // D1 must not run ahead of the Worker bundle that reads it.
   if (!options.live()) {
-    log.warn(
-      "[station-data] Production does not run HEAD; D1 left as it was. The next run retries after a deploy.",
+    log.error(
+      "[station-data] Production does not run HEAD; D1 left as it was. Deploy HEAD with `bun run deploy`; the next run then retries.",
     );
-    return 0;
+    return 1;
   }
   let status = 0;
   for (const entry of entries) {

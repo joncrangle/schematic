@@ -167,11 +167,11 @@ it.each([
   ["records no commit", () => deployments("")],
   ["splits traffic", (parent: string) => deployments(parent, 2)],
   ["cannot be read", () => "Authentication error"],
-])("pushes without deploying when the live deployment %s", (_case, live) => {
+])("pushes without deploying, and fails, when the live deployment %s", (_case, live) => {
   regenerate();
   const result = publish({ live });
 
-  expect(result.status).toBe(0);
+  expect(result.status).toBe(1);
   expect(main("github.git")).toBe(git(checkout, "rev-parse", "HEAD"));
   expect(result.deployed).toBe(false);
   expect(result.output).toContain(result.parent);
@@ -193,7 +193,7 @@ describe("marks production as running HEAD only when it does", () => {
     regenerate();
     const result = publish({ liveMarker: marker(), live: () => deployments("0123abc") });
 
-    expect(result).toMatchObject({ status: 0, deployed: false });
+    expect(result).toMatchObject({ status: 1, deployed: false });
     expect(marked()).toBeUndefined();
   });
 
@@ -203,7 +203,8 @@ describe("marks production as running HEAD only when it does", () => {
   ])("with nothing to publish, when production %s", (_case, live, expected) => {
     const result = publish({ liveMarker: marker(), live });
 
-    expect(result.status).toBe(0);
+    // Main ahead of production fails every run until someone deploys.
+    expect(result.status).toBe(expected ? 0 : 1);
     expect(marked()).toBe(expected ? result.parent : undefined);
   });
 });

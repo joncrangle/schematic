@@ -329,9 +329,9 @@ describe("applyStationData", () => {
     const target = store();
     const { status, log } = await run(target, () => true, false);
 
-    expect(status).toBe(0);
+    expect(status).toBe(1);
     expect(target.commit).not.toHaveBeenCalled();
-    expect(log.warn).toHaveBeenCalledWith(expect.stringContaining("Production does not run HEAD"));
+    expect(log.error).toHaveBeenCalledWith(expect.stringContaining("Production does not run HEAD"));
   });
 
   it("retries a failed Wrangler write", async () => {

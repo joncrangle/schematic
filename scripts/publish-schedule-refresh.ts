@@ -195,7 +195,13 @@ export function publishScheduleRefresh(options: PublishOptions): number {
     if (options.liveMarker) {
       const head = git("rev-parse", "HEAD").stdout.trim();
       if (liveCommit() === head) markLive(head);
-      else log.warn(`Production does not run ${head}; D1 waits for a deploy.`);
+      else {
+        // Green runs would otherwise hide main running ahead of production.
+        log.error(
+          `PRODUCTION BEHIND MAIN. Production does not run ${head}; deploy it by hand with \`bun run deploy\`. D1 waits for that deploy.`,
+        );
+        return 1;
+      }
     }
     return 0;
   }
@@ -263,10 +269,10 @@ export function publishScheduleRefresh(options: PublishOptions): number {
 
   const live = liveCommit();
   if (live !== parent) {
-    log.warn(
+    log.error(
       `DEPLOY SKIPPED. ${commit} is on main but not deployed: the live deployment records ${live || "no readable commit"}, not its parent ${parent}. Deploy by hand with \`bun run deploy\`.`,
     );
-    return 0;
+    return 1;
   }
   if (run(["bun", "run", "deploy"], { cwd: root, env: cloudflare, capture: false }).status !== 0) {
     log.error(
