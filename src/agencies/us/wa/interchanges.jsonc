@@ -4,6 +4,57 @@
 
 [
   {
+    "id": "everett-transit-st-express-seawaytransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "everett-transit",
+        "stationName": "Seaway Transit Center",
+        "stationId": "seaway",
+        "feedStopIds": [
+          "30357",
+          "30358"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Seaway Transit Center",
+        "feedStopIds": [
+          "ct:3186",
+          "ct:3190"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "everett-transit-st-express-southeverettfreeway",
+    "endpoints": [
+      {
+        "agencyId": "everett-transit",
+        "stationName": "South Everett Freeway Station",
+        "stationId": "freeway",
+        "feedStopIds": [
+          "30345",
+          "30346"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "South Everett Freeway Station",
+        "stationId": "south-everett-fwy"
+      }
+    ],
+    "badgeOffsets": {
+      "st-express": {
+        "dx": -45.8,
+        "dy": -28
+      },
+      "everett-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "intercity-transit-st-express-lakewood-station",
     "endpoints": [
       {

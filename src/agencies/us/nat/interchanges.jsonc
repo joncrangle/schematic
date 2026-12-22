@@ -1422,6 +1422,17 @@
         ]
       },
       {
+        "agencyId": "everett-transit",
+        "stationName": "Everett Station",
+        "stationId": "everett",
+        "feedStopIds": [
+          "30310",
+          "30312",
+          "30326",
+          "30340"
+        ]
+      },
+      {
         "agencyId": "flixbus-us",
         "stationName": "Everett Bus Stop",
         "feedStopIds": [
@@ -1433,7 +1444,17 @@
         "stationName": "Everett Station",
         "stationId": "everett-station"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "everett-transit": {
+        "dx": 0,
+        "dy": -44
+      },
+      "st-express": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-st-express-seattle",

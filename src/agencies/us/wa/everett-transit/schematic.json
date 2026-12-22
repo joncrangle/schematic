@@ -1,0 +1,688 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1560,
+  "lines": [
+    {
+      "id": "15",
+      "name": "2 Mariner \u2013 Mall",
+      "color": "#7B3FA0",
+      "points": [
+        {
+          "x": 600,
+          "y": 1460
+        },
+        {
+          "x": 820,
+          "y": 1240
+        },
+        {
+          "x": 1000,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "3 Seaway \u2013 Everett",
+      "color": "#00843D",
+      "points": [
+        {
+          "x": 420,
+          "y": 880
+        },
+        {
+          "x": 580,
+          "y": 720
+        },
+        {
+          "x": 900,
+          "y": 720
+        },
+        {
+          "x": 1000,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "6 Waterfront \u2013 Everett",
+      "color": "#0089A8",
+      "points": [
+        {
+          "x": 720,
+          "y": 260
+        },
+        {
+          "x": 720,
+          "y": 580
+        },
+        {
+          "x": 760,
+          "y": 620
+        },
+        {
+          "x": 1000,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "7 Mall \u2013 College",
+      "color": "#D7182A",
+      "points": [
+        {
+          "x": 1000,
+          "y": 160
+        },
+        {
+          "x": 900,
+          "y": 260
+        },
+        {
+          "x": 900,
+          "y": 480
+        },
+        {
+          "x": 820,
+          "y": 560
+        },
+        {
+          "x": 820,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 1240
+        },
+        {
+          "x": 1000,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "8 Freeway Station \u2013 Everett",
+      "color": "#B86E00",
+      "points": [
+        {
+          "x": 1000,
+          "y": 1380
+        },
+        {
+          "x": 560,
+          "y": 1380
+        },
+        {
+          "x": 420,
+          "y": 1240
+        },
+        {
+          "x": 420,
+          "y": 1160
+        },
+        {
+          "x": 540,
+          "y": 1160
+        },
+        {
+          "x": 640,
+          "y": 1060
+        },
+        {
+          "x": 820,
+          "y": 1060
+        },
+        {
+          "x": 1060,
+          "y": 820
+        },
+        {
+          "x": 1060,
+          "y": 680
+        },
+        {
+          "x": 1000,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "12 Mall \u2013 Seaway",
+      "color": "#A61E6E",
+      "points": [
+        {
+          "x": 1000,
+          "y": 1240
+        },
+        {
+          "x": 1000,
+          "y": 1120
+        },
+        {
+          "x": 940,
+          "y": 1060
+        },
+        {
+          "x": 500,
+          "y": 1060
+        },
+        {
+          "x": 420,
+          "y": 980
+        },
+        {
+          "x": 420,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "18 Mukilteo \u2013 Everett",
+      "color": "#1F4FBF",
+      "points": [
+        {
+          "x": 220,
+          "y": 640
+        },
+        {
+          "x": 300,
+          "y": 720
+        },
+        {
+          "x": 900,
+          "y": 720
+        },
+        {
+          "x": 1000,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "29 College \u2013 Mall",
+      "color": "#5F6B15",
+      "points": [
+        {
+          "x": 1000,
+          "y": 160
+        },
+        {
+          "x": 1120,
+          "y": 280
+        },
+        {
+          "x": 1120,
+          "y": 390
+        },
+        {
+          "x": 1030,
+          "y": 480
+        },
+        {
+          "x": 900,
+          "y": 480
+        },
+        {
+          "x": 1220,
+          "y": 480
+        },
+        {
+          "x": 1220,
+          "y": 1340
+        },
+        {
+          "x": 1120,
+          "y": 1240
+        },
+        {
+          "x": 1000,
+          "y": 1240
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "college",
+      "name": "College Station",
+      "x": 1000,
+      "y": 160,
+      "lines": ["19", "24"],
+      "label": {
+        "x": 1000,
+        "y": 122,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "downtown",
+      "name": "Downtown Everett",
+      "x": 900,
+      "y": 480,
+      "lines": ["19", "24"],
+      "label": {
+        "x": 872,
+        "y": 462,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "everett",
+      "name": "Everett Station",
+      "x": 1000,
+      "y": 620,
+      "lines": ["16", "18", "20", "23"],
+      "label": {
+        "x": 1032,
+        "y": 625,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "waterfront",
+      "name": "13th & W Marine View",
+      "x": 720,
+      "y": 260,
+      "lines": ["18"],
+      "label": {
+        "x": 692,
+        "y": 265,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "colby-41st",
+      "name": "Colby Ave & 41st St",
+      "x": 900,
+      "y": 720,
+      "lines": ["16", "23"],
+      "label": {
+        "x": 900,
+        "y": 758,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "seaway",
+      "name": "Seaway Transit Center",
+      "x": 420,
+      "y": 880,
+      "lines": ["16", "21"],
+      "label": {
+        "x": 392,
+        "y": 885,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mukilteo",
+      "name": "Mukilteo Station",
+      "x": 220,
+      "y": 640,
+      "lines": ["23"],
+      "label": {
+        "x": 220,
+        "y": 602,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "casino-evergreen",
+      "name": "Casino Rd & Evergreen Way",
+      "x": 820,
+      "y": 1060,
+      "lines": ["19", "20", "21"],
+      "label": {
+        "x": 792,
+        "y": 1040,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "paine-field",
+      "name": "Paine Field Terminal",
+      "x": 420,
+      "y": 1160,
+      "lines": ["20"],
+      "label": {
+        "x": 392,
+        "y": 1152,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mall",
+      "name": "Mall Station",
+      "x": 1000,
+      "y": 1240,
+      "lines": ["15", "19", "21", "24"],
+      "label": {
+        "x": 1028,
+        "y": 1212,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "freeway",
+      "name": "South Everett Freeway Station",
+      "x": 1000,
+      "y": 1380,
+      "lines": ["20"],
+      "label": {
+        "x": 1028,
+        "y": 1385,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mariner",
+      "name": "Mariner Park & Ride",
+      "x": 600,
+      "y": 1460,
+      "lines": ["15"],
+      "label": {
+        "x": 628,
+        "y": 1466,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "silver-lake",
+      "name": "Silver Lake",
+      "x": 1220,
+      "y": 1340,
+      "lines": ["24"],
+      "label": {
+        "x": 1248,
+        "y": 1345,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "15": ["mariner", "mall"],
+    "16": ["seaway", "colby-41st", "everett"],
+    "18": ["waterfront", "everett"],
+    "19": ["college", "downtown", "casino-evergreen", "mall"],
+    "20": ["freeway", "paine-field", "casino-evergreen", "everett"],
+    "21": ["mall", "casino-evergreen", "seaway"],
+    "23": ["mukilteo", "colby-41st", "everett"],
+    "24": ["college", "downtown", "silver-lake", "mall"]
+  },
+  "stationAliases": {
+    "id:30315": "college",
+    "id:30318": "college",
+    "id:30314": "college",
+    "id:30316": "college",
+    "id:1027": "downtown",
+    "id:1010": "downtown",
+    "id:649": "downtown",
+    "id:818": "downtown",
+    "id:1036": "downtown",
+    "id:655": "downtown",
+    "id:650": "downtown",
+    "id:1019": "downtown",
+    "id:876": "downtown",
+    "id:30312": "everett",
+    "id:30310": "everett",
+    "id:30326": "everett",
+    "id:30340": "everett",
+    "id:30306": "waterfront",
+    "id:965": "colby-41st",
+    "id:967": "colby-41st",
+    "id:1233": "colby-41st",
+    "id:770": "colby-41st",
+    "id:30301": "colby-41st",
+    "id:30358": "seaway",
+    "id:30287": "seaway",
+    "id:30321": "seaway",
+    "id:30357": "seaway",
+    "id:30359": "mukilteo",
+    "id:30305": "casino-evergreen",
+    "id:30341": "casino-evergreen",
+    "id:9311": "casino-evergreen",
+    "id:30296": "casino-evergreen",
+    "id:30339": "casino-evergreen",
+    "id:1158": "casino-evergreen",
+    "id:30355": "paine-field",
+    "id:30342": "mall",
+    "id:30277": "mall",
+    "id:30346": "freeway",
+    "id:30345": "freeway",
+    "id:30297": "mariner",
+    "id:733": "silver-lake",
+    "id:741": "silver-lake"
+  },
+  "badges": [
+    {
+      "line": "15",
+      "num": "2",
+      "x": 742,
+      "y": 1280,
+      "color": "#7B3FA0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16",
+      "num": "3",
+      "x": 470,
+      "y": 792,
+      "color": "#00843D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "18",
+      "num": "6",
+      "x": 686,
+      "y": 450,
+      "color": "#0089A8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19",
+      "num": "7",
+      "x": 786,
+      "y": 880,
+      "color": "#D7182A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "8",
+      "x": 740,
+      "y": 1414,
+      "color": "#B86E00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "12",
+      "x": 560,
+      "y": 1026,
+      "color": "#A61E6E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "23",
+      "num": "18",
+      "x": 330,
+      "y": 686,
+      "color": "#1F4FBF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "24",
+      "num": "29",
+      "x": 1256,
+      "y": 900,
+      "color": "#5F6B15",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1440,
+      "minY": 60,
+      "maxY": 1520
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.2959,
+    "refLonEast": -122.1978,
+    "refXWest": 210,
+    "refXEast": 1046,
+    "refLatNorth": 48.0055,
+    "refLatSouth": 47.88,
+    "refYNorth": 212,
+    "refYSouth": 1472
+  },
+  "stationIndex": [
+    {
+      "id": "30306",
+      "schematicId": "waterfront",
+      "name": "13th & W Marine View",
+      "lat": 48.00032806,
+      "lon": -122.2148438,
+      "lines": ["18"],
+      "platformIds": ["30306"],
+      "departureRouteIds": ["18"]
+    },
+    {
+      "id": "casino-evergreen",
+      "schematicId": "casino-evergreen",
+      "name": "Casino Rd & Evergreen Way",
+      "lat": 47.92185974,
+      "lon": -122.2266846,
+      "lines": ["19", "20", "21"],
+      "platformIds": ["1158", "30296", "30305", "30339", "30341", "9311"],
+      "departureRouteIds": ["19", "20", "21"]
+    },
+    {
+      "id": "colby-41st",
+      "schematicId": "colby-41st",
+      "name": "Colby Ave & 41st St",
+      "lat": 47.96340179,
+      "lon": -122.2086105,
+      "lines": ["16", "23"],
+      "platformIds": ["1233", "30301", "770", "965", "967"],
+      "departureRouteIds": ["16", "20", "23"]
+    },
+    {
+      "id": "college",
+      "schematicId": "college",
+      "name": "College Station",
+      "lat": 48.00550079,
+      "lon": -122.2002945,
+      "lines": ["19", "24"],
+      "platformIds": ["30314", "30315", "30316", "30318"],
+      "departureRouteIds": ["19", "24", "30", "857"]
+    },
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Downtown Everett",
+      "lat": 47.97916412,
+      "lon": -122.2038651,
+      "lines": ["19", "24"],
+      "platformIds": ["1010", "1019", "1027", "1036", "649", "650", "655", "818", "876"],
+      "departureRouteIds": ["16", "18", "19", "23", "24", "857"]
+    },
+    {
+      "id": "everett",
+      "schematicId": "everett",
+      "name": "Everett Station",
+      "lat": 47.97454453,
+      "lon": -122.1977158,
+      "lines": ["16", "18", "20", "23"],
+      "platformIds": ["30310", "30312", "30326", "30340"],
+      "departureRouteIds": ["16", "18", "19", "20", "23", "24", "30", "857"]
+    },
+    {
+      "id": "mall",
+      "schematicId": "mall",
+      "name": "Mall Station",
+      "lat": 47.908206,
+      "lon": -122.215693,
+      "lines": ["15", "19", "21", "24"],
+      "platformIds": ["30277", "30342"],
+      "departureRouteIds": ["15", "19", "21", "24"]
+    },
+    {
+      "id": "30297",
+      "schematicId": "mariner",
+      "name": "Mariner Park & Ride",
+      "lat": 47.87995148,
+      "lon": -122.2385178,
+      "lines": ["15"],
+      "platformIds": ["30297"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "30359",
+      "schematicId": "mukilteo",
+      "name": "Mukilteo Station",
+      "lat": 47.9504509,
+      "lon": -122.2959366,
+      "lines": ["23"],
+      "platformIds": ["30359"],
+      "departureRouteIds": ["23"]
+    },
+    {
+      "id": "30355",
+      "schematicId": "paine-field",
+      "name": "Paine Field Terminal",
+      "lat": 47.90821838,
+      "lon": -122.2774963,
+      "lines": ["20"],
+      "platformIds": ["30355"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "seaway",
+      "schematicId": "seaway",
+      "name": "Seaway Transit Center",
+      "lat": 47.93099213,
+      "lon": -122.2600784,
+      "lines": ["16", "21"],
+      "platformIds": ["30287", "30321", "30357", "30358"],
+      "departureRouteIds": ["16", "20", "21", "23"]
+    },
+    {
+      "id": "silver-lake",
+      "schematicId": "silver-lake",
+      "name": "Silver Lake",
+      "lat": 47.88822174,
+      "lon": -122.2135086,
+      "lines": ["24"],
+      "platformIds": ["733", "741"],
+      "departureRouteIds": ["24"]
+    },
+    {
+      "id": "freeway",
+      "schematicId": "freeway",
+      "name": "South Everett Freeway Station",
+      "lat": 47.89957047,
+      "lon": -122.2141953,
+      "lines": ["20"],
+      "platformIds": ["30345", "30346"],
+      "departureRouteIds": ["20", "24"]
+    }
+  ]
+}
