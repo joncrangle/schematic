@@ -82,6 +82,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Kamloops | [BC Transit Kamloops](<https://www.bctransit.com/kamloops/>) | BC Transit Open Data Terms of Use |
 | Kasper Transportation | [Kasper Transportation (Kasper Bus Lines), live bus status board](<https://gokasper.com/>) | Best-effort attribution; no explicit data reuse terms found. Times are estimates only. Kasper does not guarantee arrival/departure times. |
 | BC Transit Kelowna | [BC Transit Kelowna](<https://www.bctransit.com/kelowna/>) | BC Transit Open Data Terms of Use |
+| Kenosha Area Transit | [Kenosha Area Transit (City of Kenosha), data via GMV Syncromatics](<https://www.kenoshatransit.com/>) | Published by the City of Kenosha through GMV Syncromatics. No explicit open-data licence or terms of reuse were found. |
 | Kingston Transit | [City of Kingston Open Data](<https://www.cityofkingston.ca/open-data>) | Open Government Licence – Ontario |
 | BC Transit Kitimat-Stikine | [BC Transit Kitimat-Stikine](<https://www.bctransit.com/terrace/>) | BC Transit Open Data Terms of Use |
 | Lafayette Transit System | [Data: Lafayette Transit System (Lafayette Consolidated Government) and GMV Syncromatics](<http://ridelts.com/>) | Published by Lafayette Transit System through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds. |
