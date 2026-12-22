@@ -1,0 +1,113 @@
+{
+  "id": "lacrosse-mtu",
+  "name": "La Crosse MTU",
+  "shortName": "La Crosse MTU",
+  "serviceArea": "La Crosse and Onalaska, Wisconsin, and La Crescent, Minnesota",
+  "brandColor": "#1D4F91",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 43.75,
+      "maxLat": 43.849,
+      "minLon": -91.275,
+      "maxLon": -91.19
+    },
+    {
+      "minLat": 43.849,
+      "maxLat": 43.89,
+      "minLon": -91.275,
+      "maxLon": -91.17
+    },
+    {
+      "minLat": 43.81,
+      "maxLat": 43.836,
+      "minLon": -91.326,
+      "maxLon": -91.275
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Grand River Station",
+      "lat": 43.810395,
+      "lon": -91.252704
+    },
+    {
+      "name": "Valley View Mall",
+      "lat": 43.867335,
+      "lon": -91.196821
+    }
+  ],
+  "popularSurfaceRoutes": ["6696", "6697", "6702", "6703", "6704", "6707"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "La Crosse Municipal Transit Utility (MTU), City of La Crosse, data via GMV Syncromatics",
+    "url": "https://ridemtu.com/",
+    "license": "Published by the City of La Crosse MTU through GMV Syncromatics. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "La Crosse MTU GTFS",
+        "url": "https://ridemtu.com/gtfs.zip",
+        "cacheFileName": "lacrosse-mtu-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1D4F91",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ridemtu.com/gtfs-rt/VehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ridemtu.com/gtfs-rt/TripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ridemtu.com/gtfs-rt/Alerts",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "4", "5", "6", "8", "9", "10"],
+    "routeLineMap": {
+      "6696": "1",
+      "6697": "2",
+      "6702": "4",
+      "6703": "5",
+      "6704": "6",
+      "6706": "8",
+      "6707": "9",
+      "6708": "10"
+    }
+  }
+}
