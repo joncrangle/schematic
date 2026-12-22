@@ -1,0 +1,668 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "87",
+      "name": "87 Patterson",
+      "color": "#FF26F1",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "89",
+      "name": "89 University Park",
+      "color": "#59FFF9",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 480,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "94",
+      "name": "94 Old Greensboro Rd",
+      "color": "#2CD113",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 1220,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "105",
+      "name": "105 Waughtown",
+      "color": "#622CF5",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 1180,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "86",
+      "name": "86 Thomasville Rd",
+      "color": "#39D439",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 1040,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "83",
+      "name": "83 Peters Creek Pkwy",
+      "color": "#FF512E",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "107",
+      "name": "107 Forsyth Hospitals",
+      "color": "#1FC0FF",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 620,
+          "y": 780
+        },
+        {
+          "x": 420,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "103",
+      "name": "103 Stratford",
+      "color": "#FF1CF0",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 280,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 800,
+      "y": 600,
+      "lines": ["87", "89", "94", "105", "86", "83", "107", "103"],
+      "label": {
+        "x": 830,
+        "y": 578,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "patterson-northwest",
+      "name": "Patterson & Northwest Blvd",
+      "x": 800,
+      "y": 420,
+      "lines": ["87"],
+      "label": {
+        "x": 826,
+        "y": 426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "summit-square",
+      "name": "Summit Square",
+      "x": 800,
+      "y": 200,
+      "lines": ["87"],
+      "label": {
+        "x": 800,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cherry-reynolds",
+      "name": "Cherry & Reynolds",
+      "x": 660,
+      "y": 460,
+      "lines": ["89"],
+      "label": {
+        "x": 634,
+        "y": 466,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sturmer-park",
+      "name": "Sturmer Park",
+      "x": 480,
+      "y": 280,
+      "lines": ["89"],
+      "label": {
+        "x": 480,
+        "y": 250,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "5th-4th",
+      "name": "5th & 4th Street",
+      "x": 980,
+      "y": 600,
+      "lines": ["94"],
+      "label": {
+        "x": 980,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-forsyth-hs",
+      "name": "East Forsyth High School",
+      "x": 1220,
+      "y": 600,
+      "lines": ["94"],
+      "label": {
+        "x": 1220,
+        "y": 570,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mlk-union-station",
+      "name": "MLK at Union Station",
+      "x": 900,
+      "y": 700,
+      "lines": ["105", "86"],
+      "label": {
+        "x": 928,
+        "y": 682,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "salem-gardens",
+      "name": "Salem Garden Apartments",
+      "x": 1180,
+      "y": 700,
+      "lines": ["105"],
+      "label": {
+        "x": 1180,
+        "y": 740,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "thomasville-louise",
+      "name": "Thomasville & Louise",
+      "x": 1040,
+      "y": 840,
+      "lines": ["86"],
+      "label": {
+        "x": 1066,
+        "y": 846,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "peters-creek-link",
+      "name": "Peters Creek & Link Rd",
+      "x": 800,
+      "y": 840,
+      "lines": ["83"],
+      "label": {
+        "x": 826,
+        "y": 846,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "peters-creek-walmart",
+      "name": "Peters Creek Walmart",
+      "x": 800,
+      "y": 940,
+      "lines": ["83"],
+      "label": {
+        "x": 800,
+        "y": 980,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "queen-meads",
+      "name": "Queen St at Meads Hall",
+      "x": 660,
+      "y": 740,
+      "lines": ["107"],
+      "label": {
+        "x": 634,
+        "y": 746,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hanes-mall",
+      "name": "Hanes Mall",
+      "x": 420,
+      "y": 780,
+      "lines": ["107"],
+      "label": {
+        "x": 420,
+        "y": 820,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stratford-knollwood",
+      "name": "Stratford & Knollwood",
+      "x": 520,
+      "y": 600,
+      "lines": ["103"],
+      "label": {
+        "x": 520,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westgate-center",
+      "name": "Westgate Center",
+      "x": 280,
+      "y": 600,
+      "lines": ["103"],
+      "label": {
+        "x": 280,
+        "y": 570,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "87": ["transit-center", "patterson-northwest", "summit-square"],
+    "89": ["transit-center", "cherry-reynolds", "sturmer-park"],
+    "94": ["transit-center", "5th-4th", "east-forsyth-hs"],
+    "105": ["transit-center", "mlk-union-station", "salem-gardens"],
+    "86": ["transit-center", "mlk-union-station", "thomasville-louise"],
+    "83": ["transit-center", "peters-creek-link", "peters-creek-walmart"],
+    "107": ["transit-center", "queen-meads", "hanes-mall"],
+    "103": ["transit-center", "stratford-knollwood", "westgate-center"]
+  },
+  "stationAliases": {
+    "id:10921591": "transit-center",
+    "id:9473819": "transit-center",
+    "id:9518090": "transit-center",
+    "id:9518444": "transit-center",
+    "id:9519128": "transit-center",
+    "id:9519135": "transit-center",
+    "id:9531509": "transit-center",
+    "id:9533105": "transit-center",
+    "id:9540368": "transit-center",
+    "id:9587577": "transit-center",
+    "id:9587604": "transit-center",
+    "id:9588542": "transit-center",
+    "id:9597567": "transit-center",
+    "id:9599221": "transit-center",
+    "id:9477868": "patterson-northwest",
+    "id:9477996": "patterson-northwest",
+    "id:9481578": "summit-square",
+    "id:9482701": "cherry-reynolds",
+    "id:9482858": "cherry-reynolds",
+    "id:9474700": "sturmer-park",
+    "id:9477582": "5th-4th",
+    "id:9477716": "5th-4th",
+    "id:9477558": "east-forsyth-hs",
+    "id:9477310": "mlk-union-station",
+    "id:9521923": "mlk-union-station",
+    "id:10595945": "salem-gardens",
+    "id:9477290": "thomasville-louise",
+    "id:9480121": "peters-creek-link",
+    "id:9479276": "peters-creek-walmart",
+    "id:9475044": "queen-meads",
+    "id:9475197": "queen-meads",
+    "id:9475718": "hanes-mall",
+    "id:9475052": "stratford-knollwood",
+    "id:9475189": "stratford-knollwood",
+    "id:9475061": "westgate-center"
+  },
+  "badges": [
+    {
+      "line": "87",
+      "num": "87",
+      "x": 766,
+      "y": 300,
+      "color": "#FF26F1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "89",
+      "num": "89",
+      "x": 596,
+      "y": 354,
+      "color": "#59FFF9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "94",
+      "num": "94",
+      "x": 1100,
+      "y": 632,
+      "color": "#2CD113",
+      "textColor": "#000000"
+    },
+    {
+      "line": "105",
+      "num": "105",
+      "x": 1040,
+      "y": 732,
+      "color": "#622CF5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "86",
+      "num": "86",
+      "x": 946,
+      "y": 788,
+      "color": "#39D439",
+      "textColor": "#000000"
+    },
+    {
+      "line": "83",
+      "num": "83",
+      "x": 766,
+      "y": 780,
+      "color": "#FF512E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "107",
+      "num": "107",
+      "x": 520,
+      "y": 812,
+      "color": "#1FC0FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "103",
+      "num": "103",
+      "x": 400,
+      "y": 568,
+      "color": "#FF1CF0",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 160,
+      "maxX": 1360,
+      "minY": 120,
+      "maxY": 1070
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.3145,
+    "refLonEast": -80.1506,
+    "refXWest": 280,
+    "refXEast": 1220,
+    "refLatNorth": 36.1871,
+    "refLatSouth": 36.0289,
+    "refYNorth": 200,
+    "refYSouth": 940
+  },
+  "stationIndex": [
+    {
+      "id": "5th-4th",
+      "schematicId": "5th-4th",
+      "name": "5th & 4th Street",
+      "lat": 36.100565,
+      "lon": -80.220882,
+      "lines": ["94"],
+      "platformIds": ["9477582", "9477716"],
+      "departureRouteIds": ["6365"]
+    },
+    {
+      "id": "cherry-reynolds",
+      "schematicId": "cherry-reynolds",
+      "name": "Cherry & Reynolds",
+      "lat": 36.13435,
+      "lon": -80.263991,
+      "lines": ["89"],
+      "platformIds": ["9482701", "9482858"],
+      "departureRouteIds": ["6381"]
+    },
+    {
+      "id": "9477558",
+      "schematicId": "east-forsyth-hs",
+      "name": "East Forsyth High School",
+      "lat": 36.119162,
+      "lon": -80.150595,
+      "lines": ["94"],
+      "platformIds": ["9477558"],
+      "departureRouteIds": ["6365"]
+    },
+    {
+      "id": "9475718",
+      "schematicId": "hanes-mall",
+      "name": "Hanes Mall",
+      "lat": 36.070685,
+      "lon": -80.299121,
+      "lines": ["107"],
+      "platformIds": ["9475718"],
+      "departureRouteIds": ["6362", "6373", "6375", "6383", "7060"]
+    },
+    {
+      "id": "mlk-union-station",
+      "schematicId": "mlk-union-station",
+      "name": "MLK at Union Station",
+      "lat": 36.093794,
+      "lon": -80.227681,
+      "lines": ["105", "86"],
+      "platformIds": ["9477310", "9521923"],
+      "departureRouteIds": ["6364", "6377"]
+    },
+    {
+      "id": "patterson-northwest",
+      "schematicId": "patterson-northwest",
+      "name": "Patterson & Northwest Blvd",
+      "lat": 36.110816,
+      "lon": -80.241918,
+      "lines": ["87"],
+      "platformIds": ["9477868", "9477996"],
+      "departureRouteIds": ["6366", "6384"]
+    },
+    {
+      "id": "9480121",
+      "schematicId": "peters-creek-link",
+      "name": "Peters Creek & Link Rd",
+      "lat": 36.07419,
+      "lon": -80.258684,
+      "lines": ["83"],
+      "platformIds": ["9480121"],
+      "departureRouteIds": ["6371", "6375"]
+    },
+    {
+      "id": "9479276",
+      "schematicId": "peters-creek-walmart",
+      "name": "Peters Creek Walmart",
+      "lat": 36.028905,
+      "lon": -80.262029,
+      "lines": ["83"],
+      "platformIds": ["9479276"],
+      "departureRouteIds": ["6371"]
+    },
+    {
+      "id": "queen-meads",
+      "schematicId": "queen-meads",
+      "name": "Queen St at Meads Hall",
+      "lat": 36.088426,
+      "lon": -80.268472,
+      "lines": ["107"],
+      "platformIds": ["9475044", "9475197"],
+      "departureRouteIds": ["6358", "6373", "7059"]
+    },
+    {
+      "id": "10595945",
+      "schematicId": "salem-gardens",
+      "name": "Salem Garden Apartments",
+      "lat": 36.081169,
+      "lon": -80.183753,
+      "lines": ["105"],
+      "platformIds": ["10595945"],
+      "departureRouteIds": ["6377", "7060"]
+    },
+    {
+      "id": "stratford-knollwood",
+      "schematicId": "stratford-knollwood",
+      "name": "Stratford & Knollwood",
+      "lat": 36.089299,
+      "lon": -80.286185,
+      "lines": ["103"],
+      "platformIds": ["9475052", "9475189"],
+      "departureRouteIds": ["6358"]
+    },
+    {
+      "id": "9474700",
+      "schematicId": "sturmer-park",
+      "name": "Sturmer Park",
+      "lat": 36.172349,
+      "lon": -80.278082,
+      "lines": ["89"],
+      "platformIds": ["9474700"],
+      "departureRouteIds": ["6376", "6381", "6384"]
+    },
+    {
+      "id": "9481578",
+      "schematicId": "summit-square",
+      "name": "Summit Square",
+      "lat": 36.187092,
+      "lon": -80.273843,
+      "lines": ["87"],
+      "platformIds": ["9481578"],
+      "departureRouteIds": ["6366", "6376", "7059"]
+    },
+    {
+      "id": "9477290",
+      "schematicId": "thomasville-louise",
+      "name": "Thomasville & Louise",
+      "lat": 36.056137,
+      "lon": -80.210188,
+      "lines": ["86"],
+      "platformIds": ["9477290"],
+      "departureRouteIds": ["6364"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 36.099406,
+      "lon": -80.245463,
+      "lines": ["103", "105", "107", "83", "86", "87", "89", "94"],
+      "platformIds": [
+        "10921591",
+        "9473819",
+        "9518090",
+        "9518444",
+        "9519128",
+        "9519135",
+        "9531509",
+        "9533105",
+        "9540368",
+        "9587577",
+        "9587604",
+        "9588542",
+        "9597567",
+        "9599221"
+      ],
+      "departureRouteIds": [
+        "6354",
+        "6355",
+        "6356",
+        "6358",
+        "6359",
+        "6361",
+        "6362",
+        "6364",
+        "6365",
+        "6366",
+        "6371",
+        "6372",
+        "6373",
+        "6374",
+        "6375",
+        "6376",
+        "6377",
+        "6379",
+        "6381",
+        "6382",
+        "6384"
+      ]
+    },
+    {
+      "id": "9475061",
+      "schematicId": "westgate-center",
+      "name": "Westgate Center",
+      "lat": 36.065772,
+      "lon": -80.314497,
+      "lines": ["103"],
+      "platformIds": ["9475061"],
+      "departureRouteIds": ["6358", "6383"]
+    }
+  ]
+}

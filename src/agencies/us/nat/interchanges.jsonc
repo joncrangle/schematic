@@ -541,7 +541,8 @@
           "8660792",
           "8660794",
           "8662373",
-          "8662374"
+          "8662374",
+          "9458337"
         ]
       }
     ]
@@ -2964,6 +2965,23 @@
           "LAF5AEN",
           "LAF5AWN"
         ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-winston-salem-transit-transit-center",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Winston Salem(Trans Center)",
+        "feedStopIds": [
+          "27f94a30-3436-4fb8-9d88-eb5c6422bb6f"
+        ]
+      },
+      {
+        "agencyId": "winston-salem-transit",
+        "stationName": "Transit Center",
+        "stationId": "transit-center"
       }
     ]
   }
