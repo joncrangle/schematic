@@ -1,0 +1,946 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "30",
+      "name": "Commons - Cornell - Mall",
+      "color": "#AB6339",
+      "points": [
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 900,
+          "y": 440
+        },
+        {
+          "x": 980,
+          "y": 360
+        },
+        {
+          "x": 980,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 220
+        },
+        {
+          "x": 900,
+          "y": 200
+        },
+        {
+          "x": 800,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "Airport - Cornell - Commons",
+      "color": "#615CA8",
+      "points": [
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 1040,
+          "y": 760
+        },
+        {
+          "x": 1120,
+          "y": 680
+        },
+        {
+          "x": 1200,
+          "y": 600
+        },
+        {
+          "x": 1200,
+          "y": 520
+        },
+        {
+          "x": 1040,
+          "y": 520
+        },
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 900,
+          "y": 440
+        },
+        {
+          "x": 820,
+          "y": 360
+        },
+        {
+          "x": 820,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 220
+        },
+        {
+          "x": 980,
+          "y": 220
+        },
+        {
+          "x": 1100,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Ithaca College - Commons",
+      "color": "#F36623",
+      "points": [
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 1000
+        },
+        {
+          "x": 700,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "IHS - Northside - Commons",
+      "color": "#00736C",
+      "points": [
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 540,
+          "y": 340
+        },
+        {
+          "x": 420,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "West Hill - Hospital - Commons",
+      "color": "#00AEAF",
+      "points": [
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 360,
+          "y": 760
+        },
+        {
+          "x": 280,
+          "y": 760
+        },
+        {
+          "x": 220,
+          "y": 700
+        },
+        {
+          "x": 220,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Southside Shopper",
+      "color": "#D54F28",
+      "points": [
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 540,
+          "y": 820
+        },
+        {
+          "x": 460,
+          "y": 900
+        },
+        {
+          "x": 360,
+          "y": 1000
+        },
+        {
+          "x": 300,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "81",
+      "name": "Cornell Daytime Campus Service",
+      "color": "#F24040",
+      "points": [
+        {
+          "x": 1060,
+          "y": 360
+        },
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 1040,
+          "y": 520
+        },
+        {
+          "x": 1200,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "82",
+      "name": "East Hill Campus Circuit",
+      "color": "#00A99E",
+      "points": [
+        {
+          "x": 1300,
+          "y": 680
+        },
+        {
+          "x": 1120,
+          "y": 680
+        },
+        {
+          "x": 980,
+          "y": 680
+        },
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 980,
+          "y": 520
+        },
+        {
+          "x": 1040,
+          "y": 520
+        },
+        {
+          "x": 1200,
+          "y": 520
+        },
+        {
+          "x": 1200,
+          "y": 600
+        },
+        {
+          "x": 1280,
+          "y": 680
+        },
+        {
+          "x": 1300,
+          "y": 680
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ithaca-commons",
+      "name": "Ithaca Commons",
+      "x": 600,
+      "y": 760,
+      "lines": ["11", "13", "14", "15", "30", "32"],
+      "label": {
+        "x": 628,
+        "y": 802,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "collegetown-crossing",
+      "name": "Collegetown Crossing",
+      "x": 900,
+      "y": 660,
+      "lines": ["30"],
+      "label": {
+        "x": 872,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "statler-hall",
+      "name": "Statler Hall",
+      "x": 900,
+      "y": 600,
+      "lines": ["30", "82"],
+      "label": {
+        "x": 872,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rockefeller-hall",
+      "name": "Rockefeller Hall",
+      "x": 900,
+      "y": 520,
+      "lines": ["30", "32", "81"],
+      "label": {
+        "x": 872,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "uris-hall",
+      "name": "Uris Hall",
+      "x": 1040,
+      "y": 520,
+      "lines": ["32", "81", "82"],
+      "label": {
+        "x": 1040,
+        "y": 556,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dairy-bar",
+      "name": "Dairy Bar",
+      "x": 1200,
+      "y": 520,
+      "lines": ["32", "81", "82"],
+      "label": {
+        "x": 1228,
+        "y": 520,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "robert-purcell",
+      "name": "Robert Purcell Center",
+      "x": 980,
+      "y": 360,
+      "lines": ["30"],
+      "label": {
+        "x": 952,
+        "y": 324,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "a-lot",
+      "name": "A Lot",
+      "x": 1060,
+      "y": 360,
+      "lines": ["81"],
+      "label": {
+        "x": 1088,
+        "y": 366,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "triphammer-kendal",
+      "name": "Triphammer at Kendal",
+      "x": 900,
+      "y": 220,
+      "lines": ["30", "32"],
+      "label": {
+        "x": 872,
+        "y": 232,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "shops-at-ithaca-mall",
+      "name": "Shops at Ithaca Mall",
+      "x": 800,
+      "y": 100,
+      "lines": ["30"],
+      "label": {
+        "x": 772,
+        "y": 104,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport",
+      "name": "Ithaca Airport",
+      "x": 1100,
+      "y": 100,
+      "lines": ["32"],
+      "label": {
+        "x": 1128,
+        "y": 104,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "humphreys",
+      "name": "Humphreys Building",
+      "x": 1120,
+      "y": 680,
+      "lines": ["32", "82"],
+      "label": {
+        "x": 1144,
+        "y": 712,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-hill-plaza",
+      "name": "East Hill Plaza",
+      "x": 1300,
+      "y": 680,
+      "lines": ["82"],
+      "label": {
+        "x": 1328,
+        "y": 686,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ithaca-college",
+      "name": "Ithaca College Towers",
+      "x": 600,
+      "y": 900,
+      "lines": ["11"],
+      "label": {
+        "x": 628,
+        "y": 892,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "college-circle",
+      "name": "College Circle Apts",
+      "x": 700,
+      "y": 1100,
+      "lines": ["11"],
+      "label": {
+        "x": 728,
+        "y": 1104,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ithaca-high-school",
+      "name": "Ithaca High School",
+      "x": 600,
+      "y": 480,
+      "lines": ["13"],
+      "label": {
+        "x": 628,
+        "y": 486,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "guthrie-city-harbor",
+      "name": "Guthrie City Harbor",
+      "x": 420,
+      "y": 340,
+      "lines": ["13"],
+      "label": {
+        "x": 420,
+        "y": 308,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-village",
+      "name": "West Village",
+      "x": 360,
+      "y": 760,
+      "lines": ["14"],
+      "label": {
+        "x": 360,
+        "y": 730,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cayuga-medical",
+      "name": "Cayuga Medical ER",
+      "x": 220,
+      "y": 500,
+      "lines": ["14"],
+      "label": {
+        "x": 220,
+        "y": 468,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wegmans",
+      "name": "Wegmans",
+      "x": 460,
+      "y": 900,
+      "lines": ["15"],
+      "label": {
+        "x": 432,
+        "y": 880,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 300,
+      "y": 1000,
+      "lines": ["15"],
+      "label": {
+        "x": 272,
+        "y": 1004,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "30",
+      "num": "30",
+      "x": 868,
+      "y": 140,
+      "color": "#AB6339",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 1076,
+      "y": 170,
+      "color": "#615CA8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 734,
+      "y": 1050,
+      "color": "#F36623",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 566,
+      "y": 420,
+      "color": "#00736C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 186,
+      "y": 600,
+      "color": "#00AEAF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 412,
+      "y": 985,
+      "color": "#D54F28",
+      "textColor": "#000000"
+    },
+    {
+      "line": "81",
+      "num": "81",
+      "x": 1030,
+      "y": 434,
+      "color": "#F24040",
+      "textColor": "#000000"
+    },
+    {
+      "line": "82",
+      "num": "82",
+      "x": 1050,
+      "y": 646,
+      "color": "#00A99E",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1500,
+      "minY": 40,
+      "maxY": 1160
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -76.54,
+    "refLonEast": -76.46,
+    "refXWest": 220,
+    "refXEast": 1300,
+    "refLatNorth": 42.491,
+    "refLatSouth": 42.411,
+    "refYNorth": 100,
+    "refYSouth": 1100
+  },
+  "sequences": {
+    "30": [
+      "ithaca-commons",
+      "collegetown-crossing",
+      "statler-hall",
+      "rockefeller-hall",
+      "robert-purcell",
+      "triphammer-kendal",
+      "shops-at-ithaca-mall"
+    ],
+    "32": [
+      "ithaca-commons",
+      "humphreys",
+      "dairy-bar",
+      "uris-hall",
+      "rockefeller-hall",
+      "triphammer-kendal",
+      "airport"
+    ],
+    "11": ["ithaca-commons", "ithaca-college", "college-circle"],
+    "13": ["ithaca-commons", "ithaca-high-school", "guthrie-city-harbor"],
+    "14": ["ithaca-commons", "west-village", "cayuga-medical"],
+    "15": ["ithaca-commons", "wegmans", "walmart"],
+    "81": ["a-lot", "rockefeller-hall", "uris-hall", "dairy-bar"],
+    "82": ["east-hill-plaza", "humphreys", "statler-hall", "uris-hall", "dairy-bar"]
+  },
+  "stationAliases": {
+    "id:165": "ithaca-commons",
+    "id:100": "ithaca-commons",
+    "id:101": "ithaca-commons",
+    "id:172": "ithaca-commons",
+    "id:1715": "collegetown-crossing",
+    "id:1531": "statler-hall",
+    "id:1533": "statler-hall",
+    "id:1524": "rockefeller-hall",
+    "id:1525": "rockefeller-hall",
+    "id:1526": "rockefeller-hall",
+    "id:1540": "uris-hall",
+    "id:1541": "uris-hall",
+    "id:1546": "dairy-bar",
+    "id:1547": "dairy-bar",
+    "id:1343": "robert-purcell",
+    "id:1353": "a-lot",
+    "id:3521": "triphammer-kendal",
+    "id:3522": "triphammer-kendal",
+    "id:3588": "shops-at-ithaca-mall",
+    "id:3785": "airport",
+    "id:1752": "humphreys",
+    "id:1774": "east-hill-plaza",
+    "id:713": "west-village",
+    "id:715": "west-village",
+    "id:349": "ithaca-college",
+    "id:374": "college-circle",
+    "id:1125": "ithaca-high-school",
+    "id:996": "guthrie-city-harbor",
+    "id:2545": "cayuga-medical",
+    "id:541": "wegmans",
+    "id:549": "walmart"
+  },
+  "stationIndex": [
+    {
+      "id": "1353",
+      "schematicId": "a-lot",
+      "name": "A Lot",
+      "lat": 42.458124,
+      "lon": -76.476372,
+      "lines": ["81"],
+      "platformIds": ["1353"],
+      "departureRouteIds": ["81"]
+    },
+    {
+      "id": "2545",
+      "schematicId": "cayuga-medical",
+      "name": "Cayuga Medical ER",
+      "lat": 42.469111,
+      "lon": -76.53834,
+      "lines": ["14"],
+      "platformIds": ["2545"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "374",
+      "schematicId": "college-circle",
+      "name": "College Circle Apts",
+      "lat": 42.410785,
+      "lon": -76.4998,
+      "lines": ["11"],
+      "platformIds": ["374"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "1715",
+      "schematicId": "collegetown-crossing",
+      "name": "Collegetown Crossing",
+      "lat": 42.440639,
+      "lon": -76.485152,
+      "lines": ["30"],
+      "platformIds": ["1715"],
+      "departureRouteIds": ["30", "51", "90"]
+    },
+    {
+      "id": "dairy-bar",
+      "schematicId": "dairy-bar",
+      "name": "Dairy Bar",
+      "lat": 42.447664,
+      "lon": -76.471355,
+      "lines": ["32", "81", "82"],
+      "platformIds": ["1546", "1547"],
+      "departureRouteIds": ["20", "21", "32", "37", "40", "43", "51", "52", "65", "67", "81", "82"]
+    },
+    {
+      "id": "1774",
+      "schematicId": "east-hill-plaza",
+      "name": "East Hill Plaza",
+      "lat": 42.437667,
+      "lon": -76.462781,
+      "lines": ["82"],
+      "platformIds": ["1774"],
+      "departureRouteIds": ["51", "82"]
+    },
+    {
+      "id": "996",
+      "schematicId": "guthrie-city-harbor",
+      "name": "Guthrie City Harbor",
+      "lat": 42.452567,
+      "lon": -76.505734,
+      "lines": ["13"],
+      "platformIds": ["996"],
+      "departureRouteIds": ["13", "17"]
+    },
+    {
+      "id": "1752",
+      "schematicId": "humphreys",
+      "name": "Humphreys Building",
+      "lat": 42.442383,
+      "lon": -76.476718,
+      "lines": ["32", "82"],
+      "platformIds": ["1752"],
+      "departureRouteIds": ["32", "37", "40", "43", "51", "82"]
+    },
+    {
+      "id": "3785",
+      "schematicId": "airport",
+      "name": "Ithaca Airport",
+      "lat": 42.490544,
+      "lon": -76.464182,
+      "lines": ["32"],
+      "platformIds": ["3785"],
+      "departureRouteIds": ["32"]
+    },
+    {
+      "id": "349",
+      "schematicId": "ithaca-college",
+      "name": "Ithaca College Towers",
+      "lat": 42.420352,
+      "lon": -76.494419,
+      "lines": ["11"],
+      "platformIds": ["349"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "ithaca-commons",
+      "schematicId": "ithaca-commons",
+      "name": "Ithaca Commons",
+      "lat": 42.440507,
+      "lon": -76.498482,
+      "lines": ["11", "13", "14", "15", "30", "32"],
+      "platformIds": ["100", "101", "165", "172"],
+      "departureRouteIds": [
+        "10",
+        "11",
+        "13",
+        "14",
+        "15",
+        "17",
+        "20",
+        "21",
+        "30",
+        "31",
+        "32",
+        "36",
+        "37",
+        "40",
+        "43",
+        "51",
+        "52",
+        "65",
+        "67",
+        "90"
+      ]
+    },
+    {
+      "id": "1125",
+      "schematicId": "ithaca-high-school",
+      "name": "Ithaca High School",
+      "lat": 42.45518,
+      "lon": -76.496001,
+      "lines": ["13"],
+      "platformIds": ["1125"],
+      "departureRouteIds": ["13", "36"]
+    },
+    {
+      "id": "1343",
+      "schematicId": "robert-purcell",
+      "name": "Robert Purcell Center",
+      "lat": 42.456645,
+      "lon": -76.477037,
+      "lines": ["30"],
+      "platformIds": ["1343"],
+      "departureRouteIds": ["30", "81", "90"]
+    },
+    {
+      "id": "rockefeller-hall",
+      "schematicId": "rockefeller-hall",
+      "name": "Rockefeller Hall",
+      "lat": 42.449841,
+      "lon": -76.482941,
+      "lines": ["30", "32", "81"],
+      "platformIds": ["1524", "1525"],
+      "departureRouteIds": ["10", "30", "31", "32", "36", "37", "81", "90"]
+    },
+    {
+      "id": "3588",
+      "schematicId": "shops-at-ithaca-mall",
+      "name": "Shops at Ithaca Mall",
+      "lat": 42.482619,
+      "lon": -76.489914,
+      "lines": ["30"],
+      "platformIds": ["3588"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "statler-hall",
+      "schematicId": "statler-hall",
+      "name": "Statler Hall",
+      "lat": 42.444888,
+      "lon": -76.484993,
+      "lines": ["30", "82"],
+      "platformIds": ["1531", "1533"],
+      "departureRouteIds": ["20", "21", "30", "31", "40", "43", "51", "52", "65", "82", "90"]
+    },
+    {
+      "id": "triphammer-kendal",
+      "schematicId": "triphammer-kendal",
+      "name": "Triphammer at Kendal",
+      "lat": 42.476626,
+      "lon": -76.48175,
+      "lines": ["30", "32"],
+      "platformIds": ["3521", "3522"],
+      "departureRouteIds": ["30", "32"]
+    },
+    {
+      "id": "uris-hall",
+      "schematicId": "uris-hall",
+      "name": "Uris Hall",
+      "lat": 42.44759,
+      "lon": -76.482399,
+      "lines": ["32", "81", "82"],
+      "platformIds": ["1540", "1541"],
+      "departureRouteIds": [
+        "20",
+        "21",
+        "31",
+        "32",
+        "36",
+        "37",
+        "40",
+        "43",
+        "51",
+        "52",
+        "65",
+        "67",
+        "81",
+        "82"
+      ]
+    },
+    {
+      "id": "549",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 42.428843,
+      "lon": -76.513329,
+      "lines": ["15"],
+      "platformIds": ["549"],
+      "departureRouteIds": ["145", "15"]
+    },
+    {
+      "id": "541",
+      "schematicId": "wegmans",
+      "name": "Wegmans",
+      "lat": 42.434944,
+      "lon": -76.509613,
+      "lines": ["15"],
+      "platformIds": ["541"],
+      "departureRouteIds": ["145", "15"]
+    },
+    {
+      "id": "west-village",
+      "schematicId": "west-village",
+      "name": "West Village",
+      "lat": 42.436691,
+      "lon": -76.522141,
+      "lines": ["14"],
+      "platformIds": ["713", "715"],
+      "departureRouteIds": ["14", "145"]
+    }
+  ]
+}
