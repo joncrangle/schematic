@@ -1,0 +1,624 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1080,
+  "lines": [
+    {
+      "id": "12",
+      "name": "Jessup",
+      "color": "#41A317",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 760,
+          "y": 620
+        },
+        {
+          "x": 960,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "Petersburg",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 700,
+          "y": 720
+        },
+        {
+          "x": 820,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "Valley View",
+      "color": "#237235",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "name": "Pittston",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 300,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Old Forge",
+      "color": "#347235",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 500,
+          "y": 620
+        },
+        {
+          "x": 260,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "name": "Shoppers' Special",
+      "color": "#019842",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 540,
+          "y": 560
+        },
+        {
+          "x": 540,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "name": "Dickson City",
+      "color": "#F88017",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "name": "Carbondale",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 660,
+          "y": 620
+        },
+        {
+          "x": 760,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 280
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 600,
+      "y": 620,
+      "lines": ["12", "18", "25", "28", "31", "55", "54", "52"],
+      "label": {
+        "x": 530,
+        "y": 594,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dunmore",
+      "name": "Dunmore",
+      "x": 760,
+      "y": 620,
+      "lines": ["12"],
+      "label": {
+        "x": 770,
+        "y": 654,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jessup",
+      "name": "Jessup Park & Ride",
+      "x": 960,
+      "y": 420,
+      "lines": ["12"],
+      "label": {
+        "x": 960,
+        "y": 390,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "petersburg",
+      "name": "Petersburg",
+      "x": 820,
+      "y": 720,
+      "lines": ["18"],
+      "label": {
+        "x": 846,
+        "y": 724,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "valley-view",
+      "name": "Valley View",
+      "x": 600,
+      "y": 840,
+      "lines": ["25"],
+      "label": {
+        "x": 626,
+        "y": 844,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "birney-plaza",
+      "name": "Birney Plaza",
+      "x": 440,
+      "y": 780,
+      "lines": ["28"],
+      "label": {
+        "x": 464,
+        "y": 794,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pittston",
+      "name": "Pittston",
+      "x": 300,
+      "y": 920,
+      "lines": ["28"],
+      "label": {
+        "x": 300,
+        "y": 956,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "taylor",
+      "name": "Taylor",
+      "x": 390,
+      "y": 730,
+      "lines": ["31"],
+      "label": {
+        "x": 370,
+        "y": 718,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "old-forge",
+      "name": "Old Forge",
+      "x": 260,
+      "y": 860,
+      "lines": ["31"],
+      "label": {
+        "x": 236,
+        "y": 864,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "keyser-oak",
+      "name": "Keyser Oak",
+      "x": 540,
+      "y": 510,
+      "lines": ["55"],
+      "label": {
+        "x": 514,
+        "y": 514,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "viewmont-mall",
+      "name": "Viewmont Mall",
+      "x": 540,
+      "y": 320,
+      "lines": ["55"],
+      "label": {
+        "x": 540,
+        "y": 290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-scranton",
+      "name": "North Scranton",
+      "x": 650,
+      "y": 470,
+      "lines": ["54"],
+      "label": {
+        "x": 632,
+        "y": 458,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dickson-city",
+      "name": "Dickson City",
+      "x": 760,
+      "y": 420,
+      "lines": ["54", "52"],
+      "label": {
+        "x": 786,
+        "y": 426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "carbondale",
+      "name": "Carbondale",
+      "x": 900,
+      "y": 280,
+      "lines": ["52"],
+      "label": {
+        "x": 900,
+        "y": 250,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "12",
+      "num": "12",
+      "x": 893,
+      "y": 529,
+      "color": "#41A317",
+      "textColor": "#000000"
+    },
+    {
+      "line": "18",
+      "num": "18",
+      "x": 760,
+      "y": 753,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 567,
+      "y": 760,
+      "color": "#237235",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "28",
+      "num": "28",
+      "x": 372,
+      "y": 893,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 315,
+      "y": 850,
+      "color": "#347235",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "55",
+      "num": "55",
+      "x": 507,
+      "y": 385,
+      "color": "#019842",
+      "textColor": "#000000"
+    },
+    {
+      "line": "54",
+      "num": "54",
+      "x": 636,
+      "y": 430,
+      "color": "#F88017",
+      "textColor": "#000000"
+    },
+    {
+      "line": "52",
+      "num": "52",
+      "x": 863,
+      "y": 361,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "12": ["transit-center", "dunmore", "jessup"],
+    "18": ["transit-center", "petersburg"],
+    "25": ["transit-center", "valley-view"],
+    "28": ["transit-center", "birney-plaza", "pittston"],
+    "31": ["transit-center", "taylor", "old-forge"],
+    "55": ["transit-center", "keyser-oak", "viewmont-mall"],
+    "54": ["transit-center", "north-scranton", "dickson-city"],
+    "52": ["transit-center", "dickson-city", "carbondale"]
+  },
+  "stationAliases": {
+    "id:1001": "transit-center",
+    "id:1868": "dunmore",
+    "id:1969": "dunmore",
+    "id:3122": "jessup",
+    "id:2634": "petersburg",
+    "id:2908": "petersburg",
+    "id:1613": "valley-view",
+    "id:2974": "valley-view",
+    "id:1684": "birney-plaza",
+    "id:2099": "pittston",
+    "id:1134": "taylor",
+    "id:2971": "taylor",
+    "id:3142": "taylor",
+    "id:2927": "old-forge",
+    "id:1189": "keyser-oak",
+    "id:1190": "keyser-oak",
+    "id:1191": "keyser-oak",
+    "id:1199": "viewmont-mall",
+    "id:2227": "north-scranton",
+    "id:2269": "north-scranton",
+    "id:1801": "dickson-city",
+    "id:2482": "carbondale",
+    "id:2485": "carbondale"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 140,
+      "maxX": 1080,
+      "minY": 200,
+      "maxY": 990
+    },
+    "minZoom": 0.7,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -75.7903,
+    "refLonEast": -75.5008,
+    "refXWest": 245,
+    "refXEast": 1034,
+    "refLatNorth": 41.5748,
+    "refLatSouth": 41.3225,
+    "refYNorth": 137,
+    "refYSouth": 915
+  },
+  "stationIndex": [
+    {
+      "id": "1684",
+      "schematicId": "birney-plaza",
+      "name": "Birney Plaza",
+      "lat": 41.375297,
+      "lon": -75.702795,
+      "lines": ["28"],
+      "platformIds": ["1684"],
+      "departureRouteIds": ["28"]
+    },
+    {
+      "id": "carbondale",
+      "schematicId": "carbondale",
+      "name": "Carbondale",
+      "lat": 41.574334,
+      "lon": -75.500947,
+      "lines": ["52"],
+      "platformIds": ["2482", "2485"],
+      "departureRouteIds": ["52"]
+    },
+    {
+      "id": "1801",
+      "schematicId": "dickson-city",
+      "name": "Dickson City",
+      "lat": 41.467926,
+      "lon": -75.609638,
+      "lines": ["52", "54"],
+      "platformIds": ["1801"],
+      "departureRouteIds": ["11", "52", "54", "80"]
+    },
+    {
+      "id": "dunmore",
+      "schematicId": "dunmore",
+      "name": "Dunmore",
+      "lat": 41.444063,
+      "lon": -75.616153,
+      "lines": ["12"],
+      "platformIds": ["1868", "1969"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "3122",
+      "schematicId": "jessup",
+      "name": "Jessup Park & Ride",
+      "lat": 41.4669576349,
+      "lon": -75.5569230606,
+      "lines": ["12"],
+      "platformIds": ["3122"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "keyser-oak",
+      "schematicId": "keyser-oak",
+      "name": "Keyser Oak",
+      "lat": 41.4437,
+      "lon": -75.669798,
+      "lines": ["55"],
+      "platformIds": ["1189", "1190", "1191", "2960"],
+      "departureRouteIds": ["34", "35", "41", "44", "55", "71", "72", "73"]
+    },
+    {
+      "id": "north-scranton",
+      "schematicId": "north-scranton",
+      "name": "North Scranton",
+      "lat": 41.435862,
+      "lon": -75.660007,
+      "lines": ["54"],
+      "platformIds": ["2227", "2269"],
+      "departureRouteIds": ["41", "54", "55", "71", "73"]
+    },
+    {
+      "id": "2927",
+      "schematicId": "old-forge",
+      "name": "Old Forge",
+      "lat": 41.354597,
+      "lon": -75.741773,
+      "lines": ["31"],
+      "platformIds": ["2927"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "petersburg",
+      "schematicId": "petersburg",
+      "name": "Petersburg",
+      "lat": 41.414227,
+      "lon": -75.635574,
+      "lines": ["18"],
+      "platformIds": ["2634", "2908"],
+      "departureRouteIds": ["18", "71", "73"]
+    },
+    {
+      "id": "2099",
+      "schematicId": "pittston",
+      "name": "Pittston",
+      "lat": 41.322504,
+      "lon": -75.790316,
+      "lines": ["28"],
+      "platformIds": ["2099"],
+      "departureRouteIds": ["28"]
+    },
+    {
+      "id": "taylor",
+      "schematicId": "taylor",
+      "name": "Taylor",
+      "lat": 41.3837201352,
+      "lon": -75.7095140106,
+      "lines": ["31"],
+      "platformIds": ["1134", "2971", "3142"],
+      "departureRouteIds": ["31", "72", "73"]
+    },
+    {
+      "id": "1001",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 41.410055,
+      "lon": -75.671058,
+      "lines": ["12", "18", "25", "28", "31", "52", "54", "55"],
+      "platformIds": ["1001"],
+      "departureRouteIds": [
+        "12",
+        "13",
+        "18",
+        "21",
+        "25",
+        "26",
+        "28",
+        "31",
+        "32",
+        "34",
+        "35",
+        "36",
+        "40",
+        "41",
+        "52",
+        "54",
+        "55",
+        "71",
+        "72",
+        "73"
+      ]
+    },
+    {
+      "id": "valley-view",
+      "schematicId": "valley-view",
+      "name": "Valley View",
+      "lat": 41.373827,
+      "lon": -75.67824,
+      "lines": ["25"],
+      "platformIds": ["1613", "1633", "2974"],
+      "departureRouteIds": ["25", "40", "72", "73"]
+    },
+    {
+      "id": "1199",
+      "schematicId": "viewmont-mall",
+      "name": "Viewmont Mall",
+      "lat": 41.459719,
+      "lon": -75.654935,
+      "lines": ["55"],
+      "platformIds": ["1199"],
+      "departureRouteIds": ["44", "55", "71", "73", "80"]
+    }
+  ]
+}

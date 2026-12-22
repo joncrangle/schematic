@@ -43,6 +43,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Clearwater | [BC Transit Clearwater](<https://www.bctransit.com/clearwater/>) | BC Transit Open Data Terms of Use |
 | CobbLinc | [CobbLinc (Cobb County, GA)](<https://www.cobbcounty.gov/transportation/cobblinc>) | Published by CobbLinc (Cobb County, GA). No explicit open-data licence was found. |
 | Codiac Transpo | [Codiac Transpo / City of Moncton](<https://www.codiactranspo.ca/>) | Official City transit data and TripSpark MyRide. No explicit reuse licence was found for the live API; attribution is provided on a best-effort basis. |
+| COLTS | [County of Lackawanna Transit System (COLTS) via Avail InfoPoint](<https://coltsbus.com/>) | Published by COLTS through its keyless Avail InfoPoint service. No explicit terms for reuse of its GTFS or real-time feeds were found. |
 | The COMET | [The COMET (Central Midlands Regional Transit Authority) / Strategic Mapping Inc.](<https://catchthecometsc.gov/>) | No explicit terms were found for The COMET's vendor-hosted GTFS or realtime data. Attribution is best effort. |
 | BC Transit Comox Valley | [BC Transit Comox Valley](<https://www.bctransit.com/comox-valley/>) | BC Transit Open Data Terms of Use |
 | Concho Valley Transit | [Concho Valley Transit District, data via Passio Technologies](<https://cvtd.org/>) | Published by Concho Valley Transit District through Passio Technologies. No explicit open-data licence or terms of reuse were found. |
