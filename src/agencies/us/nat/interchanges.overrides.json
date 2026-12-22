@@ -20,9 +20,18 @@
     "chapel-hill-transit",
     "dash-alexandria",
     "jta",
-    "rider-transit"
+    "rider-transit",
+    "metro-stl"
   ],
   "hubs": [
+    {
+      "id": "amtrak-flixbus-us-metro-stl-st-louis",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+        { "agencyId": "flixbus-us", "stationId": "st-louis", "stationName": "St. Louis" },
+        { "agencyId": "metro-stl", "stationId": "civic-center", "stationName": "Civic Center" }
+      ]
+    },
     {
       "id": "camtran-flixbus-us-ebensburg",
       "endpoints": [
