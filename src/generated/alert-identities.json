@@ -461,6 +461,17 @@
       },
       "tripBuckets": 1
     },
+    "clovis-transit": {
+      "sourceHash": "67aec48fc2adfde3942ffd309f864149437a682ef17b7a617daa61df4d2c47f4",
+      "generation": "6100837fa9e0e57e4a8a2b803ae34b6ae8e3a560f46080adf6a9d48ba5c5904f",
+      "trips": {
+        "0": {
+          "hash": "0d8ca57074f97232d46df363e9b51ca8c86e7f37b0a962a7bddde443fe49c0f0",
+          "bytes": 312
+        }
+      },
+      "tripBuckets": 1
+    },
     "cobblinc": {
       "sourceHash": "bdd1d66fa58b571ce7061201f9ba2f562c12766bb142b201e4b4e6f57844a40f",
       "generation": "d8aec65fe80abd35ea3a5155ef3c2a4fe314c8eca32701cedb9593e525119d19",

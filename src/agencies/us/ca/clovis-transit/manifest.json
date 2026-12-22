@@ -1,0 +1,104 @@
+{
+  "id": "clovis-transit",
+  "name": "Clovis Transit",
+  "serviceArea": "Clovis, California",
+  "shortName": "Clovis",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 36.782,
+      "maxLat": 36.892,
+      "minLon": -119.757,
+      "maxLon": -119.634
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Clovis (Clovis Transit) via Passio Technologies",
+    "url": "https://www.clovisca.gov/services/transit/routes/gtfs_data.php",
+    "license": "Data provided by City of Clovis (Clovis Transit) via Passio Technologies. No explicit reuse terms are published for these feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Clovis Transit GTFS",
+        "url": "https://passio3.com/clovis/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "clovis-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0644FF",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "7887": "B",
+    "7864": "G",
+    "7888": "O",
+    "7889": "Pi",
+    "7890": "Pu",
+    "7891": "R",
+    "7892": "T",
+    "7893": "Y"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/clovis/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/clovis/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["7864", "7887", "7893", "7891", "7888", "7890", "7889", "7892"],
+  "cityPresets": [
+    {
+      "name": "Landmark Square",
+      "lat": 36.827059674,
+      "lon": -119.698885504
+    },
+    {
+      "name": "Willow Ave & Shaw Ave",
+      "lat": 36.808019,
+      "lon": -119.727399
+    },
+    {
+      "name": "Peach Ave & Dakota Ave",
+      "lat": 36.786897964,
+      "lon": -119.717964688
+    },
+    {
+      "name": "Clovis East High School",
+      "lat": 36.79995359,
+      "lon": -119.639226479
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["7887", "7864", "7888", "7889", "7890", "7891", "7892", "7893"]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/clovis/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "coverage": "partial"
+    }
+  ]
+}
