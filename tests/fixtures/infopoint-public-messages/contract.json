@@ -199,6 +199,186 @@
       }
     },
     {
+      "name": "internal route IDs through the declared map",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "routeLineMap": {
+        "2007": "7",
+        "1013": "13",
+        "3300": "300",
+        "108": "13"
+      },
+      "payload": [
+        {
+          "MessageId": 521,
+          "Header": "Fictional notice 521",
+          "Message": "Fictional notice 521",
+          "Effect": 4,
+          "Routes": [
+            2007,
+            "1013"
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        },
+        {
+          "MessageId": 522,
+          "Header": "Fictional notice 522",
+          "Message": "Fictional notice 522",
+          "Effect": 4,
+          "Routes": [
+            2007,
+            7
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "521",
+            "title": "Fictional notice 521",
+            "effect": 4,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "routes": [
+              "7",
+              "13"
+            ]
+          },
+          {
+            "id": "522",
+            "title": "Fictional notice 522",
+            "effect": 4,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "routes": [
+              "7"
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a mapped route beside an unmappable one as systemwide",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "routeLineMap": {
+        "2007": "7",
+        "1013": "13",
+        "3300": "300",
+        "108": "13"
+      },
+      "payload": [
+        {
+          "MessageId": 523,
+          "Header": "Fictional notice 523",
+          "Message": "Fictional notice 523",
+          "Effect": 4,
+          "Routes": [
+            2007,
+            999
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        },
+        {
+          "MessageId": 524,
+          "Header": "Fictional notice 524",
+          "Message": "Fictional notice 524",
+          "Effect": 4,
+          "Routes": [
+            2007,
+            3300
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "523",
+            "title": "Fictional notice 523",
+            "effect": 4,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          },
+          {
+            "id": "524",
+            "title": "Fictional notice 524",
+            "effect": 4,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "affectsAllRoutes": true,
+            "agencyWide": true
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an ID naming one route and mapped to another as both",
+      "timeZone": "America/Chicago",
+      "routeIds": [
+        "7",
+        "13",
+        "108"
+      ],
+      "routeLineMap": {
+        "2007": "7",
+        "1013": "13",
+        "3300": "300",
+        "108": "13"
+      },
+      "payload": [
+        {
+          "MessageId": 525,
+          "Header": "Fictional notice 525",
+          "Message": "Fictional notice 525",
+          "Effect": 4,
+          "Routes": [
+            108
+          ],
+          "FromDate": "/Date(1898834400000-0600)/",
+          "ToDate": "/Date(1899266340000-0600)/"
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "525",
+            "title": "Fictional notice 525",
+            "effect": 4,
+            "stopScoped": false,
+            "start_time": "2030-03-04T06:00:00.000Z",
+            "expires_at": "2030-03-09T06:00:00.000Z",
+            "routes": [
+              "108",
+              "13"
+            ]
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
       "name": "a midnight end date through that whole day, across a clock change",
       "timeZone": "America/Chicago",
       "routeIds": [

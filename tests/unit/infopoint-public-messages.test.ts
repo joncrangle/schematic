@@ -50,14 +50,18 @@ function read(
 const board = (messages: unknown) => () => new Response(JSON.stringify(messages));
 
 describe("InfoPoint public messages", () => {
-  it.each(contract.valid)("normalizes $name", ({ payload, timeZone, routeIds, expected }) => {
-    expect(
-      normalizeInfoPointPublicMessages(payload, {
-        timeZone,
-        routeIds: routeIds ? new Set(routeIds) : undefined,
-      }),
-    ).toEqual(expected);
-  });
+  it.each(contract.valid)(
+    "normalizes $name",
+    ({ payload, timeZone, routeIds, routeLineMap, expected }) => {
+      expect(
+        normalizeInfoPointPublicMessages(payload, {
+          timeZone,
+          routeIds: routeIds ? new Set(routeIds) : undefined,
+          routeLineMap: routeLineMap as Record<string, string> | undefined,
+        }),
+      ).toEqual(expected);
+    },
+  );
 
   it.each(contract.invalid)("rejects $name", ({ payload, timeZone, routeIds }) => {
     expect(() =>
@@ -79,6 +83,16 @@ describe("InfoPoint public messages", () => {
         affectedRouteIds: ["7", "13", "108"],
         affectedLineIds: ["7", "13"],
       },
+    ]);
+  });
+
+  it("reads internal route IDs through the agency's own route map", async () => {
+    const snapshot = await read(board([message(1, { Routes: [2007] })]), {
+      manifest: { alertInterpretation: { lineIds: ["7"], routeLineMap: { "2007": "7" } } },
+    });
+
+    expect(snapshot.alerts).toMatchObject([
+      { id: "1", scope: "line", affectedRouteIds: ["7"], affectedLineIds: ["7"] },
     ]);
   });
 
