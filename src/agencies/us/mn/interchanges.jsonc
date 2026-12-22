@@ -4,41 +4,19 @@
 
 [
   {
-    "id": "plymouth-metrolink-southwest-transit-coffmanunion",
+    "id": "mvta-plymouth-metrolink-southwest-transit-gatewayramp",
     "endpoints": [
       {
-        "agencyId": "plymouth-metrolink",
-        "stationName": "Coffman Union",
-        "stationId": "coffman-union",
+        "agencyId": "mvta",
+        "stationName": "Gateway Ramp",
+        "stationId": "gateway",
         "feedStopIds": [
-          "13207",
-          "13209"
+          "17863",
+          "19301",
+          "41383",
+          "57207"
         ]
       },
-      {
-        "agencyId": "southwest-transit",
-        "stationName": "Coffman Union",
-        "stationId": "coffman-union",
-        "feedStopIds": [
-          "13207",
-          "13209"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "plymouth-metrolink": {
-        "dx": 0,
-        "dy": 36
-      },
-      "southwest-transit": {
-        "dx": 0,
-        "dy": -36
-      }
-    }
-  },
-  {
-    "id": "plymouth-metrolink-southwest-transit-downtownminneapolis",
-    "endpoints": [
       {
         "agencyId": "plymouth-metrolink",
         "stationName": "Downtown Minneapolis",
@@ -64,36 +42,32 @@
       }
     ],
     "badgeOffsets": {
+      "southwest-transit": {
+        "dx": 0,
+        "dy": -48,
+        "layout": "vertical"
+      },
       "plymouth-metrolink": {
         "dx": 0,
         "dy": -44
       },
-      "southwest-transit": {
+      "mvta": {
         "dx": 0,
         "dy": -36
       }
     }
   },
   {
-    "id": "plymouth-metrolink-southwest-transit-marquette2nd",
+    "id": "mvta-plymouth-metrolink-southwest-transit-oakdelawarestse",
     "endpoints": [
       {
-        "agencyId": "plymouth-metrolink",
-        "stationName": "2nd Ave S & 7th St - Stop Group F",
+        "agencyId": "mvta",
+        "stationName": "Oak St SE & Washington Ave SE",
         "feedStopIds": [
-          "53313"
+          "41243",
+          "41248"
         ]
       },
-      {
-        "agencyId": "southwest-transit",
-        "stationName": "Marquette & 2nd Aves",
-        "stationId": "marquette-2nd"
-      }
-    ]
-  },
-  {
-    "id": "plymouth-metrolink-southwest-transit-oakdelawarestse",
-    "endpoints": [
       {
         "agencyId": "plymouth-metrolink",
         "stationName": "Oak & Delaware St SE",
@@ -123,5 +97,121 @@
         "dy": 36
       }
     }
+  },
+  {
+    "id": "mvta-southwest-transit-i35wlakestreet",
+    "endpoints": [
+      {
+        "agencyId": "mvta",
+        "stationName": "I-35W & Lake Street",
+        "stationId": "lake",
+        "feedStopIds": [
+          "17780",
+          "17781"
+        ]
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "I-35W & Lake St",
+        "stationId": "i35w-lake",
+        "feedStopIds": [
+          "17780",
+          "17781"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "southwest-transit": {
+        "dx": 55.5,
+        "dy": 28
+      },
+      "mvta": {
+        "dx": -74.75,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "mvta-southwest-transit-mallofamerica",
+    "endpoints": [
+      {
+        "agencyId": "mvta",
+        "stationName": "Mall of America",
+        "stationId": "moa"
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "Mall of America",
+        "stationId": "mall-of-america"
+      }
+    ],
+    "badgeOffsets": {
+      "mvta": {
+        "dx": -74.75,
+        "dy": 28
+      },
+      "southwest-transit": {
+        "dx": -53.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "plymouth-metrolink-southwest-transit-coffmanunion",
+    "endpoints": [
+      {
+        "agencyId": "plymouth-metrolink",
+        "stationName": "Coffman Union",
+        "stationId": "coffman-union",
+        "feedStopIds": [
+          "13207",
+          "13209"
+        ]
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "Coffman Union",
+        "stationId": "coffman-union",
+        "feedStopIds": [
+          "13207",
+          "13209"
+        ]
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "Washington Ave & Coffman Union South",
+        "feedStopIds": [
+          "13207",
+          "13209"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "plymouth-metrolink": {
+        "dx": 0,
+        "dy": 36
+      },
+      "southwest-transit": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "plymouth-metrolink-southwest-transit-marquette2nd",
+    "endpoints": [
+      {
+        "agencyId": "plymouth-metrolink",
+        "stationName": "2nd Ave S & 7th St - Stop Group F",
+        "feedStopIds": [
+          "53313"
+        ]
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "Marquette & 2nd Aves",
+        "stationId": "marquette-2nd"
+      }
+    ]
   }
 ]
