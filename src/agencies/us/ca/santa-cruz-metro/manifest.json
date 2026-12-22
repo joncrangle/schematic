@@ -1,0 +1,115 @@
+{
+  "id": "santa-cruz-metro",
+  "name": "Santa Cruz METRO",
+  "shortName": "METRO",
+  "serviceArea": "Santa Cruz County, California, and the Highway 17 Express to San Jose",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "bounds": [
+    {
+      "minLat": 36.93,
+      "maxLat": 37.02,
+      "minLon": -122.08,
+      "maxLon": -121.86
+    },
+    {
+      "minLat": 36.88,
+      "maxLat": 37.0,
+      "minLon": -121.86,
+      "maxLon": -121.72
+    },
+    {
+      "minLat": 36.97,
+      "maxLat": 37.2,
+      "minLon": -122.24,
+      "maxLon": -121.98
+    },
+    {
+      "minLat": 37.29,
+      "maxLat": 37.38,
+      "minLon": -122.01,
+      "maxLon": -121.86
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Santa Cruz METRO (SCMTD)",
+    "url": "https://developer.scmetro.org/",
+    "license": "CC BY 4.0 and the SCMTD Developer License Agreement"
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "cityPresets": [
+    {
+      "name": "River Front Transit Center",
+      "lat": 36.97403,
+      "lon": -122.024796
+    },
+    {
+      "name": "Capitola Mall",
+      "lat": 36.975433,
+      "lon": -121.966209
+    },
+    {
+      "name": "Watsonville Transit Center",
+      "lat": 36.909691,
+      "lon": -121.759972
+    },
+    {
+      "name": "UCSC Science Hill",
+      "lat": 36.999973,
+      "lon": -122.062332
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "18", "19", "17", "35", "3A", "20"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Santa Cruz METRO GTFS",
+        "url": "https://developer.scmetro.org/gtfs.zip",
+        "cacheFileName": "santa-cruz-metro.zip"
+      }
+    ],
+    "defaultColor": "#003D6B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://rt.scmetro.org/gtfsrt/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://rt.scmetro.org/gtfsrt/trips",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://rt.scmetro.org/gtfsrt/alerts",
+      "format": "protobuf",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "17", "18", "19", "35"],
+    "routeLineMap": {
+      "2N": "2",
+      "35X": "35"
+    }
+  }
+}
