@@ -165,6 +165,12 @@ and takes line names from the schematic. If the feed can't supply live arrivals,
 build the generic Core adapter before registering. A schematic alone doesn't meet
 this requirement.
 
+- `livePredictions: false` marks a mode whose realtime feeds leave departures
+  out: a light rail line with no predictions beside live buses, or a trip feed
+  that lists a trip only once it has started. Its cards say only tracked
+  departures appear, an empty one says "No live predictions available" instead
+  of "No active departures", and both point to the operator's timetable. It adds
+  no scheduled times and hides nothing.
 - `splitByLine: true` gives a station one card per line (as GO does). The
   default is one combined card.
 - An agency running more than one mode into the same station, as GRT does with

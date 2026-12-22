@@ -97,6 +97,7 @@ export interface GenericStationsSourceOptions {
   readonly directionLiterals?: Readonly<Record<string, string>>;
   readonly routeType?: SurfaceRouteType;
   readonly splitByLine?: boolean;
+  readonly livePredictions?: boolean;
   readonly lineMetadata?: readonly LineMetadata[];
   /**
    * Ordered schematic station ids per line, for terminus detection. A trip
@@ -1963,8 +1964,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       walkingMinutes: calculateWalkingMinutes(distanceMeters),
       arrivals,
       arrivalsStale: arrivalsStale ? true : undefined,
-      // Dropped trips still run, so every card says only tracked departures appear.
-      ...(hidesRunningTrips ? { livePredictionsOnly: true as const } : {}),
+      // Dropped or never-predicted trips still run, so the card says only tracked
+      // departures appear.
+      ...(hidesRunningTrips || opts.livePredictions === false
+        ? { livePredictionsOnly: true as const }
+        : {}),
     };
   };
 

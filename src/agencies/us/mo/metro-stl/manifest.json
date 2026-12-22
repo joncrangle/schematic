@@ -1,0 +1,250 @@
+{
+  "id": "metro-stl",
+  "name": "Metro Transit St. Louis",
+  "shortName": "Metro STL",
+  "serviceArea": "St. Louis, Missouri and Metro East, Illinois",
+  "brandColor": "#00457C",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mo"
+  },
+  "bounds": [
+    {
+      "minLat": 38.46,
+      "maxLat": 38.835,
+      "minLon": -90.67,
+      "maxLon": -89.805
+    }
+  ],
+  "focus": {
+    "lat": 38.6253,
+    "lon": -90.2027
+  },
+  "cityPresets": [
+    {
+      "name": "Civic Center Transit Center",
+      "lat": 38.625451,
+      "lon": -90.202342
+    },
+    {
+      "name": "Forest Park-DeBaliviere Station",
+      "lat": 38.647778,
+      "lon": -90.284648
+    },
+    {
+      "name": "North Hanley Transit Center",
+      "lat": 38.719761,
+      "lon": -90.314949
+    }
+  ],
+  "popularSurfaceRoutes": ["19972", "19974", "19949", "19982", "19979", "19986"],
+  "modes": ["rail", "bus"],
+  "stationService": [
+    {
+      "routeType": "rail",
+      "livePredictions": false
+    },
+    {
+      "routeType": "bus",
+      "livePredictions": false
+    }
+  ],
+  "attribution": {
+    "name": "Metro Transit St. Louis",
+    "url": "https://www.metrostlouis.org/developer-resources/",
+    "license": "Published by Metro Transit St. Louis on its developer resources page. No explicit licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Metro St. Louis GTFS",
+        "url": "https://gtfs.metrostlouis.org/google_transit.zip",
+        "cacheFileName": "metro-stl-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00457C",
+    "defaultTextColor": "#FFFFFF",
+    "ignoreFeedRouteColors": true
+  },
+  "routeShortNames": {
+    "19943": "1",
+    "19944": "2",
+    "19945": "4",
+    "19946": "8",
+    "19947": "9",
+    "19948": "10",
+    "19949": "11",
+    "19950": "13",
+    "19951": "16",
+    "19952": "18",
+    "19953": "19",
+    "19954": "21",
+    "19955": "30",
+    "19956": "31",
+    "19957": "32",
+    "19958": "33",
+    "19959": "34",
+    "19960": "35",
+    "19961": "40",
+    "19962": "41",
+    "19963": "42",
+    "19964": "49",
+    "19965": "56",
+    "19966": "57",
+    "19967": "58",
+    "19968": "59",
+    "19969": "60",
+    "19970": "61",
+    "19971": "64",
+    "19972": "70",
+    "19973": "73",
+    "19974": "74",
+    "19975": "76",
+    "19976": "77",
+    "19977": "78",
+    "19978": "79",
+    "19979": "90",
+    "19980": "91",
+    "19981": "94",
+    "19982": "95",
+    "19983": "97",
+    "19984": "98",
+    "19985": "100",
+    "19986": "1",
+    "19987": "2",
+    "19988": "3",
+    "19989": "4",
+    "19990": "5",
+    "19991": "6",
+    "19992": "8",
+    "19993": "9",
+    "19994": "12",
+    "19995": "13",
+    "19996": "14",
+    "19997": "15",
+    "19998": "16",
+    "19999": "23",
+    "20005": "71",
+    "20006": "12X",
+    "20008B": "Blue",
+    "20008R": "Red",
+    "20010B": "Blue",
+    "20010R": "Red"
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "rail",
+        "routeIds": ["20008R", "20010R", "20008B", "20010B"]
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www.metrostlouis.org/RealTimeData/StlRealTimeVehicles.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://www.metrostlouis.org/RealTimeData/StlRealTimeTrips.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www.metrostlouis.org/RealTimeData/StlRealTimeAlerts.pb",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["Red", "Blue", "70", "95", "90", "74", "11", "2", "1"],
+    "routeLineMap": {
+      "20008R": "Red",
+      "20010R": "Red",
+      "20008B": "Blue",
+      "20010B": "Blue",
+      "19972": "70",
+      "19982": "95",
+      "19979": "90",
+      "19974": "74",
+      "19949": "11",
+      "19987": "2",
+      "19986": "1"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "titleIncludes": [
+            "suspended",
+            "suspension",
+            "no service",
+            "cancelled",
+            "canceled",
+            "stations temporarily closed",
+            "station temporarily closed"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 80,
+        "match": {
+          "titleIncludes": ["elevator", "escalator", "out of service"],
+          "textIncludes": ["elevator", "escalator"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "textIncludes": ["reroute", "rerouted", "detour", "detoured", "regular route"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": [
+            "single-track",
+            "single track",
+            "delays",
+            "closed for construction",
+            "will only operate"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

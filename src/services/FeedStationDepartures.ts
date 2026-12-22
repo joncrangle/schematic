@@ -1,6 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import type { AgencyProvider } from "~/agencies";
+import { normalizeStationServices } from "~/agencies/types";
 import { StationsError } from "~/domain/surface/stationsSource";
 import { selectStationTripLookups } from "~/services/stationTripLookups";
 import type { BoardStationArrival } from "~/domain/surface/types";
@@ -94,6 +95,9 @@ export function fetchFeedStationDepartures(
           devProxyOrigin: dependencies.devProxyOrigin,
           routeType,
           splitByLine: true,
+          livePredictions: normalizeStationServices(provider.manifest.stationService).find(
+            (service) => service.routeType === routeType,
+          )?.livePredictions,
           lineMetadata: modeRoutes.map((route) => ({
             id: lineIdFor(route.id),
             name: route.longName,

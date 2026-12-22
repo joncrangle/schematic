@@ -1,6 +1,8 @@
 import { Effect } from "effect";
 import { describe, expect, it, vi } from "vitest";
 import { createAgencyProvider } from "../../src/agencies/createAgencyProvider";
+import { buildDataStoreService } from "../../src/infrastructure/storage/memorySurfaceDataStore";
+import { fetchFeedStationDepartures } from "../../src/services/FeedStationDepartures";
 import { makeStationSchematic, makeTestManifest } from "../helpers/agency-fixtures";
 import {
   concatBuffers,
@@ -181,6 +183,75 @@ describe("multi-mode stationService", () => {
       expect(bus?.arrivals[0]?.label).toBe(view === "map" ? "Eastbound" : undefined);
     },
   );
+
+  it.each([
+    ["rail first", ["rail", "bus"]],
+    ["bus first", ["bus", "rail"]],
+  ] as const)(
+    "marks cards of a mode no feed predicts as live-only, with %s",
+    async (_, modes) => {
+      const provider = createAgencyProvider({
+        manifest: {
+          ...manifest,
+          stationService: modes.map((routeType) => ({
+            routeType,
+            ...(routeType === "rail" ? { livePredictions: false } : {}),
+          })),
+        },
+        schematic,
+      });
+      const source = provider.createStationsSource!({
+        fetch: stubFetch(),
+        now: () => 1_700_000_000_000,
+      });
+      const cards = await Effect.runPromise(
+        source.fetchByIds({ stationIds: ["campus", "terminus", "bus-terminal"] }),
+      );
+      const flag = (id: string) => cards.find((card) => card.id === id)?.livePredictionsOnly;
+      expect(flag("terminus-idx")).toBe(true);
+      expect(flag("campus-idx")).toBe(true);
+      expect(flag("bus-idx")).toBeUndefined();
+    },
+  );
+
+  it("keeps the live-only mark on an interchange board", async () => {
+    const provider = createAgencyProvider({
+      manifest: { ...manifest, stationService: { routeType: "bus", livePredictions: false } },
+      schematic,
+    });
+    const cards = await Effect.runPromise(
+      fetchFeedStationDepartures(
+        { agencyId: manifest.id, stationId: "hub", stationName: "Hub", stopIds: ["1511"] },
+        {
+          provider,
+          store: buildDataStoreService({
+            stops: [
+              { id: "1511", name: "Hub", lat: 43.45, lon: -80.49, wheelchair: 1, routes: ["7"] },
+            ],
+            routes: [
+              {
+                id: "7",
+                shortName: "7",
+                longName: "King",
+                routeType: "bus",
+                color: "123456",
+                textColor: "FFFFFF",
+              },
+            ],
+            shapes: [],
+            routeStops: [],
+          }),
+          identities: {
+            hasTripIdentities: false,
+            getRoutesForTrips: () => Effect.succeed(new Map()),
+          },
+          fetch: stubFetch(),
+          now: () => 1_700_000_000_000,
+        },
+      ),
+    );
+    expect(cards.map((card) => card.livePredictionsOnly)).toEqual([true]);
+  });
 
   it.each(["nearby", "saved"] as const)(
     "lists streetcar departures in %s station cards",

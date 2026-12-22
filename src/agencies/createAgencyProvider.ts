@@ -274,6 +274,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       directionLiterals: manifest.directionLiterals,
                       routeType: service.routeType,
                       splitByLine: service.splitByLine,
+                      livePredictions: service.livePredictions,
                       lineMetadata: schematic?.lines,
                       lineSequences: terminusSequences,
                       getSecret: ctx.getSecret,
@@ -346,6 +347,9 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                     lineName: mixed ? undefined : (contributor.lineName ?? previous.lineName),
                     routeType: mixed ? undefined : (contributor.routeType ?? previous.routeType),
                     arrivals,
+                    ...(previous.livePredictionsOnly || card.livePredictionsOnly
+                      ? { livePredictionsOnly: true as const }
+                      : {}),
                     arrivalsStale:
                       previous.arrivalsStale === true || card.arrivalsStale === true
                         ? true

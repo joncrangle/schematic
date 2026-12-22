@@ -1543,6 +1543,21 @@
       },
       "tripBuckets": 1
     },
+    "metro-stl": {
+      "sourceHash": "bd5de2113948f9a436c21b0ba3de9d4a4495de27c5082aa04b043bac89a4c555",
+      "generation": "9f22a2606cdebda88566d8fac5a0e8dffc28cc43f0d6d5c5c2a9cfb0c957b7e4",
+      "trips": {
+        "0": {
+          "hash": "acec603eac60793328b07dda69416f8ac6253f19a0861c01190b6dcfa5f1b82c",
+          "bytes": 50235
+        },
+        "1": {
+          "hash": "ef8250e8bc7a11588abf0e99b9d33038bccb6611bb6cd3dbcc2ba4d9459b81a5",
+          "bytes": 50235
+        }
+      },
+      "tripBuckets": 2
+    },
     "metrolink-tulsa": {
       "sourceHash": "f35800043e20ada00f1d4ab111111dd9494f5c2142be526300d95d908cdefec6",
       "generation": "de3a0a572bd6849e5c3202c04d340b4cac44b4f17907674daf6ecc0e132a409b",
