@@ -13,7 +13,8 @@
     "greensboro-transit",
     "winston-salem-transit",
     "godurham",
-    "goraleigh"
+    "goraleigh",
+    "kalamazoo-metro"
   ],
   "hubs": [
     {
@@ -42,6 +43,23 @@
         }
       ],
       "badgeOffsets": { "goraleigh": { "dx": -54, "dy": -16 } }
+    },
+    {
+      "id": "amtrak-flixbus-us-kalamazoo-metro-kalamazoo-transit-center",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Kalamazoo", "feedStopIds": ["KAL"] },
+        {
+          "agencyId": "flixbus-us",
+          "stationId": "kalamazoo",
+          "stationName": "Kalamazoo",
+          "feedStopIds": ["9b6bbbe0-3ecb-11ea-8017-02437075395e"]
+        },
+        {
+          "agencyId": "kalamazoo-metro",
+          "stationId": "kalamazoo-transit-center",
+          "stationName": "Kalamazoo Transit Center"
+        }
+      ]
     },
     {
       "id": "amtrak-flixbus-us-godurham-durham-station",
@@ -911,11 +929,6 @@
       "agencyId": "flixbus-us",
       "stationName": "Indianapolis",
       "stationId": "indianapolis"
-    },
-    {
-      "agencyId": "flixbus-us",
-      "stationName": "Kalamazoo",
-      "stationId": "kalamazoo"
     },
     {
       "agencyId": "flixbus-us",

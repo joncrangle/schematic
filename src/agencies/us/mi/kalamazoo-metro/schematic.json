@@ -1,0 +1,724 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 Westnedge",
+      "color": "#018200",
+      "points": [
+        {
+          "x": 850,
+          "y": 420
+        },
+        {
+          "x": 850,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Portage",
+      "color": "#C9A800",
+      "points": [
+        {
+          "x": 850,
+          "y": 420
+        },
+        {
+          "x": 1100,
+          "y": 670
+        },
+        {
+          "x": 1100,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9 Gull Road",
+      "color": "#1E9FAD",
+      "points": [
+        {
+          "x": 850,
+          "y": 420
+        },
+        {
+          "x": 950,
+          "y": 420
+        },
+        {
+          "x": 1150,
+          "y": 220
+        },
+        {
+          "x": 1280,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "11 Stadium / KVCC",
+      "color": "#3DA63C",
+      "points": [
+        {
+          "x": 850,
+          "y": 420
+        },
+        {
+          "x": 790,
+          "y": 480
+        },
+        {
+          "x": 690,
+          "y": 580
+        },
+        {
+          "x": 420,
+          "y": 580
+        },
+        {
+          "x": 280,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 Duke",
+      "color": "#0A1172",
+      "points": [
+        {
+          "x": 850,
+          "y": 420
+        },
+        {
+          "x": 850,
+          "y": 460
+        },
+        {
+          "x": 730,
+          "y": 580
+        },
+        {
+          "x": 730,
+          "y": 730
+        },
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 990,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "13 South Burdick",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 850,
+          "y": 420
+        },
+        {
+          "x": 920,
+          "y": 490
+        },
+        {
+          "x": 920,
+          "y": 650
+        },
+        {
+          "x": 850,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "14 West Main",
+      "color": "#640000",
+      "points": [
+        {
+          "x": 850,
+          "y": 420
+        },
+        {
+          "x": 220,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "16 Lovell",
+      "color": "#787878",
+      "points": [
+        {
+          "x": 850,
+          "y": 420
+        },
+        {
+          "x": 790,
+          "y": 480
+        },
+        {
+          "x": 300,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "kalamazoo-transit-center",
+      "name": "Kalamazoo Transit Center",
+      "x": 850,
+      "y": 420,
+      "lines": ["1", "2", "9", "11", "12", "13", "14", "16"],
+      "label": {
+        "x": 800,
+        "y": 392,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "maple-hill-mall",
+      "name": "Maple Hill Mall",
+      "x": 420,
+      "y": 420,
+      "lines": ["14"],
+      "label": {
+        "x": 420,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ninth-west-main",
+      "name": "9th St & W Main",
+      "x": 220,
+      "y": 420,
+      "lines": ["14"],
+      "label": {
+        "x": 220,
+        "y": 388,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wilber",
+      "name": "Business Ct & Wilber",
+      "x": 580,
+      "y": 480,
+      "lines": ["16"],
+      "label": {
+        "x": 580,
+        "y": 458,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fifty-eight-west",
+      "name": "58 West",
+      "x": 300,
+      "y": 480,
+      "lines": ["16"],
+      "label": {
+        "x": 276,
+        "y": 486,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stadium-howard",
+      "name": "Stadium & Howard",
+      "x": 660,
+      "y": 580,
+      "lines": ["11"],
+      "label": {
+        "x": 660,
+        "y": 615,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stadium-ninth",
+      "name": "9th & Stadium",
+      "x": 380,
+      "y": 620,
+      "lines": ["11"],
+      "label": {
+        "x": 356,
+        "y": 614,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kvcc",
+      "name": "KVCC",
+      "x": 280,
+      "y": 720,
+      "lines": ["11"],
+      "label": {
+        "x": 256,
+        "y": 742,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "westnedge-kilgore",
+      "name": "Westnedge & Kilgore",
+      "x": 850,
+      "y": 720,
+      "lines": ["1", "13"],
+      "label": {
+        "x": 874,
+        "y": 708,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crossroads-mall",
+      "name": "Crossroads Mall",
+      "x": 850,
+      "y": 880,
+      "lines": ["1"],
+      "label": {
+        "x": 874,
+        "y": 886,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "duke-whites",
+      "name": "Duke & Whites",
+      "x": 730,
+      "y": 660,
+      "lines": ["12"],
+      "label": {
+        "x": 706,
+        "y": 666,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "airport-portage",
+      "name": "Airport Rd & Portage",
+      "x": 990,
+      "y": 760,
+      "lines": ["12"],
+      "label": {
+        "x": 990,
+        "y": 796,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "burdick-alcott",
+      "name": "Burdick & Alcott",
+      "x": 920,
+      "y": 620,
+      "lines": ["13"],
+      "label": {
+        "x": 942,
+        "y": 626,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "portage-banbury",
+      "name": "Portage & Banbury",
+      "x": 1100,
+      "y": 720,
+      "lines": ["2"],
+      "label": {
+        "x": 1124,
+        "y": 726,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meredith",
+      "name": "E Milham & Meredith",
+      "x": 1100,
+      "y": 860,
+      "lines": ["2"],
+      "label": {
+        "x": 1124,
+        "y": 866,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gull-borgess",
+      "name": "Gull Rd & Borgess",
+      "x": 1020,
+      "y": 350,
+      "lines": ["9"],
+      "label": {
+        "x": 1044,
+        "y": 366,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nazareth",
+      "name": "Nazareth Campus",
+      "x": 1080,
+      "y": 290,
+      "lines": ["9"],
+      "label": {
+        "x": 1056,
+        "y": 278,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gull-road-walmart",
+      "name": "Walmart Gull Rd",
+      "x": 1280,
+      "y": 220,
+      "lines": ["9"],
+      "label": {
+        "x": 1280,
+        "y": 188,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["kalamazoo-transit-center", "westnedge-kilgore", "crossroads-mall"],
+    "2": ["kalamazoo-transit-center", "portage-banbury", "meredith"],
+    "9": ["kalamazoo-transit-center", "gull-borgess", "nazareth", "gull-road-walmart"],
+    "11": ["kalamazoo-transit-center", "stadium-howard", "stadium-ninth", "kvcc"],
+    "12": ["kalamazoo-transit-center", "duke-whites", "airport-portage"],
+    "13": ["kalamazoo-transit-center", "burdick-alcott", "westnedge-kilgore"],
+    "14": ["kalamazoo-transit-center", "maple-hill-mall", "ninth-west-main"],
+    "16": ["kalamazoo-transit-center", "wilber", "fifty-eight-west"]
+  },
+  "stationAliases": {
+    "id:1004": "kalamazoo-transit-center",
+    "id:1011": "kalamazoo-transit-center",
+    "id:782": "maple-hill-mall",
+    "id:1223": "ninth-west-main",
+    "id:97": "wilber",
+    "id:635": "fifty-eight-west",
+    "id:470": "stadium-howard",
+    "id:441": "stadium-ninth",
+    "id:451": "kvcc",
+    "id:21": "westnedge-kilgore",
+    "id:22": "westnedge-kilgore",
+    "id:30": "crossroads-mall",
+    "id:483": "duke-whites",
+    "id:497": "airport-portage",
+    "id:1124": "burdick-alcott",
+    "id:554": "burdick-alcott",
+    "id:1218": "portage-banbury",
+    "id:81": "portage-banbury",
+    "id:784": "meredith",
+    "id:699": "meredith",
+    "id:373": "gull-borgess",
+    "id:350": "nazareth",
+    "id:364": "nazareth",
+    "id:1012": "gull-road-walmart"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 882,
+      "y": 800,
+      "color": "#018200",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1132,
+      "y": 790,
+      "color": "#C9A800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 1200,
+      "y": 252,
+      "color": "#1E9FAD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 500,
+      "y": 612,
+      "color": "#3DA63C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 800,
+      "y": 792,
+      "color": "#0A1172",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 952,
+      "y": 520,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 310,
+      "y": 388,
+      "color": "#640000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 420,
+      "y": 512,
+      "color": "#787878",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1420,
+      "minY": 120,
+      "maxY": 980
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -85.683,
+    "refLonEast": -85.51,
+    "refXWest": 220,
+    "refXEast": 1280,
+    "refLatNorth": 42.331,
+    "refLatSouth": 42.223,
+    "refYNorth": 220,
+    "refYSouth": 880
+  },
+  "stationIndex": [
+    {
+      "id": "635",
+      "schematicId": "fifty-eight-west",
+      "name": "58 West",
+      "lat": 42.2813034058,
+      "lon": -85.662788,
+      "lines": ["16"],
+      "platformIds": ["635"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "441",
+      "schematicId": "stadium-ninth",
+      "name": "9th & Stadium",
+      "lat": 42.2586555481,
+      "lon": -85.677612,
+      "lines": ["11"],
+      "platformIds": ["441"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "1223",
+      "schematicId": "ninth-west-main",
+      "name": "9th St & W Main",
+      "lat": 42.292964,
+      "lon": -85.682993,
+      "lines": ["14"],
+      "platformIds": ["1223"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "497",
+      "schematicId": "airport-portage",
+      "name": "Airport Rd & Portage",
+      "lat": 42.240373,
+      "lon": -85.55569,
+      "lines": ["12"],
+      "platformIds": ["497"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "burdick-alcott",
+      "schematicId": "burdick-alcott",
+      "name": "Burdick & Alcott",
+      "lat": 42.2702398939,
+      "lon": -85.579837,
+      "lines": ["13"],
+      "platformIds": ["1124", "554"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "97",
+      "schematicId": "wilber",
+      "name": "Business Ct & Wilber",
+      "lat": 42.2841339111,
+      "lon": -85.61731,
+      "lines": ["16"],
+      "platformIds": ["97"],
+      "departureRouteIds": ["16", "3"]
+    },
+    {
+      "id": "30",
+      "schematicId": "crossroads-mall",
+      "name": "Crossroads Mall",
+      "lat": 42.2226638794,
+      "lon": -85.594505,
+      "lines": ["1"],
+      "platformIds": ["30"],
+      "departureRouteIds": ["1", "26", "27"]
+    },
+    {
+      "id": "duke-whites",
+      "schematicId": "duke-whites",
+      "name": "Duke & Whites",
+      "lat": 42.2598174734,
+      "lon": -85.594588,
+      "lines": ["12"],
+      "platformIds": ["483", "506"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "meredith",
+      "schematicId": "meredith",
+      "name": "E Milham & Meredith",
+      "lat": 42.230327,
+      "lon": -85.536417,
+      "lines": ["2"],
+      "platformIds": ["699", "784"],
+      "departureRouteIds": ["2", "27"]
+    },
+    {
+      "id": "373",
+      "schematicId": "gull-borgess",
+      "name": "Gull Rd & Borgess",
+      "lat": 42.3060302734,
+      "lon": -85.560806,
+      "lines": ["9"],
+      "platformIds": ["373"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "kalamazoo-transit-center",
+      "schematicId": "kalamazoo-transit-center",
+      "name": "Kalamazoo Transit Center",
+      "lat": 42.295032,
+      "lon": -85.584228,
+      "lines": ["1", "11", "12", "13", "14", "16", "2", "9"],
+      "platformIds": ["1004", "1011"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "2",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "451",
+      "schematicId": "kvcc",
+      "name": "KVCC",
+      "lat": 42.2269248962,
+      "lon": -85.681808,
+      "lines": ["11"],
+      "platformIds": ["451"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "782",
+      "schematicId": "maple-hill-mall",
+      "name": "Maple Hill Mall",
+      "lat": 42.2983398438,
+      "lon": -85.649162,
+      "lines": ["14"],
+      "platformIds": ["782"],
+      "departureRouteIds": ["14", "3", "7"]
+    },
+    {
+      "id": "nazareth",
+      "schematicId": "nazareth",
+      "name": "Nazareth Campus",
+      "lat": 42.3179931641,
+      "lon": -85.540535,
+      "lines": ["9"],
+      "platformIds": ["350", "364"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "portage-banbury",
+      "schematicId": "portage-banbury",
+      "name": "Portage & Banbury",
+      "lat": 42.2510767245,
+      "lon": -85.560378,
+      "lines": ["2"],
+      "platformIds": ["1218", "81"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "stadium-howard",
+      "schematicId": "stadium-howard",
+      "name": "Stadium & Howard",
+      "lat": 42.27596254,
+      "lon": -85.614851,
+      "lines": ["11"],
+      "platformIds": ["433", "470"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "1012",
+      "schematicId": "gull-road-walmart",
+      "name": "Walmart Gull Rd",
+      "lat": 42.3312606812,
+      "lon": -85.510468,
+      "lines": ["9"],
+      "platformIds": ["1012"],
+      "departureRouteIds": ["5", "6", "9"]
+    },
+    {
+      "id": "westnedge-kilgore",
+      "schematicId": "westnedge-kilgore",
+      "name": "Westnedge & Kilgore",
+      "lat": 42.2475967407,
+      "lon": -85.589745,
+      "lines": ["1", "13"],
+      "platformIds": ["21", "22"],
+      "departureRouteIds": ["1", "13"]
+    }
+  ]
+}
