@@ -5108,7 +5108,8 @@
         ]
       }
     ]
-  },  {
+  },
+  {
     "id": "flixbus-us-vermont-translines-albany",
     "endpoints": [
       {
@@ -5398,6 +5399,66 @@
         "agencyId": "yamhill-county-transit",
         "stationName": "Spirit Mountain Casino",
         "stationId": "spirit-mountain-casino"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-valley-metro-roanoke-roanoke",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Roanoke",
+        "feedStopIds": [
+          "RNK"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-roanoke",
+        "stationName": "Roanoke Campbell Court",
+        "feedStopIds": [
+          "4227226",
+          "4227227",
+          "4402969",
+          "4420546",
+          "5696075",
+          "5696078",
+          "5696410",
+          "7631928"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-valley-metro-roanoke-hollinsrdorangeave",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Roanoke (Circle K)",
+        "feedStopIds": [
+          "9b6c25b7-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-roanoke",
+        "stationName": "Hollins Rd & Orange Ave",
+        "stationId": "hollins-orange"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-valley-metro-roanoke-roanoke",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Roanoke Bus Stop",
+        "feedStopIds": [
+          "7c194093-3b58-4d4b-a65b-13691cd30bb9"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-roanoke",
+        "stationName": "3rd Street Station",
+        "stationId": "third-street-station"
       }
     ]
   }

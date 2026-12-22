@@ -1,0 +1,988 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "11-16",
+      "name": "11/16 Valley View Mall",
+      "color": "#37832E",
+      "points": [
+        {
+          "x": 750,
+          "y": 520
+        },
+        {
+          "x": 750,
+          "y": 380
+        },
+        {
+          "x": 690,
+          "y": 320
+        },
+        {
+          "x": 690,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "25-26",
+      "name": "25/26 Airport",
+      "color": "#E24120",
+      "points": [
+        {
+          "x": 750,
+          "y": 520
+        },
+        {
+          "x": 810,
+          "y": 460
+        },
+        {
+          "x": 810,
+          "y": 240
+        },
+        {
+          "x": 720,
+          "y": 150
+        },
+        {
+          "x": 560,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "31-32",
+      "name": "31/32 Blue Hills",
+      "color": "#363D8F",
+      "points": [
+        {
+          "x": 750,
+          "y": 520
+        },
+        {
+          "x": 890,
+          "y": 520
+        },
+        {
+          "x": 1150,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "35-36",
+      "name": "35/36 Vinton",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 750,
+          "y": 520
+        },
+        {
+          "x": 890,
+          "y": 520
+        },
+        {
+          "x": 970,
+          "y": 600
+        },
+        {
+          "x": 1190,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "41-42",
+      "name": "41/42 Southeast Roanoke",
+      "color": "#97464A",
+      "points": [
+        {
+          "x": 750,
+          "y": 520
+        },
+        {
+          "x": 820,
+          "y": 590
+        },
+        {
+          "x": 940,
+          "y": 710
+        },
+        {
+          "x": 940,
+          "y": 850
+        }
+      ]
+    },
+    {
+      "id": "55-56",
+      "name": "55/56 Tanglewood Mall",
+      "color": "#C98A00",
+      "points": [
+        {
+          "x": 750,
+          "y": 520
+        },
+        {
+          "x": 750,
+          "y": 680
+        },
+        {
+          "x": 640,
+          "y": 790
+        },
+        {
+          "x": 640,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "71-72",
+      "name": "71/72 Lewis Gale Medical Center",
+      "color": "#6B6B6B",
+      "points": [
+        {
+          "x": 750,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 360,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "91-92",
+      "name": "91/92 Salem",
+      "color": "#9A8F00",
+      "points": [
+        {
+          "x": 750,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 500,
+          "y": 380
+        },
+        {
+          "x": 220,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "SWB",
+      "name": "Smart Way Commuter",
+      "color": "#3D7DC3",
+      "points": [
+        {
+          "x": 750,
+          "y": 520
+        },
+        {
+          "x": 750,
+          "y": 380
+        },
+        {
+          "x": 810,
+          "y": 320
+        },
+        {
+          "x": 810,
+          "y": 240
+        },
+        {
+          "x": 720,
+          "y": 150
+        },
+        {
+          "x": 400,
+          "y": 150
+        },
+        {
+          "x": 400,
+          "y": 300
+        },
+        {
+          "x": 180,
+          "y": 520
+        },
+        {
+          "x": 180,
+          "y": 800
+        },
+        {
+          "x": 300,
+          "y": 920
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "third-street-station",
+      "name": "3rd Street Station",
+      "x": 750,
+      "y": 520,
+      "lines": ["11-16", "25-26", "31-32", "35-36", "41-42", "55-56", "71-72", "91-92", "SWB"],
+      "label": {
+        "x": 778,
+        "y": 554,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "valley-view-ring-road",
+      "name": "Valley View Ring Road (LewisGale Clinic)",
+      "x": 690,
+      "y": 200,
+      "lines": ["11-16"],
+      "label": {
+        "x": 666,
+        "y": 206,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-valley-view",
+      "name": "Walmart Valley View",
+      "x": 690,
+      "y": 280,
+      "lines": ["11-16"],
+      "label": {
+        "x": 666,
+        "y": 286,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gainsboro-patton",
+      "name": "Gainsboro Rd & Patton Ave",
+      "x": 750,
+      "y": 430,
+      "lines": ["11-16"],
+      "label": {
+        "x": 728,
+        "y": 436,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Roanoke-Blacksburg Regional Airport",
+      "x": 720,
+      "y": 150,
+      "lines": ["25-26", "SWB"],
+      "label": {
+        "x": 720,
+        "y": 124,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "towne-square",
+      "name": "Towne Square",
+      "x": 560,
+      "y": 150,
+      "lines": ["25-26"],
+      "label": {
+        "x": 560,
+        "y": 192,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hollins-orange",
+      "name": "Hollins Rd & Orange Ave",
+      "x": 810,
+      "y": 340,
+      "lines": ["25-26"],
+      "label": {
+        "x": 834,
+        "y": 346,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "blue-hills",
+      "name": "Blue Hills Dr (Amazon)",
+      "x": 1150,
+      "y": 260,
+      "lines": ["31-32"],
+      "label": {
+        "x": 1150,
+        "y": 234,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "orange-24th",
+      "name": "Orange Ave & 24th St",
+      "x": 1020,
+      "y": 390,
+      "lines": ["31-32"],
+      "label": {
+        "x": 1044,
+        "y": 398,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clearview-manor",
+      "name": "Clearview Manor (Vinton)",
+      "x": 1190,
+      "y": 600,
+      "lines": ["35-36"],
+      "label": {
+        "x": 1190,
+        "y": 574,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "river-park-center",
+      "name": "River Park Center",
+      "x": 1080,
+      "y": 600,
+      "lines": ["35-36"],
+      "label": {
+        "x": 1080,
+        "y": 642,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "garden-city-ray",
+      "name": "Garden City Blvd & Ray St",
+      "x": 940,
+      "y": 850,
+      "lines": ["41-42"],
+      "label": {
+        "x": 966,
+        "y": 856,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ninth-montrose",
+      "name": "9th St & Montrose Ave",
+      "x": 940,
+      "y": 730,
+      "lines": ["41-42"],
+      "label": {
+        "x": 966,
+        "y": 736,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "towers-shopping-center",
+      "name": "Towers Shopping Center",
+      "x": 695,
+      "y": 735,
+      "lines": ["55-56"],
+      "label": {
+        "x": 669,
+        "y": 735,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "vwcc",
+      "name": "Virginia Western Community College",
+      "x": 640,
+      "y": 840,
+      "lines": ["55-56"],
+      "label": {
+        "x": 616,
+        "y": 846,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tanglewood-mall",
+      "name": "Tanglewood Mall",
+      "x": 640,
+      "y": 940,
+      "lines": ["55-56"],
+      "label": {
+        "x": 616,
+        "y": 946,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "memorial-grandin",
+      "name": "Memorial Ave & Oxford Ave",
+      "x": 560,
+      "y": 600,
+      "lines": ["71-72"],
+      "label": {
+        "x": 560,
+        "y": 642,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lewisgale",
+      "name": "Lewis Gale Medical Center",
+      "x": 360,
+      "y": 600,
+      "lines": ["71-72"],
+      "label": {
+        "x": 360,
+        "y": 642,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lafayette-goodwill",
+      "name": "Melrose Ave & Lafayette Blvd",
+      "x": 570,
+      "y": 450,
+      "lines": ["91-92"],
+      "label": {
+        "x": 546,
+        "y": 458,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lakeside-plaza",
+      "name": "Lakeside Plaza",
+      "x": 400,
+      "y": 380,
+      "lines": ["91-92"],
+      "label": {
+        "x": 400,
+        "y": 356,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "salem-college",
+      "name": "Salem",
+      "x": 220,
+      "y": 380,
+      "lines": ["91-92"],
+      "label": {
+        "x": 220,
+        "y": 422,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "exit-140",
+      "name": "Exit 140 Park and Ride",
+      "x": 225,
+      "y": 475,
+      "lines": ["SWB"],
+      "label": {
+        "x": 249,
+        "y": 489,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "exit-118",
+      "name": "Exit 118 Park and Ride",
+      "x": 180,
+      "y": 700,
+      "lines": ["SWB"],
+      "label": {
+        "x": 206,
+        "y": 706,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "blacksburg-perry",
+      "name": "Perry Street (Blacksburg)",
+      "x": 300,
+      "y": 920,
+      "lines": ["SWB"],
+      "label": {
+        "x": 300,
+        "y": 962,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "11-16": [
+      "third-street-station",
+      "gainsboro-patton",
+      "walmart-valley-view",
+      "valley-view-ring-road"
+    ],
+    "25-26": ["third-street-station", "hollins-orange", "airport", "towne-square"],
+    "31-32": ["third-street-station", "orange-24th", "blue-hills"],
+    "35-36": ["third-street-station", "river-park-center", "clearview-manor"],
+    "41-42": ["third-street-station", "ninth-montrose", "garden-city-ray"],
+    "55-56": ["third-street-station", "towers-shopping-center", "vwcc", "tanglewood-mall"],
+    "71-72": ["third-street-station", "memorial-grandin", "lewisgale"],
+    "91-92": ["third-street-station", "lafayette-goodwill", "lakeside-plaza", "salem-college"],
+    "SWB": ["third-street-station", "airport", "exit-140", "exit-118", "blacksburg-perry"]
+  },
+  "stationAliases": {
+    "id:7667183": "third-street-station",
+    "id:8681302": "third-street-station",
+    "id:8706243": "third-street-station",
+    "id:8706707": "third-street-station",
+    "id:8706988": "third-street-station",
+    "id:8707141": "third-street-station",
+    "id:8707422": "third-street-station",
+    "id:8707874": "third-street-station",
+    "id:8708298": "third-street-station",
+    "id:8708666": "third-street-station",
+    "id:8708992": "third-street-station",
+    "id:8710893": "third-street-station",
+    "id:8713499": "third-street-station",
+    "id:8713818": "third-street-station",
+    "id:8714447": "third-street-station",
+    "id:8715019": "third-street-station",
+    "id:8717188": "third-street-station",
+    "id:5696501": "valley-view-ring-road",
+    "id:12471180": "walmart-valley-view",
+    "id:5696077": "gainsboro-patton",
+    "id:5696080": "gainsboro-patton",
+    "id:5696399": "airport",
+    "id:4238977": "airport",
+    "id:5696494": "towne-square",
+    "id:5696171": "hollins-orange",
+    "id:10361629": "blue-hills",
+    "id:5696358": "orange-24th",
+    "id:5695935": "clearview-manor",
+    "id:5695912": "river-park-center",
+    "id:5696093": "garden-city-ray",
+    "id:5695826": "ninth-montrose",
+    "id:5695953": "towers-shopping-center",
+    "id:5695954": "vwcc",
+    "id:5695943": "vwcc",
+    "id:5696477": "tanglewood-mall",
+    "id:5696480": "tanglewood-mall",
+    "id:5696321": "memorial-grandin",
+    "id:5696230": "lewisgale",
+    "id:5696305": "lafayette-goodwill",
+    "id:5696001": "lakeside-plaza",
+    "id:5695937": "salem-college",
+    "id:11047288": "salem-college",
+    "id:5695843": "salem-college",
+    "id:4239395": "exit-140",
+    "id:4239462": "exit-118",
+    "id:9718538": "blacksburg-perry"
+  },
+  "badges": [
+    {
+      "line": "11-16",
+      "num": "11/16",
+      "x": 714,
+      "y": 240,
+      "color": "#37832E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "25-26",
+      "num": "25/26",
+      "x": 850,
+      "y": 190,
+      "color": "#E24120",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31-32",
+      "num": "31/32",
+      "x": 1090,
+      "y": 286,
+      "color": "#363D8F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "35-36",
+      "num": "35/36",
+      "x": 1140,
+      "y": 626,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "41-42",
+      "num": "41/42",
+      "x": 910,
+      "y": 800,
+      "color": "#97464A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "55-56",
+      "num": "55/56",
+      "x": 674,
+      "y": 890,
+      "color": "#C98A00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "71-72",
+      "num": "71/72",
+      "x": 440,
+      "y": 574,
+      "color": "#6B6B6B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "91-92",
+      "num": "91/92",
+      "x": 300,
+      "y": 354,
+      "color": "#9A8F00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SWB",
+      "num": "SWB",
+      "x": 146,
+      "y": 610,
+      "color": "#3D7DC3",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1320,
+      "minY": 80,
+      "maxY": 990
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.425,
+    "refLonEast": -79.882,
+    "refXWest": 180,
+    "refXEast": 1190,
+    "refLatNorth": 37.324,
+    "refLatSouth": 37.133,
+    "refYNorth": 150,
+    "refYSouth": 940
+  },
+  "stationIndex": [
+    {
+      "id": "third-street-station",
+      "schematicId": "third-street-station",
+      "name": "3rd Street Station",
+      "lat": 37.272268,
+      "lon": -79.945623,
+      "lines": ["11-16", "25-26", "31-32", "35-36", "41-42", "55-56", "71-72", "91-92", "SWB"],
+      "platformIds": [
+        "7667183",
+        "8681302",
+        "8706243",
+        "8706707",
+        "8706988",
+        "8707141",
+        "8707422",
+        "8707874",
+        "8708298",
+        "8708666",
+        "8708992",
+        "8710893",
+        "8713499",
+        "8713818",
+        "8714447",
+        "8715019",
+        "8717188"
+      ],
+      "departureRouteIds": [
+        "3894",
+        "3913",
+        "4724",
+        "4780",
+        "4781",
+        "4782",
+        "4783",
+        "4787",
+        "4789",
+        "4790",
+        "4791",
+        "4792",
+        "4793",
+        "4803",
+        "4804",
+        "4805",
+        "4806",
+        "4807",
+        "4808",
+        "4809",
+        "4810",
+        "4811",
+        "4816",
+        "4817",
+        "4818",
+        "4832",
+        "4833",
+        "4834",
+        "4835",
+        "4836",
+        "4837",
+        "4838"
+      ]
+    },
+    {
+      "id": "5695826",
+      "schematicId": "ninth-montrose",
+      "name": "9th St & Montrose Ave",
+      "lat": 37.264895,
+      "lon": -79.92724,
+      "lines": ["41-42"],
+      "platformIds": ["5695826"],
+      "departureRouteIds": ["4834"]
+    },
+    {
+      "id": "10361629",
+      "schematicId": "blue-hills",
+      "name": "Blue Hills Dr (Amazon)",
+      "lat": 37.30279,
+      "lon": -79.909565,
+      "lines": ["31-32"],
+      "platformIds": ["10361629"],
+      "departureRouteIds": ["4793"]
+    },
+    {
+      "id": "5695935",
+      "schematicId": "clearview-manor",
+      "name": "Clearview Manor (Vinton)",
+      "lat": 37.270151,
+      "lon": -79.88765,
+      "lines": ["35-36"],
+      "platformIds": ["5695935"],
+      "departureRouteIds": ["4832", "4833"]
+    },
+    {
+      "id": "4239462",
+      "schematicId": "exit-118",
+      "name": "Exit 118 Park and Ride",
+      "lat": 37.133394,
+      "lon": -80.371633,
+      "lines": ["SWB"],
+      "platformIds": ["4239462"],
+      "departureRouteIds": ["3913", "4037"]
+    },
+    {
+      "id": "4239395",
+      "schematicId": "exit-140",
+      "name": "Exit 140 Park and Ride",
+      "lat": 37.316316,
+      "lon": -80.055211,
+      "lines": ["SWB"],
+      "platformIds": ["4239395"],
+      "departureRouteIds": ["3913"]
+    },
+    {
+      "id": "gainsboro-patton",
+      "schematicId": "gainsboro-patton",
+      "name": "Gainsboro Rd & Patton Ave",
+      "lat": 37.276897,
+      "lon": -79.94163,
+      "lines": ["11-16"],
+      "platformIds": ["5696077", "5696080"],
+      "departureRouteIds": ["4781", "4783", "4787", "4816"]
+    },
+    {
+      "id": "5696093",
+      "schematicId": "garden-city-ray",
+      "name": "Garden City Blvd & Ray St",
+      "lat": 37.232165,
+      "lon": -79.928649,
+      "lines": ["41-42"],
+      "platformIds": ["5696093"],
+      "departureRouteIds": ["4834"]
+    },
+    {
+      "id": "5696171",
+      "schematicId": "hollins-orange",
+      "name": "Hollins Rd & Orange Ave",
+      "lat": 37.283355,
+      "lon": -79.924704,
+      "lines": ["25-26"],
+      "platformIds": ["5696171"],
+      "departureRouteIds": ["4791"]
+    },
+    {
+      "id": "5696001",
+      "schematicId": "lakeside-plaza",
+      "name": "Lakeside Plaza",
+      "lat": 37.297868,
+      "lon": -80.029532,
+      "lines": ["91-92"],
+      "platformIds": ["5696001"],
+      "departureRouteIds": ["4817"]
+    },
+    {
+      "id": "5696230",
+      "schematicId": "lewisgale",
+      "name": "Lewis Gale Medical Center",
+      "lat": 37.263075,
+      "lon": -80.029423,
+      "lines": ["71-72"],
+      "platformIds": ["5696230"],
+      "departureRouteIds": ["4808", "4809", "4818"]
+    },
+    {
+      "id": "5696305",
+      "schematicId": "lafayette-goodwill",
+      "name": "Melrose Ave & Lafayette Blvd",
+      "lat": 37.287849,
+      "lon": -79.977528,
+      "lines": ["91-92"],
+      "platformIds": ["5696305"],
+      "departureRouteIds": ["4817"]
+    },
+    {
+      "id": "5696321",
+      "schematicId": "memorial-grandin",
+      "name": "Memorial Ave & Oxford Ave",
+      "lat": 37.26676,
+      "lon": -79.972112,
+      "lines": ["71-72"],
+      "platformIds": ["5696321"],
+      "departureRouteIds": ["4808"]
+    },
+    {
+      "id": "5696358",
+      "schematicId": "orange-24th",
+      "name": "Orange Ave & 24th St",
+      "lat": 37.292675,
+      "lon": -79.905863,
+      "lines": ["31-32"],
+      "platformIds": ["5696358"],
+      "departureRouteIds": ["4793"]
+    },
+    {
+      "id": "9718538",
+      "schematicId": "blacksburg-perry",
+      "name": "Perry Street (Blacksburg)",
+      "lat": 37.232026,
+      "lon": -80.424586,
+      "lines": ["SWB"],
+      "platformIds": ["9718538"],
+      "departureRouteIds": ["3913", "4037"]
+    },
+    {
+      "id": "5695912",
+      "schematicId": "river-park-center",
+      "name": "River Park Center",
+      "lat": 37.275868,
+      "lon": -79.882507,
+      "lines": ["35-36"],
+      "platformIds": ["5695912"],
+      "departureRouteIds": ["4832"]
+    },
+    {
+      "id": "airport",
+      "schematicId": "airport",
+      "name": "Roanoke-Blacksburg Regional Airport",
+      "lat": 37.320702,
+      "lon": -79.96927,
+      "lines": ["25-26", "SWB"],
+      "platformIds": ["4238977", "5696399"],
+      "departureRouteIds": ["3913", "4791", "4792"]
+    },
+    {
+      "id": "salem-college",
+      "schematicId": "salem-college",
+      "name": "Salem",
+      "lat": 37.283428,
+      "lon": -80.05199,
+      "lines": ["91-92"],
+      "platformIds": ["11047288", "5695843", "5695937"],
+      "departureRouteIds": ["4817", "4818"]
+    },
+    {
+      "id": "tanglewood-mall",
+      "schematicId": "tanglewood-mall",
+      "name": "Tanglewood Mall",
+      "lat": 37.232593,
+      "lon": -79.977558,
+      "lines": ["55-56"],
+      "platformIds": ["5696477", "5696480"],
+      "departureRouteIds": ["4803", "4836", "4837", "4838"]
+    },
+    {
+      "id": "5695953",
+      "schematicId": "towers-shopping-center",
+      "name": "Towers Shopping Center",
+      "lat": 37.254839,
+      "lon": -79.956077,
+      "lines": ["55-56"],
+      "platformIds": ["5695953"],
+      "departureRouteIds": ["4837"]
+    },
+    {
+      "id": "5696494",
+      "schematicId": "towne-square",
+      "name": "Towne Square",
+      "lat": 37.318477,
+      "lon": -79.964446,
+      "lines": ["25-26"],
+      "platformIds": ["5696494"],
+      "departureRouteIds": ["4791"]
+    },
+    {
+      "id": "5696501",
+      "schematicId": "valley-view-ring-road",
+      "name": "Valley View Ring Road (LewisGale Clinic)",
+      "lat": 37.304518,
+      "lon": -79.967121,
+      "lines": ["11-16"],
+      "platformIds": ["5696501"],
+      "departureRouteIds": ["4782", "4783"]
+    },
+    {
+      "id": "vwcc",
+      "schematicId": "vwcc",
+      "name": "Virginia Western Community College",
+      "lat": 37.246855,
+      "lon": -79.971412,
+      "lines": ["55-56"],
+      "platformIds": ["5695943", "5695954"],
+      "departureRouteIds": ["4837", "4838"]
+    },
+    {
+      "id": "12471180",
+      "schematicId": "walmart-valley-view",
+      "name": "Walmart Valley View",
+      "lat": 37.301437,
+      "lon": -79.95898,
+      "lines": ["11-16"],
+      "platformIds": ["12471180"],
+      "departureRouteIds": ["4782", "4787"]
+    }
+  ]
+}
