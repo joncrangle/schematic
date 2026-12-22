@@ -827,6 +827,21 @@
         "bytes": 15364
       }
     },
+    "goraleigh": {
+      "sourceHash": "757823beeeff2e71f93d55ef9d1eb21956448b8ad31a49b81f3ffc045d6a2870",
+      "generation": "5e810658c1f816577c422d075e3f15a79d01afcbfaff795b631476f474758d56",
+      "trips": {
+        "0": {
+          "hash": "1acd6538a5acd5142ae6a772d0bc76688079c4e8ef2ecce6fa5786e4425ce3c9",
+          "bytes": 42922
+        },
+        "1": {
+          "hash": "0951b36c0b5e225c19972e8e382d2c4a4545ca52995fb3d0267124bd26dee254",
+          "bytes": 42585
+        }
+      },
+      "tripBuckets": 2
+    },
     "gova": {
       "sourceHash": "e08d4030cec6dcda87b9903d1034694e8403e130b7a5fdf45cfbd8812227c631",
       "generation": "2d4a0417c3b0de0bd2a86079d10ff81d9d6fd4f055d91a9edd34ccc8b77196d3",

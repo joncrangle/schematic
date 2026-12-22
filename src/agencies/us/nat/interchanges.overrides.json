@@ -12,9 +12,37 @@
     "lafayette-transit",
     "greensboro-transit",
     "winston-salem-transit",
-    "godurham"
+    "godurham",
+    "goraleigh"
   ],
   "hubs": [
+    {
+      "id": "amtrak-goraleigh-raleigh-union-station",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Raleigh Union Station", "feedStopIds": ["RGH"] },
+        {
+          "agencyId": "goraleigh",
+          "stationId": "raleigh-union-station",
+          "stationName": "Raleigh Union Station"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-goraleigh-raleigh-bus-station",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Raleigh Bus Station",
+          "feedStopIds": ["87fd595f-2ec6-445c-a082-3dd133643d82"]
+        },
+        {
+          "agencyId": "goraleigh",
+          "stationId": "capital-crabtree",
+          "stationName": "Capital Blvd & Crabtree Blvd"
+        }
+      ],
+      "badgeOffsets": { "goraleigh": { "dx": -54, "dy": -16 } }
+    },
     {
       "id": "amtrak-flixbus-us-godurham-durham-station",
       "endpoints": [

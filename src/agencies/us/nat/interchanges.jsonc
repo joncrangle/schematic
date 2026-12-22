@@ -1466,6 +1466,26 @@
     ]
   },
   {
+    "id": "amtrak-goraleigh-raleigh-union-station",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Raleigh Union Station",
+        "feedStopIds": [
+          "RGH"
+        ]
+      },
+      {
+        "agencyId": "goraleigh",
+        "stationName": "Raleigh Union Station",
+        "stationId": "raleigh-union-station",
+        "feedStopIds": [
+          "909"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-grtc-richmondva",
     "endpoints": [
       {
@@ -2514,6 +2534,51 @@
         ]
       }
     ]
+  },
+  {
+    "id": "flixbus-us-goraleigh-raleigh",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Raleigh",
+        "stationId": "raleigh"
+      },
+      {
+        "agencyId": "goraleigh",
+        "stationName": "Capital Blvd at Crabtree Blvd (NB)",
+        "feedStopIds": [
+          "131"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-goraleigh-raleigh-bus-station",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Raleigh Bus Station",
+        "stationId": "raleigh",
+        "feedStopIds": [
+          "87fd595f-2ec6-445c-a082-3dd133643d82"
+        ]
+      },
+      {
+        "agencyId": "goraleigh",
+        "stationName": "Capital Blvd & Crabtree Blvd",
+        "stationId": "capital-crabtree"
+      }
+    ],
+    "badgeOffsets": {
+      "flixbus-us": {
+        "dx": -72.75,
+        "dy": -28
+      },
+      "goraleigh": {
+        "dx": -54,
+        "dy": -16
+      }
+    }
   },
   {
     "id": "flixbus-us-intercity-transit-olympia-transit-center",
