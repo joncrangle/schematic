@@ -21,7 +21,7 @@ import {
   statedNoServiceDay,
   splitPublishedCancellations,
 } from "~/domain/alerts/publishedImpactPeriod";
-import { splitDatedSentences } from "~/domain/alerts/datedSentences";
+import { datedNotices } from "~/domain/alerts/statedClosures";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
 import {
@@ -75,7 +75,7 @@ export interface InterpretSnapshotOptions {
   readonly equipmentKeywords?: Readonly<Record<string, readonly string[]>>;
   readonly interpretation?: AlertInterpretationConfig;
   readonly manifest?: Pick<AgencyManifest, "alertInterpretation"> &
-    Partial<Pick<AgencyManifest, "locale">>;
+    Partial<Pick<AgencyManifest, "locale" | "name" | "shortName" | "modes">>;
   /** Provider-owned station identity index used to canonicalize feed stop ids. */
   readonly stationIndex?: readonly SchematicStationIndexEntry[];
   /** Optional schematic station names and aliases used for bounded name resolution. */
@@ -329,11 +329,12 @@ function classifyAlert(
 }
 
 function classifyEvidence(
-  alert: GenericAlert,
+  alert: PreparedAlert,
   options: InterpretSnapshotOptions,
   baselineRules: readonly AlertInterpretationRule[],
   rules: readonly AlertInterpretationRule[],
 ): AlertClassification {
+  if (alert.statedClosure) return { kind: "suspension", severity: "severe" };
   const structured = structuredEffect(alert.effect);
 
   if (isStandingNotice(alert, interpretationConfig(options).standingNotices)) {
@@ -755,6 +756,8 @@ interface AlertWording {
 type PreparedAlert = GenericAlert & {
   /** The whole notice, shown to riders where only one of its dated sentences is rated. */
   readonly noticeText?: string;
+  /** A day its notice says has no service at all, which no agency rule may rate lower. */
+  readonly statedClosure?: true;
   readonly mergedWording?: readonly AlertWording[];
   /** A merged copy forbade stop scope; kept apart so deduplication still reads each source mark. */
   readonly stopScopeDenied?: boolean;
@@ -1661,7 +1664,9 @@ export function interpretSnapshot(
     feed.alerts.length === 0 ? [] : stationTextCandidates(options.schematic);
   const config = interpretationConfig(options);
   const datedAlerts = config.datedSentencesTimezone
-    ? feed.alerts.flatMap((alert) => splitDatedSentences(alert, config.datedSentencesTimezone!))
+    ? feed.alerts.flatMap((alert) =>
+        datedNotices(alert, config.datedSentencesTimezone!, options.manifest),
+      )
     : feed.alerts;
   const sourceAlerts = deduplicateDecodedAlerts(
     config.titleDateTimezone
@@ -2391,8 +2396,12 @@ function spatialVariantsCanMerge(
 /** Identity namespace of notices from a source that declares `advisoryBoard`. */
 export const ADVISORY_BOARD_NAMESPACE = "advisory-board";
 
-/** Merging two differing board notices would hide one's push, whatever else they share. */
-function differingBoardNotices(first: GenericAlert, second: GenericAlert): boolean {
+/**
+ * Merging two differing board notices would hide one's push, whatever else they share.
+ * An added closure must leave its own notice's times and wording alone.
+ */
+function mustStayApart(first: PreparedAlert, second: PreparedAlert): boolean {
+  if (first.statedClosure !== second.statedClosure) return true;
   const [one, other] = [first.incidentIdentity, second.incidentIdentity];
   return (
     (one?.namespace === ADVISORY_BOARD_NAMESPACE ||
@@ -2450,7 +2459,7 @@ export function deduplicateDecodedAlerts(
     const existingIndex = seenIds.get(alert.id);
     if (
       existingIndex !== undefined &&
-      !differingBoardNotices(unique[existingIndex]!, alert) &&
+      !mustStayApart(unique[existingIndex]!, alert) &&
       directionScopesCanMerge(unique[existingIndex]!, alert) &&
       alertWindowsCanMerge(unique[existingIndex]!, alert)
     ) {
@@ -2465,7 +2474,7 @@ export function deduplicateDecodedAlerts(
     const identicalIndex = seenSignatures.get(signature);
     if (
       identicalIndex !== undefined &&
-      !differingBoardNotices(unique[identicalIndex]!, alert) &&
+      !mustStayApart(unique[identicalIndex]!, alert) &&
       alertWindowsCanMerge(unique[identicalIndex]!, alert)
     ) {
       unique[identicalIndex] = mergeDecodedAlerts(
@@ -2481,7 +2490,7 @@ export function deduplicateDecodedAlerts(
     const candidateIndexes = semanticCandidates.get(semanticSignature) ?? [];
     const mergeIndex = candidateIndexes.find(
       (index) =>
-        !differingBoardNotices(unique[index]!, alert) &&
+        !mustStayApart(unique[index]!, alert) &&
         !haveDistinctText(unique[index]!, alert) &&
         alertWindowsCanMerge(unique[index]!, alert) &&
         spatialVariantsCanMerge(unique[index]!, alert, referencesOf),
@@ -2568,7 +2577,7 @@ function foldPlaceholderTwins(
     const period = alertPeriodsSignature(periodsForAlert(twin));
     const findText = (scope: GenericAlert): number[] =>
       result.flatMap((candidate, index) =>
-        !differingBoardNotices(candidate, scope) &&
+        !mustStayApart(candidate, scope) &&
         normalizedAlertText(candidate.description) !== "" &&
         (isGenericEffect(candidate.effect) ||
           isGenericEffect(scope.effect) ||

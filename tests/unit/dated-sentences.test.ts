@@ -1,6 +1,6 @@
 import { Effect, Layer, Schema } from "effect";
 import { describe, expect, it } from "vitest";
-import type { AlertInterpretationConfig } from "~/agencies/types";
+import type { AgencyManifest, AlertInterpretationConfig } from "~/agencies/types";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
@@ -134,18 +134,10 @@ describe("a notice that is not plain", () => {
   it.each<[string, Partial<GenericAlert>]>([
     ["has a sentence without a date", { description: `${loss} There is no service today.` }],
     ["states a range", { description: "There will be no service on January 1 - 3, 2027." }],
-    [
-      "says two things about one date",
-      { description: `${loss} Buses will not run on January 1, 2027.` },
-    ],
     ["runs until a date", { description: "There is no service until January 1, 2027." }],
     ["starts from a date", { description: "Starting January 1, 2027, there will be no service." }],
     ["names the wrong weekday", { description: "No service on Monday, January 1, 2027." }],
     ["names an impossible date", { description: "No service on February 30, 2027." }],
-    [
-      "leaves days before service resumes unstated",
-      { description: `${loss} Service resumes January 4, 2027.` },
-    ],
     ["says more in its title", { title: "Route 5 detour and holiday service" }],
     ["states its own effect", { effect: "DETOUR" }],
     ["states its own impact period", { impactPeriods: [{ startsAt: notice.startsAt }] }],
@@ -294,11 +286,9 @@ describe("a holiday notice posted days ahead", () => {
       "There will be no service on Christmas Day, 12/26/26.",
       "There will be no service on Christmas Day, 25/12/26.",
       "There will be no service on Christmas Day Thursday 12/25/26.",
-      "There will be no service on Christmas Day. Call 555.010.5550.",
       "There will be no service on 12/25/26.",
       "There will be no service on Christmas Day, 12/25/26 - 12/27/26.",
       "There will be no service on January 1 and December 25.",
-      "There will be no service on Christmas Day. Service resumes January 2.",
       `${inObservance} There is no service today.`,
     ].map((description): [string, Partial<GenericAlert>] => [description, { description }]),
     ...[
@@ -316,15 +306,10 @@ describe("a holiday notice posted days ahead", () => {
       spanish.replace("25 de", "24 de"),
       spanish.replace("1 de enero", "2 de enero"),
       spanish.replace(" (1 de enero)", ""),
-      "No habrá servicio de autobús el día de Navidad (25 de diciembre).",
       "No habrá servicio de autobús el jueves 25 de diciembre y el 1 de enero.",
       "No habrá servicio de autobús desde el 25 de diciembre hasta el 1 de enero.",
       "No hay servicio hoy.",
     ].map((copy): [string, Partial<GenericAlert>] => [copy, { description: `${twoDays} ${copy}` }]),
-    [
-      "a title naming a loss the text leaves out",
-      { title: twoDayTitle, description: "There will be no service on Christmas Day." },
-    ],
     [
       "a holiday observed on a weekend",
       {
@@ -344,6 +329,217 @@ describe("a holiday notice posted days ahead", () => {
 
     expect(readWith(dated)).toEqual(readWith({}));
     expect(readWith(dated)).toMatchObject([{ id: "holiday", lifecycle: "active" }]);
+  });
+});
+
+describe("a full closure stated in a notice that can't be split", () => {
+  const mixed =
+    "Happy Holidays from Fictional Transit! We are closed only on December 25th and January 1, 2027. December 24 and 31 we run until 7pm and we will not have Nightline Bus Service. See www.example.com for holiday hours of bus service. Be safe and thank you for riding Fictional Transit!";
+  const board: GenericAlert = {
+    id: "board",
+    title: mixed.slice(0, 98),
+    description: mixed,
+    effect: 8,
+    agencyWide: true,
+    stopScoped: false,
+    startsAt: at("2026-12-01T05:00:00Z"),
+    endsAt: at("2027-01-02T05:00:00Z"),
+    updatedAt: at("2026-12-01T05:00:00Z"),
+  };
+  const machine: GenericAlert = {
+    ...board,
+    id: "machine",
+    title: mixed,
+    description: undefined,
+    effect: "UNKNOWN_EFFECT",
+    stopScoped: undefined,
+  };
+  /** Rates closure wording as mild, so only the stated closure itself can read severe. */
+  const mild: AlertInterpretationConfig = {
+    rules: [
+      {
+        priority: 500,
+        match: { textPatterns: ["\\b(closed|service|christmas|december|january)\\b"] },
+        result: { kind: "delay", severity: "degraded" },
+      },
+    ],
+  };
+  const opted = { ...mild, ...dated };
+  const added = (now: string, alerts: readonly GenericAlert[], config = opted) =>
+    snapshotAt(at(now), alerts, config).alerts.filter(({ id }) => id.includes("#date-"));
+  const addedDays = (overrides: Partial<GenericAlert>, config = opted) =>
+    added("2026-12-22T17:00:00Z", [{ ...board, title: "Holiday service", ...overrides }], config)
+      .map(({ startsAt }) => new Date(startsAt).toISOString().slice(0, 10))
+      .sort();
+
+  it.each([
+    ["2026-12-22T17:00:00Z", []],
+    ["2026-12-24T17:00:00Z", []],
+    ["2026-12-25T04:59:59Z", []],
+    ["2026-12-25T05:00:00Z", ["2026-12-25T05:00:00.000Z"]],
+    ["2026-12-26T04:59:59Z", ["2026-12-25T05:00:00.000Z"]],
+    ["2026-12-26T05:00:00Z", []],
+    ["2026-12-31T17:00:00Z", []],
+    ["2027-01-01T17:00:00Z", ["2027-01-01T05:00:00.000Z"]],
+  ])("suspends the network only on each stated day at %s", (now, suspended) => {
+    const { alerts } = snapshotAt(at(now), [board, machine], opted);
+
+    expect(
+      alerts
+        .filter((alert) => alert.lifecycle === "active" && alert.severity === "severe")
+        .map(({ kind, scope, startsAt }) => [kind, scope, new Date(startsAt).toISOString()]),
+    ).toEqual(suspended.map((day) => ["suspension", "network", day]));
+    // Both copies add one closure a day, and read as they would without the setting.
+    const isAdded = ({ id }: { readonly id: string }) => id.includes("#date-");
+    expect(alerts.filter(isAdded)).toHaveLength(2);
+    expect(alerts.filter((alert) => !isAdded(alert))).toEqual(
+      snapshotAt(at(now), [board, machine], mild).alerts,
+    );
+  });
+
+  it("titles the closure with its sentence and shows the whole notice", () => {
+    expect(added("2026-12-22T17:00:00Z", [board, machine])).toMatchObject([
+      {
+        lifecycle: "upcoming",
+        title: "We are closed only on December 25th and January 1, 2027.",
+        description: mixed,
+      },
+      { lifecycle: "upcoming", description: mixed },
+    ]);
+  });
+
+  it("keeps the notice apart from a closure that is its whole wording", () => {
+    const text = "We are closed on December 25.";
+    const bare = { ...board, title: text, description: undefined, effect: "NO_SERVICE" };
+    const now = at("2026-12-22T17:00:00Z");
+
+    const { alerts } = snapshotAt(now, [bare], opted);
+    expect(alerts).toHaveLength(2);
+    expect(alerts[0]).toEqual(snapshotAt(now, [bare], mild).alerts[0]);
+  });
+
+  it("reaches only the notice's routes when it names some", () => {
+    const routes = { ...board, agencyWide: undefined, routeIds: ["7"] };
+
+    expect(added("2026-12-25T17:00:00Z", [routes])).toMatchObject([
+      { scope: "route", affectedRouteIds: ["7"], severity: "severe" },
+      { scope: "route", affectedRouteIds: ["7"] },
+    ]);
+  });
+
+  it.each<[string, string[]]>([
+    ["There will be no service on Friday, December 25. Have a great season.", ["2026-12-25"]],
+    ["We will be closed on Christmas Day. Have a great season.", ["2026-12-25"]],
+    ["We're closed on January 1. Merry Christmas and Happy New Year!", ["2027-01-01"]],
+    ["On December 25, 2026, we will be closed. Call 555-010-5525.", ["2026-12-25"]],
+    ["All routes will not run on December 25. Have a great season.", ["2026-12-25"]],
+    ["No service on December 25. Buses will not run on December 25. Cheers.", ["2026-12-25"]],
+    ["No service on Christmas Day. Service resumes January 2.", ["2026-12-25"]],
+    ["We are closed on December 25. Saturday service runs on December 26.", ["2026-12-25"]],
+  ])("adds each plainly closed day: %s", (description, days) => {
+    expect(addedDays({ description })).toEqual(days);
+  });
+
+  it.each<[string, Pick<AgencyManifest, "name" | "modes">, number]>([
+    [
+      "Fictional Transit will not operate",
+      { name: "Fictional Transit Authority", modes: ["bus"] },
+      1,
+    ],
+    ["Fictional Transit will not operate", { name: "Other Transit", modes: ["bus"] }, 0],
+    ["There is no bus service", { name: "Other Transit", modes: ["bus"] }, 1],
+    ["There is no bus service", { name: "Other Transit", modes: ["bus", "rail"] }, 0],
+    ["There is no service", { name: "Other Transit", modes: ["bus", "rail"] }, 1],
+  ])("reads %s against what the agency runs: %j", (loss, agency, count) => {
+    const { alerts } = interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: board.updatedAt },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          {
+            ...board,
+            title: "Holiday service",
+            description: `${loss} on December 25. Have a great season.`,
+          },
+        ],
+      },
+      {
+        agencyId: "fictional",
+        now: board.updatedAt,
+        manifest: { ...agency, alertInterpretation: dated },
+      },
+    );
+
+    expect(alerts).toHaveLength(1 + count);
+  });
+
+  it.each([
+    // Wrong or unclear days.
+    "In observance of the Christmas and New Year's Day holidays, there will be no service on Thursday, December 25, 2026 and Friday, January 1, 2027.",
+    "There will be no service on Thursday, December 25, 2026 and Friday, January 1, 2027. Thank you.",
+    "We are closed on Thursday, December 25. Have a great season.",
+    "We are closed December 25 - 27. Have a great season.",
+    "We are closed December 24 through December 26. Have a great season.",
+    "We are closed until December 25. Have a great season.",
+    "We are closed after December 25. Have a great season.",
+    "Starting December 25 we are closed. Have a great season.",
+    "We are closed on March 25, 2027. Have a great season.",
+    "We may be closed on December 25. Have a great season.",
+    "If it snows, we are closed on December 25. Have a great season.",
+    // Less than the whole service.
+    "Our offices are closed on December 25. Have a great season.",
+    "The downtown terminal will be closed on December 25. Have a great season.",
+    "Route 5 will not operate on December 25. Have a great season.",
+    "Nightline Bus Service will not operate on December 25. Have a great season.",
+    "Paratransit will not run on December 25. Have a great season.",
+    "There will be no regular service on December 25. Have a great season.",
+    "We are closed at Main Street on December 25. Have a great season.",
+    "Customer service office:\nWe are closed on December 25.",
+    // Exceptions, in the sentence or beside it.
+    "We are closed on Christmas Day except for Route 5. Have a great season.",
+    "We are closed on December 25. Route 5 will operate.",
+    "We are closed on December 25.\nexcept Route 5",
+    "We are closed on December 25. Shuttles go to the airport.",
+    "We are closed on December 25. Limited service may be available.",
+    "We are closed on December 25. A holiday schedule runs on Christmas Day.",
+    "We are closed on December 25. December 24 and 25 we run until 7pm.",
+    "We are closed on December 25. December 24 through 31 is a Saturday schedule.",
+    "We are closed on December 25. Buses leave hourly on Fridays and Friday evenings.",
+    "We are closed on December 25. Buses leave hourly on both days.",
+    "We are closed on December 25. No service on Thursday, December 25, 2026.",
+    "We are closed on December 25. Correction: we are open.",
+  ])("adds nothing for %s", (description) => {
+    expect(addedDays({ description })).toEqual([]);
+  });
+
+  const plainly = "We are closed on December 25. Have a great season.";
+  it.each<[string, Partial<GenericAlert>]>([
+    ["names a route in its title", { title: "Route 5 holiday service" }],
+    ["is about a stop", { affectedStations: ["100"] }],
+    ["is about trips", { tripIds: ["t1"], tripScoped: true, agencyWide: undefined }],
+    ["states its own effect", { effect: "DETOUR" }],
+    ["states its own impact period", { impactPeriods: [{ startsAt: board.startsAt }] }],
+    ["ends before the day", { endsAt: at("2026-12-24T05:00:00Z") }],
+    [
+      "says more in another language",
+      { sourceTranslations: [{ field: "description", text: "Aucun service.", language: "fr" }] },
+    ],
+  ])("adds nothing to a notice that %s", (_name, overrides) => {
+    expect(addedDays({ description: plainly })).toEqual(["2026-12-25"]);
+    expect(addedDays({ description: plainly, ...overrides })).toEqual([]);
+  });
+
+  it("dates a day without a year within the feed's period, whenever the feed was stamped", () => {
+    for (const updatedAt of [
+      "2026-07-10T12:00:00Z",
+      "2026-12-20T12:00:00Z",
+      "2027-01-01T12:00:00Z",
+    ])
+      expect(addedDays({ description: mixed, updatedAt: at(updatedAt) })).toEqual([
+        "2026-12-25",
+        "2027-01-01",
+      ]);
   });
 });
 
@@ -515,4 +711,78 @@ describe("pushes for a split notice", () => {
       ]);
     },
   );
+
+  describe("beside an added closure", () => {
+    const closed = {
+      ...notice,
+      title: "Holiday service",
+      description:
+        "We are closed on December 25 and January 1. December 24 and 31 we run until 7pm. Have a great season.",
+      effect: "UNKNOWN_EFFECT",
+    };
+    /** The notice itself also reads severe, by a rule or by its own effect. */
+    const severeRule: AlertInterpretationConfig = {
+      rules: [
+        {
+          raisesOnly: true,
+          match: { textPatterns: ["\\bclosed\\b"] },
+          result: { kind: "suspension", severity: "severe" },
+        },
+      ],
+    };
+    const week = [
+      "2026-12-22T17:00:00Z",
+      "2026-12-25T06:00:00Z",
+      "2026-12-25T17:00:00Z",
+      "2026-12-26T06:00:00Z",
+      "2026-12-31T17:00:00Z",
+      "2027-01-01T06:00:00Z",
+      "2027-01-01T17:00:00Z",
+      "2027-01-02T06:00:00Z",
+    ];
+    const pushes = (
+      days: readonly string[],
+      alert: GenericAlert,
+      config: AlertInterpretationConfig = {},
+    ) => replay(days.map((now) => [now, [alert], { ...config, ...dated }] as const));
+
+    it("pushes once on each closed day and clears after it", async () => {
+      expect(await pushes(week, closed)).toEqual([
+        [0, 0],
+        [1, 0],
+        [0, 0],
+        [0, 1],
+        [0, 0],
+        [1, 0],
+        [0, 0],
+        [0, 1],
+      ]);
+    });
+
+    it.each<[string, GenericAlert, AlertInterpretationConfig]>([
+      ["a rule", closed, severeRule],
+      ["its own effect", { ...closed, effect: "NO_SERVICE" }, {}],
+    ])(
+      "still pushes each closed day after a push for a notice %s rates severe",
+      async (_name, alert, config) => {
+        const sent = await pushes(week, alert, config);
+
+        expect(sent.map(([active]) => active)).toEqual([1, 1, 0, 0, 0, 1, 0, 0]);
+        // The notice stays severe, so nothing reads as clear while it does.
+        expect(sent.map(([, cleared]) => cleared)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+      },
+    );
+
+    it.each<[string, GenericAlert, AlertInterpretationConfig]>([
+      ["a rule", closed, severeRule],
+      ["its own effect", { ...closed, effect: "NO_SERVICE" }, {}],
+    ])(
+      "pushes once when first read on a closed day while %s rates the notice severe",
+      async (_name, alert, config) => {
+        const sent = await pushes(week.slice(1), alert, config);
+
+        expect(sent.map(([active]) => active)).toEqual([1, 0, 0, 0, 1, 0, 0]);
+      },
+    );
+  });
 });
