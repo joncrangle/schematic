@@ -318,8 +318,11 @@ A station card row that would show times only names the trip's own end
 instead. It uses the drawn station holding the trip's last stop, such as
 `→ Saint-Jérôme`. Failing that, it uses the trip's scheduled `trip_headsign`
 from the seeded `route_trip_headsigns` table. A headsign that repeats the route
-number, states only a direction (`Sud`), or is a bare number names nothing and
-leaves the row times only. All-capitals headsigns are title-cased. Rows the
+number or is a bare number names nothing and leaves the row times only. One that
+states only a direction (`Sud`, `Eastbound`) labels the row with that direction.
+A trip the feed marks as added has no seeded facts, so its row names the last of
+two or more calls the feed lists, or shows `Loop` when that call is back at this
+station. All-capitals headsigns are title-cased. Rows the
 feed already names, or that carry a direction word, are unchanged. A loop whose last stop is this
 station, such as a hub's circulator, uses its headsign too, unless that repeats the
 station's own name.

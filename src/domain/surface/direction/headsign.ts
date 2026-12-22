@@ -94,14 +94,35 @@ export function parseHeadsign(headsign: string): ParsedHeadsign {
 const BARE_DIRECTION = /^(?:north|south|east|west|nord|sud|est|ouest)(?:bound)?$/i;
 const NOT_IN_SERVICE = /^(?:fin de service|hors service|not in service|out of service)$/i;
 
+const FRENCH_COMPASS: Readonly<Record<string, string>> = {
+  nord: "north",
+  sud: "south",
+  est: "east",
+  ouest: "west",
+};
+
+/** The compass label of a static headsign that states only a direction, else "". */
+export function scheduledHeadsignDirection(
+  headsign: string | undefined,
+  routeId: string | undefined,
+): string {
+  const word = withoutRoutePrefix(headsign, routeId).toLowerCase();
+  return directionLabelFor(FRENCH_COMPASS[word] ?? word);
+}
+
+function withoutRoutePrefix(headsign: string | undefined, routeId: string | undefined): string {
+  const text = (headsign?.trim() ?? "").replace(/^\d+[A-Za-z]?\s+/, "");
+  return routeId && text.toLowerCase().startsWith(`${routeId.toLowerCase()} `)
+    ? text.slice(routeId.length).trim()
+    : text;
+}
+
 /** The place a static headsign names, or undefined for a route number, bare direction or placeholder. */
 export function scheduledHeadsignDestination(
   headsign: string | undefined,
   routeId: string | undefined,
 ): string | undefined {
-  let text = (headsign?.trim() ?? "").replace(/^\d+[A-Za-z]?\s+/, "");
-  if (routeId && text.toLowerCase().startsWith(`${routeId.toLowerCase()} `))
-    text = text.slice(routeId.length).trim();
+  let text = withoutRoutePrefix(headsign, routeId);
   text = parseHeadsign(text).destination || text;
   if (!text || /^\d+$/.test(text) || BARE_DIRECTION.test(text) || NOT_IN_SERVICE.test(text))
     return undefined;

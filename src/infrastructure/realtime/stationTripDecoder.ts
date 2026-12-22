@@ -188,6 +188,13 @@ function decodeTripUpdate(
     rawDirection === "west";
   const directionInferred = directionId === undefined && !hasEntityDirection;
 
+  // One listed call may be only the next stop, so it can't show where the trip ends.
+  const servedIndexes = stopUpdates.flatMap((stop, index) =>
+    stop.relationship === "SKIPPED" ? [] : [index],
+  );
+  const endIndex = descriptor.added && servedIndexes.length > 1 ? servedIndexes.at(-1)! : -1;
+  const endStopId = stopUpdates[endIndex]?.stopId;
+
   for (const [index, stop] of stopUpdates.entries()) {
     const prediction =
       liveStopPrediction(stop, descriptor, options) ??
@@ -203,6 +210,7 @@ function decodeTripUpdate(
       directionId: resolvedDirectionId,
       stopSequence: stop.stopSequence || (complete ? index + 1 : 0),
       ...(complete ? { isTerminalCall: index === stopUpdates.length - 1 } : {}),
+      ...(endStopId ? { addedTripEnd: { stopId: endStopId, isThisCall: index === endIndex } } : {}),
       scheduleRelationship: stop.relationship,
       ...prediction,
       isRealtime: true,

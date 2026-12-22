@@ -79,6 +79,11 @@ export function buildStationsSourceLayer(
           ),
         ),
       ),
+    getStopNames: (stopIds) =>
+      getStore.pipe(
+        Effect.flatMap((store) => store.getStopsByIds(stopIds)),
+        Effect.map((stops) => new Map(stops.map((stop) => [stop.id, stop.name]))),
+      ),
     fetch: upstreamFetch,
     locale: resolveContentLocale(locale, provider.manifest.locale),
   });

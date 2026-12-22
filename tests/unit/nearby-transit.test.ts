@@ -518,6 +518,21 @@ describe("NearbyTransit grouping (ported from the former arrival-assembly servic
     );
   });
 
+  it("drops a detoured trip's renumbered copy of its final call", async () => {
+    const start = makeStop("start", 43.67, ["97"]);
+    const mid = makeStop("mid", 43.6709, ["97"]);
+    const end = makeStop("end", 43.68, ["97"]);
+    const copies = [62, 61].map((sequence) =>
+      makePrediction(mid.id, 0, NOW + 120_000, "trip", undefined, "97", sequence),
+    );
+    const [result] = await getNearby([item(mid, 100)], {
+      details: new Map([["97:0", Option.some(makeDetails(0, [start, mid, end]))]]),
+      arrivals: new Map([[mid.id, copies]]),
+      tripTerminals: new Map([["trip", { stopId: mid.id, stopSequence: 62 }]]),
+    });
+    expect(result?.directions?.flatMap((direction) => direction.arrivals) ?? []).toEqual([]);
+  });
+
   it.each([
     { name: "short turn", terminalId: "mid", sequence: 12, expected: [] },
     { name: "earlier loop call", terminalId: "mid", sequence: 20, expected: [NOW + 120_000] },

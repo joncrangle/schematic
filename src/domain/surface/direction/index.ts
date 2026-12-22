@@ -30,7 +30,12 @@ export {
   isGeneratedDirectionLabel,
   oppositeDirectionLabel,
 } from "./compass";
-export { parseHeadsign, scheduledHeadsignDestination, statedCompassLabel } from "./headsign";
+export {
+  parseHeadsign,
+  scheduledHeadsignDestination,
+  scheduledHeadsignDirection,
+  statedCompassLabel,
+} from "./headsign";
 export { resolveDirectionId } from "./resolve";
 export {
   applyParsedHeadsign,
