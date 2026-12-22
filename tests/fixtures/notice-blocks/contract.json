@@ -564,6 +564,175 @@
           "endsAt": 1792123200000
         }
       ]
+    },
+    {
+      "name": "gives a notice the period its worded effective caption states, through the last day",
+      "now": 1797958800000,
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><div class=\"card\"><h2>Elm Square closure</h2><p>Affected Routes: All Routes</p><p>Effective: December 4, 2026 - December 4, 2026</p></div><div class=\"card\"><h2>Christmas stroll detour</h2><p>Affected Routes: All Routes</p><p>Effective: December 5, 2026 – December 6, 2026</p></div><div class=\"card\"><h2>Elm Street detour</h2><p>Affected Routes: All Routes</p><p>Effective: January 4, 2027 - January 8, 2027</p><p>Buses skip Elm Street from January 4 to January 8.</p></div><div class=\"card\"><h2>Thanksgiving Day – Thursday, November 26</h2><p>Affected Routes: All Routes</p><p>Effective until: November 26, 2026</p></div><div class=\"card\"><h2>Easter Sunday – Sunday, April 5</h2><p>Affected Routes: All Routes</p><p>Effective until: April 5, 2026</p></div><div class=\"card\"><h2>Stop move at Oak</h2><p>Effective until: Dec. 22, 2026</p></div><div class=\"card\"><h2>Possible suspension tomorrow</h2><p>Effective: December 21, 2026 - December 21, 2026</p></div><div class=\"card\"><h2>New routes starting Monday, April 6, 2026</h2><p>Effective until: June 13, 2026</p></div><div class=\"card\"><h2>Bay detour</h2><p>Published: December 1, 2026</p><p>Effective until: December 18, 2026</p></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#elm-square-closure",
+          "title": "Elm Square closure",
+          "description": "Affected Routes: All Routes\nEffective: December 4, 2026 - December 4, 2026\n[Details](https://example.test/notices)",
+          "startsAt": 1796360400000,
+          "endsAt": 1796446800000
+        },
+        {
+          "id": "https://example.test/notices#christmas-stroll-detour",
+          "title": "Christmas stroll detour",
+          "description": "Affected Routes: All Routes\nEffective: December 5, 2026 – December 6, 2026\n[Details](https://example.test/notices)",
+          "startsAt": 1796446800000,
+          "endsAt": 1796619600000
+        },
+        {
+          "id": "https://example.test/notices#elm-street-detour",
+          "title": "Elm Street detour",
+          "description": "Affected Routes: All Routes\nEffective: January 4, 2027 - January 8, 2027\nBuses skip Elm Street from January 4 to January 8.\n[Details](https://example.test/notices)",
+          "startsAt": 1799038800000,
+          "endsAt": 1799470800000
+        },
+        {
+          "id": "https://example.test/notices#thanksgiving-day-thursday-november-26",
+          "title": "Thanksgiving Day – Thursday, November 26",
+          "description": "Affected Routes: All Routes\nEffective until: November 26, 2026\n[Details](https://example.test/notices)",
+          "endsAt": 1795755600000
+        },
+        {
+          "id": "https://example.test/notices#easter-sunday-sunday-april-5",
+          "title": "Easter Sunday – Sunday, April 5",
+          "description": "Affected Routes: All Routes\nEffective until: April 5, 2026\n[Details](https://example.test/notices)",
+          "endsAt": 1775448000000
+        },
+        {
+          "id": "https://example.test/notices#stop-move-at-oak",
+          "title": "Stop move at Oak",
+          "description": "Effective until: Dec. 22, 2026\n[Details](https://example.test/notices)",
+          "endsAt": 1798002000000
+        },
+        {
+          "id": "https://example.test/notices#possible-suspension-tomorrow",
+          "title": "Possible suspension tomorrow",
+          "description": "Effective: December 21, 2026 - December 21, 2026\n[Details](https://example.test/notices)",
+          "startsAt": 1797829200000,
+          "endsAt": 1798002000000
+        },
+        {
+          "id": "https://example.test/notices#new-routes-starting-monday-april-6-2026",
+          "title": "New routes starting Monday, April 6, 2026",
+          "description": "Effective until: June 13, 2026\n[Details](https://example.test/notices)",
+          "endsAt": 1781409600000
+        },
+        {
+          "id": "https://example.test/notices#bay-detour",
+          "title": "Bay detour",
+          "description": "Published: December 1, 2026\nEffective until: December 18, 2026\n[Details](https://example.test/notices)",
+          "startsAt": 1796101200000,
+          "endsAt": 1797656400000
+        }
+      ]
+    },
+    {
+      "name": "leaves a notice open when its effective caption and wording may disagree",
+      "now": 1797958800000,
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><div class=\"card\"><h2>Later date</h2><p>Effective until: December 18, 2026</p><p>No service on December 25.</p></div><div class=\"card\"><h2>Range past the end</h2><p>Effective until: December 18, 2026</p><p>Route 4 is on detour December 10 to January 5.</p></div><div class=\"card\"><h2>Holiday past the end</h2><p>Effective until: December 18, 2026</p><p>No service on Christmas Day.</p></div><div class=\"card\"><h2>Undated holiday</h2><p>Effective until: November 20, 2026</p><p>No service on Thanksgiving.</p></div><div class=\"card\"><h2>Undated weekday</h2><p>Effective until: December 18, 2026</p><p>No service on Sunday.</p></div><div class=\"card\"><h2>Further notice</h2><p>Effective until: December 18, 2026</p><p>Route 4 is suspended until further notice.</p></div><div class=\"card\"><h2>Permanent stop move</h2><p>Effective until: December 18, 2026</p></div><div class=\"card\"><h2>Month alone</h2><p>Effective until: December 18, 2026</p><p>The bridge is closed through March.</p></div><div class=\"card\"><h2>Earlier start</h2><p>Effective: December 28, 2026 - December 30, 2026</p><p>The bridge closed on December 20.</p></div><div class=\"card\"><h2>Already in force</h2><p>Effective: December 28, 2026 - December 30, 2026</p><p>Elm Street is closed effective immediately.</p></div><div class=\"card\"><h2>Current closure</h2><p>Effective: December 28, 2026 - December 30, 2026</p><p>Elm Street is currently closed.</p></div><div class=\"card\"><h2>Wrong weekday</h2><p>Effective until: December 18, 2026</p><p>No service on Monday, December 18.</p></div><div class=\"card\"><h2>Reversed</h2><p>Effective: December 18, 2026 - December 4, 2026</p></div><div class=\"card\"><h2>Impossible</h2><p>Effective until: November 31, 2026</p></div><div class=\"card\"><h2>Two captions</h2><p>Effective until: December 18, 2026</p><p>Effective until: December 30, 2026</p></div><div class=\"card\"><h2>No year</h2><p>Effective until: December 18</p></div><div class=\"card\"><h2>Year typed as last year</h2><p>Effective until: January 3, 2026</p></div><div class=\"card\"><h2>Year typed as next year</h2><p>Effective: December 20, 2027 - December 30, 2027</p></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#later-date",
+          "title": "Later date",
+          "description": "Effective until: December 18, 2026\nNo service on December 25.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#range-past-the-end",
+          "title": "Range past the end",
+          "description": "Effective until: December 18, 2026\nRoute 4 is on detour December 10 to January 5.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#holiday-past-the-end",
+          "title": "Holiday past the end",
+          "description": "Effective until: December 18, 2026\nNo service on Christmas Day.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#undated-holiday",
+          "title": "Undated holiday",
+          "description": "Effective until: November 20, 2026\nNo service on Thanksgiving.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#undated-weekday",
+          "title": "Undated weekday",
+          "description": "Effective until: December 18, 2026\nNo service on Sunday.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#further-notice",
+          "title": "Further notice",
+          "description": "Effective until: December 18, 2026\nRoute 4 is suspended until further notice.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#permanent-stop-move",
+          "title": "Permanent stop move",
+          "description": "Effective until: December 18, 2026\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#month-alone",
+          "title": "Month alone",
+          "description": "Effective until: December 18, 2026\nThe bridge is closed through March.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#earlier-start",
+          "title": "Earlier start",
+          "description": "Effective: December 28, 2026 - December 30, 2026\nThe bridge closed on December 20.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#already-in-force",
+          "title": "Already in force",
+          "description": "Effective: December 28, 2026 - December 30, 2026\nElm Street is closed effective immediately.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#current-closure",
+          "title": "Current closure",
+          "description": "Effective: December 28, 2026 - December 30, 2026\nElm Street is currently closed.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#wrong-weekday",
+          "title": "Wrong weekday",
+          "description": "Effective until: December 18, 2026\nNo service on Monday, December 18.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#reversed",
+          "title": "Reversed",
+          "description": "Effective: December 18, 2026 - December 4, 2026\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#impossible",
+          "title": "Impossible",
+          "description": "Effective until: November 31, 2026\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#two-captions",
+          "title": "Two captions",
+          "description": "Effective until: December 18, 2026\nEffective until: December 30, 2026\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-year",
+          "title": "No year",
+          "description": "Effective until: December 18\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#year-typed-as-last-year",
+          "title": "Year typed as last year",
+          "description": "Effective until: January 3, 2026\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#year-typed-as-next-year",
+          "title": "Year typed as next year",
+          "description": "Effective: December 20, 2027 - December 30, 2027\n[Details](https://example.test/notices)"
+        }
+      ]
     }
   ]
 }

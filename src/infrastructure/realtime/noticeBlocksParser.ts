@@ -1,7 +1,7 @@
 import { parse, type DefaultTreeAdapterTypes } from "parse5";
 import { plainText } from "./stripHtml";
 import { parseWallClock } from "./wallClock";
-import { statedDays } from "./statedDays";
+import { captionedDays, statedDays } from "./statedDays";
 import { COMPLETE_PAGE } from "./newsFlashNoticesParser";
 import { DAY } from "~/domain/alerts/publishedImpactPeriod";
 import type { DecodedFeed, GenericAlert } from "./gtfsRealtimeDecoder";
@@ -278,9 +278,19 @@ export function decodeNoticeBlocks(
       times.startsAt = from;
       times.endsAt = until;
     }
-    if (times.startsAt === 0) times.startsAt = singleDay(title, lines, timeZone) ?? 0;
+    const isOpen = () => times.startsAt === (times.publishedAt ?? 0) && times.endsAt === undefined;
+    if (isOpen()) {
+      const unpublished = lines.filter((line) => !PUBLISHED.test(line));
+      const days = captionedDays(title, unpublished, now, timeZone);
+      const startsAt = days?.first === undefined ? times.startsAt : midnight(days.first, timeZone);
+      const endsAt = days && midnight(days.last + DAY, timeZone);
+      if (startsAt !== undefined && endsAt !== undefined && endsAt > startsAt)
+        Object.assign(times, { startsAt, endsAt });
+    }
+    if (times.startsAt === 0 && times.endsAt === undefined)
+      times.startsAt = singleDay(title, lines, timeZone) ?? 0;
     // A publication date only stands in for a period the notice does not state.
-    if (times.startsAt === (times.publishedAt ?? 0) && times.endsAt === undefined) {
+    if (isOpen()) {
       const stated = wording.filter((line) => !PUBLISHED.test(line));
       const days = statedDays(title, stated, times.publishedAt ?? now, timeZone);
       const startsAt = days && midnight(days.first, timeZone);
