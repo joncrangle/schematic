@@ -2,7 +2,9 @@ import { expect, it, vi } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import {
   createRemoteSeedSyncStore,
+  estimateSeedWrites,
   formatWranglerFailure,
+  readD1RowsWrittenToday,
   renderSeedStatement,
   wranglerFailure,
 } from "../../scripts/lib/remote-seed-store";
@@ -325,4 +327,65 @@ it("caps the reason without cutting a secret in half", () => {
 
   expect(reason).toHaveLength(300);
   expect(reason).not.toContain("a1a1");
+});
+
+it("counts a write per row, per primary key and per declared index of the table it touches", () => {
+  const schema = [
+    "CREATE TABLE IF NOT EXISTS stops (agency_id TEXT, stop_id TEXT, PRIMARY KEY (agency_id, stop_id))",
+    "CREATE INDEX IF NOT EXISTS stops_by_name ON stops (agency_id, name)",
+    "CREATE TABLE IF NOT EXISTS notes (body TEXT)",
+  ];
+  const statement = (sql: string) => ({ sql, values: [] });
+
+  expect(
+    estimateSeedWrites(
+      [
+        statement("INSERT INTO stops VALUES (?, ?)"),
+        statement("DELETE FROM stops WHERE agency_id = ?"),
+        statement("INSERT INTO notes VALUES (?)"),
+        statement("SELECT 1"),
+      ],
+      schema,
+    ),
+  ).toBe(3 + 3 + 1 + 1);
+});
+
+const usage = (status: number, body: unknown) =>
+  vi.fn(async (_url: string | URL | Request, _init?: RequestInit) =>
+    Response.json(body, { status }),
+  );
+const readUsage = (fetch: ReturnType<typeof usage>) =>
+  readD1RowsWrittenToday({
+    apiToken: "token",
+    accountId: "account",
+    now: Date.parse("2026-12-22T04:00:00Z"),
+    fetch: fetch as unknown as typeof globalThis.fetch,
+  });
+const groups = (...rows: number[]) => ({
+  data: {
+    viewer: {
+      accounts: [
+        { d1AnalyticsAdaptiveGroups: rows.map((rowsWritten) => ({ sum: { rowsWritten } })) },
+      ],
+    },
+  },
+  errors: null,
+});
+
+it("sums today's D1 row writes across every database", async () => {
+  const fetch = usage(200, groups(60_000, 4_000));
+
+  expect(await readUsage(fetch)).toBe(64_000);
+  const { variables } = JSON.parse(String(fetch.mock.calls[0]![1]!.body));
+  expect(variables).toEqual({ accountTag: "account", date: "2026-12-22" });
+});
+
+it.each([
+  ["an error-shaped answer", 200, { data: null, errors: [{ message: "not authorized" }] }],
+  ["errors beside partial data", 200, { ...groups(5), errors: [{ message: "partial" }] }],
+  ["a failed request", 403, groups(5)],
+  ["no account data", 200, { data: { viewer: { accounts: [] } }, errors: null }],
+  ["an account-wide zero", 200, groups(0, 0)],
+])("refuses to report D1 usage from %s", async (_case, status, body) => {
+  await expect(readUsage(usage(status, body))).rejects.toThrow(/D1 usage/);
 });

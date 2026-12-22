@@ -5,7 +5,7 @@
  * step, so D1 never moves ahead of the station index and alert identities on main.
  *
  * It writes only when the publish step has confirmed production runs HEAD, retries
- * Wrangler failures, and refuses writes over STATION_DATA_MAX_WRITES.
+ * Wrangler failures, and refuses a write larger than the one the run admitted.
  *
  * Usage:
  *   bun scripts/apply-station-data.ts --config=<plain JSON Wrangler config> --station-data=<dir> --live-marker=<path>
@@ -16,18 +16,18 @@ import { resolve } from "node:path";
 import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import {
   reconcileSeedTopology,
-  type SeedRow,
   type SeedSyncStore,
 } from "~/infrastructure/storage/surfaceStore/seedSync";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 import { readSeededTables, TRANSIT_SEED_SCHEMA_STATEMENTS } from "./lib/gtfs-seeder-core";
 import { createRemoteSeedSyncStore } from "./lib/remote-seed-store";
-import { readStationDataPlan, STATION_DATA_MAX_WRITES } from "./lib/station-data-refresh";
+import { readStationDataPlan, seedTopology } from "./lib/station-data-refresh";
 
 export interface ApplyStationDataOptions {
   readonly root: string;
   readonly workDir: string;
-  readonly store: () => SeedSyncStore;
+  /** A store that refuses an import above maxWrites. */
+  readonly store: (maxWrites: number) => SeedSyncStore;
   /** True when the files hold no change against HEAD. */
   readonly committed?: (files: readonly string[]) => boolean;
   readonly readTables?: typeof readSeededTables;
@@ -54,10 +54,10 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
   if (!entries.length) return 0;
   // D1 must not run ahead of the Worker bundle that reads it.
   if (!options.live()) {
-    log.warn(
-      "[station-data] Production does not run HEAD; D1 left as it was. The next run retries after a deploy.",
+    log.error(
+      "[station-data] Production does not run HEAD; D1 left as it was. Deploy HEAD with `bun run deploy`; the next run then retries.",
     );
-    return 0;
+    return 1;
   }
   let status = 0;
   for (const entry of entries) {
@@ -67,10 +67,8 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
       );
       continue;
     }
-    const topology = Object.fromEntries(
-      (options.readTables ?? readSeededTables)(entry.sqlitePath, entry.agencyId).map(
-        ({ table, rows }) => [table, rows as SeedRow[]],
-      ),
+    const topology = seedTopology(
+      (options.readTables ?? readSeededTables)(entry.sqlitePath, entry.agencyId),
     );
     for (let attempt = 1; ; attempt++) {
       try {
@@ -78,8 +76,8 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
           agencyId: entry.agencyId,
           topology,
           feedHash: entry.feedHash,
-          store: options.store(),
-          verifyDestination: true,
+          // The admission estimate compared against the same table hashes.
+          store: options.store(entry.estimatedWrites),
           recordFeedHash: true,
         });
         log.log(
@@ -96,7 +94,7 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
         log.error(
           `[station-data:${entry.agencyId}] D1 write failed. ${
             transient ? error.reason : error instanceof Error ? error.message : ""
-          } The next run raises it until D1 matches main; a write over the nightly ceiling needs \`bun scripts/seed.ts --agency=${entry.agencyId} --db=remote\`.`,
+          } The next run retries it until D1 matches main; a write over the nightly ceiling needs \`bun scripts/seed.ts --agency=${entry.agencyId} --db=remote\`.`,
         );
         status = 1;
         break;
@@ -133,12 +131,12 @@ if (import.meta.main) {
         }).stdout.trim();
         return existsSync(marker) && readFileSync(marker, "utf8").trim() === head && head !== "";
       },
-      store: () =>
+      store: (maxWrites) =>
         createRemoteSeedSyncStore({
           bindingName: TRANSIT_BINDING_NAME,
           schema: TRANSIT_SEED_SCHEMA_STATEMENTS,
           configPath: resolve(configPath),
-          maxEstimatedWrites: STATION_DATA_MAX_WRITES,
+          maxEstimatedWrites: maxWrites,
         }),
     });
 }

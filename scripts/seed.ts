@@ -609,12 +609,19 @@ export interface RegionalInterchanges {
   readonly placementReport: InterchangeLayoutReport;
 }
 
+const warnSkippedRegion = (region: InterchangeRegion, missing: readonly string[]) =>
+  console.warn(
+    `[seed:interchanges] Skipping ${region.path}: missing seeded data for ${missing.join(", ")}. The previous artifact is left in place.`,
+  );
+
 /** Compiles every region from seeded tables; schematics may stand in for unregistered edits. */
 export function compileRegionalInterchanges(input: {
   readonly regions: readonly InterchangeRegion[];
   readonly tablesByAgency: ReadonlyMap<string, readonly SeedTableRows[]>;
   readonly configs?: readonly AgencySeedConfig[];
   readonly schematics?: ReadonlyMap<string, Schematic>;
+  /** Reports a region left as committed; defaults to a console warning. */
+  readonly onSkippedRegion?: (region: InterchangeRegion, missing: readonly string[]) => void;
 }): RegionalInterchanges {
   const { regions, tablesByAgency } = input;
   const configs = input.configs ?? getAllAgencySeedConfigs();
@@ -627,9 +634,7 @@ export function compileRegionalInterchanges(input: {
       (id) => !tablesByAgency.has(id),
     );
     if (missing.length === 0) return true;
-    console.warn(
-      `[seed:interchanges] Skipping ${region.path}: missing seeded data for ${missing.join(", ")}. The previous artifact is left in place.`,
-    );
+    (input.onSkippedRegion ?? warnSkippedRegion)(region, missing);
     return false;
   });
   const providers = allProviders();

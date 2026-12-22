@@ -1,23 +1,40 @@
 /**
- * Station data for agencies the weekly topology refresh does not maintain: the
- * compiled stationIndex, their regional interchange endpoints, and their D1 rows.
+ * Station data for every agency with a static feed: the compiled stationIndex,
+ * its regional interchange endpoints, and its D1 rows, kept on one feed together.
  * A new feed is applied only once its service has started in the agency's time
  * zone, because realtime trip IDs and alert identities switch on that date.
+ * Each run admits D1 writes up to its budget and defers the rest to a later run.
  */
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import * as Schema from "effect/Schema";
-import type { AgencyProvider } from "~/agencies/types";
+import type { AgencyProvider, Schematic } from "~/agencies/types";
 import { SchematicSchema } from "~/agencies/types";
 import {
   InterchangeDatasetSchema,
   type InterchangeDataset,
   type InterchangeHub,
 } from "~/domain/map/Interchange";
-import { GtfsArchiveError } from "~/infrastructure/gtfs/archive";
-import { localServiceDate, serviceWindow } from "~/infrastructure/gtfs/serviceExpiry";
+import {
+  localServiceDate,
+  serviceExpiry,
+  serviceWindow,
+} from "~/infrastructure/gtfs/serviceExpiry";
+import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 import type { GtfsTopology } from "~/infrastructure/gtfs/staticTopology";
-import type { SeedSyncStore } from "~/infrastructure/storage/surfaceStore/seedSync";
+import {
+  reconcileSeedTopology,
+  type SeedRow,
+  type SeedStatement,
+  type SeedSyncStore,
+} from "~/infrastructure/storage/surfaceStore/seedSync";
 import {
   compileRegionalInterchanges,
   compileStaticStationIndex,
@@ -34,12 +51,9 @@ import {
   type SeedTableRows,
 } from "./gtfs-seeder-core";
 
-/** True for agencies with a static feed that the weekly topology refresh skips. */
+/** True for agencies whose station data and D1 rows follow their static feed nightly. */
 export function appliesStationDataOnRefresh(provider: AgencyProvider): boolean {
-  return (
-    (provider.staticTopology.feeds?.length ?? 0) > 0 &&
-    !(provider.staticTopology.source === "seed" && provider.createTopologySource)
-  );
+  return (provider.staticTopology.feeds?.length ?? 0) > 0;
 }
 
 export type StationDataDecision =
@@ -47,6 +61,13 @@ export type StationDataDecision =
   | {
       readonly status: "pending";
       readonly effective: string;
+      /** YYYYMMDD end of the committed feed, which stays in use meanwhile. */
+      readonly lastServiceDate?: string;
+    }
+  | {
+      /** Over this run's D1 budget; committed assets stay and the next run takes it first. */
+      readonly status: "deferred";
+      readonly reason: string;
       /** YYYYMMDD end of the committed feed, which stays in use meanwhile. */
       readonly lastServiceDate?: string;
     }
@@ -62,6 +83,21 @@ export type StationDataDecision =
 
 export interface StationDataRefresher {
   readonly owns: (provider: AgencyProvider) => boolean;
+  /**
+   * Why main has this agency queued for the next run: a pending feed whose
+   * first service day has begun, which goes first, or a feed left waiting.
+   */
+  readonly due?: (provider: AgencyProvider, now: number) => "pending" | "waiting" | false;
+  /** Reads the day's D1 usage once and logs it, so every run shows whether the read works. */
+  readonly start?: () => Promise<void>;
+  /** Queues an agency a run could not reach, so the next run, morning ones included, takes it. */
+  readonly notReached?: (agencyId: string, now: number) => void;
+  /** YYYYMMDD end of the committed feed, for the expiry warning of an agency held back. */
+  readonly lastServiceDate?: (agencyId: string) => string | undefined;
+  /** Records an unreadable publisher feed and returns whole days since the first such run. */
+  readonly feedFailed?: (agencyId: string, now: number) => number;
+  /** Clears the failure record once the publisher's feed reads again. */
+  readonly feedRead?: (agencyId: string) => void;
   readonly prepare: (input: {
     readonly provider: AgencyProvider;
     readonly config: AgencySeedConfig;
@@ -79,6 +115,8 @@ export interface StationDataPlanEntry {
   readonly sqlitePath: string;
   /** Repository-relative files that must match HEAD before D1 is written. */
   readonly files: readonly string[];
+  /** D1 writes admitted for this agency; the write refuses anything larger. */
+  readonly estimatedWrites: number;
 }
 
 export const PLAN_FILE = "plan.jsonl";
@@ -87,9 +125,23 @@ export const PLAN_FILE = "plan.jsonl";
 export const STATION_DATA_CATALOG = "src/generated/station-data.json";
 
 export interface StationDataCatalogEntry {
-  readonly feedHash: string;
+  /** Absent until the agency's station data is first regenerated. */
+  readonly feedHash?: string;
   /** YYYYMMDD */
   readonly lastServiceDate?: string;
+  /**
+   * A published feed waiting for its first service day (YYYYMMDD), so a morning
+   * run can apply it, with the D1 write the nightly run keeps room for.
+   */
+  readonly pending?: {
+    readonly feedHash: string;
+    readonly effective: string;
+    readonly estimatedWrites?: number;
+  };
+  /** A feed in effect that a run deferred (since YYYY-MM-DD); the next run takes it first. */
+  readonly waiting?: { readonly feedHash: string; readonly since: string; readonly runs: number };
+  /** First run (YYYY-MM-DD) the publisher's feed could not be read, since it last could. */
+  readonly failingSince?: string;
 }
 
 export function readStationDataCatalog(
@@ -110,7 +162,10 @@ function writeStationDataCatalogEntry(
   agencyId: string,
   entry: StationDataCatalogEntry,
 ) {
-  const agencies = { ...readStationDataCatalog(root), [agencyId]: entry };
+  const current = readStationDataCatalog(root);
+  if (same(current[agencyId], entry)) return;
+  const agencies: Record<string, StationDataCatalogEntry> = { ...current, [agencyId]: entry };
+  if (!Object.keys(entry).length) delete agencies[agencyId];
   const sorted = Object.fromEntries(
     Object.entries(agencies).sort(([a], [b]) => a.localeCompare(b)),
   );
@@ -129,8 +184,64 @@ export function currentServiceDay(now: number, timeZone: string): string {
   return localServiceDate(now - SERVICE_DAY_CUTOFF_MS, timeZone);
 }
 
-/** Nightly writes share D1's daily allowance with the topology refresh; larger ones are manual. */
-export const STATION_DATA_MAX_WRITES = 55_000;
+/** One run's D1 budget, and the largest single agency write; larger ones are manual. */
+export const STATION_DATA_MAX_WRITES = 40_000;
+
+/**
+ * D1 allows the account 100,000 row writes a UTC day across every database.
+ * Runs admit writes only while the day's writes, manual seeds included, stay
+ * under this cap with room left for notification writes.
+ */
+export const STATION_DATA_DAILY_CAP = 80_000;
+export const STATION_DATA_DAILY_RESERVE = 10_000;
+
+/** What a run admits when it cannot read how much the account already wrote. */
+export const STATION_DATA_FALLBACK_WRITES = 10_000;
+
+/** An unreadable feed stops being tolerated after three weekly refreshes' worth of days. */
+export const STATION_DATA_FEED_FAILURE_DAYS = 21;
+
+/** A waiting feed is raised at once when the committed calendar ends this soon. */
+export const CALENDAR_ENDING_DAYS = 3;
+
+/** Seed-written manifest indexes; their vendor lookups move only with a manual seed. */
+const MANIFEST_INDEX_FEEDS = new Set<string>([
+  "samsara_boards",
+  "cityway",
+  "cadavl_swiv",
+  "passio",
+  "zenbus",
+  "tsimobile",
+  "train_map",
+  "station_timetables",
+  "ferry_sailing_boards",
+]);
+
+/** True when a seed writes indexes from this agency's feed into its manifest. */
+export function writesManifestIndexes(provider: AgencyProvider): boolean {
+  return (
+    (provider.realtime?.feeds ?? []).some(
+      (feed) =>
+        MANIFEST_INDEX_FEEDS.has(feed.kind) || (feed.kind === "tmix_anyride" && !!feed.stopAreaMap),
+    ) ||
+    (provider.staticTopology.feeds ?? []).some((feed) => !!feed.samsaraStations || !!feed.passio)
+  );
+}
+
+const DAY_MS = 86_400_000;
+const isoDay = (now: number) => new Date(now).toISOString().slice(0, 10);
+const errorReason = (error: unknown) =>
+  error instanceof RemoteCommandError
+    ? error.reason
+    : error instanceof Error
+      ? error.message
+      : String(error);
+
+/** Agencies regenerated for the first time per run, so adoption spreads over several nights. */
+export const STATION_DATA_MAX_FIRST_RUNS = 25;
+
+/** Peers read per D1 query, which keeps each response a few megabytes. */
+const PEER_READ_BATCH = 8;
 
 export function readStationDataPlan(directory: string): StationDataPlanEntry[] {
   const path = join(directory, PLAN_FILE);
@@ -238,123 +349,456 @@ const hasStationTables = (tables: readonly SeedTableRows[]) =>
     tables.some((table) => table.table === name && table.rows.length > 0),
   );
 
+/** Interchanges read only these tables, so other changes leave them as compiled. */
+const touchesStationTables = (statements: readonly SeedStatement[]) =>
+  statements.some((statement) =>
+    /^(?:INSERT INTO|DELETE FROM) (?:routes|stops) /.test(statement.sql),
+  );
+
+export type StationDataStore = SeedSyncStore & {
+  readonly readFeedHashes?: () => Promise<ReadonlyMap<string, string>>;
+  readonly readTableForAgencies?: (
+    table: string,
+    agencyIds: readonly string[],
+  ) => Promise<SeedRow[]>;
+  readonly estimateWrites?: (statements: readonly SeedStatement[]) => number;
+};
+
+/** The statements a write would submit now, without submitting them. */
+export async function planSeedWrite(input: {
+  readonly store: SeedSyncStore;
+  readonly agencyId: string;
+  readonly tables: readonly SeedTableRows[];
+  readonly feedHash: string;
+}): Promise<readonly SeedStatement[]> {
+  let planned: readonly SeedStatement[] = [];
+  await reconcileSeedTopology({
+    agencyId: input.agencyId,
+    topology: seedTopology(input.tables),
+    feedHash: input.feedHash,
+    store: { ...input.store, commit: async (statements) => void (planned = statements) },
+    recordFeedHash: true,
+  });
+  return planned;
+}
+
+export const seedTopology = (tables: readonly SeedTableRows[]) =>
+  Object.fromEntries(tables.map(({ table, rows }) => [table, rows as SeedRow[]])) as Parameters<
+    typeof reconcileSeedTopology
+  >[0]["topology"];
+
+async function projectToSqlite(
+  config: AgencySeedConfig,
+  archives: readonly Buffer[],
+  sqlitePath: string,
+  topology: GtfsTopology,
+) {
+  await seedAgencySqlite(config, archives, sqlitePath, topology);
+  return readSeededTables(sqlitePath, config.id);
+}
+
+/** The D1 stations an interchange region needs before it can compile. */
+function regionAgencies(region: InterchangeRegion, configs: readonly AgencySeedConfig[]) {
+  return [
+    ...interchangeAgencyIds(region.previous, region.overrides),
+    ...configs
+      .filter((config) => dirname(config.scopePath) === region.path)
+      .map((config) => config.id),
+  ];
+}
+
+/**
+ * Writes to the committed regional artifacts only what one agency's new
+ * stations change. Both compiles see every region, since overrides and
+ * exclusions in one region shape hubs another owns. Every region whose
+ * compiled hubs change is written, so a hub can move owner. Peers are read
+ * only for the home region and regions that name this agency, so a first hub
+ * with an agency in any other region waits for a full interchange reseed.
+ * Returns the regions written.
+ */
+export async function updateAgencyInterchanges(input: {
+  readonly agencyId: string;
+  /** Region directory of the agency, such as ca/on. */
+  readonly homeRegion: string;
+  /** Every regional artifact, as committed. */
+  readonly regions: readonly InterchangeRegion[];
+  readonly configs: readonly AgencySeedConfig[];
+  /** Stored stations by agency, including this agency's before its new feed. */
+  readonly readPeers: (
+    agencyIds: readonly string[],
+  ) => Promise<ReadonlyMap<string, readonly SeedTableRows[]>>;
+  /** This agency's stations from its new feed. */
+  readonly tables: readonly SeedTableRows[];
+  /** This agency's regenerated schematic. */
+  readonly schematic?: Schematic;
+  readonly log: Pick<Console, "log" | "warn">;
+}): Promise<readonly string[]> {
+  const { agencyId, regions, configs, log } = input;
+  let involved = regions.filter(
+    (region) => region.path === input.homeRegion || mentionsAgency(region, agencyId),
+  );
+  for (;;) {
+    const applied = await input.readPeers(
+      [...new Set(involved.flatMap((region) => regionAgencies(region, configs)))].sort(),
+    );
+    const after = new Map(applied).set(agencyId, input.tables);
+    const compile = (
+      tablesByAgency: ReadonlyMap<string, readonly SeedTableRows[]>,
+      schematic?: Schematic,
+    ) =>
+      compileRegionalInterchanges({
+        regions,
+        tablesByAgency,
+        configs,
+        onSkippedRegion: () => {},
+        ...(schematic ? { schematics: new Map([[agencyId, schematic]]) } : {}),
+      });
+    const old = compile(applied);
+    const next = compile(after, input.schematic);
+    // Both compiles read the same peers, so a region whose hubs differ differs
+    // through this agency, even one that never held it: a hub this agency
+    // leaves can pass to a peer whose first endpoint lies in another region.
+    const reached = regions.filter(
+      (region) =>
+        involved.includes(region) ||
+        !same(old.hubsByRegion.get(region.path) ?? [], next.hubsByRegion.get(region.path) ?? []),
+    );
+    // A region reached this way needs its own peers before it is compiled for writing.
+    if (reached.length > involved.length) {
+      involved = reached;
+      continue;
+    }
+    const complete = new Set(next.completeRegions.map((region) => region.path));
+    const incomplete = involved.filter((region) => !complete.has(region.path));
+    // Writing only some regions could drop a hub that moved between them.
+    if (incomplete.length) {
+      log.warn(
+        `[station-data:${agencyId}] ${incomplete.map((region) => region.path).join(", ")} lack a peer agency in D1; interchanges left as committed`,
+      );
+      return [];
+    }
+    const written: string[] = [];
+    for (const region of involved) {
+      const merged = mergeInterchangeChanges(
+        region.previous,
+        old.hubsByRegion.get(region.path) ?? [],
+        next.hubsByRegion.get(region.path) ?? [],
+      );
+      if (same(merged, region.previous)) continue;
+      writeFileSync(region.artifactPath, formatInterchangeArtifact(merged));
+      log.log(`[station-data:${agencyId}] Updated interchanges in ${region.path}`);
+      written.push(region.path);
+    }
+    return written;
+  }
+}
+
 /** Station data refreshed against remote D1, which holds every peer agency's stations. */
 export function createStationDataRefresher(options: {
   readonly root: string;
-  readonly store: () => SeedSyncStore;
+  readonly store: () => StationDataStore;
   /** Private directory for the SQLite projections and the D1 plan. */
   readonly workDir: string;
+  /** This run's D1 write ceiling across every agency. */
+  readonly maxWrites?: number;
+  /** Rows the account's D1 databases have written this UTC day. */
+  readonly dailyWrites?: () => Promise<number>;
+  readonly maxFirstRuns?: number;
+  /** Writes the SQLite projection D1 will receive and returns its rows. */
+  readonly project?: (
+    config: AgencySeedConfig,
+    archives: readonly Buffer[],
+    sqlitePath: string,
+    topology: GtfsTopology,
+  ) => Promise<readonly SeedTableRows[]>;
   readonly log?: Pick<Console, "log" | "warn">;
 }): StationDataRefresher {
   const log = options.log ?? console;
+  const maxFirstRuns = options.maxFirstRuns ?? STATION_DATA_MAX_FIRST_RUNS;
+  const catalog = () => readStationDataCatalog(options.root);
+  const record = (agencyId: string, entry: StationDataCatalogEntry) =>
+    writeStationDataCatalogEntry(options.root, agencyId, entry);
+  let admittedWrites = 0;
+  let firstRuns = 0;
+  // Read once per run: D1 is written only after every agency is prepared.
+  let appliedHashes: ReadonlyMap<string, string> | null | undefined;
+  let budget: Promise<number> | undefined;
+  const peerTables = new Map<string, readonly SeedTableRows[] | null>();
+
+  const appliedHash = async (store: StationDataStore, agencyId: string) => {
+    if (appliedHashes === undefined)
+      appliedHashes = store.readFeedHashes
+        ? await store
+            .readFeedHashes()
+            // One retry: a single Wrangler failure must not hold back every agency.
+            .catch(() => store.readFeedHashes!())
+            .catch((error: unknown) => {
+              log.warn(
+                `[station-data] Applied feed hashes could not be read at once (${errorReason(error)}); reading each agency's`,
+              );
+              return null;
+            })
+        : null;
+    const hash = appliedHashes
+      ? appliedHashes.get(agencyId)
+      : (await store.readMeta(agencyId))?.feedHash;
+    if (hash === undefined && !(await store.hasTopology(agencyId)))
+      throw new Error("no stored topology; seed this agency manually first");
+    return hash;
+  };
+
+  /**
+   * Estimated writes of other agencies' pending feeds in effect by today's UTC
+   * date, kept for them so no run spends what a due feed needs.
+   */
+  const reservedForPending = (agencyId: string, now: number) => {
+    const today = isoDay(now).replaceAll("-", "");
+    return Object.entries(catalog()).reduce(
+      (total, [id, entry]) =>
+        total +
+        (id !== agencyId && entry.pending && entry.pending.effective <= today
+          ? (entry.pending.estimatedWrites ?? 0)
+          : 0),
+      0,
+    );
+  };
+
+  /** Writes this run may make in all, read once from the day's usage. */
+  const runLimit = () =>
+    (budget ??= (async () => {
+      const ceiling = options.maxWrites ?? STATION_DATA_MAX_WRITES;
+      if (!options.dailyWrites) return ceiling;
+      let used: number;
+      try {
+        used = await options.dailyWrites();
+      } catch (error) {
+        const limit = Math.min(ceiling, STATION_DATA_FALLBACK_WRITES);
+        log.warn(
+          `[station-data] D1 usage read: FAILED (${errorReason(error)}), budget ${limit} (fail-closed fallback)`,
+        );
+        return limit;
+      }
+      const limit = Math.max(
+        0,
+        Math.min(ceiling, STATION_DATA_DAILY_CAP - STATION_DATA_DAILY_RESERVE - used),
+      );
+      log.log(
+        `[station-data] D1 usage read: ok, ${used} rows written (today UTC), budget ${limit}`,
+      );
+      return limit;
+    })());
+
+  const readPeers = async (store: StationDataStore, agencyIds: readonly string[]) => {
+    const missing = agencyIds.filter((id) => !peerTables.has(id));
+    for (let index = 0; index < missing.length; index += PEER_READ_BATCH) {
+      const batch = missing.slice(index, index + PEER_READ_BATCH);
+      const byTable = await Promise.all(
+        (["routes", "stops"] as const).map(async (table) => {
+          const rows = store.readTableForAgencies
+            ? await store.readTableForAgencies(table, batch)
+            : (await Promise.all(batch.map((id) => store.readTable(table, id)))).flat();
+          return { table, rows };
+        }),
+      );
+      for (const agencyId of batch) {
+        const tables = byTable.map(({ table, rows }) => ({
+          table,
+          rows: rows.filter((row) => row.agency_id === agencyId),
+        }));
+        peerTables.set(agencyId, hasStationTables(tables) ? tables : null);
+      }
+    }
+    return new Map(
+      agencyIds.flatMap((id) => {
+        const tables = peerTables.get(id);
+        return tables ? [[id, tables] as const] : [];
+      }),
+    );
+  };
+
+  const removeProjection = (sqlitePath: string) => {
+    for (const suffix of ["", "-shm", "-wal"]) rmSync(`${sqlitePath}${suffix}`, { force: true });
+  };
+
   return {
     owns: appliesStationDataOnRefresh,
+    start: async () => void (await runLimit()),
+    due: (provider, now) => {
+      const entry = catalog()[provider.manifest.id];
+      if (
+        entry?.pending &&
+        entry.pending.effective <= currentServiceDay(now, provider.manifest.timezone)
+      )
+        return "pending";
+      return entry?.waiting ? "waiting" : false;
+    },
+    notReached: (agencyId, now) => {
+      const entry = catalog()[agencyId] ?? {};
+      // No feed was read, so the run count waits for one that is.
+      record(agencyId, {
+        ...entry,
+        waiting: entry.waiting ?? { feedHash: "", since: isoDay(now), runs: 0 },
+      });
+    },
+    lastServiceDate: (agencyId) => catalog()[agencyId]?.lastServiceDate,
+    feedFailed: (agencyId, now) => {
+      const entry = catalog()[agencyId] ?? {};
+      const since = entry.failingSince ?? isoDay(now);
+      record(agencyId, { ...entry, failingSince: since });
+      return Math.floor((Date.parse(isoDay(now)) - Date.parse(since)) / DAY_MS);
+    },
+    feedRead: (agencyId) => {
+      const entry = catalog()[agencyId];
+      if (!entry?.failingSince) return;
+      const { failingSince: _cleared, ...rest } = entry;
+      record(agencyId, rest);
+    },
     prepare: async ({ provider, config, archives, topology, sourceHash, now }) => {
       const store = options.store();
-      if (!(await store.hasTopology(config.id)))
-        throw new Error("no stored topology; seed this agency manually first");
-      const applied = (await store.readMeta(config.id))?.feedHash;
-      const committed = readStationDataCatalog(options.root)[config.id];
-      if (applied === sourceHash && committed?.feedHash === sourceHash)
+      const applied = await appliedHash(store, config.id);
+      const committed = catalog()[config.id];
+      const { pending, waiting, ...settled } = committed ?? {};
+      if (applied === sourceHash && committed?.feedHash === sourceHash) {
+        // The publisher went back to the applied feed.
+        if (pending || waiting) record(config.id, settled);
         return { status: "current" };
+      }
+      mkdirSync(options.workDir, { recursive: true });
+      const sqlitePath = join(options.workDir, `${config.id}.db`);
+      const plan = async () => {
+        const tables = await (options.project ?? projectToSqlite)(
+          config,
+          archives,
+          sqlitePath,
+          topology,
+        );
+        const statements = await planSeedWrite({
+          store,
+          agencyId: config.id,
+          tables,
+          feedHash: sourceHash,
+        });
+        return {
+          tables,
+          statements,
+          estimatedWrites: store.estimateWrites?.(statements) ?? statements.length,
+        };
+      };
+
+      // A feed without service dates, such as one built from a vendor API, is always in effect.
       const window = await serviceWindow(archives, config);
-      if (!window) throw new GtfsArchiveError({ reason: "feed publishes no service dates" });
-      if (window.from > currentServiceDay(now, provider.manifest.timezone)) {
+      if (window && window.from > currentServiceDay(now, provider.manifest.timezone)) {
         // The feed main holds can no longer be downloaded, so a lagging D1 needs a person.
-        if (committed && applied !== committed.feedHash)
+        if (committed?.feedHash && applied !== committed.feedHash)
           throw new Error(
             `D1 is not on the committed feed and the published feed takes effect ${isoDate(window.from)}; run bun scripts/seed.ts --agency=${config.id} --db=remote`,
           );
+        const estimatedWrites =
+          pending?.feedHash === sourceHash && pending.estimatedWrites !== undefined
+            ? pending.estimatedWrites
+            : (await plan()).estimatedWrites;
+        removeProjection(sqlitePath);
+        record(config.id, {
+          ...settled,
+          pending: { feedHash: sourceHash, effective: window.from, estimatedWrites },
+        });
         return {
           status: "pending",
           effective: isoDate(window.from),
           ...(committed?.lastServiceDate ? { lastServiceDate: committed.lastServiceDate } : {}),
         };
       }
+      if (applied !== sourceHash && writesManifestIndexes(provider))
+        throw new Error(
+          `the feed changed, and this agency's manifest indexes follow it only through a manual seed; run bun scripts/seed.ts --agency=${config.id} --db=remote and commit the result`,
+        );
+      // D1 already holds this feed; only the committed station data catches up.
+      if (!committed?.feedHash && applied === sourceHash && firstRuns >= maxFirstRuns) {
+        log.log(
+          `[station-data:${config.id}] First regeneration waits; ${maxFirstRuns} agencies take theirs per run`,
+        );
+        return { status: "current" };
+      }
+
+      const { tables, statements, estimatedWrites } = await plan();
+      if (estimatedWrites > STATION_DATA_MAX_WRITES)
+        throw new Error(
+          `D1 write of ${estimatedWrites} rows and index entries exceeds the per-run ceiling of ${STATION_DATA_MAX_WRITES}; run bun scripts/seed.ts --agency=${config.id} --db=remote once the feed has taken effect`,
+        );
+      const reserved = reservedForPending(config.id, now);
+      const available = (await runLimit()) - admittedWrites - reserved;
+      if (estimatedWrites > available) {
+        removeProjection(sqlitePath);
+        const reason = `D1 write of ${estimatedWrites} rows and index entries does not fit this run's remaining ${Math.max(0, available)}${reserved ? ` (${reserved} kept for pending feeds due today)` : ""}`;
+        // Carried across feed changes: a publisher that re-zips daily must still escalate.
+        const since = waiting?.since ?? isoDay(now);
+        const runs = (waiting?.runs ?? 0) + 1;
+        const days = Math.floor((Date.parse(isoDay(now)) - Date.parse(since)) / DAY_MS);
+        record(config.id, {
+          ...settled,
+          ...(pending ? { pending } : {}),
+          waiting: { feedHash: sourceHash, since, runs },
+        });
+        const expiry = serviceExpiry(committed?.lastServiceDate, now);
+        if (runs > 1 || days >= 1 || (expiry && expiry.daysLeft <= CALENDAR_ENDING_DAYS))
+          throw new Error(
+            `${reason}, deferred ${runs} runs since ${since}${expiry ? ` while the committed calendar ends ${expiry.lastServiceDate}` : ""}; leave D1 writes for it or run bun scripts/seed.ts --agency=${config.id} --db=remote`,
+          );
+        return {
+          status: "deferred",
+          reason,
+          ...(committed?.lastServiceDate ? { lastServiceDate: committed.lastServiceDate } : {}),
+        };
+      }
+      admittedWrites += estimatedWrites;
+      if (!committed?.feedHash) firstRuns++;
 
       const configs = getAllAgencySeedConfigs();
-      const regions = readInterchangeRegions(configs, options.root).filter(
-        (region) => region.path === dirname(config.scopePath) || mentionsAgency(region, config.id),
-      );
+      const regions = readInterchangeRegions(configs, options.root);
       const schematicPath = resolve(
         options.root,
         "src/agencies",
         config.scopePath,
         "schematic.json",
       );
+      // A hub can move between any two regions, so each artifact may change.
       const files = [
         join(options.root, STATION_DATA_CATALOG),
         ...(provider.schematic ? [schematicPath] : []),
         ...regions.map((region) => region.artifactPath),
       ];
-      const sqlitePath = join(options.workDir, `${config.id}.db`);
       return {
         status: "apply",
         files,
         apply: async () => {
-          mkdirSync(options.workDir, { recursive: true });
-          await seedAgencySqlite(config, archives, sqlitePath, topology);
           const read = (path: string) => (existsSync(path) ? readFileSync(path, "utf8") : "");
           const before = files.map(read);
-          writeStationDataCatalogEntry(options.root, config.id, {
+          const schematicBefore = read(schematicPath);
+          record(config.id, {
+            ...(settled.failingSince ? { failingSince: settled.failingSince } : {}),
             feedHash: sourceHash,
-            lastServiceDate: window.to,
+            ...(window ? { lastServiceDate: window.to } : {}),
           });
           await compileStaticStationIndex(config, archives, { topology, schematicPath });
-          const changed = () => files.some((file, index) => read(file) !== before[index]);
-          if (!regions.length) return changed();
-          // Peers come from D1, read once; both compiles share them.
-          const regionPaths = new Set(regions.map((region) => region.path));
-          const peers = new Set([
-            ...regions.flatMap((region) => interchangeAgencyIds(region.previous, region.overrides)),
-            ...configs
-              .filter((candidate) => regionPaths.has(dirname(candidate.scopePath)))
-              .map((candidate) => candidate.id),
-          ]);
-          const applied = new Map<string, readonly SeedTableRows[]>();
-          for (const agencyId of peers) {
-            const tables = await Promise.all(
-              (["routes", "stops"] as const).map(async (table) => ({
-                table,
-                rows: await store.readTable(table, agencyId),
-              })),
-            );
-            if (hasStationTables(tables)) applied.set(agencyId, tables);
-          }
-          const after = new Map(applied).set(config.id, readSeededTables(sqlitePath, config.id));
-          const schematic = existsSync(schematicPath)
-            ? Schema.decodeUnknownSync(SchematicSchema)(
-                JSON.parse(readFileSync(schematicPath, "utf8")),
-              )
-            : undefined;
-          const compile = (tablesByAgency: ReadonlyMap<string, readonly SeedTableRows[]>) =>
-            compileRegionalInterchanges({
+          // Unchanged stations compile the same hubs, so no endpoint can move.
+          if (touchesStationTables(statements) || read(schematicPath) !== schematicBefore)
+            await updateAgencyInterchanges({
+              agencyId: config.id,
+              homeRegion: dirname(config.scopePath),
               regions,
-              tablesByAgency,
               configs,
-              ...(schematic && tablesByAgency === after
-                ? { schematics: new Map([[config.id, schematic]]) }
+              readPeers: (agencyIds) => readPeers(store, agencyIds),
+              tables,
+              ...(existsSync(schematicPath)
+                ? {
+                    schematic: Schema.decodeUnknownSync(SchematicSchema)(
+                      JSON.parse(readFileSync(schematicPath, "utf8")),
+                    ),
+                  }
                 : {}),
+              log,
             });
-          const old = compile(applied);
-          const next = compile(after);
-          // A peer not yet in D1 holds back only its region, as a manual seed does.
-          const complete = new Set(next.completeRegions.map((region) => region.path));
-          for (const region of regions) {
-            if (!complete.has(region.path)) {
-              log.warn(`[station-data:${config.id}] ${region.path} interchanges left as committed`);
-              continue;
-            }
-            const merged = mergeInterchangeChanges(
-              region.previous,
-              old.hubsByRegion.get(region.path) ?? [],
-              next.hubsByRegion.get(region.path) ?? [],
-            );
-            if (same(merged, region.previous)) continue;
-            writeFileSync(region.artifactPath, formatInterchangeArtifact(merged));
-            log.log(`[station-data:${config.id}] Updated interchanges in ${region.path}`);
-          }
-          return changed();
+          return files.some((file, index) => read(file) !== before[index]);
         },
         record: () => {
           const entry: StationDataPlanEntry = {
@@ -362,6 +806,7 @@ export function createStationDataRefresher(options: {
             feedHash: sourceHash,
             sqlitePath,
             files: files.map((file) => relative(options.root, file)),
+            estimatedWrites,
           };
           appendFileSync(join(options.workDir, PLAN_FILE), `${JSON.stringify(entry)}\n`);
         },

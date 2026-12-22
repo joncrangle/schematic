@@ -184,6 +184,14 @@ export function publishScheduleRefresh(options: PublishOptions): number {
     });
     return list.status === 0 ? liveDeploymentMessage(list.stdout) : undefined;
   };
+  /** Subjects of the commits production lacks; the checkout is shallow, so it deepens first. */
+  const undeployedSubjects = (live: string, head: string) => {
+    if (!/^[0-9a-f]{7,40}$/.test(live)) return undefined;
+    if (!git("cat-file", "-e", `${live}^{commit}`).ok)
+      git("fetch", "--quiet", "--deepen=200", forgejo, "refs/heads/main");
+    const log = git("log", "--format=%s", `${live}..${head}`);
+    return log.ok ? log.stdout.split("\n").filter(Boolean) : undefined;
+  };
   const markLive = (commit: string) => {
     if (options.liveMarker) writeFileSync(options.liveMarker, `${commit}\n`);
   };
@@ -194,8 +202,19 @@ export function publishScheduleRefresh(options: PublishOptions): number {
     log.log("Generated schedule assets are current; nothing to publish.");
     if (options.liveMarker) {
       const head = git("rev-parse", "HEAD").stdout.trim();
-      if (liveCommit() === head) markLive(head);
-      else log.warn(`Production does not run ${head}; D1 waits for a deploy.`);
+      const live = liveCommit();
+      if (live === head) markLive(head);
+      else {
+        // Fails while generated assets this job committed wait for a deploy;
+        // an ordinary merge not yet deployed only warns, so idle runs stay green.
+        const undeployed = live ? undeployedSubjects(live, head) : undefined;
+        const message = `PRODUCTION BEHIND MAIN. Production does not run ${head}; deploy it by hand with \`bun run deploy\`. D1 waits for that deploy.`;
+        if (!undeployed || undeployed.includes(COMMIT_SUBJECT)) {
+          log.error(message);
+          return 1;
+        }
+        log.warn(message);
+      }
     }
     return 0;
   }
@@ -263,10 +282,10 @@ export function publishScheduleRefresh(options: PublishOptions): number {
 
   const live = liveCommit();
   if (live !== parent) {
-    log.warn(
+    log.error(
       `DEPLOY SKIPPED. ${commit} is on main but not deployed: the live deployment records ${live || "no readable commit"}, not its parent ${parent}. Deploy by hand with \`bun run deploy\`.`,
     );
-    return 0;
+    return 1;
   }
   if (run(["bun", "run", "deploy"], { cwd: root, env: cloudflare, capture: false }).status !== 0) {
     log.error(

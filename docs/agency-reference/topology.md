@@ -30,8 +30,13 @@ one agency. `bun run alerts:index:check` verifies deployment completeness and
 file integrity without database or network access; `bun run deploy` includes
 this check.
 
-Run a manual SQLite seed and deploy after GTFS identity changes. The automatic
-database refresh (each agency about weekly) does not update deployed static
+The nightly asset job applies a new feed's static assets, station data and D1
+rows together once the feed takes effect; see
+[generated schedule assets](../deployment/topology-refresh.md#generated-schedule-assets).
+It holds back, as an error, an agency whose seed writes indexes into its
+manifest, which needs a manual seed instead.
+Without that job, run a manual SQLite seed and deploy after GTFS identity
+changes, because the weekly database refresh does not update deployed static
 assets. A newly introduced trip stays unresolved in alerts until deployment, while
 departures fall back to D1 for trips the index lacks; shared-feed route/stop
 membership likewise uses the deployed GTFS version. Self-hosted builds need the
@@ -214,18 +219,22 @@ hashes, so they can repair corruption.
 ## Weekly refresh
 
 - **Cloudflare** runs a portable external Bun job, scheduled daily at 04:00 UTC
-  by Forgejo or another cron host. GTFS projection can't fit the Workers Free
-  10 ms CPU budget, so Workers keep only the alert crons. See
-  [portable refresh setup](../deployment/topology-refresh.md).
+  by a cron host. GTFS projection can't fit the Workers Free 10 ms CPU budget,
+  so Workers keep only the alert crons. This repository's Forgejo workflow
+  runs the nightly asset job instead, which updates D1 with the station data.
+  See [portable refresh setup](../deployment/topology-refresh.md).
 - **Self-hosting** runs its own `SurfaceTopologyScheduler` timer against local
   SQLite.
 - Both drivers give each seed agency a stable weekday and a seven-day TTL. Fresh
   agencies skip; a failure doesn't stop the others and retries next week.
   Startup never refreshes everything or catches up missed runs.
 - Refresh never populates an empty store. It logs `needs-seed` and stops. Use
-  the seed command for the first population, urgent updates, and repairs. An
-  unchanged check still advances `topology_meta.last_sync`, which dates the last
-  successful refresh.
+  the seed command for the first population, urgent updates, and repairs. The
+  weekly refresh (the self-hosted timer or `scripts/refresh-topology.ts`)
+  advances `topology_meta.last_sync` even on an unchanged check, so there it
+  dates the last successful refresh. The Forgejo asset job, which replaces the
+  weekly refresh in this repository, writes D1 only when a feed changes, so
+  there `last_sync` dates the last feed change.
 - Until the first seed lands, an agency's route catalogue answers 503, its
   nearby and saved boards fail as unavailable, and station cards without
   departures report stale, instead of serving a fresh empty list. A seeded

@@ -1,0 +1,149 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import * as registry from "~/agencies/registry";
+import type { InterchangeDataset, InterchangeOverrides } from "~/domain/map/Interchange";
+import * as seedCore from "../../scripts/lib/gtfs-seeder-core";
+import type { SeedTableRows } from "../../scripts/lib/gtfs-seeder-core";
+import { updateAgencyInterchanges } from "../../scripts/lib/station-data-refresh";
+import {
+  compileRegionalInterchanges,
+  formatInterchangeArtifact,
+  type InterchangeRegion,
+} from "../../scripts/seed";
+
+vi.mock("~/agencies/agencyCatalog", async () => {
+  const { testAgencyCatalog } = await import("../helpers/agency-fixtures");
+  return { agencyCatalog: testAgencyCatalog };
+});
+
+let root: string;
+beforeEach(() => {
+  root = mkdtempSync(join(tmpdir(), "station-data-interchanges-"));
+  vi.spyOn(registry, "allProviders").mockReturnValue([]);
+});
+afterEach(() => {
+  vi.restoreAllMocks();
+  rmSync(root, { recursive: true, force: true });
+});
+
+const base = () => seedCore.getAllAgencySeedConfigs()[0]!;
+/** alpha, national, and delta live in the first region; beta and gamma in the second. */
+const configs = () => [
+  { ...base(), id: "alpha", scope: "national" as const, scopePath: "ca/first/alpha" },
+  { ...base(), id: "delta", scopePath: "ca/first/delta" },
+  { ...base(), id: "beta", scopePath: "ca/second/beta" },
+  { ...base(), id: "gamma", scopePath: "ca/second/gamma" },
+];
+
+/** A rail station; agencies with stations at one place form a hub. */
+const station = (name: string, lat: number, id = name.toLowerCase()): readonly SeedTableRows[] => [
+  { table: "routes", rows: [{ id: "rail", route_type: 2 }] },
+  { table: "stops", rows: [{ id, name, lat, lon: -73, routes_json: '["rail"]' }] },
+];
+
+const region = (
+  path: string,
+  previous: InterchangeDataset,
+  overrides: Partial<InterchangeOverrides> = {},
+): InterchangeRegion => {
+  const artifactPath = join(root, `${path.replace("/", "-")}.jsonc`);
+  writeFileSync(artifactPath, formatInterchangeArtifact(previous));
+  return {
+    path,
+    directory: root,
+    artifactPath,
+    previous,
+    overrides: { hubs: [], exclusions: [], ...overrides },
+  };
+};
+
+const update = (
+  regions: readonly InterchangeRegion[],
+  peers: Record<string, readonly SeedTableRows[]>,
+  tables: readonly SeedTableRows[],
+) =>
+  updateAgencyInterchanges({
+    agencyId: "alpha",
+    homeRegion: "ca/first",
+    regions,
+    configs: configs(),
+    readPeers: async (ids) => new Map(ids.flatMap((id) => (peers[id] ? [[id, peers[id]]] : []))),
+    tables,
+    log: { log: () => {}, warn: () => {} },
+  });
+
+const artifact = (target: InterchangeRegion) => readFileSync(target.artifactPath, "utf8");
+const agenciesOf = (target: InterchangeRegion) =>
+  (JSON.parse(artifact(target).replace(/^\s*\/\/.*$/gm, "")) as InterchangeDataset).map((hub) =>
+    hub.endpoints.map((endpoint) => endpoint.agencyId),
+  );
+
+/** Hubs compiled as a full reseed would commit them. */
+const committedHubs = (peers: Record<string, readonly SeedTableRows[]>) => {
+  const regions = [region("ca/first", []), region("ca/second", [])];
+  const { hubsByRegion } = compileRegionalInterchanges({
+    regions,
+    tablesByAgency: new Map(Object.entries(peers)),
+    configs: configs(),
+  });
+  return (path: string) => hubsByRegion.get(path) ?? [];
+};
+
+it("keeps a hub apart that another region isolates, though that region never names the agency", async () => {
+  const beforeFeed = {
+    alpha: station("Southfield", 40),
+    delta: station("Northfield", 50),
+    beta: station("Central", 45),
+    gamma: station("Central", 45),
+  };
+  const hubs = committedHubs(beforeFeed);
+  // Only the second region keeps alpha's Northfield out of discovery, as one did Longueuil's terminus.
+  const first = region("ca/first", hubs("ca/first"));
+  const second = region("ca/second", hubs("ca/second"), {
+    isolated: [{ agencyId: "alpha", stationName: "Northfield" }],
+  });
+  const before = [artifact(first), artifact(second)];
+
+  expect(await update([first, second], beforeFeed, station("Northfield", 50))).toEqual([]);
+  expect([artifact(first), artifact(second)]).toEqual(before);
+});
+
+it("moves a hub to the region of its new first endpoint when the agency leaves it", async () => {
+  const beforeFeed = {
+    alpha: station("Central", 45),
+    beta: station("Central", 45),
+    gamma: station("Central", 45),
+  };
+  const hubs = committedHubs(beforeFeed);
+  const first = region("ca/first", hubs("ca/first"));
+  const second = region("ca/second", hubs("ca/second"));
+  expect(agenciesOf(first)).toEqual([["alpha", "beta", "gamma"]]);
+
+  expect(await update([first, second], beforeFeed, station("Northfield", 50))).toEqual([
+    "ca/first",
+    "ca/second",
+  ]);
+  expect(agenciesOf(first)).toEqual([]);
+  expect(agenciesOf(second)).toEqual([["beta", "gamma"]]);
+});
+
+it("leaves a region the agency does not reach byte for byte, though its peers drifted in D1", async () => {
+  const committed = {
+    alpha: station("Southfield", 40),
+    delta: station("Northfield", 50),
+    beta: station("Central", 45),
+    gamma: station("Central", 45),
+  };
+  const hubs = committedHubs(committed);
+  const first = region("ca/first", hubs("ca/first"));
+  const second = region("ca/second", hubs("ca/second"));
+  const untouched = artifact(second);
+  // gamma renumbered its Central stop since the artifact was committed.
+  const applied = { ...committed, gamma: station("Central", 45, "central-2") };
+
+  expect(await update([first, second], applied, station("Northfield", 50))).toEqual(["ca/first"]);
+  expect(agenciesOf(first)).toEqual([["alpha", "delta"]]);
+  expect(artifact(second)).toBe(untouched);
+});

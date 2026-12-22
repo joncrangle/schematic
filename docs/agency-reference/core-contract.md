@@ -150,8 +150,10 @@ Check both by hand and record the evidence in the PR, not the manifest.
   JSON and GTFS-RT sources every minute and web/RSS sources every fifteen
   minutes. Self-hosting evaluates everything every minute. Incomplete snapshots
   suppress pushes and recovery notices.
-- **Topology refresh.** After a manual seed, seed-managed agencies get a weekly
-  staggered refresh. See [weekly refresh](topology.md#weekly-refresh).
+- **Topology refresh.** After a manual seed, the nightly asset job applies each
+  new feed to D1 with its station data once it takes effect; deployments
+  without it get a weekly staggered refresh. See
+  [weekly refresh](topology.md#weekly-refresh).
 - **Surface queries.** Arrivals and vehicles keyed `agencyId:routeId:stopId`,
   with the last good result re-served on upstream failure.
 - **Stations panel.** With `stationService` and a station index, the shared
