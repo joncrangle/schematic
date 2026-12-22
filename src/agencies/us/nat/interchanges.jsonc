@@ -1739,6 +1739,43 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-mvta-stpaulminneapolis",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "St. Paul–Minneapolis",
+        "stationId": "st-paul-minneapolis"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Saint Paul Union Depot",
+        "feedStopIds": [
+          "3bf10258-fb9b-4199-a778-89e03bdbb65b"
+        ]
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "St Paul Union Depot",
+        "stationId": "union-depot",
+        "feedStopIds": [
+          "11839",
+          "56099",
+          "56100"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": 53.5,
+        "dy": -28
+      },
+      "mvta": {
+        "dx": -61.2,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-neworleans",
     "endpoints": [
       {
@@ -2401,23 +2438,6 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "amtrak-flixbus-us-stpaulminneapolis",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "St. Paul–Minneapolis",
-        "stationId": "st-paul-minneapolis"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Saint Paul Union Depot",
-        "feedStopIds": [
-          "3bf10258-fb9b-4199-a778-89e03bdbb65b"
-        ]
-      }
-    ]
   },
   {
     "id": "amtrak-flixbus-us-tri-rail-fortlauderdale",
@@ -4651,6 +4671,61 @@
     }
   },
   {
+    "id": "flixbus-us-mvta-burnsvilletransit",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Burnsville Transit Station",
+        "feedStopIds": [
+          "ba1738f0-4771-4ad7-8aa3-6667d12c014f"
+        ]
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "Burnsville Transit Station",
+        "stationId": "burnsville",
+        "feedStopIds": [
+          "30064",
+          "31928",
+          "31929",
+          "31930"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-mvta-southwest-transit-msp1",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Minneapolis St Paul Airport",
+        "feedStopIds": [
+          "fc4988d1-b6d1-4185-8d79-f3a985b5bc3b"
+        ]
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "MSP Terminal 1",
+        "stationId": "msp"
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "MSP Terminal 1",
+        "stationId": "msp-terminal-1"
+      }
+    ],
+    "badgeOffsets": {
+      "mvta": {
+        "dx": 72.75,
+        "dy": 0
+      },
+      "southwest-transit": {
+        "dx": 53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "flixbus-us-norwalk-transit-district-bridgeport-gbt",
     "endpoints": [
       {
@@ -4993,23 +5068,6 @@
         "agencyId": "south-bend-transpo",
         "stationName": "South Street Station",
         "stationId": "south-street-station"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-southwest-transit-msp1",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Minneapolis St Paul Airport",
-        "feedStopIds": [
-          "fc4988d1-b6d1-4185-8d79-f3a985b5bc3b"
-        ]
-      },
-      {
-        "agencyId": "southwest-transit",
-        "stationName": "MSP Terminal 1",
-        "stationId": "msp-terminal-1"
       }
     ]
   },
