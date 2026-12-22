@@ -1,6 +1,82 @@
 {
   "hubs": [
     {
+      "id": "mta-subway-nyc-ferry-st-george",
+      "endpoints": [
+        {
+          "agencyId": "mta-subway",
+          "stationName": "St George",
+          "stationId": "st-george",
+          "feedStopIds": ["S31N", "S31S"]
+        },
+        {
+          "agencyId": "nyc-ferry",
+          "stationId": "st-george",
+          "stationName": "St. George"
+        }
+      ]
+    },
+    {
+      "id": "mta-subway-nyc-ferry-roosevelt-island",
+      "endpoints": [
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Roosevelt Island",
+          "feedStopIds": ["B06N", "B06S"]
+        },
+        {
+          "agencyId": "nyc-ferry",
+          "stationId": "roosevelt-island",
+          "stationName": "Roosevelt Island"
+        }
+      ]
+    },
+    {
+      "id": "mta-subway-nyc-ferry-beach-105-st",
+      "endpoints": [
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Beach 105 St",
+          "feedStopIds": ["H14N", "H14S"]
+        },
+        {
+          "agencyId": "nyc-ferry",
+          "stationId": "rockaway",
+          "stationName": "Rockaway"
+        }
+      ]
+    },
+    {
+      "id": "mta-subway-nyc-ferry-wall-st",
+      "endpoints": [
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Wall St",
+          "feedStopIds": ["230N", "230S"]
+        },
+        {
+          "agencyId": "nyc-ferry",
+          "stationId": "wall-st-pier-11",
+          "stationName": "Wall St/Pier 11"
+        }
+      ]
+    },
+    {
+      "id": "lirr-nyc-ferry-long-island-city",
+      "endpoints": [
+        {
+          "agencyId": "lirr",
+          "stationName": "Long Island City",
+          "feedStopIds": ["118"]
+        },
+        {
+          "agencyId": "nyc-ferry",
+          "stationId": "hunters-point-south",
+          "stationName": "Hunters Point South"
+        }
+      ]
+    },
+    {
       "id": "lirr-mta-bus-grandcentral",
       "endpoints": [
         {
@@ -330,6 +406,110 @@
   "exclusions": [],
   "boardingIdentityAgencyIds": ["mta-bus", "mta-subway", "lirr", "metro-north", "path"],
   "isolated": [
+    { "agencyId": "nyc-ferry", "stationName": "Astoria", "stationId": "astoria" },
+    { "agencyId": "nyc-ferry", "stationName": "Atlantic Ave/Pier 6", "stationId": "atlantic-ave" },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Battery Park City",
+      "stationId": "battery-park-city"
+    },
+    { "agencyId": "nyc-ferry", "stationName": "Bay Ridge", "stationId": "bay-ridge" },
+    { "agencyId": "nyc-ferry", "stationName": "Beach 135th St", "stationId": "beach-135th-st" },
+    { "agencyId": "nyc-ferry", "stationName": "Beach 169th St", "stationId": "beach-169th-st" },
+    { "agencyId": "nyc-ferry", "stationName": "Beach 36th St", "stationId": "beach-36th-st" },
+    { "agencyId": "nyc-ferry", "stationName": "Beach 67th St", "stationId": "beach-67th-st" },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Brooklyn Navy Yard",
+      "stationId": "brooklyn-navy-yard"
+    },
+    { "agencyId": "nyc-ferry", "stationName": "Corlears Hook", "stationId": "corlears-hook" },
+    { "agencyId": "nyc-ferry", "stationName": "DUMBO/Fulton Ferry", "stationId": "dumbo" },
+    { "agencyId": "nyc-ferry", "stationName": "East 34th Street", "stationId": "east-34th-st" },
+    { "agencyId": "nyc-ferry", "stationName": "East 90th St", "stationId": "east-90th-st" },
+    { "agencyId": "nyc-ferry", "stationName": "Ferry Point Park", "stationId": "ferry-point-park" },
+    { "agencyId": "nyc-ferry", "stationName": "Governors Island", "stationId": "governors-island" },
+    { "agencyId": "nyc-ferry", "stationName": "Greenpoint", "stationId": "greenpoint" },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Hunters Point South",
+      "stationId": "hunters-point-south"
+    },
+    { "agencyId": "nyc-ferry", "stationName": "Long Island City", "stationId": "long-island-city" },
+    { "agencyId": "nyc-ferry", "stationName": "Midtown West 39th St", "stationId": "midtown-west" },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "North Williamsburg",
+      "stationId": "north-williamsburg"
+    },
+    { "agencyId": "nyc-ferry", "stationName": "Red Hook", "stationId": "red-hook" },
+    { "agencyId": "nyc-ferry", "stationName": "Rockaway", "stationId": "rockaway" },
+    { "agencyId": "nyc-ferry", "stationName": "Roosevelt Island", "stationId": "roosevelt-island" },
+    { "agencyId": "nyc-ferry", "stationName": "Soundview", "stationId": "soundview" },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "South Williamsburg",
+      "stationId": "south-williamsburg"
+    },
+    { "agencyId": "nyc-ferry", "stationName": "St. George", "stationId": "st-george" },
+    { "agencyId": "nyc-ferry", "stationName": "Stuyvesant Cove", "stationId": "stuyvesant-cove" },
+    { "agencyId": "nyc-ferry", "stationName": "Sunset Park/BAT", "stationId": "sunset-park" },
+    { "agencyId": "nyc-ferry", "stationName": "Wall St/Pier 11", "stationId": "wall-st-pier-11" },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Beach Channel Dr/Beach 54th Street",
+      "feedStopIds": ["37", "45"]
+    },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Rockaway Beach Boulevard & Beach 86th Street",
+      "feedStopIds": ["39", "43"]
+    },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Beach Channel Dr/Beach 41st Street",
+      "feedStopIds": ["46", "61"]
+    },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Jacob Riis Park Road/Bath House",
+      "feedStopIds": ["49"]
+    },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Rockaway Beach Boulevard & Beach 149th Street",
+      "feedStopIds": ["50", "58"]
+    },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Rockaway Beach Boulevard & Beach 127th Street",
+      "feedStopIds": ["52", "56"]
+    },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Rockaway Beach Boulevard & Beach 118th Street",
+      "feedStopIds": ["55", "145"]
+    },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Rockaway Beach Boulevard & Beach 96th Street",
+      "feedStopIds": ["104", "149"]
+    },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Rockaway Beach Boulevard & Beach 77th Street",
+      "feedStopIds": ["105"]
+    },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Rockaway Beach Boulevard & Beach 102nd Street",
+      "feedStopIds": ["142"]
+    },
+    {
+      "agencyId": "nyc-ferry",
+      "stationName": "Rockaway Beach Boulevard & Beach 79th Street",
+      "feedStopIds": ["150"]
+    },
     {
       "agencyId": "lirr",
       "stationName": "Hillside Facility",
