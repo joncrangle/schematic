@@ -242,6 +242,51 @@
       },
       "html": "",
       "error": true
+    },
+    {
+      "name": "starts a notice on the one day its title and expiry both name, and leaves any wider wording open",
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><body><main><div class=\"card\"><h3>HOLIDAY: 3/14 Founders Day - NO SERVICE</h3><div><div>Expires</div><div>3/14/2027</div></div><div>Description</div><p>Buses will not run on 3/14, and stations close.</p></div><div class=\"card\"><h3>NO SERVICE through 3/14</h3><div><div>Expires</div><div>3/14/2027</div></div><div>Description</div><p>Buses are not running.</p></div><div class=\"card\"><h3>Bridge closed: 3/14 - 3/16</h3><div><div>Expires</div><div>3/14/2027</div></div><div>Description</div><p>No service.</p></div><div class=\"card\"><h3>Station closed: 3/14</h3><div><div>Expires</div><div>3/14/2027</div></div><div>Description</div><p>Buses skip the station from noon 3/13.</p></div><div class=\"card\"><h3>Hall closed: 3/14</h3><div><div>Expires</div><div>3/14/2027</div></div><div>Description</div><p>The hall is closed until further notice.</p></div><div class=\"card\"><h3>Detour</h3><div><div>Expires</div><div>3/14/2027</div></div><div>Description</div><p>Trips skip the mall on 3/14.</p></div><div class=\"card\"><h3>No trips: 3/14</h3><div><div>Expires</div><div>3/14/2027</div></div><div>Description</div><p>Also none on March 12.</p></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#holiday-3-14-founders-day-no-service",
+          "title": "HOLIDAY: 3/14 Founders Day - NO SERVICE",
+          "description": "Expires\n3/14/2027\nDescription\nBuses will not run on 3/14, and stations close.\n[Details](https://example.test/notices)",
+          "startsAt": 1805000400000
+        },
+        {
+          "id": "https://example.test/notices#no-service-through-3-14",
+          "title": "NO SERVICE through 3/14",
+          "description": "Expires\n3/14/2027\nDescription\nBuses are not running.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#bridge-closed-3-14-3-16",
+          "title": "Bridge closed: 3/14 - 3/16",
+          "description": "Expires\n3/14/2027\nDescription\nNo service.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#station-closed-3-14",
+          "title": "Station closed: 3/14",
+          "description": "Expires\n3/14/2027\nDescription\nBuses skip the station from noon 3/13.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#hall-closed-3-14",
+          "title": "Hall closed: 3/14",
+          "description": "Expires\n3/14/2027\nDescription\nThe hall is closed until further notice.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#detour",
+          "title": "Detour",
+          "description": "Expires\n3/14/2027\nDescription\nTrips skip the mall on 3/14.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#no-trips-3-14",
+          "title": "No trips: 3/14",
+          "description": "Expires\n3/14/2027\nDescription\nAlso none on March 12.\n[Details](https://example.test/notices)"
+        }
+      ]
     }
   ]
 }
