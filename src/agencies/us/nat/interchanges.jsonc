@@ -2741,6 +2741,26 @@
     ]
   },
   {
+    "id": "flixbus-us-spokane-transit-airport",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Spokane International Airport",
+        "feedStopIds": [
+          "9101b39c-47fe-4799-b4f3-109a4e46efcf"
+        ]
+      },
+      {
+        "agencyId": "spokane-transit",
+        "stationName": "Spokane International Airport",
+        "stationId": "spokane-international-airport",
+        "feedStopIds": [
+          "SIA"
+        ]
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-st-express-seatac",
     "endpoints": [
       {

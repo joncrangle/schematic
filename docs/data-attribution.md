@@ -176,6 +176,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | South Bend Transpo | [South Bend Public Transportation Corporation (Transpo)](<https://www.sbtranspo.com/>) | Published by Transpo. No explicit open-data licence or terms of reuse were found. |
 | BC Transit South Okanagan-Similkameen | [BC Transit South Okanagan-Similkameen](<https://www.bctransit.com/south-okanagan-similkameen/>) | BC Transit Open Data Terms of Use |
 | SouthWest Transit | [Metro Transit / Metropolitan Council (SouthWest Transit service data)](<https://www.metrotransit.org/data>) | No explicit data reuse licence or terms were confirmed for these public feeds. |
+| Spokane Transit Authority | [Spokane Transit Authority (STA), GTFS and realtime data](<https://www.spokanetransit.com/>) | Published by Spokane Transit Authority. No explicit terms for reuse of its GTFS or real-time feeds were found. |
 | SporTran | [SporTran (Shreveport-Bossier, LA)](<https://sportran.org/>) | Published by SporTran. No explicit open-data licence or terms of reuse were found. |
 | Spruce Grove Transit | [Spruce Grove Transit / City of Edmonton open data](<https://data.edmonton.ca/Transit/ETS-GTFS-Feed-Trip-Schedule/4fvt-p2se>) | City of Edmonton Open Data Terms of Use v2.1: https://www.edmonton.ca/transportation/Web-version2.1-OpenDataAgreement.pdf |
 | BC Transit Squamish | [BC Transit Squamish](<https://www.bctransit.com/squamish/>) | BC Transit Open Data Terms of Use |

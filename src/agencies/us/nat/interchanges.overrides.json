@@ -29,6 +29,29 @@
       ]
     },
     {
+      "id": "amtrak-flixbus-us-spokane",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationId": "spokane", "stationName": "Spokane" },
+        { "agencyId": "flixbus-us", "stationId": "spokane", "stationName": "Spokane" }
+      ]
+    },
+    {
+      "id": "flixbus-us-spokane-transit-airport",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Spokane International Airport",
+          "feedStopIds": ["9101b39c-47fe-4799-b4f3-109a4e46efcf"]
+        },
+        {
+          "agencyId": "spokane-transit",
+          "stationId": "spokane-international-airport",
+          "stationName": "Spokane International Airport",
+          "feedStopIds": ["SIA"]
+        }
+      ]
+    },
+    {
       "id": "amtrak-intercity-transit-olympia-lacey",
       "endpoints": [
         {
@@ -737,6 +760,8 @@
   ],
   "isolated": [
     { "agencyId": "flixbus-us", "stationName": "Louisville", "stationId": "louisville" },
+    { "agencyId": "amtrak", "stationId": "spokane", "stationName": "Spokane" },
+    { "agencyId": "flixbus-us", "stationId": "spokane", "stationName": "Spokane" },
     {
       "agencyId": "flixbus-us",
       "stationName": "Corvallis (Oregon State University - 14th St/Jefferson Way)"
