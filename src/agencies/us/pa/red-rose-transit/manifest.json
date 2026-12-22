@@ -1,0 +1,304 @@
+{
+  "id": "red-rose-transit",
+  "name": "Red Rose Transit Authority",
+  "shortName": "Red Rose Transit",
+  "serviceArea": "Lancaster County, Pennsylvania",
+  "brandColor": "#C8102E",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.037,
+      "maxLat": 40.047,
+      "minLon": -76.314,
+      "maxLon": -76.299
+    },
+    {
+      "minLat": 39.9685,
+      "maxLat": 40.1092,
+      "minLon": -76.3674,
+      "maxLon": -76.2368
+    },
+    {
+      "minLat": 39.9878,
+      "maxLat": 40.0437,
+      "minLon": -76.2626,
+      "maxLon": -75.9523
+    },
+    {
+      "minLat": 40.0239,
+      "maxLat": 40.0655,
+      "minLon": -76.5718,
+      "maxLon": -76.3266
+    },
+    {
+      "minLat": 40.055,
+      "maxLat": 40.1061,
+      "minLon": -76.4343,
+      "maxLon": -76.38
+    },
+    {
+      "minLat": 40.0787,
+      "maxLat": 40.0971,
+      "minLon": -76.2388,
+      "maxLon": -76.1093
+    },
+    {
+      "minLat": 40.0854,
+      "maxLat": 40.1799,
+      "minLon": -76.3159,
+      "maxLon": -76.2877
+    },
+    {
+      "minLat": 40.092,
+      "maxLat": 40.1242,
+      "minLon": -76.1139,
+      "maxLon": -76.0275
+    },
+    {
+      "minLat": 40.1019,
+      "maxLat": 40.168,
+      "minLon": -76.2588,
+      "maxLon": -76.1966
+    },
+    {
+      "minLat": 40.1059,
+      "maxLat": 40.1202,
+      "minLon": -76.5375,
+      "maxLon": -76.449
+    },
+    {
+      "minLat": 40.1131,
+      "maxLat": 40.1785,
+      "minLon": -76.398,
+      "maxLon": -76.3572
+    },
+    {
+      "minLat": 40.1287,
+      "maxLat": 40.1631,
+      "minLon": -76.6462,
+      "maxLon": -76.5609
+    },
+    {
+      "minLat": 40.1622,
+      "maxLat": 40.1893,
+      "minLon": -76.2026,
+      "maxLon": -76.1498
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Queen St. Station, Lancaster",
+      "lat": 40.042146,
+      "lon": -76.306076
+    }
+  ],
+  "routeShortNames": {
+    "81": "MU X"
+  },
+  "popularSurfaceRoutes": ["14", "16", "17", "8", "11", "10", "18", "6"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Red Rose Transit Authority bus data via the Bus Finder feed",
+    "url": "https://www.redrosetransit.com/",
+    "license": "Published by the Red Rose Transit Authority through its keyless Avail InfoPoint service. No explicit terms for reuse of its GTFS or real-time feeds were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Red Rose Transit GTFS",
+        "url": "https://busfinder.redrosetransit.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "red-rose-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#C8102E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://busfinder.redrosetransit.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://busfinder.redrosetransit.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://busfinder.redrosetransit.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.redrosetransit.com/category/urgent-alerts",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".urgent-alert-post",
+        "title": ".urgent-alert-title"
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["6", "8", "10", "11", "14", "16", "17", "18"],
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (bus |train |transit )?service\\b",
+            "\\b(service|services|transit|buses|trains|routes?)\\b(?:(?!\\boffices?\\b)[^.]){0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(closed|suspended|cancell?ed|not (running|operating))\\b",
+            "\\b(service|services|buses|trains|routes?)\\b[^.]{0,40}\\b(will not|won['\u2019]t) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\breduced (holiday )?(schedule|service)\\b",
+            "\\b(weekend|saturday|sunday|holiday|modified) (service|schedule)\\b",
+            "\\bno longer (serv\\w+|run|runs|stop|stops)\\b",
+            "\\bservices? (will )?ends?\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moving|moved|(not|be) (be )?serv\\w+)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b",
+            "\\binclement weather\\b",
+            "\\bpilot modifications\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

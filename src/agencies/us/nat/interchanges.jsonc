@@ -2966,6 +2966,76 @@
     }
   },
   {
+    "id": "amtrak-red-rose-transit-elizabethtownamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Elizabethtown Amtrak",
+        "feedStopIds": [
+          "ELT"
+        ]
+      },
+      {
+        "agencyId": "red-rose-transit",
+        "stationName": "Elizabethtown Amtrak",
+        "stationId": "amtrak-etown",
+        "feedStopIds": [
+          "1181",
+          "1615"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-red-rose-transit-lancaster",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Lancaster",
+        "feedStopIds": [
+          "LNC"
+        ]
+      },
+      {
+        "agencyId": "red-rose-transit",
+        "stationName": "Lancaster Amtrak",
+        "stationId": "amtrak-lancaster",
+        "feedStopIds": [
+          "1281",
+          "1379",
+          "1380",
+          "1662",
+          "1708",
+          "1768",
+          "224",
+          "225"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-red-rose-transit-mountjoyamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Mount Joy Amtrak",
+        "feedStopIds": [
+          "MJY"
+        ]
+      },
+      {
+        "agencyId": "red-rose-transit",
+        "stationName": "Mount Joy",
+        "stationId": "mount-joy",
+        "feedStopIds": [
+          "1161",
+          "1193",
+          "1709"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-redding-area-bus-authority-sacramento",
     "endpoints": [
       {

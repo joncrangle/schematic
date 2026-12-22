@@ -1,0 +1,753 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "17",
+      "name": "Columbia",
+      "color": "#4C4E04",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 120,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "Elizabethtown",
+      "color": "#71090B",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 380,
+          "y": 620
+        },
+        {
+          "x": 150,
+          "y": 390
+        },
+        {
+          "x": 150,
+          "y": 290
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Rockvale Outlets",
+      "color": "#E19C3D",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 760,
+          "y": 780
+        },
+        {
+          "x": 960,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Millersville",
+      "color": "#2B076E",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 420,
+          "y": 800
+        },
+        {
+          "x": 420,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Park City",
+      "color": "#8C2EFF",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 520,
+          "y": 620
+        },
+        {
+          "x": 380,
+          "y": 480
+        },
+        {
+          "x": 380,
+          "y": 290
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Ephrata",
+      "color": "#3DE1D6",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 800,
+          "y": 320
+        },
+        {
+          "x": 900,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Lititz",
+      "color": "#3D7CE1",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Hawthorne Centre",
+      "color": "#6E3DE1",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 520,
+          "y": 460
+        },
+        {
+          "x": 520,
+          "y": 320
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "queen-st",
+      "name": "Queen St. Station",
+      "x": 600,
+      "y": 620,
+      "lines": ["6", "8", "10", "11", "14", "16", "17", "18"],
+      "label": {
+        "x": 600,
+        "y": 690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "n-queen-liberty",
+      "name": "N. Queen & Liberty",
+      "x": 600,
+      "y": 540,
+      "lines": ["6", "10", "11"],
+      "label": {
+        "x": 624,
+        "y": 548,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "amtrak-lancaster",
+      "name": "Lancaster Amtrak",
+      "x": 520,
+      "y": 460,
+      "lines": ["6"],
+      "label": {
+        "x": 496,
+        "y": 464,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hawthorne-centre",
+      "name": "Hawthorne Centre",
+      "x": 520,
+      "y": 320,
+      "lines": ["6"],
+      "label": {
+        "x": 520,
+        "y": 290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "park-city",
+      "name": "Park City",
+      "x": 380,
+      "y": 480,
+      "lines": ["8"],
+      "label": {
+        "x": 354,
+        "y": 484,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "penn-state-health",
+      "name": "Penn State Health",
+      "x": 380,
+      "y": 290,
+      "lines": ["8"],
+      "label": {
+        "x": 380,
+        "y": 260,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lititz",
+      "name": "Lititz",
+      "x": 600,
+      "y": 280,
+      "lines": ["10"],
+      "label": {
+        "x": 626,
+        "y": 284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tollgate",
+      "name": "Tollgate & Newport Rd",
+      "x": 600,
+      "y": 140,
+      "lines": ["10"],
+      "label": {
+        "x": 626,
+        "y": 144,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ephrata",
+      "name": "Ephrata",
+      "x": 800,
+      "y": 320,
+      "lines": ["11"],
+      "label": {
+        "x": 824,
+        "y": 334,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-ephrata",
+      "name": "Walmart (Ephrata)",
+      "x": 900,
+      "y": 220,
+      "lines": ["11"],
+      "label": {
+        "x": 900,
+        "y": 190,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-town-centre",
+      "name": "East Town Centre",
+      "x": 760,
+      "y": 780,
+      "lines": ["14"],
+      "label": {
+        "x": 760,
+        "y": 820,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rockvale",
+      "name": "Rockvale Square",
+      "x": 960,
+      "y": 780,
+      "lines": ["14"],
+      "label": {
+        "x": 960,
+        "y": 750,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "manor-shopping",
+      "name": "Manor Shopping Center",
+      "x": 470,
+      "y": 750,
+      "lines": ["16"],
+      "label": {
+        "x": 496,
+        "y": 762,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "millersville",
+      "name": "Millersville University",
+      "x": 420,
+      "y": 940,
+      "lines": ["16"],
+      "label": {
+        "x": 446,
+        "y": 944,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mountville",
+      "name": "Mountville",
+      "x": 300,
+      "y": 620,
+      "lines": ["17"],
+      "label": {
+        "x": 300,
+        "y": 660,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "columbia",
+      "name": "Columbia",
+      "x": 120,
+      "y": 620,
+      "lines": ["17"],
+      "label": {
+        "x": 120,
+        "y": 660,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mount-joy",
+      "name": "Mount Joy",
+      "x": 280,
+      "y": 520,
+      "lines": ["18"],
+      "label": {
+        "x": 304,
+        "y": 514,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "amtrak-etown",
+      "name": "Elizabethtown Amtrak",
+      "x": 150,
+      "y": 390,
+      "lines": ["18"],
+      "label": {
+        "x": 176,
+        "y": 392,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nordstrom",
+      "name": "Nordstrom Facility",
+      "x": 150,
+      "y": 290,
+      "lines": ["18"],
+      "label": {
+        "x": 150,
+        "y": 260,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 567,
+      "y": 400,
+      "color": "#3D7CE1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 720,
+      "y": 353,
+      "color": "#3DE1D6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 487,
+      "y": 370,
+      "color": "#6E3DE1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 347,
+      "y": 390,
+      "color": "#8C2EFF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 860,
+      "y": 813,
+      "color": "#E19C3D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 387,
+      "y": 870,
+      "color": "#2B076E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 210,
+      "y": 587,
+      "color": "#4C4E04",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "18",
+      "num": "18",
+      "x": 183,
+      "y": 328,
+      "color": "#71090B",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "6": ["queen-st", "n-queen-liberty", "amtrak-lancaster", "hawthorne-centre"],
+    "8": ["queen-st", "park-city", "penn-state-health"],
+    "10": ["queen-st", "n-queen-liberty", "lititz", "tollgate"],
+    "11": ["queen-st", "n-queen-liberty", "ephrata", "walmart-ephrata"],
+    "14": ["queen-st", "east-town-centre", "rockvale"],
+    "16": ["queen-st", "manor-shopping", "millersville"],
+    "17": ["queen-st", "mountville", "columbia"],
+    "18": ["queen-st", "mount-joy", "amtrak-etown", "nordstrom"]
+  },
+  "stationAliases": {
+    "id:165": "queen-st",
+    "id:1767": "queen-st",
+    "id:1775": "queen-st",
+    "id:224": "n-queen-liberty",
+    "id:1662": "amtrak-lancaster",
+    "id:1708": "amtrak-lancaster",
+    "id:708": "hawthorne-centre",
+    "id:775": "hawthorne-centre",
+    "id:149": "park-city",
+    "id:1764": "penn-state-health",
+    "id:1320": "lititz",
+    "id:1344": "lititz",
+    "id:1338": "tollgate",
+    "id:1693": "ephrata",
+    "id:1707": "ephrata",
+    "id:467": "walmart-ephrata",
+    "id:1407": "east-town-centre",
+    "id:1426": "rockvale",
+    "id:1505": "manor-shopping",
+    "id:1526": "millersville",
+    "id:1532": "millersville",
+    "id:1533": "millersville",
+    "id:1534": "millersville",
+    "id:980": "mountville",
+    "id:1021": "columbia",
+    "id:1161": "mount-joy",
+    "id:1709": "mount-joy",
+    "id:1181": "amtrak-etown",
+    "id:1615": "amtrak-etown",
+    "id:1635": "nordstrom"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1100,
+      "minY": 60,
+      "maxY": 1010
+    },
+    "minZoom": 0.7,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -76.6422,
+    "refLonEast": -76.1538,
+    "refXWest": 9,
+    "refXEast": 845,
+    "refLatNorth": 40.181,
+    "refLatSouth": 39.9955,
+    "refYNorth": 188,
+    "refYSouth": 779
+  },
+  "stationIndex": [
+    {
+      "id": "1021",
+      "schematicId": "columbia",
+      "name": "Columbia",
+      "lat": 40.0368054107,
+      "lon": -76.5082907993,
+      "lines": ["17"],
+      "platformIds": ["1021"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "1407",
+      "schematicId": "east-town-centre",
+      "name": "East Town Centre",
+      "lat": 40.0303890862,
+      "lon": -76.2366670887,
+      "lines": ["14"],
+      "platformIds": ["1407"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "amtrak-etown",
+      "schematicId": "amtrak-etown",
+      "name": "Elizabethtown Amtrak",
+      "lat": 40.1463459949,
+      "lon": -76.612642645,
+      "lines": ["18"],
+      "platformIds": ["1181", "1615"],
+      "departureRouteIds": ["18"]
+    },
+    {
+      "id": "ephrata",
+      "schematicId": "ephrata",
+      "name": "Ephrata",
+      "lat": 40.181066,
+      "lon": -76.181246,
+      "lines": ["11"],
+      "platformIds": ["1693", "1707"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "hawthorne-centre",
+      "schematicId": "hawthorne-centre",
+      "name": "Hawthorne Centre",
+      "lat": 40.0757330555,
+      "lon": -76.3249846763,
+      "lines": ["6"],
+      "platformIds": ["708", "775"],
+      "departureRouteIds": ["19", "6"]
+    },
+    {
+      "id": "amtrak-lancaster",
+      "schematicId": "amtrak-lancaster",
+      "name": "Lancaster Amtrak",
+      "lat": 40.053643,
+      "lon": -76.307814,
+      "lines": ["6"],
+      "platformIds": ["1662", "1708"],
+      "departureRouteIds": ["10", "11", "6"]
+    },
+    {
+      "id": "lititz",
+      "schematicId": "lititz",
+      "name": "Lititz",
+      "lat": 40.1556528822,
+      "lon": -76.307143175,
+      "lines": ["10"],
+      "platformIds": ["1320", "1344"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "1505",
+      "schematicId": "manor-shopping",
+      "name": "Manor Shopping Center",
+      "lat": 40.0265198893,
+      "lon": -76.3255176692,
+      "lines": ["16"],
+      "platformIds": ["1505"],
+      "departureRouteIds": ["16", "3"]
+    },
+    {
+      "id": "millersville",
+      "schematicId": "millersville",
+      "name": "Millersville University",
+      "lat": 39.9969549397,
+      "lon": -76.3579527764,
+      "lines": ["16"],
+      "platformIds": ["1526", "1532", "1533", "1534"],
+      "departureRouteIds": ["16", "81"]
+    },
+    {
+      "id": "mount-joy",
+      "schematicId": "mount-joy",
+      "name": "Mount Joy",
+      "lat": 40.1100413144,
+      "lon": -76.5038573427,
+      "lines": ["18"],
+      "platformIds": ["1161", "1709"],
+      "departureRouteIds": ["18"]
+    },
+    {
+      "id": "980",
+      "schematicId": "mountville",
+      "name": "Mountville",
+      "lat": 40.0392031734,
+      "lon": -76.4329759167,
+      "lines": ["17"],
+      "platformIds": ["980"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "224",
+      "schematicId": "n-queen-liberty",
+      "name": "N. Queen & Liberty",
+      "lat": 40.0523304652,
+      "lon": -76.3083087436,
+      "lines": ["10", "11", "6"],
+      "platformIds": ["224"],
+      "departureRouteIds": ["1", "10", "11", "19", "6"]
+    },
+    {
+      "id": "1635",
+      "schematicId": "nordstrom",
+      "name": "Nordstrom Facility",
+      "lat": 40.160141,
+      "lon": -76.642207,
+      "lines": ["18"],
+      "platformIds": ["1635"],
+      "departureRouteIds": ["18"]
+    },
+    {
+      "id": "149",
+      "schematicId": "park-city",
+      "name": "Park City",
+      "lat": 40.0681576943,
+      "lon": -76.3401679057,
+      "lines": ["8"],
+      "platformIds": ["149"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "1764",
+      "schematicId": "penn-state-health",
+      "name": "Penn State Health",
+      "lat": 40.082745953,
+      "lon": -76.3839847817,
+      "lines": ["8"],
+      "platformIds": ["1764"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "queen-st",
+      "schematicId": "queen-st",
+      "name": "Queen St. Station",
+      "lat": 40.0406911133,
+      "lon": -76.3061015568,
+      "lines": ["10", "11", "14", "16", "17", "18", "6", "8"],
+      "platformIds": ["165", "1767", "1775"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "3",
+        "5",
+        "6",
+        "8"
+      ]
+    },
+    {
+      "id": "1426",
+      "schematicId": "rockvale",
+      "name": "Rockvale Square",
+      "lat": 40.020608676,
+      "lon": -76.1977077355,
+      "lines": ["14"],
+      "platformIds": ["1426"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "1338",
+      "schematicId": "tollgate",
+      "name": "Tollgate & Newport Rd",
+      "lat": 40.1768667264,
+      "lon": -76.3107184781,
+      "lines": ["10"],
+      "platformIds": ["1338"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "467",
+      "schematicId": "walmart-ephrata",
+      "name": "Walmart (Ephrata)",
+      "lat": 40.1667662634,
+      "lon": -76.1538113753,
+      "lines": ["11"],
+      "platformIds": ["467"],
+      "departureRouteIds": ["11"]
+    }
+  ]
+}
