@@ -1,0 +1,773 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1420,
+  "lines": [
+    {
+      "id": "4",
+      "name": "4 West Medford",
+      "color": "#05472A",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 620,
+          "y": 620
+        },
+        {
+          "x": 540,
+          "y": 700
+        },
+        {
+          "x": 620,
+          "y": 780
+        },
+        {
+          "x": 720,
+          "y": 780
+        },
+        {
+          "x": 800,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10 Ashland",
+      "color": "#CE3036",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 1360,
+          "y": 1260
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "21 North Medford",
+      "color": "#6DDD4E",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "24 RRMC",
+      "color": "#693016",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 1100,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "30 Jacksonville",
+      "color": "#257ED6",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 300,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "40 Central Point",
+      "color": "#AC3280",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 540,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "60 White City",
+      "color": "#602271",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 1000,
+          "y": 160
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "front-street",
+      "name": "Front Street Station",
+      "x": 800,
+      "y": 700,
+      "lines": ["4", "10", "21", "24", "30", "40", "60"],
+      "label": {
+        "x": 848,
+        "y": 736,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "south-gateway",
+      "name": "South Gateway",
+      "x": 900,
+      "y": 800,
+      "lines": ["10"],
+      "label": {
+        "x": 928,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "x": 990,
+      "y": 890,
+      "lines": ["10"],
+      "label": {
+        "x": 1018,
+        "y": 890,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "talent",
+      "name": "Talent",
+      "x": 1080,
+      "y": 980,
+      "lines": ["10"],
+      "label": {
+        "x": 1108,
+        "y": 980,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ashland-plaza",
+      "name": "Ashland Plaza",
+      "x": 1180,
+      "y": 1080,
+      "lines": ["10"],
+      "label": {
+        "x": 1208,
+        "y": 1080,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sou",
+      "name": "Southern Oregon University",
+      "x": 1270,
+      "y": 1170,
+      "lines": ["10"],
+      "label": {
+        "x": 1242,
+        "y": 1178,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ashland-bimart",
+      "name": "Ashland Bi-Mart",
+      "x": 1360,
+      "y": 1260,
+      "lines": ["10"],
+      "label": {
+        "x": 1332,
+        "y": 1268,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "medford-center",
+      "name": "Medford Center",
+      "x": 800,
+      "y": 560,
+      "lines": ["21"],
+      "label": {
+        "x": 826,
+        "y": 558,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "poplar-square",
+      "name": "Poplar Square",
+      "x": 800,
+      "y": 440,
+      "lines": ["21"],
+      "label": {
+        "x": 800,
+        "y": 408,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "crater-brookhurst",
+      "name": "Crater Lake & Brookhurst",
+      "x": 1000,
+      "y": 470,
+      "lines": ["60"],
+      "label": {
+        "x": 1028,
+        "y": 476,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-walmart",
+      "name": "North Walmart",
+      "x": 1000,
+      "y": 370,
+      "lines": ["60"],
+      "label": {
+        "x": 1028,
+        "y": 376,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "white-city",
+      "name": "Cascade Shopping Center",
+      "x": 1000,
+      "y": 270,
+      "lines": ["60"],
+      "label": {
+        "x": 1028,
+        "y": 276,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "va-sorcc",
+      "name": "VA SORCC White City",
+      "x": 1000,
+      "y": 160,
+      "lines": ["60"],
+      "label": {
+        "x": 1000,
+        "y": 128,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rogue-valley-mall",
+      "name": "Rogue Valley Mall",
+      "x": 700,
+      "y": 540,
+      "lines": ["40"],
+      "label": {
+        "x": 672,
+        "y": 546,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bursell-beall",
+      "name": "Bursell & Beall",
+      "x": 620,
+      "y": 420,
+      "lines": ["40"],
+      "label": {
+        "x": 592,
+        "y": 426,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "central-point",
+      "name": "Central Point",
+      "x": 540,
+      "y": 340,
+      "lines": ["40"],
+      "label": {
+        "x": 540,
+        "y": 308,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "santo-center",
+      "name": "Santo Community Center",
+      "x": 660,
+      "y": 620,
+      "lines": ["4"],
+      "label": {
+        "x": 628,
+        "y": 592,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "thunderbird",
+      "name": "W Main & Thunderbird",
+      "x": 540,
+      "y": 700,
+      "lines": ["4", "30"],
+      "label": {
+        "x": 512,
+        "y": 672,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-medford-hs",
+      "name": "South Medford High",
+      "x": 660,
+      "y": 780,
+      "lines": ["4"],
+      "label": {
+        "x": 660,
+        "y": 818,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jacksonville",
+      "name": "Jacksonville",
+      "x": 300,
+      "y": 700,
+      "lines": ["30"],
+      "label": {
+        "x": 300,
+        "y": 668,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "barnett-riverside",
+      "name": "Barnett & Riverside",
+      "x": 920,
+      "y": 700,
+      "lines": ["24"],
+      "label": {
+        "x": 920,
+        "y": 668,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rrmc",
+      "name": "Rogue Regional Medical Center",
+      "x": 1100,
+      "y": 700,
+      "lines": ["24"],
+      "label": {
+        "x": 1128,
+        "y": 706,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "4": ["front-street", "santo-center", "thunderbird", "south-medford-hs"],
+    "10": [
+      "front-street",
+      "south-gateway",
+      "phoenix",
+      "talent",
+      "ashland-plaza",
+      "sou",
+      "ashland-bimart"
+    ],
+    "21": ["front-street", "medford-center", "poplar-square"],
+    "24": ["front-street", "barnett-riverside", "rrmc"],
+    "30": ["front-street", "thunderbird", "jacksonville"],
+    "40": ["front-street", "rogue-valley-mall", "bursell-beall", "central-point"],
+    "60": ["front-street", "crater-brookhurst", "north-walmart", "white-city", "va-sorcc"]
+  },
+  "stationAliases": {
+    "id:000001_1": "front-street",
+    "id:100070_1": "south-gateway",
+    "id:101195_1": "south-gateway",
+    "id:101100_1": "phoenix",
+    "id:100180_1": "phoenix",
+    "id:101010_1": "talent",
+    "id:100270_1": "talent",
+    "id:100810_1": "ashland-plaza",
+    "id:100450_1": "ashland-plaza",
+    "id:100510_1": "sou",
+    "id:100760_1": "sou",
+    "id:100640_1": "ashland-bimart",
+    "id:610590_1": "medford-center",
+    "id:610020_1": "medford-center",
+    "id:610490_1": "poplar-square",
+    "id:600760_1": "crater-brookhurst",
+    "id:600120_1": "crater-brookhurst",
+    "id:600270_1": "north-walmart",
+    "id:600700_1": "north-walmart",
+    "id:600370_1": "white-city",
+    "id:600600_1": "white-city",
+    "id:600400_1": "va-sorcc",
+    "id:400050_1": "rogue-valley-mall",
+    "id:400447_1": "rogue-valley-mall",
+    "id:400130_1": "bursell-beall",
+    "id:400360_1": "bursell-beall",
+    "id:400240_1": "central-point",
+    "id:300060_1": "santo-center",
+    "id:270100_1": "thunderbird",
+    "id:300130_1": "thunderbird",
+    "id:300350_1": "thunderbird",
+    "id:250110_1": "south-medford-hs",
+    "id:300230_1": "jacksonville",
+    "id:240330_1": "barnett-riverside",
+    "id:240040_1": "barnett-riverside",
+    "id:100040_1": "barnett-riverside",
+    "id:240050_1": "barnett-riverside",
+    "id:240130_1": "rrmc"
+  },
+  "badges": [
+    {
+      "line": "4",
+      "num": "4",
+      "x": 590,
+      "y": 790,
+      "color": "#05472A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1160,
+      "y": 1016,
+      "color": "#CE3036",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 766,
+      "y": 500,
+      "color": "#6DDD4E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "24",
+      "num": "24",
+      "x": 1010,
+      "y": 732,
+      "color": "#693016",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 420,
+      "y": 732,
+      "color": "#257ED6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 594,
+      "y": 350,
+      "color": "#AC3280",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 966,
+      "y": 220,
+      "color": "#602271",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 230,
+      "maxX": 1430,
+      "minY": 90,
+      "maxY": 1300
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.9653,
+    "refLonEast": -122.6716,
+    "refXWest": 480,
+    "refXEast": 1448,
+    "refLatNorth": 42.4415,
+    "refLatSouth": 42.1846,
+    "refYNorth": 148,
+    "refYSouth": 1227
+  },
+  "stationIndex": [
+    {
+      "id": "100640_1",
+      "schematicId": "ashland-bimart",
+      "name": "Ashland Bi-Mart",
+      "lat": 42.1845956,
+      "lon": -122.6716194,
+      "lines": ["10"],
+      "platformIds": ["100640"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "ashland-plaza",
+      "schematicId": "ashland-plaza",
+      "name": "Ashland Plaza",
+      "lat": 42.1973239,
+      "lon": -122.7150645,
+      "lines": ["10"],
+      "platformIds": ["100450", "100810"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "barnett-riverside",
+      "schematicId": "barnett-riverside",
+      "name": "Barnett & Riverside",
+      "lat": 42.315065,
+      "lon": -122.862328,
+      "lines": ["24"],
+      "platformIds": ["100040", "240040", "240050", "240330"],
+      "departureRouteIds": ["10", "24"]
+    },
+    {
+      "id": "bursell-beall",
+      "schematicId": "bursell-beall",
+      "name": "Bursell & Beall",
+      "lat": 42.363155,
+      "lon": -122.902794,
+      "lines": ["40"],
+      "platformIds": ["400130", "400360"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "white-city",
+      "schematicId": "white-city",
+      "name": "Cascade Shopping Center",
+      "lat": 42.4260886,
+      "lon": -122.8500169,
+      "lines": ["60"],
+      "platformIds": ["600370", "600600"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "400240_1",
+      "schematicId": "central-point",
+      "name": "Central Point",
+      "lat": 42.3864227,
+      "lon": -122.9197641,
+      "lines": ["40"],
+      "platformIds": ["400240"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "crater-brookhurst",
+      "schematicId": "crater-brookhurst",
+      "name": "Crater Lake & Brookhurst",
+      "lat": 42.3479098,
+      "lon": -122.8564397,
+      "lines": ["60"],
+      "platformIds": ["600120", "600760"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "000001_1",
+      "schematicId": "front-street",
+      "name": "Front Street Station",
+      "lat": 42.3244671,
+      "lon": -122.8715319,
+      "lines": ["10", "21", "24", "30", "4", "40", "60"],
+      "platformIds": ["000001"],
+      "departureRouteIds": ["10", "21", "24", "30", "4", "40", "60"]
+    },
+    {
+      "id": "300230_1",
+      "schematicId": "jacksonville",
+      "name": "Jacksonville",
+      "lat": 42.3158342,
+      "lon": -122.9652906,
+      "lines": ["30"],
+      "platformIds": ["300230"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "medford-center",
+      "schematicId": "medford-center",
+      "name": "Medford Center",
+      "lat": 42.3321653,
+      "lon": -122.8698568,
+      "lines": ["21"],
+      "platformIds": ["610020", "610590"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "north-walmart",
+      "schematicId": "north-walmart",
+      "name": "North Walmart",
+      "lat": 42.366591,
+      "lon": -122.8605141,
+      "lines": ["60"],
+      "platformIds": ["600270", "600700"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "phoenix",
+      "schematicId": "phoenix",
+      "name": "Phoenix",
+      "lat": 42.2793071,
+      "lon": -122.8215672,
+      "lines": ["10"],
+      "platformIds": ["100180", "101100"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "610490_1",
+      "schematicId": "poplar-square",
+      "name": "Poplar Square",
+      "lat": 42.3522727,
+      "lon": -122.8697036,
+      "lines": ["21"],
+      "platformIds": ["610490"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "240130_1",
+      "schematicId": "rrmc",
+      "name": "Rogue Regional Medical Center",
+      "lat": 42.318068,
+      "lon": -122.829019,
+      "lines": ["24"],
+      "platformIds": ["240130"],
+      "departureRouteIds": ["24"]
+    },
+    {
+      "id": "rogue-valley-mall",
+      "schematicId": "rogue-valley-mall",
+      "name": "Rogue Valley Mall",
+      "lat": 42.3423131,
+      "lon": -122.8783521,
+      "lines": ["40"],
+      "platformIds": ["400050", "400447"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "300060_1",
+      "schematicId": "santo-center",
+      "name": "Santo Community Center",
+      "lat": 42.33107,
+      "lon": -122.88986,
+      "lines": ["4"],
+      "platformIds": ["300060"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "south-gateway",
+      "schematicId": "south-gateway",
+      "name": "South Gateway",
+      "lat": 42.3101269,
+      "lon": -122.8546419,
+      "lines": ["10"],
+      "platformIds": ["100070", "101195"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "250110_1",
+      "schematicId": "south-medford-hs",
+      "name": "South Medford High",
+      "lat": 42.3061382,
+      "lon": -122.8931843,
+      "lines": ["4"],
+      "platformIds": ["250110"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "sou",
+      "schematicId": "sou",
+      "name": "Southern Oregon University",
+      "lat": 42.18797,
+      "lon": -122.69716,
+      "lines": ["10"],
+      "platformIds": ["100510", "100760"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "talent",
+      "schematicId": "talent",
+      "name": "Talent",
+      "lat": 42.2456673,
+      "lon": -122.7875795,
+      "lines": ["10"],
+      "platformIds": ["100270", "101010"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "600400_1",
+      "schematicId": "va-sorcc",
+      "name": "VA SORCC White City",
+      "lat": 42.4414834,
+      "lon": -122.8408179,
+      "lines": ["60"],
+      "platformIds": ["600400"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "thunderbird",
+      "schematicId": "thunderbird",
+      "name": "W Main & Thunderbird",
+      "lat": 42.322504,
+      "lon": -122.899718,
+      "lines": ["30", "4"],
+      "platformIds": ["270100", "300130", "300350"],
+      "departureRouteIds": ["30", "4"]
+    }
+  ]
+}
