@@ -10897,8 +10897,8 @@
             "Boston (South Station)": 1
           },
           "2701": {
-            "Ottawa (St. Laurent)": 1,
             "Scarborough Centre": 1,
+            "Ottawa (St. Laurent)": 1,
             "Detroit Bus Station": 0
           },
           "2687A": {
@@ -11894,9 +11894,9 @@
             "Atlanta Bus Station": 1
           },
           "N2471": {
-            "New York Midtown (31st St & 8th Ave)": 1,
-            "New York City Chinatown (28 Allen St)": 1,
-            "Atlanta Bus Station": 0
+            "New York Midtown (31st St & 8th Ave)": 0,
+            "New York City Chinatown (28 Allen St)": 0,
+            "Atlanta Bus Station": 1
           },
           "N2472": {
             "Orlando Bus Station": 0,
