@@ -1729,6 +1729,25 @@
       },
       "tripBuckets": 1
     },
+    "peoria-citylink": {
+      "sourceHash": "ac46e62f298b48b551a7625fc903f2a2b1e1e7430de20723706856670779542a",
+      "generation": "95d5bf0cdae5646be69faef69719ba9aabb99b77ba5749103dcd38414c3bf6f9",
+      "scope": {
+        "hash": "bb024004040d7f801c4adfbdaba52ca92ed548ff19a70664d889d7f374d241ea",
+        "bytes": 14170
+      },
+      "trips": {
+        "0": {
+          "hash": "873ec9cdf164a845067d97a5b738bdbbcc9c570da804ba81cf138b10fcebab95",
+          "bytes": 40893
+        },
+        "1": {
+          "hash": "6ab088706cdbff0b9e0d4f915e93fa78c10ce90db1f3f8e81652029d6f5b0197",
+          "bytes": 41070
+        }
+      },
+      "tripBuckets": 2
+    },
     "philomath-connection": {
       "sourceHash": "03bfb4fcf4935543918c07653686cf535dcba9abbbc9d5689367f2b96384b01c",
       "generation": "07776771ace7a0ca1271013449969f866625eeee4a42a2cb587123a2a00f7ae0",
