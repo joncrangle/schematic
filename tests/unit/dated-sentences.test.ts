@@ -275,7 +275,6 @@ describe("a holiday notice posted days ahead", () => {
       "Starting Christmas Eve, there will be no service.",
       "There will be no service Christmas Eve through New Year's Day.",
       "There will be no service from Christmas Eve to New Year's Day.",
-      "There will be no service on Christmas Eve or Christmas Day.",
       "There will be no service on Christmas Eve, Christmas Day and New Year's Day.",
       "There will be no service on Christmas Day or on Route 5 until further notice.",
       "There will be no service on Christmas Day and until further notice.",
@@ -425,6 +424,116 @@ describe("a full closure stated in a notice that can't be split", () => {
     expect(addedDays({ description })).toEqual(["2026-12-25"]);
   });
 
+  describe("worded around the agency's own name", () => {
+    const agency = { name: "Fictional Transit Authority", shortName: "Fictional" };
+    const daysFor = (
+      description: string,
+      overrides: Partial<GenericAlert> = {},
+      now = "2026-12-22T17:00:00Z",
+    ) =>
+      interpretSnapshot(
+        {
+          header: { version: "2.0", timestamp: at(now) },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: [
+            {
+              ...board,
+              title: "Holiday service",
+              description,
+              startsAt: 0,
+              endsAt: undefined,
+              updatedAt: at(now),
+              ...overrides,
+            },
+          ],
+        },
+        {
+          agencyId: "fictional",
+          now: at(now),
+          manifest: { ...agency, modes: ["bus"], alertInterpretation: dated },
+        },
+      )
+        .alerts.filter(({ id }) => id.includes("#date-"))
+        // Days in a row share one card, so each day it covers is listed.
+        .flatMap(({ startsAt, endsAt }) =>
+          Array.from({ length: Math.ceil((endsAt! - startsAt) / 86_400_000) }, (_, day) =>
+            new Date(startsAt + day * 86_400_000).toISOString().slice(0, 16),
+          ),
+        )
+        .sort();
+    const [EVE_24, DAY_25, DAY_1] = [
+      "2026-12-24T05:00",
+      "2026-12-25T05:00",
+      "2027-01-01T05:00",
+    ] as const;
+
+    it.each<[string, string[]]>([
+      [
+        "There will be no transit service on Christmas Day (December 25) or New Year’s Day (January 1).\nOn Boxing Day (December 26), transit will operate on a Sunday service schedule, with an earlier start time of 7 a.m.",
+        [DAY_25, DAY_1],
+      ],
+      [
+        "Fictional Announces 2026 Holiday Service Changes (download as a PDF) Fictional will be closed and no services will operate on the following days: Friday, December 25 – Christmas Day Friday, January 1, 2027 – New Year’s Day Local Routes & Rides on Demand Holiday Service Changes Fictional will close early on: Thursday, […]",
+        [DAY_25, DAY_1],
+      ],
+      [
+        "FTA will be closed to observe Christmas on 12/25/2026.\nRegular service to resume Saturday, 12/26/26",
+        [DAY_25],
+      ],
+      ["There will be no FTA service on December 25. Have a great season.", [DAY_25]],
+      ["December 25 there will be no bus service in observance of Christmas. Cheers.", [DAY_25]],
+      [
+        "The Fictional Transit Authority will be closed on Friday, December 25, 2026, and on Friday, January 1, 2027, so that our employees can spend Christmas and New Year’s Day with their families.\nWe will also be running modified schedules for Christmas and New Year’s Eve (December 24th, and December 31st). Please find the modified schedules below.\nIf you have any questions, please contact Customer Service at (555) 010-0100.",
+        [DAY_25, DAY_1],
+      ],
+      [
+        "Fictional Transit and Sweet Valley Coastal Transportation will not be running on Christmas Eve and Christmas Day. We will be running the Trips 1-7 on New Years Eve and Closed New Years Day.\nClose banner",
+        [EVE_24, DAY_25, DAY_1],
+      ],
+    ])("adds each closed day of %j", (description, days) => {
+      expect(daysFor(description)).toEqual(days);
+    });
+
+    it("keeps a closed day whose sentence also names the day before it", () => {
+      const description = "No service on Christmas Eve and Christmas Day. Have a great season.";
+
+      expect(daysFor(description, {}, "2026-12-25T17:00:00Z")).toEqual([EVE_24, DAY_25]);
+    });
+
+    it("starts a closed day once the night before's late buses stop", () => {
+      const description =
+        "There will be no service on December 25 or January 1.\nOn New Year’s Eve (December 31), regular weekday service will operate, with service extended until 3 a.m. and free service after 5 p.m.";
+
+      expect(daysFor(description)).toEqual([DAY_25, "2027-01-01T08:00"]);
+    });
+
+    it.each([
+      // Another agency's notice on a shared board.
+      "XYZ will be closed to observe Christmas, 12/25/26. Cheers.",
+      "There will be no XYZ service on December 25. Cheers.",
+      "The Other County Transportation Authority will be closed on December 25. Cheers.",
+      // Less than the whole service.
+      "There will be no Nightline Bus service on December 25. Cheers.",
+      "There will be no regular FTA service on December 25. Cheers.",
+      "Fictional Transit offices will be closed on December 25. Cheers.",
+      "Fictional Transit will be closed on December 25 except Route 5. Cheers.",
+      "Fictional Transit will be closed on December 25, so our employees can rest but Route 5 runs. Cheers.",
+      // Days that don't agree or can't be read whole.
+      "FTA will be closed to observe Christmas on 12/26/2026. Cheers.",
+      "FTA will be closed to observe Christmas on 25/12/2026. Cheers.",
+      "Fictional will be closed on the following days: Thursday, December 25 – Christmas Day",
+      "Fictional will be closed on the following days: Friday, December 25 – New Year's Day",
+      "There will be NO FTA service and the FTA Offices will be CLOSED on Christmas Day – Friday, December 25,…",
+      "Fictional Transit will be closed on December 25 or December 26. Cheers.",
+      "Fictional Transit will be closed on December 25. Modified schedules run on Christmas and New Year's Eve.",
+      // A board that keeps last year's notice.
+      "Fictional Transit will be closed on Thursday, December 25, 2025. Cheers.",
+    ])("adds nothing for %j", (description) => {
+      expect(daysFor(description)).toEqual([]);
+    });
+  });
+
   it("adds a closed day that only the title gives", () => {
     const title = "No Service on Christmas Day (December 25th) and New Years Day (January 1st)";
     const description = "There will be no service on Christmas Day.";
@@ -444,6 +553,7 @@ describe("a full closure stated in a notice that can't be split", () => {
   it.each<[string, string[]]>([
     ["There will be no service on Friday, December 25. Have a great season.", ["2026-12-25"]],
     ["We will be closed on Christmas Day. Have a great season.", ["2026-12-25"]],
+    ["No service on Christmas Day or New Year's Day.", ["2026-12-25", "2027-01-01"]],
     ["We're closed on January 1. Merry Christmas and Happy New Year!", ["2027-01-01"]],
     ["On December 25, 2026, we will be closed. Call 555-010-5525.", ["2026-12-25"]],
     ["All routes will not run on December 25. Have a great season.", ["2026-12-25"]],

@@ -84,6 +84,7 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["PC"],
     "rules": [
       {
