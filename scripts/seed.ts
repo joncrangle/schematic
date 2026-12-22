@@ -75,7 +75,7 @@ import { buildTmixStopAreaIndex } from "~/infrastructure/gtfs/tmixStopAreaIndex"
 import { buildTsimobileGtfsIndex } from "~/infrastructure/gtfs/tsimobileIndex";
 import { buildTrainMapGtfsIndex } from "~/infrastructure/gtfs/trainMapIndex";
 import { gtfsRouteSelection } from "~/infrastructure/gtfs/routeScope";
-import { stationTimetableDirections } from "~/infrastructure/gtfs/stationTimetableArchive";
+import { stationTimetableIndex } from "~/infrastructure/gtfs/stationTimetableArchive";
 import {
   buildFerrySailingLegIndex,
   terminalDisplayName,
@@ -436,12 +436,11 @@ async function seedAgencyTargets(
     const gtfsIndex = await buildTrainMapGtfsIndex(zipBuffers, config);
     rewriteManifestFeed(manifestPath, "train_map", (feed) => ({ ...feed, gtfsIndex }));
   }
-  if (provider?.realtime?.feeds.some((feed) => feed.kind === "station_timetables")) {
-    const directions = Object.assign(
-      {},
-      ...(await Promise.all(zipBuffers.map((bytes) => stationTimetableDirections(bytes)))),
-    );
-    rewriteManifestFeed(manifestPath, "station_timetables", (feed) => ({ ...feed, directions }));
+  const boardFeed = provider?.realtime?.feeds.find((feed) => feed.kind === "station_timetables");
+  if (boardFeed?.kind === "station_timetables") {
+    // The board feed is the sole static source, so its archive is the only one.
+    const index = await stationTimetableIndex(zipBuffers[0]!, boardFeed);
+    rewriteManifestFeed(manifestPath, "station_timetables", (feed) => ({ ...feed, ...index }));
   }
   const ferryFeed = provider?.realtime?.feeds.find((feed) => feed.kind === "ferry_sailing_boards");
   if (ferryFeed?.kind === "ferry_sailing_boards") {

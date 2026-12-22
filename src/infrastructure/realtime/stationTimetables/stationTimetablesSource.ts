@@ -4,11 +4,13 @@ import type { StationsSource } from "~/domain/surface/stationsSource";
 import {
   createNetworkTrainsRealtimeSource,
   createNetworkTrainsStationsSource,
+  type NetworkTrainDocuments,
   type NetworkTrainProtocol,
 } from "../networkTrains";
 import { decodeStationTimetablesDocument } from "./stationTimetablesDecoder";
 import {
-  boardUrl,
+  boardTemplate,
+  boardWindowUrl,
   TIMETABLE_BOARDS,
   type StationTimetablesFeed,
 } from "./stationTimetablesProtocol";
@@ -28,20 +30,46 @@ const protocol = (feed: StationTimetablesFeed): NetworkTrainProtocol => ({
   wireFormat: "json",
   isPublicDocument: true,
   // Whole-hour windows keep consecutive refreshes asking for the same boards.
-  requestUrls: (now) => {
+  requestUrl: (url, now) => {
     const hour = Math.floor(now / HOUR_MS) * HOUR_MS;
-    const from = hour - feed.lookbackHours * HOUR_MS;
-    const to = hour + (feed.lookaheadHours + 1) * HOUR_MS;
-    return feed.stations.flatMap((station) =>
-      TIMETABLE_BOARDS.map((board) => boardUrl(feed.url, station, board, from, to)),
+    return boardWindowUrl(
+      url,
+      hour - feed.lookbackHours * HOUR_MS,
+      hour + (feed.lookaheadHours + 1) * HOUR_MS,
     );
   },
   decode: (bytes, now) => decodeStationTimetablesDocument(bytes, feed, now),
   label: (arrival) => `${arrival.routeId} → ${arrival.headsign}`,
 });
 
+/**
+ * A stop's own departures board lists every ride boarding there, so a stop read is complete.
+ * A route read polls the few stations its rides all pass, including rides that end there.
+ */
+const boardDocuments = (feed: StationTimetablesFeed): NetworkTrainDocuments => {
+  const departures = (stop: string) => boardTemplate(feed.url, stop, "departures");
+  return {
+    forStation: (station) => station.platformIds.map(departures),
+    forFilter: (filter) => {
+      if (!filter?.vehiclesOnly) return [...(filter?.stopIds ?? [])].map(departures);
+      return [...(filter.routeIds ?? [])].flatMap((routeId) => {
+        const stations = feed.routeStations[routeId];
+        return stations
+          ? stations.flatMap((station) =>
+              TIMETABLE_BOARDS.map((board) => boardTemplate(feed.url, station, board)),
+            )
+          : [...(filter.stopIdsByRoute?.get(routeId) ?? [])].map(departures);
+      });
+    },
+  };
+};
+
 export function createStationTimetablesRealtimeSource(options: SourceOptions): RealtimeSource {
-  return createNetworkTrainsRealtimeSource({ ...options, protocol: protocol(options.feed) });
+  return createNetworkTrainsRealtimeSource({
+    ...options,
+    protocol: protocol(options.feed),
+    documents: boardDocuments(options.feed),
+  });
 }
 
 export function createStationTimetablesStationsSource(
@@ -50,5 +78,9 @@ export function createStationTimetablesStationsSource(
     readonly routeLineMap?: Readonly<Record<string, string>>;
   },
 ): StationsSource {
-  return createNetworkTrainsStationsSource({ ...options, protocol: protocol(options.feed) });
+  return createNetworkTrainsStationsSource({
+    ...options,
+    protocol: protocol(options.feed),
+    documents: boardDocuments(options.feed),
+  });
 }

@@ -1,7 +1,8 @@
 import type { StaticGtfsFeed } from "~/agencies/types";
 import {
   boardRides,
-  boardUrl,
+  boardTemplate,
+  boardWindowUrl,
   ownsStop,
   rideLine,
   MAX_BOARD_WINDOW_MS,
@@ -9,7 +10,8 @@ import {
   type TimetableCall,
   type TimetableRide,
 } from "~/infrastructure/realtime/stationTimetables/stationTimetablesProtocol";
-import { applyFeedAuthRequest } from "~/infrastructure/realtime/feedAuth";
+import * as Effect from "effect/Effect";
+import { fetchDecodedFeeds } from "~/infrastructure/realtime/fetchDecodedFeeds";
 import { processArchiveCsv, readGtfsArchive } from "./archive";
 import { writeStoredArchive } from "./archiveWriter";
 
@@ -22,6 +24,8 @@ const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;
 /** Windows that cover a whole week, so a line running only some days stays in the archive. */
 const BOARD_WINDOWS = Math.ceil((7 * DAY_MS) / MAX_BOARD_WINDOW_MS);
+
+const BOARD_CONCURRENCY = 6;
 
 const csv = (rows: readonly (readonly (string | number)[])[]) =>
   rows
@@ -126,27 +130,45 @@ export async function buildStationTimetableArchive(options: {
     TIMETABLE_BOARDS.flatMap((board) =>
       Array.from({ length: BOARD_WINDOWS }, (_, index) => {
         const from = start + index * MAX_BOARD_WINDOW_MS;
-        return boardUrl(feed.url, station, board, from, from + MAX_BOARD_WINDOW_MS);
+        return boardWindowUrl(
+          boardTemplate(feed.url, station, board),
+          from,
+          from + MAX_BOARD_WINDOW_MS,
+        );
       }),
     ),
   );
-  const boards: unknown[] = [];
-  for (const url of urls) {
-    const request = await applyFeedAuthRequest(url, feed.auth, {
-      getSecret: options.getSecret,
-      init: { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(30_000) },
-    });
-    const response = await options.fetch(request.url, request.init);
-    if (!response.ok) throw new Error(`HTTP ${response.status} fetching station board`);
-    boards.push(await response.json());
-  }
-  const { rides } = boardRides(boards);
-  if (rides.length === 0) throw new Error("Station boards listed no rides");
+  // Only the first copy of each ride is kept, because a week of boards repeats most rides.
+  const rides = new Map<string, TimetableRide>();
+  const { firstError } = await Effect.runPromise(
+    fetchDecodedFeeds(
+      urls.map((url) => ({
+        url,
+        auth: feed.auth,
+        format: "json" as const,
+        decode: (bytes: Uint8Array) =>
+          Effect.try(() => {
+            for (const ride of boardRides(JSON.parse(new TextDecoder().decode(bytes))).rides)
+              if (!rides.has(ride.id)) rides.set(ride.id, ride);
+          }),
+        mapError: (cause: unknown) => cause,
+      })),
+      {
+        fetch: options.fetch,
+        getSecret: options.getSecret,
+        attempts: 3,
+        concurrency: BOARD_CONCURRENCY,
+        timeoutMs: 30_000,
+      },
+    ),
+  );
+  if (firstError !== undefined) throw firstError;
+  if (rides.size === 0) throw new Error("Station boards listed no rides");
 
   const patterns = new Map<string, Pattern>();
   const stops = new Map<string, TimetableCall["stop"]>();
   const routes = new Map<string, string>();
-  for (const ride of rides) {
+  for (const ride of rides.values()) {
     const calls = [...ride.calls]
       .filter((call) => ownsStop(call, source))
       .sort((a, b) => a.sequence - b.sequence);
@@ -251,17 +273,90 @@ export async function buildStationTimetableArchive(options: {
   });
 }
 
-/** Reads the direction each line's label was given, for the realtime feed's index. */
-export async function stationTimetableDirections(archive: Uint8Array): Promise<StationDirections> {
+const secondsOf = (clock: string) =>
+  clock.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+
+/**
+ * Fewest stations whose boards list a route's rides at every moment of their run.
+ * A ride at one call is listed by a station it left within the lookback or reaches
+ * within the lookahead, so a ride longer than the window needs more than one station.
+ */
+function coveringStations(
+  trips: readonly (readonly { readonly stop: string; readonly time: number }[])[],
+  window: BoardWindow,
+): readonly string[] {
+  const covers = new Map<string, Set<string>>();
+  const uncovered = new Set<string>();
+  for (const [trip, calls] of trips.entries()) {
+    for (const [index, { time }] of calls.entries()) {
+      const moment = `${trip}:${index}`;
+      uncovered.add(moment);
+      // Arrivals boards omit some rides that end there, so a final call covers only a lone call.
+      for (const call of calls.length > 1 ? calls.slice(0, -1) : calls) {
+        const ahead = call.time - time;
+        if (ahead > window.lookaheadHours * 3600 || -ahead > window.lookbackHours * 3600) continue;
+        covers.set(call.stop, (covers.get(call.stop) ?? new Set()).add(moment));
+      }
+    }
+  }
+  const stations: string[] = [];
+  while (uncovered.size > 0) {
+    const [station, moments] = [...covers]
+      .map(([stop, all]) => [stop, [...all].filter((moment) => uncovered.has(moment))] as const)
+      .sort(([a, left], [b, right]) => right.length - left.length || a.localeCompare(b))[0]!;
+    // Only a final call further from every departure than the window stays uncovered.
+    if (moments.length === 0) break;
+    stations.push(station);
+    for (const moment of moments) uncovered.delete(moment);
+  }
+  return stations;
+}
+
+interface BoardWindow {
+  readonly lookbackHours: number;
+  readonly lookaheadHours: number;
+}
+
+/** Reads each line's label directions and covering stations, for the realtime feed's index. */
+export async function stationTimetableIndex(
+  archive: Uint8Array,
+  window: BoardWindow,
+): Promise<{
+  readonly directions: StationDirections;
+  readonly routeStations: Record<string, readonly string[]>;
+}> {
+  const files = readGtfsArchive(archive);
   const directions: StationDirections = {};
+  const tripsByRoute = new Map<string, string[]>();
   await processArchiveCsv(
-    readGtfsArchive(archive),
+    files,
     "trips.txt",
-    ["route_id", "trip_headsign", "direction_id"],
+    ["route_id", "trip_id", "trip_headsign", "direction_id"],
     (get) => {
-      (directions[get("route_id")] ??= {})[get("trip_headsign")] =
-        get("direction_id") === "1" ? 1 : 0;
+      const routeId = get("route_id");
+      (directions[routeId] ??= {})[get("trip_headsign")] = get("direction_id") === "1" ? 1 : 0;
+      tripsByRoute.set(routeId, [...(tripsByRoute.get(routeId) ?? []), get("trip_id")]);
     },
   );
-  return directions;
+  const calls = new Map<string, { stop: string; time: number }[]>();
+  await processArchiveCsv(
+    files,
+    "stop_times.txt",
+    ["trip_id", "stop_id", "departure_time"],
+    (get) => {
+      const tripId = get("trip_id");
+      const call = { stop: get("stop_id"), time: secondsOf(get("departure_time")) };
+      calls.set(tripId, [...(calls.get(tripId) ?? []), call]);
+    },
+  );
+  const routeStations = Object.fromEntries(
+    [...tripsByRoute].map(([routeId, tripIds]) => [
+      routeId,
+      coveringStations(
+        tripIds.map((tripId) => calls.get(tripId) ?? []),
+        window,
+      ),
+    ]),
+  );
+  return { directions, routeStations };
 }

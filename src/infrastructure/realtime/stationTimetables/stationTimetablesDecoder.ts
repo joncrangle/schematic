@@ -78,17 +78,14 @@ function decodeRide(
   return { vehicle, arrivals };
 }
 
-/** Boards that list no rides at all are a failed read, not a quiet network. */
+/** A board listing no rides is a quiet station; one whose rides all fail to decode is a failed read. */
 export function decodeStationTimetablesDocument(
   bytes: Uint8Array,
   feed: StationTimetablesFeed,
   now: number,
 ): NetworkTrainSnapshot {
-  const boards: unknown = JSON.parse(new TextDecoder().decode(bytes));
-  if (!Array.isArray(boards)) throw new Error("Station timetable document is not a board list");
-  const { rides, malformed } = boardRides(boards);
-  if (rides.length === 0)
-    throw malformed[0] ?? new Error("No rides on any polled board; recovery is unconfirmed");
+  const { rides, malformed } = boardRides(JSON.parse(new TextDecoder().decode(bytes)));
+  if (rides.length === 0 && malformed.length > 0) throw malformed[0];
   const vehicles: LiveVehiclePosition[] = [];
   const arrivals: ArrivalPrediction[] = [];
   for (const ride of rides) {

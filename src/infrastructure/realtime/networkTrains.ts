@@ -1,6 +1,10 @@
 import * as Effect from "effect/Effect";
 import type { FeedAuth, SchematicStationIndexEntry } from "~/agencies/types";
-import { RealtimeError, type RealtimeSource } from "~/domain/surface/realtimeSource";
+import {
+  RealtimeError,
+  type RealtimeFetchOptions,
+  type RealtimeSource,
+} from "~/domain/surface/realtimeSource";
 import { StationsError, type StationsSource } from "~/domain/surface/stationsSource";
 import type {
   ArrivalPrediction,
@@ -30,8 +34,8 @@ export interface NetworkTrainProtocol {
   readonly wireFormat?: "json";
   /** Turns the wire body into the stored document, such as decrypting it. */
   readonly prepare?: (bytes: Uint8Array) => Promise<Uint8Array>;
-  /** Several requests per refresh, stored as one JSON array; any failure fails the refresh. */
-  readonly requestUrls?: (now: number) => readonly string[];
+  /** Fills the time-dependent parts of a document's URL. */
+  readonly requestUrl?: (url: string, now: number) => string;
   /**
    * The feed's credential names the app, not a rider, so every caller gets the same
    * document and isolates can share it at the edge. The credential is never part of it.
@@ -44,7 +48,15 @@ export interface NetworkTrainProtocol {
   readonly decode: (bytes: Uint8Array, now: number) => NetworkTrainSnapshot;
 }
 
+/** URLs of the documents one read needs, for a network published as many small documents. */
+export interface NetworkTrainDocuments {
+  readonly forStation: (station: SchematicStationIndexEntry) => readonly string[];
+  readonly forFilter: (filter: RealtimeFetchOptions | undefined) => readonly string[];
+}
+
 interface SourceOptions {
+  /** Omitted when the feed URL is the whole network's one document. */
+  readonly documents?: NetworkTrainDocuments;
   readonly agencyId: string;
   readonly feed: NetworkTrainFeed;
   readonly protocol: NetworkTrainProtocol;
@@ -58,6 +70,12 @@ interface DocumentState {
   readonly bytes: Uint8Array;
 }
 const documents = new Map<string, ReturnType<typeof createSwrFeedCache<DocumentState>>>();
+/** Bounds the isolate's memory when a network has a document per station. */
+const MAX_DOCUMENTS = 64;
+/** Workers open six connections at once; more would spend their timeout queueing. */
+const DOCUMENT_CONCURRENCY = 6;
+/** Keeps one read, with its edge cache lookups, inside the Workers subrequest budget. */
+const MAX_DOCUMENTS_PER_READ = 12;
 
 /** Shared by station and vehicle consumers; filters never become upstream requests. */
 function documentSource(options: SourceOptions) {
@@ -109,46 +127,36 @@ function documentSource(options: SourceOptions) {
             }
           }
         }
-        const urls = protocol.requestUrls?.(now());
+        const url = protocol.requestUrl?.(feed.url, now()) ?? feed.url;
         for (let attempt = 0; attempt < 3; attempt += 1) {
           const result = await Effect.runPromise(
             fetchDecodedFeeds(
-              (urls ?? [feed.url]).map((url) => ({
-                url,
-                auth: feed.auth,
-                devProxyPrefix: feed.devProxyPrefix,
-                format: protocol.wireFormat,
-                decode: (wire: Uint8Array) =>
-                  Effect.tryPromise(async () => {
-                    const bytes = protocol.prepare ? await protocol.prepare(wire) : wire;
-                    // Pieces of a multi-request document are validated once combined.
-                    if (urls) JSON.parse(new TextDecoder().decode(bytes));
-                    else protocol.decode(bytes, now());
-                    return bytes;
-                  }),
-                mapError: (cause: unknown) => cause,
-              })),
+              [
+                {
+                  url,
+                  auth: feed.auth,
+                  devProxyPrefix: feed.devProxyPrefix,
+                  format: protocol.wireFormat,
+                  decode: (wire: Uint8Array) =>
+                    Effect.tryPromise(async () => {
+                      const bytes = protocol.prepare ? await protocol.prepare(wire) : wire;
+                      protocol.decode(bytes, now());
+                      return bytes;
+                    }),
+                  mapError: (cause: unknown) => cause,
+                },
+              ],
               {
                 fetch: options.fetch,
                 getSecret: options.getSecret,
                 devProxyOrigin: options.devProxyOrigin,
-                // Multi-board documents retry on the next refresh, keeping one refresh
-                // within the Workers subrequest budget (two requests per hub).
-                attempts: urls ? 1 : 3,
+                attempts: 3,
                 timeoutMs: 8_000,
               },
             ),
           );
-          const complete = urls
-            ? result.firstError === undefined && result.usable.length === urls.length
-            : result.usable.length > 0;
-          if (complete) {
-            const bytes = urls
-              ? new TextEncoder().encode(
-                  `[${result.usable.map((piece) => new TextDecoder().decode(piece)).join(",")}]`,
-                )
-              : result.usable[0]!;
-            if (urls) protocol.decode(bytes, now());
+          const bytes = result.usable[0];
+          if (bytes) {
             const state = { bytes, generatedAt: Date.now() };
             await edge
               ?.put(
@@ -173,8 +181,11 @@ function documentSource(options: SourceOptions) {
         throw new Error("No usable network document");
       },
     });
-    documents.set(key, cache);
   }
+  // Map insertion order is the recency order.
+  documents.delete(key);
+  documents.set(key, cache);
+  if (documents.size > MAX_DOCUMENTS) documents.delete(documents.keys().next().value!);
   return {
     get: () => cache.get().then(({ bytes }) => protocol.decode(bytes, now())),
     peek: (): NetworkTrainSnapshot => {
@@ -184,17 +195,76 @@ function documentSource(options: SourceOptions) {
   };
 }
 
+interface DocumentRead {
+  readonly snapshot: NetworkTrainSnapshot;
+  /** Set when the document could not be refreshed and `snapshot` is the last good one. */
+  readonly failure?: { readonly cause: unknown };
+}
+
+/** Reads each document on its own, so one failed board never hides the others. */
+async function readDocuments(
+  options: SourceOptions,
+  requested: readonly string[],
+  limit = MAX_DOCUMENTS_PER_READ,
+): Promise<ReadonlyMap<string, DocumentRead>> {
+  const urls = [...new Set(requested)];
+  const reads = await Effect.runPromise(
+    Effect.forEach(
+      urls,
+      (url, index) =>
+        Effect.promise(async (): Promise<DocumentRead> => {
+          const source = documentSource({ ...options, feed: { ...options.feed, url } });
+          if (index >= Math.min(limit, MAX_DOCUMENTS_PER_READ))
+            return {
+              snapshot: source.peek(),
+              failure: { cause: new Error("Too many documents for one read") },
+            };
+          try {
+            return { snapshot: await source.get() };
+          } catch (cause) {
+            return { snapshot: source.peek(), failure: { cause } };
+          }
+        }),
+      { concurrency: DOCUMENT_CONCURRENCY },
+    ),
+  );
+  return new Map(urls.map((url, index) => [url, reads[index]!]));
+}
+
+/** Joins documents that list the same trip, keeping the freshly read copy. */
+function mergeReads(reads: readonly DocumentRead[]): NetworkTrainSnapshot {
+  if (reads.length === 1) return reads[0]!.snapshot;
+  const vehicles = new Map<string, LiveVehiclePosition>();
+  const arrivals = new Map<string, ArrivalPrediction>();
+  for (const { snapshot } of [...reads].sort((a, b) => Number(!!a.failure) - Number(!!b.failure))) {
+    for (const vehicle of snapshot.vehicles) {
+      const key = JSON.stringify([vehicle.vehicleId, vehicle.tripId]);
+      if (!vehicles.has(key)) vehicles.set(key, vehicle);
+    }
+    for (const arrival of snapshot.arrivals) {
+      const key = JSON.stringify([arrival.tripId, arrival.stopId, arrival.stopSequence]);
+      if (!arrivals.has(key)) arrivals.set(key, arrival);
+    }
+  }
+  return { vehicles: [...vehicles.values()], arrivals: [...arrivals.values()] };
+}
+
 export function createNetworkTrainsRealtimeSource(options: SourceOptions): RealtimeSource {
-  const source = documentSource(options);
   return {
     fetchRealtime: (_topology, filter) =>
       Effect.tryPromise({
         try: async () => {
-          const snapshot = await source.get();
+          const urls = options.documents?.forFilter(filter) ?? [options.feed.url];
+          if (urls.length === 0) throw new Error("The read names no stop or route to poll");
+          const reads = [...(await readDocuments(options, urls, filter?.maxSubrequests)).values()];
+          const failures = reads.flatMap((read) => read.failure ?? []);
+          if (failures.length === reads.length) throw failures[0]!.cause;
+          const snapshot = mergeReads(reads);
           const matchesRoute = (id: string) => !filter?.routeIds?.size || filter.routeIds.has(id);
           return {
             agencyId: options.agencyId,
             updatedAt: (options.now ?? Date.now)(),
+            partial: failures.length > 0 ? true : undefined,
             vehicles: snapshot.vehicles.filter(
               (vehicle) => !vehicle.routeId || matchesRoute(vehicle.routeId),
             ),
@@ -223,21 +293,18 @@ export function createNetworkTrainsStationsSource(
     readonly routeLineMap?: Readonly<Record<string, string>>;
   },
 ): StationsSource {
-  const source = documentSource(options);
+  const documentsOf = (station: SchematicStationIndexEntry) =>
+    options.documents?.forStation(station) ?? [options.feed.url];
   const cards = (stations: readonly SchematicStationIndexEntry[], lat?: number, lon?: number) =>
     Effect.tryPromise({
       try: async (): Promise<readonly NearbyStationArrival[]> => {
         if (stations.length === 0) return [];
-        let snapshot;
-        let stale = false;
-        try {
-          snapshot = await source.get();
-        } catch {
-          snapshot = source.peek();
-          stale = true;
-        }
+        const reads = await readDocuments(options, stations.flatMap(documentsOf));
         return stations
           .map((station) => {
+            const stationReads = documentsOf(station).map((url) => reads.get(url)!);
+            const snapshot = mergeReads(stationReads);
+            const stale = stationReads.some((read) => read.failure);
             const distanceMeters =
               lat === undefined || lon === undefined
                 ? 0
