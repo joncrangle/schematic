@@ -894,6 +894,102 @@
   ],
   "exclusions": [
     {
+      "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "Market St & 18th St NE"
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "Market St & 16th St NE"
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "14th St & Market St NE"
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "Spruce St & 13th St NE"
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "Tucker Blvd & Clark Ave NE"
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "Tucker Blvd & Market St NE"
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "Tucker Blvd & Walnut St SW"
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "Tucker Blvd & Spruce St SW"
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "Spruce St & 13th St SW"
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "Market St & 14th St SW"
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "Market St & 16th St SW"
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationId": "st-louis", "stationName": "St. Louis" },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "Market St & 17th St SW"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationId": "st-louis",
+        "stationName": "St. Louis"
+      },
+      "right": {
+        "agencyId": "madison-county-transit",
+        "stationName": "Spruce St & 14th St SW",
+        "feedStopIds": ["9953890", "9955610", "9955611"]
+      }
+    },
+    {
       "left": {
         "agencyId": "amtrak",
         "stationName": "Elyria Amtrak",

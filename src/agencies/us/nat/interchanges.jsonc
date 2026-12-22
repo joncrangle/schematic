@@ -2956,6 +2956,23 @@
     ]
   },
   {
+    "id": "amtrak-madison-county-transit-altonamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Alton Amtrak Station",
+        "feedStopIds": [
+          "ALN"
+        ]
+      },
+      {
+        "agencyId": "madison-county-transit",
+        "stationName": "Alton Multimodal Regional Transportation Center",
+        "stationId": "alton-multimodal"
+      }
+    ]
+  },
+  {
     "id": "amtrak-metro-north-newhaven",
     "endpoints": [
       {
