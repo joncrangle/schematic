@@ -229,10 +229,12 @@ hashes, so they can repair corruption.
   agencies skip; a failure doesn't stop the others and retries next week.
   Startup never refreshes everything or catches up missed runs.
 - Refresh never populates an empty store. It logs `needs-seed` and stops. Use
-  the seed command for the first population, urgent updates, and repairs. An
-  unchanged check by either driver still advances `topology_meta.last_sync`,
-  which dates the last successful refresh. The Forgejo asset job writes D1 only
-  when a feed changes, so with it alone `last_sync` dates the last change.
+  the seed command for the first population, urgent updates, and repairs. The
+  weekly refresh (the self-hosted timer or `scripts/refresh-topology.ts`)
+  advances `topology_meta.last_sync` even on an unchanged check, so there it
+  dates the last successful refresh. The Forgejo asset job, which replaces the
+  weekly refresh in this repository, writes D1 only when a feed changes, so
+  there `last_sync` dates the last feed change.
 - Until the first seed lands, an agency's route catalogue answers 503, its
   nearby and saved boards fail as unavailable, and station cards without
   departures report stale, instead of serving a fresh empty list. A seeded

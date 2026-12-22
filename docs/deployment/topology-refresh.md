@@ -139,7 +139,7 @@ workflow files, not these settings.
 | Kind | Name | Value |
 | --- | --- | --- |
 | Variable | `TOPOLOGY_RUNNER_LABEL` | An online container-capable runner's label, such as `ubuntu-latest` |
-| Secret | `CLOUDFLARE_API_TOKEN` | An API token with D1 edit access to the target Cloudflare account. The asset job also needs Workers Scripts edit, and Zone Workers Routes edit for configured routes |
+| Secret | `CLOUDFLARE_API_TOKEN` | An API token with D1 edit access to the target Cloudflare account. The asset job also needs Account Analytics read, to read the day's D1 writes; Workers Scripts edit; and Zone Workers Routes edit for configured routes |
 | Secret | `CLOUDFLARE_ACCOUNT_ID` | The account ID that owns the transit database |
 | Secret | `TOPOLOGY_WRANGLER_CONFIG` | The plain JSON configuration above, with the existing transit database's name and UUID substituted. The asset job also uses it for station data |
 | Secret | `DEPLOY_WRANGLER_CONFIG` | Asset job: your whole private `wrangler.jsonc`, as used by `bun run deploy`. Update it whenever that file changes |
@@ -205,25 +205,31 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    seed can repair it. Without D1 access the script skips these agencies rather
    than publish their alert identities ungated.
 
-   D1 allows an account 100,000 row writes a day across every database. Each
-   run reads `rows_written_24h` for every database with `wrangler d1 info` and
-   admits writes, counted per row and index entry, only while the last 24
-   hours stay under 80,000 less a 10,000 reserve for notifications and other
-   traffic. Manual seeds, manual dispatches and notification writes count
-   against the same window, so a large manual seed leaves less for the next
-   runs. The nightly run also keeps room for pending feeds a morning run
-   applies that UTC day. If the usage cannot be read, a run admits at most
-   10,000. One run admits at most 40,000; a single write above that is held
-   back as an error, to run by hand with
-   `bun scripts/seed.ts --agency=AGENCY_ID --db=remote` once the feed has
-   taken effect.
+   D1 allows an account 100,000 row writes a UTC day across every database.
+   Each run reads the writes every database has made since 00:00 UTC from the
+   Cloudflare GraphQL analytics API, and logs one line: `D1 usage read: ok,
+   N rows written (today UTC), budget M`. It admits writes, counted per row
+   and index entry, only while the day stays under 80,000 less a 10,000
+   reserve for notifications and other traffic. Manual seeds, manual
+   dispatches and notification writes all count against the same day, so a
+   large manual seed leaves less for the runs after it. Each admission also
+   keeps the estimated writes of other agencies' pending feeds in effect by
+   that UTC date, so no run spends what a due feed needs. If the usage cannot
+   be read (no Account Analytics read on the token, an HTTP or GraphQL error,
+   or an account-wide zero, which notifications alone rule out), the line reads
+   `D1 usage read: FAILED` and the run admits at most 10,000. One run admits
+   at most 40,000; a single write above that is held back as an error, to run
+   by hand with `bun scripts/seed.ts --agency=AGENCY_ID --db=remote` once the
+   feed has taken effect.
 
    A feed in effect that does not fit is listed as deferred, keeps its
    committed assets, and is recorded as waiting in
-   `src/generated/station-data.json`. Waiting agencies, and pending feeds that
-   have taken effect, are prepared before every other agency, and the morning
-   runs select them. A feed deferred by a second run, or one whose committed
-   calendar ends within three days, is held back as an error. An agency's
+   `src/generated/station-data.json`. Pending feeds that have taken effect are
+   prepared first, then waiting ones, then the rest, and the morning runs
+   select the first two. A feed deferred by a second run, deferred on a later
+   day than it began waiting, or whose committed calendar ends within three
+   days, is held back as an error. The record carries across new feed hashes,
+   so a publisher that re-zips its feed daily still escalates. An agency's
    first regeneration of a feed D1 already holds is limited to 25 agencies per
    run.
 
@@ -232,9 +238,12 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    as an error when their feed changes, since only a manual seed regenerates
    those indexes. A feed that cannot be read for 21 days in a row is held back
    as an error even when its calendar has not ended, or has no service dates.
-   The step stops admitting agencies 75 minutes after it starts and holds back
-   the rest as errors, so it ends inside the job's 120-minute timeout; the next
-   run starts with them.
+   Each workflow passes `--deadline-minutes` below its timeout: 75 of the
+   nightly job's 120 minutes and 35 of the morning job's 60. After it, the step
+   starts no further agency. Those it did not reach are recorded as waiting,
+   so the next run, a morning one included, takes them first. They are listed
+   as a warning, or as an error when one had a due feed or a calendar ending
+   within three days.
 2. `scripts/publish-schedule-refresh.ts` stops if nothing changed. It refuses
    changes outside the generated asset directories, those agencies'
    `schematic.json`, and regional `interchanges.jsonc` files, and a
@@ -246,8 +255,10 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    Both must still be at the checked-out commit.
 4. It runs `bun run deploy` only when the live deployment records that commit's
    parent. Otherwise `main` holds code nobody deployed, and the step fails
-   after pushing. It also fails when nothing changed but production does not
-   run `HEAD`.
+   after pushing. When nothing changed and production does not run `HEAD`, it
+   fails if a commit production lacks is one of this job's asset commits, or
+   if it cannot tell, and otherwise warns, so idle runs after an ordinary
+   merge stay green until someone deploys.
 5. After a successful publish, `scripts/apply-station-data.ts` writes the
    regenerated agencies' rows to D1 once their files match `HEAD` and the
    publish step has confirmed production runs `HEAD`, so D1 never leads the
@@ -260,11 +271,11 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
 07:00 to 11:00 UTC, in the same concurrency group, for agencies that are
 waiting or whose recorded pending feed has taken effect, so a feed reaches
 riders near the start of its first service day across the Americas rather than
-that evening. Each run spends what the account's last 24 hours allow. Most
-mornings nothing is due, and it downloads nothing and changes nothing. It needs
-the same variable and secrets as the `assets` job. Both workflows rely on the
-runner honouring `concurrency:`, so two runs never plan against the same D1
-state; check that your Forgejo runner version supports it.
+that evening. Each run spends what the account's writes that UTC day allow.
+Most mornings nothing is due, and it downloads nothing and changes nothing. It
+needs the same variable and secrets as the `assets` job. Both workflows share a
+`concurrency:` group, which Forgejo honours, so two runs never plan against the
+same D1 state.
 
 A manual `--db=remote` seed bypasses the date gate. If it loads a feed early,
 the next run finds D1 on that feed, regenerates the station data, and

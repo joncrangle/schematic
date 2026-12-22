@@ -92,11 +92,12 @@ committed alert identities and records the pending feed, and hourly morning
 runs from 07:00 to 11:00 UTC apply it near 03:00 local time. It regenerates the
 `stationIndex`, commits only the interchange changes the feed causes, publishes
 the matching alert identities, and writes D1 once production runs that commit.
-Each run reads the account's D1 writes over the last 24 hours and admits
-writes only while they stay under 80,000 of the 100,000 daily allowance, less a
-reserve for notifications. A feed that does not fit is recorded as waiting and
-goes first in the next run; a second deferral, or a committed calendar about to
-end, fails the job. Agencies whose seed writes manifest indexes are held back
+Each run reads the account's D1 writes that UTC day from the analytics API and
+admits writes only while they stay under 80,000 of the 100,000 daily allowance,
+less a reserve for notifications and the writes due pending feeds need. An
+unreadable count admits at most 10,000. A feed that does not fit is recorded as
+waiting and goes first in the next run; a second deferral, a deferral on a later
+day, or a committed calendar about to end, fails the job. Agencies whose seed writes manifest indexes are held back
 for a manual seed when their feed changes.
 
 Deployments that run the weekly refresh without the asset job keep the manual
