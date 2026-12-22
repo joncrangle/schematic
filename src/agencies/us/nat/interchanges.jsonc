@@ -4361,6 +4361,23 @@
     ]
   },
   {
+    "id": "flixbus-us-knoxville-area-transit-kirkwoodsuperstop",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Knoxville Area Transit Bus Stop",
+        "feedStopIds": [
+          "270789e6-4dc0-453f-9a9f-a180147499e6"
+        ]
+      },
+      {
+        "agencyId": "knoxville-area-transit",
+        "stationName": "Kirkwood Superstop",
+        "stationId": "kirkwood-superstop"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-lacrosse-mtu-grandriver",
     "endpoints": [
       {

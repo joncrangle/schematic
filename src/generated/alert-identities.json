@@ -1383,6 +1383,17 @@
       },
       "tripBuckets": 8
     },
+    "knoxville-area-transit": {
+      "sourceHash": "536167d68ba49701bd6d745d26ffdf39b52e7e937509ba9601350c2c9fd4a6f3",
+      "generation": "7836dbb17e93dde285a08146b09485bf28379d258136ed52bec0a735bfefe488",
+      "trips": {
+        "0": {
+          "hash": "bb05bcd6441bc2f0052810400d6d53ad824d169185ca28ecb6fdb8afff1fb167",
+          "bytes": 30602
+        }
+      },
+      "tripBuckets": 1
+    },
     "lacrosse-mtu": {
       "sourceHash": "15323b053052c9a91bc1777545335df2e352bf95986c81eddf0c21f62e174db1",
       "generation": "0aec3c51bc8b1f48685eb4487f2bab720b2389e5caf569be74a36a1357fa06cc",

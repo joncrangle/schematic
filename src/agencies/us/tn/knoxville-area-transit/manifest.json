@@ -1,0 +1,298 @@
+{
+  "id": "knoxville-area-transit",
+  "name": "Knoxville Area Transit",
+  "shortName": "KAT",
+  "serviceArea": "Knoxville, Tennessee",
+  "brandColor": "#002673",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tn"
+  },
+  "bounds": [
+    {
+      "minLat": 35.9,
+      "maxLat": 36.05,
+      "minLon": -84.11,
+      "maxLon": -83.832
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Knoxville Station",
+      "lat": 35.9653,
+      "lon": -83.914
+    },
+    {
+      "name": "Kingston Pike",
+      "lat": 35.9327,
+      "lon": -84.0038
+    },
+    {
+      "name": "UT Medical Center",
+      "lat": 35.9395,
+      "lon": -83.9431
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Knoxville Area Transit (KAT) data, City of Knoxville, via GMV Syncromatics",
+    "url": "https://www.katbus.com/",
+    "license": "Published by Knoxville Area Transit through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["5571", "5560", "5567", "5565", "5574", "5576", "5577", "5559"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Knoxville Area Transit GTFS",
+        "url": "https://knoxville.syncromatics.com/gtfs",
+        "cacheFileName": "knoxville-area-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#002673",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "5558": "10",
+    "5559": "11",
+    "5560": "12",
+    "5562": "16",
+    "5563": "17",
+    "5565": "20",
+    "5567": "22",
+    "5568": "23",
+    "5569": "24",
+    "5571": "31",
+    "5572": "32",
+    "5574": "34",
+    "5575": "40",
+    "5576": "41",
+    "5577": "42",
+    "5578": "44",
+    "5579": "45",
+    "6320": "37",
+    "6346": "1",
+    "6347": "15",
+    "6897": "51-E",
+    "6898": "51-A",
+    "6899": "51D"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://knoxville.syncromatics.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://knoxville.syncromatics.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://knoxville.syncromatics.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://katbus.com/",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".et_pb_tab_content > ul",
+        "routes": ".et_pb_tab_content > ul"
+      },
+      "routeNames": {
+        "5558": ["Route 10"],
+        "5559": ["Route 11"],
+        "5560": ["Route 12"],
+        "5562": ["Route 16"],
+        "5563": ["Route 17"],
+        "5565": ["Route 20"],
+        "5567": ["Route 22"],
+        "5568": ["Route 23"],
+        "5569": ["Route 24"],
+        "5571": ["Route 31"],
+        "5572": ["Route 32"],
+        "5574": ["Route 34"],
+        "5575": ["Route 40"],
+        "5576": ["Route 41"],
+        "5577": ["Route 42"],
+        "5578": ["Route 44"],
+        "5579": ["Route 45"],
+        "6320": ["Route 37"],
+        "6346": ["Route 1"],
+        "6347": ["Route 15"],
+        "6897": ["Route 51-E"],
+        "6898": ["Route 51-A"],
+        "6899": ["Route 51D"]
+      },
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["11", "12", "20", "22", "31", "34", "41", "42"],
+    "routeLineMap": {
+      "5559": "11",
+      "5560": "12",
+      "5565": "20",
+      "5567": "22",
+      "5571": "31",
+      "5574": "34",
+      "5576": "41",
+      "5577": "42"
+    },
+    "rules": [
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|kat|buses|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 30,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\broute \\d+:"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
