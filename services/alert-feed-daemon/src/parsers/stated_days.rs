@@ -106,6 +106,21 @@ static FUTURE_TWICE: LazyLock<Regex> =
 static RESUMED: LazyLock<Regex> = LazyLock::new(|| ascii(r"\bresum"));
 static MARKED: LazyLock<Regex> = LazyLock::new(|| ascii("[<>],?"));
 
+/// A caption that gives the notice's whole period, such as `Effective: < - <`.
+static CAPTION: LazyLock<Regex> = LazyLock::new(|| ascii(r"^effective(?:: ?>|( until):? ?<)$"));
+/// Checked against the caption's days, so these words add no other time.
+static CAPTION_BOUND: LazyLock<Regex> =
+    LazyLock::new(|| ascii(r"\b(?:starting|beginning|until|through|thru)(?: on)? ([<>])"));
+static IMMEDIATE: LazyLock<Regex> = LazyLock::new(|| ascii(r"\bimmediate(?:ly)?\b"));
+static TOMORROW: LazyLock<Regex> = LazyLock::new(|| ascii(r"\btomorrow\b"));
+static CHRISTMAS_EVENT: LazyLock<Regex> =
+    LazyLock::new(|| ascii(r"\bchristmas (?:stroll|parade|market|festival|tree)\b"));
+static HOLIDAY_WEEKDAY: LazyLock<Regex> =
+    LazyLock::new(|| ascii(r"\b(?:easter (?:sunday|monday)|good friday|black friday)\b"));
+/// A holiday this reader can't date.
+static UNDATED_HOLIDAY: LazyLock<Regex> =
+    LazyLock::new(|| ascii(r"\b(?:thanksgiving|easter|eve)\b|[a-z'] day\b"));
+
 /// A year left out must be near, and a stated one far in the past is likely a typing error.
 const NEAR: i64 = 90;
 const MONTHS: [&str; 12] = [
@@ -304,6 +319,69 @@ fn sentences(text: &str) -> Vec<String> {
     let flat = text.split_whitespace().collect::<Vec<_>>().join(" ");
     let flat = ABBREVIATION.replace_all(&flat, "$1");
     SENTENCE_END.split(&flat).map(str::to_owned).collect()
+}
+
+/// The days a notice's one `Effective` caption gives, without a first day when it gives only
+/// an end. Any other wording that may reach beyond them reads nothing, so the notice applies now.
+pub fn captioned_days(
+    title: &str,
+    lines: &[&str],
+    now: i64,
+    zone: Zone,
+) -> Option<(Option<NaiveDate>, NaiveDate)> {
+    let reference = zone.timestamp_millis_opt(now).single()?.date_naive();
+    let mut captions: Vec<(Option<NaiveDate>, NaiveDate)> = Vec::new();
+    let mut rest = sentences(title);
+    for sentence in lines
+        .iter()
+        .filter(|line| **line != title)
+        .flat_map(|line| sentences(line))
+    {
+        let caption = read_dates(&sentence, reference).and_then(|(text, dates)| {
+            let is_end = CAPTION.captures(text.trim())?.get(1).is_some();
+            let days = dates
+                .first()
+                .filter(|day| day.has_year && day.kind == Kind::Worded)?;
+            Some(((!is_end).then_some(days.first), days.last))
+        });
+        match caption {
+            Some(caption) => captions.push(caption),
+            None => rest.push(sentence),
+        }
+    }
+    let [(first, last)] = captions[..] else {
+        return None;
+    };
+    let mut is_relative = false;
+    for sentence in rest {
+        let (text, dates) = read_dates(&CHRISTMAS_EVENT.replace_all(&sentence, "event"), last)?;
+        let is_dated = dates.iter().any(|day| day.kind != Kind::Holiday);
+        is_relative |= TOMORROW.is_match(&text);
+        let text = HARMLESS.replace_all(&text, "");
+        let text = TOMORROW.replace_all(&text, "");
+        let text = HOLIDAY_WEEKDAY.replace_all(&text, if is_dated { "" } else { "$0" });
+        let text = OPENED_RANGE.replace_all(&text, RANGE);
+        let text = CAPTION_BOUND.replace_all(&text, "$1");
+        let is_beyond =
+            |day: &Mention| day.last > last || first.is_some_and(|first| first > day.first);
+        if IMMEDIATE.is_match(&text)
+            || OTHER_TIME.iter().any(|pattern| pattern.is_match(&text))
+            || (!is_dated && UNDATED_HOLIDAY.is_match(&text))
+            || dates.iter().any(is_beyond)
+        {
+            return None;
+        }
+    }
+    // A start far ahead, or an end a year ago, is likely a typing error in the year.
+    let age = (reference - last).num_days();
+    if first.is_some_and(|first| (first - reference).num_days() > NEAR)
+        || (301..=366).contains(&age)
+    {
+        return None;
+    }
+    // The caption may give the day the notice was posted, not the day after it.
+    let last = if is_relative { last.succ_opt()? } else { last };
+    Some((first, last))
 }
 
 /// Every date must agree, and every sentence must be about those days or harmless. Any

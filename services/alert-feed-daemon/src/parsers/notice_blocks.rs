@@ -1,6 +1,6 @@
 //! Twin of `noticeBlocksParser.ts` for repeated notice blocks named by selector.
 use super::news_flash_notices::{is_complete, rfc3339};
-use super::stated_days::stated_days;
+use super::stated_days::{captioned_days, stated_days};
 use super::strip_html::{collapse_line, strip_html};
 use crate::agencies::ScrapeOutcome;
 use crate::util::zone::Zone;
@@ -513,11 +513,28 @@ pub fn decode(
             times.starts_at = from;
             times.ends_at = Some(until);
         }
-        if times.starts_at == 0 {
+        let is_open = |times: &Period| {
+            times.starts_at == times.published_at.unwrap_or(0) && times.ends_at.is_none()
+        };
+        let unpublished: Vec<&str> = lines
+            .iter()
+            .copied()
+            .filter(|line| !PUBLISHED.is_match(line))
+            .collect();
+        if is_open(&times)
+            && let Some((first, last)) = captioned_days(&title, &unpublished, now, zone)
+            && let Some(start) = first.map_or(Some(times.starts_at), |day| local(day, 0, 0, zone))
+            && let Some(end) = last.succ_opt().and_then(|day| local(day, 0, 0, zone))
+            && end > start
+        {
+            times.starts_at = start;
+            times.ends_at = Some(end);
+        }
+        if times.starts_at == 0 && times.ends_at.is_none() {
             times.starts_at = single_day(&title, &lines, zone).unwrap_or(0);
         }
         // A publication date only stands in for a period the notice does not state.
-        if times.starts_at == times.published_at.unwrap_or(0) && times.ends_at.is_none() {
+        if is_open(&times) {
             let stated: Vec<&str> = wording
                 .iter()
                 .copied()

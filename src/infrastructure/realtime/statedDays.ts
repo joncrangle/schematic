@@ -74,6 +74,16 @@ const STATE = /\b(?:is|are)\b/;
 const SECOND_CLAUSE = /,|\b(?:and|but|or|while|although|with|will|which)\b/;
 const FUTURE = /\b(?:will|won't)\b/;
 const FUTURE_TWICE = /\b(?:will|won't)\b[ -~]*\b(?:will|won't)\b/;
+/** A caption that gives the notice's whole period, such as `Effective: < - <`. */
+const CAPTION = /^effective(?:: ?>|( until):? ?<)$/;
+/** Checked against the caption's days, so these words add no other time. */
+const CAPTION_BOUND = /\b(?:starting|beginning|until|through|thru)(?: on)? ([<>])/g;
+const IMMEDIATE = /\bimmediate(?:ly)?\b/;
+const TOMORROW = /\btomorrow\b/g;
+const CHRISTMAS_EVENT = /\bchristmas (?:stroll|parade|market|festival|tree)\b/g;
+const HOLIDAY_WEEKDAY = /\b(?:easter (?:sunday|monday)|good friday|black friday)\b/g;
+/** A holiday this reader can't date. */
+const UNDATED_HOLIDAY = /\b(?:thanksgiving|easter|eve)\b|[a-z'] day\b/;
 /** A year left out must be near, and a stated one far in the past is likely a typing error. */
 const NEAR = 90 * DAY;
 
@@ -195,6 +205,62 @@ function hasUndatedChange(text: string): boolean {
   );
 }
 
+const sentences = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/[\s<>]+/g, " ")
+    .replace(ABBREVIATION, "$1")
+    .split(SENTENCE_END);
+
+/**
+ * The days a notice's one `Effective` caption gives, without a first day when it gives only
+ * an end. Any other wording that may reach beyond them reads nothing, so the notice applies now.
+ */
+export function captionedDays(
+  title: string,
+  lines: readonly string[],
+  now: number,
+  timeZone: string,
+): { readonly first?: number; readonly last: number } | undefined {
+  const reference = localDate(now, timeZone);
+  const captions: { first?: number; last: number }[] = [];
+  const rest = sentences(title);
+  for (const sentence of lines.filter((line) => line !== title).flatMap(sentences)) {
+    const dates = readDates(sentence, reference);
+    const caption = dates && CAPTION.exec(dates.text.trim());
+    const [days] = dates?.mentions ?? [];
+    if (!caption || !days?.hasYear || days.kind !== "worded") rest.push(sentence);
+    else captions.push(caption[1] ? { last: days.last } : { first: days.first, last: days.last });
+  }
+  const [caption] = captions;
+  if (!caption || captions.length > 1) return undefined;
+  const { first, last } = caption;
+  let isRelative = false;
+  for (const sentence of rest) {
+    const dates = readDates(sentence.replace(CHRISTMAS_EVENT, "event"), last);
+    if (!dates) return undefined;
+    const isDated = dates.mentions.some(({ kind }) => kind !== "holiday");
+    const text = dates.text
+      .replace(HARMLESS, "")
+      .replace(TOMORROW, "")
+      .replace(HOLIDAY_WEEKDAY, isDated ? "" : "$&")
+      .replace(OPENED_RANGE, RANGE)
+      .replace(CAPTION_BOUND, "$1");
+    isRelative ||= dates.text.search(TOMORROW) >= 0;
+    if (IMMEDIATE.test(text) || OTHER_TIME.some((pattern) => pattern.test(text))) return undefined;
+    if (!isDated && UNDATED_HOLIDAY.test(text)) return undefined;
+    if (dates.mentions.some((day) => day.last > last || (first ?? day.first) > day.first))
+      return undefined;
+  }
+  // A start far ahead, or an end a year ago, is likely a typing error in the year.
+  const age = reference - last;
+  if ((first ?? 0) > reference + NEAR || (age > 300 * DAY && age <= 366 * DAY)) return undefined;
+  // The caption may give the day the notice was posted, not the day after it.
+  return { first, last: isRelative ? last + DAY : last };
+}
+
 /**
  * The one day or range a whole notice is about. Every date must agree, and every sentence
  * must be about those days or harmless. Any doubt reads nothing, so the notice applies now.
@@ -206,14 +272,6 @@ export function statedDays(
   timeZone: string,
 ): StatedDays | undefined {
   const reference = localDate(now, timeZone);
-  const sentences = (text: string) =>
-    text
-      .toLowerCase()
-      .replace(/[\u2018\u2019]/g, "'")
-      .replace(/[\u2010-\u2015\u2212]/g, "-")
-      .replace(/[\s<>]+/g, " ")
-      .replace(ABBREVIATION, "$1")
-      .split(SENTENCE_END);
   const mentions: Mention[] = [];
   const resumed: number[] = [];
   let isTitleDated = false;

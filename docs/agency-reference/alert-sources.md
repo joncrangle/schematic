@@ -1011,6 +1011,14 @@ agency time zone. A repeated, reversed or unreadable caption leaves the notice o
 whose title names the same day as its `Expires 12/25/2026` caption starts that day, unless
 its wording names any other time.
 
+A notice with one `Effective: December 4, 2026 - December 6, 2026` or `Effective until:
+December 6, 2026` line takes that period, through the end of its last day. With only an end,
+it applies from its `Published` date or from now. The caption is ignored, and the notice
+stays open, when the title or wording names a day outside it, an undated weekday, month or
+holiday, a clock time, or words such as `permanent`, `ongoing` or `immediately`. It is also
+ignored when it starts over 90 days ahead or ended about a year ago, as its year is likely
+mistyped. A notice that says `tomorrow` lasts one more day.
+
 Otherwise, a notice that is clearly about one day or range takes that period, from local
 midnight through the end of its last day, so it is upcoming until then and pushes when it
 starts. `December 23–25, 2026`, `from Dec. 30 to January 2`, `12/24/26 - 12/26/26` and
