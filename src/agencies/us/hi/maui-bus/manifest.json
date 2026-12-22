@@ -1,0 +1,134 @@
+{
+  "id": "maui-bus",
+  "name": "Maui Bus",
+  "shortName": "Maui Bus",
+  "serviceArea": "Maui, Hawaii",
+  "brandColor": "#0D61B5",
+  "locale": "en-US",
+  "timezone": "Pacific/Honolulu",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "hi"
+  },
+  "bounds": [
+    {
+      "minLat": 20.66,
+      "maxLat": 21.015,
+      "minLon": -156.695,
+      "maxLon": -156.3
+    }
+  ],
+  "focus": {
+    "lat": 20.888282,
+    "lon": -156.471418
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data: County of Maui Department of Transportation (Maui Bus) and GMV Syncromatics",
+    "url": "https://www.mauicounty.gov/609/Maui-Bus-Fixed-Route-Program",
+    "license": "Published by Maui Bus through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Kahului Transit Center",
+      "lat": 20.888282,
+      "lon": -156.471418
+    },
+    {
+      "name": "Whalers Village",
+      "lat": 20.9212,
+      "lon": -156.694
+    },
+    {
+      "name": "Piʻilani Village Shopping Center",
+      "lat": 20.7519,
+      "lon": -156.4486
+    },
+    {
+      "name": "Kulamalu Town Center",
+      "lat": 20.821,
+      "lon": -156.3295
+    }
+  ],
+  "popularSurfaceRoutes": ["2576", "6220", "2573", "2577", "2575", "2572", "2574", "2570"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Maui Bus GTFS",
+        "url": "https://mauibus.org/gtfs",
+        "cacheFileName": "maui-bus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0D61B5",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "2577": "1",
+    "2567": "2",
+    "2575": "5",
+    "2568": "6",
+    "3572": "8",
+    "2576": "10",
+    "2570": "15",
+    "2573": "23",
+    "6220": "29",
+    "2574": "35",
+    "3595": "39",
+    "2572": "40",
+    "7122": "Commuter"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mauibus.org/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mauibus.org/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://mauibus.org/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "2577",
+      "2567",
+      "2575",
+      "2568",
+      "3572",
+      "2576",
+      "2570",
+      "2573",
+      "6220",
+      "2574",
+      "3595",
+      "2572",
+      "7122"
+    ]
+  }
+}
