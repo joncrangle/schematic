@@ -1,0 +1,596 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Mendocino Avenue / Coddingtown",
+      "color": "#0074B3",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 480,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Fulton Road",
+      "color": "#B8093D",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 200,
+          "y": 500
+        },
+        {
+          "x": 160,
+          "y": 460
+        },
+        {
+          "x": 160,
+          "y": 120
+        },
+        {
+          "x": 420,
+          "y": 120
+        },
+        {
+          "x": 480,
+          "y": 180
+        },
+        {
+          "x": 480,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Sebastopol Road / Corporate Center Parkway",
+      "color": "#662D91",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 440,
+          "y": 500
+        },
+        {
+          "x": 340,
+          "y": 600
+        },
+        {
+          "x": 200,
+          "y": 600
+        },
+        {
+          "x": 160,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Santa Rosa Avenue",
+      "color": "#ED017F",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Rincon Valley via Mission Blvd",
+      "color": "#37A048",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 460
+        },
+        {
+          "x": 760,
+          "y": 460
+        },
+        {
+          "x": 900,
+          "y": 320
+        },
+        {
+          "x": 900,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Bennett Valley",
+      "color": "#F26A2E",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 540
+        },
+        {
+          "x": 680,
+          "y": 540
+        },
+        {
+          "x": 760,
+          "y": 460
+        },
+        {
+          "x": 820,
+          "y": 460
+        },
+        {
+          "x": 900,
+          "y": 540
+        },
+        {
+          "x": 900,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Stony Point Road",
+      "color": "#2FABCD",
+      "points": [
+        {
+          "x": 480,
+          "y": 200
+        },
+        {
+          "x": 360,
+          "y": 200
+        },
+        {
+          "x": 280,
+          "y": 280
+        },
+        {
+          "x": 280,
+          "y": 680
+        },
+        {
+          "x": 340,
+          "y": 740
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-mall",
+      "name": "Downtown Transit Mall",
+      "x": 600,
+      "y": 500,
+      "lines": ["1", "2", "3", "4", "6", "8"],
+      "label": {
+        "x": 615,
+        "y": 582,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "downtown-smart",
+      "name": "Santa Rosa Downtown SMART",
+      "x": 440,
+      "y": 500,
+      "lines": ["2", "6"],
+      "label": {
+        "x": 440,
+        "y": 472,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "junior-college",
+      "name": "Santa Rosa Junior College",
+      "x": 600,
+      "y": 320,
+      "lines": ["1"],
+      "label": {
+        "x": 625,
+        "y": 325,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "coddingtown",
+      "name": "Coddingtown Transit Hub",
+      "x": 480,
+      "y": 200,
+      "lines": ["1", "6", "15"],
+      "label": {
+        "x": 505,
+        "y": 192,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "santa-rosa-north",
+      "name": "Santa Rosa North SMART",
+      "x": 360,
+      "y": 200,
+      "lines": ["15"],
+      "label": {
+        "x": 345,
+        "y": 188,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fulton-piner",
+      "name": "Fulton Rd & Piner Rd",
+      "x": 160,
+      "y": 200,
+      "lines": ["6"],
+      "label": {
+        "x": 185,
+        "y": 205,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westside",
+      "name": "Westside Transfer Center",
+      "x": 280,
+      "y": 440,
+      "lines": ["15"],
+      "label": {
+        "x": 305,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hearn-avenue",
+      "name": "Hearn Ave at Burbank Ave",
+      "x": 340,
+      "y": 740,
+      "lines": ["15"],
+      "label": {
+        "x": 340,
+        "y": 772,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "corporate-center",
+      "name": "Corporate Center Pkwy",
+      "x": 160,
+      "y": 640,
+      "lines": ["2"],
+      "label": {
+        "x": 160,
+        "y": 672,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "santa-rosa-avenue",
+      "name": "Santa Rosa Ave at Elsa Dr",
+      "x": 600,
+      "y": 760,
+      "lines": ["3"],
+      "label": {
+        "x": 625,
+        "y": 765,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "montgomery-village",
+      "name": "Montgomery Village",
+      "x": 760,
+      "y": 460,
+      "lines": ["4", "8"],
+      "label": {
+        "x": 742,
+        "y": 443,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rincon-valley",
+      "name": "Rincon Valley",
+      "x": 900,
+      "y": 220,
+      "lines": ["4"],
+      "label": {
+        "x": 925,
+        "y": 225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bennett-valley",
+      "name": "Bennett Valley",
+      "x": 900,
+      "y": 620,
+      "lines": ["8"],
+      "label": {
+        "x": 925,
+        "y": 625,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["transit-mall", "junior-college", "coddingtown"],
+    "2": ["transit-mall", "downtown-smart", "corporate-center"],
+    "3": ["transit-mall", "santa-rosa-avenue"],
+    "4": ["transit-mall", "montgomery-village", "rincon-valley"],
+    "6": ["transit-mall", "downtown-smart", "fulton-piner", "coddingtown"],
+    "8": ["transit-mall", "montgomery-village", "bennett-valley"],
+    "15": ["coddingtown", "santa-rosa-north", "westside", "hearn-avenue"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 575,
+      "y": 385,
+      "color": "#0074B3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 245,
+      "y": 628,
+      "color": "#662D91",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 575,
+      "y": 640,
+      "color": "#ED017F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 805,
+      "y": 380,
+      "color": "#37A048",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 132,
+      "y": 330,
+      "color": "#B8093D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 928,
+      "y": 578,
+      "color": "#F26A2E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 252,
+      "y": 370,
+      "color": "#2FABCD",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1060,
+      "minY": 70,
+      "maxY": 810
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.77,
+    "refLonEast": -122.655,
+    "refXWest": 160,
+    "refXEast": 900,
+    "refLatNorth": 38.478,
+    "refLatSouth": 38.406,
+    "refYNorth": 220,
+    "refYSouth": 760
+  },
+  "stationAliases": {
+    "id:8811575": "transit-mall",
+    "id:9542042": "transit-mall",
+    "id:8813156": "downtown-smart",
+    "id:8812042": "downtown-smart",
+    "id:8811960": "downtown-smart",
+    "id:8811580": "junior-college",
+    "id:8811657": "junior-college",
+    "id:8811592": "coddingtown",
+    "id:8811593": "coddingtown",
+    "id:9269784": "santa-rosa-north",
+    "id:8816219": "santa-rosa-north",
+    "id:8813174": "fulton-piner",
+    "id:9366256": "fulton-piner",
+    "id:8814491": "westside",
+    "id:8815726": "hearn-avenue",
+    "id:8811973": "corporate-center",
+    "id:8812086": "santa-rosa-avenue",
+    "id:8812343": "montgomery-village",
+    "id:8812461": "montgomery-village",
+    "id:8812447": "rincon-valley",
+    "id:8814056": "bennett-valley"
+  },
+  "stationIndex": [
+    {
+      "id": "8814056",
+      "schematicId": "bennett-valley",
+      "name": "Bennett Valley",
+      "lat": 38.426286,
+      "lon": -122.666736,
+      "lines": ["8"],
+      "platformIds": ["8814056"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "coddingtown",
+      "schematicId": "coddingtown",
+      "name": "Coddingtown Transit Hub",
+      "lat": 38.456344,
+      "lon": -122.73267,
+      "lines": ["1", "15", "6"],
+      "platformIds": ["8811592", "8811593"],
+      "departureRouteIds": ["1", "10", "15", "6"]
+    },
+    {
+      "id": "8811973",
+      "schematicId": "corporate-center",
+      "name": "Corporate Center Pkwy",
+      "lat": 38.416032,
+      "lon": -122.753923,
+      "lines": ["2"],
+      "platformIds": ["8811973"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "transit-mall",
+      "schematicId": "transit-mall",
+      "name": "Downtown Transit Mall",
+      "lat": 38.438663,
+      "lon": -122.71364,
+      "lines": ["1", "2", "3", "4", "6", "8"],
+      "platformIds": ["8811575", "9542042"],
+      "departureRouteIds": ["1", "10", "12", "18", "2", "2B", "3", "4", "4B", "5", "6", "8", "9"]
+    },
+    {
+      "id": "fulton-piner",
+      "schematicId": "fulton-piner",
+      "name": "Fulton Rd & Piner Rd",
+      "lat": 38.466535,
+      "lon": -122.769618,
+      "lines": ["6"],
+      "platformIds": ["8813174", "9366256"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "8815726",
+      "schematicId": "hearn-avenue",
+      "name": "Hearn Ave at Burbank Ave",
+      "lat": 38.413484,
+      "lon": -122.733236,
+      "lines": ["15"],
+      "platformIds": ["8815726"],
+      "departureRouteIds": ["12", "15"]
+    },
+    {
+      "id": "montgomery-village",
+      "schematicId": "montgomery-village",
+      "name": "Montgomery Village",
+      "lat": 38.444797,
+      "lon": -122.686479,
+      "lines": ["4", "8"],
+      "platformIds": ["8812343", "8812461"],
+      "departureRouteIds": ["18", "4", "4B", "8"]
+    },
+    {
+      "id": "8812447",
+      "schematicId": "rincon-valley",
+      "name": "Rincon Valley",
+      "lat": 38.477816,
+      "lon": -122.655467,
+      "lines": ["4"],
+      "platformIds": ["8812447"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "8812086",
+      "schematicId": "santa-rosa-avenue",
+      "name": "Santa Rosa Ave at Elsa Dr",
+      "lat": 38.405682,
+      "lon": -122.713238,
+      "lines": ["3"],
+      "platformIds": ["8812086"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "downtown-smart",
+      "schematicId": "downtown-smart",
+      "name": "Santa Rosa Downtown SMART",
+      "lat": 38.435913,
+      "lon": -122.720162,
+      "lines": ["2", "6"],
+      "platformIds": ["8811960", "8812042", "8813156"],
+      "departureRouteIds": ["12", "2", "2B", "6", "9"]
+    },
+    {
+      "id": "junior-college",
+      "schematicId": "junior-college",
+      "name": "Santa Rosa Junior College",
+      "lat": 38.452683,
+      "lon": -122.717346,
+      "lines": ["1"],
+      "platformIds": ["8811580", "8811657"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "santa-rosa-north",
+      "schematicId": "santa-rosa-north",
+      "name": "Santa Rosa North SMART",
+      "lat": 38.456209,
+      "lon": -122.736525,
+      "lines": ["15"],
+      "platformIds": ["8816219", "9269784"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "8814491",
+      "schematicId": "westside",
+      "name": "Westside Transfer Center",
+      "lat": 38.444816,
+      "lon": -122.75191,
+      "lines": ["15"],
+      "platformIds": ["8814491"],
+      "departureRouteIds": ["15", "9"]
+    }
+  ]
+}

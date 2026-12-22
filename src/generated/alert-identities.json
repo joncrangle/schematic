@@ -2140,6 +2140,17 @@
       },
       "tripBuckets": 1
     },
+    "santa-rosa-citybus": {
+      "sourceHash": "873b595a3e9cc948ee8c03747fee09da8051c9510707d66afce88dddb18b511f",
+      "generation": "6d3778c8faddc77488ecce45ac25bd54530da2ae92b4675cb328064b657ce79a",
+      "trips": {
+        "0": {
+          "hash": "5fe2b09f96d0ab2f9fb9525ac41f2707d16d223ae35a5b1709cc8e1d10a34cde",
+          "bytes": 16183
+        }
+      },
+      "tripBuckets": 1
+    },
     "sarta": {
       "sourceHash": "d05aa5994e3b30c56f2720c4c764e4acaa983151096d20988e72378a0154e357",
       "generation": "acee230e32739a5fc5553cfc0919e034647c8265f63880c47ab481e43afe8ec2",
