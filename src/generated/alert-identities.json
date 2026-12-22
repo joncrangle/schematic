@@ -1002,6 +1002,17 @@
       },
       "tripBuckets": 4
     },
+    "kenosha-area-transit": {
+      "sourceHash": "b8ad9dea6cc038805aed226e826f5ade1a3307305c672c90331f76d874409c5b",
+      "generation": "fa4a1169b19e2ca439b23017e0269ebe2b2f7489ac6edae76855017d59f34022",
+      "trips": {
+        "0": {
+          "hash": "5745b857f875b077762d3a51e08cbc58127b3d2af80f838d6c8f68982b42f2fc",
+          "bytes": 4133
+        }
+      },
+      "tripBuckets": 1
+    },
     "kingston": {
       "sourceHash": "22d546db4ca40c447a00bd72c2921f5676f010269d7be0f405a67231a61db651",
       "generation": "0422152a0d3637e4afc46e03cd3c6d819f9f1a5a9c02c17061ea5eb3a4a98d79",

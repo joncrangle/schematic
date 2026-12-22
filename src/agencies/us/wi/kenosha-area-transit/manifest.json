@@ -1,0 +1,121 @@
+{
+  "id": "kenosha-area-transit",
+  "name": "Kenosha Area Transit",
+  "shortName": "KAT",
+  "serviceArea": "Kenosha, Wisconsin",
+  "brandColor": "#113D6A",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.54,
+      "maxLat": 42.652,
+      "minLon": -87.892,
+      "maxLon": -87.807
+    },
+    {
+      "minLat": 42.514,
+      "maxLat": 42.616,
+      "minLon": -87.9625,
+      "maxLon": -87.892
+    }
+  ],
+  "focus": {
+    "lat": 42.586702,
+    "lon": -87.820811
+  },
+  "cityPresets": [
+    {
+      "name": "Kenosha Transit Center",
+      "lat": 42.586702,
+      "lon": -87.820811
+    },
+    {
+      "name": "Southport Plaza",
+      "lat": 42.572066,
+      "lon": -87.888622
+    }
+  ],
+  "routeShortNames": {
+    "6108": "Trolley",
+    "6223": "Bradford",
+    "6225": "Mahone",
+    "6227": "Indian Trail",
+    "6228": "Washington",
+    "6229": "Bullen",
+    "6231": "Tremper",
+    "6233": "Lance"
+  },
+  "popularSurfaceRoutes": ["6037", "6038", "6039", "6040", "6041", "6042", "6043", "6075"],
+  "modes": ["bus", "streetcar"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Kenosha Area Transit (City of Kenosha), data via GMV Syncromatics",
+    "url": "https://www.kenoshatransit.com/",
+    "license": "Published by the City of Kenosha through GMV Syncromatics. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Kenosha Area Transit GTFS",
+        "url": "https://www.kenoshatransit.com/gtfs.zip",
+        "cacheFileName": "kenosha-area-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#113D6A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www.kenoshatransit.com/gtfs-rt/VehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://www.kenoshatransit.com/gtfs-rt/TripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www.kenoshatransit.com/gtfs-rt/Alerts",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "31", "35", "SC"],
+    "routeLineMap": {
+      "6037": "1",
+      "6038": "2",
+      "6039": "3",
+      "6040": "4",
+      "6041": "5",
+      "6042": "31",
+      "6043": "35",
+      "6075": "SC"
+    }
+  }
+}
