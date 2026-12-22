@@ -1,0 +1,739 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "T",
+      "name": "Turlock Commuter",
+      "color": "#A7B1DB",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 460,
+          "y": 700
+        },
+        {
+          "x": 260,
+          "y": 500
+        },
+        {
+          "x": 260,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "name": "M1 Merced West",
+      "color": "#C97E0E",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 580,
+          "y": 580
+        },
+        {
+          "x": 580,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "M2 R Street Route",
+      "color": "#A67726",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "M3 M Street Route",
+      "color": "#CFB359",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 840,
+          "y": 560
+        },
+        {
+          "x": 840,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "M4 G Street Route",
+      "color": "#827033",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 780,
+          "y": 700
+        },
+        {
+          "x": 980,
+          "y": 500
+        },
+        {
+          "x": 980,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "UC",
+      "name": "UC-UC Merced",
+      "color": "#BA6606",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 880,
+          "y": 700
+        },
+        {
+          "x": 1180,
+          "y": 400
+        },
+        {
+          "x": 1280,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "M5 Merced South-East",
+      "color": "#D17F36",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 880,
+          "y": 700
+        },
+        {
+          "x": 1000,
+          "y": 820
+        },
+        {
+          "x": 1220,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "name": "M6 Olive Loops",
+      "color": "#FFA742",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 1140,
+          "y": 700
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transpo",
+      "name": "Merced Transpo",
+      "x": 700,
+      "y": 700,
+      "lines": ["T", "M1", "M2", "M3", "M4", "UC", "M5", "M6"],
+      "label": {
+        "x": 700,
+        "y": 745,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "amtrak",
+      "name": "Amtrak",
+      "x": 760,
+      "y": 700,
+      "lines": ["UC", "M5"],
+      "label": {
+        "x": 775,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "atwater-transpo",
+      "name": "Atwater Transpo",
+      "x": 360,
+      "y": 600,
+      "lines": ["T"],
+      "label": {
+        "x": 385,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "livingston",
+      "name": "Livingston (Main & B)",
+      "x": 260,
+      "y": 420,
+      "lines": ["T"],
+      "label": {
+        "x": 285,
+        "y": 425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "turlock-transpo",
+      "name": "Turlock Transpo",
+      "x": 260,
+      "y": 250,
+      "lines": ["T"],
+      "label": {
+        "x": 260,
+        "y": 215,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "highway-59",
+      "name": "Hwy 59 & Willowbrook",
+      "x": 580,
+      "y": 500,
+      "lines": ["M1"],
+      "label": {
+        "x": 555,
+        "y": 505,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "village-terrace",
+      "name": "Village Terrace",
+      "x": 580,
+      "y": 360,
+      "lines": ["M1"],
+      "label": {
+        "x": 580,
+        "y": 325,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 700,
+      "y": 500,
+      "lines": ["M2"],
+      "label": {
+        "x": 725,
+        "y": 505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "r-donna",
+      "name": "R St & Donna",
+      "x": 700,
+      "y": 320,
+      "lines": ["M2"],
+      "label": {
+        "x": 700,
+        "y": 285,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "county-offices",
+      "name": "M St & 22nd",
+      "x": 840,
+      "y": 500,
+      "lines": ["M3"],
+      "label": {
+        "x": 865,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tri-college",
+      "name": "Tri College Center",
+      "x": 840,
+      "y": 340,
+      "lines": ["M3"],
+      "label": {
+        "x": 840,
+        "y": 305,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "g-brookdale",
+      "name": "G St & Brookdale",
+      "x": 980,
+      "y": 440,
+      "lines": ["M4"],
+      "label": {
+        "x": 1005,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mercy",
+      "name": "Mercy Medical Center",
+      "x": 980,
+      "y": 330,
+      "lines": ["M4"],
+      "label": {
+        "x": 1005,
+        "y": 335,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bellevue-park-ride",
+      "name": "Bellevue Park & Ride",
+      "x": 980,
+      "y": 220,
+      "lines": ["M4"],
+      "label": {
+        "x": 980,
+        "y": 185,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "merced-college",
+      "name": "Merced College",
+      "x": 1080,
+      "y": 500,
+      "lines": ["UC"],
+      "label": {
+        "x": 1105,
+        "y": 510,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "uc-merced",
+      "name": "UC Merced Transit Center",
+      "x": 1280,
+      "y": 400,
+      "lines": ["UC"],
+      "label": {
+        "x": 1280,
+        "y": 365,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "golden-valley-high",
+      "name": "Golden Valley High School",
+      "x": 1060,
+      "y": 820,
+      "lines": ["M5"],
+      "label": {
+        "x": 1060,
+        "y": 860,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gerard-coffee",
+      "name": "Gerard & Coffee",
+      "x": 1220,
+      "y": 820,
+      "lines": ["M5"],
+      "label": {
+        "x": 1220,
+        "y": 785,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "27th-green",
+      "name": "27th & Green",
+      "x": 1100,
+      "y": 700,
+      "lines": ["M6"],
+      "label": {
+        "x": 1100,
+        "y": 665,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "T": ["transpo", "atwater-transpo", "livingston", "turlock-transpo"],
+    "M1": ["transpo", "highway-59", "village-terrace"],
+    "M2": ["transpo", "walmart", "r-donna"],
+    "M3": ["transpo", "county-offices", "tri-college"],
+    "M4": ["transpo", "g-brookdale", "mercy", "bellevue-park-ride"],
+    "UC": ["transpo", "amtrak", "merced-college", "uc-merced"],
+    "M5": ["transpo", "amtrak", "golden-valley-high", "gerard-coffee"],
+    "M6": ["transpo", "27th-green"]
+  },
+  "stationAliases": {
+    "id:351095": "transpo",
+    "id:358424": "transpo",
+    "id:360379": "transpo",
+    "id:358569": "amtrak",
+    "id:474958": "amtrak",
+    "id:359439": "amtrak",
+    "id:363137": "atwater-transpo",
+    "id:475058": "atwater-transpo",
+    "id:362209": "atwater-transpo",
+    "id:469731": "atwater-transpo",
+    "id:474789": "livingston",
+    "id:475045": "livingston",
+    "id:475030": "turlock-transpo",
+    "id:475040": "highway-59",
+    "id:1355359": "village-terrace",
+    "id:475001": "walmart",
+    "id:475003": "walmart",
+    "id:350014": "r-donna",
+    "id:359807": "county-offices",
+    "id:359699": "county-offices",
+    "id:350010": "tri-college",
+    "id:358645": "g-brookdale",
+    "id:359371": "g-brookdale",
+    "id:349795": "mercy",
+    "id:10782544": "bellevue-park-ride",
+    "id:2236550": "merced-college",
+    "id:349823": "merced-college",
+    "id:6918110": "uc-merced",
+    "id:474971": "golden-valley-high",
+    "id:360643": "golden-valley-high",
+    "id:360637": "gerard-coffee",
+    "id:350026": "27th-green"
+  },
+  "badges": [
+    {
+      "line": "T",
+      "num": "T",
+      "x": 228,
+      "y": 330,
+      "color": "#A7B1DB",
+      "textColor": "#000000"
+    },
+    {
+      "line": "M1",
+      "num": "M1",
+      "x": 548,
+      "y": 420,
+      "color": "#C97E0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "M2",
+      "num": "M2",
+      "x": 668,
+      "y": 400,
+      "color": "#A67726",
+      "textColor": "#000000"
+    },
+    {
+      "line": "M3",
+      "num": "M3",
+      "x": 872,
+      "y": 420,
+      "color": "#CFB359",
+      "textColor": "#000000"
+    },
+    {
+      "line": "M4",
+      "num": "M4",
+      "x": 948,
+      "y": 270,
+      "color": "#827033",
+      "textColor": "#000000"
+    },
+    {
+      "line": "UC",
+      "num": "UC",
+      "x": 1230,
+      "y": 432,
+      "color": "#BA6606",
+      "textColor": "#000000"
+    },
+    {
+      "line": "M5",
+      "num": "M5",
+      "x": 1140,
+      "y": 790,
+      "color": "#D17F36",
+      "textColor": "#000000"
+    },
+    {
+      "line": "M6",
+      "num": "M6",
+      "x": 960,
+      "y": 668,
+      "color": "#FFA742",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 120,
+      "maxX": 1400,
+      "minY": 140,
+      "maxY": 920
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -120.8588,
+    "refLonEast": -120.4281,
+    "refXWest": 260,
+    "refXEast": 1280,
+    "refLatNorth": 37.5071,
+    "refLatSouth": 37.2805,
+    "refYNorth": 250,
+    "refYSouth": 820
+  },
+  "stationIndex": [
+    {
+      "id": "350026",
+      "schematicId": "27th-green",
+      "name": "27th & Green",
+      "lat": 37.303741,
+      "lon": -120.454877,
+      "lines": ["M6"],
+      "platformIds": ["350026"],
+      "departureRouteIds": ["25"]
+    },
+    {
+      "id": "amtrak",
+      "schematicId": "amtrak",
+      "name": "Amtrak",
+      "lat": 37.306979,
+      "lon": -120.476773,
+      "lines": ["M5", "UC"],
+      "platformIds": ["358569", "359439", "474958"],
+      "departureRouteIds": ["1225", "24"]
+    },
+    {
+      "id": "atwater-transpo",
+      "schematicId": "atwater-transpo",
+      "name": "Atwater Transpo",
+      "lat": 37.345522,
+      "lon": -120.608516,
+      "lines": ["T"],
+      "platformIds": ["362209", "363137", "469731", "475058"],
+      "departureRouteIds": ["953", "957", "972"]
+    },
+    {
+      "id": "10782544",
+      "schematicId": "bellevue-park-ride",
+      "name": "Bellevue Park & Ride",
+      "lat": 37.358274,
+      "lon": -120.477235,
+      "lines": ["M4"],
+      "platformIds": ["10782544"],
+      "departureRouteIds": ["23"]
+    },
+    {
+      "id": "county-offices",
+      "schematicId": "county-offices",
+      "name": "M St & 22nd",
+      "lat": 37.30677,
+      "lon": -120.481964,
+      "lines": ["M3"],
+      "platformIds": ["359699", "359807"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "g-brookdale",
+      "schematicId": "g-brookdale",
+      "name": "G St & Brookdale",
+      "lat": 37.321899,
+      "lon": -120.469119,
+      "lines": ["M4"],
+      "platformIds": ["358645", "359371"],
+      "departureRouteIds": ["23"]
+    },
+    {
+      "id": "360637",
+      "schematicId": "gerard-coffee",
+      "name": "Gerard & Coffee",
+      "lat": 37.28053,
+      "lon": -120.435001,
+      "lines": ["M5"],
+      "platformIds": ["360637"],
+      "departureRouteIds": ["24"]
+    },
+    {
+      "id": "golden-valley-high",
+      "schematicId": "golden-valley-high",
+      "name": "Golden Valley High School",
+      "lat": 37.288991,
+      "lon": -120.451576,
+      "lines": ["M5"],
+      "platformIds": ["360643", "474971"],
+      "departureRouteIds": ["24"]
+    },
+    {
+      "id": "475040",
+      "schematicId": "highway-59",
+      "name": "Hwy 59 & Willowbrook",
+      "lat": 37.315917,
+      "lon": -120.504968,
+      "lines": ["M1"],
+      "platformIds": ["475040"],
+      "departureRouteIds": ["20", "973"]
+    },
+    {
+      "id": "livingston",
+      "schematicId": "livingston",
+      "name": "Livingston (Main & B)",
+      "lat": 37.386126,
+      "lon": -120.723315,
+      "lines": ["T"],
+      "platformIds": ["474789", "475045"],
+      "departureRouteIds": ["18", "972"]
+    },
+    {
+      "id": "merced-college",
+      "schematicId": "merced-college",
+      "name": "Merced College",
+      "lat": 37.334508,
+      "lon": -120.477938,
+      "lines": ["UC"],
+      "platformIds": ["2236550", "349823"],
+      "departureRouteIds": ["1225", "18", "20", "21", "22", "23"]
+    },
+    {
+      "id": "transpo",
+      "schematicId": "transpo",
+      "name": "Merced Transpo",
+      "lat": 37.301815,
+      "lon": -120.48821,
+      "lines": ["M1", "M2", "M3", "M4", "M5", "M6", "T", "UC"],
+      "platformIds": ["351095", "358424", "360379"],
+      "departureRouteIds": [
+        "1225",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "5889",
+        "958",
+        "972",
+        "973"
+      ]
+    },
+    {
+      "id": "349795",
+      "schematicId": "mercy",
+      "name": "Mercy Medical Center",
+      "lat": 37.338811,
+      "lon": -120.467083,
+      "lines": ["M4"],
+      "platformIds": ["349795"],
+      "departureRouteIds": ["1225", "22", "23"]
+    },
+    {
+      "id": "350014",
+      "schematicId": "r-donna",
+      "name": "R St & Donna",
+      "lat": 37.329605,
+      "lon": -120.486932,
+      "lines": ["M2"],
+      "platformIds": ["350014"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "350010",
+      "schematicId": "tri-college",
+      "name": "Tri College Center",
+      "lat": 37.336005,
+      "lon": -120.469138,
+      "lines": ["M3"],
+      "platformIds": ["350010"],
+      "departureRouteIds": ["1225", "22", "23"]
+    },
+    {
+      "id": "475030",
+      "schematicId": "turlock-transpo",
+      "name": "Turlock Transpo",
+      "lat": 37.507141,
+      "lon": -120.858768,
+      "lines": ["T"],
+      "platformIds": ["475030"],
+      "departureRouteIds": ["972"]
+    },
+    {
+      "id": "6918110",
+      "schematicId": "uc-merced",
+      "name": "UC Merced Transit Center",
+      "lat": 37.361466,
+      "lon": -120.428056,
+      "lines": ["UC"],
+      "platformIds": ["6918110"],
+      "departureRouteIds": ["1225"]
+    },
+    {
+      "id": "1355359",
+      "schematicId": "village-terrace",
+      "name": "Village Terrace",
+      "lat": 37.335293,
+      "lon": -120.486481,
+      "lines": ["M1"],
+      "platformIds": ["1355359"],
+      "departureRouteIds": ["20", "21"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 37.317547,
+      "lon": -120.499497,
+      "lines": ["M2"],
+      "platformIds": ["475001", "475003"],
+      "departureRouteIds": ["18", "20", "21"]
+    }
+  ]
+}

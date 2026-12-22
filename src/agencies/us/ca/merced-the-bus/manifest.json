@@ -1,0 +1,182 @@
+{
+  "id": "merced-the-bus",
+  "name": "Merced The Bus",
+  "shortName": "The Bus",
+  "serviceArea": "Merced County and Turlock, California",
+  "brandColor": "#1F4E8C",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.27,
+      "maxLat": 37.4,
+      "minLon": -120.63,
+      "maxLon": -120.41
+    },
+    {
+      "minLat": 37.31,
+      "maxLat": 37.44,
+      "minLon": -120.8,
+      "maxLon": -120.63
+    },
+    {
+      "minLat": 37.48,
+      "maxLat": 37.525,
+      "minLon": -120.89,
+      "maxLon": -120.78
+    },
+    {
+      "minLat": 37.04,
+      "maxLat": 37.27,
+      "minLon": -120.9,
+      "maxLon": -120.47
+    },
+    {
+      "minLat": 37.22,
+      "maxLat": 37.3,
+      "minLon": -120.41,
+      "maxLon": -120.24
+    }
+  ],
+  "focus": {
+    "lat": 37.3019,
+    "lon": -120.4881
+  },
+  "cityPresets": [
+    {
+      "name": "Merced Transpo",
+      "lat": 37.3019,
+      "lon": -120.4881
+    },
+    {
+      "name": "Atwater Transpo",
+      "lat": 37.3455,
+      "lon": -120.6085
+    }
+  ],
+  "popularSurfaceRoutes": ["20", "21", "22", "23", "24", "25", "1225", "972"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Merced The Bus, data via GMV Syncromatics",
+    "url": "https://www.mercedthebus.com/",
+    "license": "Data provided by Merced The Bus is not warranted by Merced The Bus for accuracy or completeness and data is subject to change without notice.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Merced The Bus GTFS",
+        "url": "https://thebuslive.com/gtfs",
+        "cacheFileName": "merced-the-bus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E8C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://thebuslive.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://thebuslive.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://thebuslive.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.mercedthebus.com/287/Free-Fares",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeBlocks": {
+        "block": "[id^=\"divEditor2ae6ee08\"]"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": [
+      "UC",
+      "L",
+      "LB",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "A2",
+      "A1",
+      "P",
+      "T",
+      "W1"
+    ],
+    "routeLineMap": {
+      "1225": "UC",
+      "18": "L",
+      "19": "LB",
+      "20": "M1",
+      "21": "M2",
+      "22": "M3",
+      "23": "M4",
+      "24": "M5",
+      "25": "M6",
+      "5889": "M7",
+      "953": "A2",
+      "957": "A1",
+      "958": "P",
+      "972": "T",
+      "973": "W1"
+    },
+    "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "titleIncludes": ["free fare schedule"],
+          "textPatterns": [
+            "^(?!.*\\bno service\\b.*\\bno service\\b)(?!.*\\b(?:suspen\\w*|cancel\\w*|clos(?:ed|ure|ures|ing)|not (?:be )?(?:run|running|operate|operating)|detour\\w*)\\b).*\\bdecember 25th \\| no service\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

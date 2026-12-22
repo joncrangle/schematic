@@ -139,6 +139,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Manatee County Area Transit | [Manatee County Area Transit](<https://www.mymanatee.org/departments/mcat>) | Published by Manatee County Area Transit (Manatee County Government). No explicit terms of reuse were found. |
 | M-Line Trolley | [McKinney Avenue Transit Authority (M-Line Trolley), via TripShot GTFS and GTFS-RT](<https://www.mata.org/>) | No explicit data reuse licence or terms were found for these public feeds. |
 | Medicine Hat Transit | [Medicine Hat Transit / City of Medicine Hat](<https://www.medicinehat.ca/roads-parking-transportation/transit/>) | No explicit data reuse licence was found. Schedules and live data are attributed to the operator and its data publisher. |
+| Merced The Bus | [Merced The Bus, data via GMV Syncromatics](<https://www.mercedthebus.com/>) | Data provided by Merced The Bus is not warranted by Merced The Bus for accuracy or completeness and data is subject to change without notice. |
 | BC Transit Merritt | [BC Transit Merritt](<https://www.bctransit.com/merritt/>) | BC Transit Open Data Terms of Use |
 | METRA Transit System (Columbus) | [METRA, Columbus Consolidated Government; feed by GMV Syncromatics](<https://www.columbusga.gov/metra>) | Published by METRA through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found. |
 | Metro-North Railroad | [Metropolitan Transportation Authority](<https://www.mta.info/developers>) | MTA Developer Data Terms and Conditions |

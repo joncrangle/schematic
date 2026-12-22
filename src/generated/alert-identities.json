@@ -1627,6 +1627,17 @@
       },
       "tripBuckets": 1
     },
+    "merced-the-bus": {
+      "sourceHash": "a73db2f5cab395bd5b3583ede876ba02d955d71e506d0f52a0e8fe3599020ad4",
+      "generation": "63bbc1fb9244fe85d59d33f5bb57d4d7b177736dbb306ebaac5b43f4c0eb612a",
+      "trips": {
+        "0": {
+          "hash": "291ce7b839fbbb6004d5618050f6aca22a31b6fdb74da052578ef7c4febac332",
+          "bytes": 5645
+        }
+      },
+      "tripBuckets": 1
+    },
     "merritt": {
       "sourceHash": "55b3462f907f809a3d327ba1394d041f8a122e7af375e5f266ffaf153425f0c8",
       "generation": "df71b3bbf661f6a8951705c016575b48a4e0f486aec8d10a5344de81eea933ab",
