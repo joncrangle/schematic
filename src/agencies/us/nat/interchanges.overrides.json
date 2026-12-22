@@ -9,7 +9,8 @@
     "mta-flint",
     "palm-tran",
     "lafayette-transit",
-    "greensboro-transit"
+    "greensboro-transit",
+    "winston-salem-transit"
   ],
   "hubs": [
     {
@@ -114,6 +115,21 @@
           "agencyId": "monterey-salinas-transit",
           "stationId": "paso-robles",
           "stationName": "Paso Robles"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-winston-salem-transit-transit-center",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Winston Salem(Trans Center)",
+          "feedStopIds": ["27f94a30-3436-4fb8-9d88-eb5c6422bb6f"]
+        },
+        {
+          "agencyId": "winston-salem-transit",
+          "stationId": "transit-center",
+          "stationName": "Transit Center"
         }
       ]
     },

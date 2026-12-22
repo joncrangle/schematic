@@ -1,0 +1,222 @@
+{
+  "id": "winston-salem-transit",
+  "name": "Winston-Salem Transit Authority",
+  "shortName": "WSTA",
+  "serviceArea": "Winston-Salem, North Carolina",
+  "brandColor": "#1F5FA8",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 36.025,
+      "maxLat": 36.193,
+      "minLon": -80.35,
+      "maxLon": -80.147
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Transit Center",
+      "lat": 36.099651,
+      "lon": -80.24556
+    },
+    {
+      "name": "Hanes Mall",
+      "lat": 36.0707,
+      "lon": -80.2991
+    },
+    {
+      "name": "Sturmer Park",
+      "lat": 36.1723,
+      "lon": -80.2781
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Winston-Salem Transit Authority, data via GMV Syncromatics",
+    "url": "https://www.wstransit.com/",
+    "license": "Published by the Winston-Salem Transit Authority through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["6366", "6373", "6358", "6371", "6377", "6364"],
+  "routeShortNames": {
+    "6354": "96",
+    "6355": "92",
+    "6356": "85",
+    "6358": "103",
+    "6359": "106",
+    "6361": "95",
+    "6362": "80",
+    "6364": "86",
+    "6365": "94",
+    "6366": "87",
+    "6371": "83",
+    "6372": "90",
+    "6373": "107",
+    "6374": "104",
+    "6375": "84",
+    "6376": "97",
+    "6377": "105",
+    "6379": "93",
+    "6381": "89",
+    "6382": "98",
+    "6383": "81",
+    "6384": "91",
+    "7059": "X West",
+    "7060": "X South"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Winston-Salem Transit Authority GTFS",
+        "url": "https://ridewsta.com/gtfs",
+        "cacheFileName": "winston-salem-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F5FA8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ridewsta.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ridewsta.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ridewsta.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["83", "86", "87", "89", "94", "103", "105", "107"],
+    "routeLineMap": {
+      "6371": "83",
+      "6364": "86",
+      "6366": "87",
+      "6381": "89",
+      "6365": "94",
+      "6358": "103",
+      "6377": "105",
+      "6373": "107"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

@@ -2900,6 +2900,17 @@
       },
       "tripBuckets": 1
     },
+    "winston-salem-transit": {
+      "sourceHash": "80dc7cb44a09e9d96256c2f767edbb4f43126980bab10a19e98ce2fffd1193b5",
+      "generation": "26a20b57e6ebcfcbd78ab718d6727017e6dac4dbfdacdb3db9c7a051d9b64637",
+      "trips": {
+        "0": {
+          "hash": "0e5cea99533fc76a72d0936ed884d6ecb870d249c40d8c817a39cc6b44cf0448",
+          "bytes": 50395
+        }
+      },
+      "tripBuckets": 1
+    },
     "yamhill-county-transit": {
       "sourceHash": "e3a58cfdf9bf9eee9d079e6920dda1d9683b4864066a5486811629e235b0dc3a",
       "generation": "8a27b604e254d3303a2d63c971fa83d34526771413fed5f408fb8ba6bd2548fb",
