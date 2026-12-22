@@ -5014,6 +5014,23 @@
     ]
   },
   {
+    "id": "flixbus-us-tcat-ithacacommons",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ithaca",
+        "feedStopIds": [
+          "9b6aadb6-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "tcat",
+        "stationName": "Ithaca Commons",
+        "stationId": "ithaca-commons"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-tri-rail-goldenglades",
     "endpoints": [
       {
