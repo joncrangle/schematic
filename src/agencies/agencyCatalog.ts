@@ -514,6 +514,8 @@ import norwalkTransitDistrictManifestRaw from "./us/ct/norwalk-transit-district/
 import norwalkTransitDistrictSchematicRaw from "./us/ct/norwalk-transit-district/schematic.json";
 import mevaManifestRaw from "./us/ma/meva/manifest.json";
 import mevaSchematicRaw from "./us/ma/meva/schematic.json";
+import nycFerryManifestRaw from "./us/ny/nyc-ferry/manifest.json";
+import nycFerrySchematicRaw from "./us/ny/nyc-ferry/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -802,4 +804,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(athensClarkeCountyTransitManifestRaw, athensClarkeCountyTransitSchematicRaw),
   lazyDefinition(norwalkTransitDistrictManifestRaw, norwalkTransitDistrictSchematicRaw),
   lazyDefinition(mevaManifestRaw, mevaSchematicRaw),
+  lazyDefinition(nycFerryManifestRaw, nycFerrySchematicRaw),
 ];
