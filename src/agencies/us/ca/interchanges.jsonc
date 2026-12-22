@@ -275,6 +275,31 @@
     ]
   },
   {
+    "id": "caltrain-monterey-salinas-transit-gilroy",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "Gilroy",
+        "stationId": "gilroy"
+      },
+      {
+        "agencyId": "monterey-salinas-transit",
+        "stationName": "Gilroy Train Station",
+        "stationId": "gilroy"
+      }
+    ],
+    "badgeOffsets": {
+      "caltrain": {
+        "dx": 0,
+        "dy": 28
+      },
+      "monterey-salinas-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "caltrain-samtrans-bayshore",
     "endpoints": [
       {
@@ -697,6 +722,45 @@
         ]
       }
     ]
+  },
+  {
+    "id": "monterey-salinas-transit-santa-cruz-metro-watsonville",
+    "endpoints": [
+      {
+        "agencyId": "monterey-salinas-transit",
+        "stationName": "Watsonville Transit Center",
+        "stationId": "watsonville",
+        "feedStopIds": [
+          "0020",
+          "6539",
+          "6541"
+        ]
+      },
+      {
+        "agencyId": "santa-cruz-metro",
+        "stationName": "Watsonville Transit Center",
+        "stationId": "watsonville",
+        "feedStopIds": [
+          "1403",
+          "1411",
+          "1661",
+          "1662",
+          "1663",
+          "1747",
+          "956"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "santa-cruz-metro": {
+        "dx": 51.65,
+        "dy": 0
+      },
+      "monterey-salinas-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "redding-area-bus-authority-tehama-trax-andersonwalmart",

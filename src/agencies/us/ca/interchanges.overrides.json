@@ -1,6 +1,32 @@
 {
   "hubs": [
     {
+      "id": "caltrain-monterey-salinas-transit-gilroy",
+      "endpoints": [
+        { "agencyId": "caltrain", "stationId": "gilroy", "stationName": "Gilroy" },
+        {
+          "agencyId": "monterey-salinas-transit",
+          "stationId": "gilroy",
+          "stationName": "Gilroy Train Station"
+        }
+      ]
+    },
+    {
+      "id": "monterey-salinas-transit-santa-cruz-metro-watsonville",
+      "endpoints": [
+        {
+          "agencyId": "monterey-salinas-transit",
+          "stationId": "watsonville",
+          "stationName": "Watsonville Transit Center"
+        },
+        {
+          "agencyId": "santa-cruz-metro",
+          "stationId": "watsonville",
+          "stationName": "Watsonville Transit Center"
+        }
+      ]
+    },
+    {
       "id": "redding-area-bus-authority-tehama-trax-andersonwalmart",
       "endpoints": [
         {
