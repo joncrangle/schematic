@@ -1,0 +1,22 @@
+{
+  "boardingIdentityAgencyIds": ["godurham", "goraleigh"],
+  "hubs": [
+    {
+      "id": "godurham-goraleigh-brier-creek-skyland-ridge",
+      "endpoints": [
+        {
+          "agencyId": "godurham",
+          "stationName": "Brier Creek Pkwy at Skyland Ridge Pkwy",
+          "feedStopIds": ["6689"]
+        },
+        {
+          "agencyId": "goraleigh",
+          "stationName": "Brier Creek Pkwy at Skyland Ridge Pkwy",
+          "feedStopIds": ["120"]
+        }
+      ]
+    }
+  ],
+  "exclusions": [],
+  "isolated": []
+}
