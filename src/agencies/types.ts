@@ -398,6 +398,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("elementor-accordion-notices"),
   Schema.Literal("dated-alert-paragraphs"),
   Schema.Literal("rider-alert-drawer"),
+  Schema.Literal("notice-blocks"),
 ]);
 export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 
@@ -531,6 +532,22 @@ const authoritativeIssue = (source: {
   source.authoritative && source.coverage === "partial"
     ? { path: ["authoritative"], issue: "excludes partial coverage" }
     : undefined;
+
+/** Where `notice-blocks` finds each notice on a page, as `.class` or `[attribute^="prefix"]`. */
+const BlockSelectorSchema = Schema.String.check(
+  Schema.isPattern(/^(?:\.[\w-]+|\[[a-z-]+\^="[^"\\]+"\])$/),
+);
+const NoticeBlocksSchema = Schema.Struct({
+  block: BlockSelectorSchema,
+  /** Defaults to the block's first heading, then its first line. */
+  title: Schema.optional(BlockSelectorSchema),
+  /** Published route labels, resolved through `routeNames`. */
+  routes: Schema.optional(BlockSelectorSchema),
+  /** The response is a bare fragment, led by a `start | served | end` comment. */
+  fragment: Schema.optional(Schema.Literal(true)),
+  /** Moves notices published longer ago to the `notice-blocks-archive` category. */
+  archiveAfterMinutes: Schema.optional(RssMaxAgeMinutesSchema),
+});
 
 /** A provider-selected upstream alert source. Core owns every adapter. */
 const FeedNamespaceSchema = Schema.String.check(Schema.isPattern(/^[a-z][a-z0-9-]*$/));
@@ -734,6 +751,7 @@ export const AlertSourceSchema = Schema.Union([
      * alone in its wrapper takes its section from after that wrapper.
      */
     noticeSectionWrappers: Schema.optional(Schema.Literal(true)),
+    noticeBlocks: Schema.optional(NoticeBlocksSchema),
     /** Bounded override for complete boards that fit the agency's Workers subrequest budget. */
     cloudflareMaxCrawlPages: Schema.optional(
       Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })),
@@ -767,6 +785,12 @@ export const AlertSourceSchema = Schema.Union([
         return { path: ["noticeSections"], issue: "requires heading-service-notices" };
       if (source.noticeSectionWrappers && !source.noticeSections)
         return { path: ["noticeSectionWrappers"], issue: "requires noticeSections" };
+      if ((source.noticeBlocks !== undefined) !== (source.parser === "notice-blocks"))
+        return { path: ["noticeBlocks"], issue: "is required by, and only for, notice-blocks" };
+      if (source.parser === "notice-blocks" && source.coverage !== "partial")
+        return { path: ["coverage"], issue: "must be partial for notice-blocks" };
+      if (source.noticeBlocks?.routes !== undefined && source.routeNames === undefined)
+        return { path: ["noticeBlocks", "routes"], issue: "requires routeNames" };
       if (
         source.routeNames !== undefined &&
         ![
@@ -783,12 +807,13 @@ export const AlertSourceSchema = Schema.Union([
           "route-footer-alert-cards",
           "dated-alert-paragraphs",
           "rider-alert-drawer",
+          "notice-blocks",
         ].includes(source.parser)
       ) {
         return {
           path: ["routeNames"],
           issue:
-            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, route-alert-cards, route-footer-alert-cards, dated-alert-paragraphs, and rider-alert-drawer",
+            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, route-alert-cards, route-footer-alert-cards, dated-alert-paragraphs, rider-alert-drawer, and notice-blocks",
         };
       }
       return undefined;

@@ -1,0 +1,247 @@
+{
+  "source": "https://example.test/notices",
+  "now": 1804698000000,
+  "timeZone": "America/New_York",
+  "routeNames": {
+    "R4": ["Route 4"],
+    "R7": ["Route 7"]
+  },
+  "notice": {
+    "effect": "UNKNOWN_EFFECT",
+    "category": "notice-blocks",
+    "routeIds": [],
+    "stopScoped": false,
+    "startsAt": 0
+  },
+  "cases": [
+    {
+      "name": "reads cards with a stated period and declared routes, and leaves an unmapped label systemwide",
+      "noticeBlocks": {
+        "block": ".card",
+        "routes": ".card-routes"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><main><p>2 active alerts.</p><article class=\"card wide\"><div><span>Active</span> <span>Detour</span></div><p class=\"card-routes\"><a href=\"/route/4\">Route 4: Harbor</a><a href=\"/route/7\">Route 7: Mill</a></p><h3>Detour on Harbor</h3><p>Starts Mar. 9, 2027 at 11:00 am EST · Ends Mar. 12, 2027 at 5:30 pm EST</p><div><p>Buses <b>skip</b> Elm St.</p></div><h4>Affected stops</h4><ul><li>Elm St</li></ul></article><article class=\"card\"><p class=\"card-routes\"><a href=\"/route/4\">Route 4: Harbor</a><a href=\"/route/x\">Express: Bay</a></p><h3>Reduced service</h3><p>Starts Mar. 10, 2027 at 6:00 am EST</p></article></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#detour-on-harbor",
+          "title": "Detour on Harbor",
+          "description": "Active Detour\nRoute 4: Harbor Route 7: Mill\nStarts Mar. 9, 2027 at 11:00 am EST · Ends Mar. 12, 2027 at 5:30 pm EST\nBuses skip Elm St.\nAffected stops\nElm St\n[Details](https://example.test/notices)",
+          "routeIds": ["R4", "R7"],
+          "startsAt": 1804608000000,
+          "endsAt": 1804890600000
+        },
+        {
+          "id": "https://example.test/notices#reduced-service",
+          "title": "Reduced service",
+          "description": "Route 4: Harbor Express: Bay\nStarts Mar. 10, 2027 at 6:00 am EST\n[Details](https://example.test/notices)",
+          "startsAt": 1804676400000
+        }
+      ]
+    },
+    {
+      "name": "starts a card on its labelled effective date and leaves an impossible date open",
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><ul><li class=\"card\"><h1>No Service on Founders Day</h1><p>Effective 03/25/2027</p><h1>All Routes</h1><p>Closed for the day.</p><p><a href=\"/fares(1)\">Fares</a></p></li><li class=\"card\"><h1>Snow plan</h1><p>Effective 02/30/2027</p><p>Check back.</p></li></ul></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#no-service-on-founders-day",
+          "title": "No Service on Founders Day",
+          "description": "Effective 03/25/2027\nAll Routes\nClosed for the day.\nFares\n[Fares](https://example.test/fares%281%29)",
+          "startsAt": 1805947200000
+        },
+        {
+          "id": "https://example.test/notices#snow-plan",
+          "title": "Snow plan",
+          "description": "Effective 02/30/2027\nCheck back.\n[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
+      "name": "keeps a card open when its period is reversed, repeated or beside an effective date",
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><div class=\"card\"><h2>One</h2><p>Starts Mar. 12, 2027 at 5:00 pm EST · Ends Mar. 9, 2027 at 5:00 pm EST</p></div><div class=\"card\"><h2>Two</h2><p>Effective 3/20/2027</p><p>Effective 3/25/2027</p></div><div class=\"card\"><h2>Three</h2><p>Starts Mar. 20, 2027 at 5:00 pm EST · Ends until further notice</p></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#one",
+          "title": "One",
+          "description": "Starts Mar. 12, 2027 at 5:00 pm EST · Ends Mar. 9, 2027 at 5:00 pm EST\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#two",
+          "title": "Two",
+          "description": "Effective 3/20/2027\nEffective 3/25/2027\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#three",
+          "title": "Three",
+          "description": "Starts Mar. 20, 2027 at 5:00 pm EST · Ends until further notice\n[Details](https://example.test/notices)",
+          "startsAt": 1805576400000
+        }
+      ]
+    },
+    {
+      "name": "titles a banner without a heading from its first line, shortened by characters",
+      "noticeBlocks": {
+        "block": ".banner"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><script>var x = \"<main class=\\\"banner\\\">no</main>\";</script><main><div class=\"outer\"><div class=\"banner\">🚌 ROUTE 811 WILL NO LONGER SERVE POPE AVE. ROUTE 811 WILL NO LONGER SERVE POPE AVE. ROUTE 811 WILL NO LONGER SERVE POPE AVE. ROUTE 811 WILL NO LONGER SERVE POPE AVE. ROUTE 811 WILL NO LONGER SERVE POPE AVE.</div></div></main><script>\"<div class=\\\"banner\\\">late</div>\"</script></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#route-811-will-no-longer-serve-pope-ave-route-811-will-no-longer-serve-pope-ave-route-811-will-no-longer-serve-pope",
+          "title": "🚌 ROUTE 811 WILL NO LONGER SERVE POPE AVE. ROUTE 811 WILL NO LONGER SERVE POPE AVE. ROUTE 811 WILL NO LONGER SERVE POPE…",
+          "description": "🚌 ROUTE 811 WILL NO LONGER SERVE POPE AVE. ROUTE 811 WILL NO LONGER SERVE POPE AVE. ROUTE 811 WILL NO LONGER SERVE POPE AVE. ROUTE 811 WILL NO LONGER SERVE POPE AVE. ROUTE 811 WILL NO LONGER SERVE POPE AVE.\n[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
+      "name": "lists every slide, reading an outer block once and an image-only one as a link",
+      "noticeBlocks": {
+        "block": ".slide"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><div class=\"slide\"><h2>Holiday Alert</h2><p>Service ends at 8 PM.</p><a href=\"/holiday\">Holiday Schedule</a></div><div class=\"slide\"><img src=\"a.png\"></div><div class=\"slide\"><div class=\"slide\"><h2>Now Hiring</h2></div></div><div class=\"slide\"></div><template><div class=\"slide\">Hidden</div></template></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#holiday-alert",
+          "title": "Holiday Alert",
+          "description": "Service ends at 8 PM.\nHoliday Schedule\n[Holiday Schedule](https://example.test/holiday)"
+        },
+        {
+          "id": "https://example.test/notices#notice",
+          "title": "Notice",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#now-hiring",
+          "title": "Now Hiring",
+          "description": "[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
+      "name": "reads a banner fragment with the period its comment states",
+      "noticeBlocks": {
+        "block": ".text",
+        "fragment": true
+      },
+      "html": "<!-- 1803877200 | 1804698000 | 1806033600 --><div class=\"low\">\n <div class=\"text\">\n March 24: Weekend Schedule.\n <a href=\"https://example.test/notices\">Learn more</a>.\n </div>\n</div>\n",
+      "notices": [
+        {
+          "id": "https://example.test/notices#march-24-weekend-schedule",
+          "title": "March 24: Weekend Schedule.",
+          "description": "March 24: Weekend Schedule. Learn more.\n[Learn more](https://example.test/notices)",
+          "startsAt": 1803877200000,
+          "endsAt": 1806033600000
+        }
+      ]
+    },
+    {
+      "name": "keeps a fragment open when its comment is missing or states no usable period",
+      "noticeBlocks": {
+        "block": ".text",
+        "fragment": true
+      },
+      "html": "<!-- 9 | 5 | 0 --><div class=\"text\">Trains are delayed.</div>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#trains-are-delayed",
+          "title": "Trains are delayed.",
+          "description": "[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
+      "name": "moves old postings to the archive category without dropping them, and keeps an undated one current",
+      "noticeBlocks": {
+        "block": "[aria-label^=\"Row for News,\"]",
+        "title": ".news-link",
+        "archiveAfterMinutes": 20160
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><main><div aria-label=\"Row for News, a\"><a class=\"news-link\" href=\"/n/1\">Stop closed</a><div><b>Published: Mar 01, 2027</b></div><div>Use Oak St.</div><h5>Routes Affected</h5><a href=\"/r/4\">R4</a></div><div aria-label=\"Row for News, b\"><a class=\"news-link\" href=\"/n/2\">Stops are moving</a><div><b>Published: Sep 10, 2026</b></div></div><div aria-label=\"Row for News, c\"><a class=\"news-link\" href=\"/n/3\">Office hours</a><div><b>Published: soon</b></div></div><div aria-label=\"Table header\">Sort</div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#stop-closed",
+          "title": "Stop closed",
+          "description": "Published: Mar 01, 2027\nUse Oak St.\nRoutes Affected\nR4\n[Details](https://example.test/n/1)\n[R4](https://example.test/r/4)",
+          "startsAt": 1803877200000
+        },
+        {
+          "id": "https://example.test/notices#stops-are-moving",
+          "title": "Stops are moving",
+          "description": "Published: Sep 10, 2026\n[Details](https://example.test/n/2)",
+          "startsAt": 1789012800000,
+          "category": "notice-blocks-archive"
+        },
+        {
+          "id": "https://example.test/notices#office-hours",
+          "title": "Office hours",
+          "description": "Published: soon\n[Details](https://example.test/n/3)"
+        }
+      ]
+    },
+    {
+      "name": "numbers repeated titles from the oldest and keeps table cells apart",
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><div class=\"card\"><h2>Service Update</h2><table><tr><td>7:00</td><td>Elm</td></tr></table></div><div class=\"card\"><h2>Service Update</h2><p>Older.</p></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#service-update-2",
+          "title": "Service Update",
+          "description": "7:00 Elm\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#service-update",
+          "title": "Service Update",
+          "description": "Older.\n[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
+      "name": "fails a page whose blocks are gone",
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><main><p>No alerts.</p></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a page whose blocks are all empty",
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><div class=\"card\"> </div></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a page cut off before it closes",
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><body><div class=\"card\"><h2>Detour</h2></div>",
+      "error": true
+    },
+    {
+      "name": "fails a fragment cut off inside its text",
+      "noticeBlocks": {
+        "block": ".text",
+        "fragment": true
+      },
+      "html": "<!-- 1 | 2 | 3 --><div class=\"text\">Trains are",
+      "error": true
+    },
+    {
+      "name": "fails an empty fragment",
+      "noticeBlocks": {
+        "block": ".text",
+        "fragment": true
+      },
+      "html": "",
+      "error": true
+    }
+  ]
+}

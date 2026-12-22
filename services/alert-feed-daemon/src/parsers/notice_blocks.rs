@@ -1,0 +1,538 @@
+//! Twin of `noticeBlocksParser.ts` for repeated notice blocks named by selector.
+use super::news_flash_notices::{is_complete, rfc3339};
+use super::strip_html::{collapse_line, strip_html};
+use crate::agencies::ScrapeOutcome;
+use crate::util::zone::Zone;
+use bytes::Bytes;
+use chrono::{NaiveDate, TimeZone};
+use regex::Regex;
+use scraper::{ElementRef, Html};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    error::Error,
+    io,
+    sync::LazyLock,
+};
+
+const CATEGORY: &str = "notice-blocks";
+const TITLE_LIMIT: usize = 120;
+
+static SELECTOR: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r#"^(?:\.([A-Za-z0-9_-]+)|\[([a-z-]+)\^="([^"\\]+)"\])$"#).unwrap()
+});
+static PUBLISHED: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)^Published:?\s+(.+)$").unwrap());
+static EFFECTIVE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^Effective:?\s+([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})$").unwrap()
+});
+static PERIOD: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)^Starts\s+(.+?)(?:\s*·\s*Ends\s+(.+))?$").unwrap());
+static STAMP: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?i)^([a-z]{3})[a-z]*\.?\s+([0-9]{1,2}),\s*([0-9]{4})(?:\s+at\s+([0-9]{1,2}):([0-9]{2})\s*([ap])m(?:\s+[a-z]{2,5})?)?$",
+    )
+    .unwrap()
+});
+/// Fragments state `start | served | end` in Unix seconds ahead of their markup.
+static FRAGMENT_PERIOD: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^\s*<!--\s*([0-9]{1,11})\s*\|\s*[0-9]+\s*\|\s*([0-9]{1,11})\s*-->").unwrap()
+});
+static FRAGMENT_END: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)</[a-z][a-z0-9]*\s*>\s*$").unwrap());
+static MAIN_START: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)<main[\s>]").unwrap());
+static MAIN_END: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)</main").unwrap());
+static CELL_END: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)</t[dh] ?>").unwrap());
+static LINK_END: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)(</a ?>)(<a )").unwrap());
+static BLOCK_START: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)<(?:p|div|li|h[1-6]|tr|table|ul|ol|section|article)[ >]").unwrap()
+});
+static MORE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i) ?(?-u:\b)(?:learn|read) more ?\.?$").unwrap());
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct NoticeBlocks {
+    pub block: String,
+    pub title: Option<String>,
+    pub routes: Option<String>,
+    #[serde(default)]
+    pub fragment: bool,
+    pub archive_after_minutes: Option<u32>,
+}
+
+impl NoticeBlocks {
+    /// Rejects selectors the TypeScript manifest schema would reject.
+    pub fn is_valid(&self) -> bool {
+        [Some(&self.block), self.title.as_ref(), self.routes.as_ref()]
+            .into_iter()
+            .flatten()
+            .all(|selector| SELECTOR.is_match(selector))
+    }
+}
+
+type RouteNames = BTreeMap<String, Vec<String>>;
+
+fn invalid(message: &'static str) -> io::Error {
+    io::Error::other(message)
+}
+
+/// The root and its descendants the selector names, in document order.
+fn matching<'a>(root: ElementRef<'a>, selector: &str) -> Vec<ElementRef<'a>> {
+    let Some(parts) = SELECTOR.captures(selector) else {
+        return Vec::new();
+    };
+    find(root, |element| match (parts.get(1), parts.get(2)) {
+        (Some(name), _) => element
+            .value()
+            .attr("class")
+            .unwrap_or_default()
+            .split(['\t', '\n', '\u{0C}', '\r', ' '])
+            .any(|class| class == name.as_str()),
+        (None, Some(attribute)) => element
+            .value()
+            .attr(attribute.as_str())
+            .is_some_and(|value| value.starts_with(&parts[3])),
+        _ => false,
+    })
+}
+
+fn find<'a>(root: ElementRef<'a>, test: impl Fn(ElementRef<'a>) -> bool) -> Vec<ElementRef<'a>> {
+    root.descendants()
+        .filter_map(ElementRef::wrap)
+        .filter(|element| test(*element))
+        .collect()
+}
+
+fn plain(element: ElementRef<'_>) -> String {
+    collapse_line(&strip_html(&element.html()))
+}
+
+fn drop_inert(document: &mut Html) {
+    let ids: Vec<_> = document
+        .tree
+        .nodes()
+        .filter(|node| {
+            node.value().as_element().is_some_and(|element| {
+                matches!(element.name(), "script" | "style" | "template" | "noscript")
+            })
+        })
+        .map(|node| node.id())
+        .collect();
+    for id in ids {
+        if let Some(mut node) = document.tree.get_mut(id) {
+            node.detach();
+        }
+    }
+}
+
+/// Site builders inline most of a page as scripts, so only the main content is parsed.
+fn main_content(html: &str) -> &str {
+    match (MAIN_START.find(html), MAIN_END.find_iter(html).last()) {
+        (Some(start), Some(end)) if end.start() > start.start() => {
+            &html[start.start()..end.start()]
+        }
+        _ => html,
+    }
+}
+
+/// Only block tags break a line, not source newlines. Adjoining cells and links stay apart.
+fn block_lines(html: &str) -> String {
+    let flat = collapse_line(html);
+    let spaced = LINK_END.replace_all(&flat, "$1 $2");
+    let spaced = CELL_END.replace_all(&spaced, " $0");
+    BLOCK_START.replace_all(&spaced, "\n$0").into_owned()
+}
+
+fn local(date: NaiveDate, hour: u32, minute: u32, zone: Zone) -> Option<i64> {
+    zone.from_local_datetime(&date.and_hms_opt(hour, minute, 0)?)
+        .earliest()
+        .map(|instant| instant.timestamp_millis())
+}
+
+fn instant(value: &str, zone: Zone) -> Option<i64> {
+    let stamp = STAMP.captures(value)?;
+    let months = [
+        "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
+    ];
+    let word = stamp[1].to_lowercase();
+    let month = months.iter().position(|name| *name == word)? as u32 + 1;
+    let date = NaiveDate::from_ymd_opt(stamp[3].parse().ok()?, month, stamp[2].parse().ok()?)?;
+    let Some(hour) = stamp.get(4) else {
+        return local(date, 0, 0, zone);
+    };
+    let hour: u32 = hour.as_str().parse().ok()?;
+    if !(1..=12).contains(&hour) {
+        return None;
+    }
+    let afternoon = if stamp[6].eq_ignore_ascii_case("p") {
+        12
+    } else {
+        0
+    };
+    local(date, hour % 12 + afternoon, stamp[5].parse().ok()?, zone)
+}
+
+#[derive(Default)]
+struct Period {
+    starts_at: i64,
+    ends_at: Option<i64>,
+    published_at: Option<i64>,
+}
+
+/// Reads labelled caption lines only. Anything unreadable or repeated leaves the notice open.
+fn period(lines: &[&str], zone: Zone, now: i64) -> Period {
+    let effective: Vec<Option<i64>> = lines
+        .iter()
+        .filter_map(|line| EFFECTIVE.captures(line))
+        .map(|date| {
+            let day = NaiveDate::from_ymd_opt(
+                date[3].parse().ok()?,
+                date[1].parse().ok()?,
+                date[2].parse().ok()?,
+            )?;
+            local(day, 0, 0, zone)
+        })
+        .collect();
+    let stated: Vec<(i64, Option<Option<i64>>)> = lines
+        .iter()
+        .filter_map(|line| PERIOD.captures(line))
+        .filter_map(|stamps| {
+            Some((
+                instant(&stamps[1], zone)?,
+                stamps.get(2).map(|end| instant(end.as_str(), zone)),
+            ))
+        })
+        .collect();
+    let published: Vec<Option<i64>> = lines
+        .iter()
+        .filter_map(|line| PUBLISHED.captures(line))
+        .map(|date| instant(&date[1], zone))
+        .collect();
+    let published_at = match published.as_slice() {
+        [Some(at)] if *at <= now => Some(*at),
+        _ => None,
+    };
+    let (starts_at, ends_at) = match (stated.as_slice(), effective.as_slice()) {
+        ([(start, end)], []) => match end.flatten() {
+            None => (*start, None),
+            Some(end) if end > *start => (*start, Some(end)),
+            Some(_) => (published_at.unwrap_or(0), None),
+        },
+        ([], [start]) => (start.unwrap_or(0), None),
+        _ => (published_at.unwrap_or(0), None),
+    };
+    Period {
+        starts_at,
+        ends_at,
+        published_at,
+    }
+}
+
+fn short_title(line: &str) -> String {
+    let text = MORE.replace(line, "");
+    let line = if text.is_empty() { line } else { &text };
+    if line.chars().count() <= TITLE_LIMIT {
+        return line.to_owned();
+    }
+    let cut: String = line.chars().take(TITLE_LIMIT).collect();
+    let end = cut
+        .rfind(' ')
+        .filter(|space| *space > 0)
+        .unwrap_or(cut.len());
+    format!("{}…", &cut[..end])
+}
+
+fn web_link(href: &str, source: &str) -> Option<String> {
+    if href.is_empty() || href.starts_with('#') {
+        return None;
+    }
+    let link = reqwest::Url::parse(source).ok()?.join(href).ok()?;
+    matches!(link.scheme(), "http" | "https")
+        .then(|| link.as_str().replace('(', "%28").replace(')', "%29"))
+}
+
+/// One label no route is declared for may be the wider half of the scope, so it goes systemwide.
+fn scope(labels: &[String], route_names: &RouteNames) -> Vec<String> {
+    let mut routes = BTreeSet::new();
+    for label in labels {
+        let names = [
+            label.to_lowercase(),
+            label
+                .split(':')
+                .next()
+                .unwrap_or_default()
+                .trim()
+                .to_lowercase(),
+        ];
+        let ids: Vec<&String> = route_names
+            .iter()
+            .filter(|(_, aliases)| {
+                aliases
+                    .iter()
+                    .any(|alias| names.contains(&alias.to_lowercase()))
+            })
+            .map(|(id, _)| id)
+            .collect();
+        if ids.is_empty() {
+            return Vec::new();
+        }
+        routes.extend(ids.into_iter().cloned());
+    }
+    routes.into_iter().collect()
+}
+
+fn slug(title: &str) -> String {
+    let slug = title
+        .to_lowercase()
+        .split(|c: char| !c.is_ascii_lowercase() && !c.is_ascii_digit())
+        .filter(|word| !word.is_empty())
+        .collect::<Vec<_>>()
+        .join("-");
+    if slug.is_empty() {
+        "notice".to_owned()
+    } else {
+        slug
+    }
+}
+
+/// Every block is a notice, whatever its wording. Nothing outside the blocks is read.
+pub fn decode(
+    html: &str,
+    source: &str,
+    zone: Zone,
+    blocks: &NoticeBlocks,
+    route_names: &RouteNames,
+    now: i64,
+) -> Result<Value, io::Error> {
+    let complete = if blocks.fragment {
+        FRAGMENT_END.is_match(html)
+    } else {
+        is_complete(html)
+    };
+    if !complete {
+        return Err(invalid("Truncated notice page"));
+    }
+    let mut document = Html::parse_document(&block_lines(main_content(html)));
+    drop_inert(&mut document);
+    let matched = matching(document.root_element(), &blocks.block);
+    let nested: Vec<_> = matched
+        .iter()
+        .flat_map(|block| matching(*block, &blocks.block).into_iter().skip(1))
+        .map(|block| block.id())
+        .collect();
+    let stated = blocks
+        .fragment
+        .then(|| FRAGMENT_PERIOD.captures(html))
+        .flatten()
+        .and_then(|bounds| {
+            let start: i64 = bounds[1].parse().ok()?;
+            let end: i64 = bounds[2].parse().ok()?;
+            (end > start).then_some((start * 1000, end * 1000))
+        });
+    let mut alerts: Vec<Value> = Vec::new();
+    let mut ids: BTreeSet<String> = BTreeSet::new();
+    // Numbering repeated titles from the bottom keeps the older notices' IDs.
+    for &block in matched.iter().rev() {
+        if nested.contains(&block.id()) {
+            continue;
+        }
+        let text = strip_html(&block.html());
+        let lines: Vec<&str> = text.split('\n').filter(|line| !line.is_empty()).collect();
+        let has_media = !find(block, |element| {
+            matches!(
+                element.value().name(),
+                "img" | "iframe" | "video" | "object" | "embed" | "picture" | "svg"
+            )
+        })
+        .is_empty();
+        if lines.is_empty() && !has_media {
+            continue;
+        }
+        let headings = match &blocks.title {
+            Some(selector) => matching(block, selector),
+            None => find(block, |element| {
+                matches!(
+                    element.value().name(),
+                    "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
+                )
+            }),
+        };
+        // An image-only notice still lists, pointing the rider at the page.
+        let title = headings
+            .into_iter()
+            .map(plain)
+            .find(|heading| !heading.is_empty())
+            .or_else(|| lines.first().map(|line| short_title(line)))
+            .unwrap_or_else(|| "Notice".to_owned());
+        let labelled = blocks
+            .routes
+            .as_ref()
+            .map(|selector| matching(block, selector))
+            .unwrap_or_default();
+        // A container of route links holds one label per link.
+        let labels: Vec<ElementRef<'_>> = labelled
+            .into_iter()
+            .flat_map(|entry| {
+                let linked = find(entry, |element| element.value().name() == "a");
+                if linked.is_empty() {
+                    vec![entry]
+                } else {
+                    linked
+                }
+            })
+            .collect();
+        let mut description: Vec<String> = lines
+            .iter()
+            .filter(|line| **line != title)
+            .map(|line| (*line).to_owned())
+            .collect();
+        let mut links: Vec<String> = Vec::new();
+        for anchor in find(block, |element| element.value().name() == "a") {
+            let is_route = labels.iter().any(|label| label.id() == anchor.id());
+            let Some(link) = (!is_route)
+                .then(|| web_link(anchor.value().attr("href").unwrap_or_default(), source))
+                .flatten()
+            else {
+                continue;
+            };
+            let label = plain(anchor).replace(['[', ']'], "");
+            let label = if label == title || label.is_empty() {
+                "Details"
+            } else {
+                &label
+            };
+            let link = format!("[{label}]({link})");
+            if !links.contains(&link) {
+                links.push(link);
+            }
+        }
+        if links.is_empty() {
+            links.push(format!("[Details]({source})"));
+        }
+        description.append(&mut links);
+        let mut times = period(&lines, zone, now);
+        if let Some((from, until)) = stated
+            && times.starts_at == 0
+            && times.ends_at.is_none()
+        {
+            times.starts_at = from;
+            times.ends_at = Some(until);
+        }
+        let archived = blocks
+            .archive_after_minutes
+            .zip(times.published_at)
+            .is_some_and(|(limit, at)| now - at > i64::from(limit) * 60_000);
+        let base = format!("{source}#{}", slug(&title));
+        let mut id = base.clone();
+        let mut copy = 2;
+        while !ids.insert(id.clone()) {
+            id = format!("{base}-{copy}");
+            copy += 1;
+        }
+        let labels: Vec<String> = labels.into_iter().map(plain).collect();
+        let mut alert = json!({
+            "id": id,
+            "title": title,
+            "description": description.join("\n"),
+            "effect": "UNKNOWN_EFFECT",
+            "category": if archived { format!("{CATEGORY}-archive") } else { CATEGORY.to_owned() },
+            "routes": scope(&labels, route_names),
+            "stopScoped": false,
+            "start_time": rfc3339(times.starts_at),
+        });
+        if let Some(end) = times.ends_at {
+            alert["expires_at"] = json!(rfc3339(end));
+        }
+        alerts.push(alert);
+    }
+    if alerts.is_empty() {
+        return Err(invalid("No notice blocks; recovery is unconfirmed"));
+    }
+    alerts.reverse();
+    Ok(Value::Array(alerts))
+}
+
+pub async fn scrape(
+    client: &crate::upstream::Client,
+    url: &str,
+    zone: Zone,
+    blocks: &NoticeBlocks,
+    route_names: &RouteNames,
+) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
+    let html = String::from_utf8(client.download(url, 8 * 1024 * 1024).await?.to_vec())?;
+    let now = chrono::Utc::now().timestamp_millis();
+    let alerts = decode(&html, url, zone, blocks, route_names, now)
+        .map_err(|_| crate::upstream::Failure::Decode)?;
+    Ok(ScrapeOutcome {
+        bytes: Bytes::from(serde_json::to_vec(&alerts)?),
+        partial: true,
+        content_type: "application/json",
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::{Value, json};
+
+    #[test]
+    fn test_matches_the_shared_notice_blocks_contract() {
+        let contract: Value = serde_json::from_str(include_str!(
+            "../../../../tests/fixtures/notice-blocks/contract.json"
+        ))
+        .unwrap();
+        let shared = &contract["notice"];
+        let route_names = serde_json::from_value(contract["routeNames"].clone()).unwrap();
+        for entry in contract["cases"].as_array().unwrap() {
+            let blocks: super::NoticeBlocks =
+                serde_json::from_value(entry["noticeBlocks"].clone()).unwrap();
+            assert!(blocks.is_valid(), "{}", entry["name"]);
+            let result = super::decode(
+                entry["html"].as_str().unwrap(),
+                contract["source"].as_str().unwrap(),
+                contract["timeZone"].as_str().unwrap().parse().unwrap(),
+                &blocks,
+                &route_names,
+                contract["now"].as_i64().unwrap(),
+            );
+            if entry["error"] == true {
+                assert!(result.is_err(), "{}", entry["name"]);
+                continue;
+            }
+            let expected: Vec<_> = entry["notices"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|notice| {
+                    let mut alert = json!({
+                        "id": notice["id"],
+                        "title": notice["title"],
+                        "description": notice["description"],
+                        "effect": shared["effect"],
+                        "category": notice.get("category").unwrap_or(&shared["category"]),
+                        "routes": notice.get("routeIds").unwrap_or(&shared["routeIds"]),
+                        "stopScoped": shared["stopScoped"],
+                        "start_time": super::rfc3339(notice.get("startsAt").unwrap_or(&shared["startsAt"]).as_i64().unwrap()),
+                    });
+                    if let Some(end) = notice.get("endsAt") {
+                        alert["expires_at"] = json!(super::rfc3339(end.as_i64().unwrap()));
+                    }
+                    alert
+                })
+                .collect();
+            assert_eq!(result.unwrap(), json!(expected), "{}", entry["name"]);
+        }
+    }
+
+    #[test]
+    fn rejects_selectors_outside_the_shared_grammar() {
+        for block in ["div", ".a .b", "[role=\"row\"]", ""] {
+            let blocks = super::NoticeBlocks {
+                block: block.to_owned(),
+                ..Default::default()
+            };
+            assert!(!blocks.is_valid(), "{block}");
+        }
+    }
+}

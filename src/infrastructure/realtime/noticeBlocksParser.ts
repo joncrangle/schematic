@@ -1,0 +1,256 @@
+import { parse, type DefaultTreeAdapterTypes } from "parse5";
+import { plainText } from "./stripHtml";
+import { parseWallClock } from "./wallClock";
+import { COMPLETE_PAGE } from "./newsFlashNoticesParser";
+import type { DecodedFeed, GenericAlert } from "./gtfsRealtimeDecoder";
+
+type Node = DefaultTreeAdapterTypes.Node;
+type Element = DefaultTreeAdapterTypes.Element;
+type Parent = DefaultTreeAdapterTypes.ParentNode;
+
+/** A class, or an attribute prefix for markup whose classes are generated. */
+export const BLOCK_SELECTOR = /^(?:\.([\w-]+)|\[([a-z-]+)\^="([^"\\]+)"\])$/;
+
+export interface NoticeBlocks {
+  readonly block: string;
+  readonly title?: string;
+  readonly routes?: string;
+  readonly fragment?: true;
+  readonly archiveAfterMinutes?: number;
+}
+
+const CATEGORY = "notice-blocks";
+/** HTML splits class lists on ASCII whitespace only. */
+const CLASS_SPACE = /[\t\n\f\r ]+/;
+const INERT = new Set(["script", "style", "template", "noscript"]);
+const MEDIA = new Set(["img", "iframe", "video", "object", "embed", "picture", "svg"]);
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+const PUBLISHED = /^Published:?\s+(.+)$/i;
+const EFFECTIVE = /^Effective:?\s+([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4})$/i;
+const PERIOD = /^Starts\s+(.+?)(?:\s*·\s*Ends\s+(.+))?$/i;
+const STAMP =
+  /^([a-z]{3})[a-z]*\.?\s+([0-9]{1,2}),\s*([0-9]{4})(?:\s+at\s+([0-9]{1,2}):([0-9]{2})\s*([ap])m(?:\s+[a-z]{2,5})?)?$/i;
+/** Fragments state `start | served | end` in Unix seconds ahead of their markup. */
+const FRAGMENT_PERIOD = /^\s*<!--\s*([0-9]{1,11})\s*\|\s*[0-9]+\s*\|\s*([0-9]{1,11})\s*-->/;
+const FRAGMENT_END = /<\/[a-z][a-z0-9]*\s*>\s*$/i;
+const MORE = / ?\b(?:learn|read) more ?\.?$/i;
+const TITLE_LIMIT = 120;
+
+function find(node: Node, test: (element: Element) => boolean, found: Element[] = []): Element[] {
+  if ("tagName" in node && test(node)) found.push(node);
+  if ("childNodes" in node) for (const child of node.childNodes) find(child, test, found);
+  return found;
+}
+const attr = (node: Element, name: string) =>
+  node.attrs.find((entry) => entry.name === name)?.value ?? "";
+function matcher(selector: string): (element: Element) => boolean {
+  const match = BLOCK_SELECTOR.exec(selector);
+  if (!match) throw new Error("Unsupported notice block selector");
+  const [, name, attribute, prefix] = match;
+  return name === undefined
+    ? (element) => attr(element, attribute!).startsWith(prefix!)
+    : (element) => attr(element, "class").split(CLASS_SPACE).includes(name);
+}
+const plain = (node: Element) => plainText(node).replace(/\s+/gu, " ").trim();
+function dropInert(node: Parent): void {
+  node.childNodes = node.childNodes.filter((child) => !INERT.has(child.nodeName));
+  for (const child of node.childNodes) if ("childNodes" in child) dropInert(child);
+}
+
+/** Site builders inline most of a page as scripts, so only the main content is parsed. */
+function mainContent(html: string): string {
+  const start = html.search(/<main[\s>]/i);
+  const end = [...html.matchAll(/<\/main/gi)].at(-1)?.index ?? -1;
+  return start >= 0 && end > start ? html.slice(start, end) : html;
+}
+
+/** Only block tags break a line, not source newlines. Adjoining cells and links stay apart. */
+const blockLines = (html: string) =>
+  html
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/<\/t[dh] ?>/gi, " $&")
+    .replace(/<\/a ?>(?=<a )/gi, "$& ")
+    .replace(/<(?:p|div|li|h[1-6]|tr|table|ul|ol|section|article)[ >]/gi, "\n$&");
+
+function instant(value: string, timeZone: string): number | undefined {
+  const match = STAMP.exec(value);
+  const month = match ? MONTHS.indexOf(match[1]!.toLowerCase()) + 1 : 0;
+  if (!match || !month) return undefined;
+  const hour = match[4] === undefined ? 12 : Number(match[4]);
+  if (hour < 1 || hour > 12) return undefined;
+  const afternoon = match[6]?.toLowerCase() === "p" ? 12 : 0;
+  return local(match[3]!, month, match[2]!, timeZone, (hour % 12) + afternoon, match[5] ?? "00");
+}
+function local(
+  year: string,
+  month: number | string,
+  day: string,
+  timeZone: string,
+  hour = 0,
+  minute = "00",
+): number | undefined {
+  const pad = (part: number | string) => String(part).padStart(2, "0");
+  try {
+    return parseWallClock(`${year}-${pad(month)}-${pad(day)} ${pad(hour)}:${minute}:00`, timeZone);
+  } catch {
+    return undefined;
+  }
+}
+
+type Period = { startsAt: number; endsAt?: number; publishedAt?: number };
+/** Reads labelled caption lines only. Anything unreadable or repeated leaves the notice open. */
+function period(lines: readonly string[], timeZone: string, now: number): Period {
+  const effective = lines.flatMap((line) => {
+    const match = EFFECTIVE.exec(line);
+    return match ? [local(match[3]!, match[1]!, match[2]!, timeZone)] : [];
+  });
+  const stated = lines.flatMap((line) => {
+    const match = PERIOD.exec(line);
+    const start = match ? instant(match[1]!, timeZone) : undefined;
+    return start === undefined
+      ? []
+      : [{ start, end: match![2] ? instant(match![2], timeZone) : undefined }];
+  });
+  const published = lines.flatMap((line) => {
+    const match = PUBLISHED.exec(line);
+    return match ? [instant(match[1]!, timeZone)] : [];
+  });
+  const publishedAt =
+    published.length === 1 && published[0] !== undefined && published[0] <= now
+      ? published[0]
+      : undefined;
+  const base = publishedAt === undefined ? {} : { publishedAt };
+  if (stated.length === 1 && !effective.length) {
+    const { start, end } = stated[0]!;
+    if (end === undefined) return { ...base, startsAt: start };
+    if (end > start) return { ...base, startsAt: start, endsAt: end };
+  }
+  if (effective.length === 1 && !stated.length) return { ...base, startsAt: effective[0] ?? 0 };
+  return { ...base, startsAt: publishedAt ?? 0 };
+}
+
+function shortTitle(line: string): string {
+  const text = line.replace(MORE, "") || line;
+  const characters = [...text];
+  if (characters.length <= TITLE_LIMIT) return text;
+  const cut = characters.slice(0, TITLE_LIMIT).join("");
+  const space = cut.lastIndexOf(" ");
+  return `${space > 0 ? cut.slice(0, space) : cut}…`;
+}
+
+function webLink(href: string, source: string): string | undefined {
+  if (!href || href.startsWith("#") || !URL.canParse(href, source)) return undefined;
+  const link = new URL(href, source);
+  if (link.protocol !== "https:" && link.protocol !== "http:") return undefined;
+  return link.href.replaceAll("(", "%28").replaceAll(")", "%29");
+}
+
+/** One label no route is declared for may be the wider half of the scope, so it goes systemwide. */
+function scope(
+  labels: readonly string[],
+  routeNames: Readonly<Record<string, readonly string[]>>,
+): string[] {
+  const routeIds = new Set<string>();
+  for (const label of labels) {
+    const names = [label, label.split(":")[0]!.trim()].map((name) => name.toLowerCase());
+    const ids = Object.entries(routeNames)
+      .filter(([, aliases]) => aliases.some((alias) => names.includes(alias.toLowerCase())))
+      .map(([id]) => id);
+    if (!ids.length) return [];
+    for (const id of ids) routeIds.add(id);
+  }
+  return [...routeIds].sort();
+}
+
+/**
+ * Reads repeated notice blocks, such as cards, slides, rows or a banner, that the
+ * manifest names by selector. Every block is a notice, whatever its wording. The
+ * read is always partial: nothing outside the blocks is read, so the page cannot
+ * prove that service is unaffected.
+ */
+export function decodeNoticeBlocks(
+  html: string,
+  source: string,
+  now: number,
+  timeZone: string,
+  blocks: NoticeBlocks,
+  routeNames: Readonly<Record<string, readonly string[]>> = {},
+): DecodedFeed {
+  if (!(blocks.fragment ? FRAGMENT_END : COMPLETE_PAGE).test(html))
+    throw new Error("Truncated notice page");
+  const document = parse(blockLines(mainContent(html)));
+  dropInert(document);
+  const isBlock = matcher(blocks.block);
+  const isTitle = blocks.title === undefined ? undefined : matcher(blocks.title);
+  const isRoute = blocks.routes === undefined ? undefined : matcher(blocks.routes);
+  const matched = new Set(find(document, isBlock));
+  const nested = new Set([...matched].flatMap((block) => find(block, isBlock).slice(1)));
+  const stated = blocks.fragment ? FRAGMENT_PERIOD.exec(html) : null;
+  const alerts = new Map<string, GenericAlert>();
+  // Numbering repeated titles from the bottom keeps the older notices' IDs.
+  for (const block of [...matched].filter((entry) => !nested.has(entry)).reverse()) {
+    const lines = plainText(block).split("\n").filter(Boolean);
+    if (!lines.length && !find(block, (node) => MEDIA.has(node.tagName)).length) continue;
+    const heading = find(block, isTitle ?? ((node) => /^h[1-6]$/.test(node.tagName)))
+      .map(plain)
+      .find(Boolean);
+    // An image-only notice still lists, pointing the rider at the page.
+    const title = heading ?? (lines[0] ? shortTitle(lines[0]) : "Notice");
+    const labelled = isRoute ? find(block, isRoute) : [];
+    const isLink = (node: Element) => node.tagName === "a";
+    // A container of route links holds one label per link.
+    const labels = labelled.flatMap((entry) => {
+      const linked = find(entry, isLink);
+      return linked.length ? linked : [entry];
+    });
+    const links = find(block, isLink).flatMap((anchor) => {
+      if (labels.includes(anchor)) return [];
+      const link = webLink(attr(anchor, "href"), source);
+      const label = plain(anchor).replace(/[[\]]/g, "");
+      return link ? [`[${label === title || !label ? "Details" : label}](${link})`] : [];
+    });
+    const times = period(lines, timeZone, now);
+    const [from, until] = stated ? [Number(stated[1]) * 1000, Number(stated[2]) * 1000] : [0, 0];
+    if (until > from && times.startsAt === 0 && times.endsAt === undefined) {
+      times.startsAt = from;
+      times.endsAt = until;
+    }
+    const archived =
+      blocks.archiveAfterMinutes !== undefined &&
+      times.publishedAt !== undefined &&
+      now - times.publishedAt > blocks.archiveAfterMinutes * 60_000;
+    const category = archived ? `${CATEGORY}-archive` : CATEGORY;
+    const slug =
+      title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "notice";
+    let id = `${source}#${slug}`;
+    for (let copy = 2; alerts.has(id); copy += 1) id = `${source}#${slug}-${copy}`;
+    alerts.set(id, {
+      id,
+      title,
+      description: [
+        ...lines.filter((line) => line !== title),
+        ...(links.length ? new Set(links) : [`[Details](${source})`]),
+      ].join("\n"),
+      effect: "UNKNOWN_EFFECT",
+      category,
+      sourceFields: { category },
+      routeIds: scope(labels.map(plain), routeNames),
+      stopScoped: false,
+      startsAt: times.startsAt,
+      ...(times.endsAt === undefined ? {} : { endsAt: times.endsAt }),
+      updatedAt: now,
+    });
+  }
+  if (!alerts.size) throw new Error("No notice blocks; recovery is unconfirmed");
+  return {
+    header: { version: CATEGORY, timestamp: now },
+    tripUpdates: [],
+    vehiclePositions: [],
+    alerts: [...alerts.values()].reverse(),
+    partial: true,
+  };
+}
