@@ -199,13 +199,37 @@ describe("marks production as running HEAD only when it does", () => {
 
   it.each([
     ["runs HEAD", (head: string) => deployments(head), true],
-    ["runs another commit", () => deployments("0123abc"), false],
+    ["runs a commit main does not hold", () => deployments("0123abc"), false],
   ])("with nothing to publish, when production %s", (_case, live, expected) => {
     const result = publish({ liveMarker: marker(), live });
 
-    // Main ahead of production fails every run until someone deploys.
     expect(result.status).toBe(expected ? 0 : 1);
     expect(marked()).toBe(expected ? result.parent : undefined);
+  });
+
+  /** Lands two commits on main; the shallow checkout holds only the second. */
+  const landBehindProduction = (subject: string) => {
+    const other = join(dir, "other");
+    git(dir, "clone", "--quiet", join(dir, "forgejo.git"), "other");
+    git(other, "commit", "--quiet", "--allow-empty", "-m", "deployed");
+    const live = git(other, "rev-parse", "HEAD");
+    git(other, "commit", "--quiet", "--allow-empty", "-m", subject);
+    git(other, "push", "--quiet", "origin", "main");
+    git(checkout, "fetch", "--quiet", "--depth=1", join(dir, "forgejo.git"), "main");
+    git(checkout, "reset", "--quiet", "--hard", "FETCH_HEAD");
+    return live;
+  };
+
+  it.each([
+    ["a merge nobody deployed yet, and only warns", "feat: something", 0],
+    ["generated assets this job committed, and fails", COMMIT_SUBJECT, 1],
+  ])("with nothing to publish, when production lacks %s", (_case, subject, status) => {
+    const live = landBehindProduction(subject);
+    const result = publish({ liveMarker: marker(), live: () => deployments(live) });
+
+    expect(result.status).toBe(status);
+    expect(result.output).toContain("PRODUCTION BEHIND MAIN");
+    expect(marked()).toBeUndefined();
   });
 });
 
