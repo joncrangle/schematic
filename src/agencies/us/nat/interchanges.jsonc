@@ -1950,6 +1950,29 @@
     ]
   },
   {
+    "id": "amtrak-the-rapid-grandrapidsvernonjehlers",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Grand Rapids Vernon J. Ehlers Station",
+        "feedStopIds": [
+          "GRR"
+        ]
+      },
+      {
+        "agencyId": "the-rapid",
+        "stationName": "Central Station",
+        "stationId": "central-station",
+        "feedStopIds": [
+          "1",
+          "1502",
+          "1504",
+          "4450"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-tri-rail-deerfieldbeachamtrak",
     "endpoints": [
       {

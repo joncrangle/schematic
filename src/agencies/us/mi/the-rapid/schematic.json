@@ -1,0 +1,1419 @@
+{
+  "viewBoxWidth": 1420,
+  "viewBoxHeight": 1300,
+  "lines": [
+    {
+      "id": "90",
+      "name": "Silver Line",
+      "color": "#43AD49",
+      "points": [
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 340
+        },
+        {
+          "x": 740,
+          "y": 300
+        },
+        {
+          "x": 780,
+          "y": 300
+        },
+        {
+          "x": 820,
+          "y": 340
+        },
+        {
+          "x": 820,
+          "y": 1110
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "name": "Laker Line",
+      "color": "#004987",
+      "points": [
+        {
+          "x": 100,
+          "y": 500
+        },
+        {
+          "x": 100,
+          "y": 440
+        },
+        {
+          "x": 120,
+          "y": 420
+        },
+        {
+          "x": 694,
+          "y": 420
+        },
+        {
+          "x": 694,
+          "y": 336
+        },
+        {
+          "x": 730,
+          "y": 300
+        },
+        {
+          "x": 880,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Kalamazoo",
+      "color": "#ED1C24",
+      "points": [
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 590
+        },
+        {
+          "x": 740,
+          "y": 630
+        },
+        {
+          "x": 1060,
+          "y": 630
+        },
+        {
+          "x": 1100,
+          "y": 670
+        },
+        {
+          "x": 1100,
+          "y": 1180
+        },
+        {
+          "x": 1060,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Eastern",
+      "color": "#0066B3",
+      "points": [
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 740,
+          "y": 520
+        },
+        {
+          "x": 920,
+          "y": 520
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 1180
+        },
+        {
+          "x": 1000,
+          "y": 1220
+        },
+        {
+          "x": 1060,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Alpine",
+      "color": "#6EB6DE",
+      "points": [
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 480
+        },
+        {
+          "x": 580,
+          "y": 400
+        },
+        {
+          "x": 580,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Plainfield",
+      "color": "#7B4FA3",
+      "points": [
+        {
+          "x": 706,
+          "y": 480
+        },
+        {
+          "x": 706,
+          "y": 346
+        },
+        {
+          "x": 746,
+          "y": 306
+        },
+        {
+          "x": 900,
+          "y": 306
+        },
+        {
+          "x": 900,
+          "y": 236
+        },
+        {
+          "x": 1040,
+          "y": 96
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "name": "28th Street",
+      "color": "#B41D8D",
+      "points": [
+        {
+          "x": 300,
+          "y": 960
+        },
+        {
+          "x": 360,
+          "y": 900
+        },
+        {
+          "x": 1300,
+          "y": 900
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "central-station",
+      "name": "Central Station",
+      "x": 700,
+      "y": 480,
+      "lines": ["90", "2", "4", "9", "11"],
+      "label": {
+        "x": 684,
+        "y": 504,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "monroe-louis",
+      "name": "Monroe/Louis",
+      "x": 700,
+      "y": 400,
+      "lines": ["90", "46"],
+      "label": {
+        "x": 718,
+        "y": 404,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "devos-place",
+      "name": "DeVos Place",
+      "x": 700,
+      "y": 344,
+      "lines": ["90", "46"],
+      "label": {
+        "x": 682,
+        "y": 348,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "medical-mile",
+      "name": "Medical Mile",
+      "x": 760,
+      "y": 300,
+      "lines": ["90", "46"],
+      "label": {
+        "x": 760,
+        "y": 282,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lafayette-avenue",
+      "name": "Lafayette Avenue",
+      "x": 880,
+      "y": 300,
+      "lines": ["46"],
+      "terminal": true,
+      "label": {
+        "x": 880,
+        "y": 328,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grcc-corewell",
+      "name": "GRCC/Corewell",
+      "x": 820,
+      "y": 366,
+      "lines": ["90"],
+      "label": {
+        "x": 838,
+        "y": 370,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fulton-street",
+      "name": "Fulton Street",
+      "x": 820,
+      "y": 414,
+      "lines": ["90"],
+      "label": {
+        "x": 838,
+        "y": 418,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "trinity-health",
+      "name": "Trinity Health",
+      "x": 820,
+      "y": 462,
+      "lines": ["90"],
+      "label": {
+        "x": 838,
+        "y": 466,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wealthy-street",
+      "name": "Wealthy Street",
+      "x": 820,
+      "y": 556,
+      "lines": ["90"],
+      "label": {
+        "x": 838,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mlk-jr-street",
+      "name": "M.L.K. Jr Street",
+      "x": 820,
+      "y": 656,
+      "lines": ["90"],
+      "label": {
+        "x": 838,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hall-street",
+      "name": "Hall Street",
+      "x": 820,
+      "y": 700,
+      "lines": ["90"],
+      "label": {
+        "x": 802,
+        "y": 704,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cottage-grove",
+      "name": "Cottage Grove",
+      "x": 820,
+      "y": 742,
+      "lines": ["90"],
+      "label": {
+        "x": 802,
+        "y": 746,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "burton-street",
+      "name": "Burton Street",
+      "x": 820,
+      "y": 794,
+      "lines": ["90"],
+      "label": {
+        "x": 802,
+        "y": 798,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kroc-center",
+      "name": "Kroc Center",
+      "x": 820,
+      "y": 846,
+      "lines": ["90"],
+      "label": {
+        "x": 802,
+        "y": 850,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "28th-division",
+      "name": "28th Street",
+      "x": 820,
+      "y": 900,
+      "lines": ["90", "28"],
+      "label": {
+        "x": 802,
+        "y": 888,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "36th-street",
+      "name": "36th Street",
+      "x": 820,
+      "y": 956,
+      "lines": ["90"],
+      "label": {
+        "x": 802,
+        "y": 960,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "44th-street",
+      "name": "44th Street",
+      "x": 820,
+      "y": 1006,
+      "lines": ["90"],
+      "label": {
+        "x": 802,
+        "y": 1010,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "54th-street",
+      "name": "54th Street",
+      "x": 820,
+      "y": 1056,
+      "lines": ["90"],
+      "label": {
+        "x": 802,
+        "y": 1060,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "60th-street",
+      "name": "60th Street",
+      "x": 820,
+      "y": 1110,
+      "lines": ["90"],
+      "terminal": true,
+      "label": {
+        "x": 820,
+        "y": 1138,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pew-campus",
+      "name": "Pew Campus",
+      "x": 640,
+      "y": 420,
+      "lines": ["46"],
+      "label": {
+        "x": 640,
+        "y": 402,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "straight-avenue",
+      "name": "Straight Ave",
+      "x": 576,
+      "y": 420,
+      "lines": ["46"],
+      "label": {
+        "x": 576,
+        "y": 448,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "garfield-zoo",
+      "name": "John Ball Zoo",
+      "x": 512,
+      "y": 420,
+      "lines": ["46"],
+      "label": {
+        "x": 512,
+        "y": 402,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "covell-avenue",
+      "name": "Covell Ave",
+      "x": 448,
+      "y": 420,
+      "lines": ["46"],
+      "label": {
+        "x": 448,
+        "y": 448,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "maynard-avenue",
+      "name": "Maynard Ave",
+      "x": 384,
+      "y": 420,
+      "lines": ["46"],
+      "label": {
+        "x": 384,
+        "y": 402,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "standale-trail",
+      "name": "Standale Trail",
+      "x": 320,
+      "y": 420,
+      "lines": ["46"],
+      "label": {
+        "x": 320,
+        "y": 448,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cummings-avenue",
+      "name": "Cummings Ave",
+      "x": 256,
+      "y": 420,
+      "lines": ["46"],
+      "label": {
+        "x": 256,
+        "y": 402,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ferndale-avenue",
+      "name": "Ferndale Ave",
+      "x": 192,
+      "y": 420,
+      "lines": ["46"],
+      "label": {
+        "x": 192,
+        "y": 448,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mackinac",
+      "name": "Mackinac Hall",
+      "x": 128,
+      "y": 420,
+      "lines": ["46"],
+      "label": {
+        "x": 128,
+        "y": 402,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kirkhof",
+      "name": "Kirkhof Center",
+      "x": 100,
+      "y": 500,
+      "lines": ["46"],
+      "terminal": true,
+      "label": {
+        "x": 100,
+        "y": 528,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mlk-fuller",
+      "name": "MLK/Fuller",
+      "x": 1010,
+      "y": 630,
+      "lines": ["2"],
+      "label": {
+        "x": 1010,
+        "y": 612,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kalamazoo-burton",
+      "name": "Burton/Kalamazoo",
+      "x": 1100,
+      "y": 794,
+      "lines": ["2"],
+      "label": {
+        "x": 1118,
+        "y": 798,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "28th-kalamazoo",
+      "name": "28th/Kalamazoo",
+      "x": 1100,
+      "y": 900,
+      "lines": ["2", "28"],
+      "label": {
+        "x": 1110,
+        "y": 888,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meijer-gaines",
+      "name": "Meijer Gaines Township",
+      "x": 1060,
+      "y": 1220,
+      "lines": ["2", "4"],
+      "terminal": true,
+      "label": {
+        "x": 1060,
+        "y": 1248,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastern-wealthy",
+      "name": "Wealthy/Eastern",
+      "x": 960,
+      "y": 690,
+      "lines": ["4"],
+      "label": {
+        "x": 978,
+        "y": 694,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "28th-eastern",
+      "name": "28th/Eastern",
+      "x": 960,
+      "y": 900,
+      "lines": ["4", "28"],
+      "label": {
+        "x": 970,
+        "y": 888,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eastern-44th",
+      "name": "44th/Eastern",
+      "x": 960,
+      "y": 1006,
+      "lines": ["4"],
+      "label": {
+        "x": 978,
+        "y": 1010,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bridge-stocking",
+      "name": "Bridge/Stocking",
+      "x": 580,
+      "y": 360,
+      "lines": ["9"],
+      "label": {
+        "x": 562,
+        "y": 364,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "alpine-7th",
+      "name": "Alpine/7th",
+      "x": 580,
+      "y": 276,
+      "lines": ["9"],
+      "label": {
+        "x": 562,
+        "y": 280,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "alpine-hillside",
+      "name": "Alpine/Hillside",
+      "x": 580,
+      "y": 180,
+      "lines": ["9"],
+      "label": {
+        "x": 562,
+        "y": 184,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sams-club",
+      "name": "Sam's Club",
+      "x": 580,
+      "y": 100,
+      "lines": ["9"],
+      "terminal": true,
+      "label": {
+        "x": 580,
+        "y": 82,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "creston-plaza",
+      "name": "Creston Plaza",
+      "x": 900,
+      "y": 230,
+      "lines": ["11"],
+      "label": {
+        "x": 918,
+        "y": 234,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meijer-plainfield",
+      "name": "Meijer Plainfield",
+      "x": 1040,
+      "y": 96,
+      "lines": ["11"],
+      "terminal": true,
+      "label": {
+        "x": 1040,
+        "y": 78,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fairlanes",
+      "name": "Fairlanes/Chicago Dr",
+      "x": 300,
+      "y": 960,
+      "lines": ["28"],
+      "terminal": true,
+      "label": {
+        "x": 300,
+        "y": 988,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kentwood-station",
+      "name": "Kentwood Station",
+      "x": 1300,
+      "y": 900,
+      "lines": ["28"],
+      "terminal": true,
+      "label": {
+        "x": 1300,
+        "y": 882,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "badges": [
+    {
+      "line": "90",
+      "num": "SL",
+      "x": 820,
+      "y": 1166,
+      "color": "#43AD49",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "46",
+      "num": "LL",
+      "x": 160,
+      "y": 470,
+      "color": "#004987",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1100,
+      "y": 1070,
+      "color": "#ED1C24",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 960,
+      "y": 1100,
+      "color": "#0066B3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 580,
+      "y": 226,
+      "color": "#6EB6DE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 976,
+      "y": 160,
+      "color": "#7B4FA3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "28",
+      "num": "28",
+      "x": 520,
+      "y": 900,
+      "color": "#B41D8D",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "90": [
+      "central-station",
+      "monroe-louis",
+      "devos-place",
+      "medical-mile",
+      "grcc-corewell",
+      "fulton-street",
+      "trinity-health",
+      "wealthy-street",
+      "mlk-jr-street",
+      "hall-street",
+      "cottage-grove",
+      "burton-street",
+      "kroc-center",
+      "28th-division",
+      "36th-street",
+      "44th-street",
+      "54th-street",
+      "60th-street"
+    ],
+    "46": [
+      "lafayette-avenue",
+      "medical-mile",
+      "devos-place",
+      "monroe-louis",
+      "pew-campus",
+      "straight-avenue",
+      "garfield-zoo",
+      "covell-avenue",
+      "maynard-avenue",
+      "standale-trail",
+      "cummings-avenue",
+      "ferndale-avenue",
+      "mackinac",
+      "kirkhof"
+    ],
+    "2": ["central-station", "mlk-fuller", "kalamazoo-burton", "28th-kalamazoo", "meijer-gaines"],
+    "4": ["central-station", "eastern-wealthy", "28th-eastern", "eastern-44th", "meijer-gaines"],
+    "9": ["central-station", "bridge-stocking", "alpine-7th", "alpine-hillside", "sams-club"],
+    "11": ["central-station", "creston-plaza", "meijer-plainfield"],
+    "28": ["fairlanes", "28th-division", "28th-eastern", "28th-kalamazoo", "kentwood-station"]
+  },
+  "stationAliases": {
+    "id:1": "central-station",
+    "id:8501": "monroe-louis",
+    "id:8567": "monroe-louis",
+    "id:8502": "devos-place",
+    "id:8566": "devos-place",
+    "id:8503": "medical-mile",
+    "id:8565": "medical-mile",
+    "id:9512": "lafayette-avenue",
+    "id:8504": "grcc-corewell",
+    "id:8564": "grcc-corewell",
+    "id:8505": "fulton-street",
+    "id:8563": "fulton-street",
+    "id:8506": "trinity-health",
+    "id:8562": "trinity-health",
+    "id:8507": "wealthy-street",
+    "id:8561": "wealthy-street",
+    "id:8508": "mlk-jr-street",
+    "id:8560": "mlk-jr-street",
+    "id:8509": "hall-street",
+    "id:8559": "hall-street",
+    "id:8510": "cottage-grove",
+    "id:8558": "cottage-grove",
+    "id:8511": "burton-street",
+    "id:8557": "burton-street",
+    "id:8512": "kroc-center",
+    "id:8556": "kroc-center",
+    "id:8513": "28th-division",
+    "id:8555": "28th-division",
+    "id:8514": "36th-street",
+    "id:8554": "36th-street",
+    "id:8515": "44th-street",
+    "id:8553": "44th-street",
+    "id:8516": "54th-street",
+    "id:8552": "54th-street",
+    "id:8551": "60th-street",
+    "id:9455": "pew-campus",
+    "id:9509": "pew-campus",
+    "id:9458": "straight-avenue",
+    "id:9506": "straight-avenue",
+    "id:9461": "garfield-zoo",
+    "id:9503": "garfield-zoo",
+    "id:9464": "covell-avenue",
+    "id:9500": "covell-avenue",
+    "id:9467": "maynard-avenue",
+    "id:9497": "maynard-avenue",
+    "id:9470": "standale-trail",
+    "id:9494": "standale-trail",
+    "id:9473": "cummings-avenue",
+    "id:9491": "cummings-avenue",
+    "id:9476": "ferndale-avenue",
+    "id:9488": "ferndale-avenue",
+    "id:9479": "mackinac",
+    "id:9485": "mackinac",
+    "id:9092": "kirkhof",
+    "id:1278": "mlk-fuller",
+    "id:1426": "mlk-fuller",
+    "id:1298": "kalamazoo-burton",
+    "id:1402": "kalamazoo-burton",
+    "id:1309": "28th-kalamazoo",
+    "id:1392": "28th-kalamazoo",
+    "id:7228": "28th-kalamazoo",
+    "id:1350": "meijer-gaines",
+    "id:1410": "eastern-wealthy",
+    "id:1790": "eastern-wealthy",
+    "id:1701": "28th-eastern",
+    "id:1487": "28th-eastern",
+    "id:7238": "28th-eastern",
+    "id:7113": "28th-eastern",
+    "id:7236": "28th-eastern",
+    "id:1653": "eastern-44th",
+    "id:1531": "eastern-44th",
+    "id:3791": "bridge-stocking",
+    "id:3806": "alpine-7th",
+    "id:4056": "alpine-7th",
+    "id:3852": "alpine-hillside",
+    "id:4006": "alpine-hillside",
+    "id:3951": "sams-club",
+    "id:4716": "creston-plaza",
+    "id:4536": "creston-plaza",
+    "id:4632": "meijer-plainfield",
+    "id:7044": "fairlanes",
+    "id:2022": "kentwood-station"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 1280
+    },
+    "minZoom": 0.55,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -85.889,
+    "refLonEast": -85.587,
+    "refXWest": 100,
+    "refXEast": 1300,
+    "refLatNorth": 43.035,
+    "refLatSouth": 42.846,
+    "refYNorth": 100,
+    "refYSouth": 1220
+  },
+  "stationIndex": [
+    {
+      "id": "28th-division",
+      "schematicId": "28th-division",
+      "name": "28th Street",
+      "lat": 42.9126281738,
+      "lon": -85.6661193178,
+      "lines": ["28", "90"],
+      "platformIds": ["8513", "8555"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "28th-eastern",
+      "schematicId": "28th-eastern",
+      "name": "28th/Eastern",
+      "lat": 42.9130072677,
+      "lon": -85.6472198834,
+      "lines": ["28", "4"],
+      "platformIds": ["1487", "1701", "7113", "7236", "7238"],
+      "departureRouteIds": ["28", "4"]
+    },
+    {
+      "id": "28th-kalamazoo",
+      "schematicId": "28th-kalamazoo",
+      "name": "28th/Kalamazoo",
+      "lat": 42.9111139675,
+      "lon": -85.6277549184,
+      "lines": ["2", "28"],
+      "platformIds": ["1309", "1392", "7228"],
+      "departureRouteIds": ["2", "28"]
+    },
+    {
+      "id": "36th-street",
+      "schematicId": "36th-street",
+      "name": "36th Street",
+      "lat": 42.898223877,
+      "lon": -85.6654706472,
+      "lines": ["90"],
+      "platformIds": ["8514", "8554"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "44th-street",
+      "schematicId": "44th-street",
+      "name": "44th Street",
+      "lat": 42.8831520081,
+      "lon": -85.664879,
+      "lines": ["90"],
+      "platformIds": ["8515", "8553"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "eastern-44th",
+      "schematicId": "eastern-44th",
+      "name": "44th/Eastern",
+      "lat": 42.8829206424,
+      "lon": -85.64576,
+      "lines": ["4"],
+      "platformIds": ["1531", "1653"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "54th-street",
+      "schematicId": "54th-street",
+      "name": "54th Street",
+      "lat": 42.8653678894,
+      "lon": -85.66423,
+      "lines": ["90"],
+      "platformIds": ["8516", "8552"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "8551",
+      "schematicId": "60th-street",
+      "name": "60th Street",
+      "lat": 42.8553886414,
+      "lon": -85.663605,
+      "lines": ["90"],
+      "platformIds": ["8551"],
+      "departureRouteIds": ["101", "90"]
+    },
+    {
+      "id": "alpine-7th",
+      "schematicId": "alpine-7th",
+      "name": "Alpine/7th",
+      "lat": 42.9777259827,
+      "lon": -85.6879053411,
+      "lines": ["9"],
+      "platformIds": ["3806", "4056"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "alpine-hillside",
+      "schematicId": "alpine-hillside",
+      "name": "Alpine/Hillside",
+      "lat": 43.0066566467,
+      "lon": -85.688515,
+      "lines": ["9"],
+      "platformIds": ["3852", "4006"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "3791",
+      "schematicId": "bridge-stocking",
+      "name": "Bridge/Stocking",
+      "lat": 42.97076419,
+      "lon": -85.6837506356,
+      "lines": ["9"],
+      "platformIds": ["3791"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "burton-street",
+      "schematicId": "burton-street",
+      "name": "Burton Street",
+      "lat": 42.9272918701,
+      "lon": -85.6667636239,
+      "lines": ["90"],
+      "platformIds": ["8511", "8557"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "kalamazoo-burton",
+      "schematicId": "kalamazoo-burton",
+      "name": "Burton/Kalamazoo",
+      "lat": 42.9280156378,
+      "lon": -85.6345062417,
+      "lines": ["2"],
+      "platformIds": ["1298", "1402"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "1",
+      "schematicId": "central-station",
+      "name": "Central Station",
+      "lat": 42.9580169141,
+      "lon": -85.672455,
+      "lines": ["11", "2", "4", "9", "90"],
+      "platformIds": ["1"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "33",
+        "34",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "90"
+      ]
+    },
+    {
+      "id": "cottage-grove",
+      "schematicId": "cottage-grove",
+      "name": "Cottage Grove",
+      "lat": 42.9349431709,
+      "lon": -85.6671446239,
+      "lines": ["90"],
+      "platformIds": ["8510", "8558"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "covell-avenue",
+      "schematicId": "covell-avenue",
+      "name": "Covell Ave",
+      "lat": 42.9715232849,
+      "lon": -85.717476,
+      "lines": ["46"],
+      "platformIds": ["9464", "9500"],
+      "departureRouteIds": ["46"]
+    },
+    {
+      "id": "creston-plaza",
+      "schematicId": "creston-plaza",
+      "name": "Creston Plaza",
+      "lat": 42.9827776229,
+      "lon": -85.6619880933,
+      "lines": ["11"],
+      "platformIds": ["4536", "4716"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "cummings-avenue",
+      "schematicId": "cummings-avenue",
+      "name": "Cummings Ave",
+      "lat": 42.9723548889,
+      "lon": -85.771713,
+      "lines": ["46"],
+      "platformIds": ["9473", "9491"],
+      "departureRouteIds": ["46"]
+    },
+    {
+      "id": "devos-place",
+      "schematicId": "devos-place",
+      "name": "DeVos Place",
+      "lat": 42.9692578454,
+      "lon": -85.6720363411,
+      "lines": ["46", "90"],
+      "platformIds": ["8502", "8566"],
+      "departureRouteIds": ["46", "90"]
+    },
+    {
+      "id": "7044",
+      "schematicId": "fairlanes",
+      "name": "Fairlanes/Chicago Dr",
+      "lat": 42.9051515797,
+      "lon": -85.7757793761,
+      "lines": ["28"],
+      "platformIds": ["7044"],
+      "departureRouteIds": ["101", "28"]
+    },
+    {
+      "id": "ferndale-avenue",
+      "schematicId": "ferndale-avenue",
+      "name": "Ferndale Ave",
+      "lat": 42.9724311829,
+      "lon": -85.780418,
+      "lines": ["46"],
+      "platformIds": ["9476", "9488"],
+      "departureRouteIds": ["46"]
+    },
+    {
+      "id": "fulton-street",
+      "schematicId": "fulton-street",
+      "name": "Fulton Street",
+      "lat": 42.9634895325,
+      "lon": -85.6650973178,
+      "lines": ["90"],
+      "platformIds": ["8505", "8563"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "grcc-corewell",
+      "schematicId": "grcc-corewell",
+      "name": "GRCC/Corewell",
+      "lat": 42.9684036085,
+      "lon": -85.6650973644,
+      "lines": ["90"],
+      "platformIds": ["8504", "8564"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "hall-street",
+      "schematicId": "hall-street",
+      "name": "Hall Street",
+      "lat": 42.9426307678,
+      "lon": -85.6674879534,
+      "lines": ["90"],
+      "platformIds": ["8509", "8559"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "garfield-zoo",
+      "schematicId": "garfield-zoo",
+      "name": "John Ball Zoo",
+      "lat": 42.9638669657,
+      "lon": -85.6979016822,
+      "lines": ["46"],
+      "platformIds": ["9461", "9503"],
+      "departureRouteIds": ["46"]
+    },
+    {
+      "id": "2022",
+      "schematicId": "kentwood-station",
+      "name": "Kentwood Station",
+      "lat": 42.9135241019,
+      "lon": -85.5873351399,
+      "lines": ["28"],
+      "platformIds": ["2022"],
+      "departureRouteIds": ["101", "24", "27", "28", "44", "5", "6"]
+    },
+    {
+      "id": "9092",
+      "schematicId": "kirkhof",
+      "name": "Kirkhof Center",
+      "lat": 42.962289825,
+      "lon": -85.8891301743,
+      "lines": ["46"],
+      "platformIds": ["9092"],
+      "departureRouteIds": ["46", "86"]
+    },
+    {
+      "id": "kroc-center",
+      "schematicId": "kroc-center",
+      "name": "Kroc Center",
+      "lat": 42.9195103788,
+      "lon": -85.6664383061,
+      "lines": ["90"],
+      "platformIds": ["8512", "8556"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "9512",
+      "schematicId": "lafayette-avenue",
+      "name": "Lafayette Avenue",
+      "lat": 42.9703636169,
+      "lon": -85.661308,
+      "lines": ["46"],
+      "platformIds": ["9512"],
+      "departureRouteIds": ["46"]
+    },
+    {
+      "id": "mlk-jr-street",
+      "schematicId": "mlk-jr-street",
+      "name": "M.L.K. Jr Street",
+      "lat": 42.9484563013,
+      "lon": -85.6676426356,
+      "lines": ["90"],
+      "platformIds": ["8508", "8560"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "mackinac",
+      "schematicId": "mackinac",
+      "name": "Mackinac Hall",
+      "lat": 42.9676170349,
+      "lon": -85.887817,
+      "lines": ["46"],
+      "platformIds": ["9479", "9485"],
+      "departureRouteIds": ["46", "86"]
+    },
+    {
+      "id": "maynard-avenue",
+      "schematicId": "maynard-avenue",
+      "name": "Maynard Ave",
+      "lat": 42.9720344543,
+      "lon": -85.74659,
+      "lines": ["46"],
+      "platformIds": ["9467", "9497"],
+      "departureRouteIds": ["46"]
+    },
+    {
+      "id": "medical-mile",
+      "schematicId": "medical-mile",
+      "name": "Medical Mile",
+      "lat": 42.9703875969,
+      "lon": -85.6669626706,
+      "lines": ["46", "90"],
+      "platformIds": ["8503", "8565"],
+      "departureRouteIds": ["46", "90"]
+    },
+    {
+      "id": "1350",
+      "schematicId": "meijer-gaines",
+      "name": "Meijer Gaines Township",
+      "lat": 42.8457661364,
+      "lon": -85.621724,
+      "lines": ["2", "4"],
+      "platformIds": ["1350"],
+      "departureRouteIds": ["101", "2", "4"]
+    },
+    {
+      "id": "4632",
+      "schematicId": "meijer-plainfield",
+      "name": "Meijer Plainfield",
+      "lat": 43.0317671746,
+      "lon": -85.6291070699,
+      "lines": ["11"],
+      "platformIds": ["4632"],
+      "departureRouteIds": ["101", "11"]
+    },
+    {
+      "id": "mlk-fuller",
+      "schematicId": "mlk-fuller",
+      "name": "MLK/Fuller",
+      "lat": 42.9482383728,
+      "lon": -85.6398662712,
+      "lines": ["2"],
+      "platformIds": ["1278", "1426"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "monroe-louis",
+      "schematicId": "monroe-louis",
+      "name": "Monroe/Louis",
+      "lat": 42.964692887,
+      "lon": -85.6721293264,
+      "lines": ["46", "90"],
+      "platformIds": ["8501", "8567"],
+      "departureRouteIds": ["46", "90"]
+    },
+    {
+      "id": "pew-campus",
+      "schematicId": "pew-campus",
+      "name": "Pew Campus",
+      "lat": 42.9634260571,
+      "lon": -85.6786392245,
+      "lines": ["46"],
+      "platformIds": ["9455", "9509"],
+      "departureRouteIds": ["46"]
+    },
+    {
+      "id": "3951",
+      "schematicId": "sams-club",
+      "name": "Sam's Club",
+      "lat": 43.0353413991,
+      "lon": -85.691563627,
+      "lines": ["9"],
+      "platformIds": ["3951"],
+      "departureRouteIds": ["101", "9"]
+    },
+    {
+      "id": "standale-trail",
+      "schematicId": "standale-trail",
+      "name": "Standale Trail",
+      "lat": 42.9722366333,
+      "lon": -85.761559,
+      "lines": ["46"],
+      "platformIds": ["9470", "9494"],
+      "departureRouteIds": ["46"]
+    },
+    {
+      "id": "straight-avenue",
+      "schematicId": "straight-avenue",
+      "name": "Straight Ave",
+      "lat": 42.9635592255,
+      "lon": -85.6871532509,
+      "lines": ["46"],
+      "platformIds": ["9458", "9506"],
+      "departureRouteIds": ["46"]
+    },
+    {
+      "id": "trinity-health",
+      "schematicId": "trinity-health",
+      "name": "Trinity Health",
+      "lat": 42.9579021851,
+      "lon": -85.6641857172,
+      "lines": ["90"],
+      "platformIds": ["8506", "8562"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "wealthy-street",
+      "schematicId": "wealthy-street",
+      "name": "Wealthy Street",
+      "lat": 42.9552136925,
+      "lon": -85.6677833644,
+      "lines": ["90"],
+      "platformIds": ["8507", "8561"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "eastern-wealthy",
+      "schematicId": "eastern-wealthy",
+      "name": "Wealthy/Eastern",
+      "lat": 42.955739829,
+      "lon": -85.6493759534,
+      "lines": ["4"],
+      "platformIds": ["1410", "1790"],
+      "departureRouteIds": ["4"]
+    }
+  ]
+}
