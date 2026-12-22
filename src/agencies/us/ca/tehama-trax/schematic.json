@@ -1,0 +1,757 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1500,
+  "lines": [
+    {
+      "id": "139",
+      "name": "6 Rolling Hills Casino",
+      "color": "#EF00D2",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 980
+        },
+        {
+          "x": 480,
+          "y": 1100
+        },
+        {
+          "x": 580,
+          "y": 1200
+        },
+        {
+          "x": 600,
+          "y": 1200
+        }
+      ]
+    },
+    {
+      "id": "12874",
+      "name": "GTC Glenn-Tehama Connect",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 1320
+        }
+      ]
+    },
+    {
+      "id": "140",
+      "name": "3A Los Molinos / Gerber",
+      "color": "#38A800",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 940,
+          "y": 500
+        },
+        {
+          "x": 940,
+          "y": 860
+        },
+        {
+          "x": 600,
+          "y": 860
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "76904",
+      "name": "3B Gerber / Los Molinos",
+      "color": "#38A800",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 860
+        },
+        {
+          "x": 940,
+          "y": 860
+        },
+        {
+          "x": 940,
+          "y": 780
+        },
+        {
+          "x": 820,
+          "y": 660
+        },
+        {
+          "x": 820,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "145",
+      "name": "2 Antelope / Jackson",
+      "color": "#DB8900",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 820,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 660,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "144",
+      "name": "1 South Main / Walnut",
+      "color": "#0090C0",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 460,
+          "y": 720
+        },
+        {
+          "x": 420,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "74218",
+      "name": "STC Shasta-Tehama Connect",
+      "color": "#D34646",
+      "points": [
+        {
+          "x": 440,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "143",
+      "name": "5 Corning",
+      "color": "#1E548A",
+      "points": [
+        {
+          "x": 720,
+          "y": 1100
+        },
+        {
+          "x": 480,
+          "y": 1100
+        },
+        {
+          "x": 600,
+          "y": 1100
+        },
+        {
+          "x": 600,
+          "y": 1200
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "red-bluff",
+      "name": "Red Bluff Bus & Ride",
+      "x": 600,
+      "y": 500,
+      "lines": ["144", "145", "140", "76904", "139", "74218", "12874"],
+      "label": {
+        "x": 574,
+        "y": 482,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport",
+      "name": "Red Bluff Airport",
+      "x": 440,
+      "y": 500,
+      "lines": ["74218"],
+      "label": {
+        "x": 440,
+        "y": 532,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cottonwood",
+      "name": "Cottonwood",
+      "x": 600,
+      "y": 300,
+      "lines": ["74218"],
+      "label": {
+        "x": 628,
+        "y": 306,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "anderson-walmart",
+      "name": "Anderson Walmart",
+      "x": 600,
+      "y": 180,
+      "lines": ["74218"],
+      "label": {
+        "x": 628,
+        "y": 186,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-mill",
+      "name": "Walmart / Mill St",
+      "x": 500,
+      "y": 600,
+      "lines": ["144", "145"],
+      "label": {
+        "x": 474,
+        "y": 596,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "health-center",
+      "name": "Tehama County Health Center",
+      "x": 420,
+      "y": 680,
+      "lines": ["144"],
+      "label": {
+        "x": 394,
+        "y": 686,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-elizabeth",
+      "name": "St. Elizabeth Hospital",
+      "x": 600,
+      "y": 720,
+      "lines": ["144", "140", "76904", "12874"],
+      "label": {
+        "x": 628,
+        "y": 726,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "frontier",
+      "name": "Antelope Blvd / Frontier Village",
+      "x": 820,
+      "y": 500,
+      "lines": ["145", "140", "76904"],
+      "label": {
+        "x": 834,
+        "y": 468,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "junction-36-99",
+      "name": "Highway 36/99 Junction",
+      "x": 940,
+      "y": 500,
+      "lines": ["140"],
+      "label": {
+        "x": 968,
+        "y": 506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "los-molinos",
+      "name": "Los Molinos",
+      "x": 940,
+      "y": 860,
+      "lines": ["140", "76904"],
+      "label": {
+        "x": 968,
+        "y": 866,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gerber",
+      "name": "Gerber",
+      "x": 740,
+      "y": 860,
+      "lines": ["140", "76904"],
+      "label": {
+        "x": 740,
+        "y": 896,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "harveys",
+      "name": "Harvey's Market",
+      "x": 600,
+      "y": 860,
+      "lines": ["140", "76904", "139", "12874"],
+      "label": {
+        "x": 572,
+        "y": 866,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sonoma",
+      "name": "99W / Sonoma",
+      "x": 600,
+      "y": 980,
+      "lines": ["139", "12874"],
+      "label": {
+        "x": 628,
+        "y": 986,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spring-mountain",
+      "name": "Spring Mountain Apartments",
+      "x": 480,
+      "y": 1100,
+      "lines": ["143", "139"],
+      "label": {
+        "x": 452,
+        "y": 1106,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "corning",
+      "name": "Corning Transportation Center",
+      "x": 600,
+      "y": 1100,
+      "lines": ["143", "139", "12874"],
+      "label": {
+        "x": 626,
+        "y": 1084,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "corning-medical",
+      "name": "Corning Medical",
+      "x": 720,
+      "y": 1100,
+      "lines": ["143"],
+      "label": {
+        "x": 748,
+        "y": 1106,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rolling-hills",
+      "name": "Rolling Hills Casino",
+      "x": 600,
+      "y": 1200,
+      "lines": ["143", "139", "12874"],
+      "label": {
+        "x": 628,
+        "y": 1206,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "orland",
+      "name": "Orland",
+      "x": 600,
+      "y": 1320,
+      "lines": ["12874"],
+      "label": {
+        "x": 628,
+        "y": 1326,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "144": ["red-bluff", "st-elizabeth", "health-center", "walmart-mill"],
+    "145": ["red-bluff", "frontier", "walmart-mill"],
+    "140": [
+      "red-bluff",
+      "frontier",
+      "junction-36-99",
+      "los-molinos",
+      "gerber",
+      "harveys",
+      "st-elizabeth"
+    ],
+    "76904": ["red-bluff", "st-elizabeth", "harveys", "gerber", "los-molinos", "frontier"],
+    "139": ["red-bluff", "harveys", "sonoma", "spring-mountain", "rolling-hills", "corning"],
+    "143": ["corning-medical", "corning", "spring-mountain", "rolling-hills"],
+    "74218": ["airport", "red-bluff", "cottonwood", "anderson-walmart"],
+    "12874": [
+      "red-bluff",
+      "st-elizabeth",
+      "harveys",
+      "sonoma",
+      "corning",
+      "rolling-hills",
+      "orland"
+    ]
+  },
+  "stationAliases": {
+    "id:60": "red-bluff",
+    "id:97": "airport",
+    "id:8": "cottonwood",
+    "id:98": "cottonwood",
+    "id:99": "anderson-walmart",
+    "id:77": "walmart-mill",
+    "id:87": "health-center",
+    "id:42": "st-elizabeth",
+    "id:48": "frontier",
+    "id:49": "frontier",
+    "id:69": "frontier",
+    "id:71": "frontier",
+    "id:50": "junction-36-99",
+    "id:45": "los-molinos",
+    "id:63": "los-molinos",
+    "id:47": "gerber",
+    "id:51": "gerber",
+    "id:54": "gerber",
+    "id:59": "gerber",
+    "id:53": "harveys",
+    "id:37": "sonoma",
+    "id:38": "sonoma",
+    "id:36": "spring-mountain",
+    "id:95": "spring-mountain",
+    "id:24": "corning",
+    "id:27": "corning-medical",
+    "id:15": "rolling-hills",
+    "id:13": "orland"
+  },
+  "badges": [
+    {
+      "line": "74218",
+      "num": "STC",
+      "x": 640,
+      "y": 240,
+      "color": "#D34646",
+      "textColor": "#000000"
+    },
+    {
+      "line": "145",
+      "num": "2",
+      "x": 720,
+      "y": 412,
+      "color": "#DB8900",
+      "textColor": "#000000"
+    },
+    {
+      "line": "144",
+      "num": "1",
+      "x": 480,
+      "y": 752,
+      "color": "#0090C0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "140",
+      "num": "3A",
+      "x": 972,
+      "y": 640,
+      "color": "#38A800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "76904",
+      "num": "3B",
+      "x": 848,
+      "y": 720,
+      "color": "#38A800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "143",
+      "num": "5",
+      "x": 660,
+      "y": 1132,
+      "color": "#1E548A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "139",
+      "num": "6",
+      "x": 500,
+      "y": 1180,
+      "color": "#EF00D2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12874",
+      "num": "GTC",
+      "x": 632,
+      "y": 1262,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 160,
+      "maxX": 1220,
+      "minY": 80,
+      "maxY": 1420
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.256,
+    "refLonEast": -122.1,
+    "refXWest": 420,
+    "refXEast": 940,
+    "refLatNorth": 40.433,
+    "refLatSouth": 39.749,
+    "refYNorth": 180,
+    "refYSouth": 1320
+  },
+  "stationIndex": [
+    {
+      "id": "sonoma",
+      "schematicId": "sonoma",
+      "name": "99W / Sonoma",
+      "lat": 39.97503492,
+      "lon": -122.1773173,
+      "lines": ["12874", "139"],
+      "platformIds": ["37", "38"],
+      "departureRouteIds": ["12874", "139"]
+    },
+    {
+      "id": "99",
+      "schematicId": "anderson-walmart",
+      "name": "Anderson Walmart",
+      "lat": 40.4325410040079,
+      "lon": -122.287636824219,
+      "lines": ["74218"],
+      "platformIds": ["99"],
+      "departureRouteIds": ["74218"]
+    },
+    {
+      "id": "frontier",
+      "schematicId": "frontier",
+      "name": "Antelope Blvd / Frontier Village",
+      "lat": 40.18598518,
+      "lon": -122.2100479,
+      "lines": ["140", "145", "76904"],
+      "platformIds": ["48", "49", "69", "71"],
+      "departureRouteIds": ["140", "145", "76904"]
+    },
+    {
+      "id": "27",
+      "schematicId": "corning-medical",
+      "name": "Corning Medical",
+      "lat": 39.92774345,
+      "lon": -122.1682136,
+      "lines": ["143"],
+      "platformIds": ["27"],
+      "departureRouteIds": ["143"]
+    },
+    {
+      "id": "24",
+      "schematicId": "corning",
+      "name": "Corning Transportation Center",
+      "lat": 39.92736345,
+      "lon": -122.1792198,
+      "lines": ["12874", "139", "143"],
+      "platformIds": ["24"],
+      "departureRouteIds": ["12874", "139", "143"]
+    },
+    {
+      "id": "cottonwood",
+      "schematicId": "cottonwood",
+      "name": "Cottonwood",
+      "lat": 40.3893121123643,
+      "lon": -122.281007766724,
+      "lines": ["74218"],
+      "platformIds": ["8", "98"],
+      "departureRouteIds": ["74218"]
+    },
+    {
+      "id": "gerber",
+      "schematicId": "gerber",
+      "name": "Gerber",
+      "lat": 40.0575714261408,
+      "lon": -122.152913622445,
+      "lines": ["140", "76904"],
+      "platformIds": ["47", "51", "54", "59"],
+      "departureRouteIds": ["140", "76904"]
+    },
+    {
+      "id": "53",
+      "schematicId": "harveys",
+      "name": "Harvey's Market",
+      "lat": 40.0821536941116,
+      "lon": -122.172247849594,
+      "lines": ["12874", "139", "140", "76904"],
+      "platformIds": ["53"],
+      "departureRouteIds": ["12874", "139", "140", "76904"]
+    },
+    {
+      "id": "50",
+      "schematicId": "junction-36-99",
+      "name": "Highway 36/99 Junction",
+      "lat": 40.1855542,
+      "lon": -122.1863372,
+      "lines": ["140"],
+      "platformIds": ["50"],
+      "departureRouteIds": ["140"]
+    },
+    {
+      "id": "los-molinos",
+      "schematicId": "los-molinos",
+      "name": "Los Molinos",
+      "lat": 40.03085584744104,
+      "lon": -122.1000017150014,
+      "lines": ["140", "76904"],
+      "platformIds": ["45", "63"],
+      "departureRouteIds": ["140", "76904"]
+    },
+    {
+      "id": "13",
+      "schematicId": "orland",
+      "name": "Orland",
+      "lat": 39.7487666060753,
+      "lon": -122.202654079919,
+      "lines": ["12874"],
+      "platformIds": ["13"],
+      "departureRouteIds": ["12874"]
+    },
+    {
+      "id": "97",
+      "schematicId": "airport",
+      "name": "Red Bluff Airport",
+      "lat": 40.15544165855551,
+      "lon": -122.25039376321257,
+      "lines": ["74218"],
+      "platformIds": ["97"],
+      "departureRouteIds": ["74218"]
+    },
+    {
+      "id": "60",
+      "schematicId": "red-bluff",
+      "name": "Red Bluff Bus & Ride",
+      "lat": 40.17845399,
+      "lon": -122.2346693,
+      "lines": ["12874", "139", "140", "144", "145", "74218", "76904"],
+      "platformIds": ["60"],
+      "departureRouteIds": ["12874", "1292", "139", "140", "144", "145", "74218", "76904"]
+    },
+    {
+      "id": "15",
+      "schematicId": "rolling-hills",
+      "name": "Rolling Hills Casino",
+      "lat": 39.87430536140186,
+      "lon": -122.20180229843139,
+      "lines": ["12874", "139", "143"],
+      "platformIds": ["15"],
+      "departureRouteIds": ["12874", "139", "143"]
+    },
+    {
+      "id": "spring-mountain",
+      "schematicId": "spring-mountain",
+      "name": "Spring Mountain Apartments",
+      "lat": 39.93410983,
+      "lon": -122.1976587,
+      "lines": ["139", "143"],
+      "platformIds": ["36", "95"],
+      "departureRouteIds": ["139", "143"]
+    },
+    {
+      "id": "42",
+      "schematicId": "st-elizabeth",
+      "name": "St. Elizabeth Hospital",
+      "lat": 40.14892695,
+      "lon": -122.2184074,
+      "lines": ["12874", "140", "144", "76904"],
+      "platformIds": ["42"],
+      "departureRouteIds": ["12874", "140", "144", "76904"]
+    },
+    {
+      "id": "87",
+      "schematicId": "health-center",
+      "name": "Tehama County Health Center",
+      "lat": 40.16940924,
+      "lon": -122.2546679,
+      "lines": ["144"],
+      "platformIds": ["87"],
+      "departureRouteIds": ["144"]
+    },
+    {
+      "id": "77",
+      "schematicId": "walmart-mill",
+      "name": "Walmart / Mill St",
+      "lat": 40.16269576,
+      "lon": -122.2330697,
+      "lines": ["144", "145"],
+      "platformIds": ["77"],
+      "departureRouteIds": ["144", "145"]
+    }
+  ]
+}
