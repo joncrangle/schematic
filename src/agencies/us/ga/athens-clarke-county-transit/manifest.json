@@ -89,6 +89,7 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
     "lineIds": [
       "1",
       "2",

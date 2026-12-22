@@ -3820,9 +3820,7 @@
     "lat": 40.75695,
     "lon": -73.9905
   },
-  "modes": [
-    "bus"
-  ],
+  "modes": ["bus"],
   "proximity": {
     "radiusMeters": 1500,
     "bucketMeters": 75
@@ -5044,10 +5042,5 @@
       }
     ]
   },
-  "popularSurfaceRoutes": [
-    "2601",
-    "2610",
-    "US0900",
-    "US0150"
-  ]
+  "popularSurfaceRoutes": ["2601", "2610", "US0900", "US0150"]
 }
