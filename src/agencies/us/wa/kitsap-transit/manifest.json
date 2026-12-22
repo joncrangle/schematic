@@ -1,0 +1,233 @@
+{
+  "id": "kitsap-transit",
+  "name": "Kitsap Transit",
+  "shortName": "Kitsap",
+  "serviceArea": "Kitsap County and Seattle fast ferries, Washington",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 47.545565,
+      "maxLat": 47.617739,
+      "minLon": -122.712563,
+      "maxLon": -122.604899
+    },
+    {
+      "minLat": 47.852625,
+      "maxLat": 47.856812,
+      "minLon": -122.606254,
+      "maxLon": -122.59964
+    },
+    {
+      "minLat": 47.599183,
+      "maxLat": 47.603183,
+      "minLon": -122.341923,
+      "maxLon": -122.335923
+    },
+    {
+      "minLat": 47.591496,
+      "maxLat": 47.643308,
+      "minLon": -122.85444,
+      "maxLon": -122.821285
+    },
+    {
+      "minLat": 47.415776,
+      "maxLat": 47.500984,
+      "minLon": -122.7342,
+      "maxLon": -122.703298
+    },
+    {
+      "minLat": 47.677264,
+      "maxLat": 47.755244,
+      "minLon": -122.61454,
+      "maxLon": -122.50724
+    },
+    {
+      "minLat": 47.604182,
+      "maxLat": 47.693006,
+      "minLon": -122.735594,
+      "maxLon": -122.604552
+    },
+    {
+      "minLat": 47.488697,
+      "maxLat": 47.580751,
+      "minLon": -122.587813,
+      "maxLon": -122.492953
+    },
+    {
+      "minLat": 47.595864,
+      "maxLat": 47.682265,
+      "minLon": -122.598532,
+      "maxLon": -122.49399
+    },
+    {
+      "minLat": 47.699015,
+      "maxLat": 47.801631,
+      "minLon": -122.697225,
+      "maxLon": -122.611669
+    },
+    {
+      "minLat": 47.74588,
+      "maxLat": 47.814379,
+      "minLon": -122.565375,
+      "maxLon": -122.4986
+    },
+    {
+      "minLat": 47.7925,
+      "maxLat": 47.79665,
+      "minLon": -122.4986,
+      "maxLon": -122.492485
+    },
+    {
+      "minLat": 47.409738,
+      "maxLat": 47.485448,
+      "minLon": -122.634259,
+      "maxLon": -122.542659
+    },
+    {
+      "minLat": 47.490208,
+      "maxLat": 47.551414,
+      "minLon": -122.69351,
+      "maxLon": -122.587223
+    }
+  ],
+  "focus": {
+    "lat": 47.5629,
+    "lon": -122.625
+  },
+  "cityPresets": [
+    {
+      "name": "Bremerton Transportation Center",
+      "lat": 47.562924,
+      "lon": -122.625043
+    },
+    {
+      "name": "Silverdale Transit Center",
+      "lat": 47.65543,
+      "lon": -122.67143
+    },
+    {
+      "name": "Bainbridge Island Transit Center",
+      "lat": 47.623693,
+      "lon": -122.511537
+    }
+  ],
+  "popularSurfaceRoutes": ["108", "212", "217", "266", "390", "400", "403", "500"],
+  "modes": ["bus", "ferry"],
+  "stationService": [
+    {
+      "routeType": "bus"
+    },
+    {
+      "routeType": "ferry"
+    }
+  ],
+  "attribution": {
+    "name": "Kitsap Transit, KTTracker and SimplifyTransit; static GTFS hosted by Sound Transit OneBusAway",
+    "url": "https://www.kitsaptransit.com/",
+    "license": "Schedule, live and advisory data published by Kitsap Transit. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Kitsap Transit GTFS",
+        "url": "https://gtfs.sound.obaweb.org/prod/20_gtfs.zip",
+        "cacheFileName": "kitsap-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0070C0",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "ferry",
+        "routeIds": ["400", "401", "402", "403", "404", "405", "500", "501"]
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://kttracker.com/gtfsrt/vehicles",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://kttracker.com/gtfsrt/trips",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopIdOverrides": {
+          "500035": "473"
+        },
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://api.prod.simplifytransit.com/public/alerts/kitsap-transit",
+      "parser": "simplify-transit-alerts",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["212", "228", "301", "307", "390", "400", "401", "402", "500"],
+    "routeLineMap": {
+      "403": "400",
+      "404": "401",
+      "405": "402"
+    },
+    "rules": [
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "DETOUR",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE",
+            "STOP_MOVED"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
