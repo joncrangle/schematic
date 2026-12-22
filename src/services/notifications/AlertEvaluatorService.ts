@@ -1056,13 +1056,13 @@ function stationReachFor(
     }) || doesAlertMatchSubscription(alert, stationRider, agencyId).matches;
 }
 
-/** Every listed notice, under its own ID and under each ID merged into it. */
+/** Every listed notice, under its own ID and under each ID merged or folded into it. */
 function listedAlertsById(
   alerts: readonly AgencyAlert[],
 ): ReadonlyMap<string, readonly AgencyAlert[]> {
   const listed = new Map<string, AgencyAlert[]>();
   for (const alert of alerts) {
-    for (const id of [alert.id, ...(alert.mergedAlertIds ?? [])]) {
+    for (const id of [alert.id, ...(alert.mergedAlertIds ?? []), ...(alert.copyIds ?? [])]) {
       listed.set(id, [...(listed.get(id) ?? []), alert]);
     }
   }
@@ -1102,7 +1102,8 @@ function mayRetryAtOnce(isExtraPush: boolean, result: SendPushResult): boolean {
 
 /**
  * Adds the IDs a row's notice is now also published under: merged copies, the notice
- * that absorbed it, and severe notices carrying the same incident.
+ * that absorbed it, and severe notices carrying the same incident. A notice folded from
+ * per-stop copies adds only its own ID, which stands for them all and never fills the row.
  */
 function withListedAlertIds<
   Row extends Pick<AlertDeliveryRecord, "alertId" | "incidentKey" | "mergedAlertIds">,

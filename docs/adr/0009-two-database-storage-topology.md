@@ -183,6 +183,13 @@ says that delays may remain instead of reporting normal service.
 A row records at most 32 merged IDs and drops one only after complete reads have
 lacked it for five minutes. A full list holds while any notice is ongoing.
 
+Some publishers repeat a notice about one trip for each of its stops. Copies equal
+in all but ID and stop fold into one notice before interpretation, when they name
+too few trips to ever rate severe, so no push depends on them. The notice's ID is
+a hash of what the copies share. A row sent under a copy's ID stays held while any
+copy is listed, and records only the shared ID, so dozens of copies never fill its
+list.
+
 **Concurrent writes.** One evaluation run at a time owns the ledger. Workers
 cadences and isolates overlap, so a run holds a single lease row beside the
 recipient cursors, taken by conditional update in the query that reads its

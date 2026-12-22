@@ -12,6 +12,7 @@ import type {
 import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
+import { foldTripStopCopies } from "~/domain/alerts/tripStopCopies";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
 import {
   ADVISORY_BOARD_NAMESPACE,
@@ -243,6 +244,15 @@ export function fetchAgencyAlerts(
         }),
       };
     }
+
+    // Every later stage reads each alert, and one notice can come as dozens of per-stop copies.
+    combined = {
+      ...combined,
+      alerts: foldTripStopCopies(combined.alerts, {
+        severityOf: (alert) => impactOf(alert).severity,
+        stationStopIds: new Set(options.stationIndex?.flatMap((station) => station.platformIds)),
+      }),
+    };
 
     const entityOnlyIds = new Set(
       results.flatMap((result) =>

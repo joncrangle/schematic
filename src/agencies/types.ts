@@ -2530,6 +2530,8 @@ export const GenericAlertSchema = Schema.Struct({
   partialSourceOnly: Schema.optional(Schema.Literal(true)),
   /** IDs of the notices merged into this one, which are therefore still published; Core owns it. */
   mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
+  /** Published IDs of the per-stop copies this notice's own stable ID stands for; Core owns it. */
+  copyIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
 }).check(
   Schema.makeFilter((alert) =>
     alert.endsAt === undefined || alert.endsAt >= alert.startsAt
@@ -2726,6 +2728,8 @@ export type SevereAlertCopy = Pick<
 export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
   /** Current severe copies as each reads alone, which hold all-clears; surfaces drop them. */
   readonly severeCopies?: readonly SevereAlertCopy[];
+  /** Published IDs of the per-stop copies this alert's own stable ID stands for; surfaces drop them. */
+  readonly copyIds?: readonly string[];
 };
 
 /**
