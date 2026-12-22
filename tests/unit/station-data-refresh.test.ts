@@ -300,6 +300,34 @@ describe("createStationDataRefresher", () => {
     });
   });
 
+  it("admits writes past the Free allowance only under a higher daily cap", async () => {
+    commit("applied", "20270131");
+    const estimate = { estimateWrites: () => 60_000 };
+    const usage = { dailyWrites: async () => 120_000, maxWrites: 200_000 };
+
+    expect((await prepare("2026-12-21T12:00:00Z", {}, refresherFor(estimate, usage))).status).toBe(
+      "deferred",
+    );
+    commit("applied", "20270131");
+    expect(
+      (
+        await prepare(
+          "2026-12-21T12:00:00Z",
+          {},
+          refresherFor(estimate, { ...usage, dailyCap: 1_000_000 }),
+        )
+      ).status,
+    ).toBe("apply");
+    commit("applied", "20270131");
+    expect(
+      await prepare(
+        "2026-12-21T12:00:00Z",
+        {},
+        refresherFor(estimate, { ...usage, dailyCap: 180_000 }),
+      ),
+    ).toMatchObject({ status: "deferred", reason: expect.stringContaining("remaining 50000") });
+  });
+
   const catalogOf = (agencies: Record<string, unknown>) => {
     mkdirSync(join(root, "src/generated"), { recursive: true });
     writeFileSync(join(root, STATION_DATA_CATALOG), JSON.stringify({ agencies }));

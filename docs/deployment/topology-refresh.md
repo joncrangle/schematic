@@ -206,11 +206,13 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    seed can repair it. Without D1 access the script skips these agencies rather
    than publish their alert identities ungated.
 
-   D1 allows an account 100,000 row writes a UTC day across every database.
+   Workers Free allows an account 100,000 D1 row writes a UTC day across every
+   database, and Workers Paid includes 50 million a month.
    Each run reads the writes every database has made since 00:00 UTC from the
    Cloudflare GraphQL analytics API, and logs one line: `D1 usage read: ok,
    N rows written (today UTC), budget M`. It admits writes, counted per row
-   and index entry, only while the day stays under 80,000 less a 10,000
+   and index entry, only while the day stays under `--d1-daily-cap` (80,000 by
+   default, which suits Free; the workflows pass 1,000,000 for Paid) less a 10,000
    reserve for notifications and other traffic. Manual seeds, manual
    dispatches and notification writes all count against the same day, so a
    large manual seed leaves less for the runs after it. Each admission also
@@ -219,7 +221,8 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    be read (no Account Analytics read on the token, an HTTP or GraphQL error,
    or an account-wide zero, which notifications alone rule out), the line reads
    `D1 usage read: FAILED` and the run admits at most 10,000. One run admits
-   at most 40,000; a single write above that is held back as an error, to run
+   at most `--d1-budget` (40,000 by default; the workflows pass 200,000); a
+   single write above that is held back as an error, to run
    by hand with `bun scripts/seed.ts --agency=AGENCY_ID --db=remote` once the
    feed has taken effect.
 
