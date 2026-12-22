@@ -2308,6 +2308,17 @@
       },
       "tripBuckets": 1
     },
+    "sonoma-county-transit": {
+      "sourceHash": "f188e9bf6c011f033e44e01f3ca1227c7661ef6b866898fe54a9f7d0bbcf6e54",
+      "generation": "0ea28092186137a12ffc6f2f53f143e4850cd06b62e19489e79e04b80c077318",
+      "trips": {
+        "0": {
+          "hash": "594916815578a89ea31ec5fe2a897a49aab633de3a98012e29b5d7d16a2af86a",
+          "bytes": 7889
+        }
+      },
+      "tripBuckets": 1
+    },
     "south-bend-transpo": {
       "sourceHash": "64353a288aed783a3352463b2f485358bd265b95fccd8d3fb56558d7d6a54dbc",
       "generation": "ec5d96607f69443d0b9dddc772d9a2249285ee57b9cbe8a020619be3818014e7",
