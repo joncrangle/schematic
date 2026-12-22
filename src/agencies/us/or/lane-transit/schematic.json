@@ -1,0 +1,656 @@
+{
+  "viewBoxWidth": 1150,
+  "viewBoxHeight": 820,
+  "lines": [
+    {
+      "id": "103",
+      "name": "EmX",
+      "color": "#7BC043",
+      "points": [
+        {
+          "x": 120,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 170
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Thurston",
+      "color": "#FFD200",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 1000,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Gateway",
+      "color": "#FFD200",
+      "points": [
+        {
+          "x": 450,
+          "y": 420
+        },
+        {
+          "x": 450,
+          "y": 290
+        },
+        {
+          "x": 490,
+          "y": 250
+        },
+        {
+          "x": 760,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "Donald",
+      "color": "#B20837",
+      "points": [
+        {
+          "x": 450,
+          "y": 420
+        },
+        {
+          "x": 450,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "name": "Hilyard",
+      "color": "#B20837",
+      "points": [
+        {
+          "x": 450,
+          "y": 420
+        },
+        {
+          "x": 540,
+          "y": 510
+        },
+        {
+          "x": 540,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "name": "West 18th Ave",
+      "color": "#7968AE",
+      "points": [
+        {
+          "x": 450,
+          "y": 420
+        },
+        {
+          "x": 450,
+          "y": 460
+        },
+        {
+          "x": 410,
+          "y": 500
+        },
+        {
+          "x": 200,
+          "y": 500
+        },
+        {
+          "x": 120,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "Barger/West 11th Ave",
+      "color": "#0068A0",
+      "points": [
+        {
+          "x": 450,
+          "y": 420
+        },
+        {
+          "x": 390,
+          "y": 360
+        },
+        {
+          "x": 180,
+          "y": 360
+        },
+        {
+          "x": 120,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "name": "VRC/Coburg",
+      "color": "#C0D72F",
+      "points": [
+        {
+          "x": 450,
+          "y": 420
+        },
+        {
+          "x": 450,
+          "y": 360
+        },
+        {
+          "x": 390,
+          "y": 300
+        },
+        {
+          "x": 390,
+          "y": 210
+        },
+        {
+          "x": 480,
+          "y": 120
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "eugene-station",
+      "name": "Eugene Station",
+      "x": 450,
+      "y": 420,
+      "lines": ["103", "12", "24", "28", "36", "41", "66"],
+      "label": {
+        "x": 468,
+        "y": 398,
+        "anchor": "start"
+      },
+      "terminal": true,
+      "accessible": true
+    },
+    {
+      "id": "commerce-station",
+      "name": "Commerce Station",
+      "x": 120,
+      "y": 420,
+      "lines": ["103", "36", "41"],
+      "label": {
+        "x": 98,
+        "y": 425,
+        "anchor": "end"
+      },
+      "terminal": true,
+      "accessible": true
+    },
+    {
+      "id": "agate-station",
+      "name": "Agate Station",
+      "x": 620,
+      "y": 420,
+      "lines": ["103"],
+      "label": {
+        "x": 620,
+        "y": 452,
+        "anchor": "middle"
+      },
+      "accessible": true
+    },
+    {
+      "id": "springfield-station",
+      "name": "Springfield Station",
+      "x": 760,
+      "y": 420,
+      "lines": ["103", "11"],
+      "label": {
+        "x": 760,
+        "y": 458,
+        "anchor": "middle"
+      },
+      "accessible": true,
+      "terminal": true
+    },
+    {
+      "id": "thurston",
+      "name": "Main at 58th (Thurston)",
+      "x": 1000,
+      "y": 420,
+      "lines": ["11"],
+      "label": {
+        "x": 1000,
+        "y": 390,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gateway-station",
+      "name": "Gateway Station",
+      "x": 760,
+      "y": 250,
+      "lines": ["103", "12"],
+      "label": {
+        "x": 782,
+        "y": 255,
+        "anchor": "start"
+      },
+      "terminal": true,
+      "accessible": true
+    },
+    {
+      "id": "sacred-heart-riverbend",
+      "name": "RiverBend",
+      "x": 760,
+      "y": 170,
+      "lines": ["103"],
+      "label": {
+        "x": 782,
+        "y": 175,
+        "anchor": "start"
+      },
+      "terminal": true,
+      "accessible": true
+    },
+    {
+      "id": "uo-station",
+      "name": "University of Oregon Station",
+      "x": 540,
+      "y": 550,
+      "lines": ["28"],
+      "label": {
+        "x": 562,
+        "y": 555,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "amazon",
+      "name": "W Amazon at Martin",
+      "x": 540,
+      "y": 660,
+      "lines": ["28"],
+      "label": {
+        "x": 562,
+        "y": 665,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "donald",
+      "name": "Donald at Fox Hollow",
+      "x": 450,
+      "y": 720,
+      "lines": ["24"],
+      "label": {
+        "x": 450,
+        "y": 752,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "valley-river-center",
+      "name": "Valley River Center",
+      "x": 390,
+      "y": 240,
+      "lines": ["66"],
+      "label": {
+        "x": 368,
+        "y": 245,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "green-acres",
+      "name": "Green Acres Road",
+      "x": 480,
+      "y": 120,
+      "lines": ["66"],
+      "label": {
+        "x": 502,
+        "y": 125,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "103": [
+      "commerce-station",
+      "eugene-station",
+      "agate-station",
+      "springfield-station",
+      "gateway-station",
+      "sacred-heart-riverbend"
+    ],
+    "11": ["springfield-station", "thurston"],
+    "12": ["eugene-station", "gateway-station"],
+    "24": ["eugene-station", "donald"],
+    "28": ["eugene-station", "uo-station", "amazon"],
+    "36": ["eugene-station", "commerce-station"],
+    "41": ["eugene-station", "commerce-station"],
+    "66": ["eugene-station", "valley-river-center", "green-acres"]
+  },
+  "badges": [
+    {
+      "line": "103",
+      "num": "EmX",
+      "x": 270,
+      "y": 450,
+      "color": "#7BC043",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 880,
+      "y": 388,
+      "color": "#FFD200",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 620,
+      "y": 218,
+      "color": "#FFD200",
+      "textColor": "#000000"
+    },
+    {
+      "line": "24",
+      "num": "24",
+      "x": 418,
+      "y": 620,
+      "color": "#B20837",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "28",
+      "num": "28",
+      "x": 572,
+      "y": 612,
+      "color": "#B20837",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "36",
+      "num": "36",
+      "x": 300,
+      "y": 532,
+      "color": "#7968AE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "41",
+      "num": "41",
+      "x": 270,
+      "y": 328,
+      "color": "#0068A0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "66",
+      "num": "66",
+      "x": 358,
+      "y": 290,
+      "color": "#C0D72F",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1100,
+      "minY": 60,
+      "maxY": 790
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -123.17,
+    "refLonEast": -122.928,
+    "refXWest": 120,
+    "refXEast": 1000,
+    "refLatNorth": 44.094,
+    "refLatSouth": 43.996,
+    "refYNorth": 120,
+    "refYSouth": 720
+  },
+  "stationAliases": {
+    "id:02101": "eugene-station",
+    "id:02102": "eugene-station",
+    "id:02103": "eugene-station",
+    "id:02105": "eugene-station",
+    "id:02106": "eugene-station",
+    "id:02107": "eugene-station",
+    "id:02109": "eugene-station",
+    "id:02110": "eugene-station",
+    "id:02112": "eugene-station",
+    "id:02113": "eugene-station",
+    "id:02114": "eugene-station",
+    "id:02115": "eugene-station",
+    "id:02116": "eugene-station",
+    "id:02117": "eugene-station",
+    "id:02118": "eugene-station",
+    "id:02119": "eugene-station",
+    "id:02120": "eugene-station",
+    "id:02121": "eugene-station",
+    "id:escenter": "eugene-station",
+    "id:09961": "commerce-station",
+    "id:09962": "commerce-station",
+    "id:02097": "commerce-station",
+    "id:01897": "commerce-station",
+    "id:09904": "agate-station",
+    "id:09905": "agate-station",
+    "id:02502": "springfield-station",
+    "id:02503": "springfield-station",
+    "id:02504": "springfield-station",
+    "id:02505": "springfield-station",
+    "id:02506": "springfield-station",
+    "id:02507": "springfield-station",
+    "id:ss_arr_5": "springfield-station",
+    "id:ss_arr_a": "springfield-station",
+    "id:00019": "thurston",
+    "id:01508": "gateway-station",
+    "id:01509": "gateway-station",
+    "id:09927": "gateway-station",
+    "id:09928": "gateway-station",
+    "id:09919": "sacred-heart-riverbend",
+    "id:01040": "uo-station",
+    "id:01550": "uo-station",
+    "id:01560": "uo-station",
+    "id:02156": "uo-station",
+    "id:00366": "amazon",
+    "id:00515": "donald",
+    "id:01310": "valley-river-center",
+    "id:00607": "valley-river-center",
+    "id:00575": "green-acres",
+    "id:01211": "green-acres"
+  },
+  "stationIndex": [
+    {
+      "id": "agate-station",
+      "schematicId": "agate-station",
+      "name": "Agate Station",
+      "lat": 44.0463513,
+      "lon": -123.0692733,
+      "lines": ["103"],
+      "platformIds": ["09904", "09905"],
+      "departureRouteIds": ["103"]
+    },
+    {
+      "id": "commerce-station",
+      "schematicId": "commerce-station",
+      "name": "Commerce Station",
+      "lat": 44.0479864,
+      "lon": -123.1700619,
+      "lines": ["103", "36", "41"],
+      "platformIds": ["01897", "02097", "09961", "09962"],
+      "departureRouteIds": ["103", "36", "41", "93"]
+    },
+    {
+      "id": "00515",
+      "schematicId": "donald",
+      "name": "Donald at Fox Hollow",
+      "lat": 43.995521,
+      "lon": -123.0894413,
+      "lines": ["24"],
+      "platformIds": ["00515"],
+      "departureRouteIds": ["24"]
+    },
+    {
+      "id": "eugene-station",
+      "schematicId": "eugene-station",
+      "name": "Eugene Station",
+      "lat": 44.0481136,
+      "lon": -123.0940086,
+      "lines": ["103", "12", "24", "28", "36", "41", "66"],
+      "platformIds": [
+        "02101",
+        "02102",
+        "02103",
+        "02105",
+        "02106",
+        "02107",
+        "02109",
+        "02110",
+        "02112",
+        "02113",
+        "02114",
+        "02115",
+        "02116",
+        "02117",
+        "02118",
+        "02119",
+        "02120",
+        "02121",
+        "escenter"
+      ],
+      "departureRouteIds": [
+        "01",
+        "103",
+        "12",
+        "13",
+        "24",
+        "28",
+        "33",
+        "36",
+        "40",
+        "41",
+        "51",
+        "52",
+        "55",
+        "66",
+        "67",
+        "81",
+        "82",
+        "91",
+        "92",
+        "93",
+        "95",
+        "96",
+        "98"
+      ]
+    },
+    {
+      "id": "gateway-station",
+      "schematicId": "gateway-station",
+      "name": "Gateway Station",
+      "lat": 44.0731391,
+      "lon": -123.0426852,
+      "lines": ["103", "12"],
+      "platformIds": ["01508", "01509", "09927", "09928"],
+      "departureRouteIds": ["103", "12"]
+    },
+    {
+      "id": "green-acres",
+      "schematicId": "green-acres",
+      "name": "Green Acres Road",
+      "lat": 44.0932348,
+      "lon": -123.0934734,
+      "lines": ["66"],
+      "platformIds": ["00575", "01211"],
+      "departureRouteIds": ["66", "67"]
+    },
+    {
+      "id": "00019",
+      "schematicId": "thurston",
+      "name": "Main at 58th (Thurston)",
+      "lat": 44.0458353,
+      "lon": -122.9275848,
+      "lines": ["11"],
+      "platformIds": ["00019"],
+      "departureRouteIds": ["11", "91"]
+    },
+    {
+      "id": "09919",
+      "schematicId": "sacred-heart-riverbend",
+      "name": "RiverBend",
+      "lat": 44.0805311,
+      "lon": -123.0287651,
+      "lines": ["103"],
+      "platformIds": ["09919"],
+      "departureRouteIds": ["103"]
+    },
+    {
+      "id": "springfield-station",
+      "schematicId": "springfield-station",
+      "name": "Springfield Station",
+      "lat": 44.0452502,
+      "lon": -123.0212592,
+      "lines": ["103", "11"],
+      "platformIds": ["02502", "02503", "02504", "02505", "02506", "02507", "ss_arr_5", "ss_arr_a"],
+      "departureRouteIds": ["103", "11", "17", "18", "85"]
+    },
+    {
+      "id": "uo-station",
+      "schematicId": "uo-station",
+      "name": "University of Oregon Station",
+      "lat": 44.0459156,
+      "lon": -123.0785743,
+      "lines": ["28"],
+      "platformIds": ["01040", "01550", "01560", "02156"],
+      "departureRouteIds": ["28", "79x", "81", "98"]
+    },
+    {
+      "id": "valley-river-center",
+      "schematicId": "valley-river-center",
+      "name": "Valley River Center",
+      "lat": 44.067104,
+      "lon": -123.1065073,
+      "lines": ["66"],
+      "platformIds": ["00607", "01310"],
+      "departureRouteIds": ["66", "67"]
+    },
+    {
+      "id": "00366",
+      "schematicId": "amazon",
+      "name": "W Amazon at Martin",
+      "lat": 43.9984255,
+      "lon": -123.0779836,
+      "lines": ["28"],
+      "platformIds": ["00366"],
+      "departureRouteIds": ["28"]
+    }
+  ]
+}
