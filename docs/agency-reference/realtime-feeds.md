@@ -613,7 +613,8 @@ Declare a single `kind: "swiftly"`, `format: "json"` feed whose URL is
 `https://api.goswift.ly/real-time/<agency-key>`. It owns vehicles and departures,
 so it cannot be combined with another departure source. Supplemental
 `fleet_integrations` position feeds may coexist. Use header auth for the
-vendor's `Authorization` credential and a deployment `FEED_…` secret. Never
+vendor's `Authorization` credential. Agencies on the public rider pages share
+the `FEED_SWIFTLY_PUBLIC_TOKEN` deployment secret. Never
 commit the credential or put it in a browser variable.
 
 Core reads `/info/<agency-key>/routes?verbose=true` hourly to join route IDs,
