@@ -4,40 +4,6 @@
 
 [
   {
-    "id": "benton-area-transit-corvallis-transit-9thcircle-7ea7dc563c83",
-    "endpoints": [
-      {
-        "agencyId": "benton-area-transit",
-        "stationName": "Circle Blvd & 9th St",
-        "feedStopIds": [
-          "26307"
-        ]
-      },
-      {
-        "agencyId": "corvallis-transit",
-        "stationName": "9th & Circle",
-        "stationId": "9th-st-circle-blvd"
-      }
-    ]
-  },
-  {
-    "id": "benton-area-transit-corvallis-transit-9thcircle-91792b57e312",
-    "endpoints": [
-      {
-        "agencyId": "benton-area-transit",
-        "stationName": "NW Circle Blvd & NW Janssen St",
-        "feedStopIds": [
-          "2662818"
-        ]
-      },
-      {
-        "agencyId": "corvallis-transit",
-        "stationName": "9th & Circle",
-        "stationId": "9th-st-circle-blvd"
-      }
-    ]
-  },
-  {
     "id": "benton-area-transit-corvallis-transit-9thstbuchananave",
     "endpoints": [
       {
@@ -56,32 +22,46 @@
     ]
   },
   {
-    "id": "benton-area-transit-corvallis-transit-highlandcircle",
+    "id": "benton-area-transit-corvallis-transit-circleblvd",
     "endpoints": [
       {
         "agencyId": "benton-area-transit",
-        "stationName": "Highland Dr & Spruce Ave",
+        "stationName": "Circle Blvd",
+        "stationId": "circle-blvd",
         "feedStopIds": [
-          "2619244",
-          "2619245"
+          "26307",
+          "2662818"
         ]
       },
       {
         "agencyId": "corvallis-transit",
-        "stationName": "Highland & Circle",
-        "stationId": "highland-dr-circle-blvd"
+        "stationName": "9th & Circle",
+        "stationId": "9th-st-circle-blvd",
+        "feedStopIds": [
+          "247",
+          "7",
+          "73"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "corvallis-transit": {
+        "dx": 51.65,
+        "dy": -28
+      },
+      "benton-area-transit": {
+        "dx": 49.65,
+        "dy": 0
+      }
+    }
   },
   {
-    "id": "benton-area-transit-corvallis-transit-lincoln-county-transit-philomath-connection-osu15thst",
+    "id": "benton-area-transit-corvallis-transit-lincoln-county-transit-philomath-connection-osumcnaryhall",
     "endpoints": [
       {
         "agencyId": "benton-area-transit",
-        "stationName": "Oregon State University (McNary Hall)",
-        "feedStopIds": [
-          "3204054"
-        ]
+        "stationName": "OSU McNary Hall",
+        "stationId": "osu-mcnary-hall"
       },
       {
         "agencyId": "corvallis-transit",
@@ -108,11 +88,17 @@
     "badgeOffsets": {
       "corvallis-transit": {
         "dx": 0,
-        "dy": -36
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "benton-area-transit": {
+        "dx": 0,
+        "dy": -28
       },
       "philomath-connection": {
-        "dx": -49.65,
-        "dy": 0
+        "dx": -50,
+        "dy": -36,
+        "layout": "vertical"
       }
     }
   },
@@ -167,6 +153,23 @@
     }
   },
   {
+    "id": "benton-area-transit-lincoln-county-transit-eddyvillejunction",
+    "endpoints": [
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Eddyville Junction",
+        "stationId": "eddyville-junction"
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Eddyville Junction - Flag Stop",
+        "feedStopIds": [
+          "4245230"
+        ]
+      }
+    ]
+  },
+  {
     "id": "benton-area-transit-lincoln-county-transit-newportcityhall",
     "endpoints": [
       {
@@ -200,14 +203,12 @@
     }
   },
   {
-    "id": "benton-area-transit-lincoln-county-transit-philomath-connection-philomathlibrary",
+    "id": "benton-area-transit-lincoln-county-transit-philomath-connection-philomath-66e2b8281691",
     "endpoints": [
       {
         "agencyId": "benton-area-transit",
-        "stationName": "Philomath - Applegate & 11th",
-        "feedStopIds": [
-          "26323"
-        ]
+        "stationName": "Philomath",
+        "stationId": "philomath"
       },
       {
         "agencyId": "lincoln-county-transit",
@@ -219,7 +220,44 @@
       {
         "agencyId": "philomath-connection",
         "stationName": "Philomath Library",
-        "stationId": "philomath-library"
+        "stationId": "philomath-library",
+        "feedStopIds": [
+          "432"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "benton-area-transit": {
+        "dx": -28,
+        "dy": -28
+      },
+      "philomath-connection": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "benton-area-transit-lincoln-county-transit-philomath-connection-philomath-8c084b8fd2e3",
+    "endpoints": [
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Philomath",
+        "stationId": "philomath"
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Main Street and 14th Street",
+        "feedStopIds": [
+          "2483497"
+        ]
+      },
+      {
+        "agencyId": "philomath-connection",
+        "stationName": "Main St & 14th St",
+        "feedStopIds": [
+          "428"
+        ]
       }
     ]
   },
