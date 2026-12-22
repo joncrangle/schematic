@@ -717,6 +717,23 @@
     ]
   },
   {
+    "id": "lirr-nyc-ferry-long-island-city",
+    "endpoints": [
+      {
+        "agencyId": "lirr",
+        "stationName": "Long Island City",
+        "feedStopIds": [
+          "118"
+        ]
+      },
+      {
+        "agencyId": "nyc-ferry",
+        "stationName": "Hunters Point South",
+        "stationId": "hunters-point-south"
+      }
+    ]
+  },
+  {
     "id": "lirr-path-pennwalk",
     "endpoints": [
       {
@@ -10021,6 +10038,89 @@
           "606N",
           "606S"
         ]
+      }
+    ]
+  },
+  {
+    "id": "mta-subway-nyc-ferry-beach-105-st",
+    "endpoints": [
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Beach 105 St",
+        "feedStopIds": [
+          "H14N",
+          "H14S"
+        ]
+      },
+      {
+        "agencyId": "nyc-ferry",
+        "stationName": "Rockaway",
+        "stationId": "rockaway"
+      }
+    ]
+  },
+  {
+    "id": "mta-subway-nyc-ferry-roosevelt-island",
+    "endpoints": [
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Roosevelt Island",
+        "feedStopIds": [
+          "B06N",
+          "B06S"
+        ]
+      },
+      {
+        "agencyId": "nyc-ferry",
+        "stationName": "Roosevelt Island",
+        "stationId": "roosevelt-island"
+      }
+    ]
+  },
+  {
+    "id": "mta-subway-nyc-ferry-st-george",
+    "endpoints": [
+      {
+        "agencyId": "mta-subway",
+        "stationName": "St George",
+        "stationId": "st-george",
+        "feedStopIds": [
+          "S31N",
+          "S31S"
+        ]
+      },
+      {
+        "agencyId": "nyc-ferry",
+        "stationName": "St. George",
+        "stationId": "st-george"
+      }
+    ],
+    "badgeOffsets": {
+      "nyc-ferry": {
+        "dx": 76.6,
+        "dy": 28
+      },
+      "mta-subway": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mta-subway-nyc-ferry-wall-st",
+    "endpoints": [
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Wall St",
+        "feedStopIds": [
+          "230N",
+          "230S"
+        ]
+      },
+      {
+        "agencyId": "nyc-ferry",
+        "stationName": "Wall St/Pier 11",
+        "stationId": "wall-st-pier-11"
       }
     ]
   },

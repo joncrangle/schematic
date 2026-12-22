@@ -1737,6 +1737,17 @@
       },
       "tripBuckets": 1
     },
+    "nyc-ferry": {
+      "sourceHash": "511b6b01e44d100caef296305d45fa720ad025923bc41ece916ec04d0b6a5a19",
+      "generation": "8f6df00d5bc27b119b5794d5c450b1d06f6f8d0cc19be58ce6a24130a0724235",
+      "trips": {
+        "0": {
+          "hash": "f58911fa11c0d677b6988b9d9e03412e0d9cbec61f7d484b396443cea9a62eb9",
+          "bytes": 11215
+        }
+      },
+      "tripBuckets": 1
+    },
     "oakville": {
       "sourceHash": "c2c85b74239280d8c699074f6a0ca104808ef0873b521b5226546971c35d3f15",
       "generation": "0e35b35780409da60412bb53155e88e1ee4f8c30db1d15fc7e54de6eb2e90458",
