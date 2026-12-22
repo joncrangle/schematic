@@ -2447,6 +2447,17 @@
       },
       "tripBuckets": 1
     },
+    "santa-clarita-transit": {
+      "sourceHash": "9dfc3148f77a88fbc24dc190de603616e96e3cd87400f49c709d74e761d28184",
+      "generation": "ab650337cde5ef4d41e5641304507b8ca58b64094cb4d1cc08f78829ee37df3c",
+      "trips": {
+        "0": {
+          "hash": "e5733aa15897f09b41e2b07d63903cf0fb3e4327bf55c4f28a357fdbc4f3c11d",
+          "bytes": 6971
+        }
+      },
+      "tripBuckets": 1
+    },
     "santa-cruz-metro": {
       "sourceHash": "0ccb6c99bfbda5c28f950e200ec82553834d491ca33f46eea2b6677eb9007d2f",
       "generation": "99c0a682f008d090dad7391632848a35317fca7559c8ae4889b362fb41f1a2f0",

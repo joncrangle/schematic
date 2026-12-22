@@ -1,0 +1,308 @@
+{
+  "id": "santa-clarita-transit",
+  "name": "Santa Clarita Transit",
+  "serviceArea": "Santa Clarita, California",
+  "shortName": "SC Transit",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.36,
+      "maxLat": 34.51,
+      "minLon": -118.67,
+      "maxLon": -118.38
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Santa Clarita Transit and Connexionz Ltd",
+    "url": "https://santaclaritatransit.com/",
+    "license": "Data from City of Santa Clarita Transit, published by Connexionz Ltd. No open-data licence was found in the operator or feed materials checked.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Santa Clarita Transit GTFS",
+        "url": "https://apps.santaclaritatransit.com/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "santa-clarita-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00529B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://apps.santaclaritatransit.com/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://apps.santaclaritatransit.com/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "6", "7", "12"],
+  "cityPresets": [
+    {
+      "name": "McBean Regional Transit Center",
+      "lat": 34.413992,
+      "lon": -118.562001
+    },
+    {
+      "name": "Newhall Metrolink",
+      "lat": 34.379466,
+      "lon": -118.527349
+    },
+    {
+      "name": "Santa Clarita Metrolink",
+      "lat": 34.414106,
+      "lon": -118.524634
+    },
+    {
+      "name": "Vista Canyon Transit Center",
+      "lat": 34.41353,
+      "lon": -118.433935
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "12",
+      "14",
+      "501",
+      "502",
+      "620",
+      "621",
+      "622",
+      "623",
+      "624",
+      "626",
+      "627",
+      "628",
+      "629",
+      "631",
+      "632",
+      "633",
+      "634",
+      "635",
+      "636",
+      "637",
+      "638",
+      "640",
+      "641",
+      "643",
+      "644",
+      "757",
+      "791",
+      "792",
+      "794",
+      "796",
+      "797",
+      "799"
+    ],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "(?<!\\btuesday,? december 1\\b[\\s\\S]*)\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service (today|until further notice)\\b",
+            "\\broutes? [0-9]+\\b[^.]{0,60}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|not (running|operating|in service))\\b",
+            "\\b(will not (be )?(run|running|operate|operating)|not (running|operating)) (today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 550,
+        "match": {
+          "textPatterns": [
+            "\\b(thanksgiving|christmas|new year['\u2019]?s?)\\b[^.]{0,40}\\bholiday (service )?schedules?\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 510,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "textPatterns": [
+            "\\bservice amendment for [0-9/ -]+: (saturday|sunday|holiday|weekend)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|bypass(es|ed|ing)?|(stop|road) closures?)\\b",
+            "\\b(will not|won['\u2019]t|unable to|cannot) (be able to )?(serve|service|stop)\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(closed|relocated|moved)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 440,
+        "match": {
+          "textPatterns": ["\\bdelay(s|ed)?\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://apps.santaclaritatransit.com/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "coverage": "partial"
+    },
+    {
+      "type": "rss",
+      "url": "https://santaclaritatransit.com/category/rider-alerts/feed/",
+      "expiryPolicy": "feed-presence",
+      "feedCapacity": 10,
+      "descriptionField": "content:encoded",
+      "routeIdsFromTitle": true,
+      "language": "en",
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "url": "https://apps.santaclaritatransit.com/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "1": ["Castaic/MRTC"],
+        "2": ["ValVerde/Transit Center"],
+        "3": ["Magic Mountain/Seco Canyon"],
+        "4": ["Bouquet Cyn/Newhall Metrolink"],
+        "5": ["Stevenson Ranch/Vasquez Cyn"],
+        "6": ["Stevenson Ranch/Shadow Pines"],
+        "7": ["Magic Mountain/Seco Canyon"],
+        "12": ["Whites Cyn/MRTC"],
+        "14": ["Plum Cyn/Newhall Metro"],
+        "501": ["Magic Mountain"],
+        "502": ["Commerce Center"],
+        "620": ["Saugus High"],
+        "621": ["Saugus High"],
+        "622": ["Rio Norte"],
+        "623": ["Castaic High School"],
+        "624": ["Valencia High"],
+        "626": ["La Mesa Jr High"],
+        "627": ["La Mesa Jr High"],
+        "628": ["Golden Valley High"],
+        "629": ["Golden Valley High"],
+        "631": ["Bowman High School"],
+        "632": ["Canyon High"],
+        "633": ["Saugus High"],
+        "634": ["West Ranch/Rancho Pico"],
+        "635": ["West Ranch/Rancho Pico"],
+        "636": ["West Ranch High"],
+        "637": ["Arroy Seco/Saugus"],
+        "638": ["Arroy Seco Jr High"],
+        "640": ["Arroyo Seco/Saugus"],
+        "641": ["Placerita/Hart"],
+        "643": ["Arroyo Seco Jr High"],
+        "644": ["La Mesa Jr High"],
+        "757": ["North Hollywood"],
+        "791": ["Warner Center"],
+        "792": ["Century City"],
+        "794": ["Union Station"],
+        "796": ["Warner Center"],
+        "797": ["Century City"],
+        "799": ["Los Angeles"]
+      },
+      "cloudflareMaxCrawlPages": 1,
+      "coverage": "partial"
+    }
+  ]
+}
