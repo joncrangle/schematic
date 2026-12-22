@@ -418,6 +418,20 @@ describe("a full closure stated in a notice that can't be split", () => {
     expect(alerts[0]).toEqual(snapshotAt(now, [bare], mild).alerts[0]);
   });
 
+  it("adds only the day a partial Spanish copy also gives", () => {
+    const description =
+      "There will be no bus service on December 25 and January 1. No habrá servicio de autobús el día de Navidad (25 de diciembre).";
+
+    expect(addedDays({ description })).toEqual(["2026-12-25"]);
+  });
+
+  it("adds a closed day that only the title gives", () => {
+    const title = "No Service on Christmas Day (December 25th) and New Years Day (January 1st)";
+    const description = "There will be no service on Christmas Day.";
+
+    expect(addedDays({ title, description })).toEqual(["2026-12-25", "2027-01-01"]);
+  });
+
   it("reaches only the notice's routes when it names some", () => {
     const routes = { ...board, agencyWide: undefined, routeIds: ["7"] };
 
