@@ -1,0 +1,350 @@
+{
+  "id": "ladot",
+  "name": "LADOT Transit",
+  "shortName": "LADOT",
+  "serviceArea": "Los Angeles, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.025,
+      "maxLat": 34.07,
+      "minLon": -118.275,
+      "maxLon": -118.23
+    },
+    {
+      "minLat": 33.92,
+      "maxLat": 34.17,
+      "minLon": -118.48,
+      "maxLon": -118.13
+    },
+    {
+      "minLat": 34.14,
+      "maxLat": 34.345,
+      "minLon": -118.69,
+      "maxLon": -118.36
+    },
+    {
+      "minLat": 33.7,
+      "maxLat": 33.85,
+      "minLon": -118.34,
+      "maxLon": -118.12
+    },
+    {
+      "minLat": 33.75,
+      "maxLat": 33.935,
+      "minLon": -118.46,
+      "maxLon": -118.2
+    },
+    {
+      "minLat": 34.13,
+      "maxLat": 34.19,
+      "minLon": -118.9,
+      "maxLon": -118.68
+    },
+    {
+      "minLat": 34.2,
+      "maxLat": 34.27,
+      "minLon": -118.36,
+      "maxLon": -118.2
+    }
+  ],
+  "focus": {
+    "lat": 34.0522,
+    "lon": -118.2437
+  },
+  "cityPresets": [
+    {
+      "name": "Union Station",
+      "lat": 34.0551,
+      "lon": -118.2333
+    },
+    {
+      "name": "7th St/Metro Center",
+      "lat": 34.0489,
+      "lon": -118.2587
+    },
+    {
+      "name": "City Hall",
+      "lat": 34.054,
+      "lon": -118.2415
+    },
+    {
+      "name": "USC Exposition Park",
+      "lat": 34.0183,
+      "lon": -118.2868
+    }
+  ],
+  "popularSurfaceRoutes": ["A", "B", "D", "E", "F", "142"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeShortNames": {
+    "Southeast Clockwise": "Southeast CW",
+    "Southeast Counterclockwise": "Southeast CCW",
+    "Hollywood Clockwise": "Hollywood CW",
+    "Lincoln Heights/Chinatown Clockwise": "Lincoln Hts CW",
+    "Lincoln Heights/Chinatown Counterclockwise": "Lincoln Hts CCW",
+    "Wilshire Center/Koreatown Clockwise": "Koreatown CW",
+    "Wilshire Center/Koreatown Counterclockwise": "Koreatown CCW",
+    "Crenshaw Clockwise": "Crenshaw CW",
+    "King East Clockwise": "King East CW",
+    "Leimert/Slauson Clockwise": "Leimert CW",
+    "North Hollywood Clockwise": "North Hollywood CW",
+    "North Hollywood Counterclockwise": "North Hollywood CCW",
+    "Crenshaw Counterclockwise": "Crenshaw CCW",
+    "Hollywood Counterclockwise": "Hollywood CCW",
+    "King East Counterclockwise": "King East CCW",
+    "Leimert/Slauson Counterclockwise": "Leimert CCW",
+    "Pacoima Clockwise": "Pacoima CW",
+    "Pacoima Counter-Clockwise": "Pacoima CCW",
+    "Wilmington Clockwise": "Wilmington CW",
+    "Wilmington Counterclockwise": "Wilmington CCW",
+    "Watts Clockwise": "Watts CW",
+    "Watts Counterclockwise": "Watts CCW",
+    "Vermont/Main Clockwise": "Vermont/Main CW",
+    "Vermont/Main Counterclockwise": "Vermont/Main CCW",
+    "Van Nuys/Studio City Clockwise": "Studio City CW",
+    "Van Nuys/Studio City Counterclockwise": "Studio City CCW",
+    "Panorama City/Van Nuys Clockwise": "Panorama City CW",
+    "Panorama City/Van Nuys Counterclockwise": "Panorama City CCW",
+    "Union Station/Bunker Hill Shuttle": "Bunker Hill Shuttle"
+  },
+  "attribution": {
+    "name": "LADOT Transit (City of Los Angeles Department of Transportation) and GMV Syncromatics",
+    "url": "https://www.ladottransit.com/",
+    "license": "Schedule, live and advisory data published by LADOT Transit through GMV Syncromatics. No separate open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "LADOT GTFS",
+        "url": "https://ladotbus.com/gtfs",
+        "cacheFileName": "ladot-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00447B",
+    "defaultTextColor": "#FFFFFF",
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ladotbus.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ladotbus.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "stopSequenceZero": "published",
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ladotbus.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["A", "B", "D", "E", "F"],
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "effects": ["NO_SERVICE"],
+          "textPatterns": ["\\bwill not be serving the following stops?\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "DETOUR",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE",
+            "STOP_MOVED",
+            "OTHER_EFFECT",
+            "UNKNOWN_EFFECT"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "routeLineMap": {
+      "1458": "438B",
+      "1524": "431B",
+      "1756": "Pueblo Del Rio",
+      "1757": "Southeast Clockwise",
+      "1758": "Southeast Counterclockwise",
+      "26": "431",
+      "27": "438",
+      "28": "448",
+      "29": "409",
+      "30": "422",
+      "31": "423",
+      "4278": "438B",
+      "4290": "437B",
+      "4291": "439",
+      "4443": "B",
+      "4444": "E",
+      "4445": "F",
+      "4446": "D",
+      "4447": "A",
+      "4577": "Observatory/Los Feliz",
+      "4867": "Boyle Heights",
+      "4868": "El Sereno/City Terrace",
+      "4869": "Pico Union/Echo Park",
+      "5285": "Sylmar",
+      "562": "Beachwood Canyon",
+      "563": "Fairfax",
+      "564": "Hollywood Clockwise",
+      "565": "Hollywood/Wilshire",
+      "566": "Highland Park/Eagle Rock",
+      "567": "Lincoln Heights/Chinatown Clockwise",
+      "568": "Lincoln Heights/Chinatown Counterclockwise",
+      "571": "Wilshire Center/Koreatown Clockwise",
+      "572": "Wilshire Center/Koreatown Counterclockwise",
+      "573": "Crenshaw Clockwise",
+      "574": "King East Clockwise",
+      "575": "Leimert/Slauson Clockwise",
+      "576": "Midtown",
+      "5819": "North Hollywood Clockwise",
+      "5820": "North Hollywood Counterclockwise",
+      "589": "Crenshaw Counterclockwise",
+      "603": "Hollywood Counterclockwise",
+      "604": "King East Counterclockwise",
+      "605": "Leimert/Slauson Counterclockwise",
+      "6768": "Pacoima Clockwise",
+      "6770": "Pacoima Counter-Clockwise",
+      "708": "Wilmington Clockwise",
+      "710": "Wilmington Counterclockwise",
+      "711": "San Pedro",
+      "712": "Chesterfield Square",
+      "713": "Watts Clockwise",
+      "714": "Watts Counterclockwise",
+      "715": "Vermont/Main Clockwise",
+      "716": "Vermont/Main Counterclockwise",
+      "798": "Northridge",
+      "799": "Van Nuys/Studio City Clockwise",
+      "800": "Van Nuys/Studio City Counterclockwise",
+      "801": "Panorama City/Van Nuys Clockwise",
+      "804": "Panorama City/Van Nuys Counterclockwise",
+      "856": "549",
+      "858": "437A",
+      "867": "419",
+      "868": "573",
+      "869": "574",
+      "870": "142",
+      "871": "534",
+      "900": "Union Station/Bunker Hill Shuttle"
+    },
+    "routeIdNormalization": {
+      "aliases": {
+        "1458": "438B",
+        "1524": "431B",
+        "1756": "Pueblo Del Rio",
+        "1757": "Southeast Clockwise",
+        "1758": "Southeast Counterclockwise",
+        "26": "431",
+        "27": "438",
+        "28": "448",
+        "29": "409",
+        "30": "422",
+        "31": "423",
+        "4278": "438B",
+        "4290": "437B",
+        "4291": "439",
+        "4443": "B",
+        "4444": "E",
+        "4445": "F",
+        "4446": "D",
+        "4447": "A",
+        "4577": "Observatory/Los Feliz",
+        "4867": "Boyle Heights",
+        "4868": "El Sereno/City Terrace",
+        "4869": "Pico Union/Echo Park",
+        "5285": "Sylmar",
+        "562": "Beachwood Canyon",
+        "563": "Fairfax",
+        "564": "Hollywood Clockwise",
+        "565": "Hollywood/Wilshire",
+        "566": "Highland Park/Eagle Rock",
+        "567": "Lincoln Heights/Chinatown Clockwise",
+        "568": "Lincoln Heights/Chinatown Counterclockwise",
+        "571": "Wilshire Center/Koreatown Clockwise",
+        "572": "Wilshire Center/Koreatown Counterclockwise",
+        "573": "Crenshaw Clockwise",
+        "574": "King East Clockwise",
+        "575": "Leimert/Slauson Clockwise",
+        "576": "Midtown",
+        "5819": "North Hollywood Clockwise",
+        "5820": "North Hollywood Counterclockwise",
+        "589": "Crenshaw Counterclockwise",
+        "603": "Hollywood Counterclockwise",
+        "604": "King East Counterclockwise",
+        "605": "Leimert/Slauson Counterclockwise",
+        "6768": "Pacoima Clockwise",
+        "6770": "Pacoima Counter-Clockwise",
+        "708": "Wilmington Clockwise",
+        "710": "Wilmington Counterclockwise",
+        "711": "San Pedro",
+        "712": "Chesterfield Square",
+        "713": "Watts Clockwise",
+        "714": "Watts Counterclockwise",
+        "715": "Vermont/Main Clockwise",
+        "716": "Vermont/Main Counterclockwise",
+        "798": "Northridge",
+        "799": "Van Nuys/Studio City Clockwise",
+        "800": "Van Nuys/Studio City Counterclockwise",
+        "801": "Panorama City/Van Nuys Clockwise",
+        "804": "Panorama City/Van Nuys Counterclockwise",
+        "856": "549",
+        "858": "437A",
+        "867": "419",
+        "868": "573",
+        "869": "574",
+        "870": "142",
+        "871": "534",
+        "900": "Union Station/Bunker Hill Shuttle"
+      }
+    }
+  }
+}
