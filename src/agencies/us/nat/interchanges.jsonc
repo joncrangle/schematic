@@ -1133,25 +1133,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-sanbernardino",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "San Bernardino",
-        "feedStopIds": [
-          "SNB"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "San Bernardino Depot",
-        "feedStopIds": [
-          "d66ff6ec-3e78-4d55-be80-05c303d33105"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-sandiegooldtowntransportationcenter",
     "endpoints": [
       {
@@ -1493,6 +1474,32 @@
         "dy": 28
       }
     }
+  },
+  {
+    "id": "amtrak-flixbus-us-victor-valley-transit-sanbernardino",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "San Bernardino",
+        "feedStopIds": [
+          "SNB"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Bernardino Depot",
+        "feedStopIds": [
+          "d66ff6ec-3e78-4d55-be80-05c303d33105"
+        ]
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "2nd St WB & Metrolink Way",
+        "feedStopIds": [
+          "3123490"
+        ]
+      }
+    ]
   },
   {
     "id": "amtrak-flixbus-us-vre-washington",
@@ -2583,6 +2590,39 @@
         "stationName": "Utica",
         "feedStopIds": [
           "366"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-victor-valley-transit-victorvilleamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Victorville Amtrak",
+        "feedStopIds": [
+          "VRV"
+        ]
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "VVTC - Dock 5",
+        "feedStopIds": [
+          "10066679",
+          "10776299",
+          "12148163",
+          "3116045",
+          "6573716",
+          "6573806",
+          "6573895",
+          "6574858",
+          "6574876",
+          "6578231",
+          "6617787",
+          "6617844",
+          "6618506",
+          "6620060",
+          "6785530"
         ]
       }
     ]
