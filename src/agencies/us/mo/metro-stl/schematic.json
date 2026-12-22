@@ -1,0 +1,1610 @@
+{
+  "viewBoxWidth": 3360,
+  "viewBoxHeight": 1900,
+  "lines": [
+    {
+      "id": "Red",
+      "name": "MetroLink Red Line",
+      "color": "#CC0033",
+      "points": [
+        {
+          "x": 520,
+          "y": 290
+        },
+        {
+          "x": 640,
+          "y": 290
+        },
+        {
+          "x": 720,
+          "y": 370
+        },
+        {
+          "x": 720,
+          "y": 920
+        },
+        {
+          "x": 792,
+          "y": 992
+        },
+        {
+          "x": 2620,
+          "y": 992
+        },
+        {
+          "x": 2628,
+          "y": 1000
+        },
+        {
+          "x": 2868,
+          "y": 1240
+        },
+        {
+          "x": 2990,
+          "y": 1240
+        },
+        {
+          "x": 3120,
+          "y": 1240
+        },
+        {
+          "x": 3220,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "Blue",
+      "name": "MetroLink Blue Line",
+      "color": "#333399",
+      "points": [
+        {
+          "x": 260,
+          "y": 1500
+        },
+        {
+          "x": 260,
+          "y": 1060
+        },
+        {
+          "x": 320,
+          "y": 1000
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 788,
+          "y": 1008
+        },
+        {
+          "x": 2612,
+          "y": 1008
+        },
+        {
+          "x": 2620,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "name": "70 Grand",
+      "color": "#00857C",
+      "points": [
+        {
+          "x": 1160,
+          "y": 450
+        },
+        {
+          "x": 1160,
+          "y": 1760
+        }
+      ]
+    },
+    {
+      "id": "95",
+      "name": "95 Kingshighway",
+      "color": "#8E44AD",
+      "points": [
+        {
+          "x": 1160,
+          "y": 450
+        },
+        {
+          "x": 1070,
+          "y": 450
+        },
+        {
+          "x": 920,
+          "y": 600
+        },
+        {
+          "x": 920,
+          "y": 1400
+        },
+        {
+          "x": 820,
+          "y": 1500
+        }
+      ]
+    },
+    {
+      "id": "90",
+      "name": "90 Hampton",
+      "color": "#B35C00",
+      "points": [
+        {
+          "x": 820,
+          "y": 1500
+        },
+        {
+          "x": 800,
+          "y": 1480
+        },
+        {
+          "x": 800,
+          "y": 430
+        },
+        {
+          "x": 960,
+          "y": 270
+        },
+        {
+          "x": 1200,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "id": "74",
+      "name": "74 Florissant",
+      "color": "#A0145A",
+      "points": [
+        {
+          "x": 1420,
+          "y": 1000
+        },
+        {
+          "x": 1420,
+          "y": 520
+        },
+        {
+          "x": 1100,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "11 Chippewa",
+      "color": "#2E7D32",
+      "points": [
+        {
+          "x": 1420,
+          "y": 1000
+        },
+        {
+          "x": 1420,
+          "y": 1540
+        },
+        {
+          "x": 1360,
+          "y": 1600
+        },
+        {
+          "x": 360,
+          "y": 1600
+        },
+        {
+          "x": 260,
+          "y": 1500
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Cahokia Heights",
+      "color": "#0277BD",
+      "points": [
+        {
+          "x": 2140,
+          "y": 1000
+        },
+        {
+          "x": 2140,
+          "y": 1450
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "1 Main Street - State Street",
+      "color": "#6D4C41",
+      "points": [
+        {
+          "x": 2140,
+          "y": 1000
+        },
+        {
+          "x": 2190,
+          "y": 1050
+        },
+        {
+          "x": 2570,
+          "y": 1050
+        },
+        {
+          "x": 2620,
+          "y": 1000
+        },
+        {
+          "x": 2620,
+          "y": 1100
+        },
+        {
+          "x": 2760,
+          "y": 1240
+        },
+        {
+          "x": 2860,
+          "y": 1240
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "lambert-t1",
+      "name": "Lambert Airport Terminal 1",
+      "x": 520,
+      "y": 290,
+      "lines": ["Red"],
+      "label": {
+        "x": 520,
+        "y": 255,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lambert-t2",
+      "name": "Lambert Airport Terminal 2",
+      "x": 640,
+      "y": 290,
+      "lines": ["Red"],
+      "label": {
+        "x": 650,
+        "y": 330,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-hanley",
+      "name": "North Hanley",
+      "x": 720,
+      "y": 370,
+      "lines": ["Red"],
+      "label": {
+        "x": 748,
+        "y": 375,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "umsl-north",
+      "name": "UMSL North",
+      "x": 720,
+      "y": 480,
+      "lines": ["Red"],
+      "label": {
+        "x": 692,
+        "y": 485,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "umsl-south",
+      "name": "UMSL South",
+      "x": 720,
+      "y": 590,
+      "lines": ["Red"],
+      "label": {
+        "x": 692,
+        "y": 595,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rock-road",
+      "name": "Rock Road",
+      "x": 720,
+      "y": 700,
+      "lines": ["Red"],
+      "label": {
+        "x": 692,
+        "y": 705,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wellston",
+      "name": "Wellston",
+      "x": 720,
+      "y": 810,
+      "lines": ["Red"],
+      "label": {
+        "x": 692,
+        "y": 815,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "delmar-loop",
+      "name": "Delmar Loop",
+      "x": 720,
+      "y": 920,
+      "lines": ["Red"],
+      "label": {
+        "x": 692,
+        "y": 925,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "skinker",
+      "name": "Skinker",
+      "x": 680,
+      "y": 1000,
+      "lines": ["Blue"],
+      "label": {
+        "x": 680,
+        "y": 1040,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "big-bend",
+      "name": "University City-Big Bend",
+      "x": 560,
+      "y": 1000,
+      "lines": ["Blue"],
+      "label": {
+        "x": 566,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "forsyth",
+      "name": "Forsyth",
+      "x": 440,
+      "y": 1000,
+      "lines": ["Blue"],
+      "label": {
+        "x": 446,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "clayton",
+      "name": "Clayton",
+      "x": 320,
+      "y": 1000,
+      "lines": ["Blue"],
+      "label": {
+        "x": 326,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "richmond-heights",
+      "name": "Richmond Heights",
+      "x": 260,
+      "y": 1070,
+      "lines": ["Blue"],
+      "label": {
+        "x": 232,
+        "y": 1075,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brentwood",
+      "name": "Brentwood I-64",
+      "x": 260,
+      "y": 1170,
+      "lines": ["Blue"],
+      "label": {
+        "x": 232,
+        "y": 1175,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "maplewood",
+      "name": "Maplewood-Manchester",
+      "x": 260,
+      "y": 1280,
+      "lines": ["Blue"],
+      "label": {
+        "x": 232,
+        "y": 1285,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sunnen",
+      "name": "Sunnen",
+      "x": 260,
+      "y": 1390,
+      "lines": ["Blue"],
+      "label": {
+        "x": 232,
+        "y": 1395,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "shrewsbury",
+      "name": "Shrewsbury-Lansdowne I-44",
+      "x": 260,
+      "y": 1500,
+      "lines": ["Blue", "11"],
+      "label": {
+        "x": 232,
+        "y": 1505,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "forest-park",
+      "name": "Forest Park-DeBaliviere",
+      "x": 800,
+      "y": 1000,
+      "lines": ["Red", "Blue", "90"],
+      "label": {
+        "x": 792,
+        "y": 1040,
+        "anchor": "end",
+        "rot": -45
+      }
+    },
+    {
+      "id": "central-west-end",
+      "name": "Central West End",
+      "x": 920,
+      "y": 1000,
+      "lines": ["Red", "Blue", "95"],
+      "label": {
+        "x": 926,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "cortex",
+      "name": "Cortex",
+      "x": 1040,
+      "y": 1000,
+      "lines": ["Red", "Blue"],
+      "label": {
+        "x": 1046,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "grand",
+      "name": "Grand",
+      "x": 1160,
+      "y": 1000,
+      "lines": ["Red", "Blue", "70"],
+      "label": {
+        "x": 1166,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 1290,
+      "y": 1000,
+      "lines": ["Red", "Blue"],
+      "label": {
+        "x": 1296,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "civic-center",
+      "name": "Civic Center",
+      "x": 1420,
+      "y": 1000,
+      "lines": ["Red", "Blue", "74", "11"],
+      "label": {
+        "x": 1448,
+        "y": 960,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "stadium",
+      "name": "Stadium",
+      "x": 1540,
+      "y": 1000,
+      "lines": ["Red", "Blue"],
+      "label": {
+        "x": 1546,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "8th-pine",
+      "name": "8th & Pine",
+      "x": 1660,
+      "y": 1000,
+      "lines": ["Red", "Blue"],
+      "label": {
+        "x": 1666,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "convention-center",
+      "name": "Convention Center",
+      "x": 1780,
+      "y": 1000,
+      "lines": ["Red", "Blue"],
+      "label": {
+        "x": 1786,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "lacledes-landing",
+      "name": "Laclede's Landing",
+      "x": 1900,
+      "y": 1000,
+      "lines": ["Red", "Blue"],
+      "label": {
+        "x": 1906,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "east-riverfront",
+      "name": "East Riverfront",
+      "x": 2020,
+      "y": 1000,
+      "lines": ["Red", "Blue"],
+      "label": {
+        "x": 2026,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "5th-missouri",
+      "name": "5th & Missouri",
+      "x": 2140,
+      "y": 1000,
+      "lines": ["Red", "Blue", "2", "1"],
+      "label": {
+        "x": 2146,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "emerson-park",
+      "name": "Emerson Park",
+      "x": 2260,
+      "y": 1000,
+      "lines": ["Red", "Blue"],
+      "label": {
+        "x": 2266,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "jjk-center",
+      "name": "JJK Center",
+      "x": 2380,
+      "y": 1000,
+      "lines": ["Red", "Blue"],
+      "label": {
+        "x": 2386,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "washington-park",
+      "name": "Washington Park",
+      "x": 2500,
+      "y": 1000,
+      "lines": ["Red", "Blue"],
+      "label": {
+        "x": 2506,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      }
+    },
+    {
+      "id": "fairview-heights",
+      "name": "Fairview Heights",
+      "x": 2620,
+      "y": 1000,
+      "lines": ["Red", "Blue", "1"],
+      "label": {
+        "x": 2626,
+        "y": 970,
+        "anchor": "start",
+        "rot": -45
+      },
+      "terminal": true
+    },
+    {
+      "id": "memorial-hospital",
+      "name": "Memorial Hospital",
+      "x": 2700,
+      "y": 1072,
+      "lines": ["Red"],
+      "label": {
+        "x": 2728,
+        "y": 1077,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "swansea",
+      "name": "Swansea",
+      "x": 2780,
+      "y": 1152,
+      "lines": ["Red"],
+      "label": {
+        "x": 2808,
+        "y": 1157,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "belleville",
+      "name": "Belleville",
+      "x": 2868,
+      "y": 1240,
+      "lines": ["Red", "1"],
+      "label": {
+        "x": 2868,
+        "y": 1280,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "college",
+      "name": "College",
+      "x": 2990,
+      "y": 1240,
+      "lines": ["Red"],
+      "label": {
+        "x": 2990,
+        "y": 1210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shiloh-scott",
+      "name": "Shiloh-Scott",
+      "x": 3120,
+      "y": 1240,
+      "lines": ["Red"],
+      "label": {
+        "x": 3110,
+        "y": 1280,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mid-america",
+      "name": "MidAmerica Airport",
+      "x": 3220,
+      "y": 1140,
+      "lines": ["Red"],
+      "label": {
+        "x": 3220,
+        "y": 1110,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-broadway",
+      "name": "North Broadway Transit Center",
+      "x": 1160,
+      "y": 450,
+      "lines": ["70", "95"],
+      "label": {
+        "x": 1150,
+        "y": 418,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "loughborough-commons",
+      "name": "Loughborough Commons",
+      "x": 1160,
+      "y": 1760,
+      "lines": ["70"],
+      "label": {
+        "x": 1188,
+        "y": 1765,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gravois-hampton",
+      "name": "Gravois-Hampton Transit Center",
+      "x": 820,
+      "y": 1500,
+      "lines": ["95", "90"],
+      "label": {
+        "x": 820,
+        "y": 1545,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "riverview",
+      "name": "Riverview Transit Center",
+      "x": 1200,
+      "y": 270,
+      "lines": ["90"],
+      "label": {
+        "x": 1228,
+        "y": 275,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-county",
+      "name": "North County Transit Center",
+      "x": 1100,
+      "y": 200,
+      "lines": ["74"],
+      "label": {
+        "x": 1072,
+        "y": 205,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cahokia-heights",
+      "name": "Paris & Camp Jackson",
+      "x": 2140,
+      "y": 1450,
+      "lines": ["2"],
+      "label": {
+        "x": 2168,
+        "y": 1455,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["5th-missouri", "fairview-heights", "belleville"],
+    "2": ["5th-missouri", "cahokia-heights"],
+    "11": ["civic-center", "shrewsbury"],
+    "70": ["north-broadway", "grand", "loughborough-commons"],
+    "74": ["civic-center", "north-county"],
+    "90": ["gravois-hampton", "forest-park", "riverview"],
+    "95": ["north-broadway", "central-west-end", "gravois-hampton"],
+    "Red": [
+      "lambert-t1",
+      "lambert-t2",
+      "north-hanley",
+      "umsl-north",
+      "umsl-south",
+      "rock-road",
+      "wellston",
+      "delmar-loop",
+      "forest-park",
+      "central-west-end",
+      "cortex",
+      "grand",
+      "union-station",
+      "civic-center",
+      "stadium",
+      "8th-pine",
+      "convention-center",
+      "lacledes-landing",
+      "east-riverfront",
+      "5th-missouri",
+      "emerson-park",
+      "jjk-center",
+      "washington-park",
+      "fairview-heights",
+      "memorial-hospital",
+      "swansea",
+      "belleville",
+      "college",
+      "shiloh-scott",
+      "mid-america"
+    ],
+    "Blue": [
+      "shrewsbury",
+      "sunnen",
+      "maplewood",
+      "brentwood",
+      "richmond-heights",
+      "clayton",
+      "forsyth",
+      "big-bend",
+      "skinker",
+      "forest-park",
+      "central-west-end",
+      "cortex",
+      "grand",
+      "union-station",
+      "civic-center",
+      "stadium",
+      "8th-pine",
+      "convention-center",
+      "lacledes-landing",
+      "east-riverfront",
+      "5th-missouri",
+      "emerson-park",
+      "jjk-center",
+      "washington-park",
+      "fairview-heights"
+    ]
+  },
+  "stationAliases": {
+    "id:10634": "lambert-t1",
+    "id:10633": "lambert-t2",
+    "id:10632": "north-hanley",
+    "id:13330": "north-hanley",
+    "id:16063": "north-hanley",
+    "id:10631": "umsl-north",
+    "id:10630": "umsl-south",
+    "id:9157": "umsl-south",
+    "id:10629": "rock-road",
+    "id:7424": "rock-road",
+    "id:10628": "wellston",
+    "id:2424": "wellston",
+    "id:2495": "wellston",
+    "id:10627": "delmar-loop",
+    "id:2030": "delmar-loop",
+    "id:2097": "delmar-loop",
+    "id:14761": "skinker",
+    "id:14760": "big-bend",
+    "id:14759": "forsyth",
+    "id:14758": "clayton",
+    "id:14403": "clayton",
+    "id:14425": "clayton",
+    "id:14757": "richmond-heights",
+    "id:14756": "brentwood",
+    "id:14779": "brentwood",
+    "id:14755": "maplewood",
+    "id:4969": "maplewood",
+    "id:14754": "sunnen",
+    "id:14753": "shrewsbury",
+    "id:14769": "shrewsbury",
+    "id:16303": "shrewsbury",
+    "id:10626": "forest-park",
+    "id:1443": "forest-park",
+    "id:1460": "forest-park",
+    "id:10625": "central-west-end",
+    "id:14792": "central-west-end",
+    "id:16089": "central-west-end",
+    "id:16149": "cortex",
+    "id:10624": "grand",
+    "id:4074": "grand",
+    "id:4135": "grand",
+    "id:10623": "union-station",
+    "id:10622": "civic-center",
+    "id:14496": "civic-center",
+    "id:7653": "civic-center",
+    "id:7852": "civic-center",
+    "id:15707": "civic-center",
+    "id:249": "civic-center",
+    "id:13662": "stadium",
+    "id:10620": "8th-pine",
+    "id:10619": "convention-center",
+    "id:10618": "lacledes-landing",
+    "id:10617": "east-riverfront",
+    "id:10616": "5th-missouri",
+    "id:14330": "5th-missouri",
+    "id:10599": "emerson-park",
+    "id:12702": "emerson-park",
+    "id:10600": "jjk-center",
+    "id:14280": "jjk-center",
+    "id:10601": "washington-park",
+    "id:14125": "washington-park",
+    "id:10602": "fairview-heights",
+    "id:14124": "fairview-heights",
+    "id:10603": "memorial-hospital",
+    "id:11427": "memorial-hospital",
+    "id:10604": "swansea",
+    "id:11626": "swansea",
+    "id:10605": "belleville",
+    "id:11102": "belleville",
+    "id:11103": "college",
+    "id:10606": "college",
+    "id:14274": "shiloh-scott",
+    "id:14272": "shiloh-scott",
+    "id:16488": "mid-america",
+    "id:13487": "north-broadway",
+    "id:6412": "north-broadway",
+    "id:6625": "north-broadway",
+    "id:15824": "loughborough-commons",
+    "id:768": "gravois-hampton",
+    "id:16090": "riverview",
+    "id:6649": "riverview",
+    "id:16146": "north-county",
+    "id:16251": "north-county",
+    "id:16425": "cahokia-heights"
+  },
+  "badges": [
+    {
+      "line": "Red",
+      "num": "Red",
+      "x": 754,
+      "y": 620,
+      "color": "#CC0033",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Blue",
+      "num": "Blue",
+      "x": 294,
+      "y": 1225,
+      "color": "#333399",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "70",
+      "num": "70",
+      "x": 1194,
+      "y": 1300,
+      "color": "#00857C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "95",
+      "num": "95",
+      "x": 954,
+      "y": 1200,
+      "color": "#8E44AD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "90",
+      "num": "90",
+      "x": 766,
+      "y": 700,
+      "color": "#B35C00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "74",
+      "num": "74",
+      "x": 1454,
+      "y": 650,
+      "color": "#A0145A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 700,
+      "y": 1634,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 2174,
+      "y": 1250,
+      "color": "#0277BD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 2400,
+      "y": 1084,
+      "color": "#6D4C41",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 3360,
+      "minY": 100,
+      "maxY": 1840
+    },
+    "minZoom": 0.25,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -90.3646,
+    "refLonEast": -89.8792,
+    "refXWest": 260,
+    "refXEast": 3120,
+    "refLatNorth": 38.7688,
+    "refLatSouth": 38.5214,
+    "refYNorth": 250,
+    "refYSouth": 1700
+  },
+  "stationIndex": [
+    {
+      "id": "5th-missouri",
+      "schematicId": "5th-missouri",
+      "name": "5th & Missouri",
+      "lat": 38.625061,
+      "lon": -90.159381,
+      "lines": ["1", "2", "Blue", "Red"],
+      "platformIds": ["10616", "14330"],
+      "departureRouteIds": [
+        "19986",
+        "19987",
+        "19988",
+        "19989",
+        "19990",
+        "20008B",
+        "20008R",
+        "20010B",
+        "20010R"
+      ]
+    },
+    {
+      "id": "10620",
+      "schematicId": "8th-pine",
+      "name": "8th & Pine",
+      "lat": 38.627908,
+      "lon": -90.192705,
+      "lines": ["Blue", "Red"],
+      "platformIds": ["10620"],
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+    },
+    {
+      "id": "belleville",
+      "schematicId": "belleville",
+      "name": "Belleville",
+      "lat": 38.521832,
+      "lon": -89.974356,
+      "lines": ["1", "Red"],
+      "platformIds": ["10605", "11102"],
+      "departureRouteIds": ["19986", "19997", "19998", "19999", "20008R", "20010R"]
+    },
+    {
+      "id": "brentwood",
+      "schematicId": "brentwood",
+      "name": "Brentwood I-64",
+      "lat": 38.628338,
+      "lon": -90.338108,
+      "lines": ["Blue"],
+      "platformIds": ["14756", "14779"],
+      "departureRouteIds": ["19944", "19956", "20008B", "20010B"]
+    },
+    {
+      "id": "central-west-end",
+      "schematicId": "central-west-end",
+      "name": "Central West End",
+      "lat": 38.635829,
+      "lon": -90.26194,
+      "lines": ["95", "Blue", "Red"],
+      "platformIds": ["10625", "14792", "16089"],
+      "departureRouteIds": [
+        "19943",
+        "19946",
+        "19948",
+        "19950",
+        "19952",
+        "19963",
+        "19968",
+        "19982",
+        "20008B",
+        "20008R",
+        "20010B",
+        "20010R"
+      ]
+    },
+    {
+      "id": "civic-center",
+      "schematicId": "civic-center",
+      "name": "Civic Center",
+      "lat": 38.625015,
+      "lon": -90.20307,
+      "lines": ["11", "74", "Blue", "Red"],
+      "platformIds": ["10622", "14496", "15707", "249", "7653", "7852"],
+      "departureRouteIds": [
+        "19945",
+        "19948",
+        "19949",
+        "19953",
+        "19955",
+        "19956",
+        "19957",
+        "19961",
+        "19962",
+        "19973",
+        "19974",
+        "19981",
+        "19983",
+        "20008B",
+        "20008R",
+        "20010B",
+        "20010R"
+      ]
+    },
+    {
+      "id": "clayton",
+      "schematicId": "clayton",
+      "name": "Clayton",
+      "lat": 38.646068,
+      "lon": -90.339744,
+      "lines": ["Blue"],
+      "platformIds": ["14403", "14425", "14758"],
+      "departureRouteIds": ["19958", "19967", "19978", "19983", "20008B", "20010B"]
+    },
+    {
+      "id": "college",
+      "schematicId": "college",
+      "name": "College",
+      "lat": 38.516439,
+      "lon": -89.91984,
+      "lines": ["Red"],
+      "platformIds": ["10606", "11103"],
+      "departureRouteIds": ["19999", "20008R", "20010R"]
+    },
+    {
+      "id": "10619",
+      "schematicId": "convention-center",
+      "name": "Convention Center",
+      "lat": 38.63022,
+      "lon": -90.189403,
+      "lines": ["Blue", "Red"],
+      "platformIds": ["10619"],
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+    },
+    {
+      "id": "16149",
+      "schematicId": "cortex",
+      "name": "Cortex",
+      "lat": 38.633606,
+      "lon": -90.251197,
+      "lines": ["Blue", "Red"],
+      "platformIds": ["16149"],
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+    },
+    {
+      "id": "delmar-loop",
+      "schematicId": "delmar-loop",
+      "name": "Delmar Loop",
+      "lat": 38.655725,
+      "lon": -90.294591,
+      "lines": ["Red"],
+      "platformIds": ["10627", "2030", "2097"],
+      "departureRouteIds": ["19951", "19980", "19983", "20008R", "20010R"]
+    },
+    {
+      "id": "10617",
+      "schematicId": "east-riverfront",
+      "name": "East Riverfront",
+      "lat": 38.628508,
+      "lon": -90.174753,
+      "lines": ["Blue", "Red"],
+      "platformIds": ["10617"],
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+    },
+    {
+      "id": "emerson-park",
+      "schematicId": "emerson-park",
+      "name": "Emerson Park",
+      "lat": 38.629106,
+      "lon": -90.137228,
+      "lines": ["Blue", "Red"],
+      "platformIds": ["10599", "12702"],
+      "departureRouteIds": ["19991", "19992", "19993", "20008B", "20008R", "20010B", "20010R"]
+    },
+    {
+      "id": "fairview-heights",
+      "schematicId": "fairview-heights",
+      "name": "Fairview Heights",
+      "lat": 38.593808,
+      "lon": -90.047942,
+      "lines": ["1", "Blue", "Red"],
+      "platformIds": ["10602", "14124"],
+      "departureRouteIds": [
+        "19986",
+        "19991",
+        "19994",
+        "19995",
+        "20006",
+        "20008B",
+        "20008R",
+        "20010R"
+      ]
+    },
+    {
+      "id": "forest-park",
+      "schematicId": "forest-park",
+      "name": "Forest Park-DeBaliviere",
+      "lat": 38.647778,
+      "lon": -90.284648,
+      "lines": ["90", "Blue", "Red"],
+      "platformIds": ["10626", "1443", "1460"],
+      "departureRouteIds": ["19979", "20008B", "20008R", "20010B", "20010R"]
+    },
+    {
+      "id": "14759",
+      "schematicId": "forsyth",
+      "name": "Forsyth",
+      "lat": 38.648927,
+      "lon": -90.32814,
+      "lines": ["Blue"],
+      "platformIds": ["14759"],
+      "departureRouteIds": ["20008B", "20010B"]
+    },
+    {
+      "id": "grand",
+      "schematicId": "grand",
+      "name": "Grand",
+      "lat": 38.629508,
+      "lon": -90.235463,
+      "lines": ["70", "Blue", "Red"],
+      "platformIds": ["10624", "4074", "4135"],
+      "departureRouteIds": ["19972", "20008B", "20008R", "20010B", "20010R"]
+    },
+    {
+      "id": "768",
+      "schematicId": "gravois-hampton",
+      "name": "Gravois-Hampton Transit Center",
+      "lat": 38.564759,
+      "lon": -90.293892,
+      "lines": ["90", "95"],
+      "platformIds": ["768"],
+      "departureRouteIds": ["19948", "19979", "19982"]
+    },
+    {
+      "id": "jjk-center",
+      "schematicId": "jjk-center",
+      "name": "JJK Center",
+      "lat": 38.623244,
+      "lon": -90.124409,
+      "lines": ["Blue", "Red"],
+      "platformIds": ["10600", "14280"],
+      "departureRouteIds": ["19991", "19993", "20008B", "20008R", "20010B", "20010R"]
+    },
+    {
+      "id": "10618",
+      "schematicId": "lacledes-landing",
+      "name": "Laclede's Landing",
+      "lat": 38.629457,
+      "lon": -90.183643,
+      "lines": ["Blue", "Red"],
+      "platformIds": ["10618"],
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+    },
+    {
+      "id": "10634",
+      "schematicId": "lambert-t1",
+      "name": "Lambert Airport Terminal 1",
+      "lat": 38.741219,
+      "lon": -90.3646,
+      "lines": ["Red"],
+      "platformIds": ["10634"],
+      "departureRouteIds": ["20008R", "20010R"]
+    },
+    {
+      "id": "10633",
+      "schematicId": "lambert-t2",
+      "name": "Lambert Airport Terminal 2",
+      "lat": 38.73617,
+      "lon": -90.356027,
+      "lines": ["Red"],
+      "platformIds": ["10633"],
+      "departureRouteIds": ["20008R", "20010R"]
+    },
+    {
+      "id": "15824",
+      "schematicId": "loughborough-commons",
+      "name": "Loughborough Commons",
+      "lat": 38.557313,
+      "lon": -90.262379,
+      "lines": ["70"],
+      "platformIds": ["15824"],
+      "departureRouteIds": ["19972"]
+    },
+    {
+      "id": "maplewood",
+      "schematicId": "maplewood",
+      "name": "Maplewood-Manchester",
+      "lat": 38.613672,
+      "lon": -90.331134,
+      "lines": ["Blue"],
+      "platformIds": ["14755", "4969"],
+      "departureRouteIds": ["19966", "20008B", "20010B"]
+    },
+    {
+      "id": "memorial-hospital",
+      "schematicId": "memorial-hospital",
+      "name": "Memorial Hospital",
+      "lat": 38.557573,
+      "lon": -90.015361,
+      "lines": ["Red"],
+      "platformIds": ["10603", "11427"],
+      "departureRouteIds": ["19996", "20008R", "20010R"]
+    },
+    {
+      "id": "16488",
+      "schematicId": "mid-america",
+      "name": "MidAmerica Airport",
+      "lat": 38.54872,
+      "lon": -89.812139,
+      "lines": ["Red"],
+      "platformIds": ["16488"],
+      "departureRouteIds": ["20008R", "20010R"]
+    },
+    {
+      "id": "north-broadway",
+      "schematicId": "north-broadway",
+      "name": "North Broadway Transit Center",
+      "lat": 38.686096,
+      "lon": -90.220537,
+      "lines": ["70", "95"],
+      "platformIds": ["13487", "6412", "6625"],
+      "departureRouteIds": ["19961", "19972", "19982"]
+    },
+    {
+      "id": "north-county",
+      "schematicId": "north-county",
+      "name": "North County Transit Center",
+      "lat": 38.76987,
+      "lon": -90.274517,
+      "lines": ["74"],
+      "platformIds": ["16146", "16251"],
+      "departureRouteIds": ["19961", "19969", "19974", "19976", "19977", "19978"]
+    },
+    {
+      "id": "north-hanley",
+      "schematicId": "north-hanley",
+      "name": "North Hanley",
+      "lat": 38.719956,
+      "lon": -90.315211,
+      "lines": ["Red"],
+      "platformIds": ["10632", "13330", "16063"],
+      "departureRouteIds": [
+        "19945",
+        "19959",
+        "19964",
+        "19970",
+        "19975",
+        "19976",
+        "19978",
+        "19984",
+        "19985",
+        "20005",
+        "20008R",
+        "20010R"
+      ]
+    },
+    {
+      "id": "16425",
+      "schematicId": "cahokia-heights",
+      "name": "Paris & Camp Jackson",
+      "lat": 38.554668,
+      "lon": -90.166581,
+      "lines": ["2"],
+      "platformIds": ["16425"],
+      "departureRouteIds": ["19987"]
+    },
+    {
+      "id": "14757",
+      "schematicId": "richmond-heights",
+      "name": "Richmond Heights",
+      "lat": 38.635142,
+      "lon": -90.342339,
+      "lines": ["Blue"],
+      "platformIds": ["14757"],
+      "departureRouteIds": ["20008B", "20010B"]
+    },
+    {
+      "id": "riverview",
+      "schematicId": "riverview",
+      "name": "Riverview Transit Center",
+      "lat": 38.727169,
+      "lon": -90.223987,
+      "lines": ["90"],
+      "platformIds": ["16090", "6649"],
+      "departureRouteIds": [
+        "19951",
+        "19961",
+        "19962",
+        "19969",
+        "19970",
+        "19971",
+        "19977",
+        "19979",
+        "20005"
+      ]
+    },
+    {
+      "id": "rock-road",
+      "schematicId": "rock-road",
+      "name": "Rock Road",
+      "lat": 38.68524,
+      "lon": -90.301433,
+      "lines": ["Red"],
+      "platformIds": ["10629", "7424"],
+      "departureRouteIds": ["19944", "19953", "19957", "19960", "19971", "20008R", "20010R"]
+    },
+    {
+      "id": "shiloh-scott",
+      "schematicId": "shiloh-scott",
+      "name": "Shiloh-Scott",
+      "lat": 38.539473,
+      "lon": -89.879645,
+      "lines": ["Red"],
+      "platformIds": ["14272", "14274"],
+      "departureRouteIds": ["19994", "20008R", "20010R"]
+    },
+    {
+      "id": "shrewsbury",
+      "schematicId": "shrewsbury",
+      "name": "Shrewsbury-Lansdowne I-44",
+      "lat": 38.592869,
+      "lon": -90.319436,
+      "lines": ["11", "Blue"],
+      "platformIds": ["14753", "14769", "16303"],
+      "departureRouteIds": [
+        "19947",
+        "19949",
+        "19951",
+        "19954",
+        "19955",
+        "19965",
+        "20008B",
+        "20010B"
+      ]
+    },
+    {
+      "id": "14761",
+      "schematicId": "skinker",
+      "name": "Skinker",
+      "lat": 38.649364,
+      "lon": -90.300813,
+      "lines": ["Blue"],
+      "platformIds": ["14761"],
+      "departureRouteIds": ["20008B", "20010B"]
+    },
+    {
+      "id": "13662",
+      "schematicId": "stadium",
+      "name": "Stadium",
+      "lat": 38.623407,
+      "lon": -90.194543,
+      "lines": ["Blue", "Red"],
+      "platformIds": ["13662"],
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+    },
+    {
+      "id": "14754",
+      "schematicId": "sunnen",
+      "name": "Sunnen",
+      "lat": 38.607175,
+      "lon": -90.330289,
+      "lines": ["Blue"],
+      "platformIds": ["14754"],
+      "departureRouteIds": ["20008B", "20010B"]
+    },
+    {
+      "id": "swansea",
+      "schematicId": "swansea",
+      "name": "Swansea",
+      "lat": 38.536267,
+      "lon": -89.987482,
+      "lines": ["Red"],
+      "platformIds": ["10604", "11626"],
+      "departureRouteIds": ["19998", "20008R", "20010R"]
+    },
+    {
+      "id": "10631",
+      "schematicId": "umsl-north",
+      "name": "UMSL North",
+      "lat": 38.712851,
+      "lon": -90.306125,
+      "lines": ["Red"],
+      "platformIds": ["10631"],
+      "departureRouteIds": ["20008R", "20010R"]
+    },
+    {
+      "id": "umsl-south",
+      "schematicId": "umsl-south",
+      "name": "UMSL South",
+      "lat": 38.705257,
+      "lon": -90.305145,
+      "lines": ["Red"],
+      "platformIds": ["10630", "9157"],
+      "departureRouteIds": ["19945", "20008R", "20010R"]
+    },
+    {
+      "id": "10623",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 38.626593,
+      "lon": -90.206555,
+      "lines": ["Blue", "Red"],
+      "platformIds": ["10623"],
+      "departureRouteIds": ["20008B", "20008R", "20010B", "20010R"]
+    },
+    {
+      "id": "14760",
+      "schematicId": "big-bend",
+      "name": "University City-Big Bend",
+      "lat": 38.651605,
+      "lon": -90.314946,
+      "lines": ["Blue"],
+      "platformIds": ["14760"],
+      "departureRouteIds": ["20008B", "20010B"]
+    },
+    {
+      "id": "washington-park",
+      "schematicId": "washington-park",
+      "name": "Washington Park",
+      "lat": 38.613744,
+      "lon": -90.095287,
+      "lines": ["Blue", "Red"],
+      "platformIds": ["10601", "14125"],
+      "departureRouteIds": ["19991", "19993", "20008B", "20008R", "20010R"]
+    },
+    {
+      "id": "wellston",
+      "schematicId": "wellston",
+      "name": "Wellston",
+      "lat": 38.66889,
+      "lon": -90.29841,
+      "lines": ["Red"],
+      "platformIds": ["10628", "2424", "2495"],
+      "departureRouteIds": ["19981", "20008R", "20010R"]
+    }
+  ]
+}
