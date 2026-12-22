@@ -1,6 +1,47 @@
 {
   "hubs": [
     {
+      "id": "redding-area-bus-authority-tehama-trax-andersonwalmart",
+      "endpoints": [
+        {
+          "agencyId": "redding-area-bus-authority",
+          "stationId": "anderson-walmart",
+          "stationName": "Anderson Walmart"
+        },
+        {
+          "agencyId": "tehama-trax",
+          "stationId": "anderson-walmart",
+          "stationName": "Anderson Walmart"
+        }
+      ]
+    },
+    {
+      "id": "redding-area-bus-authority-tehama-trax-orland",
+      "endpoints": [
+        {
+          "agencyId": "redding-area-bus-authority",
+          "stationId": "orland",
+          "stationName": "Orland"
+        },
+        { "agencyId": "tehama-trax", "stationId": "orland", "stationName": "Orland" }
+      ]
+    },
+    {
+      "id": "redding-area-bus-authority-tehama-trax-redbluffride",
+      "endpoints": [
+        {
+          "agencyId": "redding-area-bus-authority",
+          "stationId": "red-bluff",
+          "stationName": "Red Bluff Bus & Ride"
+        },
+        {
+          "agencyId": "tehama-trax",
+          "stationId": "red-bluff",
+          "stationName": "Red Bluff Bus & Ride"
+        }
+      ]
+    },
+    {
       "id": "bart-samtrans-millbrae",
       "endpoints": [
         {

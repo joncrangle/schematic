@@ -1,0 +1,106 @@
+{
+  "id": "tehama-trax",
+  "name": "Tehama Rural Area eXpress",
+  "shortName": "TRAX",
+  "serviceArea": "Tehama County, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "bounds": [
+    {
+      "minLat": 40.145,
+      "maxLat": 40.195,
+      "minLon": -122.26,
+      "maxLon": -122.185
+    },
+    {
+      "minLat": 39.86,
+      "maxLat": 40.2,
+      "minLon": -122.3,
+      "maxLon": -122.08
+    },
+    {
+      "minLat": 39.734,
+      "maxLat": 39.764,
+      "minLon": -122.218,
+      "maxLon": -122.188
+    },
+    {
+      "minLat": 39.995,
+      "maxLat": 40.03,
+      "minLon": -122.47,
+      "maxLon": -122.37
+    },
+    {
+      "minLat": 40.34,
+      "maxLat": 40.45,
+      "minLon": -122.4,
+      "maxLon": -122.24
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Tehama Rural Area eXpress (TRAX), schedules by Spare, live data via Swiftly",
+    "url": "https://taketrax.com/",
+    "license": "No explicit data licence was found. Terms of use for the operator site: https://taketrax.com/terms/. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "cityPresets": [
+    {
+      "name": "Red Bluff Bus & Ride",
+      "lat": 40.1785,
+      "lon": -122.2347
+    },
+    {
+      "name": "Corning Transportation Center",
+      "lat": 39.9274,
+      "lon": -122.1792
+    }
+  ],
+  "popularSurfaceRoutes": ["144", "145", "140", "76904", "143"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "TRAX GTFS",
+        "url": "https://api.sparelabs.com/v1/fixedRoute/public/9f992f53-d237-407a-8608-3190ab250853/gtfs.zip",
+        "cacheFileName": "tehama-trax.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/trax-tehama-county",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://taketrax.com/feed/",
+      "maxAgeMinutes": 43200,
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["144", "145", "140", "76904", "143", "139", "74218", "12874", "1292"]
+  }
+}

@@ -697,5 +697,91 @@
         ]
       }
     ]
+  },
+  {
+    "id": "redding-area-bus-authority-tehama-trax-andersonwalmart",
+    "endpoints": [
+      {
+        "agencyId": "redding-area-bus-authority",
+        "stationName": "Anderson Walmart",
+        "stationId": "anderson-walmart",
+        "feedStopIds": [
+          "9000",
+          "9026",
+          "9027"
+        ]
+      },
+      {
+        "agencyId": "tehama-trax",
+        "stationName": "Anderson Walmart",
+        "stationId": "anderson-walmart"
+      }
+    ],
+    "badgeOffsets": {
+      "redding-area-bus-authority": {
+        "dx": 0,
+        "dy": 28
+      },
+      "tehama-trax": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "redding-area-bus-authority-tehama-trax-orland",
+    "endpoints": [
+      {
+        "agencyId": "redding-area-bus-authority",
+        "stationName": "Orland",
+        "stationId": "orland"
+      },
+      {
+        "agencyId": "tehama-trax",
+        "stationName": "Orland",
+        "stationId": "orland"
+      }
+    ],
+    "badgeOffsets": {
+      "redding-area-bus-authority": {
+        "dx": 53.5,
+        "dy": 0
+      },
+      "tehama-trax": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "redding-area-bus-authority-tehama-trax-redbluffride",
+    "endpoints": [
+      {
+        "agencyId": "redding-area-bus-authority",
+        "stationName": "Red Bluff Bus & Ride",
+        "stationId": "red-bluff"
+      },
+      {
+        "agencyId": "tehama-trax",
+        "stationName": "Red Bluff Bus & Ride",
+        "stationId": "red-bluff",
+        "feedStopIds": [
+          "58",
+          "60",
+          "78",
+          "85"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "tehama-trax": {
+        "dx": 59.5,
+        "dy": 28
+      },
+      "redding-area-bus-authority": {
+        "dx": 53.5,
+        "dy": 0
+      }
+    }
   }
 ]
