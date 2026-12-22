@@ -1288,6 +1288,23 @@
     ]
   },
   {
+    "id": "amtrak-lincoln-county-transit-albanyamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Albany Amtrak Station",
+        "feedStopIds": [
+          "ALY"
+        ]
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Albany Amtrak Station",
+        "stationId": "albany-amtrak-station"
+      }
+    ]
+  },
+  {
     "id": "amtrak-lynx-kissimmeeamtrak",
     "endpoints": [
       {

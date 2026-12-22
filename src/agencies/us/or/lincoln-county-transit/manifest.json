@@ -1,0 +1,174 @@
+{
+  "id": "lincoln-county-transit",
+  "name": "Lincoln County Transit",
+  "shortName": "LCT",
+  "serviceArea": "Lincoln County, Oregon, and Coast to Valley service to Corvallis and Albany",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 44.3,
+      "maxLat": 44.58,
+      "minLon": -124.12,
+      "maxLon": -123.86
+    },
+    {
+      "minLat": 44.58,
+      "maxLat": 44.7,
+      "minLon": -124.12,
+      "maxLon": -123.86
+    },
+    {
+      "minLat": 44.7,
+      "maxLat": 45.03,
+      "minLon": -124.12,
+      "maxLon": -123.86
+    },
+    {
+      "minLat": 44.53,
+      "maxLat": 44.65,
+      "minLon": -123.86,
+      "maxLon": -123.33
+    },
+    {
+      "minLat": 44.53,
+      "maxLat": 44.565,
+      "minLon": -123.33,
+      "maxLon": -123.19
+    },
+    {
+      "minLat": 44.5652,
+      "maxLat": 44.69,
+      "minLon": -123.33,
+      "maxLon": -123.19
+    },
+    {
+      "minLat": 44.565,
+      "maxLat": 44.5652,
+      "minLon": -123.33,
+      "maxLon": -123.2736
+    },
+    {
+      "minLat": 44.565,
+      "maxLat": 44.5652,
+      "minLon": -123.2734,
+      "maxLon": -123.19
+    },
+    {
+      "minLat": 44.6,
+      "maxLat": 44.63044,
+      "minLon": -123.19,
+      "maxLon": -123.09
+    },
+    {
+      "minLat": 44.63049,
+      "maxLat": 44.655,
+      "minLon": -123.19,
+      "maxLon": -123.09
+    },
+    {
+      "minLat": 44.63044,
+      "maxLat": 44.63049,
+      "minLon": -123.19,
+      "maxLon": -123.10279
+    },
+    {
+      "minLat": 44.63044,
+      "maxLat": 44.63049,
+      "minLon": -123.10275,
+      "maxLon": -123.09
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Newport City Hall",
+      "lat": 44.635,
+      "lon": -124.054
+    },
+    {
+      "name": "Lincoln City Outlets",
+      "lat": 44.958,
+      "lon": -124.01
+    },
+    {
+      "name": "Waldport Post Office",
+      "lat": 44.427,
+      "lon": -124.065
+    }
+  ],
+  "popularSurfaceRoutes": ["491", "492", "495", "497", "493", "32451", "12173"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Lincoln County Transit (Lincoln County Transportation Service District); Trillium Solutions, Inc.; live data via Swiftly",
+    "url": "https://www.co.lincoln.or.us/361/Transit",
+    "license": "No explicit licence or reuse terms were found for this operator's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "491": "NPT",
+    "492": "LCL",
+    "495": "NC",
+    "497": "SC",
+    "493": "EC",
+    "32451": "BL",
+    "12173": "C2V"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Lincoln County Transit GTFS",
+        "url": "https://oregon-gtfs.trilliumtransit.com/gtfs_data/lincolncounty-or-us/lincolncounty-or-us.zip",
+        "cacheFileName": "lincoln-county-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/lincoln-county",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/lincolncounty-or-us/service_alerts.proto",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["491", "492", "495", "497", "493", "32451", "12173"],
+    "rules": [
+      {
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

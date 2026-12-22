@@ -13,8 +13,16 @@
           "agencyId": "philomath-connection",
           "stationId": "downtown-transit-center",
           "stationName": "Downtown Transit Center"
+        },
+        {
+          "agencyId": "lincoln-county-transit",
+          "stationId": "corvallis-transit-center",
+          "stationName": "Corvallis Transit Center"
         }
-      ]
+      ],
+      "badgeOffsets": {
+        "lincoln-county-transit": { "dx": 0, "dy": 60 }
+      }
     },
     {
       "id": "corvallis-transit-philomath-connection-monroe-ave-kings-blvd",

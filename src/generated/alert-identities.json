@@ -1082,6 +1082,17 @@
         "bytes": 8675
       }
     },
+    "lincoln-county-transit": {
+      "sourceHash": "aebebe42fafa32fd0fd5982a44351a590d3ddf28f005a62c8f1e063210be5878",
+      "generation": "324cbf65af7c0913dcc8dc65639e812fb887c2c89e539798ac2695b00ca0618e",
+      "trips": {
+        "0": {
+          "hash": "e8e7ad4c8f47cdf5e4c27d99043963c84ae0b0efec1d7e29fcee7b953d91a4d4",
+          "bytes": 1736
+        }
+      },
+      "tripBuckets": 1
+    },
     "ltc": {
       "sourceHash": "c7cd5e296fde9bdf86508daad59c4eaa059f9aa9856c0f8531d5f20b628c414b",
       "generation": "d11de7a50695ba3ec144f60c7f1a2402a8ef16cf643a9552449fef2eb40ef5bc",
