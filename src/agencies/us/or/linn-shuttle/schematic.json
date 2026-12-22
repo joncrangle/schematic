@@ -1,0 +1,414 @@
+{
+  "viewBoxWidth": 1340,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "1123",
+      "name": "LBCC Express",
+      "color": "#E8871E",
+      "points": [
+        {
+          "x": 260,
+          "y": 360
+        },
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 620,
+          "y": 460
+        },
+        {
+          "x": 620,
+          "y": 360
+        },
+        {
+          "x": 620,
+          "y": 460
+        },
+        {
+          "x": 620,
+          "y": 580
+        },
+        {
+          "x": 800,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "1441",
+      "name": "In-Town Transit",
+      "color": "#01798c",
+      "points": [
+        {
+          "x": 800,
+          "y": 760
+        },
+        {
+          "x": 1080,
+          "y": 760
+        },
+        {
+          "x": 1080,
+          "y": 880
+        },
+        {
+          "x": 920,
+          "y": 880
+        },
+        {
+          "x": 800,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "429",
+      "name": "Linn Shuttle",
+      "color": "#7f307d",
+      "points": [
+        {
+          "x": 420,
+          "y": 240
+        },
+        {
+          "x": 260,
+          "y": 240
+        },
+        {
+          "x": 260,
+          "y": 360
+        },
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 620,
+          "y": 460
+        },
+        {
+          "x": 620,
+          "y": 580
+        },
+        {
+          "x": 800,
+          "y": 760
+        },
+        {
+          "x": 1080,
+          "y": 760
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "heritage-mall",
+      "name": "Heritage Mall",
+      "x": 420,
+      "y": 240,
+      "lines": ["429"],
+      "label": {
+        "x": 445,
+        "y": 244,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "albany-amtrak-station",
+      "name": "Albany Amtrak Station",
+      "x": 260,
+      "y": 240,
+      "lines": ["429"],
+      "label": {
+        "x": 235,
+        "y": 244,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lbcc-albany",
+      "name": "LBCC Albany Campus",
+      "x": 260,
+      "y": 360,
+      "lines": ["429", "1123"],
+      "label": {
+        "x": 235,
+        "y": 364,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lbcc-lebanon",
+      "name": "LBCC Lebanon Center",
+      "x": 620,
+      "y": 460,
+      "lines": ["429", "1123"],
+      "label": {
+        "x": 645,
+        "y": 456,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lebanon-medical-college",
+      "name": "Lebanon Medical College",
+      "x": 620,
+      "y": 360,
+      "lines": ["1123"],
+      "label": {
+        "x": 645,
+        "y": 364,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lebanon-walmart",
+      "name": "Lebanon Walmart",
+      "x": 620,
+      "y": 580,
+      "lines": ["429", "1123"],
+      "label": {
+        "x": 595,
+        "y": 590,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sweet-home-senior-center",
+      "name": "Sweet Home Senior Center",
+      "x": 800,
+      "y": 760,
+      "lines": ["429", "1123", "1441"],
+      "label": {
+        "x": 776,
+        "y": 764,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hoys-ace-hardware",
+      "name": "Hoy's Ace Hardware",
+      "x": 920,
+      "y": 760,
+      "lines": ["429", "1441"],
+      "label": {
+        "x": 920,
+        "y": 726,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sweet-home-city-hall",
+      "name": "Sweet Home City Hall",
+      "x": 1000,
+      "y": 760,
+      "lines": ["1441"],
+      "label": {
+        "x": 990,
+        "y": 798,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "foster-mall",
+      "name": "Foster Mall",
+      "x": 1080,
+      "y": 760,
+      "lines": ["429", "1441"],
+      "label": {
+        "x": 1105,
+        "y": 764,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "429": [
+      "heritage-mall",
+      "albany-amtrak-station",
+      "lbcc-albany",
+      "lbcc-lebanon",
+      "lebanon-walmart",
+      "sweet-home-senior-center",
+      "hoys-ace-hardware",
+      "foster-mall"
+    ],
+    "1123": [
+      "lbcc-albany",
+      "lbcc-lebanon",
+      "lebanon-medical-college",
+      "lebanon-walmart",
+      "sweet-home-senior-center"
+    ],
+    "1441": ["sweet-home-senior-center", "hoys-ace-hardware", "sweet-home-city-hall", "foster-mall"]
+  },
+  "stationAliases": {
+    "id:13634": "heritage-mall",
+    "id:13633": "albany-amtrak-station",
+    "id:13631": "lbcc-albany",
+    "id:13630": "lbcc-lebanon",
+    "id:848057": "lebanon-medical-college",
+    "id:13628": "lebanon-walmart",
+    "id:13626": "sweet-home-senior-center",
+    "id:13636": "hoys-ace-hardware",
+    "id:2559159": "sweet-home-city-hall",
+    "id:13635": "foster-mall"
+  },
+  "badges": [
+    {
+      "line": "429",
+      "num": "LS",
+      "x": 295,
+      "y": 300,
+      "color": "#7f307d",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1123",
+      "num": "LBCC",
+      "x": 655,
+      "y": 410,
+      "color": "#E8871E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1441",
+      "num": "IT",
+      "x": 1045,
+      "y": 915,
+      "color": "#01798c",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1240,
+      "minY": 190,
+      "maxY": 950
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -123.114,
+    "refLonEast": -122.671,
+    "refXWest": 260,
+    "refXEast": 1080,
+    "refLatNorth": 44.63,
+    "refLatSouth": 44.394,
+    "refYNorth": 240,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "13633",
+      "schematicId": "albany-amtrak-station",
+      "name": "Albany Amtrak Station",
+      "lat": 44.6299033505063,
+      "lon": -123.103376449923,
+      "lines": ["429"],
+      "platformIds": ["13633"],
+      "departureRouteIds": ["429"]
+    },
+    {
+      "id": "13635",
+      "schematicId": "foster-mall",
+      "name": "Foster Mall",
+      "lat": 44.407627,
+      "lon": -122.671272,
+      "lines": ["1441", "429"],
+      "platformIds": ["13635"],
+      "departureRouteIds": ["1441", "429"]
+    },
+    {
+      "id": "13634",
+      "schematicId": "heritage-mall",
+      "name": "Heritage Mall",
+      "lat": 44.6303581,
+      "lon": -123.077283,
+      "lines": ["429"],
+      "platformIds": ["13634"],
+      "departureRouteIds": ["429"]
+    },
+    {
+      "id": "13636",
+      "schematicId": "hoys-ace-hardware",
+      "name": "Hoy's Ace Hardware",
+      "lat": 44.401287,
+      "lon": -122.707642,
+      "lines": ["1441", "429"],
+      "platformIds": ["13636"],
+      "departureRouteIds": ["1441", "429"]
+    },
+    {
+      "id": "13631",
+      "schematicId": "lbcc-albany",
+      "name": "LBCC Albany Campus",
+      "lat": 44.58606412111641,
+      "lon": -123.11415063888512,
+      "lines": ["1123", "429"],
+      "platformIds": ["13631"],
+      "departureRouteIds": ["1123", "429"]
+    },
+    {
+      "id": "13630",
+      "schematicId": "lbcc-lebanon",
+      "name": "LBCC Lebanon Center",
+      "lat": 44.54868215,
+      "lon": -122.9063176,
+      "lines": ["1123", "429"],
+      "platformIds": ["13630"],
+      "departureRouteIds": ["1123", "429"]
+    },
+    {
+      "id": "848057",
+      "schematicId": "lebanon-medical-college",
+      "name": "Lebanon Medical College",
+      "lat": 44.549602756370405,
+      "lon": -122.91267516290762,
+      "lines": ["1123"],
+      "platformIds": ["848057"],
+      "departureRouteIds": ["1123"]
+    },
+    {
+      "id": "13628",
+      "schematicId": "lebanon-walmart",
+      "name": "Lebanon Walmart",
+      "lat": 44.515628,
+      "lon": -122.899202,
+      "lines": ["1123", "429"],
+      "platformIds": ["13628"],
+      "departureRouteIds": ["1123", "429"]
+    },
+    {
+      "id": "2559159",
+      "schematicId": "sweet-home-city-hall",
+      "name": "Sweet Home City Hall",
+      "lat": 44.40232658182643,
+      "lon": -122.69998129551277,
+      "lines": ["1441"],
+      "platformIds": ["2559159"],
+      "departureRouteIds": ["1441"]
+    },
+    {
+      "id": "13626",
+      "schematicId": "sweet-home-senior-center",
+      "name": "Sweet Home Senior Center",
+      "lat": 44.393821567244,
+      "lon": -122.724130153656,
+      "lines": ["1123", "1441", "429"],
+      "platformIds": ["13626"],
+      "departureRouteIds": ["1123", "1441", "429"]
+    }
+  ]
+}
