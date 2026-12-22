@@ -3987,6 +3987,23 @@
     }
   },
   {
+    "id": "flixbus-us-green-bay-metro-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Green Bay Transit Center",
+        "feedStopIds": [
+          "d810f7f3-81bd-4617-ade2-2d2cc74289a3"
+        ]
+      },
+      {
+        "agencyId": "green-bay-metro",
+        "stationName": "Transit Center",
+        "stationId": "transit-center"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-intercity-transit-olympia-transit-center",
     "endpoints": [
       {

@@ -974,6 +974,29 @@
       },
       "tripBuckets": 2
     },
+    "green-bay-metro": {
+      "sourceHash": "3cd98521f5b29bd7214819ce41ddd0aa7f1348de22810ad7675b60a99160659c",
+      "generation": "e5a4693ecd0c86ca20d5dd922f47a329d2080b141ea670bea05b4977357537e7",
+      "trips": {
+        "0": {
+          "hash": "4e27146da9358e16d23ff000c2b6bf37d8daf12c3f51e2818d2d1b72d6e43712",
+          "bytes": 49647
+        },
+        "1": {
+          "hash": "719c8806e874df0cf9f8ccdfe2251a823846f7e5232eb066e29cd38089f68501",
+          "bytes": 49804
+        },
+        "2": {
+          "hash": "9d93f37cf1c64993409e1bd947a3a6242f46c696b4e31fe2d66c9785d01346c6",
+          "bytes": 49806
+        },
+        "3": {
+          "hash": "820019b64f8ccc58de8c122c149a162061c5825ef16b6ea3505fecc4dde21299",
+          "bytes": 49446
+        }
+      },
+      "tripBuckets": 4
+    },
     "greensboro-transit": {
       "sourceHash": "5fd3ba3b44cec26c516bb65d5d3c312101d8ea6d8ecc35e289b2ac397468e8cc",
       "generation": "b5e1a7b9ad59ec045cda59d3c294a3abd112727339e21db98a44c503df007527",
