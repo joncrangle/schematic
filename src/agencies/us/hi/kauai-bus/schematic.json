@@ -1,0 +1,956 @@
+{
+  "viewBoxWidth": 1950,
+  "viewBoxHeight": 1300,
+  "lines": [
+    {
+      "id": "5197",
+      "name": "100 Kekaha - Lihue",
+      "color": "#2A12FF",
+      "points": [
+        {
+          "x": 200,
+          "y": 894
+        },
+        {
+          "x": 1780,
+          "y": 894
+        }
+      ]
+    },
+    {
+      "id": "5198",
+      "name": "200 Lihue - Kekaha",
+      "color": "#19F7FF",
+      "points": [
+        {
+          "x": 200,
+          "y": 906
+        },
+        {
+          "x": 1780,
+          "y": 906
+        }
+      ]
+    },
+    {
+      "id": "5200",
+      "name": "400 Hanalei - Lihue",
+      "color": "#26A640",
+      "points": [
+        {
+          "x": 786,
+          "y": 294
+        },
+        {
+          "x": 1246,
+          "y": 294
+        },
+        {
+          "x": 1346,
+          "y": 394
+        },
+        {
+          "x": 1346,
+          "y": 854
+        },
+        {
+          "x": 1306,
+          "y": 894
+        },
+        {
+          "x": 1146,
+          "y": 894
+        }
+      ]
+    },
+    {
+      "id": "5201",
+      "name": "500 Lihue - Hanalei",
+      "color": "#69FF1F",
+      "points": [
+        {
+          "x": 774,
+          "y": 306
+        },
+        {
+          "x": 1234,
+          "y": 306
+        },
+        {
+          "x": 1334,
+          "y": 406
+        },
+        {
+          "x": 1334,
+          "y": 866
+        },
+        {
+          "x": 1294,
+          "y": 906
+        },
+        {
+          "x": 1134,
+          "y": 906
+        }
+      ]
+    },
+    {
+      "id": "5195",
+      "name": "800 Wailua - Lihue",
+      "color": "#FF6C17",
+      "points": [
+        {
+          "x": 1346,
+          "y": 586
+        },
+        {
+          "x": 1346,
+          "y": 666
+        },
+        {
+          "x": 1246,
+          "y": 766
+        },
+        {
+          "x": 1246,
+          "y": 846
+        },
+        {
+          "x": 1306,
+          "y": 906
+        },
+        {
+          "x": 1146,
+          "y": 906
+        }
+      ]
+    },
+    {
+      "id": "5196",
+      "name": "850 Lihue - Wailua",
+      "color": "#FF6C17",
+      "points": [
+        {
+          "x": 1334,
+          "y": 574
+        },
+        {
+          "x": 1334,
+          "y": 654
+        },
+        {
+          "x": 1234,
+          "y": 754
+        },
+        {
+          "x": 1234,
+          "y": 834
+        },
+        {
+          "x": 1294,
+          "y": 894
+        },
+        {
+          "x": 1134,
+          "y": 894
+        }
+      ]
+    },
+    {
+      "id": "5199",
+      "name": "30 Koloa Shuttle",
+      "color": "#FF12FF",
+      "points": [
+        {
+          "x": 760,
+          "y": 900
+        },
+        {
+          "x": 920,
+          "y": 900
+        },
+        {
+          "x": 920,
+          "y": 1080
+        },
+        {
+          "x": 760,
+          "y": 1080
+        },
+        {
+          "x": 760,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "5202",
+      "name": "60 Kapahi Shuttle",
+      "color": "#FFFF36",
+      "points": [
+        {
+          "x": 1340,
+          "y": 580
+        },
+        {
+          "x": 1200,
+          "y": 580
+        },
+        {
+          "x": 1200,
+          "y": 480
+        },
+        {
+          "x": 1280,
+          "y": 480
+        },
+        {
+          "x": 1340,
+          "y": 540
+        },
+        {
+          "x": 1340,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "5194",
+      "name": "70 Lihue Shuttle",
+      "color": "#E31422",
+      "points": [
+        {
+          "x": 1300,
+          "y": 900
+        },
+        {
+          "x": 1300,
+          "y": 1060
+        },
+        {
+          "x": 1480,
+          "y": 1060
+        },
+        {
+          "x": 1480,
+          "y": 900
+        },
+        {
+          "x": 1300,
+          "y": 900
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "kekaha",
+      "name": "Kekaha",
+      "x": 200,
+      "y": 900,
+      "lines": ["5197", "5198"],
+      "terminal": true,
+      "label": {
+        "x": 200,
+        "y": 944,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "waimea",
+      "name": "Waimea",
+      "x": 360,
+      "y": 900,
+      "lines": ["5197", "5198"],
+      "label": {
+        "x": 360,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hanapepe",
+      "name": "Hanapepe",
+      "x": 500,
+      "y": 900,
+      "lines": ["5197", "5198"],
+      "label": {
+        "x": 500,
+        "y": 944,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eleele",
+      "name": "Eleele",
+      "x": 630,
+      "y": 900,
+      "lines": ["5197", "5198"],
+      "label": {
+        "x": 630,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kalaheo",
+      "name": "Kalaheo",
+      "x": 760,
+      "y": 900,
+      "lines": ["5197", "5198", "5199"],
+      "label": {
+        "x": 760,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lawai",
+      "name": "Lawai",
+      "x": 920,
+      "y": 900,
+      "lines": ["5197", "5198", "5199"],
+      "label": {
+        "x": 920,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "koloa",
+      "name": "Koloa",
+      "x": 920,
+      "y": 990,
+      "lines": ["5199"],
+      "label": {
+        "x": 948,
+        "y": 994,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "poipu",
+      "name": "Poipu",
+      "x": 840,
+      "y": 1080,
+      "lines": ["5199"],
+      "terminal": true,
+      "label": {
+        "x": 840,
+        "y": 1124,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kcc",
+      "name": "Kauai Community College",
+      "x": 1140,
+      "y": 900,
+      "lines": ["5197", "5198", "5200", "5201", "5195", "5196"],
+      "terminal": true,
+      "label": {
+        "x": 1140,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kukui-grove",
+      "name": "Kukui Grove",
+      "x": 1300,
+      "y": 900,
+      "lines": ["5197", "5198", "5200", "5201", "5195", "5196", "5194"],
+      "label": {
+        "x": 1278,
+        "y": 944,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart Lihue",
+      "x": 1480,
+      "y": 900,
+      "lines": ["5197", "5198", "5194"],
+      "label": {
+        "x": 1502,
+        "y": 944,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Lihue Airport",
+      "x": 1630,
+      "y": 900,
+      "lines": ["5197", "5198"],
+      "label": {
+        "x": 1630,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "courthouse",
+      "name": "Lihue Courthouse",
+      "x": 1780,
+      "y": 900,
+      "lines": ["5197", "5198"],
+      "terminal": true,
+      "label": {
+        "x": 1780,
+        "y": 944,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rice-street",
+      "name": "Rice Street",
+      "x": 1390,
+      "y": 1060,
+      "lines": ["5194"],
+      "label": {
+        "x": 1390,
+        "y": 1104,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hanalei",
+      "name": "Hanalei",
+      "x": 780,
+      "y": 300,
+      "lines": ["5200", "5201"],
+      "terminal": true,
+      "label": {
+        "x": 780,
+        "y": 268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "princeville",
+      "name": "Princeville",
+      "x": 940,
+      "y": 300,
+      "lines": ["5200", "5201"],
+      "label": {
+        "x": 940,
+        "y": 268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kilauea",
+      "name": "Kilauea",
+      "x": 1130,
+      "y": 300,
+      "lines": ["5200", "5201"],
+      "label": {
+        "x": 1130,
+        "y": 268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "anahola",
+      "name": "Anahola",
+      "x": 1340,
+      "y": 430,
+      "lines": ["5200", "5201"],
+      "label": {
+        "x": 1368,
+        "y": 434,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kapaa",
+      "name": "Kapaa",
+      "x": 1340,
+      "y": 580,
+      "lines": ["5200", "5201", "5195", "5196", "5202"],
+      "terminal": true,
+      "label": {
+        "x": 1368,
+        "y": 584,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wailua",
+      "name": "Wailua",
+      "x": 1340,
+      "y": 700,
+      "lines": ["5200", "5201"],
+      "label": {
+        "x": 1368,
+        "y": 704,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wailua-homesteads",
+      "name": "Wailua Homesteads",
+      "x": 1240,
+      "y": 790,
+      "lines": ["5195", "5196"],
+      "label": {
+        "x": 1212,
+        "y": 794,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kapahi",
+      "name": "Kapahi",
+      "x": 1200,
+      "y": 520,
+      "lines": ["5202"],
+      "label": {
+        "x": 1172,
+        "y": 524,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "5197": [
+      "kekaha",
+      "waimea",
+      "hanapepe",
+      "eleele",
+      "kalaheo",
+      "lawai",
+      "kcc",
+      "kukui-grove",
+      "walmart",
+      "airport",
+      "courthouse"
+    ],
+    "5198": [
+      "kekaha",
+      "waimea",
+      "hanapepe",
+      "eleele",
+      "kalaheo",
+      "lawai",
+      "kcc",
+      "kukui-grove",
+      "walmart",
+      "airport",
+      "courthouse"
+    ],
+    "5200": [
+      "hanalei",
+      "princeville",
+      "kilauea",
+      "anahola",
+      "kapaa",
+      "wailua",
+      "kukui-grove",
+      "kcc"
+    ],
+    "5201": [
+      "hanalei",
+      "princeville",
+      "kilauea",
+      "anahola",
+      "kapaa",
+      "wailua",
+      "kukui-grove",
+      "kcc"
+    ],
+    "5195": ["kapaa", "wailua-homesteads", "kukui-grove", "kcc"],
+    "5196": ["kapaa", "wailua-homesteads", "kukui-grove", "kcc"],
+    "5199": ["kalaheo", "lawai", "koloa", "poipu"],
+    "5202": ["kapaa", "kapahi"],
+    "5194": ["kukui-grove", "rice-street", "walmart"]
+  },
+  "stationAliases": {
+    "id:6367514": "kekaha",
+    "id:6367515": "kekaha",
+    "id:6367516": "kekaha",
+    "id:6367517": "kekaha",
+    "id:6373624": "kekaha",
+    "id:6373625": "kekaha",
+    "id:6373626": "kekaha",
+    "id:6407734": "kekaha",
+    "id:6367523": "waimea",
+    "id:11622705": "waimea",
+    "id:6367521": "waimea",
+    "id:6373621": "waimea",
+    "id:6367527": "hanapepe",
+    "id:6367528": "hanapepe",
+    "id:6373619": "hanapepe",
+    "id:6373617": "eleele",
+    "id:7612402": "eleele",
+    "id:6367532": "kalaheo",
+    "id:6373616": "kalaheo",
+    "id:6367534": "lawai",
+    "id:6373615": "lawai",
+    "id:6375830": "koloa",
+    "id:6375831": "koloa",
+    "id:6394143": "koloa",
+    "id:6375835": "poipu",
+    "id:6366782": "kcc",
+    "id:6373614": "kcc",
+    "id:6366218": "kcc",
+    "id:6362095": "kukui-grove",
+    "id:6362104": "walmart",
+    "id:6362105": "walmart",
+    "id:6362106": "walmart",
+    "id:6367535": "airport",
+    "id:6367536": "airport",
+    "id:6367537": "courthouse",
+    "id:6362099": "rice-street",
+    "id:6362110": "rice-street",
+    "id:6377258": "hanalei",
+    "id:6377259": "hanalei",
+    "id:6379147": "hanalei",
+    "id:6377260": "princeville",
+    "id:6379146": "princeville",
+    "id:6377262": "kilauea",
+    "id:6377263": "kilauea",
+    "id:6379145": "kilauea",
+    "id:6377265": "anahola",
+    "id:6379144": "anahola",
+    "id:6377266": "anahola",
+    "id:6379143": "anahola",
+    "id:11642325": "kapaa",
+    "id:6409125": "kapaa",
+    "id:6409535": "kapaa",
+    "id:6377268": "kapaa",
+    "id:6379140": "kapaa",
+    "id:6379141": "kapaa",
+    "id:6366214": "wailua",
+    "id:6366786": "wailua",
+    "id:6366216": "wailua-homesteads",
+    "id:6380627": "kapahi"
+  },
+  "badges": [
+    {
+      "line": "5197",
+      "num": "100",
+      "x": 270,
+      "y": 868,
+      "color": "#2A12FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5200",
+      "num": "400",
+      "x": 1040,
+      "y": 268,
+      "color": "#26A640",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5195",
+      "num": "800",
+      "x": 1280,
+      "y": 788,
+      "color": "#FF6C17",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5198",
+      "num": "200",
+      "x": 270,
+      "y": 932,
+      "color": "#19F7FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5201",
+      "num": "500",
+      "x": 1040,
+      "y": 332,
+      "color": "#69FF1F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5196",
+      "num": "850",
+      "x": 1208,
+      "y": 850,
+      "color": "#FF6C17",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5199",
+      "num": "30",
+      "x": 728,
+      "y": 1030,
+      "color": "#FF12FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5202",
+      "num": "60",
+      "x": 1166,
+      "y": 450,
+      "color": "#FFFF36",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5194",
+      "num": "70",
+      "x": 1516,
+      "y": 1030,
+      "color": "#E31422",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 120,
+      "maxX": 1880,
+      "minY": 200,
+      "maxY": 1180
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -159.718,
+    "refLonEast": -159.354,
+    "refXWest": 200,
+    "refXEast": 1780,
+    "refLatNorth": 22.202,
+    "refLatSouth": 21.877,
+    "refYNorth": 300,
+    "refYSouth": 1080
+  },
+  "stationIndex": [
+    {
+      "id": "anahola",
+      "schematicId": "anahola",
+      "name": "Anahola",
+      "lat": 22.144802,
+      "lon": -159.315134,
+      "lines": ["5200", "5201"],
+      "platformIds": ["6377265", "6377266", "6379143", "6379144"],
+      "departureRouteIds": ["5200", "5201", "6936", "6941"]
+    },
+    {
+      "id": "eleele",
+      "schematicId": "eleele",
+      "name": "Eleele",
+      "lat": 21.908422,
+      "lon": -159.579698,
+      "lines": ["5197", "5198"],
+      "platformIds": ["6373617", "7612402"],
+      "departureRouteIds": ["5197", "5198", "6936", "6941"]
+    },
+    {
+      "id": "hanalei",
+      "schematicId": "hanalei",
+      "name": "Hanalei",
+      "lat": 22.201771,
+      "lon": -159.500807,
+      "lines": ["5200", "5201"],
+      "platformIds": ["6377258", "6377259", "6379147"],
+      "departureRouteIds": ["5200", "5201"]
+    },
+    {
+      "id": "hanapepe",
+      "schematicId": "hanapepe",
+      "name": "Hanapepe",
+      "lat": 21.908012,
+      "lon": -159.594447,
+      "lines": ["5197", "5198"],
+      "platformIds": ["6367527", "6367528", "6373619"],
+      "departureRouteIds": ["5197", "5198", "6936", "6941"]
+    },
+    {
+      "id": "kalaheo",
+      "schematicId": "kalaheo",
+      "name": "Kalaheo",
+      "lat": 21.92501,
+      "lon": -159.527386,
+      "lines": ["5197", "5198", "5199"],
+      "platformIds": ["6367532", "6373616"],
+      "departureRouteIds": ["5197", "5198", "5199"]
+    },
+    {
+      "id": "kapaa",
+      "schematicId": "kapaa",
+      "name": "Kapaa",
+      "lat": 22.076949,
+      "lon": -159.321851,
+      "lines": ["5195", "5196", "5200", "5201", "5202"],
+      "platformIds": ["11642325", "6377268", "6379140", "6379141", "6409125", "6409535"],
+      "departureRouteIds": ["5195", "5196", "5200", "5201", "5202", "6936", "6941"]
+    },
+    {
+      "id": "6380627",
+      "schematicId": "kapahi",
+      "name": "Kapahi",
+      "lat": 22.09972,
+      "lon": -159.347063,
+      "lines": ["5202"],
+      "platformIds": ["6380627"],
+      "departureRouteIds": ["5202"]
+    },
+    {
+      "id": "kcc",
+      "schematicId": "kcc",
+      "name": "Kauai Community College",
+      "lat": 21.968387,
+      "lon": -159.396927,
+      "lines": ["5195", "5196", "5197", "5198", "5200", "5201"],
+      "platformIds": ["6366218", "6366782", "6373614"],
+      "departureRouteIds": ["5195", "5196", "5197", "5198", "5200", "5201", "6936", "6941"]
+    },
+    {
+      "id": "kekaha",
+      "schematicId": "kekaha",
+      "name": "Kekaha",
+      "lat": 21.971563,
+      "lon": -159.719832,
+      "lines": ["5197", "5198"],
+      "platformIds": [
+        "6367514",
+        "6367515",
+        "6367516",
+        "6367517",
+        "6373624",
+        "6373625",
+        "6373626",
+        "6407734"
+      ],
+      "departureRouteIds": ["5197", "5198"]
+    },
+    {
+      "id": "kilauea",
+      "schematicId": "kilauea",
+      "name": "Kilauea",
+      "lat": 22.211598,
+      "lon": -159.406168,
+      "lines": ["5200", "5201"],
+      "platformIds": ["6377262", "6377263", "6379145"],
+      "departureRouteIds": ["5200", "5201"]
+    },
+    {
+      "id": "koloa",
+      "schematicId": "koloa",
+      "name": "Koloa",
+      "lat": 21.903631,
+      "lon": -159.463882,
+      "lines": ["5199"],
+      "platformIds": ["6375830", "6375831", "6394143"],
+      "departureRouteIds": ["5199"]
+    },
+    {
+      "id": "6362095",
+      "schematicId": "kukui-grove",
+      "name": "Kukui Grove",
+      "lat": 21.96999,
+      "lon": -159.38056,
+      "lines": ["5194", "5195", "5196", "5197", "5198", "5200", "5201"],
+      "platformIds": ["6362095"],
+      "departureRouteIds": ["5194", "5195", "5196", "5197", "5198", "5200", "5201", "6936", "6941"]
+    },
+    {
+      "id": "lawai",
+      "schematicId": "lawai",
+      "name": "Lawai",
+      "lat": 21.923095,
+      "lon": -159.500927,
+      "lines": ["5197", "5198", "5199"],
+      "platformIds": ["6367534", "6373615"],
+      "departureRouteIds": ["5197", "5198", "5199", "6936", "6941"]
+    },
+    {
+      "id": "airport",
+      "schematicId": "airport",
+      "name": "Lihue Airport",
+      "lat": 21.977317,
+      "lon": -159.350186,
+      "lines": ["5197", "5198"],
+      "platformIds": ["6367535", "6367536"],
+      "departureRouteIds": ["5197", "5198", "6936", "6941"]
+    },
+    {
+      "id": "6367537",
+      "schematicId": "courthouse",
+      "name": "Lihue Courthouse",
+      "lat": 21.976616,
+      "lon": -159.354358,
+      "lines": ["5197", "5198"],
+      "platformIds": ["6367537"],
+      "departureRouteIds": ["5197", "5198"]
+    },
+    {
+      "id": "6375835",
+      "schematicId": "poipu",
+      "name": "Poipu",
+      "lat": 21.876763,
+      "lon": -159.454087,
+      "lines": ["5199"],
+      "platformIds": ["6375835"],
+      "departureRouteIds": ["5199"]
+    },
+    {
+      "id": "princeville",
+      "schematicId": "princeville",
+      "name": "Princeville",
+      "lat": 22.213077,
+      "lon": -159.473033,
+      "lines": ["5200", "5201"],
+      "platformIds": ["6377260", "6379146"],
+      "departureRouteIds": ["5200", "5201"]
+    },
+    {
+      "id": "rice-street",
+      "schematicId": "rice-street",
+      "name": "Rice Street",
+      "lat": 21.970564,
+      "lon": -159.362376,
+      "lines": ["5194"],
+      "platformIds": ["6362099", "6362110"],
+      "departureRouteIds": ["5194"]
+    },
+    {
+      "id": "wailua",
+      "schematicId": "wailua",
+      "name": "Wailua",
+      "lat": 22.052215,
+      "lon": -159.333505,
+      "lines": ["5200", "5201"],
+      "platformIds": ["6366214", "6366786"],
+      "departureRouteIds": ["5195", "5196", "5200", "5201", "6936", "6941"]
+    },
+    {
+      "id": "6366216",
+      "schematicId": "wailua-homesteads",
+      "name": "Wailua Homesteads",
+      "lat": 22.056582,
+      "lon": -159.368131,
+      "lines": ["5195", "5196"],
+      "platformIds": ["6366216"],
+      "departureRouteIds": ["5195", "5196"]
+    },
+    {
+      "id": "waimea",
+      "schematicId": "waimea",
+      "name": "Waimea",
+      "lat": 21.958926,
+      "lon": -159.674128,
+      "lines": ["5197", "5198"],
+      "platformIds": ["11622705", "6367521", "6367523", "6373621"],
+      "departureRouteIds": ["5197", "5198", "6936", "6941"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart Lihue",
+      "lat": 21.983148,
+      "lon": -159.365254,
+      "lines": ["5194", "5197", "5198"],
+      "platformIds": ["6362104", "6362105", "6362106"],
+      "departureRouteIds": ["5194", "5196", "5197", "5201"]
+    }
+  ]
+}

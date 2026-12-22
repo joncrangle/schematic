@@ -105,6 +105,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Kalamazoo Metro Transit | [Kalamazoo Metro Transit (KMetro)](<https://www.kmetro.com/gtfs>) | Published by Kalamazoo Metro Transit. No explicit terms for reuse of its GTFS or real-time feeds were found. |
 | BC Transit Kamloops | [BC Transit Kamloops](<https://www.bctransit.com/kamloops/>) | BC Transit Open Data Terms of Use |
 | Kasper Transportation | [Kasper Transportation (Kasper Bus Lines), live bus status board](<https://gokasper.com/>) | Best-effort attribution; no explicit data reuse terms found. Times are estimates only. Kasper does not guarantee arrival/departure times. |
+| The Kauaʻi Bus | [County of Kauaʻi Transportation Agency / The Kauaʻi Bus, via GMV Syncromatics](<https://www.kauai.gov/Government/Departments-Agencies/Transportation>) | Data published by the County of Kauaʻi Transportation Agency through GMV Syncromatics (https://gmvsyncromatics.com). No explicit reuse terms are published. |
 | BC Transit Kelowna | [BC Transit Kelowna](<https://www.bctransit.com/kelowna/>) | BC Transit Open Data Terms of Use |
 | Kenosha Area Transit | [Kenosha Area Transit (City of Kenosha), data via GMV Syncromatics](<https://www.kenoshatransit.com/>) | Published by the City of Kenosha through GMV Syncromatics. No explicit open-data licence or terms of reuse were found. |
 | Kingston Transit | [City of Kingston Open Data](<https://www.cityofkingston.ca/open-data>) | Open Government Licence – Ontario |
