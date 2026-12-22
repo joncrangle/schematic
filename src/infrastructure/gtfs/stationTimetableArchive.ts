@@ -20,6 +20,8 @@ export type StationDirections = Record<string, Record<string, 0 | 1>>;
 
 const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;
+/** Windows that cover a whole week, so a line running only some days stays in the archive. */
+const BOARD_WINDOWS = Math.ceil((7 * DAY_MS) / MAX_BOARD_WINDOW_MS);
 
 const csv = (rows: readonly (readonly (string | number)[])[]) =>
   rows
@@ -119,11 +121,13 @@ export async function buildStationTimetableArchive(options: {
 }): Promise<Uint8Array> {
   const { feed } = options;
   const source = feed.stationTimetables;
-  // One maximal window per board keeps a Workers refresh to two requests per hub.
   const start = Math.floor(options.now / HOUR_MS) * HOUR_MS;
   const urls = source.stations.flatMap((station) =>
-    TIMETABLE_BOARDS.map((board) =>
-      boardUrl(feed.url, station, board, start, start + MAX_BOARD_WINDOW_MS),
+    TIMETABLE_BOARDS.flatMap((board) =>
+      Array.from({ length: BOARD_WINDOWS }, (_, index) => {
+        const from = start + index * MAX_BOARD_WINDOW_MS;
+        return boardUrl(feed.url, station, board, from, from + MAX_BOARD_WINDOW_MS);
+      }),
     ),
   );
   const boards: unknown[] = [];
