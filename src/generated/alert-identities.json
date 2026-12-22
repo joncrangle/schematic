@@ -1104,6 +1104,17 @@
       },
       "tripBuckets": 1
     },
+    "linn-shuttle": {
+      "sourceHash": "b9d51379063a1d5a55f99974fd8b4978435bf6bb934085deef10673f17f9e793",
+      "generation": "e052c1a6f47ef376e6920a418bd66e0ee9efc3011744b05c5eaa5ed801afe6b3",
+      "trips": {
+        "0": {
+          "hash": "ab660ad11d74f779095e83867d916b99034a114e0657cc97ed23774c573745fa",
+          "bytes": 819
+        }
+      },
+      "tripBuckets": 1
+    },
     "ltc": {
       "sourceHash": "c7cd5e296fde9bdf86508daad59c4eaa059f9aa9856c0f8531d5f20b628c414b",
       "generation": "d11de7a50695ba3ec144f60c7f1a2402a8ef16cf643a9552449fef2eb40ef5bc",

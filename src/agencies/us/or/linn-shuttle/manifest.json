@@ -1,0 +1,130 @@
+{
+  "id": "linn-shuttle",
+  "name": "Linn Shuttle",
+  "shortName": "Linn Shuttle",
+  "serviceArea": "Sweet Home, Lebanon and Albany, Oregon",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 44.385,
+      "maxLat": 44.575,
+      "minLon": -122.93,
+      "maxLon": -122.645
+    },
+    {
+      "minLat": 44.575,
+      "maxLat": 44.63044,
+      "minLon": -123.12,
+      "maxLon": -123.055
+    },
+    {
+      "minLat": 44.63049,
+      "maxLat": 44.643,
+      "minLon": -123.12,
+      "maxLon": -123.055
+    },
+    {
+      "minLat": 44.63044,
+      "maxLat": 44.63049,
+      "minLon": -123.12,
+      "maxLon": -123.10279
+    },
+    {
+      "minLat": 44.63044,
+      "maxLat": 44.63049,
+      "minLon": -123.10275,
+      "maxLon": -123.055
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Sweet Home Senior Center",
+      "lat": 44.394,
+      "lon": -122.724
+    },
+    {
+      "name": "Lebanon Walmart",
+      "lat": 44.516,
+      "lon": -122.899
+    },
+    {
+      "name": "Albany Amtrak Station",
+      "lat": 44.6299,
+      "lon": -123.1034
+    }
+  ],
+  "popularSurfaceRoutes": ["429", "1123", "1441"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Linn Shuttle (Senior Citizens of Sweet Home, Inc.); Trillium Solutions, Inc.; live data via Swiftly",
+    "url": "https://www.linnshuttle.com/",
+    "license": "No explicit licence or reuse terms were found for this operator's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "429": "LS",
+    "1123": "LBCC",
+    "1441": "IT"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Linn Shuttle GTFS",
+        "url": "https://oregon-gtfs.trilliumtransit.com/gtfs_data/linnshuttle-or-us/linnshuttle-or-us.zip",
+        "cacheFileName": "linn-shuttle-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#E8871E",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/ocwcog-linn-shuttle",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/linnshuttle-or-us/service_alerts.proto",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["429", "1123", "1441"],
+    "rules": [
+      {
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

@@ -1288,7 +1288,7 @@
     ]
   },
   {
-    "id": "amtrak-lincoln-county-transit-albanyamtrak",
+    "id": "amtrak-lincoln-county-transit-linn-shuttle-albanyamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -1301,8 +1301,23 @@
         "agencyId": "lincoln-county-transit",
         "stationName": "Albany Amtrak Station",
         "stationId": "albany-amtrak-station"
+      },
+      {
+        "agencyId": "linn-shuttle",
+        "stationName": "Albany Amtrak Station",
+        "stationId": "albany-amtrak-station"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "lincoln-county-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "linn-shuttle": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-lynx-kissimmeeamtrak",
